@@ -757,10 +757,6 @@ MODELES = {
     'NSU': [
     ],
     'Oakland': [
-        {"modele": 'Eight', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1930, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 34', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1916, "annee_fin": 1917, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model K', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1909, "annee_fin": 1910, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Six', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1924, "annee_fin": 1929, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Oldsmobile': [
     ],
@@ -769,11 +765,6 @@ MODELES = {
     'Opel OPC': [
     ],
     'Oshkosh': [
-        {"modele": 'HEMTT', "variante": 'Camion militaire', "portes": 2, "places": 2, "annee_debut": 1982},
-        {"modele": 'L-ATV', "variante": 'Tout-terrain militaire (JLTV)', "portes": 4, "places": 4, "annee_debut": 2015},
-        {"modele": 'M-ATV', "variante": 'Blindé tout-terrain', "portes": 4, "places": 5, "annee_debut": 2009},
-        {"modele": 'NGDV', "variante": 'Utilitaire postal', "portes": 2, "places": 1, "annee_debut": 2023},
-        {"modele": 'Striker', "variante": 'Véhicule pompier aéroport', "portes": 2, "places": 3, "annee_debut": 2002},
     ],
     'Overland': [
         {"modele": 'Model 4', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1919, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
@@ -783,61 +774,20 @@ MODELES = {
         {"modele": 'Model 91', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1923, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Owen Magnetic': [
-        {"modele": 'Model 60', "variante": 'Berline', "portes": 4, "places": 7, "annee_debut": 1917, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model O', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1915, "annee_fin": 1916, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Packard': [
     ],
     'Pagani': [
     ],
     'Paige': [
-        {"modele": 'Daytona', "variante": 'Roadster', "portes": 2, "places": 3, "annee_debut": 1921, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 25', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1910, "annee_fin": 1915, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Six-66', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1922, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Panhard': [
-        {"modele": '6 CS', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1927, "annee_fin": 1934, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": '24 BT', "variante": 'Coupé 4 places', "portes": 2, "places": 4, "reservoir": 42, "annee_debut": 1964, "annee_fin": 1967, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": '24 CT', "variante": 'Coupé', "portes": 2, "places": 4, "reservoir": 42, "annee_debut": 1963, "annee_fin": 1967, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'CD', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 1963, "annee_fin": 1965, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Dyna Junior', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 1952, "annee_fin": 1956, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Dyna X', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1947, "annee_fin": 1953, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Dyna Z', "variante": 'Berline', "portes": 4, "places": 6, "reservoir": 40, "annee_debut": 1953, "annee_fin": 1959, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Dynamic', "variante": 'Berline', "portes": 4, "places": 6, "annee_debut": 1936, "annee_fin": 1940, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'PL 17', "variante": 'Berline', "portes": 4, "places": 6, "reservoir": 42, "annee_debut": 1959, "annee_fin": 1965, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type A', "variante": 'Voiturette', "portes": 0, "places": 2, "annee_debut": 1891, "annee_fin": 1895, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'X17', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1911, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'X19', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1912, "annee_fin": 1920, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-    ],
-    'Panhard Racing': [
-        {"modele": '24 BT', "portes": 0, "places": 1, "reservoir": 60},
-        {"modele": '24 CT', "portes": 0, "places": 1, "reservoir": 60},
-        {"modele": 'Dyna X', "portes": 0, "places": 1, "reservoir": 60},
-        {"modele": 'Panhard 24 CT', "portes": 2, "places": 4, "reservoir": 60},
-        {"modele": 'Panhard CD', "portes": 2, "places": 2, "reservoir": 50},
-        {"modele": 'Panhard LM64', "variante": 'Prototype', "portes": 0, "places": 1, "reservoir": 80},
-        {"modele": 'Panhard X86', "variante": 'Prototype', "portes": 0, "places": 1, "reservoir": 80},
-        {"modele": 'X85', "portes": 0, "places": 1, "reservoir": 60},
-        {"modele": 'X88', "portes": 0, "places": 1, "reservoir": 60},
     ],
     'Panoz': [
-        {"modele": 'Abruzzi', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 2011, "annee_fin": 2012},
-        {"modele": 'Esperante', "variante": 'Coupé / Cabriolet', "portes": 2, "places": 2, "annee_debut": 2000, "annee_fin": 2007},
-        {"modele": 'Roadster', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 1989, "annee_fin": 1999},
     ],
     'Peerless': [
-        {"modele": 'Green Dragon', "variante": 'Course', "portes": 0, "places": 1, "annee_debut": 1904, "annee_fin": 1904, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Master Eight', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 38-Six', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1911, "annee_fin": 1915, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Peterbilt': [
-        {"modele": '351', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1954, "annee_fin": 1976},
-        {"modele": '359', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 1967, "annee_fin": 1987},
-        {"modele": '379', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 1987, "annee_fin": 2007},
-        {"modele": '389', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2007},
-        {"modele": '520', "variante": 'Benne à ordures', "portes": 2, "places": 3, "annee_debut": 2014},
-        {"modele": '567', "variante": 'Chantier', "portes": 2, "places": 2, "annee_debut": 2013},
-        {"modele": '579', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2012},
     ],
     'Peugeot': [
         {"modele": '208', "variante": 'Active', "portes": 5, "places": 5, "reservoir": 45},
@@ -846,9 +796,6 @@ MODELES = {
     'Peugeot Sport': [
     ],
     'PGO': [
-        {"modele": 'Cévennes', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 1998},
-        {"modele": 'Hemera', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 2007},
-        {"modele": 'Speedster II', "variante": 'Roadster', "portes": 0, "places": 2, "annee_debut": 2000},
     ],
     'Pieper': [
         {"modele": 'Auto-Mixte', "variante": 'Torpedo hybride', "portes": 4, "places": 4, "annee_debut": 1906, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},

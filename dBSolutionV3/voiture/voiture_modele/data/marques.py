@@ -341,7 +341,6 @@ MARQUES = [
     'Pagani',
     'Paige',
     'Panhard',
-    'Panhard Racing',
     'Panoz',
     'Peerless',
     'Peterbilt',
