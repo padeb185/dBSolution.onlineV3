@@ -205,6 +205,8 @@ MODELES = {
     ],
     'Chrysler': [
     ],
+    'Cisitalia': [
+    ],
     'Citroën': [
     ],
     'Citroën Sport': [
@@ -216,6 +218,8 @@ MODELES = {
     'Cole': [
     ],
     'Columbia': [
+    ],
+    'Connaught': [
     ],
     'Continental': [
     ],
@@ -323,6 +327,8 @@ MODELES = {
     ],
     'Equus': [
     ],
+    'ERA': [
+    ],
     'Erskine': [
     ],
     'Essex': [
@@ -408,6 +414,8 @@ MODELES = {
     ],
     'Goliath': [
     ],
+    'Gordini': [
+    ],
     'Gordon Murray Automotive': [
     ],
     'Graham': [
@@ -475,6 +483,8 @@ MODELES = {
     'Hummer': [
     ],
     'Hupmobile': [
+    ],
+    'HWM': [
     ],
     'Hyundai': [
     ],
@@ -783,6 +793,8 @@ MODELES = {
     'Opel': [
     ],
     'Opel OPC': [
+    ],
+    'OSCA': [
     ],
     'Oshkosh': [
     ],
