@@ -985,18 +985,16 @@ MODELES = {
     'Tesla': [
     ],
     'Thomas': [
-        {"modele": 'Flyer', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1903, "annee_fin": 1919, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 35', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1907, "annee_fin": 1909, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Toyota': [
     ],
     'Toyota GR': [
     ],
+    'Toyota USA': [
+    ],
     'Trabant': [
     ],
     'Tracta': [
-        {"modele": 'Type A', "variante": 'Sport', "portes": 2, "places": 2, "annee_debut": 1927, "annee_fin": 1930, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type E', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 1930, "annee_fin": 1932, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Triumph': [
     ],
@@ -1004,232 +1002,80 @@ MODELES = {
         {"modele": '48 Torpedo', "variante": 'Berline', "portes": 4, "places": 6, "reservoir": 76, "annee_debut": 1947, "annee_fin": 1948},
     ],
     'Turcat-Méry': [
-        {"modele": 'Type MJ', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1910, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'UG', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1924, "annee_fin": 1928, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'TVR': [
     ],
     'UAZ': [
-        {"modele": 'UAZ 450', "portes": 2, "places": 4, "annee_debut": 1958, "annee_fin": 1965},
-        {"modele": 'UAZ 469', "portes": 4, "places": 5, "annee_debut": 1971, "annee_fin": 2003},
-        {"modele": 'UAZ Hunter', "portes": 3, "places": 5, "annee_debut": 2003},
-        {"modele": 'UAZ Patriot', "portes": 5, "places": 7, "annee_debut": 2005},
-        {"modele": 'UAZ Pickup', "portes": 2, "places": 3, "annee_debut": 2008},
-        {"modele": 'UAZ Profi', "portes": 2, "places": 3, "annee_debut": 2015},
     ],
     'Unic': [
-        {"modele": 'L9', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1922, "annee_fin": 1927, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Taxi Type A', "variante": 'Taxi', "portes": 4, "places": 4, "annee_debut": 1908, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'U4', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1931, "annee_fin": 1936, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'ZU', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1950, "annee_fin": 1966, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Unimog': [
-        {"modele": '70200', "variante": 'Tout-terrain', "portes": 2, "places": 2, "annee_debut": 1948, "annee_fin": 1951},
-        {"modele": 'U 401', "variante": 'Tout-terrain', "portes": 2, "places": 2, "annee_debut": 1953, "annee_fin": 1956},
-        {"modele": 'U 406', "variante": 'Tout-terrain', "portes": 2, "places": 2, "annee_debut": 1963, "annee_fin": 1989},
-        {"modele": 'U 423', "variante": 'Porte-outils', "portes": 2, "places": 3, "annee_debut": 2013},
-        {"modele": 'U 1300 L', "variante": 'Tout-terrain militaire', "portes": 2, "places": 2, "annee_debut": 1975, "annee_fin": 1993},
-        {"modele": 'U 5023', "variante": 'Tout-terrain', "portes": 2, "places": 3, "annee_debut": 2013},
     ],
     'Van Hool': [
-        {"modele": 'A330', "variante": 'Autobus', "portes": 2, "places": 100, "annee_debut": 1987},
-        {"modele": 'Alizée', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1981},
-        {"modele": 'Astron', "variante": 'Autocar à impériale', "portes": 2, "places": 80, "annee_debut": 1986},
-        {"modele": 'CX', "variante": 'Autocar', "portes": 2, "places": 55, "annee_debut": 2014},
-        {"modele": 'Exqui.City', "variante": 'Tram-bus', "portes": 2, "places": 150, "annee_debut": 2011},
-        {"modele": 'TX', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 2008},
     ],
     'Vanden Plas': [
-        {"modele": '1500', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1974, "annee_fin": 1980},
-        {"modele": 'Princess 4 Litre', "variante": 'Limousine', "portes": 4, "places": 7, "annee_debut": 1957, "annee_fin": 1968},
-        {"modele": 'Princess 4 Litre R', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1964, "annee_fin": 1968},
-        {"modele": 'Princess 1100', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1963, "annee_fin": 1974},
-        {"modele": 'Torpedo', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1910, "annee_fin": 1923},
     ],
     'Vauxhall': [
     ],
     'Vector': [
-        {"modele": 'M12', "variante": 'Supercar', "portes": 2, "places": 2, "annee_debut": 1996, "annee_fin": 1999},
-        {"modele": 'W8', "variante": 'Supercar', "portes": 2, "places": 2, "annee_debut": 1989, "annee_fin": 1993},
     ],
     'Velie': [
-        {"modele": 'Model 38', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1915, "annee_fin": 1918, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 50', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1928, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 58', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1922, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Venturi': [
-        {"modele": 'Venturi 260', "portes": 2, "places": 2, "reservoir": 70, "annee_debut": 1984, "annee_fin": 1994},
-        {"modele": 'Venturi 400 GT', "portes": 2, "places": 2, "reservoir": 80, "annee_debut": 1992, "annee_fin": 1995},
-        {"modele": 'Venturi Atlantique', "portes": 2, "places": 2, "annee_debut": 1991, "annee_fin": 2000},
-        {"modele": 'Venturi Atlantique 300', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'Venturi Atlantique 300 Biturbo', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'Venturi Buckeye Bullet', "portes": 2, "places": 2, "annee_debut": 2010},
-        {"modele": 'Venturi Fétish', "variante": 'Électrique', "portes": 2, "places": 2, "reservoir": 0},
-        {"modele": 'Venturi VBB-3', "portes": 2, "places": 1, "annee_debut": 2016},
-        {"modele": 'Venturi Volage', "variante": 'Électrique', "portes": 2, "places": 2, "reservoir": 0},
     ],
     'Veritas': [
-        {"modele": 'Dyna', "variante": 'Coupé / Cabriolet', "portes": 2, "places": 2, "annee_debut": 1950, "annee_fin": 1952},
-        {"modele": 'RS', "variante": 'Course', "portes": 0, "places": 2, "annee_debut": 1947, "annee_fin": 1949},
-        {"modele": 'RS III', "variante": 'Roadster', "portes": 0, "places": 2, "annee_debut": 2001, "annee_fin": 2003},
-        {"modele": 'RS III V10', "variante": 'Roadster', "portes": 0, "places": 2, "annee_debut": 2009, "annee_fin": 2012},
     ],
     'Vespa': [
-        {"modele": '400', "variante": 'Microcar', "portes": 2, "places": 2, "annee_debut": 1957, "annee_fin": 1961},
     ],
     'Vidal & Sohn': [
         {"modele": 'Tempo Hanseat', "variante": 'Triporteur', "portes": 2, "places": 2, "annee_debut": 1949, "annee_fin": 1956},
         {"modele": 'Tempo Matador', "variante": 'Utilitaire', "portes": 3, "places": 3, "annee_debut": 1949, "annee_fin": 1967},
     ],
     'Viking': [
-        {"modele": 'Model 8', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1929, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'VinFast': [
-        {"modele": 'VinFast Fadil', "portes": 5, "places": 5, "annee_debut": 2019, "annee_fin": 2022},
-        {"modele": 'VinFast Lux A2.0', "portes": 4, "places": 5, "annee_debut": 2018, "annee_fin": 2022},
-        {"modele": 'VinFast Lux SA2.0', "portes": 5, "places": 7, "annee_debut": 2018, "annee_fin": 2022},
-        {"modele": 'VinFast VF 5', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2022},
-        {"modele": 'VinFast VF 6', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2022},
-        {"modele": 'VinFast VF 8', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2022},
-        {"modele": 'VinFast VF 9', "variante": 'Électrique', "portes": 5, "places": 7, "annee_debut": 2022},
-        {"modele": 'VinFast VF e34', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2021},
     ],
     'Vinot-Deguingand': [
-        {"modele": 'Type BL', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1912, "annee_fin": 1916, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type L', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1920, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Vivinus': [
-        {"modele": 'Type 18/22 HP', "variante": 'Tonneau', "portes": 0, "places": 4, "annee_debut": 1905, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Voiturette', "variante": 'Voiturette', "portes": 0, "places": 2, "annee_debut": 1899, "annee_fin": 1904, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Voisin': [
-        {"modele": 'Biscooter', "variante": 'Microcar', "portes": 0, "places": 2, "annee_debut": 1950, "annee_fin": 1958, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'C1', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1919, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'C5', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1923, "annee_fin": 1928, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'C11', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1928, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'C14', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1927, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'C25 Aérodyne', "variante": 'Coupé', "portes": 2, "places": 4, "annee_debut": 1934, "annee_fin": 1935, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'C28', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1935, "annee_fin": 1937, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Volkswagen': [
     ],
     'Volvo': [
     ],
     'Wanderer': [
-        {"modele": 'W1 Puppchen', "variante": 'Voiturette', "portes": 2, "places": 2, "annee_debut": 1913, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W10', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1926, "annee_fin": 1932, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W11', "variante": 'Berline', "portes": 4, "places": 6, "annee_debut": 1928, "annee_fin": 1932, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W21', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1933, "annee_fin": 1935, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W22', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1933, "annee_fin": 1935, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W23', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1937, "annee_fin": 1940, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W24', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1937, "annee_fin": 1940, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W25K', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 1936, "annee_fin": 1938, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Wartburg': [
-        {"modele": 'Wartburg 1.3', "portes": 4, "places": 5, "annee_debut": 1988, "annee_fin": 1991},
-        {"modele": 'Wartburg 311', "portes": 4, "places": 5, "annee_debut": 1956, "annee_fin": 1965},
-        {"modele": 'Wartburg 312', "portes": 4, "places": 5, "annee_debut": 1965, "annee_fin": 1967},
-        {"modele": 'Wartburg 353', "portes": 4, "places": 5, "annee_debut": 1966, "annee_fin": 1988},
-        {"modele": 'Wartburg Kombi', "portes": 4, "places": 5, "annee_debut": 1966, "annee_fin": 1988},
-        {"modele": 'Wartburg Tourist', "portes": 2, "places": 2, "annee_debut": 1961, "annee_fin": 1988},
     ],
     'Western Star': [
-        {"modele": '49X', "variante": 'Chantier', "portes": 2, "places": 2, "annee_debut": 2020},
-        {"modele": '57X', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2022},
-        {"modele": '4900', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 1991, "annee_fin": 2020},
-        {"modele": '5700XE', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2014, "annee_fin": 2022},
-    ],
-    'Whippet': [
-        {"modele": 'Model 96', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 98', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1928, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'White': [
-        {"modele": 'M3 Scout Car', "variante": 'Blindé', "portes": 0, "places": 8, "annee_debut": 1938, "annee_fin": 1944},
-        {"modele": 'Model 40', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1911, "annee_fin": 1918},
-        {"modele": 'Steam Car', "variante": 'Vapeur', "portes": 0, "places": 4, "annee_debut": 1900, "annee_fin": 1910},
-        {"modele": 'WC', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1949, "annee_fin": 1960},
     ],
     'Wiesmann': [
-        {"modele": 'GT MF4', "variante": 'Coupé', "portes": 2, "places": 2, "reservoir": 70, "annee_debut": 2003, "annee_fin": 2013},
-        {"modele": 'GT MF4-CS', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'GT MF4-R', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'GT MF5', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'GT MF5', "variante": 'Coupé', "portes": 2, "places": 2, "reservoir": 70, "annee_debut": 2009, "annee_fin": 2013},
-        {"modele": 'MF3', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 70, "annee_debut": 1993, "annee_fin": 2011},
-        {"modele": 'MF4', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'MF4', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'MF5', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'MF5', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'MF6', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'Project Thunderball', "variante": 'Roadster électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2022},
     ],
     'Willème': [
-        {"modele": 'LD 610', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1950, "annee_fin": 1960, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'TG 300', "variante": 'Tracteur lourd', "portes": 2, "places": 2, "annee_debut": 1958, "annee_fin": 1970, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'W8', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1965, "annee_fin": 1970, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Wills Sainte Claire': [
-        {"modele": 'A-68', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1921, "annee_fin": 1923, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'B-68', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1924, "annee_fin": 1925, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'T-6', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Willys': [
-        {"modele": 'Aero', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1952, "annee_fin": 1955},
-        {"modele": 'Americar', "variante": 'Berline / Coupé', "portes": 4, "places": 5, "annee_debut": 1937, "annee_fin": 1942},
-        {"modele": 'CJ-2A', "variante": 'Jeep', "portes": 0, "places": 4, "annee_debut": 1945, "annee_fin": 1949},
-        {"modele": 'Jeep Station Wagon', "variante": 'Break', "portes": 3, "places": 6, "annee_debut": 1946, "annee_fin": 1965},
-        {"modele": 'Jeepster', "variante": 'Phaeton', "portes": 2, "places": 5, "annee_debut": 1948, "annee_fin": 1950},
-        {"modele": 'M38', "variante": 'Jeep militaire', "portes": 0, "places": 4, "annee_debut": 1950, "annee_fin": 1952},
-        {"modele": 'MB', "variante": 'Jeep militaire', "portes": 0, "places": 4, "annee_debut": 1941, "annee_fin": 1945},
-        {"modele": 'Model 77', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1933, "annee_fin": 1936},
-        {"modele": 'Whippet', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1931},
-        {"modele": 'Willys-Knight Model 70', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1928},
     ],
     'Winton': [
-        {"modele": 'Bullet', "variante": 'Course', "portes": 0, "places": 1, "annee_debut": 1902, "annee_fin": 1904, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model K', "variante": 'Tonneau', "portes": 0, "places": 5, "annee_debut": 1904, "annee_fin": 1905, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Motor Carriage', "variante": 'Buggy', "portes": 0, "places": 2, "annee_debut": 1897, "annee_fin": 1899, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Six', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1908, "annee_fin": 1924, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Workhorse': [
-        {"modele": 'C1000', "variante": 'Utilitaire électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2016, "annee_fin": 2021},
-        {"modele": 'W4 CC', "variante": 'Camion électrique', "portes": 2, "places": 3, "reservoir": 0, "annee_debut": 2023},
-        {"modele": 'W56', "variante": 'Utilitaire électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2024},
     ],
     'Wuling': [
-        {"modele": 'Wuling Baojun 510', "portes": 5, "places": 5, "annee_debut": 2016},
-        {"modele": 'Wuling Hongguang', "portes": 5, "places": 7, "annee_debut": 2010},
-        {"modele": 'Wuling Hongguang Mini EV', "variante": 'Électrique', "portes": 3, "places": 4, "annee_debut": 2020},
-        {"modele": 'Wuling Hongguang S', "portes": 5, "places": 7, "annee_debut": 2013},
-        {"modele": 'Wuling Rongguang', "portes": 2, "places": 5, "annee_debut": 2008},
-        {"modele": 'Wuling Victory', "portes": 5, "places": 7, "annee_debut": 2020},
     ],
     'XPeng': [
-        {"modele": 'XPeng G3', "portes": 5, "places": 5, "annee_debut": 2018, "annee_fin": 2023},
-        {"modele": 'XPeng G6', "portes": 5, "places": 5, "annee_debut": 2023},
-        {"modele": 'XPeng G9', "portes": 5, "places": 5, "annee_debut": 2023},
-        {"modele": 'XPeng P5', "portes": 4, "places": 5, "annee_debut": 2021},
-        {"modele": 'XPeng P7', "portes": 4, "places": 5, "annee_debut": 2020},
     ],
     'Zap': [
-        {"modele": 'Alias', "variante": 'Tricycle électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2010, "annee_fin": 2012},
-        {"modele": 'Xebra', "variante": 'Tricycle électrique', "portes": 4, "places": 4, "reservoir": 0, "annee_debut": 2006, "annee_fin": 2009},
     ],
     'ZIL': [
-        {"modele": 'ZIL-111', "portes": 4, "places": 6, "annee_debut": 1958, "annee_fin": 1967},
-        {"modele": 'ZIL-114', "portes": 4, "places": 6, "annee_debut": 1967, "annee_fin": 1978},
-        {"modele": 'ZIL-115', "portes": 4, "places": 6, "annee_debut": 1978, "annee_fin": 1989},
-        {"modele": 'ZIL-130', "portes": 2, "places": 3, "annee_debut": 1962, "annee_fin": 1994},
-        {"modele": 'ZIL-131', "portes": 2, "places": 3, "annee_debut": 1966, "annee_fin": 1990},
-        {"modele": 'ZIL-133', "portes": 2, "places": 3, "annee_debut": 1975, "annee_fin": 1991},
-        {"modele": 'ZIL-4104', "portes": 4, "places": 6, "annee_debut": 1985, "annee_fin": 1994},
     ],
     'Zimmer': [
-        {"modele": 'Golden Spirit', "variante": 'Coupé', "portes": 2, "places": 5, "annee_debut": 1980, "annee_fin": 1988},
-        {"modele": 'Quicksilver', "variante": 'Coupé', "portes": 2, "places": 4, "annee_debut": 1984, "annee_fin": 1988},
     ],
     'Zündapp': [
-        {"modele": 'Janus', "variante": 'Microcar', "portes": 2, "places": 4, "annee_debut": 1957, "annee_fin": 1958},
     ],
 }
 
