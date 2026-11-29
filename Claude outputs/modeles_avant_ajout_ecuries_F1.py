@@ -1,0 +1,1074 @@
+# -*- coding: utf-8 -*-
+"""
+Référentiel UNIQUE des modèles de voitures (généré, trié par marque puis modèle, sans doublons).
+
+Fusion de : create_modele, create_modele_all, create_modele_suite, create_modele_sup,
+create_modele_abarth (+ copies par tenant) et des modèles des marques ajoutées le 01/11/2026.
+
+Clés possibles par modèle (seule « modele » est obligatoire) :
+  modele, generation (ex. "R50"), phase (ex. "1", "2", "Facelift"), variante (ex. "One 3 portes"),
+  portes (0/2/3/4/5), places, reservoir (litres, 0 = électrique/inconnu), batterie (kWh),
+  annee_debut, mois_debut, annee_fin, mois_fin (vides = inconnu / encore produit),
+  moteurs : liste de (motoriste, code_moteur) existant dans voiture_moteur (1..N moteurs par modèle),
+  remarques.
+
+Exemple :
+  "Mini": [
+      {"modele": "One", "generation": "R50", "phase": "1", "variante": "3 portes", "portes": 3,
+       "places": 4, "reservoir": 50, "annee_debut": 2001, "mois_debut": 7, "annee_fin": 2004,
+       "moteurs": [("Mini", "Tritec-1.6")]},
+  ]
+"""
+
+MODELES = {
+    '9ff': [
+    ],
+    'Abarth': [
+    ],
+    'Acura': [
+    ],
+    'ADK': [
+    ],
+    'Adler': [
+    ],
+    'Aiways': [
+    ],
+    'Aixam': [
+    ],
+    'Alfa Romeo': [
+    ],
+    'Allstate': [
+    ],
+    'Alpina': [
+    ],
+    'Alpine': [
+    ],
+    'AM General': [
+    ],
+    'AMC': [
+    ],
+    'American Bantam': [
+    ],
+    'AMG': [
+        {"modele": 'C 36 AMG', "generation": 'W202', "variante": 'Berline', "portes": 4, "places": 5, "reservoir": 62, "annee_debut": 1993, "annee_fin": 1997},
+        {"modele": 'CLK GTR', "variante": 'Supercar', "portes": 2, "places": 2, "annee_debut": 1998, "annee_fin": 1999},
+        {"modele": 'E 60 AMG', "generation": 'W124', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1993, "annee_fin": 1995},
+        {"modele": 'GT', "generation": 'C190', "variante": 'Coupé / Roadster', "portes": 2, "places": 2, "reservoir": 65, "annee_debut": 2014, "annee_fin": 2021},
+        {"modele": 'GT Black Series', "generation": 'C190', "variante": 'Coupé', "portes": 2, "places": 2, "reservoir": 75, "annee_debut": 2020, "annee_fin": 2021},
+        {"modele": 'Hammer', "generation": 'W124', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1986, "annee_fin": 1990},
+        {"modele": 'ONE', "variante": 'Hypercar hybride', "portes": 2, "places": 2, "annee_debut": 2022, "annee_fin": 2024},
+        {"modele": 'SLS AMG', "generation": 'C197', "variante": 'Coupé', "portes": 2, "places": 2, "reservoir": 85, "annee_debut": 2010, "annee_fin": 2014},
+    ],
+    'Amilcar': [
+    ],
+    'Amphicar': [
+    ],
+    'Anteros': [
+    ],
+    'Apal': [
+    ],
+    'Apollo': [
+    ],
+    'Apperson': [
+    ],
+    'Aptera': [
+    ],
+    'Artega': [
+    ],
+    'Aston Martin': [
+    ],
+    'Aston Martin Vantage': [
+        {"modele": 'V8 Vantage S', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'V8 Vantage S', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'Vantage AMR', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'Vantage AMR', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'Vantage GT8', "variante": 'Edition Limitée', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'Vantage V8', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'Vantage V8', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'Vantage V12', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 95},
+        {"modele": 'Vantage V12', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 95},
+    ],
+    'Auburn': [
+    ],
+    'Audi': [
+    ],
+    'Audi RS': [
+    ],
+    'Audi S': [
+    ],
+    'Auto-Mixte': [
+    ],
+    'Auto Union': [
+    ],
+    'Autocar': [
+    ],
+    'Avanti': [
+    ],
+    'Baker Electric': [
+    ],
+    'Ballot': [
+    ],
+    'Barkas': [
+    ],
+    'Belgica': [
+    ],
+    'Bellier': [
+    ],
+    'Bentley': [
+    ],
+    'Benz': [
+    ],
+    'Berliet': [
+    ],
+    'Bernard': [
+    ],
+    'Bignan': [
+    ],
+    'Bluecar': [
+    ],
+    'BMW': [
+
+    ],
+    'BMW M': [
+    ],
+    'Bollée': [
+    ],
+    'Bollinger': [
+    ],
+    'Borgward': [
+    ],
+    'Brabham': [
+    ],
+    'Brabus': [
+    ],
+    'Brasier': [
+    ],
+    'Brennabor': [
+    ],
+    'Brossel': [
+    ],
+    'Brush': [
+    ],
+    'Bugatti': [
+    ],
+    'Buick': [
+    ],
+    'Büssing': [
+    ],
+    'BYD': [
+    ],
+    'Cadillac': [
+    ],
+    'Cadillac V-Series': [
+    ],
+    'Callaway': [
+    ],
+    'Canoo': [
+    ],
+    'Cartercar': [
+    ],
+    'Case': [
+    ],
+    'Caterham': [
+    ],
+    'CG': [
+    ],
+    'Chalmers': [
+    ],
+    'Chandler': [
+    ],
+    'Charron': [
+    ],
+    'Chatenet': [
+    ],
+    'Checker': [
+    ],
+    'Chenard-Walcker': [
+    ],
+    'Chery': [
+    ],
+    'Chevrolet': [
+    ],
+    'Chevrolet Camaro ZL1': [
+    ],
+    'Chevrolet Corvette': [
+    ],
+    'Chrysler': [
+    ],
+    'Citroën': [
+    ],
+    'Citroën Sport': [
+    ],
+    'Clément-Bayard': [
+    ],
+    'Clénet': [
+    ],
+    'Cole': [
+    ],
+    'Columbia': [
+    ],
+    'Continental': [
+    ],
+    'Cord': [
+    ],
+    'Cottin & Desgouttes': [
+    ],
+    'Crosley': [
+    ],
+    'Cunningham': [
+    ],
+    'Cupra': [
+    ],
+    'Czinger': [
+    ],
+    "D'Ieteren": [
+    ],
+    'Dacia': [
+    ],
+    'Daewoo': [
+    ],
+    'Daihatsu': [
+    ],
+    'Daimler': [
+    ],
+    'Dallara': [
+    ],
+    'Dangel': [
+    ],
+    'Darracq': [
+    ],
+    'Dasse': [
+    ],
+    'DB': [
+    ],
+    'De Dion-Bouton': [
+    ],
+    'De la Chapelle': [
+    ],
+    'De Tomaso': [
+    ],
+    'Decauville': [
+    ],
+    'Delage': [
+    ],
+    'Delahaye': [
+    ],
+    'Delaunay-Belleville': [
+    ],
+    'Delin': [
+    ],
+    'DeLorean': [
+    ],
+    'DeSoto': [
+    ],
+    'Detroit Electric': [
+    ],
+    'Diamond T': [
+    ],
+    'Dixi': [
+    ],
+    'DKW': [
+    ],
+    'Doble': [
+        {"modele": 'Model D', "variante": 'Vapeur', "portes": 4, "places": 5, "annee_debut": 1922, "annee_fin": 1923, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model E', "variante": 'Vapeur', "portes": 4, "places": 5, "annee_debut": 1923, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+    ],
+    'Dodge': [
+    ],
+    'Dodge SRT': [
+    ],
+    'Donnet': [
+    ],
+    'Dort': [
+    ],
+    'Drako': [
+    ],
+    'DS Automobiles': [
+    ],
+    'Duesenberg': [
+    ],
+    'Durant': [
+    ],
+    'Dürkopp': [
+    ],
+    'Duryea': [
+    ],
+    'e.GO Mobile': [
+        {"modele": 'e.GO Life', "variante": 'Citadine électrique', "portes": 3, "places": 4, "reservoir": 0, "annee_debut": 2019, "annee_fin": 2022},
+        {"modele": 'e.GO Mover', "variante": 'Minibus électrique', "portes": 4, "places": 15, "reservoir": 0, "annee_debut": 2019},
+    ],
+    'Eagle': [
+    ],
+    'Edran': [
+    ],
+    'Edsel': [
+    ],
+    'Elio': [
+    ],
+    'Elmore': [
+    ],
+    'EMW': [
+    ],
+    'Equus': [
+    ],
+    'Erskine': [
+    ],
+    'Essex': [
+    ],
+    'Excalibur': [
+    ],
+    'Excelsior': [
+    ],
+    'Facel Vega': [
+    ],
+    'Falcon': [
+    ],
+    'Faraday Future': [
+    ],
+    'Faun': [
+    ],
+    'Federal': [
+    ],
+    'Ferrari': [
+    ],
+    'Fiat': [
+    ],
+    'Fisker': [
+        {"modele": 'Fisker Project Ronin', "variante": 'Coupé Electrique', "portes": 2, "places": 2, "reservoir": 0},
+        {"modele": 'Karma', "variante": 'Sedan Hybride', "portes": 4, "places": 4, "reservoir": 50},
+        {"modele": 'Karma', "variante": 'Berline hybride rechargeable', "portes": 4, "places": 4, "reservoir": 35, "annee_debut": 2011, "annee_fin": 2012},
+        {"modele": 'Ocean', "variante": 'SUV électrique', "portes": 5, "places": 5, "reservoir": 0, "annee_debut": 2023, "annee_fin": 2024},
+    ],
+    'Flint': [
+        {"modele": 'Model 40', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1923, "annee_fin": 1924, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model 55', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1924, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model 80', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1927, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+    ],
+    'FN': [
+    ],
+    'Fondu': [
+    ],
+    'Ford': [
+    ],
+    'Ford USA': [
+    ],
+    'Franklin': [
+    ],
+    'Frazer': [
+    ],
+    'Freightliner': [
+    ],
+    'FWD': [
+    ],
+    'Gardner': [
+    ],
+    'GAZ': [
+    ],
+    'Geely': [
+    ],
+    'GEM': [
+    ],
+    'Gemballa': [
+    ],
+    'Genesis': [
+    ],
+    'Genesis G70 Sport': [
+    ],
+    'Geo': [
+    ],
+    'Georges Richard': [
+    ],
+    'Germain': [
+    ],
+    'Gillet': [
+    ],
+    'Gillet Herstal': [
+    ],
+    'Ginetta': [
+    ],
+    'Glas': [
+    ],
+    'GMC': [
+    ],
+    'Gobron-Brillié': [
+    ],
+    'Goliath': [
+    ],
+    'Gordon Murray Automotive': [
+    ],
+    'Graham': [
+    ],
+    'Graham-Paige': [
+    ],
+    'Great Wall': [
+    ],
+    'Gruau': [
+    ],
+    'Gumpert': [
+    ],
+    'Gurgel': [
+    ],
+    'Gutbrod': [
+    ],
+    'Hanomag': [
+    ],
+    'Hansa': [
+    ],
+    'Haval': [
+    ],
+    'Haynes-Apperson': [
+    ],
+    'Heinkel': [
+    ],
+    'Hennessey': [
+    ],
+    'Henry J': [
+    ],
+    'Henschel': [
+    ],
+    'Hermes': [
+    ],
+    'Heuliez': [
+    ],
+    'Hindustan Motors': [
+    ],
+    'Hispano-Suiza': [
+    ],
+    'Holden': [
+    ],
+    'Holsman': [
+    ],
+    'Hommell': [
+    ],
+    'Honda': [
+    ],
+    'Honda S2000': [
+    ],
+    'Honda Type R': [
+    ],
+    'Hongqi': [
+    ],
+    'Hopium': [
+    ],
+    'Horch': [
+    ],
+    'Hotchkiss': [
+    ],
+    'Hudson': [
+    ],
+    'Hummer': [
+    ],
+    'Hupmobile': [
+    ],
+    'Hyundai': [
+    ],
+    'Hyundai N': [
+    ],
+    'IFA': [
+    ],
+    'Imperia': [
+    ],
+    'Imperial': [
+    ],
+    'Infiniti': [
+    ],
+    'Innocenti': [
+    ],
+    'International': [
+    ],
+    'International Harvester': [
+    ],
+    'Iran Khodro': [
+    ],
+    'Isdera': [
+    ],
+    'Isuzu': [
+    ],
+    'Jaguar': [
+    ],
+    'Jaguar R': [
+    ],
+    'Jeep': [
+    ],
+    'Jeffery': [
+    ],
+    'Jenatzy': [
+    ],
+    'Jonckheere': [
+    ],
+    'Jordan': [
+    ],
+    'Kaiser': [
+    ],
+    'Karma': [
+    ],
+    'Kässbohrer': [
+    ],
+    'Kenworth': [
+    ],
+    'Kia': [
+    ],
+    'Kia GT': [
+    ],
+    'Kissel': [
+    ],
+    'Knox': [
+    ],
+    'Koenigsegg': [
+    ],
+    'Komnick': [
+    ],
+    'Krupp': [
+    ],
+    'Kurtis': [
+    ],
+    'La Licorne': [
+    ],
+    'Lada': [
+    ],
+    'Lafayette': [
+    ],
+    'LAG': [
+    ],
+    'Lamborghini': [
+    ],
+    'Lancia': [
+    ],
+    'Lancia HF': [
+    ],
+    'Land Rover': [
+    ],
+    'LaSalle': [
+    ],
+    'Le Zèbre': [
+    ],
+    'Lexus': [
+    ],
+    'Li Auto': [
+    ],
+    'Ligier': [
+    ],
+    'Lincoln': [
+    ],
+    'Linon': [
+    ],
+    'Lloyd': [
+    ],
+    'Locomobile': [
+    ],
+    'Lola': [
+    ],
+    'Lordstown': [
+    ],
+    'Lorraine-Dietrich': [
+    ],
+    'Lotec': [
+    ],
+    'Lotus': [
+    ],
+    'Lotus Exige': [
+    ],
+    'Lozier': [
+        {"modele": 'Model 77', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1913, "annee_fin": 1915, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model H', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1907, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+    ],
+    'Lucid': [
+    ],
+    'Lyons': [
+        {"modele": 'LM2 Streamliner', "variante": 'Hypercar (prototype)', "portes": 2, "places": 2, "annee_debut": 2015},
+    ],
+    'Mack': [
+    ],
+    'Magirus-Deutz': [
+    ],
+    'Mahindra': [
+    ],
+    'MAN': [
+        {"modele": 'F8', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1971, "annee_fin": 1986},
+        {"modele": 'F90', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1986, "annee_fin": 1994},
+        {"modele": 'F2000', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1994, "annee_fin": 2000},
+        {"modele": "Lion's City", "variante": 'Autobus', "portes": 2, "places": 100, "annee_debut": 1996},
+        {"modele": "Lion's Coach", "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1996},
+        {"modele": 'TGA', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 2000, "annee_fin": 2007},
+        {"modele": 'TGE', "variante": 'Utilitaire', "portes": 4, "places": 3, "reservoir": 75, "annee_debut": 2017},
+        {"modele": 'TGL', "variante": 'Camion', "portes": 2, "places": 3, "annee_debut": 2005},
+        {"modele": 'TGM', "variante": 'Camion', "portes": 2, "places": 3, "annee_debut": 2005},
+        {"modele": 'TGS', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 2007},
+        {"modele": 'TGX', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2007},
+    ],
+    'Marcos': [
+    ],
+    'Marmon': [
+    ],
+    'Marquette': [
+    ],
+    'Maserati': [
+    ],
+    'Matford': [
+    ],
+    'Matheson': [
+    ],
+    'Mathis': [
+    ],
+    'Matra': [
+    ],
+    'Maxwell': [
+    ],
+    'Maybach': [
+    ],
+    'Mazda': [
+    ],
+    'Mazda Speed': [
+    ],
+    'McLaren': [
+    ],
+    'Méan': [
+    ],
+    'Mega': [
+    ],
+    'Melkus': [
+    ],
+    'Mercedes-AMG': [
+        {"modele": 'AMG ONE', "variante": 'Hypercar', "portes": 2, "places": 2, "reservoir": 65},
+        {"modele": 'C36', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 70},
+        {"modele": 'C55', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 70},
+        {"modele": 'C63', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 66},
+        {"modele": 'C63 S', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 66},
+        {"modele": 'CLK63', "variante": 'AMG', "portes": 2, "places": 4, "reservoir": 80},
+        {"modele": 'E36', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
+        {"modele": 'E55', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
+        {"modele": 'E63', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
+        {"modele": 'E63 S', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
+        {"modele": 'GLC 63', "variante": 'AMG', "portes": 5, "places": 5, "reservoir": 66},
+        {"modele": 'GLE 63', "variante": 'AMG', "portes": 5, "places": 5, "reservoir": 93},
+        {"modele": 'GT', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
+        {"modele": 'GT Black Series', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
+        {"modele": 'GT C', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
+        {"modele": 'GT R', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
+        {"modele": 'S63', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
+        {"modele": 'S70', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 90},
+        {"modele": 'SL55', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 90},
+        {"modele": 'SL60', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'SL63', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 80},
+        {"modele": 'SLK55', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 60},
+    ],
+    'Mercedes-Benz': [
+    ],
+    'Mercer': [
+    ],
+    'Mercury': [
+    ],
+    'Messerschmitt': [
+    ],
+    'Métallurgique': [
+    ],
+    'Metropolitan': [
+    ],
+    'MG': [
+    ],
+    'Mia Electric': [
+    ],
+    'Microcar': [
+    ],
+    'Miesse': [
+    ],
+    'Minerva': [
+    ],
+    'Mini': [
+        {"modele": 'Clubman', "portes": 5, "places": 4, "reservoir": 48},
+        {"modele": 'Clubman', "variante": 'John Cooper Works', "portes": 5, "places": 4, "reservoir": 48},
+        {"modele": 'Clubman', "variante": 'One', "portes": 5, "places": 4, "reservoir": 48},
+        {"modele": 'Clubman', "variante": 'S', "portes": 5, "places": 4, "reservoir": 48},
+        {"modele": 'Convertible', "portes": 2, "places": 4, "reservoir": 40},
+        {"modele": 'Convertible', "variante": 'John Cooper Works', "portes": 2, "places": 4, "reservoir": 40},
+        {"modele": 'Convertible', "variante": 'One', "portes": 2, "places": 4, "reservoir": 40},
+        {"modele": 'Convertible', "variante": 'S', "portes": 2, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": '3 portes', "portes": 3, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": '5 portes', "portes": 5, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'John Cooper Works 3 portes', "portes": 3, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'John Cooper Works 5 portes', "portes": 5, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'One 3 portes', "portes": 3, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'One 5 portes', "portes": 5, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'S 3 portes', "portes": 3, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'S 5 portes', "portes": 5, "places": 4, "reservoir": 40},
+        {"modele": 'Cooper', "variante": 'SE', "portes": 3, "places": 4, "reservoir": 40, "moteurs": [('Mini', 'Mini-EV')]},
+        {"modele": 'Countryman', "portes": 5, "places": 5, "reservoir": 51},
+        {"modele": 'Countryman', "variante": 'John Cooper Works', "portes": 5, "places": 5, "reservoir": 51},
+        {"modele": 'Countryman', "variante": 'One', "portes": 5, "places": 5, "reservoir": 51},
+        {"modele": 'Countryman', "variante": 'S', "portes": 5, "places": 5, "reservoir": 51},
+        {"modele": 'Paceman', "portes": 3, "places": 4, "reservoir": 50},
+        {"modele": 'Paceman', "variante": 'John Cooper Works', "portes": 3, "places": 4, "reservoir": 50},
+        {"modele": 'Paceman', "variante": 'One', "portes": 3, "places": 4, "reservoir": 50},
+        {"modele": 'Paceman', "variante": 'S', "portes": 3, "places": 4, "reservoir": 50},
+    ],
+    'Mitsubishi': [
+    ],
+    'Mitsubishi Evo': [
+    ],
+    'Monica': [
+    ],
+    'Moon': [
+    ],
+    'Morgan': [
+    ],
+    'Morgan Aero': [
+    ],
+    'Mors': [
+    ],
+    'Moskvitch': [
+    ],
+    'Mosler': [
+    ],
+    'Multicar': [
+    ],
+    'Muntz': [
+    ],
+    'NAG': [
+    ],
+    'Nagant': [
+    ],
+    'Nash': [
+    ],
+    'Nash-Healey': [
+    ],
+    'National': [
+    ],
+    'Navistar': [
+    ],
+    'Neoplan': [
+        {"modele": 'Cityliner', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1971},
+        {"modele": 'Jetliner', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1973},
+        {"modele": 'Skyliner', "variante": 'Autocar à impériale', "portes": 2, "places": 80, "annee_debut": 1967},
+        {"modele": 'Spaceliner', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1979, "annee_fin": 2009},
+        {"modele": 'Tourliner', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 2004},
+    ],
+    'Nikola': [
+        {"modele": 'Tre BEV', "variante": 'Tracteur routier électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2022, "annee_fin": 2025},
+        {"modele": 'Tre FCEV', "variante": 'Tracteur routier hydrogène', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2023, "annee_fin": 2025},
+    ],
+    'NIO': [
+    ],
+    'Nissan': [
+    ],
+    'Nissan Nismo': [
+    ],
+    'Noble': [
+    ],
+    'NSU': [
+    ],
+    'Oakland': [
+    ],
+    'Oldsmobile': [
+    ],
+    'Opel': [
+    ],
+    'Opel OPC': [
+    ],
+    'Oshkosh': [
+    ],
+    'Overland': [
+        {"modele": 'Model 4', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1919, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model 69', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1910, "annee_fin": 1913, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model 83', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1915, "annee_fin": 1916, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model 90', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1917, "annee_fin": 1920, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+        {"modele": 'Model 91', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1923, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
+    ],
+    'Owen Magnetic': [
+    ],
+    'Packard': [
+    ],
+    'Pagani': [
+    ],
+    'Paige': [
+    ],
+    'Panhard': [
+    ],
+    'Panoz': [
+    ],
+    'Peerless': [
+    ],
+    'Peterbilt': [
+    ],
+    'Peugeot': [
+        {"modele": '208', "variante": 'Active', "portes": 5, "places": 5, "reservoir": 45},
+        {"modele": '508', "variante": 'Allure', "portes": 5, "places": 5, "reservoir": 55},
+    ],
+    'Peugeot Sport': [
+    ],
+    'PGO': [
+    ],
+    'Pieper': [
+    ],
+    'Pierce-Arrow': [
+    ],
+    'Pininfarina Battista': [
+    ],
+    'Pipe': [
+    ],
+    'Plymouth': [
+    ],
+    'Polestar': [
+    ],
+    'Pontiac': [
+    ],
+    'Pope': [
+    ],
+    'Porsche': [
+    ],
+    'Premier': [
+    ],
+    'Presto': [
+    ],
+    'Protos': [
+    ],
+    'Radical': [
+    ],
+    'Ram': [
+    ],
+    'Rambler': [
+        {"modele": 'Ambassador', "variante": 'Berline', "portes": 4, "places": 6, "annee_debut": 1958, "annee_fin": 1965},
+        {"modele": 'American', "variante": 'Berline / Break', "portes": 4, "places": 6, "annee_debut": 1958, "annee_fin": 1969},
+        {"modele": 'Classic', "variante": 'Berline', "portes": 4, "places": 6, "annee_debut": 1961, "annee_fin": 1966},
+        {"modele": 'Cross Country', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1910, "annee_fin": 1913},
+        {"modele": 'Marlin', "variante": 'Fastback', "portes": 2, "places": 6, "annee_debut": 1965, "annee_fin": 1965},
+        {"modele": 'Model 63', "variante": 'Runabout', "portes": 0, "places": 2, "annee_debut": 1902, "annee_fin": 1903},
+        {"modele": 'Rambler', "variante": 'Berline / Break', "portes": 2, "places": 6, "annee_debut": 1950, "annee_fin": 1955},
+        {"modele": 'Six / Rebel', "variante": 'Berline', "portes": 4, "places": 6, "annee_debut": 1957, "annee_fin": 1960},
+    ],
+    'Range Rover': [
+    ],
+    'Regal': [
+    ],
+    'Renault': [
+        {"modele": 'Clio', "variante": 'Zen', "portes": 5, "places": 5, "reservoir": 40},
+        {"modele": 'Megane', "variante": 'RS', "portes": 5, "places": 5, "reservoir": 55},
+        {"modele": 'Talisman', "variante": 'Intens', "portes": 5, "places": 5, "reservoir": 60},
+    ],
+    'Renault RS': [
+    ],
+    'Renault Trucks': [
+        {"modele": 'C', "variante": 'Chantier', "portes": 2, "places": 2, "annee_debut": 2013},
+        {"modele": 'D', "variante": 'Distribution', "portes": 2, "places": 2, "annee_debut": 2013},
+        {"modele": 'E-Tech D', "variante": 'Camion électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2020},
+        {"modele": 'K', "variante": 'Chantier lourd', "portes": 2, "places": 2, "annee_debut": 2013},
+        {"modele": 'Kerax', "variante": 'Chantier', "portes": 2, "places": 2, "annee_debut": 1997, "annee_fin": 2013},
+        {"modele": 'Magnum', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 1990, "annee_fin": 2013},
+        {"modele": 'Master', "variante": 'Utilitaire', "portes": 4, "places": 3, "annee_debut": 2013},
+        {"modele": 'Midlum', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 2000, "annee_fin": 2014},
+        {"modele": 'Premium', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1996, "annee_fin": 2013},
+        {"modele": 'T', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2013},
+    ],
+    'Reo': [
+    ],
+    'Rezvani': [
+    ],
+    'Rickenbacker': [
+    ],
+    'Riker': [
+    ],
+    'Rimac': [
+    ],
+    'Rivian': [
+    ],
+    'Rochet-Schneider': [
+    ],
+    'Rockne': [
+    ],
+    'Rolls-Royce': [
+    ],
+    'Rosengart': [
+    ],
+    'Rossion': [
+    ],
+    'Rover': [
+    ],
+    'Ruf': [
+    ],
+    'Saab': [
+    ],
+    'SAIC': [
+    ],
+    'SAIPA': [
+    ],
+    'Saleen': [
+    ],
+    'Salmson': [
+    ],
+    'Saroléa': [
+    ],
+    'Saturn': [
+    ],
+    'Saviem': [
+    ],
+    'Saxon': [
+    ],
+    'Scout Motors': [
+        {"modele": 'Terra', "variante": 'Pick-up électrique (sortie annoncée 2027)', "portes": 4, "places": 5, "reservoir": 0},
+        {"modele": 'Traveler', "variante": 'SUV électrique (sortie annoncée 2027)', "portes": 5, "places": 5, "reservoir": 0},
+    ],
+    'Scania': [
+    ],
+    'Scripps-Booth': [
+    ],
+    'SEAT': [
+    ],
+    'Setra': [
+    ],
+    'Shelby': [
+    ],
+    'Simca': [
+    ],
+    'Simplex': [
+    ],
+    'Sizaire-Naudin': [
+    ],
+    'Skoda': [
+    ],
+    'Smart': [
+    ],
+    'Sono Motors': [
+        {"modele": 'Sion', "variante": 'Citadine électrique solaire (prototype)', "portes": 5, "places": 5, "reservoir": 0, "annee_debut": 2019, "annee_fin": 2023},
+    ],
+    'Sovam': [
+    ],
+    'Springuel': [
+    ],
+    'SsangYong': [
+    ],
+    'Spania GTA': [
+    ],
+    'SSC': [
+    ],
+    'Stanley': [
+    ],
+    'Star': [
+    ],
+    'Sterling': [
+    ],
+    'Stevens-Duryea': [
+    ],
+    'Stoewer': [
+    ],
+    'Stout Scarab': [
+    ],
+    'StreetScooter': [
+    ],
+    'Studebaker': [
+    ],
+    'Stutz': [
+    ],
+    'Subaru': [
+    ],
+    'Subaru STI': [
+    ],
+    'Suzuki': [
+    ],
+    'Talbot': [
+    ],
+    'Talbot-Lago': [
+    ],
+    'Tata': [
+    ],
+    'Tatra': [
+    ],
+    'Tempo': [
+    ],
+    'Terraplane': [
+    ],
+    'Tesla': [
+    ],
+    'Thomas': [
+    ],
+    'Toyota': [
+    ],
+    'Toyota GR': [
+    ],
+    'Toyota USA': [
+    ],
+    'Trabant': [
+    ],
+    'Tracta': [
+    ],
+    'Triumph': [
+    ],
+    'Tucker': [
+    ],
+    'Turcat-Méry': [
+    ],
+    'TVR': [
+    ],
+    'UAZ': [
+    ],
+    'Unic': [
+    ],
+    'Unimog': [
+    ],
+    'Van Hool': [
+    ],
+    'Vanden Plas': [
+    ],
+    'Vauxhall': [
+    ],
+    'Vector': [
+    ],
+    'Velie': [
+    ],
+    'Venturi': [
+    ],
+    'Veritas': [
+    ],
+    'Vespa': [
+    ],
+    'Viking': [
+    ],
+    'VinFast': [
+    ],
+    'Vinot-Deguingand': [
+    ],
+    'Vivinus': [
+    ],
+    'Voisin': [
+    ],
+    'Volkswagen': [
+    ],
+    'Volvo': [
+    ],
+    'Wanderer': [
+    ],
+    'Wartburg': [
+    ],
+    'Western Star': [
+    ],
+    'White': [
+    ],
+    'Wiesmann': [
+    ],
+    'Willème': [
+    ],
+    'Wills Sainte Claire': [
+    ],
+    'Willys': [
+    ],
+    'Winton': [
+    ],
+    'Workhorse': [
+    ],
+    'Wuling': [
+    ],
+    'XPeng': [
+    ],
+    'Zap': [
+    ],
+    'ZIL': [
+    ],
+    'Zimmer': [
+    ],
+    'Zündapp': [
+    ],
+}
+
+# Détail génération › phase › variantes, un fichier par marque (data/detail/)
+from voiture.voiture_modele.data.detail import detail as _detail  # noqa: E402
+
+for _marque, _lignes in _detail().items():
+    MODELES.setdefault(_marque, []).extend(_lignes)
