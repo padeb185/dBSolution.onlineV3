@@ -887,103 +887,40 @@ MODELES = {
     'Saab': [
     ],
     'SAIC': [
-        {"modele": 'MG3', "portes": 5, "places": 5, "annee_debut": 2003},
-        {"modele": 'MG4 EV', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2022},
-        {"modele": 'MG5 EV', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2020},
-        {"modele": 'MG6', "portes": 4, "places": 5, "annee_debut": 2011},
-        {"modele": 'MG7', "portes": 4, "places": 5, "annee_debut": 2007, "annee_fin": 2014},
-        {"modele": 'MG HS', "portes": 5, "places": 5, "annee_debut": 2018},
-        {"modele": 'MG Marvel R', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2020},
-        {"modele": 'MG ZS', "portes": 5, "places": 5, "annee_debut": 2017},
-        {"modele": 'MG ZS EV', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2019},
-        {"modele": 'Roewe 350', "portes": 4, "places": 5, "annee_debut": 2009, "annee_fin": 2014},
-        {"modele": 'Roewe 550', "portes": 4, "places": 5, "annee_debut": 2008, "annee_fin": 2014},
-        {"modele": 'Roewe 750', "portes": 4, "places": 5, "annee_debut": 2006, "annee_fin": 2016},
-        {"modele": 'Roewe i6', "portes": 4, "places": 5, "annee_debut": 2017},
-        {"modele": 'Roewe RX5', "portes": 5, "places": 5, "annee_debut": 2016},
     ],
     'SAIPA': [
-        {"modele": 'SAIPA 132', "portes": 4, "places": 5, "annee_debut": 2000, "annee_fin": 2010},
-        {"modele": 'SAIPA 141', "portes": 4, "places": 5, "annee_debut": 1994, "annee_fin": 2010},
-        {"modele": 'SAIPA 151', "portes": 2, "places": 3, "annee_debut": 2000},
-        {"modele": 'SAIPA Aria', "portes": 4, "places": 5, "annee_debut": 2020},
-        {"modele": 'SAIPA Pride', "portes": 4, "places": 5, "annee_debut": 1992},
-        {"modele": 'SAIPA Quick', "portes": 5, "places": 5, "annee_debut": 2010},
-        {"modele": 'SAIPA Saina', "portes": 4, "places": 5, "annee_debut": 2016},
     ],
     'Saleen': [
     ],
     'Salmson': [
-        {"modele": '2300 S', "variante": 'Coupé', "portes": 2, "places": 4, "annee_debut": 1953, "annee_fin": 1957, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'AL', "variante": 'Cyclecar', "portes": 0, "places": 2, "annee_debut": 1921, "annee_fin": 1925, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'G72', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1950, "annee_fin": 1952, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'GP', "variante": 'Course', "portes": 0, "places": 2, "annee_debut": 1925, "annee_fin": 1929, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'S4', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1929, "annee_fin": 1934, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'S4-61', "variante": 'Berline', "portes": 4, "places": 4, "annee_debut": 1938, "annee_fin": 1952, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Saroléa': [
-        {"modele": '23 M', "variante": 'Moto', "portes": 0, "places": 2, "annee_debut": 1923, "annee_fin": 1930},
-        {"modele": 'SP7', "variante": 'Moto électrique', "portes": 0, "places": 1, "reservoir": 0, "annee_debut": 2017},
-        {"modele": 'Typhon', "variante": 'Moto', "portes": 0, "places": 2, "annee_debut": 1956, "annee_fin": 1960},
     ],
     'Saturn': [
-        {"modele": 'Astra', "variante": 'Compacte', "portes": 5, "places": 5, "annee_debut": 2008, "annee_fin": 2009},
-        {"modele": 'Aura', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 2007, "annee_fin": 2010},
-        {"modele": 'Ion', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 2003, "annee_fin": 2007},
-        {"modele": 'L-Series', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 2000, "annee_fin": 2005},
-        {"modele": 'Outlook', "variante": 'SUV', "portes": 5, "places": 8, "annee_debut": 2007, "annee_fin": 2010},
-        {"modele": 'Relay', "variante": 'Monospace', "portes": 5, "places": 7, "annee_debut": 2005, "annee_fin": 2007},
-        {"modele": 'S-Series', "variante": 'Berline / Coupé', "portes": 4, "places": 5, "annee_debut": 1990, "annee_fin": 2002},
-        {"modele": 'Sky', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 2007, "annee_fin": 2010},
-        {"modele": 'Vue', "variante": 'SUV', "portes": 5, "places": 5, "annee_debut": 2002, "annee_fin": 2010},
     ],
     'Saviem': [
-        {"modele": 'JM', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1964, "annee_fin": 1980},
-        {"modele": 'SC10', "variante": 'Autobus', "portes": 2, "places": 100, "annee_debut": 1965, "annee_fin": 1989},
-        {"modele": 'SG2', "variante": 'Utilitaire', "portes": 2, "places": 3, "annee_debut": 1965, "annee_fin": 1982},
-        {"modele": 'SG4', "variante": 'Utilitaire', "portes": 2, "places": 3, "annee_debut": 1965, "annee_fin": 1982},
-        {"modele": 'SM', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1965, "annee_fin": 1980},
     ],
     'Saxon': [
-        {"modele": 'Model A', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 1914, "annee_fin": 1915, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Six', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1915, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-    ],
-    'Scout': [
-        {"modele": '80', "variante": 'Tout-terrain', "portes": 2, "places": 4, "annee_debut": 1961, "annee_fin": 1965},
-        {"modele": '800', "variante": 'Tout-terrain', "portes": 2, "places": 4, "annee_debut": 1965, "annee_fin": 1971},
-        {"modele": 'II', "variante": 'Tout-terrain', "portes": 2, "places": 5, "annee_debut": 1971, "annee_fin": 1980},
-        {"modele": 'Terra', "variante": 'Pick-up', "portes": 2, "places": 3, "annee_debut": 1976, "annee_fin": 1980},
-        {"modele": 'Traveler', "variante": 'SUV', "portes": 2, "places": 5, "annee_debut": 1976, "annee_fin": 1980},
     ],
     'Scout Motors': [
         {"modele": 'Terra', "variante": 'Pick-up électrique (sortie annoncée 2027)', "portes": 4, "places": 5, "reservoir": 0},
         {"modele": 'Traveler', "variante": 'SUV électrique (sortie annoncée 2027)', "portes": 5, "places": 5, "reservoir": 0},
     ],
+    'Scania': [
+    ],
     'Scripps-Booth': [
-        {"modele": 'Model C', "variante": 'Roadster', "portes": 2, "places": 3, "annee_debut": 1915, "annee_fin": 1917, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model G', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1917, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Rocket', "variante": 'Cyclecar', "portes": 0, "places": 2, "annee_debut": 1913, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'SEAT': [
     ],
     'Setra': [
-        {"modele": 'S 6', "variante": 'Autocar', "portes": 2, "places": 30, "annee_debut": 1955, "annee_fin": 1966},
-        {"modele": 'S 215 HD', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1976, "annee_fin": 1991},
-        {"modele": 'S 315 HD', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 1991, "annee_fin": 2003},
-        {"modele": 'S 415 HD', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 2001, "annee_fin": 2013},
-        {"modele": 'S 515 HD', "variante": 'Autocar', "portes": 2, "places": 50, "annee_debut": 2012},
     ],
     'Shelby': [
     ],
     'Simca': [
     ],
     'Simplex': [
-        {"modele": '50 HP', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1907, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Crane-Simplex Model 5', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1915, "annee_fin": 1917, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Sizaire-Naudin': [
-        {"modele": 'Type C', "variante": 'Torpedo', "portes": 2, "places": 2, "annee_debut": 1910, "annee_fin": 1913, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type F1', "variante": 'Voiturette', "portes": 0, "places": 2, "annee_debut": 1906, "annee_fin": 1910, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Skoda': [
     ],
@@ -993,22 +930,14 @@ MODELES = {
         {"modele": 'Sion', "variante": 'Citadine électrique solaire (prototype)', "portes": 5, "places": 5, "reservoir": 0, "annee_debut": 2019, "annee_fin": 2023},
     ],
     'Sovam': [
-        {"modele": 'Sovam 850', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 1965, "annee_fin": 1966},
-        {"modele": 'Sovam 1100', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 1966, "annee_fin": 1968},
-        {"modele": 'Sovam 1300 GS', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 1967, "annee_fin": 1969},
     ],
     'Springuel': [
-        {"modele": 'Type 10/12 HP', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1907, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'SsangYong': [
     ],
-    'SSC': [
-        {"modele": 'Tuatara', "variante": 'Hypercar', "portes": 2, "places": 2, "annee_debut": 2020},
-        {"modele": 'Ultimate Aero', "variante": 'Hypercar', "portes": 2, "places": 2, "annee_debut": 2006, "annee_fin": 2013},
+    'Spania GTA': [
     ],
-    'SSC Tuatara': [
-        {"modele": 'Tuatara Coupe', "portes": 2, "places": 2, "reservoir": 100},
-        {"modele": 'Tuatara Roadster', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 100},
+    'SSC': [
     ],
     'Stanley': [
         {"modele": 'Model 735', "variante": 'Vapeur', "portes": 4, "places": 5, "annee_debut": 1915, "annee_fin": 1917},
