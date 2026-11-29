@@ -140,7 +140,18 @@ mg(L, "356 Speedster", "Convertible D", "1", "1958-08", "1959-08",
    [("356 A Convertible D 1600 60", "616-1.6", 110), ("356 A Convertible D 1600 S 75", "616-1.6", 117)], portes=2, places=2, reservoir=52,
    remarques="Successeur du Speedster (carrosserie Drauz), puis 356 B Roadster")
 mg(L, "550 Spyder", "550", "1", "1953-10", "1956-12", [("550 1500 RS 110", "547-1.5", 121)], portes=2, places=2,
-   reservoir=80, remarques="Barquette de course ; 550 A (1956)")
+   reservoir=80, remarques="Barquette de course-client « Spyder » (90 ex.), homologable route ; 1500 RS à moteur Fuhrmann type 547")
+mg(L, "550 Spyder", "550 A", "1", "1956-03", "1957-12", [("550 A 1500 RS 135", "547-1.5", 145)], portes=2, places=2,
+   reservoir=80, remarques="Châssis tubulaire treillis (40 ex.), victoire de classe Targa Florio 1956 ; voiture de course, non homologuée route")
+mg(L, "356 Roadster", "356/1", "1", "1948-06", "1948-12", [("356/1 1.1 35", "356-1.1", 69)], portes=2, places=2, reservoir=50,
+   remarques="« Nr. 1 » de Gmünd, roadster à moteur central VW (exemplaire unique), première voiture homologuée sous le nom Porsche")
+mg(L, "356 Roadster", "America Roadster", "1", "1952-06", "1953-12", [("356 America Roadster 1500 S 70", "356-1.5", 108)], portes=2, places=2, reservoir=52,
+   remarques="Carrosserie aluminium Gläser pour Max Hoffman (16 ex.), précurseur du Speedster ; marché nord-américain")
+mg(L, "356 Roadster", "356 B Roadster", "1", "1959-09", "1962-12",
+   [("356 B Roadster 1600 60", "616-1.6", 110), ("356 B Roadster 1600 Super 75", "616-1.6", 117), ("356 B Roadster 1600 Super 90 90", "616-1.6", 121, {"debut": "1960-03"})],
+   portes=2, places=2, reservoir=52, remarques="Successeur du Convertible D (carrosseries Drauz, D'Ieteren puis Karmann)")
+mg(L, "356 SL", "356 SL", "1", "1951-01", "1951-12", [("356 SL 1.1 46", "356-1.1", 72)], portes=2, places=2, reservoir=78,
+   remarques="Coupé aluminium allégé, victoire de classe au Mans 1951 (première participation Porsche) ; voiture de course, non homologuée route")
 
 # ---------------------------------------------------------------- 911 refroidies par air
 mg(L, "911", "901", "1", "1964-09", "1969-07",
