@@ -940,50 +940,22 @@ MODELES = {
     'SSC': [
     ],
     'Stanley': [
-        {"modele": 'Model 735', "variante": 'Vapeur', "portes": 4, "places": 5, "annee_debut": 1915, "annee_fin": 1917},
-        {"modele": 'Model 740', "variante": 'Vapeur', "portes": 4, "places": 5, "annee_debut": 1918, "annee_fin": 1924},
-        {"modele": 'Model EX', "variante": 'Vapeur Runabout', "portes": 0, "places": 2, "annee_debut": 1906, "annee_fin": 1908},
-        {"modele": 'Rocket', "variante": 'Record vapeur', "portes": 0, "places": 1, "annee_debut": 1906, "annee_fin": 1906},
     ],
     'Star': [
-        {"modele": 'Model C', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1924, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model F', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1922, "annee_fin": 1924, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model M', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1928, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Sterling': [
-        {"modele": 'A-Line', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 1998, "annee_fin": 2009},
-        {"modele": 'Acterra', "variante": 'Camion', "portes": 2, "places": 3, "annee_debut": 1998, "annee_fin": 2009},
-        {"modele": 'Bullet', "variante": 'Camion léger', "portes": 2, "places": 3, "annee_debut": 2008, "annee_fin": 2009},
-        {"modele": 'L-Line', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1998, "annee_fin": 2009},
     ],
     'Stevens-Duryea': [
-        {"modele": 'Big Six', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1907, "annee_fin": 1915, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model E', "variante": 'Berline', "portes": 4, "places": 7, "annee_debut": 1919, "annee_fin": 1927, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model L', "variante": 'Runabout', "portes": 0, "places": 2, "annee_debut": 1902, "annee_fin": 1905, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Stoewer': [
-        {"modele": 'Arkona', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1937, "annee_fin": 1939, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'D3', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1919, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Gigant', "variante": 'Berline', "portes": 4, "places": 6, "annee_debut": 1928, "annee_fin": 1931, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Greif', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1936, "annee_fin": 1939, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Marschall', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1928, "annee_fin": 1934, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Typ P5', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1908, "annee_fin": 1910, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Stout Scarab': [
-        {"modele": 'Scarab', "variante": 'Monospace (1 porte latérale)', "portes": 2, "places": 6, "annee_debut": 1935, "annee_fin": 1939},
     ],
     'StreetScooter': [
-        {"modele": 'Work', "variante": 'Utilitaire électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2014, "annee_fin": 2022},
-        {"modele": 'Work L', "variante": 'Utilitaire électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2016, "annee_fin": 2022},
-        {"modele": 'Work XL', "variante": 'Utilitaire électrique', "portes": 2, "places": 2, "reservoir": 0, "annee_debut": 2018, "annee_fin": 2022},
     ],
     'Studebaker': [
     ],
     'Stutz': [
-        {"modele": 'Bearcat', "variante": 'Roadster', "portes": 0, "places": 2, "annee_debut": 1912, "annee_fin": 1925},
-        {"modele": 'Blackhawk', "variante": 'Coupé', "portes": 2, "places": 4, "annee_debut": 1971, "annee_fin": 1987},
-        {"modele": 'DV-32', "variante": 'Berline / Roadster', "portes": 4, "places": 5, "annee_debut": 1931, "annee_fin": 1935},
-        {"modele": 'Vertical Eight AA', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1926, "annee_fin": 1927},
     ],
     'Subaru': [
     ],
@@ -994,22 +966,8 @@ MODELES = {
     'Talbot': [
     ],
     'Talbot-Lago': [
-        {"modele": 'T23', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'T26 Grand Sport', "portes": 2, "places": 2, "reservoir": 90},
-        {"modele": 'T26 Record', "portes": 4, "places": 4, "reservoir": 100},
-        {"modele": 'T150 C-SS', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 90},
     ],
     'Tata': [
-        {"modele": 'Tata Estate', "portes": 5, "places": 5, "annee_debut": 1992, "annee_fin": 2000},
-        {"modele": 'Tata Harrier', "portes": 5, "places": 7, "annee_debut": 2018},
-        {"modele": 'Tata Indica', "portes": 5, "places": 5, "annee_debut": 1998, "annee_fin": 2018},
-        {"modele": 'Tata Indigo', "portes": 4, "places": 5, "annee_debut": 2002, "annee_fin": 2012},
-        {"modele": 'Tata Nexon', "portes": 5, "places": 5, "annee_debut": 2017},
-        {"modele": 'Tata Nexon EV', "variante": 'Électrique', "portes": 5, "places": 5, "annee_debut": 2020},
-        {"modele": 'Tata Safari', "portes": 5, "places": 7, "annee_debut": 1998},
-        {"modele": 'Tata Sierra', "portes": 3, "places": 5, "annee_debut": 1991, "annee_fin": 2003},
-        {"modele": 'Tata Telcoline', "portes": 2, "places": 5, "annee_debut": 1988, "annee_fin": 2006},
-        {"modele": 'Tata Xenon', "portes": 2, "places": 5, "annee_debut": 2006, "annee_fin": 2015},
     ],
     'Tatra': [
         {"modele": 'Tatra 11', "portes": 2, "places": 2, "annee_debut": 1923, "annee_fin": 1927},
@@ -1021,15 +979,8 @@ MODELES = {
         {"modele": 'Tatra T815', "portes": 2, "places": 3, "annee_debut": 1983},
     ],
     'Tempo': [
-        {"modele": 'G1200', "variante": 'Tout-terrain', "portes": 0, "places": 4, "annee_debut": 1936, "annee_fin": 1944},
-        {"modele": 'Hanseat', "variante": 'Triporteur', "portes": 2, "places": 2, "annee_debut": 1949, "annee_fin": 1956},
-        {"modele": 'Matador', "variante": 'Utilitaire', "portes": 3, "places": 3, "annee_debut": 1949, "annee_fin": 1967},
-        {"modele": 'Wiking', "variante": 'Utilitaire', "portes": 2, "places": 3, "annee_debut": 1955, "annee_fin": 1963},
     ],
     'Terraplane': [
-        {"modele": 'Deluxe Six', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1934, "annee_fin": 1937},
-        {"modele": 'K', "variante": 'Berline / Coupé', "portes": 2, "places": 5, "annee_debut": 1932, "annee_fin": 1933},
-        {"modele": 'Super', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1936, "annee_fin": 1938},
     ],
     'Tesla': [
     ],
