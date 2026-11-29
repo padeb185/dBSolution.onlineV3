@@ -131,6 +131,14 @@ mg(L, "356", "356 C", "1", "1963-07", "1965-09",
    [("356 C 1600 C 75", "616-1.6", 123), ("356 C 1600 SC 95", "616-1.6", 124),
     ("356 C Carrera 2 130", "587-2.0", 162, {"fin": "1964-09"})], portes=2, places=4, reservoir=52,
    remarques="Coupé et Cabriolet")
+mg(L, "356 Speedster", "Speedster", "1", "1954-09", "1958-08",
+   [("356 Speedster 1500 55", "356-1.5", 106, {"fin": "1955-09"}), ("356 Speedster 1500 S 70", "356-1.5", 108, {"fin": "1955-09"}),
+    ("356 A Speedster 1600 60", "616-1.6", 110, {"debut": "1955-10"}), ("356 A Speedster 1600 S 75", "616-1.6", 117, {"debut": "1955-10"}),
+    ("356 A Speedster Carrera 1500 GS 100", "547-1.5", 121, {"debut": "1955-10"})], portes=2, places=2, reservoir=52,
+   remarques="Roadster à pare-brise bas voulu par Max Hoffman pour le marché américain")
+mg(L, "356 Speedster", "Convertible D", "1", "1958-08", "1959-08",
+   [("356 A Convertible D 1600 60", "616-1.6", 110), ("356 A Convertible D 1600 S 75", "616-1.6", 117)], portes=2, places=2, reservoir=52,
+   remarques="Successeur du Speedster (carrosserie Drauz), puis 356 B Roadster")
 mg(L, "550 Spyder", "550", "1", "1953-10", "1956-12", [("550 1500 RS 110", "547-1.5", 121)], portes=2, places=2,
    reservoir=80, remarques="Barquette de course ; 550 A (1956)")
 

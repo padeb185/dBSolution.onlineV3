@@ -31,7 +31,7 @@ NOUVEAUX = {
     "F163-3.0-499P": f("HYB_TE", E_, 3.0, C, 6, 8000, 6000, "5W40", 8.0, 2000, a="V"),
 }
 REPRIS = {k: FAMILLES_FERRARI[k] for k in ("V12-2.0", "V12-3.0", "V12-3.3", "V12-4.0", "V8-3.0", "V8-3.2", "V8-3.4", "V8T-2.9", "F140-6.0", "F140-6.3",
-                                           "F140-6.3-HY", "F154-3.9")}
+                                           "F140-6.3-HY", "F154-3.9", "F130-4.7")}
 FAMILLES = {**NOUVEAUX, **REPRIS}
 mg = SaisieMoteurs(FAMILLES, "Ferrari", lambda fam: "Alfa Romeo" if fam == "AAC-L8-1.5" else "Ferrari")
 L = []
@@ -73,6 +73,8 @@ mg(L, "512 S", "512", "1", "1970-01", "1971-12", [("S 5.0 V12 550", "V12-5.0-COU
 mg(L, "312 PB", "312 PB", "1", "1971-01", "1973-12", [("3.0 Flat-12 440", "B12-3.0-COURSE", 320)], portes=0, places=2, reservoir=120,
    remarques="Barquette, championne du monde des marques 1972 ; " + COURSE)
 mg(L, "F40 LM", "F120", "C", "1989-01", "1996-12", [("2.9 V8 Biturbo 720", "V8T-2.9", 700)], portes=2, places=1, reservoir=120, remarques="Version course de la F40 (IMSA, BPR) ; " + COURSE)
+mg(L, "F50 GT", "F130", "C", "1996-01", "1996-12", [("4.7 V12 750", "F130-4.7", 520)], portes=2, places=1, reservoir=100,
+   remarques="Version course de la F50 (championnat BPR / FIA GT abandonné), 3 exemplaires ; " + COURSE)
 mg(L, "333 SP", "333 SP", "1", "1994-01", "2003-12", [("4.0 V12 650", "V12-4.0-333", 450)], portes=0, places=1, reservoir=90,
    remarques="Barquette IMSA WSC / Sportscar, V12 dérivé de la F1 ; " + COURSE)
 mg(L, "FXX", "F140", "C", "2005-01", "2007-12", [("6.3 V12 800", "F140-6.3", 765)], portes=2, places=1, reservoir=110,
