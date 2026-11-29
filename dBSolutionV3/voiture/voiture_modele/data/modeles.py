@@ -798,26 +798,12 @@ MODELES = {
     'PGO': [
     ],
     'Pieper': [
-        {"modele": 'Auto-Mixte', "variante": 'Torpedo hybride', "portes": 4, "places": 4, "annee_debut": 1906, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Voiturette', "variante": 'Voiturette', "portes": 0, "places": 2, "annee_debut": 1899, "annee_fin": 1903, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Pierce-Arrow': [
-        {"modele": 'Great Arrow', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1904, "annee_fin": 1909},
-        {"modele": 'Model 66', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1910, "annee_fin": 1918},
-        {"modele": 'Series 80', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1928},
-        {"modele": 'Silver Arrow', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1933, "annee_fin": 1933},
-        {"modele": 'Twelve', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1932, "annee_fin": 1938},
     ],
     'Pininfarina Battista': [
-        {"modele": 'Battista', "variante": 'Roadster Concept', "portes": 2, "places": 2, "reservoir": 0},
-        {"modele": 'Battista Anniversario', "variante": 'Coupe', "portes": 2, "places": 2, "reservoir": 0},
-        {"modele": 'Battista Anniversario N-Largo', "variante": 'Edition limitée', "portes": 2, "places": 2, "reservoir": 0},
-        {"modele": 'Battista Anniversario Roadster', "variante": 'Roadster', "portes": 2, "places": 2, "reservoir": 0},
     ],
     'Pipe': [
-        {"modele": 'Type 15', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1920, "annee_fin": 1932, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type 15/20 HP', "variante": 'Tonneau', "portes": 0, "places": 4, "annee_debut": 1904, "annee_fin": 1907, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type 60 HP', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1907, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Plymouth': [
     ],
@@ -826,23 +812,14 @@ MODELES = {
     'Pontiac': [
     ],
     'Pope': [
-        {"modele": 'Pope-Hartford Model 27', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1903, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Pope-Toledo', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1903, "annee_fin": 1909, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Pope-Waverley', "variante": 'Électrique', "portes": 0, "places": 2, "reservoir": 0, "annee_debut": 1903, "annee_fin": 1908, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Porsche': [
     ],
     'Premier': [
-        {"modele": 'Model 6-60', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1910, "annee_fin": 1915, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 6-D', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1919, "annee_fin": 1922, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Presto': [
-        {"modele": 'Typ D', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1921, "annee_fin": 1925, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Typ F', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1927, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Protos': [
-        {"modele": 'Typ C', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1920, "annee_fin": 1926, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Typ E1', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1908, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Radical': [
     ],
