@@ -448,7 +448,6 @@ MARQUES = [
     'Venturi',
     'Veritas',
     'Vespa',
-    'Vidal & Sohn',
     'Viking',
     'VinFast',
     'Vinot-Deguingand',

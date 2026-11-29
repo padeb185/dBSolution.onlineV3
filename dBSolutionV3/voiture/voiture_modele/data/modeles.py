@@ -970,13 +970,6 @@ MODELES = {
     'Tata': [
     ],
     'Tatra': [
-        {"modele": 'Tatra 11', "portes": 2, "places": 2, "annee_debut": 1923, "annee_fin": 1927},
-        {"modele": 'Tatra 12', "portes": 2, "places": 2, "annee_debut": 1926, "annee_fin": 1933},
-        {"modele": 'Tatra 77', "portes": 4, "places": 4, "annee_debut": 1934, "annee_fin": 1938},
-        {"modele": 'Tatra 87', "portes": 4, "places": 4, "annee_debut": 1936, "annee_fin": 1950},
-        {"modele": 'Tatra 97', "portes": 2, "places": 4, "annee_debut": 1936, "annee_fin": 1939},
-        {"modele": 'Tatra Phoenix', "portes": 2, "places": 3, "annee_debut": 2007},
-        {"modele": 'Tatra T815', "portes": 2, "places": 3, "annee_debut": 1983},
     ],
     'Tempo': [
     ],
@@ -999,7 +992,6 @@ MODELES = {
     'Triumph': [
     ],
     'Tucker': [
-        {"modele": '48 Torpedo', "variante": 'Berline', "portes": 4, "places": 6, "reservoir": 76, "annee_debut": 1947, "annee_fin": 1948},
     ],
     'Turcat-Méry': [
     ],
@@ -1026,10 +1018,6 @@ MODELES = {
     'Veritas': [
     ],
     'Vespa': [
-    ],
-    'Vidal & Sohn': [
-        {"modele": 'Tempo Hanseat', "variante": 'Triporteur', "portes": 2, "places": 2, "annee_debut": 1949, "annee_fin": 1956},
-        {"modele": 'Tempo Matador', "variante": 'Utilitaire', "portes": 3, "places": 3, "annee_debut": 1949, "annee_fin": 1967},
     ],
     'Viking': [
     ],
