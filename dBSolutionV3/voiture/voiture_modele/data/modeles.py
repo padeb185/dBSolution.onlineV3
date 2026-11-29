@@ -838,8 +838,6 @@ MODELES = {
     'Range Rover': [
     ],
     'Regal': [
-        {"modele": 'Model T', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1912, "annee_fin": 1918, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Underslung', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 1910, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Renault': [
         {"modele": 'Clio', "variante": 'Zen', "portes": 5, "places": 5, "reservoir": 40},
@@ -861,56 +859,26 @@ MODELES = {
         {"modele": 'T', "variante": 'Tracteur routier', "portes": 2, "places": 2, "annee_debut": 2013},
     ],
     'Reo': [
-        {"modele": 'Fifth', "variante": 'Torpedo', "portes": 4, "places": 5, "annee_debut": 1912, "annee_fin": 1915},
-        {"modele": 'Flying Cloud', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1927, "annee_fin": 1936},
-        {"modele": 'Royale', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1931, "annee_fin": 1934},
-        {"modele": 'Runabout', "variante": 'Runabout', "portes": 0, "places": 2, "annee_debut": 1905, "annee_fin": 1907},
-        {"modele": 'Speed Wagon', "variante": 'Camion', "portes": 2, "places": 2, "annee_debut": 1915, "annee_fin": 1953},
     ],
     'Rezvani': [
-        {"modele": 'Beast', "variante": 'Roadster', "portes": 2, "places": 2, "annee_debut": 2014},
-        {"modele": 'Tank', "variante": 'SUV', "portes": 5, "places": 5, "annee_debut": 2017},
     ],
     'Rickenbacker': [
-        {"modele": 'Vertical Eight', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1927, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Vertical Six', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1922, "annee_fin": 1925, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Riker': [
-        {"modele": 'Electric Torpedo', "variante": 'Record électrique', "portes": 0, "places": 2, "reservoir": 0, "annee_debut": 1901, "annee_fin": 1901, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Electric Victoria', "variante": 'Électrique', "portes": 0, "places": 2, "reservoir": 0, "annee_debut": 1897, "annee_fin": 1900, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Rimac': [
     ],
     'Rivian': [
-        {"modele": 'EDV', "variante": 'Utilitaire électrique', "portes": 2, "places": 1, "reservoir": 0, "annee_debut": 2021},
-        {"modele": 'R1S', "variante": 'SUV électrique', "portes": 5, "places": 7, "reservoir": 0, "annee_debut": 2022},
-        {"modele": 'R1T', "variante": 'Pick-up électrique', "portes": 4, "places": 5, "reservoir": 0, "annee_debut": 2021},
-        {"modele": 'R2', "variante": 'SUV électrique', "portes": 5, "places": 5, "reservoir": 0, "annee_debut": 2026},
-        {"modele": 'Rivian R1S', "portes": 5, "places": 7, "annee_debut": 2021},
-        {"modele": 'Rivian R1S Launch Edition', "variante": 'Launch Edition', "portes": 5, "places": 7, "annee_debut": 2021, "annee_fin": 2022},
-        {"modele": 'Rivian R1T', "portes": 4, "places": 5, "annee_debut": 2021},
-        {"modele": 'Rivian R1T Launch Edition', "variante": 'Launch Edition', "portes": 4, "places": 5, "annee_debut": 2021, "annee_fin": 2022},
     ],
     'Rochet-Schneider': [
-        {"modele": '15 HP', "variante": 'Torpedo', "portes": 4, "places": 4, "annee_debut": 1910, "annee_fin": 1914, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Type 14000', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1925, "annee_fin": 1930, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Rockne': [
-        {"modele": 'Model 65', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1932, "annee_fin": 1933, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Model 75', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1932, "annee_fin": 1933, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Rolls-Royce': [
     ],
     'Rosengart': [
-        {"modele": 'Ariette', "variante": 'Berline', "portes": 2, "places": 4, "annee_debut": 1951, "annee_fin": 1952, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'LR2', "variante": 'Berline', "portes": 2, "places": 4, "annee_debut": 1928, "annee_fin": 1934, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'LR4', "variante": 'Berline / Cabriolet', "portes": 2, "places": 4, "annee_debut": 1932, "annee_fin": 1939, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Sagaie', "variante": 'Cabriolet', "portes": 2, "places": 2, "annee_debut": 1953, "annee_fin": 1955, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Supercinq', "variante": 'Coupé / Cabriolet', "portes": 2, "places": 4, "annee_debut": 1938, "annee_fin": 1952, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
-        {"modele": 'Supertraction', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1938, "annee_fin": 1939, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Rossion': [
-        {"modele": 'Q1', "variante": 'Coupé', "portes": 2, "places": 2, "annee_debut": 2008, "annee_fin": 2012},
     ],
     'Rover': [
     ],
