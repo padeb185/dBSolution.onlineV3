@@ -7,13 +7,15 @@ ligne du référentiel (même nom de modèle, génération, phase et variante, c
 (véhicule, recharge ou tout autre lien autre qu'un lien moteur/embrayage) n'est PAS supprimé : il est listé
 pour être réaffecté.
 
-Avec --supprimer-marques-absentes, supprime aussi les marques qui ne figurent plus ni dans MARQUES ni dans MODELES
-(et leurs modèles), sauf si elles sont encore utilisées.
+Avec --supprimer-marques-absentes, supprime aussi les marques qui ne figurent plus ni dans MARQUES ni dans MODELES,
+sauf si elles sont encore utilisées ET sauf si elles ont encore des modèles (elles sont alors listées
+« conservée »). Ajouter --forcer-marques-avec-modeles pour supprimer aussi ces marques et leurs modèles.
 
 Ensuite, lancer create_moteur puis populate_voitures pour créer les modèles et liens manquants.
 
     python manage.py aligner_referentiel --all --dry-run
     python manage.py aligner_referentiel --all --supprimer-marques-absentes
+    python manage.py aligner_referentiel --all --supprimer-marques-absentes --forcer-marques-avec-modeles
     python manage.py aligner_referentiel --tenant carscosts --marque Toyota --dry-run
 """
 from django.contrib.admin.utils import NestedObjects
@@ -49,6 +51,8 @@ class Command(BaseCommand):
                             help="Limiter à une ou plusieurs marques (répétable)")
         parser.add_argument("--supprimer-marques-absentes", action="store_true",
                             help="Supprimer aussi les marques absentes du référentiel (hors marques utilisées)")
+        parser.add_argument("--forcer-marques-avec-modeles", action="store_true",
+                            help="Avec --supprimer-marques-absentes : supprimer aussi les marques qui ont encore des modèles")
         parser.add_argument("--detail", action="store_true", help="Lister chaque modèle supprimé")
         parser.add_argument("--dry-run", action="store_true", help="Simulation : rien n'est supprimé")
 
@@ -85,7 +89,7 @@ class Command(BaseCommand):
                             if nom in cles:
                                 self._aligner_marque(marque, cles[nom], st, gardes, opts["detail"], barre)
                             elif (opts["supprimer_marques_absentes"] and not filtre and nom not in connues):
-                                self._supprimer_marque(marque, st, gardes, barre)
+                                self._supprimer_marque(marque, st, gardes, barre, opts["forcer_marques_avec_modeles"])
                         barre.terminer()
                         if opts["dry_run"]:
                             raise _DryRun
@@ -93,9 +97,9 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.WARNING(f"[{tenant.schema_name}] Simulation : rien n'est supprimé."))
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] modèles supprimés : {st['modeles']} | marques supprimées : {st['marques']} "
-                f"| conservés car utilisés : {len(gardes)}"))
+                f"| conservés (utilisés ou marques avec modèles) : {len(gardes)}"))
             for ligne in gardes:
-                self.stdout.write(f"   à réaffecter : {ligne}")
+                self.stdout.write(f"   {'' if 'conservée' in ligne else 'à réaffecter : '}{ligne}")
 
     def _aligner_marque(self, marque, cles, st, gardes, detail, barre):
         for modele in VoitureModele.objects.filter(voiture_marque=marque).order_by("nom_modele", "nom_variante"):
@@ -112,8 +116,12 @@ class Command(BaseCommand):
             if detail:
                 barre.message(f"   supprimé : {libelle}")
 
-    def _supprimer_marque(self, marque, st, gardes, barre):
+    def _supprimer_marque(self, marque, st, gardes, barre, forcer=False):
         modeles = list(VoitureModele.objects.filter(voiture_marque=marque))
+        if modeles and not forcer:
+            gardes.append(f"marque « {marque.nom_marque} » conservée : {len(modeles)} modèle(s) "
+                          f"(--forcer-marques-avec-modeles pour la supprimer)")
+            return
         liens = self._liens(modeles) | self._liens([marque])
         if liens:
             gardes.append(f"marque « {marque.nom_marque} » ({', '.join(sorted(liens))})")
