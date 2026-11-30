@@ -65,3 +65,10 @@ def logo_fabricant_boite(nom):
     """Logo du fabricant d'une boîte de vitesses : static/boite/, puis static/moteur/, puis les logos de marques."""
     chemin = _chemin(nom, ("boite", "moteur", "images/marques"))
     return static(chemin) if chemin else ""
+
+
+@register.filter
+def logo_marque(nom):
+    """Logo d'une marque de véhicule : vignette static/images/marques/mini/ (listes), sinon logo complet."""
+    chemin = _chemin(str(nom or ""), ("images/marques/mini", "images/marques"))
+    return static(chemin) if chemin else ""

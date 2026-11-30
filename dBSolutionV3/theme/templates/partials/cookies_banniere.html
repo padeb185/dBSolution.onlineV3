@@ -1,5 +1,7 @@
-{% load i18n %}{# Bandeau cookies : choix enregistré dans le cookie « cc_consent » (6 mois). Inclus dans base.html.
-   Mise en page en CSS propre (préfixe cc-) : ne dépend pas de la compilation Tailwind. #}
+{% load i18n %}{% comment %}
+   Bandeau cookies : choix enregistré dans le cookie « cc_consent » (6 mois). Inclus dans base.html.
+   Mise en page en CSS propre (préfixe cc-) : ne dépend pas de la compilation Tailwind.
+{% endcomment %}
 <style>
     #cc-banniere { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10000; padding: 12px;
                    font-family: inherit; }

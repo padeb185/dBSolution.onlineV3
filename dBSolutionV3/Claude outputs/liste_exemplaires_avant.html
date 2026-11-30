@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="p-6 w-full ml-[-10px] mr-[10px]">
+
+    <!-- Titre -->
+    <h1 class="text-2xl font-bold mb-6">
+        {% trans "Véhicule : " %} {{ modele.voiture_marque.nom_marque }} {{ modele.nom_modele }}
+        {% if modele.nom_variante %}- {{ modele.nom_variante }}{% endif %}
+    </h1>
+
+
+    <!-- Messages -->
+       {% include "partials/messages.html" %}
+
+
+
+    {% if exemplaires %}
+    <!-- Champ de recherche -->
+    <div class="mb-6">
+        <input
+            type="text"
+            id="search-exemplaire"
+            class="border rounded-lg px-4 py-2 w-full"
+            placeholder="{% trans 'Rechercher un exemplaire par immatriculation...' %}"
+        >
+    </div>
+
+    <!-- Grille des exemplaires + carte "Ajouter" -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="exemplaires-container">
+
+        {% for ex in exemplaires %}
+        <div class="exemplaire-card bg-white shadow-md transition duration-300 hover:shadow-lg hover:bg-blue-50 rounded-lg p-4 flex flex-col gap-2 cursor-pointer"
+             data-immatriculation="{{ ex.immatriculation|lower }}"
+             onclick="window.location.href='{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=ex.id %}'">
+
+            <!-- Plaque belge tout en haut -->
+            <!-- Plaque Belgique -->
+
+
+            {% include "maintenance/partials/plaque.html" with exemplaire=ex taille="grande" %}
+
+
+            <!-- Infos de l'exemplaire -->
+            <div class="flex justify-between items-center mt-2">
+                <div>
+                    <h2 class="text-lg font-semibold">{{ ex.voiture_modele.voiture_marque.nom_marque }} {{ ex.voiture_modele.nom_modele }}</h2>
+                    <p class="text-gray-500">{% trans "Année de production" %}: {{ ex.annee_production }}/{{ ex.mois_production }}</p>
+                    <p class="text-gray-500">{% trans "Kilométrage" %}: {{ ex.kilometres_total|milliers }} km</p>
+                    {% if ex.couleur %}
+                    <p class="text-gray-500">{% trans "Couleur" %}: {{ ex.couleur }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="flex-shrink-0">
+                    {% with logo_path="exemplaires/"|add:ex.voiture_modele.voiture_marque.nom_marque|lower|add:".png" %}
+                    <img src="{% static logo_path %}"
+                         style="width:75px; margin-right:5px;"
+                         onerror="this.onerror=null;this.src='{% static 'exemplaire/default.png' %}';"
+                         alt="{{ ex.voiture_modele.voiture_marque.nom_marque }}">
+                    {% endwith %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Carte "Ajouter un exemplaire" -->
+       <div class="bg-white shadow-md transition duration-300 hover:shadow-lg hover:bg-blue-50 rounded-lg p-4 flex flex-col justify-center items-center gap-2 cursor-pointer"
+             onclick="window.location.href='{% url 'voiture_exemplaire:ajouter_exemplaire_all' modele_id=modele.id %}'">
+            <div class="text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <p class="mt-2 font-semibold text-blue-700">{% trans "Ajouter un exemplaire" %}</p>
+            </div>
+        </div>
+
+    </div>
+
+    {% else %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-red-50 border border-red-200 shadow-md rounded-lg p-6 flex items-center justify-center">
+            <p class="text-red-700 font-semibold text-center">
+                {% trans "Aucun exemplaire enregistré pour ce modèle." %}
+            </p>
+        </div>
+
+        <div class="bg-white-100 hover:bg-indigo-200 shadow-md hover:shadow-lg transition rounded-lg p-4 flex items-center justify-center cursor-pointer"
+             onclick="window.location.href='{% url 'voiture_exemplaire:ajouter_exemplaire_all' modele_id=modele.id %}'">
+            <div class="text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto h-12 w-12 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <p class="mt-2 font-semibold text-blue-700">{% trans "Ajouter un exemplaire" %}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<style>
+.plaque-belge {
+  display: flex;
+  align-items: center;
+  width: 40%;
+  min-width: 180px;
+  background: white;
+  border: 2px solid #8B0000;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+
+.plaque-belge .europe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #003399;
+  color: white;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-radius: 3px 0 0 3px;
+  margin-right: 5px;
+  font-size: 16px;
+}
+
+.plaque-complete {
+  flex: 1;
+  text-align: center;
+  border: none;
+  font-weight: bold;
+  color: #8B0000;
+  font-size: 16px;
+  background: transparent;
+  outline: none;
+}
+</style>
+
+
+<!-- JS pour le filtre de recherche -->
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script>
+$(document).ready(function(){
+    $('#search-exemplaire').on('input', function(){
+        const value = $(this).val().trim().toLowerCase();
+        $('.exemplaire-card').each(function(){
+            const immat = $(this).data('immatriculation') || '';
+            $(this).toggle(!value || immat.includes(value));
+        });
+    });
+});
+</script>
+
+
+{% if request.GET.saved == "1" or request.GET.deleted == "1" %}
+<script>
+    // Enregistre les messages Django pour la page qu'on va recharger
+    const flash = [
+        {% for message in messages %}
+        { text: "{{ message|escapejs }}", tags: "{{ message.tags }}" },
+        {% endfor %}
+    ];
+    sessionStorage.setItem("flashMessages", JSON.stringify(flash));
+    sessionStorage.setItem("reloadAfterBack", "1");
+
+    // Retour immédiat (plus besoin d'attendre 5 s)
+    window.history.go({% if request.GET.deleted == "1" %}-3{% else %}-2{% endif %});
+</script>
+{% endif %}
+
+
+{% endblock %}

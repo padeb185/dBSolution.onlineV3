@@ -1,0 +1,89 @@
+{% load i18n %}{# Bandeau cookies : choix enregistré dans le cookie « cc_consent » (6 mois). Inclus dans base.html.
+   Mise en page en CSS propre (préfixe cc-) : ne dépend pas de la compilation Tailwind. #}
+<style>
+    #cc-banniere { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 10000; padding: 12px;
+                   font-family: inherit; }
+    #cc-banniere.cc-visible { display: block; }
+    #cc-banniere .cc-boite { max-width: 56rem; margin: 0 auto; background: #fff; color: #1f2937; border: 1px solid #d1d5db;
+                             border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.25); padding: 20px; }
+    #cc-banniere h2 { font-size: 1.125rem; font-weight: 600; margin: 0 0 6px; }
+    #cc-banniere p { font-size: .875rem; line-height: 1.45; margin: 0; }
+    #cc-banniere a { color: #1d4ed8; text-decoration: underline; }
+    #cc-banniere .cc-details { display: none; margin-top: 14px; }
+    #cc-banniere .cc-details.cc-visible { display: block; }
+    #cc-banniere label { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid #e5e7eb;
+                         border-radius: 6px; margin-bottom: 8px; font-size: .875rem; cursor: pointer; }
+    #cc-banniere label.cc-fixe { background: #f9fafb; cursor: default; }
+    #cc-banniere input[type=checkbox] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+    #cc-banniere .cc-boutons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+    #cc-banniere button { border-radius: 6px; padding: 8px 16px; font-size: .875rem; font-weight: 600; cursor: pointer;
+                          border: 1px solid #d1d5db; background: #fff; color: #1f2937; }
+    #cc-banniere button:hover { background: #f3f4f6; }
+    #cc-banniere .cc-refuser { background: #e5e7eb; border-color: #e5e7eb; }
+    #cc-banniere .cc-refuser:hover { background: #d1d5db; }
+    #cc-banniere .cc-accepter { background: #2563eb; border-color: #2563eb; color: #fff; }
+    #cc-banniere .cc-accepter:hover { background: #1d4ed8; }
+    #cc-banniere .cc-enregistrer { display: none; border-color: #2563eb; color: #1d4ed8; }
+    #cc-banniere .cc-enregistrer.cc-visible { display: inline-block; }
+</style>
+<div id="cc-banniere" role="dialog" aria-live="polite" aria-label="{% trans 'Cookies' %}">
+    <div class="cc-boite">
+        <h2>{% trans "Cookies sur CarsCosts" %}</h2>
+        <p>
+            {% trans "Nous utilisons des cookies nécessaires au fonctionnement du site (connexion, sécurité, langue). Avec votre accord, nous mesurons aussi la fréquentation du site (visites et pages vues), uniquement pour notre usage interne : aucune publicité, aucun service tiers, les données restent sur nos serveurs." %}
+            <a href="{% url 'politique_cookies' %}">{% trans "En savoir plus" %}</a>
+        </p>
+
+        <div id="cc-details" class="cc-details">
+            <label class="cc-fixe">
+                <input type="checkbox" checked disabled>
+                <span><strong>{% trans "Nécessaires" %}</strong> – {% trans "session, protection CSRF, langue et mémorisation de votre choix. Toujours actifs." %}</span>
+            </label>
+            <label>
+                <input type="checkbox" id="cc-mesure">
+                <span><strong>{% trans "Mesure d'audience" %}</strong> – {% trans "un identifiant aléatoire (13 mois) pour compter les visiteurs qui reviennent. Sans votre accord, les visites sont seulement comptées de façon anonyme pour la journée." %}</span>
+            </label>
+        </div>
+
+        <div class="cc-boutons">
+            <button type="button" id="cc-personnaliser">{% trans "Personnaliser" %}</button>
+            <button type="button" id="cc-enregistrer" class="cc-enregistrer">{% trans "Enregistrer mes choix" %}</button>
+            <button type="button" id="cc-refuser" class="cc-refuser">{% trans "Tout refuser" %}</button>
+            <button type="button" id="cc-accepter" class="cc-accepter">{% trans "Tout accepter" %}</button>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var NOM = "cc_consent", DUREE = 182 * 24 * 3600;   // 6 mois, puis la question est reposée
+    var b = document.getElementById("cc-banniere");
+    if (!b) return;
+    function lire() {
+        var m = document.cookie.match(/(?:^|;\s*)cc_consent=([^;]*)/);
+        return m ? decodeURIComponent(m[1]) : "";
+    }
+    function enregistrer(mesure) {
+        // Format : 1[.mesure] (1 = version du bandeau ; « mesure » seulement si accepté)
+        var valeur = "1" + (mesure ? ".mesure" : "");
+        document.cookie = NOM + "=" + valeur + "; Max-Age=" + DUREE + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+        b.classList.remove("cc-visible");
+    }
+    function ouvrir() {
+        document.getElementById("cc-mesure").checked = lire().split(".").indexOf("mesure") > 0;
+        b.classList.add("cc-visible");
+    }
+    document.getElementById("cc-accepter").addEventListener("click", function () { enregistrer(true); });
+    document.getElementById("cc-refuser").addEventListener("click", function () { enregistrer(false); });
+    document.getElementById("cc-enregistrer").addEventListener("click", function () { enregistrer(document.getElementById("cc-mesure").checked); });
+    document.getElementById("cc-personnaliser").addEventListener("click", function () {
+        document.getElementById("cc-details").classList.add("cc-visible");
+        document.getElementById("cc-enregistrer").classList.add("cc-visible");
+        this.style.display = "none";
+    });
+    // Lien « Gérer les cookies » (pied de page, page Politique cookies)
+    document.querySelectorAll("[data-cc-gerer]").forEach(function (a) {
+        a.addEventListener("click", function (e) { e.preventDefault(); ouvrir(); });
+    });
+    if (!/^1(\.|$)/.test(lire())) ouvrir();
+})();
+</script>
