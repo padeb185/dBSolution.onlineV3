@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks pneus_tags %}
 {% block title %}{% trans "Liste des Pneus" %}{% endblock %}
 
 {% block content %}
@@ -21,6 +21,10 @@
      <a href="{% url 'voiture_pneus:ajouter_pneus_simple' %}"
          class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
          {% trans "Ajouter des pneus" %}
+     </a>
+     <a href="{% url 'voiture_pneus:manufacturiers' %}"
+         class="flex-1 bg-gray-700 text-white px-5 py-4 rounded hover:bg-gray-500 font-semibold text-center ml-2">
+         {% trans "Manufacturiers" %}
      </a>
  </div>
 <br>
@@ -89,16 +93,16 @@
     <tbody>
         {% for pneu in pneus %}
         <tr>
-            <td class="border px-4 py-2 text-center">
-                <span class="hidden">
-                    {{ pneu.get_manufacturier_display }}
-                </span>
-                <img
-                    src="{% static 'images/'|add:pneu.manufacturier|lower|add:'.png' %}"
-                    alt="{{ pneu.get_manufacturier_display }}"
-                    style="width:120px; height:35px; object-fit:contain;"
-                    onerror="this.onerror=null; this.outerHTML='{{ pneu.get_manufacturier_display|escapejs }}';"
-                >
+            <td class="border px-4 py-2" data-order="{{ pneu.get_manufacturier_display }}" data-search="{{ pneu.get_manufacturier_display }}">
+                {% with logo=pneu.manufacturier|logo_pneu %}
+                <div class="flex items-center gap-3">
+                    <span class="w-24 h-10 flex items-center justify-center shrink-0">
+                        {% if logo %}<img src="{{ logo }}" alt="{{ pneu.get_manufacturier_display }}" title="{{ pneu.get_manufacturier_display }}" class="max-w-full max-h-full object-contain" loading="lazy">
+                        {% else %}<img src="{% static 'icons/pneus.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                    </span>
+                    <span class="font-semibold">{{ pneu.get_manufacturier_display }}</span>
+                </div>
+                {% endwith %}
             </td>
             <td class="border px-4 py-2">{{ pneu.get_type_pneus_display }}</td>
             <td class="border px-4 py-2">{{ pneu.nom_type }}</td>

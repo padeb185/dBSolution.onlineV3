@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks pneus_tags %}
 
 {% block title %}{{ pneus.get_manufacturier_display }} {% endblock %}
 
@@ -11,12 +11,7 @@
         <h1 class="text-2xl font-bold flex items-center gap-4">
             <span>{% trans "Détails du Pneu :" %}</span>
 
-            <img
-                src="{% static 'images/' %}{{ pneus.manufacturier|lower|slugify }}.png"
-                alt="{{ pneus.get_manufacturier_display }}"
-                style="width:150px; height:50px; object-fit:contain;"
-                onerror="this.style.display='none';"
-            >
+            {% with logo=pneus.manufacturier|logo_pneu %}{% if logo %}<img src="{{ logo }}" alt="{{ pneus.get_manufacturier_display }}" title="{{ pneus.get_manufacturier_display }}" style="width:150px; height:50px; object-fit:contain;">{% else %}<span class="text-xl font-bold">{{ pneus.get_manufacturier_display }}</span>{% endif %}{% endwith %}
         </h1>
     </div>
 

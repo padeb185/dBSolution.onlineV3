@@ -301,3 +301,21 @@ def delete_pneus_view(request, pneus_id):
             "nb_historiques": nb_historiques,
         },
     )
+
+@never_cache
+@login_required
+def manufacturiers_view(request):
+    """Liste des manufacturiers de pneus : logo, groupe, pays et nombre de pneus de la société."""
+    from django.db.models import Count
+    from maintenance.choices import FabricantPneus
+    from .manufacturiers import infos
+
+    comptes = dict(VoiturePneus.objects.filter(societe=request.user.societe)
+                   .values_list("manufacturier").annotate(n=Count("id")))
+    lignes = []
+    for code, libelle in FabricantPneus.choices:
+        if code in ("CHOISIR", "AUTRE", "CONSTRUCTEUR"):
+            continue
+        lignes.append({"code": code, "nom": str(libelle), **infos(code), "nombre": comptes.get(code, 0)})
+    lignes.sort(key=lambda l: l["nom"].casefold())
+    return render(request, "voiture_pneus/manufacturiers.html", {"manufacturiers": lignes})

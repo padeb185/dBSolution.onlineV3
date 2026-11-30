@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n static pneus_tags %}
+{% block title %}{% trans "Manufacturiers de pneus" %}{% endblock %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6 flex items-center">
+    <img src="{% static 'icons/pneus.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
+    {% trans "Manufacturiers de pneus" %}
+</h1>
+
+<div class="bg-white shadow-md rounded-lg p-4 mb-4 overflow-x-auto">
+<table id="manufacturiers-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border px-4 py-2">{% trans "Manufacturier" %}</th>
+            <th class="border px-4 py-2">{% trans "Groupe" %}</th>
+            <th class="border px-4 py-2">{% trans "Pays" %}</th>
+            <th class="border px-4 py-2 text-right">{% trans "Pneus enregistrés" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for m in manufacturiers %}
+        <tr>
+            <td class="border px-4 py-2" data-order="{{ m.nom }}" data-search="{{ m.nom }}">
+                {% with logo=m.code|logo_pneu %}
+                <div class="flex items-center gap-3">
+                    <span class="w-28 h-10 flex items-center justify-center shrink-0">
+                        {% if logo %}<img src="{{ logo }}" alt="{{ m.nom }}" title="{{ m.nom }}" class="max-w-full max-h-full object-contain" loading="lazy">
+                        {% else %}<img src="{% static 'icons/pneus.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                    </span>
+                    <span class="font-semibold">{{ m.nom }}</span>
+                </div>
+                {% endwith %}
+            </td>
+            <td class="border px-4 py-2">{{ m.groupe|default:"—" }}</td>
+            <td class="border px-4 py-2">{{ m.pays|default:"—" }}</td>
+            <td class="border px-4 py-2 text-right" data-order="{{ m.nombre }}">{{ m.nombre }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<div>
+    <a href="{% url 'voiture_pneus:list' %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour à la liste des pneus" %}
+    </a>
+</div>
+<br>
+<script>
+$(document).ready(function () {
+    $('#manufacturiers-table').DataTable({
+        pageLength: 50,
+        order: [[0, "asc"]],
+        language: {
+            search: "{% trans 'Recherche globale :' %}",
+            lengthMenu: "{% trans 'Afficher _MENU_ éléments' %}",
+            info: "{% trans 'Affichage de _START_ à _END_ sur _TOTAL_ éléments' %}",
+            paginate: {first: "{% trans 'Premier' %}", last: "{% trans 'Dernier' %}",
+                       next: "{% trans 'Suivant' %}", previous: "{% trans 'Précédent' %}"}
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,11 +1,13 @@
 from django.urls import path
-from .views import liste_pneus, ajouter_pneus_simple, pneus_detail_view, modifier_pneus_view, delete_pneus_view
+from .views import liste_pneus, ajouter_pneus_simple, pneus_detail_view, modifier_pneus_view, delete_pneus_view, manufacturiers_view
 
 app_name = 'voiture_pneus'
 
 urlpatterns = [
 
     path('', liste_pneus, name='list'),
+
+    path('manufacturiers/', manufacturiers_view, name='manufacturiers'),
 
     path('ajouter/', ajouter_pneus_simple, name='ajouter_pneus_simple'),
 
