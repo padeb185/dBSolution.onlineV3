@@ -84835,3 +84835,12 @@ msgstr "Tankstation"
 
 msgid "Borne / réseau de recharge"
 msgstr "Laadpaal / laadnetwerk"
+
+msgid "Répartition par mois"
+msgstr "Verdeling per maand"
+
+msgid "Litres par mois"
+msgstr "Liter per maand"
+
+msgid "Coût par mois (€)"
+msgstr "Kosten per maand (€)"

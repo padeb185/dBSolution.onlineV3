@@ -84886,3 +84886,12 @@ msgstr "Tankstelle"
 
 msgid "Borne / réseau de recharge"
 msgstr "Ladesäule / Ladenetz"
+
+msgid "Répartition par mois"
+msgstr "Verteilung nach Monat"
+
+msgid "Litres par mois"
+msgstr "Liter pro Monat"
+
+msgid "Coût par mois (€)"
+msgstr "Kosten pro Monat (€)"

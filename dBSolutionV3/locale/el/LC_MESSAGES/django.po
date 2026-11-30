@@ -84857,3 +84857,12 @@ msgstr "Πρατήριο καυσίμων"
 
 msgid "Borne / réseau de recharge"
 msgstr "Φορτιστής / δίκτυο φόρτισης"
+
+msgid "Répartition par mois"
+msgstr "Κατανομή ανά μήνα"
+
+msgid "Litres par mois"
+msgstr "Λίτρα ανά μήνα"
+
+msgid "Coût par mois (€)"
+msgstr "Κόστος ανά μήνα (€)"

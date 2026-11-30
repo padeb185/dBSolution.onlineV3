@@ -81836,3 +81836,12 @@ msgstr "Station-service"
 
 msgid "Borne / réseau de recharge"
 msgstr "Borne / réseau de recharge"
+
+msgid "Répartition par mois"
+msgstr "Répartition par mois"
+
+msgid "Litres par mois"
+msgstr "Litres par mois"
+
+msgid "Coût par mois (€)"
+msgstr "Coût par mois (€)"

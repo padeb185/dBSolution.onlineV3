@@ -84795,3 +84795,12 @@ msgstr "Stazione di servizio"
 
 msgid "Borne / réseau de recharge"
 msgstr "Colonnina / rete di ricarica"
+
+msgid "Répartition par mois"
+msgstr "Ripartizione per mese"
+
+msgid "Litres par mois"
+msgstr "Litri al mese"
+
+msgid "Coût par mois (€)"
+msgstr "Costo al mese (€)"

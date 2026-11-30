@@ -84782,3 +84782,12 @@ msgstr "Gasolinera"
 
 msgid "Borne / réseau de recharge"
 msgstr "Punto / red de recarga"
+
+msgid "Répartition par mois"
+msgstr "Reparto por mes"
+
+msgid "Litres par mois"
+msgstr "Litros por mes"
+
+msgid "Coût par mois (€)"
+msgstr "Coste por mes (€)"

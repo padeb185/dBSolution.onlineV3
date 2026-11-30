@@ -84393,3 +84393,12 @@ msgstr "Petrol station"
 
 msgid "Borne / réseau de recharge"
 msgstr "Charger / charging network"
+
+msgid "Répartition par mois"
+msgstr "Breakdown by month"
+
+msgid "Litres par mois"
+msgstr "Litres per month"
+
+msgid "Coût par mois (€)"
+msgstr "Cost per month (€)"
