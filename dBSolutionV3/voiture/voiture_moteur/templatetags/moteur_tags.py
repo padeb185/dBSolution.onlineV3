@@ -72,3 +72,16 @@ def logo_marque(nom):
     """Logo d'une marque de véhicule : vignette static/images/marques/mini/ (listes), sinon logo complet."""
     chemin = _chemin(str(nom or ""), ("images/marques/mini", "images/marques"))
     return static(chemin) if chemin else ""
+
+
+@register.filter
+def logo_station(nom, dossier="fuel"):
+    """URL du logo d'une station-service / d'un réseau de recharge (static/<dossier>/<nom|slugify>.png), sinon ""."""
+    from django.contrib.staticfiles import finders
+    from django.templatetags.static import static as _static
+    from django.utils.text import slugify
+    slug = slugify(nom or "")
+    if not slug:
+        return ""
+    chemin = f"{dossier}/{slug}.png"
+    return _static(chemin) if finders.find(chemin) else ""

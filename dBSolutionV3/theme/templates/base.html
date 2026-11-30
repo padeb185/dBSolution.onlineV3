@@ -104,6 +104,85 @@
             });
         });
     </script>
+    {% if page_obj and page_obj.has_next %}
+    <script>
+        /* Listes volumineuses : page 1 affichée, pages suivantes chargées en arrière-plan
+           (pagination des ListView : core/pagination_progressive.py) */
+        window.PAGINATION_PROGRESSIVE = {
+            page: {{ page_obj.number }},
+            pages: {{ page_obj.paginator.num_pages }},
+            total: {{ page_obj.paginator.count }},
+            libelle: "{% trans 'Chargement de la liste' as t %}{{ t|escapejs }}"
+        };
+    </script>
+    {% endif %}
+    <script>
+        (function () {
+            function tablesDe(doc) {
+                return Array.prototype.filter.call(doc.querySelectorAll("table"), function (t) {
+                    return t.tBodies.length > 0;
+                });
+            }
+            function badge(cfg) {
+                var b = document.createElement("div");
+                b.id = "chargement-progressif";
+                b.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;background:#1d4ed8;color:#fff;" +
+                    "padding:8px 14px;border-radius:9999px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.25)";
+                document.body.appendChild(b);
+                return b;
+            }
+            function ajouter(tableCible, lignes) {
+                if (!lignes.length) { return; }
+                var $ = window.jQuery;
+                if ($ && $.fn && $.fn.dataTable && $.fn.dataTable.isDataTable(tableCible)) {
+                    $(tableCible).DataTable().rows.add($(lignes)).draw(false);
+                } else {
+                    var tb = tableCible.tBodies[0];
+                    lignes.forEach(function (tr) { tb.appendChild(document.importNode(tr, true)); });
+                }
+            }
+            function demarrer() {
+                var cfg = window.PAGINATION_PROGRESSIVE;
+                if (!cfg || cfg.page >= cfg.pages) { return; }
+                // tableaux de la liste : ceux gérés par DataTables (sinon ceux qui ont un id) ;
+                // les tableaux de totaux / récapitulatifs ne sont pas complétés
+                var $ = window.jQuery, toutes = tablesDe(document);
+                var tables = toutes.filter(function (t) {
+                    return $ && $.fn && $.fn.dataTable && $.fn.dataTable.isDataTable(t);
+                });
+                if (!tables.length) { tables = toutes.filter(function (t) { return !!t.id; }); }
+                if (!tables.length) { return; }
+                var positions = tables.map(function (t) { return toutes.indexOf(t); });
+                var b = badge(cfg), page = cfg.page + 1;
+                function suivante() {
+                    if (page > cfg.pages) { b.remove(); return; }
+                    b.textContent = cfg.libelle + " … " + page + " / " + cfg.pages;
+                    var url = new URL(window.location.href);
+                    url.searchParams.set("page", page);
+                    fetch(url.toString(), { credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" } })
+                        .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); })
+                        .then(function (html) {
+                            var doc = new DOMParser().parseFromString(html, "text/html");
+                            var sources = tablesDe(doc);
+                            tables.forEach(function (t, i) {
+                                var src = (t.id && doc.getElementById(t.id)) || sources[positions[i]];
+                                if (!src || !src.tBodies.length) { return; }
+                                var lignes = Array.prototype.filter.call(src.tBodies[0].rows, function (tr) {
+                                    return !tr.querySelector("td.dataTables_empty");
+                                });
+                                ajouter(t, lignes);
+                            });
+                            page += 1;
+                            setTimeout(suivante, 50);
+                        })
+                        .catch(function () { b.remove(); });
+                }
+                suivante();
+            }
+            // après l'initialisation des DataTables de la page
+            window.addEventListener("load", function () { setTimeout(demarrer, 300); });
+        })();
+    </script>
     <script>
         /* Station-service / borne de recharge : logo à côté de la liste (static/<dossier>/<nom|slugify>.png) */
         (function () {

@@ -35,7 +35,7 @@
 
 {% if filtre_etat %}
 <div class="mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3 {% if filtre_etat == 'expirees' %}bg-red-50 border-red-300{% elif filtre_etat == 'bientot' %}bg-orange-50 border-orange-300{% else %}bg-green-50 border-green-300{% endif %}">
-    <span class="font-semibold">{% trans "Filtre" %} : {{ filtre_libelle }} ({{ assurance_polices|length }})</span>
+    <span class="font-semibold">{% trans "Filtre" %} : {{ filtre_libelle }} ({% if paginator %}{{ paginator.count }}{% else %}{{ assurance_polices|length }}{% endif %})</span>
     <a href="{% url 'assurance_police:assurance_police_list' %}" class="text-blue-700 hover:underline">{% trans "Afficher toutes les polices" %}</a>
 </div>
 {% endif %}
