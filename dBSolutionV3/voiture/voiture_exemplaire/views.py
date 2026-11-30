@@ -362,7 +362,16 @@ def lier_moteur_exemplaire(request, exemplaire_id):
         moteur_id = request.POST.get("moteur_id")
         if moteur_id:
             moteur = get_object_or_404(MoteurVoiture, id=moteur_id)
+            premier_moteur = not exemplaire.moteurs.exists()
             moteur.voitures_exemplaires.add(exemplaire)
+            # Premier moteur lié : l'intervalle d'entretien du véhicule suit celui du moteur
+            from .models import intervalle_entretien_valide
+            intervalle = intervalle_entretien_valide(moteur.intervalle_km_entretien)
+            if premier_moteur and intervalle and intervalle != exemplaire.kilometres_entretien:
+                exemplaire.kilometres_entretien = intervalle
+                exemplaire.save(update_fields=["kilometres_entretien"])
+                messages.info(request, _("Intervalle d'entretien du véhicule réglé sur celui du moteur : %(km)s km")
+                              % {"km": f"{intervalle:,}".replace(",", " ")})
             messages.success(request, _("Le moteur a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation})
 
 
@@ -648,6 +657,14 @@ def ajouter_exemplaire_all(request, modele_id):
             # Moteur / boîte / embrayage : liés d'office si le modèle n'en a qu'un de compatible
             for composant in lier_composants_uniques(instance):
                 messages.info(request, _("Lié automatiquement : %(composant)s") % {"composant": composant})
+            # Intervalle d'entretien : celui du moteur lié (si l'utilisateur n'a rien changé à la proposition)
+            moteurs = list(instance.moteurs.all()[:2])
+            if len(moteurs) == 1:
+                from .models import intervalle_entretien_valide
+                intervalle = intervalle_entretien_valide(moteurs[0].intervalle_km_entretien)
+                if intervalle and "kilometres_entretien" not in form.changed_data and intervalle != instance.kilometres_entretien:
+                    instance.kilometres_entretien = intervalle
+                    instance.save(update_fields=["kilometres_entretien"])
 
             messages.success(
                 request,
@@ -665,12 +682,23 @@ def ajouter_exemplaire_all(request, modele_id):
             )
 
     else:
+        initial = {
+            "voiture_marque": marque,
+            "voiture_modele": modele,
+        }
+        # Intervalle d'entretien proposé d'après le(s) moteur(s) du modèle (le plus fréquent)
+        from collections import Counter
+        from .models import intervalle_entretien_valide
+        intervalles = Counter(
+            intervalle_entretien_valide(km) for km in
+            MoteurVoiture.objects.filter(voitures_modeles=modele)
+            .values_list("intervalle_km_entretien", flat=True) if km
+        )
+        if intervalles:
+            initial["kilometres_entretien"] = intervalles.most_common(1)[0][0]
         form = VoitureExemplaireForm(
             user=request.user,
-            initial={
-                "voiture_marque": marque,
-                "voiture_modele": modele,
-            }
+            initial=initial,
         )
 
     return render(

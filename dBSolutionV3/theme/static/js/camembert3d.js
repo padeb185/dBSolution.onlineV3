@@ -1,153 +1,161 @@
 /*
- * Camembert 3D (canvas, sans bibliothèque) : disque incliné + épaisseur, info-bulle au survol,
- * légende HTML (couleur, libellé, valeur, %).
- *
- *   Camembert3D(canvas, legendeEl, {labels: [...], valeurs: [...], unite: " L", decimales: 2,
- *                                   couleurs: [...], vide: "Aucune donnée"})
- * Retourne un objet { maj(labels, valeurs) }.
+ * Camembert 3D en SVG, sans dépendance.
+ *   Camembert3D.dessiner(element, parts, {devise: "€", locale: "fr-BE"})
+ *   Camembert3D.dessiner(element, parts, {nombre: true})   // comptages : entiers, sans devise
+ *   parts = [{label: "Pièces", valeur: 1234.5}, ...]
+ * Ellipse inclinée + paroi avant extrudée ; info-bulle au survol ; légende avec montants et pourcentages.
  */
 (function () {
     "use strict";
-    var COULEURS = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#0891b2", "#db2777",
-        "#65a30d", "#ea580c", "#4f46e5", "#0d9488", "#be123c", "#a16207", "#475569", "#9333ea"];
+    var COULEURS = ["#2563eb", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b"];
+    var NS = "http://www.w3.org/2000/svg";
+    var TAU = Math.PI * 2;
 
     function assombrir(hex, f) {
         var n = parseInt(hex.slice(1), 16);
         var r = Math.round(((n >> 16) & 255) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f);
         return "rgb(" + r + "," + g + "," + b + ")";
     }
-
-    function nf(v, d) {
-        return Number(v).toLocaleString(document.documentElement.lang || "fr",
-            {minimumFractionDigits: d, maximumFractionDigits: d});
+    function el(nom, attrs) {
+        var e = document.createElementNS(NS, nom);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
     }
 
-    window.Camembert3D = function (canvas, legende, opt) {
-        opt = opt || {};
-        var couleurs = opt.couleurs || COULEURS, unite = opt.unite || "", dec = opt.decimales == null ? 2 : opt.decimales;
-        var ctx = canvas.getContext("2d"), parts = [], survol = -1, total = 0;
-        var bulle = document.createElement("div");
-        bulle.style.cssText = "position:absolute;pointer-events:none;background:rgba(17,24,39,.9);color:#fff;" +
-            "padding:4px 8px;border-radius:6px;font-size:12px;display:none;white-space:nowrap;z-index:10";
-        canvas.parentElement.style.position = "relative";
-        canvas.parentElement.appendChild(bulle);
-
-        function geometrie() {
-            var dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
-            if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
-                canvas.width = w * dpr; canvas.height = h * dpr;
-            }
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            var epaisseur = Math.max(12, h * 0.12);
-            var rx = Math.min(w * 0.45, (h - epaisseur) * 0.95), ry = rx * 0.5;
-            return {w: w, h: h, cx: w / 2, cy: (h - epaisseur) / 2 + 4, rx: rx, ry: ry, ep: epaisseur};
+    function dessiner(conteneur, parts, options) {
+        options = options || {};
+        var locale = options.locale || document.documentElement.lang || "fr-BE";
+        var devise = options.devise || "€";
+        // options.nombre : comptages (entiers, sans devise) ; options.unite : texte après le nombre (ex. « maint. »)
+        var fmt = options.nombre
+            ? function (v) { return v.toLocaleString(locale, {maximumFractionDigits: 0}) + (options.unite ? " " + options.unite : ""); }
+            : function (v) { return v.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " " + devise; };
+        conteneur.innerHTML = "";
+        parts = (parts || []).filter(function (p) { return p.valeur > 0; });
+        var total = parts.reduce(function (s, p) { return s + p.valeur; }, 0);
+        if (!total) {
+            conteneur.innerHTML = '<p class="text-gray-500 text-sm py-8 text-center">' + (options.vide || "—") + "</p>";
+            return;
         }
 
-        function dessiner() {
-            var g = geometrie();
-            ctx.clearRect(0, 0, g.w, g.h);
-            if (!total) {
-                ctx.fillStyle = "#6b7280"; ctx.font = "14px sans-serif"; ctx.textAlign = "center";
-                ctx.fillText(opt.vide || "—", g.cx, g.h / 2);
-                return;
-            }
-            var dec_ = function (p) { return p.i === survol ? 8 : 0; };
-            // 1) parois (de l'arrière vers l'avant : uniquement la moitié avant est visible)
-            parts.slice().sort(function (a, b) {
-                return Math.sin((b.a0 + b.a1) / 2) < Math.sin((a.a0 + a.a1) / 2) ? 1 : -1;
-            }).forEach(function (p) {
-                var dx = Math.cos((p.a0 + p.a1) / 2) * dec_(p), dy = Math.sin((p.a0 + p.a1) / 2) * dec_(p) * 0.5;
-                var a0 = Math.max(p.a0, 0), a1 = Math.min(p.a1, Math.PI);
-                // côté face avant (angles entre 0 et π, en bas de l'ellipse)
-                [[p.a0, p.a1]].forEach(function () {
-                    var segs = [];
-                    if (p.a1 > 0 && p.a0 < Math.PI) segs.push([a0, a1]);
-                    if (p.a1 > 2 * Math.PI) segs.push([Math.max(p.a0, 2 * Math.PI), Math.min(p.a1, 3 * Math.PI)]);
-                    segs.forEach(function (s) {
-                        ctx.beginPath();
-                        ctx.ellipse(g.cx + dx, g.cy + dy, g.rx, g.ry, 0, s[0], s[1], false);
-                        ctx.lineTo(g.cx + dx + g.rx * Math.cos(s[1]), g.cy + dy + g.ry * Math.sin(s[1]) + g.ep);
-                        ctx.ellipse(g.cx + dx, g.cy + dy + g.ep, g.rx, g.ry, 0, s[1], s[0], true);
-                        ctx.closePath();
-                        ctx.fillStyle = assombrir(p.c, 0.7); ctx.fill();
-                    });
-                });
-            });
-            // 2) dessus
-            parts.forEach(function (p) {
-                var dx = Math.cos((p.a0 + p.a1) / 2) * dec_(p), dy = Math.sin((p.a0 + p.a1) / 2) * dec_(p) * 0.5;
-                ctx.beginPath();
-                ctx.moveTo(g.cx + dx, g.cy + dy);
-                ctx.ellipse(g.cx + dx, g.cy + dy, g.rx, g.ry, 0, p.a0, p.a1, false);
-                ctx.closePath();
-                ctx.fillStyle = p.c; ctx.fill();
-                ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1; ctx.stroke();
-                // pourcentage sur les parts assez grandes
-                var pct = p.v / total;
-                if (pct >= 0.05) {
-                    var am = (p.a0 + p.a1) / 2;
-                    ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-                    ctx.fillText(Math.round(pct * 100) + " %", g.cx + dx + Math.cos(am) * g.rx * 0.62, g.cy + dy + Math.sin(am) * g.ry * 0.62);
-                }
-            });
-        }
+        var L = 360, H = 250, cx = L / 2, cy = 105, rx = 160, ry = 82, prof = 34;
+        var svg = el("svg", {viewBox: "0 0 " + L + " " + H, width: "100%", role: "img",
+                             "aria-label": options.titre || ""});
+        svg.style.maxWidth = "420px";
+        svg.style.overflow = "visible";
+        var pt = function (a, dy) { return [cx + rx * Math.cos(a), cy + ry * Math.sin(a) + (dy || 0)]; };
 
-        function legendeHtml(labels) {
-            if (!legende) return;
-            legende.innerHTML = "";
-            parts.forEach(function (p) {
-                var li = document.createElement("div");
-                li.style.cssText = "display:flex;align-items:center;gap:6px;font-size:12px;cursor:default";
-                li.innerHTML = '<span style="width:12px;height:12px;border-radius:3px;background:' + p.c + ';flex-shrink:0"></span>' +
-                    "<span>" + p.l + " : <strong>" + nf(p.v, dec) + unite + "</strong> (" + nf(p.v * 100 / total, 1) + " %)</span>";
-                li.addEventListener("mouseenter", function () { survol = p.i; dessiner(); });
-                li.addEventListener("mouseleave", function () { survol = -1; dessiner(); });
-                legende.appendChild(li);
-            });
-        }
+        // ombre portée
+        svg.appendChild(el("ellipse", {cx: cx, cy: cy + prof + 10, rx: rx * 0.95, ry: ry * 0.55,
+                                       fill: "rgba(0,0,0,0.12)"}));
 
-        function maj(labels, valeurs) {
-            parts = []; total = 0;
-            (valeurs || []).forEach(function (v) { total += Math.max(0, Number(v) || 0); });
-            var a = -Math.PI / 2;
-            (labels || []).forEach(function (l, i) {
-                var v = Math.max(0, Number(valeurs[i]) || 0);
-                if (!v || !total) return;
-                var da = v / total * 2 * Math.PI;
-                parts.push({i: i, l: l, v: v, a0: a, a1: a + da, c: couleurs[i % couleurs.length]});
-                a += da;
-            });
-            // angles ramenés dans [0, 2π[ pour le calcul des parois visibles
-            parts.forEach(function (p) {
-                while (p.a0 < 0) { p.a0 += 2 * Math.PI; p.a1 += 2 * Math.PI; }
-            });
-            legendeHtml(labels);
-            dessiner();
-        }
-
-        canvas.addEventListener("mousemove", function (e) {
-            var g = geometrie(), r = canvas.getBoundingClientRect();
-            var x = (e.clientX - r.left - g.cx) / g.rx, y = (e.clientY - r.top - g.cy) / g.ry;
-            var trouve = -1;
-            if (x * x + y * y <= 1) {
-                var ang = Math.atan2(y, x); if (ang < 0) ang += 2 * Math.PI;
-                parts.forEach(function (p) {
-                    var t = ang; while (t < p.a0) t += 2 * Math.PI;
-                    if (t < p.a1) trouve = p.i;
-                });
-            }
-            if (trouve !== survol) { survol = trouve; dessiner(); }
-            var p = parts.filter(function (q) { return q.i === trouve; })[0];
-            if (p) {
-                bulle.textContent = p.l + " : " + nf(p.v, dec) + unite + " (" + nf(p.v * 100 / total, 1) + " %)";
-                bulle.style.left = (e.clientX - r.left + 12) + "px"; bulle.style.top = (e.clientY - r.top + 12) + "px";
-                bulle.style.display = "block";
-            } else { bulle.style.display = "none"; }
+        // angles (départ en haut, sens horaire à l'écran)
+        var a = -Math.PI / 2, tranches = [];
+        parts.forEach(function (p, i) {
+            var balayage = p.valeur / total * TAU;
+            tranches.push({p: p, i: i, a0: a, a1: a + balayage, couleur: COULEURS[i % COULEURS.length],
+                           pct: p.valeur / total * 100});
+            a += balayage;
         });
-        canvas.addEventListener("mouseleave", function () { survol = -1; bulle.style.display = "none"; dessiner(); });
-        window.addEventListener("resize", dessiner);
 
-        maj(opt.labels, opt.valeurs);
-        return {maj: maj};
-    };
+        var gParois = el("g", {}), gDessus = el("g", {}), gTextes = el("g", {"pointer-events": "none"});
+        var bulle = document.createElement("div");
+        bulle.className = "camembert3d-bulle";
+        bulle.style.cssText = "position:absolute;pointer-events:none;background:#111827;color:#fff;font-size:12px;" +
+            "padding:6px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.25)";
+
+        function survol(t, elements) {
+            elements.forEach(function (e) {
+                e.addEventListener("mousemove", function (ev) {
+                    var r = conteneur.getBoundingClientRect();
+                    bulle.innerHTML = "<b>" + t.p.label + "</b><br>" + fmt(t.p.valeur) + " · " +
+                        t.pct.toLocaleString(locale, {maximumFractionDigits: 1}) + " %";
+                    bulle.style.left = (ev.clientX - r.left + 12) + "px";
+                    bulle.style.top = (ev.clientY - r.top + 12) + "px";
+                    bulle.style.display = "block";
+                    elements.forEach(function (x) { x.style.filter = "brightness(1.12)"; });
+                });
+                e.addEventListener("mouseleave", function () {
+                    bulle.style.display = "none";
+                    elements.forEach(function (x) { x.style.filter = ""; });
+                });
+            });
+        }
+
+        tranches.forEach(function (t) {
+            var elems = [];
+            // paroi avant : partie de l'arc dont l'angle est dans [0, π] (moitié basse de l'ellipse)
+            for (var k = -1; k <= 1; k++) {
+                var s = Math.max(t.a0, k * TAU), e = Math.min(t.a1, k * TAU + Math.PI);
+                if (e - s > 1e-6) {
+                    var p0 = pt(s), p1 = pt(e), p1b = pt(e, prof), p0b = pt(s, prof);
+                    var paroi = el("path", {
+                        d: "M" + p0 + " A" + rx + "," + ry + " 0 0 1 " + p1 + " L" + p1b +
+                           " A" + rx + "," + ry + " 0 0 0 " + p0b + " Z",
+                        fill: assombrir(t.couleur, 0.72), stroke: assombrir(t.couleur, 0.6), "stroke-width": 0.5});
+                    gParois.appendChild(paroi);
+                    elems.push(paroi);
+                }
+            }
+            // dessus
+            var dessus;
+            if (t.a1 - t.a0 >= TAU - 1e-6) {
+                dessus = el("ellipse", {cx: cx, cy: cy, rx: rx, ry: ry, fill: t.couleur});
+            } else {
+                var grand = (t.a1 - t.a0) > Math.PI ? 1 : 0;
+                dessus = el("path", {d: "M" + cx + "," + cy + " L" + pt(t.a0) + " A" + rx + "," + ry + " 0 " + grand +
+                                       " 1 " + pt(t.a1) + " Z",
+                                    fill: t.couleur, stroke: "#fff", "stroke-width": 1.2, "stroke-linejoin": "round"});
+            }
+            dessus.style.cursor = "pointer";
+            gDessus.appendChild(dessus);
+            elems.push(dessus);
+            survol(t, elems);
+
+            // pourcentage sur la tranche
+            if (t.pct >= 5) {
+                var m = (t.a0 + t.a1) / 2, q = [cx + rx * 0.62 * Math.cos(m), cy + ry * 0.62 * Math.sin(m)];
+                var txt = el("text", {x: q[0], y: q[1] + 4, "text-anchor": "middle", "font-size": 13,
+                                      "font-weight": "700", fill: "#fff"});
+                txt.style.textShadow = "0 1px 2px rgba(0,0,0,.45)";
+                txt.textContent = Math.round(t.pct) + " %";
+                gTextes.appendChild(txt);
+            }
+        });
+        // reflet léger sur le dessus
+        var defs = el("defs", {});
+        var grad = el("radialGradient", {id: "cam3d-reflet-" + Math.random().toString(36).slice(2), cx: "35%", cy: "25%", r: "75%"});
+        grad.appendChild(el("stop", {offset: "0%", "stop-color": "#fff", "stop-opacity": 0.28}));
+        grad.appendChild(el("stop", {offset: "100%", "stop-color": "#fff", "stop-opacity": 0}));
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+        svg.appendChild(gParois);
+        svg.appendChild(gDessus);
+        svg.appendChild(el("ellipse", {cx: cx, cy: cy, rx: rx, ry: ry, fill: "url(#" + grad.id + ")",
+                                       "pointer-events": "none"}));
+        svg.appendChild(gTextes);
+
+        // légende
+        var legende = document.createElement("ul");
+        legende.className = "mt-3 space-y-1 text-sm";
+        tranches.forEach(function (t) {
+            var li = document.createElement("li");
+            li.className = "flex items-center gap-2";
+            li.innerHTML = '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:' +
+                t.couleur + '"></span><span class="flex-1">' + t.p.label + '</span><span class="font-semibold tabular-nums">' +
+                fmt(t.p.valeur) + '</span><span class="text-gray-500 w-14 text-right tabular-nums">' +
+                t.pct.toLocaleString(locale, {maximumFractionDigits: 1}) + " %</span>";
+            legende.appendChild(li);
+        });
+
+        conteneur.style.position = "relative";
+        var boite = document.createElement("div");
+        boite.className = "flex justify-center";
+        boite.appendChild(svg);
+        conteneur.appendChild(boite);
+        conteneur.appendChild(legende);
+        conteneur.appendChild(bulle);
+    }
+
+    window.Camembert3D = {dessiner: dessiner};
 })();

@@ -28,6 +28,17 @@ def valider_kilometrage_achat(form, cleaned_data):
     return cleaned_data
 
 
+class SelectModeleParMarque(forms.Select):
+    """Liste des modèles : chaque option porte data-marque (filtrage par la marque choisie, voir base.html)."""
+
+    def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
+        option = super().create_option(name, value, label, selected, index, subindex, attrs)
+        instance = getattr(value, "instance", None)
+        if instance is not None:
+            option["attrs"]["data-marque"] = str(instance.voiture_marque_id)
+        return option
+
+
 class VoitureExemplaireForm(forms.ModelForm):
     date_mise_en_circulation = forms.DateField(
         required=False,
@@ -101,6 +112,15 @@ class VoitureExemplaireForm(forms.ModelForm):
         self.fields["date_mise_en_circulation"].widget.format = "%Y-%m-%d"
         self.fields["date_achat"].required = False
 
+        # Modèle filtré par la marque choisie (options marquées data-marque, filtrage côté navigateur)
+        if "voiture_modele" in self.fields:
+            champ = self.fields["voiture_modele"]
+            champ.queryset = champ.queryset.select_related("voiture_marque").order_by(
+                "voiture_marque__nom_marque", "nom_modele", "nom_variante")
+            ancien = champ.widget
+            champ.widget = SelectModeleParMarque(attrs=ancien.attrs, choices=ancien.choices)
+            champ.widget.choices = champ.choices
+
         # Aide à la saisie : formats de plaque acceptés par pays (lu par le JS du template)
         if "immatriculation" in self.fields:
             self.fields["immatriculation"].widget.attrs.update({
@@ -144,6 +164,11 @@ class VoitureExemplaireForm(forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
+
+        # Le modèle doit appartenir à la marque choisie
+        marque, modele = cleaned_data.get("voiture_marque"), cleaned_data.get("voiture_modele")
+        if marque and modele and modele.voiture_marque_id != marque.pk:
+            self.add_error("voiture_modele", _("Ce modèle n'appartient pas à la marque choisie."))
 
         valider_kilometrage_achat(self, cleaned_data)
         self._valider_immatriculation(cleaned_data)

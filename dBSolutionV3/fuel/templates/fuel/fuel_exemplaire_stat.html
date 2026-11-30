@@ -99,11 +99,9 @@
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
     <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Litres par mois" %}</h3>
-        <div style="height:280px"><canvas id="camembert-litres" style="width:100%;height:100%"></canvas></div>
-        <div id="legende-litres" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px"></div></div>
+        <div id="camembert-litres"></div></div>
     <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Coût par mois (€)" %}</h3>
-        <div style="height:280px"><canvas id="camembert-cout" style="width:100%;height:100%"></canvas></div>
-        <div id="legende-cout" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px"></div></div>
+        <div id="camembert-cout"></div></div>
 </div>
 <!-- 📅 Par mois -->
 <h2 class="text-xl font-semibold mb-3">{% trans "Par mois" %}</h2>
@@ -254,10 +252,10 @@
     dessiner("mois");
 })();
 </script>
-<script src="{% static 'js/camembert3d.js' %}?v=1"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
 <script>
 (function () {
-    if (typeof Camembert3D === "undefined") { return; }
+    if (!window.Camembert3D || !Camembert3D.dessiner) { return; }
     const D = JSON.parse(document.getElementById("donnees-graphiques").textContent).mois;
     const MOIS = ["{% trans 'Janvier' %}", "{% trans 'Février' %}", "{% trans 'Mars' %}", "{% trans 'Avril' %}", "{% trans 'Mai' %}", "{% trans 'Juin' %}",
                   "{% trans 'Juillet' %}", "{% trans 'Août' %}", "{% trans 'Septembre' %}", "{% trans 'Octobre' %}", "{% trans 'Novembre' %}", "{% trans 'Décembre' %}"];
@@ -265,8 +263,7 @@
     const annees = [...new Set(D.labels.map(l => l.split("/")[1]))].sort().reverse();
     const sel = document.getElementById("camembert-annee");
     annees.forEach(a => sel.appendChild(new Option(a, a)));
-    const litres = Camembert3D(document.getElementById("camembert-litres"), document.getElementById("legende-litres"), {unite: " L", decimales: 2, vide: vide});
-    const cout = Camembert3D(document.getElementById("camembert-cout"), document.getElementById("legende-cout"), {unite: " €", decimales: 2, vide: vide});
+    const parts = (lab, val) => lab.map((l, i) => ({label: l, valeur: Number(val[i]) || 0}));
     function maj() {
         const lab = [], l = [], c = [];
         D.labels.forEach((x, i) => {
@@ -276,8 +273,8 @@
         });
         // ordre chronologique janvier → décembre
         const ordre = lab.map((x, i) => i).sort((i, j) => MOIS.indexOf(lab[i]) - MOIS.indexOf(lab[j]));
-        litres.maj(ordre.map(i => lab[i]), ordre.map(i => l[i]));
-        cout.maj(ordre.map(i => lab[i]), ordre.map(i => c[i]));
+        Camembert3D.dessiner(document.getElementById("camembert-litres"), parts(ordre.map(i => lab[i]), ordre.map(i => l[i])), {nombre: true, unite: "L", vide: vide});
+        Camembert3D.dessiner(document.getElementById("camembert-cout"), parts(ordre.map(i => lab[i]), ordre.map(i => c[i])), {vide: vide});
     }
     sel.addEventListener("change", maj);
     maj();

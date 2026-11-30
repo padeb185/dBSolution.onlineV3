@@ -263,11 +263,9 @@
     <p class="text-sm text-gray-500 mb-3" id="camembert-aide"></p>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div><h3 class="font-semibold mb-2">{% trans "Chiffre d'affaires HTVA" %}</h3>
-            <div style="height:280px"><canvas id="camembert-htva" style="width:100%;height:100%"></canvas></div>
-            <div id="legende-htva" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px"></div></div>
+            <div id="camembert-htva"></div></div>
         <div><h3 class="font-semibold mb-2">{% trans "Nombre de ventes" %}</h3>
-            <div style="height:280px"><canvas id="camembert-nb" style="width:100%;height:100%"></canvas></div>
-            <div id="legende-nb" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px"></div></div>
+            <div id="camembert-nb"></div></div>
     </div>
 </div>
 
@@ -595,10 +593,10 @@
     }
 })();
 </script>
-<script src="{% static 'js/camembert3d.js' %}?v=1"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
 <script>
 (function () {
-    if (typeof Camembert3D === "undefined") { return; }
+    if (!window.Camembert3D || !Camembert3D.dessiner) { return; }
     const C = JSON.parse(document.getElementById("graphiques-ventes").textContent).camemberts;
     const vide = "{% trans 'Aucune vente' %}";
     const AIDE = {
@@ -606,12 +604,11 @@
         annees: "{% trans 'Une part par année.' %}",
         tout: "{% trans 'Toutes les ventes, regroupées par mois de l’année (toutes années confondues).' %}"
     };
-    const htva = Camembert3D(document.getElementById("camembert-htva"), document.getElementById("legende-htva"), {unite: " €", decimales: 2, vide: vide});
-    const nb = Camembert3D(document.getElementById("camembert-nb"), document.getElementById("legende-nb"), {unite: "", decimales: 0, vide: vide});
+    const parts = (lab, val) => lab.map((l, i) => ({label: l, valeur: Number(val[i]) || 0}));
     function afficher(vue) {
         const d = C[vue];
-        htva.maj(d.labels, d.htva);
-        nb.maj(d.labels, d.nb);
+        Camembert3D.dessiner(document.getElementById("camembert-htva"), parts(d.labels, d.htva), {vide: vide});
+        Camembert3D.dessiner(document.getElementById("camembert-nb"), parts(d.labels, d.nb), {nombre: true, vide: vide});
         document.getElementById("camembert-aide").textContent = AIDE[vue];
         document.querySelectorAll("#onglets-camembert .onglet-c").forEach(b => {
             b.className = "onglet-c px-3 py-1 rounded font-semibold " + (b.dataset.vue === vue ? "bg-blue-700 text-white" : "bg-gray-200 hover:bg-gray-300");

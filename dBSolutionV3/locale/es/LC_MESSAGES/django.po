@@ -84840,3 +84840,25 @@ msgstr "Especificaciones"
 
 msgid "à"
 msgstr "a"
+
+#, python-format
+msgid "Intervalle d'entretien du véhicule réglé sur celui du moteur : %(km)s km"
+msgstr "Intervalo de mantenimiento del vehículo ajustado al del motor: %(km)s km"
+
+msgid "6000 km"
+msgstr "6000 km"
+
+msgid "7000 km"
+msgstr "7000 km"
+
+msgid "8000 km"
+msgstr "8000 km"
+
+msgid "9000 km"
+msgstr "9000 km"
+
+msgid "12000 km"
+msgstr "12000 km"
+
+msgid "30000 km"
+msgstr "30000 km"

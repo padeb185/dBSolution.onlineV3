@@ -376,7 +376,7 @@
 </div>
 
 {{ graphiques_json|json_script:"rapport-graphiques" }}
-<script src="{% static 'js/camembert3d.js' %}"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
 <script>
 (function () {
     var graphiques = JSON.parse(document.getElementById("rapport-graphiques").textContent);

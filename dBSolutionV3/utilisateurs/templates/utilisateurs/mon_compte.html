@@ -338,7 +338,7 @@
     {% endif %}
 </div>
 {{ maint.camemberts|json_script:"mon-compte-camemberts" }}
-<script src="{% static 'js/camembert3d.js' %}?v=2"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
 <script>
 (function () {
     var donnees = JSON.parse(document.getElementById("mon-compte-camemberts").textContent);

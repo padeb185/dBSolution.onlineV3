@@ -71,12 +71,25 @@ class KilometresRodage(models.IntegerChoices):
 
 class KilometresEntretien(models.IntegerChoices):
     KM_5000 = 5000, _("5000 km")
+    KM_6000 = 6000, _("6000 km")
+    KM_7000 = 7000, _("7000 km")
     KM_7500 = 7500, _("7500 km")
+    KM_8000 = 8000, _("8000 km")
+    KM_9000 = 9000, _("9000 km")
     KM_10000 = 10000, _("10000 km")
+    KM_12000 = 12000, _("12000 km")
     KM_12500 = 12500, _("12500 km")
     KM_15000 = 15000, _("15000 km")
     KM_20000 = 20000, _("20000 km")
     KM_25000 = 25000, _("25000 km")
+    KM_30000 = 30000, _("30000 km")
+
+
+def intervalle_entretien_valide(km):
+    """Intervalle d'entretien d'un moteur ramené au choix le plus proche (None si inconnu)."""
+    if not km:
+        return None
+    return min(KilometresEntretien.values, key=lambda v: abs(v - km))
 
 
 class VoitureExemplaire(models.Model):
