@@ -113,6 +113,9 @@
                     <span>{{ exemplaire.voiture_modele.nom_modele }}{% if exemplaire.voiture_modele.nom_variante %} {{ exemplaire.voiture_modele.nom_variante }}{% endif %}</span>
                 </div>
                 {% else %}—{% endif %}
+                {% if entretien.numero %}
+                <div class="text-xs text-gray-600 mt-1">{{ entretien.get_type_entretien_display }} n° {{ entretien.numero }}</div>
+                {% endif %}
             </td>
 
             <td class="border px-4 py-2 text-right" data-order="{{ entretien.kilometres_chassis|default:0|stringformat:'d' }}" data-search="{{ entretien.kilometres_chassis|default:0|stringformat:'d' }} {{ entretien.kilometres_chassis|milliers }}">{{ entretien.kilometres_chassis|milliers }} km</td>

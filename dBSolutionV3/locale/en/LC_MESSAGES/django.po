@@ -84366,3 +84366,24 @@ msgstr "Back to Manual gearbox"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Back to Automatic gearbox"
+
+msgid "Nombre d'entretiens"
+msgstr "Number of services"
+
+msgid "Nombre de petits entretiens"
+msgstr "Number of minor services"
+
+msgid "Nombre de grands entretiens"
+msgstr "Number of major services"
+
+msgid "Numéro d'entretien"
+msgstr "Service number"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Rank of the service for this vehicle, within its type (minor / major / …)"
+
+msgid "petits"
+msgstr "minor"
+
+msgid "grands"
+msgstr "major"

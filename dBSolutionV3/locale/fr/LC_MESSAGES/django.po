@@ -81809,3 +81809,24 @@ msgstr "Retour à Boîte de vitesse manuelle"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Retour à Boîte de vitesse automatique"
+
+msgid "Nombre d'entretiens"
+msgstr "Nombre d'entretiens"
+
+msgid "Nombre de petits entretiens"
+msgstr "Nombre de petits entretiens"
+
+msgid "Nombre de grands entretiens"
+msgstr "Nombre de grands entretiens"
+
+msgid "Numéro d'entretien"
+msgstr "Numéro d'entretien"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+
+msgid "petits"
+msgstr "petits"
+
+msgid "grands"
+msgstr "grands"

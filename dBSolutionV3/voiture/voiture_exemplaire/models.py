@@ -212,6 +212,11 @@ class VoitureExemplaire(models.Model):
     )
 
     kilometres_dernier_entretien = models.PositiveIntegerField(default=0, null=True, blank=True)
+
+    # Compteurs d'entretiens (mis à jour à chaque entretien créé ou supprimé)
+    nb_entretiens = models.PositiveIntegerField(default=0, editable=False, verbose_name=_("Nombre d'entretiens"))
+    nb_petits_entretiens = models.PositiveIntegerField(default=0, editable=False, verbose_name=_("Nombre de petits entretiens"))
+    nb_grands_entretiens = models.PositiveIntegerField(default=0, editable=False, verbose_name=_("Nombre de grands entretiens"))
     kilometres_entretien_rollback = models.PositiveIntegerField(
         default=0,
         null=True,

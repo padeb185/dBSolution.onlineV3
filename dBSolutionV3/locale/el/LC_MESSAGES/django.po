@@ -84830,3 +84830,24 @@ msgstr "Επιστροφή στο Μηχανικό κιβώτιο"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Επιστροφή στο Αυτόματο κιβώτιο"
+
+msgid "Nombre d'entretiens"
+msgstr "Αριθμός σέρβις"
+
+msgid "Nombre de petits entretiens"
+msgstr "Αριθμός μικρών σέρβις"
+
+msgid "Nombre de grands entretiens"
+msgstr "Αριθμός μεγάλων σέρβις"
+
+msgid "Numéro d'entretien"
+msgstr "Αριθμός σέρβις"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Σειρά του σέρβις για αυτό το όχημα, ανά τύπο (μικρό / μεγάλο / …)"
+
+msgid "petits"
+msgstr "μικρά"
+
+msgid "grands"
+msgstr "μεγάλα"

@@ -84859,3 +84859,24 @@ msgstr "Zurück zum Schaltgetriebe"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Zurück zum Automatikgetriebe"
+
+msgid "Nombre d'entretiens"
+msgstr "Anzahl Wartungen"
+
+msgid "Nombre de petits entretiens"
+msgstr "Anzahl kleiner Inspektionen"
+
+msgid "Nombre de grands entretiens"
+msgstr "Anzahl großer Inspektionen"
+
+msgid "Numéro d'entretien"
+msgstr "Wartungsnummer"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Rang der Wartung für dieses Fahrzeug innerhalb ihres Typs (klein / groß / …)"
+
+msgid "petits"
+msgstr "klein"
+
+msgid "grands"
+msgstr "groß"

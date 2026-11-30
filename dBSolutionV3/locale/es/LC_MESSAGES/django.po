@@ -84755,3 +84755,24 @@ msgstr "Volver a Caja manual"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Volver a Caja automática"
+
+msgid "Nombre d'entretiens"
+msgstr "Número de mantenimientos"
+
+msgid "Nombre de petits entretiens"
+msgstr "Número de mantenimientos básicos"
+
+msgid "Nombre de grands entretiens"
+msgstr "Número de mantenimientos completos"
+
+msgid "Numéro d'entretien"
+msgstr "Número de mantenimiento"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Orden del mantenimiento para este vehículo, según su tipo (básico / completo / …)"
+
+msgid "petits"
+msgstr "básicos"
+
+msgid "grands"
+msgstr "completos"

@@ -59,6 +59,12 @@ CHAMPS_HORS_BOITE = (
 
 class Entretien(TechnicienMixin, models.Model):
 
+    numero = models.PositiveIntegerField(
+        null=True, blank=True, editable=False,
+        verbose_name=_("Numéro d'entretien"),
+        help_text=_("Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"),
+    )
+
     type_entretien = models.CharField(
         max_length=10,
         choices=TypeEntretien.choices,
@@ -1016,6 +1022,28 @@ class Entretien(TechnicienMixin, models.Model):
                 })
 
     def save(self, *args, **kwargs):
+        creation = self._state.adding
+
+        # Numéro dans son type : 1er petit entretien, 2e petit entretien…
+        if creation and self.voiture_exemplaire_id and not self.numero:
+            self.numero = Entretien.objects.filter(
+                voiture_exemplaire_id=self.voiture_exemplaire_id,
+                type_entretien=self.type_entretien,
+            ).count() + 1
+
+        self._save_entretien(*args, **kwargs)
+
+        if creation and self.voiture_exemplaire_id:
+            compter_entretiens(self.voiture_exemplaire_id, self.voiture_exemplaire)
+
+    def delete(self, *args, **kwargs):
+        exemplaire_id = self.voiture_exemplaire_id
+        resultat = super().delete(*args, **kwargs)
+        if exemplaire_id:
+            compter_entretiens(exemplaire_id)
+        return resultat
+
+    def _save_entretien(self, *args, **kwargs):
 
         # ==========================================================
         # ROLLBACK ENTRETIEN
@@ -1406,3 +1434,24 @@ class Entretien(TechnicienMixin, models.Model):
         if self.main_oeuvre:
             return str(self.main_oeuvre.utilisateur)
         return ""
+
+
+def compter_entretiens(exemplaire_id, exemplaire=None):
+    """
+    Met à jour les compteurs d'entretiens du véhicule :
+    total (petit + grand + complet, sans les entretiens de boîte), petits, grands.
+    """
+    from voiture.voiture_exemplaire.models import VoitureExemplaire
+
+    qs = Entretien.objects.filter(voiture_exemplaire_id=exemplaire_id)
+    valeurs = {
+        "nb_entretiens": qs.filter(type_entretien__in=[
+            TypeEntretien.PETIT, TypeEntretien.GRAND, TypeEntretien.COMPLET]).count(),
+        "nb_petits_entretiens": qs.filter(type_entretien=TypeEntretien.PETIT).count(),
+        "nb_grands_entretiens": qs.filter(type_entretien=TypeEntretien.GRAND).count(),
+    }
+    VoitureExemplaire.objects.filter(pk=exemplaire_id).update(**valeurs)
+    if exemplaire is not None:
+        for champ, valeur in valeurs.items():
+            setattr(exemplaire, champ, valeur)
+    return valeurs

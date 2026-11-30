@@ -84768,3 +84768,24 @@ msgstr "Torna a Cambio manuale"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Torna a Cambio automatico"
+
+msgid "Nombre d'entretiens"
+msgstr "Numero di manutenzioni"
+
+msgid "Nombre de petits entretiens"
+msgstr "Numero di tagliandi ridotti"
+
+msgid "Nombre de grands entretiens"
+msgstr "Numero di tagliandi completi"
+
+msgid "Numéro d'entretien"
+msgstr "Numero di manutenzione"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Posizione della manutenzione per questo veicolo, nel suo tipo (ridotto / completo / …)"
+
+msgid "petits"
+msgstr "ridotti"
+
+msgid "grands"
+msgstr "completi"

@@ -84808,3 +84808,24 @@ msgstr "Terug naar Handgeschakelde bak"
 
 msgid "Retour à Boîte de vitesse automatique"
 msgstr "Terug naar Automatische bak"
+
+msgid "Nombre d'entretiens"
+msgstr "Aantal onderhoudsbeurten"
+
+msgid "Nombre de petits entretiens"
+msgstr "Aantal kleine onderhoudsbeurten"
+
+msgid "Nombre de grands entretiens"
+msgstr "Aantal grote onderhoudsbeurten"
+
+msgid "Numéro d'entretien"
+msgstr "Onderhoudsnummer"
+
+msgid "Rang de l'entretien pour ce véhicule, dans son type (petit / grand / …)"
+msgstr "Rang van het onderhoud voor dit voertuig, binnen het type (klein / groot / …)"
+
+msgid "petits"
+msgstr "klein"
+
+msgid "grands"
+msgstr "groot"
