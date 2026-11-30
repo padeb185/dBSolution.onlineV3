@@ -84705,3 +84705,7 @@ msgstr "Επισκέψεις / επισκέπτες (30 ημ.)"
 #: voiture/voiture_moteur
 msgid "Motoriste (fabricant)"
 msgstr "Κατασκευαστής κινητήρα (κατασκευαστής)"
+
+#: voiture/voiture_boite
+msgid "Rapports"
+msgstr "Ταχύτητες"

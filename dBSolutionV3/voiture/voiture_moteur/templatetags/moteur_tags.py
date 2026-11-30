@@ -1,5 +1,6 @@
 """
 Logo du motoriste (fabricant du moteur) : {% load moteur_tags %} … {{ moteur.motoriste|logo_motoriste }}
+Logo du fabricant d'une boîte de vitesses : {{ boite.fabricant|logo_fabricant_boite }}
 Cherche, dans l'ordre, static/moteur/<nom>.png puis static/images/marques/<nom>.png (nom en minuscules,
 avec ou sans accents, avec espaces ou tirets), avec quelques alias (PSA → psa, VW → volkswagen…).
 Retourne le chemin statique, ou une chaîne vide si aucun logo n'existe (afficher alors le nom seul).
@@ -21,6 +22,9 @@ ALIAS = {
     "standard": "triumph", "bmc": "austin", "rr": "rolls-royce", "ih": "international harvester",
     "aston martin": "aston-martin", "land rover": "land rover", "detroit diesel": "detroit",
     "renault-nissan": "renault", "jlr": "jaguar", "saic motor": "saic", "sgmw": "wuling",
+    # Fabricants des boîtes de vitesses (référentiel voiture_boite/data/boites.py)
+    "alpha romeo": "alfa-romeo", "koenigsegg gemera": "koenigsegg", "koenigsegg jesko": "koenigsegg",
+    "mazdaspeed": "mazda speed", "zf friedrichshafen": "zf",
 }
 
 
@@ -28,8 +32,8 @@ def _sans_accents(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
-@lru_cache(maxsize=2048)
-def _chemin(nom):
+@lru_cache(maxsize=4096)
+def _chemin(nom, dossiers=("moteur", "images/marques")):
     nom = (nom or "").strip()
     if not nom:
         return ""
@@ -39,7 +43,7 @@ def _chemin(nom):
         if n:
             noms += [n.replace(" ", "-"), n.replace("-", " "), _sans_accents(n), slugify(n)]
     vus = set()
-    for dossier in ("moteur", "images/marques"):
+    for dossier in dossiers:
         for n in noms:
             if not n or (dossier, n) in vus:
                 continue
@@ -53,4 +57,11 @@ def _chemin(nom):
 @register.filter
 def logo_motoriste(nom):
     chemin = _chemin(nom)
+    return static(chemin) if chemin else ""
+
+
+@register.filter
+def logo_fabricant_boite(nom):
+    """Logo du fabricant d'une boîte de vitesses : static/boite/, puis static/moteur/, puis les logos de marques."""
+    chemin = _chemin(nom, ("boite", "moteur", "images/marques"))
     return static(chemin) if chemin else ""

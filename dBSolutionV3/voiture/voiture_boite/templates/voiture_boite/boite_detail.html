@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks moteur_tags %}
 
 {% block title %}{{ boite.nom_du_type }} - {{ boite.type_de_boite }}{% endblock %}
 
@@ -10,8 +10,8 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
        <h1 class="text-2xl font-bold flex items-center gap-4">
-            {% with image_name=boite.fabricant|slugify %}
-                <img src="{% static 'boite/'|add:image_name|add:'.png' %}"
+            {% with logo=boite.fabricant|logo_fabricant_boite %}
+                <img src="{% if logo %}{{ logo }}{% else %}{% static 'icons/boite-de-vitesse.png' %}{% endif %}"
                      alt="{{ boite.fabricant }}"
                       class="w-20 h-20 object-contain"
                      onerror="this.src='{% static 'icons/boite-de-vitesse.png' %}';">

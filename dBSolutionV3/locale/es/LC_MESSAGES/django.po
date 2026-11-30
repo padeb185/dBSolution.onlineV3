@@ -84630,3 +84630,7 @@ msgstr "Visitas / visitantes (30 d)"
 #: voiture/voiture_moteur
 msgid "Motoriste (fabricant)"
 msgstr "Motorista (fabricante)"
+
+#: voiture/voiture_boite
+msgid "Rapports"
+msgstr "Marchas"

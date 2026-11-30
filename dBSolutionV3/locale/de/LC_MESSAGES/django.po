@@ -84734,3 +84734,7 @@ msgstr "Besuche / Besucher (30 T.)"
 #: voiture/voiture_moteur
 msgid "Motoriste (fabricant)"
 msgstr "Motorenhersteller (Hersteller)"
+
+#: voiture/voiture_boite
+msgid "Rapports"
+msgstr "Gänge"

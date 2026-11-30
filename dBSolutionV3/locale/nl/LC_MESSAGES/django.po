@@ -84683,3 +84683,7 @@ msgstr "Bezoeken / bezoekers (30 d)"
 #: voiture/voiture_moteur
 msgid "Motoriste (fabricant)"
 msgstr "Motorfabrikant (fabrikant)"
+
+#: voiture/voiture_boite
+msgid "Rapports"
+msgstr "Versnellingen"

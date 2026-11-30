@@ -84241,3 +84241,7 @@ msgstr "Visits / visitors (30 d)"
 #: voiture/voiture_moteur
 msgid "Motoriste (fabricant)"
 msgstr "Engine maker (manufacturer)"
+
+#: voiture/voiture_boite
+msgid "Rapports"
+msgstr "Gears"

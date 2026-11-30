@@ -81681,3 +81681,7 @@ msgstr ""
 #: voiture/voiture_moteur
 msgid "Motoriste (fabricant)"
 msgstr ""
+
+#: voiture/voiture_boite
+msgid "Rapports"
+msgstr ""

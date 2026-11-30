@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks moteur_tags %}
 
 {% block title %}{% trans "Liste des boîtes de vitesse" %}{% endblock %}
 
 {% block content %}
 <br>
 <h1 class="text-2xl font-bold mb-6 flex items-center">
-    <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="Boîte de vitesse"
+    <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="{% trans 'Boîte de vitesse' %}"
          style="width:60px; height:60px; margin-right:10px;">
     {% trans "Liste des boîtes de vitesse" %}
 </h1>
@@ -30,13 +30,13 @@
 <div class="bg-white shadow-md rounded-lg p-4 mb-4">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
         <input id="search-fabricant" type="text" class="border rounded px-3 py-2"
-               placeholder="{% trans 'Rechercher par fabricant' %}">
+               placeholder="{% trans 'Fabricant' %}">
         <input id="search-nom_du_type" type="text" class="border rounded px-3 py-2"
                placeholder="{% trans 'Rechercher par nom du type' %}">
         <input id="search-type_de_boite" type="text" class="border rounded px-3 py-2"
                placeholder="{% trans 'Rechercher par type de boîte' %}">
         <input id="search-nombre_rapport" type="text" class="border rounded px-3 py-2"
-               placeholder="{% trans 'Rechercher par nombre de vitesses' %}">
+               placeholder="{% trans 'Rapports' %}">
     </div>
 </div>
 
@@ -44,10 +44,10 @@
 <table id="boites-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
     <thead>
         <tr class="bg-gray-100">
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Nom du Fabricant" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Fabricant" %}</th>
             <th class="border px-4 py-2 cursor-pointer">{% trans "Nom du Type" %}</th>
             <th class="border px-4 py-2 cursor-pointer">{% trans "Type de Boîte" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Nombre de Rapports" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Rapports" %}</th>
              <th class="border px-4 py-2 cursor-pointer">{% trans "Quantité d'huile" %}</th>
              <th class="border px-4 py-2 cursor-pointer">{% trans "Qualité d'huile" %}</th>
             <th class="border px-4 py-2 cursor-pointer text-center">{% trans "Info" %}</th>
@@ -56,7 +56,17 @@
     <tbody>
         {% for boite in boites %}
         <tr>
-            <td class="border px-4 py-2">{{ boite.fabricant }}</td>
+            <td class="border px-4 py-2" data-order="{{ boite.fabricant|default:'' }}" data-search="{{ boite.fabricant|default:'' }}">
+                {% with logo=boite.fabricant|logo_fabricant_boite %}
+                <div class="flex items-center gap-3">
+                    <span class="w-14 h-10 flex items-center justify-center shrink-0">
+                        {% if logo %}<img src="{{ logo }}" alt="{{ boite.fabricant }}" title="{{ boite.fabricant }}" class="max-w-full max-h-full object-contain" loading="lazy">
+                        {% else %}<img src="{% static 'icons/boite-de-vitesse.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                    </span>
+                    <span class="font-semibold">{{ boite.fabricant|default:"—" }}</span>
+                </div>
+                {% endwith %}
+            </td>
             <td class="border px-4 py-2">{{ boite.nom_du_type }}</td>
             <td class="border px-4 py-2">{{ boite.get_type_de_boite_display }}</td>
              <td class="border px-4 py-2">{{ boite.nombre_rapport }}</td>
@@ -71,7 +81,7 @@
         </tr>
         {% empty %}
         <tr>
-            <td class="border px-4 py-2 text-center" colspan="4">{% trans "Aucune boîte de vitesse trouvée." %}</td>
+            <td class="border px-4 py-2 text-center" colspan="7">{% trans "Aucune boîte de vitesse trouvée." %}</td>
         </tr>
         {% endfor %}
     </tbody>
@@ -125,19 +135,6 @@ $(document).ready(function() {
         bindColumnFilter('#search-nombre_rapport', 3);
 
 
-    // Filtres par colonne
-    $('#search-fabricant').on('keyup', function () {
-        table.column(0).search(this.value).draw();
-    });
-    $('#search-nom_du_type').on('keyup', function () {
-        table.column(1).search(this.value).draw();
-    });
-    $('#search-type_de_boite').on('keyup', function () {
-        table.column(2).search(this.value).draw();
-    });
-    $('#search-nombre_rapport').on('keyup', function () {
-        table.column(3).search(this.value).draw();
-    });
 
 });
 </script>
