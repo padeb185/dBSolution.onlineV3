@@ -84285,3 +84285,69 @@ msgstr "Registered tyres"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "Showing _START_ to _END_ of _TOTAL_ entries"
+
+msgid "Freins AV"
+msgstr "Front brakes"
+
+msgid "Freins AR"
+msgstr "Rear brakes"
+
+msgid "Pneus AV"
+msgstr "Front tyres"
+
+msgid "Pneus AR"
+msgstr "Rear tyres"
+
+msgid "Petit entretien"
+msgstr "Minor service"
+
+msgid "Grand entretien"
+msgstr "Major service"
+
+msgid "Entretien complet"
+msgstr "Full service"
+
+msgid "Type d'entretien"
+msgstr "Service type"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Choose the service type for:"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "End-of-running-in checks and oil change"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Oil change, oil filter, air filter and checks (no gearbox)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Oil change, oil, fuel, air and pollen filters and checks (no gearbox)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Earlier services (full form, gearbox included)"
+
+msgid "Retour à la maintenance"
+msgstr "Back to maintenance"
+
+msgid "Entretien boîte manuelle"
+msgstr "Manual gearbox service"
+
+msgid "Entretien boîte automatique"
+msgstr "Automatic gearbox service"
+
+msgid "Entretien boîte"
+msgstr "Gearbox service"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Drain, plug, seal, gearbox oil"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Manual gearbox"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Automatic gearbox"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Inspection · Replacement · Failure · Service"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Inspection · Replacement · Service"

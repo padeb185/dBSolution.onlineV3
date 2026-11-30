@@ -60,13 +60,24 @@
         </div>
     </a>
 
-    <a href="{% url 'entretien:entretien_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+    <a href="{% url 'entretien:choisir_entretien' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
         <div class="flex-1">
             <h2 class="text-lg font-semibold mb-2">{% trans "Entretien" %}</h2>
             <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_entretien }}</span></p>
         </div>
         <div class="w-[70px] flex justify-center">
             <img src="{% static 'icons/entretien.png' %}" alt="Entretien" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'autres_interventions:dashboard_boites' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Boîte de vitesse" %}</h2>
+            <p class="text-sm text-gray-500 mb-1">{% trans "Manuelle · Automatique · Transfert" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_boites }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="{% trans 'Boîte de vitesse' %}" class="w-[60px] h-[60px] object-contain">
         </div>
     </a>
 

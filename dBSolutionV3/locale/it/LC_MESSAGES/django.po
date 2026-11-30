@@ -84687,3 +84687,69 @@ msgstr "Pneumatici registrati"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "Da _START_ a _END_ di _TOTAL_ elementi"
+
+msgid "Freins AV"
+msgstr "Freni ant."
+
+msgid "Freins AR"
+msgstr "Freni post."
+
+msgid "Pneus AV"
+msgstr "Pneumatici ant."
+
+msgid "Pneus AR"
+msgstr "Pneumatici post."
+
+msgid "Petit entretien"
+msgstr "Tagliando ridotto"
+
+msgid "Grand entretien"
+msgstr "Tagliando completo"
+
+msgid "Entretien complet"
+msgstr "Manutenzione completa"
+
+msgid "Type d'entretien"
+msgstr "Tipo di manutenzione"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Scegli il tipo di manutenzione per:"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "Controlli e cambio olio di fine rodaggio"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Cambio olio, filtro olio, filtro aria e controlli (senza cambio)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Cambio olio, filtri olio, carburante, aria e abitacolo e controlli (senza cambio)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Manutenzioni precedenti (modulo completo, cambio incluso)"
+
+msgid "Retour à la maintenance"
+msgstr "Torna alla manutenzione"
+
+msgid "Entretien boîte manuelle"
+msgstr "Manutenzione cambio manuale"
+
+msgid "Entretien boîte automatique"
+msgstr "Manutenzione cambio automatico"
+
+msgid "Entretien boîte"
+msgstr "Manutenzione cambio"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Scarico, tappo, guarnizione, olio cambio"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Cambio manuale"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Cambio automatico"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Controllo · Sostituzione · Guasto · Manutenzione"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Controllo · Sostituzione · Manutenzione"

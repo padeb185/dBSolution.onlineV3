@@ -87,6 +87,13 @@ def liste_maintenance_all(request):
         }
     )
 
+
+def _total_boites(exemplaire):
+    """Total des interventions boîte de vitesse (manuelle, automatique, transfert, entretiens de boîte)."""
+    from maintenance.autres_interventions.boites_composants import total_boites
+    return total_boites(exemplaire)
+
+
 @never_cache
 @login_required
 def choisir_type_maintenance(request, exemplaire_id):
@@ -346,6 +353,7 @@ def choisir_type_maintenance(request, exemplaire_id):
 
             "total_checkup": total_checkup,
             "total_entretien": total_entretien,
+            "total_boites": _total_boites(exemplaire),
             "total_essuyage": total_essuyage,
             "total_freins": totaux_freinage(exemplaire)["total_freinage"],
             "total_pneus": total_pneus,

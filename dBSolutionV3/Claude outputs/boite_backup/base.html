@@ -1,0 +1,449 @@
+{% load static i18n widget_tweaks %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" class="m-0 p-0 overflow-x-hidden">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% trans "CarsCosts" %}{% endblock %}</title>
+
+    <!-- CSS (augmente v= après chaque modification du style) -->
+    <link rel="stylesheet" href="{% static 'theme/css/dist/styles.css' %}?v=21">
+    <link rel="stylesheet" href="{% static 'styles_suite.css' %}?v=15">
+
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.ico' %}">
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <!-- GLOBAL FIX OVERFLOW -->
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+
+        img, video, table {
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body class="bg-[#DBDFFD] min-h-screen flex flex-col m-0 p-0 overflow-x-hidden">
+
+<!-- HEADER -->
+<header class="bg-white w-full shadow h-[70px] flex items-center overflow-x-hidden">
+    <nav class="w-full px-[20px] flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0">
+
+        <a href="{% url 'utilisateurs:dashboard' %}"
+           class="text-gray-600 hover:text-black font-semibold transition duration-300">
+            {% trans "Tableau de Bord" %}
+        </a>
+
+        <img src="{% static 'CarsCosts/CarsCostTitre.png' %}"
+             alt="CarsCost Logo"
+             width="200"
+             class="shrink-0">
+
+        <div class="flex items-center gap-3 shrink-0">
+        <form action="{% url 'set_language' %}" method="post" id="form-langue"
+              class="flex items-center shrink-0">
+            {% csrf_token %}
+            {% comment %}Rester sur la même page dans la nouvelle langue : le code de langue de l'URL est remplacé (/tenant/<schéma>/<langue>/… ou /<langue>/…), sinon la langue de l'URL l'emporterait.{% endcomment %}
+            <input type="hidden" name="next" id="langue-next" value="{{ request.get_full_path }}">
+
+            <select name="language" aria-label="{% trans 'Langue' %}"
+                    class="border rounded p-1 cursor-pointer focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                {% get_available_languages as LANGUAGES %}
+                {% for code, name in LANGUAGES %}
+                    <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            {% comment %}Sans JavaScript : bouton de secours (la langue change dès la sélection sinon).{% endcomment %}
+            <noscript>
+                <button type="submit"
+                        class="ml-2 bg-blue-700 text-white px-2 py-1 rounded hover:bg-blue-400 transition duration-300">
+                    {% trans "Changer" %}
+                </button>
+            </noscript>
+        </form>
+        <script>
+        (function () {
+            const form = document.getElementById("form-langue");
+            if (!form) return;
+            const codes = [{% for code, name in LANGUAGES %}"{{ code }}"{% if not forloop.last %}, {% endif %}{% endfor %}];
+            const select = form.querySelector("select[name=language]");
+            function majNext() {
+                const choix = select.value;
+                const groupe = "(" + codes.join("|") + ")";
+                let chemin = window.location.pathname;
+                const tenant = new RegExp("^(/tenant/[^/]+/)" + groupe + "(?=/|$)");
+                const simple = new RegExp("^/" + groupe + "(?=/|$)");
+                if (tenant.test(chemin)) {
+                    chemin = chemin.replace(tenant, "$1" + choix);
+                } else if (simple.test(chemin)) {
+                    chemin = chemin.replace(simple, "/" + choix);
+                }
+                document.getElementById("langue-next").value = chemin + window.location.search;
+            }
+            // Bascule immédiate dès qu'une langue est sélectionnée (plus besoin du bouton « Changer »)
+            select.addEventListener("change", function () {
+                majNext();
+                form.submit();
+            });
+            form.addEventListener("submit", majNext);
+        })();
+        </script>
+
+        {% if notifications_non_lues is not None %}
+        <a href="{% url 'notifications:liste' %}" title="{% trans 'Notifications' %}"
+           aria-label="{% blocktrans count n=notifications_non_lues %}{{ n }} notification non lue{% plural %}{{ n }} notifications non lues{% endblocktrans %}"
+           style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:9999px;background:#DBDFFD;color:#1e3a8a;flex-shrink:0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            {% if notifications_non_lues %}
+            <span style="position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:9999px;background:#dc2626;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center">{% if notifications_non_lues > 99 %}99+{% else %}{{ notifications_non_lues }}{% endif %}</span>
+            {% endif %}
+        </a>
+        {% endif %}
+
+        <a href="{% url 'utilisateurs:logout' %}"
+          class="bg-red-700 hover:bg-red-500 text-white px-5 py-2 min-w-[130px] text-center whitespace-nowrap shrink-0 rounded-md font-semibold inline-block transition duration-300">
+            {% trans "Déconnexion" %}
+        </a>
+        </div>
+
+    </nav>
+</header>
+
+<!-- LOADER (style CarsCosts : fond #DBDFFD, carte blanche, barre verte) -->
+<style>
+    #page-loader { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+        background: #DBDFFD; transition: opacity .3s ease; }
+    #page-loader.cc-loader-hide { opacity: 0; }
+    .cc-loader-carte { box-sizing: border-box; background: #fff; border-radius: 16px; padding: 28px 36px 26px; width: min(320px, calc(100vw - 32px));
+        text-align: center; box-shadow: 0 20px 40px rgba(30, 58, 138, .18); border-top: 6px solid #16a34a; }
+    .cc-loader-logo { display: block; width: 180px; max-width: 100%; height: auto; margin: 0 auto 18px; }
+    .cc-loader-icone { position: relative; width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 18px; overflow: hidden;
+        background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 55%, #4338ca 100%); }
+    .cc-loader-icone span { position: absolute; bottom: 14px; width: 6px; border-radius: 3px; background: #fff; opacity: .92;
+        transform-origin: bottom; animation: cc-barre 1.2s ease-in-out infinite; }
+    .cc-loader-icone span:nth-child(1) { left: 20px; height: 16px; }
+    .cc-loader-icone span:nth-child(2) { left: 33px; height: 26px; animation-delay: .15s; }
+    .cc-loader-icone span:nth-child(3) { left: 46px; height: 34px; animation-delay: .3s; }
+    .cc-loader-icone svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cc-loader-icone path { fill: none; stroke: #22c55e; stroke-width: 3; stroke-linecap: round;
+        stroke-dasharray: 120; animation: cc-trace 2s ease-in-out infinite; }
+    .cc-loader-texte { color: #4b5563; font-size: .875rem; font-weight: 600; margin: 0; }
+    .cc-loader-piste { position: relative; margin-top: 18px; height: 8px; border-radius: 9999px; background: #dcfce7; overflow: hidden; }
+    .cc-loader-barre { position: absolute; top: 0; left: 0; height: 100%; width: 40%; border-radius: 9999px;
+        background: linear-gradient(90deg, #15803d, #16a34a 50%, #4ade80); animation: cc-progression 1.5s ease-in-out infinite; }
+    @keyframes cc-barre { 0%, 100% { transform: scaleY(.6); } 50% { transform: scaleY(1); } }
+    @keyframes cc-trace { 0%, 100% { stroke-dashoffset: 120; } 50% { stroke-dashoffset: 0; } }
+    @keyframes cc-progression { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) {
+        .cc-loader-icone span, .cc-loader-icone path { animation: none; }
+        .cc-loader-barre { animation-duration: 3s; }
+    }
+</style>
+<div id="page-loader" role="status" aria-live="polite">
+    <div class="cc-loader-carte">
+        <img src="{% static 'CarsCosts/CarsCostTitre.png' %}" alt="CarsCosts" class="cc-loader-logo">
+        <div class="cc-loader-icone" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <svg viewBox="0 0 72 72"><path d="M8 50 C26 22, 44 60, 64 26"/></svg>
+        </div>
+        <p class="cc-loader-texte">{% trans "Chargement des données…" %}</p>
+        <div class="cc-loader-piste"><div class="cc-loader-barre"></div></div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<!-- MAIN -->
+<main class="flex-1 w-full m-0 overflow-x-hidden box-border px-[30px]">
+    <div class="w-full max-w-full overflow-x-hidden">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+<br>
+<br>
+
+<!-- FOOTER -->
+<footer class="bg-[#DBDFFD] w-full text-black py-4 mt-auto overflow-x-hidden">
+    <div class="text-center text-sm px-[5px]">
+        &copy; {% now "Y" %} www.CarsCosts.com {% trans "Tous droits réservés." %}
+        · <a href="{% url 'politique_cookies' %}" class="hover:underline">{% trans "Politique cookies" %}</a>
+        · <a href="#" data-cc-gerer class="hover:underline">{% trans "Gérer les cookies" %}</a>
+    </div>
+</footer>
+
+<!-- JS : loader -->
+<script>
+    window.addEventListener("load", function () {
+        const loader = document.getElementById("page-loader");
+        if (!loader) return;
+        loader.classList.add("cc-loader-hide");
+        setTimeout(() => loader.remove(), 300);
+    });
+</script>
+
+<!-- JS : retour arrière + messages -->
+<script>
+    window.addEventListener("pageshow", function () {
+        // La page ?saved=1 / ?deleted=1 est en train de repartir : on ne touche à rien
+        if (window.__goingBack) return;
+
+        // 1) Retour arrière : on recharge pour avoir des données à jour
+        if (sessionStorage.getItem("reloadAfterBack") === "1") {
+            sessionStorage.removeItem("reloadAfterBack");
+            window.location.reload();
+            return;
+        }
+
+        // 2) Affichage des messages
+        const raw = sessionStorage.getItem("flashMessages");
+        if (!raw) return;
+
+        let data;
+        try { data = JSON.parse(raw); } catch (e) {
+            sessionStorage.removeItem("flashMessages");
+            return;
+        }
+
+        // Compatibilité avec l'ancien format (tableau simple)
+        const messages = Array.isArray(data) ? data : (data.messages || []);
+        const target   = Array.isArray(data) ? null : data.target;
+
+        // Message destiné à une autre page : on le laisse en attente
+        if (target && target !== window.location.pathname) return;
+
+        sessionStorage.removeItem("flashMessages");
+
+        let container = document.getElementById("flash-messages");
+        if (!container) {
+            const main = document.querySelector("main");
+            if (!main) return;
+            container = document.createElement("div");
+            container.id = "flash-messages";
+            container.className = "w-full space-y-2 mb-4";
+            const h1 = main.querySelector("h1");
+            h1 ? h1.insertAdjacentElement("afterend", container)
+               : main.firstElementChild.prepend(container);
+        }
+
+        const colors = {
+            success: "bg-green-100 border-green-300 text-green-800",
+            error:   "bg-red-100 border-red-300 text-red-800",
+            warning: "bg-yellow-100 border-yellow-300 text-yellow-800",
+            info:    "bg-blue-100 border-blue-300 text-blue-800",
+        };
+
+        messages.forEach(function (m) {
+            const div = document.createElement("div");
+            div.className = "w-full flex items-center justify-between rounded border px-4 py-3 text-sm "
+                          + (colors[m.tags] || colors.info);
+            const span = document.createElement("span");
+            span.textContent = m.text;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.innerHTML = "&times;";
+            btn.className = "ml-4 font-bold";
+            btn.onclick = () => div.remove();
+            div.append(span, btn);
+            container.appendChild(div);
+        });
+    });
+</script>
+
+<!-- ================================================== -->
+<!-- BOÎTE DE CONFIRMATION (remplace confirm() du navigateur)
+     Usage : data-confirm="Message" sur un bouton submit, un lien ou un <form>.
+     Optionnel : data-confirm-titre, data-confirm-ok, data-confirm-style="vert|bleu|rouge" -->
+<!-- ================================================== -->
+<div id="cc-confirm" class="cc-confirm" role="dialog" aria-modal="true" aria-labelledby="cc-confirm-titre" hidden>
+    <div class="cc-confirm-fond" data-cc-annuler></div>
+    <div class="cc-confirm-boite">
+        <div class="cc-confirm-entete">
+            <img src="{% static 'CarsCosts/CarsCostTitre.png' %}" alt="CarsCosts" width="140">
+        </div>
+        <h2 id="cc-confirm-titre" class="cc-confirm-titre">{% trans "Confirmation" %}</h2>
+        <p id="cc-confirm-message" class="cc-confirm-message"></p>
+        <div class="cc-confirm-actions">
+            <button type="button" class="cc-btn cc-btn-annuler" data-cc-annuler>{% trans "Annuler" %}</button>
+            <button type="button" class="cc-btn cc-btn-bleu" id="cc-confirm-ok">{% trans "Confirmer" %}</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .cc-confirm { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .cc-confirm[hidden] { display: none; }
+    .cc-confirm-fond { position: absolute; inset: 0; background: rgba(30, 58, 138, 0.35); }
+    .cc-confirm-boite {
+        position: relative; width: 100%; max-width: 460px; background: #fff; border-radius: 0.75rem;
+        box-shadow: 0 20px 40px rgba(30, 58, 138, 0.25); padding: 24px; border-top: 6px solid #DBDFFD;
+        animation: cc-apparition 0.15s ease-out;
+    }
+    .cc-confirm-entete { display: flex; justify-content: center; margin-bottom: 12px; }
+    .cc-confirm-titre { font-size: 1.125rem; font-weight: 700; color: #111827; margin: 0 0 8px; }
+    .cc-confirm-message { color: #4b5563; margin: 0 0 20px; line-height: 1.5; white-space: pre-line; }
+    .cc-confirm-actions { display: flex; gap: 12px; }
+    .cc-btn { flex: 1; padding: 10px 16px; border-radius: 0.25rem; font-weight: 600; border: 0; cursor: pointer; transition: background-color 0.3s; }
+    .cc-btn-annuler { background: #d1d5db; color: #000; }
+    .cc-btn-annuler:hover { background: #9ca3af; }
+    .cc-btn-bleu { background: #1d4ed8; color: #fff; }
+    .cc-btn-bleu:hover { background: #60a5fa; }
+    .cc-btn-vert { background: #16a34a; color: #fff; }
+    .cc-btn-vert:hover { background: #22c55e; }
+    .cc-btn-rouge { background: #b91c1c; color: #fff; }
+    .cc-btn-rouge:hover { background: #f87171; }
+    @keyframes cc-apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+
+<script>
+(function () {
+    const boite = document.getElementById("cc-confirm");
+    const titre = document.getElementById("cc-confirm-titre");
+    const message = document.getElementById("cc-confirm-message");
+    const ok = document.getElementById("cc-confirm-ok");
+    const titreDefaut = titre.textContent;
+    const okDefaut = ok.textContent;
+    let action = null;
+    let focusAvant = null;
+
+    function fermer() {
+        boite.hidden = true;
+        action = null;
+        if (focusAvant) focusAvant.focus();
+    }
+
+    // window.ccConfirmer(message, callback, {titre, ok, style})
+    window.ccConfirmer = function (texte, callback, options) {
+        options = options || {};
+        focusAvant = document.activeElement;
+        titre.textContent = options.titre || titreDefaut;
+        message.textContent = texte;
+        ok.textContent = options.ok || okDefaut;
+        ok.className = "cc-btn cc-btn-" + (options.style || "bleu");
+        action = callback;
+        boite.hidden = false;
+        ok.focus();
+    };
+
+    ok.addEventListener("click", function () {
+        const a = action;
+        fermer();
+        if (a) a();
+    });
+    boite.querySelectorAll("[data-cc-annuler]").forEach((el) => el.addEventListener("click", fermer));
+    document.addEventListener("keydown", function (e) {
+        if (!boite.hidden && e.key === "Escape") fermer();
+    });
+
+    function options(el) {
+        return { titre: el.dataset.confirmTitre, ok: el.dataset.confirmOk, style: el.dataset.confirmStyle };
+    }
+
+    // Boutons et liens avec data-confirm
+    document.addEventListener("click", function (e) {
+        const el = e.target.closest("[data-confirm]");
+        if (!el || el.tagName === "FORM" || el.dataset.ccOk === "1") return;
+        e.preventDefault();
+        window.ccConfirmer(el.dataset.confirm, function () {
+            if (el.tagName === "A") { window.location.href = el.href; return; }
+            const form = el.form || el.closest("form");
+            if (!form) return;
+            el.dataset.ccOk = "1";
+            // requestSubmit garde le name/value du bouton (ex. action=emettre)
+            form.requestSubmit ? form.requestSubmit(el) : el.click();
+            delete el.dataset.ccOk;
+        }, options(el));
+    });
+
+    // Formulaires avec data-confirm
+    document.addEventListener("submit", function (e) {
+        const form = e.target;
+        if (!form.matches("form[data-confirm]") || form.dataset.ccOk === "1") return;
+        e.preventDefault();
+        const bouton = e.submitter;
+        window.ccConfirmer(form.dataset.confirm, function () {
+            form.dataset.ccOk = "1";
+            form.requestSubmit ? form.requestSubmit(bouton || undefined) : form.submit();
+            delete form.dataset.ccOk;
+        }, options(form));
+    }, true);
+})();
+</script>
+
+{% trans 'IBAN valide' as m_valide %}{% trans 'Code pays (2 lettres) suivi de 2 chiffres de contrôle attendu' as m_pays %}{% trans 'Longueur attendue : {n} caractères' as m_longueur %}{% trans 'Clé de contrôle IBAN incorrecte (mod 97)' as m_cle %}
+<script>
+    window.IBAN_MESSAGES = {
+        valide: "{{ m_valide|escapejs }}",
+        pays: "{{ m_pays|escapejs }}",
+        longueur: "{{ m_longueur|escapejs }}",
+        cle: "{{ m_cle|escapejs }}"
+    };
+</script>
+<script src="{% static 'js/iban.js' %}?v=1"></script>
+<script>
+    window.ERREURS_FORM_MESSAGES = {
+        titre: "{% trans 'Veuillez corriger les champs suivants :' as t %}{{ t|escapejs }}",
+        champ: "{% trans 'Champ' as t %}{{ t|escapejs }}"
+    };
+</script>
+<script src="{% static 'js/erreurs_formulaire.js' %}?v=1"></script>
+{% url 'piece:api_recherche' as api_pieces %}{% url 'piece:api_codes_intervention' as api_codes_pieces %}
+{% if api_pieces and request.user.is_authenticated %}
+<script>
+    window.PIECES_INTERVENTION = {
+        api: "{{ api_pieces|escapejs }}",
+        apiCodes: "{{ api_codes_pieces|escapejs }}",
+        messages: {
+            label: "{{ _('OEM / EAN')|escapejs }}",
+            placeholder: "{{ _('Scanner ou saisir le code')|escapejs }}",
+            chercher: "{{ _('Chercher')|escapejs }}",
+            trouvee: "{{ _('Pièce trouvée :')|escapejs }}",
+            stock: "{{ _('stock')|escapejs }}",
+            inconnue: "{{ _('Code inconnu : la pièce sera créée au catalogue à l’enregistrement.')|escapejs }}",
+            fabricantAbsent: "{{ _('fabricant « %s » absent de la liste')|escapejs }}",
+            debitee: "{{ _('déjà débitée du stock (facture émise)')|escapejs }}"
+        }
+    };
+</script>
+<script src="{% static 'js/pieces_intervention.js' %}?v=6"></script>
+<script src="{% static 'js/quantite_prix.js' %}?v=1"></script>
+<script src="{% static 'js/tva.js' %}?v=1"></script>
+<script>
+    window.MDP_MESSAGES = {
+        longueur: "{% trans 'Au moins 12 caractères' as t %}{{ t|escapejs }}",
+        majuscule: "{% trans 'Une majuscule' as t %}{{ t|escapejs }}",
+        minuscule: "{% trans 'Une minuscule' as t %}{{ t|escapejs }}",
+        chiffre: "{% trans 'Un chiffre' as t %}{{ t|escapejs }}",
+        special: "{% trans 'Un caractère spécial (! ? @ # $ % & * …)' as t %}{{ t|escapejs }}",
+        identiques: "{% trans 'Les mots de passe sont identiques' as t %}{{ t|escapejs }}",
+        differents: "{% trans 'Les mots de passe ne sont pas identiques' as t %}{{ t|escapejs }}",
+        afficher: "{% trans 'Afficher' as t %}{{ t|escapejs }}",
+        masquer: "{% trans 'Masquer' as t %}{{ t|escapejs }}"
+    };
+</script>
+<script src="{% static 'js/mot_de_passe.js' %}?v=1"></script>
+{% endif %}
+{% include "partials/cookies_banniere.html" %}
+</body>
+</html>

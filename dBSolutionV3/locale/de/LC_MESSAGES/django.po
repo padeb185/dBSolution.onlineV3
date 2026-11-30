@@ -84778,3 +84778,69 @@ msgstr "Erfasste Reifen"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "_START_ bis _END_ von _TOTAL_ Einträgen"
+
+msgid "Freins AV"
+msgstr "Bremsen vorne"
+
+msgid "Freins AR"
+msgstr "Bremsen hinten"
+
+msgid "Pneus AV"
+msgstr "Reifen vorne"
+
+msgid "Pneus AR"
+msgstr "Reifen hinten"
+
+msgid "Petit entretien"
+msgstr "Kleine Inspektion"
+
+msgid "Grand entretien"
+msgstr "Große Inspektion"
+
+msgid "Entretien complet"
+msgstr "Komplette Wartung"
+
+msgid "Type d'entretien"
+msgstr "Wartungsart"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Wartungsart wählen für:"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "Kontrollen und Ölwechsel nach dem Einfahren"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Ölwechsel, Ölfilter, Luftfilter und Kontrollen (ohne Getriebe)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Ölwechsel, Öl-, Kraftstoff-, Luft- und Pollenfilter und Kontrollen (ohne Getriebe)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Frühere Wartungen (vollständiges Formular, mit Getriebe)"
+
+msgid "Retour à la maintenance"
+msgstr "Zurück zur Wartung"
+
+msgid "Entretien boîte manuelle"
+msgstr "Wartung Schaltgetriebe"
+
+msgid "Entretien boîte automatique"
+msgstr "Wartung Automatikgetriebe"
+
+msgid "Entretien boîte"
+msgstr "Getriebewartung"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Ablass, Schraube, Dichtung, Getriebeöl"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Schaltgetriebe"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Automatikgetriebe"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Kontrolle · Austausch · Schaden · Wartung"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Kontrolle · Austausch · Wartung"

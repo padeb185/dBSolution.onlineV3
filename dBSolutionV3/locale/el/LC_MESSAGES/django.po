@@ -84749,3 +84749,69 @@ msgstr "Καταχωρημένα ελαστικά"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "_START_ έως _END_ από _TOTAL_ στοιχεία"
+
+msgid "Freins AV"
+msgstr "Φρένα εμπρός"
+
+msgid "Freins AR"
+msgstr "Φρένα πίσω"
+
+msgid "Pneus AV"
+msgstr "Ελαστικά εμπρός"
+
+msgid "Pneus AR"
+msgstr "Ελαστικά πίσω"
+
+msgid "Petit entretien"
+msgstr "Μικρό σέρβις"
+
+msgid "Grand entretien"
+msgstr "Μεγάλο σέρβις"
+
+msgid "Entretien complet"
+msgstr "Πλήρες σέρβις"
+
+msgid "Type d'entretien"
+msgstr "Τύπος σέρβις"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Επιλέξτε τύπο σέρβις για:"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "Έλεγχοι και αλλαγή λαδιών στο τέλος του στρωσίματος"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Αλλαγή λαδιών, φίλτρο λαδιού, φίλτρο αέρα και έλεγχοι (χωρίς κιβώτιο)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Αλλαγή λαδιών, φίλτρα λαδιού, καυσίμου, αέρα και καμπίνας και έλεγχοι (χωρίς κιβώτιο)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Παλαιότερα σέρβις (πλήρης φόρμα, με κιβώτιο)"
+
+msgid "Retour à la maintenance"
+msgstr "Επιστροφή στη συντήρηση"
+
+msgid "Entretien boîte manuelle"
+msgstr "Σέρβις μηχανικού κιβωτίου"
+
+msgid "Entretien boîte automatique"
+msgstr "Σέρβις αυτόματου κιβωτίου"
+
+msgid "Entretien boîte"
+msgstr "Σέρβις κιβωτίου"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Αποστράγγιση, τάπα, φλάντζα, λάδι κιβωτίου"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Μηχανικό κιβώτιο"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Αυτόματο κιβώτιο"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Έλεγχος · Αντικατάσταση · Βλάβη · Σέρβις"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Έλεγχος · Αντικατάσταση · Σέρβις"

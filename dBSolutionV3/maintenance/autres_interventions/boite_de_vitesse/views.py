@@ -803,10 +803,17 @@ def dashboard_boite_view(request, exemplaire_id):
                 exemplaire_id=exemplaire.id
             )
 
+    # --- Entretiens de boîte (vidange, bouchon, joint, huile) ---
+    from maintenance.entretien.models import Entretien, TypeEntretien
+    total_entretien_boite = Entretien.objects.filter(
+        voiture_exemplaire=exemplaire, type_entretien=TypeEntretien.BOITE_MAN
+    ).count()
+
     # --- CONTEXT ---
     context.update({
         "exemplaire": exemplaire,
         "types_maintenance": TYPES_MAINTENANCE,
+        "total_entretien_boite": total_entretien_boite,
 
         "total_boite": total_boite,
         "total_remplacement_boite": total_remplacement_boite,

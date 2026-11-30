@@ -62,7 +62,7 @@
         </div>
     </div>
 
-    <form method="post" id="metrologie-form" class="space-y-4" novalidate>
+    <form method="post" id="metrologie-form" class="form-2col space-y-4" novalidate>
         {% csrf_token %}
         {{ cylindres_fs.management_form }}
         {{ manetons_fs.management_form }}

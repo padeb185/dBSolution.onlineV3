@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Entretien" %}{% endblock %}
+
+{% block content %}
+
+<div class="p-6">
+<br>
+<h1 class="text-2xl font-bold mb-6 flex flex-col md:flex-row md:items-center gap-3">
+    <div class="flex items-center gap-3">
+
+        <img src="{% static 'icons/entretien.png' %}"
+             alt="Entretien"
+             class="w-16 h-16">
+
+        <div class="flex items-center gap-2">
+
+             {% trans "Choisir le type d'entretien pour :" %}
+
+            {% static 'images/marques/' as marques_path %}
+
+            <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                 alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
+                 class="w-20 h-20 object-contain">
+
+            <span class="font-semibold">
+                {{ exemplaire.voiture_modele.nom_modele }}
+
+                {% if exemplaire.voiture_modele.nom_variante %}
+                    {{ exemplaire.voiture_modele.nom_variante }}
+                {% endif %}
+            </span>
+
+        </div>
+    </div>
+
+    {% include "maintenance/partials/plaque.html" %}
+</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+
+    <a href="{% url 'rodage:rodage_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Rodage" %}</h2>
+            <p class="text-gray-500 text-sm mb-2">{% trans "Contrôles et vidange de fin de rodage" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_rodage }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/rodage.png' %}" alt="Rodage" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'entretien:entretien_list' exemplaire.id %}?type=PETIT" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Petit entretien" %}</h2>
+            <p class="text-gray-500 text-sm mb-2">{% trans "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_petit }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/huile-moteur.png' %}" alt="Petit entretien" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'entretien:entretien_list' exemplaire.id %}?type=GRAND" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Grand entretien" %}</h2>
+            <p class="text-gray-500 text-sm mb-2">{% trans "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_grand }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/filtre-a-air.png' %}" alt="Grand entretien" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    {% if total_complet %}
+    <a href="{% url 'entretien:entretien_list' exemplaire.id %}?type=COMPLET" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Entretien complet" %}</h2>
+            <p class="text-gray-500 text-sm mb-2">{% trans "Anciens entretiens (formulaire complet, boîte incluse)" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_complet }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/entretien.png' %}" alt="Entretien complet" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+    {% endif %}
+
+    </div>
+
+    <div class="mt-8">
+        <a href="{% url 'maintenance:choisir_type' exemplaire.id %}" class="text-blue-700 hover:underline">← {% trans "Retour à la maintenance" %}</a>
+    </div>
+</div>
+
+{% endblock %}

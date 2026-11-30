@@ -8,7 +8,7 @@
     {% if plan %}{% trans "Modifier le plan de câblage" as titre %}{% else %}{% trans "Nouveau plan de câblage" as titre %}{% endif %}
     {% include "plan_cablage/_entete.html" with titre=titre %}
     {% include "partials/messages.html" %}
-    <form method="post" class="pc-carte space-y-4">
+    <form method="post" class="form-2col pc-carte space-y-4">
         {% csrf_token %}
         {% for field in form %}
             <div>

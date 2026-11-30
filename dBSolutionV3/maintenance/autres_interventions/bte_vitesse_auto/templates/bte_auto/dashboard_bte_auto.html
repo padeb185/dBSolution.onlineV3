@@ -39,6 +39,19 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
 
+<!-- Carte entretien de boîte (vidange, bouchon, joint, huile) -->
+  <a href="{% url 'entretien:entretien_list' exemplaire.id %}?type=BOITE_AUTO"
+     class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+    <div>
+      <h2 class="text-lg font-semibold mb-1">{% trans "Entretien boîte" %}</h2>
+      <p class="text-xs text-gray-500 mb-1">{% trans "Vidange, bouchon, joint, huile de boîte" %}</p>
+      <p class="text-gray-600 text-sm">
+        {% trans "Nombre total :" %} <span class="font-bold">{{ total_entretien_boite }}</span>
+      </p>
+    </div>
+    <img src="{% static 'icons/huile-boite.png' %}" alt="{% trans 'Entretien boîte' %}" style="width:60px; height:60px;">
+  </a>
+
 <!-- Carte -->
   <a href="{% url 'bte_auto:bte_auto_list' exemplaire.id %}"
      class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">

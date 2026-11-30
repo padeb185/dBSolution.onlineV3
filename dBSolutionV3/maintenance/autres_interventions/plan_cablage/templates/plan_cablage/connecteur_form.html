@@ -10,7 +10,7 @@
     {% include "partials/messages.html" %}
     <p class="mb-4"><strong>{{ plan.nom_boitier }}</strong>{% if plan.nom %} – {{ plan.nom }}{% endif %} <span class="pc-badge {{ plan.type_cablage }}">{{ plan.get_type_cablage_display }}</span></p>
 
-    <form method="post" id="form-connecteur">
+    <form method="post" id="form-connecteur" class="form-2col">
         {% csrf_token %}
         {% if form.non_field_errors or fils.non_form_errors %}
             <div class="pc-carte" style="background:#fee2e2;color:#991b1b">{{ form.non_field_errors }}{{ fils.non_form_errors }}</div>

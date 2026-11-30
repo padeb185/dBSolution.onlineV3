@@ -37,6 +37,48 @@
             max-width: 100%;
         }
     </style>
+    <!-- Formulaires de maintenance : champs sur deux colonnes -->
+    <style>
+        form.form-2col,
+        form.form-2col div:has(> div.mb-4 > label):not(.mb-4) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1.5rem;
+            align-items: start;
+        }
+        form.form-2col > *,
+        form.form-2col div:has(> div.mb-4 > label):not(.mb-4) > * {
+            grid-column: 1 / -1;          /* titres, séparateurs, boutons : pleine largeur */
+        }
+        form.form-2col > div.mb-4:not(:has(textarea)),
+        form.form-2col div:has(> div.mb-4 > label):not(.mb-4) > div.mb-4:not(:has(textarea)) {
+            grid-column: auto;            /* un champ = une colonne */
+        }
+        form.form-2col > div.mb-4 { margin-top: 0; }
+        /* Espace vertical entre les sections (chaque section commence par un titre h2/h3) */
+        form.form-2col h2,
+        form.form-2col h3 {
+            margin-top: 2.5rem !important;
+            margin-bottom: 1rem !important;
+        }
+        form.form-2col > h2:first-of-type,
+        form.form-2col > h3:first-of-type {
+            margin-top: 0.5rem !important;
+        }
+        /* Boîte blanche des formulaires de maintenance : largeur doublée (36rem -> 72rem) */
+        .max-w-xl:has(form.form-2col),
+        .max-w-2xl:has(form.form-2col) {
+            max-width: 72rem;
+            width: 100%;
+        }
+        form.form-2col input:not([type=checkbox]):not([type=radio]),
+        form.form-2col select,
+        form.form-2col textarea { width: 100%; }
+        @media (max-width: 767px) {
+            form.form-2col,
+            form.form-2col div:has(> div.mb-4 > label):not(.mb-4) { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 
 <body class="bg-[#DBDFFD] min-h-screen flex flex-col m-0 p-0 overflow-x-hidden">

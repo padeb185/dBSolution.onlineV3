@@ -84674,3 +84674,69 @@ msgstr "Neumáticos registrados"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "Mostrando _START_ a _END_ de _TOTAL_ elementos"
+
+msgid "Freins AV"
+msgstr "Frenos del."
+
+msgid "Freins AR"
+msgstr "Frenos tras."
+
+msgid "Pneus AV"
+msgstr "Neumáticos del."
+
+msgid "Pneus AR"
+msgstr "Neumáticos tras."
+
+msgid "Petit entretien"
+msgstr "Mantenimiento básico"
+
+msgid "Grand entretien"
+msgstr "Mantenimiento completo"
+
+msgid "Entretien complet"
+msgstr "Mantenimiento integral"
+
+msgid "Type d'entretien"
+msgstr "Tipo de mantenimiento"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Elija el tipo de mantenimiento para:"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "Controles y cambio de aceite al final del rodaje"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Cambio de aceite, filtro de aceite, filtro de aire y controles (sin caja de cambios)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Cambio de aceite, filtros de aceite, combustible, aire y polen y controles (sin caja de cambios)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Mantenimientos anteriores (formulario completo, caja incluida)"
+
+msgid "Retour à la maintenance"
+msgstr "Volver al mantenimiento"
+
+msgid "Entretien boîte manuelle"
+msgstr "Mantenimiento caja manual"
+
+msgid "Entretien boîte automatique"
+msgstr "Mantenimiento caja automática"
+
+msgid "Entretien boîte"
+msgstr "Mantenimiento de la caja"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Vaciado, tapón, junta, aceite de caja"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Caja de cambios manual"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Caja de cambios automática"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Control · Sustitución · Avería · Mantenimiento"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Control · Sustitución · Mantenimiento"

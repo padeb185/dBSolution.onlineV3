@@ -18,6 +18,7 @@
 
                 <span>
                     {% trans "Modifier l'entretien" %}
+                    {% if form.type_entretien != 'COMPLET' %}— {{ form.libelle_type }}{% endif %}
                 </span>
             </div>
 
@@ -217,7 +218,7 @@
         method="POST"
         id="entretien-form"
         data-km-reference="{{ km_reference }}"
-        class="space-y-4"
+        class="form-2col space-y-4"
     >
         {% csrf_token %}
 
@@ -275,6 +276,7 @@
 
 
 
+        {% if not form.seulement_boite %}
         <!-- Section Moteur -->
           <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/engine.png' %}" alt="entretien moteur"
@@ -422,6 +424,7 @@
             <br>
 
 
+        {% endif %}{# fin moteur (absent de l'entretien de boîte) #}
          <!-- Section filtre -->
           <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/filtre-a-air.png' %}" alt="Filtres"
@@ -463,6 +466,7 @@
 
 
 
+        {% if not form.sans_boite %}
         <!-- Section Boite -->
          <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="entretien de la boite de vitesse"
@@ -606,7 +610,10 @@
             {% endif %}
         {% endfor %}
             <br>
+        {% endif %}{# fin boîte de vitesse (absente du petit / grand entretien) #}
 
+        {% if not form.seulement_boite %}
+        {% if not form.sans_pont %}
          <!-- Section Pont -->
           <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/pont.png' %}" alt="entretien du pont arrière"
@@ -751,6 +758,7 @@
         {% endfor %}
             <br>
 
+        {% endif %}{# fin pont (absent du petit entretien) #}
         <!-- Section filtre -->
            <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/bougies.png' %}" alt="Bougies"
@@ -1392,6 +1400,7 @@
         <br>
 
 
+        {% endif %}{# fin pont / bougies / liquides / phares / pneus #}
            <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/pays.png' %}" alt="pays"
                   class="w-20 h-20">

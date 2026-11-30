@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+
+<div class="p-6">
+<br>
+<h1 class="text-2xl font-bold mb-6 flex flex-col md:flex-row md:items-center gap-3">
+    <div class="flex items-center gap-3">
+
+        <img src="{% static 'icons/checkup.png' %}"
+             alt="Maintenance"
+             class="w-16 h-16">
+
+        <div class="flex items-center gap-2">
+
+             {% trans "Choisir le type de maintenance pour :" %}
+
+            {% static 'images/marques/' as marques_path %}
+
+            <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                 alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
+                 class="w-20 h-20 object-contain">
+
+            <span class="font-semibold">
+                {{ exemplaire.voiture_modele.nom_modele }}
+
+                {% if exemplaire.voiture_modele.nom_variante %}
+                    {{ exemplaire.voiture_modele.nom_variante }}
+                {% endif %}
+            </span>
+
+        </div>
+    </div>
+
+    {% include "maintenance/partials/plaque.html" %}
+</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+
+    {% if is_checkup_allowed %}
+
+    <a href="{% url 'check_up:checkup_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Checkup" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_checkup }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/checkup.png' %}" alt="Checkup" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'checkup_track:checkup_track_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Checkup Piste" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_checkup_track }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/checkup_track.png' %}" alt="Checkup Track" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'entretien:entretien_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Entretien" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_entretien }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/entretien.png' %}" alt="Entretien" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'systeme_freinage:dashboard_freinage' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Freins" %}</h2>
+            <p class="text-xs text-gray-500 mb-1">{% trans "Contrôle, nettoyage, tambours, frein à main, rénovation des mâchoires" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_freins }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/freins.png' %}" alt="Freins" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'pneus:pneus_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Pneus" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_pneus }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/pneus.png' %}" alt="Pneus" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'esthetique:dashboard_esthetique' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-1">{% trans "Esthétique" %}</h2>
+            <p class="text-xs text-gray-500 mb-1">{% trans "Nettoyage, décontamination, polish, cire, céramique" %}</p>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_esthetique }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/esthetique.png' %}" alt="{% trans 'Esthétique' %}" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'nettoyage_interieur:nettoyage_int_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Nettoyage intérieur" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_nettoyage_interieur }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/nettoyage_int.png' %}" alt="Nettoyage intérieur" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'niveaux:niveaux_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Niveaux" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_niveaux }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/niveaux.png' %}" alt="Niveaux" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'autres_interventions:choisir_autre' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Autres interventions" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_autres }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/autres.png' %}" alt="Autres interventions" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'jeux_pieces:jeux_pieces_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Controle des jeux" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_jeux_pieces }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/pieces-de-voiture.png' %}" alt="Jeux Pièces" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'silent_blocs:silent_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Controle des silent blocs" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_silent }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/silent.png' %}" alt="Silent Bloc" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'carrosserie_interne:carrosserie_interne_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Carrosserie" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_carrosserie_interne }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/carrosserie.png' %}" alt="Carrosserie" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'essuyage:essuyage_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Essuyage" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_essuyage }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/essuyage.png' %}" alt="Essuyage" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    <a href="{% url 'eclairage:eclairage_list' exemplaire.id %}" class="bg-white shadow-md rounded-lg p-6 min-h-[130px] flex items-center justify-between transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div class="flex-1">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Éclairage" %}</h2>
+            <p class="text-gray-600">{% trans "Nombre total :" %} <span class="font-bold">{{ total_eclairage }}</span></p>
+        </div>
+        <div class="w-[70px] flex justify-center">
+            <img src="{% static 'icons/phares.png' %}" alt="eclairage" class="w-[60px] h-[60px] object-contain">
+        </div>
+    </a>
+
+    {% endif %}
+
+</div>
+ <div class="mt-10">
+
+        <a
+            href="{% url 'home' %}"
+            class="block rounded bg-blue-700 px-5 py-4 text-center font-semibold text-white hover:bg-blue-400"
+        >
+            {% trans "Retour au tableau de bord" %}
+        </a>
+
+    </div>
+</div>
+{% endblock %}

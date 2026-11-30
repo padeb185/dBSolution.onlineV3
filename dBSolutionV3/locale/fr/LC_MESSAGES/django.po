@@ -81728,3 +81728,69 @@ msgstr "Pneus enregistrés"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+
+msgid "Freins AV"
+msgstr "Freins AV"
+
+msgid "Freins AR"
+msgstr "Freins AR"
+
+msgid "Pneus AV"
+msgstr "Pneus AV"
+
+msgid "Pneus AR"
+msgstr "Pneus AR"
+
+msgid "Petit entretien"
+msgstr "Petit entretien"
+
+msgid "Grand entretien"
+msgstr "Grand entretien"
+
+msgid "Entretien complet"
+msgstr "Entretien complet"
+
+msgid "Type d'entretien"
+msgstr "Type d'entretien"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Choisir le type d'entretien pour :"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "Contrôles et vidange de fin de rodage"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Anciens entretiens (formulaire complet, boîte incluse)"
+
+msgid "Retour à la maintenance"
+msgstr "Retour à la maintenance"
+
+msgid "Entretien boîte manuelle"
+msgstr "Entretien boîte manuelle"
+
+msgid "Entretien boîte automatique"
+msgstr "Entretien boîte automatique"
+
+msgid "Entretien boîte"
+msgstr "Entretien boîte"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Vidange, bouchon, joint, huile de boîte"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Boîte de vitesse manuelle"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Boîte de vitesse automatique"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Contrôle · Remplacement · Casse · Entretien"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Contrôle · Remplacement · Entretien"

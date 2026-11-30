@@ -16,7 +16,7 @@
 
         <div class="flex items-center gap-2">
 
-            {% trans "Entretien pour :" %}
+            {% if libelle_type %}{{ libelle_type }} —{% endif %} {% trans "Entretien pour :" %}
 
             {% static 'images/marques/' as marques_path %}
 
@@ -46,9 +46,9 @@
 <br>
 {% if is_checkup_allowed %}
 <div>
-    <a href="{% url 'entretien:entretien_check_view' exemplaire.id %}"
+    <a href="{% url 'entretien:entretien_check_view' exemplaire.id %}{% if type_entretien %}?type={{ type_entretien }}{% endif %}"
        class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
-        {% trans "Ajouter un entretien" %}
+        {% if libelle_type %}{% trans "Ajouter" %} : {{ libelle_type|lower }}{% else %}{% trans "Ajouter un entretien" %}{% endif %}
     </a>
 </div>
 {% endif %}

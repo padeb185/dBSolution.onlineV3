@@ -84727,3 +84727,69 @@ msgstr "Geregistreerde banden"
 
 msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
 msgstr "_START_ tot _END_ van _TOTAL_ items"
+
+msgid "Freins AV"
+msgstr "Remmen voor"
+
+msgid "Freins AR"
+msgstr "Remmen achter"
+
+msgid "Pneus AV"
+msgstr "Banden voor"
+
+msgid "Pneus AR"
+msgstr "Banden achter"
+
+msgid "Petit entretien"
+msgstr "Kleine onderhoudsbeurt"
+
+msgid "Grand entretien"
+msgstr "Grote onderhoudsbeurt"
+
+msgid "Entretien complet"
+msgstr "Volledig onderhoud"
+
+msgid "Type d'entretien"
+msgstr "Type onderhoud"
+
+msgid "Choisir le type d'entretien pour :"
+msgstr "Kies het type onderhoud voor:"
+
+msgid "Contrôles et vidange de fin de rodage"
+msgstr "Controles en olie verversen na het inrijden"
+
+msgid "Vidange, filtre à huile, filtre à air et contrôles (sans boîte de vitesse)"
+msgstr "Olie verversen, oliefilter, luchtfilter en controles (zonder versnellingsbak)"
+
+msgid "Vidange, filtres à huile, carburant, air et pollen et contrôles (sans boîte de vitesse)"
+msgstr "Olie verversen, olie-, brandstof-, lucht- en pollenfilter en controles (zonder versnellingsbak)"
+
+msgid "Anciens entretiens (formulaire complet, boîte incluse)"
+msgstr "Eerdere onderhoudsbeurten (volledig formulier, incl. versnellingsbak)"
+
+msgid "Retour à la maintenance"
+msgstr "Terug naar onderhoud"
+
+msgid "Entretien boîte manuelle"
+msgstr "Onderhoud handgeschakelde bak"
+
+msgid "Entretien boîte automatique"
+msgstr "Onderhoud automatische bak"
+
+msgid "Entretien boîte"
+msgstr "Onderhoud versnellingsbak"
+
+msgid "Vidange, bouchon, joint, huile de boîte"
+msgstr "Aftappen, plug, pakking, versnellingsbakolie"
+
+msgid "Boîte de vitesse manuelle"
+msgstr "Handgeschakelde versnellingsbak"
+
+msgid "Boîte de vitesse automatique"
+msgstr "Automatische versnellingsbak"
+
+msgid "Contrôle · Remplacement · Casse · Entretien"
+msgstr "Controle · Vervanging · Defect · Onderhoud"
+
+msgid "Contrôle · Remplacement · Entretien"
+msgstr "Controle · Vervanging · Onderhoud"

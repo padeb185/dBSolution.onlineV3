@@ -34,7 +34,37 @@ class NiveauxEtat(models.TextChoices):
 
 
 
+class TypeEntretien(models.TextChoices):
+    PETIT = "PETIT", _("Petit entretien")
+    GRAND = "GRAND", _("Grand entretien")
+    COMPLET = "COMPLET", _("Entretien complet")
+    BOITE_MAN = "BOITE_MAN", _("Entretien boîte manuelle")
+    BOITE_AUTO = "BOITE_AUTO", _("Entretien boîte automatique")
+
+
+# Types « entretien de boîte » : seule la boîte (vidange, bouchon, joint, huile, filtre) est affichée
+TYPES_BOITE = (TypeEntretien.BOITE_MAN, TypeEntretien.BOITE_AUTO)
+
+
+# Champs retirés du formulaire selon le type (petit / grand entretien : sans boîte de vitesse)
+CHAMPS_BOITE = ("boite_", "filtre_huile_bte")
+CHAMPS_GRAND_SEULEMENT = ("filtre_a_carburant", "filtre_habitacle")
+# Champs retirés d'un entretien de boîte (tout ce qui n'est pas la boîte)
+CHAMPS_HORS_BOITE = (
+    "moteur_", "filtre_huile", "filtre_a_", "filtre_habitacle", "bougies", "pont_",
+    "lave_glace_", "frein_liquide_", "refroidissement_liquide_", "liquide_direction_",
+    "phares_", "pneu_pression_", "serrage_roues",
+)
+
+
 class Entretien(TechnicienMixin, models.Model):
+
+    type_entretien = models.CharField(
+        max_length=10,
+        choices=TypeEntretien.choices,
+        default=TypeEntretien.COMPLET,
+        verbose_name=_("Type d'entretien"),
+    )
 
 
     pays = models.CharField(

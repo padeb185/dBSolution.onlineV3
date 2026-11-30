@@ -9,7 +9,7 @@
         <div class="flex items-center gap-3">
             <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="{% trans 'Boîte de vitesse' %}" class="w-16 h-16">
             <div class="flex items-center gap-2">
-                {% trans "Choisir une intervention pour :" %}
+                {% trans "Boîte de vitesse" %} — {% trans "Choisir une intervention pour :" %}
                 {% static 'images/marques/' as marques_path %}
                 <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
                      alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
@@ -30,6 +30,8 @@
                class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg">
                 <div>
                     <h2 class="mb-1 text-lg font-semibold">{{ b.label }}</h2>
+                    {% if b.sous_titre %}<p class="text-sm text-gray-700">{{ b.sous_titre }}</p>{% endif %}
+                    {% if b.detail %}<p class="text-xs text-gray-500 mb-1">{{ b.detail }}</p>{% endif %}
                     <p class="text-sm text-gray-600">
                         {% trans "Nombre total :" %} <span class="font-bold">{{ b.total }}</span>
                     </p>
@@ -40,9 +42,9 @@
     </div>
 
     <div class="mt-10">
-        <a href="{% url 'autres_interventions:choisir_autre' exemplaire.id %}"
+        <a href="{% url 'maintenance:choisir_type' exemplaire.id %}"
            class="block rounded bg-blue-700 px-5 py-4 text-center font-semibold text-white hover:bg-blue-400">
-            {% trans "Retour au tableau des interventions" %}
+            {% trans "Retour à la maintenance" %}
         </a>
     </div>
 </div>

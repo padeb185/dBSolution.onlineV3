@@ -1,13 +1,15 @@
 # maintenance/entretien/urls.py
 from django.urls import path
 from .views import EntretienListView, entretien_check_view, modifier_entretien_view, entretien_detail_view, \
-    entretien_pdf_view, delete_entretien_view
+    entretien_pdf_view, delete_entretien_view, choisir_entretien_view
 
 app_name = "entretien"
 
 
 
 urlpatterns = [
+
+    path('entretien/<uuid:exemplaire_id>/choisir/', choisir_entretien_view, name='choisir_entretien'),
 
     path('entretien/<uuid:exemplaire_id>/liste/', EntretienListView.as_view(),name='entretien_list'),
 

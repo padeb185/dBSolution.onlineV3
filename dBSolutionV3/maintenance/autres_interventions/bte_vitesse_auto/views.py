@@ -858,8 +858,14 @@ def dashboard_bte_auto_view(request, exemplaire_id):
     total_bte_auto = ControleBteVitesseAuto.objects.filter(voiture_exemplaire=exemplaire).count()
     total_remplacement_bte_auto = RemplacementBteAuto.objects.filter(voiture_exemplaire=exemplaire).count()
 
+    from maintenance.entretien.models import Entretien, TypeEntretien
+    total_entretien_boite = Entretien.objects.filter(
+        voiture_exemplaire=exemplaire, type_entretien=TypeEntretien.BOITE_AUTO
+    ).count()
+
     return render(request, "bte_auto/dashboard_bte_auto.html", {
         "exemplaire": exemplaire,
+        "total_entretien_boite": total_entretien_boite,
         "total_bte_auto": total_bte_auto,
         "total_remplacement_bte_auto": total_remplacement_bte_auto,
         "total_int_bte_auto": total_bte_auto + total_remplacement_bte_auto,

@@ -14,7 +14,7 @@ from utilisateurs.models import UserLog
 from voiture.voiture_exemplaire.models import VoitureExemplaire
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _, gettext_noop
-from maintenance.entretien.models import Entretien
+from maintenance.entretien.models import Entretien, TypeEntretien
 from maintenance.entretien.forms import EntretienForm
 from django.http import HttpResponse
 from django.template.loader import render_to_string
@@ -54,6 +54,11 @@ class EntretienListView(ListView):
         # Seulement les entretiens du véhicule affiché
         queryset = queryset.filter(voiture_exemplaire_id=self.kwargs.get("exemplaire_id"))
 
+        # Filtre par type (petit / grand / complet) depuis la page « Entretien »
+        type_entretien = (self.request.GET.get("type") or "").upper()
+        if type_entretien in TypeEntretien.values:
+            queryset = queryset.filter(type_entretien=type_entretien)
+
         # Tri par défaut : le plus récent d'abord (aussi sans JavaScript)
         return queryset.order_by(*self.ordering)
 
@@ -77,7 +82,39 @@ class EntretienListView(ListView):
             "magasinier",
         ]
 
+        type_entretien = (self.request.GET.get("type") or "").upper()
+        if type_entretien in TypeEntretien.values:
+            context["type_entretien"] = type_entretien
+            context["libelle_type"] = TypeEntretien(type_entretien).label
+
         return context
+
+
+#----------------------------
+# choix du type d'entretien : rodage, petit entretien, grand entretien
+#----------------------------
+
+@never_cache
+@login_required
+def choisir_entretien_view(request, exemplaire_id):
+    from maintenance.autres_interventions.moteur.rodage.models import Rodage
+
+    tenant = request.user.societe
+    exemplaire = get_object_or_404(
+        VoitureExemplaire.objects.filter(
+            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
+        ),
+        id=exemplaire_id,
+    )
+    entretiens = Entretien.objects.filter(voiture_exemplaire=exemplaire)
+    comptes = {t: entretiens.filter(type_entretien=t).count() for t in TypeEntretien.values}
+    return render(request, "entretien/choisir_entretien.html", {
+        "exemplaire": exemplaire,
+        "total_rodage": Rodage.objects.filter(voiture_exemplaire=exemplaire).count(),
+        "total_petit": comptes[TypeEntretien.PETIT],
+        "total_grand": comptes[TypeEntretien.GRAND],
+        "total_complet": comptes[TypeEntretien.COMPLET],
+    })
 
 
 
@@ -123,6 +160,11 @@ def entretien_check_view(request, exemplaire_id):
 
     maintenance = None
 
+    # Type choisi depuis « Entretien » : PETIT / GRAND (sinon entretien complet, ancien formulaire)
+    type_choisi = (request.GET.get("type") or "").upper()
+    if type_choisi not in TypeEntretien.values:
+        type_choisi = TypeEntretien.COMPLET
+
     # =========================
     # POST
     # =========================
@@ -132,6 +174,7 @@ def entretien_check_view(request, exemplaire_id):
             request.POST,
             user=request.user,
             exemplaire=exemplaire,
+            type_entretien=type_choisi,
         )
 
         if form.is_valid():
@@ -413,7 +456,7 @@ def entretien_check_view(request, exemplaire_id):
                 )
 
                 return redirect(
-                    f"{reverse('entretien:entretien_list', kwargs={'exemplaire_id': exemplaire.id})}?saved=1"
+                    f"{reverse('entretien:entretien_list', kwargs={'exemplaire_id': exemplaire.id})}?saved=1&type={type_choisi}"
                 )
 
 
@@ -464,6 +507,7 @@ def entretien_check_view(request, exemplaire_id):
             instance=entretien,
             user=request.user,
             exemplaire=exemplaire,
+            type_entretien=type_choisi,
         )
 
     # =========================
