@@ -186,6 +186,7 @@
 
     <form method="post" id="fuel-form" class="space-y-4">
         {% csrf_token %}
+        {% include "fuel/partials/lecture_ticket.html" with type="fuel" %}
 
         <h2 class="text-lg font-semibold mb-2">{% trans "Carburant" %}</h2>
         {% for field in form %}

@@ -84924,3 +84924,129 @@ msgstr "Boring × slag"
 
 msgid "Exemple : 10,5 pour 10,5:1"
 msgstr "Voorbeeld: 10,5 voor 10,5:1"
+
+msgid "Annuler et choisir un autre fichier"
+msgstr "Annuleren en een ander bestand kiezen"
+
+#, python-format
+msgid "Attention : l'extrait concerne le compte %(lu)s, pas %(compte_iban)s."
+msgstr "Let op: het uittreksel betreft rekening %(lu)s, niet %(compte_iban)s."
+
+msgid "Aucun mouvement trouvé dans ce fichier."
+msgstr "Geen verrichtingen gevonden in dit bestand."
+
+msgid "CAMT.053 (XML ISO 20022, toutes banques européennes)"
+msgstr "CAMT.053 (XML ISO 20022, alle Europese banken)"
+
+msgid "CODA (banques belges : extrait journalier .cod)"
+msgstr "CODA (Belgische banken: dagelijks uittreksel .cod)"
+
+msgid "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)"
+msgstr "CSV uit internetbankieren (kolommen datum, bedrag of debet / credit, mededeling, tegenpartij)"
+
+msgid "Communication"
+msgstr "Mededeling"
+
+msgid "Déjà importé"
+msgstr "Al geïmporteerd"
+
+msgid "Facture / compte"
+msgstr "Factuur / rekening"
+
+msgid "Fichier"
+msgstr "Bestand"
+
+msgid "Fichier de la banque"
+msgstr "Bankbestand"
+
+msgid "Fichier trop volumineux (10 Mo maximum)."
+msgstr "Bestand te groot (maximaal 10 MB)."
+
+msgid "Format de fichier non reconnu (CODA, CAMT.053 XML ou CSV attendu)."
+msgstr "Onbekend bestandsformaat (CODA, CAMT.053 XML of CSV verwacht)."
+
+msgid "Importer les mouvements cochés"
+msgstr "De aangevinkte verrichtingen importeren"
+
+msgid "Importer un extrait bancaire"
+msgstr "Een bankuittreksel importeren"
+
+msgid "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)."
+msgstr "Afpunten met klantfacturen kan enkel op de standaard bankrekening (waar factuurbetalingen geboekt worden)."
+
+#, python-format
+msgid "Lecture impossible : %(erreur)s"
+msgstr "Bestand onleesbaar: %(erreur)s"
+
+msgid "Lire le fichier"
+msgstr "Bestand lezen"
+
+msgid "Mouvement bancaire"
+msgstr "Bankverrichting"
+
+msgid "Mouvements"
+msgstr "Verrichtingen"
+
+msgid "Retour au journal du compte"
+msgstr "Terug naar het rekeningdagboek"
+
+msgid "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris."
+msgstr "Niets wordt opgeslagen vóór je het overzicht bevestigt. Een al geïmporteerde verrichting wordt nooit opnieuw opgenomen."
+
+msgid "déjà importé."
+msgstr "al geïmporteerd."
+
+msgid "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)."
+msgstr "zelfde bedrag al in het dagboek binnen ± 3 dagen (waarschijnlijk dubbel, niet aangevinkt)."
+
+msgid "— Pas de facture —"
+msgstr "— Geen factuur —"
+
+#, python-format
+msgid "Extrait importé : %(mvt)s mouvement(s) enregistré(s), %(fact)s paiement(s) de facture rapproché(s)."
+msgstr "Uittreksel geïmporteerd: %(mvt)s verrichting(en) opgeslagen, %(fact)s factuurbetaling(en) afgepunt."
+
+msgid "Référence bancaire"
+msgstr "Bankreferentie"
+
+msgid "Nom de la contrepartie"
+msgstr "Naam tegenpartij"
+
+msgid "Compte de la contrepartie"
+msgstr "Rekening tegenpartij"
+
+msgid "Lu :"
+msgstr "Gelezen:"
+
+msgid "Vérifiez les valeurs avant d'enregistrer."
+msgstr "Controleer de waarden voor het opslaan."
+
+msgid "Lecture de la photo…"
+msgstr "Foto wordt gelezen…"
+
+msgid "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…"
+msgstr "Foto wordt in de browser gelezen (de eerste keer kan het laden enkele seconden duren)…"
+
+msgid "Lecture impossible : réessayez avec une photo plus nette."
+msgstr "Lezen mislukt: probeer opnieuw met een scherpere foto."
+
+msgid "Aucune valeur reconnue sur la photo."
+msgstr "Geen waarde herkend op de foto."
+
+msgid "Photo du ticket ou de l'écran de la borne de recharge"
+msgstr "Foto van het ticket of van het scherm van de laadpaal"
+
+msgid "Photo du ticket ou de l'afficheur de la pompe"
+msgstr "Foto van het ticket of van het display van de pomp"
+
+msgid "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger."
+msgstr "De gelezen waarden (hoeveelheid, prijs, datum, station) vullen het formulier in; u kunt ze aanpassen."
+
+msgid "Photo trop volumineuse (5 Mo maximum)."
+msgstr "Foto te groot (maximaal 5 MB)."
+
+msgid "Aucune photo ni texte à lire."
+msgstr "Geen foto of tekst om te lezen."
+
+msgid "Méthode non autorisée."
+msgstr "Methode niet toegestaan."

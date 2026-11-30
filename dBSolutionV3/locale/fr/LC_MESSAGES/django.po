@@ -81928,3 +81928,129 @@ msgstr "Taux de compression"
 
 msgid "Exemple : 10,5 pour 10,5:1"
 msgstr "Exemple : 10,5 pour 10,5:1"
+
+msgid "Annuler et choisir un autre fichier"
+msgstr "Annuler et choisir un autre fichier"
+
+#, python-format
+msgid "Attention : l'extrait concerne le compte %(lu)s, pas %(compte_iban)s."
+msgstr "Attention : l'extrait concerne le compte %(lu)s, pas %(compte_iban)s."
+
+msgid "Aucun mouvement trouvé dans ce fichier."
+msgstr "Aucun mouvement trouvé dans ce fichier."
+
+msgid "CAMT.053 (XML ISO 20022, toutes banques européennes)"
+msgstr "CAMT.053 (XML ISO 20022, toutes banques européennes)"
+
+msgid "CODA (banques belges : extrait journalier .cod)"
+msgstr "CODA (banques belges : extrait journalier .cod)"
+
+msgid "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)"
+msgstr "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)"
+
+msgid "Communication"
+msgstr "Communication"
+
+msgid "Déjà importé"
+msgstr "Déjà importé"
+
+msgid "Facture / compte"
+msgstr "Facture / compte"
+
+msgid "Fichier"
+msgstr "Fichier"
+
+msgid "Fichier de la banque"
+msgstr "Fichier de la banque"
+
+msgid "Fichier trop volumineux (10 Mo maximum)."
+msgstr "Fichier trop volumineux (10 Mo maximum)."
+
+msgid "Format de fichier non reconnu (CODA, CAMT.053 XML ou CSV attendu)."
+msgstr "Format de fichier non reconnu (CODA, CAMT.053 XML ou CSV attendu)."
+
+msgid "Importer les mouvements cochés"
+msgstr "Importer les mouvements cochés"
+
+msgid "Importer un extrait bancaire"
+msgstr "Importer un extrait bancaire"
+
+msgid "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)."
+msgstr "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)."
+
+#, python-format
+msgid "Lecture impossible : %(erreur)s"
+msgstr "Lecture impossible : %(erreur)s"
+
+msgid "Lire le fichier"
+msgstr "Lire le fichier"
+
+msgid "Mouvement bancaire"
+msgstr "Mouvement bancaire"
+
+msgid "Mouvements"
+msgstr "Mouvements"
+
+msgid "Retour au journal du compte"
+msgstr "Retour au journal du compte"
+
+msgid "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris."
+msgstr "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris."
+
+msgid "déjà importé."
+msgstr "déjà importé."
+
+msgid "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)."
+msgstr "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)."
+
+msgid "— Pas de facture —"
+msgstr "— Pas de facture —"
+
+#, python-format
+msgid "Extrait importé : %(mvt)s mouvement(s) enregistré(s), %(fact)s paiement(s) de facture rapproché(s)."
+msgstr "Extrait importé : %(mvt)s mouvement(s) enregistré(s), %(fact)s paiement(s) de facture rapproché(s)."
+
+msgid "Référence bancaire"
+msgstr "Référence bancaire"
+
+msgid "Nom de la contrepartie"
+msgstr "Nom de la contrepartie"
+
+msgid "Compte de la contrepartie"
+msgstr "Compte de la contrepartie"
+
+msgid "Lu :"
+msgstr "Lu :"
+
+msgid "Vérifiez les valeurs avant d'enregistrer."
+msgstr "Vérifiez les valeurs avant d'enregistrer."
+
+msgid "Lecture de la photo…"
+msgstr "Lecture de la photo…"
+
+msgid "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…"
+msgstr "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…"
+
+msgid "Lecture impossible : réessayez avec une photo plus nette."
+msgstr "Lecture impossible : réessayez avec une photo plus nette."
+
+msgid "Aucune valeur reconnue sur la photo."
+msgstr "Aucune valeur reconnue sur la photo."
+
+msgid "Photo du ticket ou de l'écran de la borne de recharge"
+msgstr "Photo du ticket ou de l'écran de la borne de recharge"
+
+msgid "Photo du ticket ou de l'afficheur de la pompe"
+msgstr "Photo du ticket ou de l'afficheur de la pompe"
+
+msgid "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger."
+msgstr "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger."
+
+msgid "Photo trop volumineuse (5 Mo maximum)."
+msgstr "Photo trop volumineuse (5 Mo maximum)."
+
+msgid "Aucune photo ni texte à lire."
+msgstr "Aucune photo ni texte à lire."
+
+msgid "Méthode non autorisée."
+msgstr "Méthode non autorisée."

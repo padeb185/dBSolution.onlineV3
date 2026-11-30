@@ -157,6 +157,7 @@
 
     <form method="post" id="recharge-form" class="flex flex-col space-y-4">
         {% csrf_token %}
+        {% include "fuel/partials/lecture_ticket.html" with type="recharge" %}
 
 
          {% for field in form %}

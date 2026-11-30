@@ -84482,3 +84482,129 @@ msgstr "Bore × stroke"
 
 msgid "Exemple : 10,5 pour 10,5:1"
 msgstr "Example: 10.5 for 10.5:1"
+
+msgid "Annuler et choisir un autre fichier"
+msgstr "Cancel and choose another file"
+
+#, python-format
+msgid "Attention : l'extrait concerne le compte %(lu)s, pas %(compte_iban)s."
+msgstr "Warning: the statement is for account %(lu)s, not %(compte_iban)s."
+
+msgid "Aucun mouvement trouvé dans ce fichier."
+msgstr "No transactions found in this file."
+
+msgid "CAMT.053 (XML ISO 20022, toutes banques européennes)"
+msgstr "CAMT.053 (ISO 20022 XML, all European banks)"
+
+msgid "CODA (banques belges : extrait journalier .cod)"
+msgstr "CODA (Belgian banks: daily .cod statement)"
+
+msgid "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)"
+msgstr "CSV exported from online banking (date, amount or debit / credit, message, counterparty columns)"
+
+msgid "Communication"
+msgstr "Message"
+
+msgid "Déjà importé"
+msgstr "Already imported"
+
+msgid "Facture / compte"
+msgstr "Invoice / account"
+
+msgid "Fichier"
+msgstr "File"
+
+msgid "Fichier de la banque"
+msgstr "Bank file"
+
+msgid "Fichier trop volumineux (10 Mo maximum)."
+msgstr "File too large (10 MB maximum)."
+
+msgid "Format de fichier non reconnu (CODA, CAMT.053 XML ou CSV attendu)."
+msgstr "Unrecognised file format (CODA, CAMT.053 XML or CSV expected)."
+
+msgid "Importer les mouvements cochés"
+msgstr "Import the ticked transactions"
+
+msgid "Importer un extrait bancaire"
+msgstr "Import a bank statement"
+
+msgid "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)."
+msgstr "Matching with customer invoices is only offered on the default bank account (where invoice payments are booked)."
+
+#, python-format
+msgid "Lecture impossible : %(erreur)s"
+msgstr "Cannot read the file: %(erreur)s"
+
+msgid "Lire le fichier"
+msgstr "Read the file"
+
+msgid "Mouvement bancaire"
+msgstr "Bank transaction"
+
+msgid "Mouvements"
+msgstr "Transactions"
+
+msgid "Retour au journal du compte"
+msgstr "Back to the account journal"
+
+msgid "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris."
+msgstr "Nothing is saved before you confirm the preview. A transaction already imported is never imported again."
+
+msgid "déjà importé."
+msgstr "already imported."
+
+msgid "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)."
+msgstr "same amount already in the journal within ± 3 days (probable duplicate, unticked)."
+
+msgid "— Pas de facture —"
+msgstr "— No invoice —"
+
+#, python-format
+msgid "Extrait importé : %(mvt)s mouvement(s) enregistré(s), %(fact)s paiement(s) de facture rapproché(s)."
+msgstr "Statement imported: %(mvt)s transaction(s) saved, %(fact)s invoice payment(s) matched."
+
+msgid "Référence bancaire"
+msgstr "Bank reference"
+
+msgid "Nom de la contrepartie"
+msgstr "Counterparty name"
+
+msgid "Compte de la contrepartie"
+msgstr "Counterparty account"
+
+msgid "Lu :"
+msgstr "Read:"
+
+msgid "Vérifiez les valeurs avant d'enregistrer."
+msgstr "Check the values before saving."
+
+msgid "Lecture de la photo…"
+msgstr "Reading the photo…"
+
+msgid "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…"
+msgstr "Reading the photo in the browser (the first time, loading can take a few seconds)…"
+
+msgid "Lecture impossible : réessayez avec une photo plus nette."
+msgstr "Could not read it: try again with a sharper photo."
+
+msgid "Aucune valeur reconnue sur la photo."
+msgstr "No value recognised on the photo."
+
+msgid "Photo du ticket ou de l'écran de la borne de recharge"
+msgstr "Photo of the receipt or of the charger screen"
+
+msgid "Photo du ticket ou de l'afficheur de la pompe"
+msgstr "Photo of the receipt or of the pump display"
+
+msgid "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger."
+msgstr "The values read (quantity, price, date, station) fill in the form; you can correct them."
+
+msgid "Photo trop volumineuse (5 Mo maximum)."
+msgstr "Photo too large (5 MB maximum)."
+
+msgid "Aucune photo ni texte à lire."
+msgstr "No photo or text to read."
+
+msgid "Méthode non autorisée."
+msgstr "Method not allowed."

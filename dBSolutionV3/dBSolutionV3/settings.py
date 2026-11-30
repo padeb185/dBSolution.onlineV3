@@ -25,6 +25,10 @@ environ.Env.read_env(BASE_DIR / ".env")
 # ------------------------------------------------------------------------------
 
 SECRET_KEY = env("SECRET_KEY")
+
+# Lecture des tickets carburant / recharge par l'API Claude (vision) ; vide → Tesseract.js dans le navigateur
+ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+ANTHROPIC_MODELE_TICKETS = env("ANTHROPIC_MODELE_TICKETS", default="claude-haiku-5-5")
 # Jamais DEBUG en production : il affiche le code, les variables et les réglages à tout visiteur
 # en cas d'erreur. Activé uniquement si le fichier .env de la machine contient DEBUG=True.
 DEBUG = env.bool("DEBUG", default=False)

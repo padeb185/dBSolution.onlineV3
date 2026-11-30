@@ -84884,3 +84884,129 @@ msgstr "Alesaggio × corsa"
 
 msgid "Exemple : 10,5 pour 10,5:1"
 msgstr "Esempio: 10,5 per 10,5:1"
+
+msgid "Annuler et choisir un autre fichier"
+msgstr "Annulla e scegli un altro file"
+
+#, python-format
+msgid "Attention : l'extrait concerne le compte %(lu)s, pas %(compte_iban)s."
+msgstr "Attenzione: l'estratto riguarda il conto %(lu)s, non %(compte_iban)s."
+
+msgid "Aucun mouvement trouvé dans ce fichier."
+msgstr "Nessun movimento trovato in questo file."
+
+msgid "CAMT.053 (XML ISO 20022, toutes banques européennes)"
+msgstr "CAMT.053 (XML ISO 20022, tutte le banche europee)"
+
+msgid "CODA (banques belges : extrait journalier .cod)"
+msgstr "CODA (banche belghe: estratto giornaliero .cod)"
+
+msgid "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)"
+msgstr "CSV esportato dall'home banking (colonne data, importo o dare / avere, causale, controparte)"
+
+msgid "Communication"
+msgstr "Causale"
+
+msgid "Déjà importé"
+msgstr "Già importato"
+
+msgid "Facture / compte"
+msgstr "Fattura / conto"
+
+msgid "Fichier"
+msgstr "File"
+
+msgid "Fichier de la banque"
+msgstr "File della banca"
+
+msgid "Fichier trop volumineux (10 Mo maximum)."
+msgstr "File troppo grande (massimo 10 MB)."
+
+msgid "Format de fichier non reconnu (CODA, CAMT.053 XML ou CSV attendu)."
+msgstr "Formato di file non riconosciuto (atteso CODA, CAMT.053 XML o CSV)."
+
+msgid "Importer les mouvements cochés"
+msgstr "Importa i movimenti selezionati"
+
+msgid "Importer un extrait bancaire"
+msgstr "Importa un estratto conto"
+
+msgid "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)."
+msgstr "L'abbinamento con le fatture clienti è proposto solo sul conto bancario predefinito (dove sono registrati i pagamenti delle fatture)."
+
+#, python-format
+msgid "Lecture impossible : %(erreur)s"
+msgstr "Lettura impossibile: %(erreur)s"
+
+msgid "Lire le fichier"
+msgstr "Leggi il file"
+
+msgid "Mouvement bancaire"
+msgstr "Movimento bancario"
+
+msgid "Mouvements"
+msgstr "Movimenti"
+
+msgid "Retour au journal du compte"
+msgstr "Torna al giornale del conto"
+
+msgid "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris."
+msgstr "Nulla viene salvato prima della conferma dell'anteprima. Un movimento già importato non viene mai ripreso."
+
+msgid "déjà importé."
+msgstr "già importato."
+
+msgid "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)."
+msgstr "stesso importo già presente nel giornale a ± 3 giorni (probabile doppione, non selezionato)."
+
+msgid "— Pas de facture —"
+msgstr "— Nessuna fattura —"
+
+#, python-format
+msgid "Extrait importé : %(mvt)s mouvement(s) enregistré(s), %(fact)s paiement(s) de facture rapproché(s)."
+msgstr "Estratto importato: %(mvt)s movimento/i salvato/i, %(fact)s pagamento/i di fattura abbinato/i."
+
+msgid "Référence bancaire"
+msgstr "Riferimento bancario"
+
+msgid "Nom de la contrepartie"
+msgstr "Nome della controparte"
+
+msgid "Compte de la contrepartie"
+msgstr "Conto della controparte"
+
+msgid "Lu :"
+msgstr "Letto:"
+
+msgid "Vérifiez les valeurs avant d'enregistrer."
+msgstr "Controlla i valori prima di salvare."
+
+msgid "Lecture de la photo…"
+msgstr "Lettura della foto…"
+
+msgid "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…"
+msgstr "Lettura della foto nel browser (la prima volta il caricamento può richiedere qualche secondo)…"
+
+msgid "Lecture impossible : réessayez avec une photo plus nette."
+msgstr "Lettura impossibile: riprova con una foto più nitida."
+
+msgid "Aucune valeur reconnue sur la photo."
+msgstr "Nessun valore riconosciuto nella foto."
+
+msgid "Photo du ticket ou de l'écran de la borne de recharge"
+msgstr "Foto dello scontrino o dello schermo della colonnina"
+
+msgid "Photo du ticket ou de l'afficheur de la pompe"
+msgstr "Foto dello scontrino o del display della pompa"
+
+msgid "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger."
+msgstr "I valori letti (quantità, prezzo, data, stazione) compilano il modulo; puoi correggerli."
+
+msgid "Photo trop volumineuse (5 Mo maximum)."
+msgstr "Foto troppo grande (massimo 5 MB)."
+
+msgid "Aucune photo ni texte à lire."
+msgstr "Nessuna foto o testo da leggere."
+
+msgid "Méthode non autorisée."
+msgstr "Metodo non consentito."

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Importer un extrait bancaire" %}{% endblock %}
+
+{% block content %}
+<br><br>
+<div class="max-w-7xl mx-auto p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-2 flex items-center gap-4">
+        <img src="{% static 'icons/comptabilite.png' %}" alt="" class="w-16 h-16">
+        <span>{% trans "Importer un extrait bancaire" %}</span>
+    </h1>
+    <p class="text-gray-600 mb-6">{{ compte }} · {{ plan_code }} <span class="font-mono">{{ compte.compte_affiche }}</span>{% if compte.iban %} · {{ compte.iban }}{% endif %}</p>
+
+    {% include "partials/messages.html" %}
+
+    {% if not lignes %}
+    <!-- 1. Envoi du fichier -->
+    <form method="post" enctype="multipart/form-data" class="space-y-4" style="max-width:40rem">
+        {% csrf_token %}
+        <label class="block font-semibold" for="fichier">{% trans "Fichier de la banque" %}</label>
+        <input type="file" name="fichier" id="fichier" required accept=".cod,.coda,.txt,.xml,.csv" class="input border rounded p-2 w-full">
+        <ul class="text-sm text-gray-600 list-disc ml-6">
+            <li>{% trans "CODA (banques belges : extrait journalier .cod)" %}</li>
+            <li>{% trans "CAMT.053 (XML ISO 20022, toutes banques européennes)" %}</li>
+            <li>{% trans "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)" %}</li>
+        </ul>
+        <p class="text-sm text-gray-600">{% trans "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris." %}</p>
+        <button type="submit" class="w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Lire le fichier" %}</button>
+    </form>
+    {% else %}
+    <!-- 2. Aperçu -->
+    <div class="flex flex-wrap gap-4 mb-4 text-sm">
+        <span><strong>{% trans "Fichier" %} :</strong> {{ fichier }} ({{ format }})</span>
+        <span><strong>{% trans "Mouvements" %} :</strong> {{ lignes|length }}</span>
+        <span class="text-green-700"><strong>{% trans "Entrées" %} :</strong> {{ total_entrees|floatformat:"2g" }} €</span>
+        <span class="text-red-700"><strong>{% trans "Sorties" %} :</strong> {{ total_sorties|floatformat:"2g" }} €</span>
+    </div>
+    {% if iban_different %}
+    <div class="bg-yellow-100 text-yellow-900 border border-yellow-300 p-3 rounded mb-4">
+        {% blocktrans with lu=iban_lu compte_iban=compte.iban %}Attention : l'extrait concerne le compte {{ lu }}, pas {{ compte_iban }}.{% endblocktrans %}
+    </div>
+    {% endif %}
+    {% if not compte.par_defaut %}
+    <p class="text-sm text-gray-600 mb-3">{% trans "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)." %}</p>
+    {% endif %}
+    <p class="text-sm text-gray-600 mb-3">
+        <span style="background:#fef9c3;padding:0 4px">{% trans "Jaune" %}</span> : {% trans "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)." %}
+        <span style="background:#e5e7eb;padding:0 4px">{% trans "Gris" %}</span> : {% trans "déjà importé." %}
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="importer">
+        <div class="overflow-x-auto">
+        <table class="min-w-full border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-2"><input type="checkbox" id="tout-cocher" title="{% trans 'Tout cocher' %}"></th>
+                <th class="border px-2 py-2">{% trans "Date" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Montant" %}</th>
+                <th class="border px-2 py-2">{% trans "Contrepartie" %}</th>
+                <th class="border px-2 py-2">{% trans "Communication" %}</th>
+                <th class="border px-2 py-2">{% trans "Facture / compte" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for l in lignes %}
+            <tr style="{% if l.deja %}background:#e5e7eb;color:#6b7280{% elif l.doublon %}background:#fef9c3{% endif %}">
+                <td class="border px-2 py-1 text-center">
+                    {% if l.deja %}✓{% else %}<input type="checkbox" class="case-import" name="importer_{{ forloop.counter0 }}" value="1" {% if l.importer %}checked{% endif %}>{% endif %}
+                </td>
+                <td class="border px-2 py-1 whitespace-nowrap">{{ l.date|date:"d/m/Y" }}</td>
+                <td class="border px-2 py-1 text-right whitespace-nowrap font-semibold {% if l.montant < 0 %}text-red-700{% else %}text-green-700{% endif %}">{{ l.montant|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1">{{ l.contrepartie_nom|default:"—" }}{% if l.contrepartie_iban %}<br><span class="font-mono text-xs text-gray-500">{{ l.contrepartie_iban }}</span>{% endif %}</td>
+                <td class="border px-2 py-1">{{ l.communication|default:l.libelle }}</td>
+                <td class="border px-2 py-1">
+                    {% if l.deja %}{% trans "Déjà importé" %}{% else %}
+                    {% if factures and l.montant > 0 %}
+                    <select name="facture_{{ forloop.counter0 }}" class="border rounded p-1 mb-1 w-full choix-facture">
+                        <option value="">{% trans "— Pas de facture —" %}</option>
+                        {% for f in factures %}
+                        <option value="{{ f.pk }}" {% if f.pk|stringformat:"s" == l.facture_id %}selected{% endif %}>{{ f.numero }} · {{ f.nom_client_courant }} · {{ f.reste_a_payer|floatformat:"2g" }} €</option>
+                        {% endfor %}
+                    </select>
+                    {% endif %}
+                    <select name="contrepartie_{{ forloop.counter0 }}" class="border rounded p-1 w-full choix-contrepartie">
+                        {% for code, intitule in comptes_pcmn %}
+                        <option value="{{ code }}" {% if code == l.contrepartie %}selected{% endif %}>{{ code }} – {{ intitule }}</option>
+                        {% endfor %}
+                    </select>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <div class="flex flex-col md:flex-row gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Importer les mouvements cochés" %}</button>
+            <button type="submit" name="action" value="annuler" formnovalidate class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold">{% trans "Annuler et choisir un autre fichier" %}</button>
+        </div>
+    </form>
+    <script>
+    (function () {
+        var tout = document.getElementById("tout-cocher");
+        if (tout) tout.addEventListener("change", function () {
+            document.querySelectorAll(".case-import").forEach(function (c) { c.checked = tout.checked; });
+        });
+        // Facture choisie : la contrepartie devient 400000 (clients) et n'est plus modifiable
+        document.querySelectorAll(".choix-facture").forEach(function (s) {
+            var c = s.parentElement.querySelector(".choix-contrepartie");
+            function maj() { if (s.value) { c.value = "400000"; c.disabled = true; } else { c.disabled = false; } }
+            s.addEventListener("change", maj); maj();
+        });
+    })();
+    </script>
+    {% endif %}
+
+    <div class="mt-6">
+        <a href="{% url 'compta:compte_journal' compte.pk %}" class="block w-full bg-gray-200 text-black px-5 py-3 rounded hover:bg-gray-300 font-semibold text-center">{% trans "Retour au journal du compte" %}</a>
+    </div>
+</div>
+{% endblock %}

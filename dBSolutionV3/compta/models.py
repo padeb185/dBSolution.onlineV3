@@ -369,6 +369,12 @@ class MouvementTresorerie(models.Model):
     piece = models.CharField(_("Pièce / référence"), max_length=50, blank=True)
     remarques = models.TextField(_("Remarques"), blank=True)
 
+    # Import d'extrait bancaire (CODA / CAMT.053 / CSV) : référence de la banque (jamais importée deux fois)
+    reference_import = models.CharField(_("Référence bancaire"), max_length=60, blank=True, db_index=True,
+                                        editable=False)
+    contrepartie_nom = models.CharField(_("Nom de la contrepartie"), max_length=120, blank=True)
+    contrepartie_iban = models.CharField(_("Compte de la contrepartie"), max_length=34, blank=True)
+
     # Virement interne : le mouvement jumeau sur l'autre compte
     virement_lie = models.OneToOneField("self", on_delete=models.SET_NULL, null=True, blank=True,
                                         related_name="+", editable=False)

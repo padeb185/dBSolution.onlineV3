@@ -2,6 +2,7 @@ from django.urls import path
 from . import views
 from . import views_totaux
 from . import views_cartes
+from . import views_lecture
 from .views import ajouter_fuel_all, fuel_delete,  modifier_fuel, FuelStatView, FuelExemplaireStatView, FuelListView
 
 app_name = "fuel"
@@ -16,6 +17,7 @@ urlpatterns = [
 
     # Ajouter un fuel
     path("formulaire/", ajouter_fuel_all, name="ajouter_fuel_all"),
+    path("lire-ticket/", views_lecture.lire_ticket, name="lire_ticket"),
 
     # Détail d'un fuel (UUID)
     path("detail/<int:fuel_id>/", views.fuel_detail, name="fuel_detail"),

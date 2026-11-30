@@ -1,820 +1,497 @@
-from datetime import timezone
+import calendar
+import csv
+from datetime import date
+from decimal import Decimal
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Q
-from django.shortcuts import render, get_object_or_404, redirect
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
-from django_tenants.utils import schema_context, tenant_context
-from maintenance.autres_interventions.cardan.models import Cardan
-from maintenance.autres_interventions.roulement.models import Roulement
-from maintenance.autres_interventions.climatisation.models import Climatisation
-from maintenance.autres_interventions.courroie_accessoires.models import CourroieAccessoires
-from maintenance.autres_interventions.echappement.models import Echappement
-from maintenance.autres_interventions.echappement.composants import total_composants_echappement
-from maintenance.autres_interventions.batterie.models import Batterie
-from maintenance.autres_interventions.embrayage.models import Embrayage
-from maintenance.autres_interventions.moteur.allumage.models import Allumage
-from maintenance.autres_interventions.refroidissement.models import Refroidissement
-from maintenance.models import Maintenance
-from maintenance.types_maintenances import TYPES_MAINTENANCE
-from voiture.voiture_exemplaire.models import VoitureExemplaire
-from voiture.voiture_modele.models import VoitureModele
-from maintenance.autres_interventions.boite_de_vitesse.models import ControleBoite
-from utilisateurs.models import Mecanicien
-from maintenance.autres_interventions.bte_vitesse_auto.models import ControleBteVitesseAuto
-from maintenance.autres_interventions.geometrie.models import GeometrieVoiture
-from maintenance.autres_interventions.moteur.admission.models import Admission
-from maintenance.autres_interventions.moteur.alternateur.models import Alternateur
-from maintenance.autres_interventions.abs.models import Abs
-from maintenance.autres_interventions.moteur.courroie.models import CourroieDistribution
-from maintenance.autres_interventions.moteur.chaine_distribution.models import ChaineDistribution
-from maintenance.autres_interventions.moteur.culasse.models import Culasse
-from maintenance.autres_interventions.moteur.bas_moteur.models import BasMoteur
-from maintenance.autres_interventions.moteur.metrologie_moteur.models import MetrologieMoteur
-from maintenance.autres_interventions.moteur.casse_moteur.models import CasseMoteur
-from maintenance.autres_interventions.moteur.montage_turbo.models import MontageTurbo
-from maintenance.autres_interventions.boite_de_vitesse.casse_boite.models import CasseBoite
-from maintenance.autres_interventions.moteur.bougies.composants import total_bougies
-from maintenance.autres_interventions.moteur.electronique_moteur.models import ElectroniqueMoteur
-from maintenance.autres_interventions.moteur.lubrification.models import Lubrification
-from maintenance.autres_interventions.moteur.remplacement_moteur.models import RemplacementMoteur
-from maintenance.autres_interventions.boite_de_vitesse.remplacement_boite.models import RemplacementBoite
-from maintenance.autres_interventions.bte_vitesse_auto.remplacement_bte_auto.models import RemplacementBteAuto
-from maintenance.autres_interventions.moteur.turbo.models import Turbo
 
+from .forms import CompteTresorerieForm, MouvementTresorerieForm, VirementInterneForm, gobd
+from .models import (COMPTE_VIREMENTS_INTERNES, COMPTES_CONTREPARTIE, INTITULES_CONTREPARTIE,
+                     CompteTresorerie, MouvementTresorerie)
+from .plans_comptables import code_plan, compte_national, comptes_proposes, plan_du_pays
 
+ROLES_COMPTA = {"direction", "comptable"}
+ZERO = Decimal("0.00")
+MOIS_NOMS = ["", "Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août",
+             "Septembre", "Octobre", "Novembre", "Décembre"]
 
 
+def _autorise(user):
+    return bool(getattr(user, "is_superuser", False) or getattr(user, "role", None) in ROLES_COMPTA)
 
-@login_required
-def liste_autre_all(request):
-    tenant = request.user.societe
 
-    with tenant_context(tenant):
-        exemplaires = VoitureExemplaire.objects.select_related(
-            'voiture_marque', 'voiture_modele'  # Ce sont les bons noms de champs
-        ).all().order_by('id')
+def _refus(request):
+    messages.error(request, _("Accès refusé"))
+    return redirect("utilisateurs:dashboard")
 
-    return render(
-        request,
-        'autres_interventions/list.html',
-        {
-            'exemplaires': exemplaires
-        }
-    )
 
+def _log(request, action):
+    try:
+        from utilisateurs.models import UserLog
+        UserLog.objects.create(utilisateur=request.user, action=action)
+    except Exception:
+        pass
 
-@never_cache
-@login_required
-def choisir_autre_maintenance(request, exemplaire_id):
 
-    user = request.user
-    tenant = user.societe
+def _comptes(request):
+    return CompteTresorerie.objects.filter(societe=request.user.societe)
 
-    # ✅ EXEMPLAIRE SÉCURISÉ TENANT
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(societe=tenant),
-        id=exemplaire_id
-    )
 
-    schema_name = getattr(
-        getattr(request, "tenant", None),
-        "schema_name",
-        None
-    )
+def _pays(request):
+    from core.pays import pays_societe
+    return pays_societe(request.user.societe)
 
-    # -----------------------------
-    # QUERYSETS VIDES PAR DÉFAUT
-    # -----------------------------
-    boite = ControleBoite.objects.none()
-    bte_auto = ControleBteVitesseAuto.objects.none()
-    geometrie = GeometrieVoiture.objects.none()
-    abs_qs = Abs.objects.none()
-    remplacement_boite = RemplacementBoite.objects.none()
-    remplacement_bte_auto = RemplacementBteAuto.objects.none()
-    courroie_access = CourroieAccessoires.objects.none()
-    admission = Admission.objects.none()
-    alternateur = Alternateur.objects.none()
-    courroie = CourroieDistribution.objects.none()
-    chaine = ChaineDistribution.objects.none()
-    culasse = Culasse.objects.none()
-    bas_moteur = BasMoteur.objects.none()
-    electronique = ElectroniqueMoteur.objects.none()
-    lubrification = Lubrification.objects.none()
-    turbo = Turbo.objects.none()
-    remplacement_moteur = RemplacementMoteur.objects.none()
-    echappement = Echappement.objects.none()
-    composants_ech_total = 0
-    batterie = Batterie.objects.none()
-    climatisation = Climatisation.objects.none()
-    refroidissement = Refroidissement.objects.none()
-    embrayage = Embrayage.objects.none()
-    cardan = Cardan.objects.none()
-    roulement = Roulement.objects.none()
 
-
-    # -----------------------------
-    # TOTALS
-    # -----------------------------
-    total_boite = 0
-    total_bte_auto = 0
-    total_geometrie = 0
-    total_abs = 0
-    total_esp = 0
-    total_aide_stationnement = 0
-    total_ventilation = 0
-    total_securite = 0
-    total_fusibles = 0
-    total_boitier_electronique = 0
-    total_plans_cablage = 0
-    total_demarreur = 0
-    total_remplacement_boite = 0
-    total_remplacement_bte_auto = 0
-    total_int_bte_auto = 0
-    total_access = 0
-    total_echappement = 0
-    total_batterie = 0
-    total_clim = 0
-    total_ref = 0
-    total_embrayage = 0
-
-    total_int_moteur = 0
-    total_int_boite = 0
-    total_turbo = 0
-
-    total_cardan = 0
-    total_arbre_transmission = 0
-    total_boite_transfert = 0
-    total_banc_puissance = 0
-    total_accident = 0
-    total_geometrie_course = 0
-    total_vitrage = 0
-    total_roulement = 0
-    total_suspension = 0
-    total_preparation_course = 0
-
-    modeles = VoitureModele.objects.none()
-
-    # -----------------------------
-    # TENANT SCHEMA
-    # -----------------------------
-    if schema_name:
-
-        with schema_context(schema_name):
-
-            # ---------------- BOITE / CHASSIS ----------------
-            # ---------------- BOITE / CHASSIS ----------------
-
-            boite = ControleBoite.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            bte_auto = ControleBteVitesseAuto.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            geometrie = GeometrieVoiture.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            abs_qs = Abs.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            remplacement_boite = RemplacementBoite.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            remplacement_bte_auto = RemplacementBteAuto.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            courroie_access = CourroieAccessoires.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            echappement = Echappement.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-            composants_ech_total = total_composants_echappement(exemplaire)
-
-            batterie = Batterie.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            refroidissement = Refroidissement.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            climatisation = Climatisation.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-            embrayage = Embrayage.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-            cardan = Cardan.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-            roulement = Roulement.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-            allumage = Allumage.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            # ---------------- TOTALS ----------------
-
-            total_boite = boite.count()
-            total_bte_auto = bte_auto.count()
-            total_geometrie = geometrie.count()
-            total_abs = abs_qs.count()
-            from maintenance.autres_interventions.esp.models import Esp
-            total_esp = Esp.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.aide_stationnement.models import AideStationnement
-            total_aide_stationnement = AideStationnement.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.ventilation.models import Ventilation
-            total_ventilation = Ventilation.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.securite.models import Securite
-            total_securite = Securite.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.fusibles.models import Fusibles
-            total_fusibles = Fusibles.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.boitier_electronique.models import BoitierElectronique
-            total_boitier_electronique = BoitierElectronique.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.plan_cablage.models import PlanCablage
-            total_plans_cablage = PlanCablage.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.demarreur.models import Demarreur
-            total_demarreur = Demarreur.objects.filter(voiture_exemplaire=exemplaire).count()
-            total_remplacement_boite = remplacement_boite.count()
-            total_remplacement_bte_auto = remplacement_bte_auto.count()
-            total_int_bte_auto = total_bte_auto + total_remplacement_bte_auto
-            total_access = courroie_access.count()
-            total_echappement = echappement.count() + composants_ech_total
-            total_batterie = batterie.count()
-            total_clim = climatisation.count()
-            total_ref = refroidissement.count()
-            total_turbo = turbo.count()
-            total_embrayage = embrayage.count()
-            total_allumage = allumage.count()
-            total_cardan = cardan.count()
-            from maintenance.autres_interventions.arbre_transmission.models import ArbreTransmission
-            total_arbre_transmission = ArbreTransmission.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.boite_transfert.models import BoiteTransfert
-            from maintenance.autres_interventions.banc_puissance.models import BancPuissance
-            total_banc_puissance = BancPuissance.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.accident.models import RapportAccident
-            total_accident = RapportAccident.objects.filter(voiture_exemplaire=exemplaire).count()
-            total_boite_transfert = BoiteTransfert.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.geometrie_course.models import GeometrieCourse
-            total_geometrie_course = GeometrieCourse.objects.filter(voiture_exemplaire=exemplaire).count()
-            from maintenance.autres_interventions.vitres.models import Vitrage
-            total_vitrage = Vitrage.objects.filter(voiture_exemplaire=exemplaire).count()
-            total_roulement = roulement.count()
-            from maintenance.autres_interventions.suspension.composants import total_suspension as _total_suspension
-            total_suspension = _total_suspension(exemplaire)
-            from maintenance.autres_interventions.preparation_course.composants import total_preparation_course as _total_pc
-            total_preparation_course = _total_pc(exemplaire)
-
-            # ---------------- MOTEUR ----------------
-
-            admission = Admission.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            alternateur = Alternateur.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            courroie = CourroieDistribution.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            chaine = ChaineDistribution.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            culasse = Culasse.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            bas_moteur = BasMoteur.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            electronique = ElectroniqueMoteur.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            lubrification = Lubrification.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            turbo = Turbo.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-
-            remplacement_moteur = RemplacementMoteur.objects.filter(
-                voiture_exemplaire=exemplaire
-            )
-          
-
-            total_turbo = turbo.count()
-
-            total_int_moteur = (
-                    admission.count()
-                    + alternateur.count()
-                    + courroie.count()
-                    + chaine.count()
-                    + culasse.count()
-                    + bas_moteur.count()
-                    + MetrologieMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
-                    + CasseMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
-                    + total_bougies(exemplaire)
-                    + electronique.count()
-                    + lubrification.count()
-                    + turbo.count()
-                    + MontageTurbo.objects.filter(voiture_exemplaire=exemplaire).count()
-                    + remplacement_moteur.count()
-                    + allumage.count()
-            )
-
-            total_int_boite = (
-                    total_boite
-                    + total_remplacement_boite
-                    + CasseBoite.objects.filter(voiture_exemplaire=exemplaire).count()
-            )
-
-            modeles = VoitureModele.objects.all()
-
-            total_int_moteur = (
-                admission.count()
-                + alternateur.count()
-                + courroie.count()
-                + chaine.count()
-                    + culasse.count()
-                    + bas_moteur.count()
-                    + MetrologieMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
-                    + CasseMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
-                    + total_bougies(exemplaire)
-                + electronique.count()
-                + lubrification.count()
-                + turbo.count()
-                + MontageTurbo.objects.filter(voiture_exemplaire=exemplaire).count()
-                + remplacement_moteur.count()
-                + allumage.count()
-                + total_demarreur      # démarreur et courroie d'accessoires : dans les interventions moteur
-                + total_access
-            )
-
-            total_int_boite = (
-                total_boite
-                + total_remplacement_boite
-                + CasseBoite.objects.filter(voiture_exemplaire=exemplaire).count()
-            )
-
-            modeles = VoitureModele.objects.all()
-
-    # -----------------------------
-    # POST
-    # -----------------------------
-    if request.method == "POST":
-
-        type_choisi = request.POST.get("type_maintenance")
-        date_intervention = request.POST.get("date_intervention")
-        description = request.POST.get("description", "")
-
-        if type_choisi and date_intervention:
-
-            Maintenance.objects.create(
-                societe=tenant,
-                voiture_exemplaire=exemplaire,
-                type_maintenance=type_choisi,
-                immatriculation=exemplaire.immatriculation,
-                date_intervention=date_intervention,
-                description=description,
-            )
-
-            return redirect(
-                "maintenance:list",
-                modele_id=exemplaire.voiture_modele.id
-            )
-
-    # -----------------------------
-    # CONTEXT
-    # -----------------------------
-    context = {
-        "exemplaire": exemplaire,
-        "types_maintenance": TYPES_MAINTENANCE,
-
-        "total_boite": total_boite,
-        "total_bte_auto": total_bte_auto,
-        "total_geometrie": total_geometrie,
-        "total_abs": total_abs,
-        "total_esp": total_esp,
-        "total_aide_stationnement": total_aide_stationnement,
-        "total_ventilation": total_ventilation,
-        "total_securite": total_securite,
-        "total_fusibles": total_fusibles,
-        "total_boitier_electronique": total_boitier_electronique,
-        "total_plans_cablage": total_plans_cablage,
-        "total_demarreur": total_demarreur,
-        "total_remplacement_boite": total_remplacement_boite,
-        "total_remplacement_bte_auto": total_remplacement_bte_auto,
-        "total_int_bte_auto": total_int_bte_auto,
-        "total_access": total_access,
-        "total_echappement": total_echappement,
-        "total_batterie": total_batterie,
-        "total_transmission": total_cardan + total_arbre_transmission + total_roulement,
-        "total_adblue": sum(r["total"] for r in _rubriques_adblue(exemplaire)),
-        "total_aide_conduite": total_abs + total_esp + total_aide_stationnement,
-        "total_geometrie_groupe": total_geometrie + total_geometrie_course,
-        "total_electricite": total_batterie + total_fusibles + total_plans_cablage,
-        "total_clim": total_clim,
-
-        "total_int_moteur": total_int_moteur,
-        "total_int_boite": total_int_boite,
-        "total_turbo": total_turbo,
-        "total_ref": total_ref,
-        "total_embrayage": total_embrayage,
-        "total_allumage" : total_allumage,
-        "total_cardan": total_cardan,
-        "total_arbre_transmission": total_arbre_transmission,
-        "total_boites": total_int_boite + total_int_bte_auto + total_boite_transfert,
-        "total_banc_puissance": total_banc_puissance,
-        "total_accident": total_accident,
-        "total_geometrie_course": total_geometrie_course,
-        "total_vitrage": total_vitrage,
-        "total_roulement": total_roulement,
-        "total_suspension": total_suspension,
-        "total_preparation_course": total_preparation_course,
-
-
-
-        "boite": boite,
-        "bte_auto": bte_auto,
-        "geometrie": geometrie,
-        "abs_qs": abs_qs,
-        "climatisation": climatisation,
-        "refroidissement": refroidissement,
-
-        "remplacement_boite": remplacement_boite,
-        "echappement": echappement,
-        "embrayage": embrayage,
-
-        "turbo": turbo,
-        "alternateur": alternateur,
-        "courroie": courroie,
-        "remplacement_moteur": remplacement_moteur,
-        "admission": admission,
-        "courroie_access": courroie_access,
-        "allumage": allumage,
-        "modeles": modeles,
+def _contexte_commun(pays):
+    """Comptes proposés et règles du pays de la société (DE : SKR03 + GoBD)."""
+    return {
+        "comptes_pcmn": comptes_proposes(COMPTES_CONTREPARTIE, pays),
+        "plan_code": code_plan(pays),
+        "plan_national": bool(plan_du_pays(pays)),
+        "gobd": gobd(pays),
+        "compte_caisse_defaut": compte_national("570000", pays)[0],
+        "compte_banque_defaut": compte_national("550000", pays)[0],
     }
 
-    return render(
-        request,
-        "autres_interventions/choisir_autre.html",
-        context
-    )
+
+def _affichage_compte(compte, pays):
+    """Numéro du compte de trésorerie dans le plan du pays (DE : 1000 / 1200…)."""
+    compte.compte_affiche = compte_national(compte.compte_pcmn, pays)[0]
+    return compte
 
 
-
-
+# ==================================================================
+# TABLEAU DE BORD
+# ==================================================================
+@never_cache
 @login_required
-def maintenance_tenant_view(request, exemplaire_id):
-    tenant = request.user.societe
+def compta_tableau_de_bord(request):
+    if not _autorise(request.user):
+        return _refus(request)
 
-    with tenant_context(tenant):
-        # 🔎 Vérifie que l'exemplaire appartient au tenant
-        exemplaire = get_object_or_404(
-            VoitureExemplaire.objects.filter(
-                Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-            ),
-            id=exemplaire_id
-        )
+    aujourdhui = timezone.localdate()
+    pays = _pays(request)
+    comptes = list(_comptes(request))
+    for c in comptes:
+        c.solde_actuel = c.solde(au=aujourdhui)
+        _affichage_compte(c, pays)
 
-        # Vérifie que l'utilisateur est mécanicien
-        if request.user.role != "mécanicien":
-            messages.error(request, "Seuls les mécaniciens peuvent effectuer un check-up.")
-            return redirect("maintenance:choisir_type", exemplaire.id)
-
-        mecanicien = get_object_or_404(Mecanicien, id=request.user.id)
-
-        if request.method == "POST":
-            try:
-                with transaction.atomic():
-
-                    # 🧰 Création de la maintenance
-                    maintenance = Maintenance.objects.create(
-                        voiture_exemplaire=exemplaire,
-                        mecanicien=mecanicien,
-                        immatriculation=exemplaire.immatriculation,
-                        date_intervention=timezone.now().date(),
-                        kilometres_total=exemplaire.kilometres_total,
-                        kilometres_derniere_intervention=exemplaire.kilometres_derniere_intervention,
-                        type_maintenance="checkup",
-                        tag=Maintenance.Tag.JAUNE,
-                    )
-
-                    # 🔧 Création du contrôle général
-                    ControleGeneral.objects.create(
-                        maintenance=maintenance
-                    )
-
-                    # 👤 Dernier mécanicien ayant fait la maintenance
-                    exemplaire.last_maintained_by = request.user
-                    exemplaire.save(update_fields=["last_maintained_by"])
-
-                messages.success(request, "Check-up créé avec succès.")
-
-                # 🚀 Redirection vers le contrôle complet
-                return redirect(
-                    "maintenance:controle_total_view",
-                    exemplaire_id=exemplaire.id
-                )
-
-            except Exception as e:
-                messages.error(request, f"Erreur lors de la création : {e}")
-
-        # GET → affiche la page de confirmation
-        return render(
-            request,
-            "maintenance/creer_maintenance.html",
-            {
-                "exemplaire": exemplaire,
-                "now": timezone.now(),
-            },
-        )
-
-
-
-
-
-
-@login_required
-def maintenance_detail_view(request, maintenance_id):
-    tenant = request.user.societe
-
-    # Récupère la maintenance uniquement si elle appartient au tenant
-    maintenance = get_object_or_404(
-        Maintenance.objects.filter(
-            Q(exemplaire__client__societe=tenant) |
-            Q(exemplaire__client__isnull=True, exemplaire__societe=tenant)
-        ),
-        id=maintenance_id
-    )
-
-    return render(request, "maintenance/detail.html", {
-        "maintenance": maintenance
+    actifs = [c for c in comptes if c.actif]
+    return render(request, "compta/tableau_de_bord.html", {
+        "comptes": comptes,
+        "total_caisse": sum((c.solde_actuel for c in actifs if c.type == c.Type.CAISSE), ZERO),
+        "total_banque": sum((c.solde_actuel for c in actifs if c.type == c.Type.BANQUE), ZERO),
+        "total_tresorerie": sum((c.solde_actuel for c in actifs), ZERO),
+        "derniers": MouvementTresorerie.objects.filter(compte__societe=request.user.societe)
+                    .select_related("compte").order_by("-date", "-created_at")[:10],
+        "aujourdhui": aujourdhui,
+        **_contexte_commun(pays),
     })
 
 
-
-@login_required
-def maintenance_liste_view(request):
-    maintenances = Maintenance.objects.all().order_by("-date_intervention")
-
-    return render(
-        request,
-        "maintenance/liste.html",
-        {
-            "maintenances": maintenances,
-            "is_mecanicien": request.user.role in [
-                "mecanicien",
-                "chef_mecanicien",
-                "direction",
-                "magasinier",
-            ],
-        }
-    )
-
-
-
-
-
-# ======================================================
-# DASHBOARD BOÎTES (manuelle + automatique + transfert)
-# ======================================================
+# ==================================================================
+# COMPTES : ouverture / modification / suppression
+# ==================================================================
 @never_cache
 @login_required
-def dashboard_boites_view(request, exemplaire_id):
-    from .boites_composants import boites_vehicule
+def compte_ouvrir(request):
+    if not _autorise(request.user):
+        return _refus(request)
 
-    tenant = request.user.societe
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(
-            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-        ),
-        id=exemplaire_id,
-    )
-    boites = boites_vehicule(exemplaire)
-    return render(request, "autres_interventions/dashboard_boites.html", {
-        "exemplaire": exemplaire,
-        "boites": boites,
-        "total_boites": sum(b["total"] for b in boites),
+    type_ = request.GET.get("type")
+    initial = {"type": type_} if type_ in CompteTresorerie.Type.values else {}
+    if not _comptes(request).filter(type=initial.get("type", CompteTresorerie.Type.BANQUE), par_defaut=True).exists():
+        initial["par_defaut"] = True
+
+    pays = _pays(request)
+    form = CompteTresorerieForm(request.POST or None, initial=initial, pays=pays)
+    if request.method == "POST" and form.is_valid():
+        compte = form.save(commit=False)
+        compte.societe = request.user.societe
+        compte.save()
+        _log(request, f"Ouverture du compte de trésorerie {compte}")
+        messages.success(request, _("Le compte « %(nom)s » est ouvert avec un solde de %(solde)s €.")
+                         % {"nom": compte.nom, "solde": f"{compte.solde_ouverture:.2f}"})
+        return redirect("compta:compte_journal", pk=compte.pk)
+
+    return render(request, "compta/compte_form.html", {"form": form, "compte": None, **_contexte_commun(pays)})
+
+
+@never_cache
+@login_required
+def compte_modifier(request, pk):
+    if not _autorise(request.user):
+        return _refus(request)
+    compte = get_object_or_404(_comptes(request), pk=pk)
+    pays = _pays(request)
+    form = CompteTresorerieForm(request.POST or None, instance=compte, pays=pays)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        _log(request, f"Modification du compte de trésorerie {compte}")
+        messages.success(request, _("Le compte a été mis à jour."))
+        return redirect("compta:compte_journal", pk=compte.pk)
+    return render(request, "compta/compte_form.html", {"form": form, "compte": compte, **_contexte_commun(pays)})
+
+
+@never_cache
+@login_required
+def compte_supprimer(request, pk):
+    if not _autorise(request.user):
+        return _refus(request)
+    compte = get_object_or_404(_comptes(request), pk=pk)
+    nb_mouvements = compte.mouvements.count()
+
+    if request.method == "POST":
+        if nb_mouvements:
+            messages.error(request, _("Ce compte contient des mouvements : désactivez-le plutôt que de le supprimer."))
+            return redirect("compta:compte_journal", pk=compte.pk)
+        nom = str(compte)
+        compte.delete()
+        _log(request, f"Suppression du compte de trésorerie {nom}")
+        messages.success(request, _("Le compte a été supprimé."))
+        return redirect("compta:tableau_de_bord")
+
+    return render(request, "compta/compte_supprimer.html", {"compte": compte, "nb_mouvements": nb_mouvements})
+
+
+# ==================================================================
+# JOURNAL D'UN COMPTE
+# ==================================================================
+def _periode(request):
+    aujourdhui = timezone.localdate()
+    try:
+        annee = int(request.GET.get("annee") or aujourdhui.year)
+    except ValueError:
+        annee = aujourdhui.year
+    try:
+        mois = int(request.GET.get("mois") or 0)
+    except ValueError:
+        mois = 0
+    if 1 <= mois <= 12:
+        return annee, mois, date(annee, mois, 1), date(annee, mois, calendar.monthrange(annee, mois)[1])
+    return annee, 0, date(annee, 1, 1), date(annee, 12, 31)
+
+
+def _journal(compte, debut, fin, pays=None):
+    """Lignes du journal avec solde progressif ; contreparties dans le plan du pays (DE → SKR03)."""
+    report = compte.solde(au=debut.fromordinal(debut.toordinal() - 1)) if debut > compte.date_ouverture else ZERO
+    solde = report
+    lignes = compte.lignes(debut=debut, fin=fin)
+    national = bool(plan_du_pays(pays))
+    for l in lignes:
+        solde += l["entree"] - l["sortie"]
+        l["solde"] = solde
+        l["contrepartie_pcmn"] = l["contrepartie"]
+        if national:
+            l["contrepartie"], l["intitule_contrepartie"] = compte_national(l["contrepartie"], pays)
+        else:
+            l["intitule_contrepartie"] = INTITULES_CONTREPARTIE.get(l["contrepartie"], "")
+        objet = l.get("objet")
+        l["numero"] = getattr(objet, "numero", None) if l["source"] in ("manuel", "virement") else None
+        l["extourne"] = bool(l["source"] in ("manuel", "virement") and objet is not None
+                             and (objet.extourne_de_id or objet.est_extourne))
+    return report, lignes, solde
+
+
+@never_cache
+@login_required
+def compte_journal(request, pk):
+    if not _autorise(request.user):
+        return _refus(request)
+    compte = get_object_or_404(_comptes(request), pk=pk)
+    pays = _pays(request)
+    _affichage_compte(compte, pays)
+    annee, mois, debut, fin = _periode(request)
+    report, lignes, solde_fin = _journal(compte, debut, fin, pays)
+
+    if request.GET.get("export") == "csv":
+        return _export_csv(compte, lignes, annee, mois, pays)
+    if request.GET.get("export") == "datev" and plan_du_pays(pays):
+        return _export_datev(compte, lignes, annee, mois)
+
+    aujourdhui = timezone.localdate()
+    return render(request, "compta/compte_journal.html", {
+        "compte": compte,
+        "annee": annee, "mois": mois,
+        "annees": range(min(compte.date_ouverture.year, aujourdhui.year), aujourdhui.year + 2),
+        "mois_choix": [(i, _(MOIS_NOMS[i])) for i in range(1, 13)],
+        "report": report,
+        "lignes": lignes,
+        "total_entrees": sum((l["entree"] for l in lignes), ZERO),
+        "total_sorties": sum((l["sortie"] for l in lignes), ZERO),
+        "solde_fin": solde_fin,
+        "solde_actuel": compte.solde(au=aujourdhui),
+        **_contexte_commun(pays),
     })
 
 
+def _export_csv(compte, lignes, annee, mois, pays=None):
+    """
+    Export débit / crédit : chaque ligne du journal = 2 écritures (compte de trésorerie / contrepartie).
+    Comptes dans le plan du pays (DE → SKR03), avec le compte interne PCMN en dernière colonne.
+    """
+    plan = plan_du_pays(pays)
+    compte_tresorerie = compte_national(compte.compte_pcmn, pays)[0]
+    nom = f"journal_{compte.journal_code}_{compte_tresorerie}_{annee}{'-%02d' % mois if mois else ''}.csv"
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = f'attachment; filename="{nom}"'
+    response.write("\ufeff")
+    w = csv.writer(response, delimiter=";")
+    entete = [_("Date"), _("Journal"), _("N°"), _("Pièce"), plan["code"] if plan else _("Compte"),
+              _("Intitulé du compte"), _("Libellé"), _("Débit"), _("Crédit")]
+    if plan:
+        entete.append(_("Compte interne (PCMN)"))
+    w.writerow(entete)
+    fmt = lambda x: f"{x:.2f}".replace(".", ",") if x else ""
+    for l in lignes:
+        jour = l["date"].strftime("%d/%m/%Y")
+        journal = "OUV" if l["source"] == "ouverture" else compte.journal_code
+        libelle = str(l["libelle"])
+        numero = l.get("numero") or ""
+        # Ligne trésorerie : entrée = débit, sortie = crédit
+        ligne = [jour, journal, numero, l["piece"], compte_tresorerie, compte.nom, libelle,
+                 fmt(l["entree"]), fmt(l["sortie"])]
+        w.writerow(ligne + ([compte.compte_pcmn] if plan else []))
+        # Contrepartie
+        ligne = [jour, journal, numero, l["piece"], l["contrepartie"], l["intitule_contrepartie"], libelle,
+                 fmt(l["sortie"]), fmt(l["entree"])]
+        w.writerow(ligne + ([l.get("contrepartie_pcmn", "")] if plan else []))
+    return response
 
-# ------------------------------------------------------------------
-# Électricité : câblage, batterie, boîtes à fusibles
-# ------------------------------------------------------------------
+
+def _export_datev(compte, lignes, annee, mois):
+    """
+    Export au format des colonnes du « Buchungsstapel » DATEV (import ASCII chez le Steuerberater) :
+    Umsatz, Soll/Haben-Kennzeichen, WKZ, Konto, Gegenkonto, BU-Schlüssel, Belegdatum (TTMM),
+    Belegfeld 1, Buchungstext. Konto = Kasse / Bank (S = entrée, H = sortie), Gegenkonto en SKR03.
+    Encodage Windows-1252, séparateur « ; », virgule décimale. L'en-tête EXTF (n° de conseiller,
+    de client, exercice) est ajouté par le Steuerberater ou par DATEV Unternehmen online.
+    """
+    from .plans_comptables import compte_national as cn
+    konto = cn(compte.compte_pcmn, "DE")[0]
+    nom = f"DATEV_{'Kassenbuch' if compte.type == compte.Type.CAISSE else 'Bankbuch'}_{konto}_{annee}" \
+          f"{'-%02d' % mois if mois else ''}.csv"
+    response = HttpResponse(content_type="text/csv; charset=windows-1252")
+    response["Content-Disposition"] = f'attachment; filename="{nom}"'
+    lignes_csv = []
+    sortie = csv.writer(_Tampon(lignes_csv), delimiter=";", quoting=csv.QUOTE_MINIMAL)
+    sortie.writerow(["Umsatz (ohne Soll/Haben-Kz)", "Soll/Haben-Kennzeichen", "WKZ Umsatz", "Konto",
+                     "Gegenkonto (ohne BU-Schlüssel)", "BU-Schlüssel", "Belegdatum", "Belegfeld 1", "Buchungstext"])
+    for l in lignes:
+        montant = l["entree"] or l["sortie"]
+        if not montant:
+            continue
+        sortie.writerow([
+            f"{montant:.2f}".replace(".", ","), "S" if l["entree"] else "H", "EUR", konto, l["contrepartie"], "",
+            l["date"].strftime("%d%m"), (str(l["piece"] or l.get("numero") or ""))[:36], str(l["libelle"])[:60],
+        ])
+    response.write("".join(lignes_csv).encode("cp1252", errors="replace"))
+    return response
+
+
+class _Tampon:
+    def __init__(self, lignes):
+        self.lignes = lignes
+
+    def write(self, texte):
+        self.lignes.append(texte)
+
+
+# ==================================================================
+# MOUVEMENTS
+# ==================================================================
 @never_cache
 @login_required
-def dashboard_electricite_view(request, exemplaire_id):
-    from django.urls import reverse
-    from django.utils.translation import gettext as _
-    from maintenance.autres_interventions.fusibles.models import Fusibles
-    from maintenance.autres_interventions.plan_cablage.models import PlanCablage
+def mouvement_ajouter(request, pk):
+    if not _autorise(request.user):
+        return _refus(request)
+    compte = get_object_or_404(_comptes(request), pk=pk)
+    pays = _pays(request)
+    _affichage_compte(compte, pays)
+    sens = request.GET.get("sens")
+    initial = {"date": timezone.localdate()}
+    if sens in MouvementTresorerie.Sens.values:
+        initial["sens"] = sens
+        initial["compte_contrepartie"] = "700000" if sens == "ENTREE" else "610000"
 
-    tenant = request.user.societe
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(
-            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-        ),
-        id=exemplaire_id,
-    )
-    rubriques = [
-        {"label": _("Câblage"), "detail": _("Origine · Custom · Boîtier, connecteurs, fils"),
-         "url": reverse("plan_cablage:plan_liste", args=[exemplaire.id]), "icone": "icons/em_faisceau.png",
-         "total": PlanCablage.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("Batterie"), "detail": "",
-         "url": reverse("batterie:batterie_list", kwargs={"exemplaire_id": exemplaire.id}), "icone": "icons/batterie.png",
-         "total": Batterie.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("Boîtes à fusibles"), "detail": "",
-         "url": reverse("fusibles:fusibles_list", args=[exemplaire.id]), "icone": "icons/fusibles.png",
-         "total": Fusibles.objects.filter(voiture_exemplaire=exemplaire).count()},
-    ]
-    return render(request, "autres_interventions/dashboard_groupe.html", {
-        "exemplaire": exemplaire,
-        "rubriques": rubriques,
-        "titre": _("Électricité"),
-        "icone": "icons/electricite.png",
+    form = MouvementTresorerieForm(request.POST or None, compte=compte, initial=initial, pays=pays)
+    if request.method == "POST" and form.is_valid():
+        m = form.save(commit=False)
+        m.compte = compte
+        m.cree_par = request.user
+        m.save()
+        _log(request, f"Mouvement {m.get_sens_display()} {m.montant} € – {compte}")
+        messages.success(request, _("Mouvement enregistré."))
+        if "ajouter_autre" in request.POST:
+            return redirect(f"{request.path}?sens={m.sens}")
+        return redirect("compta:compte_journal", pk=compte.pk)
+
+    return render(request, "compta/mouvement_form.html", {
+        "form": form, "compte": compte, "mouvement": None, **_contexte_commun(pays),
     })
 
 
-
-# ------------------------------------------------------------------
-# Géométrie : géométrie et géométrie course
-# ------------------------------------------------------------------
 @never_cache
 @login_required
-def dashboard_geometrie_view(request, exemplaire_id):
-    from django.urls import reverse
-    from django.utils.translation import gettext as _
-    from maintenance.autres_interventions.geometrie_course.models import GeometrieCourse
+def mouvement_modifier(request, pk):
+    if not _autorise(request.user):
+        return _refus(request)
+    m = get_object_or_404(MouvementTresorerie.objects.filter(compte__societe=request.user.societe), pk=pk)
+    pays = _pays(request)
+    if gobd(pays):
+        messages.error(request, _("GoBD : une écriture de caisse ou de banque ne se modifie pas. "
+                                  "Extournez-la (Storno) puis encodez l'écriture correcte."))
+        return redirect("compta:compte_journal", pk=m.compte_id)
+    if m.virement_lie_id:
+        messages.error(request, _("Un virement interne ne se modifie pas : supprimez-le puis recréez-le."))
+        return redirect("compta:compte_journal", pk=m.compte_id)
+    if m.extourne_de_id or m.est_extourne:
+        messages.error(request, _("Un mouvement extourné ou une extourne ne se modifie pas."))
+        return redirect("compta:compte_journal", pk=m.compte_id)
+    _affichage_compte(m.compte, pays)
 
-    tenant = request.user.societe
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(
-            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-        ),
-        id=exemplaire_id,
-    )
-    rubriques = [
-        {"label": _("Géométrie"), "detail": "",
-         "url": reverse("geometrie:geometrie_list", kwargs={"exemplaire_id": exemplaire.id}),
-         "icone": "icons/geometrie-laser.png",
-         "total": GeometrieVoiture.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("Géométrie course"), "detail": "",
-         "url": reverse("geometrie_course:geocourse_list", kwargs={"exemplaire_id": exemplaire.id}),
-         "icone": "icons/geometrie-course.png",
-         "total": GeometrieCourse.objects.filter(voiture_exemplaire=exemplaire).count()},
-    ]
-    return render(request, "autres_interventions/dashboard_groupe.html", {
-        "exemplaire": exemplaire,
-        "rubriques": rubriques,
-        "titre": _("Géométrie"),
-        "icone": "icons/geometrie-laser.png",
+    form = MouvementTresorerieForm(request.POST or None, instance=m, compte=m.compte, pays=pays)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        _log(request, f"Modification mouvement {m.montant} € – {m.compte}")
+        messages.success(request, _("Mouvement mis à jour."))
+        return redirect("compta:compte_journal", pk=m.compte_id)
+    return render(request, "compta/mouvement_form.html", {
+        "form": form, "compte": m.compte, "mouvement": m, **_contexte_commun(pays),
     })
 
 
-
-# ------------------------------------------------------------------
-# Aide à la conduite : ABS, ESP, aide au stationnement
-# ------------------------------------------------------------------
 @never_cache
 @login_required
-def dashboard_aide_conduite_view(request, exemplaire_id):
-    from django.urls import reverse
-    from django.utils.translation import gettext as _
-    from maintenance.autres_interventions.aide_stationnement.models import AideStationnement
-    from maintenance.autres_interventions.esp.models import Esp
-
-    tenant = request.user.societe
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(
-            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-        ),
-        id=exemplaire_id,
-    )
-    rubriques = [
-        {"label": _("Système ABS"), "detail": "",
-         "url": reverse("abs:abs_list", kwargs={"exemplaire_id": exemplaire.id}), "icone": "icons/abs.png",
-         "total": Abs.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("ESP"), "detail": "",
-         "url": reverse("esp:esp_list", args=[exemplaire.id]), "icone": "icons/esp.png",
-         "total": Esp.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("Aide au stationnement"), "detail": _("Capteurs avant / arrière, caméra de recul, Park Assist"),
-         "url": reverse("aide_stationnement:aide_stationnement_list", args=[exemplaire.id]),
-         "icone": "icons/aide_stationnement.png",
-         "total": AideStationnement.objects.filter(voiture_exemplaire=exemplaire).count()},
-    ]
-    return render(request, "autres_interventions/dashboard_groupe.html", {
-        "exemplaire": exemplaire,
-        "rubriques": rubriques,
-        "titre": _("Aide à la conduite"),
-        "icone": "icons/esp.png",
-    })
+def mouvement_supprimer(request, pk):
+    if not _autorise(request.user):
+        return _refus(request)
+    m = get_object_or_404(MouvementTresorerie.objects.filter(compte__societe=request.user.societe), pk=pk)
+    compte_id = m.compte_id
+    if gobd(_pays(request)):
+        messages.error(request, _("GoBD : une écriture de caisse ou de banque ne se supprime pas. "
+                                  "Extournez-la (Storno)."))
+        return redirect("compta:compte_journal", pk=compte_id)
+    if request.method == "POST":
+        with transaction.atomic():
+            jumeau = MouvementTresorerie.objects.filter(virement_lie=m).first() or m.virement_lie
+            a_supprimer = [m] + ([jumeau] if jumeau else [])
+            # Les extournes éventuelles disparaissent avec le mouvement qu'elles annulent
+            extournes = list(MouvementTresorerie.objects.filter(extourne_de__in=a_supprimer))
+            ids = [x.pk for x in a_supprimer + extournes]
+            MouvementTresorerie.objects.filter(pk__in=ids).update(virement_lie=None)
+            for x in extournes:
+                x.delete()
+            if jumeau:
+                jumeau.delete()
+            m.delete()
+        _log(request, f"Suppression mouvement {m.montant} € – {m.compte}")
+        messages.success(request, _("Mouvement supprimé."))
+        return redirect("compta:compte_journal", pk=compte_id)
+    return render(request, "compta/mouvement_supprimer.html", {"mouvement": m})
 
 
-
-# ------------------------------------------------------------------
-# Transmission : arbre de transmission, cardans et roulements de roue
-# ------------------------------------------------------------------
+# ==================================================================
+# VIREMENT INTERNE (caisse ↔ banque, banque ↔ banque)
+# ==================================================================
 @never_cache
 @login_required
-def dashboard_transmission_view(request, exemplaire_id):
-    from django.urls import reverse
-    from django.utils.translation import gettext as _
-    from maintenance.autres_interventions.arbre_transmission.models import ArbreTransmission
+def virement_interne(request):
+    if not _autorise(request.user):
+        return _refus(request)
+    initial = {"date": timezone.localdate()}
+    if request.GET.get("source"):
+        initial["compte_source"] = request.GET["source"]
+    form = VirementInterneForm(request.POST or None, societe=request.user.societe, initial=initial,
+                               pays=_pays(request))
 
-    tenant = request.user.societe
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(
-            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-        ),
-        id=exemplaire_id,
-    )
-    rubriques = [
-        {"label": _("Arbre de transmission"), "detail": "",
-         "url": reverse("arbre_transmission:arbre_list", kwargs={"exemplaire_id": exemplaire.id}),
-         "icone": "icons/arbre-transmission.png",
-         "total": ArbreTransmission.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("Contrôle des cardans"), "detail": "",
-         "url": reverse("cardan:cardan_list", kwargs={"exemplaire_id": exemplaire.id}),
-         "icone": "icons/cardan.png",
-         "total": Cardan.objects.filter(voiture_exemplaire=exemplaire).count()},
-        {"label": _("Roulements de roue"), "detail": "",
-         "url": reverse("roulement:roulement_list", kwargs={"exemplaire_id": exemplaire.id}),
-         "icone": "icons/roulement-roue-moyeu.png",
-         "total": Roulement.objects.filter(voiture_exemplaire=exemplaire).count()},
-    ]
-    return render(request, "autres_interventions/dashboard_groupe.html", {
-        "exemplaire": exemplaire,
-        "rubriques": rubriques,
-        "titre": _("Transmission"),
-        "icone": "icons/arbre-transmission.png",
-    })
+    if request.method == "POST" and form.is_valid():
+        d = form.cleaned_data
+        src, dst = d["compte_source"], d["compte_destination"]
+        libelle = d["libelle"] or _("Virement interne %(src)s → %(dst)s") % {"src": src.nom, "dst": dst.nom}
+        with transaction.atomic():
+            sortie = MouvementTresorerie.objects.create(
+                compte=src, date=d["date"], sens=MouvementTresorerie.Sens.SORTIE, montant=d["montant"],
+                libelle=libelle, compte_contrepartie=COMPTE_VIREMENTS_INTERNES, piece="VIR", cree_par=request.user,
+            )
+            entree = MouvementTresorerie.objects.create(
+                compte=dst, date=d["date"], sens=MouvementTresorerie.Sens.ENTREE, montant=d["montant"],
+                libelle=libelle, compte_contrepartie=COMPTE_VIREMENTS_INTERNES, piece="VIR", cree_par=request.user,
+                virement_lie=sortie,
+            )
+            sortie.virement_lie = entree
+            sortie.save(update_fields=["virement_lie"])
+        _log(request, f"Virement interne {d['montant']} € {src} → {dst}")
+        messages.success(request, _("Virement interne de %(montant)s € enregistré.") % {"montant": f"{d['montant']:.2f}"})
+        return redirect("compta:tableau_de_bord")
+
+    return render(request, "compta/virement_form.html", {"form": form})
 
 
-# ======================================================
-# ADBLUE / SCR : injecteur, réservoir, pompe, ajout, tuyaux, diagnostic, pot DeNOx
-# ======================================================
-def _rubriques_adblue(exemplaire):
-    from django.urls import reverse
-    from django.utils.translation import gettext as _
-    from maintenance.autres_interventions.echappement.injecteur_adblue.models import InjecteurAdblue
-    from maintenance.autres_interventions.echappement.pot_denox.models import PotDenox
-    from maintenance.autres_interventions.systeme_adblue.reservoir_adblue.models import ReservoirAdblue
-    from maintenance.autres_interventions.systeme_adblue.pompe_adblue.models import PompeAdblue
-    from maintenance.autres_interventions.systeme_adblue.tuyaux_adblue.models import TuyauxAdblue
-    from maintenance.autres_interventions.systeme_adblue.ajout_adblue.models import AjoutAdblue
-    from maintenance.autres_interventions.systeme_adblue.diagnostic_adblue.models import DiagnosticAdblue
-
-    elements = [
-        (_("Injecteur AdBlue"), "injecteur_adblue", InjecteurAdblue, "icons/ech_injecteur_adblue.png"),
-        (_("Réservoir AdBlue"), "reservoir_adblue", ReservoirAdblue, "icons/fmh_reservoir.png"),
-        (_("Pompe AdBlue"), "pompe_adblue", PompeAdblue, "icons/pompe.png"),
-        (_("Ajout d'AdBlue"), "ajout_adblue", AjoutAdblue, "icons/adblue.png"),
-        (_("Tuyaux AdBlue"), "tuyaux_adblue", TuyauxAdblue, "icons/tuyau-flexible.png"),
-        (_("Diagnostic AdBlue"), "diagnostic_adblue", DiagnosticAdblue, "icons/diagnostic.png"),
-        (_("Pot DeNOx (SCR)"), "pot_denox", PotDenox, "icons/ech_pot_denox.png"),
-    ]
-    return [
-        {"label": label, "detail": "",
-         "url": reverse(f"{code}:{code}_list", kwargs={"exemplaire_id": exemplaire.id}),
-         "icone": icone,
-         "total": modele.objects.filter(voiture_exemplaire=exemplaire).count()}
-        for label, code, modele, icone in elements
-    ]
-
-
-@login_required
+# ==================================================================
+# EXTOURNE (Storno) – correction sans modification ni suppression (GoBD)
+# ==================================================================
 @never_cache
-def dashboard_adblue_view(request, exemplaire_id):
-    from django.utils.translation import gettext as _
+@login_required
+def mouvement_extourner(request, pk):
+    """
+    Annule un mouvement par une écriture inverse datée du jour (Storno). Le mouvement d'origine reste
+    dans le journal, barré, avec son numéro : obligatoire en Allemagne (GoBD, § 146 al. 4 AO),
+    disponible aussi ailleurs. Un virement interne est extourné sur ses deux comptes.
+    """
+    if not _autorise(request.user):
+        return _refus(request)
+    m = get_object_or_404(MouvementTresorerie.objects.filter(compte__societe=request.user.societe)
+                          .select_related("compte"), pk=pk)
+    retour = redirect("compta:compte_journal", pk=m.compte_id)
+    if m.extourne_de_id:
+        messages.error(request, _("Une extourne ne s'extourne pas : encodez une nouvelle écriture."))
+        return retour
+    if m.est_extourne:
+        messages.error(request, _("Ce mouvement est déjà extourné."))
+        return retour
 
-    tenant = request.user.societe
-    exemplaire = get_object_or_404(
-        VoitureExemplaire.objects.filter(
-            Q(client__societe=tenant) | Q(client__isnull=True, societe=tenant)
-        ),
-        id=exemplaire_id,
-    )
-    return render(request, "autres_interventions/dashboard_groupe.html", {
-        "exemplaire": exemplaire,
-        "rubriques": _rubriques_adblue(exemplaire),
-        "titre": _("AdBlue"),
-        "icone": "icons/adblue.png",
+    jumeau = MouvementTresorerie.objects.filter(virement_lie=m).first() or m.virement_lie
+    aujourdhui = timezone.localdate()
+    date_extourne = max(aujourdhui, m.date)
+    originaux = [m] + ([jumeau] if jumeau else [])
+
+    # La caisse ne peut pas devenir négative à cause de l'extourne d'une entrée
+    for o in originaux:
+        if o.compte.type == o.compte.Type.CAISSE and o.sens == o.Sens.ENTREE and o.montant > o.compte.solde(au=date_extourne):
+            messages.error(request, _("Solde de caisse insuffisant pour extourner cette entrée (%(solde)s € disponibles).")
+                           % {"solde": f"{o.compte.solde(au=date_extourne):.2f}"})
+            return retour
+
+    if request.method == "POST":
+        motif = (request.POST.get("motif") or "").strip()[:150]
+        with transaction.atomic():
+            crees = []
+            for o in originaux:
+                crees.append(MouvementTresorerie.objects.create(
+                    compte=o.compte, date=date_extourne,
+                    sens=o.Sens.SORTIE if o.sens == o.Sens.ENTREE else o.Sens.ENTREE,
+                    montant=o.montant, compte_contrepartie=o.compte_contrepartie,
+                    libelle=(f"Storno n° {o.numero} – {o.libelle}" + (f" ({motif})" if motif else ""))[:255],
+                    piece=(f"ST-{o.piece}" if o.piece else f"ST-{o.numero}")[:50],
+                    remarques=motif, extourne_de=o, cree_par=request.user,
+                ))
+            if len(crees) == 2:
+                crees[0].virement_lie = crees[1]
+                crees[1].virement_lie = crees[0]
+                for c in crees:
+                    c.save(update_fields=["virement_lie"])
+        _log(request, f"Extourne (Storno) du mouvement n° {m.numero} {m.montant} € – {m.compte}")
+        messages.success(request, _("Mouvement n° %(numero)s extourné.") % {"numero": m.numero})
+        return retour
+
+    return render(request, "compta/mouvement_extourner.html", {
+        "mouvement": m, "jumeau": jumeau, "date_extourne": date_extourne,
     })

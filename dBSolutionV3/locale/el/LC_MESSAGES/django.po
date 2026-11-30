@@ -84946,3 +84946,129 @@ msgstr "Διάμετρος × διαδρομή"
 
 msgid "Exemple : 10,5 pour 10,5:1"
 msgstr "Παράδειγμα: 10,5 για 10,5:1"
+
+msgid "Annuler et choisir un autre fichier"
+msgstr "Ακύρωση και επιλογή άλλου αρχείου"
+
+#, python-format
+msgid "Attention : l'extrait concerne le compte %(lu)s, pas %(compte_iban)s."
+msgstr "Προσοχή: το αντίγραφο αφορά τον λογαριασμό %(lu)s, όχι τον %(compte_iban)s."
+
+msgid "Aucun mouvement trouvé dans ce fichier."
+msgstr "Δεν βρέθηκαν κινήσεις σε αυτό το αρχείο."
+
+msgid "CAMT.053 (XML ISO 20022, toutes banques européennes)"
+msgstr "CAMT.053 (XML ISO 20022, όλες οι ευρωπαϊκές τράπεζες)"
+
+msgid "CODA (banques belges : extrait journalier .cod)"
+msgstr "CODA (βελγικές τράπεζες: ημερήσιο αντίγραφο .cod)"
+
+msgid "CSV exporté de la banque en ligne (colonnes date, montant ou débit / crédit, communication, contrepartie)"
+msgstr "CSV από το e-banking (στήλες ημερομηνία, ποσό ή χρέωση / πίστωση, αιτιολογία, αντισυμβαλλόμενος)"
+
+msgid "Communication"
+msgstr "Αιτιολογία"
+
+msgid "Déjà importé"
+msgstr "Έχει ήδη εισαχθεί"
+
+msgid "Facture / compte"
+msgstr "Τιμολόγιο / λογαριασμός"
+
+msgid "Fichier"
+msgstr "Αρχείο"
+
+msgid "Fichier de la banque"
+msgstr "Αρχείο τράπεζας"
+
+msgid "Fichier trop volumineux (10 Mo maximum)."
+msgstr "Πολύ μεγάλο αρχείο (έως 10 MB)."
+
+msgid "Format de fichier non reconnu (CODA, CAMT.053 XML ou CSV attendu)."
+msgstr "Μη αναγνωρισμένη μορφή αρχείου (αναμένεται CODA, CAMT.053 XML ή CSV)."
+
+msgid "Importer les mouvements cochés"
+msgstr "Εισαγωγή των επιλεγμένων κινήσεων"
+
+msgid "Importer un extrait bancaire"
+msgstr "Εισαγωγή αντιγράφου κίνησης"
+
+msgid "Le rapprochement avec les factures clients n'est proposé que sur le compte bancaire par défaut (où les paiements de factures sont comptabilisés)."
+msgstr "Η αντιστοίχιση με τιμολόγια πελατών προτείνεται μόνο στον προεπιλεγμένο τραπεζικό λογαριασμό."
+
+#, python-format
+msgid "Lecture impossible : %(erreur)s"
+msgstr "Αδύνατη ανάγνωση: %(erreur)s"
+
+msgid "Lire le fichier"
+msgstr "Ανάγνωση αρχείου"
+
+msgid "Mouvement bancaire"
+msgstr "Τραπεζική κίνηση"
+
+msgid "Mouvements"
+msgstr "Κινήσεις"
+
+msgid "Retour au journal du compte"
+msgstr "Επιστροφή στο ημερολόγιο λογαριασμού"
+
+msgid "Rien n'est enregistré avant la validation de l'aperçu. Un mouvement déjà importé n'est jamais repris."
+msgstr "Τίποτα δεν αποθηκεύεται πριν την επιβεβαίωση. Μια κίνηση που έχει ήδη εισαχθεί δεν εισάγεται ξανά."
+
+msgid "déjà importé."
+msgstr "έχει ήδη εισαχθεί."
+
+msgid "même montant déjà présent dans le journal à ± 3 jours (doublon probable, décoché)."
+msgstr "ίδιο ποσό ήδη στο ημερολόγιο σε ± 3 ημέρες (πιθανή διπλοεγγραφή, μη επιλεγμένο)."
+
+msgid "— Pas de facture —"
+msgstr "— Χωρίς τιμολόγιο —"
+
+#, python-format
+msgid "Extrait importé : %(mvt)s mouvement(s) enregistré(s), %(fact)s paiement(s) de facture rapproché(s)."
+msgstr "Το αντίγραφο εισήχθη: %(mvt)s κινήσεις αποθηκεύτηκαν, %(fact)s πληρωμές τιμολογίων αντιστοιχίστηκαν."
+
+msgid "Référence bancaire"
+msgstr "Τραπεζική αναφορά"
+
+msgid "Nom de la contrepartie"
+msgstr "Όνομα αντισυμβαλλομένου"
+
+msgid "Compte de la contrepartie"
+msgstr "Λογαριασμός αντισυμβαλλομένου"
+
+msgid "Lu :"
+msgstr "Αναγνώστηκαν:"
+
+msgid "Vérifiez les valeurs avant d'enregistrer."
+msgstr "Ελέγξτε τις τιμές πριν την αποθήκευση."
+
+msgid "Lecture de la photo…"
+msgstr "Ανάγνωση φωτογραφίας…"
+
+msgid "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…"
+msgstr "Ανάγνωση της φωτογραφίας στον browser (την πρώτη φορά η φόρτωση μπορεί να διαρκέσει λίγα δευτερόλεπτα)…"
+
+msgid "Lecture impossible : réessayez avec une photo plus nette."
+msgstr "Αδύνατη ανάγνωση: δοκιμάστε με πιο καθαρή φωτογραφία."
+
+msgid "Aucune valeur reconnue sur la photo."
+msgstr "Δεν αναγνωρίστηκε καμία τιμή στη φωτογραφία."
+
+msgid "Photo du ticket ou de l'écran de la borne de recharge"
+msgstr "Φωτογραφία της απόδειξης ή της οθόνης του φορτιστή"
+
+msgid "Photo du ticket ou de l'afficheur de la pompe"
+msgstr "Φωτογραφία της απόδειξης ή της οθόνης της αντλίας"
+
+msgid "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger."
+msgstr "Οι τιμές που διαβάστηκαν (ποσότητα, τιμή, ημερομηνία, σταθμός) συμπληρώνουν τη φόρμα· μπορείτε να τις διορθώσετε."
+
+msgid "Photo trop volumineuse (5 Mo maximum)."
+msgstr "Πολύ μεγάλη φωτογραφία (έως 5 MB)."
+
+msgid "Aucune photo ni texte à lire."
+msgstr "Καμία φωτογραφία ή κείμενο για ανάγνωση."
+
+msgid "Méthode non autorisée."
+msgstr "Μη επιτρεπόμενη μέθοδος."

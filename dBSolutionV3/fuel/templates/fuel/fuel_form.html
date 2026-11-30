@@ -171,6 +171,7 @@
     <!-- ========================= -->
     <form method="post" id="fuel-form" class="space-y-4">
         {% csrf_token %}
+        {% include "fuel/partials/lecture_ticket.html" with type="fuel" %}
 
 
 
