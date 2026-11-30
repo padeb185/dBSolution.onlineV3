@@ -1868,7 +1868,8 @@ R = [
     ({"seat"}, r"^PORSCHE-1\.5", "ESS", 4, 83.0, 67.5, "System Porsche 1.5"),
 
     # --- Série 12 : moteurs récents vérifiés par recherche web ---
-    ({"tata"}, r"REVOTRON|ALTROZ-1\.2TURBO", "ESS", 3, 77.0, 85.8, "Tata Revotron 1.2"),
+    ({"tata"}, r"REVOTRON|ALTROZ-1\.2TURBO|^TIAGO-1\.2|^TIGOR-1\.2", "ESS", 3, 77.0, 85.8, "Tata Revotron 1.2"),
+    (FIAT, r"^FIAT-0\.6", "ESS", 4, 52.0, 67.0, "Fiat 500 Topolino 0.57 (4 cyl.)"),
     (HYUNDAI, r"^SMARTSTREAM-1\.5-", "ESS", 4, 75.6, 83.4, "Smartstream G1.5 MPi"),
     (HYUNDAI, r"^SMARTSTREAM-1\.5T", "ESS", 4, 71.6, 92.0, "Smartstream G1.5 T-GDi (G4LH)"),
     ({"geely", "lynk & co", "lynk&co", "livan", "proton"}, r"BHE15", "ESS", 4, 73.4, 88.57, "Geely BHE15 1.5 turbo"),
