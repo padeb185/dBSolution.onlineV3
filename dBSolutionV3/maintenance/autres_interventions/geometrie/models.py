@@ -102,25 +102,18 @@ class GeometrieVoiture(models.Model):
 
 
     # --- Pneus et Pression
-    pneu_bande_avd = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
-                                      verbose_name=_("Bande de roulement du pneu avant droit"))
     pneu_bande_avg = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
                                       verbose_name=_("Bande de roulement du pneu avant gauche"))
-    pneu_bande_ard = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
-                                      verbose_name=_("Bande de roulement du pneu arrière droit"))
+    pneu_bande_avd = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
+                                      verbose_name=_("Bande de roulement du pneu avant droit"))
     pneu_bande_arg = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
                                       verbose_name=_("Bande de roulement du pneu arrière gauche"))
+    pneu_bande_ard = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
+                                      verbose_name=_("Bande de roulement du pneu arrière droit"))
 
 
 
 
-    pneu_pression_bar_avd = models.DecimalField(
-        max_digits=3,
-        decimal_places=1,
-        default=2.4,
-        validators=[StepValueValidator(Decimal("0.1"))],
-        verbose_name=_("Pression du pneu avant droit en bar"),
-    )
 
     pneu_pression_bar_avg = models.DecimalField(
         max_digits=3,
@@ -130,12 +123,12 @@ class GeometrieVoiture(models.Model):
         verbose_name=_("Pression du pneu avant gauche en bar"),
     )
 
-    pneu_pression_bar_ard = models.DecimalField(
+    pneu_pression_bar_avd = models.DecimalField(
         max_digits=3,
         decimal_places=1,
         default=2.4,
         validators=[StepValueValidator(Decimal("0.1"))],
-        verbose_name=_("Pression du pneu arrière droit en bar"),
+        verbose_name=_("Pression du pneu avant droit en bar"),
     )
 
     pneu_pression_bar_arg = models.DecimalField(
@@ -149,6 +142,15 @@ class GeometrieVoiture(models.Model):
 
 
     # Angles de suspension
+
+    pneu_pression_bar_ard = models.DecimalField(
+        max_digits=3,
+        decimal_places=1,
+        default=2.4,
+        validators=[StepValueValidator(Decimal("0.1"))],
+        verbose_name=_("Pression du pneu arrière droit en bar"),
+    )
+
     carrossage_avant_droit = models.DecimalField(
         verbose_name="Carrossage avant droit (°)",
         max_digits=3,

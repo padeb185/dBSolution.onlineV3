@@ -147,10 +147,22 @@
   <br>
     <br>
     <div>
-        <a href="{% url 'maintenance:choisir_type' exemplaire.id %}"
+        {% if type_entretien == "BOITE_MAN" %}
+        <a href="{% url 'boite_de_vitesse:dashboard_boite' exemplaire.id %}"
                class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center"
         >
-             {% trans "Retour à la liste des maintenances" %}
+             {% trans "Retour à Boîte de vitesse manuelle" %}
+        {% elif type_entretien == "BOITE_AUTO" %}
+        <a href="{% url 'bte_auto:dashboard_bte_auto' exemplaire.id %}"
+               class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center"
+        >
+             {% trans "Retour à Boîte de vitesse automatique" %}
+        {% else %}
+        <a href="{% url 'entretien:choisir_entretien' exemplaire.id %}"
+               class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center"
+        >
+             {% trans "Retour à Entretien" %}
+        {% endif %}
         </a>
     </div>
 <br>

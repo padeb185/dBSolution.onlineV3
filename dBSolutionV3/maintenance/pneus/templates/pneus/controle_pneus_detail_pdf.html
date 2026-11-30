@@ -358,23 +358,6 @@
 
     <tbody>
     <tr>
-        <td>{% trans "Avant droit" %}</td>
-        <td>
-            {% if controle_pneus.pneu_bande_avd == "OK" %}
-                <span class="etat-vert">{{ controle_pneus.get_pneu_bande_avd_display }}</span>
-            {% elif controle_pneus.pneu_bande_avd == "A_REMPLACER" %}
-                <span class="etat-rouge">{{ controle_pneus.get_pneu_bande_avd_display }}</span>
-            {% elif controle_pneus.pneu_bande_avd == "REMPLACE" %}
-                <span class="etat-bleu">{{ controle_pneus.get_pneu_bande_avd_display }}</span>
-            {% else %}
-                <span class="etat-gris">{{ controle_pneus.get_pneu_bande_avd_display|default:"-" }}</span>
-            {% endif %}
-        </td>
-        <td>{{ controle_pneus.pneu_epaisseur_avd }} mm</td>
-        <td>{{ controle_pneus.pneu_pression_bar_avd }} bar</td>
-    </tr>
-
-    <tr>
         <td>{% trans "Avant gauche" %}</td>
         <td>
             {% if controle_pneus.pneu_bande_avg == "OK" %}
@@ -392,20 +375,20 @@
     </tr>
 
     <tr>
-        <td>{% trans "Arrière droit" %}</td>
+        <td>{% trans "Avant droit" %}</td>
         <td>
-            {% if controle_pneus.pneu_bande_ard == "OK" %}
-                <span class="etat-vert">{{ controle_pneus.get_pneu_bande_ard_display }}</span>
-            {% elif controle_pneus.pneu_bande_ard == "A_REMPLACER" %}
-                <span class="etat-rouge">{{ controle_pneus.get_pneu_bande_ard_display }}</span>
-            {% elif controle_pneus.pneu_bande_ard == "REMPLACE" %}
-                <span class="etat-bleu">{{ controle_pneus.get_pneu_bande_ard_display }}</span>
+            {% if controle_pneus.pneu_bande_avd == "OK" %}
+                <span class="etat-vert">{{ controle_pneus.get_pneu_bande_avd_display }}</span>
+            {% elif controle_pneus.pneu_bande_avd == "A_REMPLACER" %}
+                <span class="etat-rouge">{{ controle_pneus.get_pneu_bande_avd_display }}</span>
+            {% elif controle_pneus.pneu_bande_avd == "REMPLACE" %}
+                <span class="etat-bleu">{{ controle_pneus.get_pneu_bande_avd_display }}</span>
             {% else %}
-                <span class="etat-gris">{{ controle_pneus.get_pneu_bande_ard_display|default:"-" }}</span>
+                <span class="etat-gris">{{ controle_pneus.get_pneu_bande_avd_display|default:"-" }}</span>
             {% endif %}
         </td>
-        <td>{{ controle_pneus.pneu_epaisseur_ard }} mm</td>
-        <td>{{ controle_pneus.pneu_pression_bar_ard }} bar</td>
+        <td>{{ controle_pneus.pneu_epaisseur_avd }} mm</td>
+        <td>{{ controle_pneus.pneu_pression_bar_avd }} bar</td>
     </tr>
 
     <tr>
@@ -423,6 +406,23 @@
         </td>
         <td>{{ controle_pneus.pneu_epaisseur_arg }} mm</td>
         <td>{{ controle_pneus.pneu_pression_bar_arg }} bar</td>
+    </tr>
+
+    <tr>
+        <td>{% trans "Arrière droit" %}</td>
+        <td>
+            {% if controle_pneus.pneu_bande_ard == "OK" %}
+                <span class="etat-vert">{{ controle_pneus.get_pneu_bande_ard_display }}</span>
+            {% elif controle_pneus.pneu_bande_ard == "A_REMPLACER" %}
+                <span class="etat-rouge">{{ controle_pneus.get_pneu_bande_ard_display }}</span>
+            {% elif controle_pneus.pneu_bande_ard == "REMPLACE" %}
+                <span class="etat-bleu">{{ controle_pneus.get_pneu_bande_ard_display }}</span>
+            {% else %}
+                <span class="etat-gris">{{ controle_pneus.get_pneu_bande_ard_display|default:"-" }}</span>
+            {% endif %}
+        </td>
+        <td>{{ controle_pneus.pneu_epaisseur_ard }} mm</td>
+        <td>{{ controle_pneus.pneu_pression_bar_ard }} bar</td>
     </tr>
 </tbody>
 </table>

@@ -706,23 +706,23 @@
 
     <tbody>
         <tr>
-            <td>{% trans "Avant droit" %}</td>
-            <td>{{ rodage.pneu_pression_bar_avd|default:0|floatformat:"2g" }} bar</td>
-        </tr>
-
-        <tr>
             <td>{% trans "Avant gauche" %}</td>
             <td>{{ rodage.pneu_pression_bar_avg|default:0|floatformat:"2g" }} bar</td>
         </tr>
 
         <tr>
-            <td>{% trans "Arrière droit" %}</td>
-            <td>{{ rodage.pneu_pression_bar_ard|default:0|floatformat:"2g" }} bar</td>
+            <td>{% trans "Avant droit" %}</td>
+            <td>{{ rodage.pneu_pression_bar_avd|default:0|floatformat:"2g" }} bar</td>
         </tr>
 
         <tr>
             <td>{% trans "Arrière gauche" %}</td>
             <td>{{ rodage.pneu_pression_bar_arg|default:0|floatformat:"2g" }} bar</td>
+        </tr>
+
+        <tr>
+            <td>{% trans "Arrière droit" %}</td>
+            <td>{{ rodage.pneu_pression_bar_ard|default:0|floatformat:"2g" }} bar</td>
         </tr>
     </tbody>
 </table>

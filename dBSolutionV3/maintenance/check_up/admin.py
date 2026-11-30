@@ -158,10 +158,10 @@ class ControleGeneralAdmin(admin.ModelAdmin):
                 "pneu_sidewall_avg",
                 "pneu_sidewall_ard",
                 "pneu_sidewall_arg",
-                "pneu_pression_bar_avd",
                 "pneu_pression_bar_avg",
-                "pneu_pression_bar_ard",
+                "pneu_pression_bar_avd",
                 "pneu_pression_bar_arg",
+                "pneu_pression_bar_ard",
                 "pneu_train_av",
                 "pneu_train_ar",
             )

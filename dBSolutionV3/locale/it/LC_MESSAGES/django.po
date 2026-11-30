@@ -84753,3 +84753,18 @@ msgstr "Controllo · Sostituzione · Guasto · Manutenzione"
 
 msgid "Contrôle · Remplacement · Entretien"
 msgstr "Controllo · Sostituzione · Manutenzione"
+
+msgid "Fait en usine"
+msgstr "Eseguito in fabbrica"
+
+msgid "Pas de rodage"
+msgstr "Nessun rodaggio"
+
+msgid "Retour à Entretien"
+msgstr "Torna a Manutenzione"
+
+msgid "Retour à Boîte de vitesse manuelle"
+msgstr "Torna a Cambio manuale"
+
+msgid "Retour à Boîte de vitesse automatique"
+msgstr "Torna a Cambio automatico"

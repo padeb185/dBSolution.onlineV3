@@ -88,8 +88,13 @@
 
     </div>
 
-    <div class="mt-8">
-        <a href="{% url 'maintenance:choisir_type' exemplaire.id %}" class="text-blue-700 hover:underline">← {% trans "Retour à la maintenance" %}</a>
+    <div class="mt-10">
+        <a
+            href="{% url 'maintenance:choisir_type' exemplaire.id %}"
+            class="block rounded bg-blue-700 px-5 py-4 text-center font-semibold text-white hover:bg-blue-400"
+        >
+            {% trans "Retour à la maintenance" %}
+        </a>
     </div>
 </div>
 

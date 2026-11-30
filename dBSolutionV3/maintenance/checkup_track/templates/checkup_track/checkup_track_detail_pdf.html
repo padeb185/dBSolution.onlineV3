@@ -1841,23 +1841,23 @@
         </tr>
 
         <tr>
-            <td>{% trans "Pression du pneu avant droit" %}</td>
-            <td>{{ checkup_track.pneu_pression_bar_avd|default:0|floatformat:"1g" }} bar</td>
-        </tr>
-
-        <tr>
             <td>{% trans "Pression du pneu avant gauche" %}</td>
             <td>{{ checkup_track.pneu_pression_bar_avg|default:0|floatformat:"1g" }} bar</td>
         </tr>
 
         <tr>
-            <td>{% trans "Pression du pneu arrière droit" %}</td>
-            <td>{{ checkup_track.pneu_pression_bar_ard|default:0|floatformat:"1g" }} bar</td>
+            <td>{% trans "Pression du pneu avant droit" %}</td>
+            <td>{{ checkup_track.pneu_pression_bar_avd|default:0|floatformat:"1g" }} bar</td>
         </tr>
 
         <tr>
             <td>{% trans "Pression du pneu arrière gauche" %}</td>
             <td>{{ checkup_track.pneu_pression_bar_arg|default:0|floatformat:"1g" }} bar</td>
+        </tr>
+
+        <tr>
+            <td>{% trans "Pression du pneu arrière droit" %}</td>
+            <td>{{ checkup_track.pneu_pression_bar_ard|default:0|floatformat:"1g" }} bar</td>
         </tr>
     </tbody>
 </table>

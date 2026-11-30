@@ -1081,7 +1081,7 @@ def delete_entretien_view(request, entretien_id):
             )
 
             return redirect(
-                f"{reverse('entretien:entretien_list', kwargs={'exemplaire_id': exemplaire.id})}?deleted=1"
+                f"{reverse('entretien:entretien_list', kwargs={'exemplaire_id': exemplaire.id})}?deleted=1&type={entretien.type_entretien}"
             )
 
 

@@ -1,0 +1,13 @@
+{% load i18n widget_tweaks %}
+{% comment %}
+Pression des pneus, disposition « vue de dessus » : gauche à gauche, droit à droite.
+  Avant gauche   | Avant droit
+  Arrière gauche | Arrière droit
+(une seule colonne sur petit écran)
+{% endcomment %}
+<div class="grille-pression-pneus">
+    {% if form.pneu_pression_bar_avg %}{% with field=form.pneu_pression_bar_avg %}{% include "maintenance/partials/champ_pression.html" %}{% endwith %}{% endif %}
+    {% if form.pneu_pression_bar_avd %}{% with field=form.pneu_pression_bar_avd %}{% include "maintenance/partials/champ_pression.html" %}{% endwith %}{% endif %}
+    {% if form.pneu_pression_bar_arg %}{% with field=form.pneu_pression_bar_arg %}{% include "maintenance/partials/champ_pression.html" %}{% endwith %}{% endif %}
+    {% if form.pneu_pression_bar_ard %}{% with field=form.pneu_pression_bar_ard %}{% include "maintenance/partials/champ_pression.html" %}{% endwith %}{% endif %}
+</div>

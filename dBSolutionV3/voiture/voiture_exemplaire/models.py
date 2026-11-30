@@ -61,6 +61,8 @@ class NomPays(models.TextChoices):
 
 
 class KilometresRodage(models.IntegerChoices):
+    FAIT_EN_USINE = 1, _("Fait en usine")
+    PAS_DE_RODAGE = 0, _("Pas de rodage")
     KM_1000 = 1000, _("1000 km")
     KM_2000 = 2000, _("2000 km")
     KM_3000 = 3000, _("3000 km")
@@ -525,7 +527,7 @@ class VoitureExemplaire(models.Model):
         if self.kilometres_remplacement_moteur:
             return True
         km_creation = self.kilometrage_achat
-        return km_creation is not None and km_creation < (self.kilometres_rodage or 0)
+        return km_creation is not None and km_creation < self.distance_rodage
 
     @property
     def km_rodage_effectue(self):
@@ -556,6 +558,16 @@ class VoitureExemplaire(models.Model):
         return dernier > 0 and dernier >= self.km_debut_moteur
 
     @property
+    def sans_rodage(self):
+        """Rodage fait en usine ou pas de rodage : aucune distance de rodage à suivre."""
+        return self.kilometres_rodage in (KilometresRodage.FAIT_EN_USINE, KilometresRodage.PAS_DE_RODAGE)
+
+    @property
+    def distance_rodage(self):
+        """Distance de rodage en km (0 si fait en usine / pas de rodage)."""
+        return 0 if self.sans_rodage else (self.kilometres_rodage or 0)
+
+    @property
     def alerte_rodage(self):
         """
         None, ou {"niveau": "info"|"alerte", "restant": km} :
@@ -564,10 +576,10 @@ class VoitureExemplaire(models.Model):
         S'arrête dès qu'un rodage au tag vert est enregistré pour le moteur actuel ;
         se réactive après un remplacement moteur.
         """
-        if not self.moteur_neuf or self.rodage_valide:
+        if self.sans_rodage or not self.moteur_neuf or self.rodage_valide:
             return None
         km_moteur = self.kilometres_moteur or 0
-        distance = self.kilometres_rodage or 0
+        distance = self.distance_rodage
         if km_moteur < distance:
             return {"niveau": "info", "restant": distance - km_moteur}
         return {"niveau": "alerte", "restant": 0}
@@ -610,7 +622,7 @@ class VoitureExemplaire(models.Model):
                 return {"depasse": depuis - intervalle, "seuil": ref + intervalle, "premier": premier}
             return None
         km_moteur = self.kilometres_moteur or 0
-        seuil = intervalle + ((self.kilometres_rodage or 0) if self.moteur_neuf else 0)
+        seuil = intervalle + (self.distance_rodage if self.moteur_neuf else 0)
         if km_moteur > seuil:
             return {"depasse": km_moteur - seuil, "seuil": seuil, "premier": True}
         return None

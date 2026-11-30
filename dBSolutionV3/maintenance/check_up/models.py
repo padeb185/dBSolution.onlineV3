@@ -1368,25 +1368,34 @@ class Checkup(TechnicienMixin, models.Model):
     )
     # --- Pneus et Pression
 
-    pneu_bande_avd = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
-                                      verbose_name=_("Pneu avant droit"))
     pneu_bande_avg = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
                                       verbose_name=_("Pneu avant gauche"))
-    pneu_bande_ard = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
-                                      verbose_name=_("Pneu arrière droit"))
+    pneu_bande_avd = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
+                                      verbose_name=_("Pneu avant droit"))
     pneu_bande_arg = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
                                       verbose_name=_("Pneu arrière gauche"))
+    pneu_bande_ard = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,
+                                      verbose_name=_("Pneu arrière droit"))
 
 
-    pneu_epaisseur_avd = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu avant droit (mm)"))
+
     pneu_epaisseur_avg = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu avant gauche (mm)"))
-    pneu_epaisseur_ard = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu arrière droit (mm)"))
+    pneu_epaisseur_avd = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu avant droit (mm)"))
     pneu_epaisseur_arg = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu arrière gauche (mm)"))
+    pneu_epaisseur_ard = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu arrière droit (mm)"))
 
-    pneu_sidewall_avd = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,verbose_name=_("flanc du pneu avant droit"))
+
     pneu_sidewall_avg = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK, verbose_name=_("flanc du pneu avant gauche"))
-    pneu_sidewall_ard = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK, verbose_name=_("flanc du pneu arrière droit"))
+    pneu_sidewall_avd = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,verbose_name=_("flanc du pneu avant droit"))
     pneu_sidewall_arg = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK, verbose_name=_("flanc du pneu arrière gauche"))
+    pneu_sidewall_ard = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK, verbose_name=_("flanc du pneu arrière droit"))
+
+
+    pneu_pression_bar_avg = models.FloatField(
+        default=2.4,
+        validators=[StepValueValidator(0.1)],
+        verbose_name=_("Pression du pneu avant gauche en bar"),
+    )
 
     pneu_pression_bar_avd = models.FloatField(
         default=2.4,
@@ -1394,10 +1403,10 @@ class Checkup(TechnicienMixin, models.Model):
         verbose_name=_("Pression du pneu avant droit en bar"),
     )
 
-    pneu_pression_bar_avg = models.FloatField(
+    pneu_pression_bar_arg = models.FloatField(
         default=2.4,
         validators=[StepValueValidator(0.1)],
-        verbose_name=_("Pression du pneu avant gauche en bar"),
+        verbose_name=_("Pression du pneu arrière gauche en bar"),
     )
 
     pneu_pression_bar_ard = models.FloatField(
@@ -1406,11 +1415,6 @@ class Checkup(TechnicienMixin, models.Model):
         verbose_name=_("Pression du pneu arrière droit en bar"),
     )
 
-    pneu_pression_bar_arg = models.FloatField(
-        default=2.4,
-        validators=[StepValueValidator(0.1)],
-        verbose_name=_("Pression du pneu arrière gauche en bar"),
-    )
 
     pneu_train_av = models.CharField(max_length=25, choices=PneuTrainEtat.choices, default=PneuTrainEtat.OK,verbose_name=_("Pneus avant à remplacer"))
     pneu_train_av_fabricant = models.CharField(

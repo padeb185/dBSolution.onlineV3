@@ -1369,33 +1369,7 @@
                   class="w-20 h-20">
              {% trans "Pression des Pneus" %}
          </h2>
-        {% for field in form %}
-            {% if "pneu_pre" in field.name %}
-            <div class="mb-4">
-                {% if field.field.widget.input_type == "checkbox" %}
-                    <label class="inline-flex items-center gap-2">
-                        {{ field|add_class:"form-checkbox h-5 w-5 text-green-600" }}
-                        <span class="font-semibold text-gray-700">{{ field.label }}</span>
-                    </label>
-                    {% if field.help_text %}
-                        <p class="text-gray-500 text-sm mt-1 ml-7">{{ field.help_text }}</p>
-                    {% endif %}
-                    {% if field.errors %}
-                        <p class="text-red-600 text-sm mt-1 ml-7">{{ field.errors|striptags }}</p>
-                    {% endif %}
-                {% else %}
-                    <label class="block font-semibold mb-1">{{ field.label }}</label>
-                    {{ field|add_class:"input" }}
-                    {% if field.help_text %}
-                        <p class="text-gray-500 text-sm mt-1">{{ field.help_text }}</p>
-                    {% endif %}
-                    {% if field.errors %}
-                        <p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>
-                    {% endif %}
-                {% endif %}
-            </div>
-            {% endif %}
-        {% endfor %}
+        {% include "maintenance/partials/pression_pneus.html" %}
 
         <br>
 
@@ -1700,9 +1674,9 @@
     </form>
 </div>
 <div class="max-w-xl mx-auto mt-4">
-    <a href="{% url 'entretien:entretien_list' exemplaire.id %}"
+    <a href="{% url 'entretien:entretien_list' exemplaire.id %}{% if form.type_entretien != 'COMPLET' %}?type={{ form.type_entretien }}{% endif %}"
         class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
-        {% trans "Retour à la liste des entretiens" %}
+        {% trans "Retour à la liste" %} : {{ form.libelle_type|lower }}
     </a>
 </div>
 <style>

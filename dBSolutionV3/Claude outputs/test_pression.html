@@ -1,0 +1,85 @@
+<html><head><style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+
+        img, video, table {
+            max-width: 100%;
+        }
+    </style><style>
+        form.form-2col,
+        form.form-2col .grille-2col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1.5rem;
+            align-items: start;
+        }
+        /* titres, séparateurs, boutons : pleine largeur */
+        form.form-2col > *,
+        form.form-2col .grille-2col > * { grid-column: 1 / -1; }
+        /* un champ = une colonne */
+        form.form-2col > div.mb-4,
+        form.form-2col .grille-2col > div.mb-4 { grid-column: auto; margin-top: 0; }
+        /* zones de texte (remarques) : pleine largeur */
+        form.form-2col div.mb-4.champ-large { grid-column: 1 / -1; }
+
+        /* Pression des pneus : avant gauche | avant droit / arrière gauche | arrière droit */
+        form.form-2col > .grille-pression-pneus,
+        .grille-pression-pneus {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1.5rem;
+        }
+        .grille-pression-pneus > div.mb-4 { grid-column: auto !important; }
+
+        /* Espace vertical entre les sections */
+        form.form-2col h2,
+        form.form-2col h3 { margin-top: 2.5rem !important; margin-bottom: 1rem !important; }
+        form.form-2col > h2:first-of-type,
+        form.form-2col > h3:first-of-type { margin-top: 0.5rem !important; }
+
+        /* Boîte blanche et bouton retour : largeur doublée (36rem -> 72rem) */
+        body.page-form-maintenance .max-w-xl,
+        body.page-form-maintenance .max-w-2xl,
+        .boite-form-large { max-width: 72rem !important; width: 100%; }
+
+        form.form-2col input:not([type=checkbox]):not([type=radio]),
+        form.form-2col select,
+        form.form-2col textarea { width: 100%; }
+
+        @media (max-width: 767px) {
+            form.form-2col,
+            form.form-2col .grille-2col,
+            .grille-pression-pneus { grid-template-columns: 1fr; }
+        }
+    </style><script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var formulaires = document.querySelectorAll("form.form-2col");
+            if (!formulaires.length) { return; }
+            document.body.classList.add("page-form-maintenance");
+            formulaires.forEach(function (f) {
+                f.querySelectorAll("div.mb-4").forEach(function (d) {
+                    var p = d.parentElement;
+                    if (p && p !== f && !p.classList.contains("mb-4")
+                        && !p.classList.contains("grille-pression-pneus")) {
+                        p.classList.add("grille-2col");
+                    }
+                    if (d.querySelector("textarea")) { d.classList.add("champ-large"); }
+                });
+            });
+        });
+    </script><style>.max-w-xl{max-width:36rem;margin:auto;background:#fff;padding:24px} body{background:#eee;font-family:sans-serif;margin:0} .input{border:1px solid #999;padding:6px}</style></head><body>
+<div class="max-w-xl mx-auto p-6 bg-white rounded shadow"><form method="post" class="form-2col space-y-4">
+<h2>Kilométrage</h2><div class="mb-4"><label class="block">Km 1</label><input class="input"></div><div class="mb-4"><label class="block">Km 2</label><input class="input"></div><div class="mb-4"><label class="block">Km 3</label><input class="input"></div><br>
+<h2>Pression des pneus</h2><div class="grille-pression-pneus"><div class="mb-4"><label class="block">Pression avant gauche</label><input class="input"></div><div class="mb-4"><label class="block">Pression avant droit</label><input class="input"></div><div class="mb-4"><label class="block">Pression arrière gauche</label><input class="input"></div><div class="mb-4"><label class="block">Pression arrière droit</label><input class="input"></div></div><br><h2>Remarques</h2><div class="mb-4"><label>Remarques</label><textarea></textarea></div>
+<div><h3>Section imbriquée</h3><div class="mb-4"><label class="block">A</label><input class="input"></div><div class="mb-4"><label class="block">B</label><input class="input"></div></div>
+</form></div>
+<div class="max-w-xl mx-auto mt-4"><a style="display:block;background:#1d4ed8;color:#fff;padding:16px;text-align:center">Retour</a></div></body></html>

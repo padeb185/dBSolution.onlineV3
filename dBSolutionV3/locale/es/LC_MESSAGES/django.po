@@ -84740,3 +84740,18 @@ msgstr "Control · Sustitución · Avería · Mantenimiento"
 
 msgid "Contrôle · Remplacement · Entretien"
 msgstr "Control · Sustitución · Mantenimiento"
+
+msgid "Fait en usine"
+msgstr "Hecho en fábrica"
+
+msgid "Pas de rodage"
+msgstr "Sin rodaje"
+
+msgid "Retour à Entretien"
+msgstr "Volver a Mantenimiento"
+
+msgid "Retour à Boîte de vitesse manuelle"
+msgstr "Volver a Caja manual"
+
+msgid "Retour à Boîte de vitesse automatique"
+msgstr "Volver a Caja automática"

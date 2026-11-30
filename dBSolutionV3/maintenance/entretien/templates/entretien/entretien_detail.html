@@ -7,8 +7,8 @@
     {% url 'entretien:modifier_entretien' entretien.pk as url_modifier %}
     {% url 'entretien:entretien_detail_pdf' entretien.pk as url_pdf %}
     {% url 'entretien:delete_entretien' entretien.pk as url_delete %}
-    {% if exemplaire %}{% url 'entretien:entretien_list' exemplaire.id as url_list %}{% endif %}
+    {% if exemplaire %}{% url 'entretien:entretien_list' exemplaire.id as url_base %}{% endif %}
     {% trans "Détails de l'entretien" as titre %}
 
-    {% include "maintenance/partials/intervention_detail.html" with obj=entretien km_controle=entretien.kilometrage_entretien icone="entretien.png" %}
+    {% include "maintenance/partials/intervention_detail.html" with url_list=url_base|add:"?type="|add:entretien.type_entretien obj=entretien km_controle=entretien.kilometrage_entretien icone="entretien.png" %}
 {% endblock %}

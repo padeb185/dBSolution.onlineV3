@@ -709,13 +709,20 @@ class CheckupTrack(TechnicienMixin, models.Model):
         verbose_name=_("Prix d'achat HTVA"),
     )
 
-    pneu_epaisseur_avd = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu avant droit (mm)"))
     pneu_epaisseur_avg = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu avant gauche (mm)"))
-    pneu_epaisseur_ard = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu arrière droit (mm)"))
+    pneu_epaisseur_avd = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu avant droit (mm)"))
     pneu_epaisseur_arg = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu arrière gauche (mm)"))
+    pneu_epaisseur_ard = models.FloatField(default=8.0, verbose_name=_("Épaisseur du pneu arrière droit (mm)"))
+
 
     pneu_sidewall = models.CharField(max_length=25, choices=PneuEtat.choices, default=PneuEtat.OK,verbose_name=_("Flanc des pneus"))
 
+
+    pneu_pression_bar_avg = models.FloatField(
+        default=2.4,
+        validators=[StepValueValidator(0.1)],
+        verbose_name=_("Pression du pneu avant gauche en bar"),
+    )
 
     pneu_pression_bar_avd = models.FloatField(
         default=2.4,
@@ -723,10 +730,10 @@ class CheckupTrack(TechnicienMixin, models.Model):
         verbose_name=_("Pression du pneu avant droit en bar"),
     )
 
-    pneu_pression_bar_avg = models.FloatField(
+    pneu_pression_bar_arg = models.FloatField(
         default=2.4,
         validators=[StepValueValidator(0.1)],
-        verbose_name=_("Pression du pneu avant gauche en bar"),
+        verbose_name=_("Pression du pneu arrière gauche en bar"),
     )
 
     pneu_pression_bar_ard = models.FloatField(
@@ -735,11 +742,6 @@ class CheckupTrack(TechnicienMixin, models.Model):
         verbose_name=_("Pression du pneu arrière droit en bar"),
     )
 
-    pneu_pression_bar_arg = models.FloatField(
-        default=2.4,
-        validators=[StepValueValidator(0.1)],
-        verbose_name=_("Pression du pneu arrière gauche en bar"),
-    )
 
 
     pneu_train_av = models.CharField(max_length=25, choices=PneuTrainEtat.choices, default=PneuTrainEtat.OK,verbose_name=_("Etat du train avant"))

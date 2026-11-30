@@ -52,7 +52,7 @@
             <p><strong>{% trans "Kilométrage de la boite" %}         :</strong> {{ exemplaire.kilometres_boite|milliers }} km</p>
             <p><strong>{% trans "Kilométrage de l'embrayage" %}      :</strong> {{ exemplaire.kilometres_embrayage|milliers }} km</p>
             <p><strong>{% trans "Kilométrage du dernier entretien" %}:</strong> {{ exemplaire.kilometres_dernier_entretien|milliers }} km</p>
-            <p><strong>{% trans "Intervalle d'entretien" %}:</strong> {{ exemplaire.intervalle_entretien|milliers }} km · <strong>{% trans "Kilométrage de rodage" %}:</strong> {{ exemplaire.kilometres_rodage|milliers }} km</p>
+            <p><strong>{% trans "Intervalle d'entretien" %}:</strong> {{ exemplaire.intervalle_entretien|milliers }} km · <strong>{% trans "Kilométrage de rodage" %}:</strong> {% if exemplaire.sans_rodage %}{{ exemplaire.get_kilometres_rodage_display }}{% else %}{{ exemplaire.kilometres_rodage|milliers }} km{% endif %}</p>
             <p><strong>{% trans "Rodage effectué à" %}:</strong> {% if exemplaire.km_rodage_effectue is not None %}{{ exemplaire.km_rodage_effectue|milliers }} km{% else %}—{% endif %}
                · <strong>{% trans "Prochain entretien à" %}:</strong> {% if exemplaire.prochain_entretien_km %}{{ exemplaire.prochain_entretien_km|milliers }} km{% else %}—{% endif %}</p>
             {% include "voiture_exemplaire/partials/alertes_km.html" with ex=exemplaire %}

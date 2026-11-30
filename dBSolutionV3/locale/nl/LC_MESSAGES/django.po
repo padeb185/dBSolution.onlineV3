@@ -84793,3 +84793,18 @@ msgstr "Controle · Vervanging · Defect · Onderhoud"
 
 msgid "Contrôle · Remplacement · Entretien"
 msgstr "Controle · Vervanging · Onderhoud"
+
+msgid "Fait en usine"
+msgstr "In de fabriek gedaan"
+
+msgid "Pas de rodage"
+msgstr "Geen inrijperiode"
+
+msgid "Retour à Entretien"
+msgstr "Terug naar Onderhoud"
+
+msgid "Retour à Boîte de vitesse manuelle"
+msgstr "Terug naar Handgeschakelde bak"
+
+msgid "Retour à Boîte de vitesse automatique"
+msgstr "Terug naar Automatische bak"

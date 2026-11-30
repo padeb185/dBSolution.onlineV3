@@ -84351,3 +84351,18 @@ msgstr "Inspection · Replacement · Failure · Service"
 
 msgid "Contrôle · Remplacement · Entretien"
 msgstr "Inspection · Replacement · Service"
+
+msgid "Fait en usine"
+msgstr "Done at the factory"
+
+msgid "Pas de rodage"
+msgstr "No running-in"
+
+msgid "Retour à Entretien"
+msgstr "Back to Service"
+
+msgid "Retour à Boîte de vitesse manuelle"
+msgstr "Back to Manual gearbox"
+
+msgid "Retour à Boîte de vitesse automatique"
+msgstr "Back to Automatic gearbox"

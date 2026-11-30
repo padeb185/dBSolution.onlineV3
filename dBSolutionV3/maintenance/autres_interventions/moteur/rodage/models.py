@@ -453,6 +453,14 @@ class Rodage(TechnicienMixin, models.Model):
 
 
 
+    pneu_pression_bar_avg = models.DecimalField(
+        max_digits=4,
+        decimal_places=1,
+        default=Decimal("2.4"),
+        verbose_name=_("Pression du pneu avant gauche en bar"),
+        validators=[StepValueValidator(Decimal("0.1"))],
+    )
+
     pneu_pression_bar_avd = models.DecimalField(
         max_digits=4,
         decimal_places=1,
@@ -461,11 +469,11 @@ class Rodage(TechnicienMixin, models.Model):
         validators=[StepValueValidator(Decimal("0.1"))],
     )
 
-    pneu_pression_bar_avg = models.DecimalField(
+    pneu_pression_bar_arg = models.DecimalField(
         max_digits=4,
         decimal_places=1,
         default=Decimal("2.4"),
-        verbose_name=_("Pression du pneu avant gauche en bar"),
+        verbose_name=_("Pression du pneu arrière gauche en bar"),
         validators=[StepValueValidator(Decimal("0.1"))],
     )
 
@@ -477,13 +485,6 @@ class Rodage(TechnicienMixin, models.Model):
         validators=[StepValueValidator(Decimal("0.1"))],
     )
 
-    pneu_pression_bar_arg = models.DecimalField(
-        max_digits=4,
-        decimal_places=1,
-        default=Decimal("2.4"),
-        verbose_name=_("Pression du pneu arrière gauche en bar"),
-        validators=[StepValueValidator(Decimal("0.1"))],
-    )
     serrage_roues = models.CharField(max_length=25, choices=RouesSerrageEtat.choices, default=RouesSerrageEtat.A_FAIRE, verbose_name=_("Serrage des roues"))
 
     piece = models.ForeignKey(

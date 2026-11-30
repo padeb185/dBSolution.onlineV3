@@ -84815,3 +84815,18 @@ msgstr "Έλεγχος · Αντικατάσταση · Βλάβη · Σέρβι
 
 msgid "Contrôle · Remplacement · Entretien"
 msgstr "Έλεγχος · Αντικατάσταση · Σέρβις"
+
+msgid "Fait en usine"
+msgstr "Έγινε στο εργοστάσιο"
+
+msgid "Pas de rodage"
+msgstr "Χωρίς στρώσιμο"
+
+msgid "Retour à Entretien"
+msgstr "Επιστροφή στο Σέρβις"
+
+msgid "Retour à Boîte de vitesse manuelle"
+msgstr "Επιστροφή στο Μηχανικό κιβώτιο"
+
+msgid "Retour à Boîte de vitesse automatique"
+msgstr "Επιστροφή στο Αυτόματο κιβώτιο"

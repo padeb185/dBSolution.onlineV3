@@ -2021,6 +2021,35 @@
 
     <tbody>
     <tr>
+        <td>{% trans "Avant gauche" %}</td>
+        <td>
+            {% if checkup.pneu_bande_avg == "OK" %}
+                <span class="etat-vert">{{ checkup.get_pneu_bande_avg_display }}</span>
+            {% elif checkup.pneu_bande_avg == "A_REMPLACER" %}
+                <span class="etat-rouge">{{ checkup.get_pneu_bande_avg_display }}</span>
+            {% elif checkup.pneu_bande_avg == "REMPLACE" %}
+                <span class="etat-bleu">{{ checkup.get_pneu_bande_avg_display }}</span>
+            {% else %}
+                <span class="etat-gris">{{ checkup.get_pneu_bande_avg_display|default:"-" }}</span>
+            {% endif %}
+        </td>
+        <td>{{ checkup.pneu_epaisseur_avg }} mm</td>
+        <td>
+            {% if checkup.pneu_sidewall_avg == "OK" %}
+                <span class="etat-vert">{{ checkup.get_pneu_sidewall_avg_display }}</span>
+            {% elif checkup.pneu_sidewall_avg == "A_REMPLACER" %}
+                <span class="etat-rouge">{{ checkup.get_pneu_sidewall_avg_display }}</span>
+            {% elif checkup.pneu_sidewall_avg == "REMPLACE" %}
+                <span class="etat-bleu">{{ checkup.get_pneu_sidewall_avg_display }}</span>
+            {% else %}
+                <span class="etat-gris">{{ checkup.get_pneu_sidewall_avg_display|default:"-" }}</span>
+            {% endif %}
+        </td>
+
+        <td>{{ checkup.pneu_pression_bar_avg }} bar</td>
+    </tr>
+
+    <tr>
         <td>{% trans "Avant droit" %}</td>
         <td>
             {% if checkup.pneu_bande_avd == "OK" %}
@@ -2051,32 +2080,31 @@
     </tr>
 
     <tr>
-        <td>{% trans "Avant gauche" %}</td>
+        <td>{% trans "Arrière gauche" %}</td>
         <td>
-            {% if checkup.pneu_bande_avg == "OK" %}
-                <span class="etat-vert">{{ checkup.get_pneu_bande_avg_display }}</span>
-            {% elif checkup.pneu_bande_avg == "A_REMPLACER" %}
-                <span class="etat-rouge">{{ checkup.get_pneu_bande_avg_display }}</span>
-            {% elif checkup.pneu_bande_avg == "REMPLACE" %}
-                <span class="etat-bleu">{{ checkup.get_pneu_bande_avg_display }}</span>
+            {% if checkup.pneu_bande_arg == "OK" %}
+                <span class="etat-vert">{{ checkup.get_pneu_bande_arg_display }}</span>
+            {% elif checkup.pneu_bande_arg == "A_REMPLACER" %}
+                <span class="etat-rouge">{{ checkup.get_pneu_bande_arg_display }}</span>
+            {% elif checkup.pneu_bande_arg == "REMPLACE" %}
+                <span class="etat-bleu">{{ checkup.get_pneu_bande_arg_display }}</span>
             {% else %}
-                <span class="etat-gris">{{ checkup.get_pneu_bande_avg_display|default:"-" }}</span>
+                <span class="etat-gris">{{ checkup.get_pneu_bande_arg_display|default:"-" }}</span>
             {% endif %}
         </td>
-        <td>{{ checkup.pneu_epaisseur_avg }} mm</td>
+        <td>{{ checkup.pneu_epaisseur_arg }} mm</td>
         <td>
-            {% if checkup.pneu_sidewall_avg == "OK" %}
-                <span class="etat-vert">{{ checkup.get_pneu_sidewall_avg_display }}</span>
-            {% elif checkup.pneu_sidewall_avg == "A_REMPLACER" %}
-                <span class="etat-rouge">{{ checkup.get_pneu_sidewall_avg_display }}</span>
-            {% elif checkup.pneu_sidewall_avg == "REMPLACE" %}
-                <span class="etat-bleu">{{ checkup.get_pneu_sidewall_avg_display }}</span>
+            {% if checkup.pneu_sidewall_arg == "OK" %}
+                <span class="etat-vert">{{ checkup.get_pneu_sidewall_arg_display }}</span>
+            {% elif checkup.pneu_sidewall_arg == "A_REMPLACER" %}
+                <span class="etat-rouge">{{ checkup.get_pneu_sidewall_arg_display }}</span>
+            {% elif checkup.pneu_sidewall_arg == "REMPLACE" %}
+                <span class="etat-bleu">{{ checkup.get_pneu_sidewall_arg_display }}</span>
             {% else %}
-                <span class="etat-gris">{{ checkup.get_pneu_sidewall_avg_display|default:"-" }}</span>
+                <span class="etat-gris">{{ checkup.get_pneu_sidewall_arg_display|default:"-" }}</span>
             {% endif %}
         </td>
-
-        <td>{{ checkup.pneu_pression_bar_avg }} bar</td>
+        <td>{{ checkup.pneu_pression_bar_arg }} bar</td>
     </tr>
 
     <tr>
@@ -2106,34 +2134,6 @@
         </td>
 
         <td>{{ checkup.pneu_pression_bar_ard }} bar</td>
-    </tr>
-
-    <tr>
-        <td>{% trans "Arrière gauche" %}</td>
-        <td>
-            {% if checkup.pneu_bande_arg == "OK" %}
-                <span class="etat-vert">{{ checkup.get_pneu_bande_arg_display }}</span>
-            {% elif checkup.pneu_bande_arg == "A_REMPLACER" %}
-                <span class="etat-rouge">{{ checkup.get_pneu_bande_arg_display }}</span>
-            {% elif checkup.pneu_bande_arg == "REMPLACE" %}
-                <span class="etat-bleu">{{ checkup.get_pneu_bande_arg_display }}</span>
-            {% else %}
-                <span class="etat-gris">{{ checkup.get_pneu_bande_arg_display|default:"-" }}</span>
-            {% endif %}
-        </td>
-        <td>{{ checkup.pneu_epaisseur_arg }} mm</td>
-        <td>
-            {% if checkup.pneu_sidewall_arg == "OK" %}
-                <span class="etat-vert">{{ checkup.get_pneu_sidewall_arg_display }}</span>
-            {% elif checkup.pneu_sidewall_arg == "A_REMPLACER" %}
-                <span class="etat-rouge">{{ checkup.get_pneu_sidewall_arg_display }}</span>
-            {% elif checkup.pneu_sidewall_arg == "REMPLACE" %}
-                <span class="etat-bleu">{{ checkup.get_pneu_sidewall_arg_display }}</span>
-            {% else %}
-                <span class="etat-gris">{{ checkup.get_pneu_sidewall_arg_display|default:"-" }}</span>
-            {% endif %}
-        </td>
-        <td>{{ checkup.pneu_pression_bar_arg }} bar</td>
     </tr>
 </tbody>
 </table>

@@ -37,48 +37,73 @@
             max-width: 100%;
         }
     </style>
-    <!-- Formulaires de maintenance : champs sur deux colonnes -->
+    <!-- Formulaires de maintenance : champs sur deux colonnes, boîte blanche élargie,
+         pression des pneus gauche | droite. Sans sélecteur :has (compatible tous navigateurs). -->
     <style>
         form.form-2col,
-        form.form-2col div:has(> div.mb-4 > label):not(.mb-4) {
+        form.form-2col .grille-2col {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             column-gap: 1.5rem;
             align-items: start;
         }
+        /* titres, séparateurs, boutons : pleine largeur */
         form.form-2col > *,
-        form.form-2col div:has(> div.mb-4 > label):not(.mb-4) > * {
-            grid-column: 1 / -1;          /* titres, séparateurs, boutons : pleine largeur */
+        form.form-2col .grille-2col > * { grid-column: 1 / -1; }
+        /* un champ = une colonne */
+        form.form-2col > div.mb-4,
+        form.form-2col .grille-2col > div.mb-4 { grid-column: auto; margin-top: 0; }
+        /* zones de texte (remarques) : pleine largeur */
+        form.form-2col div.mb-4.champ-large { grid-column: 1 / -1; }
+
+        /* Pression des pneus : avant gauche | avant droit / arrière gauche | arrière droit */
+        form.form-2col > .grille-pression-pneus,
+        .grille-pression-pneus {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 1.5rem;
         }
-        form.form-2col > div.mb-4:not(:has(textarea)),
-        form.form-2col div:has(> div.mb-4 > label):not(.mb-4) > div.mb-4:not(:has(textarea)) {
-            grid-column: auto;            /* un champ = une colonne */
-        }
-        form.form-2col > div.mb-4 { margin-top: 0; }
-        /* Espace vertical entre les sections (chaque section commence par un titre h2/h3) */
+        .grille-pression-pneus > div.mb-4 { grid-column: auto !important; }
+
+        /* Espace vertical entre les sections */
         form.form-2col h2,
-        form.form-2col h3 {
-            margin-top: 2.5rem !important;
-            margin-bottom: 1rem !important;
-        }
+        form.form-2col h3 { margin-top: 2.5rem !important; margin-bottom: 1rem !important; }
         form.form-2col > h2:first-of-type,
-        form.form-2col > h3:first-of-type {
-            margin-top: 0.5rem !important;
-        }
-        /* Boîte blanche des formulaires de maintenance : largeur doublée (36rem -> 72rem) */
-        .max-w-xl:has(form.form-2col),
-        .max-w-2xl:has(form.form-2col) {
-            max-width: 72rem;
-            width: 100%;
-        }
+        form.form-2col > h3:first-of-type { margin-top: 0.5rem !important; }
+
+        /* Boîte blanche et bouton retour : largeur doublée (36rem -> 72rem) */
+        body.page-form-maintenance .max-w-xl,
+        body.page-form-maintenance .max-w-2xl,
+        .boite-form-large { max-width: 72rem !important; width: 100%; }
+
         form.form-2col input:not([type=checkbox]):not([type=radio]),
         form.form-2col select,
         form.form-2col textarea { width: 100%; }
+
         @media (max-width: 767px) {
             form.form-2col,
-            form.form-2col div:has(> div.mb-4 > label):not(.mb-4) { grid-template-columns: 1fr; }
+            form.form-2col .grille-2col,
+            .grille-pression-pneus { grid-template-columns: 1fr; }
         }
     </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var formulaires = document.querySelectorAll("form.form-2col");
+            if (!formulaires.length) { return; }
+            document.body.classList.add("page-form-maintenance");
+            formulaires.forEach(function (f) {
+                f.querySelectorAll("div.mb-4").forEach(function (d) {
+                    var p = d.parentElement;
+                    if (p && p !== f && !p.classList.contains("mb-4")
+                        && !p.classList.contains("grille-pression-pneus")) {
+                        p.classList.add("grille-2col");
+                    }
+                    if (d.querySelector("textarea")) { d.classList.add("champ-large"); }
+                });
+            });
+        });
+    </script>
 </head>
 
 <body class="bg-[#DBDFFD] min-h-screen flex flex-col m-0 p-0 overflow-x-hidden">

@@ -84844,3 +84844,18 @@ msgstr "Kontrolle · Austausch · Schaden · Wartung"
 
 msgid "Contrôle · Remplacement · Entretien"
 msgstr "Kontrolle · Austausch · Wartung"
+
+msgid "Fait en usine"
+msgstr "Im Werk durchgeführt"
+
+msgid "Pas de rodage"
+msgstr "Kein Einfahren"
+
+msgid "Retour à Entretien"
+msgstr "Zurück zur Wartung"
+
+msgid "Retour à Boîte de vitesse manuelle"
+msgstr "Zurück zum Schaltgetriebe"
+
+msgid "Retour à Boîte de vitesse automatique"
+msgstr "Zurück zum Automatikgetriebe"
