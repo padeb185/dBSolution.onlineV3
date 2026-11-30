@@ -184,6 +184,26 @@
         })();
     </script>
     <script>
+        /* Véhicule : la marque choisie filtre la liste des modèles (options data-marque) */
+        document.addEventListener("DOMContentLoaded", function () {
+            var marque = document.getElementById("id_voiture_marque");
+            var modele = document.getElementById("id_voiture_modele");
+            if (!marque || !modele || !modele.querySelector("option[data-marque]")) { return; }
+            var toutes = Array.prototype.slice.call(modele.options).map(function (o) { return o.cloneNode(true); });
+            function filtrer() {
+                var m = marque.value, actuel = modele.value;
+                modele.innerHTML = "";
+                toutes.forEach(function (o) {
+                    if (!o.value || !m || o.dataset.marque === m) { modele.appendChild(o.cloneNode(true)); }
+                });
+                var garde = Array.prototype.some.call(modele.options, function (o) { return o.value === actuel; });
+                modele.value = garde ? actuel : "";
+            }
+            marque.addEventListener("change", filtrer);
+            filtrer();
+        });
+    </script>
+    <script>
         /* Station-service / borne de recharge : logo à côté de la liste (static/<dossier>/<nom|slugify>.png) */
         (function () {
             var STATIC = "{% static '' %}";

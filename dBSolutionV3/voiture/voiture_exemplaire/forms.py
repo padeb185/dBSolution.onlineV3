@@ -120,6 +120,7 @@ class VoitureExemplaireForm(forms.ModelForm):
             ancien = champ.widget
             champ.widget = SelectModeleParMarque(attrs=ancien.attrs, choices=ancien.choices)
             champ.widget.choices = champ.choices
+            champ.widget.is_required = champ.required
 
         # Aide à la saisie : formats de plaque acceptés par pays (lu par le JS du template)
         if "immatriculation" in self.fields:

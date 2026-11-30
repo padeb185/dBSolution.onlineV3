@@ -84937,3 +84937,6 @@ msgstr "12000 km"
 
 msgid "30000 km"
 msgstr "30000 km"
+
+msgid "Ce modèle n'appartient pas à la marque choisie."
+msgstr "Αυτό το μοντέλο δεν ανήκει στη μάρκα που επιλέξατε."

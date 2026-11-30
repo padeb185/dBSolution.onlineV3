@@ -84875,3 +84875,6 @@ msgstr "12000 km"
 
 msgid "30000 km"
 msgstr "30000 km"
+
+msgid "Ce modèle n'appartient pas à la marque choisie."
+msgstr "Questo modello non appartiene alla marca scelta."
