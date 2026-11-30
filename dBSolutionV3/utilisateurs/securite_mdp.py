@@ -22,8 +22,10 @@ VALIDITE_SECONDES = 7 * 24 * 3600
 
 
 def ip_client(request):
+    # nginx (proxy_params : $proxy_add_x_forwarded_for) AJOUTE la vraie adresse du visiteur en DERNIER ;
+    # les valeurs précédentes viennent du navigateur et peuvent être falsifiées.
     transmis = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    return (transmis.split(",")[0].strip() if transmis else request.META.get("REMOTE_ADDR", "")) or "?"
+    return (transmis.split(",")[-1].strip() if transmis else request.META.get("REMOTE_ADDR", "")) or "?"
 
 
 def navigateur(request):

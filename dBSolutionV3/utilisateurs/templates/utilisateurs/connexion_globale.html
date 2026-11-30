@@ -410,17 +410,32 @@
 
     // Vérifie en quittant le champ (et non à chaque pause de frappe : chaque mot de passe incorrect
     // compte comme une tentative). Toute modification masque le code TOTP déjà demandé.
+    // Vérification automatique après une pause de frappe (ou un remplissage automatique du navigateur),
+    // seulement quand le mot de passe a la longueur minimale (12 caractères) : un mot de passe à moitié tapé
+    // n'est pas envoyé et ne compte donc pas comme une tentative. En quittant le champ, la vérification
+    // se fait quelle que soit la longueur (anciens mots de passe plus courts).
+    const LONGUEUR_MIN = 12;
+    let minuteur = null;
     function modifie() {
-        if (!blocTotp.classList.contains("hidden")) {
-            blocTotp.classList.add("hidden");
+        const cle = email.value.trim() + "\u0000" + password.value;
+        if (cle !== derniereRequete && !blocTotp.classList.contains("hidden")) {
+            blocTotp.classList.add("hidden");   // identifiants modifiés : le code TOTP sera redemandé
             afficherStatut("", "");
         }
         majBouton();
+        clearTimeout(minuteur);
+        if (email.value.trim() && password.value.length >= LONGUEUR_MIN) {
+            minuteur = setTimeout(verifier, 800);
+        }
     }
     email.addEventListener("input", modifie);
     password.addEventListener("input", modifie);
-    password.addEventListener("blur", verifier);
-    email.addEventListener("blur", function () { if (password.value) verifier(); });
+    email.addEventListener("change", modifie);
+    password.addEventListener("change", modifie);
+    password.addEventListener("blur", function () { clearTimeout(minuteur); verifier(); });
+    email.addEventListener("blur", function () { if (password.value) { clearTimeout(minuteur); verifier(); } });
+    // Champs déjà remplis par le navigateur au chargement de la page
+    setTimeout(function () { if (email.value.trim() && password.value.length >= LONGUEUR_MIN) verifier(); }, 600);
 
     majBouton();
 

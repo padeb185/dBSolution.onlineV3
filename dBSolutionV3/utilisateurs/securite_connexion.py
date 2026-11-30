@@ -44,8 +44,10 @@ def _cache():
 
 
 def ip_client(request):
+    # nginx (proxy_params : $proxy_add_x_forwarded_for) AJOUTE la vraie adresse du visiteur en DERNIER ;
+    # les valeurs précédentes viennent du navigateur et peuvent être falsifiées.
     transmis = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    return (transmis.split(",")[0].strip() if transmis else request.META.get("REMOTE_ADDR", "")) or "inconnue"
+    return (transmis.split(",")[-1].strip() if transmis else request.META.get("REMOTE_ADDR", "")) or "inconnue"
 
 
 def _k(*parties):
