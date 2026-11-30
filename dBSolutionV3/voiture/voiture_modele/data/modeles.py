@@ -510,6 +510,8 @@ MODELES = {
     ],
     'Isuzu': [
     ],
+    'Jaecoo': [
+    ],
     'Jaguar': [
     ],
     'Jaguar R': [
@@ -570,6 +572,8 @@ MODELES = {
     ],
     'Le Zèbre': [
     ],
+    'Leapmotor': [
+    ],
     'Lexus': [
     ],
     'Li Auto': [
@@ -601,6 +605,8 @@ MODELES = {
         {"modele": 'Model H', "variante": 'Torpedo', "portes": 4, "places": 7, "annee_debut": 1907, "annee_fin": 1912, "remarques": 'Désignations et dates indicatives (marque ancienne), à vérifier.'},
     ],
     'Lucid': [
+    ],
+    'Lynk & Co': [
     ],
     'Lyons': [
         {"modele": 'LM2 Streamliner', "variante": 'Hypercar (prototype)', "portes": 2, "places": 2, "annee_debut": 2015},
@@ -639,6 +645,8 @@ MODELES = {
     'Mathis': [
     ],
     'Matra': [
+    ],
+    'Maxus': [
     ],
     'Maxwell': [
     ],
@@ -789,6 +797,8 @@ MODELES = {
     'Oakland': [
     ],
     'Oldsmobile': [
+    ],
+    'Omoda': [
     ],
     'Opel': [
     ],
@@ -1106,6 +1116,8 @@ MODELES = {
     'XPeng': [
     ],
     'Zap': [
+    ],
+    'Zeekr': [
     ],
     'ZIL': [
     ],
