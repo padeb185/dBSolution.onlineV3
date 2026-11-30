@@ -84483,3 +84483,7 @@ msgid "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s ten
 msgid_plural "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentatives."
 msgstr[0] "Ο κωδικός ασφαλείας είναι λανθασμένος ή έχει λήξει. Σας απομένει %(n)s προσπάθεια."
 msgstr[1] "Ο κωδικός ασφαλείας είναι λανθασμένος ή έχει λήξει. Σας απομένουν %(n)s προσπάθειες."
+
+#: voiture/voiture_freins_av/forms.py
+msgid "Diamètre des disques avant (mm)"
+msgstr "Διάμετρος εμπρός δίσκων (mm)"

@@ -84019,3 +84019,7 @@ msgid "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s ten
 msgid_plural "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentatives."
 msgstr[0] "The security code is incorrect or has expired. You have %(n)s attempt left."
 msgstr[1] "The security code is incorrect or has expired. You have %(n)s attempts left."
+
+#: voiture/voiture_freins_av/forms.py
+msgid "Diamètre des disques avant (mm)"
+msgstr "Front discs diameter (mm)"

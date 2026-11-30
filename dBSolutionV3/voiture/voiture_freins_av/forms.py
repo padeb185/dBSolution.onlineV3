@@ -36,7 +36,7 @@ class VoitureFreinsAVForm(forms.ModelForm):
             "numero_oem_plaquettes_av": _("Numéro OEM des plaquettes avant"),
             "frein_av_matiere": _("Matière des disques avant"),
             "type_disques_av": _("Type de disque avant"),
-            "taille_disque_av": _("Taille des disques avant (mm)"),
+            "taille_disque_av": _("Diamètre des disques avant (mm)"),
             "epaisseur_disque_av": _("Épaisseur des disques avant (mm)"),
             "epaisseur_min_disque_av": _("Épaisseur minimum des disques avant (mm)"),
             "plaquette_av_matiere": _("Matière des plaquettes avant"),

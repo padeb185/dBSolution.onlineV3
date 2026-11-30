@@ -84461,3 +84461,7 @@ msgid "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s ten
 msgid_plural "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentatives."
 msgstr[0] "De beveiligingscode is onjuist of verlopen. U hebt nog %(n)s poging."
 msgstr[1] "De beveiligingscode is onjuist of verlopen. U hebt nog %(n)s pogingen."
+
+#: voiture/voiture_freins_av/forms.py
+msgid "Diamètre des disques avant (mm)"
+msgstr "Diameter van de voorremschijven (mm)"

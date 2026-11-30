@@ -85,7 +85,7 @@ class VoitureFreinsAV(models.Model):
 
 
     # 📏 Dimensions
-    taille_disque_av = models.FloatField("Taille disque AV (mm)", null=True, blank=True)
+    taille_disque_av = models.FloatField("Diamètre disque AV (mm)", null=True, blank=True)
 
     epaisseur_disque_av = models.FloatField("Épaisseur disque AV (mm)", null=True, blank=True)
 
