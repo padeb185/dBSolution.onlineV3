@@ -84245,3 +84245,7 @@ msgstr "Engine maker (manufacturer)"
 #: voiture/voiture_boite
 msgid "Rapports"
 msgstr "Gears"
+
+#: utilisateurs/views_mon_compte.py
+msgid "Maintenances par année"
+msgstr "Services per year"

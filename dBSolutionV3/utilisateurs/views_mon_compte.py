@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q, Sum
+from django.db.models.functions import Coalesce
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -48,6 +49,7 @@ def contexte_compte(user):
         "par_type": [], "par_tag": {"VERT": 0, "JAUNE": 0, "ROUGE": 0},
         "par_mois": [], "max_mois": 0, "par_role": [], "dernieres": [],
         "mo_minutes_total": 0, "mo_minutes_annee": 0, "mo_cout_total": ZERO, "mo_nb": 0,
+        "par_annee": [], "camemberts": [],
     }
     if schema_name:
         from maintenance.models import Maintenance
@@ -61,16 +63,19 @@ def contexte_compte(user):
                 .distinct()
             )
             ids = list(qs.values_list("id", flat=True))
-            base = Maintenance.objects.filter(id__in=ids)
+            # Étiquette figée au moment de la maintenance (tag_enregistre, voir maintenance/tag_fige.py) :
+            # une maintenance validée en vert reste verte même si la fiche d'intervention change ensuite.
+            # Ancienne maintenance sans étiquette figée : étiquette actuelle.
+            base = Maintenance.objects.filter(id__in=ids).annotate(tag_effectif=Coalesce("tag_enregistre", "tag"))
 
             maint["total"] = len(ids)
             maint["annee"] = base.filter(date_intervention__year=annee).count()
             maint["mois"] = base.filter(date_intervention__year=annee, date_intervention__month=aujourdhui.month).count()
 
             # Par état (tag)
-            for row in base.values("tag").annotate(n=Count("id")):
-                if row["tag"] in maint["par_tag"]:
-                    maint["par_tag"][row["tag"]] = row["n"]
+            for row in base.values("tag_effectif").annotate(n=Count("id")):
+                if row["tag_effectif"] in maint["par_tag"]:
+                    maint["par_tag"][row["tag_effectif"]] = row["n"]
             maint["en_cours"] = maint["par_tag"]["JAUNE"] + maint["par_tag"]["ROUGE"]
 
             # Par type (top 10)
@@ -101,8 +106,29 @@ def contexte_compte(user):
             maint["par_role"] = [{"label": l, "n": n} for l, n in roles if n]
 
             maint["dernieres"] = list(
-                base.select_related("voiture_exemplaire").order_by("-date_intervention")[:10]
+                base.select_related("voiture_exemplaire", "voiture_exemplaire__voiture_modele__voiture_marque")
+                .order_by("-date_intervention")[:10]
             )
+            libelles_tag = dict(Maintenance.Tag.choices)
+            for m in maint["dernieres"]:
+                m.tag_effectif_libelle = libelles_tag.get(m.tag_effectif, m.tag_effectif)
+
+            # Par année (toutes les années)
+            maint["par_annee"] = [
+                {"label": str(r["date_intervention__year"]), "n": r["n"]}
+                for r in base.values("date_intervention__year").annotate(n=Count("id")).order_by("date_intervention__year")
+                if r["date_intervention__year"]
+            ]
+
+            # Camemberts 3D (en plus des graphiques en barres)
+            maint["camemberts"] = [
+                {"titre": _("Maintenances par mois en %(annee)s") % {"annee": annee},
+                 "parts": [{"label": m["label"], "valeur": m["n"]} for m in maint["par_mois"] if m["n"]]},
+                {"titre": _("Maintenances par année"),
+                 "parts": [{"label": a["label"], "valeur": a["n"]} for a in maint["par_annee"]]},
+                {"titre": _("Par type de maintenance"),
+                 "parts": [{"label": str(t["label"]), "valeur": t["n"]} for t in maint["par_type"]]},
+            ]
 
             # Main-d'œuvre encodée sur les interventions
             mo = MainDoeuvre.objects.filter(utilisateur=user)

@@ -84709,3 +84709,7 @@ msgstr "Κατασκευαστής κινητήρα (κατασκευαστής)
 #: voiture/voiture_boite
 msgid "Rapports"
 msgstr "Ταχύτητες"
+
+#: utilisateurs/views_mon_compte.py
+msgid "Maintenances par année"
+msgstr "Συντηρήσεις ανά έτος"

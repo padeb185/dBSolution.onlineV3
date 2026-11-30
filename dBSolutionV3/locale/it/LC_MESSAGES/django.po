@@ -84647,3 +84647,7 @@ msgstr "Motorista (costruttore)"
 #: voiture/voiture_boite
 msgid "Rapports"
 msgstr "Marce"
+
+#: utilisateurs/views_mon_compte.py
+msgid "Maintenances par année"
+msgstr "Manutenzioni per anno"

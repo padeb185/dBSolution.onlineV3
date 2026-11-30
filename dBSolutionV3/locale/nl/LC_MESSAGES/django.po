@@ -84687,3 +84687,7 @@ msgstr "Motorfabrikant (fabrikant)"
 #: voiture/voiture_boite
 msgid "Rapports"
 msgstr "Versnellingen"
+
+#: utilisateurs/views_mon_compte.py
+msgid "Maintenances par année"
+msgstr "Onderhouden per jaar"

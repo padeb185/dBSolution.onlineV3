@@ -81685,3 +81685,7 @@ msgstr ""
 #: voiture/voiture_boite
 msgid "Rapports"
 msgstr ""
+
+#: utilisateurs/views_mon_compte.py
+msgid "Maintenances par année"
+msgstr ""

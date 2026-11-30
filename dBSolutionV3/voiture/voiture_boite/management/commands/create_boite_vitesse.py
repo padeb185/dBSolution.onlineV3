@@ -1,14 +1,19 @@
 """
 Crée / met à jour le référentiel des boîtes de vitesses pour un ou plusieurs tenants.
 
-Données : voiture/voiture_boite/data/boites.py (dédoublonné, valeurs normalisées).
-Les boîtes du référentiel ne sont liées à aucun modèle ni exemplaire : le lien se fait à la
-saisie d'un véhicule (ou plus tard via populate_voitures).
+Données :
+  - voiture/voiture_boite/data/boites.py      (catalogue saisi : dédoublonné, valeurs normalisées) ;
+  - voiture/voiture_boite/data/boites_auto.py (boîtes déduites des véhicules de populate_voitures,
+    comme les moteurs des fichiers detail/ : BVM, BVA, DSG, PDK, EDC, EAT, e-CVT, réducteurs…).
+Les boîtes sont ensuite liées aux modèles par populate_voitures (liens modèle → boîte).
 
 Exemples :
     python manage.py create_boite_vitesse --all
     python manage.py create_boite_vitesse --tenant carscosts --dry-run
     python manage.py create_boite_vitesse --tenant campus --fabricant ZF
+    python manage.py create_boite_vitesse --all --sans-auto      (catalogue saisi uniquement)
+
+Ensuite : python manage.py populate_voitures --all  (pour créer les liens modèle → boîte)
 """
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -17,7 +22,9 @@ from django_tenants.utils import get_public_schema_name, tenant_context
 from maintenance.choices import HuileBoiteEtat
 from societe.models import Societe
 from voiture.voiture_boite.data.boites import BOITES
+from voiture.voiture_boite.data.boites_auto import BOITES_AUTO
 from voiture.voiture_boite.models import TypeBoite, VoitureBoite
+from voiture.progression import Progression
 
 SPECS = ["type_de_boite", "nombre_rapport", "qualite_huile", "quantite_huile_l", "intervalle_entretien_km", "remarques"]
 CHOIX = {
@@ -37,6 +44,8 @@ class Command(BaseCommand):
         parser.add_argument("--tenant", action="append", dest="tenants", default=[])
         parser.add_argument("--all", action="store_true", help="Tous les tenants (hors public)")
         parser.add_argument("--fabricant", action="append", dest="fabricants", default=[])
+        parser.add_argument("--sans-auto", action="store_true",
+                            help="Ne pas créer les boîtes déduites des véhicules (boites_auto.py)")
         parser.add_argument("--dry-run", action="store_true")
 
     def handle(self, *args, **opts):
@@ -51,14 +60,18 @@ class Command(BaseCommand):
             raise CommandError("Préciser --tenant <schema> ou --all")
 
         filtre = {f.casefold() for f in opts["fabricants"]}
-        donnees = {f: L for f, L in BOITES.items() if not filtre or f.casefold() in filtre}
+        donnees = _fusion(BOITES, {} if opts["sans_auto"] else BOITES_AUTO)
+        donnees = {f: L for f, L in donnees.items() if not filtre or f.casefold() in filtre}
+        total = sum(len(L) for L in donnees.values())
 
         for tenant in tenants:
             st = {"crees": 0, "maj": 0}
             with tenant_context(tenant):
+                barre = Progression(total, f"[{tenant.schema_name}] boîtes")
                 try:
                     with transaction.atomic():
-                        self._peupler(donnees, st)
+                        self._peupler(donnees, st, barre)
+                        barre.terminer()
                         if opts["dry_run"]:
                             raise _DryRun
                 except _DryRun:
@@ -67,7 +80,7 @@ class Command(BaseCommand):
                 f"[{tenant.schema_name}] boîtes de vitesses +{st['crees']} | maj {st['maj']}"
             ))
 
-    def _peupler(self, donnees, st):
+    def _peupler(self, donnees, st, barre=None):
         for fabricant, liste in donnees.items():
             for d in liste:
                 specs = {k: d.get(k) for k in SPECS}
@@ -92,3 +105,17 @@ class Command(BaseCommand):
                     if diff:
                         VoitureBoite.objects.filter(pk=catalogue.pk).update(**diff)
                         st["maj"] += 1
+                if barre:
+                    barre.avancer()
+
+
+def _fusion(saisi, auto):
+    """Catalogue saisi prioritaire ; ajoute les boîtes auto absentes (fabricant / nom insensibles à la casse)."""
+    res, cles = {}, {}
+    for source in (saisi, auto):
+        for fab, liste in source.items():
+            cle = cles.setdefault(fab.casefold(), fab)
+            cible = res.setdefault(cle, [])
+            noms = {b["nom_du_type"].casefold() for b in cible}
+            cible.extend(b for b in liste if b["nom_du_type"].casefold() not in noms)
+    return res

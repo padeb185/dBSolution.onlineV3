@@ -190,6 +190,16 @@
             </div>
         </div>
 
+        <!-- Camemberts 3D : par mois, par année, par type -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            {% for c in maint.camemberts %}
+            <div class="border rounded-lg p-4">
+                <h3 class="font-semibold mb-2">{{ c.titre }}</h3>
+                <div data-camembert3d="{{ forloop.counter0 }}"></div>
+            </div>
+            {% endfor %}
+        </div>
+
         <!-- Main-d'œuvre -->
         <p class="text-sm text-gray-600 mt-4">
             {% trans "Main-d'œuvre encodée" %} :
@@ -215,13 +225,20 @@
             {% for m in maint.dernieres %}
                 <tr>
                     <td class="border px-2 py-1 whitespace-nowrap">{{ m.date_intervention|date:"d/m/Y" }}</td>
-                    <td class="border px-2 py-1">{{ m.voiture_exemplaire.immatriculation|default:"—" }}</td>
+                    <td class="border px-2 py-1">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            {% if m.voiture_exemplaire.immatriculation or m.immatriculation %}
+                                {% include "maintenance/partials/plaque.html" with exemplaire=m.voiture_exemplaire immat_plaque=m.voiture_exemplaire.immatriculation|default:m.immatriculation taille="petite" %}
+                            {% endif %}
+                            {% with mod=m.voiture_exemplaire.voiture_modele %}
+                            {% if mod %}<span class="text-gray-700">{{ mod.voiture_marque.nom_marque }} {{ mod.nom_modele }}{% if mod.nom_variante %} {{ mod.nom_variante }}{% endif %}</span>
+                            {% elif not m.voiture_exemplaire.immatriculation and not m.immatriculation %}—{% endif %}
+                            {% endwith %}
+                        </div>
+                    </td>
                     <td class="border px-2 py-1">{{ m.get_type_maintenance_display|default:"—" }}</td>
                     <td class="border px-2 py-1">
-                        <span class="px-2 py-0.5 rounded text-xs font-semibold
-                            {% if m.tag == 'VERT' %}bg-green-100 text-green-800{% elif m.tag == 'ROUGE' %}bg-red-100 text-red-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
-                            {{ m.get_tag_display }}
-                        </span>
+                        {% include "maintenance/partials/tag_badge.html" with tag=m.tag_effectif label=m.tag_effectif_libelle %}
                     </td>
                 </tr>
             {% endfor %}
@@ -320,4 +337,15 @@
     </a>
     {% endif %}
 </div>
+{{ maint.camemberts|json_script:"mon-compte-camemberts" }}
+<script src="{% static 'js/camembert3d.js' %}?v=2"></script>
+<script>
+(function () {
+    var donnees = JSON.parse(document.getElementById("mon-compte-camemberts").textContent);
+    document.querySelectorAll("[data-camembert3d]").forEach(function (el) {
+        var c = donnees[parseInt(el.dataset.camembert3d, 10)];
+        if (c && window.Camembert3D) Camembert3D.dessiner(el, c.parts, {nombre: true, vide: "{% trans 'Aucune maintenance.' as v %}{{ v|escapejs }}"});
+    });
+})();
+</script>
 {% endblock %}

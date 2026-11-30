@@ -1,6 +1,7 @@
 /*
  * Camembert 3D en SVG, sans dépendance.
  *   Camembert3D.dessiner(element, parts, {devise: "€", locale: "fr-BE"})
+ *   Camembert3D.dessiner(element, parts, {nombre: true})   // comptages : entiers, sans devise
  *   parts = [{label: "Pièces", valeur: 1234.5}, ...]
  * Ellipse inclinée + paroi avant extrudée ; info-bulle au survol ; légende avec montants et pourcentages.
  */
@@ -25,9 +26,10 @@
         options = options || {};
         var locale = options.locale || document.documentElement.lang || "fr-BE";
         var devise = options.devise || "€";
-        var fmt = function (v) {
-            return v.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " " + devise;
-        };
+        // options.nombre : comptages (entiers, sans devise) ; options.unite : texte après le nombre (ex. « maint. »)
+        var fmt = options.nombre
+            ? function (v) { return v.toLocaleString(locale, {maximumFractionDigits: 0}) + (options.unite ? " " + options.unite : ""); }
+            : function (v) { return v.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " " + devise; };
         conteneur.innerHTML = "";
         parts = (parts || []).filter(function (p) { return p.valeur > 0; });
         var total = parts.reduce(function (s, p) { return s + p.valeur; }, 0);
