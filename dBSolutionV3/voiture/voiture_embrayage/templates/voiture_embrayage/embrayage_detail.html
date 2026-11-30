@@ -11,8 +11,8 @@
     <div class="flex justify-between items-center mb-6">
        <h1 class="text-2xl font-bold flex items-center gap-4">
             {% with logo=embrayage.constructeur|logo_fabricant_boite %}
-                {% if logo %}<img src="{{ logo }}" alt="{{ embrayage.constructeur }}" class="w-20 h-20 object-contain">
-                {% else %}<img src="{% static 'icons/disque-dembrayage.png' %}" alt="" class="w-20 h-20">{% endif %}
+                {% if logo %}<img src="{{ logo }}" alt="{{ embrayage.constructeur }}" class="w-20 h-20 object-contain" style="width:160px;height:80px;object-fit:contain;object-position:left center;">
+                {% else %}<img src="{% static 'icons/disque-dembrayage.png' %}" alt="" class="w-20 h-20" style="width:80px;height:80px;object-fit:contain;">{% endif %}
             {% endwith %}
             <span>{% trans "Détails de l'embrayage :" %}</span>
 

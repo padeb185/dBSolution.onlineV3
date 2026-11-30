@@ -13,7 +13,7 @@
             {% with logo=boite.fabricant|logo_fabricant_boite %}
                 <img src="{% if logo %}{{ logo }}{% else %}{% static 'icons/boite-de-vitesse.png' %}{% endif %}"
                      alt="{{ boite.fabricant }}"
-                      class="w-20 h-20 object-contain"
+                      class="w-20 h-20 object-contain" style="width:160px;height:80px;object-fit:contain;object-position:left center;"
                      onerror="this.src='{% static 'icons/boite-de-vitesse.png' %}';">
             {% endwith %}
             <span>{% trans "Détails de la boîte de vitesse :" %}</span>

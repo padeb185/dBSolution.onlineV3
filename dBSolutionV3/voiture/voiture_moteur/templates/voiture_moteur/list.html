@@ -63,10 +63,10 @@
             <tr>
                 <td class="border px-4 py-2" data-order="{{ moteur.motoriste }}" data-search="{{ moteur.motoriste }}">
                     {% with logo=moteur.motoriste|logo_motoriste %}
-                    <div class="flex items-center gap-3">
-                        <span class="w-14 h-10 flex items-center justify-center shrink-0">
-                            {% if logo %}<img src="{{ logo }}" alt="{{ moteur.motoriste }}" title="{{ moteur.motoriste }}" class="max-w-full max-h-full object-contain" loading="lazy">
-                            {% else %}<img src="{% static 'icons/engine.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                    <div class="flex items-center gap-3" style="display:flex;align-items:center;gap:12px;">
+                        <span class="w-14 h-10 flex items-center justify-center shrink-0" style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:56px;height:40px;overflow:hidden;">
+                            {% if logo %}<img src="{{ logo }}" alt="{{ moteur.motoriste }}" title="{{ moteur.motoriste }}" class="max-w-full max-h-full object-contain" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy">
+                            {% else %}<img src="{% static 'icons/engine.png' %}" alt="" class="w-8 h-8 object-contain opacity-40" style="width:32px;height:32px;object-fit:contain;opacity:.4;">{% endif %}
                         </span>
                         <span class="font-semibold">{{ moteur.motoriste }}</span>
                     </div>

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load i18n static widget_tweaks moteur_tags %}
+
+{% block title %}{% trans "Liste des boîtes de vitesse" %}{% endblock %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6 flex items-center">
+    <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="{% trans 'Boîte de vitesse' %}"
+         style="width:60px; height:60px; margin-right:10px;">
+    {% trans "Liste des boîtes de vitesse" %}
+</h1>
+
+
+     <!-- Messages -->
+    {% include "partials/messages.html" %}
+
+
+
+<br>
+<div>
+     <a href="{% url 'voiture_boite:ajouter_boite' %}"
+         class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+         {% trans "Ajouter une boîte" %}
+     </a>
+</div>
+<br>
+<br>
+<!-- Filtres + bouton Ajouter -->
+<div class="bg-white shadow-md rounded-lg p-4 mb-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <input id="search-fabricant" type="text" class="border rounded px-3 py-2"
+               placeholder="{% trans 'Fabricant' %}">
+        <input id="search-nom_du_type" type="text" class="border rounded px-3 py-2"
+               placeholder="{% trans 'Rechercher par nom du type' %}">
+        <input id="search-type_de_boite" type="text" class="border rounded px-3 py-2"
+               placeholder="{% trans 'Rechercher par type de boîte' %}">
+        <input id="search-nombre_rapport" type="text" class="border rounded px-3 py-2"
+               placeholder="{% trans 'Rapports' %}">
+    </div>
+</div>
+
+<!-- Table -->
+<table id="boites-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Fabricant" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Nom du Type" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Type de Boîte" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Rapports" %}</th>
+             <th class="border px-4 py-2 cursor-pointer">{% trans "Quantité d'huile" %}</th>
+             <th class="border px-4 py-2 cursor-pointer">{% trans "Qualité d'huile" %}</th>
+            <th class="border px-4 py-2 cursor-pointer text-center">{% trans "Info" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for boite in boites %}
+        <tr>
+            <td class="border px-4 py-2" data-order="{{ boite.fabricant|default:'' }}" data-search="{{ boite.fabricant|default:'' }}">
+                {% with logo=boite.fabricant|logo_fabricant_boite %}
+                <div class="flex items-center gap-3">
+                    <span class="w-14 h-10 flex items-center justify-center shrink-0">
+                        {% if logo %}<img src="{{ logo }}" alt="{{ boite.fabricant }}" title="{{ boite.fabricant }}" class="max-w-full max-h-full object-contain" loading="lazy">
+                        {% else %}<img src="{% static 'icons/boite-de-vitesse.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                    </span>
+                    <span class="font-semibold">{{ boite.fabricant|default:"—" }}</span>
+                </div>
+                {% endwith %}
+            </td>
+            <td class="border px-4 py-2">{{ boite.nom_du_type }}</td>
+            <td class="border px-4 py-2">{{ boite.get_type_de_boite_display }}</td>
+             <td class="border px-4 py-2">{{ boite.nombre_rapport }}</td>
+             <td class="border px-4 py-2">{{ boite.quantite_huile_l }}</td>
+             <td class="border px-4 py-2">{{ boite.qualite_huile }}</td>
+            <td class="border px-4 py-2 text-center">
+                <a href="{% url 'voiture_boite:boite_detail' boite.id %}"
+                   class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">
+                    {% trans "Info" %}
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td class="border px-4 py-2 text-center" colspan="7">{% trans "Aucune boîte de vitesse trouvée." %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<br>
+<br>
+<div>
+    <a href="{% url 'utilisateurs:dashboard' %}"
+        class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour au tableau de bord" %}
+    </a>
+</div>
+ <br>
+<br>
+
+<!-- DataTables JS -->
+<script>
+$(document).ready(function() {
+    var table = $('#boites-table').DataTable({
+        pageLength: 10,
+        language: {
+            search: "{% trans 'Recherche :' %}",
+            lengthMenu: "{% trans 'Afficher _MENU_ éléments' %}",
+            info: "{% trans 'Affichage de _START_ à _END_ sur _TOTAL_ boîtes' %}",
+            infoEmpty: "{% trans 'Aucune boîte trouvée' %}",
+            zeroRecords: "{% trans 'Aucune boîte trouvée' %}",
+            paginate: {
+                first: "{% trans 'Premier' %}",
+                last: "{% trans 'Dernier' %}",
+                next: "{% trans 'Suivant' %}",
+                previous: "{% trans 'Précédent' %}"
+            }
+        },
+        order: [[0, "asc"]]
+    });
+            // Fonction générique pour filtrer par colonne insensible à la casse
+        function bindColumnFilter(selector, columnIndex) {
+            const $input = $(selector);
+            if ($input.length) {
+                $input.on('keyup change', function() {
+                    const val = $.trim(this.value);
+                    table.column(columnIndex).search(val, true, false, true).draw();
+                });
+            }
+        }
+
+        // Appliquer les filtres par colonne
+        bindColumnFilter('#search-fabricant', 0);
+        bindColumnFilter('#search-nom_du_type', 1);
+        bindColumnFilter('#search-type_de_boite', 2);
+        bindColumnFilter('#search-nombre_rapport', 3);
+
+
+
+});
+</script>
+
+{% if request.GET.saved == "1" or request.GET.deleted == "1" %}
+<script>
+    // Enregistre les messages Django pour la page qu'on va recharger
+    const flash = [
+        {% for message in messages %}
+        { text: "{{ message|escapejs }}", tags: "{{ message.tags }}" },
+        {% endfor %}
+    ];
+    sessionStorage.setItem("flashMessages", JSON.stringify(flash));
+    sessionStorage.setItem("reloadAfterBack", "1");
+
+    // Retour immédiat (plus besoin d'attendre 5 s)
+    window.history.go({% if request.GET.deleted == "1" %}-3{% else %}-2{% endif %});
+</script>
+{% endif %}
+
+
+{% endblock %}
