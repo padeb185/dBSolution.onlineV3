@@ -84679,3 +84679,7 @@ msgstr "Cookies beheren"
 #: theme/cookies monitoring/audience
 msgid "Visites / visiteurs (30 j)"
 msgstr "Bezoeken / bezoekers (30 d)"
+
+#: voiture/voiture_moteur
+msgid "Motoriste (fabricant)"
+msgstr "Motorfabrikant (fabrikant)"

@@ -81677,3 +81677,7 @@ msgstr ""
 #: theme/cookies monitoring/audience
 msgid "Visites / visiteurs (30 j)"
 msgstr ""
+
+#: voiture/voiture_moteur
+msgid "Motoriste (fabricant)"
+msgstr ""

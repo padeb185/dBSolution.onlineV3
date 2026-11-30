@@ -84701,3 +84701,7 @@ msgstr "Διαχείριση cookies"
 #: theme/cookies monitoring/audience
 msgid "Visites / visiteurs (30 j)"
 msgstr "Επισκέψεις / επισκέπτες (30 ημ.)"
+
+#: voiture/voiture_moteur
+msgid "Motoriste (fabricant)"
+msgstr "Κατασκευαστής κινητήρα (κατασκευαστής)"

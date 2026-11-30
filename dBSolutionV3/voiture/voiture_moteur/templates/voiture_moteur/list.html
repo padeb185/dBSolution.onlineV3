@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks moteur_tags %}
 
 {% block title %}{% trans "Liste des moteurs" %}{% endblock %}
 
 {% block content %}
 <br>
 <h1 class="text-2xl font-bold mb-6 flex items-center">
-    <img src="{% static 'icons/engine.png' %}" alt="Liste des moteurs"
+    <img src="{% static 'icons/engine.png' %}" alt="{% trans 'Liste des moteurs' %}"
          style="width:60px; height:60px; margin-right:10px;">
     {% trans "Liste des moteurs" %}
 </h1>
@@ -31,7 +31,7 @@
 <div class="bg-white shadow-md rounded-lg p-4 mb-4 overflow-x-auto">
     <div class="grid grid-cols-5 gap-4 items-end min-w-full">
         <input id="search-motoriste" type="text" class="border rounded px-3 py-2 w-full"
-               placeholder="{% trans 'Motoriste' %}">
+               placeholder="{% trans 'Motoriste (fabricant)' %}">
         <input id="search-code_moteur" type="text" class="border rounded px-3 py-2 w-full"
                placeholder="{% trans 'Code moteur' %}">
         <input id="search-cylindree_l" type="text" class="border rounded px-3 py-2 w-full"
@@ -47,7 +47,7 @@
     <table id="moteurs-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
         <thead>
             <tr class="bg-gray-100">
-                <th class="border px-4 py-2 cursor-pointer">{% trans "Motoriste" %}</th>
+                <th class="border px-4 py-2 cursor-pointer">{% trans "Motoriste (fabricant)" %}</th>
                 <th class="border px-4 py-2 cursor-pointer">{% trans "Code moteur" %}</th>
                 <th class="border px-4 py-2 cursor-pointer">{% trans "Cylindrée" %}</th>
                 <th class="border px-4 py-2 cursor-pointer">{% trans "Type moteur" %}</th>
@@ -61,7 +61,17 @@
         <tbody>
             {% for moteur in moteurs %}
             <tr>
-                <td class="border px-4 py-2">{{ moteur.motoriste }}</td>
+                <td class="border px-4 py-2" data-order="{{ moteur.motoriste }}" data-search="{{ moteur.motoriste }}">
+                    {% with logo=moteur.motoriste|logo_motoriste %}
+                    <div class="flex items-center gap-3">
+                        <span class="w-14 h-10 flex items-center justify-center shrink-0">
+                            {% if logo %}<img src="{{ logo }}" alt="{{ moteur.motoriste }}" title="{{ moteur.motoriste }}" class="max-w-full max-h-full object-contain" loading="lazy">
+                            {% else %}<img src="{% static 'icons/engine.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                        </span>
+                        <span class="font-semibold">{{ moteur.motoriste }}</span>
+                    </div>
+                    {% endwith %}
+                </td>
                 <td class="border px-4 py-2">{{ moteur.code_moteur }}</td>
                 <td class="border px-4 py-2">{{ moteur.cylindree_l }}</td>
                 <td class="border px-4 py-2">{{ moteur.get_type_moteur_display }}</td>
@@ -78,7 +88,7 @@
             </tr>
             {% empty %}
             <tr>
-                <td class="border px-4 py-2 text-center" colspan="8">{% trans "Aucun moteur trouvé." %}</td>
+                <td class="border px-4 py-2 text-center" colspan="9">{% trans "Aucun moteur trouvé." %}</td>
             </tr>
             {% endfor %}
         </tbody>
@@ -128,7 +138,7 @@ $(document).ready(function() {
     bindColumnFilter('#search-code_moteur', 1);
     bindColumnFilter('#search-cylindree_l', 2);
     bindColumnFilter('#search-type_moteur', 3);
-    bindColumnFilter('#search-puissance_ch', 6);
+    bindColumnFilter('#search-puissance_ch', 7);
 });
 </script>
 

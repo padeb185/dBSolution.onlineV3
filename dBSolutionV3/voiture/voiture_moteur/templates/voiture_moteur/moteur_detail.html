@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks moteur_tags %}
 
 
 {% block title %}{{ moteur.motoriste }} - {{ moteur.code_moteur }}{% endblock %}
@@ -11,8 +11,8 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
        <h1 class="text-2xl font-bold flex items-center gap-4">
-            {% with image_name=moteur.motoriste|slugify %}
-                <img src="{% static 'moteur/'|add:image_name|add:'.png' %}"
+            {% with logo=moteur.motoriste|logo_motoriste %}
+                <img src="{% if logo %}{{ logo }}{% else %}{% static 'icons/engine.png' %}{% endif %}"
                      alt="{{ moteur.motoriste }}"
                       class="w-20 h-20 object-contain"
                      onerror="this.src='{% static 'icons/engine.png' %}';">
@@ -38,7 +38,7 @@
             </h2>
 
             <p>
-                <strong>{% trans "Motoriste" %} :</strong>
+                <strong>{% trans "Motoriste (fabricant)" %} :</strong>
                 {{ moteur.motoriste }}
             </p>
             <p>

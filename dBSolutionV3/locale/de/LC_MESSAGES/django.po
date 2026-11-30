@@ -84730,3 +84730,7 @@ msgstr "Cookies verwalten"
 #: theme/cookies monitoring/audience
 msgid "Visites / visiteurs (30 j)"
 msgstr "Besuche / Besucher (30 T.)"
+
+#: voiture/voiture_moteur
+msgid "Motoriste (fabricant)"
+msgstr "Motorenhersteller (Hersteller)"
