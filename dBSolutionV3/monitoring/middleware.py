@@ -28,4 +28,11 @@ class MonitoringMiddleware:
             enregistrer(schema, response.status_code, int((time.perf_counter() - debut) * 1000))
         except Exception:
             logger.exception("Monitoring : enregistrement de la requête impossible")
+            schema = None
+        try:
+            # Audience : visites, visiteurs uniques et pages vues (pages HTML seulement)
+            from .audience import enregistrer_visite
+            enregistrer_visite(request, response, schema)
+        except Exception:
+            logger.exception("Monitoring : enregistrement de la visite impossible")
         return response

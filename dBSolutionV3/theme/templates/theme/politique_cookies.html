@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Politique cookies" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-4">{% trans "Politique cookies" %}</h1>
+
+    <p class="mb-4">{% trans "Un cookie est un petit fichier enregistré par votre navigateur. CarsCosts n'utilise aucun cookie publicitaire et ne transmet aucune donnée de navigation à un service tiers : la mesure d'audience est faite par nos propres serveurs." %}</p>
+
+    <h2 class="text-xl font-semibold mt-6 mb-2">{% trans "Cookies utilisés" %}</h2>
+    <div class="overflow-x-auto">
+    <table class="min-w-full text-sm border-collapse bg-white shadow rounded">
+        <thead class="bg-gray-100"><tr>
+            <th class="border px-3 py-2 text-left">{% trans "Nom" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Catégorie" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Finalité" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Durée" %}</th>
+        </tr></thead>
+        <tbody>
+            <tr><td class="border px-3 py-2 font-mono">sessionid</td><td class="border px-3 py-2">{% trans "Nécessaire" %}</td><td class="border px-3 py-2">{% trans "Garde votre connexion ouverte." %}</td><td class="border px-3 py-2">{% trans "8 heures" %}</td></tr>
+            <tr><td class="border px-3 py-2 font-mono">csrftoken</td><td class="border px-3 py-2">{% trans "Nécessaire" %}</td><td class="border px-3 py-2">{% trans "Protège les formulaires contre les envois frauduleux." %}</td><td class="border px-3 py-2">{% trans "1 an" %}</td></tr>
+            <tr><td class="border px-3 py-2 font-mono">django_language</td><td class="border px-3 py-2">{% trans "Nécessaire" %}</td><td class="border px-3 py-2">{% trans "Mémorise la langue choisie." %}</td><td class="border px-3 py-2">{% trans "1 an" %}</td></tr>
+            <tr><td class="border px-3 py-2 font-mono">cc_consent</td><td class="border px-3 py-2">{% trans "Nécessaire" %}</td><td class="border px-3 py-2">{% trans "Mémorise vos choix concernant les cookies." %}</td><td class="border px-3 py-2">{% trans "6 mois" %}</td></tr>
+            <tr><td class="border px-3 py-2 font-mono">cc_vid</td><td class="border px-3 py-2">{% trans "Mesure d'audience (avec votre accord)" %}</td><td class="border px-3 py-2">{% trans "Identifiant aléatoire pour compter les visiteurs qui reviennent." %}</td><td class="border px-3 py-2">{% trans "13 mois" %}</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h2 class="text-xl font-semibold mt-6 mb-2">{% trans "Mesure d'audience" %}</h2>
+    <ul class="list-disc ml-6 space-y-1">
+        <li>{% trans "Données comptées : nombre de pages vues, de visites (une visite s'arrête après 30 minutes d'inactivité) et de visiteurs, par jour." %}</li>
+        <li>{% trans "Aucune adresse IP, aucune page consultée et aucun identifiant n'est conservé en clair : seule une empreinte chiffrée non réversible est enregistrée." %}</li>
+        <li>{% trans "Sans votre accord, aucun cookie de mesure n'est déposé et vous n'êtes compté que pour la journée." %}</li>
+        <li>{% trans "Les données sont conservées 13 mois sur nos serveurs, puis supprimées." %}</li>
+    </ul>
+
+    <p class="mt-6">
+        <a href="#" data-cc-gerer class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded font-semibold">{% trans "Modifier mes choix" %}</a>
+    </p>
+</div>
+{% endblock %}

@@ -130,6 +130,11 @@ def tableau(request):
         })
     lignes.sort(key=lambda l: (l["societe"] is None, -l["en_ligne"], -(l["trafic"]["requetes"] or 0), l["nom"]))
 
+    from .audience import stats_audience
+    audience = stats_audience()
+    for l in lignes:
+        l["audience"] = audience["par_tenant"].get(l["schema"])
+
     serie_t = activite.serie_trafic(p, par_tenant=True)
     serie_t["par_tenant"] = {noms.get(s, s): v for s, v in serie_t["par_tenant"].items()}
 
@@ -141,7 +146,8 @@ def tableau(request):
         "lignes": lignes,
         "alertes": _alertes(etat, base, total_1h),
         "camemberts": _camemberts(etat),
-        "graphiques": {"serveur": activite.serie_serveur(p), "trafic": serie_t},
+        "audience": audience,
+        "graphiques": {"serveur": activite.serie_serveur(p), "trafic": serie_t, "audience": audience["serie"]},
         "en_ligne_minutes": activite.EN_LIGNE_MINUTES,
     })
 
@@ -179,8 +185,11 @@ def tenant(request, pk):
         "7j": activite.trafic_par_schema(maintenant - timedelta(days=7), schema).get(schema) or vide,
     }
     base = activite.stats_base()
+    from .audience import stats_audience
+    audience = stats_audience(schema)
 
     return render(request, "monitoring/tenant.html", {
+        "audience": audience,
         "societe": societe, "schema": schema,
         "periode": p, "periodes": activite.PERIODES,
         "en_ligne": sum(1 for l in connectes.values() if l["en_ligne"]),
@@ -194,7 +203,7 @@ def tenant(request, pk):
         if total_global["requetes"] else 0,
         "db": base["schemas"].get(schema), "base": base,
         "graphiques": {"trafic": activite.serie_trafic(p, schema=schema),
-                       "serveur": activite.serie_serveur(p, schema=schema)},
+                       "serveur": activite.serie_serveur(p, schema=schema), "audience": audience["serie"]},
         "en_ligne_minutes": activite.EN_LIGNE_MINUTES,
     })
 

@@ -51,3 +51,32 @@ class MesureServeur(models.Model):
 
     def __str__(self):
         return f"{self.horodatage:%d/%m/%Y %H:%M}"
+
+
+class VisiteJour(models.Model):
+    """
+    Audience : une ligne par visiteur, par tenant et par jour (compteurs de visites et de pages vues).
+    « cle » est une empreinte non réversible : identifiant aléatoire du cookie « cc_vid » si le visiteur a accepté
+    la mesure d'audience, sinon empreinte du jour (adresse IP + navigateur + sel quotidien, rien n'est stocké en clair,
+    elle change chaque jour). Lignes supprimées après 13 mois.
+    """
+    date = models.DateField(_("Date"), db_index=True)
+    schema_name = models.CharField(_("Schéma"), max_length=63, db_index=True)
+    cle = models.CharField(_("Visiteur (empreinte)"), max_length=64)
+    consentement = models.BooleanField(_("Mesure d'audience acceptée"), default=False)
+    authentifie = models.BooleanField(_("Utilisateur connecté"), default=False)
+    pages_vues = models.PositiveIntegerField(_("Pages vues"), default=0)
+    visites = models.PositiveIntegerField(_("Visites"), default=0)
+    premiere = models.DateTimeField(_("Première page"))
+    derniere = models.DateTimeField(_("Dernière page"))
+
+    class Meta:
+        verbose_name = _("Visite (jour)")
+        verbose_name_plural = _("Visites (jour)")
+        constraints = [
+            models.UniqueConstraint(fields=["date", "schema_name", "cle"], name="monitoring_visite_unique"),
+        ]
+        ordering = ["-date"]
+
+    def __str__(self):
+        return f"{self.date:%d/%m/%Y} {self.schema_name} – {self.visites} visite(s), {self.pages_vues} page(s)"

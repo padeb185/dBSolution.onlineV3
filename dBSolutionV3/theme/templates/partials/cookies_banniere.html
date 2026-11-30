@@ -1,0 +1,64 @@
+{% load i18n %}{# Bandeau cookies : choix enregistré dans le cookie « cc_consent » (6 mois). Inclus dans base.html. #}
+<div id="cc-banniere" class="hidden fixed bottom-0 inset-x-0 z-[1000] p-3" role="dialog" aria-live="polite"
+     aria-label="{% trans 'Cookies' %}">
+    <div class="max-w-4xl mx-auto bg-white border border-gray-300 shadow-2xl rounded-lg p-5">
+        <h2 class="font-semibold text-lg mb-1">{% trans "Cookies sur CarsCosts" %}</h2>
+        <p class="text-sm text-gray-700">
+            {% trans "Nous utilisons des cookies nécessaires au fonctionnement du site (connexion, sécurité, langue). Avec votre accord, nous mesurons aussi la fréquentation du site (visites et pages vues), uniquement pour notre usage interne : aucune publicité, aucun service tiers, les données restent sur nos serveurs." %}
+            <a href="{% url 'politique_cookies' %}" class="text-blue-700 underline">{% trans "En savoir plus" %}</a>
+        </p>
+
+        <div id="cc-details" class="hidden mt-4 space-y-3 text-sm">
+            <label class="flex items-start gap-3 p-3 border rounded bg-gray-50">
+                <input type="checkbox" checked disabled class="mt-1">
+                <span><strong>{% trans "Nécessaires" %}</strong> – {% trans "session, protection CSRF, langue et mémorisation de votre choix. Toujours actifs." %}</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 border rounded cursor-pointer">
+                <input type="checkbox" id="cc-mesure" class="mt-1">
+                <span><strong>{% trans "Mesure d'audience" %}</strong> – {% trans "un identifiant aléatoire (13 mois) pour compter les visiteurs qui reviennent. Sans votre accord, les visites sont seulement comptées de façon anonyme pour la journée." %}</span>
+            </label>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mt-4 justify-end">
+            <button type="button" id="cc-personnaliser" class="px-4 py-2 rounded border border-gray-300 hover:bg-gray-100 text-sm">{% trans "Personnaliser" %}</button>
+            <button type="button" id="cc-enregistrer" class="hidden px-4 py-2 rounded border border-blue-600 text-blue-700 hover:bg-blue-50 text-sm font-semibold">{% trans "Enregistrer mes choix" %}</button>
+            <button type="button" id="cc-refuser" class="px-4 py-2 rounded bg-gray-200 hover:bg-gray-300 text-sm font-semibold">{% trans "Tout refuser" %}</button>
+            <button type="button" id="cc-accepter" class="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">{% trans "Tout accepter" %}</button>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var NOM = "cc_consent", DUREE = 182 * 24 * 3600;   // 6 mois, puis la question est reposée
+    var b = document.getElementById("cc-banniere");
+    if (!b) return;
+    function lire() {
+        var m = document.cookie.match(/(?:^|;\s*)cc_consent=([^;]*)/);
+        return m ? decodeURIComponent(m[1]) : "";
+    }
+    function enregistrer(mesure) {
+        // Format : 1[.mesure] (1 = version du bandeau ; « mesure » seulement si accepté)
+        var valeur = "1" + (mesure ? ".mesure" : "");
+        document.cookie = NOM + "=" + valeur + "; Max-Age=" + DUREE + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+        b.classList.add("hidden");
+    }
+    function ouvrir() {
+        var actuel = lire();
+        document.getElementById("cc-mesure").checked = actuel.split(".").indexOf("mesure") > 0;
+        b.classList.remove("hidden");
+    }
+    document.getElementById("cc-accepter").addEventListener("click", function () { enregistrer(true); });
+    document.getElementById("cc-refuser").addEventListener("click", function () { enregistrer(false); });
+    document.getElementById("cc-enregistrer").addEventListener("click", function () { enregistrer(document.getElementById("cc-mesure").checked); });
+    document.getElementById("cc-personnaliser").addEventListener("click", function () {
+        document.getElementById("cc-details").classList.remove("hidden");
+        document.getElementById("cc-enregistrer").classList.remove("hidden");
+        this.classList.add("hidden");
+    });
+    // Lien « Gérer les cookies » (pied de page, page Politique cookies)
+    document.querySelectorAll("[data-cc-gerer]").forEach(function (a) {
+        a.addEventListener("click", function (e) { e.preventDefault(); ouvrir(); });
+    });
+    if (!/^1(\.|$)/.test(lire())) ouvrir();
+})();
+</script>

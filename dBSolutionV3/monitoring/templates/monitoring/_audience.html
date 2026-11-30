@@ -1,0 +1,33 @@
+{% load i18n %}{# Audience : compteurs de visites et de visiteurs (monitoring/audience.py) #}
+<h2 class="text-xl font-semibold mb-3">{% trans "Audience" %}
+    <span class="text-sm font-normal text-gray-500">{% trans "visites et visiteurs du site (mesure interne, sans service tiers)" %}</span></h2>
+<div class="bg-white shadow-md rounded-lg overflow-x-auto mb-4">
+<table class="min-w-full text-sm border-collapse">
+    <thead class="bg-gray-100"><tr>
+        <th class="border px-3 py-2 text-left"></th>
+        <th class="border px-3 py-2 text-right">{% trans "Aujourd'hui" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "7 jours" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "30 jours" %}</th>
+    </tr></thead>
+    <tbody>
+    <tr><td class="border px-3 py-2 font-semibold">{% trans "Visites" %}</td>
+        <td class="border px-3 py-2 text-right text-lg font-bold">{{ audience.aujourd_hui.visites }}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.j7.visites }}</td><td class="border px-3 py-2 text-right">{{ audience.j30.visites }}</td></tr>
+    <tr><td class="border px-3 py-2 font-semibold">{% trans "Visiteurs uniques" %}</td>
+        <td class="border px-3 py-2 text-right text-lg font-bold">{{ audience.aujourd_hui.visiteurs }}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.j7.visiteurs }}</td><td class="border px-3 py-2 text-right">{{ audience.j30.visiteurs }}</td></tr>
+    <tr><td class="border px-3 py-2">{% trans "Pages vues" %}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.aujourd_hui.pages }}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.j7.pages }}</td><td class="border px-3 py-2 text-right">{{ audience.j30.pages }}</td></tr>
+    <tr><td class="border px-3 py-2">{% trans "dont visiteurs connectés" %}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.aujourd_hui.connectes }}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.j7.connectes }}</td><td class="border px-3 py-2 text-right">{{ audience.j30.connectes }}</td></tr>
+    <tr><td class="border px-3 py-2">{% trans "dont mesure d'audience acceptée" %}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.aujourd_hui.consentis }}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.j7.consentis }}</td>
+        <td class="border px-3 py-2 text-right">{{ audience.j30.consentis }}{% if audience.taux_consentement is not None %} <span class="text-xs text-gray-500">({{ audience.taux_consentement }} %)</span>{% endif %}</td></tr>
+    </tbody>
+</table>
+<p class="text-xs text-gray-500 px-3 py-2">{% trans "Une visite s'arrête après 30 minutes sans activité. Sur 7 et 30 jours, un visiteur qui a refusé la mesure d'audience est compté une fois par jour de visite (pas de cookie pour le reconnaître). Données conservées 13 mois." %}</p>
+</div>
+<div class="bg-white shadow-md rounded-lg p-5 mb-8"><h3 class="font-semibold mb-2">{% trans "Visites, visiteurs et pages vues par jour (30 jours)" %}</h3><div style="height:260px"><canvas id="g-audience"></canvas></div></div>

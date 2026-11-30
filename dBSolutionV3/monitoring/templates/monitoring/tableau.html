@@ -68,6 +68,8 @@
     {% include "monitoring/_carte.html" with titre=_("Erreurs client (4xx)") valeur=total.erreurs_4xx detail=_("pages introuvables, accès refusés…") %}
 </div>
 
+{% include "monitoring/_audience.html" %}
+
 <!-- Graphiques -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
     <div class="bg-white shadow-md rounded-lg p-5"><h3 class="font-semibold mb-2">{% trans "CPU, mémoire et disque (%)" %}</h3><div style="height:260px"><canvas id="g-serveur"></canvas></div></div>
@@ -92,6 +94,7 @@
         <th class="border px-3 py-2 text-right">{% trans "Max" %}</th>
         <th class="border px-3 py-2 text-right">{% trans "Erreurs 5xx" %}</th>
         <th class="border px-3 py-2 text-left">{% trans "Part de la charge" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Visites / visiteurs (30 j)" %}</th>
         <th class="border px-3 py-2 text-right">{% trans "Taille des données" %}</th>
     </tr>
     </thead>
@@ -113,6 +116,7 @@
         <td class="border px-3 py-2" style="min-width:140px">
             <div class="flex items-center gap-2"><div class="w-full bg-gray-200 rounded h-2"><div class="h-2 rounded bg-blue-600" style="width: {{ l.part_charge|largeur }}%"></div></div><span class="text-xs w-12 text-right">{{ l.part_charge }} %</span></div>
         </td>
+        <td class="border px-3 py-2 text-right">{% if l.audience %}{{ l.audience.visites }} / {{ l.audience.visiteurs }}{% else %}—{% endif %}</td>
         <td class="border px-3 py-2 text-right">{% if l.db %}{{ l.db.taille|filesizeformat }}<span class="block text-xs text-gray-500">{% blocktrans with n=l.db.lignes %}~{{ n }} lignes{% endblocktrans %}</span>{% else %}—{% endif %}</td>
     </tr>
     {% endfor %}

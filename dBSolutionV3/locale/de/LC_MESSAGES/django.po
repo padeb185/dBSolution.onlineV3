@@ -84558,3 +84558,175 @@ msgid "remplacement"
 msgid_plural "remplacements"
 msgstr[0] "Austausch"
 msgstr[1] "Austausche"
+
+#: theme/cookies monitoring/audience
+msgid "Cookies sur CarsCosts"
+msgstr "Cookies auf CarsCosts"
+
+#: theme/cookies monitoring/audience
+msgid "Nous utilisons des cookies nécessaires au fonctionnement du site (connexion, sécurité, langue). Avec votre accord, nous mesurons aussi la fréquentation du site (visites et pages vues), uniquement pour notre usage interne : aucune publicité, aucun service tiers, les données restent sur nos serveurs."
+msgstr "Wir verwenden Cookies, die für den Betrieb der Website notwendig sind (Anmeldung, Sicherheit, Sprache). Mit Ihrer Zustimmung messen wir außerdem die Nutzung der Website (Besuche und Seitenaufrufe), ausschließlich für den internen Gebrauch: keine Werbung, kein Drittanbieter, die Daten bleiben auf unseren Servern."
+
+#: theme/cookies monitoring/audience
+msgid "En savoir plus"
+msgstr "Mehr erfahren"
+
+#: theme/cookies monitoring/audience
+msgid "Nécessaires"
+msgstr "Notwendig"
+
+#: theme/cookies monitoring/audience
+msgid "session, protection CSRF, langue et mémorisation de votre choix. Toujours actifs."
+msgstr "Sitzung, CSRF-Schutz, Sprache und Speicherung Ihrer Wahl. Immer aktiv."
+
+#: theme/cookies monitoring/audience
+msgid "Mesure d'audience"
+msgstr "Reichweitenmessung"
+
+#: theme/cookies monitoring/audience
+msgid "un identifiant aléatoire (13 mois) pour compter les visiteurs qui reviennent. Sans votre accord, les visites sont seulement comptées de façon anonyme pour la journée."
+msgstr "eine zufällige Kennung (13 Monate), um wiederkehrende Besucher zu zählen. Ohne Ihre Zustimmung werden Besuche nur anonym für den Tag gezählt."
+
+#: theme/cookies monitoring/audience
+msgid "Personnaliser"
+msgstr "Anpassen"
+
+#: theme/cookies monitoring/audience
+msgid "Enregistrer mes choix"
+msgstr "Meine Auswahl speichern"
+
+#: theme/cookies monitoring/audience
+msgid "Tout refuser"
+msgstr "Alle ablehnen"
+
+#: theme/cookies monitoring/audience
+msgid "Tout accepter"
+msgstr "Alle akzeptieren"
+
+#: theme/cookies monitoring/audience
+msgid "Cookies"
+msgstr "Cookies"
+
+#: theme/cookies monitoring/audience
+msgid "Politique cookies"
+msgstr "Cookie-Richtlinie"
+
+#: theme/cookies monitoring/audience
+msgid "Un cookie est un petit fichier enregistré par votre navigateur. CarsCosts n'utilise aucun cookie publicitaire et ne transmet aucune donnée de navigation à un service tiers : la mesure d'audience est faite par nos propres serveurs."
+msgstr "Ein Cookie ist eine kleine Datei, die Ihr Browser speichert. CarsCosts verwendet keine Werbe-Cookies und übermittelt keine Nutzungsdaten an Drittanbieter: Die Reichweitenmessung erfolgt auf unseren eigenen Servern."
+
+#: theme/cookies monitoring/audience
+msgid "Cookies utilisés"
+msgstr "Verwendete Cookies"
+
+#: theme/cookies monitoring/audience
+msgid "Finalité"
+msgstr "Zweck"
+
+#: theme/cookies monitoring/audience
+msgid "Nécessaire"
+msgstr "Notwendig"
+
+#: theme/cookies monitoring/audience
+msgid "Garde votre connexion ouverte."
+msgstr "Hält Sie angemeldet."
+
+#: theme/cookies monitoring/audience
+msgid "8 heures"
+msgstr "8 Stunden"
+
+#: theme/cookies monitoring/audience
+msgid "Protège les formulaires contre les envois frauduleux."
+msgstr "Schützt Formulare vor betrügerischen Übermittlungen."
+
+#: theme/cookies monitoring/audience
+msgid "1 an"
+msgstr "1 Jahr"
+
+#: theme/cookies monitoring/audience
+msgid "Mémorise la langue choisie."
+msgstr "Speichert die gewählte Sprache."
+
+#: theme/cookies monitoring/audience
+msgid "Mémorise vos choix concernant les cookies."
+msgstr "Speichert Ihre Cookie-Auswahl."
+
+#: theme/cookies monitoring/audience
+msgid "6 mois"
+msgstr "6 Monate"
+
+#: theme/cookies monitoring/audience
+msgid "Mesure d'audience (avec votre accord)"
+msgstr "Reichweitenmessung (mit Ihrer Zustimmung)"
+
+#: theme/cookies monitoring/audience
+msgid "Identifiant aléatoire pour compter les visiteurs qui reviennent."
+msgstr "Zufällige Kennung zur Zählung wiederkehrender Besucher."
+
+#: theme/cookies monitoring/audience
+msgid "13 mois"
+msgstr "13 Monate"
+
+#: theme/cookies monitoring/audience
+msgid "Données comptées : nombre de pages vues, de visites (une visite s'arrête après 30 minutes d'inactivité) et de visiteurs, par jour."
+msgstr "Gezählte Daten: Anzahl der Seitenaufrufe, Besuche (ein Besuch endet nach 30 Minuten Inaktivität) und Besucher pro Tag."
+
+#: theme/cookies monitoring/audience
+msgid "Aucune adresse IP, aucune page consultée et aucun identifiant n'est conservé en clair : seule une empreinte chiffrée non réversible est enregistrée."
+msgstr "Keine IP-Adresse, keine aufgerufene Seite und keine Kennung wird im Klartext gespeichert: Es wird nur ein nicht umkehrbarer verschlüsselter Fingerabdruck erfasst."
+
+#: theme/cookies monitoring/audience
+msgid "Sans votre accord, aucun cookie de mesure n'est déposé et vous n'êtes compté que pour la journée."
+msgstr "Ohne Ihre Zustimmung wird kein Mess-Cookie gesetzt und Sie werden nur für den Tag gezählt."
+
+#: theme/cookies monitoring/audience
+msgid "Les données sont conservées 13 mois sur nos serveurs, puis supprimées."
+msgstr "Die Daten werden 13 Monate auf unseren Servern gespeichert und anschließend gelöscht."
+
+#: theme/cookies monitoring/audience
+msgid "Modifier mes choix"
+msgstr "Meine Auswahl ändern"
+
+#: theme/cookies monitoring/audience
+msgid "Audience"
+msgstr "Reichweite"
+
+#: theme/cookies monitoring/audience
+msgid "visites et visiteurs du site (mesure interne, sans service tiers)"
+msgstr "Besuche und Besucher der Website (interne Messung, ohne Drittanbieter)"
+
+#: theme/cookies monitoring/audience
+msgid "Visites"
+msgstr "Besuche"
+
+#: theme/cookies monitoring/audience
+msgid "Visiteurs uniques"
+msgstr "Eindeutige Besucher"
+
+#: theme/cookies monitoring/audience
+msgid "Pages vues"
+msgstr "Seitenaufrufe"
+
+#: theme/cookies monitoring/audience
+msgid "dont visiteurs connectés"
+msgstr "davon angemeldete Besucher"
+
+#: theme/cookies monitoring/audience
+msgid "dont mesure d'audience acceptée"
+msgstr "davon Reichweitenmessung akzeptiert"
+
+#: theme/cookies monitoring/audience
+msgid "Une visite s'arrête après 30 minutes sans activité. Sur 7 et 30 jours, un visiteur qui a refusé la mesure d'audience est compté une fois par jour de visite (pas de cookie pour le reconnaître). Données conservées 13 mois."
+msgstr "Ein Besuch endet nach 30 Minuten ohne Aktivität. Über 7 und 30 Tage wird ein Besucher, der die Reichweitenmessung abgelehnt hat, einmal pro Besuchstag gezählt (kein Cookie zur Wiedererkennung). Daten 13 Monate gespeichert."
+
+#: theme/cookies monitoring/audience
+msgid "Visites, visiteurs et pages vues par jour (30 jours)"
+msgstr "Besuche, Besucher und Seitenaufrufe pro Tag (30 Tage)"
+
+#: theme/cookies monitoring/audience
+msgid "Gérer les cookies"
+msgstr "Cookies verwalten"
+
+#: theme/cookies monitoring/audience
+msgid "Visites / visiteurs (30 j)"
+msgstr "Besuche / Besucher (30 T.)"

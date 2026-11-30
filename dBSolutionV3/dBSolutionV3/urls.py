@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf.urls.i18n import i18n_patterns
 from django.shortcuts import render
+from django.views.generic import TemplateView
 from .views import home_view
 from django.conf import settings
 from django.conf.urls.static import static
@@ -49,6 +50,8 @@ urlpatterns += i18n_patterns(
     path("", home_view, name="home"),
     path("connexion/", connexion_globale_view, name="connexion_globale"),
     path("connexion/verifier/", verifier_identifiants, name="connexion_verifier"),
+    # Politique cookies (page publique, sous /connexion/ pour rester accessible sans tenant)
+    path("connexion/cookies/", TemplateView.as_view(template_name="theme/politique_cookies.html"), name="politique_cookies"),
 
     # Mot de passe oublié → lien par e-mail (adresse de récupération) → nouveau mot de passe
     path("connexion/mot-de-passe-oublie/", mdp.MotDePasseOublieView.as_view(), name="password_reset"),

@@ -188,6 +188,8 @@
 <footer class="bg-[#DBDFFD] w-full text-black py-4 mt-auto overflow-x-hidden">
     <div class="text-center text-sm px-[5px]">
         &copy; {% now "Y" %} www.CarsCosts.com {% trans "Tous droits réservés." %}
+        · <a href="{% url 'politique_cookies' %}" class="hover:underline">{% trans "Politique cookies" %}</a>
+        · <a href="#" data-cc-gerer class="hover:underline">{% trans "Gérer les cookies" %}</a>
     </div>
 </footer>
 
@@ -442,5 +444,6 @@
 </script>
 <script src="{% static 'js/mot_de_passe.js' %}?v=1"></script>
 {% endif %}
+{% include "partials/cookies_banniere.html" %}
 </body>
 </html>

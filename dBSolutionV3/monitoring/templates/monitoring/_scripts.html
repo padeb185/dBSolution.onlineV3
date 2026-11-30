@@ -9,7 +9,7 @@
         cpu: "{% trans 'CPU' %}", ram: "{% trans 'RAM' %}", disque: "{% trans 'Disque' %}",
         enLigne: "{% trans 'En ligne' %}", connectes: "{% trans 'Connectés' %}", enLigneTenant: "{% trans 'En ligne (ce tenant)' %}",
         requetes: "{% trans 'Requêtes' %}", erreurs: "{% trans 'Erreurs 5xx' %}", duree: "{% trans 'Temps moyen (ms)' %}",
-        memoire: "{% trans 'Mémoire application (Mo)' %}", utilises: "{% trans 'utilisés' %}", disponibles: "{% trans 'disponibles sur' %}", libres: "{% trans 'libres sur' %}", aucune: "{% trans 'Pas encore de mesures sur cette période.' %}"
+        memoire: "{% trans 'Mémoire application (Mo)' %}", visites: "{% trans 'Visites' %}", visiteurs: "{% trans 'Visiteurs uniques' %}", pages: "{% trans 'Pages vues' %}", utilises: "{% trans 'utilisés' %}", disponibles: "{% trans 'disponibles sur' %}", libres: "{% trans 'libres sur' %}", aucune: "{% trans 'Pas encore de mesures sur cette période.' %}"
     };
 
     function octets(n) {
@@ -69,6 +69,15 @@
             }
             new Chart(document.getElementById("g-trafic"), {type: "bar", data: {labels: R.labels, datasets: ds},
                 options: options(!!R.par_tenant)});
+        }
+        if (document.getElementById("g-audience")) {
+            const A = G.audience || {labels: []};
+            A.labels.length ? new Chart(document.getElementById("g-audience"), {type: "bar", data: {labels: A.labels, datasets: [
+                {label: T.visites, data: A.visites, backgroundColor: PALETTE[0]},
+                {label: T.visiteurs, data: A.visiteurs, backgroundColor: PALETTE[1]},
+                ligne(T.pages, A.pages, PALETTE[2], {type: "line", yAxisID: "y1"})]},
+                options: Object.assign(options(false), {scales: {x: {ticks: {maxTicksLimit: 15}}, y: {beginAtZero: true},
+                    y1: {position: "right", beginAtZero: true, grid: {drawOnChartArea: false}}}})}) : vide("g-audience");
         }
         if (document.getElementById("g-duree")) {
             const ds = [ligne(T.duree, R.duree_moyenne, PALETTE[5], {yAxisID: "y"})];
