@@ -84516,3 +84516,45 @@ msgstr[1] "Der Sicherheitscode ist falsch oder abgelaufen. Sie haben noch %(n)s 
 #: voiture/voiture_freins_av/forms.py
 msgid "Diamètre des disques avant (mm)"
 msgstr "Durchmesser der Vorderradscheiben (mm)"
+
+#: maintenance/freins
+msgid "Remplacements des disques et plaquettes"
+msgstr "Austausch von Bremsscheiben und -belägen"
+
+#: maintenance/freins
+msgid "Kilométrage actuel : %(km)s km"
+msgstr "Aktueller Kilometerstand: %(km)s km"
+
+#: maintenance/freins
+msgid "Intervalle moyen"
+msgstr "Durchschnittliches Intervall"
+
+#: maintenance/freins
+msgid "Min / max"
+msgstr "Min. / Max."
+
+#: maintenance/freins
+msgid "Prochain (estimé)"
+msgstr "Nächster (geschätzt)"
+
+#: maintenance/freins
+msgid "%(t)s intervention(s) avec remplacement : disques et plaquettes %(dp)s · disques seuls %(d)s · plaquettes seules %(p)s."
+msgstr "%(t)s Eingriff(e) mit Austausch: Scheiben und Beläge %(dp)s · nur Scheiben %(d)s · nur Beläge %(p)s."
+
+#: maintenance/freins
+msgid "Historique des remplacements"
+msgstr "Austauschverlauf"
+
+#: maintenance/freins
+msgid "Éléments remplacés"
+msgstr "Ausgetauschte Teile"
+
+#: maintenance/freins
+msgid "Aucun remplacement de disques ou de plaquettes enregistré pour ce véhicule (élément « Remplacé » dans un contrôle des freins, un checkup ou un checkup piste)."
+msgstr "Für dieses Fahrzeug ist kein Austausch von Scheiben oder Belägen erfasst (Teil „Ausgetauscht“ in einer Bremsenprüfung, einem Checkup oder einem Rennstrecken-Checkup)."
+
+#: maintenance/freins
+msgid "remplacement"
+msgid_plural "remplacements"
+msgstr[0] "Austausch"
+msgstr[1] "Austausche"

@@ -84465,3 +84465,45 @@ msgstr[1] "De beveiligingscode is onjuist of verlopen. U hebt nog %(n)s pogingen
 #: voiture/voiture_freins_av/forms.py
 msgid "Diamètre des disques avant (mm)"
 msgstr "Diameter van de voorremschijven (mm)"
+
+#: maintenance/freins
+msgid "Remplacements des disques et plaquettes"
+msgstr "Vervanging van remschijven en -blokken"
+
+#: maintenance/freins
+msgid "Kilométrage actuel : %(km)s km"
+msgstr "Huidige kilometerstand: %(km)s km"
+
+#: maintenance/freins
+msgid "Intervalle moyen"
+msgstr "Gemiddeld interval"
+
+#: maintenance/freins
+msgid "Min / max"
+msgstr "Min. / max."
+
+#: maintenance/freins
+msgid "Prochain (estimé)"
+msgstr "Volgende (geschat)"
+
+#: maintenance/freins
+msgid "%(t)s intervention(s) avec remplacement : disques et plaquettes %(dp)s · disques seuls %(d)s · plaquettes seules %(p)s."
+msgstr "%(t)s interventie(s) met vervanging: schijven en blokken %(dp)s · alleen schijven %(d)s · alleen blokken %(p)s."
+
+#: maintenance/freins
+msgid "Historique des remplacements"
+msgstr "Vervangingsgeschiedenis"
+
+#: maintenance/freins
+msgid "Éléments remplacés"
+msgstr "Vervangen onderdelen"
+
+#: maintenance/freins
+msgid "Aucun remplacement de disques ou de plaquettes enregistré pour ce véhicule (élément « Remplacé » dans un contrôle des freins, un checkup ou un checkup piste)."
+msgstr "Geen vervanging van schijven of blokken geregistreerd voor dit voertuig (onderdeel „Vervangen” in een remcontrole, een checkup of een circuitcheckup)."
+
+#: maintenance/freins
+msgid "remplacement"
+msgid_plural "remplacements"
+msgstr[0] "vervanging"
+msgstr[1] "vervangingen"

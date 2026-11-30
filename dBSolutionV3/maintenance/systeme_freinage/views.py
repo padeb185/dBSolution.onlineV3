@@ -31,4 +31,6 @@ def dashboard_freinage_view(request, exemplaire_id):
     exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
     context = {"exemplaire": exemplaire}
     context.update(totaux_freinage(exemplaire))
+    from maintenance.freins.statistiques import statistiques_freins
+    context["stats_freins"] = statistiques_freins(exemplaire)
     return render(request, "systeme_freinage/dashboard_freinage.html", context)

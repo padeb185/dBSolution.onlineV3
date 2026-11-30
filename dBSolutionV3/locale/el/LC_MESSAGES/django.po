@@ -84487,3 +84487,45 @@ msgstr[1] "Ο κωδικός ασφαλείας είναι λανθασμένο�
 #: voiture/voiture_freins_av/forms.py
 msgid "Diamètre des disques avant (mm)"
 msgstr "Διάμετρος εμπρός δίσκων (mm)"
+
+#: maintenance/freins
+msgid "Remplacements des disques et plaquettes"
+msgstr "Αντικαταστάσεις δίσκων και τακακιών"
+
+#: maintenance/freins
+msgid "Kilométrage actuel : %(km)s km"
+msgstr "Τρέχοντα χιλιόμετρα: %(km)s km"
+
+#: maintenance/freins
+msgid "Intervalle moyen"
+msgstr "Μέσο διάστημα"
+
+#: maintenance/freins
+msgid "Min / max"
+msgstr "Ελάχ. / μέγ."
+
+#: maintenance/freins
+msgid "Prochain (estimé)"
+msgstr "Επόμενη (εκτίμηση)"
+
+#: maintenance/freins
+msgid "%(t)s intervention(s) avec remplacement : disques et plaquettes %(dp)s · disques seuls %(d)s · plaquettes seules %(p)s."
+msgstr "%(t)s εργασία(-ες) με αντικατάσταση: δίσκοι και τακάκια %(dp)s · μόνο δίσκοι %(d)s · μόνο τακάκια %(p)s."
+
+#: maintenance/freins
+msgid "Historique des remplacements"
+msgstr "Ιστορικό αντικαταστάσεων"
+
+#: maintenance/freins
+msgid "Éléments remplacés"
+msgstr "Εξαρτήματα που αντικαταστάθηκαν"
+
+#: maintenance/freins
+msgid "Aucun remplacement de disques ou de plaquettes enregistré pour ce véhicule (élément « Remplacé » dans un contrôle des freins, un checkup ou un checkup piste)."
+msgstr "Δεν έχει καταγραφεί αντικατάσταση δίσκων ή τακακιών για αυτό το όχημα (εξάρτημα «Αντικαταστάθηκε» σε έλεγχο φρένων, checkup ή checkup πίστας)."
+
+#: maintenance/freins
+msgid "remplacement"
+msgid_plural "remplacements"
+msgstr[0] "αντικατάσταση"
+msgstr[1] "αντικαταστάσεις"

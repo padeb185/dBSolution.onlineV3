@@ -1,0 +1,61 @@
+{% load i18n %}{# Statistiques des remplacements de disques et plaquettes (maintenance/freins/statistiques.py) #}
+<div class="bg-white shadow-md rounded-lg p-5 mb-6">
+    <div class="flex flex-wrap justify-between items-baseline gap-2 mb-4">
+        <h2 class="text-xl font-semibold">{% trans "Remplacements des disques et plaquettes" %}</h2>
+        <span class="text-sm text-gray-500">{% blocktrans with km=stats_freins.km_actuel|floatformat:"0g" %}Kilométrage actuel : {{ km }} km{% endblocktrans %}</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        {% for e in stats_freins.elements %}
+        <div class="border rounded-lg p-4 {% if e.nombre %}bg-blue-50{% else %}bg-gray-50{% endif %}">
+            <h3 class="font-semibold text-gray-700">{{ e.libelle }}</h3>
+            <p class="text-3xl font-bold my-1">{{ e.nombre }}</p>
+            <p class="text-xs text-gray-500 mb-2">{% blocktrans count n=e.nombre %}remplacement{% plural %}remplacements{% endblocktrans %}</p>
+            <dl class="text-sm grid grid-cols-2 gap-x-2 gap-y-1">
+                <dt class="text-gray-500">{% trans "Dernier" %}</dt>
+                <dd class="text-right">{% if e.dernier_km is not None %}{{ e.dernier_km|floatformat:"0g" }} km{% else %}—{% endif %}</dd>
+                <dt class="text-gray-500">{% trans "Depuis" %}</dt>
+                <dd class="text-right">{% if e.km_depuis is not None %}{{ e.km_depuis|floatformat:"0g" }} km{% else %}—{% endif %}</dd>
+                <dt class="text-gray-500">{% trans "Intervalle moyen" %}</dt>
+                <dd class="text-right">{% if e.intervalle_moyen is not None %}{{ e.intervalle_moyen|floatformat:"0g" }} km{% else %}—{% endif %}</dd>
+                <dt class="text-gray-500">{% trans "Min / max" %}</dt>
+                <dd class="text-right">{% if e.intervalle_min is not None %}{{ e.intervalle_min|floatformat:"0g" }} / {{ e.intervalle_max|floatformat:"0g" }} km{% else %}—{% endif %}</dd>
+                <dt class="text-gray-500">{% trans "Prochain (estimé)" %}</dt>
+                <dd class="text-right {% if e.prochain_km and stats_freins.km_actuel >= e.prochain_km %}text-red-700 font-semibold{% endif %}">{% if e.prochain_km %}{{ e.prochain_km|floatformat:"0g" }} km{% else %}—{% endif %}</dd>
+            </dl>
+        </div>
+        {% endfor %}
+    </div>
+
+    <p class="text-sm text-gray-600 mb-3">
+        {% blocktrans with t=stats_freins.nb_interventions dp=stats_freins.nb_disques_et_plaquettes d=stats_freins.nb_disques_seuls p=stats_freins.nb_plaquettes_seules %}{{ t }} intervention(s) avec remplacement : disques et plaquettes {{ dp }} · disques seuls {{ d }} · plaquettes seules {{ p }}.{% endblocktrans %}
+    </p>
+
+    {% if stats_freins.historique %}
+    <details>
+        <summary class="cursor-pointer text-blue-700 hover:underline text-sm font-semibold">{% trans "Historique des remplacements" %}</summary>
+        <div class="overflow-x-auto mt-3">
+        <table class="min-w-full text-sm border-collapse">
+            <thead><tr class="bg-gray-100 text-left">
+                <th class="border px-3 py-2">{% trans "Kilométrage" %}</th>
+                <th class="border px-3 py-2">{% trans "Date" %}</th>
+                <th class="border px-3 py-2">{% trans "Intervention" %}</th>
+                <th class="border px-3 py-2">{% trans "Éléments remplacés" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for l in stats_freins.historique %}
+            <tr class="hover:bg-blue-50">
+                <td class="border px-3 py-2 text-right whitespace-nowrap">{% if l.km is not None %}{{ l.km|floatformat:"0g" }} km{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 whitespace-nowrap">{{ l.date|date:"d/m/Y" }}</td>
+                <td class="border px-3 py-2">{% if l.url %}<a href="{{ l.url }}" class="text-blue-700 hover:underline">{{ l.source }}</a>{% else %}{{ l.source }}{% endif %}</td>
+                <td class="border px-3 py-2">{{ l.libelles|join:", " }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </details>
+    {% else %}
+    <p class="text-sm text-gray-500">{% trans "Aucun remplacement de disques ou de plaquettes enregistré pour ce véhicule (élément « Remplacé » dans un contrôle des freins, un checkup ou un checkup piste)." %}</p>
+    {% endif %}
+</div>

@@ -84023,3 +84023,45 @@ msgstr[1] "The security code is incorrect or has expired. You have %(n)s attempt
 #: voiture/voiture_freins_av/forms.py
 msgid "Diamètre des disques avant (mm)"
 msgstr "Front discs diameter (mm)"
+
+#: maintenance/freins
+msgid "Remplacements des disques et plaquettes"
+msgstr "Disc and pad replacements"
+
+#: maintenance/freins
+msgid "Kilométrage actuel : %(km)s km"
+msgstr "Current mileage: %(km)s km"
+
+#: maintenance/freins
+msgid "Intervalle moyen"
+msgstr "Average interval"
+
+#: maintenance/freins
+msgid "Min / max"
+msgstr "Min / max"
+
+#: maintenance/freins
+msgid "Prochain (estimé)"
+msgstr "Next (estimated)"
+
+#: maintenance/freins
+msgid "%(t)s intervention(s) avec remplacement : disques et plaquettes %(dp)s · disques seuls %(d)s · plaquettes seules %(p)s."
+msgstr "%(t)s service(s) with a replacement: discs and pads %(dp)s · discs only %(d)s · pads only %(p)s."
+
+#: maintenance/freins
+msgid "Historique des remplacements"
+msgstr "Replacement history"
+
+#: maintenance/freins
+msgid "Éléments remplacés"
+msgstr "Replaced parts"
+
+#: maintenance/freins
+msgid "Aucun remplacement de disques ou de plaquettes enregistré pour ce véhicule (élément « Remplacé » dans un contrôle des freins, un checkup ou un checkup piste)."
+msgstr "No disc or pad replacement recorded for this vehicle (part marked “Replaced” in a brake inspection, a checkup or a track checkup)."
+
+#: maintenance/freins
+msgid "remplacement"
+msgid_plural "remplacements"
+msgstr[0] "replacement"
+msgstr[1] "replacements"

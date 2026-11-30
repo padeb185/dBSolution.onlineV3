@@ -58,6 +58,9 @@ class FreinsListView(ListView):
             id=exemplaire_id
         )
 
+        from maintenance.freins.statistiques import statistiques_freins
+        context["stats_freins"] = statistiques_freins(context["exemplaire"])
+
         context["is_checkup_allowed"] = self.request.user.role in [
             "direction",
             "mecanicien",

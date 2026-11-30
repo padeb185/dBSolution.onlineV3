@@ -84411,3 +84411,46 @@ msgstr[2] "El código de seguridad es incorrecto o ha caducado. Le quedan %(n)s 
 #: voiture/voiture_freins_av/forms.py
 msgid "Diamètre des disques avant (mm)"
 msgstr "Diámetro de los discos delanteros (mm)"
+
+#: maintenance/freins
+msgid "Remplacements des disques et plaquettes"
+msgstr "Sustituciones de discos y pastillas"
+
+#: maintenance/freins
+msgid "Kilométrage actuel : %(km)s km"
+msgstr "Kilometraje actual: %(km)s km"
+
+#: maintenance/freins
+msgid "Intervalle moyen"
+msgstr "Intervalo medio"
+
+#: maintenance/freins
+msgid "Min / max"
+msgstr "Mín. / máx."
+
+#: maintenance/freins
+msgid "Prochain (estimé)"
+msgstr "Próximo (estimado)"
+
+#: maintenance/freins
+msgid "%(t)s intervention(s) avec remplacement : disques et plaquettes %(dp)s · disques seuls %(d)s · plaquettes seules %(p)s."
+msgstr "%(t)s intervención(es) con sustitución: discos y pastillas %(dp)s · solo discos %(d)s · solo pastillas %(p)s."
+
+#: maintenance/freins
+msgid "Historique des remplacements"
+msgstr "Historial de sustituciones"
+
+#: maintenance/freins
+msgid "Éléments remplacés"
+msgstr "Piezas sustituidas"
+
+#: maintenance/freins
+msgid "Aucun remplacement de disques ou de plaquettes enregistré pour ce véhicule (élément « Remplacé » dans un contrôle des freins, un checkup ou un checkup piste)."
+msgstr "No hay ninguna sustitución de discos o pastillas registrada para este vehículo (elemento «Sustituido» en un control de frenos, un checkup o un checkup en circuito)."
+
+#: maintenance/freins
+msgid "remplacement"
+msgid_plural "remplacements"
+msgstr[0] "sustitución"
+msgstr[1] "sustituciones"
+msgstr[2] "sustituciones"
