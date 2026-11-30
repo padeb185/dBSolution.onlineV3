@@ -104,6 +104,34 @@
             });
         });
     </script>
+    <script>
+        /* Station-service / borne de recharge : logo à côté de la liste (static/<dossier>/<nom|slugify>.png) */
+        (function () {
+            var STATIC = "{% static '' %}";
+            function slugify(t) {
+                return (t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+                    .replace(/[^\w\s-]/g, "").replace(/[-\s]+/g, "-").replace(/^[-_]+|[-_]+$/g, "");
+            }
+            function init() {
+                document.querySelectorAll("select.choix-station").forEach(function (sel) {
+                    var img = document.createElement("img");
+                    img.alt = "";
+                    img.style.cssText = "width:96px;height:40px;object-fit:contain;margin-top:6px;display:none";
+                    img.onerror = function () { img.style.display = "none"; };
+                    img.onload = function () { img.style.display = "block"; };
+                    sel.insertAdjacentElement("afterend", img);
+                    function maj() {
+                        var v = slugify(sel.value);
+                        if (!v) { img.style.display = "none"; img.removeAttribute("src"); return; }
+                        img.src = STATIC + (sel.dataset.dossierLogo || "fuel") + "/" + v + ".png";
+                    }
+                    sel.addEventListener("change", maj);
+                    maj();
+                });
+            }
+            if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+        })();
+    </script>
 </head>
 
 <body class="bg-[#DBDFFD] min-h-screen flex flex-col m-0 p-0 overflow-x-hidden">

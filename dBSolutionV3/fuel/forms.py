@@ -92,6 +92,7 @@ class FuelForm(forms.ModelForm):
             "litres",
             "niveau_restant",
             "prix_refuelling",
+            "nom_station",
             "pays",
             "carte",
         ]
@@ -199,9 +200,20 @@ class FuelForm(forms.ModelForm):
             "niveau_restant",
             "prix_refuelling",
 
+            "nom_station",
             "pays",
             "carte",
         ])
+
+        # Enseigne de la station (TotalEnergies, Shell, Esso…) : liste + logo
+        if "nom_station" in self.fields:
+            from fuel.stations import CHOIX_STATIONS_CARBURANT, choix_avec_valeur
+            self.fields["nom_station"] = forms.ChoiceField(
+                label=_("Station-service"),
+                required=False,
+                choices=choix_avec_valeur(CHOIX_STATIONS_CARBURANT, getattr(self.instance, "nom_station", "")),
+                widget=forms.Select(attrs={"class": "input choix-station", "data-dossier-logo": "fuel"}),
+            )
 
         # Carte carburant / recharge (cartes actives compatibles, carte du véhicule par défaut)
         from fuel.cartes import configurer_champ_carte

@@ -84829,3 +84829,9 @@ msgstr "klein"
 
 msgid "grands"
 msgstr "groot"
+
+msgid "Station-service"
+msgstr "Tankstation"
+
+msgid "Borne / réseau de recharge"
+msgstr "Laadpaal / laadnetwerk"

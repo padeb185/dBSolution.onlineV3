@@ -84776,3 +84776,9 @@ msgstr "básicos"
 
 msgid "grands"
 msgstr "completos"
+
+msgid "Station-service"
+msgstr "Gasolinera"
+
+msgid "Borne / réseau de recharge"
+msgstr "Punto / red de recarga"

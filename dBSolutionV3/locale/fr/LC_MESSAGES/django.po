@@ -81830,3 +81830,9 @@ msgstr "petits"
 
 msgid "grands"
 msgstr "grands"
+
+msgid "Station-service"
+msgstr "Station-service"
+
+msgid "Borne / réseau de recharge"
+msgstr "Borne / réseau de recharge"

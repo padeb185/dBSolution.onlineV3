@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks stations_tags %}
 
 {% block title %}{% trans "Liste des pleins de carburant" %}{% endblock %}
 
@@ -125,7 +125,14 @@
             <td class="border px-4 py-2">{{ recharge.kilometrage_electricite }}</td>
 
             <!-- Type carburant -->
-            <td class="border px-4 py-2">{{ recharge.get_type_carburant_display }}</td>
+            <td class="border px-4 py-2">{{ recharge.get_type_carburant_display }}
+                {% if recharge.nom_station %}
+                <div class="flex items-center gap-1 mt-1 text-xs text-gray-600">
+                    {% with logo=recharge.nom_station|logo_station:"recharge" %}{% if logo %}<img src="{{ logo }}" alt="{{ recharge.nom_station }}" style="max-width:56px;max-height:24px;object-fit:contain">{% endif %}{% endwith %}
+                    <span>{{ recharge.nom_station }}</span>
+                </div>
+                {% endif %}
+            </td>
 
             <!-- Litres -->
             <td class="border px-4 py-2">{{ recharge.kW}}</td>

@@ -84387,3 +84387,9 @@ msgstr "minor"
 
 msgid "grands"
 msgstr "major"
+
+msgid "Station-service"
+msgstr "Petrol station"
+
+msgid "Borne / réseau de recharge"
+msgstr "Charger / charging network"

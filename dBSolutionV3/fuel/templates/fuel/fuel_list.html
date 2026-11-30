@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks stations_tags %}
 
 {% block title %}{% trans "Liste des pleins de carburant" %}{% endblock %}
 
@@ -140,6 +140,12 @@
             <!-- 4 Type de carburant -->
             <td class="border px-4 py-2">
                 {{ fuel.get_type_carburant_display }}
+                {% if fuel.nom_station %}
+                <div class="flex items-center gap-1 mt-1 text-xs text-gray-600">
+                    {% with logo=fuel.nom_station|logo_station:"fuel" %}{% if logo %}<img src="{{ logo }}" alt="{{ fuel.nom_station }}" style="max-width:56px;max-height:24px;object-fit:contain">{% endif %}{% endwith %}
+                    <span>{{ fuel.nom_station }}</span>
+                </div>
+                {% endif %}
             </td>
 
             <!-- 5 Litres -->

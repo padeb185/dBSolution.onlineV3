@@ -84851,3 +84851,9 @@ msgstr "μικρά"
 
 msgid "grands"
 msgstr "μεγάλα"
+
+msgid "Station-service"
+msgstr "Πρατήριο καυσίμων"
+
+msgid "Borne / réseau de recharge"
+msgstr "Φορτιστής / δίκτυο φόρτισης"

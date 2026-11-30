@@ -84880,3 +84880,9 @@ msgstr "klein"
 
 msgid "grands"
 msgstr "groß"
+
+msgid "Station-service"
+msgstr "Tankstelle"
+
+msgid "Borne / réseau de recharge"
+msgstr "Ladesäule / Ladenetz"

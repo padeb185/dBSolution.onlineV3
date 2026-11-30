@@ -79,6 +79,7 @@ class ElectriciteForm(forms.ModelForm):
             "kW",
             "niveau_restant",
             "prix_recharge",
+            "nom_station",
             "pays",
             "carte",
         ]
@@ -142,10 +143,21 @@ class ElectriciteForm(forms.ModelForm):
             "kW",
             "niveau_restant",
             "prix_recharge",
+            "nom_station",
 
             "pays",
             "carte",
         ])
+
+        # Réseau de recharge / borne (Tesla, Ionity, Fastned…) : liste + logo
+        if "nom_station" in self.fields:
+            from fuel.stations import CHOIX_BORNES_RECHARGE, choix_avec_valeur
+            self.fields["nom_station"] = forms.ChoiceField(
+                label=_("Borne / réseau de recharge"),
+                required=False,
+                choices=choix_avec_valeur(CHOIX_BORNES_RECHARGE, getattr(self.instance, "nom_station", "")),
+                widget=forms.Select(attrs={"class": "input choix-station", "data-dossier-logo": "recharge"}),
+            )
 
         # Carte carburant / recharge (cartes actives compatibles, carte du véhicule par défaut)
         from fuel.cartes import configurer_champ_carte
