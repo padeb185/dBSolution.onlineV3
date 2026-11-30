@@ -92,10 +92,58 @@ def voiture_exemplaire_detail(request, exemplaire_id):
         },
     )
 
+# ------------------------------------------------------------------
+# Liaison moteur / boîte / embrayage : composants compatibles d'abord
+# ------------------------------------------------------------------
+def _exemplaire_autorise(request, exemplaire_id):
+    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
+    societe = getattr(request.user, "societe", None)
+    if not request.user.is_superuser and societe is not None and exemplaire.societe_id != societe.pk:
+        return None
+    return exemplaire
+
+
+def _choix_composants(exemplaire, modele_cls, relation_modele, ordre):
+    """
+    (compatibles, autres) : les composants liés au modèle du véhicule (référentiel
+    populate_voitures) puis le reste du catalogue ; les composants déjà liés sont retirés.
+    """
+    deja = getattr(exemplaire, relation_modele["exemplaire"]).values_list("pk", flat=True)
+    tous = modele_cls.objects.exclude(pk__in=list(deja)).order_by(*ordre)
+    compatibles = modele_cls.objects.none()
+    if exemplaire.voiture_modele_id:
+        compatibles = tous.filter(voitures_modeles=exemplaire.voiture_modele_id).distinct()
+    autres = tous.exclude(pk__in=list(compatibles.values_list("pk", flat=True)))
+    return compatibles, autres
+
+
+def lier_composants_uniques(exemplaire):
+    """
+    À la création d'un véhicule : lie automatiquement le moteur, la boîte et l'embrayage
+    quand le modèle n'en a qu'un seul de compatible. Retourne la liste des composants liés.
+    """
+    from ..voiture_embrayage.models import VoitureEmbrayage as _Embrayage
+    lies = []
+    if not exemplaire.voiture_modele_id:
+        return lies
+    for cls, rel in ((MoteurVoiture, "moteurs"), (VoitureBoite, "boites"), (_Embrayage, "embrayages")):
+        qs = cls.objects.filter(voitures_modeles=exemplaire.voiture_modele_id).distinct()
+        if qs.count() == 1 and not getattr(exemplaire, rel).exists():
+            composant = qs.first()
+            composant.voitures_exemplaires.add(exemplaire)
+            lies.append(composant)
+    return lies
+
+
 @login_required
 def lier_boite_exemplaire(request, exemplaire_id):
-    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
-    boites = VoitureBoite.objects.all().order_by('fabricant')
+    exemplaire = _exemplaire_autorise(request, exemplaire_id)
+    if exemplaire is None:
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    compatibles, autres = _choix_composants(exemplaire, VoitureBoite, {"exemplaire": "boites"},
+                                            ("fabricant", "nom_du_type"))
+    boites = autres
 
     if request.method == "POST":
         boite_id = request.POST.get("boite_id")
@@ -112,6 +160,7 @@ def lier_boite_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_boite.html", {
         "exemplaire": exemplaire,
         "boites": boites,
+        "compatibles": compatibles,
         "title": _("Lier une boîte de vitesse à un véhicule"),
     })
 
@@ -301,8 +350,13 @@ def basculer_monte_pneus(request, exemplaire_id):
 
 @login_required
 def lier_moteur_exemplaire(request, exemplaire_id):
-    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
-    moteurs = MoteurVoiture.objects.all().order_by('motoriste')
+    exemplaire = _exemplaire_autorise(request, exemplaire_id)
+    if exemplaire is None:
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    compatibles, autres = _choix_composants(exemplaire, MoteurVoiture, {"exemplaire": "moteurs"},
+                                            ("motoriste", "code_moteur"))
+    moteurs = autres
 
     if request.method == "POST":
         moteur_id = request.POST.get("moteur_id")
@@ -319,6 +373,7 @@ def lier_moteur_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_moteur.html", {
         "exemplaire": exemplaire,
         "moteurs": moteurs,
+        "compatibles": compatibles,
         "title": _("Lier un moteur à un véhicule"),
     })
 
@@ -326,8 +381,13 @@ def lier_moteur_exemplaire(request, exemplaire_id):
 
 @login_required
 def lier_embrayage_exemplaire(request, exemplaire_id):
-    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
-    embrayages = VoitureEmbrayage.objects.all().order_by('fabricant')
+    exemplaire = _exemplaire_autorise(request, exemplaire_id)
+    if exemplaire is None:
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    compatibles, autres = _choix_composants(exemplaire, VoitureEmbrayage, {"exemplaire": "embrayages"},
+                                            ("fabricant", "type_embrayage"))
+    embrayages = autres
 
     if request.method == "POST":
         embrayage_id = request.POST.get("embrayage_id")
@@ -344,6 +404,7 @@ def lier_embrayage_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_embrayage.html", {
         "exemplaire": exemplaire,
         "embrayages": embrayages,
+        "compatibles": compatibles,
         "title": _("Lier un embrayage à un véhicule"),
     })
 
@@ -583,6 +644,10 @@ def ajouter_exemplaire_all(request, modele_id):
             )
 
             instance.save()
+
+            # Moteur / boîte / embrayage : liés d'office si le modèle n'en a qu'un de compatible
+            for composant in lier_composants_uniques(instance):
+                messages.info(request, _("Lié automatiquement : %(composant)s") % {"composant": composant})
 
             messages.success(
                 request,

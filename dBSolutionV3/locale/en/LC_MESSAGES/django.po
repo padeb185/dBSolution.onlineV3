@@ -84402,3 +84402,24 @@ msgstr "Litres per month"
 
 msgid "Coût par mois (€)"
 msgstr "Cost per month (€)"
+
+msgid "Compatibles avec"
+msgstr "Compatible with"
+
+msgid "Autres (tout le catalogue)"
+msgstr "Others (full catalogue)"
+
+msgid "Catalogue"
+msgstr "Catalogue"
+
+msgid "Aucun composant du référentiel n'est associé à ce modèle : choisissez dans le catalogue complet."
+msgstr "No reference component is associated with this model: choose from the full catalogue."
+
+msgid "Lié automatiquement : %(composant)s"
+msgstr "Linked automatically: %(composant)s"
+
+#, python-format
+msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé en premier."
+msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
+msgstr[0] "%(n)s component compatible with this model (reference data) is listed first."
+msgstr[1] "%(n)s components compatible with this model (reference data) are listed first."

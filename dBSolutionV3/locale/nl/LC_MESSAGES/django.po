@@ -84844,3 +84844,24 @@ msgstr "Liter per maand"
 
 msgid "Coût par mois (€)"
 msgstr "Kosten per maand (€)"
+
+msgid "Compatibles avec"
+msgstr "Compatibel met"
+
+msgid "Autres (tout le catalogue)"
+msgstr "Andere (volledige catalogus)"
+
+msgid "Catalogue"
+msgstr "Catalogus"
+
+msgid "Aucun composant du référentiel n'est associé à ce modèle : choisissez dans le catalogue complet."
+msgstr "Er is geen referentieonderdeel aan dit model gekoppeld: kies uit de volledige catalogus."
+
+msgid "Lié automatiquement : %(composant)s"
+msgstr "Automatisch gekoppeld: %(composant)s"
+
+#, python-format
+msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé en premier."
+msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
+msgstr[0] "%(n)s compatibel onderdeel voor dit model (referentie) staat bovenaan."
+msgstr[1] "%(n)s compatibele onderdelen voor dit model (referentie) staan bovenaan."

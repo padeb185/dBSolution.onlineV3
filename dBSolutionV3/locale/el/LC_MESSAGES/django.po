@@ -84866,3 +84866,24 @@ msgstr "Λίτρα ανά μήνα"
 
 msgid "Coût par mois (€)"
 msgstr "Κόστος ανά μήνα (€)"
+
+msgid "Compatibles avec"
+msgstr "Συμβατά με"
+
+msgid "Autres (tout le catalogue)"
+msgstr "Άλλα (πλήρης κατάλογος)"
+
+msgid "Catalogue"
+msgstr "Κατάλογος"
+
+msgid "Aucun composant du référentiel n'est associé à ce modèle : choisissez dans le catalogue complet."
+msgstr "Κανένα εξάρτημα αναφοράς δεν συνδέεται με αυτό το μοντέλο: επιλέξτε από τον πλήρη κατάλογο."
+
+msgid "Lié automatiquement : %(composant)s"
+msgstr "Συνδέθηκε αυτόματα: %(composant)s"
+
+#, python-format
+msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé en premier."
+msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
+msgstr[0] "%(n)s συμβατό εξάρτημα με αυτό το μοντέλο (αναφορά) εμφανίζεται πρώτο."
+msgstr[1] "%(n)s συμβατά εξαρτήματα με αυτό το μοντέλο (αναφορά) εμφανίζονται πρώτα."
