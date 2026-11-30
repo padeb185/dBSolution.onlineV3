@@ -53,8 +53,8 @@ CHAMPS_GRAND_SEULEMENT = ("filtre_a_carburant", "filtre_habitacle")
 CHAMPS_HORS_BOITE = (
     "moteur_", "filtre_huile", "filtre_a_", "filtre_habitacle", "bougies", "pont_",
     "lave_glace_", "frein_liquide_", "refroidissement_liquide_", "liquide_direction_",
-    "phares_", "pneu_pression_", "serrage_roues",
-)
+    "phares_", "pneu_pression_",
+)  # le serrage des roues reste affiché dans l'entretien de boîte
 
 
 class Entretien(TechnicienMixin, models.Model):
