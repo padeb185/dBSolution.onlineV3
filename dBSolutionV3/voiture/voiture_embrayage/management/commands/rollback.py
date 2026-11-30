@@ -1,31 +1,43 @@
-from django.core.management.base import BaseCommand
-from django_tenants.utils import tenant_context
+"""
+Rollback du référentiel embrayages : supprime les embrayages créés par create_embrayage
+(embrayages « catalogue » : non liés à un exemplaire, remarques terminées par « Données indicatives »).
+Les embrayages saisis ou liés à un véhicule client ne sont jamais supprimés.
+
+    python manage.py rollback --tenant carscosts            (simulation : compte seulement)
+    python manage.py rollback --all --confirmer             (suppression)
+"""
+from django.core.management.base import BaseCommand, CommandError
+from django_tenants.utils import get_public_schema_name, tenant_context
+
 from societe.models import Societe
 from voiture.voiture_embrayage.models import VoitureEmbrayage
 
+
 class Command(BaseCommand):
-    help = "Rollback : supprime tous les embrayages créés par create_embrayage pour le tenant dbsolution"
+    help = "Supprime les embrayages du référentiel créés par create_embrayage (non liés à un exemplaire)."
 
-    def handle(self, *args, **options):
-        try:
-            tenant = Societe.objects.get(slug="dbsolution")
-        except Societe.DoesNotExist:
-            self.stdout.write(self.style.ERROR("Tenant 'dbsolution' introuvable !"))
-            return
+    def add_arguments(self, parser):
+        parser.add_argument("--tenant", action="append", dest="tenants", default=[])
+        parser.add_argument("--all", action="store_true", help="Tous les tenants (hors public)")
+        parser.add_argument("--confirmer", action="store_true", help="Effectuer réellement la suppression")
 
-        with tenant_context(tenant):
-            # Filtre exact : tous les embrayages sans exemplaire
-            qs = VoitureEmbrayage.objects.filter(
-                voiture_exemplaire__isnull=True,
-                numero_embrayage=1,
-                kilometrage_embrayage=0,
-                voiture_modele__isnull=False
-            )
+    def handle(self, *args, **opts):
+        if opts["all"]:
+            tenants = list(Societe.objects.exclude(schema_name=get_public_schema_name()))
+        elif opts["tenants"]:
+            tenants = list(Societe.objects.filter(schema_name__in=opts["tenants"]))
+        else:
+            raise CommandError("Préciser --tenant <schema> ou --all")
 
-            count = qs.count()
-            if count == 0:
-                self.stdout.write(self.style.WARNING("Aucun embrayage à supprimer."))
-                return
-
-            qs.delete()
-            self.stdout.write(self.style.SUCCESS(f"✅ {count} embrayages supprimés pour le tenant '{tenant.schema_name}'"))
+        for tenant in tenants:
+            with tenant_context(tenant):
+                qs = VoitureEmbrayage.objects.filter(voitures_exemplaires__isnull=True,
+                                                     nom_du_type__isnull=False,
+                                                     remarques__endswith="Données indicatives")
+                n = qs.count()
+                if opts["confirmer"]:
+                    qs.delete()
+                    self.stdout.write(self.style.SUCCESS(f"[{tenant.schema_name}] {n} embrayages supprimés"))
+                else:
+                    self.stdout.write(self.style.WARNING(
+                        f"[{tenant.schema_name}] {n} embrayages seraient supprimés (ajouter --confirmer)"))

@@ -1,5 +1,5 @@
 """
-Script UNIQUE de peuplement du référentiel voitures : marques + modèles + liens moteurs + liens boîtes.
+Script UNIQUE de peuplement du référentiel voitures : marques + modèles + liens moteurs, boîtes et embrayages.
 
 Remplace : populate_marques / populate_carscosts / populate_campus / populate_rsrnurburg /
 populatersrspa et create_modele / _all / _suite / _sup / _abarth (+ copies par tenant).
@@ -14,7 +14,8 @@ Exemples :
 
 Les moteurs doivent exister dans le tenant (create_moteur) pour être liés ;
 sinon ils sont signalés et le modèle est créé sans lien.
-Idem pour les boîtes de vitesses (create_boite_vitesse, données voiture_boite/data/boites_auto.py).
+Idem pour les boîtes de vitesses (create_boite_vitesse, données voiture_boite/data/boites_auto.py)
+et les embrayages (create_embrayage, données voiture_embrayage/data/embrayages_auto.py).
 """
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
@@ -30,6 +31,8 @@ from voiture.voiture_modele.models import VoitureModele
 from voiture.voiture_moteur.models import MoteurVoiture
 from voiture.voiture_boite.data.boites_auto import boites_de
 from voiture.voiture_boite.models import VoitureBoite
+from voiture.voiture_embrayage.data.embrayages_auto import embrayages_de
+from voiture.voiture_embrayage.models import VoitureEmbrayage
 from voiture.progression import Progression
 
 CHAMPS = {
@@ -64,6 +67,7 @@ class Command(BaseCommand):
                             help="Limiter à une ou plusieurs marques")
         parser.add_argument("--sans-moteurs", action="store_true", help="Ne pas lier les moteurs")
         parser.add_argument("--sans-boites", action="store_true", help="Ne pas lier les boîtes de vitesses")
+        parser.add_argument("--sans-embrayages", action="store_true", help="Ne pas lier les embrayages")
         parser.add_argument("--dry-run", action="store_true", help="Simulation : tout est annulé à la fin")
 
     def handle(self, *args, **opts):
@@ -96,7 +100,7 @@ class Command(BaseCommand):
                 try:
                     with transaction.atomic():
                         stats = self._peupler(tenant, marques, modeles, not opts["sans_moteurs"],
-                                              not opts["sans_boites"])
+                                              not opts["sans_boites"], not opts["sans_embrayages"])
                         if opts["dry_run"]:
                             raise _DryRun(stats)
                 except _DryRun as d:
@@ -105,11 +109,18 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] marques +{stats['marques']} | modèles +{stats['crees']} "
                 f"/ maj {stats['maj']} | liens moteurs +{stats['liens']} | liens boîtes +{stats['liens_boites']} "
+                f"| liens embrayages +{stats['liens_embrayages']} "
                 f"| erreurs {stats['erreurs']}"
             ))
             if stats["moteurs_absents"]:
                 self.stdout.write(self.style.WARNING(
                     f"  Moteurs introuvables (lancer create_moteur ?) : {', '.join(sorted(stats['moteurs_absents']))}"
+                ))
+            if stats["embrayages_absents"]:
+                absents = sorted(stats["embrayages_absents"])
+                self.stdout.write(self.style.WARNING(
+                    f"  Embrayages introuvables (lancer create_embrayage ?) : {len(absents)} — "
+                    f"{', '.join(absents[:10])}{' …' if len(absents) > 10 else ''}"
                 ))
             if stats["boites_absentes"]:
                 absentes = sorted(stats["boites_absentes"])
@@ -118,10 +129,11 @@ class Command(BaseCommand):
                     f"{', '.join(absentes[:20])}{' …' if len(absentes) > 20 else ''}"
                 ))
 
-    def _peupler(self, tenant, marques, modeles, lier_moteurs, lier_boites=True):
+    def _peupler(self, tenant, marques, modeles, lier_moteurs, lier_boites=True, lier_embrayages=True):
         st = {"marques": 0, "crees": 0, "maj": 0, "liens": 0, "erreurs": 0, "moteurs_absents": set(),
-              "liens_boites": 0, "boites_absentes": set()}
+              "liens_boites": 0, "boites_absentes": set(), "liens_embrayages": 0, "embrayages_absents": set()}
         boites = self._index_boites() if lier_boites else None
+        embs = self._index_embrayages() if lier_embrayages else None
 
         # 1) Marques
         cache_marques = {}
@@ -142,6 +154,8 @@ class Command(BaseCommand):
                         obj = self._modele(tenant, marque, d, st, lier_moteurs)
                         if boites is not None:
                             self._lier_boites(boites, nom_marque, d, obj, st)
+                        if embs is not None and obj is not None:
+                            self._lier_embrayages(embs, nom_marque, d, obj, st)
                 except (ValidationError, IntegrityError) as e:
                     st["erreurs"] += 1
                     barre.message(self.style.ERROR(f"  {nom_marque} {d.get('modele')} {d.get('variante') or ''} : {e}"))
@@ -152,7 +166,35 @@ class Command(BaseCommand):
             Lien.objects.bulk_create(
                 [Lien(voitureboite_id=b, voituremodele_id=m) for b, m in boites["nouveaux"]],
                 batch_size=2000, ignore_conflicts=True)
+        if embs is not None and embs["nouveaux"]:
+            Lien = VoitureEmbrayage.voitures_modeles.through
+            Lien.objects.bulk_create(
+                [Lien(voitureembrayage_id=e, voituremodele_id=m) for e, m in embs["nouveaux"]],
+                batch_size=2000, ignore_conflicts=True)
         return st
+
+    @staticmethod
+    def _index_embrayages():
+        """Embrayages « catalogue » (non liés à un exemplaire) + liens modèle → embrayage existants."""
+        index = {}
+        for e in (VoitureEmbrayage.objects.filter(voitures_exemplaires__isnull=True, nom_du_type__isnull=False)
+                  .order_by("-date_creation").only("pk", "constructeur", "nom_du_type")):
+            index[((e.constructeur or "").casefold(), (e.nom_du_type or "").casefold())] = e.pk
+        Lien = VoitureEmbrayage.voitures_modeles.through
+        existants = set(Lien.objects.values_list("voitureembrayage_id", "voituremodele_id"))
+        return {"index": index, "existants": existants, "nouveaux": []}
+
+    @staticmethod
+    def _lier_embrayages(embs, nom_marque, d, obj, st):
+        for constructeur, nom in embrayages_de(nom_marque, d):
+            pk = embs["index"].get((constructeur.casefold(), nom.casefold()))
+            if pk is None:
+                st["embrayages_absents"].add(f"{constructeur} {nom}")
+                continue
+            if (pk, obj.pk) not in embs["existants"]:
+                embs["existants"].add((pk, obj.pk))
+                embs["nouveaux"].append((pk, obj.pk))
+                st["liens_embrayages"] += 1
 
     @staticmethod
     def _index_boites():

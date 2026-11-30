@@ -84691,3 +84691,24 @@ msgstr "Versnellingen"
 #: utilisateurs/views_mon_compte.py
 msgid "Maintenances par année"
 msgstr "Onderhouden per jaar"
+
+msgid "Type / désignation"
+msgstr "Type / benaming"
+
+msgid "Diamètre du disque (mm)"
+msgstr "Schijfdiameter (mm)"
+
+msgid "Intervalle de remplacement (km)"
+msgstr "Vervangingsinterval (km)"
+
+msgid "Marque du véhicule (ex. Volkswagen)"
+msgstr "Automerk (bv. Volkswagen)"
+
+msgid "Diamètre (mm)"
+msgstr "Diameter (mm)"
+
+msgid "Intervalle (km)"
+msgstr "Interval (km)"
+
+msgid "Modèles de véhicules liés"
+msgstr "Gekoppelde voertuigmodellen"

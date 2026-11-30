@@ -2,7 +2,8 @@
 Référentiel véhicules complet d'un ou plusieurs tenants, dans l'ordre :
   1. moteurs              (create_moteur)
   2. boîtes de vitesses   (create_boite_vitesse)
-  3. marques + modèles + liens modèle → moteurs (populate_voitures)
+  3. embrayages           (create_embrayage, liés aux boîtes)
+  4. marques + modèles + liens modèle → moteurs, boîtes, embrayages (populate_voitures)
 
 Lancé automatiquement à la création d'un tenant (en arrière-plan), ou à la main :
     python manage.py peupler_referentiel --tenant carscosts
@@ -19,7 +20,7 @@ from societe.models import Societe
 
 
 class Command(BaseCommand):
-    help = "Charge le référentiel véhicules (moteurs, boîtes, marques, modèles) d'un ou plusieurs tenants."
+    help = "Charge le référentiel véhicules (moteurs, boîtes, embrayages, marques, modèles) d'un ou plusieurs tenants."
 
     def add_arguments(self, parser):
         parser.add_argument("--tenant", action="append", dest="tenants", default=[],
@@ -39,6 +40,7 @@ class Command(BaseCommand):
             debut = time.monotonic()
             self.stdout.write(f"=== Référentiel véhicules : {schema}")
             for etape, commande in (("Moteurs", "create_moteur"), ("Boîtes de vitesses", "create_boite_vitesse"),
+                                    ("Embrayages", "create_embrayage"),
                                     ("Marques et modèles", "populate_voitures")):
                 self.stdout.write(f"--- {etape}")
                 self.stdout.flush()

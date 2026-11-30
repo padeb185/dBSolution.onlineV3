@@ -84713,3 +84713,24 @@ msgstr "Ταχύτητες"
 #: utilisateurs/views_mon_compte.py
 msgid "Maintenances par année"
 msgstr "Συντηρήσεις ανά έτος"
+
+msgid "Type / désignation"
+msgstr "Τύπος / ονομασία"
+
+msgid "Diamètre du disque (mm)"
+msgstr "Διάμετρος δίσκου (mm)"
+
+msgid "Intervalle de remplacement (km)"
+msgstr "Διάστημα αντικατάστασης (km)"
+
+msgid "Marque du véhicule (ex. Volkswagen)"
+msgstr "Μάρκα οχήματος (π.χ. Volkswagen)"
+
+msgid "Diamètre (mm)"
+msgstr "Διάμετρος (mm)"
+
+msgid "Intervalle (km)"
+msgstr "Διάστημα (km)"
+
+msgid "Modèles de véhicules liés"
+msgstr "Συνδεδεμένα μοντέλα οχημάτων"

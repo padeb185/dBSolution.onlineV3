@@ -84651,3 +84651,24 @@ msgstr "Marce"
 #: utilisateurs/views_mon_compte.py
 msgid "Maintenances par année"
 msgstr "Manutenzioni per anno"
+
+msgid "Type / désignation"
+msgstr "Tipo / denominazione"
+
+msgid "Diamètre du disque (mm)"
+msgstr "Diametro del disco (mm)"
+
+msgid "Intervalle de remplacement (km)"
+msgstr "Intervallo di sostituzione (km)"
+
+msgid "Marque du véhicule (ex. Volkswagen)"
+msgstr "Marca del veicolo (es. Volkswagen)"
+
+msgid "Diamètre (mm)"
+msgstr "Diametro (mm)"
+
+msgid "Intervalle (km)"
+msgstr "Intervallo (km)"
+
+msgid "Modèles de véhicules liés"
+msgstr "Modelli di veicoli collegati"

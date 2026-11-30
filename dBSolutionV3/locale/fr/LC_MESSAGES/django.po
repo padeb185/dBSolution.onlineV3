@@ -81689,3 +81689,27 @@ msgstr ""
 #: utilisateurs/views_mon_compte.py
 msgid "Maintenances par année"
 msgstr ""
+
+msgid "Type / désignation"
+msgstr "Type / désignation"
+
+msgid "Diamètre du disque (mm)"
+msgstr "Diamètre du disque (mm)"
+
+msgid "Intervalle de remplacement (km)"
+msgstr "Intervalle de remplacement (km)"
+
+msgid "Boîtes de vitesses"
+msgstr "Boîtes de vitesses"
+
+msgid "Marque du véhicule (ex. Volkswagen)"
+msgstr "Marque du véhicule (ex. Volkswagen)"
+
+msgid "Diamètre (mm)"
+msgstr "Diamètre (mm)"
+
+msgid "Intervalle (km)"
+msgstr "Intervalle (km)"
+
+msgid "Modèles de véhicules liés"
+msgstr "Modèles de véhicules liés"

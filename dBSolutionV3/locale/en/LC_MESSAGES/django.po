@@ -84249,3 +84249,24 @@ msgstr "Gears"
 #: utilisateurs/views_mon_compte.py
 msgid "Maintenances par année"
 msgstr "Services per year"
+
+msgid "Type / désignation"
+msgstr "Type / designation"
+
+msgid "Diamètre du disque (mm)"
+msgstr "Disc diameter (mm)"
+
+msgid "Intervalle de remplacement (km)"
+msgstr "Replacement interval (km)"
+
+msgid "Marque du véhicule (ex. Volkswagen)"
+msgstr "Vehicle make (e.g. Volkswagen)"
+
+msgid "Diamètre (mm)"
+msgstr "Diameter (mm)"
+
+msgid "Intervalle (km)"
+msgstr "Interval (km)"
+
+msgid "Modèles de véhicules liés"
+msgstr "Linked vehicle models"

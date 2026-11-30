@@ -74,7 +74,23 @@ class VoitureEmbrayage(models.Model):
         related_name="embrayages",
         blank=True
     )
+    # Boîtes de vitesses avec lesquelles cet embrayage fonctionne (référentiel)
+    boites = models.ManyToManyField(
+        "voiture_boite.VoitureBoite",
+        related_name="embrayages",
+        blank=True,
+        verbose_name=_("Boîtes de vitesses"),
+    )
+
     kilometres_chassis = models.PositiveIntegerField(default=0, null=True, blank=True)
+
+    # Référentiel : constructeur du véhicule + désignation (clé du catalogue, comme les boîtes)
+    constructeur = models.CharField(_("Constructeur"), max_length=30, null=True, blank=True,
+                                    help_text=_("Marque du véhicule (ex. Volkswagen)"))
+    nom_du_type = models.CharField(_("Type / désignation"), max_length=150, null=True, blank=True)
+    diametre_mm = models.PositiveSmallIntegerField(_("Diamètre du disque (mm)"), null=True, blank=True)
+    intervalle_remplacement_km = models.PositiveIntegerField(_("Intervalle de remplacement (km)"),
+                                                             null=True, blank=True)
 
     fabricant = models.CharField(max_length=25,
                                  choices=FabricantEmbrayage.choices,
@@ -145,12 +161,11 @@ class VoitureEmbrayage(models.Model):
         ]
 
     def __str__(self):
-        return f"Embrayage #{self.numero_embrayage} - {self.kilometres_embrayage} km"
+        nom = self.nom_du_type or self.get_type_embrayage_display()
+        return f"Embrayage {self.constructeur or self.get_fabricant_display()} – {nom}"
 
     def remplacer_embrayage(self):
-        if self.numero_embrayage < 20:
-            self.numero_embrayage += 1
-            # On remet à zéro le kilométrage de l’embrayage
-            self.kilometres_remplacement_embrayage = self.kilometres_chassis  # mise à jour du kilométrage de remplacement
-            self.kilometres_embrayage = 0
-            self.save()
+        # (les champs kilométriques ont été retirés du modèle : seul le numéro est incrémenté)
+        if (self.numero_embrayage or 1) < 20:
+            self.numero_embrayage = (self.numero_embrayage or 1) + 1
+            self.save(update_fields=["numero_embrayage", "updated_at"])

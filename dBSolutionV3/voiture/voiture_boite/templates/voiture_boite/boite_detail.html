@@ -76,6 +76,16 @@
                 <strong>{% trans "Remarques" %} :</strong><br>
                 {{ boite.remarques }}
             </p>
+            {% with embs=boite.embrayages.all %}{% if embs %}
+            <div class="mt-4">
+                <strong>{% trans "Embrayages" %} :</strong>
+                <ul class="list-disc ml-6 mt-1">
+                    {% for e in embs %}
+                    <li><a class="text-blue-700 hover:underline" href="{% url 'voiture_embrayage:embrayage_detail' e.id %}">{{ e.nom_du_type|default:e.get_type_embrayage_display }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}{% endwith %}
 
 
         </div>

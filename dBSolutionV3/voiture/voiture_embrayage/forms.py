@@ -14,11 +14,16 @@ class VoitureEmbrayageForm(forms.ModelForm):
             'voitures_modeles',
             'numero_embrayage',
             'kilometres_chassis',
+            'boites',
         )
 
         labels = {
             "kilometres_chassis": _("Kilométrage châssis"),
             "fabricant": _("Fabricant"),
+            "constructeur": _("Constructeur"),
+            "nom_du_type": _("Type / désignation"),
+            "diametre_mm": _("Diamètre du disque (mm)"),
+            "intervalle_remplacement_km": _("Intervalle de remplacement (km)"),
             "oem": _("Référence OEM"),
             "type_embrayage": _("Type d'embrayage"),
             "type_lubrification": _("Type de lubrification"),

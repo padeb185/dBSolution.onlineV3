@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks moteur_tags %}
 
-{% block title %}{{ embrayage.fabricant }} - {{ embrayage.type_embrayage }}{% endblock %}
+{% block title %}{{ embrayage.constructeur|default:embrayage.get_fabricant_display }} - {{ embrayage.nom_du_type|default:embrayage.get_type_embrayage_display }}{% endblock %}
 
 
 {% block content %}
@@ -10,15 +10,13 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
        <h1 class="text-2xl font-bold flex items-center gap-4">
-            {% with image_name=embrayage.fabricant|slugify %}
-                <img src="{% static 'embrayage/'|add:image_name|add:'.png' %}"
-                     alt="{{ embrayage.fabricant }}"
-                     class="w-20 h-20"
-                     onerror="this.src='{% static 'icons/disque-dembrayage.png' %}';">
+            {% with logo=embrayage.constructeur|logo_fabricant_boite %}
+                {% if logo %}<img src="{{ logo }}" alt="{{ embrayage.constructeur }}" class="w-20 h-20 object-contain">
+                {% else %}<img src="{% static 'icons/disque-dembrayage.png' %}" alt="" class="w-20 h-20">{% endif %}
             {% endwith %}
             <span>{% trans "Détails de l'embrayage :" %}</span>
 
-           <span class="text-black-700">{{ embrayage.fabricant }} {{ embrayage.get_type_embrayage_display }}</span>
+           <span class="text-black-700">{{ embrayage.constructeur|default:embrayage.get_fabricant_display }} — {{ embrayage.nom_du_type|default:embrayage.get_type_embrayage_display }}</span>
         </h1>
     </div>
 
@@ -42,8 +40,16 @@
             </h2>
 
             <p>
+                <strong>{% trans "Constructeur" %} :</strong>
+                {{ embrayage.constructeur|default:"—" }}
+            </p>
+            <p>
+                <strong>{% trans "Type / désignation" %} :</strong>
+                {{ embrayage.nom_du_type|default:"—" }}
+            </p>
+            <p>
                 <strong>{% trans "Fabricant" %} :</strong>
-                {{ embrayage.fabricant }}
+                {{ embrayage.get_fabricant_display }}
             </p>
             <p>
                 <strong>{% trans "Type d'embrayage" %} :</strong>
@@ -58,8 +64,24 @@
                 {{ embrayage.get_plateau_pression_display }}
             </p>
             <p>
+                <strong>{% trans "Type de lubrification" %} :</strong>
+                {{ embrayage.get_type_lubrification_display }}
+            </p>
+            <p>
+                <strong>{% trans "Butée d'embrayage" %} :</strong>
+                {{ embrayage.get_butee_embrayage_display }}
+            </p>
+            <p>
+                <strong>{% trans "Diamètre du disque (mm)" %} :</strong>
+                {{ embrayage.diametre_mm|default:"—" }}
+            </p>
+            <p>
+                <strong>{% trans "Intervalle de remplacement (km)" %} :</strong>
+                {{ embrayage.intervalle_remplacement_km|default:"—" }}
+            </p>
+            <p>
                 <strong>{% trans "N° OEM" %} :</strong>
-                {{ embrayage.oem }}
+                {{ embrayage.oem|default:"—" }}
             </p>
         </div>
 
@@ -71,8 +93,21 @@
 
               <p>
                 <strong>{% trans "Remarques" %} :</strong><br>
-                {{ embrayage.remarques }}
+                {{ embrayage.remarques|default:"—" }}
             </p>
+            <p class="mt-4">
+                <strong>{% trans "Modèles de véhicules liés" %} :</strong> {{ nb_modeles }}
+            </p>
+            <div class="mt-4">
+                <strong>{% trans "Boîtes de vitesses" %} :</strong>
+                {% if boites %}
+                <ul class="list-disc ml-6 mt-1">
+                    {% for b in boites %}
+                    <li><a class="text-blue-700 hover:underline" href="{% url 'voiture_boite:boite_detail' b.id %}">{{ b.fabricant }} — {{ b.nom_du_type }}</a></li>
+                    {% endfor %}
+                </ul>
+                {% else %} —{% endif %}
+            </div>
 
 
         </div>

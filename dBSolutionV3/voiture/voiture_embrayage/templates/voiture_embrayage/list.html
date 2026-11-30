@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks moteur_tags %}
 
 {% block title %}{% trans "Liste des embrayages" %}{% endblock %}
 
@@ -30,6 +30,14 @@
 
 <div class="bg-white shadow-md rounded-lg p-4 mb-4 overflow-x-auto">
     <div class="flex flex-row flex-wrap gap-3 items-end min-w-full">
+        <input id="search-constructeur" type="text"
+               class="border rounded px-3 py-2 w-1/5 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+               placeholder="{% trans 'Constructeur' %}">
+
+        <input id="search-nom_du_type" type="text"
+               class="border rounded px-3 py-2 w-1/5 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+               placeholder="{% trans 'Type / désignation' %}">
+
         <input id="search-fabricant" type="text"
                class="border rounded px-3 py-2 w-1/5 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Fabricant' %}">
@@ -58,22 +66,40 @@
 <table id="embrayage-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
     <thead>
         <tr class="bg-gray-100">
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Nom du Fabricant" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Constructeur" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Type / désignation" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Fabricant" %}</th>
             <th class="border px-4 py-2 cursor-pointer">{% trans "Type d'embrayage" %}</th>
             <th class="border px-4 py-2 cursor-pointer">{% trans "Type de volant moteur" %}</th>
             <th class="border px-4 py-2 cursor-pointer">{% trans "Type de plateau de pression" %}</th>
             <th class="border px-4 py-2 cursor-pointer">{% trans "Numero OEM" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Diamètre (mm)" %}</th>
+            <th class="border px-4 py-2 cursor-pointer">{% trans "Intervalle (km)" %}</th>
             <th class="border px-4 py-2 cursor-pointer text-center">{% trans "Info" %}</th>
         </tr>
     </thead>
     <tbody>
         {% for embrayage in embrayages %}
         <tr>
-            <td class="border px-4 py-2">{{ embrayage.fabricant }}</td>
+            <td class="border px-4 py-2" data-order="{{ embrayage.constructeur|default:'' }}" data-search="{{ embrayage.constructeur|default:'' }}">
+                {% with logo=embrayage.constructeur|logo_fabricant_boite %}
+                <div class="flex items-center gap-3">
+                    <span class="w-14 h-10 flex items-center justify-center shrink-0">
+                        {% if logo %}<img src="{{ logo }}" alt="{{ embrayage.constructeur }}" title="{{ embrayage.constructeur }}" class="max-w-full max-h-full object-contain" loading="lazy">
+                        {% else %}<img src="{% static 'icons/disque-dembrayage.png' %}" alt="" class="w-8 h-8 object-contain opacity-40">{% endif %}
+                    </span>
+                    <span class="font-semibold">{{ embrayage.constructeur|default:"—" }}</span>
+                </div>
+                {% endwith %}
+            </td>
+            <td class="border px-4 py-2">{{ embrayage.nom_du_type|default:"—" }}</td>
+            <td class="border px-4 py-2">{{ embrayage.get_fabricant_display }}</td>
              <td class="border px-4 py-2">{{ embrayage.get_type_embrayage_display }}</td>
             <td class="border px-4 py-2">{{ embrayage.get_volant_moteur_display }}</td>
             <td class="border px-4 py-2">{{ embrayage.get_plateau_pression_display }}</td>
-            <td class="border px-4 py-2">{{ embrayage.oem }}</td>
+            <td class="border px-4 py-2">{{ embrayage.oem|default:"" }}</td>
+            <td class="border px-4 py-2 text-right" data-order="{{ embrayage.diametre_mm|default:0 }}">{{ embrayage.diametre_mm|default:"—" }}</td>
+            <td class="border px-4 py-2 text-right" data-order="{{ embrayage.intervalle_remplacement_km|default:0 }}">{% if embrayage.intervalle_remplacement_km %}{{ embrayage.intervalle_remplacement_km }}{% else %}—{% endif %}</td>
             <td class="border px-4 py-2 text-center">
                 <a href="{% url 'voiture_embrayage:embrayage_detail' embrayage.id %}"
                     class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">
@@ -99,7 +125,7 @@
 <script>
 $(document).ready(function() {
     var table = $('#embrayage-table').DataTable({
-        pageLength: 10,
+        pageLength: 25,
         language: {
             search: "{% trans 'Recherche globale :' %}",
             lengthMenu: "{% trans 'Afficher _MENU_ éléments' %}",
@@ -117,20 +143,10 @@ $(document).ready(function() {
     });
 
     // Filtres par colonne
-    $('#search-fabricant').on('keyup', function () {
-        table.column(0).search(this.value).draw();
-    });
-    $('#search-type_embrayage').on('keyup', function () {
-        table.column(1).search(this.value).draw();
-    });
-    $('#search-volant_moteur').on('keyup', function () {
-        table.column(2).search(this.value).draw();
-    });
-    $('#search-plateau_pression').on('keyup', function () {
-        table.column(3).search(this.value).draw();
-    });
-     $('#search-oem').on('keyup', function () {
-        table.column(4).search(this.value).draw();
+    [["#search-constructeur", 0], ["#search-nom_du_type", 1], ["#search-fabricant", 2],
+     ["#search-type_embrayage", 3], ["#search-volant_moteur", 4], ["#search-plateau_pression", 5],
+     ["#search-oem", 6]].forEach(function (f) {
+        $(f[0]).on('keyup', function () { table.column(f[1]).search(this.value).draw(); });
     });
 });
 </script>

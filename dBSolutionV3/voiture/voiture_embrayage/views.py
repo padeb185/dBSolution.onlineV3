@@ -20,7 +20,7 @@ from utilisateurs.models import UserLog  # adapte le chemin si besoin
 @never_cache
 @login_required
 def liste_embrayage(request):
-    embrayages = VoitureEmbrayage.objects.all()
+    embrayages = VoitureEmbrayage.objects.all().order_by("constructeur", "nom_du_type")
     return render(request, "voiture_embrayage/list.html",
                   {
                       "embrayages": embrayages
@@ -73,9 +73,7 @@ def lier_embrayage(request, embrayage_id):
     if request.method == "POST":
         cible_id = request.POST.get("cible_id")
         if cible_id:
-            embrayage.voiture_exemplaire_id = cible_id
-            embrayage.voiture_modele = None  # on supprime tout lien précédent avec un modèle
-            embrayage.save()
+            embrayage.voitures_exemplaires.add(cible_id)
 
             messages.success(
                 request,
@@ -108,6 +106,8 @@ def embrayage_detail_view(request, embrayage_id):
         "voiture_embrayage/embrayage_detail.html",
         {
             "embrayage": embrayage,
+            "boites": embrayage.boites.order_by("fabricant", "nom_du_type"),
+            "nb_modeles": embrayage.voitures_modeles.count(),
         },
     )
 

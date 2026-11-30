@@ -84742,3 +84742,24 @@ msgstr "Gänge"
 #: utilisateurs/views_mon_compte.py
 msgid "Maintenances par année"
 msgstr "Wartungen pro Jahr"
+
+msgid "Type / désignation"
+msgstr "Typ / Bezeichnung"
+
+msgid "Diamètre du disque (mm)"
+msgstr "Scheibendurchmesser (mm)"
+
+msgid "Intervalle de remplacement (km)"
+msgstr "Austauschintervall (km)"
+
+msgid "Marque du véhicule (ex. Volkswagen)"
+msgstr "Fahrzeugmarke (z. B. Volkswagen)"
+
+msgid "Diamètre (mm)"
+msgstr "Durchmesser (mm)"
+
+msgid "Intervalle (km)"
+msgstr "Intervall (km)"
+
+msgid "Modèles de véhicules liés"
+msgstr "Verknüpfte Fahrzeugmodelle"
