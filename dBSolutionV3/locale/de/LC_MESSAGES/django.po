@@ -84916,3 +84916,31 @@ msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé e
 msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
 msgstr[0] "%(n)s mit diesem Modell kompatible Komponente (Referenz) wird zuerst angezeigt."
 msgstr[1] "%(n)s mit diesem Modell kompatible Komponenten (Referenz) werden zuerst angezeigt."
+
+msgid "Répartition des ventes"
+msgstr "Verteilung der Verkäufe"
+
+msgid "Chiffre d'affaires HTVA"
+msgstr "Umsatz netto"
+
+msgid "Aucune vente"
+msgstr "Keine Verkäufe"
+
+msgid "Toutes les ventes, mois par mois."
+msgstr "Alle Verkäufe, Monat für Monat."
+
+#, python-format
+msgid "Mois de %(annee)s."
+msgstr "Monate %(annee)s."
+
+msgid "Une part par année."
+msgstr "Ein Segment pro Jahr."
+
+msgid "Toutes les ventes, regroupées par mois de l’année (toutes années confondues)."
+msgstr "Alle Verkäufe, nach Kalendermonat gruppiert (alle Jahre zusammen)."
+
+msgid "Spécifications"
+msgstr "Technische Daten"
+
+msgid "à"
+msgstr "bei"

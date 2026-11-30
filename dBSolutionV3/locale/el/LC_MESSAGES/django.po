@@ -84887,3 +84887,31 @@ msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé e
 msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
 msgstr[0] "%(n)s συμβατό εξάρτημα με αυτό το μοντέλο (αναφορά) εμφανίζεται πρώτο."
 msgstr[1] "%(n)s συμβατά εξαρτήματα με αυτό το μοντέλο (αναφορά) εμφανίζονται πρώτα."
+
+msgid "Répartition des ventes"
+msgstr "Κατανομή πωλήσεων"
+
+msgid "Chiffre d'affaires HTVA"
+msgstr "Κύκλος εργασιών χωρίς ΦΠΑ"
+
+msgid "Aucune vente"
+msgstr "Καμία πώληση"
+
+msgid "Toutes les ventes, mois par mois."
+msgstr "Όλες οι πωλήσεις, ανά μήνα."
+
+#, python-format
+msgid "Mois de %(annee)s."
+msgstr "Μήνες του %(annee)s."
+
+msgid "Une part par année."
+msgstr "Ένα τμήμα ανά έτος."
+
+msgid "Toutes les ventes, regroupées par mois de l’année (toutes années confondues)."
+msgstr "Όλες οι πωλήσεις, ανά μήνα του έτους (όλα τα έτη μαζί)."
+
+msgid "Spécifications"
+msgstr "Προδιαγραφές"
+
+msgid "à"
+msgstr "στις"

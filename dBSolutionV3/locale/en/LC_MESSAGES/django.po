@@ -84423,3 +84423,31 @@ msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé e
 msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
 msgstr[0] "%(n)s component compatible with this model (reference data) is listed first."
 msgstr[1] "%(n)s components compatible with this model (reference data) are listed first."
+
+msgid "Répartition des ventes"
+msgstr "Sales breakdown"
+
+msgid "Chiffre d'affaires HTVA"
+msgstr "Revenue excl. VAT"
+
+msgid "Aucune vente"
+msgstr "No sales"
+
+msgid "Toutes les ventes, mois par mois."
+msgstr "All sales, month by month."
+
+#, python-format
+msgid "Mois de %(annee)s."
+msgstr "Months of %(annee)s."
+
+msgid "Une part par année."
+msgstr "One slice per year."
+
+msgid "Toutes les ventes, regroupées par mois de l’année (toutes années confondues)."
+msgstr "All sales, grouped by month of the year (all years combined)."
+
+msgid "Spécifications"
+msgstr "Specifications"
+
+msgid "à"
+msgstr "at"

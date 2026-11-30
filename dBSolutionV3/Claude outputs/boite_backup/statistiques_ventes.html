@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Statistiques des ventes" %}{% endblock %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6 flex items-center">
+    <img src="{% if voit_tout %}{% static 'icons/statistiques_ventes.png' %}{% else %}{% static 'icons/mes_statistiques.png' %}{% endif %}" alt="{% trans 'Statistiques' %}"
+         style="width:60px; height:60px; margin-right:10px;">
+    {% if voit_tout %}{% trans "Statistiques des ventes par vendeur" %}{% else %}{% trans "Mes statistiques de ventes" %}{% endif %}
+</h1>
+{% if not voit_tout %}
+    <p class="mb-4 text-gray-700">
+        {% trans "Vendeur" %} : <span class="font-semibold">{{ vendeur_connecte.prenom }} {{ vendeur_connecte.nom }}</span>
+        <span class="text-sm text-gray-500">({{ vendeur_connecte.get_role_display }})</span>
+    </p>
+{% endif %}
+
+{% include "voiture_location/_messages.html" %}
+
+<!-- Période -->
+<form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div>
+            <label class="font-semibold" for="periode">{% trans "Période" %}</label>
+            <select name="periode" id="periode" class="border rounded px-3 py-2 w-full" onchange="this.form.submit()">
+                <option value="mois" {% if type_periode == "mois" %}selected{% endif %}>{% trans "Mois" %}</option>
+                <option value="trimestre" {% if type_periode == "trimestre" %}selected{% endif %}>{% trans "Trimestre" %}</option>
+                <option value="annee" {% if type_periode == "annee" %}selected{% endif %}>{% trans "Année" %}</option>
+                <option value="tout" {% if type_periode == "tout" %}selected{% endif %}>{% trans "Toutes les ventes" %}</option>
+            </select>
+        </div>
+        {% if type_periode != "tout" %}
+        <div>
+            <label class="font-semibold" for="annee">{% trans "Année" %}</label>
+            <select name="annee" id="annee" class="border rounded px-3 py-2 w-full">
+                {% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        {% if type_periode == "mois" %}
+        <div>
+            <label class="font-semibold" for="numero">{% trans "Mois" %}</label>
+            <select name="numero" id="numero" class="border rounded px-3 py-2 w-full">
+                {% for m in mois %}<option value="{{ m }}" {% if m == numero %}selected{% endif %}>{{ m }}</option>{% endfor %}
+            </select>
+        </div>
+        {% elif type_periode == "trimestre" %}
+        <div>
+            <label class="font-semibold" for="numero">{% trans "Trimestre" %}</label>
+            <select name="numero" id="numero" class="border rounded px-3 py-2 w-full">
+                {% for t in trimestres %}<option value="{{ t }}" {% if t == numero %}selected{% endif %}>T{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+            {% trans "Afficher" %}
+        </button>
+    </div>
+    {% if debut %}
+        <p class="text-sm text-gray-500 mt-2">{% trans "Du" %} {{ debut|date:"d/m/Y" }} {% trans "au" %} {{ fin|date:"d/m/Y" }}</p>
+    {% endif %}
+</form>
+
+<!-- Résumé -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Nombre de ventes" %}</h2>
+        <p class="text-2xl font-bold">{{ totaux.nb }}</p>
+        <p class="text-xs text-gray-500">{% trans "Circuit" %} {{ totaux.nb_circuit }} · {% trans "Route" %} {{ totaux.nb_route }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Total HTVA" %}</h2>
+        <p class="text-2xl font-bold">{{ totaux.htva|floatformat:"2g" }} €</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Total TVA" %}</h2>
+        <p class="text-2xl font-bold text-red-800">{{ totaux.tva|floatformat:"2g" }} €</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Total TVAC" %}</h2>
+        <p class="text-2xl font-bold text-green-800">{{ totaux.tvac|floatformat:"2g" }} €</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Panier moyen TVAC" %}</h2>
+        <p class="text-2xl font-bold">{{ totaux.panier_moyen|floatformat:"2g" }} €</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Kilomètres vendus" %}</h2>
+        <p class="text-2xl font-bold">{{ totaux.km|milliers }} km</p>
+        <p class="text-xs text-gray-500">{% trans "Facturées" %} {{ totaux.nb_facturees }} / {{ totaux.nb }}</p>
+    </div>
+</div>
+
+<!-- Objectif de vente -->
+{% if avancement.objectif_htva or avancement.objectif_nb %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-semibold mb-3 flex items-center gap-2">
+        <img src="{% static 'icons/statistiques_ventes.png' %}" alt="" class="w-8 h-8">
+        {% if voit_tout %}{% trans "Objectif de vente de la société" %}{% else %}{% trans "Mon objectif de vente" %}{% endif %}
+    </h2>
+    {% if avancement.objectif_htva %}
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+        <span>{% trans "Réalisé HTVA" %} <strong>{{ totaux.htva|floatformat:"2g" }} €</strong> / {% trans "objectif" %} <strong>{{ avancement.objectif_htva|floatformat:"2g" }} €</strong></span>
+        <span class="text-2xl font-bold {% if avancement.pct_htva >= 100 %}text-green-700{% elif avancement.pct_htva >= 75 %}text-yellow-600{% else %}text-red-700{% endif %}">{{ avancement.pct_htva|floatformat:"1g" }} %</span>
+    </div>
+    <div class="w-full bg-gray-100 rounded h-4 mb-2">
+        <div class="h-4 rounded {% if avancement.pct_htva >= 100 %}bg-green-600{% elif avancement.pct_htva >= 75 %}bg-yellow-500{% else %}bg-red-600{% endif %}" style="width: {{ avancement.largeur_htva }}%"></div>
+    </div>
+    <p class="text-sm text-gray-600">
+        {% if avancement.reste_htva %}{% trans "Reste à vendre" %} : <strong>{{ avancement.reste_htva|floatformat:"2g" }} € HTVA</strong>{% else %}<strong class="text-green-700">{% trans "Objectif atteint !" %}</strong>{% endif %}
+    </p>
+    {% endif %}
+    {% if avancement.objectif_nb %}
+    <p class="text-sm text-gray-600 mt-1">{% trans "Nombre de ventes" %} : <strong>{{ totaux.nb }} / {{ avancement.objectif_nb }}</strong> ({{ avancement.pct_nb|floatformat:"1g" }} %)</p>
+    {% endif %}
+</div>
+{% elif peut_objectifs %}
+<div class="bg-white shadow-md rounded-lg p-4 mb-6 text-sm text-gray-600">
+    {% trans "Aucun objectif de vente défini pour cette période." %}
+    <a href="{% url 'voiture_location:objectifs_ventes' %}?annee={{ annee }}" class="text-blue-700 hover:underline font-semibold">{% trans "Définir les objectifs" %} →</a>
+</div>
+{% endif %}
+
+<!-- Par vendeur -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+        <img src="{% static 'icons/vendeur.png' %}" alt="" class="w-8 h-8">
+        {% trans "Par vendeur" %}
+    </h2>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left">{% trans "Vendeur" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Ventes" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Circuit" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Route" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Kilométrage" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "HTVA" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "TVA" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "TVAC" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Panier moyen TVAC" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Facturées" %}</th>
+                <th class="border px-2 py-2 text-left" style="min-width:140px">{% trans "Part du chiffre" %}</th>
+                {% if a_objectifs %}
+                <th class="border px-2 py-2 text-right">{% trans "Objectif HTVA" %}</th>
+                <th class="border px-2 py-2 text-left" style="min-width:160px">{% trans "Objectif atteint" %}</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for v in par_vendeur %}
+            <tr>
+                <td class="border px-2 py-1">
+                    <span class="font-semibold">{{ v.nom }}</span>
+                    {% if v.role %}<span class="text-xs text-gray-500">({{ v.role }})</span>{% endif %}
+                </td>
+                <td class="border px-2 py-1 text-right">{{ v.nb }}</td>
+                <td class="border px-2 py-1 text-right">{{ v.nb_circuit }}</td>
+                <td class="border px-2 py-1 text-right">{{ v.nb_route }}</td>
+                <td class="border px-2 py-1 text-right">{{ v.km|milliers }} km</td>
+                <td class="border px-2 py-1 text-right">{{ v.htva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ v.tva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right font-semibold">{{ v.tvac|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ v.panier_moyen|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ v.nb_facturees }} / {{ v.nb }}</td>
+                <td class="border px-2 py-1">
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 bg-gray-100 rounded h-3">
+                            <div class="bg-green-600 h-3 rounded" style="width: {{ v.part|stringformat:'s' }}%"></div>
+                        </div>
+                        <span class="text-xs">{{ v.part|floatformat:"1g" }} %</span>
+                    </div>
+                </td>
+                {% if a_objectifs %}
+                <td class="border px-2 py-1 text-right">{% if v.objectif_htva %}{{ v.objectif_htva|floatformat:"2g" }} €{% else %}—{% endif %}{% if v.objectif_nb %}<span class="block text-xs text-gray-500">{{ v.nb }} / {{ v.objectif_nb }} {% trans "ventes" %}</span>{% endif %}</td>
+                <td class="border px-2 py-1">
+                    {% if v.pct_htva is not None %}
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 bg-gray-100 rounded h-3">
+                            <div class="h-3 rounded {% if v.pct_htva >= 100 %}bg-green-600{% elif v.pct_htva >= 75 %}bg-yellow-500{% else %}bg-red-600{% endif %}" style="width: {{ v.largeur_htva }}%"></div>
+                        </div>
+                        <span class="text-xs font-semibold">{{ v.pct_htva|floatformat:"1g" }} %</span>
+                    </div>
+                    {% else %}—{% endif %}
+                </td>
+                {% endif %}
+            </tr>
+        {% empty %}
+            <tr><td colspan="13" class="border px-2 py-2 text-gray-500">{% trans "Aucune location sur la période." %}</td></tr>
+        {% endfor %}
+        </tbody>
+        {% if par_vendeur %}
+        <tfoot>
+            <tr class="bg-gray-100 font-semibold">
+                <td class="border px-2 py-1">{% trans "Total" %}</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.nb }}</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.nb_circuit }}</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.nb_route }}</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.km|milliers }} km</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.htva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.tva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.tvac|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.panier_moyen|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ totaux.nb_facturees }} / {{ totaux.nb }}</td>
+                <td class="border px-2 py-1">100 %</td>
+                {% if a_objectifs %}
+                <td class="border px-2 py-1 text-right">{% if avancement.objectif_htva %}{{ avancement.objectif_htva|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                <td class="border px-2 py-1">{% if avancement.pct_htva is not None %}{{ avancement.pct_htva|floatformat:"1g" }} %{% else %}—{% endif %}</td>
+                {% endif %}
+            </tr>
+        </tfoot>
+        {% endif %}
+    </table>
+</div>
+
+<!-- ===== Évolution des ventes : graphiques ===== -->
+<style>
+    .sv-carte { background:#fff; border-radius:.5rem; box-shadow:0 4px 6px -1px rgba(0,0,0,.1); padding:1.25rem; }
+    .sv-graph { position:relative; height:300px; }
+    .sv-graph-petit { position:relative; height:260px; }
+    .sv-hors-periode td { color:#9ca3af; }
+    .sv-periode td { background:#eff6ff; }
+    .sv-hausse { color:#15803d; font-weight:600; }
+    .sv-baisse { color:#b91c1c; font-weight:600; }
+    .sv-legende { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:4px; vertical-align:middle; }
+</style>
+
+<div class="sv-carte mb-6">
+    <h2 class="text-lg font-semibold mb-1 flex items-center gap-2">
+        <img src="{% static 'icons/location_periode_prix.png' %}" alt="" class="w-8 h-8">
+        {% if type_periode == "tout" %}{% trans "Ventes par mois (toutes les ventes)" %}{% else %}{% blocktrans with annee=annee_serie %}Ventes par mois – {{ annee }}{% endblocktrans %}{% endif %}
+    </h2>
+    <p class="text-xs text-gray-500 mb-3">
+        <span class="sv-legende" style="background:#2563eb"></span>{% trans "HTVA" %}
+        {% if graphiques.mois.comparaison %}&nbsp;&nbsp;<span class="sv-legende" style="background:#9ca3af"></span>{% trans "HTVA année précédente" %}{% endif %}
+        &nbsp;&nbsp;<span class="sv-legende" style="background:#f59e0b"></span>{% trans "Nombre de ventes" %}
+        {% if type_periode == "mois" or type_periode == "trimestre" %}&nbsp;&nbsp;— {% trans "les mois hors de la période choisie sont plus clairs" %}{% endif %}
+    </p>
+    <div class="sv-graph"><canvas id="graph-mois"></canvas></div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="sv-carte">
+        <h2 class="text-lg font-semibold mb-3">{% blocktrans with annee=annee_serie %}Par trimestre – {{ annee }}{% endblocktrans %}</h2>
+        <div class="sv-graph-petit"><canvas id="graph-trimestres"></canvas></div>
+    </div>
+    <div class="sv-carte">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Par année" %}</h2>
+        <div class="sv-graph-petit"><canvas id="graph-annees"></canvas></div>
+    </div>
+</div>
+
+<!-- Par mois : tous les mois -->
+<div class="sv-carte mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Détail par mois" %}</h2>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left">{% trans "Mois" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Ventes" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Circuit" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Route" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "HTVA" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "TVA" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "TVAC" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Panier moyen" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "HTVA N-1" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Évolution" %}</th>
+                <th class="border px-2 py-2 text-left" style="min-width:120px"></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for m in par_mois %}
+            <tr class="{% if type_periode == 'mois' or type_periode == 'trimestre' %}{% if m.dans_periode %}sv-periode{% else %}sv-hors-periode{% endif %}{% endif %}">
+                <td class="border px-2 py-1">{{ m.date|date:"F Y"|capfirst }}</td>
+                <td class="border px-2 py-1 text-right">{{ m.nb }}</td>
+                <td class="border px-2 py-1 text-right">{{ m.nb_circuit }}</td>
+                <td class="border px-2 py-1 text-right">{{ m.nb_route }}</td>
+                <td class="border px-2 py-1 text-right">{{ m.htva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ m.tva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ m.tvac|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ m.panier_moyen|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ m.precedent|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{% if m.evolution is not None %}<span class="{% if m.evolution >= 0 %}sv-hausse{% else %}sv-baisse{% endif %}">{% if m.evolution > 0 %}+{% endif %}{{ m.evolution|floatformat:"1g" }} %</span>{% else %}—{% endif %}</td>
+                <td class="border px-2 py-1">
+                    <div class="bg-gray-100 rounded h-3"><div class="h-3 rounded" style="background:#2563eb; width: {{ m.largeur }}%"></div></div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="bg-gray-100 font-semibold">
+                <td class="border px-2 py-1">{% trans "Total" %}</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.nb }}</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.nb_circuit }}</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.nb_route }}</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.htva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.tva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.tvac|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.panier_moyen|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ total_mois.precedent|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{% if total_mois.evolution is not None %}<span class="{% if total_mois.evolution >= 0 %}sv-hausse{% else %}sv-baisse{% endif %}">{% if total_mois.evolution > 0 %}+{% endif %}{{ total_mois.evolution|floatformat:"1g" }} %</span>{% else %}—{% endif %}</td>
+                <td class="border px-2 py-1"></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <!-- Par trimestre -->
+    <div class="sv-carte overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-4">{% blocktrans with annee=annee_serie %}Détail par trimestre – {{ annee }}{% endblocktrans %}</h2>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-2 text-left">{% trans "Trimestre" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Ventes" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "HTVA" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "TVAC" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "HTVA N-1" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Évolution" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for t in par_trimestre %}
+                <tr class="{% if type_periode == 'mois' or type_periode == 'trimestre' %}{% if t.dans_periode %}sv-periode{% else %}sv-hors-periode{% endif %}{% endif %}">
+                    <td class="border px-2 py-1">T{{ t.trimestre }}</td>
+                    <td class="border px-2 py-1 text-right">{{ t.nb }}</td>
+                    <td class="border px-2 py-1 text-right">{{ t.htva|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ t.tvac|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ t.precedent|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{% if t.evolution is not None %}<span class="{% if t.evolution >= 0 %}sv-hausse{% else %}sv-baisse{% endif %}">{% if t.evolution > 0 %}+{% endif %}{{ t.evolution|floatformat:"1g" }} %</span>{% else %}—{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Par année -->
+    <div class="sv-carte overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-4">{% trans "Détail par année" %}</h2>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-2 text-left">{% trans "Année" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Ventes" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "HTVA" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "TVAC" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Panier moyen" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Évolution" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for a in par_annee %}
+                <tr class="{% if a.dans_periode and type_periode != 'tout' %}sv-periode{% endif %}">
+                    <td class="border px-2 py-1">{{ a.annee }}</td>
+                    <td class="border px-2 py-1 text-right">{{ a.nb }}</td>
+                    <td class="border px-2 py-1 text-right">{{ a.htva|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ a.tvac|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ a.panier_moyen|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{% if a.evolution is not None %}<span class="{% if a.evolution >= 0 %}sv-hausse{% else %}sv-baisse{% endif %}">{% if a.evolution > 0 %}+{% endif %}{{ a.evolution|floatformat:"1g" }} %</span>{% else %}—{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-{% if voit_tout %}3{% else %}2{% endif %} gap-6 mb-6">
+    {% if voit_tout %}
+    <div class="sv-carte">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Répartition par vendeur (HTVA)" %}</h2>
+        <div class="sv-graph-petit"><canvas id="graph-vendeurs"></canvas></div>
+    </div>
+    {% endif %}
+    <div class="sv-carte">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Circuit / route (nombre de ventes)" %}</h2>
+        <div class="sv-graph-petit"><canvas id="graph-types"></canvas></div>
+    </div>
+    <div class="sv-carte">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Top circuits et routes (HTVA)" %}</h2>
+        <div class="sv-graph-petit"><canvas id="graph-lieux"></canvas></div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6 mb-6">
+    <!-- Circuits / routes -->
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+            <img src="{% static 'icons/location_circuit_route.png' %}" alt="" class="w-8 h-8">
+            {% trans "Circuits et routes les plus vendus" %}
+        </h2>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-2 text-left">{% trans "Circuit / route" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Ventes" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Kilométrage" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "TVAC" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for l in top_lieux %}
+                <tr>
+                    <td class="border px-2 py-1">{{ l.lieu }} <span class="text-xs text-gray-500">({{ l.type }})</span></td>
+                    <td class="border px-2 py-1 text-right">{{ l.nb }}</td>
+                    <td class="border px-2 py-1 text-right">{{ l.km|milliers }} km</td>
+                    <td class="border px-2 py-1 text-right">{{ l.tvac|floatformat:"2g" }} €</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4" class="border px-2 py-2 text-gray-500">{% trans "Aucune location sur la période." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if par_trackday %}
+<div class="bg-white shadow-md rounded-lg p-4 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-3">{% trans "Ventes des Trackdays" %}</h2>
+    <table class="min-w-full border-collapse text-sm">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-2 py-1 text-left">{% trans "Trackday" %}</th>
+                <th class="border px-2 py-1 text-right">{% trans "Véhicules" %}</th>
+                <th class="border px-2 py-1 text-right">{% trans "HTVA" %}</th>
+                <th class="border px-2 py-1 text-right">{% trans "TVAC" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for t in par_trackday %}
+            <tr>
+                <td class="border px-2 py-1"><a href="{% url 'voiture_location:trackday_detail' t.trackday.pk %}" class="text-blue-700 underline">{{ t.trackday }}</a></td>
+                <td class="border px-2 py-1 text-right">{{ t.nb }}</td>
+                <td class="border px-2 py-1 text-right">{{ t.htva|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-1 text-right">{{ t.tvac|floatformat:"2g" }} €</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="text-xs text-gray-500 mt-2">{% trans "Chaque véhicule d'un Trackday est une location : il est compté dans les ventes du vendeur indiqué sur la location." %}</p>
+</div>
+{% endif %}
+
+{% if voit_tout %}
+<p class="text-sm text-gray-500 mb-6">
+    {% trans "« Non attribué » : locations enregistrées avant l'ajout du vendeur. La direction peut indiquer le vendeur en modifiant la location." %}
+</p>
+{% endif %}
+
+<div class="grid grid-cols-1 md:grid-cols-{% if peut_objectifs %}3{% else %}2{% endif %} gap-4">
+    {% if peut_objectifs %}
+    <a href="{% url 'voiture_location:objectifs_ventes' %}?annee={{ annee }}"
+       class="block w-full bg-purple-700 text-white px-5 py-4 rounded hover:bg-purple-400 font-semibold text-center">
+        {% trans "Objectifs de vente" %}
+    </a>
+    {% endif %}
+    <a href="{% url 'voiture_location:ventes_detail' %}"
+       class="block w-full bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold text-center">
+        {% trans "Ventes détails" %}
+    </a>
+    <a href="{% url 'utilisateurs:dashboard' %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour au tableau de bord" %}
+    </a>
+</div>
+<br><br>
+{{ graphiques|json_script:"graphiques-ventes" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    if (typeof Chart === "undefined") { return; }
+    const G = JSON.parse(document.getElementById("graphiques-ventes").textContent);
+    const langue = document.documentElement.lang || "fr-BE";
+    const euros = v => Number(v).toLocaleString(langue, {minimumFractionDigits: 0, maximumFractionDigits: 0}) + " €";
+    const eurosPrecis = v => Number(v).toLocaleString(langue, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+    const BLEU = "#2563eb", BLEU_CLAIR = "rgba(37,99,235,.35)", GRIS = "#9ca3af", ORANGE = "#f59e0b";
+    const PALETTE = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c", "#475569"];
+    const T = {
+        htva: "{% trans 'HTVA' %}", n1: "{% trans 'HTVA année précédente' %}",
+        nb: "{% trans 'Nombre de ventes' %}", circuit: "{% trans 'Circuit' %}", route: "{% trans 'Route' %}",
+        vide: "{% trans 'Aucune location sur la période.' %}"
+    };
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    const tooltipEuros = {callbacks: {label: c => c.dataset.label + " : " + (c.dataset.yAxisID === "nb" ? c.parsed.y : eurosPrecis(c.parsed.y !== undefined && c.parsed.y !== null ? c.parsed.y : c.parsed))}};
+    const axeEuros = {beginAtZero: true, ticks: {callback: v => euros(v)}};
+
+    function vide(id) {
+        const c = document.getElementById(id);
+        if (!c) { return true; }
+        const p = document.createElement("p");
+        p.className = "text-gray-500 text-sm";
+        p.textContent = T.vide;
+        c.parentNode.replaceWith(p);
+        return true;
+    }
+
+    // Mois : barres HTVA (+ N-1) et nombre de ventes
+    const M = G.mois;
+    const jeux = [{
+        type: "bar", label: T.htva, data: M.htva, yAxisID: "y", order: 2,
+        backgroundColor: M.periode.map(p => p ? BLEU : BLEU_CLAIR), borderRadius: 3
+    }];
+    if (M.comparaison) {
+        jeux.push({type: "line", label: T.n1, data: M.precedent, yAxisID: "y", order: 1,
+                   borderColor: GRIS, backgroundColor: GRIS, borderDash: [6, 4], pointRadius: 3, tension: .25});
+    }
+    jeux.push({type: "line", label: T.nb, data: M.nb, yAxisID: "nb", order: 0,
+               borderColor: ORANGE, backgroundColor: ORANGE, pointRadius: 3, tension: .25});
+    new Chart(document.getElementById("graph-mois"), {
+        data: {labels: M.labels, datasets: jeux},
+        options: {
+            maintainAspectRatio: false, interaction: {mode: "index", intersect: false},
+            plugins: {legend: {display: false}, tooltip: tooltipEuros},
+            scales: {
+                y: axeEuros,
+                nb: {position: "right", beginAtZero: true, grid: {drawOnChartArea: false}, ticks: {precision: 0}}
+            }
+        }
+    });
+
+    // Trimestres
+    new Chart(document.getElementById("graph-trimestres"), {
+        type: "bar",
+        data: {labels: G.trimestres.labels, datasets: [
+            {label: T.htva, data: G.trimestres.htva, backgroundColor: BLEU, borderRadius: 3},
+            {label: T.n1, data: G.trimestres.precedent, backgroundColor: GRIS, borderRadius: 3}
+        ]},
+        options: {maintainAspectRatio: false, plugins: {tooltip: tooltipEuros, legend: {position: "bottom"}}, scales: {y: axeEuros}}
+    });
+
+    // Années
+    new Chart(document.getElementById("graph-annees"), {
+        data: {labels: G.annees.labels, datasets: [
+            {type: "bar", label: T.htva, data: G.annees.htva, yAxisID: "y", backgroundColor: BLEU, borderRadius: 3, order: 1},
+            {type: "line", label: T.nb, data: G.annees.nb, yAxisID: "nb", borderColor: ORANGE, backgroundColor: ORANGE, tension: .25, order: 0}
+        ]},
+        options: {
+            maintainAspectRatio: false, plugins: {tooltip: tooltipEuros, legend: {position: "bottom"}},
+            scales: {y: axeEuros, nb: {position: "right", beginAtZero: true, grid: {drawOnChartArea: false}, ticks: {precision: 0}}}
+        }
+    });
+
+    // Vendeurs
+    if (document.getElementById("graph-vendeurs")) {
+        if (!G.vendeurs.labels.length) { vide("graph-vendeurs"); } else {
+            new Chart(document.getElementById("graph-vendeurs"), {
+                type: "doughnut",
+                data: {labels: G.vendeurs.labels, datasets: [{data: G.vendeurs.htva, backgroundColor: PALETTE}]},
+                options: {maintainAspectRatio: false, plugins: {legend: {position: "bottom"},
+                          tooltip: {callbacks: {label: c => c.label + " : " + eurosPrecis(c.parsed)}}}}
+            });
+        }
+    }
+
+    // Circuit / route
+    if (!(G.types.circuit + G.types.route)) { vide("graph-types"); } else {
+        new Chart(document.getElementById("graph-types"), {
+            type: "doughnut",
+            data: {labels: [T.circuit, T.route], datasets: [{data: [G.types.circuit, G.types.route], backgroundColor: [BLEU, "#16a34a"]}]},
+            options: {maintainAspectRatio: false, plugins: {legend: {position: "bottom"}}}
+        });
+    }
+
+    // Top lieux
+    if (!G.lieux.labels.length) { vide("graph-lieux"); } else {
+        new Chart(document.getElementById("graph-lieux"), {
+            type: "bar",
+            data: {labels: G.lieux.labels, datasets: [{label: T.htva, data: G.lieux.htva, backgroundColor: PALETTE}]},
+            options: {indexAxis: "y", maintainAspectRatio: false, plugins: {legend: {display: false},
+                      tooltip: {callbacks: {label: c => eurosPrecis(c.parsed.x)}}},
+                      scales: {x: {beginAtZero: true, ticks: {callback: v => euros(v)}}}}
+        });
+    }
+})();
+</script>
+{% endblock %}

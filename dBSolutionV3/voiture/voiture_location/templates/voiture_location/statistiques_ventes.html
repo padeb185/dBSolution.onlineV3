@@ -252,6 +252,25 @@
     </div>
 </div>
 
+<!-- Camemberts 3D : répartition des ventes (par mois, par année, toutes les ventes) -->
+<div class="sv-carte mb-6">
+    <div class="flex flex-wrap items-center gap-2 mb-4" id="onglets-camembert">
+        <h2 class="text-lg font-semibold mr-2">{% trans "Répartition des ventes" %}</h2>
+        <button type="button" data-vue="mois" class="onglet-c px-3 py-1 rounded font-semibold bg-blue-700 text-white">{% trans "Par mois" %}</button>
+        <button type="button" data-vue="annees" class="onglet-c px-3 py-1 rounded font-semibold bg-gray-200 hover:bg-gray-300">{% trans "Par année" %}</button>
+        <button type="button" data-vue="tout" class="onglet-c px-3 py-1 rounded font-semibold bg-gray-200 hover:bg-gray-300">{% trans "Toutes les ventes" %}</button>
+    </div>
+    <p class="text-sm text-gray-500 mb-3" id="camembert-aide"></p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div><h3 class="font-semibold mb-2">{% trans "Chiffre d'affaires HTVA" %}</h3>
+            <div style="height:280px"><canvas id="camembert-htva" style="width:100%;height:100%"></canvas></div>
+            <div id="legende-htva" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px"></div></div>
+        <div><h3 class="font-semibold mb-2">{% trans "Nombre de ventes" %}</h3>
+            <div style="height:280px"><canvas id="camembert-nb" style="width:100%;height:100%"></canvas></div>
+            <div id="legende-nb" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px"></div></div>
+    </div>
+</div>
+
 <!-- Par mois : tous les mois -->
 <div class="sv-carte mb-6 overflow-x-auto">
     <h2 class="text-lg font-semibold mb-4">{% trans "Détail par mois" %}</h2>
@@ -574,6 +593,32 @@
                       scales: {x: {beginAtZero: true, ticks: {callback: v => euros(v)}}}}
         });
     }
+})();
+</script>
+<script src="{% static 'js/camembert3d.js' %}?v=1"></script>
+<script>
+(function () {
+    if (typeof Camembert3D === "undefined") { return; }
+    const C = JSON.parse(document.getElementById("graphiques-ventes").textContent).camemberts;
+    const vide = "{% trans 'Aucune vente' %}";
+    const AIDE = {
+        mois: "{% if type_periode == 'tout' %}{% trans 'Toutes les ventes, mois par mois.' %}{% else %}{% blocktrans with annee=annee_serie %}Mois de {{ annee }}.{% endblocktrans %}{% endif %}",
+        annees: "{% trans 'Une part par année.' %}",
+        tout: "{% trans 'Toutes les ventes, regroupées par mois de l’année (toutes années confondues).' %}"
+    };
+    const htva = Camembert3D(document.getElementById("camembert-htva"), document.getElementById("legende-htva"), {unite: " €", decimales: 2, vide: vide});
+    const nb = Camembert3D(document.getElementById("camembert-nb"), document.getElementById("legende-nb"), {unite: "", decimales: 0, vide: vide});
+    function afficher(vue) {
+        const d = C[vue];
+        htva.maj(d.labels, d.htva);
+        nb.maj(d.labels, d.nb);
+        document.getElementById("camembert-aide").textContent = AIDE[vue];
+        document.querySelectorAll("#onglets-camembert .onglet-c").forEach(b => {
+            b.className = "onglet-c px-3 py-1 rounded font-semibold " + (b.dataset.vue === vue ? "bg-blue-700 text-white" : "bg-gray-200 hover:bg-gray-300");
+        });
+    }
+    document.querySelectorAll("#onglets-camembert .onglet-c").forEach(b => b.addEventListener("click", () => afficher(b.dataset.vue)));
+    afficher("{% if type_periode == 'annee' %}mois{% elif type_periode == 'tout' %}annees{% else %}mois{% endif %}");
 })();
 </script>
 {% endblock %}

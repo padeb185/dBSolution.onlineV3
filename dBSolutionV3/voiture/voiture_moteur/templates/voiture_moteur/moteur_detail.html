@@ -66,16 +66,8 @@
                 {{ moteur.get_architecture_display|default:"—" }}
             </p>
             <p>
-                <strong>{% trans "Puissance" %} :</strong>
-                {{ moteur.puissance_ch  }}
-            </p>
-            <p>
                 <strong>{% trans "Distribution" %} :</strong>
                 {{ moteur.get_distribution_display }}
-            </p>
-            <p>
-                <strong>{% trans "Quantité d'huile" %} :</strong>
-                {{ moteur.quantite_huile_l }}
             </p>
 
         </div>
@@ -83,8 +75,33 @@
         <!-- Peppol -->
         <div class="bg-white shadow-md rounded-lg p-6">
             <h2 class="text-lg font-semibold mb-4">
-                {% trans "Autres informations" %}
+                {% trans "Spécifications" %}
             </h2>
+
+            <p>
+                <strong>{% trans "Puissance" %} :</strong>
+                {% if moteur.puissance_ch %}{{ moteur.puissance_ch }} ch
+                    ({% widthratio moteur.puissance_ch 1000 736 %} kW){% if moteur.puissance_tr_min %} {% trans "à" %} {{ moteur.puissance_tr_min|milliers }} tr/min{% endif %}
+                {% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Couple" %} :</strong>
+                {% if moteur.couple_nm %}{{ moteur.couple_nm }} Nm{% if moteur.couple_tr_min %} {% trans "à" %} {{ moteur.couple_tr_min|milliers }} tr/min{% endif %}
+                {% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Qualité d'huile" %} :</strong>
+                {{ moteur.get_qualite_huile_display|default:"—" }}
+            </p>
+            <p>
+                <strong>{% trans "Quantité d'huile" %} :</strong>
+                {% if moteur.quantite_huile_l %}{{ moteur.quantite_huile_l|floatformat:"-2" }} L{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Intervalle d'entretien" %} :</strong>
+                {% if moteur.intervalle_km_entretien %}{{ moteur.intervalle_km_entretien|milliers }} km{% else %}—{% endif %}
+            </p>
+            <br>
 
               <p>
                 <strong>{% trans "Remarques" %} :</strong><br>

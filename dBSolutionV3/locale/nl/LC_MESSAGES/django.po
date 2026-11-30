@@ -84865,3 +84865,31 @@ msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé e
 msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
 msgstr[0] "%(n)s compatibel onderdeel voor dit model (referentie) staat bovenaan."
 msgstr[1] "%(n)s compatibele onderdelen voor dit model (referentie) staan bovenaan."
+
+msgid "Répartition des ventes"
+msgstr "Verdeling van de verkoop"
+
+msgid "Chiffre d'affaires HTVA"
+msgstr "Omzet excl. btw"
+
+msgid "Aucune vente"
+msgstr "Geen verkoop"
+
+msgid "Toutes les ventes, mois par mois."
+msgstr "Alle verkopen, maand per maand."
+
+#, python-format
+msgid "Mois de %(annee)s."
+msgstr "Maanden van %(annee)s."
+
+msgid "Une part par année."
+msgstr "Eén deel per jaar."
+
+msgid "Toutes les ventes, regroupées par mois de l’année (toutes années confondues)."
+msgstr "Alle verkopen, gegroepeerd per maand van het jaar (alle jaren samen)."
+
+msgid "Spécifications"
+msgstr "Specificaties"
+
+msgid "à"
+msgstr "bij"

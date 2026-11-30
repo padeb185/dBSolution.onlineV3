@@ -1,4 +1,5 @@
 from decimal import Decimal
+import datetime
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -645,6 +646,7 @@ def _statistiques(request, voit_tout):
     )
 
     graphiques = _graphiques_ventes(series, par_vendeur, top_lieux, totaux)
+    graphiques["camemberts"] = _camemberts_ventes(request, series, voit_tout)
 
     return render(request, "voiture_location/statistiques_ventes.html", {
         **periode,
@@ -783,6 +785,48 @@ def _graphiques_ventes(series, par_vendeur, top_lieux, totaux):
             "htva": [f(l["htva"]) for l in top_lieux],
         },
         "types": {"circuit": totaux["nb_circuit"], "route": totaux["nb_route"]},
+    }
+
+
+def _camemberts_ventes(request, series, voit_tout):
+    """
+    Données des camemberts 3D (HTVA et nombre de ventes) :
+    - mois  : les mois de la série affichée (année choisie, ou toutes les ventes) ;
+    - annees: une part par année ;
+    - tout  : toutes les ventes, par mois de l'année (janvier… décembre, toutes années confondues).
+    """
+    from django.utils.formats import date_format
+
+    f = lambda d: float(d or 0)
+    multi_annees = len({m["annee"] for m in series["par_mois"]}) > 1
+    mois = [m for m in series["par_mois"] if not m["futur"] and (m["nb"] or m["htva"])]
+    toutes = _queryset(request)
+    if not voit_tout:
+        toutes = toutes.filter(vendeur=request.user)
+    cumul = {i: {"htva": Decimal("0"), "nb": 0} for i in range(1, 13)}
+    for l in toutes:
+        if not l.date_debut:
+            continue
+        c = cumul[l.date_debut.month]
+        c["htva"] += l.prix_htva or 0
+        c["nb"] += 1
+    noms_mois = [date_format(datetime.date(2000, i, 1), "F").capitalize() for i in range(1, 13)]
+    return {
+        "mois": {
+            "labels": [date_format(m["date"], "F Y" if multi_annees else "F").capitalize() for m in mois],
+            "htva": [f(m["htva"]) for m in mois],
+            "nb": [m["nb"] for m in mois],
+        },
+        "annees": {
+            "labels": [str(a["annee"]) for a in series["par_annee"]],
+            "htva": [f(a["htva"]) for a in series["par_annee"]],
+            "nb": [a["nb"] for a in series["par_annee"]],
+        },
+        "tout": {
+            "labels": noms_mois,
+            "htva": [f(cumul[i]["htva"]) for i in range(1, 13)],
+            "nb": [cumul[i]["nb"] for i in range(1, 13)],
+        },
     }
 
 

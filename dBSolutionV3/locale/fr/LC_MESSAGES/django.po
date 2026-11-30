@@ -81866,3 +81866,31 @@ msgid "%(n)s composant compatible avec ce modèle (référentiel) est proposé e
 msgid_plural "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
 msgstr[0] "%(n)s composant compatible avec ce modèle (référentiel) est proposé en premier."
 msgstr[1] "%(n)s composants compatibles avec ce modèle (référentiel) sont proposés en premier."
+
+msgid "Répartition des ventes"
+msgstr "Répartition des ventes"
+
+msgid "Chiffre d'affaires HTVA"
+msgstr "Chiffre d'affaires HTVA"
+
+msgid "Aucune vente"
+msgstr "Aucune vente"
+
+msgid "Toutes les ventes, mois par mois."
+msgstr "Toutes les ventes, mois par mois."
+
+#, python-format
+msgid "Mois de %(annee)s."
+msgstr "Mois de %(annee)s."
+
+msgid "Une part par année."
+msgstr "Une part par année."
+
+msgid "Toutes les ventes, regroupées par mois de l’année (toutes années confondues)."
+msgstr "Toutes les ventes, regroupées par mois de l’année (toutes années confondues)."
+
+msgid "Spécifications"
+msgstr "Spécifications"
+
+msgid "à"
+msgstr "à"

@@ -67,8 +67,16 @@
             </h2>
 
             <p>
+                <strong>{% trans "Qualité d'huile" %} :</strong><br>
+                {{ boite.get_qualite_huile_display|default:"—" }}
+            </p>
+            <p>
                 <strong>{% trans "Quantité d'huile" %} :</strong><br>
-                {{ boite.quantite_huile_l }}
+                {% if boite.quantite_huile_l %}{{ boite.quantite_huile_l|floatformat:"-2" }} L{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Intervalle d'entretien" %} :</strong><br>
+                {% if boite.intervalle_entretien_km %}{{ boite.intervalle_entretien_km|milliers }} km{% else %}—{% endif %}
             </p>
 
             <br>
