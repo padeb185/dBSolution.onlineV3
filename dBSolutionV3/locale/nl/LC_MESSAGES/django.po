@@ -84712,3 +84712,18 @@ msgstr "Interval (km)"
 
 msgid "Modèles de véhicules liés"
 msgstr "Gekoppelde voertuigmodellen"
+
+msgid "Manufacturiers"
+msgstr "Fabrikanten"
+
+msgid "Manufacturiers de pneus"
+msgstr "Bandenfabrikanten"
+
+msgid "Groupe"
+msgstr "Groep"
+
+msgid "Pneus enregistrés"
+msgstr "Geregistreerde banden"
+
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+msgstr "_START_ tot _END_ van _TOTAL_ items"

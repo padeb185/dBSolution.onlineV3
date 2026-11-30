@@ -81713,3 +81713,18 @@ msgstr "Intervalle (km)"
 
 msgid "Modèles de véhicules liés"
 msgstr "Modèles de véhicules liés"
+
+msgid "Manufacturiers"
+msgstr "Manufacturiers"
+
+msgid "Manufacturiers de pneus"
+msgstr "Manufacturiers de pneus"
+
+msgid "Groupe"
+msgstr "Groupe"
+
+msgid "Pneus enregistrés"
+msgstr "Pneus enregistrés"
+
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+msgstr "Affichage de _START_ à _END_ sur _TOTAL_ éléments"

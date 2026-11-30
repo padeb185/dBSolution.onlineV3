@@ -84270,3 +84270,18 @@ msgstr "Interval (km)"
 
 msgid "Modèles de véhicules liés"
 msgstr "Linked vehicle models"
+
+msgid "Manufacturiers"
+msgstr "Manufacturers"
+
+msgid "Manufacturiers de pneus"
+msgstr "Tyre manufacturers"
+
+msgid "Groupe"
+msgstr "Group"
+
+msgid "Pneus enregistrés"
+msgstr "Registered tyres"
+
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+msgstr "Showing _START_ to _END_ of _TOTAL_ entries"

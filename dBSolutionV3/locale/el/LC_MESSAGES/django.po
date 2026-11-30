@@ -84734,3 +84734,18 @@ msgstr "Διάστημα (km)"
 
 msgid "Modèles de véhicules liés"
 msgstr "Συνδεδεμένα μοντέλα οχημάτων"
+
+msgid "Manufacturiers"
+msgstr "Κατασκευαστές"
+
+msgid "Manufacturiers de pneus"
+msgstr "Κατασκευαστές ελαστικών"
+
+msgid "Groupe"
+msgstr "Όμιλος"
+
+msgid "Pneus enregistrés"
+msgstr "Καταχωρημένα ελαστικά"
+
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+msgstr "_START_ έως _END_ από _TOTAL_ στοιχεία"

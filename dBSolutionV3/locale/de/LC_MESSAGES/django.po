@@ -84763,3 +84763,18 @@ msgstr "Intervall (km)"
 
 msgid "Modèles de véhicules liés"
 msgstr "Verknüpfte Fahrzeugmodelle"
+
+msgid "Manufacturiers"
+msgstr "Hersteller"
+
+msgid "Manufacturiers de pneus"
+msgstr "Reifenhersteller"
+
+msgid "Groupe"
+msgstr "Konzern"
+
+msgid "Pneus enregistrés"
+msgstr "Erfasste Reifen"
+
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ éléments"
+msgstr "_START_ bis _END_ von _TOTAL_ Einträgen"
