@@ -9,7 +9,7 @@
         cpu: "{% trans 'CPU' %}", ram: "{% trans 'RAM' %}", disque: "{% trans 'Disque' %}",
         enLigne: "{% trans 'En ligne' %}", connectes: "{% trans 'Connectés' %}", enLigneTenant: "{% trans 'En ligne (ce tenant)' %}",
         requetes: "{% trans 'Requêtes' %}", erreurs: "{% trans 'Erreurs 5xx' %}", duree: "{% trans 'Temps moyen (ms)' %}",
-        memoire: "{% trans 'Mémoire application (Mo)' %}", aucune: "{% trans 'Pas encore de mesures sur cette période.' %}"
+        memoire: "{% trans 'Mémoire application (Mo)' %}", utilises: "{% trans 'utilisés' %}", disponibles: "{% trans 'disponibles sur' %}", libres: "{% trans 'libres sur' %}", aucune: "{% trans 'Pas encore de mesures sur cette période.' %}"
     };
 
     function octets(n) {
@@ -83,6 +83,43 @@
         }
     }
 
+    // ---------------- Camemberts CPU / mémoire / disque (en plus des jauges)
+    const CAMEMBERTS = {};
+    const HEX = {"bg-green-600": "#16a34a", "bg-amber-500": "#f59e0b", "bg-red-600": "#dc2626", "bg-gray-300": "#d1d5db"};
+    const centre = {
+        id: "texteCentre",
+        afterDraw(chart) {
+            const v = chart.$pourcent, a = chart.chartArea; if (!a) return;
+            const ctx = chart.ctx; ctx.save();
+            ctx.font = "bold 20px sans-serif"; ctx.fillStyle = "#111827"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(v === null || v === undefined ? "—" : Number(v).toLocaleString(langue, {maximumFractionDigits: 1}) + " %",
+                         (a.left + a.right) / 2, (a.top + a.bottom) / 2);
+            ctx.restore();
+        }
+    };
+    function camembert(cle, v) {
+        const ch = CAMEMBERTS[cle]; if (!ch) return;
+        const cv = ch.canvas, p = (v === null || v === undefined || v === "") ? null : Math.max(0, Math.min(100, Number(v)));
+        ch.$pourcent = p;
+        ch.data.datasets[0].data = p === null ? [0, 100] : [p, 100 - p];
+        ch.data.datasets[0].backgroundColor = [HEX[couleur(p, Number(cv.dataset.orange), Number(cv.dataset.rouge))], "#e5e7eb"];
+        ch.update("none");
+    }
+    if (typeof Chart !== "undefined") {
+        document.querySelectorAll("canvas[id^='camembert-']").forEach(cv => {
+            const cle = cv.dataset.cle;
+            CAMEMBERTS[cle] = new Chart(cv, {
+                type: "doughnut",
+                data: {labels: [cv.dataset.libelleUtilise, cv.dataset.libelleLibre], datasets: [{data: [0, 100], borderWidth: 1}]},
+                options: {responsive: true, maintainAspectRatio: false, animation: false, cutout: "62%",
+                          plugins: {legend: {position: "bottom", labels: {boxWidth: 12}},
+                                    tooltip: {callbacks: {label: c => c.label + " : " + Number(c.raw).toLocaleString(langue, {maximumFractionDigits: 1}) + " %"}}}},
+                plugins: [centre]
+            });
+            camembert(cle, cv.dataset.pourcent);
+        });
+    }
+
     // ---------------- Rafraîchissement automatique (toutes les 15 s)
     async function actualiser() {
         try {
@@ -90,6 +127,9 @@
             if (!r.ok) return;
             const d = await r.json();
             jauge("cpu", d.cpu, 70, 85); jauge("ram", d.ram, 75, 90); jauge("swap", d.swap, 25, 50); jauge("disque", d.disque, 75, 85);
+            camembert("cpu", d.cpu); camembert("ram", d.ram); camembert("disque", d.disque);
+            if (d.ram_total) texte("camembert-ram-detail", octets(d.ram_utilisee) + " " + T.utilises + " · " + octets(d.ram_disponible) + " " + T.disponibles + " " + octets(d.ram_total));
+            if (d.disque_total) texte("camembert-disque-detail", octets(d.disque_utilise) + " " + T.utilises + " · " + octets(d.disque_libre) + " " + T.libres + " " + octets(d.disque_total));
             const c = d.charge || {};
             texte("charge", [c["1"], c["5"], c["15"]].map(v => v === null || v === undefined ? "—" : v).join(" / "));
             texte("app-memoire", octets(d.app_memoire));

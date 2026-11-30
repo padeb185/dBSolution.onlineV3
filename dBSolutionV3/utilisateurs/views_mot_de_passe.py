@@ -67,6 +67,8 @@ class NouveauMotDePasseView(auth_views.PasswordResetConfirmView):
     def form_valid(self, form):
         reponse = super().form_valid(form)
         UserLog.objects.create(utilisateur=form.user, action="Réinitialisation du mot de passe (lien e-mail)")
+        from .securite_connexion import debloquer_compte
+        debloquer_compte(form.user.email)
         alerter_changement(self.request, form.user, "reinitialisation")
         return reponse
 
@@ -83,6 +85,8 @@ class ChangerMotDePasseView(auth_views.PasswordChangeView):
     def form_valid(self, form):
         reponse = super().form_valid(form)
         UserLog.objects.create(utilisateur=self.request.user, action="Changement du mot de passe")
+        from .securite_connexion import debloquer_compte
+        debloquer_compte(self.request.user.email)
         alerter_changement(self.request, self.request.user, "changement")
         return reponse
 

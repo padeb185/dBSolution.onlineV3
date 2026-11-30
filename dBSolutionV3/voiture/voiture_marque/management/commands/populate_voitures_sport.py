@@ -53,7 +53,7 @@ class Command(BaseCommand):
 
             # Petites marques historiques ou courses
             "Brabham", "Lola", "Ginetta", "Ligier", "Osella", "March Engineering", "Caparo",
-            "Marcos", "Spania GTA", "BAC Mono", "Radical", "Caterham 7", "Ultima Sports"
+            "Marcos", "Spania GTA", "BAC Mono", "Radical", "Ultima Sports"
         ]
 
         created_count = 0

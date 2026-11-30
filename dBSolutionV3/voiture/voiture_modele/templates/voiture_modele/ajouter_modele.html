@@ -6,7 +6,7 @@
 
     <!-- Titre avec icône -->
     <h1 class="text-2xl font-bold mb-4 text-center flex items-center justify-center">
-        <img src="{% static 'icons/voiture_modeles.png' %}" alt="Modele" style="width:60px; height:60px; margin-right:10px;">
+        <img src="{% static 'icons/voiture_modeles.png' %}" alt="{% trans 'Modèle' %}" style="width:60px; height:60px; margin-right:10px;">
         {% if request.GET.quoi == "phase" %}{% blocktrans with m=request.GET.nom_modele %}Ajouter une phase – {{ m }}{% endblocktrans %}
         {% elif request.GET.quoi == "variante" %}{% blocktrans with m=request.GET.nom_modele %}Ajouter une variante – {{ m }}{% endblocktrans %}{% if request.GET.generation or request.GET.phase %} <span class="text-gray-500 font-normal ml-2">{{ request.GET.generation }}{% if request.GET.phase %} · {% trans "phase" %} {{ request.GET.phase }}{% endif %}</span>{% endif %}
         {% else %}{% trans "Ajouter un modèle de voiture" %}{% endif %}
@@ -28,7 +28,7 @@
 
     {% if form.errors %}
         <div style="background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px;">
-            <strong>Erreurs :</strong>
+            <strong>{% trans "Erreurs" %} :</strong>
             <ul>
             {% for field in form %}
                 {% for error in field.errors %}
@@ -42,22 +42,7 @@
         </div>
     {% endif %}
 
-    <!-- Erreurs globales du formulaire -->
-    {% if form.errors %}
-        <div style="background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px;">
-            <strong>Erreurs :</strong>
-            <ul>
-            {% for field in form %}
-                {% for error in field.errors %}
-                    <li>{{ field.label }} : {{ error }}</li>
-                {% endfor %}
-            {% endfor %}
-            {% for error in form.non_field_errors %}
-                <li>{{ error }}</li>
-            {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
+
 
 
     <form method="post" class="flex flex-col space-y-4">
@@ -258,7 +243,7 @@
                     if (el) el.value = value || '';
                 }
             })
-            .catch(error => console.error('Erreur:', error));
+            .catch(error => console.error(error));
         });
     }
 </script>

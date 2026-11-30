@@ -83917,3 +83917,105 @@ msgid "%(n)s véhicule"
 msgid_plural "%(n)s véhicules"
 msgstr[0] "%(n)s vehicle"
 msgstr[1] "%(n)s vehicles"
+
+#: voiture/voiture_modele
+msgid "%(n)s portes"
+msgstr "%(n)s doors"
+
+#: voiture/voiture_modele
+msgid "%(p)s portes, %(n)s places"
+msgstr "%(p)s doors, %(n)s seats"
+
+#: voiture/voiture_modele
+msgid "0 portes"
+msgstr "0 doors"
+
+#: voiture/voiture_modele
+msgid "2 portes"
+msgstr "2 doors"
+
+#: voiture/voiture_modele
+msgid "3 portes"
+msgstr "3 doors"
+
+#: voiture/voiture_modele
+msgid "4 portes"
+msgstr "4 doors"
+
+#: voiture/voiture_modele
+msgid "5 portes"
+msgstr "5 doors"
+
+#: voiture/voiture_modele
+msgid "Audit"
+msgstr "Audit"
+
+#: voiture/voiture_modele
+msgid "En production"
+msgstr "In production"
+
+#: voiture/voiture_modele
+msgid "En vert : toujours en production."
+msgstr "In green: still in production."
+
+#: voiture/voiture_modele
+msgid "Informations du modèle"
+msgstr "Model information"
+
+#: voiture/voiture_modele
+msgid "Modifier le modèle :"
+msgstr "Edit model:"
+
+#: voiture/voiture_modele
+msgid "Relations"
+msgstr "Relations"
+
+#: voiture/voiture_modele
+msgid "Texte en vert"
+msgstr "Green text"
+
+#: voiture/voiture_modele
+msgid "modèle toujours en production."
+msgstr "model still in production."
+
+#: utilisateurs/securite_connexion
+msgid "Trop de tentatives. Connexion bloquée pendant %(n)s min. Vous pouvez aussi réinitialiser votre mot de passe (« Mot de passe oublié ? »)."
+msgstr "Too many attempts. Sign-in blocked for %(n)s min. You can also reset your password (“Forgot your password?”)."
+
+#: utilisateurs/securite_connexion
+msgid "CarsCosts – connexion temporairement bloquée"
+msgstr "CarsCosts – sign-in temporarily blocked"
+
+#: utilisateurs/securite_connexion
+msgid "Tentatives restantes : %(n)s."
+msgstr "Attempts remaining: %(n)s."
+
+#: utilisateurs/securite_connexion
+msgid "Le mot de passe de votre compte CarsCosts a été saisi correctement, mais un code de sécurité TOTP incorrect a été saisi %(n)s fois."
+msgstr "The password for your CarsCosts account was entered correctly, but an incorrect TOTP security code was entered %(n)s times."
+
+#: utilisateurs/securite_connexion
+msgid "Un mot de passe incorrect a été saisi %(n)s fois pour votre compte CarsCosts."
+msgstr "An incorrect password was entered %(n)s times for your CarsCosts account."
+
+#: utilisateurs/securite_connexion
+msgid "Par sécurité, la connexion à votre compte est bloquée pendant %(n)s minutes."
+msgstr "For security reasons, sign-in to your account is blocked for %(n)s minutes."
+
+#: utilisateurs/securite_connexion
+msgid "Si c'était vous, patientez ou réinitialisez votre mot de passe pour débloquer votre compte tout de suite :"
+msgstr "If this was you, wait or reset your password to unblock your account right away:"
+
+#: utilisateurs/securite_connexion
+msgid "Si ce n'était pas vous, votre mot de passe est probablement connu d'un tiers. Sécurisez immédiatement votre compte :"
+msgstr "If this wasn't you, your password is probably known to someone else. Secure your account immediately:"
+
+#: utilisateurs/securite_connexion
+msgid "Réinitialiser mon mot de passe"
+msgstr "Reset my password"
+
+#: utilisateurs/views.py
+msgid "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentative."
+msgid_plural "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentatives."
+msgstr[0] "The security code is incorrect or has expired. You have %(n)s attempt left."
+msgstr[1] "The security code is incorrect or has expired. You have %(n)s attempts left."

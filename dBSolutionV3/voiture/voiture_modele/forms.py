@@ -1,6 +1,6 @@
 from django import forms
 from django.core.exceptions import ValidationError
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_lazy
 from .models import VoitureModele
 from voiture.voiture_marque.models import VoitureMarque
 from datetime import date
@@ -14,22 +14,26 @@ class VoitureModeleForm(forms.ModelForm):
     ANNEE_CHOICES = [("", "—")] + [(i, str(i)) for i in range(1860, date.today().year + 1)]
 
     mois_debut = forms.ChoiceField(
+        label=gettext_lazy("Mois de début"),
         choices=MOIS_CHOICES,
         widget=forms.Select(attrs={"class": "form-select"}),
         required=False,
     )
     mois_fin = forms.ChoiceField(
+        label=gettext_lazy("Mois de fin"),
         choices=MOIS_CHOICES,
         widget=forms.Select(attrs={"class": "form-select"}),
         required=False,
     )
     annee_debut = forms.ChoiceField(
+        label=gettext_lazy("Année de début"),
         choices=ANNEE_CHOICES,
         widget=forms.Select(attrs={"class": "form-select"}),
         initial=2020,
         required=False,
     )
     annee_fin = forms.ChoiceField(
+        label=gettext_lazy("Année de fin"),
         choices= ANNEE_CHOICES,
         widget=forms.Select(attrs={"class": "form-select"}),
         initial=2026,
@@ -54,6 +58,24 @@ class VoitureModeleForm(forms.ModelForm):
             "annee_fin",
         ]
 
+        labels = {
+            "voiture_marque": gettext_lazy("Marque"),
+            "nom_modele": gettext_lazy("Modèle"),
+            "generation": gettext_lazy("Génération"),
+            "phase": gettext_lazy("Phase"),
+            "nom_variante": gettext_lazy("Variante"),
+            "nombre_portes": gettext_lazy("Nombre de portes"),
+            "nbre_places": gettext_lazy("Nombre de places"),
+            "taille_reservoir": gettext_lazy("Taille du réservoir en litres"),
+            "capacite_batterie": gettext_lazy("Capacité de la batterie en kWh"),
+        }
+        help_texts = {
+            "generation": gettext_lazy("Code génération / châssis (ex. R50, E46, Mk2)"),
+            "phase": gettext_lazy("Phase de production (ex. 1, 2, 3, Facelift, LCI)"),
+            "taille_reservoir": gettext_lazy("En litres"),
+            "capacite_batterie": gettext_lazy("Capacité batterie en kWh"),
+        }
+
         widgets = {
             "voiture_marque": forms.Select(attrs={"class": "form-select"}),
             "nom_modele": forms.TextInput(attrs={"class": "form-control"}),
@@ -77,6 +99,11 @@ class VoitureModeleForm(forms.ModelForm):
             )
         else:
             self.fields["voiture_marque"].queryset = VoitureMarque.objects.none()
+
+        # Libellés des portes traduits dans la langue de l'utilisateur
+        self.fields["nombre_portes"].choices = [("", "—")] + [
+            (valeur, _("%(n)s portes") % {"n": valeur}) for valeur, _libelle in VoitureModele._meta.get_field("nombre_portes").choices
+        ]
 
         # Batterie optionnelle
         self.fields["capacite_batterie"].required = False

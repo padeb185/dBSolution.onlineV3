@@ -40,19 +40,19 @@
                 onclick="window.location.href='{% url 'voiture_exemplaire:voiture_exemplaire' modele_id=modele.id %}'">
 
                 <div class="flex-1">
-                    <h2 class="text-lg font-semibold">{{ modele.nom_modele }}</h2>
+                    <h2 class="text-lg font-semibold {% if modele.en_production %}text-green-700{% endif %}">{{ modele.nom_modele }}</h2>
                     {% if modele.nom_variante %}
                         <p class="text-gray-600">{{ modele.nom_variante }}</p>
                     {% endif %}
                     <p class="text-gray-500">
-                        {{ modele.nombre_portes }} {% trans "portes" %}, {{ modele.nbre_places }} {% trans "places" %}
+                        {% blocktrans with p=modele.nombre_portes n=modele.nbre_places %}{{ p }} portes, {{ n }} places{% endblocktrans %}
                     </p>
                 </div>
 
                 <!-- Optionnel : petite image ou icône du modèle -->
                 <div class="flex-shrink-0">
                     <img src="{% static 'images/modele/default.png' %}"
-                         class="w-[65px] h-[65px] object-contain">
+                         class="w-[65px] h-[65px] object-contain" alt="{% trans 'Modèle' %}">
                 </div>
 
             </div>

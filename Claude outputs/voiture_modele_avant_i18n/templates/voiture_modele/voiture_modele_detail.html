@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="p-6 w-full ml-[-10px] mr-[10px]">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+       <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% with image_name=voiture_modele.nom_modele|slugify %}
+                 <img src="{% static 'images/marques/' %}{{ voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                 style="width:75px; margin-right:20px;"
+                 onerror="this.src='{% static 'images/marques/default.png' %}'">
+
+            {% endwith %}
+            <span>{% trans "Détails du modèle :" %}</span>
+            <span class="text-black-700">{{ voiture_modele.voiture_marque.nom_marque }} {{ voiture_modele.nom_modele }}</span>
+        </h1>
+    </div>
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+        <div class="mb-3 px-4 py-2 rounded border
+            {% if message.tags == 'success' %}
+                bg-green-100 text-green-800 border-green-300
+            {% else %}
+                bg-red-100 text-red-800 border-red-300
+            {% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    {% endif %}
+
+
+    <!-- Infos principales -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+        <!-- Informations générales -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2">
+                {% trans "Informations générales" %}
+            </h2>
+
+            <p>
+                <strong>{% trans "Marque" %} :</strong>
+                {{ voiture_modele.voiture_marque }}
+            </p>
+            <p>
+                <strong>{% trans "Modèle" %} :</strong>
+                {{ voiture_modele.nom_modele }}
+            </p>
+             <p>
+                <strong>{% trans "Variante" %} :</strong>
+                {{ voiture_modele.nom_variante }}
+            </p>
+            <p>
+                <strong>{% trans "Réservoir" %} :</strong>
+                {{ voiture_modele.taille_reservoir }}
+            </p>
+            <p>
+                <strong>{% trans "Batterie" %} :</strong>
+                {{ voiture_modele.capacite_batterie }}
+            </p>
+
+
+        </div>
+
+
+        <!-- Informations Peppol -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-4">
+                {% trans "Remarques" %}
+            </h2>
+
+            <p>
+                <strong>{% trans "Remarques" %} :</strong><br>
+                {{ voiture_modele.remarques }}
+            </p>
+        </div>
+    </div>
+
+    <div  class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <a href="{% url 'voiture_modele:modifier_voiture_modele' voiture_modele.id %}" class="block w-full">
+            <button type="button"
+                    class="w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+                {% trans "Modifier le modèle" %}
+            </button>
+        </a>
+    </div>
+
+    <!-- Métadonnées -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4">
+            {% trans "Métadonnées" %}
+        </h2>
+
+        <p>
+            <strong>{% trans "Créé le" %} :</strong>
+            {{ voiture_modele.created_at|date:"d/m/Y H:i" }}
+        </p>
+         <p>
+            <strong>{% trans "Mis à jour le" %} :</strong>
+            {{ voiture_modele.updated_at|date:"d/m/Y H:i" }}
+        </p>
+    </div>
+    <br>
+    <!-- Actions -->
+    <div>
+        <a href="{% url 'voiture_modele:voituremodele_list' %}" class="flex-1">
+              <button type="button" class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+                    {% trans "Retour à la liste des modèles" %}
+              </button>
+        </a>
+    </div>
+
+</div>
+{% endblock %}

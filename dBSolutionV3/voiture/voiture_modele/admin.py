@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 from .models import VoitureModele
 from .admin_forms import VoitureModeleAdminForm
 
@@ -43,12 +44,12 @@ class VoitureModeleAdmin(admin.ModelAdmin):
     )
 
     fieldsets = (
-        ("Relations", {
+        (_("Relations"), {
             "fields": (
                 "voiture_marque",
             )
         }),
-        ("Informations du modèle", {
+        (_("Informations du modèle"), {
             "fields": (
                 "nom_modele",
                 "generation",
@@ -63,7 +64,7 @@ class VoitureModeleAdmin(admin.ModelAdmin):
                 "taille_reservoir",
             )
         }),
-        ("Audit", {
+        (_("Audit"), {
             "fields": (
                 "created_at",
                 "updated_at",

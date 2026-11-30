@@ -9,12 +9,12 @@
        <h1 class="text-2xl font-bold flex items-center gap-4">
             {% with image_name=voiture_modele.nom_modele|slugify %}
                  <img src="{% static 'images/marques/' %}{{ voiture_modele.voiture_marque.nom_marque|lower }}.png"
-                 style="width:75px; margin-right:20px;"
+                 alt="{{ voiture_modele.voiture_marque.nom_marque }}" style="width:75px; margin-right:20px;"
                  onerror="this.src='{% static 'images/marques/default.png' %}'">
 
             {% endwith %}
             <span>{% trans "Détails du modèle :" %}</span>
-            <span class="text-black-700">{{ voiture_modele.voiture_marque.nom_marque }} {{ voiture_modele.nom_modele }}</span>
+            <span class="{% if voiture_modele.en_production %}text-green-700{% else %}text-black-700{% endif %}">{{ voiture_modele.voiture_marque.nom_marque }} {{ voiture_modele.nom_modele }}</span>
         </h1>
     </div>
     <!-- Messages -->
@@ -49,24 +49,36 @@
                 <strong>{% trans "Modèle" %} :</strong>
                 {{ voiture_modele.nom_modele }}
             </p>
+            <p>
+                <strong>{% trans "Génération" %} :</strong>
+                {{ voiture_modele.generation|default:"—" }}{% if voiture_modele.phase %} · {% blocktrans with p=voiture_modele.phase %}phase {{ p }}{% endblocktrans %}{% endif %}
+            </p>
              <p>
                 <strong>{% trans "Variante" %} :</strong>
-                {{ voiture_modele.nom_variante }}
+                {{ voiture_modele.nom_variante|default:"—" }}
+            </p>
+            <p>
+                <strong>{% trans "Production" %} :</strong>
+                <span class="{% if voiture_modele.en_production %}text-green-700 font-semibold{% endif %}">{{ voiture_modele.production }}</span>
+            </p>
+            <p>
+                <strong>{% trans "Portes / places" %} :</strong>
+                {{ voiture_modele.nombre_portes|default:"—" }} / {{ voiture_modele.nbre_places|default:"—" }}
             </p>
             <p>
                 <strong>{% trans "Réservoir" %} :</strong>
-                {{ voiture_modele.taille_reservoir }}
+                {% if voiture_modele.taille_reservoir %}{{ voiture_modele.taille_reservoir|floatformat:"-1" }} L{% else %}—{% endif %}
             </p>
             <p>
                 <strong>{% trans "Batterie" %} :</strong>
-                {{ voiture_modele.capacite_batterie }}
+                {% if voiture_modele.capacite_batterie %}{{ voiture_modele.capacite_batterie }} kWh{% else %}—{% endif %}
             </p>
 
 
         </div>
 
 
-        <!-- Informations Peppol -->
+        <!-- Remarques -->
         <div class="bg-white shadow-md rounded-lg p-6">
             <h2 class="text-lg font-semibold mb-4">
                 {% trans "Remarques" %}
@@ -74,7 +86,7 @@
 
             <p>
                 <strong>{% trans "Remarques" %} :</strong><br>
-                {{ voiture_modele.remarques }}
+                {{ voiture_modele.remarques|default:"—"|linebreaksbr }}
             </p>
         </div>
     </div>

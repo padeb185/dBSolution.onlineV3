@@ -292,8 +292,12 @@
                     {% endif %}
                 </div>
 
+                <!-- Désactivé pendant la saisie du code à 6 chiffres (envoi automatique) et pendant un blocage -->
                 <button
                     type="submit"
+                    id="btn-connexion"
+                    {% if bloque or afficher_totp or form.totp_code.errors %}disabled{% endif %}
+                    data-bloque="{{ bloque|default:0 }}"
                     class="
                         w-full
                         bg-blue-600
@@ -303,6 +307,9 @@
                         hover:bg-blue-700
                         transition
                         duration-300
+                        disabled:opacity-50
+                        disabled:cursor-not-allowed
+                        disabled:hover:bg-blue-600
                     "
                 >
                     {% trans "Se connecter" %}
@@ -329,12 +336,28 @@
     const blocTotp = document.getElementById("bloc-totp");
     const totp = document.getElementById("id_totp_code");
     const statut = document.getElementById("statut-identifiants");
+    const bouton = document.getElementById("btn-connexion");
     if (!email || !password || !blocTotp) return;
+
+    // Bouton « Se connecter » : désactivé quand le champ du code à 6 chiffres est visible
+    // (le formulaire part tout seul au 6e chiffre) et pendant un blocage pour trop de tentatives.
+    let finBlocage = 0, minuteurBlocage = null;
+    function majBouton() {
+        if (!bouton) return;
+        const totpVisible = !blocTotp.classList.contains("hidden");
+        bouton.disabled = Date.now() < finBlocage || (totpVisible && (!totp || totp.value.length < 6));
+    }
+    function bloquer(secondes) {
+        finBlocage = Date.now() + secondes * 1000;
+        clearTimeout(minuteurBlocage);
+        minuteurBlocage = setTimeout(function () { finBlocage = 0; derniereRequete = ""; majBouton(); }, secondes * 1000 + 500);
+        majBouton();
+    }
 
     const URL_VERIFIER = "{% url 'connexion_verifier' %}";
     const csrf = document.querySelector("[name=csrfmiddlewaretoken]").value;
-    let minuteur = null;
     let derniereRequete = "";
+    if (bouton && Number(bouton.dataset.bloque) > 0) bloquer(Number(bouton.dataset.bloque));
 
     function afficherStatut(texte, couleur) {
         statut.textContent = texte || "";
@@ -366,7 +389,11 @@
             if (cle !== email.value.trim() + "\u0000" + password.value) return; // saisie modifiée entre-temps
             if (rep.ok && rep.totp) {
                 blocTotp.classList.remove("hidden");
-                afficherStatut("{{ _('Identifiants corrects : entrez votre code TOTP.')|escapejs }}", "text-green-700");
+                let texte = "{{ _('Identifiants corrects : entrez votre code TOTP.')|escapejs }}";
+                if (rep.essais_totp !== null && rep.essais_totp < {{ limite_totp|default:5 }}) {
+                    texte += " " + "{{ _('Tentatives restantes : %(n)s.')|escapejs }}".replace("%(n)s", rep.essais_totp);
+                }
+                afficherStatut(texte, "text-green-700");
                 totp.focus();
             } else if (rep.ok) {
                 blocTotp.classList.add("hidden");
@@ -374,26 +401,38 @@
             } else {
                 blocTotp.classList.add("hidden");
                 afficherStatut(rep.message, "text-red-700");
+                if (rep.bloque) bloquer(rep.secondes || 900);
             }
+            majBouton();
         })
         .catch(() => { derniereRequete = ""; });
     }
 
-    // Vérifie après une courte pause de frappe, ou en quittant le champ mot de passe
-    function programmer() {
-        clearTimeout(minuteur);
-        minuteur = setTimeout(verifier, 700);
+    // Vérifie en quittant le champ (et non à chaque pause de frappe : chaque mot de passe incorrect
+    // compte comme une tentative). Toute modification masque le code TOTP déjà demandé.
+    function modifie() {
+        if (!blocTotp.classList.contains("hidden")) {
+            blocTotp.classList.add("hidden");
+            afficherStatut("", "");
+        }
+        majBouton();
     }
-    email.addEventListener("input", programmer);
-    password.addEventListener("input", programmer);
+    email.addEventListener("input", modifie);
+    password.addEventListener("input", modifie);
     password.addEventListener("blur", verifier);
-    email.addEventListener("blur", verifier);
+    email.addEventListener("blur", function () { if (password.value) verifier(); });
+
+    majBouton();
 
     // Code TOTP : chiffres uniquement, envoi automatique à 6 chiffres
     if (totp) {
         totp.addEventListener("input", function () {
             totp.value = totp.value.replace(/\D/g, "").slice(0, 6);
-            if (totp.value.length === 6 && password.value) totp.form.requestSubmit();
+            majBouton();
+            if (totp.value.length === 6 && password.value && Date.now() >= finBlocage) {
+                bouton && (bouton.disabled = true);  // pas de double envoi
+                totp.form.requestSubmit();
+            }
         });
     }
 })();

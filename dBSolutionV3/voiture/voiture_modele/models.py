@@ -2,7 +2,7 @@ import uuid
 from django.core.exceptions import ValidationError
 from django.db import models
 from societe.models import Societe
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django.db import models
 from django.db.models import Q, F
 from django.utils.timezone import now
@@ -12,11 +12,11 @@ from django.utils.timezone import now
 
 
 class NombrePortes(models.IntegerChoices):
-    ZERO = 0, "0 portes"
-    DEUX = 2, "2 portes"
-    TROIS = 3, "3 portes"
-    QUATRE = 4, "4 portes"
-    CINQ = 5, "5 portes"
+    ZERO = 0, _("0 portes")
+    DEUX = 2, _("2 portes")
+    TROIS = 3, _("3 portes")
+    QUATRE = 4, _("4 portes")
+    CINQ = 5, _("5 portes")
 
 
 
@@ -108,6 +108,17 @@ class VoitureModele(models.Model):
         return " ".join(
             p for p in (self.nom_modele, self.generation, self.phase and f"Ph.{self.phase}", self.nom_variante) if p
         )
+
+    @property
+    def en_production(self):
+        """Toujours produit : début de production connu et pas d'année de fin."""
+        return bool(self.annee_debut and not self.annee_fin)
+
+    @property
+    def production(self):
+        """« 03/2019 → 12/2023 », « 03/2019 → en production » ou « — »."""
+        from .arborescence import production
+        return production(self.mois_debut, self.annee_debut, self.mois_fin, self.annee_fin)
 
     def clean(self):
         super().clean()

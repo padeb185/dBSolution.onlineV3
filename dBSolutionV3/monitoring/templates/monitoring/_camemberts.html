@@ -1,0 +1,14 @@
+{% load i18n %}{# Camemberts CPU / mémoire / disque : complètent les jauges (mêmes mesures, mises à jour toutes les 15 s) #}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+    {% for c in camemberts %}
+    <div class="bg-white shadow-md rounded-lg p-5">
+        <h3 class="text-sm font-semibold text-gray-600 mb-2">{{ c.titre }}</h3>
+        <div class="relative mx-auto" style="height:180px; max-width:220px">
+            <canvas id="camembert-{{ c.cle }}" data-cle="{{ c.cle }}" data-pourcent="{{ c.pourcent|default_if_none:''|stringformat:'s' }}"
+                    data-orange="{{ c.orange }}" data-rouge="{{ c.rouge }}"
+                    data-libelle-utilise="{{ c.libelle_utilise }}" data-libelle-libre="{{ c.libelle_libre }}"></canvas>
+        </div>
+        <p class="text-xs text-gray-500 mt-2 text-center" id="camembert-{{ c.cle }}-detail">{{ c.detail }}</p>
+    </div>
+    {% endfor %}
+</div>

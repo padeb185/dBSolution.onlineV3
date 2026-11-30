@@ -33,7 +33,7 @@ from django.dispatch import receiver
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from .forms import PaieUtilisateurForm
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, ngettext
 from django.contrib.auth import get_user_model, login
 from django.utils.translation import get_language
 from django_tenants.utils import get_public_schema_name
@@ -1083,8 +1083,18 @@ def connexion_globale_view(request):
         or ""
     ).strip()
 
+    from . import securite_connexion as sc
+    from .views_connexion import message_blocage
+
+    # Trop de tentatives : connexion refusée sans vérifier les identifiants
+    bloque = sc.secondes_blocage(request, email)
+    if bloque:
+        messages.error(request, message_blocage(bloque))
+        return render(request, "utilisateurs/connexion_globale.html", {"form": form, "bloque": bloque})
+
     utilisateur = None
     societe = None
+    echec_identifiants = False
 
     schema_name = ""
     societe_id = ""
@@ -1119,11 +1129,15 @@ def connexion_globale_view(request):
             erreur = _(
                 "Adresse e-mail ou mot de passe incorrect."
             )
+            sc.echec_email(request, email, password)
+            echec_identifiants = True
 
         elif not utilisateur.check_password(password):
             erreur = _(
                 "Adresse e-mail ou mot de passe incorrect."
             )
+            sc.echec_mot_de_passe(request, utilisateur, password)
+            echec_identifiants = True
 
         elif not utilisateur.is_active:
             erreur = _(
@@ -1223,9 +1237,10 @@ def connexion_globale_view(request):
     # -------------------------------------------------
 
     if erreur:
+        bloque = sc.secondes_blocage(request, email) if echec_identifiants else 0
         messages.error(
             request,
-            erreur,
+            message_blocage(bloque) if bloque else erreur,
         )
 
         return render(
@@ -1233,8 +1248,12 @@ def connexion_globale_view(request):
             "utilisateurs/connexion_globale.html",
             {
                 "form": form,
+                "bloque": bloque,
             },
         )
+
+    # Mot de passe correct : le compteur des mots de passe repart de zéro
+    sc.mot_de_passe_valide(email)
 
     langue = get_langue_active()
 
@@ -1292,12 +1311,28 @@ def connexion_globale_view(request):
         )
 
     if not totp_valide:
+        with schema_context(public_schema_name):
+            restants = sc.echec_totp(request, utilisateur)
+
+        if not restants:
+            bloque = sc.secondes_blocage(request, email)
+            messages.error(request, message_blocage(bloque))
+            return render(
+                request,
+                "utilisateurs/connexion_globale.html",
+                {
+                    "form": form,
+                    "bloque": bloque,
+                },
+            )
+
         messages.error(
             request,
-            _(
-                "Le code de sécurité est incorrect "
-                "ou a expiré."
-            ),
+            ngettext(
+                "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentative.",
+                "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentatives.",
+                restants,
+            ) % {"n": restants},
         )
 
         return render(
@@ -1312,6 +1347,8 @@ def connexion_globale_view(request):
     # -------------------------------------------------
     # Connexion Django
     # -------------------------------------------------
+
+    sc.reussite(request, email)
 
     login(
         request,

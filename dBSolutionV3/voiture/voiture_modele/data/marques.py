@@ -76,7 +76,6 @@ MARQUES = [
     'Cartercar',
     'Case',
     'Caterham',
-    'Caterham 7',
     'CG',
     'Chalmers',
     'Chandler',

@@ -72,6 +72,25 @@ def _alertes(etat, base, total):
     return alertes
 
 
+def _camemberts(etat):
+    """Données des camemberts CPU / mémoire / disque (mêmes seuils que les jauges)."""
+    from django.template.defaultfilters import filesizeformat as taille
+    m, d, s = etat["memoire"], etat["disque"], etat["systeme"]
+    ram = (_("%(u)s utilisés · %(l)s disponibles sur %(t)s") % {"u": taille(m["utilisee"]), "l": taille(m["disponible"]), "t": taille(m["total"])}
+           if m["total"] else "")
+    disque = (_("%(u)s utilisés · %(l)s libres sur %(t)s") % {"u": taille(d["utilise"]), "l": taille(d["libre"]), "t": taille(d["total"])}
+              if d["total"] else "")
+    cpu = _("%(n)s cœurs") % {"n": s.get("cpu_coeurs")} if s.get("cpu_coeurs") else ""
+    return [
+        {"cle": "cpu", "titre": _("CPU"), "pourcent": etat["cpu"], "orange": 70, "rouge": 85,
+         "libelle_utilise": _("Utilisé"), "libelle_libre": _("Inactif"), "detail": cpu},
+        {"cle": "ram", "titre": _("Mémoire (RAM)"), "pourcent": m["pourcent"], "orange": 75, "rouge": 90,
+         "libelle_utilise": _("Utilisée"), "libelle_libre": _("Disponible"), "detail": ram},
+        {"cle": "disque", "titre": _("Disque"), "pourcent": d["pourcent"], "orange": 75, "rouge": 85,
+         "libelle_utilise": _("Utilisé"), "libelle_libre": _("Libre"), "detail": disque},
+    ]
+
+
 # ==================================================================
 # TOUS LES TENANTS
 # ==================================================================
@@ -121,6 +140,7 @@ def tableau(request):
         "total": total, "total_1h": total_1h,
         "lignes": lignes,
         "alertes": _alertes(etat, base, total_1h),
+        "camemberts": _camemberts(etat),
         "graphiques": {"serveur": activite.serie_serveur(p), "trafic": serie_t},
         "en_ligne_minutes": activite.EN_LIGNE_MINUTES,
     })
@@ -200,6 +220,10 @@ def donnees_api(request):
         "ram": etat["memoire"]["pourcent"], "ram_utilisee": etat["memoire"]["utilisee"],
         "swap": etat["memoire"]["swap_pourcent"], "disque": etat["disque"]["pourcent"],
         "app_memoire": etat["app_memoire"],
+        # Détails en octets pour les camemberts (CPU / mémoire / disque)
+        "ram_total": etat["memoire"]["total"], "ram_disponible": etat["memoire"]["disponible"],
+        "disque_utilise": etat["disque"]["utilise"], "disque_libre": etat["disque"]["libre"],
+        "disque_total": etat["disque"]["total"], "cpu_coeurs": etat["systeme"].get("cpu_coeurs"),
         "en_ligne": cx["en_ligne"], "connectes": cx["connectes"],
         "par_tenant": cx["par_tenant"],
     }

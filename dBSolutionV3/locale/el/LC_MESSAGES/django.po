@@ -84381,3 +84381,105 @@ msgid "%(n)s véhicule"
 msgid_plural "%(n)s véhicules"
 msgstr[0] "%(n)s όχημα"
 msgstr[1] "%(n)s οχήματα"
+
+#: voiture/voiture_modele
+msgid "%(n)s portes"
+msgstr "%(n)s πόρτες"
+
+#: voiture/voiture_modele
+msgid "%(p)s portes, %(n)s places"
+msgstr "%(p)s πόρτες, %(n)s θέσεις"
+
+#: voiture/voiture_modele
+msgid "0 portes"
+msgstr "0 πόρτες"
+
+#: voiture/voiture_modele
+msgid "2 portes"
+msgstr "2 πόρτες"
+
+#: voiture/voiture_modele
+msgid "3 portes"
+msgstr "3 πόρτες"
+
+#: voiture/voiture_modele
+msgid "4 portes"
+msgstr "4 πόρτες"
+
+#: voiture/voiture_modele
+msgid "5 portes"
+msgstr "5 πόρτες"
+
+#: voiture/voiture_modele
+msgid "Audit"
+msgstr "Έλεγχος"
+
+#: voiture/voiture_modele
+msgid "En production"
+msgstr "Σε παραγωγή"
+
+#: voiture/voiture_modele
+msgid "En vert : toujours en production."
+msgstr "Με πράσινο: ακόμη σε παραγωγή."
+
+#: voiture/voiture_modele
+msgid "Informations du modèle"
+msgstr "Στοιχεία μοντέλου"
+
+#: voiture/voiture_modele
+msgid "Modifier le modèle :"
+msgstr "Επεξεργασία μοντέλου:"
+
+#: voiture/voiture_modele
+msgid "Relations"
+msgstr "Σχέσεις"
+
+#: voiture/voiture_modele
+msgid "Texte en vert"
+msgstr "Πράσινο κείμενο"
+
+#: voiture/voiture_modele
+msgid "modèle toujours en production."
+msgstr "μοντέλο ακόμη σε παραγωγή."
+
+#: utilisateurs/securite_connexion
+msgid "Trop de tentatives. Connexion bloquée pendant %(n)s min. Vous pouvez aussi réinitialiser votre mot de passe (« Mot de passe oublié ? »)."
+msgstr "Πάρα πολλές προσπάθειες. Η σύνδεση έχει αποκλειστεί για %(n)s λεπτά. Μπορείτε επίσης να επαναφέρετε τον κωδικό σας («Ξεχάσατε τον κωδικό;»)."
+
+#: utilisateurs/securite_connexion
+msgid "CarsCosts – connexion temporairement bloquée"
+msgstr "CarsCosts – η σύνδεση αποκλείστηκε προσωρινά"
+
+#: utilisateurs/securite_connexion
+msgid "Tentatives restantes : %(n)s."
+msgstr "Υπολειπόμενες προσπάθειες: %(n)s."
+
+#: utilisateurs/securite_connexion
+msgid "Le mot de passe de votre compte CarsCosts a été saisi correctement, mais un code de sécurité TOTP incorrect a été saisi %(n)s fois."
+msgstr "Ο κωδικός πρόσβασης του λογαριασμού σας CarsCosts καταχωρίστηκε σωστά, αλλά καταχωρίστηκε %(n)s φορές λανθασμένος κωδικός ασφαλείας TOTP."
+
+#: utilisateurs/securite_connexion
+msgid "Un mot de passe incorrect a été saisi %(n)s fois pour votre compte CarsCosts."
+msgstr "Καταχωρίστηκε %(n)s φορές λανθασμένος κωδικός πρόσβασης για τον λογαριασμό σας CarsCosts."
+
+#: utilisateurs/securite_connexion
+msgid "Par sécurité, la connexion à votre compte est bloquée pendant %(n)s minutes."
+msgstr "Για λόγους ασφαλείας, η σύνδεση στον λογαριασμό σας έχει αποκλειστεί για %(n)s λεπτά."
+
+#: utilisateurs/securite_connexion
+msgid "Si c'était vous, patientez ou réinitialisez votre mot de passe pour débloquer votre compte tout de suite :"
+msgstr "Αν ήσασταν εσείς, περιμένετε ή επαναφέρετε τον κωδικό σας για να ξεμπλοκάρετε αμέσως τον λογαριασμό σας:"
+
+#: utilisateurs/securite_connexion
+msgid "Si ce n'était pas vous, votre mot de passe est probablement connu d'un tiers. Sécurisez immédiatement votre compte :"
+msgstr "Αν δεν ήσασταν εσείς, ο κωδικός σας είναι πιθανότατα γνωστός σε τρίτο. Ασφαλίστε αμέσως τον λογαριασμό σας:"
+
+#: utilisateurs/securite_connexion
+msgid "Réinitialiser mon mot de passe"
+msgstr "Επαναφορά του κωδικού μου"
+
+#: utilisateurs/views.py
+msgid "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentative."
+msgid_plural "Le code de sécurité est incorrect ou a expiré. Il vous reste %(n)s tentatives."
+msgstr[0] "Ο κωδικός ασφαλείας είναι λανθασμένος ή έχει λήξει. Σας απομένει %(n)s προσπάθεια."
+msgstr[1] "Ο κωδικός ασφαλείας είναι λανθασμένος ή έχει λήξει. Σας απομένουν %(n)s προσπάθειες."

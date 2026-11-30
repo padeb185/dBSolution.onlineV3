@@ -10,8 +10,8 @@
     <h1 class="text-2xl font-bold mb-6 flex items-center gap-4">
         <img src="{% static 'images/marques/' %}{{ voiture_modele.voiture_marque.nom_marque|lower }}.png"
              style="width:75px; margin-right:20px;"
-             onerror="this.src='{% static 'images/marques/default.png' %}'">
-        {% trans "Modifier le modèle:" %} {{ voiture_modele.nom_modele }} {{voiture_modele.nom_variante }}
+             alt="{{ voiture_modele.voiture_marque.nom_marque }}" onerror="this.src='{% static 'images/marques/default.png' %}'">
+        <span class="{% if voiture_modele.en_production %}text-green-700{% endif %}">{% trans "Modifier le modèle :" %} {{ voiture_modele.nom_modele }} {{ voiture_modele.nom_variante|default:"" }}</span>
     </h1>
 
      <!-- Messages -->
@@ -30,7 +30,7 @@
 
     {% if form.errors %}
         <div style="background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px;">
-            <strong>Erreurs :</strong>
+            <strong>{% trans "Erreurs" %} :</strong>
             <ul>
             {% for field in form %}
                 {% for error in field.errors %}
@@ -54,6 +54,7 @@
                 <div class="mb-4">
                     <label class="block font-semibold mb-1">{{ field.label }}</label>
                     {{ field|add_class:"input" }}
+                    {% if field.help_text %}<p class="text-gray-500 text-xs mt-1">{{ field.help_text }}</p>{% endif %}
                     {% if field.errors %}
                         <p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>
                     {% endif %}

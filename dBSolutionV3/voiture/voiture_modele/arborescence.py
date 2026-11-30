@@ -68,6 +68,7 @@ def arborescence(marque, modeles):
             ph["cle_tri"] = _cle_debut(debut)
             libelle = " · ".join(x for x in (ph["generation"], _("phase %(p)s") % {"p": ph["phase"]} if ph["phase"] else "") if x)
             ph["libelle"] = libelle or _("Génération / phase non précisée")
+            ph["en_production"] = any(v["en_production"] for v in ph["variantes"])
             ph["variantes"].sort(key=lambda v: (_cle_debut(v["objet"]), v["nom"].lower()))
             phases.append(ph)
         phases.sort(key=lambda p: p["cle_tri"])
@@ -78,5 +79,6 @@ def arborescence(marque, modeles):
         fin = None if en_cours else max(tous, key=lambda o: (o.annee_fin or 0, o.mois_fin or 0))
         mod["production"] = production(debut.mois_debut, debut.annee_debut,
                                        fin.mois_fin if fin else None, fin.annee_fin if fin else None)
+        mod["en_production"] = any(p["en_production"] for p in phases)
         resultat.append(mod)
     return resultat

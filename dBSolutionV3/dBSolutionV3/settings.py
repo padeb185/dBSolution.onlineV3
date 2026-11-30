@@ -400,6 +400,20 @@ AUTHENTICATION_BACKENDS = [
 
 
 LOGIN_URL = "/fr/connexion/"
+
+# Caches : « default » = cache mémoire par processus (comportement Django par défaut) ;
+# « securite » = cache sur disque partagé par tous les workers gunicorn / daphne du serveur,
+# pour compter les tentatives de connexion (utilisateurs/securite_connexion.py).
+import tempfile as _tempfile
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
+    "securite": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": os.environ.get("CACHE_SECURITE_DIR", os.path.join(_tempfile.gettempdir(), "carscosts_securite")),
+        "TIMEOUT": 24 * 3600,
+        "OPTIONS": {"MAX_ENTRIES": 20000},
+    },
+}
 LOGOUT_REDIRECT_URL = "/fr/connexion/"
 LOGIN_REDIRECT_URL = 'home'
 

@@ -38,6 +38,7 @@
     {% blocktrans asvar d_disque with l=etat.disque.libre|filesizeformat t=etat.disque.total|filesizeformat %}{{ l }} libres sur {{ t }}{% endblocktrans %}
     {% include "monitoring/_jauge.html" with titre=_("Disque") cle="disque" valeur=etat.disque.pourcent seuils="75,85" detail=d_disque %}
 </div>
+{% include "monitoring/_camemberts.html" %}
 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
     {% blocktrans asvar v_charge with a=etat.charge.1|default_if_none:"—" b=etat.charge.5|default_if_none:"—" c=etat.charge.15|default_if_none:"—" %}{{ a }} / {{ b }} / {{ c }}{% endblocktrans %}
     {% include "monitoring/_carte.html" with titre=_("Charge 1 / 5 / 15 min") cle="charge" valeur=v_charge detail=d_cpu %}

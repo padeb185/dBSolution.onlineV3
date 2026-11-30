@@ -1,0 +1,16 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with prenom=user.prenom %}Bonjour {{ prenom }},{% endblocktrans %}
+
+{% if raison == "totp" %}{% blocktrans with n=essais %}Le mot de passe de votre compte CarsCosts a été saisi correctement, mais un code de sécurité TOTP incorrect a été saisi {{ n }} fois.{% endblocktrans %}{% else %}{% blocktrans with n=essais %}Un mot de passe incorrect a été saisi {{ n }} fois pour votre compte CarsCosts.{% endblocktrans %}{% endif %}
+{% blocktrans with n=minutes %}Par sécurité, la connexion à votre compte est bloquée pendant {{ n }} minutes.{% endblocktrans %}
+
+{% trans "Date et heure" %} : {{ quand|date:"d/m/Y H:i" }}
+{% trans "Adresse IP" %} : {{ ip }}
+{% trans "Navigateur" %} : {{ navigateur }}
+
+{% trans "Si c'était vous, patientez ou réinitialisez votre mot de passe pour débloquer votre compte tout de suite :" %}
+{{ lien_reinitialisation }}
+{% if lien_pas_moi %}
+{% trans "Si ce n'était pas vous, votre mot de passe est probablement connu d'un tiers. Sécurisez immédiatement votre compte :" %}
+{{ lien_pas_moi }}
+{% endif %}
+CarsCosts{% endautoescape %}
