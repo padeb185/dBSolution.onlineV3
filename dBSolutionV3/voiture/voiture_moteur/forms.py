@@ -37,6 +37,9 @@ class MoteurVoitureForm(forms.ModelForm):
             "couple_tr_min": _("Couple (tr/min)"),
             "quantite_huile_l": _("Quantité d'huile (L)"),
             "intervalle_km_entretien": _("Intervalle entretien (km)"),
+            "alesage_mm": _("Alésage (mm)"),
+            "course_mm": _("Course (mm)"),
+            "taux_compression": _("Taux de compression"),
         }
 
         widgets = {

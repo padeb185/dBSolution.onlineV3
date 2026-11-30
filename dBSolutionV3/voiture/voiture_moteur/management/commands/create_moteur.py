@@ -83,6 +83,10 @@ class Command(BaseCommand):
         for motoriste, liste in donnees.items():
             for d in liste:
                 specs = {k: d[k] for k in SPECS}
+                # Cotes facultatives des données : alésage, course (mm), taux de compression
+                for k in ("alesage_mm", "course_mm", "taux_compression"):
+                    if d.get(k) is not None:
+                        specs[k] = Decimal(str(d[k]))
                 if specs["quantite_huile_l"] is not None:
                     specs["quantite_huile_l"] = Decimal(str(specs["quantite_huile_l"])).quantize(Decimal("0.01"))
                 tous = MoteurVoiture.objects.filter(motoriste__iexact=motoriste, code_moteur__iexact=d["code_moteur"])

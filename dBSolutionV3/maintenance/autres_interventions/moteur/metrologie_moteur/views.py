@@ -237,6 +237,20 @@ def metrologie_form_view(request, exemplaire_id):
                 nouveau.nombre_manetons = nouveau.nombre_tourillons = None   # recalculés selon l'architecture
             if moteur.cylindree_l:
                 nouveau.cylindree_constructeur_cm3 = (Decimal(str(moteur.cylindree_l)) * 1000).quantize(Decimal("0.1"))
+            # Cotes constructeur du moteur : alésage × course et taux de compression
+            if getattr(moteur, "alesage_mm", None):
+                nouveau.alesage_nominal = moteur.alesage_mm
+            if getattr(moteur, "course_mm", None):
+                nouveau.course_nominale = moteur.course_mm
+            if getattr(moteur, "taux_compression", None):
+                nouveau.taux_compression_constructeur = moteur.taux_compression
+            # Une seule cote connue + cylindrée : l'autre est calculée (π/4 × D² × C × n)
+            if nouveau.cylindree_constructeur_cm3 and nouveau.nombre_cylindres and \
+                    bool(nouveau.alesage_nominal) != bool(nouveau.course_nominale):
+                from .models import calcul_cylindree
+                d, c, _v = calcul_cylindree(nouveau.alesage_nominal, nouveau.course_nominale,
+                                            nouveau.cylindree_constructeur_cm3, nouveau.nombre_cylindres)
+                nouveau.alesage_nominal, nouveau.course_nominale = d, c
         nouveau.assign_technicien(request.user)
         # Manetons et tourillons selon l'architecture (en ligne 4 cyl. : 4 / 5, V8 : 4 / 5), sauf nombres repris
         n = nouveau.nombre_cylindres or 4

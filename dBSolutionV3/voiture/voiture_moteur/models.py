@@ -80,6 +80,14 @@ class MoteurVoiture(models.Model):
     puissance_tr_min = models.IntegerField(verbose_name="Puissance à (tr/min)", null=True, blank=True)
     couple_nm = models.IntegerField(null=True, blank=True)
     couple_tr_min = models.PositiveIntegerField(verbose_name="Couple à (tr/min)", null=True, blank=True)
+    # Cotes constructeur (reprises automatiquement dans la métrologie moteur)
+    alesage_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
+                                     verbose_name=_("Alésage (mm)"))
+    course_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
+                                    verbose_name=_("Course (mm)"))
+    taux_compression = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
+                                           verbose_name=_("Taux de compression"),
+                                           help_text=_("Exemple : 10,5 pour 10,5:1"))
     qualite_huile = models.CharField(max_length=25, choices=HuileEtat.choices, default=HuileEtat.ZERO_30,verbose_name=_("Qualité d'huile"))
     quantite_huile_l = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
 
@@ -132,6 +140,7 @@ class MoteurVoiture(models.Model):
                     "distribution", "nombre_cylindres", "architecture", "puissance_ch",
                     "puissance_tr_min", "couple_nm", "couple_tr_min",
                     "qualite_huile", "quantite_huile_l", "intervalle_km_entretien",
+                    "alesage_mm", "course_mm", "taux_compression",
                 ]
 
                 for champ in champs_a_copier:

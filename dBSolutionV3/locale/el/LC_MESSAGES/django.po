@@ -84940,3 +84940,9 @@ msgstr "30000 km"
 
 msgid "Ce modèle n'appartient pas à la marque choisie."
 msgstr "Αυτό το μοντέλο δεν ανήκει στη μάρκα που επιλέξατε."
+
+msgid "Alésage × course"
+msgstr "Διάμετρος × διαδρομή"
+
+msgid "Exemple : 10,5 pour 10,5:1"
+msgstr "Παράδειγμα: 10,5 για 10,5:1"

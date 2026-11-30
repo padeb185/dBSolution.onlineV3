@@ -84865,3 +84865,9 @@ msgstr "30000 km"
 
 msgid "Ce modèle n'appartient pas à la marque choisie."
 msgstr "Este modelo no pertenece a la marca elegida."
+
+msgid "Alésage × course"
+msgstr "Diámetro × carrera"
+
+msgid "Exemple : 10,5 pour 10,5:1"
+msgstr "Ejemplo: 10,5 para 10,5:1"

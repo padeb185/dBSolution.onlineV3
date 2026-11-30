@@ -90,6 +90,14 @@
                 {% else %}—{% endif %}
             </p>
             <p>
+                <strong>{% trans "Alésage × course" %} :</strong>
+                {% if moteur.alesage_mm or moteur.course_mm %}{{ moteur.alesage_mm|floatformat:"-2"|default:"?" }} × {{ moteur.course_mm|floatformat:"-2"|default:"?" }} mm{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Taux de compression" %} :</strong>
+                {% if moteur.taux_compression %}{{ moteur.taux_compression|floatformat:"-1" }}:1{% else %}—{% endif %}
+            </p>
+            <p>
                 <strong>{% trans "Qualité d'huile" %} :</strong>
                 {{ moteur.get_qualite_huile_display|default:"—" }}
             </p>

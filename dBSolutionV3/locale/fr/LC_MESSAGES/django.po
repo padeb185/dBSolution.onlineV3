@@ -81919,3 +81919,12 @@ msgstr "30000 km"
 
 msgid "Ce modèle n'appartient pas à la marque choisie."
 msgstr "Ce modèle n'appartient pas à la marque choisie."
+
+msgid "Alésage × course"
+msgstr "Alésage × course"
+
+msgid "Taux de compression"
+msgstr "Taux de compression"
+
+msgid "Exemple : 10,5 pour 10,5:1"
+msgstr "Exemple : 10,5 pour 10,5:1"
