@@ -87,6 +87,12 @@ class Command(BaseCommand):
                 for k in ("alesage_mm", "course_mm", "taux_compression"):
                     if d.get(k) is not None:
                         specs[k] = Decimal(str(d[k]))
+                if specs.get("alesage_mm") is None:
+                    from voiture.voiture_moteur.data.cotes import cotes_pour
+                    r = cotes_pour(motoriste, d["code_moteur"], d.get("cylindree_l"), d.get("nombre_cylindres"),
+                                   d.get("carburant"))
+                    if r:
+                        specs["alesage_mm"], specs["course_mm"] = Decimal(str(r[0])), Decimal(str(r[1]))
                 if specs["quantite_huile_l"] is not None:
                     specs["quantite_huile_l"] = Decimal(str(specs["quantite_huile_l"])).quantize(Decimal("0.01"))
                 tous = MoteurVoiture.objects.filter(motoriste__iexact=motoriste, code_moteur__iexact=d["code_moteur"])

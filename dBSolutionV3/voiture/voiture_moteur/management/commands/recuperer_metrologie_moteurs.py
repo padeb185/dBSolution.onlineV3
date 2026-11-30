@@ -4,7 +4,7 @@ Récupère la métrologie constructeur (alésage, course, taux de compression) d
 Sources, dans l'ordre :
   1. les métrologies moteur déjà enregistrées (cotes constructeur saisies : alésage, course, taux) ;
   2. un fichier CSV  (--csv fichier.csv : motoriste;code_moteur;alesage_mm;course_mm;taux_compression) ;
-  3. le référentiel voiture/voiture_moteur/data/cotes.py ;
+  3. le référentiel voiture/voiture_moteur/data/cotes.py (familles de moteurs : EA888, B48, K9K, DV6…) ;
   4. les moteurs de même motoriste + code moteur (une fiche renseignée complète les autres) ;
   5. une seule cote connue + cylindrée + nombre de cylindres : l'autre est calculée.
 Seuls les champs vides sont remplis, sauf avec --ecraser.
@@ -22,7 +22,7 @@ from django.db import transaction
 from django_tenants.utils import get_public_schema_name, tenant_context
 
 from societe.models import Societe
-from voiture.voiture_moteur.data.cotes import COTES
+from voiture.voiture_moteur.data.cotes import cotes_pour
 from voiture.voiture_moteur.models import MoteurVoiture
 
 CHAMPS = ("alesage_mm", "course_mm", "taux_compression")
@@ -67,7 +67,7 @@ class Command(BaseCommand):
         else:
             raise CommandError("Préciser --tenant <schema> ou --all")
 
-        externes = {_cle(m, c): tuple(v) for (m, c), v in COTES.items()}
+        externes = {}
         if opts["csv"]:
             externes.update(self._lire_csv(opts["csv"]))
 
@@ -136,9 +136,12 @@ class Command(BaseCommand):
         except Exception as e:   # module métrologie absent : on continue avec les autres sources
             self.stdout.write(self.style.WARNING(f"Métrologies non lues : {e}"))
 
-        # 2-3. CSV et référentiel
+        # 2-3. CSV puis référentiel des familles de moteurs (cotes officielles, contrôlées par la cylindrée)
         for m in moteurs.values():
             valeurs = externes.get(_cle(m.motoriste, m.code_moteur))
+            if not valeurs:
+                r = cotes_pour(m.motoriste, m.code_moteur, m.cylindree_l, m.nombre_cylindres, m.carburant)
+                valeurs = r[:3] if r else None
             if valeurs:
                 poser(m, valeurs, "externe")
 
