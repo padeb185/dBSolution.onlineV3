@@ -47,6 +47,16 @@ MERCEDES = {"mercedes-benz", "mercedes"}
 SKODA = {"skoda", "škoda"}
 OPEL = {"opel"}
 TOYOTA = {"toyota"}
+DACIA = {"dacia"}
+FIAT = {"fiat"}
+AUDI = {"audi"}
+CITROEN = {"citroën", "citroen"}
+KIA = {"kia"}
+SEAT = {"seat"}
+NISSAN = {"nissan"}
+HYUNDAI = {"hyundai"}
+MINI = {"mini"}
+VOLVO = {"volvo"}
 
 REGLES = [
     # ───────────── Volkswagen Golf VII (Mk7) ─────────────
@@ -61,6 +71,12 @@ REGLES = [
      []),
     (VW, r"^Golf$", {"Mk7"}, {"2"}, r"^1\.5 TSI 130",
      [D(288, 25)],
+     []),
+    (VW, r"^Golf$", {"Mk7"}, None, r"^2\.0 TDI 150",
+     [D(276, 24, 21, rem="Code PR 1ZF"), D(288, 25, 22, rem="Selon code PR")],
+     [D(272, 10, 8, ventile=False)]),
+    (VW, r"^Golf$", {"Mk7"}, {"2"}, r"^1\.0 TSI 85",
+     [D(276, 24, 21, rem="Code PR 1ZF"), D(288, 25, 22, rem="Selon code PR")],
      []),
     (VW, r"^Golf$", {"Mk7"}, None, r"^1\.[02] TSI",
      [D(288, 25)],
@@ -284,6 +300,339 @@ REGLES = [
      [D(None, None, 20.4, etrier="TRW", pistons=1, rem="Freins standard"),
       D(338, 26, 24.4, rem="Freins Performance")],
      []),
+    # ───────────── Dacia ─────────────
+    (DACIA, r"^(Sandero|Logan)$", {"B90", "L90"}, None, r"^(1\.2 16V|1\.5 dCi)",
+     [D(238, 12, 10.5, ventile=False)],
+     [T(203, 204.5)]),
+    (DACIA, r"^(Sandero|Logan)$", {"B52", "L52"}, None, r"^(SCe 75|1\.2 16V)",
+     [D(238, 12, 10.5, ventile=False), D(258, 22, 19.8, rem="Selon version")],
+     []),
+    (DACIA, r"^Logan$", {"L52"}, None, r"^1\.5 dCi",
+     [D(258, 22, 19.8)],
+     [T(228.6, 229.5)]),
+    (DACIA, r"^Sandero$", {"BJI"}, {"1"}, r"TCe 90",
+     [D(258, 22, 19.8)],
+     []),
+    (DACIA, r"^Duster$", {"HJD"}, None, r"^TCe 100",
+     [D(269, 22.5)],
+     [T(228.6, 229.5)]),
+    (DACIA, r"^Duster$", {"HSA"}, None, r"^1\.5 dCi",
+     [D(280, 24)],
+     []),
+
+    # ───────────── Fiat 500 / Panda ─────────────
+    (FIAT, r"^500$", {"312"}, None, r"^1\.2 69",
+     [D(240, 11, 9.2, ventile=False), D(240, 20, 18.2, rem="Selon version")],
+     [T(180, 181.3)]),
+    (FIAT, r"^500$", {"312"}, None, r"^(1\.4 16V|0\.9 TwinAir 105)",
+     [D(257, 22, 20.2)],
+     [T(180, 181.3)]),
+    (FIAT, r"^Panda$", {"319"}, None, r"^1\.2 69",
+     [D(257, 22, 20.2)],
+     [T(203)]),
+
+    # ───────────── Audi A3 ─────────────
+    (AUDI, r"^A3$", {"8V"}, {"1"}, r"^1\.6 TDI",
+     [D(276, 24, 21), D(288, 25, 22, rem="Selon code PR"), D(312, 25, 22, rem="Selon code PR")],
+     []),
+    (AUDI, r"^A3$", {"8V"}, None, r"^2\.0 TDI 184",
+     [D(288, 25, 22)],
+     []),
+    (AUDI, r"^A3$", {"8P"}, {"1"}, r"^1\.6 102",
+     [D(280, 22, 19)],
+     [D(256, 12, 10, ventile=False), D(272, 10, 8, ventile=False, rem="Selon code PR")]),
+
+    # ───────────── Citroën C3 III ─────────────
+    (CITROEN, r"^C3$", {"SX"}, None, r"PureTech",
+     [D(266, 22, 20), D(283, 26, 24, etrier="Bosch", rem="Selon version")],
+     [T(203, rem="Tambours"), D(249, 9, 7, ventile=False, rem="Disques AR selon version")]),
+    (CITROEN, r"^C3$", {"SX"}, None, r"BlueHDi",
+     [D(266, 22, 20), D(283, 26, 24, etrier="Bosch", rem="Selon version")],
+     [T(203.1, 204.4)]),
+
+    # ───────────── Kia Ceed / XCeed ─────────────
+    (KIA, r"^XCeed$", None, None, r"^1\.6 T-GDi 204",
+     [D(320, 28, 26.4)],
+     [D(284, 10, ventile=False)]),
+    (KIA, r"^Ceed$", {"CD"}, {"1"}, r"^1\.4 T-GDi",
+     [D(288, 25, 22.6)],
+     []),
+    (KIA, r"^Ceed$", {"JD"}, None, r"^(1\.6 GDI|1\.6 CRDi 128)",
+     [D(280, 23)],
+     []),
+    # ───────────── SEAT Ibiza / Leon ─────────────
+    (SEAT, r"^Ibiza$", {"6J"}, {"2"}, r"^1\.2 TSI",
+     [D(256, 22, 19)],
+     [D(230, 9, 7, ventile=False, rem="Disques AR selon version"), T(200, rem="Tambours selon version")]),
+    (SEAT, r"^Ibiza$", {"6J"}, {"2"}, r"^1\.0 MPI",
+     [D(256, 22, 19, rem="Selon code PR"), D(288, 25, 22, rem="Selon code PR")],
+     [D(230, 9, 7, ventile=False, rem="Disques AR selon version"), T(200, rem="Tambours selon version")]),
+    (SEAT, r"^Leon$", {"5F"}, None, r"^1\.6 TDI",
+     [D(276, 24, 21), D(288, 25, 22, rem="Selon code PR"), D(312, 25, rem="Selon code PR")],
+     [D(272, 10, 8, ventile=False), D(253, 10, ventile=False, rem="Selon version")]),
+    (SEAT, r"^Leon$", {"5F"}, None, r"^1\.8 TSI",
+     [D(288, 25, 22)],
+     [D(272, 10, ventile=False), D(255, ventile=False, rem="Selon code PR")]),
+    (SEAT, r"^Leon$", {"1P"}, {"2"}, r"^1\.6 TDI",
+     [D(280, 22, 19)],
+     []),
+
+    # ───────────── Nissan Qashqai ─────────────
+    (NISSAN, r"^Qashqai$", {"J11"}, None, r"(DIG-T|dCi)",
+     [D(None, 26, 24, rem="Fiche revendeur Brembo 09.C545.11")],
+     []),
+    (NISSAN, r"^Qashqai$", {"J10"}, None, r"^1\.6 1",
+     [D(296, 26, 24)],
+     []),
+
+    # ───────────── Hyundai i30 ─────────────
+    (HYUNDAI, r"^i30$", {"GD"}, None, r"^1\.6 GDI",
+     [D(300, 28, 26.4)],
+     [D(262, 10, 8.4, ventile=False)]),
+    (HYUNDAI, r"^i30$", {"GD"}, None, r"^1\.4 100",
+     [D(280, 23, 21.4, rem="Jantes 15 pouces"), D(300, 28, 26.4, rem="Jantes 16 pouces")],
+     [D(262, 10, 8.4, ventile=False)]),
+    (HYUNDAI, r"^i30$", {"FD"}, None, r"^1\.4 109",
+     [D(280, 26, 24.4, etrier="Mobis", pistons=1)],
+     [D(None, etrier="Mobis", pistons=1)]),
+
+    # ───────────── Audi A4 B8 ─────────────
+    (AUDI, r"^A4$", {"B8"}, None, r"^2\.0 TDI",
+     [D(None, 30, rem="Fiche revendeur ATE 24.0130-0221")],
+     [D(300, ventile=False, rem="Fiche revendeur Brembo 08.A759")]),
+
+    # ───────────── Mini (F56) ─────────────
+    (MINI, r"^Cooper$", {"F56"}, None, r"^John Cooper Works",
+     [D(335, 30)],
+     []),
+    (MINI, r"^Cooper$", {"F56"}, None, r"^Cooper S 2\.0",
+     [D(294, 22, 20.4)],
+     [D(259, 10, 8.4, ventile=False)]),
+    (MINI, r"^Cooper$", {"F56"}, None, r"^Cooper (1\.5|D 1\.5)",
+     [D(280, 22, 20.4, etrier="TRW", pistons=1)],
+     [D(259, 10, 8.4, ventile=False, etrier="Mando", pistons=1)]),
+    # ───────────── Opel Astra J ─────────────
+    (OPEL, r"^Astra$", {"Astra J"}, None, r"^2\.0 CDTI",
+     [D(276, 26, 23, rem="Jantes 15 pouces"), D(300, 26, 23, rem="Jantes 16 pouces"),
+      D(321, 30, 27, rem="Jantes 17 pouces")],
+     [D(268, 12, 10, ventile=False)]),
+    (OPEL, r"^Astra$", {"Astra J"}, None, r"^1\.6 115",
+     [D(276, 26, 23, rem="Jantes 15 pouces"), D(300, 26, 23, rem="Jantes 16 pouces"),
+      D(321, 30, 27, rem="Jantes 17 pouces")],
+     [D(292, 12, 10, ventile=False), D(315, 23, 20, rem="Selon version")]),
+    (OPEL, r"^Astra$", {"Astra J"}, None, r"^1\.4 100",
+     [D(276, 26, 23, etrier="Bosch", pistons=1, rem="Jantes 15 pouces"),
+      D(300, 26, 23, rem="Jantes 16 pouces"), D(321, 30, 27, rem="Jantes 17 pouces")],
+     []),
+
+    # ───────────── Peugeot 206 / 206+ / 207 ─────────────
+    (PEUGEOT, r"^206$", {"206"}, None, r"^(1\.1 60|1\.4 75)",
+     [D(247, 13, 11, ventile=False, etrier="Bosch", pistons=1)],
+     [T(180, 181)]),
+    (PEUGEOT, r"^206$", {"206"}, None, r"^1\.4 16v",
+     [D(266, 22, 20)],
+     [T(203.1, 204.4), D(247, 8, 6, ventile=False, rem="Disques AR selon version")]),
+    (PEUGEOT, r"^206$", {"206"}, {"1"}, r"^2\.0 S16",
+     [D(266, 20.5, 18.6)],
+     []),
+    (PEUGEOT, r"^206$", {"206+"}, None, r"^1\.4 HDi",
+     [D(247, 13, ventile=False), D(None, 20.4, 18.5, rem="Version Allemagne")],
+     []),
+    (PEUGEOT, r"^207$", {"A7"}, None, r"^1\.6 HDi",
+     [D(266, 22, 20)],
+     [T(228.7, 230.6), D(None, None, 7, ventile=False, rem="Disques AR selon version")]),
+    (PEUGEOT, r"^207$", {"A7"}, {"2"}, r"^(1\.4 HDi|1\.4 VTi)",
+     [D(266, 22, 20)],
+     [T(228.7, 230.6)]),
+
+    # ───────────── VW Tiguan I (5N) ─────────────
+    (VW, r"^Tiguan$", {"5N"}, None, r"^2\.0 TDI",
+     [D(312, 25, 22, etrier="ATE", pistons=1)],
+     [D(282, 12, 10, ventile=False)]),
+    (VW, r"^Tiguan$", {"5N"}, {"1"}, r"^2\.0 TSI 200",
+     [D(312, 25, 22)],
+     []),
+
+    # ───────────── Ford Kuga ─────────────
+    (FORD, r"^Kuga$", {"C520"}, None, r"^2\.0 TDCi",
+     [D(320, 25, 23)],
+     [D(316, 11, 9.5, ventile=False, rem="Frein de stationnement électrique"),
+      D(None, None, 9, ventile=False, rem="Frein de stationnement manuel")]),
+    (FORD, r"^Kuga$", {"C394"}, None, r"^2\.0 TDCi",
+     [D(300, 25, 23)],
+     []),
+
+    # ───────────── Volvo V40 (2012-2019) ─────────────
+    (VOLVO, r"^V40$", {"P1-V40"}, None, r"^T3 152",
+     [D(278, 25, 23)],
+     []),
+    (VOLVO, r"^V40$", {"P1-V40"}, None, r"^(D2|D3|D4|T2)",
+     [D(278, 25, rem="Fiche revendeur (disque ventilé 278×25)")],
+     []),
+
+    # ───────────── Renault Kangoo ─────────────
+    (RENAULT, r"^Kangoo$", {"KW"}, None, r"^1\.5 dCi (105|110)",
+     [D(258, 22, 19.8, rem="Jantes 14 pouces"), D(280, 24, 21.8, rem="Jantes 15/16 pouces")],
+     [D(274, 11, ventile=False, rem="Disques AR selon version")]),
+    (RENAULT, r"^Kangoo$", {"KC"}, {"2"}, r"^1\.5 dCi",
+     [D(259, 20.6, 17.7, etrier="Bosch", pistons=1), D(238, 20, 17.7, rem="Selon version")],
+     [T(228), T(203, rem="Selon version")]),
+    # ───────────── VW Golf VI / Passat B8 ─────────────
+    (VW, r"^Golf$", {"Mk6"}, None, r"^2\.0 TDI 140",
+     [D(280, 22, 19)],
+     [D(256, 12, ventile=False), D(None, None, 8, ventile=False, rem="Selon code PR")]),
+    (VW, r"^Passat$", {"B8"}, {"1"}, r"^2\.0 TSI 220",
+     [D(312, 25, 22)],
+     [D(300, ventile=False, rem="Avec frein de stationnement électrique (fiche revendeur)")]),
+
+    # ───────────── Škoda Fabia III ─────────────
+    (SKODA, r"^Fabia$", {"NJ"}, None, r"^1\.0 TSI",
+     [D(256, 22, 19, rem="Code PR 1ZG"), D(288, 25, 22, rem="Selon code PR")],
+     [T(200, 201.5)]),
+
+    # ───────────── Toyota Corolla ─────────────
+    (TOYOTA, r"^Corolla$", {"E170"}, None, r"^1\.6 Valvematic",
+     [D(275, 22, 19)],
+     [D(259, 9, 7.5, ventile=False), D(270, 10, 8, ventile=False, rem="Selon version")]),
+    (TOYOTA, r"^Corolla$", {"E150"}, None, r"^2\.0 D-4D",
+     [D(295, 26)],
+     []),
+    (TOYOTA, r"^Corolla$", {"E120"}, None, r"^2\.0 D-4D 116",
+     [D(275, 25, 23)],
+     []),
+    (TOYOTA, r"^Corolla$", {"E120"}, {"1"}, r"^1\.8 TS",
+     [D(255, 25, 23)],
+     []),
+
+    # ───────────── Peugeot 508 I ─────────────
+    (PEUGEOT, r"^508$", {"W2"}, None, r"^GT 2\.0 BlueHDi 180",
+     [D(340, etrier="ATE", pistons=1)],
+     [D(290, 12, 10, ventile=False)]),
+    (PEUGEOT, r"^508$", {"W2"}, None, r"^(1\.6 e-HDi|1\.6 BlueHDi|2\.0 HDi|2\.0 BlueHDi)",
+     [D(283, 26, 24, etrier="TRW", rem="Système TRW"), D(304, 28, 26, etrier="ATE", rem="Système ATE")],
+     [D(290, 12, 10, ventile=False)]),
+
+    # ───────────── Citroën C4 Picasso ─────────────
+    (CITROEN, r"^C4 Picasso$", {"B78"}, None, r"(BlueHDi|e-HDi)",
+     [D(283, 26, 24), D(304, 28, 26, etrier="ATE", rem="Système ATE")],
+     [D(268, ventile=False), D(290, 12, 10, ventile=False, rem="Selon version")]),
+    (CITROEN, r"^C4 Picasso$", {"U"}, None, r"^1\.6 HDi 110",
+     [D(283, 26)],
+     []),
+    # ───────────── BMW Série 5 F10 ─────────────
+    (BMW, r"^S[ée]rie 5$", {"F10"}, {"1"}, r"^520d",
+     [D(330, 24, 22.4)],
+     [D(330, 20, 18.4)]),
+    (BMW, r"^S[ée]rie 5$", {"F10"}, None, r"^(520i|528i)",
+     [D(348, 30, 28.4), D(348, 36, 34.4, rem="Pack sport")],
+     [D(330, 20, 18.4, etrier="TRW", pistons=1)]),
+
+    # ───────────── Mercedes Classe E ─────────────
+    (MERCEDES, r"^Classe E$", {"W212"}, None, r"^E 500",
+     [D(360, 36, 34)],
+     [D(320, 24, 21.4, etrier="ATE", pistons=1)]),
+    (MERCEDES, r"^Classe E$", {"W212"}, None, r"^E 220 CDI",
+     [D(295, 28), D(322, 32, rem="Pack sport")],
+     [D(300, 10, 8.3, ventile=False)]),
+    (MERCEDES, r"^Classe E$", {"W211"}, None, r"^E 220 CDI",
+     [D(295, 28, 25.4)],
+     []),
+
+    # ───────────── Audi A6 C7 ─────────────
+    (AUDI, r"^A6$", {"C7"}, {"2"}, r"^(2\.0 TDI 190|3\.0 TDI 218)",
+     [D(320, 30, 28, etrier="TRW", pistons=1, rem="Code PR 1LA"),
+      D(345, etrier="TRW", pistons=1, rem="Code PR 1LJ")],
+     [D(None, None, 20, etrier="TRW", pistons=1, rem="Disque ventilé, code PR 1KY")]),
+
+    # ───────────── Opel Insignia A ─────────────
+    (OPEL, r"^Insignia$", {"Insignia A"}, None, r"CDTI",
+     [D(296, 30, rem="Jantes 16 pouces"), D(321, 30, 27, rem="Jantes 17 pouces"),
+      D(337, 30, 27, rem="Jantes 18 pouces")],
+     [D(292, 12, 10.5, ventile=False, rem="Jantes 16 pouces"),
+      D(315, 23, etrier="TRW", pistons=1, rem="Jantes 17/18 pouces")]),
+
+    # ───────────── Ford Mondeo ─────────────
+    (FORD, r"^Mondeo$", {"CD345"}, None, r"^2\.0 TDCi",
+     [D(300, 28, 26, etrier="ATE", pistons=1)],
+     [D(302, 11, 9, ventile=False)]),
+    (FORD, r"^Mondeo$", {"CD391"}, None, r"^2\.0 TDCi",
+     [D(300, 28, 26.5, etrier="ATE", pistons=1)],
+     [D(302, 11, 9.5, ventile=False, etrier="ATE", pistons=1)]),
+
+    # ───────────── Hyundai Tucson (TL) ─────────────
+    (HYUNDAI, r"^Tucson$", {"TL"}, None, r"^1\.6 GDI",
+     [D(305, 25)],
+     []),
+    # ───────────── BMW X1 / X3 ─────────────
+    (BMW, r"^X1$", {"F48"}, None, r"^sDrive18[id]",
+     [D(307, 24, 22.4)],
+     []),
+    (BMW, r"^X1$", {"E84"}, {"2"}, r"^xDrive20d",
+     [D(312, 24, 22.4, rem="Fiche Brembo sDrive 20d")],
+     []),
+    (BMW, r"^X3$", {"F25"}, None, r"(xDrive20|xDrive30d|xDrive35|sDrive18d)",
+     [D(328, 28, 26.4, etrier="Bosch", pistons=1)],
+     [D(330, 20, 18.4, etrier="TRW", pistons=1)]),
+
+    # ───────────── Mercedes GLC (X253) ─────────────
+    (MERCEDES, r"^GLC$", {"X253"}, None, r"^GLC (250|300) 2",
+     [D(342, 32, 29.4)],
+     []),
+
+    # ───────────── Volvo XC60 I ─────────────
+    (VOLVO, r"^XC60$", {"P3"}, None, r"^D5",
+     [D(328, 30, 28)],
+     [D(302, 22, rem="Fiche revendeur")]),
+    (VOLVO, r"^XC60$", {"P3"}, {"2"}, r"^D4",
+     [D(324, 28, 26)],
+     [D(302, 22, rem="Fiche revendeur")]),
+
+    # ───────────── Renault Talisman / Scénic III ─────────────
+    (RENAULT, r"^Talisman$", {"L2M"}, None, r"^GT 1\.6 TCe 200",
+     [D(320, 28, 25.4, etrier="Akebono")],
+     []),
+    (RENAULT, r"^Talisman$", {"L2M"}, None, r"^1\.6 TCe 150",
+     [D(296, 26, 23.4, etrier="Akebono", pistons=1)],
+     [D(290, ventile=False, etrier="TRW", pistons=1, rem="Frein de stationnement électrique")]),
+    (RENAULT, r"^Sc[ée]nic$", {"JZ"}, {"2"}, r"^1\.6 dCi",
+     [D(296, 26, 23.4)],
+     []),
+
+    # ───────────── Audi A4 B9 / Q5 ─────────────
+    (AUDI, r"^A4$", {"B9"}, {"1"}, r"^(1\.4 TFSI|2\.0 TDI)",
+     [D(314, 25, 23)],
+     [D(300, 12, ventile=False, rem="Selon code PR"), D(None, None, 20, rem="Disque ventilé selon code PR")]),
+    (AUDI, r"^Q5$", {"8R"}, None, r"^2\.0 TDI",
+     [D(320, 30, 28)],
+     [D(300, 12, 10, ventile=False)]),
+    # ───────────── Nissan Juke (F15) ─────────────
+    (NISSAN, r"^Juke$", {"F15"}, None, r"^1\.5 dCi",
+     [D(280, 24, 22, etrier="Nissan", pistons=1)],
+     [D(292, 9, 8, ventile=False, etrier="Akebono", pistons=1)]),
+    (NISSAN, r"^Juke$", {"F15"}, None, r"^1\.6 DIG-T",
+     [D(296, 26, 24, etrier="Nissan", pistons=1), D(320, 28, 26, rem="Nismo RS")],
+     [D(292, 9, 8, ventile=False)]),
+
+    # ───────────── Toyota RAV4 ─────────────
+    (TOYOTA, r"^RAV ?4$", {"XA40"}, None, r"(Valvematic|D-4D|Hybrid)",
+     [D(296, 28, 25)],
+     [D(281, 12, 10.5, ventile=False)]),
+    (TOYOTA, r"^RAV ?4$", {"XA50"}, None, r"^2\.5 Hybrid",
+     [D(305, 28, 25)],
+     []),
+
+    # ───────────── Škoda Superb III / VW Touran ─────────────
+    (SKODA, r"^Superb$", {"3V"}, None, r"^2\.0 TDI (150|190)",
+     [D(312, 25, 22, etrier="TRW", pistons=1, rem="Code PR 1ZA"),
+      D(340, 30, 27, etrier="TRW", pistons=1, rem="Code PR 1LA")],
+     [D(310, 22, 20, etrier="ATE", pistons=1, rem="Code PR 1KZ"),
+      D(300, 12, 10, ventile=False, rem="Selon code PR")]),
+    (VW, r"^Touran$", {"5T"}, None, r"^(1\.2 TSI|1\.4 TSI|1\.6 TDI)",
+     [D(312, 25, 22, etrier="TRW", pistons=1)],
+     [D(272, 10, 8, ventile=False), D(300, 12, 10, ventile=False, rem="Code PR 1KU")]),
+    (VW, r"^Touran$", {"1T"}, None, r"^2\.0 TDI 170",
+     [D(288, 25, rem="Selon code PR"), D(312, 25, rem="Selon code PR")],
+     [D(None, None, 10, ventile=False)]),
 ]
 
 _COMPILEES = None
