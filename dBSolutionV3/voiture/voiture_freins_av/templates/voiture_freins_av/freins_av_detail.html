@@ -28,6 +28,8 @@
     <div class="bg-white shadow-md rounded-lg p-6 mb-6">
         <h2 class="text-lg font-semibold mb-2">{% trans "Système de freinage" %} : {{ frein.libelle }}</h2>
         <p><strong>{% trans "Type de frein" %} :</strong> {{ frein.get_type_frein_display }}</p>
+        <p><strong>{% trans "Perçage (trous × entraxe)" %} :</strong> {{ frein.percage|default:"—" }}
+           – <strong>{% trans "alésage du moyeu" %} :</strong> {% if frein.alesage %}{{ frein.alesage }} mm{% else %}—{% endif %}</p>
         {% if frein.type_frein == "TAMBOUR" %}
             <p><strong>{% trans "Diamètre du tambour (mm)" %} :</strong> {{ frein.diametre_tambour|default:"—" }}
                – {% trans "maximum" %} <span class="text-red-500">{{ frein.diametre_max_tambour|default:"—" }}</span></p>

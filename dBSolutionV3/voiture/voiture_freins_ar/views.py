@@ -34,6 +34,8 @@ def ajouter_freins_ar(request, modele_id):
             "taille_disque_ar",
             "epaisseur_disque_ar",
             "epaisseur_min_disque_ar",
+            "entraxe",
+            "alesage",
             "plaquettes_ar",
         ]
 
@@ -91,6 +93,8 @@ def ajouter_freins_ar_simple(request):
             "taille_disque_ar",
             "epaisseur_disque_ar",
             "epaisseur_min_disque_ar",
+            "entraxe",
+            "alesage",
             "plaquettes_ar",
         ]
 

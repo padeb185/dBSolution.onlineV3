@@ -993,6 +993,31 @@ REGLES = [
      [D(281, 15, 13.2, ventile=False, rem="Selon version (premières séries)"), D(284, 22, 20.2), D(305, 28, 26, rem="Selon motorisation (V6)")],
      [D(251, 10, 9, ventile=False), D(276, 10, 9, ventile=False, rem="Selon version")]),
 
+    # === Pas 1000 – lot F : BMW E34, Peugeot 309, Renault 19, Volvo XC90 I, Mercedes W123 ===
+    (BMW, r"^Série 5$", {"E34"}, None, r"^(?!M5)",
+     [D(302, 22, 20.4)],
+     [D(300, 10, 8.4, ventile=False)]),
+    (PEUGEOT, r"^309$", {"10C"}, None, None,
+     [D(247, 10, 8, ventile=False, rem="Selon version"), D(247, 20.4, 18.5, rem="Selon version")],
+     [T(180, rem="Selon version")]),
+    (RENAULT, r"^19$", {"B53"}, None, None,
+     [D(238, 12, 10.5, ventile=False, rem="Selon version"), D(238, 20, 17.7, rem="Selon version (16V, TD)")],
+     [D(238, 8, 7, ventile=False, rem="Selon version")]),
+    (VOLVO, r"^XC90$", {"P2"}, None, None,
+     [D(316, 28, 25, rem="Freins 16\""), D(328, 30, 27, rem="Freins 17\""), D(336, 30, 27, rem="Freins 17,5\"")],
+     [D(308, 20, rem="Selon version")]),
+    (MERCEDES, r"^Classe E$", {"W123"}, None, None,
+     [D(278, 12.6, 10.6, ventile=False)],
+     []),
+
+    # === Pas 1000 – lot G : Saab 9-3 II, Citroën BX ===
+    ({"saab"}, r"^9-3$", {"9-3 II"}, None, r"^(?!Aero 2\.8|.*V6)",
+     [D(285, 25, 22, rem="Freins 15\""), D(302, rem="Selon version – Fiche revendeur (Ridex)")],
+     [D(278, 11.9, ventile=False, rem="Fiche revendeur")]),
+    (CITROEN, r"^BX$", {"XB"}, None, None,
+     [D(266, 10, 8, ventile=False, rem="Selon version")],
+     [D(224, 7, 5, ventile=False)]),
+
 ]
 
 _COMPILEES = None
@@ -1009,6 +1034,121 @@ def _compiler():
     return _COMPILEES
 
 
+
+# ─────────────────────────── Fixation sur le moyeu ───────────────────────────
+# Perçage (nombre de trous × entraxe, ex : 5 × 120) et alésage (centrage) du moyeu, par
+# plateforme. Sources : tables de montage roues hubcentric-rings.com, tirewheelguide.com,
+# koleso.ee, cararac.com (relevé décembre 2026). Une cote non confirmée reste à None.
+# (marques, regex_modele, generations, regex_variante, (trous, entraxe, alesage))
+PERCAGES = [
+    # Volkswagen / Seat / Skoda / Audi
+    (VW | SEAT, r"^(Golf|Jetta|Vento|Passat|Polo|Ibiza|Cordoba)$", {"Mk1", "A1", "Mk2", "A2", "Mk3", "1H2", "B3", "B4", "6N", "6K"},
+     r"^(?!VR6|G60)", (4, 100, 57.1)),
+    (VW | SEAT | SKODA | AUDI, r"^(Golf|Bora|New Beetle|Octavia|Leon|Toledo|A3)$", {"Mk4", "1J2", "9C", "1U", "1M", "8L"}, None, (5, 100, 57.1)),
+    (VW | SEAT | SKODA | AUDI, r"^(Polo|Ibiza|Cordoba|Fabia|Rapid|Toledo|A1)$", {"9N", "6L", "6Y", "6R", "6C", "AW", "6J", "5J", "NJ", "NH", "8X"},
+     None, (5, 100, 57.1)),
+    (VW | SEAT | SKODA | AUDI | {"cupra"},
+     r"^(Golf|Jetta|Scirocco|Eos|Caddy|Touran|Tiguan|Passat|Octavia|Superb|Yeti|Leon|Altea|Toledo|A3|A4|Formentor)$",
+     {"Mk5", "Mk6", "Mk7", "Mk8", "1K2", "16", "13", "1F", "2K", "1T", "5T", "5N", "AD1", "B5", "B6", "B7", "B8",
+      "1Z", "5E", "NX", "3T", "3V", "5L", "1P", "5F", "KL", "5P", "8P", "8V", "KM"}, None, (5, 112, 57.1)),
+    (AUDI, r"^(A4|A6|Q5)$", {"B8", "B9", "C7", "8R"}, None, (5, 112, 66.6)),
+    # BMW
+    (BMW, r"^Série 3$", {"E30"}, None, (4, 100, 57.1)),
+    (BMW, r"^(Série [1-5]|X1|X3)$", {"E36", "E46", "E90", "F30", "F32", "E87", "E82", "F20", "E84", "F25", "E34", "E39", "E60", "F10"},
+     None, (5, 120, 72.6)),
+    (BMW, r"^(Série [35]|X1)$", {"G20", "G30", "F48"}, None, (5, 112, 66.5)),
+    (BMW, r"^Série 2$", {"F45"}, None, (5, 112, 66.6)),
+    # Mercedes-Benz
+    (MERCEDES, r".", None, None, (5, 112, 66.6)),
+    # PSA (Peugeot, Citroën, DS) et Opel/Vauxhall sur plateforme PSA
+    (PEUGEOT | CITROEN | {"ds automobiles", "ds"},
+     r"^(206|207|208|2008|306|309|308|3008|C3|C4|DS3|Xsara|ZX)$",
+     {"206", "206+", "A7", "A9", "P21", "A94", "P24", "N3", "10C", "T7", "T84", "SC", "SX", "L", "B7", "A55", "N6", "N2"},
+     None, (4, 108, 65.1)),
+    (PEUGEOT | CITROEN | OPEL, r"^(308|3008|5008|508|C5 Aircross|Grandland)$", {"T9", "P84", "P87", "W2", "C84", "Grandland X"},
+     None, (5, 108, 65.1)),
+    (PEUGEOT | CITROEN, r"^(406|C5|C4 Picasso)$", {"D8", "DC", "U"}, None, (4, 108, 65.1)),
+    (PEUGEOT, r"^407$", {"6D"}, None, (5, 108, 65.1)),
+    (CITROEN, r"^C5$", {"RD"}, None, (5, 108, None)),
+    (CITROEN, r"^Xantia$", {"X"}, None, (4, 108, 65.1)),
+    (CITROEN, r"^C4 Picasso$", {"B78"}, None, (5, 108, 65.1)),
+    # Renault / Dacia
+    (RENAULT, r"^Kangoo$", {"KC"}, None, (4, 100, 60.1)),
+    (RENAULT, r"^Kangoo$", {"KW"}, None, (5, 108, 60.1)),
+    (RENAULT, r"^(19|Clio|Mégane|Scénic)$", {"B53", "57", "B/C/S", "R", "X98", "BF", "M", "JM"}, None, (4, 100, 60.1)),
+    (RENAULT, r"^Laguna$", {"G"}, None, (5, 108, 60.1)),
+    (RENAULT, r"^(Mégane|Scénic|Laguna|Talisman|Arkana)$", {"Z", "B9A", "JZ", "JFA", "T", "L2M", "LJL"}, None, (5, 114.3, 66.1)),
+    (DACIA, r"^Duster$", {"HSA", "HJD"}, None, (5, 114.3, 66.1)),
+    (DACIA, r"^(Logan|Sandero)$", None, None, (4, 100, 60.1)),
+    # Ford
+    (FORD, r"^Fiesta$", {"Mk6", "Mk7"}, None, (4, 108, 63.4)),
+    (FORD, r"^(Focus|Kuga|Mondeo)$", {"C307", "C346", "C519", "C394", "C520", "CD345", "CD391"}, None, (5, 108, 63.4)),
+    # Opel / Vauxhall
+    (OPEL, r"^Corsa$", {"Corsa C", "Corsa D", "Corsa E"}, None, (4, 100, 56.6)),
+    (OPEL, r"^Astra$", {"Astra J", "Astra Mk6 (J)"}, r"(1\.7 CDTI|2\.0|1\.6 CDTI|1\.6 (SIDI )?Turbo)", (5, 115, 70.2)),
+    (OPEL, r"^Astra$", {"Astra J", "Astra Mk6 (J)", "Astra K", "Astra Mk7 (K)"}, None, (5, 105, 56.6)),
+    (OPEL, r"^Insignia$", {"Insignia A"}, None, (5, 120, 67.1)),
+    # Fiat / Alfa Romeo (alésage Fiat non confirmé)
+    (FIAT | {"abarth"}, r"^(500|500 / 595 / 695|Panda)$", {"312", "319"}, None, (4, 98, None)),
+    (FIAT, r"^Bravo$", {"198"}, None, (4, 98, 58.1)),
+    (FIAT, r"^(Grande )?Punto$", {"199"}, None, (4, 100, 56.6)),
+    ({"alfa romeo"}, r"^156$", {"932"}, None, (5, 98, 58.1)),
+    ({"alfa romeo"}, r"^Giulietta$", {"940"}, None, (5, 110, 58.1)),
+    ({"alfa romeo"}, r"^MiTo$", {"955"}, None, (4, 98, 58.1)),
+    # Mini / Saab
+    (MINI, r"^Cooper$", {"R56"}, None, (4, 100, 56.1)),
+    (MINI, r"^(Cooper|Countryman)$", {"F56", "F60"}, None, (5, 112, 66.6)),
+    (MINI, r"^Countryman$", {"R60"}, None, (5, 120, 72.6)),
+    ({"saab"}, r"^9-3$", {"9-3 II"}, None, (5, 110, 65.1)),
+    # Asiatiques
+    (HYUNDAI | KIA, r"^(i30|Tucson|Ceed|XCeed)$", {"FD", "GD", "PD", "TL", "JD", "CD", "CD CUV"}, None, (5, 114.3, 67.1)),
+    (NISSAN, r"^(Qashqai|Juke)$", {"J10", "J11", "F15"}, None, (5, 114.3, 66.1)),
+    (TOYOTA, r"^Yaris$", {"XP10", "XP90", "XP130"}, None, (4, 100, 54.1)),
+    (TOYOTA, r"^Yaris$", {"XP210"}, r"^(?!GR)", (5, 100, 54.1)),
+    (TOYOTA, r"^(RAV4|Corolla)$", {"XA40", "XA50", "E150"}, None, (5, 114.3, 60.1)),
+    # Volvo
+    (VOLVO, r"^(V40|XC40|XC60)$", {"P1-V40", "CMA", "P3", "SPA"}, None, (5, 108, 63.4)),
+    (VOLVO, r"^(S60 / V70|XC90)$", {"P2"}, None, (5, 108, None)),
+]
+
+_PERCAGES_COMPILES = None
+
+
+def percage_pour(marque, modele, generation, variante):
+    """(trous, entraxe, alésage) de la plateforme, ou None si non renseigné."""
+    global _PERCAGES_COMPILES
+    if _PERCAGES_COMPILES is None:
+        _PERCAGES_COMPILES = [
+            ({m.casefold() for m in marques}, re.compile(rm), gens, re.compile(rv) if rv else None, val)
+            for marques, rm, gens, rv, val in PERCAGES
+        ]
+    marque = (marque or "").strip().casefold()
+    for marques, rm, gens, rv, val in _PERCAGES_COMPILES:
+        if marque not in marques or not rm.search(modele or ""):
+            continue
+        if gens is not None and (generation or "") not in gens:
+            continue
+        if rv is not None and not rv.search(variante or ""):
+            continue
+        return val
+    return None
+
+
+def _avec_percage(specs, val):
+    """Copies des spécifications complétées du perçage et de l'alésage (sans écraser une cote saisie)."""
+    if not val:
+        return specs
+    trous, entraxe, alesage = val
+    res = []
+    for spec in specs:
+        spec = dict(spec)
+        spec.setdefault("nombre_trous", trous)
+        spec.setdefault("entraxe", entraxe)
+        spec.setdefault("alesage", alesage)
+        res.append(spec)
+    return res
+
+
 def freins_pour(marque, modele, generation, phase, variante):
     """Retourne (systèmes AV, systèmes AR) de la première règle correspondante, ou None."""
     marque = (marque or "").strip().casefold()
@@ -1021,7 +1161,8 @@ def freins_pour(marque, modele, generation, phase, variante):
             continue
         if rv is not None and not rv.search(variante or ""):
             continue
-        return av, ar
+        val = percage_pour(marque, modele, generation, variante)
+        return _avec_percage(av, val), _avec_percage(ar, val)
     return None
 
 
@@ -1031,7 +1172,7 @@ def designation(spec, essieu):
         txt = f"Tambours {essieu}"
         if spec.get("diametre_tambour"):
             txt += f" {spec['diametre_tambour']:g} mm"
-        return txt
+        return (txt + _suffixe_percage(spec))[:120]
     txt = f"Disques {essieu} {'ventilés' if spec['type_disques'] == 'VENTILE' else 'pleins'}"
     if spec.get("diametre"):
         txt += f" {spec['diametre']:g}"
@@ -1048,4 +1189,14 @@ def designation(spec, essieu):
         txt += f" – étrier {spec['nombre_pistons']} piston{'s' if spec['nombre_pistons'] > 1 else ''}"
     if spec.get("marque_etrier"):
         txt += f" {spec['marque_etrier']}"
-    return txt[:120]
+    return (txt + _suffixe_percage(spec))[:120]
+
+
+def _suffixe_percage(spec):
+    """« – 5×120 Ø72.6 » : fait partie de la clé (un même disque peut exister en plusieurs perçages)."""
+    if not (spec.get("nombre_trous") and spec.get("entraxe")):
+        return ""
+    txt = f" – {spec['nombre_trous']}×{spec['entraxe']:g}"
+    if spec.get("alesage"):
+        txt += f" Ø{spec['alesage']:g}"
+    return txt

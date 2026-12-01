@@ -124,3 +124,8 @@ class VoitureFreinsARForm(ModelesEquipesMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.configurer_modeles()
+        for nom, exemple in (("nombre_trous", "5"), ("entraxe", "120"), ("alesage", "72,6")):
+            if nom in self.fields:
+                self.fields[nom].widget.attrs.update({
+                    "class": "border rounded px-3 py-2 w-full text-sm", "placeholder": _("Ex : ") + exemple,
+                })

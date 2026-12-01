@@ -60,6 +60,8 @@ def ajouter_freins_av_simple(request):
             "taille_disque_av",
             "epaisseur_disque_av",
             "epaisseur_min_disque_av",
+            "entraxe",
+            "alesage",
             "plaquettes_av",
         ]
 

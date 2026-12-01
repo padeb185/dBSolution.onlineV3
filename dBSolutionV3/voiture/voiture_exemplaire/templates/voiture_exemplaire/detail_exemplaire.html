@@ -169,7 +169,7 @@
                     <div>
                         <span class="font-semibold">{% trans "Avant :" %}</span>
                         <span class="font-medium">{{ frein.marque_disques_av|default:"N/A" }}</span>
-                        <span>{{ frein.get_type_disques_av_display|default:"" }} {{ frein.taille_disque_av|default:"?" }} mm</span>
+                        <span>{{ frein.get_type_disques_av_display|default:"" }} {{ frein.taille_disque_av|default:"?" }} mm{% if frein.percage %} – {{ frein.percage }}{% if frein.alesage %} Ø{{ frein.alesage }}{% endif %}{% endif %}</span>
                         <span class="text-green-800">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_av|default:"?" }} mm</span>
                         <span class="text-red-800">{% trans "Min" %} {{ frein.epaisseur_min_disque_av|default:"?" }} mm</span>
                     </div>
@@ -197,7 +197,7 @@
                     <div>
                         <span class="font-semibold">{% trans "Arrière :" %}</span>
                         <span class="font-medium">{{ frein.marque_disques_ar|default:"N/A" }}</span>
-                        <span>{{ frein.get_type_disques_ar_display|default:"" }} {{ frein.taille_disque_ar|default:"?" }} mm</span>
+                        <span>{{ frein.get_type_disques_ar_display|default:"" }} {{ frein.taille_disque_ar|default:"?" }} mm{% if frein.percage %} – {{ frein.percage }}{% if frein.alesage %} Ø{{ frein.alesage }}{% endif %}{% endif %}</span>
                         <span class="text-green-800">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_ar|default:"?" }} mm</span>
                         <span class="text-red-800">{% trans "Min" %} {{ frein.epaisseur_min_disque_ar|default:"?" }} mm</span>
                         {% if frein.fabricant %}<span class="text-gray-500">({{ frein.fabricant }})</span>{% endif %}

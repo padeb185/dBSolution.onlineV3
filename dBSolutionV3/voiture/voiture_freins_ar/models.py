@@ -46,6 +46,20 @@ class VoitureFreinsAR(models.Model):
     epaisseur_garnitures = models.FloatField(_("Épaisseur des garnitures (mm)"), null=True, blank=True)
     epaisseur_min_garnitures = models.FloatField(_("Épaisseur minimum des garnitures (mm)"), null=True, blank=True)
 
+    # Fixation sur le moyeu (disques et tambours) : perçage « 5 × 120 » et alésage central
+    nombre_trous = models.PositiveSmallIntegerField(
+        _("Nombre de trous de fixation"), null=True, blank=True,
+        help_text=_("Nombre de vis ou goujons de roue (ex : 5 pour un perçage 5 × 120)."),
+    )
+    entraxe = models.FloatField(
+        _("Entraxe des trous (mm)"), null=True, blank=True,
+        help_text=_("Diamètre du cercle passant par les trous (PCD), ex : 120 pour un perçage 5 × 120."),
+    )
+    alesage = models.FloatField(
+        _("Alésage du moyeu (mm)"), null=True, blank=True,
+        help_text=_("Diamètre de centrage du moyeu, ex : 72,6 mm."),
+    )
+
     # 🔗 Relation principale
     voitures_exemplaires = models.ManyToManyField(
         "voiture_exemplaire.VoitureExemplaire",
@@ -130,6 +144,13 @@ class VoitureFreinsAR(models.Model):
                 f"Ø {self.taille_disque_ar:g} mm" if self.taille_disque_ar else "")
             morceaux = [self.marque_disques_ar or "", self.get_type_disques_ar_display(), dim]
         return " – ".join(m for m in morceaux if m) or str(_("Freins arrière"))
+
+    @property
+    def percage(self):
+        """« 5 × 120 » (nombre de trous × entraxe), vide si inconnu."""
+        if self.nombre_trous and self.entraxe:
+            return f"{self.nombre_trous} × {self.entraxe:g}"
+        return ""
 
     @property
     def resume_modeles(self):

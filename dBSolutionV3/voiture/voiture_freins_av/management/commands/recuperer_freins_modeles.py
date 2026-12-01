@@ -11,6 +11,11 @@ Exemples :
     python manage.py recuperer_freins_modeles --all
     python manage.py recuperer_freins_modeles --tenant carscosts --dry-run
     python manage.py recuperer_freins_modeles --all --marque Peugeot --marque Renault
+    python manage.py recuperer_freins_modeles --all --remplacer-anciens
+
+--remplacer-anciens : retire d'un modèle les systèmes créés par une version précédente du
+référentiel (remarque « Source : catalogue Brembo ») qui ne correspondent plus (ex : désignation
+sans perçage), puis supprime ceux qui n'équipent plus aucun modèle ni aucun exemplaire.
 """
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -32,12 +37,18 @@ class _DryRun(Exception):
 def _champs(spec, suffixe):
     """Traduit une spécification du référentiel en champs du modèle AV (suffixe 'av') ou AR ('ar')."""
     rem = " ".join(p for p in (spec.get("remarques"), SOURCE) if p)
+    fixation = {
+        "nombre_trous": spec.get("nombre_trous"),
+        "entraxe": spec.get("entraxe"),
+        "alesage": spec.get("alesage"),
+    }
     if spec["type_frein"] == "TAMBOUR":
         return {
             "type_frein": "TAMBOUR",
             "diametre_tambour": spec.get("diametre_tambour"),
             "diametre_max_tambour": spec.get("diametre_max_tambour"),
             "remarques": rem,
+            **fixation,
         }
     return {
         "type_frein": "DISQUE",
@@ -48,6 +59,7 @@ def _champs(spec, suffixe):
         "marque_etrier": spec.get("marque_etrier") or "",
         "nombre_pistons": spec.get("nombre_pistons"),
         "remarques": rem,
+        **fixation,
     }
 
 
@@ -60,6 +72,8 @@ class Command(BaseCommand):
         parser.add_argument("--marque", action="append", dest="marques", default=[],
                             help="Limiter à une ou plusieurs marques")
         parser.add_argument("--dry-run", action="store_true")
+        parser.add_argument("--remplacer-anciens", action="store_true",
+                            help="Remplace les systèmes issus d'une version précédente du référentiel")
 
     def handle(self, *args, **opts):
         if opts["all"]:
@@ -76,14 +90,15 @@ class Command(BaseCommand):
             with tenant_context(tenant):
                 try:
                     with transaction.atomic():
-                        st = self._traiter(tenant, opts["marques"])
+                        st = self._traiter(tenant, opts["marques"], opts["remplacer_anciens"])
                         if opts["dry_run"]:
                             raise _DryRun
                 except _DryRun:
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] modèles couverts {st['modeles']}/{st['total']} | "
-                f"systèmes AV créés {st['av']} | AR créés {st['ar']} | liens ajoutés {st['liens']}"
+                f"systèmes AV créés {st['av']} | AR créés {st['ar']} | liens ajoutés {st['liens']} | "
+                f"liens retirés {st['retires']} | anciens systèmes supprimés {st['supprimes']}"
             ))
 
     def _systeme(self, classe, societe, spec, essieu, cache, st, cle_st):
@@ -98,8 +113,9 @@ class Command(BaseCommand):
         cache[nom] = obj
         return obj
 
-    def _traiter(self, tenant, marques):
-        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "liens": 0}
+    def _traiter(self, tenant, marques, remplacer=False):
+        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "liens": 0, "retires": 0, "supprimes": 0}
+        candidats = {VoitureFreinsAV: set(), VoitureFreinsAR: set()}
         qs = VoitureModele.objects.select_related("voiture_marque")
         if marques:
             qs = qs.filter(voiture_marque__nom_marque__in=marques)
@@ -112,14 +128,25 @@ class Command(BaseCommand):
                 continue
             st["modeles"] += 1
             av, ar = res
-            for spec in av:
-                s = self._systeme(VoitureFreinsAV, tenant, spec, "AV", cache_av, st, "av")
-                if not s.voitures_modeles.filter(pk=vm.pk).exists():
-                    s.voitures_modeles.add(vm)
-                    st["liens"] += 1
-            for spec in ar:
-                s = self._systeme(VoitureFreinsAR, tenant, spec, "AR", cache_ar, st, "ar")
-                if not s.voitures_modeles.filter(pk=vm.pk).exists():
-                    s.voitures_modeles.add(vm)
-                    st["liens"] += 1
+            for classe, specs, essieu, cache, cle in ((VoitureFreinsAV, av, "AV", cache_av, "av"),
+                                                      (VoitureFreinsAR, ar, "AR", cache_ar, "ar")):
+                gardes = set()
+                for spec in specs:
+                    s = self._systeme(classe, tenant, spec, essieu, cache, st, cle)
+                    gardes.add(s.pk)
+                    if not s.voitures_modeles.filter(pk=vm.pk).exists():
+                        s.voitures_modeles.add(vm)
+                        st["liens"] += 1
+                if remplacer:
+                    anciens = classe.objects.filter(societe=tenant, voitures_modeles=vm,
+                                                    remarques__contains=SOURCE).exclude(pk__in=gardes)
+                    for ancien in anciens:
+                        ancien.voitures_modeles.remove(vm)
+                        candidats[classe].add(ancien.pk)
+                        st["retires"] += 1
+        for classe, pks in candidats.items():
+            orphelins = classe.objects.filter(pk__in=pks, voitures_modeles__isnull=True,
+                                              voitures_exemplaires__isnull=True)
+            st["supprimes"] += orphelins.count()
+            orphelins.delete()
         return st
