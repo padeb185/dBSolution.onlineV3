@@ -44,6 +44,9 @@ RENAULT = {"renault"}
 BMW = {"bmw"}
 FORD = {"ford"}
 MERCEDES = {"mercedes-benz", "mercedes"}
+SKODA = {"skoda", "škoda"}
+OPEL = {"opel"}
+TOYOTA = {"toyota"}
 
 REGLES = [
     # ───────────── Volkswagen Golf VII (Mk7) ─────────────
@@ -53,6 +56,12 @@ REGLES = [
     (VW, r"^Golf$", {"Mk7"}, None, r"^(GTD|GTE)",
      [D(312, 25, 22.8)],
      [D(272, 10, 8, ventile=False)]),
+    (VW, r"^Golf$", {"Mk7"}, {"2"}, r"^1\.5 TSI 150",
+     [D(276, 24, 21)],
+     []),
+    (VW, r"^Golf$", {"Mk7"}, {"2"}, r"^1\.5 TSI 130",
+     [D(288, 25)],
+     []),
     (VW, r"^Golf$", {"Mk7"}, None, r"^1\.[02] TSI",
      [D(288, 25)],
      [D(272, 10, 8, ventile=False), D(253, 10, 7, ventile=False, rem="Selon version")]),
@@ -122,6 +131,10 @@ REGLES = [
     (BMW, r"^S[ée]rie 3$", {"F30"}, None, r"^(335|340|330d|335d)",
      [D(340, 30, 28.4), D(370, etrier="Brembo", pistons=4, rem="Freins M Sport")],
      [D(345, 24, 22.4), D(345, etrier="Brembo", pistons=2, rem="Freins M Sport")]),
+    (BMW, r"^S[ée]rie 3$", {"F30"}, {"2"}, r"^320d",
+     [D(300, 22, 20.4), D(312, 24, 22.4, rem="Selon version"),
+      D(370, etrier="Brembo", pistons=4, rem="Freins M Sport")],
+     [D(330, 20), D(345, 24, 22.4, etrier="Brembo", pistons=2, rem="Freins M Sport")]),
     (BMW, r"^S[ée]rie 3$", {"F30"}, None, r"^(320|318|325|328)",
      [D(312, 24, 22.4, etrier="Bosch", pistons=1),
       D(370, etrier="Brembo", pistons=4, rem="Freins M Sport")],
@@ -161,6 +174,116 @@ REGLES = [
     (MERCEDES, r"^Classe C$", {"W202"}, None, r"^C 220 CDI",
      [D(284, 22, 19.4, etrier="Lucas", pistons=1)],
      [D(258, 9, 7.3, ventile=False, etrier="ATE", pistons=2)]),
+    # ───────────── Škoda Octavia III (5E) ─────────────
+    (SKODA, r"^Octavia$", {"5E"}, None, r"^RS 2\.0 TSI",
+     [D(340, 30, 27, etrier="TRW", pistons=1)],
+     [D(310, 22, 20, etrier="TRW", pistons=1)]),
+    (SKODA, r"^Octavia$", {"5E"}, None, r"^(RS )?2\.0 TDI",
+     [D(288, 25)],
+     [D(272, 10, 8, ventile=False), D(253, 10, ventile=False, rem="Selon version")]),
+    (SKODA, r"^Octavia$", {"5E"}, None, r"^1\.6 TDI",
+     [D(276, 24, 21), D(312, 25, 22, rem="Selon option")],
+     [D(272, 10, 8, ventile=False)]),
+
+    # ───────────── Opel Corsa ─────────────
+    (OPEL, r"^Corsa$", {"Corsa E"}, None, r"^(1\.2 |1\.4 |1\.0 Turbo)",
+     [D(257, None, 20), D(284, rem="Selon version")],
+     [T(228.5, 230), D(None, None, 8, ventile=False, rem="Disques AR selon version")]),
+    (OPEL, r"^Corsa$", {"Corsa D"}, None, r"^(1\.2 |1\.3 CDTI)",
+     [D(257, 22, 20), D(284, rem="Selon version")],
+     [T(203.2, 204.7), T(228.5, rem="Selon version")]),
+    (OPEL, r"^Corsa$", {"Corsa C"}, None, r"^1\.0 ",
+     [D(240, 11, 8, ventile=False)],
+     [T(200, 201)]),
+
+    # ───────────── Toyota Yaris ─────────────
+    (TOYOTA, r"^Yaris$", {"XP130"}, None, r"^GRMN",
+     [],
+     [D(278, 9, 7, ventile=False)]),
+    (TOYOTA, r"^Yaris$", {"XP130"}, None, r"^(1\.0 VVT-i|1\.5 Dual VVT-iE)",
+     [D(258, 22, 20)],
+     []),
+    (TOYOTA, r"^Yaris$", {"XP90"}, None, r"^1\.0 VVT-i",
+     [D(255, 22, 19)],
+     []),
+    (TOYOTA, r"^Yaris$", {"XP10"}, None, r"^1\.3 VVT-i",
+     [D(235, 18, 16, etrier="Aisin", pistons=1)],
+     []),
+    (TOYOTA, r"^Yaris$", {"XP210"}, None, r"^1\.5 Hybrid",
+     [],
+     [D(274, ventile=False)]),
+
+    # ───────────── BMW Série 3 (compléments) ─────────────
+    (BMW, r"^S[ée]rie 3$", {"G20"}, None, r"^318i",
+     [D(294, 22, 20.4, etrier="CBI", pistons=1)],
+     [D(None, etrier="Mando", pistons=1, rem="Frein de stationnement électrique")]),
+
+    # ───────────── Mercedes-Benz Classe A ─────────────
+    (MERCEDES, r"^Classe A$", {"W177"}, None, r"^A (180|200) d",
+     [],
+     [D(276, 11, ventile=False)]),
+    (MERCEDES, r"^Classe A$", {"W176"}, None, r"^A 250",
+     [D(295, 28, 26)],
+     []),
+    (MERCEDES, r"^Classe A$", {"W169"}, {"2"}, r"^A 180 116",
+     [D(276, 22, 19.4)],
+     []),
+    # ───────────── Volkswagen Polo ─────────────
+    (VW, r"^Polo$", {"AW"}, None, r"^GTI",
+     [],
+     [D(272, ventile=False)]),
+    (VW, r"^Polo$", {"AW"}, None, r"^1\.0 TSI",
+     [D(312, 25, 22.4, rem="Selon version (fiche revendeur Brembo 09.D766.11)")],
+     []),
+    (VW, r"^Polo$", {"6N"}, {"2"}, r"^1\.0 50",
+     [D(239, 18, 16), D(256, 20, 18, rem="Selon version")],
+     [T(200, 201)]),
+
+    # ───────────── Peugeot 208 II / 2008 ─────────────
+    (PEUGEOT, r"^(208|2008)$", {"P21", "P24"}, None, r"(PureTech|BlueHDi)",
+     [D(None, 26, 24.5, rem="Fiche revendeur Brembo 09.9935")],
+     []),
+    (PEUGEOT, r"^2008$", {"A94"}, {"1"}, r"^1\.4 HDi",
+     [D(266, None, 20)],
+     []),
+
+    # ───────────── Renault Scénic ─────────────
+    (RENAULT, r"^Sc[ée]nic$", {"JFA"}, None, r"^1\.2 TCe 130",
+     [D(320, 28, 25.4)],
+     []),
+    (RENAULT, r"^Sc[ée]nic$", {"JZ"}, {"2"}, r"^1\.2 TCe",
+     [D(296, 26, 23.4)],
+     []),
+
+    # ───────────── Ford Fiesta ─────────────
+    (FORD, r"^Fiesta$", {"Mk7"}, None, r"^ST",
+     [D(278, 23, 21)],
+     [D(253, 12, 10, ventile=False)]),
+    (FORD, r"^Fiesta$", {"Mk7"}, None, r"^(1\.0 EcoBoost|1\.1 |1\.5 TDCi)",
+     [],
+     [D(253, 12, 10, ventile=False, rem="Disques AR selon version"),
+      T(203, rem="Tambours selon version")]),
+    (FORD, r"^Fiesta$", {"Mk6"}, None, r"^(1\.25|1\.4 TDCi)",
+     [D(258, 23, 21)],
+     [T(200.1, 201.5)]),
+
+    # ───────────── BMW Série 1 ─────────────
+    (BMW, r"^S[ée]rie 1$", {"F20"}, None, r"^M14",
+     [D(340, 30, 28.4)],
+     [D(345, 24, 22.4)]),
+    (BMW, r"^S[ée]rie 1$", {"F20"}, None, r"^125d",
+     [D(312, 24, 22.6, rem="Freins standard"), D(340, 30, 28.4, rem="Freins M Sport")],
+     [D(345, 24, 22.4)]),
+    (BMW, r"^S[ée]rie 1$", {"F20"}, {"1"}, r"^120d",
+     [D(300, 22, 20.4)],
+     []),
+    (BMW, r"^S[ée]rie 1$", {"F40"}, None, r"^118d",
+     [D(307, 24, 22.4)],
+     []),
+    (BMW, r"^S[ée]rie 1$", {"E87"}, {"2"}, r"^118d",
+     [D(None, None, 20.4, etrier="TRW", pistons=1, rem="Freins standard"),
+      D(338, 26, 24.4, rem="Freins Performance")],
+     []),
 ]
 
 _COMPILEES = None
@@ -206,6 +329,8 @@ def designation(spec, essieu):
         if spec.get("epaisseur"):
             txt += f"×{spec['epaisseur']:g}"
         txt += " mm"
+    if spec.get("epaisseur_min") and not spec.get("epaisseur"):
+        txt += f" (mini {spec['epaisseur_min']:g} mm)"
     if spec.get("nombre_pistons"):
         txt += f" – étrier {spec['nombre_pistons']} piston{'s' if spec['nombre_pistons'] > 1 else ''}"
     if spec.get("marque_etrier"):
