@@ -84642,3 +84642,66 @@ msgstr "State rate, excluding local taxes (county, city)."
 #, python-format
 msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
 msgstr "Your company is established in the United States (%(etat)s): the default tax is the state sales tax (%(taux)s %%, excluding local taxes). The US GAAP chart of accounts is not yet available: accounting uses the Belgian chart (PCMN) – have the entries checked by your accountant (CPA)."
+
+msgid "Disques"
+msgstr "Discs"
+
+msgid "Ex : Disques ventilés 312 mm – étrier 2 pistons"
+msgstr "E.g. 312 mm vented discs – 2-piston caliper"
+
+msgid "Type de frein"
+msgstr "Brake type"
+
+msgid "Modèles équipés"
+msgstr "Fitted models"
+
+msgid "Constructeur, modèle, génération, phase et variante équipés de ce système."
+msgstr "Make, model, generation, phase and variant fitted with this system."
+
+msgid "Marque de l'étrier"
+msgstr "Caliper brand"
+
+msgid "Nombre de pistons de l'étrier"
+msgstr "Number of caliper pistons"
+
+msgid "Diamètre du tambour (mm)"
+msgstr "Drum diameter (mm)"
+
+msgid "Diamètre maximum du tambour (mm)"
+msgstr "Maximum drum diameter (mm)"
+
+msgid "Épaisseur minimum des garnitures (mm)"
+msgstr "Minimum shoe lining thickness (mm)"
+
+msgid "Filtre la liste des modèles ci-dessous."
+msgstr "Filters the model list below."
+
+msgid "Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles."
+msgstr "Ctrl / Cmd + click to select several. The same system can fit several models."
+
+msgid "Système de freinage"
+msgstr "Braking system"
+
+msgid "maximum"
+msgstr "maximum"
+
+msgid "minimum"
+msgstr "minimum"
+
+msgid "Étrier"
+msgstr "Caliper"
+
+msgid "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés."
+msgstr "No linked model: edit the system to set the fitted models."
+
+msgid "Équipent ce modèle"
+msgstr "Fitted to this model"
+
+msgid "Le modèle du véhicule est ajouté aux modèles équipés du système choisi."
+msgstr "The vehicle's model is added to the fitted models of the chosen system."
+
+#, python-format
+msgid "%(n)s piston"
+msgid_plural "%(n)s pistons"
+msgstr[0] "%(n)s piston"
+msgstr[1] "%(n)s pistons"

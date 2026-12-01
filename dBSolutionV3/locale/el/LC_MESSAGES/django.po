@@ -85106,3 +85106,66 @@ msgstr "Συντελεστής πολιτείας, χωρίς τοπικούς �
 #, python-format
 msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
 msgstr "Η εταιρεία σας είναι εγκατεστημένη στις ΗΠΑ (%(etat)s): ο προεπιλεγμένος φόρος είναι το sales tax της πολιτείας (%(taux)s %%, χωρίς τοπικούς φόρους). Το λογιστικό σχέδιο US GAAP δεν είναι ακόμη διαθέσιμο: η λογιστική χρησιμοποιεί το βελγικό σχέδιο (PCMN) – ζητήστε από τον λογιστή σας (CPA) να ελέγξει τις εγγραφές."
+
+msgid "Disques"
+msgstr "Δίσκοι"
+
+msgid "Ex : Disques ventilés 312 mm – étrier 2 pistons"
+msgstr "Π.χ. Αεριζόμενοι δίσκοι 312 mm – δαγκάνα 2 εμβόλων"
+
+msgid "Type de frein"
+msgstr "Τύπος φρένου"
+
+msgid "Modèles équipés"
+msgstr "Εξοπλισμένα μοντέλα"
+
+msgid "Constructeur, modèle, génération, phase et variante équipés de ce système."
+msgstr "Κατασκευαστής, μοντέλο, γενιά, φάση και έκδοση με αυτό το σύστημα."
+
+msgid "Marque de l'étrier"
+msgstr "Μάρκα δαγκάνας"
+
+msgid "Nombre de pistons de l'étrier"
+msgstr "Αριθμός εμβόλων δαγκάνας"
+
+msgid "Diamètre du tambour (mm)"
+msgstr "Διάμετρος ταμπούρου (mm)"
+
+msgid "Diamètre maximum du tambour (mm)"
+msgstr "Μέγιστη διάμετρος ταμπούρου (mm)"
+
+msgid "Épaisseur minimum des garnitures (mm)"
+msgstr "Ελάχιστο πάχος σιαγόνων (mm)"
+
+msgid "Filtre la liste des modèles ci-dessous."
+msgstr "Φιλτράρει τη λίστα μοντέλων παρακάτω."
+
+msgid "Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles."
+msgstr "Ctrl / Cmd + κλικ για πολλαπλή επιλογή. Το ίδιο σύστημα μπορεί να εξοπλίζει πολλά μοντέλα."
+
+msgid "Système de freinage"
+msgstr "Σύστημα πέδησης"
+
+msgid "maximum"
+msgstr "μέγιστο"
+
+msgid "minimum"
+msgstr "ελάχιστο"
+
+msgid "Étrier"
+msgstr "Δαγκάνα"
+
+msgid "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés."
+msgstr "Κανένα συνδεδεμένο μοντέλο: τροποποιήστε το σύστημα για να ορίσετε τα εξοπλισμένα μοντέλα."
+
+msgid "Équipent ce modèle"
+msgstr "Εξοπλίζουν αυτό το μοντέλο"
+
+msgid "Le modèle du véhicule est ajouté aux modèles équipés du système choisi."
+msgstr "Το μοντέλο του οχήματος προστίθεται στα εξοπλισμένα μοντέλα του επιλεγμένου συστήματος."
+
+#, python-format
+msgid "%(n)s piston"
+msgid_plural "%(n)s pistons"
+msgstr[0] "%(n)s έμβολο"
+msgstr[1] "%(n)s έμβολα"

@@ -29,6 +29,11 @@ class TypeDisqueFrein(models.TextChoices):
 
 
 
+class TypeFrein(models.TextChoices):
+    DISQUE = "DISQUE", _("Disques")
+    TAMBOUR = "TAMBOUR", _("Tambours")
+
+
 class VoitureFreinsAV(models.Model):
     id = models.UUIDField(
         primary_key=True,
@@ -43,6 +48,33 @@ class VoitureFreinsAV(models.Model):
         null=True,
         blank=True,
     )
+
+    # Identification du système : un même système équipe plusieurs modèles (et un modèle
+    # peut avoir plusieurs systèmes selon la motorisation ou la finition).
+    designation = models.CharField(
+        _("Désignation"), max_length=120, blank=True, default="",
+        help_text=_("Ex : Disques ventilés 312 mm – étrier 2 pistons"),
+    )
+    type_frein = models.CharField(
+        _("Type de frein"), max_length=10, choices=TypeFrein.choices, default=TypeFrein.DISQUE,
+    )
+    voitures_modeles = models.ManyToManyField(
+        "voiture_modele.VoitureModele",
+        related_name="freins_av",
+        blank=True,
+        verbose_name=_("Modèles équipés"),
+        help_text=_("Constructeur, modèle, génération, phase et variante équipés de ce système."),
+    )
+
+    # Étrier (freins à disques)
+    marque_etrier = models.CharField(_("Marque de l'étrier"), max_length=100, blank=True, default="")
+    nombre_pistons = models.PositiveSmallIntegerField(_("Nombre de pistons de l'étrier"), null=True, blank=True)
+
+    # Tambours
+    diametre_tambour = models.FloatField(_("Diamètre du tambour (mm)"), null=True, blank=True)
+    diametre_max_tambour = models.FloatField(_("Diamètre maximum du tambour (mm)"), null=True, blank=True)
+    epaisseur_garnitures = models.FloatField(_("Épaisseur des garnitures (mm)"), null=True, blank=True)
+    epaisseur_min_garnitures = models.FloatField(_("Épaisseur minimum des garnitures (mm)"), null=True, blank=True)
 
     # 🔗 Relation principale
     voitures_exemplaires = models.ManyToManyField(
@@ -109,5 +141,25 @@ class VoitureFreinsAV(models.Model):
         verbose_name_plural = "Voitures – Freins Avant"
 
     def __str__(self):
-        voitures = ", ".join([str(v) for v in self.voitures_exemplaires.all()])
-        return f"{voitures or self.id} – Freins Avant"
+        return self.libelle
+
+    @property
+    def libelle(self):
+        """Désignation, sinon résumé technique (marque, type, dimensions)."""
+        if self.designation:
+            return self.designation
+        if self.type_frein == TypeFrein.TAMBOUR:
+            dim = f"Ø {self.diametre_tambour:g} mm" if self.diametre_tambour else ""
+            morceaux = [str(TypeFrein.TAMBOUR.label), dim]
+        else:
+            dim = f"{self.taille_disque_av:g} × {self.epaisseur_disque_av:g} mm" if self.taille_disque_av and self.epaisseur_disque_av else (
+                f"Ø {self.taille_disque_av:g} mm" if self.taille_disque_av else "")
+            morceaux = [self.marque_disques_av or "", self.get_type_disques_av_display(), dim]
+        return " – ".join(m for m in morceaux if m) or str(_("Freins avant"))
+
+    @property
+    def resume_modeles(self):
+        """« Volkswagen Golf VII, Audi A3 8V… » (5 premiers modèles équipés)."""
+        modeles = list(self.voitures_modeles.select_related("voiture_marque")[:6])
+        txt = ", ".join(f"{m.voiture_marque} {m}" for m in modeles[:5])
+        return txt + ("…" if len(modeles) > 5 else "")

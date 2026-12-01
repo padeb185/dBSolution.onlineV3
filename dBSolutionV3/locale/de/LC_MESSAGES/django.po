@@ -85135,3 +85135,66 @@ msgstr "Satz des Bundesstaates, ohne lokale Steuern (County, Stadt)."
 #, python-format
 msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
 msgstr "Ihr Unternehmen ist in den Vereinigten Staaten ansässig (%(etat)s): Standardsteuer ist die Sales Tax des Bundesstaates (%(taux)s %%, ohne lokale Steuern). Der US-GAAP-Kontenplan ist noch nicht verfügbar: Die Buchhaltung verwendet den belgischen Kontenplan (PCMN) – lassen Sie die Buchungen von Ihrem Steuerberater (CPA) prüfen."
+
+msgid "Disques"
+msgstr "Scheiben"
+
+msgid "Ex : Disques ventilés 312 mm – étrier 2 pistons"
+msgstr "z. B. Innenbelüftete Scheiben 312 mm – 2-Kolben-Sattel"
+
+msgid "Type de frein"
+msgstr "Bremsentyp"
+
+msgid "Modèles équipés"
+msgstr "Ausgestattete Modelle"
+
+msgid "Constructeur, modèle, génération, phase et variante équipés de ce système."
+msgstr "Hersteller, Modell, Generation, Phase und Variante mit diesem System."
+
+msgid "Marque de l'étrier"
+msgstr "Marke des Bremssattels"
+
+msgid "Nombre de pistons de l'étrier"
+msgstr "Anzahl der Sattelkolben"
+
+msgid "Diamètre du tambour (mm)"
+msgstr "Trommeldurchmesser (mm)"
+
+msgid "Diamètre maximum du tambour (mm)"
+msgstr "Maximaler Trommeldurchmesser (mm)"
+
+msgid "Épaisseur minimum des garnitures (mm)"
+msgstr "Minimale Belagstärke der Bremsbacken (mm)"
+
+msgid "Filtre la liste des modèles ci-dessous."
+msgstr "Filtert die Modellliste unten."
+
+msgid "Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles."
+msgstr "Strg / Cmd + Klick für Mehrfachauswahl. Dasselbe System kann mehrere Modelle ausstatten."
+
+msgid "Système de freinage"
+msgstr "Bremsanlage"
+
+msgid "maximum"
+msgstr "maximal"
+
+msgid "minimum"
+msgstr "minimal"
+
+msgid "Étrier"
+msgstr "Bremssattel"
+
+msgid "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés."
+msgstr "Kein verknüpftes Modell: Bearbeiten Sie das System, um die ausgestatteten Modelle anzugeben."
+
+msgid "Équipent ce modèle"
+msgstr "Für dieses Modell"
+
+msgid "Le modèle du véhicule est ajouté aux modèles équipés du système choisi."
+msgstr "Das Fahrzeugmodell wird den ausgestatteten Modellen des gewählten Systems hinzugefügt."
+
+#, python-format
+msgid "%(n)s piston"
+msgid_plural "%(n)s pistons"
+msgstr[0] "%(n)s Kolben"
+msgstr[1] "%(n)s Kolben"

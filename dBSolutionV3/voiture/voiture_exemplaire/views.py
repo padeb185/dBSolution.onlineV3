@@ -119,14 +119,15 @@ def _choix_composants(exemplaire, modele_cls, relation_modele, ordre):
 
 def lier_composants_uniques(exemplaire):
     """
-    À la création d'un véhicule : lie automatiquement le moteur, la boîte et l'embrayage
-    quand le modèle n'en a qu'un seul de compatible. Retourne la liste des composants liés.
+    À la création d'un véhicule : lie automatiquement le moteur, la boîte, l'embrayage et les
+    freins avant / arrière quand le modèle n'en a qu'un seul de compatible. Retourne la liste des composants liés.
     """
     from ..voiture_embrayage.models import VoitureEmbrayage as _Embrayage
     lies = []
     if not exemplaire.voiture_modele_id:
         return lies
-    for cls, rel in ((MoteurVoiture, "moteurs"), (VoitureBoite, "boites"), (_Embrayage, "embrayages")):
+    for cls, rel in ((MoteurVoiture, "moteurs"), (VoitureBoite, "boites"), (_Embrayage, "embrayages"),
+                     (VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar")):
         qs = cls.objects.filter(voitures_modeles=exemplaire.voiture_modele_id).distinct()
         if qs.count() == 1 and not getattr(exemplaire, rel).exists():
             composant = qs.first()
@@ -419,96 +420,57 @@ def lier_embrayage_exemplaire(request, exemplaire_id):
 
 
 
-@login_required
-def lier_freins(request, exemplaire_id):
-    exemplaire = get_object_or_404(
-        VoitureExemplaire,
-        id=exemplaire_id
-    )
-
-    freins = VoitureFreinsAV.objects.all().order_by("taille_disque_av")
+def _lier_systeme_freinage(request, exemplaire_id, modele_cls, relation, ordre, gabarit, nom_url, cote):
+    """Lien d'un système de freinage (avant / arrière) : systèmes du modèle du véhicule en premier."""
+    exemplaire = _exemplaire_autorise(request, exemplaire_id)
+    if exemplaire is None:
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    compatibles, autres = _choix_composants(exemplaire, modele_cls, {"exemplaire": relation}, ordre)
 
     if request.method == "POST":
-        frein_id = request.POST.get("frein_id")
-        marque_disques_av = request.POST.get("marque_disques_av")
-        marque_plaquettes_av = request.POST.get("marque_plaquettes_av")
-
+        frein_id = request.POST.get("frein_id") or request.POST.get("frein_ar_id")
         if not frein_id:
-            messages.error(
-                request,
-                _("Veuillez sélectionner un système de freinage à lier.")
-            )
-            return redirect(
-                "voiture_exemplaire:lier_frein",
-                exemplaire_id=exemplaire.id
-            )
-
-        frein = get_object_or_404(
-            VoitureFreinsAV,
-            id=frein_id
-        )
-
-        if marque_disques_av:
-            frein.marque_disques_av = marque_disques_av
-
-        if marque_plaquettes_av:
-            frein.marque_plaquettes_av = marque_plaquettes_av
-
-        frein.save()
-
+            messages.error(request, _("Veuillez sélectionner un système de freinage à lier."))
+            return redirect(nom_url, exemplaire_id=exemplaire.id)
+        frein = get_object_or_404(modele_cls, id=frein_id)
         frein.voitures_exemplaires.add(exemplaire)
+        # Le modèle du véhicule est équipé de ce système : il rejoint les modèles équipés
+        if exemplaire.voiture_modele_id:
+            frein.voitures_modeles.add(exemplaire.voiture_modele_id)
+        if cote == "av":
+            msg = _("Le système de freinage avant a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.")
+        else:
+            msg = _("Le système de freinage arrière a été lié au véhicule '%(voiture_marque)s  %(immatriculation)s' avec succès.")
+        messages.success(request, msg % {"voiture_marque": exemplaire.voiture_marque,
+                                         "immatriculation": exemplaire.immatriculation})
+        return redirect(nom_url, exemplaire_id=exemplaire.id)
 
-        messages.success(
-            request,
-            _("Le système de freinage avant a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation}
-        )
+    return {"exemplaire": exemplaire, "compatibles": compatibles, "autres": autres}
 
-        return redirect(
-            "voiture_exemplaire:lier_frein",
-            exemplaire_id=exemplaire.id
-        )
 
+@login_required
+def lier_freins(request, exemplaire_id):
+    r = _lier_systeme_freinage(request, exemplaire_id, VoitureFreinsAV, "freins_av",
+                               ("designation", "taille_disque_av"), "voiture_exemplaire/lier_frein.html",
+                               "voiture_exemplaire:lier_frein", "av")
+    if not isinstance(r, dict):
+        return r
     return render(request, "voiture_exemplaire/lier_frein.html", {
-        "exemplaire": exemplaire,
-         "freins": freins,
+        **r, "freins": r["autres"],
         "title": _("Lier un système de freinage avant à un véhicule"),
     })
 
 
-
-
 @login_required
 def lier_frein_ar(request, exemplaire_id):
-
-    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
-
-    freins_ar = VoitureFreinsAR.objects.all().order_by('taille_disque_ar')
-    marque_disques_ar = request.POST.get("marque_disques_ar")
-    marque_plaquettes_ar = request.POST.get("marque_plaquettes_ar")
-
-    if request.method == "POST":
-        frein_ar_id = request.POST.get("frein_ar_id")
-        if frein_ar_id:
-            frein_ar = get_object_or_404(VoitureFreinsAR, id=frein_ar_id)
-
-            if marque_disques_ar:
-                frein_ar.marque_disques_av = marque_disques_ar
-            if marque_plaquettes_ar:
-                frein_ar.marque_plaquettes_av = marque_plaquettes_ar
-            frein_ar.save()
-
-                # Lier le frein à l'exemplaire
-            frein_ar.voitures_exemplaires.add(exemplaire)
-            messages.success(request, _("Le système de freinage arrière a été lié au véhicule '%(voiture_marque)s  %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation})
-
-                # Redirection vers la page de détail de l'exemplaire (ou une page liste)
-            return redirect("voiture_exemplaire:lier_frein_ar", exemplaire_id=exemplaire.id)
-        else:
-            messages.error(request, _("Veuillez sélectionner un système de freinage à lier."))
-
+    r = _lier_systeme_freinage(request, exemplaire_id, VoitureFreinsAR, "freins_ar",
+                               ("designation", "taille_disque_ar"), "voiture_exemplaire/lier_frein_ar.html",
+                               "voiture_exemplaire:lier_frein_ar", "ar")
+    if not isinstance(r, dict):
+        return r
     return render(request, "voiture_exemplaire/lier_frein_ar.html", {
-        "exemplaire": exemplaire,
-        "freins_ar": freins_ar,
+        **r, "freins_ar": r["autres"],
         "title": _("Lier un système de freinage arrière à un véhicule"),
     })
 

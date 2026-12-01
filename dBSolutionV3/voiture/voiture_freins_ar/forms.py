@@ -1,9 +1,10 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 from ..voiture_freins_ar.models import VoitureFreinsAR
+from ..voiture_freins_av.forms import ModelesEquipesMixin
 
 
-class VoitureFreinsARForm(forms.ModelForm):
+class VoitureFreinsARForm(ModelesEquipesMixin, forms.ModelForm):
     taille_disque_ar = forms.DecimalField(
         required=False,
         localize=True
@@ -119,3 +120,7 @@ class VoitureFreinsARForm(forms.ModelForm):
 
     def clean_plaquettes_ar(self):
         return self.clean_decimal_field("plaquettes_ar")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.configurer_modeles()

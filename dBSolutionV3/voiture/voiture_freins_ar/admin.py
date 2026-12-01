@@ -5,6 +5,8 @@ from .models import VoitureFreinsAR
 class VoitureFreinsARAdmin(admin.ModelAdmin):
     list_display = (
         'id',
+        'designation',
+        'type_frein',
         'get_voitures',
         'marque_disques_ar',
         'marque_plaquettes_ar',
@@ -14,15 +16,20 @@ class VoitureFreinsARAdmin(admin.ModelAdmin):
         'plaquettes_ar',
     )
     search_fields = (
+        'designation',
+        'voitures_modeles__nom_modele',
+        'voitures_modeles__voiture_marque__nom_marque',
         'marque_disques_ar',
         'marque_plaquettes_ar',
         'voitures_exemplaires__nom',  # suppose que VoitureExemplaire a un champ 'nom'
     )
     list_filter = (
+        'type_frein',
+        'voitures_modeles__voiture_marque',
         'marque_disques_ar',
         'marque_plaquettes_ar',
     )
-    filter_horizontal = ('voitures_exemplaires',)  # pratique pour M2M
+    filter_horizontal = ('voitures_exemplaires', 'voitures_modeles')  # pratique pour M2M
 
     # Fonction pour afficher les voitures liées dans list_display
     def get_voitures(self, obj):

@@ -85044,3 +85044,66 @@ msgstr "Aliquota statale, escluse imposte locali (contea, città)."
 #, python-format
 msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
 msgstr "La vostra società ha sede negli Stati Uniti (%(etat)s): l'imposta predefinita è la sales tax dello Stato (%(taux)s %%, escluse imposte locali). Il piano dei conti US GAAP non è ancora disponibile: la contabilità utilizza il piano belga (PCMN) – fate verificare le scritture dal vostro commercialista (CPA)."
+
+msgid "Disques"
+msgstr "Dischi"
+
+msgid "Ex : Disques ventilés 312 mm – étrier 2 pistons"
+msgstr "Es. Dischi autoventilanti 312 mm – pinza a 2 pistoncini"
+
+msgid "Type de frein"
+msgstr "Tipo di freno"
+
+msgid "Modèles équipés"
+msgstr "Modelli equipaggiati"
+
+msgid "Constructeur, modèle, génération, phase et variante équipés de ce système."
+msgstr "Marca, modello, generazione, fase e variante equipaggiati con questo sistema."
+
+msgid "Marque de l'étrier"
+msgstr "Marca della pinza"
+
+msgid "Nombre de pistons de l'étrier"
+msgstr "Numero di pistoncini della pinza"
+
+msgid "Diamètre du tambour (mm)"
+msgstr "Diametro del tamburo (mm)"
+
+msgid "Diamètre maximum du tambour (mm)"
+msgstr "Diametro massimo del tamburo (mm)"
+
+msgid "Épaisseur minimum des garnitures (mm)"
+msgstr "Spessore minimo delle guarnizioni (mm)"
+
+msgid "Filtre la liste des modèles ci-dessous."
+msgstr "Filtra l'elenco dei modelli qui sotto."
+
+msgid "Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles."
+msgstr "Ctrl / Cmd + clic per sceglierne più di uno. Uno stesso sistema può equipaggiare più modelli."
+
+msgid "Système de freinage"
+msgstr "Impianto frenante"
+
+msgid "maximum"
+msgstr "massimo"
+
+msgid "minimum"
+msgstr "minimo"
+
+msgid "Étrier"
+msgstr "Pinza"
+
+msgid "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés."
+msgstr "Nessun modello collegato: modificate il sistema per indicare i modelli equipaggiati."
+
+msgid "Équipent ce modèle"
+msgstr "Equipaggiano questo modello"
+
+msgid "Le modèle du véhicule est ajouté aux modèles équipés du système choisi."
+msgstr "Il modello del veicolo viene aggiunto ai modelli equipaggiati del sistema scelto."
+
+#, python-format
+msgid "%(n)s piston"
+msgid_plural "%(n)s pistons"
+msgstr[0] "%(n)s pistoncino"
+msgstr[1] "%(n)s pistoncini"

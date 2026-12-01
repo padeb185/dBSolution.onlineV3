@@ -3,10 +3,55 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from voiture.voiture_freins_av.models import VoitureFreinsAV
 
+class SelectModelesParMarque(forms.SelectMultiple):
+    """Modèles équipés : chaque option porte data-marque (filtre « Constructeur » du formulaire)."""
+
+    def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
+        option = super().create_option(name, value, label, selected, index, subindex, attrs)
+        instance = getattr(value, "instance", None)
+        if instance is not None:
+            option["attrs"]["data-marque"] = str(instance.voiture_marque_id)
+        return option
 
 
+class ModelesEquipesMixin:
+    """
+    Champ « Constructeur » (filtre, non enregistré) et liste des modèles équipés
+    (marque, modèle, génération, phase, variante) : un système équipe plusieurs modèles.
+    """
+    ORDRE_DEBUT = ["designation", "type_frein", "constructeur", "voitures_modeles"]
 
-class VoitureFreinsAVForm(forms.ModelForm):
+    def configurer_modeles(self):
+        from voiture.voiture_marque.models import VoitureMarque
+        from voiture.voiture_modele.models import VoitureModele
+        self.fields["constructeur"] = forms.ModelChoiceField(
+            label=_("Constructeur"), queryset=VoitureMarque.objects.all().order_by("nom_marque")
+            if hasattr(VoitureMarque, "nom_marque") else VoitureMarque.objects.all(),
+            required=False, help_text=_("Filtre la liste des modèles ci-dessous."),
+        )
+        champ = self.fields["voitures_modeles"]
+        champ.queryset = VoitureModele.objects.select_related("voiture_marque").order_by(
+            "voiture_marque__nom_marque" if hasattr(VoitureMarque, "nom_marque") else "voiture_marque",
+            "nom_modele", "generation", "phase", "nom_variante")
+        champ.label_from_instance = lambda m: f"{m.voiture_marque} {m}"
+        champ.widget = SelectModelesParMarque(attrs={"size": 10, "class": "input", "data-modeles-equipes": "1"})
+        champ.widget.choices = champ.choices
+        champ.help_text = _("Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles.")
+        ordre = self.ORDRE_DEBUT + [n for n in self.fields if n not in self.ORDRE_DEBUT]
+        self.order_fields(ordre)
+        if self.instance.pk:
+            premier = self.instance.voitures_modeles.select_related("voiture_marque").first()
+            if premier:
+                self.fields["constructeur"].initial = premier.voiture_marque_id
+
+
+class VoitureFreinsAVForm(ModelesEquipesMixin, forms.ModelForm):
+    # Saisie libre (virgule acceptée : 24,4) convertie en nombre dans clean_epaisseur_min_disque_av
+    epaisseur_min_disque_av = forms.CharField(
+        label=_("Épaisseur minimum des disques avant (mm)"), required=False,
+        widget=forms.TextInput(attrs={"class": "border rounded px-3 py-2 w-full text-sm", "placeholder": _("Ex : 24,4")}),
+    )
+
     class Meta:
         model = VoitureFreinsAV
 
@@ -14,20 +59,6 @@ class VoitureFreinsAVForm(forms.ModelForm):
             "voitures_exemplaires",
             "societe",
         ]
-
-        def clean_epaisseur_min_disque_av(self):
-            valeur = self.cleaned_data.get("epaisseur_min_disque_av")
-
-            if valeur:
-                try:
-                    # transforme 24,4 → 24.4
-                    valeur = float(str(valeur).replace(",", "."))
-                except ValueError:
-                    raise ValidationError(
-                        _("Veuillez entrer un nombre valide.")
-                    )
-
-            return valeur
 
         labels = {
             "marque_disques_av": _("Marque des disques avant"),
@@ -109,3 +140,22 @@ class VoitureFreinsAVForm(forms.ModelForm):
                 "placeholder": _("Ajoutez des remarques...")
             }),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.configurer_modeles()
+
+    def clean_epaisseur_min_disque_av(self):
+        valeur = self.cleaned_data.get("epaisseur_min_disque_av")
+        if valeur in (None, ""):
+            return None
+        if valeur:
+            try:
+                # transforme 24,4 → 24.4
+                valeur = float(str(valeur).replace(",", "."))
+            except ValueError:
+                raise ValidationError(
+                    _("Veuillez entrer un nombre valide.")
+                )
+
+        return valeur

@@ -82088,3 +82088,66 @@ msgstr "Taux de l'État, hors taxes locales (comté, ville)."
 #, python-format
 msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
 msgstr "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+
+msgid "Disques"
+msgstr "Disques"
+
+msgid "Ex : Disques ventilés 312 mm – étrier 2 pistons"
+msgstr "Ex : Disques ventilés 312 mm – étrier 2 pistons"
+
+msgid "Type de frein"
+msgstr "Type de frein"
+
+msgid "Modèles équipés"
+msgstr "Modèles équipés"
+
+msgid "Constructeur, modèle, génération, phase et variante équipés de ce système."
+msgstr "Constructeur, modèle, génération, phase et variante équipés de ce système."
+
+msgid "Marque de l'étrier"
+msgstr "Marque de l'étrier"
+
+msgid "Nombre de pistons de l'étrier"
+msgstr "Nombre de pistons de l'étrier"
+
+msgid "Diamètre du tambour (mm)"
+msgstr "Diamètre du tambour (mm)"
+
+msgid "Diamètre maximum du tambour (mm)"
+msgstr "Diamètre maximum du tambour (mm)"
+
+msgid "Épaisseur minimum des garnitures (mm)"
+msgstr "Épaisseur minimum des garnitures (mm)"
+
+msgid "Filtre la liste des modèles ci-dessous."
+msgstr "Filtre la liste des modèles ci-dessous."
+
+msgid "Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles."
+msgstr "Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles."
+
+msgid "Système de freinage"
+msgstr "Système de freinage"
+
+msgid "maximum"
+msgstr "maximum"
+
+msgid "minimum"
+msgstr "minimum"
+
+msgid "Étrier"
+msgstr "Étrier"
+
+msgid "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés."
+msgstr "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés."
+
+msgid "Équipent ce modèle"
+msgstr "Équipent ce modèle"
+
+msgid "Le modèle du véhicule est ajouté aux modèles équipés du système choisi."
+msgstr "Le modèle du véhicule est ajouté aux modèles équipés du système choisi."
+
+#, python-format
+msgid "%(n)s piston"
+msgid_plural "%(n)s pistons"
+msgstr[0] "%(n)s piston"
+msgstr[1] "%(n)s pistons"
