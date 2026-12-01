@@ -13,6 +13,7 @@ class SocieteAdmin(admin.ModelAdmin):
         "nom",
         "directeur",
         "pays",
+        "etat",
         "adresse",
         "numero_tva",
         "iban",
@@ -28,7 +29,7 @@ class SocieteAdmin(admin.ModelAdmin):
         "nom",
     )
 
-    list_filter = ("pays", "on_trial")
+    list_filter = ("pays", "etat", "on_trial")
 
     list_editable = (
         "directeur",
@@ -63,6 +64,7 @@ class SocieteAdmin(admin.ModelAdmin):
                 "nom",
                 "directeur",
                 "pays",
+                "etat",
                 "adresse",
                 "numero_tva",
                 "iban",

@@ -85050,3 +85050,37 @@ msgstr "Geen foto of tekst om te lezen."
 
 msgid "Méthode non autorisée."
 msgstr "Methode niet toegestaan."
+
+msgid "États-Unis"
+msgstr "Verenigde Staten"
+
+msgid "Sales tax"
+msgstr "Sales tax (omzetbelasting)"
+
+msgid "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+msgstr "Tax Foundation – sales tax-tarieven van de staten op 1 juli 2026 (zonder lokale belastingen)"
+
+msgid "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+msgstr "US GAAP-rekeningstelsel niet beschikbaar – Belgisch MAR gebruikt"
+
+msgid "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+msgstr "US GAAP-jaarrekening niet beschikbaar – Belgisch NBB-schema gebruikt"
+
+msgid "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+msgstr "Alleen Verenigde Staten: staat van vestiging (sales tax, boekhouding)."
+
+msgid "Choisissez l'État de la société (États-Unis)."
+msgstr "Kies de staat van de onderneming (Verenigde Staten)."
+
+msgid "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+msgstr "Verenigde Staten: federaal werkgeversnummer (EIN, bv. 12-3456789)."
+
+msgid "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+msgstr "Verenigde Staten: staat van vestiging (sales tax van de staat, boekhouding)."
+
+msgid "Taux de l'État, hors taxes locales (comté, ville)."
+msgstr "Tarief van de staat, zonder lokale belastingen (county, stad)."
+
+#, python-format
+msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+msgstr "Uw onderneming is gevestigd in de Verenigde Staten (%(etat)s): de standaardbelasting is de sales tax van de staat (%(taux)s %%, zonder lokale belastingen). Het US GAAP-rekeningstelsel is nog niet beschikbaar: de boekhouding gebruikt het Belgische MAR – laat de boekingen controleren door uw accountant (CPA)."

@@ -84,6 +84,7 @@ def tenant_creer(request):
 
                 societe = Societe(
                     pays=d["code_pays"],
+                    etat=d.get("etat") or "",
                     nom=d["nom"],
                     schema_name=d["schema_name"],
                     slug=d["slug"],
@@ -221,7 +222,7 @@ def tenant_modifier(request, pk):
                     from maintenance.choices import TVAConfig
                     adresse = societe.adresse
                     adresse.code_pays = societe.pays
-                    adresse.pays = str(dict(TVAConfig.PAYS_CHOICES).get(societe.pays, societe.pays))
+                    adresse.pays = str(dict(TVAConfig.PAYS_SOCIETE_CHOICES).get(societe.pays, societe.pays))
                     adresse.save(update_fields=["code_pays", "pays", "updated_at"])
             if pays_change:
                 _log(request, f"Changement de pays du tenant {societe.nom} : {ancien_pays} → {societe.pays}")

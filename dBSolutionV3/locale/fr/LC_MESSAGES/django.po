@@ -82054,3 +82054,37 @@ msgstr "Aucune photo ni texte à lire."
 
 msgid "Méthode non autorisée."
 msgstr "Méthode non autorisée."
+
+msgid "États-Unis"
+msgstr "États-Unis"
+
+msgid "Sales tax"
+msgstr "Sales tax"
+
+msgid "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+msgstr "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+
+msgid "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+msgstr "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+
+msgid "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+msgstr "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+
+msgid "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+msgstr "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+
+msgid "Choisissez l'État de la société (États-Unis)."
+msgstr "Choisissez l'État de la société (États-Unis)."
+
+msgid "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+msgstr "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+
+msgid "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+msgstr "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+
+msgid "Taux de l'État, hors taxes locales (comté, ville)."
+msgstr "Taux de l'État, hors taxes locales (comté, ville)."
+
+#, python-format
+msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+msgstr "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."

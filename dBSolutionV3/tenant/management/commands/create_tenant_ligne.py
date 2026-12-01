@@ -22,9 +22,16 @@ class Command(BaseCommand):
         parser.add_argument('--code_postal', type=str, required=True, help="Code postal")
         parser.add_argument('--ville', type=str, required=True, help="Ville")
         parser.add_argument('--pays', type=str, default="Belgique", help="Pays")
-        parser.add_argument('--code_pays', type=str, default="BE", help="Code pays")
+        parser.add_argument('--code_pays', type=str, default="BE", help="Code pays (BE, DE, FR… ou US)")
+        parser.add_argument('--etat', type=str, default="", help="États-Unis : code de l'État (CA, TX, NY…)")
 
     def handle(self, *args, **options):
+        from django.core.management.base import CommandError
+        from core.etats_us import normaliser_etat
+        code_pays = (options['code_pays'] or "BE")[:2].upper()
+        etat = normaliser_etat(options.get('etat'))
+        if code_pays == "US" and not etat:
+            raise CommandError("États-Unis : --etat est obligatoire (code à 2 lettres : CA, TX, NY…).")
         # Création de l'adresse
         adresse = Adresse.objects.create(
             rue=options['rue'],
@@ -44,7 +51,8 @@ class Command(BaseCommand):
             numero_tva=options['numero_tva'],
             site=options.get('site'),
             adresse=adresse,
-            pays=(options['code_pays'] or "BE")[:2].upper(),
+            pays=code_pays,
+            etat=etat if code_pays == "US" else "",
         )
         societe.slug = slugify(options['nom'])
         societe.save()  # Crée le schema automatiquement grâce à auto_create_schema

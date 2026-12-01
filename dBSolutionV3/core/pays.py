@@ -6,8 +6,10 @@ les paiements, les ventes / locations, l'énergie et la comptabilité.
     pays_societe()            -> "BE" (pays du tenant courant)
     pays_societe(societe)     -> pays d'une société donnée
     profil_pays()             -> dict : plan comptable, compta/paie natives, etc.
+    etat_societe()            -> "CA" (État du tenant si la société est aux États-Unis, sinon "")
 
 Ordre de résolution : Societe.pays → adresse de la société (code_pays) → BE.
+États-Unis : pas de TVA ; le « taux normal » est la sales tax de l'État (Societe.etat, core/etats_us.py).
 """
 from django.db import connection
 from django.utils.translation import gettext_lazy as _
@@ -22,6 +24,7 @@ PROFILS = {
     # Allemagne (premier pays ajouté) : paie allemande, journal et balance en SKR03.
     # Le bilan reste établi selon le schéma BNB (schéma HGB § 266 / § 275 pas encore disponible).
     "DE": {
+        "taxe_nom": _("TVA"),
         "plan_comptable": "SKR03",
         "plan_comptable_nom": _("SKR03 (DATEV Standardkontenrahmen 03)"),
         "comptes_annuels": _("Schéma BNB (belge) – schéma HGB (§ 266 / § 275) non disponible"),
@@ -30,6 +33,7 @@ PROFILS = {
         "bilan_natif": False,
     },
     "BE": {
+        "taxe_nom": _("TVA"),
         "plan_comptable": "PCMN",
         "plan_comptable_nom": _("Plan comptable minimum normalisé (PCMN)"),
         "comptes_annuels": _("Schéma BNB (Banque nationale de Belgique)"),
@@ -37,9 +41,21 @@ PROFILS = {
         "paie_native": True,
         "bilan_natif": True,
     },
+    # États-Unis : pas de TVA, sales tax fixée par l'État (Societe.etat) + taxes locales.
+    # Plan de comptes US GAAP et paie US (IRS, FICA, taxes d'État) pas encore disponibles.
+    "US": {
+        "taxe_nom": _("Sales tax"),
+        "plan_comptable": "PCMN",
+        "plan_comptable_nom": _("Plan de comptes US GAAP non disponible – PCMN belge utilisé"),
+        "comptes_annuels": _("États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"),
+        "compta_native": False,
+        "paie_native": False,
+        "bilan_natif": False,
+    },
 }
 
 PROFIL_GENERIQUE = {
+    "taxe_nom": _("TVA"),
     "plan_comptable": "PCMN",
     "plan_comptable_nom": _("Plan comptable minimum normalisé belge (PCMN) – plan national non disponible"),
     "comptes_annuels": _("Schéma BNB (belge) – modèle national non disponible"),
@@ -59,7 +75,8 @@ def normaliser_pays(valeur):
     code = str(valeur or "").strip()[:2].upper()
     if code == "EL":  # code TVA de la Grèce
         code = "GR"
-    return code if code in _tva_config().TVA_PIECES else ""
+    TVAConfig = _tva_config()
+    return code if code in TVAConfig.TVA_PIECES or code in dict(TVAConfig.PAYS_HORS_UE) else ""
 
 
 def pays_de_societe(societe):
@@ -84,6 +101,15 @@ def societe_courante():
     return tenant
 
 
+def etat_societe(societe=None):
+    """État (États-Unis) de la société donnée, sinon du tenant courant ; '' hors États-Unis."""
+    from core.etats_us import normaliser_etat
+    for s in (societe, societe_courante()):
+        if s is not None and pays_de_societe(s) == "US":
+            return normaliser_etat(getattr(s, "etat", ""))
+    return ""
+
+
 def pays_societe(societe=None, defaut=PAYS_DEFAUT):
     """Pays de la société donnée, sinon du tenant courant, sinon `defaut` (BE)."""
     return pays_de_societe(societe) or pays_de_societe(societe_courante()) or defaut
@@ -94,23 +120,33 @@ def pays_tenant_defaut():
     return pays_societe()
 
 
-def profil_pays(code=None):
+def profil_pays(code=None, etat=None):
     code = normaliser_pays(code) or pays_societe()
     profil = dict(PROFILS.get(code, PROFIL_GENERIQUE))
     profil["code"] = code
     profil["nom"] = nom_pays(code)
-    profil["taux_tva_normal"] = taux_tva_normal(code)
+    profil["etat"] = ""
+    profil["etat_nom"] = ""
+    if code == "US":
+        from core.etats_us import nom_etat, normaliser_etat
+        profil["etat"] = normaliser_etat(etat) or etat_societe()
+        profil["etat_nom"] = nom_etat(profil["etat"])
+    profil["taux_tva_normal"] = taux_tva_normal(code, profil["etat"])
     return profil
 
 
 def nom_pays(code=None):
     code = normaliser_pays(code) or pays_societe()
-    return str(dict(_tva_config().PAYS_CHOICES).get(code, code))
+    return str(dict(_tva_config().PAYS_SOCIETE_CHOICES).get(code, code))
 
 
-def taux_tva_normal(code=None):
+def taux_tva_normal(code=None, etat=None):
+    """Taux normal du pays (TVA). États-Unis : sales tax de l'État (`etat`, sinon État du tenant)."""
     TVAConfig = _tva_config()
     code = normaliser_pays(code) or pays_societe()
+    if code == "US":
+        from core.etats_us import taux_sales_tax, normaliser_etat
+        return taux_sales_tax(normaliser_etat(etat) or etat_societe())
     return TVAConfig.TVA_PIECES.get(code, TVAConfig.TVA_PIECES[PAYS_DEFAUT])
 
 

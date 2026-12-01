@@ -32,7 +32,7 @@
         {% for titre, champs in form.sections %}
             <h2 class="text-xl font-semibold mb-4 mt-8 border-b pb-1">{{ titre }}</h2>
             {% for field in champs %}
-                <div class="mb-4">
+                <div class="mb-4" data-champ="{{ field.name }}">
                     {% if field.field.widget.input_type == "checkbox" %}
                         <label class="inline-flex items-center gap-2">
                             {{ field|add_class:"form-checkbox h-5 w-5 text-green-600" }}
@@ -114,6 +114,17 @@
         const trouve = Object.keys(profils).find(k => profils[k].slice().sort().join(",") === coches);
         choix.value = trouve || "";
     }));
+})();
+</script>
+<script>
+// États-Unis : le champ « État » n'apparaît que si le pays est « États-Unis »
+(function () {
+    const pays = document.getElementById("{{ form.pays.id_for_label }}");
+    const bloc = document.querySelector('[data-champ="etat"]');
+    if (!pays || !bloc) return;
+    function maj() { bloc.style.display = pays.value === "US" ? "" : "none"; }
+    pays.addEventListener("change", maj);
+    maj();
 })();
 </script>
 <script>

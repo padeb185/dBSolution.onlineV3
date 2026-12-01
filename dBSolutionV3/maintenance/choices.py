@@ -1874,6 +1874,13 @@ class TVAConfig:
 
     DEFAULT_PAYS = "BE"
 
+    # Pays d'établissement possibles pour une société (tenant) : pays de l'UE + pays hors UE gérés.
+    # Les champs « pays » des documents (TVA des pièces, stations, acheteurs UE) restent sur PAYS_CHOICES.
+    PAYS_HORS_UE = [
+        ("US", _("États-Unis")),
+    ]
+    PAYS_SOCIETE_CHOICES = PAYS_CHOICES + PAYS_HORS_UE
+
     @classmethod
     def pays_defaut(cls):
         """Pays du tenant courant (Societe.pays), Belgique à défaut."""
@@ -1888,7 +1895,9 @@ class TVAConfig:
         """
         if pays in cls.TVA_PIECES:
             return cls.TVA_PIECES[pays]
-        return cls.TVA_PIECES.get(cls.pays_defaut(), cls.TVA_PIECES[cls.DEFAULT_PAYS])
+        # États-Unis (sales tax de l'État du tenant) ou pays inconnu : taux du pays du tenant
+        from core.pays import taux_tva_normal
+        return taux_tva_normal(pays)
 
     #taux_tva = TVAConfig.get_tva(self.pays)
 

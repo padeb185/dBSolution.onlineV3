@@ -5,6 +5,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from django_tenants.utils import get_public_schema_name
 
+from core.etats_us import ETATS_US
 from maintenance.choices import TVAConfig
 from societe.models import Domain, Societe
 from .models import Utilisateur
@@ -50,17 +51,33 @@ class ModulesTenantMixin:
         return {code: list(mods) for code, (_l, mods) in PROFILS.items()}
 
 
+def verifier_etat(form, cleaned, code_pays):
+    """États-Unis : l'État est obligatoire ; ailleurs, il est vidé."""
+    if code_pays == "US":
+        if not cleaned.get("etat"):
+            form.add_error("etat", _("Choisissez l'État de la société (États-Unis)."))
+    else:
+        cleaned["etat"] = ""
+
+
 class TenantCreationForm(ModulesTenantMixin, forms.Form):
     # ---------------- Société
     nom = forms.CharField(label=_("Nom de la société"), max_length=100)
     directeur = forms.CharField(label=_("Directeur"), max_length=100)
-    numero_tva = forms.CharField(label=_("Numéro de TVA"), max_length=20)
+    numero_tva = forms.CharField(
+        label=_("Numéro de TVA"), max_length=20,
+        help_text=_("États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."),
+    )
     numero_tel = forms.CharField(label=_("Numéro de téléphone"), max_length=30, required=False)
     iban = forms.CharField(label=_("IBAN"), max_length=34, required=False)
     site = forms.URLField(label=_("Site internet"), required=False)
     pays = forms.ChoiceField(
-        label=_("Pays"), choices=TVAConfig.PAYS_CHOICES, initial=TVAConfig.DEFAULT_PAYS,
+        label=_("Pays"), choices=TVAConfig.PAYS_SOCIETE_CHOICES, initial=TVAConfig.DEFAULT_PAYS,
         help_text=_("Pays d'établissement : TVA (taux, déclaration), factures / Peppol, paiements, comptabilité."),
+    )
+    etat = forms.ChoiceField(
+        label=_("État"), choices=[("", "---------")] + ETATS_US, required=False,
+        help_text=_("États-Unis : État d'établissement (sales tax de l'État, comptabilité)."),
     )
 
     # ---------------- Tenant
@@ -98,7 +115,7 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
     )
 
     SECTIONS = [
-        (_("Société"), ["nom", "directeur", "pays", "numero_tva", "numero_tel", "iban", "site"]),
+        (_("Société"), ["nom", "directeur", "pays", "etat", "numero_tva", "numero_tel", "iban", "site"]),
         (_("Tenant"), ["schema_name", "max_utilisateurs", "paid_until", "on_trial"]),
         (_("Adresse"), ["rue", "numero", "boite", "code_postal", "ville"]),
         (_("Premier utilisateur (direction) – facultatif"), ["admin_prenom", "admin_nom", "admin_email", "admin_password",
@@ -141,7 +158,8 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
         # Pays : pays de la société et de son adresse
         code_pays = cleaned.get("pays") or TVAConfig.DEFAULT_PAYS
         cleaned["code_pays"] = code_pays
-        cleaned["pays_nom"] = str(dict(TVAConfig.PAYS_CHOICES).get(code_pays, code_pays))
+        cleaned["pays_nom"] = str(dict(TVAConfig.PAYS_SOCIETE_CHOICES).get(code_pays, code_pays))
+        verifier_etat(self, cleaned, code_pays)
 
         # Schéma : saisi ou généré depuis le nom
         schema = (cleaned.get("schema_name") or "").strip().lower()
@@ -185,7 +203,7 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
 class TenantModificationForm(ModulesTenantMixin, forms.ModelForm):
     class Meta:
         model = Societe
-        fields = ["nom", "directeur", "pays", "numero_tva", "numero_tel", "iban", "site",
+        fields = ["nom", "directeur", "pays", "etat", "numero_tva", "numero_tel", "iban", "site",
                   "max_utilisateurs", "paid_until", "on_trial"]
         widgets = {"paid_until": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
         help_texts = {
@@ -203,10 +221,15 @@ class TenantModificationForm(ModulesTenantMixin, forms.ModelForm):
 
     def sections(self):
         return [
-            (_("Société"), [self[n] for n in ["nom", "directeur", "pays", "numero_tva", "numero_tel", "iban", "site"]]),
+            (_("Société"), [self[n] for n in ["nom", "directeur", "pays", "etat", "numero_tva", "numero_tel", "iban", "site"]]),
             (_("Tenant"), [self[n] for n in ["max_utilisateurs", "paid_until", "on_trial"]]),
         ]
 
     def clean_iban(self):
         from core.iban import nettoyer_iban_formulaire
         return nettoyer_iban_formulaire(self.cleaned_data.get("iban")) or ""
+
+    def clean(self):
+        cleaned = super().clean()
+        verifier_etat(self, cleaned, cleaned.get("pays"))
+        return cleaned

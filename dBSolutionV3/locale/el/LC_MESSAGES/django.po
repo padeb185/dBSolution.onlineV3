@@ -85072,3 +85072,37 @@ msgstr "Καμία φωτογραφία ή κείμενο για ανάγνωσ�
 
 msgid "Méthode non autorisée."
 msgstr "Μη επιτρεπόμενη μέθοδος."
+
+msgid "États-Unis"
+msgstr "Ηνωμένες Πολιτείες"
+
+msgid "Sales tax"
+msgstr "Φόρος πωλήσεων (sales tax)"
+
+msgid "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+msgstr "Tax Foundation – συντελεστές sales tax των πολιτειών την 1η Ιουλίου 2026 (χωρίς τοπικούς φόρους)"
+
+msgid "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+msgstr "Λογιστικό σχέδιο US GAAP μη διαθέσιμο – χρησιμοποιείται το βελγικό PCMN"
+
+msgid "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+msgstr "Οικονομικές καταστάσεις US GAAP μη διαθέσιμες – χρησιμοποιείται το βελγικό σχήμα BNB"
+
+msgid "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+msgstr "Μόνο ΗΠΑ: πολιτεία εγκατάστασης (sales tax, λογιστική)."
+
+msgid "Choisissez l'État de la société (États-Unis)."
+msgstr "Επιλέξτε την πολιτεία της εταιρείας (ΗΠΑ)."
+
+msgid "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+msgstr "ΗΠΑ: ομοσπονδιακός αριθμός εργοδότη (EIN, π.χ. 12-3456789)."
+
+msgid "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+msgstr "ΗΠΑ: πολιτεία εγκατάστασης (sales tax της πολιτείας, λογιστική)."
+
+msgid "Taux de l'État, hors taxes locales (comté, ville)."
+msgstr "Συντελεστής πολιτείας, χωρίς τοπικούς φόρους (κομητεία, πόλη)."
+
+#, python-format
+msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+msgstr "Η εταιρεία σας είναι εγκατεστημένη στις ΗΠΑ (%(etat)s): ο προεπιλεγμένος φόρος είναι το sales tax της πολιτείας (%(taux)s %%, χωρίς τοπικούς φόρους). Το λογιστικό σχέδιο US GAAP δεν είναι ακόμη διαθέσιμο: η λογιστική χρησιμοποιεί το βελγικό σχέδιο (PCMN) – ζητήστε από τον λογιστή σας (CPA) να ελέγξει τις εγγραφές."

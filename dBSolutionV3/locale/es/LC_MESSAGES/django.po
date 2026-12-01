@@ -84997,3 +84997,37 @@ msgstr "Ninguna foto ni texto que leer."
 
 msgid "Méthode non autorisée."
 msgstr "Método no permitido."
+
+msgid "États-Unis"
+msgstr "Estados Unidos"
+
+msgid "Sales tax"
+msgstr "Sales tax (impuesto sobre las ventas)"
+
+msgid "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+msgstr "Tax Foundation – tipos estatales de sales tax a 1 de julio de 2026 (sin impuestos locales)"
+
+msgid "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+msgstr "Plan de cuentas US GAAP no disponible – se utiliza el PCMN belga"
+
+msgid "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+msgstr "Estados financieros US GAAP no disponibles – se utiliza el esquema BNB (belga)"
+
+msgid "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+msgstr "Solo Estados Unidos: estado de establecimiento (sales tax, contabilidad)."
+
+msgid "Choisissez l'État de la société (États-Unis)."
+msgstr "Elija el estado de la empresa (Estados Unidos)."
+
+msgid "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+msgstr "Estados Unidos: número de identificación del empleador (EIN, p. ej. 12-3456789)."
+
+msgid "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+msgstr "Estados Unidos: estado de establecimiento (sales tax estatal, contabilidad)."
+
+msgid "Taux de l'État, hors taxes locales (comté, ville)."
+msgstr "Tipo estatal, sin impuestos locales (condado, ciudad)."
+
+#, python-format
+msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+msgstr "Su empresa está establecida en Estados Unidos (%(etat)s): el impuesto por defecto es la sales tax del estado (%(taux)s %%, sin impuestos locales). El plan de cuentas US GAAP aún no está disponible: la contabilidad utiliza el plan belga (PCMN) – haga validar los asientos por su contable (CPA)."

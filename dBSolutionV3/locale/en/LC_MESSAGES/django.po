@@ -84608,3 +84608,37 @@ msgstr "No photo or text to read."
 
 msgid "Méthode non autorisée."
 msgstr "Method not allowed."
+
+msgid "États-Unis"
+msgstr "United States"
+
+msgid "Sales tax"
+msgstr "Sales tax"
+
+msgid "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+msgstr "Tax Foundation – state sales tax rates as of July 1, 2026 (excluding local taxes)"
+
+msgid "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+msgstr "US GAAP chart of accounts not available – Belgian PCMN used"
+
+msgid "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+msgstr "US GAAP financial statements not available – Belgian NBB format used"
+
+msgid "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+msgstr "United States only: state of establishment (sales tax, accounting)."
+
+msgid "Choisissez l'État de la société (États-Unis)."
+msgstr "Select the company's state (United States)."
+
+msgid "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+msgstr "United States: Employer Identification Number (EIN, e.g. 12-3456789)."
+
+msgid "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+msgstr "United States: state of establishment (state sales tax, accounting)."
+
+msgid "Taux de l'État, hors taxes locales (comté, ville)."
+msgstr "State rate, excluding local taxes (county, city)."
+
+#, python-format
+msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+msgstr "Your company is established in the United States (%(etat)s): the default tax is the state sales tax (%(taux)s %%, excluding local taxes). The US GAAP chart of accounts is not yet available: accounting uses the Belgian chart (PCMN) – have the entries checked by your accountant (CPA)."

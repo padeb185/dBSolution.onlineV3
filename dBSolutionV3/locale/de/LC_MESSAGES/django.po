@@ -85101,3 +85101,37 @@ msgstr "Kein Foto oder Text zum Lesen."
 
 msgid "Méthode non autorisée."
 msgstr "Methode nicht erlaubt."
+
+msgid "États-Unis"
+msgstr "Vereinigte Staaten"
+
+msgid "Sales tax"
+msgstr "Sales Tax (Umsatzsteuer)"
+
+msgid "Tax Foundation – taux de sales tax des États au 1er juillet 2026 (hors taxes locales)"
+msgstr "Tax Foundation – Sales-Tax-Sätze der Bundesstaaten zum 1. Juli 2026 (ohne lokale Steuern)"
+
+msgid "Plan de comptes US GAAP non disponible – PCMN belge utilisé"
+msgstr "US-GAAP-Kontenplan nicht verfügbar – belgischer PCMN wird verwendet"
+
+msgid "États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"
+msgstr "US-GAAP-Abschluss nicht verfügbar – belgisches NBB-Schema wird verwendet"
+
+msgid "États-Unis uniquement : État d'établissement (sales tax, comptabilité)."
+msgstr "Nur Vereinigte Staaten: Bundesstaat der Niederlassung (Sales Tax, Buchhaltung)."
+
+msgid "Choisissez l'État de la société (États-Unis)."
+msgstr "Wählen Sie den Bundesstaat des Unternehmens (Vereinigte Staaten)."
+
+msgid "États-Unis : numéro d'employeur fédéral (EIN, ex. 12-3456789)."
+msgstr "Vereinigte Staaten: Arbeitgeber-Identifikationsnummer (EIN, z. B. 12-3456789)."
+
+msgid "États-Unis : État d'établissement (sales tax de l'État, comptabilité)."
+msgstr "Vereinigte Staaten: Bundesstaat der Niederlassung (Sales Tax des Staates, Buchhaltung)."
+
+msgid "Taux de l'État, hors taxes locales (comté, ville)."
+msgstr "Satz des Bundesstaates, ohne lokale Steuern (County, Stadt)."
+
+#, python-format
+msgid "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA)."
+msgstr "Ihr Unternehmen ist in den Vereinigten Staaten ansässig (%(etat)s): Standardsteuer ist die Sales Tax des Bundesstaates (%(taux)s %%, ohne lokale Steuern). Der US-GAAP-Kontenplan ist noch nicht verfügbar: Die Buchhaltung verwendet den belgischen Kontenplan (PCMN) – lassen Sie die Buchungen von Ihrem Steuerberater (CPA) prüfen."

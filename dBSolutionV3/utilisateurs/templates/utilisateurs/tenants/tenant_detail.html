@@ -25,7 +25,8 @@
                 <dt class="text-gray-600">{% trans "Directeur" %}</dt><dd>{{ societe.directeur }}</dd>
                 <dt class="text-gray-600">{% trans "Pays" %}</dt>
                 <dd>
-                    {{ societe.get_pays_display }} ({{ societe.pays }}) – {% trans "TVA" %} {{ societe.taux_tva_normal }} %
+                    {{ societe.get_pays_display }} ({{ societe.pays }}){% if societe.etat %}, {{ societe.nom_etat }} ({{ societe.etat }}){% endif %} – {{ societe.nom_taxe }} {{ societe.taux_tva_normal }} %
+                    {% if societe.pays == "US" %}<span class="block text-xs text-gray-500">{% trans "Taux de l'État, hors taxes locales (comté, ville)." %}</span>{% endif %}
                     {% with profil=societe.profil_pays %}{% if not profil.compta_native %}
                     <span class="block text-xs text-amber-700">{% trans "Comptabilité et paie : modèle belge (PCMN, barèmes belges) – plan national non disponible." %}</span>
                     {% endif %}{% endwith %}
