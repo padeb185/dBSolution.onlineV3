@@ -1,0 +1,125 @@
+"""
+Crée les systèmes de freinage d'origine (avant / arrière) et les lie aux modèles de voiture
+(marque, modèle, génération, phase, variante) d'après le référentiel
+voiture/voiture_freins_av/data/freins.py (cotes du catalogue Brembo).
+
+Un même système (même désignation) est réutilisé pour tous les modèles qu'il équipe ;
+une variante peut recevoir plusieurs systèmes (selon équipement, marché ou date).
+Les systèmes existants ne sont jamais modifiés : seuls les liens manquants sont ajoutés.
+
+Exemples :
+    python manage.py recuperer_freins_modeles --all
+    python manage.py recuperer_freins_modeles --tenant carscosts --dry-run
+    python manage.py recuperer_freins_modeles --all --marque Peugeot --marque Renault
+"""
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
+from django_tenants.utils import get_public_schema_name, tenant_context
+
+from societe.models import Societe
+from voiture.voiture_freins_ar.models import VoitureFreinsAR
+from voiture.voiture_freins_av.data.freins import designation, freins_pour
+from voiture.voiture_freins_av.models import VoitureFreinsAV
+from voiture.voiture_modele.models import VoitureModele
+
+SOURCE = "Source : catalogue Brembo (référentiel CarsCosts)."
+
+
+class _DryRun(Exception):
+    pass
+
+
+def _champs(spec, suffixe):
+    """Traduit une spécification du référentiel en champs du modèle AV (suffixe 'av') ou AR ('ar')."""
+    rem = " ".join(p for p in (spec.get("remarques"), SOURCE) if p)
+    if spec["type_frein"] == "TAMBOUR":
+        return {
+            "type_frein": "TAMBOUR",
+            "diametre_tambour": spec.get("diametre_tambour"),
+            "diametre_max_tambour": spec.get("diametre_max_tambour"),
+            "remarques": rem,
+        }
+    return {
+        "type_frein": "DISQUE",
+        f"type_disques_{suffixe}": spec["type_disques"],
+        f"taille_disque_{suffixe}": spec.get("diametre"),
+        f"epaisseur_disque_{suffixe}": spec.get("epaisseur"),
+        f"epaisseur_min_disque_{suffixe}": spec.get("epaisseur_min"),
+        "marque_etrier": spec.get("marque_etrier") or "",
+        "nombre_pistons": spec.get("nombre_pistons"),
+        "remarques": rem,
+    }
+
+
+class Command(BaseCommand):
+    help = "Crée et lie les systèmes de freinage AV/AR d'origine aux modèles de voiture (référentiel)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--tenant", action="append", dest="tenants", default=[])
+        parser.add_argument("--all", action="store_true", help="Tous les tenants (hors public)")
+        parser.add_argument("--marque", action="append", dest="marques", default=[],
+                            help="Limiter à une ou plusieurs marques")
+        parser.add_argument("--dry-run", action="store_true")
+
+    def handle(self, *args, **opts):
+        if opts["all"]:
+            tenants = list(Societe.objects.exclude(schema_name=get_public_schema_name()))
+        elif opts["tenants"]:
+            tenants = list(Societe.objects.filter(schema_name__in=opts["tenants"]))
+            manquants = set(opts["tenants"]) - {t.schema_name for t in tenants}
+            if manquants:
+                raise CommandError(f"Tenant(s) introuvable(s) : {', '.join(sorted(manquants))}")
+        else:
+            raise CommandError("Préciser --tenant <schema> ou --all")
+
+        for tenant in tenants:
+            with tenant_context(tenant):
+                try:
+                    with transaction.atomic():
+                        st = self._traiter(tenant, opts["marques"])
+                        if opts["dry_run"]:
+                            raise _DryRun
+                except _DryRun:
+                    self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
+            self.stdout.write(self.style.SUCCESS(
+                f"[{tenant.schema_name}] modèles couverts {st['modeles']}/{st['total']} | "
+                f"systèmes AV créés {st['av']} | AR créés {st['ar']} | liens ajoutés {st['liens']}"
+            ))
+
+    def _systeme(self, classe, societe, spec, essieu, cache, st, cle_st):
+        nom = designation(spec, essieu)
+        if nom in cache:
+            return cache[nom]
+        obj = classe.objects.filter(societe=societe, designation=nom).first()
+        if obj is None:
+            obj = classe.objects.create(societe=societe, designation=nom,
+                                        **_champs(spec, essieu.lower()))
+            st[cle_st] += 1
+        cache[nom] = obj
+        return obj
+
+    def _traiter(self, tenant, marques):
+        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "liens": 0}
+        qs = VoitureModele.objects.select_related("voiture_marque")
+        if marques:
+            qs = qs.filter(voiture_marque__nom_marque__in=marques)
+        cache_av, cache_ar = {}, {}
+        for vm in qs:
+            st["total"] += 1
+            res = freins_pour(vm.voiture_marque.nom_marque if vm.voiture_marque else "",
+                              vm.nom_modele, vm.generation, vm.phase, vm.nom_variante)
+            if not res:
+                continue
+            st["modeles"] += 1
+            av, ar = res
+            for spec in av:
+                s = self._systeme(VoitureFreinsAV, tenant, spec, "AV", cache_av, st, "av")
+                if not s.voitures_modeles.filter(pk=vm.pk).exists():
+                    s.voitures_modeles.add(vm)
+                    st["liens"] += 1
+            for spec in ar:
+                s = self._systeme(VoitureFreinsAR, tenant, spec, "AR", cache_ar, st, "ar")
+                if not s.voitures_modeles.filter(pk=vm.pk).exists():
+                    s.voitures_modeles.add(vm)
+                    st["liens"] += 1
+        return st
