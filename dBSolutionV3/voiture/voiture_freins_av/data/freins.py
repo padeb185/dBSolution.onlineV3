@@ -45,7 +45,7 @@ BMW = {"bmw"}
 FORD = {"ford"}
 MERCEDES = {"mercedes-benz", "mercedes"}
 SKODA = {"skoda", "škoda"}
-OPEL = {"opel"}
+OPEL = {"opel", "vauxhall"}
 TOYOTA = {"toyota"}
 DACIA = {"dacia"}
 FIAT = {"fiat"}
@@ -633,6 +633,73 @@ REGLES = [
     (VW, r"^Touran$", {"1T"}, None, r"^2\.0 TDI 170",
      [D(288, 25, rem="Selon code PR"), D(312, 25, rem="Selon code PR")],
      [D(None, None, 10, ventile=False)]),
+    # --- Lot : Fiat Tipo/Bravo/Punto, Renault Arkana, Citroën C4 I ---
+    (FIAT, r"^Tipo$", {"356"}, {"1"}, r"^1\.4 T-Jet 120",
+     [D(281, 26, 24.2)], [D(251, ventile=False)]),
+    (FIAT, r"^Bravo$", {"198"}, None, r"^1\.6 Multijet",
+     [D(284, 22, 20.2)], [D(251, 10, ventile=False)]),
+    (FIAT, r"^(Grande )?Punto$", {"199"}, None, r"^1\.3 Multijet",
+     [D(257, 22, 20)],
+     [T(228.5, 230, rem="Selon équipement"), D(264, 10, 8, ventile=False, rem="Selon équipement (version freins AR à disque)")]),
+    (RENAULT, r"^Arkana$", {"LJL"}, None, r"^1\.3 TCe",
+     [D(280, 24, 22, rem="Fiche revendeur (Textar)")],
+     [D(None, 8, 7, ventile=False, rem="Fiche revendeur (Textar) – diamètre non communiqué")]),
+    (CITROEN, r"^C4$", {"L"}, {"1"}, r"^1\.6 HDi",
+     [D(266, 22, 20)], []),
+
+    # --- Lot : Skoda Octavia III (compléments), Peugeot 3008 I / II ---
+    (SKODA, r"^Octavia$", {"5E"}, None, r"^(1\.[0-8] TSI|1\.6 TDI|2\.0 TDI 1)",
+     [D(276, 24, rem="Selon code PR"), D(288, 25, 22, rem="Selon code PR (1ZE)"), D(312, 25, 22, rem="Selon code PR (1ZA/1ZB)")],
+     [D(253, 10, 8, ventile=False, rem="Selon code PR (1KD)"), D(272, 10, 8, ventile=False, rem="Selon code PR (1KS/1KT)")]),
+    (PEUGEOT, r"^3008$", {"T84"}, None, r"^(2\.0 (Blue)?HDi|1\.6 THP)",
+     [D(302, 26, 24, rem="Fiche revendeur")],
+     [D(268, 12, 10.5, ventile=False, rem="Fiche revendeur")]),
+    (PEUGEOT, r"^3008$", {"T84"}, None, r"^1\.6 (VTi|HDi|e-HDi|BlueHDi)",
+     [], [D(268, 12, 10.5, ventile=False, rem="Fiche revendeur")]),
+    # Plateforme EMP2 SUV : 3008 II / 5008 II / C5 Aircross / Grandland X (hors Hybrid4/AWD)
+    (PEUGEOT | CITROEN | OPEL | {"vauxhall"}, r"^(3008|5008|C5 Aircross|Grandland)$", {"P84", "P87", "C84", "Grandland X"}, None,
+     r"^(?!(e-|ë-|Electric|.*Hybrid4)).*(PureTech|THP|BlueHDi|Turbo|D 1|Hybrid 1|Hybrid 225)",
+     [D(304, 28, 26, rem="Fiche revendeur (réf. Brembo 09.C133.11)")],
+     [D(290, 12, 10, ventile=False, rem="Fiche revendeur (réf. Bosch 0 986 479 C25)")]),
+    # Dacia Duster II (HJD) : disques AV selon date de production, tambours AR
+    (DACIA, r"^Duster$", {"HJD"}, None, r"(SCe|TCe|dCi)",
+     [D(269, 22.5, 20.5, rem="Avant 12/2020"), D(280, 24, 21.8, rem="À partir de 12/2020")],
+     [T(228.6, 229.5)]),
+
+    # --- Lot MQB / PQ25 / G30 (catalogue Brembo, selon code PR) ---
+    (VW, r"^Golf$", {"Mk7"}, None, r"^(?!R |e-Golf)",
+     [D(276, 24, 21, rem="Selon code PR (1ZF)"), D(288, 25, 22, rem="Selon code PR (1ZE/1ZP)"),
+      D(312, 25, 22, rem="Selon code PR (1ZA/1ZB/1ZD/1LV)"), D(340, 30, 27, rem="Selon code PR (1LM, GTI Performance)")],
+     [D(253, 10, 8, ventile=False, rem="Selon code PR (1KD)"), D(272, 10, 8, ventile=False, rem="Selon code PR (1KS/1KT)"),
+      D(300, 12, 10, ventile=False, rem="Selon code PR (1KV)"), D(310, 22, 20, rem="Selon code PR (1KJ)")]),
+    (VW, r"^Tiguan$", {"AD1"}, None, None,
+     [D(312, 25, 22, rem="Selon code PR (1ZA/1ZD)"), D(314, 30, 27, rem="Selon code PR (1LW)"),
+      D(340, 30, 27, rem="Selon code PR (1LA)")],
+     [D(300, 12, 10, ventile=False, rem="Selon code PR (1KU/2EM)"), D(310, 22, 20, rem="Selon code PR (1KZ/2ER)")]),
+    (VW, r"^Passat$", {"B8"}, None, None,
+     [D(312, 25, 22, rem="Selon code PR"), D(340, 30, 27, rem="Selon code PR (1LA)")],
+     [D(300, 12, 10, ventile=False, rem="Selon code PR (1KU/2EA)"), D(310, 22, 20, rem="Selon code PR (1KZ)")]),
+    (SEAT, r"^Ibiza$", {"6J"}, None, r"^(?!Cupra|FR)",
+     [D(256, 22, 19, rem="Selon code PR (1LQ/1LR)"), D(288, 25, 22, rem="Selon code PR (1ZC/1ZD)")],
+     [D(230, 9, 7, ventile=False, rem="Selon code PR (1KK/1KT)"), T(200, 201.5, rem="Selon code PR (1KM)")]),
+    (BMW, r"^S[ée]rie 5$", {"G30"}, None, r"^(518d|520d|520i|525d)",
+     [D(330, 24, 22.4, rem="Freinage standard"), D(348, 36, 34.4, rem="Freins M Sport")],
+     [D(330, 20, 18.4, rem="Freinage standard")]),
+
+    (SEAT, r"^Leon$", {"5F"}, None, r"^(?!Cupra)",
+     [D(276, 24, 21, rem="Selon code PR (1ZF/1ZH)"), D(288, 25, 22, rem="Selon code PR (1ZE/1ZJ)"),
+      D(312, 25, 22, rem="Selon code PR (1ZA)")],
+     [D(253, 10, 8, ventile=False, rem="Selon code PR (1KD)"), D(272, 10, 8, ventile=False, rem="Selon code PR (1KE/1KS/0N4/2EJ)")]),
+    (SKODA, r"^Yeti$", {"5L"}, None, None,
+     [D(280, 22, 19, rem="Selon code PR (1ZF/1ZM)"), D(312, 25, rem="Selon version (fiche revendeur)")],
+     [D(253, 10, 8, ventile=False, rem="Selon code PR (1KS)")]),
+    (SKODA, r"^Superb$", {"3T"}, None, r"^(?!3\.6)",
+     [D(312, 25, 22, rem="Codes PR 1LJ/1ZA/1ZE")],
+     [D(272, 10, ventile=False, rem="Selon code PR")]),
+    (MERCEDES, r"^Classe E$", {"W212"}, None, r"^E (200|220|250)",
+     [D(295, 28, 25.4, rem="Sans pack sport"), D(322, 32, rem="Avec pack sport")],
+     [D(300, 10, 8.3, ventile=False)]),
+
 ]
 
 _COMPILEES = None
@@ -678,6 +745,10 @@ def designation(spec, essieu):
         if spec.get("epaisseur"):
             txt += f"×{spec['epaisseur']:g}"
         txt += " mm"
+    elif spec.get("epaisseur"):
+        txt += f" ép. {spec['epaisseur']:g} mm"
+        if spec.get("epaisseur_min"):
+            txt += f" (mini {spec['epaisseur_min']:g} mm)"
     if spec.get("epaisseur_min") and not spec.get("epaisseur"):
         txt += f" (mini {spec['epaisseur_min']:g} mm)"
     if spec.get("nombre_pistons"):
