@@ -153,6 +153,24 @@ class VoitureFreinsAR(models.Model):
         return ""
 
     @property
+    def modeles_apercu(self):
+        """Une ligne par modèle équipé (5 premiers, + « … ») :
+        « Marque Modèle Génération Ph.X Variante – 136 ch »."""
+        modeles = list(
+            self.voitures_modeles.select_related("voiture_marque").prefetch_related("moteurs")[:6]
+        )
+        lignes = []
+        for m in modeles[:5]:
+            ligne = f"{m.voiture_marque} {m}"
+            puissances = sorted({mo.puissance_ch for mo in m.moteurs.all() if mo.puissance_ch})
+            if puissances:
+                ligne += " – " + " / ".join(str(p) for p in puissances) + " ch"
+            lignes.append(ligne)
+        if len(modeles) > 5:
+            lignes.append("…")
+        return lignes
+
+    @property
     def resume_modeles(self):
         """« Volkswagen Golf VII, Audi A3 8V… » (5 premiers modèles équipés)."""
         modeles = list(self.voitures_modeles.select_related("voiture_marque")[:6])
