@@ -15,7 +15,7 @@ from rest_framework.views import APIView
 
 from .. import abonnements, calculs
 from ..comptes import supprimer_compte
-from ..models import Depense, Document, Entretien, MaintenanceParticulier, Plein, TrainPneus, Rappel, ReleveKilometrique, Vehicule
+from ..models import Depense, LocationParticulier, Document, Entretien, MaintenanceParticulier, Plein, TrainPneus, Rappel, ReleveKilometrique, Vehicule
 from . import serializers as S
 from .base import (ROLE_PARTICULIER, EstParticulier, LimiteConnexion, SchemaParticuliersMixin,
                    schema_particuliers, servir_fichier)
@@ -988,4 +988,108 @@ class CatalogueView(SchemaParticuliersMixin, APIView):
                                          for m, chemin in donnees.get("logos", {}).items()}}
         reponse = Response(donnees)
         reponse["ETag"] = f'"{donnees["version"]}"'
+        return reponse
+
+
+
+class LocationViewSet(ProprietaireViewSet):
+    """Location du véhicule entre particuliers (?vehicule=) : contrat type prérempli (proposition), PDF du contrat
+    et de l'état des lieux, remise du véhicule, retour (clôture), réouverture, annulation, résumé des revenus.
+    Formule Bronze minimum."""
+    model = LocationParticulier
+    serializer_class = S.LocationSerializer
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if abonnements.formule_effective(request.user) == "gratuit":
+            exc = FormuleBronze()
+            exc.detail = {"detail": _("La location entre particuliers est disponible à partir de la formule Bronze."),
+                          "code": "formule_requise", "formule_requise": "bronze"}
+            raise exc
+
+    def perform_create(self, serializer):
+        from .. import location
+        loc = serializer.save()
+        if not loc.numero:
+            loc.numero = location.numero_suivant(self.request.user)
+            loc.save(update_fields=["numero"])
+
+    def perform_destroy(self, instance):
+        if instance.statut in ("en_cours", "terminee"):
+            from rest_framework.exceptions import ValidationError
+            raise ValidationError({"detail": _("Une location en cours ou terminée ne peut pas être supprimée : "
+                                               "annulez-la.")})
+        instance.delete()
+
+    @action(detail=False)
+    def proposition(self, request):
+        """Contrat type prérempli pour ?vehicule= : véhicule, loueur, assurance, kilométrage, conditions générales."""
+        from .. import location
+        vehicule = get_object_or_404(Vehicule, pk=request.query_params.get("vehicule"), proprietaire=request.user)
+        return Response(location.proposition(request.user, vehicule))
+
+    def _etape(self, request, fonction, condition=None, message=None):
+        from .. import location
+        loc = self.get_object()
+        if condition is not None and not condition(location.etat(loc), loc):
+            erreurs = [a["message"] for a in location.alertes(loc) if a["niveau"] == "erreur"]
+            return Response({"detail": " ".join(erreurs) or message}, status=status.HTTP_400_BAD_REQUEST)
+        with transaction.atomic():
+            fonction(loc)
+        return Response(S.LocationSerializer(loc, context={"request": request}).data)
+
+    @action(detail=True, methods=["post"])
+    def remettre(self, request, pk=None):
+        """Véhicule remis au locataire (état des lieux de départ signé)."""
+        from .. import location
+        return self._etape(request, location.remettre, lambda e, l: e["peut_remettre"],
+                           _("La location doit être en brouillon."))
+
+    @action(detail=True, methods=["post"])
+    def cloturer(self, request, pk=None):
+        """Véhicule rendu (état des lieux de retour) : location terminée, relevé kilométrique ajouté."""
+        from .. import location
+        return self._etape(request, location.cloturer, lambda e, l: e["peut_cloturer"],
+                           _("Indiquez le kilométrage au retour."))
+
+    @action(detail=True, methods=["post"])
+    def rouvrir(self, request, pk=None):
+        from .. import location
+        return self._etape(request, location.rouvrir, lambda e, l: l.statut == "terminee",
+                           _("Seule une location terminée peut être rouverte."))
+
+    @action(detail=True, methods=["post"])
+    def annuler(self, request, pk=None):
+        from .. import location
+        return self._etape(request, location.annuler, lambda e, l: l.statut in ("brouillon", "en_cours"),
+                           _("Cette location ne peut plus être annulée."))
+
+    @action(detail=False)
+    def resume(self, request):
+        """Revenus des locations (en cours et terminées), pour ?vehicule= ou tous les véhicules."""
+        from .. import location
+        return Response(location.resume(self.get_queryset()))
+
+    @action(detail=True)
+    def pdf(self, request, pk=None):
+        """Contrat de location, conditions générales et état des lieux (départ et retour), à signer."""
+        from django.http import HttpResponse
+        from django.template.loader import render_to_string
+        from weasyprint import HTML
+        from .. import location
+        from ..plaque import plaque_svg
+        loc = self.get_object()
+        v = loc.vehicule
+        conditions = []
+        for bloc in (loc.conditions_generales or "").replace("\r\n", "\n").split("\n\n"):
+            bloc = bloc.strip()
+            if bloc:
+                titre, _sep, texte = bloc.partition("\n")
+                conditions.append({"titre": titre, "texte": texte} if texte else {"titre": "", "texte": titre})
+        html = render_to_string("particulier/pdf_location.html", {
+            "loc": loc, "v": v, "calcul": location.calculer(loc), "conditions": conditions,
+            "plaque": plaque_svg(v.immatriculation, v.pays_immatriculation, 28)})
+        reponse = HttpResponse(HTML(string=html).write_pdf(), content_type="application/pdf")
+        nom = f"contrat_location_{loc.numero or loc.pk}.pdf".replace(" ", "_")
+        reponse["Content-Disposition"] = f'inline; filename="{nom}"'
         return reponse

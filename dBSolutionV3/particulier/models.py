@@ -967,3 +967,129 @@ class VenteParticulier(models.Model):
     def save(self, *args, **kwargs):
         self.recalculer()
         super().save(*args, **kwargs)
+
+
+class NiveauReservoir(models.TextChoices):
+    """Carburant (ou batterie) au départ et au retour d'une location."""
+    PLEIN = "plein", _("Plein / 100 %")
+    TROIS_QUARTS = "3/4", _("¾")
+    MOITIE = "1/2", _("½")
+    QUART = "1/4", _("¼")
+    RESERVE = "reserve", _("Réserve")
+
+
+class LocationParticulier(models.Model):
+    """
+    Location du véhicule à un autre particulier (sans plateforme) : contrat type prérempli avec le véhicule et
+    les coordonnées du loueur, coordonnées du locataire, dates, prix, kilomètres inclus, caution, assurance,
+    état du véhicule au départ et au retour, conditions générales ; contrat et état des lieux en PDF.
+    Calculs (jours, montant, km supplémentaires, caution à rendre) : location.py. Formule Bronze minimum.
+    """
+
+    class Statut(models.TextChoices):
+        BROUILLON = "brouillon", _("Brouillon")
+        EN_COURS = "en_cours", _("En cours (véhicule remis)")
+        TERMINEE = "terminee", _("Terminée (véhicule rendu)")
+        ANNULEE = "annulee", _("Annulée")
+
+    class Tarif(models.TextChoices):
+        JOUR = "jour", _("Prix par jour")
+        FORFAIT = "forfait", _("Forfait pour toute la location")
+
+    class ModeCaution(models.TextChoices):
+        VIREMENT = "virement", _("Virement")
+        ESPECES = "especes", _("Espèces")
+        AUCUNE = "aucune", _("Pas de caution")
+
+    class RegleCarburant(models.TextChoices):
+        MEME_NIVEAU = "meme_niveau", _("Rendu au même niveau")
+        PLEIN_PLEIN = "plein_plein", _("Pris plein, rendu plein")
+        INCLUS = "inclus", _("Carburant / recharge inclus dans le prix")
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    vehicule = models.ForeignKey(Vehicule, on_delete=models.CASCADE, related_name="locations")
+    numero = models.CharField(_("Numéro du contrat"), max_length=30, blank=True)
+    statut = models.CharField(_("Statut"), max_length=10, choices=Statut.choices, default=Statut.BROUILLON,
+                              editable=False)
+    # Loueur (propriétaire) : prérempli depuis le compte ou le dernier contrat
+    loueur_nom = models.CharField(_("Nom du loueur"), max_length=255, blank=True)
+    loueur_adresse = models.TextField(_("Adresse du loueur"), blank=True)
+    loueur_telephone = models.CharField(_("Téléphone du loueur"), max_length=30, blank=True)
+    loueur_email = models.EmailField(_("Email du loueur"), blank=True)
+    # Locataire (conducteur principal)
+    locataire_nom = models.CharField(_("Nom et prénom du locataire"), max_length=255, blank=True)
+    locataire_adresse = models.TextField(_("Adresse du locataire"), blank=True)
+    locataire_date_naissance = models.DateField(_("Date de naissance du locataire"), null=True, blank=True)
+    locataire_telephone = models.CharField(_("Téléphone du locataire"), max_length=30, blank=True)
+    locataire_email = models.EmailField(_("Email du locataire"), blank=True)
+    locataire_piece_identite = models.CharField(_("Pièce d'identité (type et numéro)"), max_length=80, blank=True)
+    locataire_permis_numero = models.CharField(_("N° du permis de conduire"), max_length=40, blank=True)
+    locataire_permis_date = models.DateField(_("Permis délivré le"), null=True, blank=True)
+    locataire_permis_pays = models.CharField(_("Pays du permis"), max_length=2, blank=True)
+    conducteurs_additionnels = models.TextField(_("Conducteurs additionnels (nom, n° de permis)"), blank=True)
+    # Période et lieux
+    date_debut = models.DateTimeField(_("Début de la location"), null=True, blank=True)
+    date_fin = models.DateTimeField(_("Fin de la location"), null=True, blank=True)
+    lieu_depart = models.CharField(_("Lieu de remise du véhicule"), max_length=255, blank=True)
+    lieu_retour = models.CharField(_("Lieu de restitution"), max_length=255, blank=True)
+    # Prix et kilomètres
+    tarif = models.CharField(_("Tarif"), max_length=8, choices=Tarif.choices, default=Tarif.JOUR)
+    prix = models.DecimalField(_("Prix de la location"), max_digits=10, decimal_places=2, default=ZERO,
+                               validators=[MinValueValidator(0)])
+    km_inclus = models.PositiveIntegerField(_("Kilomètres inclus"), default=0,
+                                            help_text=_("Pour toute la location ; 0 : kilométrage illimité."))
+    prix_km_supplementaire = models.DecimalField(_("Prix du km supplémentaire"), max_digits=6, decimal_places=3,
+                                                 default=ZERO, validators=[MinValueValidator(0)])
+    regle_carburant = models.CharField(_("Carburant / recharge"), max_length=12, choices=RegleCarburant.choices,
+                                       default=RegleCarburant.MEME_NIVEAU)
+    mode_paiement = models.CharField(_("Paiement de la location"), max_length=10, default="virement",
+                                     choices=[("virement", _("Virement")), ("especes", _("Espèces")),
+                                              ("autre", _("Autre"))])
+    # Caution
+    caution = models.DecimalField(_("Caution"), max_digits=10, decimal_places=2, default=ZERO,
+                                  validators=[MinValueValidator(0)])
+    caution_mode = models.CharField(_("Caution versée par"), max_length=10, choices=ModeCaution.choices,
+                                    default=ModeCaution.VIREMENT)
+    # Assurance
+    assurance_assureur = models.CharField(_("Assureur du véhicule"), max_length=120, blank=True)
+    assurance_police = models.CharField(_("N° de police"), max_length=60, blank=True)
+    franchise = models.DecimalField(_("Franchise en cas de sinistre"), max_digits=10, decimal_places=2,
+                                    null=True, blank=True, validators=[MinValueValidator(0)])
+    assurance_location_autorisee = models.BooleanField(
+        _("Mon assurance couvre la location à un tiers"), default=False,
+        help_text=_("À vérifier avec l'assureur : beaucoup de contrats excluent la location entre particuliers."))
+    # Départ (état des lieux)
+    km_depart = models.PositiveIntegerField(_("Kilométrage au départ"), null=True, blank=True)
+    niveau_depart = models.CharField(_("Carburant / batterie au départ"), max_length=8, choices=NiveauReservoir.choices,
+                                     default=NiveauReservoir.PLEIN)
+    etat_depart = models.TextField(_("État du véhicule au départ"), blank=True)
+    dommages_depart = models.TextField(_("Dommages existants au départ (rayures, chocs…)"), blank=True)
+    nombre_cles = models.PositiveSmallIntegerField(_("Nombre de clés remises"), default=1)
+    doc_immatriculation = models.BooleanField(_("Certificat d'immatriculation remis"), default=True)
+    doc_assurance = models.BooleanField(_("Certificat d'assurance (carte verte) remis"), default=True)
+    doc_constat = models.BooleanField(_("Constat amiable remis"), default=True)
+    # Retour (état des lieux)
+    date_retour_effective = models.DateTimeField(_("Retour effectif"), null=True, blank=True)
+    km_retour = models.PositiveIntegerField(_("Kilométrage au retour"), null=True, blank=True)
+    niveau_retour = models.CharField(_("Carburant / batterie au retour"), max_length=8, choices=NiveauReservoir.choices,
+                                     blank=True)
+    etat_retour = models.TextField(_("État du véhicule au retour"), blank=True)
+    dommages_retour = models.TextField(_("Nouveaux dommages au retour"), blank=True)
+    frais_supplementaires = models.DecimalField(_("Frais supplémentaires (carburant, nettoyage, retard…)"),
+                                                max_digits=10, decimal_places=2, default=ZERO,
+                                                validators=[MinValueValidator(0)])
+    retenue_caution = models.DecimalField(_("Retenue sur la caution"), max_digits=10, decimal_places=2, default=ZERO,
+                                          validators=[MinValueValidator(0)])
+    # Conditions générales (texte type, modifiable) et remarques
+    conditions_generales = models.TextField(_("Conditions générales de location"), blank=True)
+    remarques = models.TextField(_("Remarques"), blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Location entre particuliers")
+        verbose_name_plural = _("Locations entre particuliers")
+        ordering = ["-date_debut", "-created_at"]
+
+    def __str__(self):
+        return f"{self.numero or self.pk} – {self.vehicule} – {self.locataire_nom}"

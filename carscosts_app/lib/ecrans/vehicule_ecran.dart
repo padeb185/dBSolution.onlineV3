@@ -14,6 +14,7 @@ import '../widgets/liste_ressource.dart';
 import '../widgets/logo_marque.dart';
 import '../widgets/plaque.dart';
 import 'cout_km_ecran.dart';
+import 'locations_ecran.dart';
 import 'prevision_ecran.dart';
 import 'deductibilite_onglet.dart';
 import 'financement_ecran.dart';
@@ -242,6 +243,19 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                   onTap: () => ouvrirRecapitulatif(context, _vehicule),
                 ),
               ),
+              // Location à un autre particulier (formule Bronze minimum) : contrat prérempli, état des lieux, PDF
+              if (_vehicule['archive'] != true)
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.key),
+                    title: Text(t('Louer à un particulier')),
+                    subtitle: Text(t('Contrat prérempli, locataire, dates, prix, caution, état des lieux (PDF)')),
+                    trailing: context.watch<Abonnement>().formule == 'gratuit'
+                        ? const Chip(label: Text('Bronze'))
+                        : const Icon(Icons.chevron_right),
+                    onTap: () => ouvrirLocations(context, _vehicule),
+                  ),
+                ),
               // (Re)vente (formule Bronze minimum) : acheteur, prix, documents, bilan, certificat de cession
               Card(
                 child: ListTile(

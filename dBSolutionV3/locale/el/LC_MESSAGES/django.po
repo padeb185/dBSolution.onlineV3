@@ -86592,3 +86592,581 @@ msgstr "Κόστος ανά χιλιόμετρο ανά κονδύλι"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html
 msgid "Coût au kilomètre par poste (flotte)"
 msgstr "Κόστος ανά χιλιόμετρο ανά κονδύλι (στόλος)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/location.py
+msgid "Objet"
+msgstr "Αντικείμενο"
+
+#: particulier/location.py
+msgid "Le loueur met le véhicule décrit dans le contrat à la disposition du locataire, pour la période et au prix indiqués dans les conditions particulières. La location est conclue directement entre particuliers, sans intermédiaire professionnel."
+msgstr "Ο εκμισθωτής θέτει το όχημα που περιγράφεται στο συμβόλαιο στη διάθεση του μισθωτή, για την περίοδο και στην τιμή των ειδικών όρων. Η ενοικίαση συνάπτεται απευθείας μεταξύ ιδιωτών, χωρίς επαγγελματία μεσάζοντα."
+
+#: particulier/location.py
+msgid "Conducteurs"
+msgstr "Οδηγοί"
+
+#: particulier/location.py
+msgid "Seuls le locataire et les conducteurs additionnels nommés dans le contrat peuvent conduire le véhicule. Ils doivent avoir un permis de conduire valable pour ce véhicule pendant toute la location. Le véhicule ne peut être ni sous-loué ni prêté."
+msgstr "Μόνο ο μισθωτής και οι επιπλέον οδηγοί που αναφέρονται στο συμβόλαιο μπορούν να οδηγούν το όχημα. Πρέπει να έχουν έγκυρο δίπλωμα για το όχημα καθ' όλη τη διάρκεια. Το όχημα δεν υπενοικιάζεται ούτε δανείζεται."
+
+#: particulier/location.py
+msgid "Le locataire utilise le véhicule avec prudence et dans le respect du code de la route. Sont interdits sans accord écrit du loueur : le transport rémunéré de personnes ou de marchandises, les compétitions, le remorquage et la sortie du pays. La conduite sous l'influence d'alcool ou de stupéfiants est interdite."
+msgstr "Ο μισθωτής χρησιμοποιεί το όχημα με προσοχή και σύμφωνα με τον ΚΟΚ. Χωρίς γραπτή συγκατάθεση του εκμισθωτή απαγορεύονται: η επί πληρωμή μεταφορά προσώπων ή εμπορευμάτων, οι αγώνες, η ρυμούλκηση και η έξοδος από τη χώρα. Απαγορεύεται η οδήγηση υπό την επήρεια αλκοόλ ή ναρκωτικών."
+
+#: particulier/location.py
+msgid "État des lieux"
+msgstr "Κατάσταση οχήματος"
+
+#: particulier/location.py
+msgid "Un état des lieux est établi ensemble et signé par les deux parties au départ et au retour, photos à l'appui. Les dommages constatés au retour et non mentionnés au départ sont à la charge du locataire, dans les limites prévues à l'article Assurance et sinistre."
+msgstr "Κατά την αναχώρηση και την επιστροφή συντάσσεται από κοινού και υπογράφεται από τα δύο μέρη κατάσταση του οχήματος, με φωτογραφίες. Οι ζημιές που διαπιστώνονται στην επιστροφή και δεν είχαν σημειωθεί στην αναχώρηση βαρύνουν τον μισθωτή, εντός των ορίων του άρθρου Ασφάλιση και ζημιά."
+
+#: particulier/location.py
+msgid "Kilomètres et carburant"
+msgstr "Χιλιόμετρα και καύσιμο"
+
+#: particulier/location.py
+msgid "Les kilomètres parcourus au-delà des kilomètres inclus sont facturés au prix indiqué. Le véhicule est rendu selon la règle de carburant ou de recharge du contrat ; à défaut, le carburant ou la recharge manquants sont facturés au prix coûtant."
+msgstr "Τα χιλιόμετρα πέραν των περιλαμβανομένων χρεώνονται στην αναγραφόμενη τιμή. Το όχημα επιστρέφεται σύμφωνα με τον κανόνα καυσίμου ή φόρτισης του συμβολαίου· διαφορετικά το καύσιμο ή η φόρτιση που λείπει χρεώνεται στο κόστος."
+
+#: particulier/location.py
+msgid "Restitution"
+msgstr "Επιστροφή"
+
+#: particulier/location.py
+msgid "Le véhicule est rendu à la date, à l'heure et au lieu convenus, dans un état de propreté normal, avec ses clés et ses documents. Un retard non accepté par le loueur peut être facturé au prix d'une journée supplémentaire par jour entamé."
+msgstr "Το όχημα επιστρέφεται την ημερομηνία, ώρα και τόπο που συμφωνήθηκαν, κανονικά καθαρό, με τα κλειδιά και τα έγγραφά του. Καθυστέρηση που δεν αποδέχεται ο εκμισθωτής μπορεί να χρεωθεί με μία επιπλέον ημέρα ανά ημέρα που αρχίζει."
+
+#: particulier/location.py particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution"
+msgstr "Εγγύηση"
+
+#: particulier/location.py
+msgid "La caution est versée au plus tard à la remise du véhicule. Elle est rendue au retour, après déduction des sommes dues : dommages dans la limite de la franchise, kilomètres supplémentaires, carburant, nettoyage, amendes et frais liés à la location."
+msgstr "Η εγγύηση καταβάλλεται το αργότερο κατά την παράδοση του οχήματος. Επιστρέφεται στην επιστροφή, αφού αφαιρεθούν τα οφειλόμενα: ζημιές έως την απαλλαγή, επιπλέον χιλιόμετρα, καύσιμο, καθαρισμός, πρόστιμα και έξοδα της ενοικίασης."
+
+#: particulier/location.py
+msgid "Assurance et sinistre"
+msgstr "Ασφάλιση και ζημιά"
+
+#: particulier/location.py
+msgid "Le véhicule est assuré par le loueur auprès de l'assureur indiqué. En cas d'accident, le locataire remplit un constat amiable, prévient le loueur dans les 24 heures et lui remet tous les documents utiles. La franchise et les dommages non couverts par l'assurance, notamment en cas de faute grave ou d'usage interdit, sont à la charge du locataire."
+msgstr "Το όχημα είναι ασφαλισμένο από τον εκμισθωτή στον αναγραφόμενο ασφαλιστή. Σε ατύχημα, ο μισθωτής συμπληρώνει φιλική δήλωση, ειδοποιεί τον εκμισθωτή εντός 24 ωρών και του παραδίδει όλα τα χρήσιμα έγγραφα. Η απαλλαγή και οι ζημιές που δεν καλύπτει η ασφάλεια, ιδίως σε βαριά αμέλεια ή απαγορευμένη χρήση, βαρύνουν τον μισθωτή."
+
+#: particulier/location.py
+msgid "Panne"
+msgstr "Βλάβη"
+
+#: particulier/location.py
+msgid "En cas de panne ou de voyant d'alerte, le locataire arrête le véhicule et prévient le loueur. Il ne fait pas réparer le véhicule sans l'accord du loueur, sauf petite réparation urgente remboursée sur présentation de la facture."
+msgstr "Σε βλάβη ή προειδοποιητική λυχνία, ο μισθωτής σταματά το όχημα και ειδοποιεί τον εκμισθωτή. Δεν επισκευάζει το όχημα χωρίς τη συγκατάθεση του εκμισθωτή, εκτός από μικρές επείγουσες επισκευές που επιστρέφονται με τιμολόγιο."
+
+#: particulier/location.py
+msgid "Amendes et frais"
+msgstr "Πρόστιμα και έξοδα"
+
+#: particulier/location.py
+msgid "Les amendes, péages, frais de stationnement et de fourrière pendant la location sont à la charge du locataire, qui accepte d'être désigné comme conducteur auprès des autorités."
+msgstr "Τα πρόστιμα, διόδια, έξοδα στάθμευσης και γερανού κατά την ενοικίαση βαρύνουν τον μισθωτή, ο οποίος δέχεται να δηλωθεί ως οδηγός στις αρχές."
+
+#: particulier/location.py
+msgid "Données personnelles"
+msgstr "Προσωπικά δεδομένα"
+
+#: particulier/location.py
+msgid "Les coordonnées du locataire servent uniquement à l'exécution du contrat et ne sont pas transmises à des tiers, sauf aux assureurs et aux autorités si nécessaire."
+msgstr "Τα στοιχεία του μισθωτή χρησιμοποιούνται μόνο για την εκτέλεση του συμβολαίου και δεν διαβιβάζονται σε τρίτους, εκτός από ασφαλιστές και αρχές αν χρειαστεί."
+
+#: particulier/location.py
+msgid "Litiges"
+msgstr "Διαφορές"
+
+#: particulier/location.py
+msgid "Le contrat est régi par le droit du pays de résidence du loueur. Les parties cherchent d'abord une solution à l'amiable ; à défaut, le litige est porté devant le tribunal compétent."
+msgstr "Το συμβόλαιο διέπεται από το δίκαιο της χώρας κατοικίας του εκμισθωτή. Τα μέρη αναζητούν πρώτα φιλική λύση· διαφορετικά, η διαφορά φέρεται στο αρμόδιο δικαστήριο."
+
+#: particulier/location.py
+msgid "Indiquez le nom du locataire."
+msgstr "Συμπληρώστε το όνομα του μισθωτή."
+
+#: particulier/location.py
+msgid "Indiquez le numéro du permis de conduire du locataire (vérifiez le permis original)."
+msgstr "Συμπληρώστε τον αριθμό διπλώματος του μισθωτή (ελέγξτε το πρωτότυπο)."
+
+#: particulier/location.py
+msgid "Indiquez le début et la fin de la location."
+msgstr "Συμπληρώστε την έναρξη και τη λήξη της ενοικίασης."
+
+#: particulier/location.py
+msgid "Indiquez le kilométrage au départ."
+msgstr "Συμπληρώστε τα χιλιόμετρα αναχώρησης."
+
+#: particulier/api/serializers.py particulier/location.py
+msgid "Le kilométrage au retour est inférieur au kilométrage au départ."
+msgstr "Τα χιλιόμετρα επιστροφής είναι λιγότερα από της αναχώρησης."
+
+#: particulier/location.py
+msgid "Le prix de la location est à 0."
+msgstr "Η τιμή ενοικίασης είναι 0."
+
+#: particulier/location.py
+msgid "Vérifiez avec votre assureur que votre contrat couvre la location à un tiers : beaucoup de contrats excluent la location entre particuliers."
+msgstr "Ελέγξτε με τον ασφαλιστή σας ότι το συμβόλαιο καλύπτει ενοικίαση σε τρίτους: πολλά συμβόλαια την εξαιρούν."
+
+#: particulier/location.py
+msgid "Aucune caution : une caution au moins égale à la franchise est conseillée."
+msgstr "Χωρίς εγγύηση: συνιστάται εγγύηση τουλάχιστον ίση με την απαλλαγή."
+
+#: particulier/location.py
+msgid "Notez les dommages existants au départ et prenez des photos avec le locataire."
+msgstr "Σημειώστε τις υπάρχουσες ζημιές και βγάλτε φωτογραφίες μαζί με τον μισθωτή."
+
+#: particulier/location.py
+msgid "La retenue dépasse la caution versée."
+msgstr "Η παρακράτηση υπερβαίνει την εγγύηση."
+
+#: particulier/api/serializers.py particulier/location.py
+msgid "La fin de la location doit être après le début."
+msgstr "Η λήξη πρέπει να είναι μετά την έναρξη."
+
+#: particulier/location.py
+#, python-format
+msgid "Le véhicule est déjà loué sur cette période (contrat %(numero)s)."
+msgstr "Το όχημα είναι ήδη ενοικιασμένο αυτή την περίοδο (συμβόλαιο %(numero)s)."
+
+#: particulier/location.py
+#, python-format
+msgid "Le locataire a moins de %(age)d ans : vérifiez que votre assurance le couvre."
+msgstr "Ο μισθωτής είναι κάτω των %(age)d ετών: ελέγξτε ότι τον καλύπτει η ασφάλεια."
+
+#: particulier/location.py
+#, python-format
+msgid "Le permis du locataire a moins de %(n)d ans : vérifiez que votre assurance le couvre."
+msgstr "Το δίπλωμα του μισθωτή έχει λιγότερο από %(n)d έτη: ελέγξτε ότι τον καλύπτει η ασφάλεια."
+
+#: particulier/location.py
+msgid "La caution est inférieure à la franchise de l'assurance."
+msgstr "Η εγγύηση είναι μικρότερη από την απαλλαγή της ασφάλειας."
+
+#: particulier/location.py
+#, python-format
+msgid "Véhicule rendu avec %(h)s h de retard."
+msgstr "Το όχημα επιστράφηκε με %(h)s ώρες καθυστέρηση."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Contrat de location de véhicule entre particuliers"
+msgstr "Συμβόλαιο ενοικίασης οχήματος μεταξύ ιδιωτών"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Contrat n°"
+msgstr "Συμβόλαιο αρ."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "établi le"
+msgstr "συντάχθηκε στις"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le loueur (propriétaire)"
+msgstr "Ο εκμισθωτής (ιδιοκτήτης)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire (conducteur principal)"
+msgstr "Ο μισθωτής (κύριος οδηγός)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Nom et prénom"
+msgstr "Ονοματεπώνυμο"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Né(e) le"
+msgstr "Γεννήθηκε στις"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Pièce d'identité"
+msgstr "Έγγραφο ταυτότητας"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Permis n°"
+msgstr "Δίπλωμα αρ."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Conducteurs additionnels autorisés"
+msgstr "Εξουσιοδοτημένοι επιπλέον οδηγοί"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Véhicule loué"
+msgstr "Μισθωμένο όχημα"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Conditions particulières"
+msgstr "Ειδικοί όροι"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Début de la location"
+msgstr "Έναρξη ενοικίασης"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Durée facturée"
+msgstr "Χρεούμενη διάρκεια"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Prix de la location"
+msgstr "Τιμή ενοικίασης"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "forfait"
+msgstr "κατ' αποκοπή"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Kilomètres inclus"
+msgstr "Χιλιόμετρα που περιλαμβάνονται"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "km supplémentaire"
+msgstr "επιπλέον km"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Kilométrage illimité"
+msgstr "Απεριόριστα χιλιόμετρα"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Carburant / recharge"
+msgstr "Καύσιμο / φόρτιση"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Pas de caution"
+msgstr "Χωρίς εγγύηση"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "police n°"
+msgstr "συμβόλαιο αρ."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "franchise"
+msgstr "απαλλαγή"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Conditions générales de location"
+msgstr "Γενικοί όροι ενοικίασης"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire reconnaît avoir lu les conditions particulières et générales et les accepter. Fait en deux exemplaires, un pour chaque partie."
+msgstr "Ο μισθωτής δηλώνει ότι διάβασε και αποδέχεται τους ειδικούς και γενικούς όρους. Συντάχθηκε σε δύο αντίτυπα, ένα για κάθε μέρος."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le loueur (date et signature)"
+msgstr "Ο εκμισθωτής (ημερομηνία και υπογραφή)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire, « lu et approuvé » (date et signature)"
+msgstr "Ο μισθωτής, «αναγνώστηκε και εγκρίθηκε» (ημερομηνία και υπογραφή)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "État des lieux du véhicule"
+msgstr "Κατάσταση του οχήματος"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "photos conseillées au départ et au retour"
+msgstr "συνιστώνται φωτογραφίες σε αναχώρηση και επιστροφή"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Carburant / batterie"
+msgstr "Καύσιμο / μπαταρία"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Clés remises"
+msgstr "Κλειδιά που παραδόθηκαν"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "certificat d'immatriculation"
+msgstr "άδεια κυκλοφορίας"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "carte verte"
+msgstr "πράσινη κάρτα"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "constat amiable"
+msgstr "φιλική δήλωση"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "État général"
+msgstr "Γενική κατάσταση"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages (rayures, chocs, jantes, vitres, intérieur)"
+msgstr "Ζημιές (γρατζουνιές, χτυπήματα, ζάντες, τζάμια, εσωτερικό)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Décompte"
+msgstr "Εκκαθάριση"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Frais supplémentaires"
+msgstr "Επιπλέον χρεώσεις"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Total dû"
+msgstr "Σύνολο οφειλής"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Caution versée"
+msgstr "Καταβληθείσα εγγύηση"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Retenue sur la caution"
+msgstr "Παρακράτηση από την εγγύηση"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Caution à rendre"
+msgstr "Εγγύηση προς επιστροφή"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Départ – le loueur / le locataire (signatures)"
+msgstr "Αναχώρηση – εκμισθωτής / μισθωτής (υπογραφές)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Retour – le loueur / le locataire (signatures)"
+msgstr "Επιστροφή – εκμισθωτής / μισθωτής (υπογραφές)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Modèle de contrat fourni à titre indicatif par CarsCosts : vérifiez qu'il convient à votre situation et que votre assurance couvre la location."
+msgstr "Υπόδειγμα συμβολαίου από το CarsCosts για ενημέρωση: ελέγξτε ότι ταιριάζει στην περίπτωσή σας και ότι η ασφάλειά σας καλύπτει την ενοικίαση."
+
+#: particulier/templates/particulier/pdf_location.html
+#, python-format
+msgid "%(n)s km supplémentaires"
+msgstr "%(n)s επιπλέον km"
+
+#: particulier/models.py
+msgid "Prix du km supplémentaire"
+msgstr "Τιμή επιπλέον km"
+
+#: particulier/models.py
+msgid "Plein / 100 %"
+msgstr "Γεμάτο / 100 %"
+
+#: particulier/models.py
+msgid "Numéro du contrat"
+msgstr "Αριθμός συμβολαίου"
+
+#: particulier/models.py
+msgid "Nom du loueur"
+msgstr "Όνομα εκμισθωτή"
+
+#: particulier/models.py
+msgid "Adresse du loueur"
+msgstr "Διεύθυνση εκμισθωτή"
+
+#: particulier/models.py
+msgid "Téléphone du loueur"
+msgstr "Τηλέφωνο εκμισθωτή"
+
+#: particulier/models.py
+msgid "Email du loueur"
+msgstr "Email εκμισθωτή"
+
+#: particulier/models.py
+msgid "Nom et prénom du locataire"
+msgstr "Ονοματεπώνυμο μισθωτή"
+
+#: particulier/models.py
+msgid "Adresse du locataire"
+msgstr "Διεύθυνση μισθωτή"
+
+#: particulier/models.py
+msgid "Date de naissance du locataire"
+msgstr "Ημερομηνία γέννησης μισθωτή"
+
+#: particulier/models.py
+msgid "Téléphone du locataire"
+msgstr "Τηλέφωνο μισθωτή"
+
+#: particulier/models.py
+msgid "Email du locataire"
+msgstr "Email μισθωτή"
+
+#: particulier/models.py
+msgid "Pièce d'identité (type et numéro)"
+msgstr "Έγγραφο ταυτότητας (τύπος και αριθμός)"
+
+#: particulier/models.py
+msgid "N° du permis de conduire"
+msgstr "Αρ. διπλώματος οδήγησης"
+
+#: particulier/models.py
+msgid "Permis délivré le"
+msgstr "Δίπλωμα εκδόθηκε στις"
+
+#: particulier/models.py
+msgid "Pays du permis"
+msgstr "Χώρα διπλώματος"
+
+#: particulier/models.py
+msgid "Conducteurs additionnels (nom, n° de permis)"
+msgstr "Επιπλέον οδηγοί (όνομα, αρ. διπλώματος)"
+
+#: particulier/models.py
+msgid "Lieu de remise du véhicule"
+msgstr "Τόπος παράδοσης"
+
+#: particulier/models.py
+msgid "Lieu de restitution"
+msgstr "Τόπος επιστροφής"
+
+#: particulier/models.py
+msgid "Tarif"
+msgstr "Τιμολόγηση"
+
+#: particulier/models.py
+msgid "Caution versée par"
+msgstr "Εγγύηση καταβλήθηκε με"
+
+#: particulier/models.py
+msgid "Assureur du véhicule"
+msgstr "Ασφαλιστής οχήματος"
+
+#: particulier/models.py
+msgid "N° de police"
+msgstr "Αρ. συμβολαίου"
+
+#: particulier/models.py
+msgid "Franchise en cas de sinistre"
+msgstr "Απαλλαγή σε περίπτωση ζημιάς"
+
+#: particulier/models.py
+msgid "Mon assurance couvre la location à un tiers"
+msgstr "Η ασφάλειά μου καλύπτει την ενοικίαση σε τρίτους"
+
+#: particulier/models.py
+msgid "Kilométrage au départ"
+msgstr "Χιλιόμετρα κατά την αναχώρηση"
+
+#: particulier/models.py
+msgid "Carburant / batterie au départ"
+msgstr "Καύσιμο / μπαταρία κατά την αναχώρηση"
+
+#: particulier/models.py
+msgid "État du véhicule au départ"
+msgstr "Κατάσταση οχήματος κατά την αναχώρηση"
+
+#: particulier/models.py
+msgid "Dommages existants au départ (rayures, chocs…)"
+msgstr "Υπάρχουσες ζημιές κατά την αναχώρηση (γρατζουνιές, χτυπήματα…)"
+
+#: particulier/models.py
+msgid "Certificat d'immatriculation remis"
+msgstr "Άδεια κυκλοφορίας παραδόθηκε"
+
+#: particulier/models.py
+msgid "Certificat d'assurance (carte verte) remis"
+msgstr "Πιστοποιητικό ασφάλισης (πράσινη κάρτα) παραδόθηκε"
+
+#: particulier/models.py
+msgid "Constat amiable remis"
+msgstr "Φιλική δήλωση παραδόθηκε"
+
+#: particulier/models.py
+msgid "Retour effectif"
+msgstr "Πραγματική επιστροφή"
+
+#: particulier/models.py
+msgid "Kilométrage au retour"
+msgstr "Χιλιόμετρα κατά την επιστροφή"
+
+#: particulier/models.py
+msgid "Carburant / batterie au retour"
+msgstr "Καύσιμο / μπαταρία κατά την επιστροφή"
+
+#: particulier/models.py
+msgid "État du véhicule au retour"
+msgstr "Κατάσταση οχήματος κατά την επιστροφή"
+
+#: particulier/models.py
+msgid "Nouveaux dommages au retour"
+msgstr "Νέες ζημιές κατά την επιστροφή"
+
+#: particulier/models.py
+msgid "Frais supplémentaires (carburant, nettoyage, retard…)"
+msgstr "Επιπλέον χρεώσεις (καύσιμο, καθαρισμός, καθυστέρηση…)"
+
+#: particulier/models.py
+msgid "Location entre particuliers"
+msgstr "Ενοικίαση μεταξύ ιδιωτών"
+
+#: particulier/models.py
+msgid "Locations entre particuliers"
+msgstr "Ενοικιάσεις μεταξύ ιδιωτών"
+
+#: particulier/models.py
+msgid "En cours (véhicule remis)"
+msgstr "Σε εξέλιξη (το όχημα παραδόθηκε)"
+
+#: particulier/models.py
+msgid "Terminée (véhicule rendu)"
+msgstr "Ολοκληρώθηκε (το όχημα επιστράφηκε)"
+
+#: particulier/models.py
+msgid "Annulée"
+msgstr "Ακυρώθηκε"
+
+#: particulier/models.py
+msgid "Prix par jour"
+msgstr "Τιμή ανά ημέρα"
+
+#: particulier/models.py
+msgid "Forfait pour toute la location"
+msgstr "Κατ' αποκοπή για όλη την ενοικίαση"
+
+#: particulier/models.py
+msgid "Rendu au même niveau"
+msgstr "Επιστροφή στην ίδια στάθμη"
+
+#: particulier/models.py
+msgid "Pris plein, rendu plein"
+msgstr "Γεμάτο – γεμάτο"
+
+#: particulier/models.py
+msgid "Carburant / recharge inclus dans le prix"
+msgstr "Καύσιμο / φόρτιση περιλαμβάνονται στην τιμή"
+
+#: particulier/models.py
+msgid "Pour toute la location ; 0 : kilométrage illimité."
+msgstr "Για όλη την ενοικίαση· 0: απεριόριστα χιλιόμετρα."
+
+#: particulier/models.py
+msgid "À vérifier avec l'assureur : beaucoup de contrats excluent la location entre particuliers."
+msgstr "Ελέγξτε με τον ασφαλιστή: πολλά συμβόλαια εξαιρούν την ενοικίαση μεταξύ ιδιωτών."
+
+#: particulier/api/views.py
+msgid "La location doit être en brouillon."
+msgstr "Η ενοικίαση πρέπει να είναι πρόχειρη."
+
+#: particulier/api/views.py
+msgid "Indiquez le kilométrage au retour."
+msgstr "Συμπληρώστε τα χιλιόμετρα επιστροφής."
+
+#: particulier/api/views.py
+msgid "Seule une location terminée peut être rouverte."
+msgstr "Μόνο ολοκληρωμένη ενοικίαση μπορεί να ανοίξει ξανά."
+
+#: particulier/api/views.py
+msgid "Cette location ne peut plus être annulée."
+msgstr "Αυτή η ενοικίαση δεν μπορεί πλέον να ακυρωθεί."
+
+#: particulier/api/views.py
+msgid "La location entre particuliers est disponible à partir de la formule Bronze."
+msgstr "Η ενοικίαση μεταξύ ιδιωτών είναι διαθέσιμη από το πρόγραμμα Bronze."
+
+#: particulier/api/views.py
+msgid "Une location en cours ou terminée ne peut pas être supprimée : annulez-la."
+msgstr "Ενοικίαση σε εξέλιξη ή ολοκληρωμένη δεν διαγράφεται: ακυρώστε την."
+
+#: particulier/api/serializers.py
+msgid "Cette location est terminée ou annulée : rouvrez-la pour la modifier."
+msgstr "Αυτή η ενοικίαση έχει ολοκληρωθεί ή ακυρωθεί: ανοίξτε την ξανά για αλλαγές."
+
+#: particulier/api/serializers.py
+msgid "Le véhicule d'une location ne peut pas être changé."
+msgstr "Το όχημα μιας ενοικίασης δεν μπορεί να αλλάξει."

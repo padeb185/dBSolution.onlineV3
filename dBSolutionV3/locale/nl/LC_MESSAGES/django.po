@@ -86570,3 +86570,581 @@ msgstr "Kosten per kilometer per post"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html
 msgid "Coût au kilomètre par poste (flotte)"
 msgstr "Kosten per kilometer per post (wagenpark)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/location.py
+msgid "Objet"
+msgstr "Voorwerp"
+
+#: particulier/location.py
+msgid "Le loueur met le véhicule décrit dans le contrat à la disposition du locataire, pour la période et au prix indiqués dans les conditions particulières. La location est conclue directement entre particuliers, sans intermédiaire professionnel."
+msgstr "De verhuurder stelt het in het contract beschreven voertuig ter beschikking van de huurder, voor de periode en tegen de prijs vermeld in de bijzondere voorwaarden. De huur wordt rechtstreeks tussen particulieren gesloten, zonder professionele tussenpersoon."
+
+#: particulier/location.py
+msgid "Conducteurs"
+msgstr "Bestuurders"
+
+#: particulier/location.py
+msgid "Seuls le locataire et les conducteurs additionnels nommés dans le contrat peuvent conduire le véhicule. Ils doivent avoir un permis de conduire valable pour ce véhicule pendant toute la location. Le véhicule ne peut être ni sous-loué ni prêté."
+msgstr "Alleen de huurder en de in het contract vermelde bijkomende bestuurders mogen het voertuig besturen. Zij moeten tijdens de hele huur een geldig rijbewijs voor dit voertuig hebben. Het voertuig mag niet worden onderverhuurd of uitgeleend."
+
+#: particulier/location.py
+msgid "Le locataire utilise le véhicule avec prudence et dans le respect du code de la route. Sont interdits sans accord écrit du loueur : le transport rémunéré de personnes ou de marchandises, les compétitions, le remorquage et la sortie du pays. La conduite sous l'influence d'alcool ou de stupéfiants est interdite."
+msgstr "De huurder gebruikt het voertuig voorzichtig en volgens de verkeersregels. Zonder schriftelijk akkoord van de verhuurder zijn verboden: bezoldigd vervoer van personen of goederen, wedstrijden, slepen en het land verlaten. Rijden onder invloed van alcohol of drugs is verboden."
+
+#: particulier/location.py
+msgid "État des lieux"
+msgstr "Plaatsbeschrijving"
+
+#: particulier/location.py
+msgid "Un état des lieux est établi ensemble et signé par les deux parties au départ et au retour, photos à l'appui. Les dommages constatés au retour et non mentionnés au départ sont à la charge du locataire, dans les limites prévues à l'article Assurance et sinistre."
+msgstr "Bij vertrek en terugkeer wordt samen een plaatsbeschrijving opgemaakt en door beide partijen ondertekend, met foto's. Schade die bij terugkeer wordt vastgesteld en bij vertrek niet vermeld was, is voor rekening van de huurder, binnen de grenzen van het artikel Verzekering en schade."
+
+#: particulier/location.py
+msgid "Kilomètres et carburant"
+msgstr "Kilometers en brandstof"
+
+#: particulier/location.py
+msgid "Les kilomètres parcourus au-delà des kilomètres inclus sont facturés au prix indiqué. Le véhicule est rendu selon la règle de carburant ou de recharge du contrat ; à défaut, le carburant ou la recharge manquants sont facturés au prix coûtant."
+msgstr "Kilometers boven de inbegrepen kilometers worden aan de vermelde prijs aangerekend. Het voertuig wordt teruggebracht volgens de brandstof- of laadregel van het contract; anders wordt de ontbrekende brandstof of lading tegen kostprijs aangerekend."
+
+#: particulier/location.py
+msgid "Restitution"
+msgstr "Terugbrengen"
+
+#: particulier/location.py
+msgid "Le véhicule est rendu à la date, à l'heure et au lieu convenus, dans un état de propreté normal, avec ses clés et ses documents. Un retard non accepté par le loueur peut être facturé au prix d'une journée supplémentaire par jour entamé."
+msgstr "Het voertuig wordt op de afgesproken datum, het afgesproken uur en de afgesproken plaats teruggebracht, normaal proper, met sleutels en documenten. Een door de verhuurder niet aanvaarde vertraging kan worden aangerekend tegen de prijs van een extra dag per begonnen dag."
+
+#: particulier/location.py particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution"
+msgstr "Waarborg"
+
+#: particulier/location.py
+msgid "La caution est versée au plus tard à la remise du véhicule. Elle est rendue au retour, après déduction des sommes dues : dommages dans la limite de la franchise, kilomètres supplémentaires, carburant, nettoyage, amendes et frais liés à la location."
+msgstr "De waarborg wordt uiterlijk bij de overhandiging van het voertuig betaald. Hij wordt bij terugkeer terugbetaald na aftrek van de verschuldigde bedragen: schade tot de vrijstelling, extra kilometers, brandstof, reiniging, boetes en kosten van de huur."
+
+#: particulier/location.py
+msgid "Assurance et sinistre"
+msgstr "Verzekering en schade"
+
+#: particulier/location.py
+msgid "Le véhicule est assuré par le loueur auprès de l'assureur indiqué. En cas d'accident, le locataire remplit un constat amiable, prévient le loueur dans les 24 heures et lui remet tous les documents utiles. La franchise et les dommages non couverts par l'assurance, notamment en cas de faute grave ou d'usage interdit, sont à la charge du locataire."
+msgstr "Het voertuig is door de verhuurder verzekerd bij de vermelde verzekeraar. Bij een ongeval vult de huurder een aanrijdingsformulier in, verwittigt hij de verhuurder binnen 24 uur en bezorgt hij hem alle nuttige documenten. De vrijstelling en schade die niet door de verzekering gedekt is, met name bij zware fout of verboden gebruik, zijn voor rekening van de huurder."
+
+#: particulier/location.py
+msgid "Panne"
+msgstr "Panne"
+
+#: particulier/location.py
+msgid "En cas de panne ou de voyant d'alerte, le locataire arrête le véhicule et prévient le loueur. Il ne fait pas réparer le véhicule sans l'accord du loueur, sauf petite réparation urgente remboursée sur présentation de la facture."
+msgstr "Bij panne of een waarschuwingslampje stopt de huurder het voertuig en verwittigt hij de verhuurder. Hij laat het voertuig niet herstellen zonder akkoord van de verhuurder, behalve kleine dringende herstellingen die op vertoon van de factuur worden terugbetaald."
+
+#: particulier/location.py
+msgid "Amendes et frais"
+msgstr "Boetes en kosten"
+
+#: particulier/location.py
+msgid "Les amendes, péages, frais de stationnement et de fourrière pendant la location sont à la charge du locataire, qui accepte d'être désigné comme conducteur auprès des autorités."
+msgstr "Boetes, tol, parkeer- en takelkosten tijdens de huur zijn voor rekening van de huurder, die aanvaardt als bestuurder te worden aangewezen bij de overheid."
+
+#: particulier/location.py
+msgid "Données personnelles"
+msgstr "Persoonsgegevens"
+
+#: particulier/location.py
+msgid "Les coordonnées du locataire servent uniquement à l'exécution du contrat et ne sont pas transmises à des tiers, sauf aux assureurs et aux autorités si nécessaire."
+msgstr "De gegevens van de huurder dienen alleen voor de uitvoering van het contract en worden niet aan derden doorgegeven, behalve indien nodig aan verzekeraars en de overheid."
+
+#: particulier/location.py
+msgid "Litiges"
+msgstr "Geschillen"
+
+#: particulier/location.py
+msgid "Le contrat est régi par le droit du pays de résidence du loueur. Les parties cherchent d'abord une solution à l'amiable ; à défaut, le litige est porté devant le tribunal compétent."
+msgstr "Het contract wordt beheerst door het recht van het woonland van de verhuurder. De partijen zoeken eerst een minnelijke oplossing; zo niet, wordt het geschil voor de bevoegde rechtbank gebracht."
+
+#: particulier/location.py
+msgid "Indiquez le nom du locataire."
+msgstr "Vul de naam van de huurder in."
+
+#: particulier/location.py
+msgid "Indiquez le numéro du permis de conduire du locataire (vérifiez le permis original)."
+msgstr "Vul het rijbewijsnummer van de huurder in (controleer het originele rijbewijs)."
+
+#: particulier/location.py
+msgid "Indiquez le début et la fin de la location."
+msgstr "Vul het begin en het einde van de huur in."
+
+#: particulier/location.py
+msgid "Indiquez le kilométrage au départ."
+msgstr "Vul de kilometerstand bij vertrek in."
+
+#: particulier/api/serializers.py particulier/location.py
+msgid "Le kilométrage au retour est inférieur au kilométrage au départ."
+msgstr "De kilometerstand bij terugkeer is lager dan bij vertrek."
+
+#: particulier/location.py
+msgid "Le prix de la location est à 0."
+msgstr "De huurprijs is 0."
+
+#: particulier/location.py
+msgid "Vérifiez avec votre assureur que votre contrat couvre la location à un tiers : beaucoup de contrats excluent la location entre particuliers."
+msgstr "Ga bij uw verzekeraar na of uw contract verhuur aan derden dekt: veel contracten sluiten verhuur tussen particulieren uit."
+
+#: particulier/location.py
+msgid "Aucune caution : une caution au moins égale à la franchise est conseillée."
+msgstr "Geen waarborg: een waarborg van minstens de vrijstelling is aangeraden."
+
+#: particulier/location.py
+msgid "Notez les dommages existants au départ et prenez des photos avec le locataire."
+msgstr "Noteer de bestaande schade bij vertrek en neem foto's samen met de huurder."
+
+#: particulier/location.py
+msgid "La retenue dépasse la caution versée."
+msgstr "De inhouding is hoger dan de betaalde waarborg."
+
+#: particulier/api/serializers.py particulier/location.py
+msgid "La fin de la location doit être après le début."
+msgstr "Het einde van de huur moet na het begin liggen."
+
+#: particulier/location.py
+#, python-format
+msgid "Le véhicule est déjà loué sur cette période (contrat %(numero)s)."
+msgstr "Het voertuig is in deze periode al verhuurd (contract %(numero)s)."
+
+#: particulier/location.py
+#, python-format
+msgid "Le locataire a moins de %(age)d ans : vérifiez que votre assurance le couvre."
+msgstr "De huurder is jonger dan %(age)d jaar: ga na of uw verzekering hem dekt."
+
+#: particulier/location.py
+#, python-format
+msgid "Le permis du locataire a moins de %(n)d ans : vérifiez que votre assurance le couvre."
+msgstr "Het rijbewijs van de huurder is jonger dan %(n)d jaar: ga na of uw verzekering hem dekt."
+
+#: particulier/location.py
+msgid "La caution est inférieure à la franchise de l'assurance."
+msgstr "De waarborg is lager dan de vrijstelling van de verzekering."
+
+#: particulier/location.py
+#, python-format
+msgid "Véhicule rendu avec %(h)s h de retard."
+msgstr "Voertuig %(h)s u te laat teruggebracht."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Contrat de location de véhicule entre particuliers"
+msgstr "Huurcontract voor een voertuig tussen particulieren"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Contrat n°"
+msgstr "Contract nr."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "établi le"
+msgstr "opgemaakt op"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le loueur (propriétaire)"
+msgstr "De verhuurder (eigenaar)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire (conducteur principal)"
+msgstr "De huurder (hoofdbestuurder)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Nom et prénom"
+msgstr "Naam en voornaam"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Né(e) le"
+msgstr "Geboren op"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Pièce d'identité"
+msgstr "Identiteitsbewijs"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Permis n°"
+msgstr "Rijbewijs nr."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Conducteurs additionnels autorisés"
+msgstr "Toegelaten bijkomende bestuurders"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Véhicule loué"
+msgstr "Gehuurd voertuig"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Conditions particulières"
+msgstr "Bijzondere voorwaarden"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Début de la location"
+msgstr "Begin van de huur"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Durée facturée"
+msgstr "Aangerekende duur"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Prix de la location"
+msgstr "Huurprijs"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "forfait"
+msgstr "forfait"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Kilomètres inclus"
+msgstr "Inbegrepen kilometers"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "km supplémentaire"
+msgstr "extra km"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Kilométrage illimité"
+msgstr "Onbeperkt aantal kilometers"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Carburant / recharge"
+msgstr "Brandstof / laden"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Pas de caution"
+msgstr "Geen waarborg"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "police n°"
+msgstr "polis nr."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "franchise"
+msgstr "vrijstelling"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Conditions générales de location"
+msgstr "Algemene huurvoorwaarden"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire reconnaît avoir lu les conditions particulières et générales et les accepter. Fait en deux exemplaires, un pour chaque partie."
+msgstr "De huurder verklaart de bijzondere en algemene voorwaarden te hebben gelezen en te aanvaarden. Opgemaakt in twee exemplaren, één voor elke partij."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le loueur (date et signature)"
+msgstr "De verhuurder (datum en handtekening)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire, « lu et approuvé » (date et signature)"
+msgstr "De huurder, \"gelezen en goedgekeurd\" (datum en handtekening)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "État des lieux du véhicule"
+msgstr "Plaatsbeschrijving van het voertuig"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "photos conseillées au départ et au retour"
+msgstr "foto's aangeraden bij vertrek en terugkeer"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Carburant / batterie"
+msgstr "Brandstof / batterij"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Clés remises"
+msgstr "Overhandigde sleutels"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "certificat d'immatriculation"
+msgstr "inschrijvingsbewijs"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "carte verte"
+msgstr "groene kaart"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "constat amiable"
+msgstr "aanrijdingsformulier"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "État général"
+msgstr "Algemene staat"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages (rayures, chocs, jantes, vitres, intérieur)"
+msgstr "Schade (krassen, deuken, velgen, ruiten, interieur)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Décompte"
+msgstr "Afrekening"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Frais supplémentaires"
+msgstr "Bijkomende kosten"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Total dû"
+msgstr "Totaal verschuldigd"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Caution versée"
+msgstr "Betaalde waarborg"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Retenue sur la caution"
+msgstr "Inhouding op de waarborg"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Caution à rendre"
+msgstr "Terug te geven waarborg"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Départ – le loueur / le locataire (signatures)"
+msgstr "Vertrek – verhuurder / huurder (handtekeningen)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Retour – le loueur / le locataire (signatures)"
+msgstr "Terugkeer – verhuurder / huurder (handtekeningen)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Modèle de contrat fourni à titre indicatif par CarsCosts : vérifiez qu'il convient à votre situation et que votre assurance couvre la location."
+msgstr "Modelcontract ter informatie aangeboden door CarsCosts: ga na of het bij uw situatie past en of uw verzekering de verhuur dekt."
+
+#: particulier/templates/particulier/pdf_location.html
+#, python-format
+msgid "%(n)s km supplémentaires"
+msgstr "%(n)s extra km"
+
+#: particulier/models.py
+msgid "Prix du km supplémentaire"
+msgstr "Prijs per extra km"
+
+#: particulier/models.py
+msgid "Plein / 100 %"
+msgstr "Vol / 100 %"
+
+#: particulier/models.py
+msgid "Numéro du contrat"
+msgstr "Contractnummer"
+
+#: particulier/models.py
+msgid "Nom du loueur"
+msgstr "Naam van de verhuurder"
+
+#: particulier/models.py
+msgid "Adresse du loueur"
+msgstr "Adres van de verhuurder"
+
+#: particulier/models.py
+msgid "Téléphone du loueur"
+msgstr "Telefoon van de verhuurder"
+
+#: particulier/models.py
+msgid "Email du loueur"
+msgstr "E-mail van de verhuurder"
+
+#: particulier/models.py
+msgid "Nom et prénom du locataire"
+msgstr "Naam en voornaam van de huurder"
+
+#: particulier/models.py
+msgid "Adresse du locataire"
+msgstr "Adres van de huurder"
+
+#: particulier/models.py
+msgid "Date de naissance du locataire"
+msgstr "Geboortedatum van de huurder"
+
+#: particulier/models.py
+msgid "Téléphone du locataire"
+msgstr "Telefoon van de huurder"
+
+#: particulier/models.py
+msgid "Email du locataire"
+msgstr "E-mail van de huurder"
+
+#: particulier/models.py
+msgid "Pièce d'identité (type et numéro)"
+msgstr "Identiteitsbewijs (soort en nummer)"
+
+#: particulier/models.py
+msgid "N° du permis de conduire"
+msgstr "Nr. van het rijbewijs"
+
+#: particulier/models.py
+msgid "Permis délivré le"
+msgstr "Rijbewijs afgegeven op"
+
+#: particulier/models.py
+msgid "Pays du permis"
+msgstr "Land van het rijbewijs"
+
+#: particulier/models.py
+msgid "Conducteurs additionnels (nom, n° de permis)"
+msgstr "Bijkomende bestuurders (naam, rijbewijsnr.)"
+
+#: particulier/models.py
+msgid "Lieu de remise du véhicule"
+msgstr "Plaats van overhandiging"
+
+#: particulier/models.py
+msgid "Lieu de restitution"
+msgstr "Plaats van terugbrengen"
+
+#: particulier/models.py
+msgid "Tarif"
+msgstr "Tarief"
+
+#: particulier/models.py
+msgid "Caution versée par"
+msgstr "Waarborg betaald via"
+
+#: particulier/models.py
+msgid "Assureur du véhicule"
+msgstr "Verzekeraar van het voertuig"
+
+#: particulier/models.py
+msgid "N° de police"
+msgstr "Polisnummer"
+
+#: particulier/models.py
+msgid "Franchise en cas de sinistre"
+msgstr "Vrijstelling bij schade"
+
+#: particulier/models.py
+msgid "Mon assurance couvre la location à un tiers"
+msgstr "Mijn verzekering dekt de verhuur aan derden"
+
+#: particulier/models.py
+msgid "Kilométrage au départ"
+msgstr "Kilometerstand bij vertrek"
+
+#: particulier/models.py
+msgid "Carburant / batterie au départ"
+msgstr "Brandstof / batterij bij vertrek"
+
+#: particulier/models.py
+msgid "État du véhicule au départ"
+msgstr "Staat van het voertuig bij vertrek"
+
+#: particulier/models.py
+msgid "Dommages existants au départ (rayures, chocs…)"
+msgstr "Bestaande schade bij vertrek (krassen, deuken…)"
+
+#: particulier/models.py
+msgid "Certificat d'immatriculation remis"
+msgstr "Inschrijvingsbewijs overhandigd"
+
+#: particulier/models.py
+msgid "Certificat d'assurance (carte verte) remis"
+msgstr "Verzekeringsbewijs (groene kaart) overhandigd"
+
+#: particulier/models.py
+msgid "Constat amiable remis"
+msgstr "Aanrijdingsformulier overhandigd"
+
+#: particulier/models.py
+msgid "Retour effectif"
+msgstr "Werkelijke terugkeer"
+
+#: particulier/models.py
+msgid "Kilométrage au retour"
+msgstr "Kilometerstand bij terugkeer"
+
+#: particulier/models.py
+msgid "Carburant / batterie au retour"
+msgstr "Brandstof / batterij bij terugkeer"
+
+#: particulier/models.py
+msgid "État du véhicule au retour"
+msgstr "Staat van het voertuig bij terugkeer"
+
+#: particulier/models.py
+msgid "Nouveaux dommages au retour"
+msgstr "Nieuwe schade bij terugkeer"
+
+#: particulier/models.py
+msgid "Frais supplémentaires (carburant, nettoyage, retard…)"
+msgstr "Bijkomende kosten (brandstof, reiniging, vertraging…)"
+
+#: particulier/models.py
+msgid "Location entre particuliers"
+msgstr "Verhuur tussen particulieren"
+
+#: particulier/models.py
+msgid "Locations entre particuliers"
+msgstr "Verhuringen tussen particulieren"
+
+#: particulier/models.py
+msgid "En cours (véhicule remis)"
+msgstr "Lopend (voertuig overhandigd)"
+
+#: particulier/models.py
+msgid "Terminée (véhicule rendu)"
+msgstr "Afgerond (voertuig teruggebracht)"
+
+#: particulier/models.py
+msgid "Annulée"
+msgstr "Geannuleerd"
+
+#: particulier/models.py
+msgid "Prix par jour"
+msgstr "Prijs per dag"
+
+#: particulier/models.py
+msgid "Forfait pour toute la location"
+msgstr "Forfait voor de hele huur"
+
+#: particulier/models.py
+msgid "Rendu au même niveau"
+msgstr "Teruggebracht met hetzelfde niveau"
+
+#: particulier/models.py
+msgid "Pris plein, rendu plein"
+msgstr "Vol genomen, vol teruggebracht"
+
+#: particulier/models.py
+msgid "Carburant / recharge inclus dans le prix"
+msgstr "Brandstof / laden inbegrepen in de prijs"
+
+#: particulier/models.py
+msgid "Pour toute la location ; 0 : kilométrage illimité."
+msgstr "Voor de hele huur; 0: onbeperkt."
+
+#: particulier/models.py
+msgid "À vérifier avec l'assureur : beaucoup de contrats excluent la location entre particuliers."
+msgstr "Na te gaan bij de verzekeraar: veel contracten sluiten verhuur tussen particulieren uit."
+
+#: particulier/api/views.py
+msgid "La location doit être en brouillon."
+msgstr "De huur moet een concept zijn."
+
+#: particulier/api/views.py
+msgid "Indiquez le kilométrage au retour."
+msgstr "Vul de kilometerstand bij terugkeer in."
+
+#: particulier/api/views.py
+msgid "Seule une location terminée peut être rouverte."
+msgstr "Alleen een afgeronde huur kan worden heropend."
+
+#: particulier/api/views.py
+msgid "Cette location ne peut plus être annulée."
+msgstr "Deze huur kan niet meer worden geannuleerd."
+
+#: particulier/api/views.py
+msgid "La location entre particuliers est disponible à partir de la formule Bronze."
+msgstr "Verhuur tussen particulieren is beschikbaar vanaf de Bronze-formule."
+
+#: particulier/api/views.py
+msgid "Une location en cours ou terminée ne peut pas être supprimée : annulez-la."
+msgstr "Een lopende of afgeronde huur kan niet worden verwijderd: annuleer ze."
+
+#: particulier/api/serializers.py
+msgid "Cette location est terminée ou annulée : rouvrez-la pour la modifier."
+msgstr "Deze huur is afgerond of geannuleerd: heropen ze om ze te wijzigen."
+
+#: particulier/api/serializers.py
+msgid "Le véhicule d'une location ne peut pas être changé."
+msgstr "Het voertuig van een huur kan niet worden gewijzigd."

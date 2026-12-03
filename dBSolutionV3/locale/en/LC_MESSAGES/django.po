@@ -86128,3 +86128,581 @@ msgstr "Cost per kilometre by item"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html
 msgid "Coût au kilomètre par poste (flotte)"
 msgstr "Cost per kilometre by item (fleet)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/location.py
+msgid "Objet"
+msgstr "Purpose"
+
+#: particulier/location.py
+msgid "Le loueur met le véhicule décrit dans le contrat à la disposition du locataire, pour la période et au prix indiqués dans les conditions particulières. La location est conclue directement entre particuliers, sans intermédiaire professionnel."
+msgstr "The owner makes the vehicle described in the contract available to the renter for the period and at the price stated in the special conditions. The rental is concluded directly between private persons, without a professional intermediary."
+
+#: particulier/location.py
+msgid "Conducteurs"
+msgstr "Drivers"
+
+#: particulier/location.py
+msgid "Seuls le locataire et les conducteurs additionnels nommés dans le contrat peuvent conduire le véhicule. Ils doivent avoir un permis de conduire valable pour ce véhicule pendant toute la location. Le véhicule ne peut être ni sous-loué ni prêté."
+msgstr "Only the renter and the additional drivers named in the contract may drive the vehicle. They must hold a driving licence valid for this vehicle throughout the rental. The vehicle may not be sublet or lent."
+
+#: particulier/location.py
+msgid "Le locataire utilise le véhicule avec prudence et dans le respect du code de la route. Sont interdits sans accord écrit du loueur : le transport rémunéré de personnes ou de marchandises, les compétitions, le remorquage et la sortie du pays. La conduite sous l'influence d'alcool ou de stupéfiants est interdite."
+msgstr "The renter uses the vehicle carefully and in compliance with the highway code. Without the owner's written consent, the following are prohibited: paid transport of people or goods, competitions, towing and leaving the country. Driving under the influence of alcohol or drugs is prohibited."
+
+#: particulier/location.py
+msgid "État des lieux"
+msgstr "Condition report"
+
+#: particulier/location.py
+msgid "Un état des lieux est établi ensemble et signé par les deux parties au départ et au retour, photos à l'appui. Les dommages constatés au retour et non mentionnés au départ sont à la charge du locataire, dans les limites prévues à l'article Assurance et sinistre."
+msgstr "A condition report is drawn up together and signed by both parties at departure and return, with photos. Damage found at return and not noted at departure is borne by the renter, within the limits of the Insurance and claims article."
+
+#: particulier/location.py
+msgid "Kilomètres et carburant"
+msgstr "Kilometres and fuel"
+
+#: particulier/location.py
+msgid "Les kilomètres parcourus au-delà des kilomètres inclus sont facturés au prix indiqué. Le véhicule est rendu selon la règle de carburant ou de recharge du contrat ; à défaut, le carburant ou la recharge manquants sont facturés au prix coûtant."
+msgstr "Kilometres driven beyond the included kilometres are charged at the stated price. The vehicle is returned according to the contract's fuel or charging rule; otherwise missing fuel or charge is charged at cost."
+
+#: particulier/location.py
+msgid "Restitution"
+msgstr "Return"
+
+#: particulier/location.py
+msgid "Le véhicule est rendu à la date, à l'heure et au lieu convenus, dans un état de propreté normal, avec ses clés et ses documents. Un retard non accepté par le loueur peut être facturé au prix d'une journée supplémentaire par jour entamé."
+msgstr "The vehicle is returned on the agreed date, time and place, normally clean, with its keys and documents. A delay not accepted by the owner may be charged at the price of one extra day per day started."
+
+#: particulier/location.py particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution"
+msgstr "Deposit"
+
+#: particulier/location.py
+msgid "La caution est versée au plus tard à la remise du véhicule. Elle est rendue au retour, après déduction des sommes dues : dommages dans la limite de la franchise, kilomètres supplémentaires, carburant, nettoyage, amendes et frais liés à la location."
+msgstr "The deposit is paid no later than the handover of the vehicle. It is returned at the end, after deduction of sums due: damage up to the excess, extra kilometres, fuel, cleaning, fines and rental-related costs."
+
+#: particulier/location.py
+msgid "Assurance et sinistre"
+msgstr "Insurance and claims"
+
+#: particulier/location.py
+msgid "Le véhicule est assuré par le loueur auprès de l'assureur indiqué. En cas d'accident, le locataire remplit un constat amiable, prévient le loueur dans les 24 heures et lui remet tous les documents utiles. La franchise et les dommages non couverts par l'assurance, notamment en cas de faute grave ou d'usage interdit, sont à la charge du locataire."
+msgstr "The vehicle is insured by the owner with the stated insurer. In the event of an accident, the renter fills in an accident report form, informs the owner within 24 hours and hands over all useful documents. The excess and damage not covered by the insurance, in particular in case of gross negligence or prohibited use, are borne by the renter."
+
+#: particulier/location.py
+msgid "Panne"
+msgstr "Breakdown"
+
+#: particulier/location.py
+msgid "En cas de panne ou de voyant d'alerte, le locataire arrête le véhicule et prévient le loueur. Il ne fait pas réparer le véhicule sans l'accord du loueur, sauf petite réparation urgente remboursée sur présentation de la facture."
+msgstr "In the event of a breakdown or a warning light, the renter stops the vehicle and informs the owner. He does not have the vehicle repaired without the owner's consent, except for small urgent repairs reimbursed on presentation of the invoice."
+
+#: particulier/location.py
+msgid "Amendes et frais"
+msgstr "Fines and charges"
+
+#: particulier/location.py
+msgid "Les amendes, péages, frais de stationnement et de fourrière pendant la location sont à la charge du locataire, qui accepte d'être désigné comme conducteur auprès des autorités."
+msgstr "Fines, tolls, parking and impound fees during the rental are borne by the renter, who agrees to be named as the driver to the authorities."
+
+#: particulier/location.py
+msgid "Données personnelles"
+msgstr "Personal data"
+
+#: particulier/location.py
+msgid "Les coordonnées du locataire servent uniquement à l'exécution du contrat et ne sont pas transmises à des tiers, sauf aux assureurs et aux autorités si nécessaire."
+msgstr "The renter's details are used only to perform the contract and are not passed on to third parties, except to insurers and authorities where necessary."
+
+#: particulier/location.py
+msgid "Litiges"
+msgstr "Disputes"
+
+#: particulier/location.py
+msgid "Le contrat est régi par le droit du pays de résidence du loueur. Les parties cherchent d'abord une solution à l'amiable ; à défaut, le litige est porté devant le tribunal compétent."
+msgstr "The contract is governed by the law of the owner's country of residence. The parties first seek an amicable solution; failing that, the dispute is brought before the competent court."
+
+#: particulier/location.py
+msgid "Indiquez le nom du locataire."
+msgstr "Enter the renter's name."
+
+#: particulier/location.py
+msgid "Indiquez le numéro du permis de conduire du locataire (vérifiez le permis original)."
+msgstr "Enter the renter's driving licence number (check the original licence)."
+
+#: particulier/location.py
+msgid "Indiquez le début et la fin de la location."
+msgstr "Enter the start and end of the rental."
+
+#: particulier/location.py
+msgid "Indiquez le kilométrage au départ."
+msgstr "Enter the mileage at departure."
+
+#: particulier/api/serializers.py particulier/location.py
+msgid "Le kilométrage au retour est inférieur au kilométrage au départ."
+msgstr "The return mileage is lower than the departure mileage."
+
+#: particulier/location.py
+msgid "Le prix de la location est à 0."
+msgstr "The rental price is 0."
+
+#: particulier/location.py
+msgid "Vérifiez avec votre assureur que votre contrat couvre la location à un tiers : beaucoup de contrats excluent la location entre particuliers."
+msgstr "Check with your insurer that your policy covers renting to a third party: many policies exclude private rentals."
+
+#: particulier/location.py
+msgid "Aucune caution : une caution au moins égale à la franchise est conseillée."
+msgstr "No deposit: a deposit at least equal to the excess is recommended."
+
+#: particulier/location.py
+msgid "Notez les dommages existants au départ et prenez des photos avec le locataire."
+msgstr "Note the existing damage at departure and take photos with the renter."
+
+#: particulier/location.py
+msgid "La retenue dépasse la caution versée."
+msgstr "The deduction exceeds the deposit paid."
+
+#: particulier/api/serializers.py particulier/location.py
+msgid "La fin de la location doit être après le début."
+msgstr "The end of the rental must be after the start."
+
+#: particulier/location.py
+#, python-format
+msgid "Le véhicule est déjà loué sur cette période (contrat %(numero)s)."
+msgstr "The vehicle is already rented over this period (contract %(numero)s)."
+
+#: particulier/location.py
+#, python-format
+msgid "Le locataire a moins de %(age)d ans : vérifiez que votre assurance le couvre."
+msgstr "The renter is under %(age)d: check that your insurance covers them."
+
+#: particulier/location.py
+#, python-format
+msgid "Le permis du locataire a moins de %(n)d ans : vérifiez que votre assurance le couvre."
+msgstr "The renter's licence is less than %(n)d years old: check that your insurance covers them."
+
+#: particulier/location.py
+msgid "La caution est inférieure à la franchise de l'assurance."
+msgstr "The deposit is lower than the insurance excess."
+
+#: particulier/location.py
+#, python-format
+msgid "Véhicule rendu avec %(h)s h de retard."
+msgstr "Vehicle returned %(h)s h late."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Contrat de location de véhicule entre particuliers"
+msgstr "Private vehicle rental contract"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Contrat n°"
+msgstr "Contract no."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "établi le"
+msgstr "drawn up on"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le loueur (propriétaire)"
+msgstr "The owner"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire (conducteur principal)"
+msgstr "The renter (main driver)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Nom et prénom"
+msgstr "Full name"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Né(e) le"
+msgstr "Born on"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Pièce d'identité"
+msgstr "ID document"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Permis n°"
+msgstr "Licence no."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Conducteurs additionnels autorisés"
+msgstr "Authorised additional drivers"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Véhicule loué"
+msgstr "Rented vehicle"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Conditions particulières"
+msgstr "Special conditions"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Début de la location"
+msgstr "Start of the rental"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Durée facturée"
+msgstr "Days charged"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Prix de la location"
+msgstr "Rental price"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "forfait"
+msgstr "flat rate"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Kilomètres inclus"
+msgstr "Included kilometres"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "km supplémentaire"
+msgstr "extra km"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Kilométrage illimité"
+msgstr "Unlimited mileage"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Carburant / recharge"
+msgstr "Fuel / charging"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Pas de caution"
+msgstr "No deposit"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "police n°"
+msgstr "policy no."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "franchise"
+msgstr "excess"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Conditions générales de location"
+msgstr "General rental terms"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire reconnaît avoir lu les conditions particulières et générales et les accepter. Fait en deux exemplaires, un pour chaque partie."
+msgstr "The renter confirms having read and accepted the special and general conditions. Made in two copies, one for each party."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le loueur (date et signature)"
+msgstr "The owner (date and signature)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Le locataire, « lu et approuvé » (date et signature)"
+msgstr "The renter, \"read and approved\" (date and signature)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "État des lieux du véhicule"
+msgstr "Vehicle condition report"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "photos conseillées au départ et au retour"
+msgstr "photos recommended at departure and return"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Carburant / batterie"
+msgstr "Fuel / battery"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Clés remises"
+msgstr "Keys handed over"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "certificat d'immatriculation"
+msgstr "registration certificate"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "carte verte"
+msgstr "green card"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "constat amiable"
+msgstr "accident report form"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "État général"
+msgstr "General condition"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages (rayures, chocs, jantes, vitres, intérieur)"
+msgstr "Damage (scratches, dents, wheels, windows, interior)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Décompte"
+msgstr "Statement"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Frais supplémentaires"
+msgstr "Extra charges"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Total dû"
+msgstr "Total due"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Caution versée"
+msgstr "Deposit paid"
+
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Retenue sur la caution"
+msgstr "Deduction from the deposit"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Caution à rendre"
+msgstr "Deposit to return"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Départ – le loueur / le locataire (signatures)"
+msgstr "Departure – owner / renter (signatures)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Retour – le loueur / le locataire (signatures)"
+msgstr "Return – owner / renter (signatures)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Modèle de contrat fourni à titre indicatif par CarsCosts : vérifiez qu'il convient à votre situation et que votre assurance couvre la location."
+msgstr "Contract template provided for guidance by CarsCosts: check that it suits your situation and that your insurance covers the rental."
+
+#: particulier/templates/particulier/pdf_location.html
+#, python-format
+msgid "%(n)s km supplémentaires"
+msgstr "%(n)s extra km"
+
+#: particulier/models.py
+msgid "Prix du km supplémentaire"
+msgstr "Price per extra km"
+
+#: particulier/models.py
+msgid "Plein / 100 %"
+msgstr "Full / 100 %"
+
+#: particulier/models.py
+msgid "Numéro du contrat"
+msgstr "Contract number"
+
+#: particulier/models.py
+msgid "Nom du loueur"
+msgstr "Owner's name"
+
+#: particulier/models.py
+msgid "Adresse du loueur"
+msgstr "Owner's address"
+
+#: particulier/models.py
+msgid "Téléphone du loueur"
+msgstr "Owner's phone"
+
+#: particulier/models.py
+msgid "Email du loueur"
+msgstr "Owner's email"
+
+#: particulier/models.py
+msgid "Nom et prénom du locataire"
+msgstr "Renter's full name"
+
+#: particulier/models.py
+msgid "Adresse du locataire"
+msgstr "Renter's address"
+
+#: particulier/models.py
+msgid "Date de naissance du locataire"
+msgstr "Renter's date of birth"
+
+#: particulier/models.py
+msgid "Téléphone du locataire"
+msgstr "Renter's phone"
+
+#: particulier/models.py
+msgid "Email du locataire"
+msgstr "Renter's email"
+
+#: particulier/models.py
+msgid "Pièce d'identité (type et numéro)"
+msgstr "ID document (type and number)"
+
+#: particulier/models.py
+msgid "N° du permis de conduire"
+msgstr "Driving licence no."
+
+#: particulier/models.py
+msgid "Permis délivré le"
+msgstr "Licence issued on"
+
+#: particulier/models.py
+msgid "Pays du permis"
+msgstr "Licence country"
+
+#: particulier/models.py
+msgid "Conducteurs additionnels (nom, n° de permis)"
+msgstr "Additional drivers (name, licence no.)"
+
+#: particulier/models.py
+msgid "Lieu de remise du véhicule"
+msgstr "Handover place"
+
+#: particulier/models.py
+msgid "Lieu de restitution"
+msgstr "Return place"
+
+#: particulier/models.py
+msgid "Tarif"
+msgstr "Rate"
+
+#: particulier/models.py
+msgid "Caution versée par"
+msgstr "Deposit paid by"
+
+#: particulier/models.py
+msgid "Assureur du véhicule"
+msgstr "Vehicle insurer"
+
+#: particulier/models.py
+msgid "N° de police"
+msgstr "Policy no."
+
+#: particulier/models.py
+msgid "Franchise en cas de sinistre"
+msgstr "Excess in case of claim"
+
+#: particulier/models.py
+msgid "Mon assurance couvre la location à un tiers"
+msgstr "My insurance covers renting to a third party"
+
+#: particulier/models.py
+msgid "Kilométrage au départ"
+msgstr "Mileage at departure"
+
+#: particulier/models.py
+msgid "Carburant / batterie au départ"
+msgstr "Fuel / battery at departure"
+
+#: particulier/models.py
+msgid "État du véhicule au départ"
+msgstr "Vehicle condition at departure"
+
+#: particulier/models.py
+msgid "Dommages existants au départ (rayures, chocs…)"
+msgstr "Existing damage at departure (scratches, dents…)"
+
+#: particulier/models.py
+msgid "Certificat d'immatriculation remis"
+msgstr "Registration certificate handed over"
+
+#: particulier/models.py
+msgid "Certificat d'assurance (carte verte) remis"
+msgstr "Insurance certificate (green card) handed over"
+
+#: particulier/models.py
+msgid "Constat amiable remis"
+msgstr "Accident report form handed over"
+
+#: particulier/models.py
+msgid "Retour effectif"
+msgstr "Actual return"
+
+#: particulier/models.py
+msgid "Kilométrage au retour"
+msgstr "Mileage at return"
+
+#: particulier/models.py
+msgid "Carburant / batterie au retour"
+msgstr "Fuel / battery at return"
+
+#: particulier/models.py
+msgid "État du véhicule au retour"
+msgstr "Vehicle condition at return"
+
+#: particulier/models.py
+msgid "Nouveaux dommages au retour"
+msgstr "New damage at return"
+
+#: particulier/models.py
+msgid "Frais supplémentaires (carburant, nettoyage, retard…)"
+msgstr "Extra charges (fuel, cleaning, late return…)"
+
+#: particulier/models.py
+msgid "Location entre particuliers"
+msgstr "Private rental"
+
+#: particulier/models.py
+msgid "Locations entre particuliers"
+msgstr "Private rentals"
+
+#: particulier/models.py
+msgid "En cours (véhicule remis)"
+msgstr "In progress (vehicle handed over)"
+
+#: particulier/models.py
+msgid "Terminée (véhicule rendu)"
+msgstr "Finished (vehicle returned)"
+
+#: particulier/models.py
+msgid "Annulée"
+msgstr "Cancelled"
+
+#: particulier/models.py
+msgid "Prix par jour"
+msgstr "Price per day"
+
+#: particulier/models.py
+msgid "Forfait pour toute la location"
+msgstr "Flat rate for the whole rental"
+
+#: particulier/models.py
+msgid "Rendu au même niveau"
+msgstr "Returned at the same level"
+
+#: particulier/models.py
+msgid "Pris plein, rendu plein"
+msgstr "Full to full"
+
+#: particulier/models.py
+msgid "Carburant / recharge inclus dans le prix"
+msgstr "Fuel / charging included in the price"
+
+#: particulier/models.py
+msgid "Pour toute la location ; 0 : kilométrage illimité."
+msgstr "For the whole rental; 0: unlimited mileage."
+
+#: particulier/models.py
+msgid "À vérifier avec l'assureur : beaucoup de contrats excluent la location entre particuliers."
+msgstr "Check with your insurer: many policies exclude private rentals."
+
+#: particulier/api/views.py
+msgid "La location doit être en brouillon."
+msgstr "The rental must be a draft."
+
+#: particulier/api/views.py
+msgid "Indiquez le kilométrage au retour."
+msgstr "Enter the return mileage."
+
+#: particulier/api/views.py
+msgid "Seule une location terminée peut être rouverte."
+msgstr "Only a finished rental can be reopened."
+
+#: particulier/api/views.py
+msgid "Cette location ne peut plus être annulée."
+msgstr "This rental can no longer be cancelled."
+
+#: particulier/api/views.py
+msgid "La location entre particuliers est disponible à partir de la formule Bronze."
+msgstr "Private rental is available from the Bronze plan."
+
+#: particulier/api/views.py
+msgid "Une location en cours ou terminée ne peut pas être supprimée : annulez-la."
+msgstr "A rental in progress or finished cannot be deleted: cancel it."
+
+#: particulier/api/serializers.py
+msgid "Cette location est terminée ou annulée : rouvrez-la pour la modifier."
+msgstr "This rental is finished or cancelled: reopen it to edit it."
+
+#: particulier/api/serializers.py
+msgid "Le véhicule d'une location ne peut pas être changé."
+msgstr "The vehicle of a rental cannot be changed."

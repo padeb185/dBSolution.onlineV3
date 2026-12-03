@@ -5,7 +5,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from .comptes import activer
-from .models import AbonnementParticulier, AppareilNotification, JournalAbonnement, CompteParticulier, Financement, Depense, Document, Entretien, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from .models import AbonnementParticulier, AppareilNotification, JournalAbonnement, CompteParticulier, Financement, Depense, Document, Entretien, LocationParticulier, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 
 
 def lien_fichier(modele, champ):
@@ -216,6 +216,13 @@ class MaintenanceParticulierAdmin(admin.ModelAdmin):
 class TrainPneusAdmin(admin.ModelAdmin):
     list_display = ("vehicule", "position", "monte", "numero", "type_pneus", "marque", "actif", "est_monte", "km_cumules")
     list_filter = ("position", "monte", "actif", "type_pneus")
+
+
+@admin.register(LocationParticulier)
+class LocationParticulierAdmin(admin.ModelAdmin):
+    list_display = ("numero", "vehicule", "statut", "locataire_nom", "date_debut", "date_fin", "prix", "caution")
+    list_filter = ("statut", "tarif")
+    search_fields = ("numero", "locataire_nom", "vehicule__immatriculation")
 
 
 @admin.register(VenteParticulier)

@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy
 from django.urls import reverse
 from rest_framework import serializers
 
-from ..models import CarteCarburantParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from ..models import CarteCarburantParticulier, LocationParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 from .. import calculs
 
 
@@ -408,3 +408,44 @@ class VenteSerializer(serializers.ModelSerializer):
 
     def validate_acheteur_pays(self, v):
         return valider_pays(v) if v else ""
+
+
+class LocationSerializer(VehiculeChampMixin, serializers.ModelSerializer):
+    """Location entre particuliers ; calculs (jours, montant, km supplémentaires, caution à rendre), alertes
+    et étapes possibles fournis par le serveur (location.py)."""
+    statut_libelle = serializers.CharField(source="get_statut_display", read_only=True)
+    etat = serializers.SerializerMethodField()
+    vehicule_libelle = serializers.SerializerMethodField()
+
+    class Meta:
+        model = LocationParticulier
+        fields = "__all__"
+        read_only_fields = ["id", "statut", "created_at", "updated_at"]
+
+    def get_etat(self, obj):
+        from .. import location
+        return location.etat(obj)
+
+    def get_vehicule_libelle(self, obj):
+        v = obj.vehicule
+        return " ".join(x for x in (v.marque, v.modele, v.immatriculation) if x)
+
+    def validate_locataire_permis_pays(self, v):
+        return valider_pays(v) if v else ""
+
+    def validate(self, data):
+        inst = self.instance
+        if inst is not None and inst.statut in ("terminee", "annulee"):
+            raise serializers.ValidationError(
+                _("Cette location est terminée ou annulée : rouvrez-la pour la modifier."))
+        val = lambda c: data[c] if c in data else getattr(inst, c, None)  # noqa: E731
+        debut, fin = val("date_debut"), val("date_fin")
+        if debut and fin and fin <= debut:
+            raise serializers.ValidationError({"date_fin": _("La fin de la location doit être après le début.")})
+        km_d, km_r = val("km_depart"), val("km_retour")
+        if km_d is not None and km_r is not None and km_r < km_d:
+            raise serializers.ValidationError(
+                {"km_retour": _("Le kilométrage au retour est inférieur au kilométrage au départ.")})
+        if inst is not None and "vehicule" in data and data["vehicule"] != inst.vehicule:
+            raise serializers.ValidationError({"vehicule": _("Le véhicule d'une location ne peut pas être changé.")})
+        return data

@@ -1,0 +1,122 @@
+{% load i18n %}<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+    @page { size: A4; margin: 14mm 12mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 9px; color: #666; } }
+    body { font-family: Arial, sans-serif; font-size: 11px; color: #111; }
+    h1 { font-size: 18px; margin: 0 0 4px; padding-bottom: 6px; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; }
+    h2 { font-size: 13px; margin: 10px 0 4px; padding-bottom: 3px; color: #1e40af; border-bottom: 1px solid #93c5fd; }
+    table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    th, td { border: 1px solid #d1d5db; padding: 3px 6px; vertical-align: top; }
+    th { background: #eff6ff; color: #1e3a8a; text-align: left; width: 34%; }
+    .entete { color: #444; margin-bottom: 8px; }
+    .deux-colonnes { display: table; width: 100%; margin-bottom: 6px; }
+    .colonne { display: table-cell; width: 50%; vertical-align: top; }
+    .colonne + .colonne { padding-left: 12px; }
+    .partie { border: 1px solid #1e3a8a; padding: 6px 8px; min-height: 70px; line-height: 1.45; }
+    .vide { color: #9ca3af; }
+    .article { margin: 0 0 5px; text-align: justify; }
+    .article strong { color: #1e3a8a; }
+    .petit { font-size: 9.5px; color: #444; }
+    .signature { display: table; width: 100%; margin-top: 10px; page-break-inside: avoid; }
+    .signature div { display: table-cell; width: 50%; padding: 6px 8px; border: 1px solid #d1d5db; height: 70px; vertical-align: top; }
+    .saut { page-break-before: always; }
+    .cases td { height: 18px; }
+    .total td, .total th { font-weight: bold; background: #f8fafc; }
+    .brouillon { position: fixed; top: 40%; left: 10%; font-size: 90px; color: rgba(220, 38, 38, 0.12); transform: rotate(-30deg); font-weight: bold; }
+</style></head>
+<body>
+{% if loc.statut == "brouillon" %}<div class="brouillon">{% trans "BROUILLON" %}</div>{% endif %}
+<h1>{% trans "Contrat de location de véhicule entre particuliers" %}</h1>
+<div class="entete">{% trans "Contrat n°" %} {{ loc.numero|default:"—" }} · {% trans "établi le" %} {% now "d/m/Y" %}</div>
+
+<div class="deux-colonnes">
+    <div class="colonne">
+        <h2>{% trans "Le loueur (propriétaire)" %}</h2>
+        <div class="partie">
+            <strong>{{ loc.loueur_nom|default:"" }}</strong><br>
+            {{ loc.loueur_adresse|linebreaksbr }}
+            {% if loc.loueur_telephone %}<br>{% trans "Tél." %} {{ loc.loueur_telephone }}{% endif %}
+            {% if loc.loueur_email %}<br>{{ loc.loueur_email }}{% endif %}
+        </div>
+    </div>
+    <div class="colonne">
+        <h2>{% trans "Le locataire (conducteur principal)" %}</h2>
+        <div class="partie">
+            {% if loc.locataire_nom %}<strong>{{ loc.locataire_nom }}</strong>{% else %}<span class="vide">{% trans "Nom et prénom" %} : ...............................................</span>{% endif %}<br>
+            {% if loc.locataire_adresse %}{{ loc.locataire_adresse|linebreaksbr }}{% else %}<span class="vide">{% trans "Adresse" %} : ...............................................</span>{% endif %}<br>
+            {% trans "Né(e) le" %} {{ loc.locataire_date_naissance|date:"d/m/Y"|default:"............" }}
+            {% if loc.locataire_telephone %}<br>{% trans "Tél." %} {{ loc.locataire_telephone }}{% endif %}
+            {% if loc.locataire_email %}<br>{{ loc.locataire_email }}{% endif %}
+            <br>{% trans "Pièce d'identité" %} : {{ loc.locataire_piece_identite|default:"..............................." }}
+            <br>{% trans "Permis n°" %} {{ loc.locataire_permis_numero|default:"..............." }}{% if loc.locataire_permis_date %} {% trans "du" %} {{ loc.locataire_permis_date|date:"d/m/Y" }}{% endif %}{% if loc.locataire_permis_pays %} ({{ loc.locataire_permis_pays }}){% endif %}
+        </div>
+    </div>
+</div>
+{% if loc.conducteurs_additionnels %}<p><strong>{% trans "Conducteurs additionnels autorisés" %} :</strong> {{ loc.conducteurs_additionnels|linebreaksbr }}</p>{% endif %}
+
+<h2>{% trans "Véhicule loué" %}</h2>
+<table>
+    <tr><th>{% trans "Marque / modèle" %}</th><td>{{ v.marque }} {{ v.modele }} {{ v.version }}</td></tr>
+    <tr><th>{% trans "Immatriculation" %}</th><td>{% if plaque %}{{ plaque|safe }}{% else %}{{ v.immatriculation|default:"—" }}{% endif %}</td></tr>
+    <tr><th>{% trans "Numéro de châssis (VIN)" %}</th><td>{{ v.vin|default:"—" }}</td></tr>
+    <tr><th>{% trans "Énergie" %}</th><td>{{ v.get_energie_display }}</td></tr>
+    {% if v.couleur %}<tr><th>{% trans "Couleur" %}</th><td>{{ v.couleur }}</td></tr>{% endif %}
+</table>
+
+<h2>{% trans "Conditions particulières" %}</h2>
+<table>
+    <tr><th>{% trans "Début de la location" %}</th><td>{{ loc.date_debut|date:"d/m/Y H:i"|default:"..../..../........ à ....h...." }}{% if loc.lieu_depart %} – {{ loc.lieu_depart }}{% endif %}</td></tr>
+    <tr><th>{% trans "Fin de la location" %}</th><td>{{ loc.date_fin|date:"d/m/Y H:i"|default:"..../..../........ à ....h...." }}{% if loc.lieu_retour %} – {{ loc.lieu_retour }}{% endif %}</td></tr>
+    <tr><th>{% trans "Durée facturée" %}</th><td>{% if calcul.jours %}{% blocktrans count n=calcul.jours %}{{ n }} jour{% plural %}{{ n }} jours{% endblocktrans %}{% else %}—{% endif %}</td></tr>
+    <tr><th>{% trans "Prix de la location" %}</th><td>{% if loc.tarif == "forfait" %}{{ loc.prix|floatformat:"2g" }} € ({% trans "forfait" %}){% else %}{{ loc.prix|floatformat:"2g" }} € / {% trans "jour" %} → {{ calcul.montant_location|floatformat:"2g" }} €{% endif %} · {{ loc.get_mode_paiement_display }}</td></tr>
+    <tr><th>{% trans "Kilomètres inclus" %}</th><td>{% if loc.km_inclus %}{{ loc.km_inclus }} km · {% trans "km supplémentaire" %} : {{ loc.prix_km_supplementaire|floatformat:"3g" }} €{% else %}{% trans "Kilométrage illimité" %}{% endif %}</td></tr>
+    <tr><th>{% trans "Carburant / recharge" %}</th><td>{{ loc.get_regle_carburant_display }}</td></tr>
+    <tr><th>{% trans "Caution" %}</th><td>{% if loc.caution_mode == "aucune" or not loc.caution %}{% trans "Pas de caution" %}{% else %}{{ loc.caution|floatformat:"2g" }} € ({{ loc.get_caution_mode_display }}){% endif %}</td></tr>
+    <tr><th>{% trans "Assurance" %}</th><td>{{ loc.assurance_assureur|default:"—" }}{% if loc.assurance_police %} · {% trans "police n°" %} {{ loc.assurance_police }}{% endif %}{% if loc.franchise is not None %} · {% trans "franchise" %} : {{ loc.franchise|floatformat:"2g" }} €{% endif %}</td></tr>
+</table>
+
+<h2>{% trans "Conditions générales de location" %}</h2>
+{% for bloc in conditions %}<p class="article">{% if bloc.titre %}<strong>{{ bloc.titre }}</strong><br>{% endif %}{{ bloc.texte|linebreaksbr }}</p>{% empty %}<p class="vide">—</p>{% endfor %}
+{% if loc.remarques %}<p><strong>{% trans "Remarques" %} :</strong> {{ loc.remarques|linebreaksbr }}</p>{% endif %}
+
+<p class="petit">{% trans "Le locataire reconnaît avoir lu les conditions particulières et générales et les accepter. Fait en deux exemplaires, un pour chaque partie." %}</p>
+<div class="signature">
+    <div>{% trans "Le loueur (date et signature)" %}</div>
+    <div>{% trans "Le locataire, « lu et approuvé » (date et signature)" %}</div>
+</div>
+
+<!-- État des lieux -->
+<div class="saut"></div>
+<h1>{% trans "État des lieux du véhicule" %}</h1>
+<div class="entete">{% trans "Contrat n°" %} {{ loc.numero|default:"—" }} · {{ v.marque }} {{ v.modele }} {{ v.immatriculation }} · {% trans "photos conseillées au départ et au retour" %}</div>
+<table>
+    <tr><th></th><th style="width:33%">{% trans "Départ" %}</th><th style="width:33%">{% trans "Retour" %}</th></tr>
+    <tr class="cases"><th>{% trans "Date et heure" %}</th><td>{{ loc.date_debut|date:"d/m/Y H:i" }}</td><td>{{ loc.date_retour_effective|date:"d/m/Y H:i" }}</td></tr>
+    <tr class="cases"><th>{% trans "Kilométrage" %}</th><td>{% if loc.km_depart is not None %}{{ loc.km_depart }} km{% endif %}</td><td>{% if loc.km_retour is not None %}{{ loc.km_retour }} km{% endif %}</td></tr>
+    <tr class="cases"><th>{% trans "Carburant / batterie" %}</th><td>{{ loc.get_niveau_depart_display }}</td><td>{{ loc.get_niveau_retour_display }}</td></tr>
+    <tr class="cases"><th>{% trans "Clés remises" %}</th><td>{{ loc.nombre_cles }}</td><td></td></tr>
+    <tr class="cases"><th>{% trans "Documents remis" %}</th><td>{% if loc.doc_immatriculation %}{% trans "certificat d'immatriculation" %} · {% endif %}{% if loc.doc_assurance %}{% trans "carte verte" %} · {% endif %}{% if loc.doc_constat %}{% trans "constat amiable" %}{% endif %}</td><td></td></tr>
+    <tr><th>{% trans "État général" %}</th><td style="height:50px">{{ loc.etat_depart|linebreaksbr }}</td><td>{{ loc.etat_retour|linebreaksbr }}</td></tr>
+    <tr><th>{% trans "Dommages (rayures, chocs, jantes, vitres, intérieur)" %}</th><td style="height:90px">{{ loc.dommages_depart|linebreaksbr }}</td><td>{{ loc.dommages_retour|linebreaksbr }}</td></tr>
+</table>
+
+{% if loc.statut == "terminee" or loc.km_retour is not None %}
+<h2>{% trans "Décompte" %}</h2>
+<table>
+    <tr><th>{% trans "Location" %}</th><td style="text-align:right">{{ calcul.montant_location|floatformat:"2g" }} €</td></tr>
+    {% if calcul.km_parcourus is not None %}<tr><th>{% trans "Kilomètres parcourus" %}</th><td style="text-align:right">{{ calcul.km_parcourus }} km</td></tr>{% endif %}
+    {% if calcul.km_supplementaires %}<tr><th>{% blocktrans with n=calcul.km_supplementaires %}{{ n }} km supplémentaires{% endblocktrans %}</th><td style="text-align:right">{{ calcul.montant_km_supplementaires|floatformat:"2g" }} €</td></tr>{% endif %}
+    {% if calcul.frais_supplementaires %}<tr><th>{% trans "Frais supplémentaires" %}</th><td style="text-align:right">{{ calcul.frais_supplementaires|floatformat:"2g" }} €</td></tr>{% endif %}
+    <tr class="total"><th>{% trans "Total dû" %}</th><td style="text-align:right">{{ calcul.total_du|floatformat:"2g" }} €</td></tr>
+    {% if calcul.caution %}<tr><th>{% trans "Caution versée" %}</th><td style="text-align:right">{{ calcul.caution|floatformat:"2g" }} €</td></tr>
+    <tr><th>{% trans "Retenue sur la caution" %}</th><td style="text-align:right">{{ loc.retenue_caution|floatformat:"2g" }} €</td></tr>
+    <tr class="total"><th>{% trans "Caution à rendre" %}</th><td style="text-align:right">{{ calcul.caution_a_rendre|floatformat:"2g" }} €</td></tr>{% endif %}
+</table>
+{% endif %}
+
+<div class="signature">
+    <div>{% trans "Départ – le loueur / le locataire (signatures)" %}</div>
+    <div>{% trans "Retour – le loueur / le locataire (signatures)" %}</div>
+</div>
+<p class="petit">{% trans "Modèle de contrat fourni à titre indicatif par CarsCosts : vérifiez qu'il convient à votre situation et que votre assurance couvre la location." %}</p>
+</body></html>
