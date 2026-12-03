@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Rappels d'entretien de la flotte" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full max-w-7xl mx-auto">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% include "voiture_exemplaire/finances/_icone.html" %}
+            <span>{% trans "Rappels d'entretien de la flotte" %}</span>
+        </h1>
+        <a href="{% url 'voiture_exemplaire:finances_liste' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Données financières" %}</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+        <div class="bg-white shadow rounded-lg p-4 border-l-4 border-red-600"><p class="text-gray-600 text-sm">{% trans "En retard" %}</p><p class="text-3xl font-bold">{{ rappels.compte.en_retard }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4 border-l-4 border-orange-500"><p class="text-gray-600 text-sm">{% trans "Bientôt (30 jours ou 1 500 km)" %}</p><p class="text-3xl font-bold">{{ rappels.compte.proche }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4 md:col-span-2"><p class="text-gray-600 text-sm">{% blocktrans with n=rappels.horizon_mois %}Frais prévus HTVA sur {{ n }} mois{% endblocktrans %}</p><p class="text-3xl font-bold">{{ rappels.total|floatformat:"2g" }} €</p>
+            <p class="text-xs text-gray-500">{% for a in rappels.par_annee %}{{ a.annee }} : {{ a.total|floatformat:"2g" }} €{% if not forloop.last %} · {% endif %}{% endfor %}</p></div>
+    </div>
+
+    <form method="get" class="mb-4 flex flex-wrap items-center gap-3 text-sm">
+        <input type="text" name="q" value="{{ q }}" placeholder="{% trans 'Immatriculation, marque, modèle…' %}" class="border rounded px-2 py-1 w-64">
+        <select name="statut" class="border rounded px-2 py-1">
+            <option value="">{% trans "Tous les statuts" %}</option>
+            <option value="en_retard" {% if statut == "en_retard" %}selected{% endif %}>{% trans "En retard" %}</option>
+            <option value="proche" {% if statut == "proche" %}selected{% endif %}>{% trans "Bientôt" %}</option>
+            <option value="a_venir" {% if statut == "a_venir" %}selected{% endif %}>{% trans "À venir" %}</option>
+        </select>
+        <select name="horizon" class="border rounded px-2 py-1">
+            {% for h in horizons %}<option value="{{ h }}" {% if h == rappels.horizon_mois %}selected{% endif %}>{% blocktrans with n=h %}{{ n }} mois{% endblocktrans %}</option>{% endfor %}
+        </select>
+        <button class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-1.5 rounded font-semibold">{% trans "Filtrer" %}</button>
+    </form>
+
+    <div class="bg-white shadow-md rounded-lg p-4 overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-center">{% trans "Statut" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Poste" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Échéance" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Prévu" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coût estimé HTVA" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for l in lignes %}
+                {% with pr=l.prochaine p=l.poste ex=l.exemplaire %}
+                <tr class="hover:bg-gray-50 cursor-pointer" onclick="window.location='{% url 'voiture_exemplaire:prevision_entretien' ex.id %}'">
+                    <td class="border px-3 py-2 text-center">
+                        {% if pr.statut == "en_retard" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-red-100 text-red-700">{% trans "En retard" %}</span>
+                        {% elif pr.statut == "proche" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-700">{% trans "Bientôt" %}</span>
+                        {% elif pr.statut == "a_venir" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-green-100 text-green-700">{% trans "À venir" %}</span>
+                        {% else %}<span class="px-2 py-1 rounded text-xs bg-gray-100 text-gray-600">{% trans "Inconnu" %}</span>{% endif %}
+                    </td>
+                    <td class="border px-3 py-2"><div class="flex items-center gap-2">{% include "maintenance/partials/plaque.html" with exemplaire=ex taille="petite" %}<span>{{ ex.voiture_marque }} {{ ex.voiture_modele.nom_modele }}</span></div></td>
+                    <td class="border px-3 py-2"><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:{{ p.couleur }}; margin-right:6px;"></span>{{ p.libelle }}</td>
+                    <td class="border px-3 py-2">{% if pr.echeance_km is not None %}{{ pr.echeance_km|floatformat:"0g" }} km{% endif %}{% if pr.echeance_km is not None and pr.echeance_date %} · {% endif %}{% if pr.echeance_date %}{{ pr.echeance_date|date:"d/m/Y" }}{% endif %}
+                        {% if pr.km_restants is not None %}<div class="text-xs {% if pr.km_restants < 0 %}text-red-600{% else %}text-gray-500{% endif %}">{% if pr.km_restants < 0 %}{% blocktrans with km=pr.km_depasse|floatformat:"0g" %}dépassé de {{ km }} km{% endblocktrans %}{% else %}{% blocktrans with km=pr.km_restants|floatformat:"0g" %}encore {{ km }} km{% endblocktrans %}{% endif %}</div>{% endif %}</td>
+                    <td class="border px-3 py-2">{% if pr.date_prevue %}{{ pr.date_prevue|date:"d/m/Y" }}{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ p.cout|floatformat:"2g" }} €</td>
+                </tr>
+                {% endwith %}
+            {% empty %}
+                <tr><td colspan="6" class="border px-3 py-3 text-gray-500">{% trans "Aucune échéance." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-3">{% trans "Petit et gros entretien, disques et plaquettes avant et arrière : le premier des deux (kilométrage ou durée), à partir de la dernière intervention encodée, sinon de la mise en circulation." %}</p>
+</div>
+{% endblock %}

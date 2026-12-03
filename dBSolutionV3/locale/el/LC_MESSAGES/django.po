@@ -86292,3 +86292,303 @@ msgstr "Πληκτρολογήστε τα τελευταία 4 ψηφία της
 #: particulier/api/serializers.py
 msgid "Cette carte est attribuée à un autre véhicule."
 msgstr "Αυτή η κάρτα έχει αποδοθεί σε άλλο όχημα."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: core/plan_entretien.py
+msgid "Gros entretien"
+msgstr "Μεγάλο σέρβις"
+
+#: core/plan_entretien.py
+msgid "Disques et plaquettes avant"
+msgstr "Εμπρός δίσκοι και τακάκια"
+
+#: core/plan_entretien.py
+msgid "Disques et plaquettes arrière"
+msgstr "Πίσω δίσκοι και τακάκια"
+
+#: particulier/models.py
+msgid "Gros entretien (grande révision)"
+msgstr "Μεγάλο σέρβις"
+
+#: particulier/models.py
+msgid "Essieu (freins)"
+msgstr "Άξονας (φρένα)"
+
+#: particulier/models.py
+msgid "Rappel"
+msgstr "Υπενθύμιση"
+
+#: particulier/models.py
+msgid "Filtres à air, habitacle et carburant, bougies… en plus de la vidange."
+msgstr "Φίλτρα αέρα, καμπίνας και καυσίμου, μπουζί… επιπλέον της αλλαγής λαδιών."
+
+#: particulier/models.py
+msgid "Disques et plaquettes remplacés : avant, arrière ou les deux."
+msgstr "Δίσκοι και τακάκια: εμπρός, πίσω ή και τα δύο."
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Intervalle du gros entretien (km)"
+msgstr "Διάστημα μεγάλου σέρβις (km)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Vide : deux fois l'intervalle d'entretien."
+msgstr "Κενό: διπλάσιο του διαστήματος συντήρησης."
+
+#: voiture/voiture_exemplaire/models.py voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Disques et plaquettes avant (km)"
+msgstr "Εμπρός δίσκοι και τακάκια (km)"
+
+#: voiture/voiture_exemplaire/models.py voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Disques et plaquettes arrière (km)"
+msgstr "Πίσω δίσκοι και τακάκια (km)"
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Intervalles enregistrés."
+msgstr "Τα διαστήματα αποθηκεύτηκαν."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Prévision d'entretien"
+msgstr "Πρόβλεψη συντήρησης"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Rappels de la flotte"
+msgstr "Υπενθυμίσεις στόλου"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Frais prévus HTVA"
+msgstr "Αναμενόμενα έξοδα χωρίς ΦΠΑ"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "À provisionner par mois"
+msgstr "Προς πρόβλεψη ανά μήνα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Kilométrage annuel"
+msgstr "Ετήσια χιλιόμετρα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "selon les interventions encodées"
+msgstr "σύμφωνα με τις καταχωρισμένες εργασίες"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "estimation par défaut"
+msgstr "προεπιλεγμένη εκτίμηση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Entretien au kilomètre"
+msgstr "Συντήρηση ανά χιλιόμετρο"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Horizon"
+msgstr "Ορίζοντας"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Prochaines échéances"
+msgstr "Επόμενες προθεσμίες"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Intervalle"
+msgstr "Διάστημα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Dernière intervention"
+msgstr "Τελευταία εργασία"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Coût estimé HTVA"
+msgstr "Εκτιμώμενο κόστος χωρίς ΦΠΑ"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Si fait aujourd'hui"
+msgstr "Αν γίνει σήμερα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "aucune"
+msgstr "καμία"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "depuis la mise en circulation"
+msgstr "από την πρώτη ταξινόμηση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "En retard"
+msgstr "Καθυστέρηση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Bientôt"
+msgstr "Σύντομα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Inconnu"
+msgstr "Άγνωστο"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "dernier montant"
+msgstr "τελευταίο ποσό"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "prix indicatif"
+msgstr "ενδεικτική τιμή"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "à faire"
+msgstr "προς εκτέλεση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Et si l'entretien est fait à cette date / ce kilométrage ?"
+msgstr "Κι αν η συντήρηση γίνει αυτή την ημερομηνία / σε αυτά τα χιλιόμετρα;"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Échéance suivante"
+msgstr "Επόμενη προθεσμία"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Échéance dépassée : rien de perdu, à faire au plus vite."
+msgstr "Η προθεσμία πέρασε: τίποτα χαμένο, κάντε το το συντομότερο."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Au bon moment : rien de perdu."
+msgstr "Τη σωστή στιγμή: τίποτα χαμένο."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Frais prévus par année"
+msgstr "Αναμενόμενα έξοδα ανά έτος"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Aucun frais prévu sur cette période."
+msgstr "Κανένα έξοδο δεν προβλέπεται σε αυτή την περίοδο."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Interventions prévues"
+msgstr "Προγραμματισμένες εργασίες"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Entretiens faits trop tôt ou en retard"
+msgstr "Συντηρήσεις νωρίτερα ή με καθυστέρηση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Perte totale"
+msgstr "Συνολική απώλεια"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Durée de vie utilisée"
+msgstr "Χρησιμοποιημένη διάρκεια ζωής"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Constat"
+msgstr "Διαπίστωση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Perte HTVA"
+msgstr "Απώλεια χωρίς ΦΠΑ"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "après l'échéance"
+msgstr "μετά την προθεσμία"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "au bon moment"
+msgstr "τη σωστή στιγμή"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Intervalles du véhicule"
+msgstr "Διαστήματα του οχήματος"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Intervalle d'entretien de la fiche du véhicule."
+msgstr "Διάστημα συντήρησης από την καρτέλα του οχήματος."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Gros entretien (km)"
+msgstr "Μεγάλο σέρβις (km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Vide : deux fois l'intervalle d'entretien (et 24 mois)."
+msgstr "Κενό: διπλάσιο του διαστήματος συντήρησης (και 24 μήνες)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Le premier des deux : kilométrage ou durée. Coût estimé HTVA : le dernier montant de l'intervention (pièces + main-d'œuvre), sinon un prix indicatif (garage indépendant) ramené HTVA. Un gros entretien comprend le petit entretien. Fait avant l'échéance : la part de durée de vie non utilisée est perdue (coût × part non utilisée) ; l'échéance suivante repart de la date et du kilométrage réels."
+msgstr "Ό,τι συμβεί πρώτο: χιλιόμετρα ή χρόνος. Εκτιμώμενο κόστος χωρίς ΦΠΑ: το τελευταίο ποσό της εργασίας (ανταλλακτικά + εργασία), αλλιώς μια ενδεικτική τιμή (ανεξάρτητο συνεργείο) χωρίς ΦΠΑ. Το μεγάλο σέρβις περιλαμβάνει το μικρό. Πριν από την προθεσμία: το αχρησιμοποίητο μέρος της διάρκειας ζωής χάνεται (κόστος × αχρησιμοποίητο μέρος)· η επόμενη προθεσμία ξεκινά από την πραγματική ημερομηνία και τα χιλιόμετρα."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "sur %(n)s mois"
+msgstr "σε %(n)s μήνες"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "pour %(km)s km prévus"
+msgstr "για %(km)s αναμενόμενα km"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+#, python-format
+msgid "%(n)s mois"
+msgstr "%(n)s μήνες"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+#, python-format
+msgid "dépassé de %(km)s km"
+msgstr "υπέρβαση κατά %(km)s km"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "vers %(km)s km"
+msgstr "περίπου στα %(km)s km"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "%(pct)s %% non utilisés (%(km)s km)"
+msgstr "%(pct)s %% αχρησιμοποίητο (%(km)s km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "%(pct)s %% de durée de vie non utilisée (%(km)s km)"
+msgstr "%(pct)s %% αχρησιμοποίητης διάρκειας ζωής (%(km)s km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "Simulation au %(d)s à %(km)s km."
+msgstr "Προσομοίωση στις %(d)s στα %(km)s km."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "en retard de %(km)s km"
+msgstr "καθυστέρηση %(km)s km"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "%(km)s km trop tôt"
+msgstr "%(km)s km νωρίτερα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Rappels d'entretien de la flotte"
+msgstr "Υπενθυμίσεις συντήρησης στόλου"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Bientôt (30 jours ou 1 500 km)"
+msgstr "Σύντομα (30 ημέρες ή 1 500 km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Immatriculation, marque, modèle…"
+msgstr "Πινακίδα, μάρκα, μοντέλο…"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Aucune échéance."
+msgstr "Καμία προθεσμία."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Petit et gros entretien, disques et plaquettes avant et arrière : le premier des deux (kilométrage ou durée), à partir de la dernière intervention encodée, sinon de la mise en circulation."
+msgstr "Μικρό και μεγάλο σέρβις, εμπρός και πίσω δίσκοι και τακάκια: ό,τι συμβεί πρώτο (χιλιόμετρα ή χρόνος), από την τελευταία καταχωρισμένη εργασία, αλλιώς από την πρώτη ταξινόμηση."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+#, python-format
+msgid "Frais prévus HTVA sur %(n)s mois"
+msgstr "Αναμενόμενα έξοδα χωρίς ΦΠΑ σε %(n)s μήνες"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Coût au kilomètre par poste"
+msgstr "Κόστος ανά χιλιόμετρο ανά κονδύλι"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html
+msgid "Coût au kilomètre par poste (flotte)"
+msgstr "Κόστος ανά χιλιόμετρο ανά κονδύλι (στόλος)"

@@ -86321,3 +86321,303 @@ msgstr "Geben Sie die letzten 4 Ziffern der Karte ein."
 #: particulier/api/serializers.py
 msgid "Cette carte est attribuée à un autre véhicule."
 msgstr "Diese Karte ist einem anderen Fahrzeug zugewiesen."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: core/plan_entretien.py
+msgid "Gros entretien"
+msgstr "Große Inspektion"
+
+#: core/plan_entretien.py
+msgid "Disques et plaquettes avant"
+msgstr "Bremsscheiben und -beläge vorne"
+
+#: core/plan_entretien.py
+msgid "Disques et plaquettes arrière"
+msgstr "Bremsscheiben und -beläge hinten"
+
+#: particulier/models.py
+msgid "Gros entretien (grande révision)"
+msgstr "Große Inspektion"
+
+#: particulier/models.py
+msgid "Essieu (freins)"
+msgstr "Achse (Bremsen)"
+
+#: particulier/models.py
+msgid "Rappel"
+msgstr "Erinnerung"
+
+#: particulier/models.py
+msgid "Filtres à air, habitacle et carburant, bougies… en plus de la vidange."
+msgstr "Luft-, Innenraum- und Kraftstofffilter, Zündkerzen… zusätzlich zum Ölwechsel."
+
+#: particulier/models.py
+msgid "Disques et plaquettes remplacés : avant, arrière ou les deux."
+msgstr "Scheiben und Beläge ersetzt: vorne, hinten oder beide."
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Intervalle du gros entretien (km)"
+msgstr "Intervall große Inspektion (km)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Vide : deux fois l'intervalle d'entretien."
+msgstr "Leer: doppeltes Wartungsintervall."
+
+#: voiture/voiture_exemplaire/models.py voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Disques et plaquettes avant (km)"
+msgstr "Scheiben und Beläge vorne (km)"
+
+#: voiture/voiture_exemplaire/models.py voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Disques et plaquettes arrière (km)"
+msgstr "Scheiben und Beläge hinten (km)"
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Intervalles enregistrés."
+msgstr "Intervalle gespeichert."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Prévision d'entretien"
+msgstr "Wartungsprognose"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Rappels de la flotte"
+msgstr "Erinnerungen der Flotte"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Frais prévus HTVA"
+msgstr "Erwartete Kosten netto"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "À provisionner par mois"
+msgstr "Monatlich zurückzulegen"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Kilométrage annuel"
+msgstr "Jahreskilometer"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "selon les interventions encodées"
+msgstr "nach den erfassten Arbeiten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "estimation par défaut"
+msgstr "Standardschätzung"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Entretien au kilomètre"
+msgstr "Wartung pro Kilometer"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Horizon"
+msgstr "Zeitraum"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Prochaines échéances"
+msgstr "Nächste Fälligkeiten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Intervalle"
+msgstr "Intervall"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Dernière intervention"
+msgstr "Letzter Eingriff"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Coût estimé HTVA"
+msgstr "Geschätzte Kosten netto"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Si fait aujourd'hui"
+msgstr "Wenn heute erledigt"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "aucune"
+msgstr "keiner"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "depuis la mise en circulation"
+msgstr "seit der Erstzulassung"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "En retard"
+msgstr "Überfällig"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Bientôt"
+msgstr "Bald"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Inconnu"
+msgstr "Unbekannt"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "dernier montant"
+msgstr "letzter Betrag"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "prix indicatif"
+msgstr "Richtpreis"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "à faire"
+msgstr "zu erledigen"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Et si l'entretien est fait à cette date / ce kilométrage ?"
+msgstr "Und wenn die Wartung an diesem Datum / bei diesem Kilometerstand erfolgt?"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Échéance suivante"
+msgstr "Nächste Fälligkeit"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Échéance dépassée : rien de perdu, à faire au plus vite."
+msgstr "Fälligkeit überschritten: nichts verloren, so bald wie möglich erledigen."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Au bon moment : rien de perdu."
+msgstr "Zum richtigen Zeitpunkt: nichts verloren."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Frais prévus par année"
+msgstr "Erwartete Kosten pro Jahr"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Aucun frais prévu sur cette période."
+msgstr "Keine Kosten in diesem Zeitraum geplant."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Interventions prévues"
+msgstr "Geplante Arbeiten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Entretiens faits trop tôt ou en retard"
+msgstr "Zu früh oder zu spät erledigte Wartungen"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Perte totale"
+msgstr "Gesamtverlust"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Durée de vie utilisée"
+msgstr "Genutzte Lebensdauer"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Constat"
+msgstr "Feststellung"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Perte HTVA"
+msgstr "Verlust netto"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "après l'échéance"
+msgstr "nach der Fälligkeit"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "au bon moment"
+msgstr "zum richtigen Zeitpunkt"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Intervalles du véhicule"
+msgstr "Intervalle des Fahrzeugs"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Intervalle d'entretien de la fiche du véhicule."
+msgstr "Wartungsintervall aus der Fahrzeugakte."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Gros entretien (km)"
+msgstr "Große Inspektion (km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Vide : deux fois l'intervalle d'entretien (et 24 mois)."
+msgstr "Leer: doppeltes Wartungsintervall (und 24 Monate)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Le premier des deux : kilométrage ou durée. Coût estimé HTVA : le dernier montant de l'intervention (pièces + main-d'œuvre), sinon un prix indicatif (garage indépendant) ramené HTVA. Un gros entretien comprend le petit entretien. Fait avant l'échéance : la part de durée de vie non utilisée est perdue (coût × part non utilisée) ; l'échéance suivante repart de la date et du kilométrage réels."
+msgstr "Was zuerst eintritt: Kilometerstand oder Zeit. Geschätzte Nettokosten: der letzte Betrag des Eingriffs (Teile + Arbeit), sonst ein Richtpreis (freie Werkstatt) netto umgerechnet. Eine große Inspektion umfasst die kleine. Vor der Fälligkeit erledigt: der ungenutzte Teil der Lebensdauer geht verloren (Kosten × ungenutzter Anteil); die nächste Fälligkeit beginnt am tatsächlichen Datum und Kilometerstand."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "sur %(n)s mois"
+msgstr "über %(n)s Monate"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "pour %(km)s km prévus"
+msgstr "für %(km)s erwartete km"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+#, python-format
+msgid "%(n)s mois"
+msgstr "%(n)s Monate"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+#, python-format
+msgid "dépassé de %(km)s km"
+msgstr "um %(km)s km überschritten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "vers %(km)s km"
+msgstr "bei etwa %(km)s km"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "%(pct)s %% non utilisés (%(km)s km)"
+msgstr "%(pct)s %% ungenutzt (%(km)s km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "%(pct)s %% de durée de vie non utilisée (%(km)s km)"
+msgstr "%(pct)s %% ungenutzte Lebensdauer (%(km)s km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "Simulation au %(d)s à %(km)s km."
+msgstr "Simulation am %(d)s bei %(km)s km."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "en retard de %(km)s km"
+msgstr "%(km)s km zu spät"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+#, python-format
+msgid "%(km)s km trop tôt"
+msgstr "%(km)s km zu früh"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Rappels d'entretien de la flotte"
+msgstr "Wartungserinnerungen der Flotte"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Bientôt (30 jours ou 1 500 km)"
+msgstr "Bald (30 Tage oder 1 500 km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Immatriculation, marque, modèle…"
+msgstr "Kennzeichen, Marke, Modell…"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Aucune échéance."
+msgstr "Keine Fälligkeiten."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+msgid "Petit et gros entretien, disques et plaquettes avant et arrière : le premier des deux (kilométrage ou durée), à partir de la dernière intervention encodée, sinon de la mise en circulation."
+msgstr "Kleine und große Inspektion, Scheiben und Beläge vorne und hinten: was zuerst eintritt (Kilometerstand oder Zeit), ab dem letzten erfassten Eingriff, sonst ab der Erstzulassung."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/rappels_entretien_flotte.html
+#, python-format
+msgid "Frais prévus HTVA sur %(n)s mois"
+msgstr "Erwartete Nettokosten über %(n)s Monate"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Coût au kilomètre par poste"
+msgstr "Kosten pro Kilometer nach Posten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/liste.html
+msgid "Coût au kilomètre par poste (flotte)"
+msgstr "Kosten pro Kilometer nach Posten (Flotte)"

@@ -135,6 +135,10 @@ def avancer_rappels_entretien(entretien):
         faits.append(marquer_fait(rappel, entretien.date, entretien.kilometrage))
     from .rappels_auto import apres_entretien
     apres_entretien(entretien.vehicule, entretien.date, entretien.kilometrage, type_entretien=entretien.type)
+    from .prevision import apres_intervention
+    apres_intervention(entretien.vehicule, entretien.date, entretien.kilometrage,
+                       entretien.gros_entretien and entretien.type in ("revision", "vidange"),
+                       entretien.essieu if entretien.type == "freins" else "")
     return faits
 
 

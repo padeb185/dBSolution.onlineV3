@@ -16,6 +16,7 @@ import '../widgets/plaque.dart';
 import 'carte_ecran.dart';
 import 'cartes_ecran.dart';
 import 'cout_km_ecran.dart';
+import 'prevision_ecran.dart';
 import 'formules_ecran.dart';
 import 'reglages_ecran.dart';
 import 'vehicule_ecran.dart';
@@ -219,6 +220,17 @@ class _AccueilEcranState extends State<AccueilEcran> {
                       subtitle: Text(t('Carburant, entretien, freins, pneus, assurance… total et camembert des coûts')),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CoutKmEcran())),
+                    ),
+                  ),
+                // Rappels d'entretien de tous les véhicules (les plus urgents d'abord)
+                if (vehicules.isNotEmpty)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.event_note),
+                      title: Text(t('Rappels d\'entretien')),
+                      subtitle: Text(t('Prochains entretiens, freins avant / arrière et frais à prévoir')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RappelsEntretienEcran())),
                     ),
                   ),
                 // Cartes carburant / recharge : ajout, utilisation (plein ou recharge pré-rempli), rapport

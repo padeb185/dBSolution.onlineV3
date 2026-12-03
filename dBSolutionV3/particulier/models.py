@@ -296,6 +296,12 @@ class TypeEntretien(models.TextChoices):
     AUTRE = "autre", _("Autre")
 
 
+class Essieu(models.TextChoices):
+    AVANT = "avant", _("Avant")
+    ARRIERE = "arriere", _("Arrière")
+    LES_DEUX = "les_deux", _("Avant et arrière")
+
+
 class Entretien(models.Model):
     vehicule = models.ForeignKey(Vehicule, on_delete=models.CASCADE, related_name="entretiens")
     date = models.DateField(_("Date"), default=date.today)
@@ -303,6 +309,11 @@ class Entretien(models.Model):
     type = models.CharField(_("Type"), max_length=20, choices=TypeEntretien.choices, default=TypeEntretien.REVISION)
     description = models.CharField(_("Description"), max_length=255, blank=True)
     garage = models.CharField(_("Garage"), max_length=120, blank=True)
+    # Prévision d'entretien (prevision.py) : gros entretien (remet aussi le petit à zéro) et essieu des freins
+    gros_entretien = models.BooleanField(_("Gros entretien (grande révision)"), default=False,
+                                         help_text=_("Filtres à air, habitacle et carburant, bougies… en plus de la vidange."))
+    essieu = models.CharField(_("Essieu (freins)"), max_length=8, choices=Essieu.choices, blank=True,
+                              help_text=_("Disques et plaquettes remplacés : avant, arrière ou les deux."))
     # Pièces et main-d'œuvre TVAC (facultatifs) : s'ils sont indiqués, le montant est leur total
     pieces = models.DecimalField(_("Pièces TVAC"), max_digits=10, decimal_places=2, null=True, blank=True,
                                  validators=[MinValueValidator(0)])
@@ -728,6 +739,10 @@ class MaintenanceParticulier(models.Model):
     garage = models.CharField(_("Garage"), max_length=120, blank=True)
     numero_facture = models.CharField(_("Numéro de facture du garage"), max_length=50, blank=True)
     kilometrage = models.PositiveIntegerField(_("Kilométrage"), null=True, blank=True)
+    gros_entretien = models.BooleanField(_("Gros entretien (grande révision)"), default=False,
+                                         help_text=_("Filtres à air, habitacle et carburant, bougies… en plus de la vidange."))
+    essieu = models.CharField(_("Essieu (freins)"), max_length=8, choices=Essieu.choices, blank=True,
+                              help_text=_("Disques et plaquettes remplacés : avant, arrière ou les deux."))
     pays = models.CharField(_("Pays de la TVA"), max_length=2, blank=True)
     taux_tva = models.DecimalField(_("Taux de TVA (%)"), max_digits=5, decimal_places=2, null=True, blank=True,
                                    validators=[MinValueValidator(0), MaxValueValidator(100)])

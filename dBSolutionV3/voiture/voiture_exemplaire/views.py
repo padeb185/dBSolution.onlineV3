@@ -1290,3 +1290,83 @@ def cout_km_flotte_view(request):
         "cout": cout_km_flotte(exemplaires, avec_achat),
         "postes": [(k, v[0]) for k, v in POSTES.items()],
     })
+
+
+# ------------------------------------------------------------------
+# Rappels d'entretien et prévision des frais (petit / gros entretien, freins avant / arrière)
+# ------------------------------------------------------------------
+HORIZONS_PREVISION = (12, 24, 36, 60)
+
+
+def _km_depasse(prochaine):
+    """Kilomètres de dépassement (positifs) pour l'affichage."""
+    kr = prochaine.get("km_restants")
+    prochaine["km_depasse"] = -kr if kr is not None and kr < 0 else None
+    return prochaine
+
+
+@never_cache
+@login_required
+def prevision_entretien_view(request, exemplaire_id):
+    if not _finance_autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    from datetime import date as _date
+    from .prevision_entretien import prevision
+    exemplaire = get_object_or_404(_finance_queryset(request), id=exemplaire_id)
+    if request.method == "POST":
+        def entier(nom, mini):
+            v = (request.POST.get(nom) or "").strip()
+            return int(v) if v.isdigit() and int(v) >= mini else None
+        exemplaire.intervalle_gros_entretien = entier("intervalle_gros_entretien", 1000)
+        exemplaire.intervalle_freins_avant = entier("intervalle_freins_avant", 5000) or 60000
+        exemplaire.intervalle_freins_arriere = entier("intervalle_freins_arriere", 5000) or 80000
+        exemplaire.save(update_fields=["intervalle_gros_entretien", "intervalle_freins_avant",
+                                       "intervalle_freins_arriere"])
+        messages.success(request, _("Intervalles enregistrés."))
+        return redirect("voiture_exemplaire:prevision_entretien", exemplaire.id)
+    horizon = request.GET.get("horizon", "")
+    horizon = int(horizon) if horizon.isdigit() and int(horizon) in HORIZONS_PREVISION else 36
+    simuler_km = request.GET.get("simuler_km", "").strip()
+    simuler_km = int(simuler_km) if simuler_km.isdigit() else None
+    try:
+        simuler_date = _date.fromisoformat(request.GET["simuler_date"]) if request.GET.get("simuler_date") else None
+    except ValueError:
+        simuler_date = None
+    plan = prevision(exemplaire, horizon, simuler_km, simuler_date)
+    for p in plan["postes"]:
+        _km_depasse(p["prochaine"])
+    return render(request, "voiture_exemplaire/finances/prevision_entretien.html", {
+        "exemplaire": exemplaire, "plan": plan, "horizon": horizon, "horizons": HORIZONS_PREVISION,
+        "simuler_km": simuler_km, "simuler_date": simuler_date,
+        "intervalle_gros_defaut": exemplaire.intervalle_entretien * 2,
+        "annees": [{"annee": a["annee"], "total": float(a["total"])} for a in plan["prevision"]["par_annee"]],
+    })
+
+
+@never_cache
+@login_required
+def rappels_entretien_flotte_view(request):
+    if not _finance_autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    from django.db.models import Q
+    from .prevision_entretien import rappels_flotte
+    q = (request.GET.get("q") or "").strip()
+    statut = request.GET.get("statut") or ""
+    horizon = request.GET.get("horizon", "")
+    horizon = int(horizon) if horizon.isdigit() and int(horizon) in HORIZONS_PREVISION else 12
+    exemplaires = _finance_queryset(request).order_by("voiture_marque__nom_marque", "immatriculation")
+    if q:
+        exemplaires = exemplaires.filter(
+            Q(immatriculation__icontains=q) | Q(voiture_marque__nom_marque__icontains=q)
+            | Q(voiture_modele__nom_modele__icontains=q))
+    rappels = rappels_flotte(exemplaires, horizon)
+    lignes = rappels["lignes"]
+    for l in lignes:
+        _km_depasse(l["prochaine"])
+    if statut:
+        lignes = [l for l in lignes if l["prochaine"]["statut"] == statut]
+    return render(request, "voiture_exemplaire/finances/rappels_entretien_flotte.html", {
+        "rappels": rappels, "lignes": lignes, "q": q, "statut": statut, "horizons": HORIZONS_PREVISION,
+    })

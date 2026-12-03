@@ -77,6 +77,13 @@ class Ressource {
   final bool bronze;
 }
 
+/// Essieu des disques et plaquettes remplacés (prévision d'entretien)
+Map<String, String> get essieux => {
+  'avant': t('Avant'),
+  'arriere': t('Arrière'),
+  'les_deux': t('Avant et arrière'),
+};
+
 Map<String, String> get typesEntretien => {
   'revision': t('Révision / entretien périodique'),
   'vidange': t('Vidange'),
@@ -272,6 +279,10 @@ Ressource get entretiens => Ressource(
     Champ('date', t('Date'), TypeChamp.date, obligatoire: true),
     Champ('type', t('Type'), TypeChamp.choix, obligatoire: true, choix: typesEntretien, parDefaut: 'revision'),
     Champ('kilometrage', t('Kilométrage'), TypeChamp.entier, suffixe: 'km'),
+    Champ('gros_entretien', t('Gros entretien (grande révision)'), TypeChamp.booleen,
+        aide: t('Révision / vidange : filtres à air, habitacle et carburant, bougies… en plus de la vidange.')),
+    Champ('essieu', t('Essieu (freins)'), TypeChamp.choix, choix: essieux,
+        aide: t('Freins : disques et plaquettes remplacés à l\'avant, à l\'arrière ou les deux (rappels 60 000 / 80 000 km).')),
     Champ('description', t('Description'), TypeChamp.texte),
     Champ('garage', t('Garage'), TypeChamp.texte),
     Champ('pieces', t('Pièces TVAC'), TypeChamp.decimal, suffixe: '€'),
@@ -410,6 +421,10 @@ Ressource get maintenances => Ressource(
     Champ('date', t('Date de la facture'), TypeChamp.date, obligatoire: true),
     Champ('type_maintenance', t('Type de maintenance'), TypeChamp.choix,
         obligatoire: true, parDefaut: 'entretien', choixDistants: 'maintenances/types/'),
+    Champ('gros_entretien', t('Gros entretien (grande révision)'), TypeChamp.booleen,
+        aide: t('Entretien / check-up : filtres à air, habitacle et carburant, bougies… en plus de la vidange.')),
+    Champ('essieu', t('Essieu (freins)'), TypeChamp.choix, choix: essieux,
+        aide: t('Freins : disques et plaquettes remplacés à l\'avant, à l\'arrière ou les deux (rappels 60 000 / 80 000 km).')),
     Champ('garage', t('Garage'), TypeChamp.texte),
     Champ('numero_facture', t('Numéro de facture du garage'), TypeChamp.texte),
     Champ('kilometrage', t('Kilométrage'), TypeChamp.entier, suffixe: 'km'),

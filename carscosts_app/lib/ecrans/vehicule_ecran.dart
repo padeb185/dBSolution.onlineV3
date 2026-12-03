@@ -14,6 +14,7 @@ import '../widgets/liste_ressource.dart';
 import '../widgets/logo_marque.dart';
 import '../widgets/plaque.dart';
 import 'cout_km_ecran.dart';
+import 'prevision_ecran.dart';
 import 'deductibilite_onglet.dart';
 import 'financement_ecran.dart';
 import 'formulaire_ecran.dart';
@@ -188,6 +189,17 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                 ),
               ]),
               const SizedBox(height: 12),
+              // Rappels d'entretien et prévision des frais (petit / gros entretien, freins avant / arrière)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.event_note),
+                  title: Text(t('Prévision d\'entretien')),
+                  subtitle: Text(t('Rappels, frais à venir (petit et gros entretien, disques et plaquettes) et entretien fait trop tôt')),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => PrevisionEcran(vehicule: _vehicule))),
+                ),
+              ),
               // Coût au km par poste (carburant, entretien, freins, pneus…) et camembert des coûts
               Card(
                 child: ListTile(

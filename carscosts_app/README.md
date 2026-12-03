@@ -95,6 +95,7 @@ lib/
   ecrans/connexion_ecran.dart connexion / inscription (choix de la langue)
   ecrans/cout_km_ecran.dart   coût au km par poste (carburant, entretien, freins, pneus…) + camembert
   ecrans/cartes_ecran.dart    cartes carburant / recharge : ajout, « Utiliser la carte », rapport
+  ecrans/prevision_ecran.dart rappels et prévision d'entretien (petit / gros entretien, freins AV / AR), entretien fait trop tôt
   ecrans/reglages_ecran.dart  réglages : profil, email, mot de passe, langue, pays par défaut,
                               formule, déconnexion, suppression du compte
   l10n/langue.dart            langue courante, t('texte français') → traduction
@@ -112,6 +113,8 @@ lib/
 | GET | `tableau-de-bord/` | véhicules, rappels proches ou en retard, dépenses du mois |
 | CRUD | `vehicules/` (+ `{id}/synthese/`, `{id}/consommation/`, `{id}/photo/`) | véhicules |
 | GET | `vehicules/{id}/cout-km/` · `vehicules/cout-km/` (`?achat=0`) | coût au km par poste (camembert), un véhicule / tous |
+| GET · PUT | `vehicules/{id}/prevision/` (`?horizon=36&simuler_km=&simuler_date=`) | rappels, frais prévus, entretien fait trop tôt ; PUT : rappels gros entretien / freins |
+| GET | `vehicules/rappels-entretien/` | prochaines échéances de tous les véhicules |
 | CRUD | `cartes/` (+ `choix/?famille=carburant\|electricite&vehicule=…`, `rapport/?debut&fin&carte`) | cartes carburant / recharge |
 | CRUD | `kilometrages/` `pleins/` `entretiens/` `documents/` `rappels/` `depenses/` (`?vehicule=<id>`) | données du véhicule |
 | GET | `pleins/{id}/ticket/` · `entretiens/{id}/facture/` · `documents/{id}/fichier/` | fichiers privés |

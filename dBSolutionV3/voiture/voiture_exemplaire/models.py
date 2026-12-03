@@ -242,6 +242,14 @@ class VoitureExemplaire(models.Model):
         default=KilometresEntretien.KM_15000,
         verbose_name=_("Intervalle d'entretien"),
     )
+    # Prévision d'entretien (prevision_entretien.py) : gros entretien, disques et plaquettes avant / arrière
+    intervalle_gros_entretien = models.PositiveIntegerField(
+        null=True, blank=True, verbose_name=_("Intervalle du gros entretien (km)"),
+        help_text=_("Vide : deux fois l'intervalle d'entretien."))
+    intervalle_freins_avant = models.PositiveIntegerField(
+        default=60000, verbose_name=_("Disques et plaquettes avant (km)"))
+    intervalle_freins_arriere = models.PositiveIntegerField(
+        default=80000, verbose_name=_("Disques et plaquettes arrière (km)"))
 
     kilometres_dernier_entretien = models.PositiveIntegerField(default=0, null=True, blank=True)
 

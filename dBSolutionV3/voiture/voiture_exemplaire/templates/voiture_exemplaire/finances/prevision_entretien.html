@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Prévision d'entretien" %} – {{ exemplaire.immatriculation }}{% endblock %}
+{% block content %}
+<div class="p-6 w-full max-w-7xl mx-auto">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% include "voiture_exemplaire/finances/_icone.html" %}
+            <span>{% trans "Prévision d'entretien" %} – {{ exemplaire.voiture_marque }} {{ exemplaire.voiture_modele.nom_modele }}</span>
+            {% include "maintenance/partials/plaque.html" with taille="petite" %}
+        </h1>
+        <div class="flex gap-2">
+            <a href="{% url 'voiture_exemplaire:finances_detail' exemplaire.id %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Données financières" %}</a>
+            <a href="{% url 'voiture_exemplaire:rappels_entretien_flotte' %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Rappels de la flotte" %}</a>
+        </div>
+    </div>
+
+    {% include "voiture_exemplaire/finances/_messages.html" %}
+
+    {% with pv=plan.prevision %}
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+        <div class="bg-white shadow rounded-lg p-4 border-l-4 border-blue-600"><p class="text-gray-600 text-sm">{% trans "Frais prévus HTVA" %}</p><p class="text-3xl font-bold">{{ pv.total|floatformat:"2g" }} €</p><p class="text-xs text-gray-500">{% blocktrans with n=horizon %}sur {{ n }} mois{% endblocktrans %}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "À provisionner par mois" %}</p><p class="text-2xl font-bold">{{ pv.provision_mensuelle|floatformat:"2g" }} €</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Kilométrage annuel" %}</p><p class="text-2xl font-bold">{{ plan.km_par_an|floatformat:"0g" }} km</p><p class="text-xs text-gray-500">{% if plan.source_km == "historique" %}{% trans "selon les interventions encodées" %}{% else %}{% trans "estimation par défaut" %}{% endif %}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Entretien au kilomètre" %}</p><p class="text-2xl font-bold">{% if pv.cout_km is not None %}{{ pv.cout_km|floatformat:"3g" }} €{% else %}—{% endif %}</p><p class="text-xs text-gray-500">{% blocktrans with km=pv.km_horizon|floatformat:"0g" %}pour {{ km }} km prévus{% endblocktrans %}</p></div>
+    </div>
+    {% endwith %}
+
+    <form method="get" class="mb-6 text-sm flex flex-wrap items-center gap-3">
+        <label for="horizon" class="font-semibold">{% trans "Horizon" %}</label>
+        <select id="horizon" name="horizon" class="border rounded px-2 py-1" onchange="this.form.submit()">
+            {% for h in horizons %}<option value="{{ h }}" {% if h == horizon %}selected{% endif %}>{% blocktrans with n=h %}{{ n }} mois{% endblocktrans %}</option>{% endfor %}
+        </select>
+    </form>
+
+    <!-- Prochaines échéances -->
+    <div class="bg-white shadow-md rounded-lg p-4 mb-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Prochaines échéances" %}</h2>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Poste" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Intervalle" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Dernière intervention" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Échéance" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Prévu" %}</th>
+                <th class="border px-3 py-2 text-center">{% trans "Statut" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coût estimé HTVA" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Si fait aujourd'hui" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for p in plan.postes %}
+                {% with pr=p.prochaine calc=p.si_maintenant.calcul %}
+                <tr>
+                    <td class="border px-3 py-2 font-semibold"><span style="display:inline-block; width:12px; height:12px; border-radius:3px; background:{{ p.couleur }}; margin-right:6px; vertical-align:middle;"></span>{{ p.libelle }}</td>
+                    <td class="border px-3 py-2">{% if p.intervalle_km %}{{ p.intervalle_km|floatformat:"0g" }} km{% endif %}{% if p.intervalle_km and p.intervalle_mois %} / {% endif %}{% if p.intervalle_mois %}{% blocktrans with n=p.intervalle_mois %}{{ n }} mois{% endblocktrans %}{% endif %}</td>
+                    <td class="border px-3 py-2">{% if p.dernier %}{{ p.dernier.date|date:"d/m/Y" }}{% if p.dernier.km is not None %} · {{ p.dernier.km|floatformat:"0g" }} km{% endif %}{% else %}<span class="text-gray-500">{% trans "aucune" %}{% if p.origine %} ({% trans "depuis la mise en circulation" %}){% endif %}</span>{% endif %}</td>
+                    <td class="border px-3 py-2">{% if pr.echeance_km is not None %}{{ pr.echeance_km|floatformat:"0g" }} km{% endif %}{% if pr.echeance_km is not None and pr.echeance_date %} · {% endif %}{% if pr.echeance_date %}{{ pr.echeance_date|date:"d/m/Y" }}{% endif %}
+                        {% if pr.km_restants is not None %}<div class="text-xs {% if pr.km_restants < 0 %}text-red-600{% else %}text-gray-500{% endif %}">{% if pr.km_restants < 0 %}{% blocktrans with km=pr.km_depasse|floatformat:"0g" %}dépassé de {{ km }} km{% endblocktrans %}{% else %}{% blocktrans with km=pr.km_restants|floatformat:"0g" %}encore {{ km }} km{% endblocktrans %}{% endif %}</div>{% endif %}</td>
+                    <td class="border px-3 py-2">{% if pr.date_prevue %}{{ pr.date_prevue|date:"d/m/Y" }}<div class="text-xs text-gray-500">{% blocktrans with km=pr.km_prevu|floatformat:"0g" %}vers {{ km }} km{% endblocktrans %}</div>{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-center">
+                        {% if pr.statut == "en_retard" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-red-100 text-red-700">{% trans "En retard" %}</span>
+                        {% elif pr.statut == "proche" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-700">{% trans "Bientôt" %}</span>
+                        {% elif pr.statut == "a_venir" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-green-100 text-green-700">{% trans "À venir" %}</span>
+                        {% else %}<span class="px-2 py-1 rounded text-xs bg-gray-100 text-gray-600">{% trans "Inconnu" %}</span>{% endif %}
+                    </td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ p.cout|floatformat:"2g" }} €<div class="text-xs text-gray-500">{% if p.source_cout == "historique" %}{% trans "dernier montant" %}{% else %}{% trans "prix indicatif" %}{% endif %}</div></td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if calc and calc.perte %}<span class="text-orange-700 font-semibold">− {{ calc.perte|floatformat:"2g" }} €</span><div class="text-xs text-gray-500">{% blocktrans with pct=calc.part_perdue|floatformat:"0" km=calc.km_non_utilises|floatformat:"0g" %}{{ pct }} % non utilisés ({{ km }} km){% endblocktrans %}</div>{% elif calc and calc.retard %}<span class="text-red-700">{% trans "à faire" %}</span>{% else %}—{% endif %}</td>
+                </tr>
+                {% endwith %}
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Simulation -->
+    <div class="bg-white shadow-md rounded-lg p-4 mb-6">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Et si l'entretien est fait à cette date / ce kilométrage ?" %}</h2>
+        <form method="get" class="flex flex-wrap items-end gap-3 text-sm mb-3">
+            <input type="hidden" name="horizon" value="{{ horizon }}">
+            <label class="flex flex-col">{% trans "Date" %}<input type="date" name="simuler_date" value="{{ simuler_date|date:'Y-m-d' }}" class="border rounded px-2 py-1"></label>
+            <label class="flex flex-col">{% trans "Kilométrage" %}<input type="number" min="0" name="simuler_km" value="{{ simuler_km|default_if_none:'' }}" placeholder="{{ exemplaire.kilometres_chassis|default_if_none:'' }}" class="border rounded px-2 py-1 w-40"></label>
+            <button class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Calculer" %}</button>
+        </form>
+        {% if plan.simulation %}
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Poste" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Résultat" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Perte" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Échéance suivante" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for s in plan.simulation.postes %}
+                <tr>
+                    <td class="border px-3 py-2">{{ s.libelle }}</td>
+                    <td class="border px-3 py-2">{% if not s.calcul %}—{% elif s.calcul.retard %}{% trans "Échéance dépassée : rien de perdu, à faire au plus vite." %}{% elif s.calcul.perte %}{% blocktrans with pct=s.calcul.part_perdue|floatformat:"0" km=s.calcul.km_non_utilises|floatformat:"0g" %}{{ pct }} % de durée de vie non utilisée ({{ km }} km){% endblocktrans %}{% else %}{% trans "Au bon moment : rien de perdu." %}{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if s.calcul.perte %}{{ s.calcul.perte|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2">{% if s.echeance_suivante_km is not None %}{{ s.echeance_suivante_km|floatformat:"0g" }} km{% endif %}{% if s.echeance_suivante_date %} · {{ s.echeance_suivante_date|date:"d/m/Y" }}{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p class="text-xs text-gray-500 mt-2">{% blocktrans with d=plan.simulation.date|date:"d/m/Y" km=plan.simulation.km|floatformat:"0g" %}Simulation au {{ d }} à {{ km }} km.{% endblocktrans %}</p>
+        {% endif %}
+    </div>
+
+    <!-- Frais prévus -->
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
+        <div class="bg-white shadow-md rounded-lg p-4 lg:col-span-2">
+            <h2 class="text-lg font-semibold mb-3">{% trans "Frais prévus par année" %}</h2>
+            {% if plan.prevision.lignes %}<canvas id="frais-annees" height="220"></canvas>{% else %}<p class="text-gray-500 text-sm">{% trans "Aucun frais prévu sur cette période." %}</p>{% endif %}
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-4 lg:col-span-3 overflow-x-auto">
+            <h2 class="text-lg font-semibold mb-3">{% trans "Interventions prévues" %}</h2>
+            <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+                <thead><tr class="bg-gray-100">
+                    <th class="border px-3 py-2 text-left">{% trans "Date" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Poste" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Kilométrage" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Coût HTVA" %}</th>
+                </tr></thead>
+                <tbody>
+                {% for l in plan.prevision.lignes %}
+                    <tr>
+                        <td class="border px-3 py-2">{{ l.date|date:"d/m/Y" }}</td>
+                        <td class="border px-3 py-2"><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:{{ l.couleur }}; margin-right:6px;"></span>{{ l.libelle }}</td>
+                        <td class="border px-3 py-2 text-right tabular-nums">{{ l.km|floatformat:"0g" }} km</td>
+                        <td class="border px-3 py-2 text-right tabular-nums">{{ l.cout|floatformat:"2g" }} €</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="border px-3 py-3 text-gray-500">{% trans "Aucun frais prévu sur cette période." %}</td></tr>
+                {% endfor %}
+                </tbody>
+                {% if plan.prevision.lignes %}
+                <tfoot><tr class="bg-gray-50 font-bold"><td class="border px-3 py-2" colspan="3">{% trans "Total" %}</td><td class="border px-3 py-2 text-right tabular-nums">{{ plan.prevision.total|floatformat:"2g" }} €</td></tr></tfoot>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+
+    <!-- Entretiens faits trop tôt / en retard -->
+    <div class="bg-white shadow-md rounded-lg p-4 mb-6 overflow-x-auto">
+        <div class="flex justify-between items-center mb-3">
+            <h2 class="text-lg font-semibold">{% trans "Entretiens faits trop tôt ou en retard" %}</h2>
+            <span class="font-bold">{% trans "Perte totale" %} : {{ plan.perte_totale|floatformat:"2g" }} €</span>
+        </div>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Poste" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Date" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Kilométrage" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Durée de vie utilisée" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Constat" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Perte HTVA" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for p in plan.postes %}{% for l in p.historique.lignes %}{% if l.calcul %}
+                <tr>
+                    <td class="border px-3 py-2">{{ p.libelle }}</td>
+                    <td class="border px-3 py-2">{{ l.date|date:"d/m/Y" }}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if l.km is not None %}{{ l.km|floatformat:"0g" }} km{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ l.calcul.part_consommee|floatformat:"0" }} %</td>
+                    <td class="border px-3 py-2">{% if l.calcul.retard %}<span class="text-red-700">{% if l.calcul.depassement_km %}{% blocktrans with km=l.calcul.depassement_km|floatformat:"0g" %}en retard de {{ km }} km{% endblocktrans %}{% else %}{% trans "après l'échéance" %}{% endif %}</span>{% elif l.calcul.perte %}<span class="text-orange-700">{% blocktrans with km=l.calcul.km_non_utilises|floatformat:"0g" %}{{ km }} km trop tôt{% endblocktrans %}</span>{% else %}{% trans "au bon moment" %}{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if l.calcul.perte %}{{ l.calcul.perte|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                </tr>
+            {% endif %}{% endfor %}{% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Réglages -->
+    <div class="bg-white shadow-md rounded-lg p-4 mb-6">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Intervalles du véhicule" %}</h2>
+        <form method="post" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm items-end">
+            {% csrf_token %}
+            <div><p class="font-semibold">{% trans "Petit entretien" %}</p><p>{{ exemplaire.intervalle_entretien|floatformat:"0g" }} km / 12 {% trans "mois" %}</p><p class="text-xs text-gray-500">{% trans "Intervalle d'entretien de la fiche du véhicule." %}</p></div>
+            <label class="flex flex-col">{% trans "Gros entretien (km)" %}<input type="number" min="1000" step="1000" name="intervalle_gros_entretien" value="{{ exemplaire.intervalle_gros_entretien|default_if_none:'' }}" placeholder="{{ intervalle_gros_defaut }}" class="border rounded px-2 py-1"><span class="text-xs text-gray-500">{% trans "Vide : deux fois l'intervalle d'entretien (et 24 mois)." %}</span></label>
+            <label class="flex flex-col">{% trans "Disques et plaquettes avant (km)" %}<input type="number" min="5000" step="1000" name="intervalle_freins_avant" value="{{ exemplaire.intervalle_freins_avant }}" class="border rounded px-2 py-1"></label>
+            <label class="flex flex-col">{% trans "Disques et plaquettes arrière (km)" %}<input type="number" min="5000" step="1000" name="intervalle_freins_arriere" value="{{ exemplaire.intervalle_freins_arriere }}" class="border rounded px-2 py-1"></label>
+            <div class="md:col-span-4"><button class="bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold">{% trans "Enregistrer" %}</button></div>
+        </form>
+    </div>
+
+    <p class="text-xs text-gray-500">{% trans "Le premier des deux : kilométrage ou durée. Coût estimé HTVA : le dernier montant de l'intervention (pièces + main-d'œuvre), sinon un prix indicatif (garage indépendant) ramené HTVA. Un gros entretien comprend le petit entretien. Fait avant l'échéance : la part de durée de vie non utilisée est perdue (coût × part non utilisée) ; l'échéance suivante repart de la date et du kilométrage réels." %}</p>
+</div>
+
+{{ annees|json_script:"donnees-annees" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const el = document.getElementById("frais-annees");
+    if (!el || typeof Chart === "undefined") return;
+    const d = JSON.parse(document.getElementById("donnees-annees").textContent);
+    new Chart(el, {
+        type: "bar",
+        data: {labels: d.map(x => x.annee), datasets: [{data: d.map(x => x.total), backgroundColor: "#2563eb", borderRadius: 4}]},
+        options: {plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => c.raw.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €"}}},
+                  scales: {y: {beginAtZero: true}}}
+    });
+});
+</script>
+{% endblock %}

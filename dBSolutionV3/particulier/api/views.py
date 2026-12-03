@@ -429,6 +429,39 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
                                                        request.data.get("courroie")))
         return Response(rappels_auto.plan(vehicule))
 
+    @action(detail=True, methods=["get", "put"])
+    def prevision(self, request, pk=None):
+        """Rappels et prévision des frais d'entretien (petit / gros entretien, disques et plaquettes avant et
+        arrière, courroie) avec le calcul de l'entretien fait trop tôt.
+        GET ?horizon=36 (mois, 12 à 120), ?simuler_km=…&simuler_date=AAAA-MM-JJ : « si je le fais à ce moment-là ».
+        PUT {poste: {rappel, intervalle_km, intervalle_mois}} : rappels du gros entretien et des freins."""
+        from .. import prevision as module_prevision
+        vehicule = self.get_object()
+        if request.method == "PUT":
+            with transaction.atomic():
+                return Response(module_prevision.appliquer(vehicule, request.data))
+        p = request.query_params
+        horizon = int(p["horizon"]) if p.get("horizon", "").isdigit() else 36
+        horizon = min(max(horizon, 12), 120)
+        simuler_km = int(p["simuler_km"]) if p.get("simuler_km", "").isdigit() else None
+        try:
+            simuler_date = date.fromisoformat(p["simuler_date"]) if p.get("simuler_date") else None
+        except ValueError:
+            simuler_date = None
+        return Response(module_prevision.prevision(vehicule, horizon, simuler_km, simuler_date))
+
+    @action(detail=False, url_path="rappels-entretien")
+    def rappels_entretien(self, request):
+        """Prochaines échéances d'entretien de tous les véhicules non archivés, les plus urgentes d'abord."""
+        from .. import prevision as module_prevision
+        ordre = {"en_retard": 0, "proche": 1, "a_venir": 2, "inconnu": 3}
+        lignes = []
+        for v in Vehicule.objects.filter(proprietaire=request.user, archive=False):
+            for r in module_prevision.resume_rappels(v):
+                lignes.append({**r, "vehicule": v.pk, "vehicule_libelle": str(v)})
+        lignes.sort(key=lambda r: (ordre.get(r["statut"], 9), r["date_prevue"] or "9999"))
+        return Response(lignes)
+
     @action(detail=True)
     def tva(self, request, pk=None):
         """TVA à récupérer (usage professionnel) : dépenses avec TVA par trimestre ou par mois
@@ -670,6 +703,9 @@ class MaintenanceViewSet(ProprietaireViewSet):
         m = serializer.save()
         from ..rappels_auto import apres_entretien
         apres_entretien(m.vehicule, m.date, m.kilometrage, type_maintenance=m.type_maintenance)
+        from ..prevision import apres_intervention
+        apres_intervention(m.vehicule, m.date, m.kilometrage, m.gros_entretien,
+                           m.essieu if m.type_maintenance == "freins" else "")
 
     @action(detail=False)
     def types(self, request):
