@@ -86264,3 +86264,60 @@ msgstr "Das Formular für Tanken, Laden oder AdBlue öffnet sich mit bereits aus
 #: fuel/templates/fuel/cartes/utiliser.html
 msgid "Retour à mes cartes"
 msgstr "Zurück zu meinen Karten"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plafond mensuel"
+msgstr "Monatslimit"
+
+#: particulier/models.py
+msgid "Payée par l'employeur"
+msgstr "Vom Arbeitgeber bezahlt"
+
+#: particulier/models.py
+msgid "TotalEnergies, Shell, Ionity, employeur…"
+msgstr "TotalEnergies, Shell, Ionity, Arbeitgeber…"
+
+#: particulier/models.py
+msgid "Vide : carte utilisable pour tous vos véhicules."
+msgstr "Leer: Karte für alle Ihre Fahrzeuge nutzbar."
+
+#: particulier/models.py
+msgid "Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km)."
+msgstr "Firmenkarte: Die Ausgaben gehen nicht zu Ihren Lasten (nicht in den Kosten pro km)."
+
+#: particulier/calculs.py
+msgid "Réparations"
+msgstr "Reparaturen"
+
+#: particulier/calculs.py
+msgid "Carrosserie et nettoyage"
+msgstr "Karosserie und Reinigung"
+
+#: particulier/calculs.py
+msgid "Taxes et vignettes"
+msgstr "Steuern und Vignetten"
+
+#: particulier/calculs.py
+msgid "Parking et péages"
+msgstr "Parken und Maut"
+
+#: particulier/calculs.py
+msgid "Financement (intérêts, loyers)"
+msgstr "Finanzierung (Zinsen, Raten)"
+
+#: particulier/calculs.py
+msgid "Autres dépenses"
+msgstr "Sonstige Ausgaben"
+
+#: particulier/calculs.py
+msgid "Perte de valeur (achat − revente)"
+msgstr "Wertverlust (Kauf − Wiederverkauf)"
+
+#: particulier/api/serializers.py
+msgid "Indiquez les 4 derniers chiffres de la carte."
+msgstr "Geben Sie die letzten 4 Ziffern der Karte ein."
+
+#: particulier/api/serializers.py
+msgid "Cette carte est attribuée à un autre véhicule."
+msgstr "Diese Karte ist einem anderen Fahrzeug zugewiesen."

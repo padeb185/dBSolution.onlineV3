@@ -179,7 +179,7 @@ def maintenances(ex):
     # 1) Factures internes émises (maintenances de nos véhicules facturées à notre société)
     internes, total_internes = [], ZERO
     for f in (Facture.objects.filter(voiture_exemplaire=ex, client_est_societe=True, statut=Facture.Statut.EMISE)
-              .prefetch_related("lines").order_by("-issue_date")):
+              .prefetch_related("lines", "maintenances").order_by("-issue_date")):
         c = f.couts_internes()
         internes.append({"facture": f, **c})
         total_internes += c["total"]
@@ -223,20 +223,21 @@ def maintenances(ex):
     lignes = []
     for e in internes:
         f = e["facture"]
+        types = [m.type_maintenance for m in f.maintenances.all()]
         lignes.append({"date": f.issue_date, "piece": f.numero or "—", "facture": f,
-                       "origine": "facture", "pieces": e["pieces"], "main_oeuvre": e["main_oeuvre"], "total": e["total"]})
+                       "origine": "facture", "code": types[0] if types else "", "pieces": e["pieces"], "main_oeuvre": e["main_oeuvre"], "total": e["total"]})
     for e in atelier:
         m = e["maintenance"]
         lignes.append({"date": m.date_intervention, "piece": m.get_type_maintenance_display() or "—",
-                       "origine": "atelier", "pieces": e["pieces"], "main_oeuvre": e["main_oeuvre"], "total": e["total"]})
+                       "origine": "atelier", "code": m.type_maintenance, "pieces": e["pieces"], "main_oeuvre": e["main_oeuvre"], "total": e["total"]})
     for m in externes:
         lignes.append({"date": m.date_facture, "piece": m.numero_facture or "—", "garage": m.garage,
-                       "type": m.get_type_maintenance_display(), "origine": "externe",
+                       "type": m.get_type_maintenance_display(), "origine": "externe", "code": m.type_maintenance,
                        "pieces": r2(m.pieces_htva), "main_oeuvre": r2(m.main_oeuvre_htva), "total": r2(m.total_htva)})
     for c in carrosseries:
         reste = r2(c.reste_a_charge_htva)
         lignes.append({"date": c.facture_date, "piece": c.facture_numero or "—", "garage": c.carrossier,
-                       "type": _("Carrosserie"), "origine": "carrosserie",
+                       "type": _("Carrosserie"), "origine": "carrosserie", "code": "CARROSSERIE_EXTERNE",
                        "pieces": r2(Decimal(c.pieces_htva or 0) + Decimal(c.peinture_htva or 0)),
                        "main_oeuvre": r2(c.main_oeuvre_htva), "total": reste,
                        "assurance": c.prise_en_charge_assurance})

@@ -13,6 +13,7 @@ import '../widgets/format.dart';
 import '../widgets/liste_ressource.dart';
 import '../widgets/logo_marque.dart';
 import '../widgets/plaque.dart';
+import 'cout_km_ecran.dart';
 import 'deductibilite_onglet.dart';
 import 'financement_ecran.dart';
 import 'formulaire_ecran.dart';
@@ -187,6 +188,17 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                 ),
               ]),
               const SizedBox(height: 12),
+              // Coût au km par poste (carburant, entretien, freins, pneus…) et camembert des coûts
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.pie_chart),
+                  title: Text(t('Coût au km par poste')),
+                  subtitle: Text(t('Carburant, entretien, freins, pneus, assurance… total et camembert des coûts')),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => CoutKmEcran(vehicule: _vehicule))),
+                ),
+              ),
               // Type d'achat (formule Bronze minimum) : comptant, prêt, leasing, renting
               Card(
                 child: ListTile(

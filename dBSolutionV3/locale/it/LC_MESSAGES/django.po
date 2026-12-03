@@ -86173,3 +86173,60 @@ msgstr "Il modulo di rifornimento, ricarica o AdBlue si apre con carta e veicolo
 #: fuel/templates/fuel/cartes/utiliser.html
 msgid "Retour à mes cartes"
 msgstr "Torna alle mie carte"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plafond mensuel"
+msgstr "Massimale mensile"
+
+#: particulier/models.py
+msgid "Payée par l'employeur"
+msgstr "Pagata dal datore di lavoro"
+
+#: particulier/models.py
+msgid "TotalEnergies, Shell, Ionity, employeur…"
+msgstr "TotalEnergies, Shell, Ionity, datore di lavoro…"
+
+#: particulier/models.py
+msgid "Vide : carte utilisable pour tous vos véhicules."
+msgstr "Vuoto: carta utilizzabile per tutti i tuoi veicoli."
+
+#: particulier/models.py
+msgid "Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km)."
+msgstr "Carta aziendale: le spese non sono a tuo carico (escluse dal costo al km)."
+
+#: particulier/calculs.py
+msgid "Réparations"
+msgstr "Riparazioni"
+
+#: particulier/calculs.py
+msgid "Carrosserie et nettoyage"
+msgstr "Carrozzeria e pulizia"
+
+#: particulier/calculs.py
+msgid "Taxes et vignettes"
+msgstr "Tasse e vignette"
+
+#: particulier/calculs.py
+msgid "Parking et péages"
+msgstr "Parcheggi e pedaggi"
+
+#: particulier/calculs.py
+msgid "Financement (intérêts, loyers)"
+msgstr "Finanziamento (interessi, canoni)"
+
+#: particulier/calculs.py
+msgid "Autres dépenses"
+msgstr "Altre spese"
+
+#: particulier/calculs.py
+msgid "Perte de valeur (achat − revente)"
+msgstr "Perdita di valore (acquisto − rivendita)"
+
+#: particulier/api/serializers.py
+msgid "Indiquez les 4 derniers chiffres de la carte."
+msgstr "Inserisci le ultime 4 cifre della carta."
+
+#: particulier/api/serializers.py
+msgid "Cette carte est attribuée à un autre véhicule."
+msgstr "Questa carta è assegnata a un altro veicolo."

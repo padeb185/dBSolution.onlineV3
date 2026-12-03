@@ -448,6 +448,25 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
     def synthese(self, request, pk=None):
         return Response(calculs.synthese(self.get_object()))
 
+    @action(detail=True, url_path="cout-km")
+    def cout_km(self, request, pk=None):
+        """Coût au km par poste (carburant, entretien, freins, pneus…) ; ?achat=0 : sans la perte de valeur."""
+        return Response(calculs.cout_km(self.get_object(), request.query_params.get("achat", "1") != "0"))
+
+    @action(detail=False)
+    def choix(self, request):
+        """Véhicules non archivés [{code, libelle}] (choix du véhicule attribué à une carte)."""
+        return Response([{"code": str(v.pk), "libelle": " ".join(x for x in (v.marque, v.modele, v.immatriculation) if x)}
+                         for v in Vehicule.objects.filter(proprietaire=request.user, archive=False)])
+
+    @action(detail=False, url_path="cout-km")
+    def cout_km_tous(self, request):
+        """Coût au km de tous les véhicules (non archivés ; ?archives=1 : tous)."""
+        vehicules = Vehicule.objects.filter(proprietaire=request.user)
+        if request.query_params.get("archives") != "1":
+            vehicules = vehicules.filter(archive=False)
+        return Response(calculs.cout_km_tous(vehicules, request.query_params.get("achat", "1") != "0"))
+
     @action(detail=True)
     def consommation(self, request, pk=None):
         return Response(calculs.consommation(self.get_object()))
@@ -714,6 +733,47 @@ class RappelViewSet(ProprietaireViewSet):
 class DepenseViewSet(ProprietaireViewSet):
     model = Depense
     serializer_class = S.DepenseSerializer
+
+
+class CarteViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
+    """Cartes carburant / recharge du particulier (non liées à un véhicule en particulier)."""
+    serializer_class = S.CarteSerializer
+
+    def get_queryset(self):
+        from ..models import CarteCarburantParticulier
+        return CarteCarburantParticulier.objects.filter(proprietaire=self.request.user).select_related("vehicule")
+
+    def perform_create(self, serializer):
+        serializer.save(proprietaire=self.request.user)
+
+    @action(detail=False)
+    def choix(self, request):
+        """Cartes proposées dans le formulaire d'un plein (?famille=carburant) ou d'une recharge
+        (?famille=electricite) : actives, non expirées, compatibles, pour le véhicule (?vehicule=<id>)."""
+        electrique = request.query_params.get("famille") == "electricite"
+        vehicule = request.query_params.get("vehicule")
+        cartes = [c for c in self.get_queryset().filter(actif=True)
+                  if c.accepte(electrique) and not c.est_expiree
+                  and (not vehicule or not c.vehicule_id or str(c.vehicule_id) == vehicule)]
+        return Response([{"code": str(c.pk), "libelle": str(c) + (f" ({c.fournisseur})" if c.fournisseur else "")}
+                         for c in cartes])
+
+    @action(detail=False)
+    def rapport(self, request):
+        """Rapport des cartes : ?debut=AAAA-MM-JJ&fin=AAAA-MM-JJ (défaut : année en cours) &carte=<id>."""
+        aujourdhui = date.today()
+
+        def lire(nom, defaut):
+            try:
+                return date.fromisoformat(request.query_params.get(nom) or "")
+            except ValueError:
+                return defaut
+        debut, fin = lire("debut", aujourdhui.replace(month=1, day=1)), lire("fin", aujourdhui)
+        if fin < debut:
+            debut, fin = fin, debut
+        carte = request.query_params.get("carte")
+        return Response(calculs.rapport_cartes(request.user, debut, fin,
+                                               int(carte) if carte and carte.isdigit() else None))
 
 
 # ==================================================================

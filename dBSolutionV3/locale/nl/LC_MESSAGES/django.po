@@ -86213,3 +86213,60 @@ msgstr "Het formulier voor tanken, laden of AdBlue opent met kaart en voertuig a
 #: fuel/templates/fuel/cartes/utiliser.html
 msgid "Retour à mes cartes"
 msgstr "Terug naar mijn kaarten"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plafond mensuel"
+msgstr "Maandlimiet"
+
+#: particulier/models.py
+msgid "Payée par l'employeur"
+msgstr "Betaald door de werkgever"
+
+#: particulier/models.py
+msgid "TotalEnergies, Shell, Ionity, employeur…"
+msgstr "TotalEnergies, Shell, Ionity, werkgever…"
+
+#: particulier/models.py
+msgid "Vide : carte utilisable pour tous vos véhicules."
+msgstr "Leeg: kaart bruikbaar voor al uw voertuigen."
+
+#: particulier/models.py
+msgid "Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km)."
+msgstr "Kaart van het bedrijf: de uitgaven zijn niet voor uw rekening (niet in de kosten per km)."
+
+#: particulier/calculs.py
+msgid "Réparations"
+msgstr "Herstellingen"
+
+#: particulier/calculs.py
+msgid "Carrosserie et nettoyage"
+msgstr "Carrosserie en reiniging"
+
+#: particulier/calculs.py
+msgid "Taxes et vignettes"
+msgstr "Belastingen en vignetten"
+
+#: particulier/calculs.py
+msgid "Parking et péages"
+msgstr "Parkeren en tol"
+
+#: particulier/calculs.py
+msgid "Financement (intérêts, loyers)"
+msgstr "Financiering (interesten, huurgelden)"
+
+#: particulier/calculs.py
+msgid "Autres dépenses"
+msgstr "Andere uitgaven"
+
+#: particulier/calculs.py
+msgid "Perte de valeur (achat − revente)"
+msgstr "Waardeverlies (aankoop − verkoop)"
+
+#: particulier/api/serializers.py
+msgid "Indiquez les 4 derniers chiffres de la carte."
+msgstr "Voer de laatste 4 cijfers van de kaart in."
+
+#: particulier/api/serializers.py
+msgid "Cette carte est attribuée à un autre véhicule."
+msgstr "Deze kaart is aan een ander voertuig toegewezen."

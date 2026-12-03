@@ -18,10 +18,16 @@ bool get estMobile => Platform.isIOS || Platform.isAndroid;
 
 /// Formulaire générique (création / modification) d'une ressource rattachée à un véhicule.
 class FormulaireEcran extends StatefulWidget {
-  const FormulaireEcran({super.key, required this.ressource, required this.vehiculeId, this.element, this.vehicule});
+  const FormulaireEcran(
+      {super.key, required this.ressource, required this.vehiculeId, this.element, this.vehicule, this.initiales});
 
   final Ressource ressource;
+
+  /// Véhicule de la ressource (vide : ressource du compte, ex. cartes carburant)
   final String vehiculeId;
+
+  /// Valeurs proposées à la création (ex. carte choisie depuis « Utiliser la carte »)
+  final Map<String, dynamic>? initiales;
 
   /// Véhicule (énergie : carburant proposé pour un nouveau plein)
   final Map<String, dynamic>? vehicule;
@@ -49,7 +55,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
 
   Future<void> _chargerChoix(Champ c) async {
     try {
-      final r = await context.read<ApiClient>().get(c.choixDistants!);
+      final r = await context.read<ApiClient>().get(c.choixDistants!.replaceAll('{vehicule}', widget.vehiculeId));
       if (!mounted) return;
       final liste = [for (final e in r as List) Map<String, dynamic>.from(e as Map)];
       setState(() {
@@ -94,7 +100,9 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
   void initState() {
     super.initState();
     for (final c in widget.ressource.champs) {
-      final existant = widget.element?[c.nom];
+      var existant = widget.element?[c.nom] ?? widget.initiales?[c.nom];
+      // Choix : codes en texte (clé étrangère renvoyée en nombre par l'API)
+      if (c.type == TypeChamp.choix && existant is num) existant = existant.toString();
       if (c.estFichier) continue;
       if (c.type == TypeChamp.texte || c.type == TypeChamp.entier || c.type == TypeChamp.decimal) {
         _textes[c.nom] = TextEditingController(text: _texteInitial(c, existant));
@@ -276,7 +284,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
   Future<void> _enregistrer() async {
     if (!_cle.currentState!.validate()) return;
     final api = context.read<ApiClient>();
-    final donnees = <String, dynamic>{'vehicule': widget.vehiculeId};
+    final donnees = <String, dynamic>{if (widget.vehiculeId.isNotEmpty) 'vehicule': widget.vehiculeId};
     for (final c in widget.ressource.champs) {
       if (c.estFichier) continue;
       if (_textes.containsKey(c.nom)) {

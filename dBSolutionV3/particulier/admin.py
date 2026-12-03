@@ -246,3 +246,14 @@ class AppareilNotificationAdmin(AccesAdminParticuliers, admin.ModelAdmin):
     list_filter = ("plateforme",)
     search_fields = ("utilisateur__email",)
     raw_id_fields = ("utilisateur",)
+
+
+from .models import CarteCarburantParticulier  # noqa: E402
+
+
+@admin.register(CarteCarburantParticulier)
+class CarteCarburantParticulierAdmin(AccesAdminParticuliers, admin.ModelAdmin):
+    list_display = ("nom", "fournisseur", "type_carte", "numero_fin", "proprietaire", "vehicule", "actif")
+    list_filter = ("type_carte", "actif", "payee_par_employeur")
+    search_fields = ("nom", "fournisseur", "proprietaire__email")
+    raw_id_fields = ("proprietaire", "vehicule")

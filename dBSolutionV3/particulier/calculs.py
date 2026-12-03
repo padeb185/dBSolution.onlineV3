@@ -657,3 +657,158 @@ def statistiques_pneus(trains, aujourd_hui=None):
         "par_marque": sorted(({"marque": m, **finaliser(a)} for m, a in par_marque.items()),
                              key=lambda x: (-x["trains"], x["marque"])),
     }
+
+
+# ------------------------------------------------------------------
+# Coût au kilomètre par poste (camembert de l'application)
+# ------------------------------------------------------------------
+POSTES_COUT_KM = [
+    ("carburant", _("Carburant")), ("recharge", _("Recharge électrique")), ("entretien", _("Entretien")),
+    ("freins", _("Freins")), ("pneus", _("Pneus")), ("reparations", _("Réparations")),
+    ("carrosserie", _("Carrosserie et nettoyage")), ("controle_technique", _("Contrôle technique")),
+    ("assurance", _("Assurance")), ("taxes", _("Taxes et vignettes")), ("parking", _("Parking et péages")),
+    ("financement", _("Financement (intérêts, loyers)")), ("autres", _("Autres dépenses")),
+    ("perte_valeur", _("Perte de valeur (achat − revente)")),
+]
+_ENTRETIEN_POSTE = {"revision": "entretien", "vidange": "entretien", "distribution": "entretien",
+                    "batterie": "entretien", "freins": "freins", "pneus": "pneus", "carrosserie": "carrosserie",
+                    "controle_technique": "controle_technique"}
+_FAMILLE_POSTE = {"entretien": "entretien", "freinage": "freins", "roues": "pneus", "carrosserie": "carrosserie"}
+_DOCUMENT_POSTE = {"assurance": "assurance", "controle_technique": "controle_technique"}
+_DEPENSE_POSTE = {"taxe": "taxes", "assurance": "assurance", "parking": "parking", "lavage": "carrosserie",
+                  "financement": "financement"}
+
+
+def postes_cout_km(vehicule, avec_achat=True, aujourdhui=None):
+    """{poste: montant TVAC} et km parcourus. Pleins payés avec une carte de l'employeur exclus."""
+    from .models import VenteParticulier, famille_maintenance
+    s = synthese(vehicule, aujourdhui)
+    aujourdhui = aujourdhui or date.today()
+    vente = VenteParticulier.objects.filter(vehicule=vehicule, statut="vendue").first()
+    if vente:
+        aujourdhui = min(aujourdhui, vente.date_vente)
+    m = OrderedDict((code, ZERO) for code, _l in POSTES_COUT_KM)
+    for p in vehicule.pleins.select_related("carte"):
+        if p.carte_id and p.carte.payee_par_employeur:
+            continue
+        m["recharge" if p.carburant == "electricite" else "carburant"] += D(p.montant or 0)
+    for e in vehicule.entretiens.all():
+        m[_ENTRETIEN_POSTE.get(e.type, "reparations")] += D(e.montant or 0)
+    for mt in vehicule.maintenances.all():
+        m[_FAMILLE_POSTE.get(famille_maintenance(mt.type_maintenance), "reparations")] += D(mt.total_tvac or 0)
+    for prix in vehicule.trains_pneus.filter(prix__isnull=False).values_list("prix", flat=True):
+        m["pneus"] += D(prix)
+    for d in vehicule.documents.all():
+        for _j, montant in paiements_document(d, aujourdhui):
+            m[_DOCUMENT_POSTE.get(d.type, "autres")] += montant
+    for dep in vehicule.depenses.all():
+        m[_DEPENSE_POSTE.get(dep.categorie, "autres")] += D(dep.montant or 0)
+    postes = {p["code"]: p["montant"] for p in s["postes"]}
+    m["financement"] += postes.get("interets", ZERO) + postes.get("loyers", ZERO)
+    if avec_achat:
+        perte = postes.get("achat", ZERO) + postes.get("frais_vente", ZERO) - (s["valeur_revente"] or ZERO)
+        m["perte_valeur"] = max(perte, ZERO)
+    return OrderedDict((k, r2(v)) for k, v in m.items()), s["km_parcourus"]
+
+
+def tableau_cout_km(montants, km):
+    libelles = dict(POSTES_COUT_KM)
+    total = r2(sum(montants.values(), ZERO))
+    lignes = [{
+        "code": code, "libelle": str(libelles[code]), "montant": montant,
+        "par_km": (montant / km).quantize(D("0.001")) if km else None,
+        "par_100km": r2(montant / km * 100) if km else None,
+        "part": (montant / total * 100).quantize(D("0.1")) if total else ZERO,
+    } for code, montant in montants.items() if montant]
+    lignes.sort(key=lambda l: l["montant"], reverse=True)
+    return {"postes": lignes, "total": total, "km": km,
+            "cout_km": (total / km).quantize(D("0.001")) if km else None,
+            "cout_100km": r2(total / km * 100) if km else None}
+
+
+def cout_km(vehicule, avec_achat=True):
+    montants, km = postes_cout_km(vehicule, avec_achat)
+    return {**tableau_cout_km(montants, km), "avec_achat": avec_achat}
+
+
+def cout_km_tous(vehicules, avec_achat=True):
+    """Tous les véhicules : postes additionnés ÷ km additionnés, et une ligne par véhicule."""
+    cumul = OrderedDict((code, ZERO) for code, _l in POSTES_COUT_KM)
+    km_total, lignes = 0, []
+    for v in vehicules:
+        montants, km = postes_cout_km(v, avec_achat)
+        for k, x in montants.items():
+            cumul[k] += x
+        km_total += km
+        t = tableau_cout_km(montants, km)
+        lignes.append({"id": str(v.pk), "libelle": " ".join(x for x in (v.marque, v.modele) if x),
+                       "immatriculation": v.immatriculation, "km": km, "total": t["total"],
+                       "cout_km": t["cout_km"], "principal": t["postes"][0]["libelle"] if t["postes"] else ""})
+    return {**tableau_cout_km(cumul, km_total), "vehicules": lignes, "avec_achat": avec_achat}
+
+
+# ------------------------------------------------------------------
+# Cartes carburant / recharge : rapport
+# ------------------------------------------------------------------
+def rapport_cartes(user, debut, fin, carte_id=None):
+    from .models import CarteCarburantParticulier, Plein
+    cartes = CarteCarburantParticulier.objects.filter(proprietaire=user).select_related("vehicule")
+    if carte_id:
+        cartes = cartes.filter(pk=carte_id)
+    pleins = (Plein.objects.filter(vehicule__proprietaire=user, date__gte=debut, date__lte=fin)
+              .select_related("vehicule", "carte").order_by("date"))
+    par_carte = OrderedDict((c.pk, {"id": c.pk, "nom": str(c), "type": c.get_type_carte_display(),
+                                    "employeur": c.payee_par_employeur, "plafond_mensuel": c.plafond_mensuel,
+                                    "nb": 0, "litres": ZERO, "kwh": ZERO, "montant": ZERO, "tva": ZERO,
+                                    "mois_depasses": [], "_mois": OrderedDict()}) for c in cartes)
+    par_mois, par_vehicule = OrderedDict(), OrderedDict()
+    total = {"nb": 0, "montant": ZERO, "tva": ZERO}
+    sans_carte = {"nb": 0, "montant": ZERO}
+    for p in pleins:
+        montant = D(p.montant or 0)
+        if not p.carte_id:
+            if not carte_id:
+                sans_carte["nb"] += 1
+                sans_carte["montant"] += montant
+            continue
+        if p.carte_id not in par_carte:
+            continue
+        c = par_carte[p.carte_id]
+        c["nb"] += 1
+        c["montant"] += montant
+        c["tva"] += D(p.montant_tva or 0)
+        c["kwh" if p.carburant == "electricite" else "litres"] += D(p.quantite or 0)
+        cle_mois = p.date.strftime("%Y-%m")
+        c["_mois"][cle_mois] = c["_mois"].get(cle_mois, ZERO) + montant
+        mm = par_mois.setdefault(cle_mois, {"mois": cle_mois, "nb": 0, "montant": ZERO})
+        mm["nb"] += 1
+        mm["montant"] += montant
+        v = par_vehicule.setdefault(p.vehicule_id, {"id": str(p.vehicule_id), "nb": 0, "montant": ZERO,
+                                                    "libelle": " ".join(x for x in (p.vehicule.marque, p.vehicule.modele,
+                                                                                    p.vehicule.immatriculation) if x)})
+        v["nb"] += 1
+        v["montant"] += montant
+        total["nb"] += 1
+        total["montant"] += montant
+        total["tva"] += D(p.montant_tva or 0)
+    lignes = []
+    for c in par_carte.values():
+        mois = c.pop("_mois")
+        if c["plafond_mensuel"]:
+            c["mois_depasses"] = [{"mois": k, "montant": r2(x)} for k, x in mois.items() if x > c["plafond_mensuel"]]
+        for k in ("litres", "kwh", "montant", "tva"):
+            c[k] = r2(c[k])
+        lignes.append(c)
+    aujourdhui = date.today()
+    return {
+        "debut": debut.isoformat(), "fin": fin.isoformat(),
+        "cartes": lignes,
+        "par_mois": [dict(m, montant=r2(m["montant"])) for m in par_mois.values()],
+        "par_vehicule": sorted((dict(v, montant=r2(v["montant"])) for v in par_vehicule.values()),
+                               key=lambda v: v["montant"], reverse=True),
+        "total": {"nb": total["nb"], "montant": r2(total["montant"]), "tva": r2(total["tva"])},
+        "sans_carte": {"nb": sans_carte["nb"], "montant": r2(sans_carte["montant"])},
+        "expirent": [{"id": c.pk, "nom": str(c), "date_expiration": c.date_expiration.isoformat()}
+                     for c in cartes if c.actif and c.date_expiration
+                     and c.date_expiration <= ajouter_mois(aujourdhui, 2)],
+    }

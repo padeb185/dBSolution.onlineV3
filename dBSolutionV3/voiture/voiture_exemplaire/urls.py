@@ -1,4 +1,5 @@
 from django.urls import path
+from . import views
 from .views import ajouter_exemplaire_all, liste_exemplaires, voiture_exemplaire_detail, \
     moteur_autocomplete, modifier_exemplaire, \
     liste_exemplaires_all, lier_boite_exemplaire, lier_moteur_exemplaire, lier_embrayage_exemplaire, \
@@ -51,6 +52,8 @@ urlpatterns = [
 
     # Données financières (Direction)
     path("finances/", finances_liste, name="finances_liste"),
+    path("finances/cout-km/", views.cout_km_flotte_view, name="cout_km_flotte"),
+    path("finances/<uuid:exemplaire_id>/cout-km/", views.cout_km_vehicule_view, name="cout_km_vehicule"),
     path("finances/<uuid:exemplaire_id>/", finances_detail, name="finances_detail"),
     path("finances/<uuid:exemplaire_id>/modifier/", finances_modifier, name="finances_modifier"),
     path("finances/<uuid:exemplaire_id>/supprimer/", finances_supprimer, name="finances_supprimer"),

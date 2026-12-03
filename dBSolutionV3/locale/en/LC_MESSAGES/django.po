@@ -85771,3 +85771,60 @@ msgstr "The fuel, charging or AdBlue form opens with the card and vehicle alread
 #: fuel/templates/fuel/cartes/utiliser.html
 msgid "Retour à mes cartes"
 msgstr "Back to my cards"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plafond mensuel"
+msgstr "Monthly limit"
+
+#: particulier/models.py
+msgid "Payée par l'employeur"
+msgstr "Paid by the employer"
+
+#: particulier/models.py
+msgid "TotalEnergies, Shell, Ionity, employeur…"
+msgstr "TotalEnergies, Shell, Ionity, employer…"
+
+#: particulier/models.py
+msgid "Vide : carte utilisable pour tous vos véhicules."
+msgstr "Empty: card usable for all your vehicles."
+
+#: particulier/models.py
+msgid "Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km)."
+msgstr "Company card: the spending is not yours (excluded from the cost per km)."
+
+#: particulier/calculs.py
+msgid "Réparations"
+msgstr "Repairs"
+
+#: particulier/calculs.py
+msgid "Carrosserie et nettoyage"
+msgstr "Bodywork and cleaning"
+
+#: particulier/calculs.py
+msgid "Taxes et vignettes"
+msgstr "Taxes and vignettes"
+
+#: particulier/calculs.py
+msgid "Parking et péages"
+msgstr "Parking and tolls"
+
+#: particulier/calculs.py
+msgid "Financement (intérêts, loyers)"
+msgstr "Financing (interest, rentals)"
+
+#: particulier/calculs.py
+msgid "Autres dépenses"
+msgstr "Other expenses"
+
+#: particulier/calculs.py
+msgid "Perte de valeur (achat − revente)"
+msgstr "Loss of value (purchase − resale)"
+
+#: particulier/api/serializers.py
+msgid "Indiquez les 4 derniers chiffres de la carte."
+msgstr "Enter the last 4 digits of the card."
+
+#: particulier/api/serializers.py
+msgid "Cette carte est attribuée à un autre véhicule."
+msgstr "This card is assigned to another vehicle."

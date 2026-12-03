@@ -1245,3 +1245,48 @@ def rapport_voitures(request):
 
     contexte["graphiques_json"] = list(contexte["rapport"]["graphiques"].values())
     return render(request, "voiture_exemplaire/rapport/rapport.html", contexte)
+
+
+# ------------------------------------------------------------------
+# Coût au kilomètre par poste (camembert)
+# ------------------------------------------------------------------
+@never_cache
+@login_required
+def cout_km_vehicule_view(request, exemplaire_id):
+    if not _finance_autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    from .cout_km import cout_km_vehicule
+    exemplaire = get_object_or_404(_finance_queryset(request), id=exemplaire_id)
+    avec_achat = request.GET.get("achat", "1") != "0"
+    return render(request, "voiture_exemplaire/finances/cout_km.html", {
+        "exemplaire": exemplaire, "avec_achat": avec_achat,
+        "cout": cout_km_vehicule(exemplaire, avec_achat),
+    })
+
+
+@never_cache
+@login_required
+def cout_km_flotte_view(request):
+    if not _finance_autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    from django.db.models import Q
+    from .cout_km import POSTES, cout_km_flotte
+    avec_achat = request.GET.get("achat", "1") != "0"
+    q = (request.GET.get("q") or "").strip()
+    usage = request.GET.get("usage") or ""
+    exemplaires = _finance_queryset(request).order_by("voiture_marque__nom_marque", "immatriculation")
+    if q:
+        exemplaires = exemplaires.filter(
+            Q(immatriculation__icontains=q) | Q(voiture_marque__nom_marque__icontains=q)
+            | Q(voiture_modele__nom_modele__icontains=q))
+    if usage:
+        exemplaires = exemplaires.filter(type_utilisation=usage)
+    from .models import TypeUtilisation
+    return render(request, "voiture_exemplaire/finances/cout_km_flotte.html", {
+        "avec_achat": avec_achat, "q": q, "usage": usage,
+        "usages": TypeUtilisation.choices,
+        "cout": cout_km_flotte(exemplaires, avec_achat),
+        "postes": [(k, v[0]) for k, v in POSTES.items()],
+    })

@@ -12,6 +12,13 @@
 
     {% include "voiture_exemplaire/finances/_messages.html" %}
 
+    <div class="mb-6">
+        <a href="{% url 'voiture_exemplaire:cout_km_flotte' %}"
+           class="inline-block bg-purple-700 hover:bg-purple-500 text-white px-5 py-3 rounded font-semibold">
+            {% trans "Coût au kilomètre par poste (flotte)" %}
+        </a>
+    </div>
+
     <!-- Compteurs / filtres -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <a href="?filtre=tous{% if q %}&q={{ q|urlencode }}{% endif %}"

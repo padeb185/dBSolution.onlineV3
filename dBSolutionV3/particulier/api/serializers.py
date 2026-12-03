@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy
 from django.urls import reverse
 from rest_framework import serializers
 
-from ..models import Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from ..models import CarteCarburantParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 from .. import calculs
 
 
@@ -82,10 +82,27 @@ class PleinSerializer(VehiculeChampMixin, FichierMixin, serializers.ModelSeriali
             raise serializers.ValidationError(_("Une recharge électrique s'enregistre dans les recharges."))
         return v
 
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get("request")
+        if "carte" in fields and request is not None:
+            fields["carte"].queryset = CarteCarburantParticulier.objects.filter(proprietaire=request.user)
+        return fields
+
     def validate(self, data):
         # Pays changé sans taux : taux du nouveau pays (recalculé à l'enregistrement)
         if "pays" in data and "taux_tva" not in data:
             data["taux_tva"] = None
+        carte = data.get("carte")
+        if carte:
+            electrique = (data.get("carburant") or getattr(self.instance, "carburant", "")) == "electricite" \
+                or isinstance(self, RechargeSerializer)
+            if not carte.accepte(electrique):
+                raise serializers.ValidationError({"carte": _("Cette carte n'accepte pas ce type de dépense (%(type)s).")
+                                                   % {"type": carte.get_type_carte_display()}})
+            vehicule = data.get("vehicule") or getattr(self.instance, "vehicule", None)
+            if carte.vehicule_id and vehicule and carte.vehicule_id != vehicule.pk:
+                raise serializers.ValidationError({"carte": _("Cette carte est attribuée à un autre véhicule.")})
         return data
 
 
@@ -103,6 +120,29 @@ class RechargeSerializer(PleinSerializer):
         # Batterie restante : ¾, ½, ¼ ou au minimum
         if v and v not in ("3/4", "1/2", "1/4", "minimum"):
             raise serializers.ValidationError(_("Choix invalide pour la batterie restante."))
+        return v
+
+
+class CarteSerializer(VehiculeChampMixin, serializers.ModelSerializer):
+    """Carte carburant / recharge du particulier."""
+    type_libelle = serializers.CharField(source="get_type_carte_display", read_only=True)
+    est_expiree = serializers.BooleanField(read_only=True)
+    vehicule_libelle = serializers.SerializerMethodField()
+
+    class Meta:
+        model = CarteCarburantParticulier
+        exclude = ["proprietaire"]
+        read_only_fields = ["id", "created_at"]
+        extra_kwargs = {"vehicule": {"required": False, "allow_null": True}}
+
+    def get_vehicule_libelle(self, obj):
+        v = obj.vehicule
+        return " ".join(x for x in (v.marque, v.modele, v.immatriculation) if x) if v else ""
+
+    def validate_numero_fin(self, v):
+        v = (v or "").strip()
+        if v and (len(v) != 4 or not v.isdigit()):
+            raise serializers.ValidationError(_("Indiquez les 4 derniers chiffres de la carte."))
         return v
 
 

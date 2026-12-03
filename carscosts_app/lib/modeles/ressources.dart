@@ -198,6 +198,9 @@ Ressource get pleins => Ressource(
     Champ('plein_complet', t('Plein complet'), TypeChamp.booleen,
         parDefaut: true, aide: t('Nécessaire pour calculer la consommation.')),
     Champ('station', t('Station'), TypeChamp.texte),
+    Champ('carte', t('Carte carburant / recharge'), TypeChamp.choix,
+        choixDistants: 'cartes/choix/?famille=carburant&vehicule={vehicule}',
+        aide: t('Carte utilisée pour payer (rapport des cartes).')),
     Champ('ticket', t('Photo du ticket'), TypeChamp.image),
     Champ('remarques', t('Remarques'), TypeChamp.texte),
   ],
@@ -240,6 +243,9 @@ Ressource get recharges => Ressource(
     Champ('plein_complet', t('Recharge complète'), TypeChamp.booleen,
         parDefaut: true, aide: t('Nécessaire pour calculer la consommation.')),
     Champ('station', t('Borne / opérateur'), TypeChamp.texte),
+    Champ('carte', t('Carte carburant / recharge'), TypeChamp.choix,
+        choixDistants: 'cartes/choix/?famille=electricite&vehicule={vehicule}',
+        aide: t('Carte utilisée pour payer (rapport des cartes).')),
     Champ('ticket', t('Photo du ticket'), TypeChamp.image),
     Champ('remarques', t('Remarques'), TypeChamp.texte),
   ],
@@ -543,3 +549,43 @@ List<Ressource> ressourcesDe(Map? vehicule) {
         r,
   ];
 }
+
+
+/// Types de carte carburant / recharge
+Map<String, String> get typesCarte => {
+  'carburant': t('Carburant'),
+  'recharge': t('Recharge électrique'),
+  'mixte': t('Carburant et recharge'),
+};
+
+/// Cartes carburant / recharge du compte (pas de véhicule : vehiculeId vide dans le formulaire)
+Ressource get cartes => Ressource(
+  chemin: 'cartes',
+  titre: t('Cartes carburant / recharge'),
+  titreNouveau: t('Nouvelle carte'),
+  titreModifier: t('Modifier la carte'),
+  texteVide: t('Aucune carte pour l\'instant.'),
+  texteSupprimer: t('Supprimer cette carte ? Les pleins déjà enregistrés sont conservés.'),
+  icone: Icons.credit_card,
+  champs: [
+    Champ('nom', t('Nom de la carte'), TypeChamp.texte, obligatoire: true),
+    Champ('fournisseur', t('Émetteur'), TypeChamp.texte, aide: t('TotalEnergies, Shell, Ionity, employeur…')),
+    Champ('type_carte', t('Type'), TypeChamp.choix, obligatoire: true, choix: typesCarte, parDefaut: 'carburant'),
+    Champ('numero_fin', t('4 derniers chiffres'), TypeChamp.texte,
+        aide: t('Seuls les 4 derniers chiffres sont enregistrés.')),
+    Champ('vehicule', t('Véhicule attribué'), TypeChamp.choix, choixDistants: 'vehicules/choix/',
+        aide: t('Vide : carte utilisable pour tous vos véhicules.')),
+    Champ('date_expiration', t('Date d\'expiration'), TypeChamp.date),
+    Champ('plafond_mensuel', t('Plafond mensuel'), TypeChamp.decimal, suffixe: '€'),
+    Champ('payee_par_employeur', t('Payée par l\'employeur'), TypeChamp.booleen, parDefaut: false,
+        aide: t('Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km).')),
+    Champ('actif', t('Active'), TypeChamp.booleen, parDefaut: true),
+    Champ('remarques', t('Remarques'), TypeChamp.texte),
+  ],
+  titreLigne: (c, u) => [c['nom'], if ((c['numero_fin'] ?? '').toString().isNotEmpty) '•••• ${c['numero_fin']}'].join(' '),
+  sousTitreLigne: (c, u) => [
+    typesCarte[c['type_carte']] ?? '',
+    if ((c['fournisseur'] ?? '').toString().isNotEmpty) c['fournisseur'],
+    if ((c['vehicule_libelle'] ?? '').toString().isNotEmpty) c['vehicule_libelle'],
+  ].join(' · '),
+);

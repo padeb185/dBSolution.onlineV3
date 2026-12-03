@@ -173,6 +173,56 @@ class LieuRecharge(models.TextChoices):
     BORNE_RAPIDE = "rapide", _("Borne rapide (DC)")
 
 
+class TypeCarte(models.TextChoices):
+    CARBURANT = "carburant", _("Carburant")
+    RECHARGE = "recharge", _("Recharge électrique")
+    MIXTE = "mixte", _("Carburant et recharge")
+
+
+class CarteCarburantParticulier(models.Model):
+    """
+    Carte carburant / recharge d'un particulier (TotalEnergies, Shell, Ionity, carte de la société…).
+    Choisie lors d'un plein ou d'une recharge ; rapport des dépenses par carte et par mois.
+    Par sécurité, seuls les 4 derniers chiffres sont enregistrés.
+    """
+    proprietaire = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                     related_name="cartes_carburant_particulier")
+    nom = models.CharField(_("Nom de la carte"), max_length=80)
+    fournisseur = models.CharField(_("Émetteur"), max_length=80, blank=True,
+                                   help_text=_("TotalEnergies, Shell, Ionity, employeur…"))
+    type_carte = models.CharField(_("Type"), max_length=10, choices=TypeCarte.choices, default=TypeCarte.CARBURANT)
+    numero_fin = models.CharField(_("4 derniers chiffres"), max_length=4, blank=True)
+    vehicule = models.ForeignKey(Vehicule, on_delete=models.SET_NULL, null=True, blank=True,
+                                 related_name="cartes_carburant", verbose_name=_("Véhicule attribué"),
+                                 help_text=_("Vide : carte utilisable pour tous vos véhicules."))
+    date_expiration = models.DateField(_("Date d'expiration"), null=True, blank=True)
+    plafond_mensuel = models.DecimalField(_("Plafond mensuel"), max_digits=10, decimal_places=2, null=True,
+                                          blank=True, validators=[MinValueValidator(0)])
+    payee_par_employeur = models.BooleanField(
+        _("Payée par l'employeur"), default=False,
+        help_text=_("Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km)."))
+    actif = models.BooleanField(_("Active"), default=True)
+    remarques = models.TextField(_("Remarques"), blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Carte carburant / recharge")
+        verbose_name_plural = _("Cartes carburant / recharge")
+        ordering = ["-actif", "nom"]
+
+    def __str__(self):
+        return f"{self.nom} •••• {self.numero_fin}" if self.numero_fin else self.nom
+
+    def accepte(self, electrique):
+        if self.type_carte == TypeCarte.MIXTE:
+            return True
+        return (self.type_carte == TypeCarte.RECHARGE) == bool(electrique)
+
+    @property
+    def est_expiree(self):
+        return bool(self.date_expiration and self.date_expiration < date.today())
+
+
 class Plein(models.Model):
     """Plein de carburant ou recharge électrique (carburant « electricite », API « recharges »)."""
     vehicule = models.ForeignKey(Vehicule, on_delete=models.CASCADE, related_name="pleins")
@@ -201,6 +251,8 @@ class Plein(models.Model):
     montant_tva = models.DecimalField(_("TVA"), max_digits=10, decimal_places=2, null=True, blank=True,
                                       editable=False)
     ticket = models.ImageField(_("Photo du ticket"), upload_to=chemin_ticket, null=True, blank=True)
+    carte = models.ForeignKey(CarteCarburantParticulier, on_delete=models.SET_NULL, null=True, blank=True,
+                              related_name="pleins", verbose_name=_("Carte carburant / recharge"))
     remarques = models.TextField(_("Remarques"), blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

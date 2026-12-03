@@ -12,8 +12,12 @@
 
     {% include "voiture_exemplaire/finances/_messages.html" %}
 
-    <div class="mb-4">
+    <div class="mb-4 flex flex-wrap items-center gap-4">
         {% include "maintenance/partials/plaque.html" with exemplaire=exemplaire taille="grande" %}
+        <a href="{% url 'voiture_exemplaire:cout_km_vehicule' exemplaire.id %}"
+           class="bg-purple-700 hover:bg-purple-500 text-white px-5 py-3 rounded font-semibold">
+            {% trans "Coût au kilomètre par poste" %}
+        </a>
     </div>
 
     <!-- Données présentes du véhicule (lecture seule) -->

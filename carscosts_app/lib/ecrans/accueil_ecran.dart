@@ -14,6 +14,8 @@ import '../modeles/catalogue.dart';
 import '../widgets/logo_marque.dart';
 import '../widgets/plaque.dart';
 import 'carte_ecran.dart';
+import 'cartes_ecran.dart';
+import 'cout_km_ecran.dart';
 import 'formules_ecran.dart';
 import 'reglages_ecran.dart';
 import 'vehicule_ecran.dart';
@@ -208,6 +210,30 @@ class _AccueilEcranState extends State<AccueilEcran> {
                     ),
                   ),
                 const SizedBox(height: 8),
+                // Coût au km de tous les véhicules (camembert des coûts)
+                if (vehicules.isNotEmpty)
+                  Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.pie_chart),
+                      title: Text(t('Coût au km')),
+                      subtitle: Text(t('Carburant, entretien, freins, pneus, assurance… total et camembert des coûts')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CoutKmEcran())),
+                    ),
+                  ),
+                // Cartes carburant / recharge : ajout, utilisation (plein ou recharge pré-rempli), rapport
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.credit_card),
+                    title: Text(t('Cartes carburant / recharge')),
+                    subtitle: Text(t('Ajouter une carte, l\'utiliser pour un plein ou une recharge, rapport des dépenses')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      await Navigator.push(context, MaterialPageRoute(builder: (_) => const CartesEcran()));
+                      if (mounted) setState(_charger);
+                    },
+                  ),
+                ),
                 // Carte : stations, bornes de recharge, garages, dépanneurs, monteurs de pneus
                 Card(
                   child: ListTile(

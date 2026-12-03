@@ -86235,3 +86235,60 @@ msgstr "Η φόρμα καυσίμου, φόρτισης ή AdBlue ανοίγε�
 #: fuel/templates/fuel/cartes/utiliser.html
 msgid "Retour à mes cartes"
 msgstr "Επιστροφή στις κάρτες μου"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plafond mensuel"
+msgstr "Μηνιαίο όριο"
+
+#: particulier/models.py
+msgid "Payée par l'employeur"
+msgstr "Πληρώνεται από τον εργοδότη"
+
+#: particulier/models.py
+msgid "TotalEnergies, Shell, Ionity, employeur…"
+msgstr "TotalEnergies, Shell, Ionity, εργοδότης…"
+
+#: particulier/models.py
+msgid "Vide : carte utilisable pour tous vos véhicules."
+msgstr "Κενό: η κάρτα χρησιμοποιείται για όλα τα οχήματά σας."
+
+#: particulier/models.py
+msgid "Carte de la société : les dépenses ne sont pas à votre charge (exclues du coût au km)."
+msgstr "Εταιρική κάρτα: οι δαπάνες δεν σας βαρύνουν (εξαιρούνται από το κόστος ανά km)."
+
+#: particulier/calculs.py
+msgid "Réparations"
+msgstr "Επισκευές"
+
+#: particulier/calculs.py
+msgid "Carrosserie et nettoyage"
+msgstr "Φανοποιία και καθαρισμός"
+
+#: particulier/calculs.py
+msgid "Taxes et vignettes"
+msgstr "Φόροι και βινιέτες"
+
+#: particulier/calculs.py
+msgid "Parking et péages"
+msgstr "Στάθμευση και διόδια"
+
+#: particulier/calculs.py
+msgid "Financement (intérêts, loyers)"
+msgstr "Χρηματοδότηση (τόκοι, μισθώματα)"
+
+#: particulier/calculs.py
+msgid "Autres dépenses"
+msgstr "Λοιπές δαπάνες"
+
+#: particulier/calculs.py
+msgid "Perte de valeur (achat − revente)"
+msgstr "Απώλεια αξίας (αγορά − μεταπώληση)"
+
+#: particulier/api/serializers.py
+msgid "Indiquez les 4 derniers chiffres de la carte."
+msgstr "Πληκτρολογήστε τα τελευταία 4 ψηφία της κάρτας."
+
+#: particulier/api/serializers.py
+msgid "Cette carte est attribuée à un autre véhicule."
+msgstr "Αυτή η κάρτα έχει αποδοθεί σε άλλο όχημα."
