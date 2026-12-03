@@ -273,6 +273,8 @@ def ajouter_fuel_all(request, exemplaire_id=None):
 
             }
 
+        from fuel.cartes import initial_carte
+        initial = initial_carte(request, vehicules_societe, initial)
         form = FuelForm(initial=initial)
 
     return render(request, "fuel/fuel_form.html", {

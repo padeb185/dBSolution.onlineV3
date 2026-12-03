@@ -85948,3 +85948,268 @@ msgstr "Trommels succesvol bijgewerkt."
 #: voiture/voiture_freins_tambours/views.py
 msgid "Suppression des freins à tambours"
 msgstr "Verwijdering van trommelremmen"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: maintenance/maintenance_externe/views.py
+msgid "Génération / phase"
+msgstr "Generatie / fase"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Prix moyen d'entretien"
+msgstr "Gemiddelde onderhoudsprijs"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Prix moyen d'entretien : garage officiel / garage indépendant"
+msgstr "Gemiddelde onderhoudsprijs: officiële garage / onafhankelijke garage"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage officiel : factures des maintenances externes (atelier de la marque). Garage indépendant : maintenances réalisées dans votre atelier (montant facturé, à défaut coût de revient). Montants HTVA, moyenne par intervention."
+msgstr "Officiële garage: facturen van extern onderhoud (werkplaats van het merk). Onafhankelijke garage: onderhoud uitgevoerd in uw werkplaats (gefactureerd bedrag, anders kostprijs). Bedragen excl. btw, gemiddelde per interventie."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Regrouper par"
+msgstr "Groeperen per"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Toutes les marques"
+msgstr "Alle merken"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Modèle, génération, variante"
+msgstr "Model, generatie, variant"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Ex : Golf VII"
+msgstr "Bv.: Golf VII"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Jusqu'à"
+msgstr "Tot"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garantie constructeur"
+msgstr "Fabrieksgarantie"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Sous garantie"
+msgstr "Onder garantie"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Hors garantie"
+msgstr "Buiten garantie"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Durée de garantie (années)"
+msgstr "Garantieduur (jaren)"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage officiel – prix moyen"
+msgstr "Officiële garage – gemiddelde prijs"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage indépendant – prix moyen"
+msgstr "Onafhankelijke garage – gemiddelde prijs"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Écart indépendant / officiel"
+msgstr "Verschil onafhankelijk / officieel"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage indépendant"
+msgstr "Onafhankelijke garage"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Nb"
+msgstr "Aantal"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "M.-O."
+msgstr "Arbeid"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Min – max"
+msgstr "Min – max"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Interventions non facturées : coût de revient utilisé"
+msgstr "Niet-gefactureerde interventies: kostprijs gebruikt"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "* Interventions de l'atelier non facturées : le coût de revient (pièces au prix d'achat + main-d'œuvre) est utilisé à la place du prix facturé. Écart négatif : le garage indépendant est moins cher."
+msgstr "* Niet-gefactureerde interventies van de werkplaats: de kostprijs (onderdelen tegen aankoopprijs + arbeid) wordt gebruikt in plaats van de gefactureerde prijs. Negatief verschil: de onafhankelijke garage is goedkoper."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Retour aux maintenances externes"
+msgstr "Terug naar extern onderhoud"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Aucune intervention pour ces critères."
+msgstr "Geen interventie voor deze criteria."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "%(n)s intervention"
+msgid_plural "%(n)s interventions"
+msgstr[0] "%(n)s interventie"
+msgstr[1] "%(n)s interventies"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "soit %(e)s € par intervention"
+msgstr "of %(e)s € per interventie"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "Interventions retenues : %(s)s sous garantie, %(h)s hors garantie, %(i)s sans date de mise en circulation (garantie de %(d)s an(s) à compter de la mise en circulation)."
+msgstr "Meegerekende interventies: %(s)s onder garantie, %(h)s buiten garantie, %(i)s zonder datum van eerste inschrijving (garantie van %(d)s jaar vanaf de eerste inschrijving)."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/maintenance_externe_list.html
+msgid "Prix moyen d'entretien : officiel / indépendant"
+msgstr "Gemiddelde onderhoudsprijs: officieel / onafhankelijk"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: fuel/views_cartes.py
+msgid "Choisissez le type de dépense."
+msgstr "Kies het soort uitgave."
+
+#: fuel/views_cartes.py
+msgid "Choisissez le véhicule."
+msgstr "Kies het voertuig."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html theme/templates/dashboard.html
+msgid "Mes cartes carburant / recharge"
+msgstr "Mijn tank- / laadkaarten"
+
+#: theme/templates/dashboard.html
+msgid "Utiliser une carte : plein, recharge ou AdBlue"
+msgstr "Een kaart gebruiken: tanken, laden of AdBlue"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Synthèse par carte"
+msgstr "Overzicht per kaart"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Titulaire"
+msgstr "Houder"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Plafonds dépassés"
+msgstr "Overschreden limieten"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "prélèvement"
+msgstr "domiciliëring"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "instantané"
+msgstr "onmiddellijk"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Aucune carte."
+msgstr "Geen kaart."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Par énergie"
+msgstr "Per energie"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Points d'attention"
+msgstr "Aandachtspunten"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "%(n)s jour au-dessus du plafond journalier"
+msgid_plural "%(n)s jours au-dessus du plafond journalier"
+msgstr[0] "%(n)s dag boven de daglimiet"
+msgstr[1] "%(n)s dagen boven de daglimiet"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "Carte « %(n)s » expirée depuis %(d)s (toujours active)."
+msgstr "Kaart « %(n)s » vervallen sinds %(d)s (nog actief)."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "Carte « %(n)s » : expire en %(d)s (moins de 60 jours)."
+msgstr "Kaart « %(n)s »: vervalt in %(d)s (minder dan 60 dagen)."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "%(n)s dépense(s) d'énergie sans carte sur la période (%(t)s € TVAC)."
+msgstr "%(n)s energie-uitgave(n) zonder kaart in de periode (%(t)s € incl. btw)."
+
+#: fuel/templates/fuel/cartes/detail.html fuel/templates/fuel/cartes/utiliser.html
+msgid "Utiliser la carte"
+msgstr "De kaart gebruiken"
+
+#: fuel/templates/fuel/cartes/liste.html
+msgid "Utiliser une carte"
+msgstr "Een kaart gebruiken"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Choisissez la carte utilisée à la pompe ou à la borne : le plein, la recharge ou l'AdBlue est enregistré avec la carte, pour le bon véhicule."
+msgstr "Kies de kaart die aan de pomp of laadpaal werd gebruikt: tanken, laden of AdBlue wordt met de kaart geregistreerd, voor het juiste voertuig."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Utiliser"
+msgstr "Gebruiken"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "reste"
+msgstr "resterend"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Expire"
+msgstr "Vervalt"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Aucune carte disponible : aucune carte active ne vous est attribuée."
+msgstr "Geen kaart beschikbaar: er is u geen actieve kaart toegewezen."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Gestion des cartes"
+msgstr "Kaartbeheer"
+
+#: fuel/templates/fuel/cartes/rapport.html fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "Rapport des cartes carburant / recharge"
+msgstr "Rapport tank- / laadkaarten"
+
+#: fuel/templates/fuel/cartes/rapport.html
+msgid "Dépenses TVAC"
+msgstr "Uitgaven incl. btw"
+
+#: fuel/templates/fuel/cartes/rapport.html
+msgid "Dépenses sans carte"
+msgstr "Uitgaven zonder kaart"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "période du"
+msgstr "periode van"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "dépenses TVAC"
+msgstr "uitgaven incl. btw"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "relevés à payer"
+msgstr "te betalen afrekeningen"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Type de dépense"
+msgstr "Soort uitgave"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Carte attribuée à ce véhicule."
+msgstr "Kaart toegewezen aan dit voertuig."
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Continuer la saisie"
+msgstr "Invoer voortzetten"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Le formulaire du plein, de la recharge ou de l'AdBlue s'ouvre avec la carte et le véhicule déjà remplis : il reste à indiquer la quantité, le montant et le kilométrage (ou à lire le ticket)."
+msgstr "Het formulier voor tanken, laden of AdBlue opent met kaart en voertuig al ingevuld: u hoeft alleen nog de hoeveelheid, het bedrag en de kilometerstand in te voeren (of het ticket te laten lezen)."
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Retour à mes cartes"
+msgstr "Terug naar mijn kaarten"

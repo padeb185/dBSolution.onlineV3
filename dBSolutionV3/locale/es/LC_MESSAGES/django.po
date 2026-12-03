@@ -85895,3 +85895,268 @@ msgstr "Tambores actualizados correctamente."
 #: voiture/voiture_freins_tambours/views.py
 msgid "Suppression des freins à tambours"
 msgstr "Eliminación de frenos de tambor"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: maintenance/maintenance_externe/views.py
+msgid "Génération / phase"
+msgstr "Generación / fase"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Prix moyen d'entretien"
+msgstr "Precio medio del mantenimiento"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Prix moyen d'entretien : garage officiel / garage indépendant"
+msgstr "Precio medio del mantenimiento: taller oficial / taller independiente"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage officiel : factures des maintenances externes (atelier de la marque). Garage indépendant : maintenances réalisées dans votre atelier (montant facturé, à défaut coût de revient). Montants HTVA, moyenne par intervention."
+msgstr "Taller oficial: facturas de mantenimientos externos (taller de la marca). Taller independiente: mantenimientos realizados en su taller (importe facturado o, en su defecto, coste). Importes sin IVA, media por intervención."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Regrouper par"
+msgstr "Agrupar por"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Toutes les marques"
+msgstr "Todas las marcas"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Modèle, génération, variante"
+msgstr "Modelo, generación, variante"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Ex : Golf VII"
+msgstr "Ej.: Golf VII"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Jusqu'à"
+msgstr "Hasta"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garantie constructeur"
+msgstr "Garantía del fabricante"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Sous garantie"
+msgstr "En garantía"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Hors garantie"
+msgstr "Fuera de garantía"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Durée de garantie (années)"
+msgstr "Duración de la garantía (años)"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage officiel – prix moyen"
+msgstr "Taller oficial – precio medio"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage indépendant – prix moyen"
+msgstr "Taller independiente – precio medio"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Écart indépendant / officiel"
+msgstr "Diferencia independiente / oficial"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage indépendant"
+msgstr "Taller independiente"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Nb"
+msgstr "N.º"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "M.-O."
+msgstr "M. de o."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Min – max"
+msgstr "Mín. – máx."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Interventions non facturées : coût de revient utilisé"
+msgstr "Intervenciones no facturadas: se usa el coste"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "* Interventions de l'atelier non facturées : le coût de revient (pièces au prix d'achat + main-d'œuvre) est utilisé à la place du prix facturé. Écart négatif : le garage indépendant est moins cher."
+msgstr "* Intervenciones del taller no facturadas: se usa el coste (piezas a precio de compra + mano de obra) en lugar del precio facturado. Diferencia negativa: el taller independiente es más barato."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Retour aux maintenances externes"
+msgstr "Volver a los mantenimientos externos"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Aucune intervention pour ces critères."
+msgstr "Ninguna intervención para estos criterios."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "%(n)s intervention"
+msgid_plural "%(n)s interventions"
+msgstr[0] "%(n)s intervención"
+msgstr[1] "%(n)s intervenciones"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "soit %(e)s € par intervention"
+msgstr "es decir, %(e)s € por intervención"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "Interventions retenues : %(s)s sous garantie, %(h)s hors garantie, %(i)s sans date de mise en circulation (garantie de %(d)s an(s) à compter de la mise en circulation)."
+msgstr "Intervenciones tenidas en cuenta: %(s)s en garantía, %(h)s fuera de garantía, %(i)s sin fecha de primera matriculación (garantía de %(d)s año(s) desde la primera matriculación)."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/maintenance_externe_list.html
+msgid "Prix moyen d'entretien : officiel / indépendant"
+msgstr "Precio medio del mantenimiento: oficial / independiente"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: fuel/views_cartes.py
+msgid "Choisissez le type de dépense."
+msgstr "Elija el tipo de gasto."
+
+#: fuel/views_cartes.py
+msgid "Choisissez le véhicule."
+msgstr "Elija el vehículo."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html theme/templates/dashboard.html
+msgid "Mes cartes carburant / recharge"
+msgstr "Mis tarjetas de combustible / recarga"
+
+#: theme/templates/dashboard.html
+msgid "Utiliser une carte : plein, recharge ou AdBlue"
+msgstr "Usar una tarjeta: repostaje, recarga o AdBlue"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Synthèse par carte"
+msgstr "Resumen por tarjeta"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Titulaire"
+msgstr "Titular"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Plafonds dépassés"
+msgstr "Límites superados"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "prélèvement"
+msgstr "cargo"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "instantané"
+msgstr "inmediato"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Aucune carte."
+msgstr "Ninguna tarjeta."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Par énergie"
+msgstr "Por energía"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Points d'attention"
+msgstr "Puntos de atención"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "%(n)s jour au-dessus du plafond journalier"
+msgid_plural "%(n)s jours au-dessus du plafond journalier"
+msgstr[0] "%(n)s día por encima del límite diario"
+msgstr[1] "%(n)s días por encima del límite diario"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "Carte « %(n)s » expirée depuis %(d)s (toujours active)."
+msgstr "Tarjeta « %(n)s » caducada desde %(d)s (aún activa)."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "Carte « %(n)s » : expire en %(d)s (moins de 60 jours)."
+msgstr "Tarjeta « %(n)s »: caduca en %(d)s (menos de 60 días)."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "%(n)s dépense(s) d'énergie sans carte sur la période (%(t)s € TVAC)."
+msgstr "%(n)s gasto(s) de energía sin tarjeta en el periodo (%(t)s € IVA incl.)."
+
+#: fuel/templates/fuel/cartes/detail.html fuel/templates/fuel/cartes/utiliser.html
+msgid "Utiliser la carte"
+msgstr "Usar la tarjeta"
+
+#: fuel/templates/fuel/cartes/liste.html
+msgid "Utiliser une carte"
+msgstr "Usar una tarjeta"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Choisissez la carte utilisée à la pompe ou à la borne : le plein, la recharge ou l'AdBlue est enregistré avec la carte, pour le bon véhicule."
+msgstr "Elija la tarjeta usada en el surtidor o el punto de recarga: el repostaje, la recarga o el AdBlue se registra con la tarjeta, para el vehículo correcto."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Utiliser"
+msgstr "Usar"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "reste"
+msgstr "restan"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Expire"
+msgstr "Caduca"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Aucune carte disponible : aucune carte active ne vous est attribuée."
+msgstr "Ninguna tarjeta disponible: no tiene asignada ninguna tarjeta activa."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Gestion des cartes"
+msgstr "Gestión de tarjetas"
+
+#: fuel/templates/fuel/cartes/rapport.html fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "Rapport des cartes carburant / recharge"
+msgstr "Informe de tarjetas de combustible / recarga"
+
+#: fuel/templates/fuel/cartes/rapport.html
+msgid "Dépenses TVAC"
+msgstr "Gastos IVA incl."
+
+#: fuel/templates/fuel/cartes/rapport.html
+msgid "Dépenses sans carte"
+msgstr "Gastos sin tarjeta"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "période du"
+msgstr "periodo del"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "dépenses TVAC"
+msgstr "gastos IVA incl."
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "relevés à payer"
+msgstr "extractos por pagar"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Type de dépense"
+msgstr "Tipo de gasto"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Carte attribuée à ce véhicule."
+msgstr "Tarjeta asignada a este vehículo."
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Continuer la saisie"
+msgstr "Continuar el registro"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Le formulaire du plein, de la recharge ou de l'AdBlue s'ouvre avec la carte et le véhicule déjà remplis : il reste à indiquer la quantité, le montant et le kilométrage (ou à lire le ticket)."
+msgstr "El formulario de repostaje, recarga o AdBlue se abre con la tarjeta y el vehículo ya rellenados: solo queda indicar la cantidad, el importe y el kilometraje (o leer el ticket)."
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Retour à mes cartes"
+msgstr "Volver a mis tarjetas"

@@ -1,0 +1,24 @@
+{% load i18n %}<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>{% trans "Rapport des cartes carburant / recharge" %}</title>
+<style>
+    @page { size: A4 landscape; margin: 12mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #6b7280; } }
+    body { font-family: Arial, sans-serif; font-size: 8.5pt; color: #111827; }
+    h1 { font-size: 15pt; margin: 0 0 2mm; }
+    .titre { font-size: 11pt; margin: 5mm 0 2mm; }
+    .tbl { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+    .tbl th, .tbl td { border: .5pt solid #d1d5db; padding: 1.2mm 1.8mm; vertical-align: top; text-align: left; }
+    .tbl th { background: #f3f4f6; }
+    .n { text-align: right; white-space: nowrap; }
+    tfoot td { font-weight: bold; background: #f9fafb; }
+    .petit { font-size: 7pt; color: #6b7280; }
+    .alerte { color: #b91c1c; font-weight: bold; }
+    .deux { display: flex; gap: 6mm; } .deux > div { flex: 1; }
+</style></head>
+<body>
+    <h1>{% trans "Rapport des cartes carburant / recharge" %}</h1>
+    <p><strong>{{ societe.nom }}</strong> – {% trans "période du" %} {{ debut|date:"d/m/Y" }} {% trans "au" %} {{ fin|date:"d/m/Y" }}
+       – {% trans "dépenses TVAC" %} : <strong>{{ total.ttc|floatformat:"2g" }} €</strong> ({{ total.nb }} {% trans "transactions" %})
+       – {% trans "relevés à payer" %} : <strong>{{ a_payer|floatformat:"2g" }} €</strong></p>
+    {% include "fuel/cartes/_rapport_corps.html" %}
+    <p class="petit">{% trans "Document généré le" %} {{ date_export|date:"d/m/Y H:i" }}.</p>
+</body></html>

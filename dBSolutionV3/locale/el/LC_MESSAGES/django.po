@@ -85970,3 +85970,268 @@ msgstr "Τα ταμπούρα ενημερώθηκαν με επιτυχία."
 #: voiture/voiture_freins_tambours/views.py
 msgid "Suppression des freins à tambours"
 msgstr "Διαγραφή ταμπούρων φρένων"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: maintenance/maintenance_externe/views.py
+msgid "Génération / phase"
+msgstr "Γενιά / φάση"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Prix moyen d'entretien"
+msgstr "Μέση τιμή συντήρησης"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Prix moyen d'entretien : garage officiel / garage indépendant"
+msgstr "Μέση τιμή συντήρησης: επίσημο συνεργείο / ανεξάρτητο συνεργείο"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage officiel : factures des maintenances externes (atelier de la marque). Garage indépendant : maintenances réalisées dans votre atelier (montant facturé, à défaut coût de revient). Montants HTVA, moyenne par intervention."
+msgstr "Επίσημο συνεργείο: τιμολόγια εξωτερικών συντηρήσεων (συνεργείο της μάρκας). Ανεξάρτητο συνεργείο: συντηρήσεις στο συνεργείο σας (τιμολογημένο ποσό, αλλιώς κόστος). Ποσά χωρίς ΦΠΑ, μέσος όρος ανά επέμβαση."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Regrouper par"
+msgstr "Ομαδοποίηση ανά"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Toutes les marques"
+msgstr "Όλες οι μάρκες"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Modèle, génération, variante"
+msgstr "Μοντέλο, γενιά, έκδοση"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Ex : Golf VII"
+msgstr "Π.χ.: Golf VII"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Jusqu'à"
+msgstr "Έως"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garantie constructeur"
+msgstr "Εγγύηση κατασκευαστή"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Sous garantie"
+msgstr "Εντός εγγύησης"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Hors garantie"
+msgstr "Εκτός εγγύησης"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Durée de garantie (années)"
+msgstr "Διάρκεια εγγύησης (έτη)"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage officiel – prix moyen"
+msgstr "Επίσημο συνεργείο – μέση τιμή"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage indépendant – prix moyen"
+msgstr "Ανεξάρτητο συνεργείο – μέση τιμή"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Écart indépendant / officiel"
+msgstr "Διαφορά ανεξάρτητο / επίσημο"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Garage indépendant"
+msgstr "Ανεξάρτητο συνεργείο"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Nb"
+msgstr "Πλήθ."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "M.-O."
+msgstr "Εργασία"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Min – max"
+msgstr "Ελάχ. – μέγ."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Interventions non facturées : coût de revient utilisé"
+msgstr "Μη τιμολογημένες επεμβάσεις: χρήση κόστους"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "* Interventions de l'atelier non facturées : le coût de revient (pièces au prix d'achat + main-d'œuvre) est utilisé à la place du prix facturé. Écart négatif : le garage indépendant est moins cher."
+msgstr "* Μη τιμολογημένες επεμβάσεις του συνεργείου: χρησιμοποιείται το κόστος (ανταλλακτικά σε τιμή αγοράς + εργασία) αντί της τιμολογημένης τιμής. Αρνητική διαφορά: το ανεξάρτητο συνεργείο είναι φθηνότερο."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Retour aux maintenances externes"
+msgstr "Επιστροφή στις εξωτερικές συντηρήσεις"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+msgid "Aucune intervention pour ces critères."
+msgstr "Καμία επέμβαση για αυτά τα κριτήρια."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "%(n)s intervention"
+msgid_plural "%(n)s interventions"
+msgstr[0] "%(n)s επέμβαση"
+msgstr[1] "%(n)s επεμβάσεις"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "soit %(e)s € par intervention"
+msgstr "δηλαδή %(e)s € ανά επέμβαση"
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/stats_prix_entretien.html
+#, python-format
+msgid "Interventions retenues : %(s)s sous garantie, %(h)s hors garantie, %(i)s sans date de mise en circulation (garantie de %(d)s an(s) à compter de la mise en circulation)."
+msgstr "Επεμβάσεις που λήφθηκαν υπόψη: %(s)s εντός εγγύησης, %(h)s εκτός εγγύησης, %(i)s χωρίς ημερομηνία πρώτης ταξινόμησης (εγγύηση %(d)s έτους/ετών από την πρώτη ταξινόμηση)."
+
+#: maintenance/maintenance_externe/templates/maintenance_externe/maintenance_externe_list.html
+msgid "Prix moyen d'entretien : officiel / indépendant"
+msgstr "Μέση τιμή συντήρησης: επίσημο / ανεξάρτητο"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: fuel/views_cartes.py
+msgid "Choisissez le type de dépense."
+msgstr "Επιλέξτε τον τύπο δαπάνης."
+
+#: fuel/views_cartes.py
+msgid "Choisissez le véhicule."
+msgstr "Επιλέξτε το όχημα."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html theme/templates/dashboard.html
+msgid "Mes cartes carburant / recharge"
+msgstr "Οι κάρτες καυσίμων / φόρτισης μου"
+
+#: theme/templates/dashboard.html
+msgid "Utiliser une carte : plein, recharge ou AdBlue"
+msgstr "Χρήση κάρτας: καύσιμο, φόρτιση ή AdBlue"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Synthèse par carte"
+msgstr "Σύνοψη ανά κάρτα"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Titulaire"
+msgstr "Κάτοχος"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Plafonds dépassés"
+msgstr "Υπέρβαση ορίων"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "prélèvement"
+msgstr "χρέωση"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "instantané"
+msgstr "άμεσα"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Aucune carte."
+msgstr "Καμία κάρτα."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Par énergie"
+msgstr "Ανά ενέργεια"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+msgid "Points d'attention"
+msgstr "Σημεία προσοχής"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "%(n)s jour au-dessus du plafond journalier"
+msgid_plural "%(n)s jours au-dessus du plafond journalier"
+msgstr[0] "%(n)s ημέρα πάνω από το ημερήσιο όριο"
+msgstr[1] "%(n)s ημέρες πάνω από το ημερήσιο όριο"
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "Carte « %(n)s » expirée depuis %(d)s (toujours active)."
+msgstr "Η κάρτα « %(n)s » έληξε από %(d)s (ακόμη ενεργή)."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "Carte « %(n)s » : expire en %(d)s (moins de 60 jours)."
+msgstr "Κάρτα « %(n)s »: λήγει %(d)s (λιγότερο από 60 ημέρες)."
+
+#: fuel/templates/fuel/cartes/_rapport_corps.html
+#, python-format
+msgid "%(n)s dépense(s) d'énergie sans carte sur la période (%(t)s € TVAC)."
+msgstr "%(n)s δαπάνη(-ες) ενέργειας χωρίς κάρτα στην περίοδο (%(t)s € με ΦΠΑ)."
+
+#: fuel/templates/fuel/cartes/detail.html fuel/templates/fuel/cartes/utiliser.html
+msgid "Utiliser la carte"
+msgstr "Χρήση της κάρτας"
+
+#: fuel/templates/fuel/cartes/liste.html
+msgid "Utiliser une carte"
+msgstr "Χρήση κάρτας"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Choisissez la carte utilisée à la pompe ou à la borne : le plein, la recharge ou l'AdBlue est enregistré avec la carte, pour le bon véhicule."
+msgstr "Επιλέξτε την κάρτα που χρησιμοποιήθηκε στην αντλία ή τον φορτιστή: το καύσιμο, η φόρτιση ή το AdBlue καταχωρούνται με την κάρτα, για το σωστό όχημα."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Utiliser"
+msgstr "Χρήση"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "reste"
+msgstr "υπόλοιπο"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Expire"
+msgstr "Λήγει"
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Aucune carte disponible : aucune carte active ne vous est attribuée."
+msgstr "Καμία διαθέσιμη κάρτα: δεν σας έχει αποδοθεί ενεργή κάρτα."
+
+#: fuel/templates/fuel/cartes/mes_cartes.html
+msgid "Gestion des cartes"
+msgstr "Διαχείριση καρτών"
+
+#: fuel/templates/fuel/cartes/rapport.html fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "Rapport des cartes carburant / recharge"
+msgstr "Αναφορά καρτών καυσίμων / φόρτισης"
+
+#: fuel/templates/fuel/cartes/rapport.html
+msgid "Dépenses TVAC"
+msgstr "Δαπάνες με ΦΠΑ"
+
+#: fuel/templates/fuel/cartes/rapport.html
+msgid "Dépenses sans carte"
+msgstr "Δαπάνες χωρίς κάρτα"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "période du"
+msgstr "περίοδος από"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "dépenses TVAC"
+msgstr "δαπάνες με ΦΠΑ"
+
+#: fuel/templates/fuel/cartes/rapport_pdf.html
+msgid "relevés à payer"
+msgstr "καταστάσεις προς πληρωμή"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Type de dépense"
+msgstr "Τύπος δαπάνης"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Carte attribuée à ce véhicule."
+msgstr "Κάρτα που αποδόθηκε σε αυτό το όχημα."
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Continuer la saisie"
+msgstr "Συνέχεια καταχώρισης"
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Le formulaire du plein, de la recharge ou de l'AdBlue s'ouvre avec la carte et le véhicule déjà remplis : il reste à indiquer la quantité, le montant et le kilométrage (ou à lire le ticket)."
+msgstr "Η φόρμα καυσίμου, φόρτισης ή AdBlue ανοίγει με την κάρτα και το όχημα ήδη συμπληρωμένα: μένει να δηλώσετε την ποσότητα, το ποσό και τα χιλιόμετρα (ή να διαβάσετε την απόδειξη)."
+
+#: fuel/templates/fuel/cartes/utiliser.html
+msgid "Retour à mes cartes"
+msgstr "Επιστροφή στις κάρτες μου"

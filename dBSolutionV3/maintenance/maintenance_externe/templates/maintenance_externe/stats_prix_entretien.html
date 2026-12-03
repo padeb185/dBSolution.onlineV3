@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Prix moyen d'entretien" %}{% endblock %}
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-2 flex items-center">
+    <img src="{% static 'icons/entretien.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
+    {% trans "Prix moyen d'entretien : garage officiel / garage indépendant" %}
+</h1>
+<p class="text-sm text-gray-600 mb-6">{% trans "Garage officiel : factures des maintenances externes (atelier de la marque). Garage indépendant : maintenances réalisées dans votre atelier (montant facturé, à défaut coût de revient). Montants HTVA, moyenne par intervention." %}</p>
+
+<form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Regrouper par" %}</label>
+        <select name="niveau" class="border rounded px-3 py-2 w-full">
+            {% for v, l in niveaux %}<option value="{{ v }}" {% if v == niveau %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Type de maintenance" %}</label>
+        <select name="type" class="border rounded px-3 py-2 w-full">
+            <option value="" {% if not type_maintenance %}selected{% endif %}>{% trans "Tous les types" %}</option>
+            {% for v, l in types %}<option value="{{ v }}" {% if v == type_maintenance %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Marque" %}</label>
+        <select name="marque" class="border rounded px-3 py-2 w-full">
+            <option value="">{% trans "Toutes les marques" %}</option>
+            {% for m in marques %}<option value="{{ m.pk }}" {% if m.pk|stringformat:"s" == marque_id %}selected{% endif %}>{{ m.nom_marque }}</option>{% endfor %}
+        </select>
+    </div>
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Modèle, génération, variante" %}</label>
+        <input type="text" name="q" value="{{ recherche }}" class="border rounded px-3 py-2 w-full" placeholder="{% trans 'Ex : Golf VII' %}">
+    </div>
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Période" %}</label>
+        <div class="flex gap-2">
+            <select name="de" class="border rounded px-2 py-2 w-full"><option value="">{% trans "Depuis" %}</option>{% for a in annees %}<option value="{{ a }}" {% if a == annee_min %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+            <select name="a" class="border rounded px-2 py-2 w-full"><option value="">{% trans "Jusqu'à" %}</option>{% for a in annees %}<option value="{{ a }}" {% if a == annee_max %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+        </div>
+    </div>
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Garantie constructeur" %}</label>
+        <select name="garantie" class="border rounded px-3 py-2 w-full">
+            <option value="tous" {% if garantie == "tous" %}selected{% endif %}>{% trans "Tous les véhicules" %}</option>
+            <option value="sous" {% if garantie == "sous" %}selected{% endif %}>{% trans "Sous garantie" %}</option>
+            <option value="hors" {% if garantie == "hors" %}selected{% endif %}>{% trans "Hors garantie" %}</option>
+        </select>
+    </div>
+    <div>
+        <label class="block text-sm font-semibold mb-1">{% trans "Durée de garantie (années)" %}</label>
+        <input type="number" name="duree" min="1" max="10" value="{{ annees_garantie }}" class="border rounded px-3 py-2 w-full">
+    </div>
+    <div class="flex gap-2">
+        <button type="submit" class="flex-1 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold">{% trans "Filtrer" %}</button>
+        <a href="{% url 'maintenance_externe:stats_prix_entretien' %}" class="flex-1 bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 font-semibold text-center">{% trans "Réinitialiser" %}</a>
+    </div>
+</form>
+
+{% with t=stats.total %}
+{% if t %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-blue-600">
+        <p class="text-sm text-gray-600">{% trans "Garage officiel – prix moyen" %}</p>
+        <p class="text-2xl font-bold">{% if t.officiel %}{{ t.officiel.moyenne|floatformat:"2g" }} €{% else %}—{% endif %}</p>
+        <p class="text-xs text-gray-500">{% if t.officiel %}{% blocktrans count n=t.officiel.n %}{{ n }} intervention{% plural %}{{ n }} interventions{% endblocktrans %}{% endif %}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-green-600">
+        <p class="text-sm text-gray-600">{% trans "Garage indépendant – prix moyen" %}</p>
+        <p class="text-2xl font-bold">{% if t.independant %}{{ t.independant.moyenne|floatformat:"2g" }} €{% else %}—{% endif %}</p>
+        <p class="text-xs text-gray-500">{% if t.independant %}{% blocktrans count n=t.independant.n %}{{ n }} intervention{% plural %}{{ n }} interventions{% endblocktrans %}{% endif %}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-purple-600">
+        <p class="text-sm text-gray-600">{% trans "Écart indépendant / officiel" %}</p>
+        <p class="text-2xl font-bold {% if t.ecart < 0 %}text-green-700{% elif t.ecart > 0 %}text-red-700{% endif %}">{% if t.ecart is not None %}{{ t.ecart|floatformat:"1" }} %{% else %}—{% endif %}</p>
+        <p class="text-xs text-gray-500">{% if t.economie is not None %}{% blocktrans with e=t.economie|floatformat:"2g" %}soit {{ e }} € par intervention{% endblocktrans %}{% endif %}</p>
+    </div>
+</div>
+{% endif %}
+{% endwith %}
+
+{% if graphique %}
+<div class="bg-white shadow-md rounded-lg p-4 mb-6">
+    <canvas id="graphique-prix" height="{% if graphique|length > 12 %}220{% else %}120{% endif %}"></canvas>
+</div>
+{% endif %}
+
+<div class="w-full overflow-x-auto bg-white shadow-md rounded-lg mb-4">
+<table id="table-prix" class="w-full table-auto border-collapse text-sm">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border px-3 py-2 text-left" rowspan="2">{% trans "Véhicule" %}</th>
+            <th class="border px-3 py-2 text-center bg-blue-50" colspan="4">{% trans "Garage officiel" %}</th>
+            <th class="border px-3 py-2 text-center bg-green-50" colspan="4">{% trans "Garage indépendant" %}</th>
+            <th class="border px-3 py-2 text-center" rowspan="2">{% trans "Écart" %}</th>
+        </tr>
+        <tr class="bg-gray-100">
+            <th class="border px-2 py-1 bg-blue-50">{% trans "Nb" %}</th>
+            <th class="border px-2 py-1 bg-blue-50">{% trans "Prix moyen" %}</th>
+            <th class="border px-2 py-1 bg-blue-50">{% trans "Pièces" %} / {% trans "M.-O." %}</th>
+            <th class="border px-2 py-1 bg-blue-50">{% trans "Min – max" %}</th>
+            <th class="border px-2 py-1 bg-green-50">{% trans "Nb" %}</th>
+            <th class="border px-2 py-1 bg-green-50">{% trans "Prix moyen" %}</th>
+            <th class="border px-2 py-1 bg-green-50">{% trans "Pièces" %} / {% trans "M.-O." %}</th>
+            <th class="border px-2 py-1 bg-green-50">{% trans "Min – max" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for l in stats.lignes %}
+        <tr>
+            <td class="border px-3 py-2 font-medium">{{ l.libelle }}</td>
+            {% if l.officiel %}
+                <td class="border px-2 py-2 text-right">{{ l.officiel.n }}</td>
+                <td class="border px-2 py-2 text-right font-semibold" data-order="{{ l.officiel.moyenne|stringformat:'s' }}">{{ l.officiel.moyenne|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-2 text-right text-xs">{{ l.officiel.pieces|floatformat:"0g" }} / {{ l.officiel.main_oeuvre|floatformat:"0g" }} €</td>
+                <td class="border px-2 py-2 text-right text-xs">{{ l.officiel.min|floatformat:"0g" }} – {{ l.officiel.max|floatformat:"0g" }} €</td>
+            {% else %}<td class="border px-2 py-2 text-center text-gray-400">0</td><td class="border px-2 py-2 text-center text-gray-400" data-order="-1">—</td><td class="border"></td><td class="border"></td>{% endif %}
+            {% if l.independant %}
+                <td class="border px-2 py-2 text-right">{{ l.independant.n }}{% if l.independant.estimes %} <span class="text-xs text-amber-600" title="{% trans 'Interventions non facturées : coût de revient utilisé' %}">({{ l.independant.estimes }}*)</span>{% endif %}</td>
+                <td class="border px-2 py-2 text-right font-semibold" data-order="{{ l.independant.moyenne|stringformat:'s' }}">{{ l.independant.moyenne|floatformat:"2g" }} €</td>
+                <td class="border px-2 py-2 text-right text-xs">{{ l.independant.pieces|floatformat:"0g" }} / {{ l.independant.main_oeuvre|floatformat:"0g" }} €</td>
+                <td class="border px-2 py-2 text-right text-xs">{{ l.independant.min|floatformat:"0g" }} – {{ l.independant.max|floatformat:"0g" }} €</td>
+            {% else %}<td class="border px-2 py-2 text-center text-gray-400">0</td><td class="border px-2 py-2 text-center text-gray-400" data-order="-1">—</td><td class="border"></td><td class="border"></td>{% endif %}
+            <td class="border px-2 py-2 text-right font-semibold {% if l.ecart < 0 %}text-green-700{% elif l.ecart > 0 %}text-red-700{% endif %}" data-order="{% if l.ecart is not None %}{{ l.ecart|stringformat:'s' }}{% else %}0{% endif %}">{% if l.ecart is not None %}{{ l.ecart|floatformat:"1" }} %{% else %}—{% endif %}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+<div class="text-xs text-gray-500 space-y-1 mb-8">
+    <p>{% blocktrans with s=stats.garantie.sous h=stats.garantie.hors i=stats.garantie.inconnu d=annees_garantie %}Interventions retenues : {{ s }} sous garantie, {{ h }} hors garantie, {{ i }} sans date de mise en circulation (garantie de {{ d }} an(s) à compter de la mise en circulation).{% endblocktrans %}</p>
+    <p>{% trans "* Interventions de l'atelier non facturées : le coût de revient (pièces au prix d'achat + main-d'œuvre) est utilisé à la place du prix facturé. Écart négatif : le garage indépendant est moins cher." %}</p>
+</div>
+
+<a href="{% url 'maintenance_externe:maintenance_externe_liste' %}" class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center mb-8">
+    {% trans "Retour aux maintenances externes" %}
+</a>
+
+{{ graphique|json_script:"donnees-prix" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('#table-prix').DataTable({
+        language: {
+            emptyTable: "{% trans 'Aucune intervention pour ces critères.' %}",
+            search: "{% trans 'Recherche globale :' %}",
+            lengthMenu: "{% trans 'Afficher _MENU_ éléments' %}",
+            info: "{% trans 'Affichage de _START_ à _END_ sur _TOTAL_ éléments' %}",
+            infoEmpty: "{% trans 'Aucune intervention pour ces critères.' %}",
+            zeroRecords: "{% trans 'Aucune intervention pour ces critères.' %}",
+            paginate: {first: "{% trans 'Premier' %}", last: "{% trans 'Dernier' %}", next: "{% trans 'Suivant' %}", previous: "{% trans 'Précédent' %}"}
+        },
+        autoWidth: false, order: [[0, "asc"]], pageLength: 25
+    });
+    const el = document.getElementById("graphique-prix");
+    if (!el || typeof Chart === "undefined") return;
+    const d = JSON.parse(document.getElementById("donnees-prix").textContent);
+    new Chart(el, {
+        type: "bar",
+        data: {
+            labels: d.map(x => x.libelle),
+            datasets: [
+                {label: "{% trans 'Garage officiel' %}", data: d.map(x => x.officiel), backgroundColor: "#2563eb"},
+                {label: "{% trans 'Garage indépendant' %}", data: d.map(x => x.independant), backgroundColor: "#16a34a"}
+            ]
+        },
+        options: {
+            indexAxis: d.length > 8 ? "y" : "x",
+            responsive: true,
+            plugins: {tooltip: {callbacks: {label: c => c.dataset.label + " : " + (c.raw == null ? "—" : c.raw.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €")}}},
+            scales: {x: {beginAtZero: true}, y: {beginAtZero: true}}
+        }
+    });
+});
+</script>
+{% endblock %}

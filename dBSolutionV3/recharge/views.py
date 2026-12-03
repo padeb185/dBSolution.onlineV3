@@ -237,6 +237,8 @@ def ajouter_recharge_all(request, exemplaire_id=None):
                 "voiture_exemplaire": exemplaire.pk,
                 "immatriculation": exemplaire.immatriculation,
             }
+        from fuel.cartes import initial_carte
+        initial = initial_carte(request, vehicules_societe, initial)
         form = ElectriciteForm(initial=initial, societe=societe)
 
     return render(request, "recharge/electricite_form.html", {

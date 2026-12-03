@@ -300,6 +300,16 @@
         <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
     </a>
     {% endif %}{% endif %}
+    {% if modules.energie %}
+    <!-- Utiliser une carte carburant / recharge (conducteurs) -->
+    <a href="{% url 'fuel:mes_cartes' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Mes cartes carburant / recharge" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Utiliser une carte : plein, recharge ou AdBlue" %}</p>
+        </div>
+        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Mes cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
+    </a>{% endif %}
 
     {% if modules.energie %}
     <!-- AdBlue -->

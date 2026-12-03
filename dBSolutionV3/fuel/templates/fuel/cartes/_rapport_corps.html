@@ -1,0 +1,68 @@
+{% load i18n %}
+<h2 class="titre">{% trans "Synthèse par carte" %}</h2>
+<table class="tbl">
+    <thead><tr>
+        <th>{% trans "Carte" %}</th><th>{% trans "Véhicule attribué" %}</th><th>{% trans "Titulaire" %}</th>
+        <th class="n">{% trans "Transactions" %}</th><th class="n">{% trans "Quantité" %}</th>
+        <th class="n">{% trans "HTVA" %}</th><th class="n">{% trans "TVA" %}</th><th class="n">{% trans "TVAC" %}</th>
+        <th>{% trans "Plafonds dépassés" %}</th><th class="n">{% trans "Relevés à payer" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for l in par_carte %}
+        <tr>
+            <td><strong>{{ l.carte.nom }}</strong>{% if l.carte.numero_fin %} •••• {{ l.carte.numero_fin }}{% endif %}<br><span class="petit">{{ l.carte.fournisseur.nom|default:"" }} · {{ l.carte.get_type_carte_display }}{% if not l.carte.actif %} · {% trans "inactive" %}{% endif %}</span></td>
+            <td>{{ l.carte.voiture_exemplaire.immatriculation|default:"—" }}</td>
+            <td>{% if l.carte.titulaire %}{{ l.carte.titulaire.prenom }} {{ l.carte.titulaire.nom }}{% else %}—{% endif %}</td>
+            <td class="n">{{ l.nb }}</td>
+            <td class="n">{% for u, q in l.quantite.items %}{{ q|floatformat:"-2g" }} {{ u }}{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+            <td class="n">{{ l.ht|floatformat:"2g" }}</td><td class="n">{{ l.tva|floatformat:"2g" }}</td><td class="n"><strong>{{ l.ttc|floatformat:"2g" }}</strong></td>
+            <td class="petit">
+                {% if l.depassements_jour %}<span class="alerte">{% blocktrans count n=l.depassements_jour|length %}{{ n }} jour au-dessus du plafond journalier{% plural %}{{ n }} jours au-dessus du plafond journalier{% endblocktrans %}</span><br>{% endif %}
+                {% for m, v in l.depassements_mois %}<span class="alerte">{{ m|date:"m/Y" }} : {{ v|floatformat:"2g" }} € / {{ l.carte.plafond_mensuel|floatformat:"0g" }} €</span><br>{% endfor %}
+                {% if not l.depassements_jour and not l.depassements_mois %}—{% endif %}
+            </td>
+            <td class="n">{% if l.carte.est_periodique %}{{ l.a_payer|floatformat:"2g" }}{% for r in l.releves %}<br><span class="petit">{{ r.debut|date:"d/m" }}→{{ r.fin|date:"d/m" }} : {% trans "prélèvement" %} {{ r.prelevement|date:"d/m/Y" }}</span>{% endfor %}{% else %}<span class="petit">{% trans "instantané" %}</span>{% endif %}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="10">{% trans "Aucune carte." %}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr class="gras">
+        <td colspan="3">{% trans "Total" %}</td><td class="n">{{ total.nb }}</td>
+        <td class="n">{% for u, q in total.quantite.items %}{{ q|floatformat:"-2g" }} {{ u }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+        <td class="n">{{ total.ht|floatformat:"2g" }}</td><td class="n">{{ total.tva|floatformat:"2g" }}</td><td class="n">{{ total.ttc|floatformat:"2g" }}</td>
+        <td></td><td class="n">{{ a_payer|floatformat:"2g" }}</td>
+    </tr></tfoot>
+</table>
+
+<div class="deux">
+    <div>
+        <h2 class="titre">{% trans "Par énergie" %}</h2>
+        <table class="tbl">
+            <thead><tr><th>{% trans "Énergie" %}</th><th class="n">{% trans "Transactions" %}</th><th class="n">{% trans "Quantité" %}</th><th class="n">{% trans "TVAC" %}</th></tr></thead>
+            <tbody>{% for nom, e in par_energie %}<tr><td>{{ nom }}</td><td class="n">{{ e.nb }}</td><td class="n">{% for u, q in e.quantite.items %}{{ q|floatformat:"-2g" }} {{ u }}{% endfor %}</td><td class="n">{{ e.ttc|floatformat:"2g" }}</td></tr>{% empty %}<tr><td colspan="4">—</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    <div>
+        <h2 class="titre">{% trans "Par mois" %}</h2>
+        <table class="tbl">
+            <thead><tr><th>{% trans "Mois" %}</th><th class="n">{% trans "Transactions" %}</th><th class="n">{% trans "HTVA" %}</th><th class="n">{% trans "TVAC" %}</th></tr></thead>
+            <tbody>{% for mois, m in par_mois %}<tr><td>{{ mois }}</td><td class="n">{{ m.nb }}</td><td class="n">{{ m.ht|floatformat:"2g" }}</td><td class="n">{{ m.ttc|floatformat:"2g" }}</td></tr>{% empty %}<tr><td colspan="4">—</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>
+
+<h2 class="titre">{% trans "Par véhicule" %}</h2>
+<table class="tbl">
+    <thead><tr><th>{% trans "Véhicule" %}</th><th>{% trans "Immatriculation" %}</th><th class="n">{% trans "Transactions" %}</th><th class="n">{% trans "Quantité" %}</th><th class="n">{% trans "HTVA" %}</th><th class="n">{% trans "TVAC" %}</th></tr></thead>
+    <tbody>{% for v in par_vehicule %}<tr><td>{{ v.vehicule }}</td><td>{{ v.immatriculation }}</td><td class="n">{{ v.nb }}</td><td class="n">{% for u, q in v.quantite.items %}{{ q|floatformat:"-2g" }} {{ u }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td><td class="n">{{ v.ht|floatformat:"2g" }}</td><td class="n">{{ v.ttc|floatformat:"2g" }}</td></tr>{% empty %}<tr><td colspan="6">—</td></tr>{% endfor %}</tbody>
+</table>
+
+{% if expirees or expirent or sans_carte.nb %}
+<h2 class="titre">{% trans "Points d'attention" %}</h2>
+<ul class="points">
+    {% for c in expirees %}<li class="alerte">{% blocktrans with n=c.nom d=c.date_expiration|date:"m/Y" %}Carte « {{ n }} » expirée depuis {{ d }} (toujours active).{% endblocktrans %}</li>{% endfor %}
+    {% for c in expirent %}<li>{% blocktrans with n=c.nom d=c.date_expiration|date:"m/Y" %}Carte « {{ n }} » : expire en {{ d }} (moins de 60 jours).{% endblocktrans %}</li>{% endfor %}
+    {% if sans_carte.nb %}<li>{% blocktrans with n=sans_carte.nb t=sans_carte.ttc|floatformat:"2g" %}{{ n }} dépense(s) d'énergie sans carte sur la période ({{ t }} € TVAC).{% endblocktrans %}</li>{% endif %}
+</ul>
+{% endif %}

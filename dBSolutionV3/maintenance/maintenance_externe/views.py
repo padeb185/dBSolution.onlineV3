@@ -251,3 +251,59 @@ def carrosserie_document(request, carrosserie_id, document):
     reponse["Content-Security-Policy"] = "default-src 'none'; sandbox"
     reponse["Cache-Control"] = "private, no-store"
     return reponse
+
+
+# ----------------------------------------------------------------------------------------------
+# Statistiques : prix moyen d'entretien, garage officiel / garage indépendant
+# ----------------------------------------------------------------------------------------------
+def _entier(valeur, defaut=None, mini=None, maxi=None):
+    try:
+        v = int(valeur)
+    except (TypeError, ValueError):
+        return defaut
+    if mini is not None and v < mini:
+        return defaut
+    if maxi is not None and v > maxi:
+        return defaut
+    return v
+
+
+@never_cache
+@login_required
+def stats_prix_entretien_view(request):
+    if not _autorise(request.user):
+        return _refus(request)
+    from django.utils import timezone
+    from maintenance.models import Maintenance
+    from voiture.voiture_marque.models import VoitureMarque
+    from .stats_prix import NIVEAUX, stats_prix_entretien
+
+    g = request.GET
+    annee = timezone.localdate().year
+    params = {
+        "niveau": g.get("niveau") if g.get("niveau") in NIVEAUX else "modele",
+        "type_maintenance": g.get("type", "entretien") if "type" in g else "entretien",
+        "marque_id": g.get("marque") or None,
+        "recherche": (g.get("q") or "").strip(),
+        "annee_min": _entier(g.get("de"), None, 1950, annee + 1),
+        "annee_max": _entier(g.get("a"), None, 1950, annee + 1),
+        "garantie": g.get("garantie") if g.get("garantie") in ("tous", "sous", "hors") else "tous",
+        "annees_garantie": _entier(g.get("duree"), 2, 1, 10),
+    }
+    if params["type_maintenance"] not in dict(Maintenance.TypeMaintenance.choices):
+        params["type_maintenance"] = ""
+    stats = stats_prix_entretien(request.user.societe, **params)
+    graphique = [
+        {"libelle": l["libelle"],
+         "officiel": float(l["officiel"]["moyenne"]) if l["officiel"] else None,
+         "independant": float(l["independant"]["moyenne"]) if l["independant"] else None}
+        for l in stats["lignes"] if l["officiel"] or l["independant"]
+    ][:30]
+    return render(request, "maintenance_externe/stats_prix_entretien.html", {
+        **params, "stats": stats, "graphique": graphique,
+        "marques": VoitureMarque.objects.order_by("nom_marque"),
+        "types": Maintenance.TypeMaintenance.choices,
+        "niveaux": [("marque", _("Marque")), ("modele", _("Modèle")), ("generation", _("Génération / phase")),
+                    ("variante", _("Variante"))],
+        "annees": range(annee, annee - 15, -1),
+    })

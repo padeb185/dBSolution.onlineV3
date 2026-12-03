@@ -273,6 +273,8 @@ def ajouter_adblue_all(request, exemplaire_id=None):
 
             }
 
+        from fuel.cartes import initial_carte
+        initial = initial_carte(request, vehicules_societe, initial)
         form = AdBlueForm(initial=initial)
 
     return render(request, "adblue/adblue_form.html", {

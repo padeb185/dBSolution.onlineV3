@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Mes cartes carburant / recharge" %}{% endblock %}
+{% block content %}
+<div class="p-4 w-full max-w-3xl mx-auto">
+    <h1 class="text-2xl font-bold flex items-center gap-3 mb-2">
+        <img src="{% static 'icons/carte_carburant.png' %}" alt="" class="w-14 h-14">
+        {% trans "Mes cartes carburant / recharge" %}
+    </h1>
+    <p class="text-gray-600 text-sm mb-6">{% trans "Choisissez la carte utilisée à la pompe ou à la borne : le plein, la recharge ou l'AdBlue est enregistré avec la carte, pour le bon véhicule." %}</p>
+    {% include "partials/messages.html" %}
+
+    <div class="flex flex-col gap-4">
+    {% for c in cartes %}
+        <div class="bg-white shadow-md rounded-xl p-4 border-l-8 {% if c.type_carte == 'RECHARGE' %}border-green-500{% elif c.type_carte == 'MIXTE' %}border-purple-500{% else %}border-blue-600{% endif %}">
+            <div class="flex justify-between items-start gap-3">
+                <div>
+                    <p class="text-lg font-bold">{{ c.nom }}{% if c.numero_fin %} <span class="font-mono text-gray-500">•••• {{ c.numero_fin }}</span>{% endif %}</p>
+                    <p class="text-sm text-gray-600">{{ c.fournisseur.nom|default:"" }} · {{ c.get_type_carte_display }}</p>
+                    <div class="mt-2">{% if c.voiture_exemplaire %}{% include "maintenance/partials/plaque.html" with exemplaire=c.voiture_exemplaire taille="petite" %}{% else %}<span class="text-sm text-gray-500">{% trans "Tous les véhicules" %}</span>{% endif %}</div>
+                </div>
+                <a href="{% url 'fuel:carte_utiliser' c.pk %}" class="shrink-0 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg font-semibold text-center">{% trans "Utiliser" %}</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-3 text-sm">
+                <div class="bg-gray-50 rounded p-2"><p class="text-gray-500">{% trans "Aujourd'hui" %}</p><p class="font-semibold">{{ c.total_jour|floatformat:"2g" }} €{% if c.reste_jour is not None %} <span class="text-xs {% if c.reste_jour < 0 %}text-red-700{% else %}text-gray-500{% endif %}">({% trans "reste" %} {{ c.reste_jour|floatformat:"2g" }} €)</span>{% endif %}</p></div>
+                <div class="bg-gray-50 rounded p-2"><p class="text-gray-500">{% trans "Mois en cours" %}</p><p class="font-semibold">{{ c.total_mois|floatformat:"2g" }} €{% if c.reste_mois is not None %} <span class="text-xs {% if c.reste_mois < 0 %}text-red-700{% else %}text-gray-500{% endif %}">({% trans "reste" %} {{ c.reste_mois|floatformat:"2g" }} €)</span>{% endif %}</p></div>
+            </div>
+            {% if c.dernieres %}
+            <ul class="mt-3 text-xs text-gray-600 space-y-1">
+                {% for o in c.dernieres %}<li>{{ o.date|date:"d/m" }} · {{ o.categorie_label }} · {{ o.immatriculation }} · {{ o.quantite|floatformat:"-2g" }} {{ o.unite }} · <strong>{{ o.ttc|floatformat:"2g" }} €</strong></li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if c.date_expiration %}<p class="text-xs text-gray-500 mt-2">{% trans "Expire" %} {{ c.date_expiration|date:"m/Y" }}</p>{% endif %}
+        </div>
+    {% empty %}
+        <div class="bg-white shadow rounded-lg p-6 text-gray-600">{% trans "Aucune carte disponible : aucune carte active ne vous est attribuée." %}</div>
+    {% endfor %}
+    </div>
+
+    {% if gestion %}
+    <a href="{% url 'fuel:cartes_liste' %}" class="block w-full bg-gray-200 hover:bg-gray-300 px-5 py-3 rounded font-semibold text-center mt-6">{% trans "Gestion des cartes" %}</a>
+    {% endif %}
+</div>
+{% endblock %}

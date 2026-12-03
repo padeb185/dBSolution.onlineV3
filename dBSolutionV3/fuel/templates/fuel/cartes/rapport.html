@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Rapport des cartes carburant / recharge" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full max-w-7xl mx-auto">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            <img src="{% static 'icons/carte_carburant.png' %}" alt="" class="w-16 h-16">
+            {% trans "Rapport des cartes carburant / recharge" %}
+        </h1>
+        <div class="flex gap-2">
+            <a href="{% url 'fuel:cartes_liste' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Toutes les cartes" %}</a>
+            <a href="?{{ request.GET.urlencode }}&export=csv" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded font-semibold">CSV</a>
+            <a href="?{{ request.GET.urlencode }}&export=pdf" target="_blank" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">PDF</a>
+        </div>
+    </div>
+
+    <form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Du" %}</label><input type="date" name="debut" value="{{ debut|date:'Y-m-d' }}" class="border rounded px-3 py-2 w-full"></div>
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Au" %}</label><input type="date" name="fin" value="{{ fin|date:'Y-m-d' }}" class="border rounded px-3 py-2 w-full"></div>
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Carte" %}</label>
+            <select name="carte" class="border rounded px-3 py-2 w-full"><option value="">{% trans "Toutes les cartes" %}</option>{% for c in toutes_cartes %}<option value="{{ c.pk }}" {% if c.pk|stringformat:"s" == carte_id %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Type" %}</label>
+            <select name="type" class="border rounded px-3 py-2 w-full"><option value="">{% trans "Tous les types" %}</option>{% for v, l in types %}<option value="{{ v }}" {% if v == type_carte %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Afficher" %}</button>
+    </form>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Dépenses TVAC" %}</p><p class="text-2xl font-bold">{{ total.ttc|floatformat:"2g" }} €</p><p class="text-xs text-gray-500">{{ total.nb }} {% trans "transactions" %}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "TVA" %}</p><p class="text-2xl font-bold">{{ total.tva|floatformat:"2g" }} €</p><p class="text-xs text-gray-500">{% trans "HTVA" %} {{ total.ht|floatformat:"2g" }} €</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Relevés à payer" %}</p><p class="text-2xl font-bold {% if a_payer > 0 %}text-orange-600{% endif %}">{{ a_payer|floatformat:"2g" }} €</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Dépenses sans carte" %}</p><p class="text-2xl font-bold">{{ sans_carte.ttc|floatformat:"2g" }} €</p><p class="text-xs text-gray-500">{{ sans_carte.nb }} {% trans "transactions" %}</p></div>
+    </div>
+
+    <div class="rapport bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        {% include "fuel/cartes/_rapport_corps.html" %}
+    </div>
+</div>
+<style>
+.rapport .titre { font-size: 1.1rem; font-weight: 600; margin: 1.2rem 0 .5rem; }
+.rapport .tbl { width: 100%; border-collapse: collapse; font-size: .875rem; margin-bottom: .5rem; }
+.rapport .tbl th, .rapport .tbl td { border: 1px solid #e5e7eb; padding: .35rem .6rem; vertical-align: top; text-align: left; }
+.rapport .tbl th { background: #f3f4f6; }
+.rapport .tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rapport .tbl tfoot td, .rapport .gras td { font-weight: 700; background: #f9fafb; }
+.rapport .petit { font-size: .75rem; color: #6b7280; }
+.rapport .alerte { color: #b91c1c; font-weight: 600; }
+.rapport .deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.rapport .points { list-style: disc; margin-left: 1.5rem; font-size: .9rem; }
+</style>
+{% endblock %}

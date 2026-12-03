@@ -35,6 +35,9 @@ urlpatterns = [
     # Cartes carburant / recharge
     path("cartes/", views_cartes.cartes_liste, name="cartes_liste"),
     path("cartes/ajouter/", views_cartes.carte_ajouter, name="carte_ajouter"),
+    path("cartes/mes-cartes/", views_cartes.mes_cartes, name="mes_cartes"),
+    path("cartes/rapport/", views_cartes.cartes_rapport, name="cartes_rapport"),
+    path("cartes/<int:pk>/utiliser/", views_cartes.carte_utiliser, name="carte_utiliser"),
     path("cartes/<int:pk>/", views_cartes.carte_detail, name="carte_detail"),
     path("cartes/<int:pk>/modifier/", views_cartes.carte_modifier, name="carte_modifier"),
 

@@ -102,3 +102,28 @@ class CarteCarburantForm(forms.ModelForm):
         if cleaned.get("mode_paiement") == "INSTANTANE":
             cleaned["delai_paiement_jours"] = 0
         return cleaned
+
+
+def initial_carte(request, vehicules, initial):
+    """
+    Saisie lancée depuis « Utiliser une carte » (?carte=<id>&exemplaire=<uuid>) : carte et véhicule pré-remplis.
+    La carte doit appartenir à la société ; le véhicule attribué à la carte est prioritaire.
+    """
+    carte_id = request.GET.get("carte")
+    if not carte_id or not str(carte_id).isdigit():
+        return initial
+    carte = CarteCarburant.objects.filter(pk=carte_id, societe=request.user.societe, actif=True).first()
+    if carte is None:
+        return initial
+    initial = dict(initial, carte=carte.pk)
+    vehicule = None
+    if carte.voiture_exemplaire_id:
+        vehicule = vehicules.filter(pk=carte.voiture_exemplaire_id).first()
+    elif request.GET.get("exemplaire") and not initial.get("voiture_exemplaire"):
+        try:
+            vehicule = vehicules.filter(pk=request.GET["exemplaire"]).first()
+        except (ValueError, Exception):
+            vehicule = None
+    if vehicule is not None:
+        initial.update(voiture_exemplaire=vehicule.pk, immatriculation=vehicule.immatriculation)
+    return initial

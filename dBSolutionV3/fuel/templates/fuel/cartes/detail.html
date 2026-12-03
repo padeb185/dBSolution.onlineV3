@@ -12,6 +12,8 @@
         </h1>
         <div class="flex gap-2">
             <a href="{% url 'fuel:cartes_liste' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Toutes les cartes" %}</a>
+            {% if carte.actif and not carte.est_expiree %}<a href="{% url 'fuel:carte_utiliser' carte.pk %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">{% trans "Utiliser la carte" %}</a>{% endif %}
+            <a href="{% url 'fuel:cartes_rapport' %}?carte={{ carte.pk }}" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">{% trans "Rapport" %}</a>
             <a href="{% url 'fuel:carte_modifier' carte.pk %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Modifier" %}</a>
         </div>
     </div>
