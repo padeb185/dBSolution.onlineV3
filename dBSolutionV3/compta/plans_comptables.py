@@ -9,6 +9,7 @@ converties dans le plan comptable national du pays de la société :
     DE → SKR03 (DATEV Standardkontenrahmen 03, le plus répandu dans les PME et garages)
     FR → PCG (Plan comptable général, règlement ANC n° 2014-03), comptes à 6 chiffres
     US → plan de comptes US GAAP à 4 chiffres (pas de plan officiel ; sales tax par État)
+    GB → nominal codes UK à 4 chiffres (numérotation Sage 50 usuelle)
 
     from compta.plans_comptables import convertir_ecritures, plan_du_pays
     E = convertir_ecritures(E, "DE")   # e["compte"] devient le compte SKR03, e["compte_pcmn"] garde l'origine
@@ -336,11 +337,120 @@ USGAAP_DEFAUT = [
     ("70", ("4000", "Sales Revenue")), ("7", ("7000", "Other Income")),
 ]
 
+# PCMN (interne) → (nominal code, intitulé anglais) – Royaume-Uni : nominal codes à 4 chiffres selon la
+# numérotation usuelle de Sage 50 (0000–0999 immobilisations, 1000–1099 stock, 1100–1199 débiteurs,
+# 1200–1299 banque, 2100–2399 dettes, 3000–3099 capitaux, 4000–4999 ventes, 5000–5999 achats,
+# 6000–6999 coûts directs, 7000–8999 frais généraux). Pas de plan officiel : à valider par l'accountant.
+# Caisse : 1300–1399 (Petty Cash) ; banques : 1200, 1201, 1202…
+UKGAAP = {
+    # Capital and reserves, long-term liabilities
+    "100000": ("3000", "Ordinary Shares"),
+    "130000": ("3100", "Reserves"),
+    "140000": ("3200", "Profit and Loss Account"),
+    "170000": ("2300", "Loans"),
+    "172000": ("2310", "Hire Purchase / Finance Leases"),
+    "173000": ("2300", "Loans"),
+    # Fixed assets (x9 → depreciation)
+    "200000": ("0060", "Intangible Assets"),
+    "210000": ("0070", "Computer Software"),
+    "220000": ("0010", "Freehold Property"),
+    "221000": ("0010", "Freehold Property"),
+    "221900": ("0012", "Freehold Property Depreciation"),
+    "230000": ("0020", "Plant and Machinery"),
+    "230900": ("0021", "Plant and Machinery Depreciation"),
+    "235500": ("0020", "Plant and Machinery"),
+    "240000": ("0030", "Office Equipment"),
+    "240900": ("0031", "Office Equipment Depreciation"),
+    "241000": ("0050", "Motor Vehicles"),
+    "241900": ("0051", "Motor Vehicles Depreciation"),
+    "252000": ("0055", "Motor Vehicles (Hire Purchase / Finance Lease)"),
+    "252900": ("0056", "Motor Vehicles (Hire Purchase) Depreciation"),
+    "260000": ("0040", "Furniture and Fixtures"),
+    "260900": ("0041", "Furniture and Fixtures Depreciation"),
+    "280000": ("0090", "Investments"),
+    # Stock
+    "340000": ("1001", "Stock"),
+    # Debtors and creditors
+    "400000": ("1100", "Debtors Control Account"),
+    "404000": ("1104", "Accrued Income"),
+    "411000": ("2201", "Purchase Tax Control Account (VAT input)"),
+    "416000": ("1102", "Other Debtors"),
+    "416100": ("1102", "Other Debtors"),
+    "430000": ("2320", "Bank Overdraft and Short-term Loans"),
+    "440000": ("2100", "Creditors Control Account"),
+    "451000": ("2200", "Sales Tax Control Account (VAT output)"),
+    "453000": ("2210", "P.A.Y.E."),
+    "454000": ("2211", "National Insurance"),
+    "454100": ("2211", "National Insurance"),
+    "455000": ("2220", "Net Wages"),
+    "456000": ("2109", "Accruals"),
+    "459000": ("2230", "Pension Fund"),
+    "460000": ("2105", "Deposits Received"),
+    "480000": ("2102", "Other Creditors"),
+    "489000": ("2102", "Other Creditors"),
+    "490000": ("1103", "Prepayments"),
+    "492000": ("2109", "Accruals"),
+    "499000": ("9998", "Suspense Account"),
+    # Bank and cash (sub-accounts: see TRESORERIE)
+    "550000": ("1200", "Bank Current Account"),
+    "570000": ("1300", "Petty Cash"),
+    "580000": ("9997", "Funds in Transit"),
+    # Purchases and overheads
+    "600000": ("5000", "Materials Purchased"),
+    "604000": ("5000", "Materials Purchased"),
+    "604100": ("5000", "Materials Purchased"),
+    "609400": ("5201", "Stock Movement"),
+    "610000": ("8250", "Sundry Expenses"),
+    "612700": ("7300", "Fuel and Oil (Motor)"),
+    "612710": ("7300", "Fuel and Oil (Motor)"),
+    "612720": ("7300", "Fuel and Oil (Motor)"),
+    "612730": ("7301", "Repairs and Servicing (Motor)"),
+    "612740": ("7301", "Repairs and Servicing (Motor)"),
+    "612750": ("7303", "Vehicle Insurance"),
+    "612400": ("7305", "Vehicle Leasing"),
+    "613000": ("6000", "Subcontracted Labour"),
+    "618000": ("7001", "Directors Salaries"),
+    "620200": ("7000", "Gross Wages"),
+    "620300": ("7000", "Gross Wages"),
+    "621000": ("7006", "Employers N.I."),
+    "625000": ("7004", "Holiday Pay Accrual"),
+    "630200": ("8000", "Depreciation"),
+    "640000": ("8204", "Taxes and Licences"),
+    "650000": ("7900", "Bank Interest Paid"),
+    "663000": ("8005", "Loss on Disposal of Fixed Assets"),
+    "670000": ("9000", "Corporation Tax"),
+    # Sales and other income
+    "700000": ("4000", "Sales"),
+    "700100": ("4000", "Sales"),
+    "700200": ("4000", "Sales"),
+    "700300": ("4000", "Sales"),
+    "740000": ("4903", "Insurance Claims"),
+    "750000": ("4906", "Interest Received"),
+    "763000": ("4910", "Profit on Disposal of Fixed Assets"),
+}
+
+UKGAAP_DEFAUT = [
+    ("10", ("3000", "Ordinary Shares")), ("13", ("3100", "Reserves")),
+    ("14", ("3200", "Profit and Loss Account")), ("16", ("2400", "Provisions for Liabilities")),
+    ("17", ("2300", "Loans")), ("2", ("0080", "Other Fixed Assets")),
+    ("3", ("1001", "Stock")), ("40", ("1100", "Debtors Control Account")),
+    ("41", ("1102", "Other Debtors")), ("44", ("2100", "Creditors Control Account")),
+    ("45", ("2230", "Pension Fund")), ("4", ("2102", "Other Creditors")),
+    ("55", ("1200", "Bank Current Account")), ("57", ("1300", "Petty Cash")), ("5", ("9997", "Funds in Transit")),
+    ("60", ("5000", "Materials Purchased")), ("61", ("8250", "Sundry Expenses")),
+    ("62", ("7000", "Gross Wages")), ("63", ("8000", "Depreciation")),
+    ("64", ("8204", "Taxes and Licences")), ("65", ("7900", "Bank Interest Paid")),
+    ("66", ("8250", "Sundry Expenses")), ("67", ("9000", "Corporation Tax")),
+    ("70", ("4000", "Sales")), ("7", ("4900", "Miscellaneous Income")),
+]
+
 PLANS = {
     "DE": {"code": "SKR03", "nom": _("SKR03 (DATEV Standardkontenrahmen 03)"), "comptes": SKR03, "defaut": SKR03_DEFAUT,
            "conseil": _("Steuerberater"), "plages": _("Kasse 1000–1099, Bank 1200–1299")},
     "FR": {"code": "PCG", "nom": _("PCG (Plan comptable général – ANC 2014-03)"), "comptes": PCG, "defaut": PCG_DEFAUT,
            "conseil": _("expert-comptable"), "plages": _("Caisse 530000–539990, Banque 512000–512990")},
+    "GB": {"code": "UKGAAP", "nom": _("Nominal codes UK (Sage 50)"), "comptes": UKGAAP, "defaut": UKGAAP_DEFAUT,
+           "conseil": _("accountant (ACCA / ICAEW)"), "plages": _("Bank 1200–1299, Petty Cash 1300–1399")},
     "US": {"code": "USGAAP", "nom": _("US GAAP (plan de comptes à 4 chiffres)"), "comptes": USGAAP,
            "defaut": USGAAP_DEFAUT, "conseil": _("CPA (Certified Public Accountant)"),
            "plages": _("Cash on Hand 1000–1089, Bank 1100–1189")},
@@ -360,6 +470,7 @@ TRESORERIE = {
     "DE": {"55": ("12", "Bank", 4), "57": ("10", "Kasse", 4)},
     "FR": {"55": ("512", "Banque", 6), "57": ("530", "Caisse", 6)},
     "US": {"55": ("11", "Bank", 4), "57": ("10", "Cash on Hand", 4)},
+    "GB": {"55": ("12", "Bank", 4), "57": ("13", "Petty Cash", 4)},
 }
 
 # Compte national → PCMN interne quand plusieurs comptes PCMN partagent le même compte national
@@ -376,7 +487,13 @@ USGAAP_INVERSE_PREFERE = {
     "3200": "140000", "2700": "173000", "1400": "416000", "2120": "454000", "2500": "480000",
     "5000": "600000", "6300": "612700", "6310": "612730", "4000": "700000",
 }
-INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE}
+UKGAAP_INVERSE_PREFERE = {
+    "3200": "140000", "2300": "173000", "0010": "221000", "0020": "230000", "1102": "416000", "2211": "454000",
+    "2109": "492000", "2102": "480000", "5000": "600000", "7300": "612700", "7301": "612730", "7000": "620200",
+    "4000": "700000",
+}
+INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE,
+                   "UKGAAP": UKGAAP_INVERSE_PREFERE}
 
 
 def _tresorerie_national(compte_pcmn, pays):
@@ -472,6 +589,6 @@ def comptes_proposes(comptes_pcmn, pays):
 
 
 def code_plan(pays):
-    """'SKR03' (Allemagne), 'PCG' (France), 'USGAAP' (États-Unis) ou 'PCMN'."""
+    """'SKR03' (DE), 'PCG' (FR), 'UKGAAP' (GB), 'USGAAP' (US) ou 'PCMN'."""
     plan = plan_du_pays(pays)
     return plan["code"] if plan else "PCMN"

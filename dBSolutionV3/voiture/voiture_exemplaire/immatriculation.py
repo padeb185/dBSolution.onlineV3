@@ -95,6 +95,31 @@ FORMATS = {
         (_("Actuel (AB12 CDE)"), _rx(r"([A-Z]{2}\d{2})" + S + r"([A-Z]{3})"), "{0} {1}"),
         (_("Préfixe (A123 BCD)"), _rx(r"([A-Z]\d{1,3})" + S + r"([A-Z]{3})"), "{0} {1}"),
         (_("Suffixe (ABC 123D)"), _rx(r"([A-Z]{3})" + S + r"(\d{1,3}[A-Z])"), "{0} {1}"),
+        (_("Irlande du Nord (ABZ 1234)"), _rx(r"(?=[A-Z]*[IZ])([A-Z]{2,3})" + S + r"(\d{1,4})"), "{0} {1}"),
+    ],
+    # Grèce : 3 lettres communes aux alphabets grec et latin + 4 chiffres (les lettres grecques saisies sont converties)
+    "Grèce": [
+        (_("Standard (ABE-1234)"), _rx(r"([ABEZHIKMNOPTYX]{3})" + S + r"(\d{4})"), "{0}-{1}"),
+    ],
+    # Monaco : 4 caractères, bleu sur blanc (lettre + 3 chiffres, 4 chiffres, 3 chiffres + lettre)
+    "Monaco": [
+        (_("Lettre + 3 chiffres (A123)"), _rx(r"([A-Z]\d{3})"), "{0}"),
+        (_("4 chiffres (1234)"), _rx(r"(\d{4})"), "{0}"),
+        (_("3 chiffres + lettre (123A)"), _rx(r"(\d{3}[A-Z])"), "{0}"),
+        (_("2 lettres + 2 chiffres (AB12)"), _rx(r"([A-Z]{2}\d{2})"), "{0}"),
+    ],
+    # Canada : format propre à chaque province (Ontario ABCD 123, Québec ABC 12D, Alberta ABC-1234…)
+    "Canada": [
+        (_("Standard (ABCD 123)"), _rx(r"([A-Z0-9]{2,4})" + S + r"([A-Z0-9]{2,4})"), "{0} {1}"),
+        (_("Bloc unique (ABC123)"), _rx(r"([A-Z0-9]{2,8})"), "{0}"),
+    ],
+    # Mexique : NOM-001-SCT-2-2016 (AAA-000-A depuis 2016), anciens formats et Ciudad de México
+    "Mexique": [
+        (_("Actuel (ABC-123-D)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})" + S + r"([A-Z])"), "{0}-{1}-{2}"),
+        (_("Ancien (ABC-12-34)"), _rx(r"([A-Z]{3})" + S + r"(\d{2})" + S + r"(\d{2})"), "{0}-{1}-{2}"),
+        (_("Ancien (ABC-123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}"),
+        (_("Ciudad de México (A12-BCD)"), _rx(r"([A-Z]\d{2})" + S + r"([A-Z]{3})"), "{0}-{1}"),
+        (_("Ciudad de México (123-ABC)"), _rx(r"(\d{3})" + S + r"([A-Z]{3})"), "{0}-{1}"),
     ],
     "Suisse": [
         (_("Standard (ZH 123456)"), _rx(r"([A-Z]{2})" + S + r"(\d{1,6})"), "{0} {1}"),
@@ -109,9 +134,13 @@ FORMATS = {
 _GENERIQUE = re.compile(r"^[A-Z0-9ÄÖÜÅÆØ]+([ -][A-Z0-9ÄÖÜÅÆØ]+)*$")
 
 
+# Lettres grecques de même forme que les lettres latines (plaques grecques)
+_GREC_LATIN = str.maketrans("ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ", "ABEZHIKMNOPTYX")
+
+
 def normaliser_saisie(valeur):
-    """Majuscules + séparateurs ramenés à un espace simple."""
-    return _SEPARATEURS.sub(" ", (valeur or "").strip().upper()).strip()
+    """Majuscules + séparateurs ramenés à un espace simple ; lettres grecques homoglyphes → latines."""
+    return _SEPARATEURS.sub(" ", (valeur or "").strip().upper().translate(_GREC_LATIN)).strip()
 
 
 def exemples(pays):

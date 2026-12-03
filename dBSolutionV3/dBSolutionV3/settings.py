@@ -274,6 +274,7 @@ TENANT_APPS = (
     'voiture.voiture_exemplaire',
     'voiture.voiture_freins_av',
     'voiture.voiture_freins_ar',
+    'voiture.voiture_freins_tambours',
     'voiture.voiture_jantes',
     'voiture.voiture_remorque',
     'voiture.voiture_vente',

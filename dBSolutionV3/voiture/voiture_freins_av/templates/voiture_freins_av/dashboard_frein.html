@@ -34,6 +34,18 @@
     <img src="{% static 'icons/disque-de-frein.png' %}" alt="Freins arrières" style="width:60px; height:60px;">
   </a>
 
+  <!-- Carte Freins à tambours -->
+  <a href="{% url 'voiture_freins_tambours:tambours_list' %}"
+     class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+    <div>
+      <h2 class="text-lg font-semibold mb-1">{% trans "Freins à tambours" %}</h2>
+      <p class="text-gray-600 text-sm">
+        {% trans "Nombre total :" %} <span class="font-bold">{{ total_tambours }}</span>
+      </p>
+    </div>
+    <img src="{% static 'icons/tambour-de-frein.png' %}" alt="{% trans 'Tambours' %}" style="width:60px; height:60px;">
+  </a>
+
 </div>
 <br>
 <br>

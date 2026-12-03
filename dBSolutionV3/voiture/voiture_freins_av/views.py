@@ -157,6 +157,7 @@ def dashboard_frein_view(request):
     # --- Stats initialisées à zéro ---
     total_freins = 0
     total_freins_ar = 0
+    total_tambours = 0
 
 
     freins = freins_ar = []
@@ -171,6 +172,8 @@ def dashboard_frein_view(request):
             # Totaux
             total_freins = freins.count()
             total_freins_ar = freins_ar.count()
+            from voiture.voiture_freins_tambours.models import VoitureFreinsTambour
+            total_tambours = VoitureFreinsTambour.objects.filter(societe=societe).count()
 
     else:
         freins = []
@@ -181,6 +184,7 @@ def dashboard_frein_view(request):
 
         'total_freins': total_freins,
         'total_freins_ar': total_freins_ar,
+        'total_tambours': total_tambours,
 
 
 

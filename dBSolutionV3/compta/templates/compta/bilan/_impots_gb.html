@@ -1,0 +1,27 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "CORPORATION TAX ET VAT – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Limited company, exercice de 12 mois, sans associated companies. Les sole traders et partnerships ne paient pas la Corporation Tax : le bénéfice est soumis à l'impôt sur le revenu des associés." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / barème" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">Profit (loss) before taxation</td><td></td><td class="n">{{ impots_gb.avant_impots|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">Corporation Tax{% if impots_gb.regime == "small" %} – small profits rate{% elif impots_gb.regime == "marginal" %} – main rate with marginal relief{% else %} – main rate{% endif %}</td>
+                <td>{% blocktrans with r=impots_gb.taux_reduit|floatformat:"0" m=impots_gb.taux_normal|floatformat:"0" b=impots_gb.seuil_bas|floatformat:"0g" h=impots_gb.seuil_haut|floatformat:"0g" %}{{ r }} % jusqu'à {{ b }} £, {{ m }} % au-delà de {{ h }} £{% endblocktrans %}</td>
+                <td class="n">{{ impots_gb.corporation_tax|floatformat:"2g" }}</td></tr>
+            {% if impots_gb.marginal_relief %}<tr class="niv-2"><td class="lib">{% trans "dont marginal relief déduite (3/200 × (250 000 £ − bénéfice))" %}</td><td></td><td class="n">−{{ impots_gb.marginal_relief|floatformat:"2g" }}</td></tr>{% endif %}
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_gb.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_gb.corporation_tax|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Corporation Tax comptabilisée (nominal 9000)" %}</td><td></td><td class="n">{{ impots_gb.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <div class="p-3 text-sm text-gray-700 space-y-1">
+        <p>{% blocktrans with t=impots_gb.vat_taux|floatformat:"0" s=impots_gb.vat_seuil|floatformat:"0g" %}VAT : taux standard {{ t }} % ; immatriculation obligatoire au-delà de {{ s }} £ de chiffre d'affaires taxable sur 12 mois glissants.{% endblocktrans %}
+        {% if impots_gb.vat_obligatoire %}<strong>{% trans "Le turnover de l'exercice dépasse ce seuil." %}</strong>{% endif %}</p>
+        <p class="text-xs text-gray-500">{% trans "Taux de l'exercice financier 2026 (1er avril 2026 – 31 mars 2027) appliqués à l'année civile, sans ajustements fiscaux (capital allowances, réintégrations), ni pertes reportées. Source : gov.uk (Corporation Tax rates and allowances, VAT registration)." %}</p>
+    </div>
+</div>

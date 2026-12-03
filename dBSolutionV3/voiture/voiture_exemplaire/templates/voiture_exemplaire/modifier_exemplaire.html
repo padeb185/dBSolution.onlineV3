@@ -69,7 +69,7 @@
                 {% if field.name == "immatriculation" %}
                     <p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p>
                 {% endif %}
-                {% if field.help_text and field.name == "comte_us" %}
+                {% if field.help_text and field.name == "comte_us" or field.help_text and field.name == "region_plaque" %}
                     <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
                 {% endif %}
 
@@ -535,6 +535,27 @@ document.addEventListener("DOMContentLoaded", function () {
     pays.addEventListener("change", afficher);
     etat.addEventListener("change", remplir);
     afficher();
+});
+</script>
+<script>
+/* Plaques Canada / Mexique : province ou État visible seulement pour ces pays ; liste selon le pays */
+document.addEventListener("DOMContentLoaded", function () {
+    const pays = document.getElementById("id_pays");
+    const region = document.getElementById("id_region_plaque");
+    if (!pays || !region) return;
+    const bloc = document.getElementById("champ-region_plaque");
+    let regions = {};
+    try { regions = JSON.parse(region.dataset.regions || "{}"); } catch (e) {}
+    function maj() {
+        const liste = regions[pays.value];
+        if (bloc) bloc.style.display = liste ? "" : "none";
+        const garde = region.value;
+        region.innerHTML = "";
+        region.add(new Option("—", ""));
+        (liste || []).forEach(function (r) { region.add(new Option(r[1], r[0], false, r[0] === garde)); });
+    }
+    pays.addEventListener("change", maj);
+    maj();
 });
 </script>
 {% endblock %}

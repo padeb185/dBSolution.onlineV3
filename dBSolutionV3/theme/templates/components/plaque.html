@@ -1,5 +1,5 @@
 {% load i18n %}
-{# Paramètres : code, fond, texte, bordure, etoiles ("non" pour masquer les étoiles UE), drapeau ("suisse" : croix suisse à la place du drapeau européen), taille ("petite" pour les listes, "grande" pour voiture_exemplaire) #}
+{# Paramètres : code, fond, texte, bordure, etoiles ("non" pour masquer les étoiles UE), drapeau ("suisse" : croix suisse à la place du drapeau européen ; "uk" : Union Jack au-dessus de « UK »), bande_droite ("oui" : bande bleue à droite, Italie), taille ("petite" pour les listes, "grande" pour voiture_exemplaire) #}
 <div class="{% if taille == 'petite' %}h-8 w-[170px] max-w-[170px]{% elif taille == 'grande' %}mb-4 h-12 w-[240px] max-w-[240px]{% else %}mb-4 h-10 w-[200px] max-w-[200px]{% endif %} flex shrink-0 items-stretch overflow-hidden rounded-md border-2 {{ bordure|default:'border-black' }} {{ fond|default:'bg-white' }} font-[Arial] shadow-sm"
      role="img" aria-label="{% trans 'Plaque d’immatriculation' %} {% firstof immat_plaque exemplaire.immatriculation %}">
 
@@ -13,6 +13,18 @@
             <rect x="7" y="14.25" width="18" height="5.5" fill="#FFFFFF"/>
         </svg>
         {% if code %}<span class="{% if taille == 'petite' %}text-[8px]{% elif taille == 'grande' %}text-[11px]{% else %}text-[9px]{% endif %} font-bold leading-none">{{ code }}</span>{% endif %}
+    </div>
+    {% elif drapeau == "uk" %}
+    {# Royaume-Uni : identifiant « UK » sous l'Union Jack (depuis 2021), bande blanche #}
+    <div class="flex {% if taille == 'petite' %}w-6{% elif taille == 'grande' %}w-9{% else %}w-7{% endif %} shrink-0 flex-col items-center justify-center gap-0.5" style="background:#FFFFFF; border-right:1px solid #D1D5DB; width:{% if taille == 'petite' %}24px{% elif taille == 'grande' %}36px{% else %}28px{% endif %}; flex-shrink:0;">
+        <svg viewBox="0 0 30 18" style="width:{% if taille == 'petite' %}16px{% elif taille == 'grande' %}26px{% else %}20px{% endif %}; height:auto;" aria-hidden="true">
+            <rect width="30" height="18" fill="#012169"/>
+            <path d="M0 0 L30 18 M30 0 L0 18" stroke="#FFFFFF" stroke-width="3.6"/>
+            <path d="M0 0 L30 18 M30 0 L0 18" stroke="#C8102E" stroke-width="1.2"/>
+            <path d="M15 0 V18 M0 9 H30" stroke="#FFFFFF" stroke-width="6"/>
+            <path d="M15 0 V18 M0 9 H30" stroke="#C8102E" stroke-width="3.6"/>
+        </svg>
+        <span class="{% if taille == 'petite' %}text-[8px]{% elif taille == 'grande' %}text-[11px]{% else %}text-[9px]{% endif %} font-bold leading-none" style="color:#000000;">UK</span>
     </div>
     {% elif code %}
     <div class="flex {% if taille == 'petite' %}w-6{% elif taille == 'grande' %}w-9{% else %}w-7{% endif %} shrink-0 flex-col items-center justify-center gap-0.5 bg-[#003399] text-white">
@@ -35,4 +47,8 @@
     <span class="flex min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap px-1.5 {% if taille == 'petite' %}text-[19px]{% elif taille == 'grande' %}text-[28px]{% else %}text-[23px]{% endif %} font-bold uppercase leading-none tracking-wide {{ texte|default:'text-black' }} select-all">
         {% firstof immat_plaque exemplaire.immatriculation %}
     </span>
+    {% if bande_droite == "oui" %}
+    {# Italie : bande bleue à droite (année d'immatriculation et code de province facultatifs) #}
+    <div class="flex {% if taille == 'petite' %}w-6{% elif taille == 'grande' %}w-9{% else %}w-7{% endif %} shrink-0 bg-[#003399]" style="background:#003399; width:{% if taille == 'petite' %}12px{% elif taille == 'grande' %}18px{% else %}14px{% endif %}; flex-shrink:0;" aria-hidden="true"></div>
+    {% endif %}
 </div>

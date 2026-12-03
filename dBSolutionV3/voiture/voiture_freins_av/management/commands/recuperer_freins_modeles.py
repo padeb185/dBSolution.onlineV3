@@ -6,6 +6,7 @@ voiture/voiture_freins_av/data/freins.py (cotes du catalogue Brembo).
 Un même système (même désignation) est réutilisé pour tous les modèles qu'il équipe ;
 une variante peut recevoir plusieurs systèmes (selon équipement, marché ou date).
 Les systèmes existants ne sont jamais modifiés : seuls les liens manquants sont ajoutés.
+Les freins à tambours sont créés dans le catalogue des tambours (voiture_freins_tambours).
 
 Exemples :
     python manage.py recuperer_freins_modeles --all
@@ -25,6 +26,7 @@ from societe.models import Societe
 from voiture.voiture_freins_ar.models import VoitureFreinsAR
 from voiture.voiture_freins_av.data.freins import designation, freins_pour
 from voiture.voiture_freins_av.models import VoitureFreinsAV
+from voiture.voiture_freins_tambours.models import VoitureFreinsTambour
 from voiture.voiture_modele.models import VoitureModele
 
 SOURCE = "Source : catalogue Brembo (référentiel CarsCosts)."
@@ -43,8 +45,9 @@ def _champs(spec, suffixe):
         "alesage": spec.get("alesage"),
     }
     if spec["type_frein"] == "TAMBOUR":
+        # Tambours : fiche du catalogue des tambours (voiture_freins_tambours), essieu AV ou AR
         return {
-            "type_frein": "TAMBOUR",
+            "essieu": suffixe.upper(),
             "diametre_tambour": spec.get("diametre_tambour"),
             "diametre_max_tambour": spec.get("diametre_max_tambour"),
             "remarques": rem,
@@ -98,7 +101,7 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] modèles couverts {st['modeles']}/{st['total']} | "
-                f"systèmes AV créés {st['av']} | AR créés {st['ar']} | liens ajoutés {st['liens']} | "
+                f"systèmes AV créés {st['av']} | AR créés {st['ar']} | tambours créés {st['tambours']} | liens ajoutés {st['liens']} | "
                 f"liens retirés {st['retires']} | anciens systèmes supprimés {st['supprimes']} | "
                 f"systèmes complétés {st['completes']}"
             ))
@@ -108,6 +111,10 @@ class Command(BaseCommand):
         if nom in cache:
             return cache[nom]
         champs = _champs(spec, essieu.lower())
+        if spec["type_frein"] == "TAMBOUR":
+            classe, cle_st, cache = VoitureFreinsTambour, "tambours", cache.setdefault("_tambours", {})
+            if nom in cache:
+                return cache[nom]
         obj = classe.objects.filter(societe=societe, designation=nom).first()
         if obj is None:
             obj = classe.objects.create(societe=societe, designation=nom, **champs)
@@ -126,8 +133,8 @@ class Command(BaseCommand):
         return obj
 
     def _traiter(self, tenant, marques, remplacer=False):
-        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "liens": 0, "retires": 0, "supprimes": 0, "completes": 0}
-        candidats = {VoitureFreinsAV: set(), VoitureFreinsAR: set()}
+        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "tambours": 0, "liens": 0, "retires": 0, "supprimes": 0, "completes": 0}
+        candidats = {VoitureFreinsAV: set(), VoitureFreinsAR: set(), VoitureFreinsTambour: set()}
         qs = VoitureModele.objects.select_related("voiture_marque")
         if marques:
             qs = qs.filter(voiture_marque__nom_marque__in=marques)
@@ -150,12 +157,13 @@ class Command(BaseCommand):
                         s.voitures_modeles.add(vm)
                         st["liens"] += 1
                 if remplacer:
-                    anciens = classe.objects.filter(societe=tenant, voitures_modeles=vm,
-                                                    remarques__contains=SOURCE).exclude(pk__in=gardes)
-                    for ancien in anciens:
-                        ancien.voitures_modeles.remove(vm)
-                        candidats[classe].add(ancien.pk)
-                        st["retires"] += 1
+                    for cl, filtre in ((classe, {}), (VoitureFreinsTambour, {"essieu": essieu})):
+                        anciens = cl.objects.filter(societe=tenant, voitures_modeles=vm, remarques__contains=SOURCE,
+                                                    **filtre).exclude(pk__in=gardes)
+                        for ancien in anciens:
+                            ancien.voitures_modeles.remove(vm)
+                            candidats[cl].add(ancien.pk)
+                            st["retires"] += 1
         for classe, pks in candidats.items():
             orphelins = classe.objects.filter(pk__in=pks, voitures_modeles__isnull=True,
                                               voitures_exemplaires__isnull=True)

@@ -1877,6 +1877,7 @@ class TVAConfig:
     # Pays d'établissement possibles pour une société (tenant) : pays de l'UE + pays hors UE gérés.
     # Les champs « pays » des documents (TVA des pièces, stations, acheteurs UE) restent sur PAYS_CHOICES.
     PAYS_HORS_UE = [
+        ("GB", _("Royaume-Uni")),
         ("US", _("États-Unis")),
     ]
     PAYS_SOCIETE_CHOICES = PAYS_CHOICES + PAYS_HORS_UE

@@ -140,6 +140,11 @@ urlpatterns += i18n_patterns(
         include(("voiture.voiture_freins_ar.urls", "voiture_freins_ar"), namespace="voiture_freins_ar"),
     ),
     path(
+        "voiture/freins_tambours/",
+        include(("voiture.voiture_freins_tambours.urls", "voiture_freins_tambours"),
+                namespace="voiture_freins_tambours"),
+    ),
+    path(
         "voiture/pneus/",
         include(("voiture.voiture_pneus.urls", "voiture_pneus"), namespace="voiture_pneus"),
     ),

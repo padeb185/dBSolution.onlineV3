@@ -123,11 +123,13 @@ def lier_composants_uniques(exemplaire):
     freins avant / arrière quand le modèle n'en a qu'un seul de compatible. Retourne la liste des composants liés.
     """
     from ..voiture_embrayage.models import VoitureEmbrayage as _Embrayage
+    from ..voiture_freins_tambours.models import VoitureFreinsTambour as _Tambour
     lies = []
     if not exemplaire.voiture_modele_id:
         return lies
     for cls, rel in ((MoteurVoiture, "moteurs"), (VoitureBoite, "boites"), (_Embrayage, "embrayages"),
-                     (VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar")):
+                     (VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar"),
+                     (_Tambour, "freins_tambours")):
         qs = cls.objects.filter(voitures_modeles=exemplaire.voiture_modele_id).distinct()
         if qs.count() == 1 and not getattr(exemplaire, rel).exists():
             composant = qs.first()

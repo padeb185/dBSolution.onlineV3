@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ tambour.libelle }}{% endblock %}
+{% block content %}
+<div class="p-6 w-full">
+    <h1 class="text-2xl font-bold flex items-center gap-4 mb-6">
+        <img src="{% static 'icons/tambour-de-frein.png' %}" alt="" class="w-12 h-12">
+        <span>{% trans "Freins à tambours" %} : {{ tambour.libelle }}</span>
+    </h1>
+    {% include "partials/messages.html" %}
+
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <p><strong>{% trans "Essieu" %} :</strong> {{ tambour.get_essieu_display }}</p>
+        <p><strong>{% trans "Perçage (trous × entraxe)" %} :</strong> {{ tambour.percage|default:"-" }}
+           – <strong>{% trans "alésage du moyeu" %} :</strong> {% if tambour.alesage %}{{ tambour.alesage }} mm{% else %}-{% endif %}</p>
+        <h3 class="font-semibold mt-4 mb-1">{% trans "Modèles équipés" %} ({{ tambour.voitures_modeles.count }})</h3>
+        {% with modeles=tambour.voitures_modeles.all %}
+        {% if modeles %}
+            <ul class="list-disc ml-6 text-sm">{% for m in modeles %}<li>{{ m.voiture_marque }} {{ m }}</li>{% endfor %}</ul>
+        {% else %}
+            <p class="text-sm text-gray-500">{% trans "Aucun modèle lié : modifiez les tambours pour indiquer les modèles équipés." %}</p>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-2">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Tambour" %}</h2>
+            <p><strong>{% trans "Marque du tambour" %} :</strong> {{ tambour.marque_tambour|default:"-" }}</p>
+            <p><strong>{% trans "N° OEM du tambour" %} :</strong> {{ tambour.numero_oem_tambour|default:"-" }}</p>
+            <p><strong>{% trans "Diamètre du tambour (mm)" %} :</strong> <span class="text-green-600">{{ tambour.diametre_tambour|default:"-" }}</span></p>
+            <p><strong>{% trans "Diamètre maximum du tambour (mm)" %} :</strong> <span class="text-red-600">{{ tambour.diametre_max_tambour|default:"-" }}</span></p>
+            <p><strong>{% trans "Largeur de la piste de freinage (mm)" %} :</strong> {{ tambour.largeur_tambour|default:"-" }}</p>
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-2">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Mâchoires" %}</h2>
+            <p><strong>{% trans "Marque des mâchoires" %} :</strong> {{ tambour.marque_machoires|default:"-" }}</p>
+            <p><strong>{% trans "N° OEM des mâchoires" %} :</strong> {{ tambour.numero_oem_machoires|default:"-" }}</p>
+            <p><strong>{% trans "Épaisseur des garnitures (mm)" %} :</strong> <span class="text-green-600">{{ tambour.epaisseur_garnitures|default:"-" }}</span></p>
+            <p><strong>{% trans "Épaisseur minimum des garnitures (mm)" %} :</strong> <span class="text-red-600">{{ tambour.epaisseur_min_garnitures|default:"-" }}</span></p>
+        </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-2">{% trans "Remarques" %}</h2>
+        <p>{{ tambour.remarques|default:"-"|linebreaksbr }}</p>
+        <p class="text-xs text-gray-500 mt-3">{% trans "Créé le" %} {{ tambour.created_at|date:"d/m/Y H:i" }} – {% trans "Mis à jour le" %} {{ tambour.updated_at|date:"d/m/Y H:i" }}</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-3 mb-4">
+        <a href="{% url 'voiture_freins_tambours:modifier_tambour' tambour_id=tambour.id %}" class="flex-1 bg-blue-700 text-white px-4 py-3 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Modifier les tambours" %}</a>
+        {% if request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.is_superuser %}
+        <a href="{% url 'voiture_freins_tambours:supprimer_tambour' tambour_id=tambour.id %}" class="flex-1 bg-red-700 text-white px-4 py-3 rounded hover:bg-red-400 font-semibold text-center">{% trans "Supprimer les tambours" %}</a>
+        {% endif %}
+    </div>
+    <a href="{% url 'voiture_freins_tambours:tambours_list' %}" class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Retour à la liste des tambours" %}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load i18n %}
+{# Plaque de Monaco : caractères bleus sur fond blanc, écu losangé rouge et blanc + « MC » à gauche,  #}
+{# « PRINCIPAUTE DE MONACO » sous le numéro (plaque arrière). Styles inline : pas de classe à compiler. #}
+{% if taille == 'petite' %}{% with h="34px" w="104px" e="16px" fc="7px" fn="16px" fb="5px" mb="0" %}{% include "components/_plaque_monaco_corps.html" %}{% endwith %}
+{% elif taille == 'grande' %}{% with h="52px" w="160px" e="26px" fc="10px" fn="26px" fb="7px" mb="1rem" %}{% include "components/_plaque_monaco_corps.html" %}{% endwith %}
+{% else %}{% with h="42px" w="128px" e="20px" fc="8px" fn="20px" fb="6px" mb="1rem" %}{% include "components/_plaque_monaco_corps.html" %}{% endwith %}
+{% endif %}

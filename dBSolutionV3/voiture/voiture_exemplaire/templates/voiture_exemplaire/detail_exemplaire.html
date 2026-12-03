@@ -208,6 +208,7 @@
                     </a>
                 </li>
                 {% empty %}
+                {% if not exemplaire.freins_tambours.exists %}
                 <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
                     <div>
                         <span class="font-semibold">{% trans "Arrière :" %}</span>
@@ -216,6 +217,24 @@
                     <a href="{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}"
                        class="text-blue-700 hover:underline whitespace-nowrap">
                         {% trans "Modifier" %}
+                    </a>
+                </li>
+                {% endif %}
+                {% endfor %}
+
+                <!-- FREINS À TAMBOURS -->
+                {% for t in exemplaire.freins_tambours.all %}
+                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
+                    <div>
+                        <span class="font-semibold">{% if t.essieu == "AV" %}{% trans "Avant :" %}{% else %}{% trans "Arrière :" %}{% endif %}</span>
+                        <img src="{% static 'icons/tambour-de-frein.png' %}" alt="" style="width:20px; height:20px; display:inline;">
+                        <span class="font-medium">{% trans "Tambours" %}{% if t.marque_tambour %} {{ t.marque_tambour }}{% endif %}</span>
+                        <span>Ø {{ t.diametre_tambour|default:"?" }} mm{% if t.percage %} – {{ t.percage }}{% if t.alesage %} Ø{{ t.alesage }}{% endif %}{% endif %}</span>
+                        <span class="text-red-800">{% trans "max" %} Ø {{ t.diametre_max_tambour|default:"?" }} mm</span>
+                    </div>
+                    <a href="{% url 'voiture_freins_tambours:tambour_detail' tambour_id=t.id %}"
+                       class="text-blue-700 hover:underline whitespace-nowrap">
+                        {% trans "Info" %}
                     </a>
                 </li>
                 {% endfor %}

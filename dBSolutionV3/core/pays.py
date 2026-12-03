@@ -16,6 +16,10 @@ from django.utils.translation import gettext_lazy as _
 
 PAYS_DEFAUT = "BE"
 
+# Taux normal de TVA des pays hors UE gérés comme pays de société (hors États-Unis : sales tax par État)
+# Royaume-Uni : VAT 20 % (gov.uk, taux standard ; seuil d'immatriculation 90 000 £)
+TVA_HORS_UE = {"GB": 20}
+
 # Profils nationaux : ce que l'application sait faire nativement pour chaque pays.
 # Le pays est celui de la société (nationalité : Societe.pays, sinon adresse). Pays gérés nativement :
 # Belgique, puis Allemagne (ajoutée en premier) et France (comptabilité). Les autres pays utilisent le profil générique
@@ -50,6 +54,17 @@ PROFILS = {
         "comptes_annuels": _("Schéma BNB (Banque nationale de Belgique)"),
         "compta_native": True,
         "paie_native": True,
+        "bilan_natif": True,
+    },
+    # Royaume-Uni : VAT 20 %, nominal codes à 4 chiffres (numérotation Sage 50 usuelle),
+    # comptes annuels Companies Act 2006 (balance sheet format 1, P&L format 2), Corporation Tax estimée.
+    "GB": {
+        "taxe_nom": _("VAT"),
+        "plan_comptable": "UKGAAP",
+        "plan_comptable_nom": _("Nominal codes UK (4 chiffres, numérotation Sage 50)"),
+        "comptes_annuels": _("Balance sheet et profit and loss account (Companies Act 2006, FRS 102), Corporation Tax estimée"),
+        "compta_native": True,
+        "paie_native": False,
         "bilan_natif": True,
     },
     # États-Unis : pas de TVA, sales tax fixée par l'État (Societe.etat) + taxes locales.
@@ -160,6 +175,8 @@ def taux_tva_normal(code=None, etat=None):
     if code == "US":
         from core.etats_us import taux_sales_tax, normaliser_etat
         return taux_sales_tax(normaliser_etat(etat) or etat_societe())
+    if code in TVA_HORS_UE:
+        return TVA_HORS_UE[code]
     return TVAConfig.TVA_PIECES.get(code, TVAConfig.TVA_PIECES[PAYS_DEFAUT])
 
 

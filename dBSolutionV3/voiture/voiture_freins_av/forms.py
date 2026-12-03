@@ -55,9 +55,15 @@ class VoitureFreinsAVForm(ModelesEquipesMixin, forms.ModelForm):
     class Meta:
         model = VoitureFreinsAV
 
+        # Freins à disques uniquement : les tambours ont leur propre fiche (voiture_freins_tambours)
         exclude = [
             "voitures_exemplaires",
             "societe",
+            "type_frein",
+            "diametre_tambour",
+            "diametre_max_tambour",
+            "epaisseur_garnitures",
+            "epaisseur_min_garnitures",
         ]
 
         labels = {

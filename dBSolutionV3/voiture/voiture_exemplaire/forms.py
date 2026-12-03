@@ -62,6 +62,7 @@ class VoitureExemplaireForm(forms.ModelForm):
             "pays",
             "etat_us",
             "comte_us",
+            "region_plaque",
             "numero_vin",
             "type_utilisation",
             "cote_conduite",
@@ -138,6 +139,16 @@ class VoitureExemplaireForm(forms.ModelForm):
             })
             self.fields["comte_us"].help_text = _("Imprimé sur la plaque dans les États qui l'indiquent (Géorgie, Tennessee…).")
 
+        # Plaques Canada (province / territoire) et Mexique (État) : liste rechargée selon le pays
+        if "region_plaque" in self.fields:
+            from .plaques_regions import regions, regions_par_pays
+            pays = (self.data.get(self.add_prefix("pays")) if self.is_bound
+                    else self.initial.get("pays", getattr(self.instance, "pays", ""))) or ""
+            self.fields["region_plaque"].widget = forms.Select(
+                choices=[("", "—")] + regions(pays),
+                attrs={"data-regions": json.dumps(regions_par_pays(), ensure_ascii=False)},
+            )
+
         # Aide à la saisie : formats de plaque acceptés par pays (lu par le JS du template)
         if "immatriculation" in self.fields:
             self.fields["immatriculation"].widget.attrs.update({
@@ -182,6 +193,21 @@ class VoitureExemplaireForm(forms.ModelForm):
         if comte and comte not in comtes(etat) and comte != getattr(self.instance, "comte_us", ""):
             self.add_error("comte_us", _("Ce comté n'appartient pas à l'État choisi."))
 
+    def _valider_region_plaque(self, cleaned_data):
+        """Canada / Mexique : province ou État obligatoire et cohérent avec le pays. Autre pays : effacé."""
+        if "region_plaque" not in self.fields:
+            return
+        from .plaques_regions import REGIONS
+        pays = cleaned_data.get("pays")
+        if pays not in REGIONS:
+            cleaned_data["region_plaque"] = ""
+            return
+        region = cleaned_data.get("region_plaque")
+        if not region:
+            self.add_error("region_plaque", _("Choisissez la province ou l'État de la plaque."))
+        elif region not in REGIONS[pays]:
+            self.add_error("region_plaque", _("Cette subdivision n'appartient pas au pays choisi."))
+
     def clean_numero_vin(self):
         vin = self.cleaned_data.get("numero_vin")
 
@@ -207,6 +233,7 @@ class VoitureExemplaireForm(forms.ModelForm):
         valider_kilometrage_achat(self, cleaned_data)
         self._valider_immatriculation(cleaned_data)
         self._valider_plaque_usa(cleaned_data)
+        self._valider_region_plaque(cleaned_data)
 
         vin = cleaned_data.get("numero_vin")
         voiture_marque = cleaned_data.get("voiture_marque")

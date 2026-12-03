@@ -12,7 +12,7 @@
 {% elif p == 'Irlande' %}{% include tpl with code="IRL" fond="bg-white" texte="text-black" bordure="border-black" %}
 
 {# ===== Europe du Sud ===== #}
-{% elif p == 'Italie' %}{% include tpl with code="I" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Italie' %}{% include tpl with code="I" bande_droite="oui" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Espagne' %}{% include tpl with code="E" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Portugal' %}{% include tpl with code="P" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Grèce' %}{% include tpl with code="GR" fond="bg-white" texte="text-black" bordure="border-black" %}
@@ -38,12 +38,16 @@
 {% elif p == 'Bulgarie' %}{% include tpl with code="BG" fond="bg-white" texte="text-black" bordure="border-black" %}
 
 {# ===== Hors UE ===== #}
-{% elif p == 'Royaume-Uni' %}{% include tpl with code="UK" etoiles="non" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Royaume-Uni' %}{% include tpl with code="UK" drapeau="uk" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Norvège' %}{% include tpl with code="N" etoiles="non" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Suisse' %}{% include tpl with drapeau="suisse" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Monaco' %}{% include "components/plaque_monaco.html" %}
 
 {# ===== Amérique du Nord : plaque de l'État, comté si imprimé sur la plaque ===== #}
 {% elif p == 'États-Unis' %}{% firstof etat_plaque exemplaire.etat_us "" as e %}{% firstof comte_plaque exemplaire.comte_us "" as c %}{% include "components/plaque_usa.html" with etat=e comte=c %}
+
+{# Canada (province / territoire) et Mexique (État) : nom de la subdivision en haut, devise en bas #}
+{% elif p == 'Canada' or p == 'Mexique' %}{% firstof region_plaque_p exemplaire.region_plaque "" as r %}{% include "components/plaque_amerique.html" with pays=p region=r %}
 
 {# ===== Pays non listé ===== #}
 {% else %}{% include tpl with fond="bg-white" texte="text-black" bordure="border-gray-400" %}

@@ -85222,3 +85222,287 @@ msgstr "drum"
 #: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
 msgid "max"
 msgstr "max"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: compta/plans_comptables.py
+msgid "Nominal codes UK (Sage 50)"
+msgstr "UK nominal codes (Sage 50)"
+
+#: compta/plans_comptables.py
+msgid "accountant (ACCA / ICAEW)"
+msgstr "accountant (ACCA / ICAEW)"
+
+#: compta/plans_comptables.py
+msgid "Bank 1200–1299, Petty Cash 1300–1399"
+msgstr "Bank 1200–1299, Petty Cash 1300–1399"
+
+#: compta/templates/compta/bilan/_avertissement.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Ces comptes annuels (Companies Act 2006, FRS 102) sont générés automatiquement à partir des données de l'application. Ils ne remplacent pas les comptes établis par un accountant et doivent être vérifiés avant tout dépôt à Companies House ou toute déclaration de Corporation Tax (CT600) à HMRC. Les impôts affichés sont des estimations."
+msgstr "These annual accounts (Companies Act 2006, FRS 102) are generated automatically from the application's data. They do not replace accounts prepared by an accountant and must be checked before any filing at Companies House or any Corporation Tax return (CT600) to HMRC. The taxes shown are estimates."
+
+#: compta/templates/compta/bilan/bilan.html
+msgid "Annual accounts – balance sheet et profit and loss account (Companies Act 2006)"
+msgstr "Annual accounts – balance sheet and profit and loss account (Companies Act 2006)"
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Présentation selon le Companies Act 2006 (SI 2008/410 et 2008/409, Schedule 1) : balance sheet format 1 (postes A à K, présentation verticale) et profit and loss account format 2 (charges par nature) ; schéma abrégé : postes à lettres et chiffres romains, postes 1 à 5 regroupés en gross profit. Détail par nominal code (numérotation Sage 50). Montants en livres sterling."
+msgstr "Presentation under the Companies Act 2006 (SI 2008/410 and 2008/409, Schedule 1): balance sheet format 1 (items A to K, vertical presentation) and profit and loss account format 2 (expenses by nature); abridged format: items with letters and Roman numerals, items 1 to 5 combined as gross profit. Detail by nominal code (Sage 50 numbering). Amounts in pounds sterling."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Document de travail établi à partir des écritures de l'application. Le dépôt des comptes à Companies House, la déclaration de Corporation Tax (CT600, avec comptes et calculs au format iXBRL) et les déclarations de VAT (Making Tax Digital) doivent être effectués par votre accountant."
+msgstr "Working document prepared from the application's entries. Filing the accounts at Companies House, the Corporation Tax return (CT600, with accounts and computations in iXBRL format) and VAT returns (Making Tax Digital) must be carried out by your accountant."
+
+#: compta/templates/compta/bilan/bilan_pdf.html
+msgid "montants en livres sterling"
+msgstr "amounts in pounds sterling"
+
+#: core/pays.py
+msgid "VAT"
+msgstr "VAT"
+
+#: core/pays.py
+msgid "Nominal codes UK (4 chiffres, numérotation Sage 50)"
+msgstr "UK nominal codes (4 digits, Sage 50 numbering)"
+
+#: core/pays.py
+msgid "Balance sheet et profit and loss account (Companies Act 2006, FRS 102), Corporation Tax estimée"
+msgstr "Balance sheet and profit and loss account (Companies Act 2006, FRS 102), estimated Corporation Tax"
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Choisissez la province ou l'État de la plaque."
+msgstr "Choose the province or state of the plate."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Cette subdivision n'appartient pas au pays choisi."
+msgstr "This subdivision does not belong to the chosen country."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Irlande du Nord (ABZ 1234)"
+msgstr "Northern Ireland (ABZ 1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABE-1234)"
+msgstr "Standard (ABE-1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Lettre + 3 chiffres (A123)"
+msgstr "Letter + 3 digits (A123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "4 chiffres (1234)"
+msgstr "4 digits (1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "3 chiffres + lettre (123A)"
+msgstr "3 digits + letter (123A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "2 lettres + 2 chiffres (AB12)"
+msgstr "2 letters + 2 digits (AB12)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABCD 123)"
+msgstr "Standard (ABCD 123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Bloc unique (ABC123)"
+msgstr "Single block (ABC123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Actuel (ABC-123-D)"
+msgstr "Current (ABC-123-D)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Ancien (ABC-12-34)"
+msgstr "Old (ABC-12-34)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Ancien (ABC-123)"
+msgstr "Old (ABC-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Ciudad de México (A12-BCD)"
+msgstr "Ciudad de México (A12-BCD)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Ciudad de México (123-ABC)"
+msgstr "Ciudad de México (123-ABC)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Monaco"
+msgstr "Monaco"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Canada"
+msgstr "Canada"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Mexique"
+msgstr "Mexico"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Province / État (plaque)"
+msgstr "Province / state (plate)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Canada : province ou territoire ; Mexique : État. Imprimé en haut de la plaque."
+msgstr "Canada: province or territory; Mexico: state. Printed at the top of the plate."
+
+#: compta/templates/compta/bilan/_impots_gb.html
+msgid "CORPORATION TAX ET VAT – ESTIMATION"
+msgstr "CORPORATION TAX AND VAT – ESTIMATE"
+
+#: compta/templates/compta/bilan/_impots_gb.html
+msgid "Limited company, exercice de 12 mois, sans associated companies. Les sole traders et partnerships ne paient pas la Corporation Tax : le bénéfice est soumis à l'impôt sur le revenu des associés."
+msgstr "Limited company, 12-month accounting period, no associated companies. Sole traders and partnerships do not pay Corporation Tax: profit is subject to the partners' income tax."
+
+#: compta/templates/compta/bilan/_impots_gb.html
+msgid "dont marginal relief déduite (3/200 × (250 000 £ − bénéfice))"
+msgstr "of which marginal relief deducted (3/200 × (£250,000 − profit))"
+
+#: compta/templates/compta/bilan/_impots_gb.html
+msgid "Corporation Tax comptabilisée (nominal 9000)"
+msgstr "Corporation Tax recorded (nominal 9000)"
+
+#: compta/templates/compta/bilan/_impots_gb.html
+msgid "Le turnover de l'exercice dépasse ce seuil."
+msgstr "The turnover for the year exceeds this threshold."
+
+#: compta/templates/compta/bilan/_impots_gb.html
+msgid "Taux de l'exercice financier 2026 (1er avril 2026 – 31 mars 2027) appliqués à l'année civile, sans ajustements fiscaux (capital allowances, réintégrations), ni pertes reportées. Source : gov.uk (Corporation Tax rates and allowances, VAT registration)."
+msgstr "Rates for the 2026 financial year (1 April 2026 – 31 March 2027) applied to the calendar year, without tax adjustments (capital allowances, add-backs) or losses brought forward. Source: gov.uk (Corporation Tax rates and allowances, VAT registration)."
+
+#: compta/templates/compta/bilan/_impots_gb.html
+#, python-format
+msgid "%(r)s %% jusqu'à %(b)s £, %(m)s %% au-delà de %(h)s £"
+msgstr "%(r)s %% up to £%(b)s, %(m)s %% above £%(h)s"
+
+#: compta/templates/compta/bilan/_impots_gb.html
+#, python-format
+msgid "VAT : taux standard %(t)s %% ; immatriculation obligatoire au-delà de %(s)s £ de chiffre d'affaires taxable sur 12 mois glissants."
+msgstr "VAT: standard rate %(t)s %%; registration compulsory above £%(s)s of taxable turnover over a rolling 12 months."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_freins_av/templates/voiture_freins_av/dashboard_frein.html voiture/voiture_freins_tambours/apps.py voiture/voiture_freins_tambours/models.py
+msgid "Freins à tambours"
+msgstr "Drum brakes"
+
+#: voiture/voiture_freins_tambours/models.py voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Marque du tambour"
+msgstr "Drum brand"
+
+#: voiture/voiture_freins_tambours/models.py voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "N° OEM du tambour"
+msgstr "Drum OEM no."
+
+#: voiture/voiture_freins_tambours/models.py voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Largeur de la piste de freinage (mm)"
+msgstr "Braking surface width (mm)"
+
+#: voiture/voiture_freins_tambours/models.py voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Marque des mâchoires"
+msgstr "Brake shoe brand"
+
+#: voiture/voiture_freins_tambours/models.py voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "N° OEM des mâchoires"
+msgstr "Brake shoe OEM no."
+
+#: voiture/voiture_freins_tambours/models.py
+msgid "Ex : Tambours Ø 228 mm – 4 × 100"
+msgstr "E.g.: Drums Ø 228 mm – 4 × 100"
+
+#: voiture/voiture_freins_tambours/models.py
+msgid "Constructeur, modèle, génération, phase et variante équipés de ces tambours."
+msgstr "Manufacturer, model, generation, facelift and variant fitted with these drums."
+
+#: voiture/voiture_freins_tambours/models.py
+msgid "Cote maximale après usure ou réalésage, gravée dans le tambour."
+msgstr "Maximum dimension after wear or machining, engraved on the drum."
+
+#: voiture/voiture_freins_tambours/models.py
+msgid "Nombre de vis ou goujons de roue (ex : 4 pour un perçage 4 × 100)."
+msgstr "Number of wheel bolts or studs (e.g.: 4 for a 4 × 100 bolt pattern)."
+
+#: voiture/voiture_freins_tambours/models.py
+msgid "Diamètre du cercle passant par les trous (PCD), ex : 100 pour un perçage 4 × 100."
+msgstr "Diameter of the circle passing through the holes (PCD), e.g.: 100 for a 4 × 100 bolt pattern."
+
+#: voiture/voiture_freins_tambours/models.py
+msgid "Diamètre de centrage du moyeu, ex : 57,1 mm."
+msgstr "Hub centering diameter, e.g.: 57.1 mm."
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Aucun modèle lié : modifiez les tambours pour indiquer les modèles équipés."
+msgstr "No model linked: edit the drums to indicate the fitted models."
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Tambour"
+msgstr "Drum"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Mâchoires"
+msgstr "Brake shoes"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_form.html
+msgid "Modifier les tambours"
+msgstr "Edit the drums"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_supprimer.html
+msgid "Supprimer les tambours"
+msgstr "Delete the drums"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_detail.html
+msgid "Retour à la liste des tambours"
+msgstr "Back to the drum list"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_form.html voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambours_list.html
+msgid "Ajouter des freins à tambours"
+msgstr "Add drum brakes"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_supprimer.html
+#, python-format
+msgid "Voulez-vous vraiment supprimer « %(t)s » ?"
+msgstr "Do you really want to delete “%(t)s”?"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambour_supprimer.html
+#, python-format
+msgid "%(n)s véhicule est lié à ces tambours : le lien sera supprimé."
+msgid_plural "%(n)s véhicules sont liés à ces tambours : les liens seront supprimés."
+msgstr[0] "%(n)s vehicle is linked to these drums: the link will be removed."
+msgstr[1] "%(n)s vehicles are linked to these drums: the links will be removed."
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambours_list.html
+msgid "Liste des freins à tambours"
+msgstr "Drum brake list"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambours_list.html
+msgid "Diamètre du tambour"
+msgstr "Drum diameter"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambours_list.html
+msgid "Perçage"
+msgstr "Bolt pattern"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambours_list.html
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ tambours"
+msgstr "Showing _START_ to _END_ of _TOTAL_ drums"
+
+#: voiture/voiture_freins_tambours/templates/voiture_freins_tambours/tambours_list.html
+msgid "Aucun tambour trouvé"
+msgstr "No drum found"
+
+#: voiture/voiture_freins_tambours/views.py
+msgid "Freins à tambours supprimés avec succès."
+msgstr "Drum brakes deleted successfully."
+
+#: voiture/voiture_freins_tambours/views.py
+msgid "Tambours ajoutés avec succès !"
+msgstr "Drums added successfully!"
+
+#: voiture/voiture_freins_tambours/views.py
+msgid "Tambours mis à jour avec succès."
+msgstr "Drums updated successfully."
+
+#: voiture/voiture_freins_tambours/views.py
+msgid "Suppression des freins à tambours"
+msgstr "Deletion of drum brakes"

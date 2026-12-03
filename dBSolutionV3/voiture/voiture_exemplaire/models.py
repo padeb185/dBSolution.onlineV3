@@ -59,8 +59,11 @@ class NomPays(models.TextChoices):
     GB = "Royaume-Uni", _("Royaume-Uni")
     NO = "Norvège", _("Norvège")
     CH = "Suisse", _("Suisse")
+    MC = "Monaco", _("Monaco")
     # --- Amérique du Nord ---
     US = "États-Unis", _("États-Unis")
+    CA = "Canada", _("Canada")
+    MX = "Mexique", _("Mexique")
 
 
 class KilometresRodage(models.IntegerChoices):
@@ -156,6 +159,11 @@ class VoitureExemplaire(models.Model):
     )
     comte_us = models.CharField(
         _("Comté (USA)"), max_length=60, blank=True, default="",
+    )
+    # Plaques canadiennes (province / territoire) et mexicaines (État) : code de la subdivision
+    region_plaque = models.CharField(
+        _("Province / État (plaque)"), max_length=3, blank=True, default="",
+        help_text=_("Canada : province ou territoire ; Mexique : État. Imprimé en haut de la plaque."),
     )
 
     vin_validator = RegexValidator(

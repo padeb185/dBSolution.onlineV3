@@ -2,7 +2,7 @@
 <table class="tbl w-full">
     <thead><tr>
         <th class="text-left">{% trans "Comptes" %}</th>
-        <th class="code">{% if norme == "HGB" %}SKR03{% elif norme == "USGAAP" %}Account{% else %}{% trans "Compte" %}{% endif %}</th>
+        <th class="code">{% if norme == "HGB" %}SKR03{% elif norme == "USGAAP" %}Account{% elif norme == "UKGAAP" %}Nominal{% else %}{% trans "Compte" %}{% endif %}</th>
         <th class="n">{% trans "Exercice" %} {{ annee }}</th>
         <th class="n">{% trans "Exercice" %} {{ annee_precedente }}</th>
     </tr></thead>
