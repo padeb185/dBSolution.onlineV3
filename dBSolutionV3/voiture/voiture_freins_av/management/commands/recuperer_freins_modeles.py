@@ -53,6 +53,7 @@ def _champs(spec, suffixe):
     return {
         "type_frein": "DISQUE",
         f"type_disques_{suffixe}": spec["type_disques"],
+        f"frein_{suffixe}_matiere": spec.get("matiere") or "ACIER",
         f"taille_disque_{suffixe}": spec.get("diametre"),
         f"epaisseur_disque_{suffixe}": spec.get("epaisseur"),
         f"epaisseur_min_disque_{suffixe}": spec.get("epaisseur_min"),

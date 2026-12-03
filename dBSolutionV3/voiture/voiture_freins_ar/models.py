@@ -148,6 +148,8 @@ class VoitureFreinsAR(models.Model):
     @property
     def percage(self):
         """« 5 × 120 » (nombre de trous × entraxe), vide si inconnu."""
+        if self.nombre_trous == 1:
+            return str(_("Écrou central"))
         if self.nombre_trous and self.entraxe:
             return f"{self.nombre_trous} × {self.entraxe:g}"
         return ""

@@ -20,7 +20,7 @@ La première règle qui correspond est retenue (règles spécifiques avant règl
 import re
 
 
-def D(diam, ep=None, mini=None, ventile=True, etrier="", pistons=None, rem=""):
+def D(diam, ep=None, mini=None, ventile=True, etrier="", pistons=None, rem="", matiere="ACIER"):
     """Frein à disque. Diamètre, épaisseur et épaisseur mini sont obligatoires."""
     if diam is None or ep is None or mini is None:
         raise ValueError("D(): diamètre, épaisseur et épaisseur mini obligatoires (%r, %r, %r)" % (diam, ep, mini))
@@ -29,7 +29,18 @@ def D(diam, ep=None, mini=None, ventile=True, etrier="", pistons=None, rem=""):
         "type_disques": "VENTILE" if ventile else "MONOBLOC_PLEIN",
         "diametre": diam, "epaisseur": ep, "epaisseur_min": mini,
         "marque_etrier": etrier, "nombre_pistons": pistons, "remarques": rem,
+        "matiere": matiere,
     }
+
+
+def CC(diam, ep, mini=None, serie=False, etrier="", pistons=None, rem=""):
+    """Disque carbone-céramique (ventilé). L'usure se contrôle au poids : l'épaisseur mini
+    indicative vaut épaisseur - 1 mm si elle n'est pas fournie."""
+    txt = "Carbone-céramique " + ("de série" if serie else "en option")
+    if rem:
+        txt += " – " + rem
+    return D(diam, ep, ep - 1 if mini is None else mini, etrier=etrier, pistons=pistons,
+             rem=txt, matiere="CERAMIQUE")
 
 
 def T(diam, maxi=None, rem=""):
@@ -63,6 +74,27 @@ MINI = {"mini"}
 VOLVO = {"volvo"}
 
 REGLES = [
+    # ───────────── Porsche : corrections (prioritaires) ─────────────
+    ({"porsche"}, r"^911$", {"G"}, None, r"^(911 SC|Carrera 3\.2|911 Turbo 3\.0)",
+     [D(282.5, 24, 22.6, rem="Épaisseur mini à vérifier")], [D(290, 24, 22.6, rem="Épaisseur mini à vérifier")]),
+    ({"porsche"}, r"^911$", {"964"}, None, r"^(Turbo 3\.3|Carrera RS 260)",
+     [D(322, 32, 30)], [D(299, 24, 22)]),
+    ({"porsche"}, r"^911$", {"964"}, None, r"^(Turbo 3\.6|Carrera RS 3\.8)",
+     [D(322, 32, 30)], [D(322, 28, 26)]),
+    ({"porsche"}, r"^911$", {"997"}, None, r"^(Carrera|Carrera 4|Targa 4) 345",
+     [D(318, 28, 26)], [D(299, 24, 22)]),
+    ({"porsche"}, r"^911$", {"997"}, None, r"^(GT3 435|GT3 RS 450|GT3 RS 4\.0|GT2 RS)",
+     [D(380, 34, 32)], [D(350, 28, 26)]),
+    ({"porsche"}, r"^911$", {"992"}, None, r"^(Carrera S|Carrera 4S|Targa 4S)",
+     [D(350, 34, 32)], [D(330, 28, 26)]),
+    ({"porsche"}, r"^924$", None, None, r"^924 2\.0",
+     [D(257, 12, 10, ventile=False)], [T(230, 231)]),
+    ({"porsche"}, r"^944$", None, None, r"^944 (163|S 190)",
+     [D(282, 20.4, 19.1)], [D(289, 20, 18.7)]),
+    ({"porsche"}, r"^(550 Spyder|356 SL)$", None, None, None,
+     [T(280, rem="Tambours à ailettes – diamètre à vérifier")], [T(280, rem="Tambours à ailettes – diamètre à vérifier")]),
+    ({"porsche"}, r"^Taycan$", {"J1"}, None, r"^Taycan Turbo",
+     [D(415, 40, 38, rem="PSCB (disque revêtu carbure de tungstène)")], [D(365, 28, 26)]),
     # ───────────── Volkswagen Golf VII (Mk7) ─────────────
     (VW, r"^Golf$", {"Mk7"}, None, r"^R ",
      [D(340, 30, 27)],
@@ -10829,8 +10861,34 @@ def _compiler():
 # plateforme. Sources : tables de montage roues hubcentric-rings.com, tirewheelguide.com,
 # koleso.ee, cararac.com (relevé décembre 2026). Une cote non confirmée reste à None.
 # (marques, regex_modele, generations, regex_variante, (trous, entraxe, alesage))
+# Écrou central (centre-lock) : 1 seul écrou, pas d'entraxe. Une liste de perçages = plusieurs
+# montages d'origine possibles (ex. écrou central de série, 5 × 130 en option sans supplément).
+CENTRAL = (1, None, None)
+P5x130 = (5, 130, 71.6)
+
 PERCAGES = [
     # Porsche
+    # 911 à écrou central (Total 911, rennlist, design911, stuttcars – relevé décembre 2026)
+    ({"porsche"}, r"^911$", {"997"}, r"^(GT3 435|GT3 RS 450|GT3 RS 4\.0|GT2 RS|Turbo S)", CENTRAL),
+    ({"porsche"}, r"^911$", {"997"}, r"^(Turbo 500|Carrera GTS|Carrera 4 GTS)", [CENTRAL, P5x130]),
+    ({"porsche"}, r"^911$", {"991"}, r"^(GT3|R |GT2 RS|Turbo S)", CENTRAL),
+    ({"porsche"}, r"^911$", {"991"}, r"^(Turbo \d|Carrera GTS|Carrera 4 GTS|Targa 4 GTS)", [CENTRAL, P5x130]),
+    ({"porsche"}, r"^911$", {"992"}, r"^(GT3|S/T|Sport Classic|Turbo S)", CENTRAL),
+    ({"porsche"}, r"^911$", {"992"}, r"^(Turbo \d|Carrera GTS|Carrera 4 GTS|Targa 4 GTS)", [CENTRAL, P5x130]),
+    ({"porsche"}, r"^(918 Spyder|Carrera GT|959|959 Paris-Dakar|911 GT1|911 GT3 R|911 RSR|935 \(2018\)|RS Spyder|919 Hybrid|963|956|962|917|936|908|910|906|904 Carrera GTS)$", None, None, CENTRAL),
+    ({"porsche"}, r"^911 Carrera RSR$", None, None, (5, 130, None)),
+    ({"porsche"}, r"^911 GT3 Cup$", None, r"^4\.0", CENTRAL),
+    ({"porsche"}, r"^911 GT3 Cup$", None, r"^3\.8", [CENTRAL, P5x130]),
+    ({"porsche"}, r"^911 GT3 Cup$", None, None, P5x130),
+    # 924 : 4 × 108 (2.0 atmosphérique), 5 × 130 (Turbo, Carrera GT, 924 S)
+    ({"porsche"}, r"^924$", None, r"^924 2\.0", (4, 108, None)),
+    ({"porsche"}, r"^924$", None, None, P5x130),
+    # 912 / 914 / 356 / 550
+    ({"porsche"}, r"^912$", None, None, (5, 130, None)),
+    ({"porsche"}, r"^914$", None, r"^914/6", (5, 130, None)),
+    ({"porsche"}, r"^914$", None, None, (4, 130, None)),
+    ({"porsche"}, r"^356$", {"356 C"}, None, (5, 130, None)),
+    ({"porsche"}, r"^(356|356 Speedster|356 Roadster|356 SL|550 Spyder)$", None, None, (5, 205, None)),
     ({"porsche"}, r"^(911|Cayenne|Panamera)$", {"996", "997", "991", "992", "92A", "970", "971"}, None, (5, 130, 71.6)),
     ({"porsche"}, r"^Macan$", {"95B"}, None, (5, 112, 66.5)),
     # Volkswagen / Seat / Skoda / Audi
@@ -11617,6 +11675,167 @@ PERCAGES = [
     ({"bmw"}, r"^i8$", None, None, (5, 112, 66.6)),
     ({"dacia"}, r"^(Spring|Solenza)$", None, None, (4, 100, 60.1)),
     ({"daihatsu"}, r"^(Charade|Cuore|Move|Trevis|Sirion|YRV|Copen|Gran Move|Applause|Materia)$", None, None, (4, 100, 54.1)),
+    # ---- Lot PC : perçages / écrou central ----
+    ({"ferrari"}, r"^(360|F430)$", None, None, (5, 108, 67.1)),
+    ({"ferrari"}, r"^(599|458|488|F8|California|F12|FF|GTC4Lusso|Portofino|Roma|812|SF90|296|Purosangue|12Cilindri|Amalfi|849 Testarossa)$", None, None, (5, 114.3, 67.1)),
+    ({"ferrari"}, r"^(Enzo|LaFerrari|F40|F50|F40 LM|F50 GT|FXX|FXX K|599XX|288 GTO Evoluzione|250 GT|250 GTO|250 LM|250 Testa Rossa|250 Europa|275|330|330 P4|365 GT4 BB|512 BB|400 Superamerica|410 Superamerica|500 Superfast|340 America|342 America|375 America|166 Inter|166 MM|212 Inter|125 S|Dino|126 C|1512|312 B|312 PB|312 T|333 SP|412 T|499P|500 F2|500 F2 / 625 / 553 / 555|512 S|641|642 / F93A|801|815|D50|F2004|F2008|SF-24|SF-26)$", None, None, CENTRAL),
+    ({"lamborghini"}, r"^(Gallardo|Huracán)$", None, None, (5, 112, 57.1)),
+    ({"lamborghini"}, r"^Urus$", None, None, (5, 130, 71.6)),
+    ({"lamborghini"}, r"^(350 GT|400 GT|Islero|Miura|Sesto Elemento|Essenza SCV12|Murciélago R-GT|Diablo GTR|Huracán Super Trofeo)$", None, None, CENTRAL),
+    ({"aston martin"}, r"^(DB9|V8 Vantage|V12 Vantage|DBS|Rapide|Virage|Vanquish|Vantage|DB11|DBS Superleggera|DB12|DBX)$", {"VH", "VH5", "DB11", "DBS", "DB12", "DBX", "Vanquish III", "Virage"}, None, (5, 114.3, None)),
+    ({"aston martin"}, r"^(DB2|DB2/4|DB Mark III|DB4|DB4 GT Zagato|DB5|DB6|DB3S|DBR1|DBR4|Lola-Aston B09/60|DBR9|AMR1|One-77|Valkyrie|Valkyrie AMR Pro|Valhalla|Vulcan)$", None, None, CENTRAL),
+    ({"maserati"}, r"^(3500 GT|5000 GT|Mistral|Ghibli I|A6G 2000|A6GCM|A6GCS|250F|250F T2|300S|450S|4CL / 4CLT|8CM|8CTF|Tipo 26|Tipo 61 Birdcage|V8RI|MC12)$", None, None, CENTRAL),
+    ({"alfa romeo"}, r"^(6C 1500|6C 1750|6C 2300|6C 2500|8C 2300|8C 2300 Monza|8C 2900|P2|P3|158 / 159|158 / 159 Alfetta|Bimotore|Giulia TZ|33 Stradale|Tipo 33)$", None, None, CENTRAL),
+    ({"alfa romeo"}, r"^(Giulia|Spider|Montreal)$", {"105", "105 Spider", "105.64"}, None, (4, 108, None)),
+    ({"alfa romeo"}, r"^Giulietta$", {"116"}, None, (4, 98, 58.1)),
+    ({"bugatti"}, r"^(Type 35|Type 51|Type 59|Type 57|Type 57 G Tank|Bolide)$", None, None, CENTRAL),
+    ({"bentley"}, r"^(3 Litre|4½ Litre|4½ Litre Blower|6½ Litre|Speed Six|8 Litre|Speed 8|Continental GT3)$", None, None, CENTRAL),
+    ({"jaguar"}, r"^(E-Type|E-Type Lightweight|C-Type|D-Type|XKSS|XJ13)$", None, None, CENTRAL),
+    ({"lotus"}, r"^(43|49|56B|63|72|76 / 77|78 / 79|80 / 81|87 / 92|93T / 95T|97T / 98T|99T / 100T|101 / 109|T127 / T128)$", None, None, CENTRAL),
+    ({"lotus"}, r"^Elise$", None, None, (4, 100, None)),
+    ({"lotus"}, r"^(Evora|Emira)$", None, None, (5, 114.3, None)),
+    ({"mclaren"}, r"^(M2B|M7|M8|M14 / M19|M16|M23|M26|M28 / M30|MP4/1|MP4/2|MP4/4|MP4/5 / MP4/8|MP4/9|MP4/13|MP4-23|MCL38|MCL40|P1 GTR|Senna GTR)$", None, None, CENTRAL),
+    ({"koenigsegg"}, r"^(CCX|CCXR|CCXR Trevita|Agera|Agera R|Agera RS|One:1|Regera|Jesko|Jesko Absolut|CC850|Sadair's Spear)$", None, None, CENTRAL),
+    ({"pagani"}, r"^(Zonda|Zonda R|Huayra|Huayra R|Utopia)$", None, None, CENTRAL),
+    ({"volkswagen", "vw"}, r"^(T-Roc|ID\. Buzz|ID\.7|Atlas)$", {"A2", "EB", "ED", "CA1"}, None, (5, 112, 57.1)),
+    ({"volkswagen", "vw"}, r"^(Polo|Derby)$", {"86", "Typ 86"}, None, (4, 100, 57.1)),
+    ({"volvo"}, r"^(EX90|ES90|EX60)$", None, None, (5, 108, 63.4)),
+    ({"opel", "vauxhall"}, r"^(Astra|Astra VXR|Vectra VXR|Zafira GSi|Zafira VXR|Lotus Carlton)$", {"Astra Mk5 (H)", "Astra H VXR", "Vectra C VXR", "Zafira A GSi", "Zafira B VXR", "Carlton Mk2"}, None, (5, 110, 65.1)),
+    ({"opel", "vauxhall"}, r"^(Corsa VXR|Meriva VXR)$", {"Corsa D VXR", "Corsa E VXR", "Meriva A VXR"}, None, (4, 100, 56.6)),
+    ({"opel", "vauxhall"}, r"^Corsa GSE$", None, None, (4, 108, 65.1)),
+    ({"opel", "vauxhall"}, r"^(Astra GSe|Grandland GSe)$", None, None, (5, 108, 65.1)),
+    ({"opel", "vauxhall"}, r"^Insignia VXR$", None, None, (5, 120, 67.1)),
+    ({"opel", "vauxhall"}, r"^(VXR8|Monaro)$", None, None, (5, 120, None)),
+    ({"opel", "vauxhall"}, r"^Frontera$", None, None, (6, 139.7, None)),
+    ({"opel", "vauxhall"}, r"^(Kadett|Ascona|Manta|GT|Cavalier|Chevette)$", {"Kadett A", "Kadett B", "Kadett C", "Ascona A", "Ascona B", "Manta A", "GT", "Cavalier Mk1", "Chevette"}, None, (4, 100, None)),
+    ({"citroën", "citroen"}, r"^AX$", None, None, (3, 98, None)),
+    ({"toyota"}, r"^Prius$", {"NHW20"}, None, (5, 100, 54.1)),
+    ({"toyota"}, r"^(Prius|Paseo|MR2|Carina II|Celica|Starlet|Tercel)$", {"NHW11", "L40 / L50", "W10", "T150 / T170", "T180", "P60-P90", "AL20-L50"}, None, (4, 100, 54.1)),
+    ({"toyota"}, r"^(RAV4|Previa|Picnic)$", {"XA10", "XR10", "XR30", "XM10"}, None, (5, 114.3, 60.1)),
+    ({"toyota"}, r"^Land Cruiser$", {"J70"}, None, (6, 139.7, 106.1)),
+    ({"mitsubishi"}, r"^(Pajero Pinin|Grandis|Galant)$", {"H60", "Symbioz", "EA0"}, None, (5, 114.3, 67.1)),
+    ({"mitsubishi"}, r"^(L200|Pajero)$", {"K30/K60", "L040"}, None, (6, 139.7, None)),
+    ({"suzuki"}, r"^(Grand Vitara|Jimny|X-90)$", {"FT", "LJ", "LB11S"}, None, (5, 139.7, 108.0)),
+    ({"ssangyong", "kgm"}, r"^(Rexton|Kyron|Actyon|Actyon Sports|Musso|Rodius|Korando)$", {"Y200", "Y290", "Y400", "D100", "C100", "Q100", "FJ", "Q200", "Sports", "A100", "A200", "KJ"}, None, (6, 139.7, None)),
+    ({"ssangyong", "kgm"}, r"^Korando$", {"C200", "C300"}, None, (5, 114.3, None)),
+    ({"isuzu"}, r"^(D-Max|MU-X|Trooper|Rodeo|Amigo|VehiCROSS)$", None, None, (6, 139.7, None)),
+    ({"isuzu"}, r"^Ascender$", None, None, (6, 127, 78.1)),
+    ({"chevrolet"}, r"^(Aveo|Spark)$", {"T250", "M300"}, None, (4, 100, 56.6)),
+    ({"chevrolet"}, r"^(Captiva|Volt)$", {"C100", "C140", "Voltec"}, None, (5, 115, 70.3)),
+    ({"chevrolet"}, r"^Epica$", None, None, (5, 114.3, 56.6)),
+    ({"chevrolet"}, r"^Lacetti$", None, None, (4, 114.3, 56.6)),
+    ({"chevrolet"}, r"^(Bolt|Bolt EV)$", None, None, (5, 105, 56.6)),
+    ({"chevrolet"}, r"^SS$", {"VF"}, None, (5, 120, None)),
+    ({"chevrolet"}, r"^SSR$", None, None, (6, 127, 78.1)),
+    ({"chevrolet"}, r"^Silverado EV$", None, None, (6, 139.7, 78.1)),
+    ({"saturn"}, r"^(Ion|Sky)$", None, None, (5, 110, 65.1)),
+    ({"saturn"}, r"^(Aura|Vue|Relay)$", None, None, (5, 115, 70.3)),
+    ({"saturn"}, r"^S-Series$", None, None, (4, 100, 57.1)),
+    ({"ford usa"}, r"^Excursion$", None, None, (8, 170, 124.9)),
+    ({"ford usa"}, r"^Explorer$", {"U625"}, None, (5, 114.3, 70.5)),
+    ({"ford usa"}, r"^(Maverick|Thunderbird)$", {"P758", "DEW98"}, None, (5, 108, 63.4)),
+    ({"ford usa"}, r"^(Fairlane|Falcon|Galaxie|Thunderbird)$", {"1955", "1962", "1960", "1959", "1958"}, None, (5, 114.3, None)),
+    ({"ford usa"}, r"^(Crestline|Custom|Super Deluxe|V8)$", {"1952", "Shoebox", "1941", "Model 18"}, None, (5, 139.7, None)),
+    ({"ford"}, r"^Tourneo Courier$", {"B795"}, None, (4, 108, 63.4)),
+    ({"abarth"}, r"^(500e|Grande Punto|Ritmo Abarth)$", None, None, (4, 98, 58.1)),
+    ({"abarth"}, r"^124 Spider$", None, None, (4, 100, 54.1)),
+    ({"alpine"}, r"^A110$", {"AS1"}, None, (5, 114.3, None)),
+    ({"mg"}, r"^(MGB|MGB GT V8|MG Midget|MGA|RV8)$", None, None, (4, 101.6, None)),
+    # ---- Lot PD : perçages ----
+    ({"opel opc", "opel", "vauxhall"}, r"^(Astra OPC|Vectra OPC|Zafira OPC)$", {"Astra G OPC", "Astra H OPC", "Vectra C OPC", "Zafira A OPC", "Zafira B OPC"}, None, (5, 110, 65.1)),
+    ({"opel opc", "opel", "vauxhall"}, r"^(Corsa OPC|Meriva OPC)$", None, None, (4, 100, 56.6)),
+    ({"opel opc"}, r"^Corsa GSE$", None, None, (4, 108, 65.1)),
+    ({"opel opc"}, r"^(Astra GSe|Grandland GSe)$", None, None, (5, 108, 65.1)),
+    ({"opel opc", "opel", "vauxhall"}, r"^(Insignia OPC|Insignia GSi)$", None, None, (5, 120, 67.1)),
+    ({"renault rs"}, r"^(Clio RS|Twingo RS)$", {"Clio II", "Clio IV", "Twingo II"}, None, (4, 100, 60.1)),
+    ({"renault rs"}, r"^(Clio RS|Mégane RS)$", {"Clio III", "Mégane II", "Mégane III", "Mégane IV"}, None, (5, 114.3, 66.1)),
+    ({"lexus"}, r"^(LS|GS|SC|RX|ES|LM|RZ)$", {"XF30", "S140", "Z40", "XU10", "XZ10", "AW10", "XEBM15"}, None, (5, 114.3, 60.1)),
+    ({"lexus"}, r"^(LS|LC)$", {"XF40", "XF50", "Z100"}, None, (5, 120, 60.1)),
+    ({"lexus"}, r"^CT$", None, None, (5, 100, 54.1)),
+    ({"lincoln"}, r"^Aviator$", {"U611", "UN152"}, None, (5, 114.3, 70.5)),
+    ({"lincoln"}, r"^(Continental|LS)$", {"D544", "DEW98"}, None, (5, 108, 63.4)),
+    ({"lincoln"}, r"^Navigator$", {"U326", "U554"}, None, (6, 135, 87.1)),
+    ({"gmc"}, r"^Terrain$", {"Theta"}, None, (5, 120, 67.1)),
+    ({"gmc"}, r"^Terrain$", {"D2XX", "D2UX"}, None, (5, 115, 70.3)),
+    ({"buick"}, r"^Envision$", {"E2"}, None, (5, 115, 70.3)),
+    ({"buick"}, r"^(LaCrosse|Regal)$", {"P2XX", "E2XX"}, None, (5, 120, 67.1)),
+    ({"buick"}, r"^Rainier$", None, None, (6, 127, 78.1)),
+    ({"cadillac"}, r"^Catera$", None, None, (5, 110, 65.1)),
+    ({"cadillac"}, r"^(ELR|XT4)$", None, None, (5, 115, 70.3)),
+    ({"chevrolet"}, r"^Malibu$", {"V300"}, None, (5, 115, 70.3)),
+    ({"chevrolet"}, r"^Spark$", {"M400"}, None, (4, 100, 56.6)),
+    ({"chrysler"}, r"^Crossfire$", None, None, (5, 112, 66.6)),
+    ({"dodge"}, r"^Stealth$", None, None, (5, 114.3, 67.1)),
+    ({"dodge"}, r"^Hornet$", {"GT"}, None, (5, 110, 65.1)),
+    ({"lancia"}, r"^Flavia$", {"JS"}, None, (5, 114.3, 67.1)),
+    ({"lancia"}, r"^Hyena$", None, None, (5, 98, 58.1)),
+    ({"fiat"}, r"^124 Spider$", {"348"}, None, (4, 100, 54.1)),
+    ({"fiat"}, r"^(500|500e|Barchetta)$", {"332", "183"}, None, (4, 98, 58.1)),
+    ({"maybach"}, r".*", None, None, (5, 112, 66.6)),
+    ({"brabus"}, r".*", {"W463A G 63", "W465 G 63"}, None, (5, 130, 84.1)),
+    ({"brabus"}, r".*", {"Mercedes-AMG 4.0 V8", "AMG E Performance", "X290 AMG GT 63 S E Performance", "X290 AMG GT 63 S", "W222 S 65"}, None, (5, 112, 66.6)),
+    ({"brabus"}, r".*", {"Lamborghini Urus SE"}, None, (5, 130, 71.6)),
+    ({"polestar"}, r"^(Polestar 1|Polestar 2|Polestar 3)$", None, None, (5, 108, 63.4)),
+    ({"seat"}, r"^(Ibiza|Malaga|Marbella)$", {"021A", "Malaga", "Marbella"}, None, (4, 98, 58.1)),
+    ({"audi"}, r"^Sport quattro$", None, None, (5, 112, 57.1)),
+    ({"land rover"}, r"^(Series IIA|Series III)$", None, None, (5, 165.1, None)),
+    ({"mazda"}, r"^(MX-3|Mazda 323|Mazda 121)$", {"EC", "BF", "DA", "DB"}, None, (4, 100, 54.1)),
+    ({"mitsubishi"}, r"^Lancer$", {"CB/CD"}, None, (4, 100, 56.1)),
+    ({"mitsubishi"}, r"^(Space Runner|Space Wagon)$", {"N10", "N30"}, None, (4, 114.3, 67.1)),
+    ({"nissan"}, r"^(280ZX|Fairlady Z|Sunny|Skyline|Bluebird)$", {"S130", "S30", "B110", "B310", "R30", "C10", "510"}, None, (4, 114.3, None)),
+    ({"toyota"}, r"^MR2$", {"W20"}, None, (5, 114.3, 60.1)),
+    ({"toyota"}, r"^(Supra|Celica Twin-Cam Turbo)$", {"A40", "A60", "TA64"}, None, (4, 114.3, 60.1)),
+    ({"caterham"}, r"^(Seven|21)$", {"S3", "21"}, None, (4, 108, None)),
+    ({"shelby"}, r"^(GT350|GT500|Super Snake)$", {"S550", "S197", "S550 / S650"}, None, (5, 114.3, 70.5)),
+    ({"shelby"}, r"^(GT350|GT500)$", {"Shelby Mustang"}, None, (5, 114.3, None)),
+    ({"shelby"}, r"^(Cobra|Daytona Coupe)$", {"Cobra 427", "Daytona"}, None, CENTRAL),
+    ({"saleen"}, r"^(S281|S302|302|S351)$", {"S197", "S550", "SN95"}, None, (5, 114.3, 70.5)),
+    ({"saleen"}, r"^Mustang$", {"Fox"}, None, (4, 108, 63.4)),
+    ({"uaz"}, r"^(UAZ 452|UAZ 469|UAZ Hunter|UAZ Patriot|UAZ Pickup)$", None, None, (5, 139.7, 108.5)),
+    ({"triumph"}, r"^(Spitfire|GT6|Vitesse)$", None, None, (4, 95.25, None)),
+    ({"rover"}, r"^600$", None, None, (4, 114.3, 64.1)),
+    ({"rover"}, r"^200$", {"SD3"}, None, (4, 100, 56.1)),
+    ({"alpine"}, r"^A110 Cup / Rally / GT4$", None, None, (5, 114.3, None)),
+    ({"iran khodro"}, r"^(Peugeot 405|Peugeot Pars|Samand|Samand Soren|Arisun|Dena|Dena\+|Dena\+ Turbo|Runna|Runna\+|Tara)$", None, None, (4, 108, 65.1)),
+    ({"innocenti"}, r"^(Mini|Mini Cooper|Mini Bertone|Mini De Tomaso|IM3 / I4 / I5)$", None, None, (4, 101.6, None)),
+    ({"holden"}, r"^Vectra$", {"ZC"}, None, (5, 110, 65.1)),
+    ({"maxus"}, r"^(T60 Max|T90 EV)$", None, None, (6, 139.7, None)),
+    # ---- Lot PE : perçages (sources : cararac, tirewheelguide, koleso, hubcentric-rings, ferrarichat…) ----
+    ({"ferrari"}, r"^(308|328|348|F355|Mondial|Testarossa|456|550|575M|GTB Turbo|208|Dino 308 GT4)$", None, None, (5, 108, 67.1)),
+    ({"ferrari"}, r"^612 Scaglietti$", None, None, (5, 114.3, 67.1)),
+    ({"mclaren"}, r"^(MP4-12C|MP4-12C Spider|650S|650S Spider|675LT|675LT Spider|570S|720S|720S Spider|750S|765LT|765LT Spider|Artura|GT|P1)$", None, None, (5, 112, 57.1)),
+    ({"lamborghini"}, r"^(Aventador|Centenario|Sian|Veneno|Countach LPI 800-4)$", None, None, (5, 112, 57.1)),
+    ({"lamborghini"}, r"^(Murciélago|Reventón)$", None, None, (5, 120, None)),
+    ({"bentley"}, r"^(Turbo R|Continental R|Mulsanne|Eight|Brooklands|Azure)$", {"SZ"}, None, (5, 155, None)),
+    ({"rolls-royce"}, r"^Silver Spirit$", {"SZ"}, None, (5, 155, None)),
+    ({"maserati"}, r"^(3200 GT|Maserati Coupé|Maserati Spyder)$", None, None, (5, 108, 67.1)),
+    ({"citroën", "citroen"}, r"^CX$", None, None, (5, 98, 65.1)),
+    ({"citroën", "citroen"}, r"^(2CV|Dyane|Méhari|Acadiane|Ami)$", {"2CV", "AY", "AY-CA", "Acadiane", "AM6", "AM8"}, None, (3, 160, 65.1)),
+    ({"simca", "talbot"}, r"^(1000|1000 Coupé|1100|1200 S|1301)$", None, None, (4, 98, None)),
+    ({"opel", "vauxhall"}, r"^(Rekord|Carlton)$", {"Rekord E", "Carlton Mk1"}, None, (4, 100, 56.6)),
+    ({"opel", "vauxhall"}, r"^(Senator|Monza|Royale Coupé|Viceroy)$", {"Senator A", "Monza", "Royale / Senator A", "Royale Coupé", "Viceroy"}, None, (5, 120, None)),
+    ({"skoda", "škoda"}, r"^(100|105|Rapid|130 RS)$", {"722", "742", "743", "130 RS"}, None, (4, 130, 78.6)),
+    ({"tvr"}, r"^(Chimaera|Griffith)$", {"Chimaera", "Griffith (1991)"}, None, (4, 108, 63.3)),
+    ({"tvr"}, r"^Cerbera$", None, None, (5, 114.3, 71.5)),
+    ({"mazda"}, r"^(626|MX-6)$", {"GE", "GD / GV", "GD / GE"}, None, (5, 114.3, 67.1)),
+    ({"mazda"}, r"^Mazda RX-7$", {"SA/FB"}, None, (4, 110, None)),
+    ({"mazda"}, r"^Mazda RX-7$", {"FC"}, None, [(4, 114.3, None), (5, 114.3, None)]),
+    ({"volvo"}, r"^(140|164|240|260|740|760|780|940|960)$", None, None, (5, 108, 65.1)),
+    ({"renault"}, r"^Fuego$", None, None, (4, 100, 60.1)),
+    ({"renault"}, r"^(4|6)$", {"R1120", "R1180"}, None, (3, 130, None)),
+    ({"renault"}, r"^(12|15|17)$", {"R1170", "R1300", "R1310"}, None, (3, 150, None)),
+    ({"byd"}, r"^(Atto 3|Atto 2|Dolphin|Seal|Sealion 7|Han|Tang|Seal U)$", {"EA1", "EP3", "EV"}, None, (5, 114.3, 60.1)),
+    ({"tata"}, r"^(Harrier|Safari)$", {"Harrier", "Safari (2021)"}, None, (5, 108, None)),
+    ({"tata"}, r"^(Altroz|Bolt|Punch|Punch EV)$", None, None, (4, 108, None)),
+    ({"tata"}, r"^Nano$", None, None, (3, 100, None)),
+    ({"tata"}, r"^(Aria|Xenon|Sumo|Hexa)$", None, None, (5, 160, None)),
+    ({"rivian"}, r"^R1S$", None, None, (5, 139.7, 64.1)),
+    ({"rivian"}, r"^R1T$", None, None, (5, 139.7, None)),
+    ({"triumph"}, r"^(TR4|TR5|TR6|TR7|TR8|Stag|2000)$", None, None, (4, 114.3, None)),
+    ({"triumph"}, r"^(1300|Toledo|Dolomite)$", None, None, (4, 95.25, 57.1)),
+    ({"peugeot"}, r"^104$", None, None, (3, 115, 69.1)),
+    ({"peugeot"}, r"^(204|304)$", None, None, (3, 105, None)),
+    ({"rover"}, r"^800$", None, None, (4, 114.3, 64.1)),
 ]
 
 _PERCAGES_COMPILES = None
@@ -11639,21 +11858,34 @@ def percage_pour(marque, modele, generation, variante):
         if rv is not None and not rv.search(variante or ""):
             continue
         return val
+    if (_COMPET_CENTRAL.search(f"{modele or ''} {generation or ''}")
+            and not _COMPET_EXCLUS.search(f"{marque} {modele or ''} {generation or ''}")):
+        return CENTRAL
     return None
+
+
+# Voitures de compétition à écrou central (F1, formules, prototypes, GT3/GTE, DTM, Super GT…)
+_COMPET_CENTRAL = re.compile(
+    r"\b(F1|Formule|Formula|LMP\d*|LMDh|LMH|Hypercar|Groupe C|GT1|GT3|GTE|GTLM|RSR|DTM|Class One|"
+    r"GT500|JGTC|Super GT|IndyCar|Supercar|Formule E)\b", re.I)
+_COMPET_EXCLUS = re.compile(r"Formula Ford|Formule 4 Ford|Formule France|Campus|Rally|WRC|NASCAR|"
+                            r"^(dkw|sizaire-naudin|drako|9ff|shelby) |Groupe C / A|Formule 3 500|"
+                            r"Formule Renault (1\.6|1\.7)", re.I)
 
 
 def _avec_percage(specs, val):
     """Copies des spécifications complétées du perçage et de l'alésage (sans écraser une cote saisie)."""
     if not val:
         return specs
-    trous, entraxe, alesage = val
+    valeurs = val if isinstance(val, list) else [val]
     res = []
     for spec in specs:
-        spec = dict(spec)
-        spec.setdefault("nombre_trous", trous)
-        spec.setdefault("entraxe", entraxe)
-        spec.setdefault("alesage", alesage)
-        res.append(spec)
+        for trous, entraxe, alesage in valeurs:
+            copie = dict(spec)
+            copie.setdefault("nombre_trous", trous)
+            copie.setdefault("entraxe", entraxe)
+            copie.setdefault("alesage", alesage)
+            res.append(copie)
     return res
 
 
@@ -11670,7 +11902,8 @@ def freins_pour(marque, modele, generation, phase, variante):
         if rv is not None and not rv.search(variante or ""):
             continue
         val = percage_pour(marque, modele, generation, variante)
-        return _avec_percage(av, val), _avec_percage(ar, val)
+        cav, car = ceramiques_pour(marque, modele, generation, variante)
+        return _avec_percage(list(av) + cav, val), _avec_percage(list(ar) + car, val)
     return None
 
 
@@ -11682,6 +11915,8 @@ def designation(spec, essieu):
             txt += f" {spec['diametre_tambour']:g} mm"
         return (txt + _suffixe_percage(spec))[:120]
     txt = f"Disques {essieu} {'ventilés' if spec['type_disques'] == 'VENTILE' else 'pleins'}"
+    if spec.get("matiere") == "CERAMIQUE":
+        txt += " carbone-céramique"
     if spec.get("diametre"):
         txt += f" {spec['diametre']:g}"
         if spec.get("epaisseur"):
@@ -11702,9 +11937,186 @@ def designation(spec, essieu):
 
 def _suffixe_percage(spec):
     """« – 5×120 Ø72.6 » : fait partie de la clé (un même disque peut exister en plusieurs perçages)."""
+    if spec.get("nombre_trous") == 1:
+        return " – écrou central"
     if not (spec.get("nombre_trous") and spec.get("entraxe")):
         return ""
     txt = f" – {spec['nombre_trous']}×{spec['entraxe']:g}"
     if spec.get("alesage"):
         txt += f" Ø{spec['alesage']:g}"
     return txt
+
+
+# ─────────────────────────── Freins carbone-céramique ───────────────────────────
+# Systèmes carbone-céramique (PCCB, CCB, CCM, M Carbon, AMG Ceramic…) ajoutés EN PLUS des
+# systèmes acier de la règle retenue (de série ou en option selon la remarque).
+# Sources : bmw-m.com (M3/M4), audi-mediacenter.com (R8), audi.co.uk (RS e-tron GT),
+# Brembo / thebrakereport.com (GT-R Nismo), Top Gear (Giulia QV), evo (Bentley, Urus),
+# lamborghini.com (Huracán STO), forums et vendeurs de pièces (Porsche, AMG, Ferrari, McLaren),
+# relevé décembre 2026. Les épaisseurs mini sont indicatives (usure contrôlée au poids).
+# (marques, regex_modele, generations | None, regex_variante | None, [AV], [AR])
+_AMG = {"mercedes-amg", "amg", "mercedes-benz", "mercedes"}
+CERAMIQUES = [
+    # ── Porsche ──
+    ({"porsche"}, r"^911$", {"996"}, r"^(GT2|Turbo|GT3 RS)",
+     [CC(350, 34)], [CC(350, 28)]),
+    ({"porsche"}, r"^911$", {"997"}, r"^(Turbo 500|Turbo S|GT2 RS|GT3 RS 4\.0)",
+     [CC(380, 34)], [CC(350, 28)]),
+    ({"porsche"}, r"^911$", {"997"}, r"^(Carrera S|Carrera 4S|Targa 4S|Carrera GTS|Turbo|GT2|GT3)",
+     [CC(350, 34)], [CC(350, 28)]),
+    ({"porsche"}, r"^911$", {"991"}, r"^(Carrera S 400|Carrera 4S 400|Targa 4S 400|Carrera GTS 430)",
+     [CC(350, 34)], [CC(350, 28)]),
+    ({"porsche"}, r"^911$", {"991"}, r"^(Carrera S|Carrera 4S|Targa 4S|Carrera GTS|R |GT3|GT2|Turbo)",
+     [CC(410, 36, rem="de série sur Turbo S / GT2 RS")], [CC(390, 32)]),
+    ({"porsche"}, r"^911$", {"992"}, r"^Turbo S",
+     [CC(420, 40, serie=True)], [CC(390, 32, serie=True)]),
+    ({"porsche"}, r"^911$", {"992"}, None,
+     [CC(410, 36)], [CC(390, 32)]),
+    ({"porsche"}, r"^(718 Cayman|718 Boxster)$", {"982", "982c"}, r"(GTS 4\.0|Spyder|GT4)",
+     [CC(410, 36)], [CC(390, 32)]),
+    ({"porsche"}, r"^(718 Cayman|718 Boxster)$", {"982", "982c"}, None,
+     [CC(350, 34)], [CC(350, 28)]),
+    ({"porsche"}, r"^Cayman$", {"981c"}, r"GT4",
+     [CC(410, 36)], [CC(390, 32)]),
+    ({"porsche"}, r"^(Cayman|Boxster)$", {"981", "981c", "987", "987c"}, r"( S | S$|GTS|Spyder| R )",
+     [CC(350, 34)], [CC(350, 28)]),
+    ({"porsche"}, r"^Cayenne$", {"9YA"}, None,
+     [CC(440, 40, rem="de série sur Turbo GT")], [CC(410, 28)]),
+    ({"porsche"}, r"^Cayenne$", {"92A"}, None,
+     [CC(420, 40)], [CC(370, 30)]),
+    ({"porsche"}, r"^Panamera$", {"970"}, None,
+     [CC(410, 38)], [CC(350, 28)]),
+    ({"porsche"}, r"^Panamera$", {"971", "976"}, None,
+     [CC(420, 40)], [CC(410, 32)]),
+    ({"porsche"}, r"^Taycan$", {"J1"}, None,
+     [CC(420, 40)], [CC(410, 32)]),
+    ({"porsche"}, r"^Carrera GT$", None, None,
+     [CC(380, 34, serie=True)], [CC(380, 34, serie=True)]),
+    ({"porsche"}, r"^918 Spyder$", None, None,
+     [CC(410, 36, serie=True)], [CC(390, 32, serie=True)]),
+    # ── Audi ──
+    ({"audi"}, r"^R8$", {"42", "4S"}, None,
+     [CC(380, 38, rem="de série sur V10 plus / GT")], [CC(356, 32)]),
+    ({"audi rs"}, r"^(RS6|RS7|RS Q8)$", {"C8", "4K", "4M"}, None,
+     [CC(440, 40)], [CC(370, 30)]),
+    ({"audi rs"}, r"^(RS6|RS7)$", {"C6", "C7", "4G"}, None,
+     [CC(420, 40)], [CC(356, 28)]),
+    ({"audi rs"}, r"^(RS4|RS5)$", {"B8", "8T", "B9", "F5"}, None,
+     [CC(400, 38, rem="avant seulement")], []),
+    ({"audi rs"}, r"^RS3$", {"8Y"}, None,
+     [CC(380, 38)], []),
+    ({"audi", "audi rs"}, r"^(RS )?e-tron GT$", {"J1"}, None,
+     [CC(420, 40)], [CC(410, 32)]),
+    # ── BMW M ──
+    ({"bmw m", "bmw"}, r"^(M3|M4|M3 CS Touring)$", {"F80", "F82", "G80", "G81", "G82"}, None,
+     [CC(400, 38)], [CC(380, 28)]),
+    ({"bmw m", "bmw"}, r"^M2$", {"F87"}, r"CS",
+     [CC(400, 38)], [CC(380, 28)]),
+    ({"bmw m", "bmw"}, r"^(M5|M8)$", {"F90", "F92"}, None,
+     [CC(400, 38)], [CC(380, 28)]),
+    ({"bmw m", "bmw"}, r"^(M5|M6)$", {"F10", "F12"}, None,
+     [CC(410, 38)], [CC(400, 32)]),
+    # ── Mercedes-AMG ──
+    (_AMG, r"^(C ?63( S)?|E ?63( S)?|CLS 63|S ?63|S 65|SL ?63|SL 65|GT( C| R| Black Series)?|GT 4 portes|SLS( AMG)?|GLC ?63|CL 63|CL 65)$",
+     None, None,
+     [CC(402, 39)], [CC(360, 36)]),
+    ({"mercedes-benz", "mercedes"}, r"^SLR McLaren$", None, None,
+     [CC(370, 36, serie=True)], [CC(360, 36, serie=True)]),
+    # ── Lamborghini ──
+    ({"lamborghini"}, r"^Urus$", None, r"^SE",
+     [CC(440, 40, serie=True)], [CC(410, 32, serie=True)]),
+    ({"lamborghini"}, r"^Urus$", None, None,
+     [CC(440, 40, serie=True)], [CC(370, 30, serie=True)]),
+    ({"lamborghini"}, r"^Huracán$", None, r"^STO",
+     [CC(390, 38, serie=True, rem="CCM-R")], [CC(360, 32, serie=True)]),
+    ({"lamborghini"}, r"^(Huracán|Gallardo)$", None, None,
+     [CC(380, 38)], [CC(356, 32)]),
+    ({"lamborghini"}, r"^(Aventador|Centenario|Sian|Veneno|Countach LPI 800-4)$", None, None,
+     [CC(400, 38, serie=True)], [CC(380, 38, serie=True)]),
+    ({"lamborghini"}, r"^Murciélago$", None, r"^(LP640|LP670)",
+     [CC(380, 38)], [CC(356, 32)]),
+    ({"lamborghini"}, r"^(Revuelto|Temerario|Fenomeno)$", None, None,
+     [CC(410, 38, serie=True)], [CC(390, 32, serie=True)]),
+    # ── Ferrari ──
+    ({"ferrari"}, r"^F430$", None, None,
+     [CC(380, 34, rem="de série sur Scuderia / 16M")], [CC(350, 34)]),
+    ({"ferrari"}, r"^(575M|612 Scaglietti)$", None, None,
+     [CC(398, 36, rem="pack HGTC")], [CC(360, 32)]),
+    ({"ferrari"}, r"^599$", None, None,
+     [CC(398, 34, serie=True)], [CC(360, 32, serie=True)]),
+    ({"ferrari"}, r"^(458|488|F8|296|SF90)$", None, None,
+     [CC(398, 36, serie=True)], [CC(360, 32, serie=True)]),
+    ({"ferrari"}, r"^(F12|812|FF|GTC4Lusso)$", None, None,
+     [CC(398, 38, serie=True)], [CC(360, 32, serie=True)]),
+    ({"ferrari"}, r"^(California|Portofino|Roma|Amalfi)$", None, None,
+     [CC(390, 34, serie=True)], [CC(360, 32, serie=True)]),
+    ({"ferrari"}, r"^(Purosangue|12Cilindri|Daytona SP3|Monza|LaFerrari|849 Testarossa|F80)$", None, None,
+     [CC(398, 38, serie=True)], [CC(380, 34, serie=True)]),
+    ({"ferrari"}, r"^Enzo$", None, None,
+     [CC(380, 34, serie=True)], [CC(380, 34, serie=True)]),
+    # ── McLaren ──
+    ({"mclaren"}, r"^(MP4-12C|MP4-12C Spider|650S|650S Spider|675LT|675LT Spider|570S)$", None, None,
+     [CC(394, 36, serie=True)], [CC(380, 34, serie=True)]),
+    ({"mclaren"}, r"^(720S|720S Spider|750S|765LT|765LT Spider|Artura|GT|P1|Senna|Elva|Speedtail|W1)$", None, None,
+     [CC(390, 34, serie=True)], [CC(380, 34, serie=True)]),
+    # ── Bentley / Aston Martin / Bugatti / hypercars ──
+    ({"bentley"}, r"^(Continental GT|Flying Spur)$", {"3S"}, None,
+     [CC(440, 40)], [CC(410, 32)]),
+    ({"bentley"}, r"^Bentayga$", None, None,
+     [CC(440, 40)], [CC(370, 30)]),
+    ({"bentley"}, r"^Continental GT$", {"3W"}, None,
+     [CC(420, 40, rem="de série sur Supersports")], [CC(356, 28)]),
+    ({"bentley"}, r"^(Bacalar|Batur)$", None, None,
+     [CC(440, 40, serie=True)], [CC(410, 32, serie=True)]),
+    ({"aston martin"}, r"^(DBS Superleggera|Vanquish|V12 Vantage|One-77|Valkyrie|Valhalla|Vulcan)$", None, None,
+     [CC(410, 38, serie=True)], [CC(360, 32, serie=True)]),
+    ({"aston martin"}, r"^(Vantage|DB12|DB11)$", {"VH5", "DB12", "DB11"}, None,
+     [CC(410, 38)], [CC(360, 32)]),
+    ({"aston martin"}, r"^DBX$", None, None,
+     [CC(420, 40, rem="de série sur DBX707")], [CC(390, 32)]),
+    ({"bugatti"}, r"^Veyron$", None, None,
+     [CC(400, 38, serie=True)], [CC(380, 38, serie=True)]),
+    ({"bugatti"}, r"^(Chiron|Divo|Centodieci|La Voiture Noire|W16 Mistral|Bolide|Brouillard|Tourbillon)$", None, None,
+     [CC(420, 40, serie=True)], [CC(400, 38, serie=True)]),
+    ({"koenigsegg"}, r"^(CCX|CCXR|CCXR Trevita|Agera|Agera R|Agera RS|One:1|Regera|Jesko|Jesko Absolut|Gemera|CC850|Sadair's Spear)$", None, None,
+     [CC(397, 40, serie=True)], [CC(380, 34, serie=True)]),
+    ({"pagani"}, r"^(Zonda|Huayra|Utopia)$", {"F", "Huayra", "Huayra Roadster", "Utopia"}, None,
+     [CC(380, 34, serie=True)], [CC(380, 34, serie=True)]),
+    ({"rimac"}, r"^Nevera$", None, None,
+     [CC(390, 36, serie=True)], [CC(390, 32, serie=True)]),
+    # ── Autres ──
+    ({"nissan"}, r"^GT-R$", {"R35"}, r"(?i)nismo",
+     [CC(410, 38, rem="de série sur Nismo depuis 2020")], [CC(390, 32)]),
+    ({"alfa romeo"}, r"^(Giulia|Stelvio)$", {"952", "949"}, r"(?i)quadrifoglio|QV|2\.9",
+     [CC(390, 36)], [CC(360, 32)]),
+    ({"maserati"}, r"^(MC20|MC20 Cielo|GT2 Stradale)$", None, None,
+     [CC(390, 36)], [CC(360, 32)]),
+    ({"ford"}, r"^GT$", {"2017"}, None,
+     [CC(394, 36, serie=True)], [CC(360, 32, serie=True)]),
+    ({"jaguar"}, r"^F-Type$", {"X152"}, r"(?i)\b(R|SVR)\b",
+     [CC(398, 36)], [CC(380, 32)]),
+    ({"cadillac"}, r"^(CT4|CT5)$", None, r"(?i)blackwing",
+     [CC(399, 39)], [CC(380, 32)]),
+]
+
+_CERAMIQUES_COMPILEES = None
+
+
+def ceramiques_pour(marque, modele, generation, variante):
+    """(systèmes AV, systèmes AR) carbone-céramique de la première entrée correspondante."""
+    global _CERAMIQUES_COMPILEES
+    if _CERAMIQUES_COMPILEES is None:
+        _CERAMIQUES_COMPILEES = [
+            ({m.casefold() for m in marques}, re.compile(rm), gens, re.compile(rv) if rv else None, av, ar)
+            for marques, rm, gens, rv, av, ar in CERAMIQUES
+        ]
+    marque = (marque or "").strip().casefold()
+    for marques, rm, gens, rv, av, ar in _CERAMIQUES_COMPILEES:
+        if marque not in marques or not rm.search(modele or ""):
+            continue
+        if gens is not None and (generation or "") not in gens:
+            continue
+        if rv is not None and not rv.search(variante or ""):
+            continue
+        return list(av), list(ar)
+    return [], []
