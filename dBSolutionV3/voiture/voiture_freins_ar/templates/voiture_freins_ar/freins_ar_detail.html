@@ -27,15 +27,15 @@
     <div class="bg-white shadow-md rounded-lg p-6 mb-6">
         <h2 class="text-lg font-semibold mb-2">{% trans "Système de freinage" %} : {{ frein.libelle }}</h2>
         <p><strong>{% trans "Type de frein" %} :</strong> {{ frein.get_type_frein_display }}</p>
-        <p><strong>{% trans "Perçage (trous × entraxe)" %} :</strong> {{ frein.percage|default:"—" }}
-           – <strong>{% trans "alésage du moyeu" %} :</strong> {% if frein.alesage %}{{ frein.alesage }} mm{% else %}—{% endif %}</p>
+        <p><strong>{% trans "Perçage (trous × entraxe)" %} :</strong> {{ frein.percage|default:"-" }}
+           – <strong>{% trans "alésage du moyeu" %} :</strong> {% if frein.alesage %}{{ frein.alesage }} mm{% else %}-{% endif %}</p>
         {% if frein.type_frein == "TAMBOUR" %}
-            <p><strong>{% trans "Diamètre du tambour (mm)" %} :</strong> {{ frein.diametre_tambour|default:"—" }}
-               – {% trans "maximum" %} <span class="text-red-500">{{ frein.diametre_max_tambour|default:"—" }}</span></p>
-            <p><strong>{% trans "Épaisseur des garnitures (mm)" %} :</strong> {{ frein.epaisseur_garnitures|default:"—" }}
-               – {% trans "minimum" %} <span class="text-red-500">{{ frein.epaisseur_min_garnitures|default:"—" }}</span></p>
+            <p><strong>{% trans "Diamètre du tambour (mm)" %} :</strong> {{ frein.diametre_tambour|default:"-" }}
+               – {% trans "maximum" %} <span class="text-red-500">{{ frein.diametre_max_tambour|default:"-" }}</span></p>
+            <p><strong>{% trans "Épaisseur des garnitures (mm)" %} :</strong> {{ frein.epaisseur_garnitures|default:"-" }}
+               – {% trans "minimum" %} <span class="text-red-500">{{ frein.epaisseur_min_garnitures|default:"-" }}</span></p>
         {% elif frein.marque_etrier or frein.nombre_pistons %}
-            <p><strong>{% trans "Étrier" %} :</strong> {{ frein.marque_etrier }}{% if frein.nombre_pistons %} – {% blocktrans count n=frein.nombre_pistons %}{{ n }} piston{% plural %}{{ n }} pistons{% endblocktrans %}{% endif %}</p>
+            <p><strong>{% trans "Étrier" %} :</strong> {{ frein.marque_etrier|default:"-" }}{% if frein.nombre_pistons %} – {% blocktrans count n=frein.nombre_pistons %}{{ n }} piston{% plural %}{{ n }} pistons{% endblocktrans %}{% endif %}</p>
         {% endif %}
         <h3 class="font-semibold mt-4 mb-1">{% trans "Modèles équipés" %} ({{ frein.voitures_modeles.count }})</h3>
         {% with modeles=frein.voitures_modeles.all %}
@@ -62,41 +62,41 @@
 
             <p>
                 <strong>{% trans "Marque" %} :</strong>
-                {{ frein.marque_disques_ar }}
+                {{ frein.marque_disques_ar|default:"-" }}
             </p>
 
             <p>
                 <strong>{% trans "Numéro OEM des disques" %} :</strong>
-                {{ frein.numero_oem_disques_ar }}
+                {{ frein.numero_oem_disques_ar|default:"-" }}
             </p>
 
             <p>
                 <strong>{% trans "Diamètre du disque" %} :</strong>
-                {{ frein.taille_disque_ar }}
+                {{ frein.taille_disque_ar|default:"-" }}
             </p>
 
             <p>
                 <strong>{% trans "Epaisseur du disque" %} :</strong>
                  <span class="text-green-500">
-                {{ frein.epaisseur_disque_ar }}
+                {{ frein.epaisseur_disque_ar|default:"-" }}
                  </span>
             </p>
 
             <p>
                 <strong>{% trans "Epaisseur minimum du disque" %} :</strong>
                 <span class="text-red-500">
-                    {{ frein.epaisseur_min_disque_ar }}
+                    {{ frein.epaisseur_min_disque_ar|default:"-" }}
                 </span>
             </p>
 
              <p>
                 <strong>{% trans "Numéro OEM des plaquettes" %} :</strong>
-                {{ frein.numero_oem_plaquettes_ar }}
+                {{ frein.numero_oem_plaquettes_ar|default:"-" }}
             </p>
 
              <p>
                 <strong>{% trans "Epaisseur des plaquettes" %} :</strong>
-                {{ frein.plaquettes_ar }}
+                {{ frein.plaquettes_ar|default:"-" }}
             </p>
         </div>
 
@@ -108,7 +108,7 @@
 
             <p>
                 <strong>{% trans "Remarques" %} :</strong>
-                {{ frein.remarques }}
+                {{ frein.remarques|default:"-" }}
             </p>
 
         </div>

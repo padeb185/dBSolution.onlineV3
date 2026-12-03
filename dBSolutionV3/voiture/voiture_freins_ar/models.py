@@ -173,6 +173,32 @@ class VoitureFreinsAR(models.Model):
         return lignes
 
     @property
+    def modeles_groupes(self):
+        """Modèles équipés regroupés par « Marque Modèle Génération », avec le détail
+        (phase, variante, puissances) de chaque groupe — affichage compact de la liste."""
+        groupes = {}
+        for m in self.voitures_modeles.select_related("voiture_marque").prefetch_related("moteurs"):
+            titre = " ".join(p for p in (str(m.voiture_marque or ""), m.nom_modele, m.generation) if p)
+            detail = " ".join(p for p in (m.phase and f"Ph.{m.phase}", m.nom_variante) if p)
+            puissances = sorted({mo.puissance_ch for mo in m.moteurs.all() if mo.puissance_ch})
+            if puissances:
+                detail = (detail + " – " if detail else "") + " / ".join(str(p) for p in puissances) + " ch"
+            groupes.setdefault(titre, []).append(detail)
+        return [
+            {"titre": t, "details": sorted({d for d in ds if d}), "nombre": len(ds)}
+            for t, ds in sorted(groupes.items())
+        ]
+
+    @property
+    def modeles_recherche(self):
+        """Tous les modèles équipés en une chaîne (filtre « Modèles équipés » de la liste)."""
+        return " | ".join(
+            " ".join(str(p) for p in ligne if p)
+            for ligne in self.voitures_modeles.values_list(
+                "voiture_marque__nom_marque", "nom_modele", "generation", "phase", "nom_variante")
+        )
+
+    @property
     def resume_modeles(self):
         """« Volkswagen Golf VII, Audi A3 8V… » (5 premiers modèles équipés)."""
         modeles = list(self.voitures_modeles.select_related("voiture_marque")[:6])

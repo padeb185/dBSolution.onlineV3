@@ -99,23 +99,34 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] modèles couverts {st['modeles']}/{st['total']} | "
                 f"systèmes AV créés {st['av']} | AR créés {st['ar']} | liens ajoutés {st['liens']} | "
-                f"liens retirés {st['retires']} | anciens systèmes supprimés {st['supprimes']}"
+                f"liens retirés {st['retires']} | anciens systèmes supprimés {st['supprimes']} | "
+                f"systèmes complétés {st['completes']}"
             ))
 
     def _systeme(self, classe, societe, spec, essieu, cache, st, cle_st):
         nom = designation(spec, essieu)
         if nom in cache:
             return cache[nom]
+        champs = _champs(spec, essieu.lower())
         obj = classe.objects.filter(societe=societe, designation=nom).first()
         if obj is None:
-            obj = classe.objects.create(societe=societe, designation=nom,
-                                        **_champs(spec, essieu.lower()))
+            obj = classe.objects.create(societe=societe, designation=nom, **champs)
             st[cle_st] += 1
+        else:
+            # Système déjà présent : complète les valeurs manquantes (dimensions, perçage…)
+            # sans écraser ce que l'utilisateur a saisi.
+            manquants = [c for c, v in champs.items()
+                         if v not in (None, "") and getattr(obj, c) in (None, "")]
+            if manquants:
+                for c in manquants:
+                    setattr(obj, c, champs[c])
+                obj.save(update_fields=manquants)
+                st["completes"] += 1
         cache[nom] = obj
         return obj
 
     def _traiter(self, tenant, marques, remplacer=False):
-        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "liens": 0, "retires": 0, "supprimes": 0}
+        st = {"modeles": 0, "total": 0, "av": 0, "ar": 0, "liens": 0, "retires": 0, "supprimes": 0, "completes": 0}
         candidats = {VoitureFreinsAV: set(), VoitureFreinsAR: set()}
         qs = VoitureModele.objects.select_related("voiture_marque")
         if marques:

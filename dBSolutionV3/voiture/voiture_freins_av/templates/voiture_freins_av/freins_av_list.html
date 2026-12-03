@@ -30,6 +30,10 @@
 
 <div class="bg-white shadow-md rounded-lg p-4 mb-4">
     <div class="flex flex-wrap gap-3 items-end">
+        <input id="search-modeles_av" type="text"
+               class="flex-1 min-w-[150px] border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+               placeholder="{% trans 'Modèles équipés' %}">
+
         <input id="search-marque_disques_av" type="text"
                class="flex-1 min-w-[150px] border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Marque des disques avant' %}">
@@ -48,11 +52,7 @@
 
         <input id="search-epaisseur_min_disque_av" type="text"
                class="flex-1 min-w-[150px] border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-               placeholder="{% trans 'Epaisseur minimum des disques arrière' %}">
-
-        <input id="search-numero_oem_plaquettes_av" type="text"
-               class="flex-1 min-w-[150px] border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-               placeholder="{% trans 'N° OEM des plaquettes avant' %}">
+               placeholder="{% trans 'Epaisseur minimum des disques avant' %}">
     </div>
 </div>
 
@@ -60,32 +60,46 @@
 
 
 <!-- Table -->
-<table id="freins-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
+<div class="w-full overflow-x-auto">
+<table id="freins-table" class="w-full table-auto border-collapse border border-gray-200 bg-white text-sm">
     <thead>
         <tr class="bg-gray-100">
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Système de freinage" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Modèles équipés" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Marque des disques avant" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "N° OEM des disques avant" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Diamètre des disques avant" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Epaisseur des disques avant" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "Epaisseur minimum des disques avant" %}</th>
-            <th class="border px-4 py-2 cursor-pointer">{% trans "N° OEM des plaquettes avant" %}</th>
-            <th class="border px-4 py-2 cursor-pointer text-center">{% trans "Info" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "Système de freinage" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "Modèles équipés" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "Marque des disques avant" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "N° OEM des disques avant" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "Diamètre des disques avant" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "Epaisseur des disques avant" %}</th>
+            <th class="border px-3 py-2 cursor-pointer">{% trans "Epaisseur minimum des disques avant" %}</th>
+            <th class="border px-3 py-2 cursor-pointer text-center">{% trans "Info" %}</th>
         </tr>
     </thead>
     <tbody>
         {% for frein in freins %}
         <tr>
-            <td class="border px-4 py-2">{{ frein.libelle }} <span class="text-xs text-gray-500">({{ frein.get_type_frein_display }})</span></td>
-            <td class="border px-4 py-2 text-sm">{% for ligne in frein.modeles_apercu %}<div class="whitespace-nowrap">{{ ligne }}</div>{% empty %}—{% endfor %}</td>
-            <td class="border px-4 py-2">{{ frein.marque_disques_av }}</td>
-            <td class="border px-4 py-2">{{ frein.numero_oem_disques_av }}</td>
-            <td class="border px-4 py-2">{{ frein.taille_disque_av }}</td>
-            <td class="border px-4 py-2"><span class="text-green-600">{{ frein.epaisseur_disque_av }}</span></td>
-            <td class="border px-4 py-2"><span class="text-red-600">{{ frein.epaisseur_min_disque_av }}</span></td>
-            <td class="border px-4 py-2">{{ frein.numero_oem_plaquettes_av }}</td>
-            <td class="border px-4 py-2 text-center">
+            <td class="border px-3 py-2">{{ frein.libelle }} <span class="text-xs text-gray-500">({{ frein.get_type_frein_display }})</span></td>
+            <td class="border px-3 py-2 text-sm align-top min-w-[200px] max-w-[340px]" data-search="{{ frein.modeles_recherche }}">
+                {% with groupes=frein.modeles_groupes %}
+                {% for g in groupes %}
+                    {% if forloop.counter == 4 %}<details class="mt-1"><summary class="cursor-pointer text-blue-600 text-xs">+ {{ groupes|length|add:"-3" }} {% trans "autre(s) modèle(s)" %}</summary>{% endif %}
+                    {% if g.details|length > 1 %}
+                        <details>
+                            <summary class="cursor-pointer">{{ g.titre }} <span class="text-xs text-gray-500">({{ g.details|length }})</span></summary>
+                            <ul class="ml-4 list-disc text-xs text-gray-600">{% for d in g.details %}<li>{{ d }}</li>{% endfor %}</ul>
+                        </details>
+                    {% else %}
+                        <div>{{ g.titre }}{% if g.details %} <span class="text-xs text-gray-500">{{ g.details.0 }}</span>{% endif %}</div>
+                    {% endif %}
+                    {% if forloop.last and forloop.counter >= 4 %}</details>{% endif %}
+                {% empty %}-{% endfor %}
+                {% endwith %}
+            </td>
+            <td class="border px-3 py-2">{{ frein.marque_disques_av|default:"-" }}</td>
+            <td class="border px-3 py-2">{{ frein.numero_oem_disques_av|default:"-" }}</td>
+            <td class="border px-3 py-2">{% if frein.type_frein == "TAMBOUR" %}{{ frein.diametre_tambour|default:"-" }} <span class="text-xs text-gray-500">({% trans "tambour" %})</span>{% else %}{{ frein.taille_disque_av|default:"-" }}{% endif %}</td>
+            <td class="border px-3 py-2"><span class="text-green-600">{% if frein.type_frein == "TAMBOUR" %}-{% else %}{{ frein.epaisseur_disque_av|default:"-" }}{% endif %}</span></td>
+            <td class="border px-3 py-2"><span class="text-red-600">{% if frein.type_frein == "TAMBOUR" %}{% if frein.diametre_max_tambour %}{% trans "max" %} Ø {{ frein.diametre_max_tambour }}{% else %}-{% endif %}{% else %}{{ frein.epaisseur_min_disque_av|default:"-" }}{% endif %}</span></td>
+            <td class="border px-3 py-2 text-center">
                 <a href="{% url 'voiture_freins_av:freins_av_detail' frein.id %}"
                    class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">
                     {% trans "Info" %}
@@ -96,6 +110,7 @@
     </tbody>
 
 </table>
+</div>
  <br>
 <br>
 <div>
@@ -125,27 +140,26 @@ $(document).ready(function() {
                 previous: "{% trans 'Précédent' %}"
             }
         },
+        autoWidth: false,
         order: [[0, "asc"]]
     });
 
     // Filtres par colonne
+   $('#search-modeles_av').on('keyup', function () { table.column(1).search(this.value).draw(); });
    $('#search-marque_disques_av').on('keyup', function () {
-    table.column(0).search(this.value).draw();
+    table.column(2).search(this.value).draw();
     });
     $('#search-numero_oem_disques_av').on('keyup', function () {
-    table.column(1).search(this.value).draw();
+    table.column(3).search(this.value).draw();
     });
     $('#search-taille_disque_av').on('keyup', function () {
-        table.column(2).search(this.value).draw();
-    });
-    $('#search-epaisseur_disque_av').on('keyup', function () {
-        table.column(3).search(this.value).draw();
-    });
-    $('#search-epaisseur_min_disque_av').on('keyup', function () {
         table.column(4).search(this.value).draw();
     });
-     $('#search-numero_oem_plaquettes_av').on('keyup', function () {
+    $('#search-epaisseur_disque_av').on('keyup', function () {
         table.column(5).search(this.value).draw();
+    });
+    $('#search-epaisseur_min_disque_av').on('keyup', function () {
+        table.column(6).search(this.value).draw();
     });
 
 });
