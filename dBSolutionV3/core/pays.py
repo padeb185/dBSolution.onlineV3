@@ -53,15 +53,17 @@ PROFILS = {
         "bilan_natif": True,
     },
     # États-Unis : pas de TVA, sales tax fixée par l'État (Societe.etat) + taxes locales.
-    # Plan de comptes US GAAP et paie US (IRS, FICA, taxes d'État) pas encore disponibles.
+    # Journal et balance en plan de comptes US GAAP (4 chiffres), sales tax payable au nom de l'État,
+    # Balance Sheet / Income Statement US GAAP avec estimation de l'impôt fédéral (21 %) et de l'État.
+    # Paie US (IRS, FICA, taxes d'État) pas encore disponible.
     "US": {
         "taxe_nom": _("Sales tax"),
-        "plan_comptable": "PCMN",
-        "plan_comptable_nom": _("Plan de comptes US GAAP non disponible – PCMN belge utilisé"),
-        "comptes_annuels": _("États financiers US GAAP non disponibles – schéma BNB (belge) utilisé"),
-        "compta_native": False,
+        "plan_comptable": "USGAAP",
+        "plan_comptable_nom": _("US GAAP (plan de comptes à 4 chiffres)"),
+        "comptes_annuels": _("Balance Sheet et Income Statement US GAAP, impôt fédéral et de l'État estimés"),
+        "compta_native": True,
         "paie_native": False,
-        "bilan_natif": False,
+        "bilan_natif": True,
     },
 }
 

@@ -1,0 +1,25 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "IMPÔTS SUR LE RÉSULTAT – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% blocktrans with e=impots_us.etat_nom|default:"?" %}C corporation, État de la société : {{ e }}. Les S corporations, LLC et entreprises individuelles (pass-through) ne paient pas l'impôt des sociétés : le bénéfice est imposé chez les associés.{% endblocktrans %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / barème" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">Income (loss) before income taxes</td><td></td><td class="n">{{ impots_us.avant_impots|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% blocktrans with e=impots_us.etat_nom|default:"—" %}State corporate income tax – {{ e }}{% endblocktrans %}</td><td>{{ impots_us.bareme_etat }}</td><td class="n">{{ impots_us.impot_etat|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Federal corporate income tax (après déduction de l'impôt d'État)" %}</td><td>{{ impots_us.taux_federal|floatformat:"0" }} %</td><td class="n">{{ impots_us.impot_federal|floatformat:"2g" }}</td></tr>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_us.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_us.total|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Income tax expense comptabilisée (compte 8000)" %}</td><td></td><td class="n">{{ impots_us.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <div class="p-3 text-sm text-gray-700 space-y-1">
+        {% if impots_us.taxe_ca_brut %}<p>⚠ {% blocktrans with t=impots_us.taxe_ca_brut %}Taxe d'État sur le chiffre d'affaires brut, non estimée ici : {{ t }}.{% endblocktrans %}</p>{% endif %}
+        <p>{% blocktrans with t=impots_us.sales_tax e=impots_us.etat_nom|default:"—" %}Sales tax de l'État ({{ e }}) : {{ t }} %, hors taxes de comté et de ville, à reverser à l'État (compte 2200). Les ventes dans d'autres États peuvent créer une obligation de collecte (nexus économique).{% endblocktrans %}</p>
+        <p class="text-xs text-gray-500">{% trans "Barèmes appliqués à l'année 2026 sans les crédits, minimums d'imposition, surtaxes ni répartition entre États (apportionment)." %} {% trans "Sources" %} : {% for s in impots_us.sources %}{{ s }}{% if not forloop.last %} ; {% endif %}{% endfor %}.</p>
+    </div>
+</div>

@@ -42,18 +42,27 @@ def _contexte_bilan(request, annee):
     n, n1 = comptes_annuels(societe, annee), comptes_annuels(societe, annee - 1)
     from core.pays import pays_societe
     pays = pays_societe(societe)
+    impots = None
     if pays == "DE":
         # Jahresabschluss allemand : Bilanz § 266 HGB, GuV § 275 al. 2 (ou § 276 pour le schéma abrégé)
         from .bilan_hgb import detail_resultat_hgb, presentation_hgb
         actif, passif, resultats = presentation_hgb(n, n1, schema)
         detail = detail_resultat_hgb(n, n1, pays)
         norme = "HGB"
+    elif pays == "US":
+        # US GAAP : Balance Sheet classé et Income Statement multi-step, impôts fédéral + État estimés
+        from core.pays import etat_societe
+        from .bilan_us import detail_resultat_us, impots_us, presentation_us
+        actif, passif, resultats = presentation_us(n, n1, schema)
+        detail = detail_resultat_us(n, n1, pays)
+        norme = "USGAAP"
+        impots = impots_us(n, etat_societe(societe))
     else:
         actif, passif, resultats = presentation(n, n1, schema)
         detail = detail_resultat(n, n1)
         norme = "BNB"
     return {
-        "norme": norme, "pays": pays,
+        "norme": norme, "pays": pays, "impots_us": impots,
         "schema": schema, "schemas": BilanReference.Schema.choices,
         "schema_libelle": BilanReference.Schema(schema).label,
         "reference": n.get("reference"), "source": n.get("source"),

@@ -8,12 +8,13 @@ converties dans le plan comptable national du pays de la société :
     BE → PCMN (inchangé)
     DE → SKR03 (DATEV Standardkontenrahmen 03, le plus répandu dans les PME et garages)
     FR → PCG (Plan comptable général, règlement ANC n° 2014-03), comptes à 6 chiffres
+    US → plan de comptes US GAAP à 4 chiffres (pas de plan officiel ; sales tax par État)
 
     from compta.plans_comptables import convertir_ecritures, plan_du_pays
     E = convertir_ecritures(E, "DE")   # e["compte"] devient le compte SKR03, e["compte_pcmn"] garde l'origine
 
 ⚠ Correspondance proposée pour les comptes utilisés par l'application : à valider par le Steuerberater (DE)
-  ou l'expert-comptable (FR).
+  ou l'expert-comptable (FR) ou le CPA (US).
 """
 from django.utils.translation import gettext_lazy as _
 
@@ -228,11 +229,121 @@ PCG_DEFAUT = [
     ("70", ("706000", "Prestations de services")), ("7", ("758000", "Produits divers de gestion courante")),
 ]
 
+# PCMN (interne) → (compte US, intitulé anglais) – États-Unis : plan de comptes US GAAP à 4 chiffres
+# (numérotation usuelle des PME : 1xxx actifs, 2xxx passifs, 3xxx capitaux propres, 4xxx produits,
+#  5xxx coût des ventes, 6xxx charges d'exploitation, 7xxx autres produits / charges, 8xxx impôts sur le résultat).
+# Il n'existe pas de plan de comptes officiel aux États-Unis : correspondance à valider par le CPA.
+# La sales tax collectée (2200) est suffixée du nom de l'État de la société (Societe.etat).
+USGAAP = {
+    # Capitaux propres, dettes à long terme
+    "100000": ("3000", "Common Stock"),
+    "130000": ("3200", "Retained Earnings"),
+    "140000": ("3200", "Retained Earnings"),
+    "170000": ("2700", "Long-Term Debt – Bank Notes Payable"),
+    "172000": ("2750", "Finance Lease Liabilities – Noncurrent"),
+    "173000": ("2700", "Long-Term Debt – Bank Notes Payable"),
+    # Immobilisations (comptes x9 → amortissements cumulés)
+    "200000": ("1700", "Intangible Assets"),
+    "210000": ("1710", "Software"),
+    "220000": ("1500", "Land"),
+    "221000": ("1510", "Buildings"),
+    "221900": ("1519", "Accumulated Depreciation – Buildings"),
+    "230000": ("1520", "Machinery and Equipment"),
+    "230900": ("1529", "Accumulated Depreciation – Machinery and Equipment"),
+    "235500": ("1530", "Tools and Shop Equipment"),
+    "240000": ("1540", "Computer and Office Equipment"),
+    "240900": ("1549", "Accumulated Depreciation – Computer and Office Equipment"),
+    "241000": ("1550", "Vehicles"),
+    "241900": ("1559", "Accumulated Depreciation – Vehicles"),
+    "252000": ("1560", "Finance Lease Right-of-Use Assets – Vehicles"),
+    "252900": ("1569", "Accumulated Amortization – Finance Lease ROU Assets"),
+    "260000": ("1570", "Furniture and Fixtures"),
+    "260900": ("1579", "Accumulated Depreciation – Furniture and Fixtures"),
+    "280000": ("1800", "Investments"),
+    # Stocks
+    "340000": ("1300", "Inventory – Parts and Supplies"),
+    # Créances et dettes à court terme
+    "400000": ("1200", "Accounts Receivable"),
+    "404000": ("1210", "Unbilled Receivables"),
+    "411000": ("1350", "Sales Tax Paid on Purchases (to review)"),
+    "416000": ("1400", "Other Current Assets"),
+    "416100": ("1400", "Other Current Assets"),
+    "430000": ("2300", "Short-Term Bank Loans / Line of Credit"),
+    "440000": ("2000", "Accounts Payable"),
+    "451000": ("2200", "Sales Tax Payable"),
+    "453000": ("2110", "Federal and State Income Tax Withholding"),
+    "454000": ("2120", "FICA and Payroll Taxes Payable"),
+    "454100": ("2120", "FICA and Payroll Taxes Payable"),
+    "455000": ("2100", "Accrued Wages Payable"),
+    "456000": ("2140", "Accrued Paid Time Off"),
+    "459000": ("2130", "Other Payroll Liabilities"),
+    "460000": ("2400", "Customer Deposits"),
+    "480000": ("2500", "Other Current Liabilities"),
+    "489000": ("2500", "Other Current Liabilities"),
+    "490000": ("1450", "Prepaid Expenses"),
+    "492000": ("2050", "Accrued Expenses"),
+    "499000": ("1990", "Suspense"),
+    # Trésorerie (sous-comptes : voir TRESORERIE)
+    "550000": ("1100", "Checking Account"),
+    "570000": ("1000", "Cash on Hand"),
+    "580000": ("1950", "Funds in Transit"),
+    # Charges
+    "600000": ("5000", "Cost of Goods Sold – Parts"),
+    "604000": ("5000", "Cost of Goods Sold – Parts"),
+    "604100": ("5000", "Cost of Goods Sold – Parts"),
+    "609400": ("5900", "Inventory Adjustments"),
+    "610000": ("6900", "Other Operating Expenses"),
+    "612700": ("6300", "Vehicle Fuel and Energy"),
+    "612710": ("6300", "Vehicle Fuel and Energy"),
+    "612720": ("6300", "Vehicle Fuel and Energy"),
+    "612730": ("6310", "Vehicle Repairs and Maintenance"),
+    "612740": ("6310", "Vehicle Repairs and Maintenance"),
+    "612750": ("6320", "Insurance – Vehicles"),
+    "612400": ("6330", "Vehicle Leases (Operating)"),
+    "613000": ("5100", "Subcontracted Services"),
+    "618000": ("6010", "Officers' Compensation"),
+    "620200": ("6000", "Salaries"),
+    "620300": ("6020", "Wages – Hourly"),
+    "621000": ("6050", "Payroll Taxes – Employer"),
+    "625000": ("6060", "Paid Time Off"),
+    "630200": ("6400", "Depreciation Expense"),
+    "640000": ("6500", "Taxes and Licenses"),
+    "650000": ("7100", "Interest Expense"),
+    "663000": ("7300", "Loss on Disposal of Assets"),
+    "670000": ("8000", "Income Tax Expense"),
+    # Produits
+    "700000": ("4000", "Sales Revenue"),
+    "700100": ("4000", "Sales Revenue"),
+    "700200": ("4000", "Sales Revenue"),
+    "700300": ("4000", "Sales Revenue"),
+    "740000": ("7000", "Other Income – Insurance Recoveries"),
+    "750000": ("7010", "Interest Income"),
+    "763000": ("7200", "Gain on Disposal of Assets"),
+}
+
+USGAAP_DEFAUT = [
+    ("10", ("3000", "Common Stock")), ("13", ("3200", "Retained Earnings")),
+    ("14", ("3200", "Retained Earnings")), ("16", ("2600", "Other Long-Term Liabilities")),
+    ("17", ("2700", "Long-Term Debt – Bank Notes Payable")), ("2", ("1590", "Other Property and Equipment")),
+    ("3", ("1300", "Inventory – Parts and Supplies")), ("40", ("1200", "Accounts Receivable")),
+    ("41", ("1400", "Other Current Assets")), ("44", ("2000", "Accounts Payable")),
+    ("45", ("2130", "Other Payroll Liabilities")), ("4", ("2500", "Other Current Liabilities")),
+    ("55", ("1100", "Checking Account")), ("57", ("1000", "Cash on Hand")), ("5", ("1950", "Funds in Transit")),
+    ("60", ("5000", "Cost of Goods Sold – Parts")), ("61", ("6900", "Other Operating Expenses")),
+    ("62", ("6000", "Salaries")), ("63", ("6400", "Depreciation Expense")),
+    ("64", ("6500", "Taxes and Licenses")), ("65", ("7100", "Interest Expense")),
+    ("66", ("7400", "Other Expense")), ("67", ("8000", "Income Tax Expense")),
+    ("70", ("4000", "Sales Revenue")), ("7", ("7000", "Other Income")),
+]
+
 PLANS = {
     "DE": {"code": "SKR03", "nom": _("SKR03 (DATEV Standardkontenrahmen 03)"), "comptes": SKR03, "defaut": SKR03_DEFAUT,
            "conseil": _("Steuerberater"), "plages": _("Kasse 1000–1099, Bank 1200–1299")},
     "FR": {"code": "PCG", "nom": _("PCG (Plan comptable général – ANC 2014-03)"), "comptes": PCG, "defaut": PCG_DEFAUT,
            "conseil": _("expert-comptable"), "plages": _("Caisse 530000–539990, Banque 512000–512990")},
+    "US": {"code": "USGAAP", "nom": _("US GAAP (plan de comptes à 4 chiffres)"), "comptes": USGAAP,
+           "defaut": USGAAP_DEFAUT, "conseil": _("CPA (Certified Public Accountant)"),
+           "plages": _("Cash on Hand 1000–1089, Bank 1100–1189")},
 }
 
 
@@ -248,6 +359,7 @@ def plan_du_pays(pays):
 TRESORERIE = {
     "DE": {"55": ("12", "Bank", 4), "57": ("10", "Kasse", 4)},
     "FR": {"55": ("512", "Banque", 6), "57": ("530", "Caisse", 6)},
+    "US": {"55": ("11", "Bank", 4), "57": ("10", "Cash on Hand", 4)},
 }
 
 # Compte national → PCMN interne quand plusieurs comptes PCMN partagent le même compte national
@@ -260,7 +372,11 @@ PCG_INVERSE_PREFERE = {
     "164000": "173000", "205000": "210000", "467000": "416000", "437000": "459000", "607000": "600000",
     "606100": "612700", "615500": "612730", "641100": "620200", "706000": "700000",
 }
-INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE}
+USGAAP_INVERSE_PREFERE = {
+    "3200": "140000", "2700": "173000", "1400": "416000", "2120": "454000", "2500": "480000",
+    "5000": "600000", "6300": "612700", "6310": "612730", "4000": "700000",
+}
+INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE}
 
 
 def _tresorerie_national(compte_pcmn, pays):
@@ -284,11 +400,21 @@ def compte_national(compte_pcmn, pays):
     if tresorerie:
         return tresorerie
     if compte_pcmn in plan["comptes"]:
-        return plan["comptes"][compte_pcmn]
+        return _intitule_etat(plan["comptes"][compte_pcmn], pays)
     for prefixe, valeur in plan["defaut"]:
         if compte_pcmn.startswith(prefixe):
-            return valeur
+            return _intitule_etat(valeur, pays)
     return compte_pcmn, ""
+
+
+def _intitule_etat(valeur, pays):
+    """États-Unis : la sales tax collectée (2200) porte le nom de l'État de la société (« Sales Tax Payable – Texas »)."""
+    if (pays or "").upper() != "US" or valeur[0] != "2200":
+        return valeur
+    from core.pays import etat_societe
+    from core.etats_us import nom_etat
+    nom = nom_etat(etat_societe())
+    return (valeur[0], f"{valeur[1]} – {nom}") if nom else valeur
 
 
 def convertir_ecritures(ecritures, pays):
@@ -346,6 +472,6 @@ def comptes_proposes(comptes_pcmn, pays):
 
 
 def code_plan(pays):
-    """'SKR03' (Allemagne), 'PCG' (France) ou 'PCMN'."""
+    """'SKR03' (Allemagne), 'PCG' (France), 'USGAAP' (États-Unis) ou 'PCMN'."""
     plan = plan_du_pays(pays)
     return plan["code"] if plan else "PCMN"
