@@ -60,6 +60,8 @@ class VoitureExemplaireForm(forms.ModelForm):
             "voiture_modele",
             "immatriculation",
             "pays",
+            "etat_us",
+            "comte_us",
             "numero_vin",
             "type_utilisation",
             "cote_conduite",
@@ -122,6 +124,20 @@ class VoitureExemplaireForm(forms.ModelForm):
             champ.widget.choices = champ.choices
             champ.widget.is_required = champ.required
 
+        # Plaques USA : État puis comté (liste filtrée par l'État, rechargée côté navigateur)
+        if "comte_us" in self.fields:
+            from .plaques_usa import comtes, comtes_par_etat
+            etat = (self.data.get(self.add_prefix("etat_us")) if self.is_bound
+                    else self.initial.get("etat_us", getattr(self.instance, "etat_us", ""))) or ""
+            choix = [("", "—")] + [(c, c) for c in comtes(etat)]
+            actuel = getattr(self.instance, "comte_us", "")
+            if actuel and (actuel, actuel) not in choix:
+                choix.append((actuel, actuel))
+            self.fields["comte_us"].widget = forms.Select(choices=choix, attrs={
+                "data-comtes": json.dumps(comtes_par_etat(), ensure_ascii=False),
+            })
+            self.fields["comte_us"].help_text = _("Imprimé sur la plaque dans les États qui l'indiquent (Géorgie, Tennessee…).")
+
         # Aide à la saisie : formats de plaque acceptés par pays (lu par le JS du template)
         if "immatriculation" in self.fields:
             self.fields["immatriculation"].widget.attrs.update({
@@ -149,6 +165,23 @@ class VoitureExemplaireForm(forms.ModelForm):
         except forms.ValidationError as e:
             self.add_error("immatriculation", e)
 
+    def _valider_plaque_usa(self, cleaned_data):
+        """États-Unis : l'État est obligatoire, le comté doit appartenir à l'État. Autre pays : effacés."""
+        if "etat_us" not in self.fields:
+            return
+        from .plaques_usa import PAYS_USA, comtes
+        if cleaned_data.get("pays") != PAYS_USA:
+            cleaned_data["etat_us"] = ""
+            cleaned_data["comte_us"] = ""
+            return
+        etat = cleaned_data.get("etat_us")
+        if not etat:
+            self.add_error("etat_us", _("Choisissez l'État de la plaque."))
+            return
+        comte = cleaned_data.get("comte_us")
+        if comte and comte not in comtes(etat) and comte != getattr(self.instance, "comte_us", ""):
+            self.add_error("comte_us", _("Ce comté n'appartient pas à l'État choisi."))
+
     def clean_numero_vin(self):
         vin = self.cleaned_data.get("numero_vin")
 
@@ -173,6 +206,7 @@ class VoitureExemplaireForm(forms.ModelForm):
 
         valider_kilometrage_achat(self, cleaned_data)
         self._valider_immatriculation(cleaned_data)
+        self._valider_plaque_usa(cleaned_data)
 
         vin = cleaned_data.get("numero_vin")
         voiture_marque = cleaned_data.get("voiture_marque")

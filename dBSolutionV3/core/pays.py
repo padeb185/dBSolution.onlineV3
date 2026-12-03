@@ -18,7 +18,7 @@ PAYS_DEFAUT = "BE"
 
 # Profils nationaux : ce que l'application sait faire nativement pour chaque pays.
 # Le pays est celui de la société (nationalité : Societe.pays, sinon adresse). Pays gérés nativement :
-# Belgique, puis Allemagne (ajoutée en premier). Les autres pays utilisent le profil générique
+# Belgique, puis Allemagne (ajoutée en premier) et France (comptabilité). Les autres pays utilisent le profil générique
 # (TVA, factures et Peppol suivent le pays, compta et paie restent sur le modèle belge).
 PROFILS = {
     # Allemagne (premier pays ajouté) : paie allemande, journal et balance en SKR03.
@@ -30,6 +30,17 @@ PROFILS = {
         "comptes_annuels": _("Schéma BNB (belge) – schéma HGB (§ 266 / § 275) non disponible"),
         "compta_native": True,
         "paie_native": True,
+        "bilan_natif": False,
+    },
+    # France : journal, balance, comptes de trésorerie et immobilisations en PCG (comptes à 6 chiffres),
+    # export FEC (art. A47 A-1 du LPF). Paie française et liasse fiscale pas encore disponibles.
+    "FR": {
+        "taxe_nom": _("TVA"),
+        "plan_comptable": "PCG",
+        "plan_comptable_nom": _("PCG (Plan comptable général – ANC 2014-03)"),
+        "comptes_annuels": _("Schéma BNB (belge) – liasse fiscale française (2050 à 2059) non disponible"),
+        "compta_native": True,
+        "paie_native": False,
         "bilan_natif": False,
     },
     "BE": {

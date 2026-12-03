@@ -249,6 +249,12 @@ def salaires_compta(request):
         postes = (("455000", _("Salaires nets à payer")),
                   ("454000", _("Cotisations sociales à payer (Krankenkassen / Minijob-Zentrale)")),
                   ("453000", _("Lohnsteuer, Solidaritätszuschlag et Kirchensteuer à payer (Finanzamt)")))
+    elif pays == "FR":
+        postes = (("455000", _("Rémunérations dues au personnel")),
+                  ("454000", _("Cotisations URSSAF à payer")),
+                  ("459000", _("Autres organismes sociaux à payer (retraite, prévoyance)")),
+                  ("453000", _("Prélèvement à la source à reverser")),
+                  ("456000", _("Dettes provisionnées pour congés à payer")))
     else:
         postes = (("455000", _("Rémunérations nettes à payer")), ("454000", _("ONSS à payer")),
                   ("454100", _("Cotisation annuelle vacances ouvriers à payer")),
@@ -306,7 +312,7 @@ def journal_general(request):
     compte = (request.GET.get("compte") or "").strip()
 
     E = ecritures_societe(request.user.societe, debut, fin, choisies)
-    # Comptabilisation par pays : comptes du plan national de la société (DE → SKR03, BE → PCMN)
+    # Comptabilisation par pays : comptes du plan national de la société (DE → SKR03, FR → PCG, BE → PCMN)
     from core.pays import pays_societe
     from .plans_comptables import convertir_ecritures, plan_du_pays
     pays = pays_societe(request.user.societe)
@@ -317,6 +323,13 @@ def journal_general(request):
     bal = balance(E)
     total_debit = sum((e["debit"] for e in E), ZERO)
     total_credit = sum((e["credit"] for e in E), ZERO)
+
+    if request.GET.get("export") == "fec" and plan and plan["code"] == "PCG":
+        from .fec import contenu, nom_fichier
+        cloture = fin if mois else date(annee, 12, 31)
+        response = HttpResponse(contenu(E), content_type="text/plain; charset=utf-8")
+        response["Content-Disposition"] = f'attachment; filename="{nom_fichier(request.user.societe, cloture)}"'
+        return response
 
     if request.GET.get("export") == "csv":
         nom = f"journal_general_{annee}{'-%02d' % mois if mois else ''}.csv"

@@ -18,7 +18,7 @@
 
     {% if plan_national %}
     <p class="text-sm bg-yellow-50 border border-yellow-300 rounded p-3 mb-4">
-        {% blocktrans %}Comptes saisis dans le plan {{ plan_code }} (Kasse 1000–1099, Bank 1200–1299).{% endblocktrans %}
+        {% blocktrans %}Comptes saisis dans le plan {{ plan_code }} ({{ plan_plages }}).{% endblocktrans %}
         {% if gobd %}{% trans "GoBD : une fois des mouvements encodés, le numéro de compte et l'ouverture ne peuvent plus être modifiés." %}{% endif %}
     </p>
     {% endif %}

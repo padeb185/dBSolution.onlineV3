@@ -7,11 +7,13 @@ converties dans le plan comptable national du pays de la société :
 
     BE → PCMN (inchangé)
     DE → SKR03 (DATEV Standardkontenrahmen 03, le plus répandu dans les PME et garages)
+    FR → PCG (Plan comptable général, règlement ANC n° 2014-03), comptes à 6 chiffres
 
     from compta.plans_comptables import convertir_ecritures, plan_du_pays
     E = convertir_ecritures(E, "DE")   # e["compte"] devient le compte SKR03, e["compte_pcmn"] garde l'origine
 
-⚠ Correspondance proposée pour les comptes utilisés par l'application : à valider par le Steuerberater.
+⚠ Correspondance proposée pour les comptes utilisés par l'application : à valider par le Steuerberater (DE)
+  ou l'expert-comptable (FR).
 """
 from django.utils.translation import gettext_lazy as _
 
@@ -119,8 +121,118 @@ SKR03_DEFAUT = [
     ("70", ("8400", "Erlöse 19 % USt")), ("7", ("2700", "Sonstige Erträge")),
 ]
 
+# PCMN (interne) → (PCG, intitulé français) – France
+PCG = {
+    # Classe 1 – capitaux, emprunts
+    "100000": ("101300", "Capital souscrit – appelé, versé"),
+    "130000": ("106100", "Réserve légale"),
+    "140000": ("110000", "Report à nouveau (solde créditeur)"),
+    "170000": ("164000", "Emprunts auprès des établissements de crédit"),
+    "172000": ("167400", "Dettes de location-financement"),
+    "173000": ("164000", "Emprunts auprès des établissements de crédit"),
+    # Classe 2 – immobilisations (les comptes PCMN x9 d'amortissements → comptes 28)
+    "200000": ("205000", "Concessions et droits similaires, brevets, licences, logiciels"),
+    "210000": ("205000", "Concessions et droits similaires, brevets, licences, logiciels"),
+    "220000": ("211000", "Terrains"),
+    "221000": ("213100", "Bâtiments"),
+    "221900": ("281310", "Amortissements des bâtiments"),
+    "230000": ("215400", "Matériel industriel"),
+    "230900": ("281540", "Amortissements du matériel industriel"),
+    "235500": ("215500", "Outillage industriel"),
+    "240000": ("218300", "Matériel de bureau et matériel informatique"),
+    "240900": ("281830", "Amortissements du matériel de bureau et informatique"),
+    "241000": ("218200", "Matériel de transport"),
+    "241900": ("281820", "Amortissements du matériel de transport"),
+    "252000": ("218210", "Matériel de transport (location-financement)"),
+    "252900": ("281821", "Amortissements du matériel de transport (location-financement)"),
+    "260000": ("218400", "Mobilier"),
+    "260900": ("281840", "Amortissements du mobilier"),
+    "280000": ("261000", "Titres de participation"),
+    # Classe 3 – stocks
+    "340000": ("370000", "Stocks de marchandises"),
+    # Classe 4 – tiers
+    "400000": ("411000", "Clients"),
+    "404000": ("418100", "Clients – factures à établir"),
+    "411000": ("445660", "TVA déductible sur autres biens et services"),
+    "416000": ("467000", "Autres comptes débiteurs ou créditeurs"),
+    "416100": ("467000", "Autres comptes débiteurs ou créditeurs"),
+    "430000": ("519000", "Concours bancaires courants"),
+    "440000": ("401000", "Fournisseurs"),
+    "451000": ("445710", "TVA collectée"),
+    "453000": ("442100", "Prélèvement à la source (impôt sur le revenu)"),
+    "454000": ("431000", "Sécurité sociale (URSSAF)"),
+    "454100": ("437000", "Autres organismes sociaux"),
+    "455000": ("421000", "Personnel – rémunérations dues"),
+    "456000": ("428200", "Dettes provisionnées pour congés à payer"),
+    "459000": ("437000", "Autres organismes sociaux"),
+    "460000": ("419100", "Clients – avances et acomptes reçus sur commandes"),
+    "480000": ("467000", "Autres comptes débiteurs ou créditeurs"),
+    "489000": ("467000", "Autres comptes débiteurs ou créditeurs"),
+    "490000": ("486000", "Charges constatées d'avance"),
+    "492000": ("408000", "Fournisseurs – factures non parvenues"),
+    "499000": ("471000", "Compte d'attente"),
+    # Classe 5 – trésorerie (sous-comptes : voir TRESORERIE)
+    "550000": ("512000", "Banque"),
+    "570000": ("530000", "Caisse"),
+    "580000": ("580000", "Virements internes"),
+    # Classe 6 – charges
+    "600000": ("607000", "Achats de marchandises"),
+    "604000": ("607000", "Achats de marchandises"),
+    "604100": ("607000", "Achats de marchandises"),
+    "609400": ("603700", "Variation des stocks de marchandises"),
+    "610000": ("628000", "Charges externes diverses"),
+    "612700": ("606100", "Fournitures non stockables (carburant, énergie)"),
+    "612710": ("606100", "Fournitures non stockables (carburant, énergie)"),
+    "612720": ("606100", "Fournitures non stockables (carburant, énergie)"),
+    "612730": ("615500", "Entretien et réparations sur biens mobiliers"),
+    "612740": ("615500", "Entretien et réparations sur biens mobiliers"),
+    "612750": ("616000", "Primes d'assurance"),
+    "612400": ("613500", "Locations mobilières"),
+    "613000": ("611000", "Sous-traitance générale"),
+    "618000": ("641000", "Rémunérations des dirigeants"),
+    "620200": ("641100", "Salaires, appointements"),
+    "620300": ("641100", "Salaires, appointements"),
+    "621000": ("645100", "Cotisations à l'URSSAF"),
+    "625000": ("641200", "Congés payés"),
+    "630200": ("681120", "Dotations aux amortissements des immobilisations corporelles"),
+    "640000": ("635000", "Autres impôts, taxes et versements assimilés"),
+    "650000": ("661100", "Intérêts des emprunts et dettes"),
+    "663000": ("675200", "Valeurs comptables des immobilisations corporelles cédées"),
+    "670000": ("695000", "Impôts sur les bénéfices"),
+    # Classe 7 – produits
+    "700000": ("706000", "Prestations de services"),
+    "700100": ("706000", "Prestations de services"),
+    "700200": ("706000", "Prestations de services"),
+    "700300": ("706000", "Prestations de services"),
+    "740000": ("758000", "Produits divers de gestion courante"),
+    "750000": ("768000", "Autres produits financiers"),
+    "763000": ("775200", "Produits des cessions d'immobilisations corporelles"),
+}
+
+# Compte non listé : compte PCG par défaut selon le début du numéro PCMN
+PCG_DEFAUT = [
+    ("10", ("101300", "Capital souscrit – appelé, versé")), ("13", ("106800", "Autres réserves")),
+    ("14", ("110000", "Report à nouveau (solde créditeur)")), ("16", ("158000", "Autres provisions pour charges")),
+    ("17", ("164000", "Emprunts auprès des établissements de crédit")),
+    ("2", ("218800", "Autres immobilisations corporelles")), ("3", ("370000", "Stocks de marchandises")),
+    ("40", ("411000", "Clients")), ("41", ("467000", "Autres comptes débiteurs ou créditeurs")),
+    ("44", ("401000", "Fournisseurs")), ("45", ("467000", "Autres comptes débiteurs ou créditeurs")),
+    ("4", ("467000", "Autres comptes débiteurs ou créditeurs")),
+    ("55", ("512000", "Banque")), ("57", ("530000", "Caisse")), ("5", ("580000", "Virements internes")),
+    ("60", ("607000", "Achats de marchandises")), ("61", ("628000", "Charges externes diverses")),
+    ("62", ("641100", "Salaires, appointements")),
+    ("63", ("681120", "Dotations aux amortissements des immobilisations corporelles")),
+    ("64", ("635000", "Autres impôts, taxes et versements assimilés")),
+    ("65", ("661100", "Intérêts des emprunts et dettes")), ("66", ("671800", "Autres charges exceptionnelles")),
+    ("67", ("695000", "Impôts sur les bénéfices")),
+    ("70", ("706000", "Prestations de services")), ("7", ("758000", "Produits divers de gestion courante")),
+]
+
 PLANS = {
-    "DE": {"code": "SKR03", "nom": _("SKR03 (DATEV Standardkontenrahmen 03)"), "comptes": SKR03, "defaut": SKR03_DEFAUT},
+    "DE": {"code": "SKR03", "nom": _("SKR03 (DATEV Standardkontenrahmen 03)"), "comptes": SKR03, "defaut": SKR03_DEFAUT,
+           "conseil": _("Steuerberater"), "plages": _("Kasse 1000–1099, Bank 1200–1299")},
+    "FR": {"code": "PCG", "nom": _("PCG (Plan comptable général – ANC 2014-03)"), "comptes": PCG, "defaut": PCG_DEFAUT,
+           "conseil": _("expert-comptable"), "plages": _("Caisse 530000–539990, Banque 512000–512990")},
 }
 
 
@@ -129,18 +241,26 @@ def plan_du_pays(pays):
     return PLANS.get((pays or "").upper())
 
 
-# Comptes de trésorerie : sous-comptes PCMN 55xx00 / 57xx00 ↔ SKR03 12xx (Bank) / 10xx (Kasse).
-# 550000 ↔ 1200, 550100 ↔ 1201, 570000 ↔ 1000, 570100 ↔ 1001… (une banque / caisse = un compte distinct).
+# Comptes de trésorerie : sous-comptes PCMN 55xx00 / 57xx00 ↔ comptes nationaux (une banque / caisse = un compte).
+#   DE : SKR03 12xx (Bank) / 10xx (Kasse) – 550000 ↔ 1200, 550100 ↔ 1201, 570100 ↔ 1001…
+#   FR : PCG 512xx0 (Banque) / 530xx0 (Caisse) – 550000 ↔ 512000, 550100 ↔ 512010, 570100 ↔ 530010…
+# (préfixe PCMN) → (préfixe national, intitulé, longueur du compte national)
 TRESORERIE = {
-    "DE": {"55": ("12", "Bank"), "57": ("10", "Kasse")},
+    "DE": {"55": ("12", "Bank", 4), "57": ("10", "Kasse", 4)},
+    "FR": {"55": ("512", "Banque", 6), "57": ("530", "Caisse", 6)},
 }
 
-# SKR03 → PCMN interne quand plusieurs comptes PCMN partagent le même compte SKR03
+# Compte national → PCMN interne quand plusieurs comptes PCMN partagent le même compte national
 SKR03_INVERSE_PREFERE = {
     "1700": "480000", "1742": "454000", "0320": "241000", "0420": "240000", "0400": "260000",
     "0090": "221000", "0210": "230000", "3400": "600000", "4500": "612700", "4120": "620200",
     "1500": "416000", "4900": "610000",
 }
+PCG_INVERSE_PREFERE = {
+    "164000": "173000", "205000": "210000", "467000": "416000", "437000": "459000", "607000": "600000",
+    "606100": "612700", "615500": "612730", "641100": "620200", "706000": "700000",
+}
+INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE}
 
 
 def _tresorerie_national(compte_pcmn, pays):
@@ -150,7 +270,8 @@ def _tresorerie_national(compte_pcmn, pays):
     regle = regles.get(compte_pcmn[:2])
     if not regle:
         return None
-    return f"{regle[0]}{compte_pcmn[2:4]}", regle[1]
+    prefixe, nom, longueur = regle
+    return f"{prefixe}{compte_pcmn[2:4]}".ljust(longueur, "0"), nom
 
 
 def compte_national(compte_pcmn, pays):
@@ -194,11 +315,13 @@ def compte_interne(code, pays):
         return code
     if not code.isdigit():
         return None
-    for prefixe_pcmn, (prefixe_national, _nom) in TRESORERIE.get(pays.upper(), {}).items():
-        if len(code) == 4 and code.startswith(prefixe_national):
-            return f"{prefixe_pcmn}{code[2:]}00"
-    if plan["code"] == "SKR03" and code in SKR03_INVERSE_PREFERE:
-        return SKR03_INVERSE_PREFERE[code]
+    for prefixe_pcmn, (prefixe_national, _nom, longueur) in TRESORERIE.get(pays.upper(), {}).items():
+        n = len(prefixe_national)
+        if len(code) == longueur and code.startswith(prefixe_national) and set(code[n + 2:]) <= {"0"}:
+            return f"{prefixe_pcmn}{code[n:n + 2]}00"
+    prefere = INVERSE_PREFERE.get(plan["code"], {})
+    if code in prefere:
+        return prefere[code]
     for pcmn, (national, _nom) in plan["comptes"].items():
         if national == code:
             return pcmn
@@ -208,7 +331,7 @@ def compte_interne(code, pays):
 def comptes_proposes(comptes_pcmn, pays):
     """
     Liste (code, intitulé) des comptes de contrepartie proposés, dans le plan du pays.
-    DE : codes SKR03 avec l'intitulé allemand officiel (doublons fusionnés).
+    DE : codes SKR03 avec l'intitulé allemand officiel ; FR : codes PCG (doublons fusionnés).
     """
     if not plan_du_pays(pays):
         return list(comptes_pcmn)
@@ -223,6 +346,6 @@ def comptes_proposes(comptes_pcmn, pays):
 
 
 def code_plan(pays):
-    """'SKR03' (Allemagne) ou 'PCMN'."""
+    """'SKR03' (Allemagne), 'PCG' (France) ou 'PCMN'."""
     plan = plan_du_pays(pays)
     return plan["code"] if plan else "PCMN"

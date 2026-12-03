@@ -86,6 +86,13 @@ class CompteTresorerieForm(_ComptesNationauxMixin, forms.ModelForm):
             self.fields["compte_contrepartie_ouverture"].help_text = _(
                 "Compte crédité par l'écriture d'ouverture (1590 Durchlaufende Posten, 0800 Gezeichnetes Kapital…).")
             self.fields["iban"].help_text = _("IBAN allemand : DE + 20 caractères (22 au total).")
+        elif self.plan and self.plan["code"] == "PCG":
+            self.fields["compte_pcmn"].help_text = _(
+                "PCG : 530000 pour la caisse (530010, 530020… pour d'autres caisses), "
+                "512000 pour la banque (512010, 512020… pour d'autres comptes bancaires).")
+            self.fields["compte_contrepartie_ouverture"].help_text = _(
+                "Compte crédité par l'écriture d'ouverture (471000 compte d'attente, 101300 capital…).")
+            self.fields["iban"].help_text = _("IBAN français : FR + 25 caractères (27 au total).")
         # GoBD : un compte qui contient des mouvements garde son ouverture et son numéro de compte
         self.ouverture_figee = bool(gobd(self.pays) and self.instance.pk and self.instance.mouvements.exists())
         if self.ouverture_figee:
@@ -115,13 +122,17 @@ class CompteTresorerieForm(_ComptesNationauxMixin, forms.ModelForm):
         pcmn = (cleaned.get("compte_pcmn") or "").strip()
         type_ = cleaned.get("type")
         if pcmn and pcmn.isdigit() and not self.errors.get("compte_pcmn"):
-            skr = self.plan and self.plan["code"] == "SKR03"
+            code = self.plan["code"] if self.plan else "PCMN"
             if type_ == CompteTresorerie.Type.CAISSE and not pcmn.startswith("57"):
-                self.add_error("compte_pcmn", _("Un compte de caisse SKR03 est compris entre 1000 et 1099.") if skr
-                               else _("Un compte de caisse commence par 57 (PCMN)."))
+                self.add_error("compte_pcmn", {
+                    "SKR03": _("Un compte de caisse SKR03 est compris entre 1000 et 1099."),
+                    "PCG": _("Un compte de caisse PCG est de la forme 530xx0 (530000, 530010…)."),
+                }.get(code, _("Un compte de caisse commence par 57 (PCMN).")))
             elif type_ == CompteTresorerie.Type.BANQUE and not pcmn.startswith("55"):
-                self.add_error("compte_pcmn", _("Un compte bancaire SKR03 est compris entre 1200 et 1299.") if skr
-                               else _("Un compte bancaire commence par 55 (PCMN)."))
+                self.add_error("compte_pcmn", {
+                    "SKR03": _("Un compte bancaire SKR03 est compris entre 1200 et 1299."),
+                    "PCG": _("Un compte bancaire PCG est de la forme 512xx0 (512000, 512010…)."),
+                }.get(code, _("Un compte bancaire commence par 55 (PCMN).")))
         if type_ == CompteTresorerie.Type.CAISSE and (cleaned.get("solde_ouverture") or Decimal("0")) < 0:
             self.add_error("solde_ouverture", _("Une caisse ne peut pas avoir un solde négatif."))
         return cleaned
@@ -147,6 +158,9 @@ class MouvementTresorerieForm(_ComptesNationauxMixin, forms.ModelForm):
         if self.plan and self.plan["code"] == "SKR03":
             self.fields["compte_contrepartie"].help_text = _(
                 "Ex. : 1600 Verbindlichkeiten aus L+L, 4900 sonstige Aufwendungen, 8400 Erlöse 19 % USt…")
+        elif self.plan and self.plan["code"] == "PCG":
+            self.fields["compte_contrepartie"].help_text = _(
+                "Ex. : 401000 fournisseurs, 411000 clients, 628000 charges externes, 706000 prestations de services…")
         if gobd(self.pays):
             # Kassenbuch / Bankbuch : la pièce (Beleg) est obligatoire
             self.fields["piece"].required = True

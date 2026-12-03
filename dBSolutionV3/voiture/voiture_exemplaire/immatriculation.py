@@ -99,6 +99,10 @@ FORMATS = {
     "Suisse": [
         (_("Standard (ZH 123456)"), _rx(r"([A-Z]{2})" + S + r"(\d{1,6})"), "{0} {1}"),
     ],
+    "États-Unis": [
+        (_("Standard (ABC 1234, 1 à 8 caractères)"), _rx(r"([A-Z0-9]{1,4})" + S + r"([A-Z0-9]{1,4})"), "{0} {1}"),
+        (_("Bloc unique (ABC1234)"), _rx(r"([A-Z0-9]{1,8})"), "{0}"),
+    ],
 }
 
 # Pays sans format précis : alphanumérique libre, espaces et tirets conservés

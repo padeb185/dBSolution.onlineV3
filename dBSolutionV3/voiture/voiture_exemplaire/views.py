@@ -902,9 +902,14 @@ def finances_detail(request, exemplaire_id):
 
     # Revente du véhicule (module voiture_vente) : vente en cours ou émise
     vente_active = exemplaire.ventes.exclude(statut="ANNULEE").first()
+    # Amortissement du véhicule (graphique)
+    from .amortissement import amortissement_vehicule
+    amortissement = amortissement_vehicule(exemplaire)
 
     return render(request, "voiture_exemplaire/finances/detail.html", {
         "vente_active": vente_active,
+        "amortissement": amortissement,
+        "amortissement_graphique": amortissement.get("graphique"),
         "rent": rent,
         "graphiques_json": graphiques_json,
         "page_mt": page_mt,

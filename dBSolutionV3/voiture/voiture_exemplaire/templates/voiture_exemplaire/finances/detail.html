@@ -113,6 +113,54 @@
         {% endwith %}
     </div>
 
+
+    <!-- ================= AMORTISSEMENT ================= -->
+    <div id="amortissement" class="mb-6">
+        <h2 class="text-lg font-semibold mb-2">{% trans "Amortissement du véhicule" %}</h2>
+        {% with a=amortissement %}
+        {% if a.indisponible %}
+            <p class="text-sm text-gray-500">{{ a.indisponible }}</p>
+        {% else %}
+            <p class="text-xs text-gray-500 mb-2">{{ a.libelle_methode }}</p>
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2 text-sm mb-3">
+                <dt class="text-gray-600">{% trans "Valeur de départ" %}</dt><dd>{{ a.valeur_depart|floatformat:"2g" }} € ({{ a.debut|date:"m/Y" }})</dd>
+                <dt class="text-gray-600">{% trans "Durée" %}</dt><dd>{{ a.duree }} {% trans "ans" %}</dd>
+                <dt class="text-gray-600">{% trans "Amortissement annuel" %}</dt><dd>{{ a.dotation_annuelle|floatformat:"2g" }} €</dd>
+                <dt class="text-gray-600">{% trans "Valeur résiduelle" %}</dt><dd>{{ a.valeur_residuelle|floatformat:"2g" }} €</dd>
+                <dt class="text-gray-600">{% if a.vente %}{% trans "Valeur nette à la vente" %}{% else %}{% trans "Valeur nette aujourd'hui" %}{% endif %}</dt>
+                <dd class="font-semibold">{{ a.vnc_aujourdhui|floatformat:"2g" }} € ({{ a.date_reference|date:"d/m/Y" }})</dd>
+                {% if a.vente %}<dt class="text-gray-600">{% trans "Prix de revente HTVA" %}</dt><dd>{{ a.vente.prix_htva|floatformat:"2g" }} €</dd>{% endif %}
+            </dl>
+            <div class="bg-white border rounded p-3 mb-2" style="position:relative; height:320px;">
+                <canvas id="graphique-amortissement"></canvas>
+            </div>
+            <details>
+                <summary class="cursor-pointer text-sm text-blue-700 font-semibold">{% trans "Tableau d'amortissement" %} ({{ a.plan|length }})</summary>
+                <div class="overflow-x-auto mt-2">
+                <table class="min-w-full text-sm border">
+                    <thead><tr class="bg-gray-100">
+                        <th class="border px-2 py-1">{% trans "Année" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Amortissement" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Cumul" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Valeur nette au 31/12" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for p in a.plan %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ p.annee }}</td>
+                            <td class="border px-2 py-1 text-right">{{ p.dotation|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ p.cumul|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ p.vnc|floatformat:"2g" }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </details>
+        {% endif %}
+        {% endwith %}
+    </div>
+
     {% if modules.revente %}
     <!-- ================= REVENTE ================= -->
     <style>
@@ -489,4 +537,36 @@
     });
 })();
 </script>
+{% if amortissement_graphique %}
+{{ amortissement_graphique|json_script:"amortissement-graphique" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    var g = JSON.parse(document.getElementById("amortissement-graphique").textContent);
+    var el = document.getElementById("graphique-amortissement");
+    if (!el || typeof Chart === "undefined") return;
+    var euro = function (v) { return v == null ? "" : v.toLocaleString("fr-BE", {maximumFractionDigits: 0}) + " €"; };
+    var ds = [
+        {type: "line", label: g.textes.vnc, data: g.vnc, borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,.12)",
+         fill: true, tension: 0.15, pointRadius: 3, spanGaps: true, yAxisID: "y", order: 1},
+        {type: "bar", label: g.textes.dotation, data: g.dotations, backgroundColor: "rgba(234,88,12,.55)", yAxisID: "y", order: 3},
+        {type: "line", label: g.textes.residuel, data: g.residuel, borderColor: "#6b7280", borderDash: [6, 4],
+         pointRadius: 0, fill: false, yAxisID: "y", order: 2}
+    ];
+    if (g.revente.some(function (v) { return v != null; })) {
+        ds.push({type: "line", label: g.textes.revente, data: g.revente, borderColor: "#059669", backgroundColor: "#059669",
+                 showLine: false, pointRadius: 7, pointStyle: "rectRot", yAxisID: "y", order: 0});
+    }
+    new Chart(el, {
+        data: {labels: g.labels, datasets: ds},
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: {mode: "index", intersect: false},
+            plugins: {tooltip: {callbacks: {label: function (c) { return c.raw == null ? null : c.dataset.label + " : " + euro(c.raw); }}}},
+            scales: {y: {beginAtZero: true, ticks: {callback: function (v) { return euro(v); }}}}
+        }
+    });
+})();
+</script>
+{% endif %}
 {% endblock %}

@@ -42,6 +42,9 @@
 {% elif p == 'Norvège' %}{% include tpl with code="N" etoiles="non" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Suisse' %}{% include tpl with drapeau="suisse" fond="bg-white" texte="text-black" bordure="border-black" %}
 
+{# ===== Amérique du Nord : plaque de l'État, comté si imprimé sur la plaque ===== #}
+{% elif p == 'États-Unis' %}{% firstof etat_plaque exemplaire.etat_us "" as e %}{% firstof comte_plaque exemplaire.comte_us "" as c %}{% include "components/plaque_usa.html" with etat=e comte=c %}
+
 {# ===== Pays non listé ===== #}
 {% else %}{% include tpl with fond="bg-white" texte="text-black" bordure="border-gray-400" %}
 {% endif %}

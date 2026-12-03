@@ -55,6 +55,7 @@ def _contexte_commun(pays):
         "comptes_pcmn": comptes_proposes(COMPTES_CONTREPARTIE, pays),
         "plan_code": code_plan(pays),
         "plan_national": bool(plan_du_pays(pays)),
+        "plan_plages": (plan_du_pays(pays) or {}).get("plages", ""),
         "gobd": gobd(pays),
         "compte_caisse_defaut": compte_national("570000", pays)[0],
         "compte_banque_defaut": compte_national("550000", pays)[0],
@@ -213,7 +214,7 @@ def compte_journal(request, pk):
 
     if request.GET.get("export") == "csv":
         return _export_csv(compte, lignes, annee, mois, pays)
-    if request.GET.get("export") == "datev" and plan_du_pays(pays):
+    if request.GET.get("export") == "datev" and code_plan(pays) == "SKR03":
         return _export_datev(compte, lignes, annee, mois)
 
     aujourdhui = timezone.localdate()

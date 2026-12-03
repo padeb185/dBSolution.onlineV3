@@ -55,7 +55,7 @@
         {% csrf_token %}
 
         {% for field in form %}
-            <div class="mb-4">
+            <div class="mb-4" id="champ-{{ field.name }}">
                 <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
                     {{ field.label }}
                     {% if field.field.required %}
@@ -71,6 +71,9 @@
 
                 {% if field.name == "immatriculation" %}
                     <p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p>
+                {% endif %}
+                {% if field.help_text and field.name == "comte_us" %}
+                    <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
                 {% endif %}
 
                 {% if field.errors %}
@@ -234,6 +237,33 @@ document.addEventListener("DOMContentLoaded", function () {
         immat.setSelectionRange(pos, pos);
     });
     maj();
+});
+</script>
+<script>
+/* Plaques USA : État et comté visibles seulement pour les États-Unis ; comtés filtrés par l'État */
+document.addEventListener("DOMContentLoaded", function () {
+    const pays = document.getElementById("id_pays");
+    const etat = document.getElementById("id_etat_us");
+    const comte = document.getElementById("id_comte_us");
+    if (!pays || !etat || !comte) return;
+    const blocEtat = document.getElementById("champ-etat_us");
+    const blocComte = document.getElementById("champ-comte_us");
+    let comtes = {};
+    try { comtes = JSON.parse(comte.dataset.comtes || "{}"); } catch (e) {}
+    function afficher() {
+        const usa = pays.value === "États-Unis";
+        if (blocEtat) blocEtat.style.display = usa ? "" : "none";
+        if (blocComte) blocComte.style.display = usa ? "" : "none";
+    }
+    function remplir() {
+        const garde = comte.value;
+        comte.innerHTML = "";
+        comte.add(new Option("—", ""));
+        (comtes[etat.value] || []).forEach(function (c) { comte.add(new Option(c, c, false, c === garde)); });
+    }
+    pays.addEventListener("change", afficher);
+    etat.addEventListener("change", remplir);
+    afficher();
 });
 </script>
 {% endblock %}

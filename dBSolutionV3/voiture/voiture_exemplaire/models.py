@@ -9,6 +9,7 @@ from maintenance.choices import CoteConduite
 from societe.models import Societe
 from voiture.voiture_exemplaire.utils_vin import VinDecoderService
 from core.pays import taux_tva_defaut
+from .plaques_usa import ETATS_CHOICES
 
 
 class TypeUtilisation(models.TextChoices):
@@ -58,6 +59,8 @@ class NomPays(models.TextChoices):
     GB = "Royaume-Uni", _("Royaume-Uni")
     NO = "Norvège", _("Norvège")
     CH = "Suisse", _("Suisse")
+    # --- Amérique du Nord ---
+    US = "États-Unis", _("États-Unis")
 
 
 class KilometresRodage(models.IntegerChoices):
@@ -145,6 +148,14 @@ class VoitureExemplaire(models.Model):
         choices=NomPays.choices,
         null=True,
         blank=True
+    )
+
+    # Plaques américaines : État puis comté (mise en forme de la plaque)
+    etat_us = models.CharField(
+        _("État (USA)"), max_length=2, blank=True, default="", choices=ETATS_CHOICES,
+    )
+    comte_us = models.CharField(
+        _("Comté (USA)"), max_length=60, blank=True, default="",
     )
 
     vin_validator = RegexValidator(

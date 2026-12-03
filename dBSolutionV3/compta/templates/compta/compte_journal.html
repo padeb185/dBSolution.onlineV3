@@ -21,7 +21,7 @@
         </select>
         <a href="?annee={{ annee }}{% if mois %}&mois={{ mois }}{% endif %}&export=csv"
            class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Exporter (CSV)" %}</a>
-        {% if plan_national %}
+        {% if plan_code == "SKR03" %}
         <a href="?annee={{ annee }}{% if mois %}&mois={{ mois }}{% endif %}&export=datev"
            class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-500 font-semibold"
            title="{% trans 'Colonnes du Buchungsstapel DATEV, comptes SKR03, encodage Windows-1252' %}">{% trans "Export DATEV" %}</a>

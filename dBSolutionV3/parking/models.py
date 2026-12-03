@@ -72,6 +72,7 @@ STYLES_PLAQUE = {
     "Royaume-Uni": ("UK", "#FFFFFF", "#000000", "#000000", False),
     "Norvège": ("N", "#FFFFFF", "#000000", "#000000", False),
     "Suisse": ("CH", "#FFFFFF", "#000000", "#000000", False),
+    "États-Unis": ("USA", "#FFFFFF", "#1B3F8B", "#1B3F8B", False),
 }
 
 
