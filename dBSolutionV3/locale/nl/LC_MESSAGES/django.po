@@ -85147,3 +85147,520 @@ msgid "%(n)s piston"
 msgid_plural "%(n)s pistons"
 msgstr[0] "%(n)s zuiger"
 msgstr[1] "%(n)s zuigers"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: compta/forms.py
+msgid "PCG : 530000 pour la caisse (530010, 530020… pour d'autres caisses), 512000 pour la banque (512010, 512020… pour d'autres comptes bancaires)."
+msgstr "PCG: 530000 voor de kas (530010, 530020… voor andere kassen), 512000 voor de bank (512010, 512020… voor andere bankrekeningen)."
+
+#: compta/forms.py
+msgid "Compte crédité par l'écriture d'ouverture (471000 compte d'attente, 101300 capital…)."
+msgstr "Rekening gecrediteerd door de openingsboeking (471000 wachtrekening, 101300 kapitaal…)."
+
+#: compta/forms.py
+msgid "IBAN français : FR + 25 caractères (27 au total)."
+msgstr "Frans IBAN: FR + 25 tekens (27 in totaal)."
+
+#: compta/forms.py
+msgid "Ex. : 401000 fournisseurs, 411000 clients, 628000 charges externes, 706000 prestations de services…"
+msgstr "Bv.: 401000 leveranciers, 411000 klanten, 628000 externe kosten, 706000 dienstverlening…"
+
+#: compta/forms.py
+msgid "Un compte de caisse PCG est de la forme 530xx0 (530000, 530010…)."
+msgstr "Een PCG-kasrekening heeft de vorm 530xx0 (530000, 530010…)."
+
+#: compta/forms.py
+msgid "Un compte bancaire PCG est de la forme 512xx0 (512000, 512010…)."
+msgstr "Een PCG-bankrekening heeft de vorm 512xx0 (512000, 512010…)."
+
+#: compta/plans_comptables.py
+msgid "Steuerberater"
+msgstr "belastingadviseur (Steuerberater)"
+
+#: compta/plans_comptables.py
+msgid "Kasse 1000–1099, Bank 1200–1299"
+msgstr "Kas 1000–1099, Bank 1200–1299"
+
+#: compta/plans_comptables.py core/pays.py
+msgid "PCG (Plan comptable général – ANC 2014-03)"
+msgstr "PCG (Frans algemeen rekeningenstelsel – ANC 2014-03)"
+
+#: compta/plans_comptables.py
+msgid "expert-comptable"
+msgstr "accountant (expert-comptable)"
+
+#: compta/plans_comptables.py
+msgid "Caisse 530000–539990, Banque 512000–512990"
+msgstr "Kas 530000–539990, Bank 512000–512990"
+
+#: compta/plans_comptables.py core/pays.py
+msgid "US GAAP (plan de comptes à 4 chiffres)"
+msgstr "US GAAP (rekeningenstelsel met 4 cijfers)"
+
+#: compta/plans_comptables.py
+msgid "CPA (Certified Public Accountant)"
+msgstr "CPA (Certified Public Accountant)"
+
+#: compta/plans_comptables.py
+msgid "Cash on Hand 1000–1089, Bank 1100–1189"
+msgstr "Kas 1000–1089, Bank 1100–1189"
+
+#: compta/templates/compta/bilan/_avertissement.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Ce Jahresabschluss est généré automatiquement à partir des données de l'application. Il ne remplace pas les comptes annuels officiels et doit être vérifié par un Steuerberater ou un Wirtschaftsprüfer avant toute utilisation, toute déclaration (E-Bilanz) ou toute publication au Unternehmensregister."
+msgstr "Deze Jahresabschluss wordt automatisch opgesteld op basis van de gegevens van de applicatie. Hij vervangt de officiële jaarrekening niet en moet vóór elk gebruik, elke aangifte (E-Bilanz) of elke publicatie in het Unternehmensregister worden gecontroleerd door een Steuerberater of Wirtschaftsprüfer."
+
+#: compta/templates/compta/bilan/_avertissement.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Ces états financiers (US GAAP) sont générés automatiquement à partir des données de l'application. Ils ne remplacent pas les états financiers établis, revus ou audités par un CPA et doivent être vérifiés avant toute utilisation (banque, déclarations fédérales et de l'État). Les impôts affichés sont des estimations."
+msgstr "Deze financiële overzichten (US GAAP) worden automatisch opgesteld op basis van de gegevens van de applicatie. Ze vervangen geen door een CPA opgestelde, beoordeelde of gecontroleerde overzichten en moeten vóór elk gebruik (bank, federale en staatsaangiften) worden nagekeken. De getoonde belastingen zijn ramingen."
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "IMPÔTS SUR LE RÉSULTAT – ESTIMATION"
+msgstr "WINSTBELASTINGEN – RAMING"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Impôt"
+msgstr "Belasting"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Taux / barème"
+msgstr "Tarief / schaal"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Federal corporate income tax (après déduction de l'impôt d'État)"
+msgstr "Federal corporate income tax (na aftrek van de staatsbelasting)"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Total estimé"
+msgstr "Geraamd totaal"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Income tax expense comptabilisée (compte 8000)"
+msgstr "Geboekte income tax expense (rekening 8000)"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Barèmes appliqués à l'année 2026 sans les crédits, minimums d'imposition, surtaxes ni répartition entre États (apportionment)."
+msgstr "Schalen 2026 toegepast zonder kredieten, minimumbelastingen, toeslagen of verdeling tussen staten (apportionment)."
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Sources"
+msgstr "Bronnen"
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "C corporation, État de la société : %(e)s. Les S corporations, LLC et entreprises individuelles (pass-through) ne paient pas l'impôt des sociétés : le bénéfice est imposé chez les associés."
+msgstr "C corporation, staat van de vennootschap: %(e)s. S corporations, LLC's en eenmanszaken (pass-through) betalen geen vennootschapsbelasting: de winst wordt bij de vennoten belast."
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "State corporate income tax – %(e)s"
+msgstr "State corporate income tax – %(e)s"
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "taux effectif %(t)s %%"
+msgstr "effectief tarief %(t)s %%"
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "Taxe d'État sur le chiffre d'affaires brut, non estimée ici : %(t)s."
+msgstr "Staatsbelasting op de bruto-omzet, hier niet geraamd: %(t)s."
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "Sales tax de l'État (%(e)s) : %(t)s %%, hors taxes de comté et de ville, à reverser à l'État (compte 2200). Les ventes dans d'autres États peuvent créer une obligation de collecte (nexus économique)."
+msgstr "Sales tax van de staat (%(e)s): %(t)s %%, zonder county- en stadsbelastingen, af te dragen aan de staat (rekening 2200). Verkopen in andere staten kunnen een inningsplicht doen ontstaan (economic nexus)."
+
+#: compta/templates/compta/bilan/bilan.html
+msgid "Jahresabschluss – Bilanz et Gewinn- und Verlustrechnung (HGB)"
+msgstr "Jahresabschluss – Bilanz en Gewinn- und Verlustrechnung (HGB)"
+
+#: compta/templates/compta/bilan/bilan.html
+msgid "Financial statements – Balance Sheet et Income Statement (US GAAP)"
+msgstr "Financial statements – Balance Sheet en Income Statement (US GAAP)"
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Présentation selon le Handelsgesetzbuch : Bilanz § 266 (al. 2 et 3, ou al. 1 phrase 3 pour le schéma abrégé des petites sociétés) et Gewinn- und Verlustrechnung § 275 al. 2, Gesamtkostenverfahren (§ 276 : Rohergebnis pour le schéma abrégé). Détail par compte en SKR03. Montants en euros."
+msgstr "Voorstelling volgens het Handelsgesetzbuch: Bilanz § 266 (lid 2 en 3, of lid 1 zin 3 voor het verkorte schema van kleine vennootschappen) en Gewinn- und Verlustrechnung § 275 lid 2, Gesamtkostenverfahren (§ 276: Rohergebnis voor het verkorte schema). Detail per rekening in SKR03. Bedragen in euro."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). La transmission E-Bilanz (§ 5b EStG) et la publication au Unternehmensregister (§ 325 HGB) doivent être effectuées par votre Steuerberater."
+msgstr "Werkdocument opgesteld op basis van de boekingen van de applicatie (verkopen, aankopen, brandstof, laden, extern onderhoud en carrosserie, verzekeringen, lonen, vaste activa, voorraad, thesaurie, diverse verrichtingen). De indiening van de E-Bilanz (§ 5b EStG) en de publicatie in het Unternehmensregister (§ 325 HGB) moeten door uw Steuerberater gebeuren."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Document de travail établi à partir des écritures de l'application. Les déclarations d'impôt (formulaire 1120 ou 1120-S, déclaration de l'État) et les déclarations de sales tax doivent être établies par votre CPA."
+msgstr "Werkdocument opgesteld op basis van de boekingen van de applicatie. Belastingaangiften (formulier 1120 of 1120-S, staatsaangifte) en sales tax-aangiften moeten door uw CPA worden opgesteld."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+#, python-format
+msgid "Présentation US GAAP : Balance Sheet classé (courant / non courant) et Income Statement multi-step. Détail par compte selon le plan de comptes US GAAP à 4 chiffres ; sales tax collectée sur le compte 2200 de l'État (%(e)s). Exercice = année civile. Montants en dollars US."
+msgstr "Voorstelling US GAAP: ingedeelde Balance Sheet (vlottend / vast) en multi-step Income Statement. Detail per rekening volgens het US GAAP-rekeningenstelsel met 4 cijfers; geïnde sales tax op rekening 2200 van de staat (%(e)s). Boekjaar = kalenderjaar. Bedragen in Amerikaanse dollar."
+
+#: compta/templates/compta/bilan/bilan_pdf.html
+msgid "montants en dollars US"
+msgstr "bedragen in Amerikaanse dollar"
+
+#: compta/templates/compta/compte_form.html
+#, python-format
+msgid "Comptes saisis dans le plan %(plan_code)s (%(plan_plages)s)."
+msgstr "Rekeningen ingevoerd in het stelsel %(plan_code)s (%(plan_plages)s)."
+
+#: compta/templates/compta/immo/journal_general.html
+msgid "L'export FEC (Fichier des Écritures Comptables) est à contrôler par l'expert-comptable avant toute remise à l'administration."
+msgstr "De FEC-export (Fichier des Écritures Comptables) moet door de accountant worden gecontroleerd vóór elke overdracht aan de administratie."
+
+#: compta/templates/compta/immo/journal_general.html
+msgid "Fichier des Écritures Comptables (art. A47 A-1 du LPF), comptes PCG"
+msgstr "Fichier des Écritures Comptables (art. A47 A-1 LPF), PCG-rekeningen"
+
+#: compta/templates/compta/immo/journal_general.html
+msgid "Export FEC"
+msgstr "FEC-export"
+
+#: compta/templates/compta/immo/journal_general.html
+#, python-format
+msgid "Comptabilisation selon le pays de la société : comptes présentés dans le plan %(plan)s. L'export CSV indique aussi le compte interne (PCMN). Correspondance à valider par votre %(conseil)s."
+msgstr "Boekhouding volgens het land van de vennootschap: rekeningen weergegeven in het stelsel %(plan)s. De CSV-export vermeldt ook de interne rekening (PCMN). Overeenstemming te valideren door uw %(conseil)s."
+
+#: compta/views_immo.py
+msgid "Rémunérations dues au personnel"
+msgstr "Aan het personeel verschuldigde bezoldigingen"
+
+#: compta/views_immo.py
+msgid "Cotisations URSSAF à payer"
+msgstr "Te betalen URSSAF-bijdragen"
+
+#: compta/views_immo.py
+msgid "Autres organismes sociaux à payer (retraite, prévoyance)"
+msgstr "Te betalen andere sociale instellingen (pensioen, voorzorg)"
+
+#: compta/views_immo.py
+msgid "Prélèvement à la source à reverser"
+msgstr "Af te dragen bronheffing"
+
+#: compta/views_immo.py
+msgid "Dettes provisionnées pour congés à payer"
+msgstr "Voorzieningen voor te betalen vakantiegeld"
+
+#: core/etats_us.py
+msgid "Tax Foundation – taux d'impôt des sociétés des États 2026 et taux fédéral de 21 %"
+msgstr "Tax Foundation – vennootschapsbelastingtarieven van de staten 2026 en federaal tarief van 21 %"
+
+#: core/etats_us.py
+msgid "Delaware gross receipts tax (en plus de l'impôt sur le bénéfice)"
+msgstr "Delaware gross receipts tax (bovenop de winstbelasting)"
+
+#: core/etats_us.py
+msgid "Nevada Commerce Tax (premiers 4 M$ de recettes exonérés)"
+msgstr "Nevada Commerce Tax (eerste 4 M$ omzet vrijgesteld)"
+
+#: core/etats_us.py
+msgid "Ohio Commercial Activity Tax (CAT)"
+msgstr "Ohio Commercial Activity Tax (CAT)"
+
+#: core/etats_us.py
+msgid "Oregon Corporate Activity Tax (CAT), en plus de l'impôt sur le bénéfice"
+msgstr "Oregon Corporate Activity Tax (CAT), bovenop de winstbelasting"
+
+#: core/etats_us.py
+msgid "Tennessee business tax, en plus de l'impôt sur le bénéfice (franchise & excise)"
+msgstr "Tennessee business tax, bovenop de winstbelasting (franchise & excise)"
+
+#: core/etats_us.py
+msgid "Texas franchise tax (margin tax)"
+msgstr "Texas franchise tax (margin tax)"
+
+#: core/etats_us.py
+msgid "Washington Business & Occupation (B&O) tax"
+msgstr "Washington Business & Occupation (B&O) tax"
+
+#: core/etats_us.py
+msgid "aucun impôt sur le bénéfice"
+msgstr "geen winstbelasting"
+
+#: core/etats_us.py
+msgid "tranches"
+msgstr "schijven"
+
+#: core/pays.py
+msgid "Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03"
+msgstr "Bilanz § 266 HGB en GuV § 275 HGB (Gesamtkostenverfahren), SKR03-rekeningen"
+
+#: core/pays.py
+msgid "Schéma BNB (belge) – liasse fiscale française (2050 à 2059) non disponible"
+msgstr "BNB-schema (Belgisch) – Franse fiscale bundel (2050 tot 2059) niet beschikbaar"
+
+#: core/pays.py
+msgid "Balance Sheet et Income Statement US GAAP, impôt fédéral et de l'État estimés"
+msgstr "Balance Sheet en Income Statement US GAAP, geraamde federale en staatsbelasting"
+
+#: maintenance/choices.py
+msgid "Accelera"
+msgstr "Accelera"
+
+#: maintenance/choices.py
+msgid "Aeolus"
+msgstr "Aeolus"
+
+#: maintenance/choices.py
+msgid "Alliance"
+msgstr "Alliance"
+
+#: maintenance/choices.py
+msgid "BKT"
+msgstr "BKT"
+
+#: maintenance/choices.py
+msgid "Delinte"
+msgstr "Delinte"
+
+#: maintenance/choices.py
+msgid "ESA-Tecnica"
+msgstr "ESA-Tecnica"
+
+#: maintenance/choices.py
+msgid "Formula"
+msgstr "Formula"
+
+#: maintenance/choices.py
+msgid "Goodride"
+msgstr "Goodride"
+
+#: maintenance/choices.py
+msgid "Hercules"
+msgstr "Hercules"
+
+#: maintenance/choices.py
+msgid "Hoosier"
+msgstr "Hoosier"
+
+#: maintenance/choices.py
+msgid "Imperial"
+msgstr "Imperial"
+
+#: maintenance/choices.py
+msgid "Kapsen"
+msgstr "Kapsen"
+
+#: maintenance/choices.py
+msgid "Lassa"
+msgstr "Lassa"
+
+#: maintenance/choices.py
+msgid "Leao"
+msgstr "Leao"
+
+#: maintenance/choices.py
+msgid "Mabor"
+msgstr "Mabor"
+
+#: maintenance/choices.py
+msgid "Mastercraft"
+msgstr "Mastercraft"
+
+#: maintenance/choices.py
+msgid "Mickey Thompson"
+msgstr "Mickey Thompson"
+
+#: maintenance/choices.py
+msgid "Nitto"
+msgstr "Nitto"
+
+#: maintenance/choices.py
+msgid "Nordman"
+msgstr "Nordman"
+
+#: maintenance/choices.py
+msgid "Platin"
+msgstr "Platin"
+
+#: maintenance/choices.py
+msgid "RoadX"
+msgstr "RoadX"
+
+#: maintenance/choices.py
+msgid "Seiberling"
+msgstr "Seiberling"
+
+#: maintenance/choices.py
+msgid "Taurus"
+msgstr "Taurus"
+
+#: maintenance/choices.py
+msgid "Tigar"
+msgstr "Tigar"
+
+#: maintenance/choices.py
+msgid "Tracmax"
+msgstr "Tracmax"
+
+#: societe/models.py utilisateurs/forms_tenants.py
+msgid "Modules activés"
+msgstr "Geactiveerde modules"
+
+#: societe/models.py
+msgid "Vide : tous les modules. Sinon, liste des modules activés pour ce tenant."
+msgstr "Leeg: alle modules. Anders de lijst van modules die voor deze tenant zijn geactiveerd."
+
+#: utilisateurs/forms_tenants.py
+msgid "Coche les modules usuels du profil ; la sélection reste modifiable."
+msgstr "Vinkt de gebruikelijke modules van het profiel aan; de selectie blijft aanpasbaar."
+
+#: utilisateurs/forms_tenants.py
+msgid "Le socle (véhicules, maintenances, agenda, utilisateurs) est toujours actif."
+msgstr "De basis (voertuigen, onderhoud, agenda, gebruikers) is altijd actief."
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html utilisateurs/templates/utilisateurs/tenants/tenant_form.html
+msgid "Modules"
+msgstr "Modules"
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html
+msgid "Tous les modules"
+msgstr "Alle modules"
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_form.html
+msgid "nécessite"
+msgstr "vereist"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Plan d'amortissement comptable (immobilisation)"
+msgstr "Boekhoudkundig afschrijvingsplan (vast actief)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Amortissement économique linéaire (jusqu'à la valeur de revente estimée)"
+msgstr "Lineaire economische afschrijving (tot de geraamde verkoopwaarde)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Renting (leasing opérationnel) : le véhicule n'appartient pas à la société, il n'est pas amorti. Les loyers sont repris dans les coûts."
+msgstr "Renting (operationele leasing): het voertuig is geen eigendom van de vennootschap en wordt niet afgeschreven. De huurgelden zijn opgenomen in de kosten."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Rien à amortir : la valeur de revente couvre le coût d'acquisition."
+msgstr "Niets af te schrijven: de verkoopwaarde dekt de aanschaffingskost."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Valeur nette (€)"
+msgstr "Nettowaarde (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Amortissement de l'année (€)"
+msgstr "Afschrijving van het jaar (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Prix de revente HTVA (€)"
+msgstr "Verkoopprijs excl. btw (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Encodez le prix d'achat (ou un financement) pour afficher l'amortissement."
+msgstr "Voer de aankoopprijs (of een financiering) in om de afschrijving te tonen."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Encodez la date d'achat pour afficher l'amortissement."
+msgstr "Voer de aankoopdatum in om de afschrijving te tonen."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Valeur résiduelle / revente estimée (€)"
+msgstr "Geraamde rest- / verkoopwaarde (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Valeur résiduelle (€)"
+msgstr "Restwaarde (€)"
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Imprimé sur la plaque dans les États qui l'indiquent (Géorgie, Tennessee…)."
+msgstr "Op de plaat gedrukt in de staten die dit vermelden (Georgia, Tennessee…)."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Choisissez l'État de la plaque."
+msgstr "Kies de staat van de nummerplaat."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Ce comté n'appartient pas à l'État choisi."
+msgstr "Deze county behoort niet tot de gekozen staat."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 1234, 1 à 8 caractères)"
+msgstr "Standaard (ABC 1234, 1 tot 8 tekens)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Bloc unique (ABC1234)"
+msgstr "Eén blok (ABC1234)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "État (USA)"
+msgstr "Staat (VS)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Comté (USA)"
+msgstr "County (VS)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Amortissement du véhicule"
+msgstr "Afschrijving van het voertuig"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur de départ"
+msgstr "Beginwaarde"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur nette à la vente"
+msgstr "Nettowaarde bij verkoop"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur nette aujourd'hui"
+msgstr "Nettowaarde vandaag"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Prix de revente HTVA"
+msgstr "Verkoopprijs excl. btw"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur nette au 31/12"
+msgstr "Nettowaarde op 31/12"
+
+#: voiture/voiture_freins_ar/forms.py voiture/voiture_freins_av/forms.py
+msgid "Ex : "
+msgstr "Bv.: "
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Nombre de trous de fixation"
+msgstr "Aantal bevestigingsgaten"
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Entraxe des trous (mm)"
+msgstr "Steekcirkel van de gaten (mm)"
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Alésage du moyeu (mm)"
+msgstr "Naafboring (mm)"
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Nombre de vis ou goujons de roue (ex : 5 pour un perçage 5 × 120)."
+msgstr "Aantal wielbouten of -tapeinden (bv.: 5 voor een steek 5 × 120)."
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Diamètre du cercle passant par les trous (PCD), ex : 120 pour un perçage 5 × 120."
+msgstr "Diameter van de cirkel door de gaten (PCD), bv.: 120 voor een steek 5 × 120."
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Diamètre de centrage du moyeu, ex : 72,6 mm."
+msgstr "Centreerdiameter van de naaf, bv.: 72,6 mm."
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_detail.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_detail.html
+msgid "Perçage (trous × entraxe)"
+msgstr "Steek (gaten × steekcirkel)"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_detail.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_detail.html
+msgid "alésage du moyeu"
+msgstr "naafboring"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
+msgid "autre(s) modèle(s)"
+msgstr "ander(e) model(len)"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
+msgid "tambour"
+msgstr "trommel"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
+msgid "max"
+msgstr "max"

@@ -154,7 +154,7 @@
 
     {% if form.errors %}
         <div style="background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px;">
-            <strong>Erreurs :</strong>
+            <strong>{% trans "Erreurs :" %}</strong>
             <ul>
             {% for field in form %}
                 {% for error in field.errors %}

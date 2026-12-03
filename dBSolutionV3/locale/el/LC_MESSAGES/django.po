@@ -85169,3 +85169,520 @@ msgid "%(n)s piston"
 msgid_plural "%(n)s pistons"
 msgstr[0] "%(n)s έμβολο"
 msgstr[1] "%(n)s έμβολα"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: compta/forms.py
+msgid "PCG : 530000 pour la caisse (530010, 530020… pour d'autres caisses), 512000 pour la banque (512010, 512020… pour d'autres comptes bancaires)."
+msgstr "PCG: 530000 για το ταμείο (530010, 530020… για άλλα ταμεία), 512000 για την τράπεζα (512010, 512020… για άλλους τραπεζικούς λογαριασμούς)."
+
+#: compta/forms.py
+msgid "Compte crédité par l'écriture d'ouverture (471000 compte d'attente, 101300 capital…)."
+msgstr "Λογαριασμός που πιστώνεται με την εγγραφή ανοίγματος (471000 μεταβατικός λογαριασμός, 101300 κεφάλαιο…)."
+
+#: compta/forms.py
+msgid "IBAN français : FR + 25 caractères (27 au total)."
+msgstr "Γαλλικό IBAN: FR + 25 χαρακτήρες (27 συνολικά)."
+
+#: compta/forms.py
+msgid "Ex. : 401000 fournisseurs, 411000 clients, 628000 charges externes, 706000 prestations de services…"
+msgstr "Π.χ.: 401000 προμηθευτές, 411000 πελάτες, 628000 εξωτερικές δαπάνες, 706000 παροχή υπηρεσιών…"
+
+#: compta/forms.py
+msgid "Un compte de caisse PCG est de la forme 530xx0 (530000, 530010…)."
+msgstr "Ένας λογαριασμός ταμείου PCG έχει τη μορφή 530xx0 (530000, 530010…)."
+
+#: compta/forms.py
+msgid "Un compte bancaire PCG est de la forme 512xx0 (512000, 512010…)."
+msgstr "Ένας τραπεζικός λογαριασμός PCG έχει τη μορφή 512xx0 (512000, 512010…)."
+
+#: compta/plans_comptables.py
+msgid "Steuerberater"
+msgstr "φοροτεχνικό (Steuerberater)"
+
+#: compta/plans_comptables.py
+msgid "Kasse 1000–1099, Bank 1200–1299"
+msgstr "Ταμείο 1000–1099, Τράπεζα 1200–1299"
+
+#: compta/plans_comptables.py core/pays.py
+msgid "PCG (Plan comptable général – ANC 2014-03)"
+msgstr "PCG (γαλλικό γενικό λογιστικό σχέδιο – ANC 2014-03)"
+
+#: compta/plans_comptables.py
+msgid "expert-comptable"
+msgstr "λογιστή (expert-comptable)"
+
+#: compta/plans_comptables.py
+msgid "Caisse 530000–539990, Banque 512000–512990"
+msgstr "Ταμείο 530000–539990, Τράπεζα 512000–512990"
+
+#: compta/plans_comptables.py core/pays.py
+msgid "US GAAP (plan de comptes à 4 chiffres)"
+msgstr "US GAAP (λογιστικό σχέδιο 4 ψηφίων)"
+
+#: compta/plans_comptables.py
+msgid "CPA (Certified Public Accountant)"
+msgstr "CPA (Certified Public Accountant)"
+
+#: compta/plans_comptables.py
+msgid "Cash on Hand 1000–1089, Bank 1100–1189"
+msgstr "Ταμείο 1000–1089, Τράπεζα 1100–1189"
+
+#: compta/templates/compta/bilan/_avertissement.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Ce Jahresabschluss est généré automatiquement à partir des données de l'application. Il ne remplace pas les comptes annuels officiels et doit être vérifié par un Steuerberater ou un Wirtschaftsprüfer avant toute utilisation, toute déclaration (E-Bilanz) ou toute publication au Unternehmensregister."
+msgstr "Αυτός ο Jahresabschluss δημιουργείται αυτόματα από τα δεδομένα της εφαρμογής. Δεν αντικαθιστά τις επίσημες ετήσιες οικονομικές καταστάσεις και πρέπει να ελεγχθεί από Steuerberater ή Wirtschaftsprüfer πριν από κάθε χρήση, υποβολή (E-Bilanz) ή δημοσίευση στο Unternehmensregister."
+
+#: compta/templates/compta/bilan/_avertissement.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Ces états financiers (US GAAP) sont générés automatiquement à partir des données de l'application. Ils ne remplacent pas les états financiers établis, revus ou audités par un CPA et doivent être vérifiés avant toute utilisation (banque, déclarations fédérales et de l'État). Les impôts affichés sont des estimations."
+msgstr "Αυτές οι οικονομικές καταστάσεις (US GAAP) δημιουργούνται αυτόματα από τα δεδομένα της εφαρμογής. Δεν αντικαθιστούν καταστάσεις που έχουν συνταχθεί, επισκοπηθεί ή ελεγχθεί από CPA και πρέπει να ελέγχονται πριν από κάθε χρήση (τράπεζα, ομοσπονδιακές και πολιτειακές δηλώσεις). Οι φόροι που εμφανίζονται είναι εκτιμήσεις."
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "IMPÔTS SUR LE RÉSULTAT – ESTIMATION"
+msgstr "ΦΟΡΟΙ ΕΙΣΟΔΗΜΑΤΟΣ – ΕΚΤΙΜΗΣΗ"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Impôt"
+msgstr "Φόρος"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Taux / barème"
+msgstr "Συντελεστής / κλίμακα"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Federal corporate income tax (après déduction de l'impôt d'État)"
+msgstr "Federal corporate income tax (μετά την αφαίρεση του πολιτειακού φόρου)"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Total estimé"
+msgstr "Εκτιμώμενο σύνολο"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Income tax expense comptabilisée (compte 8000)"
+msgstr "Καταχωρημένος income tax expense (λογαριασμός 8000)"
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Barèmes appliqués à l'année 2026 sans les crédits, minimums d'imposition, surtaxes ni répartition entre États (apportionment)."
+msgstr "Κλίμακες 2026 χωρίς πιστώσεις, ελάχιστους φόρους, πρόσθετους φόρους ή κατανομή μεταξύ πολιτειών (apportionment)."
+
+#: compta/templates/compta/bilan/_impots_us.html
+msgid "Sources"
+msgstr "Πηγές"
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "C corporation, État de la société : %(e)s. Les S corporations, LLC et entreprises individuelles (pass-through) ne paient pas l'impôt des sociétés : le bénéfice est imposé chez les associés."
+msgstr "C corporation, πολιτεία της εταιρείας: %(e)s. Οι S corporations, οι LLC και οι ατομικές επιχειρήσεις (pass-through) δεν πληρώνουν φόρο εταιρειών: το κέρδος φορολογείται στους εταίρους."
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "State corporate income tax – %(e)s"
+msgstr "State corporate income tax – %(e)s"
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "taux effectif %(t)s %%"
+msgstr "πραγματικός συντελεστής %(t)s %%"
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "Taxe d'État sur le chiffre d'affaires brut, non estimée ici : %(t)s."
+msgstr "Πολιτειακός φόρος επί των ακαθάριστων εσόδων, δεν εκτιμάται εδώ: %(t)s."
+
+#: compta/templates/compta/bilan/_impots_us.html
+#, python-format
+msgid "Sales tax de l'État (%(e)s) : %(t)s %%, hors taxes de comté et de ville, à reverser à l'État (compte 2200). Les ventes dans d'autres États peuvent créer une obligation de collecte (nexus économique)."
+msgstr "Sales tax της πολιτείας (%(e)s): %(t)s %%, χωρίς φόρους κομητείας και πόλης, προς απόδοση στην πολιτεία (λογαριασμός 2200). Οι πωλήσεις σε άλλες πολιτείες μπορεί να δημιουργήσουν υποχρέωση είσπραξης (economic nexus)."
+
+#: compta/templates/compta/bilan/bilan.html
+msgid "Jahresabschluss – Bilanz et Gewinn- und Verlustrechnung (HGB)"
+msgstr "Jahresabschluss – Bilanz και Gewinn- und Verlustrechnung (HGB)"
+
+#: compta/templates/compta/bilan/bilan.html
+msgid "Financial statements – Balance Sheet et Income Statement (US GAAP)"
+msgstr "Financial statements – Balance Sheet και Income Statement (US GAAP)"
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Présentation selon le Handelsgesetzbuch : Bilanz § 266 (al. 2 et 3, ou al. 1 phrase 3 pour le schéma abrégé des petites sociétés) et Gewinn- und Verlustrechnung § 275 al. 2, Gesamtkostenverfahren (§ 276 : Rohergebnis pour le schéma abrégé). Détail par compte en SKR03. Montants en euros."
+msgstr "Παρουσίαση σύμφωνα με το Handelsgesetzbuch: Bilanz § 266 (παρ. 2 και 3, ή παρ. 1 εδάφιο 3 για το συνοπτικό σχήμα μικρών εταιρειών) και Gewinn- und Verlustrechnung § 275 παρ. 2, Gesamtkostenverfahren (§ 276: Rohergebnis για το συνοπτικό σχήμα). Ανάλυση ανά λογαριασμό σε SKR03. Ποσά σε ευρώ."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). La transmission E-Bilanz (§ 5b EStG) et la publication au Unternehmensregister (§ 325 HGB) doivent être effectuées par votre Steuerberater."
+msgstr "Έγγραφο εργασίας που συντάσσεται από τις εγγραφές της εφαρμογής (πωλήσεις, αγορές, καύσιμα, φορτίσεις, εξωτερική συντήρηση και φανοποιία, ασφάλειες, μισθοί, πάγια, απόθεμα, διαθέσιμα, διάφορες πράξεις). Η υποβολή της E-Bilanz (§ 5b EStG) και η δημοσίευση στο Unternehmensregister (§ 325 HGB) πρέπει να γίνουν από τον Steuerberater σας."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+msgid "Document de travail établi à partir des écritures de l'application. Les déclarations d'impôt (formulaire 1120 ou 1120-S, déclaration de l'État) et les déclarations de sales tax doivent être établies par votre CPA."
+msgstr "Έγγραφο εργασίας που συντάσσεται από τις εγγραφές της εφαρμογής. Οι φορολογικές δηλώσεις (έντυπο 1120 ή 1120-S, πολιτειακή δήλωση) και οι δηλώσεις sales tax πρέπει να συντάσσονται από τον CPA σας."
+
+#: compta/templates/compta/bilan/bilan.html compta/templates/compta/bilan/bilan_pdf.html
+#, python-format
+msgid "Présentation US GAAP : Balance Sheet classé (courant / non courant) et Income Statement multi-step. Détail par compte selon le plan de comptes US GAAP à 4 chiffres ; sales tax collectée sur le compte 2200 de l'État (%(e)s). Exercice = année civile. Montants en dollars US."
+msgstr "Παρουσίαση US GAAP: ταξινομημένος Balance Sheet (κυκλοφορούντα / μη κυκλοφορούντα) και πολυβάθμιο Income Statement. Ανάλυση ανά λογαριασμό σύμφωνα με το λογιστικό σχέδιο US GAAP 4 ψηφίων· εισπραχθείς sales tax στον λογαριασμό 2200 της πολιτείας (%(e)s). Χρήση = ημερολογιακό έτος. Ποσά σε δολάρια ΗΠΑ."
+
+#: compta/templates/compta/bilan/bilan_pdf.html
+msgid "montants en dollars US"
+msgstr "ποσά σε δολάρια ΗΠΑ"
+
+#: compta/templates/compta/compte_form.html
+#, python-format
+msgid "Comptes saisis dans le plan %(plan_code)s (%(plan_plages)s)."
+msgstr "Λογαριασμοί καταχωρημένοι στο σχέδιο %(plan_code)s (%(plan_plages)s)."
+
+#: compta/templates/compta/immo/journal_general.html
+msgid "L'export FEC (Fichier des Écritures Comptables) est à contrôler par l'expert-comptable avant toute remise à l'administration."
+msgstr "Η εξαγωγή FEC (Fichier des Écritures Comptables) πρέπει να ελέγχεται από τον λογιστή πριν από κάθε υποβολή στη φορολογική διοίκηση."
+
+#: compta/templates/compta/immo/journal_general.html
+msgid "Fichier des Écritures Comptables (art. A47 A-1 du LPF), comptes PCG"
+msgstr "Fichier des Écritures Comptables (άρθ. A47 A-1 LPF), λογαριασμοί PCG"
+
+#: compta/templates/compta/immo/journal_general.html
+msgid "Export FEC"
+msgstr "Εξαγωγή FEC"
+
+#: compta/templates/compta/immo/journal_general.html
+#, python-format
+msgid "Comptabilisation selon le pays de la société : comptes présentés dans le plan %(plan)s. L'export CSV indique aussi le compte interne (PCMN). Correspondance à valider par votre %(conseil)s."
+msgstr "Λογιστική σύμφωνα με τη χώρα της εταιρείας: λογαριασμοί στο σχέδιο %(plan)s. Η εξαγωγή CSV δείχνει και τον εσωτερικό λογαριασμό (PCMN). Η αντιστοίχιση πρέπει να επικυρωθεί από τον %(conseil)s σας."
+
+#: compta/views_immo.py
+msgid "Rémunérations dues au personnel"
+msgstr "Οφειλόμενες αποδοχές προσωπικού"
+
+#: compta/views_immo.py
+msgid "Cotisations URSSAF à payer"
+msgstr "Πληρωτέες εισφορές URSSAF"
+
+#: compta/views_immo.py
+msgid "Autres organismes sociaux à payer (retraite, prévoyance)"
+msgstr "Πληρωτέοι λοιποί κοινωνικοί φορείς (σύνταξη, πρόνοια)"
+
+#: compta/views_immo.py
+msgid "Prélèvement à la source à reverser"
+msgstr "Παρακράτηση φόρου προς απόδοση"
+
+#: compta/views_immo.py
+msgid "Dettes provisionnées pour congés à payer"
+msgstr "Προβλεπόμενες υποχρεώσεις για άδειες"
+
+#: core/etats_us.py
+msgid "Tax Foundation – taux d'impôt des sociétés des États 2026 et taux fédéral de 21 %"
+msgstr "Tax Foundation – συντελεστές φόρου εταιρειών των πολιτειών 2026 και ομοσπονδιακός συντελεστής 21 %"
+
+#: core/etats_us.py
+msgid "Delaware gross receipts tax (en plus de l'impôt sur le bénéfice)"
+msgstr "Delaware gross receipts tax (επιπλέον του φόρου κερδών)"
+
+#: core/etats_us.py
+msgid "Nevada Commerce Tax (premiers 4 M$ de recettes exonérés)"
+msgstr "Nevada Commerce Tax (απαλλάσσονται τα πρώτα 4 εκ. $ εσόδων)"
+
+#: core/etats_us.py
+msgid "Ohio Commercial Activity Tax (CAT)"
+msgstr "Ohio Commercial Activity Tax (CAT)"
+
+#: core/etats_us.py
+msgid "Oregon Corporate Activity Tax (CAT), en plus de l'impôt sur le bénéfice"
+msgstr "Oregon Corporate Activity Tax (CAT), επιπλέον του φόρου κερδών"
+
+#: core/etats_us.py
+msgid "Tennessee business tax, en plus de l'impôt sur le bénéfice (franchise & excise)"
+msgstr "Tennessee business tax, επιπλέον του φόρου κερδών (franchise & excise)"
+
+#: core/etats_us.py
+msgid "Texas franchise tax (margin tax)"
+msgstr "Texas franchise tax (margin tax)"
+
+#: core/etats_us.py
+msgid "Washington Business & Occupation (B&O) tax"
+msgstr "Washington Business & Occupation (B&O) tax"
+
+#: core/etats_us.py
+msgid "aucun impôt sur le bénéfice"
+msgstr "κανένας φόρος κερδών"
+
+#: core/etats_us.py
+msgid "tranches"
+msgstr "κλιμάκια"
+
+#: core/pays.py
+msgid "Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03"
+msgstr "Bilanz § 266 HGB και GuV § 275 HGB (Gesamtkostenverfahren), λογαριασμοί SKR03"
+
+#: core/pays.py
+msgid "Schéma BNB (belge) – liasse fiscale française (2050 à 2059) non disponible"
+msgstr "Σχήμα BNB (βελγικό) – γαλλικό φορολογικό πακέτο (2050 έως 2059) μη διαθέσιμο"
+
+#: core/pays.py
+msgid "Balance Sheet et Income Statement US GAAP, impôt fédéral et de l'État estimés"
+msgstr "Balance Sheet και Income Statement US GAAP, εκτιμώμενος ομοσπονδιακός και πολιτειακός φόρος"
+
+#: maintenance/choices.py
+msgid "Accelera"
+msgstr "Accelera"
+
+#: maintenance/choices.py
+msgid "Aeolus"
+msgstr "Aeolus"
+
+#: maintenance/choices.py
+msgid "Alliance"
+msgstr "Alliance"
+
+#: maintenance/choices.py
+msgid "BKT"
+msgstr "BKT"
+
+#: maintenance/choices.py
+msgid "Delinte"
+msgstr "Delinte"
+
+#: maintenance/choices.py
+msgid "ESA-Tecnica"
+msgstr "ESA-Tecnica"
+
+#: maintenance/choices.py
+msgid "Formula"
+msgstr "Formula"
+
+#: maintenance/choices.py
+msgid "Goodride"
+msgstr "Goodride"
+
+#: maintenance/choices.py
+msgid "Hercules"
+msgstr "Hercules"
+
+#: maintenance/choices.py
+msgid "Hoosier"
+msgstr "Hoosier"
+
+#: maintenance/choices.py
+msgid "Imperial"
+msgstr "Imperial"
+
+#: maintenance/choices.py
+msgid "Kapsen"
+msgstr "Kapsen"
+
+#: maintenance/choices.py
+msgid "Lassa"
+msgstr "Lassa"
+
+#: maintenance/choices.py
+msgid "Leao"
+msgstr "Leao"
+
+#: maintenance/choices.py
+msgid "Mabor"
+msgstr "Mabor"
+
+#: maintenance/choices.py
+msgid "Mastercraft"
+msgstr "Mastercraft"
+
+#: maintenance/choices.py
+msgid "Mickey Thompson"
+msgstr "Mickey Thompson"
+
+#: maintenance/choices.py
+msgid "Nitto"
+msgstr "Nitto"
+
+#: maintenance/choices.py
+msgid "Nordman"
+msgstr "Nordman"
+
+#: maintenance/choices.py
+msgid "Platin"
+msgstr "Platin"
+
+#: maintenance/choices.py
+msgid "RoadX"
+msgstr "RoadX"
+
+#: maintenance/choices.py
+msgid "Seiberling"
+msgstr "Seiberling"
+
+#: maintenance/choices.py
+msgid "Taurus"
+msgstr "Taurus"
+
+#: maintenance/choices.py
+msgid "Tigar"
+msgstr "Tigar"
+
+#: maintenance/choices.py
+msgid "Tracmax"
+msgstr "Tracmax"
+
+#: societe/models.py utilisateurs/forms_tenants.py
+msgid "Modules activés"
+msgstr "Ενεργοποιημένες λειτουργικές μονάδες"
+
+#: societe/models.py
+msgid "Vide : tous les modules. Sinon, liste des modules activés pour ce tenant."
+msgstr "Κενό: όλες οι μονάδες. Διαφορετικά, λίστα των μονάδων που είναι ενεργές για αυτόν τον tenant."
+
+#: utilisateurs/forms_tenants.py
+msgid "Coche les modules usuels du profil ; la sélection reste modifiable."
+msgstr "Επιλέγει τις συνήθεις μονάδες του προφίλ· η επιλογή παραμένει τροποποιήσιμη."
+
+#: utilisateurs/forms_tenants.py
+msgid "Le socle (véhicules, maintenances, agenda, utilisateurs) est toujours actif."
+msgstr "Ο πυρήνας (οχήματα, συντηρήσεις, ατζέντα, χρήστες) είναι πάντα ενεργός."
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html utilisateurs/templates/utilisateurs/tenants/tenant_form.html
+msgid "Modules"
+msgstr "Λειτουργικές μονάδες"
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html
+msgid "Tous les modules"
+msgstr "Όλες οι μονάδες"
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_form.html
+msgid "nécessite"
+msgstr "απαιτεί"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Plan d'amortissement comptable (immobilisation)"
+msgstr "Λογιστικό πρόγραμμα αποσβέσεων (πάγιο)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Amortissement économique linéaire (jusqu'à la valeur de revente estimée)"
+msgstr "Οικονομική σταθερή απόσβεση (έως την εκτιμώμενη αξία μεταπώλησης)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Renting (leasing opérationnel) : le véhicule n'appartient pas à la société, il n'est pas amorti. Les loyers sont repris dans les coûts."
+msgstr "Renting (λειτουργική μίσθωση): το όχημα δεν ανήκει στην εταιρεία και δεν αποσβένεται. Τα μισθώματα περιλαμβάνονται στα κόστη."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Rien à amortir : la valeur de revente couvre le coût d'acquisition."
+msgstr "Τίποτα προς απόσβεση: η αξία μεταπώλησης καλύπτει το κόστος κτήσης."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Valeur nette (€)"
+msgstr "Καθαρή αξία (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Amortissement de l'année (€)"
+msgstr "Απόσβεση έτους (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Prix de revente HTVA (€)"
+msgstr "Τιμή μεταπώλησης χωρίς ΦΠΑ (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Encodez le prix d'achat (ou un financement) pour afficher l'amortissement."
+msgstr "Καταχωρίστε την τιμή αγοράς (ή χρηματοδότηση) για να εμφανιστεί η απόσβεση."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Encodez la date d'achat pour afficher l'amortissement."
+msgstr "Καταχωρίστε την ημερομηνία αγοράς για να εμφανιστεί η απόσβεση."
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Valeur résiduelle / revente estimée (€)"
+msgstr "Εκτιμώμενη υπολειμματική αξία / αξία μεταπώλησης (€)"
+
+#: voiture/voiture_exemplaire/amortissement.py
+msgid "Valeur résiduelle (€)"
+msgstr "Υπολειμματική αξία (€)"
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Imprimé sur la plaque dans les États qui l'indiquent (Géorgie, Tennessee…)."
+msgstr "Τυπώνεται στην πινακίδα στις πολιτείες που το αναγράφουν (Τζόρτζια, Τενεσί…)."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Choisissez l'État de la plaque."
+msgstr "Επιλέξτε την πολιτεία της πινακίδας."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Ce comté n'appartient pas à l'État choisi."
+msgstr "Αυτή η κομητεία δεν ανήκει στην επιλεγμένη πολιτεία."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 1234, 1 à 8 caractères)"
+msgstr "Τυπική (ABC 1234, 1 έως 8 χαρακτήρες)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Bloc unique (ABC1234)"
+msgstr "Ενιαίο μπλοκ (ABC1234)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "État (USA)"
+msgstr "Πολιτεία (ΗΠΑ)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Comté (USA)"
+msgstr "Κομητεία (ΗΠΑ)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Amortissement du véhicule"
+msgstr "Απόσβεση οχήματος"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur de départ"
+msgstr "Αρχική αξία"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur nette à la vente"
+msgstr "Καθαρή αξία κατά την πώληση"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur nette aujourd'hui"
+msgstr "Καθαρή αξία σήμερα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Prix de revente HTVA"
+msgstr "Τιμή μεταπώλησης χωρίς ΦΠΑ"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html
+msgid "Valeur nette au 31/12"
+msgstr "Καθαρή αξία στις 31/12"
+
+#: voiture/voiture_freins_ar/forms.py voiture/voiture_freins_av/forms.py
+msgid "Ex : "
+msgstr "Π.χ.: "
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Nombre de trous de fixation"
+msgstr "Αριθμός οπών στερέωσης"
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Entraxe des trous (mm)"
+msgstr "Απόσταση οπών (mm)"
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Alésage du moyeu (mm)"
+msgstr "Διάμετρος κέντρου πλήμνης (mm)"
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Nombre de vis ou goujons de roue (ex : 5 pour un perçage 5 × 120)."
+msgstr "Αριθμός μπουλονιών ή μπουζονιών τροχού (π.χ.: 5 για διάταξη 5 × 120)."
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Diamètre du cercle passant par les trous (PCD), ex : 120 pour un perçage 5 × 120."
+msgstr "Διάμετρος του κύκλου που διέρχεται από τις οπές (PCD), π.χ.: 120 για διάταξη 5 × 120."
+
+#: voiture/voiture_freins_ar/models.py voiture/voiture_freins_av/models.py
+msgid "Diamètre de centrage du moyeu, ex : 72,6 mm."
+msgstr "Διάμετρος κεντραρίσματος πλήμνης, π.χ.: 72,6 mm."
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_detail.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_detail.html
+msgid "Perçage (trous × entraxe)"
+msgstr "Διάταξη οπών (οπές × απόσταση)"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_detail.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_detail.html
+msgid "alésage du moyeu"
+msgstr "κέντρο πλήμνης"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
+msgid "autre(s) modèle(s)"
+msgstr "άλλο(α) μοντέλο(α)"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
+msgid "tambour"
+msgstr "ταμπούρο"
+
+#: voiture/voiture_freins_ar/templates/voiture_freins_ar/freins_ar_list.html voiture/voiture_freins_av/templates/voiture_freins_av/freins_av_list.html
+msgid "max"
+msgstr "max"
