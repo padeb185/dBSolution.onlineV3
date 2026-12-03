@@ -27,10 +27,10 @@ PROFILS = {
         "taxe_nom": _("TVA"),
         "plan_comptable": "SKR03",
         "plan_comptable_nom": _("SKR03 (DATEV Standardkontenrahmen 03)"),
-        "comptes_annuels": _("Schéma BNB (belge) – schéma HGB (§ 266 / § 275) non disponible"),
+        "comptes_annuels": _("Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03"),
         "compta_native": True,
         "paie_native": True,
-        "bilan_natif": False,
+        "bilan_natif": True,
     },
     # France : journal, balance, comptes de trésorerie et immobilisations en PCG (comptes à 6 chiffres),
     # export FEC (art. A47 A-1 du LPF). Paie française et liasse fiscale pas encore disponibles.

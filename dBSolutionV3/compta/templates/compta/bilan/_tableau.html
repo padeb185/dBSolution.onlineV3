@@ -2,7 +2,7 @@
 <table class="tbl w-full">
     <thead><tr>
         <th class="text-left">{{ titre_tableau }}</th>
-        <th class="code">{% trans "Codes" %}</th>
+        <th class="code">{% if norme == "HGB" %}Posten{% else %}{% trans "Codes" %}{% endif %}</th>
         <th class="n">{% trans "Exercice" %} {{ annee }}</th>
         <th class="n">{% trans "Exercice" %} {{ annee_precedente }}</th>
     </tr></thead>

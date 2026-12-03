@@ -1,0 +1,8 @@
+{% load i18n plaques_usa %}{% style_plaque_usa etat comte as pu %}
+{# Plaque américaine (format 2:1) : nom de l'État en haut, numéro au centre, comté ou slogan en bas. #}
+{# Paramètres : etat (code postal), comte, taille ("petite", "grande"), immat_plaque / exemplaire.   #}
+{# Dimensions en style inline : pas de nouvelle classe Tailwind à compiler.                          #}
+{% if taille == 'petite' %}{% with h="40px" w="96px" fh="7px" fn="15px" fb="6px" mb="0" %}{% include "components/_plaque_usa_corps.html" %}{% endwith %}
+{% elif taille == 'grande' %}{% with h="76px" w="152px" fh="12px" fn="27px" fb="9px" mb="1rem" %}{% include "components/_plaque_usa_corps.html" %}{% endwith %}
+{% else %}{% with h="56px" w="112px" fh="9px" fn="19px" fb="7px" mb="1rem" %}{% include "components/_plaque_usa_corps.html" %}{% endwith %}
+{% endif %}

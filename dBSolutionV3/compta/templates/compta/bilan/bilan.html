@@ -4,7 +4,7 @@
 {% block content %}
 {% include "core/_avertissement_pays.html" with module="bilan" %}
 <div class="p-6 max-w-7xl mx-auto">
-{% trans "Comptes annuels – bilan et compte de résultats (normes belges)" as titre %}
+{% if norme == "HGB" %}{% trans "Jahresabschluss – Bilanz et Gewinn- und Verlustrechnung (HGB)" as titre %}{% else %}{% trans "Comptes annuels – bilan et compte de résultats (normes belges)" as titre %}{% endif %}
 {% include "compta/immo/_nav.html" with icone="icons/bilan.png" %}
 {% include "compta/bilan/_styles.html" %}
 
@@ -47,18 +47,18 @@
 
 <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
     <div class="bg-white shadow rounded overflow-x-auto">
-        <h2 class="text-xl font-bold p-3">{% trans "ACTIF" %}</h2>
+        <h2 class="text-xl font-bold p-3">{% if norme == "HGB" %}AKTIVA{% else %}{% trans "ACTIF" %}{% endif %}</h2>
         {% trans "Rubriques" as titre_tableau %}
         {% include "compta/bilan/_tableau.html" with lignes=actif %}
     </div>
     <div class="bg-white shadow rounded overflow-x-auto">
-        <h2 class="text-xl font-bold p-3">{% trans "PASSIF" %}</h2>
+        <h2 class="text-xl font-bold p-3">{% if norme == "HGB" %}PASSIVA{% else %}{% trans "PASSIF" %}{% endif %}</h2>
         {% include "compta/bilan/_tableau.html" with lignes=passif %}
     </div>
 </div>
 
 <div class="bg-white shadow rounded overflow-x-auto mb-6">
-    <h2 class="text-xl font-bold p-3">{% trans "COMPTE DE RÉSULTATS" %}</h2>
+    <h2 class="text-xl font-bold p-3">{% if norme == "HGB" %}GEWINN- UND VERLUSTRECHNUNG{% else %}{% trans "COMPTE DE RÉSULTATS" %}{% endif %}</h2>
     {% include "compta/bilan/_tableau.html" with lignes=resultats %}
 </div>
 
@@ -70,9 +70,9 @@
 </div>
 
 <div class="text-xs text-gray-500 space-y-1 mb-8">
-    <p>{% trans "Présentation selon le schéma des comptes annuels de la Banque nationale de Belgique (codes des rubriques), à partir du plan comptable minimum normalisé (PCMN). Montants en euros." %}</p>
+    <p>{% if norme == "HGB" %}{% trans "Présentation selon le Handelsgesetzbuch : Bilanz § 266 (al. 2 et 3, ou al. 1 phrase 3 pour le schéma abrégé des petites sociétés) et Gewinn- und Verlustrechnung § 275 al. 2, Gesamtkostenverfahren (§ 276 : Rohergebnis pour le schéma abrégé). Détail par compte en SKR03. Montants en euros." %}{% else %}{% trans "Présentation selon le schéma des comptes annuels de la Banque nationale de Belgique (codes des rubriques), à partir du plan comptable minimum normalisé (PCMN). Montants en euros." %}{% endif %}</p>
     <p>{% trans "Exercice = année civile. Le résultat de l'exercice est présenté avant affectation ; les résultats des exercices antérieurs non affectés sont repris en « Bénéfice (Perte) reporté(e) ». Les amortissements sont déduits des immobilisations (valeurs nettes)." %}</p>
-    <p>{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). Le dépôt à la BNB doit être effectué par votre comptable ou expert-comptable." %}</p>
+    <p>{% if norme == "HGB" %}{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). La transmission E-Bilanz (§ 5b EStG) et la publication au Unternehmensregister (§ 325 HGB) doivent être effectuées par votre Steuerberater." %}{% else %}{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). Le dépôt à la BNB doit être effectué par votre comptable ou expert-comptable." %}{% endif %}</p>
 </div>
 </div>
 {% endblock %}

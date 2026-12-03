@@ -32,31 +32,31 @@
 <div class="entete">
     <div class="avert">
         <strong>{% trans "Document à titre indicatif" %}</strong> –
-        {% trans "Ce bilan est généré automatiquement à partir des données de l'application. Il ne remplace pas les comptes annuels officiels et doit être vérifié par un comptable ou un expert-comptable (ITAA) avant toute utilisation ou tout dépôt à la BNB." %}
+        {% if norme == "HGB" %}{% trans "Ce Jahresabschluss est généré automatiquement à partir des données de l'application. Il ne remplace pas les comptes annuels officiels et doit être vérifié par un Steuerberater ou un Wirtschaftsprüfer avant toute utilisation, toute déclaration (E-Bilanz) ou toute publication au Unternehmensregister." %}{% else %}{% trans "Ce bilan est généré automatiquement à partir des données de l'application. Il ne remplace pas les comptes annuels officiels et doit être vérifié par un comptable ou un expert-comptable (ITAA) avant toute utilisation ou tout dépôt à la BNB." %}{% endif %}
     </div>
-    <h1>{% trans "Comptes annuels" %} – {% trans "exercice" %} {{ annee }} <span class="schema">({{ schema_libelle }})</span></h1>
-    <strong>{{ societe.nom }}</strong>{% if societe.numero_tva %} – {% trans "N° d'entreprise / TVA" %} : {{ societe.numero_tva|format_tva }}{% endif %}<br>
+    <h1>{% if norme == "HGB" %}Jahresabschluss{% else %}{% trans "Comptes annuels" %}{% endif %} – {% trans "exercice" %} {{ annee }} <span class="schema">({{ schema_libelle }})</span></h1>
+    <strong>{{ societe.nom }}</strong>{% if societe.numero_tva %} – {% if norme == "HGB" %}USt-IdNr.{% else %}{% trans "N° d'entreprise / TVA" %}{% endif %} : {{ societe.numero_tva|format_tva }}{% endif %}<br>
     {% if societe.adresse %}{{ societe.adresse.rue }} {{ societe.adresse.numero }}, {{ societe.adresse.code_postal }} {{ societe.adresse.ville }}<br>{% endif %}
     {% trans "Bilan au" %} 31/12/{{ annee }} – {% trans "montants en euros" %}
     {% if not equilibre %}<p class="alerte">{% blocktrans with e=ecart|floatformat:2 %}Bilan déséquilibré : écart de {{ e }} €.{% endblocktrans %}</p>{% endif %}
 </div>
 
-<h2>{% trans "ACTIF" %}</h2>
+<h2>{% if norme == "HGB" %}AKTIVA{% else %}{% trans "ACTIF" %}{% endif %}</h2>
 {% trans "Rubriques" as titre_tableau %}
 {% include "compta/bilan/_tableau.html" with lignes=actif %}
 
-<h2 class="saut">{% trans "PASSIF" %}</h2>
+<h2 class="saut">{% if norme == "HGB" %}PASSIVA{% else %}{% trans "PASSIF" %}{% endif %}</h2>
 {% include "compta/bilan/_tableau.html" with lignes=passif %}
 
-<h2 class="saut">{% trans "COMPTE DE RÉSULTATS" %}</h2>
+<h2 class="saut">{% if norme == "HGB" %}GEWINN- UND VERLUSTRECHNUNG{% else %}{% trans "COMPTE DE RÉSULTATS" %}{% endif %}</h2>
 {% include "compta/bilan/_tableau.html" with lignes=resultats %}
 
 <h2 class="saut">{% trans "DÉTAIL DU COMPTE DE RÉSULTATS" %}</h2>
 {% include "compta/bilan/_detail_resultat.html" %}
 
 <p class="note">
-    {% trans "Présentation selon le schéma des comptes annuels de la Banque nationale de Belgique (codes des rubriques), à partir du plan comptable minimum normalisé (PCMN). Montants en euros." %}
-    {% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). Le dépôt à la BNB doit être effectué par votre comptable ou expert-comptable." %}
+    {% if norme == "HGB" %}{% trans "Présentation selon le Handelsgesetzbuch : Bilanz § 266 (al. 2 et 3, ou al. 1 phrase 3 pour le schéma abrégé des petites sociétés) et Gewinn- und Verlustrechnung § 275 al. 2, Gesamtkostenverfahren (§ 276 : Rohergebnis pour le schéma abrégé). Détail par compte en SKR03. Montants en euros." %}{% else %}{% trans "Présentation selon le schéma des comptes annuels de la Banque nationale de Belgique (codes des rubriques), à partir du plan comptable minimum normalisé (PCMN). Montants en euros." %}{% endif %}
+    {% if norme == "HGB" %}{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). La transmission E-Bilanz (§ 5b EStG) et la publication au Unternehmensregister (§ 325 HGB) doivent être effectuées par votre Steuerberater." %}{% else %}{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). Le dépôt à la BNB doit être effectué par votre comptable ou expert-comptable." %}{% endif %}
     {% if source == "reference" %}{% blocktrans with a=annee %}Exercice {{ a }} : montants du bilan établi par le comptable.{% endblocktrans %}{% elif source == "reference_et_ecritures" %}{% blocktrans with r=reference.annee %}Base : bilan du comptable au 31/12/{{ r }}, complété par les écritures de l'application.{% endblocktrans %}{% endif %}
     {% trans "Document généré le" %} {{ date_export|date:"d/m/Y H:i" }}.
 </p>

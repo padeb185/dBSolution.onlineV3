@@ -40,14 +40,26 @@ def _contexte_bilan(request, annee):
     societe = request.user.societe
     schema = _schema(request, societe, annee)
     n, n1 = comptes_annuels(societe, annee), comptes_annuels(societe, annee - 1)
-    actif, passif, resultats = presentation(n, n1, schema)
+    from core.pays import pays_societe
+    pays = pays_societe(societe)
+    if pays == "DE":
+        # Jahresabschluss allemand : Bilanz § 266 HGB, GuV § 275 al. 2 (ou § 276 pour le schéma abrégé)
+        from .bilan_hgb import detail_resultat_hgb, presentation_hgb
+        actif, passif, resultats = presentation_hgb(n, n1, schema)
+        detail = detail_resultat_hgb(n, n1, pays)
+        norme = "HGB"
+    else:
+        actif, passif, resultats = presentation(n, n1, schema)
+        detail = detail_resultat(n, n1)
+        norme = "BNB"
     return {
+        "norme": norme, "pays": pays,
         "schema": schema, "schemas": BilanReference.Schema.choices,
         "schema_libelle": BilanReference.Schema(schema).label,
         "reference": n.get("reference"), "source": n.get("source"),
         "annee": annee, "annee_precedente": annee - 1, "societe": societe,
         "actif": actif, "passif": passif, "resultats": resultats,
-        "detail_resultat": detail_resultat(n, n1),
+        "detail_resultat": detail,
         "n": n, "n1": n1, "ecart": n["totaux"]["ecart"],
         "equilibre": abs(n["totaux"]["ecart"]) < Decimal("0.01"),
         "annees": range(timezone.localdate().year - 6, timezone.localdate().year + 1),
