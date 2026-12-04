@@ -409,7 +409,8 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
         vente = get_object_or_404(VenteParticulier, vehicule__pk=pk, vehicule__proprietaire=request.user)
         html = render_to_string("particulier/pdf_cession.html", {
             "vente": vente, "v": vente.vehicule, "mention": module_vente.mention_legale(vente),
-            "plaque": plaque_svg(vente.vehicule.immatriculation, vente.vehicule.pays_immatriculation, 28),
+            "plaque": plaque_svg(vente.vehicule.immatriculation, vente.vehicule.pays_immatriculation, 28,
+                                 vente.vehicule.region_plaque, vente.vehicule.comte_plaque),
             "tva_affichee": vente.regime_tva in ("NORMAL",)})
         reponse = HttpResponse(HTML(string=html).write_pdf(), content_type="application/pdf")
         nom = f"cession_{vente.vehicule.immatriculation or vente.vehicule.marque}.pdf".replace(" ", "_")
@@ -992,6 +993,20 @@ class CatalogueView(SchemaParticuliersMixin, APIView):
 
 
 
+class PlaquesView(SchemaParticuliersMixin, APIView):
+    """Plaques d'immatriculation (comme dBSolution) : formats acceptés par pays (ISO) et États / provinces
+    (US, CA, MX) ; ?etat=TX : comtés de l'État (imprimés sur la plaque dans certains États)."""
+
+    def get(self, request):
+        from .. import plaques
+        etat = request.query_params.get("etat")
+        if etat:
+            return Response({"etat": etat.upper(), "comte_sur_plaque": plaques.comte_sur_plaque(etat),
+                             "comtes": plaques.comtes(etat)})
+        return Response({"formats": plaques.formats(),
+                         "regions": {pays: plaques.regions(pays) for pays in plaques.REGIONS_ISO}})
+
+
 class ReferentielView(SchemaParticuliersMixin, APIView):
     """Création d'un véhicule page par page (référentiel de dBSolution, sinon catalogue de l'application) :
     sans paramètre : marques ; ?marque= : modèles ; ?marque=&modele= : générations ;
@@ -1106,7 +1121,7 @@ class LocationViewSet(ProprietaireViewSet):
                 conditions.append({"titre": titre, "texte": texte} if texte else {"titre": "", "texte": titre})
         html = render_to_string("particulier/pdf_location.html", {
             "loc": loc, "v": v, "calcul": location.calculer(loc), "conditions": conditions,
-            "plaque": plaque_svg(v.immatriculation, v.pays_immatriculation, 28)})
+            "plaque": plaque_svg(v.immatriculation, v.pays_immatriculation, 28, v.region_plaque, v.comte_plaque)})
         reponse = HttpResponse(HTML(string=html).write_pdf(), content_type="application/pdf")
         nom = f"contrat_location_{loc.numero or loc.pk}.pdf".replace(" ", "_")
         reponse["Content-Disposition"] = f'inline; filename="{nom}"'

@@ -87148,3 +87148,33 @@ msgstr "Deze huur is afgerond of geannuleerd: heropen ze om ze te wijzigen."
 #: particulier/api/serializers.py
 msgid "Le véhicule d'une location ne peut pas être changé."
 msgstr "Het voertuig van een huur kan niet worden gewijzigd."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/serializers.py
+msgid "État ou province inconnu pour ce pays."
+msgstr "Onbekende staat of provincie voor dit land."
+
+#: particulier/models.py
+msgid "État / province de la plaque"
+msgstr "Staat / provincie van de plaat"
+
+#: particulier/models.py
+msgid "Comté (plaque)"
+msgstr "County (plaat)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_exemplaire/models.py
+msgid "Province / État / département (plaque)"
+msgstr "Provincie / staat / departement (plaat)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Canada : province ou territoire ; Mexique : État (imprimé en haut de la plaque) ; France : département sur la bande bleue de droite."
+msgstr "Canada: provincie of territorium; Mexico: staat (bovenaan op de plaat); Frankrijk: departement op de blauwe band rechts."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Département inconnu."
+msgstr "Onbekend departement."
+
+#: particulier/api/serializers.py
+msgid "État, province ou département inconnu pour ce pays."
+msgstr "Onbekende staat, provincie of departement voor dit land."

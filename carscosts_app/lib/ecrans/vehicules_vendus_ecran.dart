@@ -62,6 +62,8 @@ class _VehiculesVendusEcranState extends State<VehiculesVendusEcran> {
                           child: Plaque(
                               numero: v['immatriculation'].toString(),
                               pays: v['pays_immatriculation'] as String?,
+                                region: v['region_plaque'] as String?,
+                                comte: v['comte_plaque'] as String?,
                               hauteur: 24),
                         ),
                       Text(km(v['kilometrage_actuel'])),

@@ -7,6 +7,7 @@ import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/ressources.dart';
+import '../widgets/icone_couleur.dart';
 import '../widgets/bandeau_abonnement.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
@@ -95,12 +96,12 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             tabs: [
-              Tab(icon: const Icon(Icons.insights), text: t('Résumé')),
-              for (final r in principales) Tab(icon: Icon(r.icone), text: r.titre),
-              Tab(icon: const Icon(Icons.tire_repair), text: t('Pneus')),
-              Tab(icon: const Icon(Icons.bar_chart), text: t('Rapport')),
-              Tab(icon: const Icon(Icons.account_balance_wallet), text: t('Déductibilité')),
-              for (final r in autres) Tab(icon: Icon(r.icone), text: r.titre),
+              Tab(icon: const IconeCouleur('mes_statistiques', taille: 24), text: t('Résumé')),
+              for (final r in principales) Tab(icon: r.iconeCouleur(), text: r.titre),
+              Tab(icon: const IconeCouleur('pneus', taille: 24), text: t('Pneus')),
+              Tab(icon: const IconeCouleur('stats', taille: 24), text: t('Rapport')),
+              Tab(icon: const IconeCouleur('location_paiement', taille: 24), text: t('Déductibilité')),
+              for (final r in autres) Tab(icon: r.iconeCouleur(), text: r.titre),
             ],
           ),
         ),
@@ -152,6 +153,8 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                     child: Plaque(
                         numero: _vehicule['immatriculation'].toString(),
                         pays: _vehicule['pays_immatriculation'] as String?,
+                                region: _vehicule['region_plaque'] as String?,
+                                comte: _vehicule['comte_plaque'] as String?,
                         hauteur: 34),
                   ),
                 ),
@@ -169,23 +172,23 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                 if (_vehicule['energie'] != 'electrique')
                   FilledButton.tonalIcon(
                     onPressed: () => _ajouter(pleins),
-                    icon: const Icon(Icons.local_gas_station),
+                    icon: const IconeCouleur('pompe_a_essence', taille: 22),
                     label: Text(t('Plein')),
                   ),
                 if (_vehicule['energie'] == 'electrique' || _vehicule['energie'] == 'phev')
                   FilledButton.tonalIcon(
                     onPressed: () => _ajouter(recharges),
-                    icon: const Icon(Icons.ev_station),
+                    icon: const IconeCouleur('electricite', taille: 22),
                     label: Text(t('Recharge')),
                   ),
                 FilledButton.tonalIcon(
                   onPressed: () => _ajouter(kilometrages),
-                  icon: const Icon(Icons.speed),
+                  icon: const IconeCouleur('compteur', taille: 22),
                   label: Text(t('Kilométrage')),
                 ),
                 FilledButton.tonalIcon(
                   onPressed: () => _ajouter(entretiens),
-                  icon: const Icon(Icons.build),
+                  icon: const IconeCouleur('entretien', taille: 22),
                   label: Text(t('Entretien')),
                 ),
               ]),
@@ -193,7 +196,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
               // Rappels d'entretien et prévision des frais (petit / gros entretien, freins avant / arrière)
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.event_note),
+                  leading: const IconeCouleur('agenda'),
                   title: Text(t('Prévision d\'entretien')),
                   subtitle: Text(t('Rappels, frais à venir (petit et gros entretien, disques et plaquettes) et entretien fait trop tôt')),
                   trailing: const Icon(Icons.chevron_right),
@@ -204,7 +207,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
               // Coût au km par poste (carburant, entretien, freins, pneus…) et camembert des coûts
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.pie_chart),
+                  leading: const IconeCouleur('km'),
                   title: Text(t('Coût au km par poste')),
                   subtitle: Text(t('Carburant, entretien, freins, pneus, assurance… total et camembert des coûts')),
                   trailing: const Icon(Icons.chevron_right),
@@ -215,7 +218,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
               // Type d'achat (formule Bronze minimum) : comptant, prêt, leasing, renting
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.account_balance),
+                  leading: const IconeCouleur('achatmds'),
                   title: Text(t('Type d\'achat : {type}', {'type': typesAchat[s['type_achat']] ?? t('Comptant')})),
                   subtitle: (s['financement'] as Map?)?['mensualite'] == null
                       ? null
@@ -234,7 +237,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
               // Récapitulatif PDF (formule Bronze) : véhicule, coûts totaux par poste, entretiens, pneus, documents
               Card(
                 child: ListTile(
-                  leading: const Icon(Icons.picture_as_pdf),
+                  leading: const IconeCouleur('ventes_details'),
                   title: Text(t('Récapitulatif (PDF)')),
                   subtitle: Text(t('Véhicule et coûts totaux : imprimer ou télécharger')),
                   trailing: context.watch<Abonnement>().formule == 'gratuit'
@@ -247,7 +250,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
               if (_vehicule['archive'] != true)
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.key),
+                    leading: const IconeCouleur('location'),
                     title: Text(t('Louer à un particulier')),
                     subtitle: Text(t('Contrat prérempli, locataire, dates, prix, caution, état des lieux (PDF)')),
                     trailing: context.watch<Abonnement>().formule == 'gratuit'
@@ -259,7 +262,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
               // (Re)vente (formule Bronze minimum) : acheteur, prix, documents, bilan, certificat de cession
               Card(
                 child: ListTile(
-                  leading: Icon(_vehicule['archive'] == true ? Icons.verified : Icons.sell),
+                  leading: const IconeCouleur('vendeur'),
                   title: Text(_vehicule['archive'] == true ? t('Vente du véhicule (vendu)') : t('Vendre le véhicule')),
                   subtitle: Text(t('Acheteur, prix, documents remis, bilan, certificat de cession')),
                   trailing: context.watch<Abonnement>().formule == 'gratuit'

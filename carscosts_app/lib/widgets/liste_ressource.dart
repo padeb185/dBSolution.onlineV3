@@ -272,7 +272,7 @@ class _ListeRessourceState extends State<ListeRessource> with AutomaticKeepAlive
                 Padding(
                   padding: const EdgeInsets.all(32),
                   child: Column(children: [
-                    Icon(r.icone, size: 48, color: Colors.grey),
+                    r.iconeCouleur(taille: 56),
                     const SizedBox(height: 8),
                     Text(r.texteVide, textAlign: TextAlign.center),
                   ]),
@@ -295,7 +295,9 @@ class _ListeRessourceState extends State<ListeRessource> with AutomaticKeepAlive
                 return ListTile(
                   leading: ticket != null
                       ? SizedBox(width: 48, height: 48, child: ImageProtegee(url: ticket, hauteur: 48))
-                      : CircleAvatar(child: Icon(r.iconeLigne?.call(e) ?? r.icone)),
+                      : (r.iconeLigne == null && r.image != null
+                          ? r.iconeCouleur(taille: 36)
+                          : CircleAvatar(child: Icon(r.iconeLigne?.call(e) ?? r.icone))),
                   title: Text(r.titreLigne(e, u)),
                   subtitle: r.chemin == 'rappels'
                       ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -44,13 +44,20 @@ MEXIQUE = {code: (nom, BLANC, NOIR, "MÉXICO") for code, nom in {
 REGIONS = {PAYS_CANADA: CANADA, PAYS_MEXIQUE: MEXIQUE}
 
 
+PAYS_FRANCE = "France"
+
+
 def regions(pays):
-    """[(code, nom)] triés par nom pour un pays, [] si le pays n'a pas de subdivision gérée."""
+    """[(code, nom)] triés par nom pour un pays (France : départements par numéro), [] sinon."""
+    if pays == PAYS_FRANCE:
+        from .departements import departements
+        return departements()
     return sorted(((c, v[0]) for c, v in REGIONS.get(pays or "", {}).items()), key=lambda x: x[1])
 
 
 def regions_par_pays():
-    return {pays: regions(pays) for pays in REGIONS}
+    """Pays dont la plaque a une subdivision à choisir : Canada, Mexique (obligatoire), France (département)."""
+    return {pays: regions(pays) for pays in (*REGIONS, PAYS_FRANCE)}
 
 
 def style_plaque_region(pays, code):

@@ -6,6 +6,7 @@ import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../widgets/format.dart';
+import '../widgets/icone_couleur.dart';
 
 /// Couleur de chaque poste de la prévision (mêmes couleurs que le serveur).
 const couleursPrevision = <String, Color>{
@@ -14,6 +15,15 @@ const couleursPrevision = <String, Color>{
   'freins_avant': Color(0xFFDC2626),
   'freins_arriere': Color(0xFFF97316),
   'courroie': Color(0xFF0891B2),
+};
+
+/// Icône en couleurs de chaque poste (assets/icones/)
+const iconesPrevision = <String, String>{
+  'petit_entretien': 'huile_moteur',
+  'gros_entretien': 'entretien',
+  'freins_avant': 'freins',
+  'freins_arriere': 'freins',
+  'courroie': 'courroie_de_distribution',
 };
 
 /// Postes dont le rappel se règle ici (le petit entretien et la courroie : plan d'entretien).
@@ -276,11 +286,8 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(color: couleursPrevision[p['code']] ?? Colors.grey, shape: BoxShape.circle)),
-            const SizedBox(width: 8),
+            IconeCouleur(iconesPrevision[p['code']] ?? 'entretien', taille: 30),
+            const SizedBox(width: 10),
             Expanded(child: Text(p['libelle'].toString(), style: const TextStyle(fontWeight: FontWeight.bold))),
             Chip(
               label: Text(libelleStatut(statut), style: const TextStyle(color: Colors.white, fontSize: 12)),
@@ -470,7 +477,7 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
           for (final l in lignes)
             ListTile(
               dense: true,
-              leading: CircleAvatar(radius: 6, backgroundColor: couleursPrevision[l['code']] ?? Colors.grey),
+              leading: IconeCouleur(iconesPrevision[l['code']] ?? 'entretien', taille: 28),
               title: Text(l['libelle'].toString()),
               subtitle: Text('${dateFr(l['date'])} · ${km(l['km'], _unites)}'),
               trailing: Text(euros(l['cout']), style: const TextStyle(fontWeight: FontWeight.bold)),

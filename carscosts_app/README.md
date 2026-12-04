@@ -99,6 +99,8 @@ lib/
   ecrans/prevision_ecran.dart rappels et prévision d'entretien (petit / gros entretien, freins AV / AR), entretien fait trop tôt
   ecrans/locations_ecran.dart location entre particuliers : contrat prérempli, état des lieux, PDF, revenus
   ecrans/choix_vehicule_ecran.dart création d'un véhicule : marque → modèle → génération → variante
+  modeles/plaques_regions.dart  styles des plaques US / Canada / Mexique (généré depuis dBSolution)
+  widgets/icone_couleur.dart   icônes en couleurs (assets/icones/ : images de dBSolution theme/static/icons, 144 px)
   ecrans/reglages_ecran.dart  réglages : profil, email, mot de passe, langue, pays par défaut,
                               formule, déconnexion, suppression du compte
   l10n/langue.dart            langue courante, t('texte français') → traduction
@@ -119,6 +121,7 @@ lib/
 | GET · PUT | `vehicules/{id}/prevision/` (`?horizon=36&simuler_km=&simuler_date=`) | rappels, frais prévus, entretien fait trop tôt ; PUT : rappels gros entretien / freins |
 | GET | `vehicules/rappels-entretien/` | prochaines échéances de tous les véhicules |
 | GET | `referentiel/` (`?marque=&modele=&generation=`) | référentiel véhicules page par page (marques, modèles, générations, variantes) |
+| GET | `plaques/` · `plaques/?etat=TX` | formats d'immatriculation par pays, États / provinces (US, CA, MX), comtés américains |
 | CRUD | `locations/` (`?vehicule=`) · `locations/proposition/?vehicule=` · `locations/resume/` | location entre particuliers : contrat prérempli, revenus |
 | GET · POST | `locations/{id}/pdf/` · `remettre/` · `cloturer/` · `rouvrir/` · `annuler/` | contrat et état des lieux (PDF), étapes |
 | CRUD | `cartes/` (+ `choix/?famille=carburant\|electricite&vehicule=…`, `rapport/?debut&fin&carte`) | cartes carburant / recharge |

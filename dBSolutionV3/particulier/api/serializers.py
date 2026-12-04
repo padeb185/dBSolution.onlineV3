@@ -50,6 +50,28 @@ class VehiculeSerializer(FichierMixin, serializers.ModelSerializer):
             raise serializers.ValidationError(_("Le VIN doit contenir 17 caractères."))
         return v
 
+    def validate(self, data):
+        """Plaque comme dans dBSolution : numéro mis au format officiel du pays (s'il en suit un),
+        État / province pour les États-Unis, le Canada et le Mexique, comté pour les États-Unis."""
+        from .. import plaques
+        inst = self.instance
+        pays = data.get("pays_immatriculation", getattr(inst, "pays_immatriculation", "")) or ""
+        if "immatriculation" in data or "pays_immatriculation" in data:
+            numero = data.get("immatriculation", getattr(inst, "immatriculation", ""))
+            data["immatriculation"] = plaques.mettre_en_forme(numero, pays)
+        region = (data.get("region_plaque", getattr(inst, "region_plaque", "")) or "").upper()
+        if pays.upper() in plaques.REGIONS_ISO:
+            if region and not plaques.region_valide(pays, region):
+                raise serializers.ValidationError({"region_plaque": _("État, province ou département inconnu pour ce pays.")})
+            data["region_plaque"] = region
+        else:
+            data["region_plaque"] = ""
+        if pays.upper() != "US":
+            data["comte_plaque"] = ""
+        elif "comte_plaque" in data:
+            data["comte_plaque"] = (data["comte_plaque"] or "").strip()
+        return data
+
 
 class ReleveSerializer(VehiculeChampMixin, serializers.ModelSerializer):
     class Meta:

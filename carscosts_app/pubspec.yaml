@@ -37,3 +37,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Icônes en couleurs (images de dBSolution : theme/static/icons)
+  assets:
+    - assets/icones/

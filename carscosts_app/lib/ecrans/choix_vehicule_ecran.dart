@@ -6,6 +6,7 @@ import '../l10n/langue.dart';
 import '../modeles/catalogue.dart';
 import '../modeles/ressources.dart' show energies;
 import '../widgets/champ_pays.dart' show normaliserRecherche;
+import '../widgets/icone_couleur.dart';
 import '../widgets/logo_marque.dart';
 
 /// Création d'un véhicule page par page : marque → modèle → génération → variante (API referentiel/).
@@ -174,7 +175,7 @@ class _PageReferentielState extends State<_PageReferentiel> {
 
   Widget _absent() => Card(
         child: ListTile(
-          leading: const Icon(Icons.edit_note),
+          leading: const IconeCouleur('voiture_liste'),
           title: Text(widget.libelleAbsent),
           subtitle: Text(t('Vous complétez vous-même dans le formulaire.')),
           onTap: () => Navigator.pop(context, widget.absent),
@@ -266,7 +267,7 @@ class GenerationsPage extends StatelessWidget {
           final n = (e['nb_variantes'] as num?)?.toInt() ?? 0;
           return Card(
             child: ListTile(
-              leading: const Icon(Icons.timeline),
+              leading: const IconeCouleur('voiture_modeles'),
               title: Text('${e['libelle']}'),
               subtitle: Text([
                 periodeProduction(e['annee_debut'], e['annee_fin']),
@@ -308,10 +309,9 @@ class VariantesPage extends StatelessWidget {
         },
         ligne: (context, e, choisir) => Card(
           child: ListTile(
-            leading: Icon(switch (e['energie']) {
-              'electrique' => Icons.electric_car,
-              'hybride' || 'phev' => Icons.electric_bolt,
-              _ => Icons.local_gas_station,
+            leading: IconeCouleur(switch (e['energie']) {
+              'electrique' || 'hybride' || 'phev' => 'electricite',
+              _ => 'pompe_a_essence',
             }),
             title: Text('${e['libelle']}'),
             subtitle: Text([

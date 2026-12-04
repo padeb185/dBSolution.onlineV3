@@ -87108,3 +87108,33 @@ msgstr "Questo noleggio è terminato o annullato: riaprilo per modificarlo."
 #: particulier/api/serializers.py
 msgid "Le véhicule d'une location ne peut pas être changé."
 msgstr "Il veicolo di un noleggio non può essere cambiato."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/serializers.py
+msgid "État ou province inconnu pour ce pays."
+msgstr "Stato o provincia sconosciuti per questo paese."
+
+#: particulier/models.py
+msgid "État / province de la plaque"
+msgstr "Stato / provincia della targa"
+
+#: particulier/models.py
+msgid "Comté (plaque)"
+msgstr "Contea (targa)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_exemplaire/models.py
+msgid "Province / État / département (plaque)"
+msgstr "Provincia / Stato / dipartimento (targa)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Canada : province ou territoire ; Mexique : État (imprimé en haut de la plaque) ; France : département sur la bande bleue de droite."
+msgstr "Canada: provincia o territorio; Messico: Stato (stampato in alto sulla targa); Francia: dipartimento sulla banda blu a destra."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Département inconnu."
+msgstr "Dipartimento sconosciuto."
+
+#: particulier/api/serializers.py
+msgid "État, province ou département inconnu pour ce pays."
+msgstr "Stato, provincia o dipartimento sconosciuto per questo paese."

@@ -6,7 +6,7 @@
 {% elif p == 'Pays-Bas' %}{% include tpl with code="NL" fond="bg-[#F7C600]" texte="text-black" bordure="border-black" %}
 
 {# ===== Europe de l'Ouest ===== #}
-{% elif p == 'France' %}{% include tpl with code="F" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'France' %}{% firstof region_plaque_p exemplaire.region_plaque "" as d %}{% include tpl with code="F" fond="bg-white" texte="text-black" bordure="border-black" bande_droite="france" departement=d bleu_bande="#2A6EBB" %}
 {% elif p == 'Allemagne' %}{% include tpl with code="D" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Autriche' %}{% include tpl with code="A" fond="bg-white" texte="text-black" bordure="border-[#C8102E]" %}
 {% elif p == 'Irlande' %}{% include tpl with code="IRL" fond="bg-white" texte="text-black" bordure="border-black" %}

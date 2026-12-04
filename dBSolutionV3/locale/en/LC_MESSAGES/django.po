@@ -86706,3 +86706,33 @@ msgstr "This rental is finished or cancelled: reopen it to edit it."
 #: particulier/api/serializers.py
 msgid "Le véhicule d'une location ne peut pas être changé."
 msgstr "The vehicle of a rental cannot be changed."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/serializers.py
+msgid "État ou province inconnu pour ce pays."
+msgstr "Unknown state or province for this country."
+
+#: particulier/models.py
+msgid "État / province de la plaque"
+msgstr "Plate state / province"
+
+#: particulier/models.py
+msgid "Comté (plaque)"
+msgstr "County (plate)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_exemplaire/models.py
+msgid "Province / État / département (plaque)"
+msgstr "Province / state / department (plate)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Canada : province ou territoire ; Mexique : État (imprimé en haut de la plaque) ; France : département sur la bande bleue de droite."
+msgstr "Canada: province or territory; Mexico: state (printed at the top of the plate); France: department on the right-hand blue band."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Département inconnu."
+msgstr "Unknown department."
+
+#: particulier/api/serializers.py
+msgid "État, province ou département inconnu pour ce pays."
+msgstr "Unknown state, province or department for this country."

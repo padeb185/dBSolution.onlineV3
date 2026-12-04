@@ -162,8 +162,9 @@ class VoitureExemplaire(models.Model):
     )
     # Plaques canadiennes (province / territoire) et mexicaines (État) : code de la subdivision
     region_plaque = models.CharField(
-        _("Province / État (plaque)"), max_length=3, blank=True, default="",
-        help_text=_("Canada : province ou territoire ; Mexique : État. Imprimé en haut de la plaque."),
+        _("Province / État / département (plaque)"), max_length=3, blank=True, default="",
+        help_text=_("Canada : province ou territoire ; Mexique : État (imprimé en haut de la plaque) ; "
+                    "France : département sur la bande bleue de droite."),
     )
 
     vin_validator = RegexValidator(

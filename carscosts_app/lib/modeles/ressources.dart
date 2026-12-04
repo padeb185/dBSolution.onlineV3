@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../widgets/format.dart';
+import '../widgets/icone_couleur.dart';
 import 'pays.dart';
 
 /// Type de champ d'un formulaire générique.
@@ -53,7 +54,14 @@ class Ressource {
     this.iconeLigne,
     this.modifiable,
     this.bronze = false,
+    this.image,
   });
+
+  /// Icône en couleurs (assets/icones/<image>.png), sinon [icone]
+  final String? image;
+
+  Widget iconeCouleur({double taille = 24}) =>
+      image == null ? Icon(icone, size: taille) : IconeCouleur(image!, taille: taille, repli: icone);
 
   final String chemin; // ex. "pleins"
   final String titre; // ex. "Pleins"
@@ -189,6 +197,7 @@ Ressource get pleins => Ressource(
   texteVide: t('Aucun plein pour l\'instant.'),
   texteSupprimer: t('Supprimer ce plein ?'),
   icone: Icons.local_gas_station,
+  image: 'pompe_a_essence',
   champs: [
     Champ('date', t('Date'), TypeChamp.date, obligatoire: true),
     Champ('carburant', t('Carburant'), TypeChamp.choix, obligatoire: true, choix: carburantsPlein),
@@ -236,6 +245,7 @@ Ressource get recharges => Ressource(
   texteVide: t('Aucune recharge pour l\'instant.'),
   texteSupprimer: t('Supprimer cette recharge ?'),
   icone: Icons.ev_station,
+  image: 'electricite',
   champs: [
     Champ('date', t('Date'), TypeChamp.date, obligatoire: true),
     Champ('lieu_recharge', t('Lieu de recharge'), TypeChamp.choix, choix: lieuxRecharge),
@@ -275,6 +285,7 @@ Ressource get entretiens => Ressource(
   texteVide: t('Aucun entretien pour l\'instant.'),
   texteSupprimer: t('Supprimer cet entretien ?'),
   icone: Icons.build,
+  image: 'entretien',
   champs: [
     Champ('date', t('Date'), TypeChamp.date, obligatoire: true),
     Champ('type', t('Type'), TypeChamp.choix, obligatoire: true, choix: typesEntretien, parDefaut: 'revision'),
@@ -310,6 +321,7 @@ Ressource get rappels => Ressource(
   texteVide: t('Aucun rappel pour l\'instant.'),
   texteSupprimer: t('Supprimer ce rappel ?'),
   icone: Icons.notifications_active,
+  image: 'cloche',
   champs: [
     Champ('libelle', t('Libellé'), TypeChamp.texte, obligatoire: true),
     Champ('type_entretien', t('Type d\'entretien'), TypeChamp.choix,
@@ -338,6 +350,7 @@ Ressource get documents => Ressource(
   texteVide: t('Aucun document pour l\'instant.'),
   texteSupprimer: t('Supprimer ce document ?'),
   icone: Icons.description,
+  image: 'assurance_voiture',
   champs: [
     Champ('type', t('Type'), TypeChamp.choix, obligatoire: true, choix: typesDocument, parDefaut: 'assurance'),
     Champ('titre', t('Titre'), TypeChamp.texte),
@@ -380,6 +393,7 @@ Ressource get depenses => Ressource(
   texteVide: t('Aucune dépense pour l\'instant.'),
   texteSupprimer: t('Supprimer cette dépense ?'),
   icone: Icons.receipt_long,
+  image: 'ventes_details',
   champs: [
     Champ('date', t('Date'), TypeChamp.date, obligatoire: true),
     Champ('categorie', t('Catégorie'), TypeChamp.choix, obligatoire: true, choix: categoriesDepense, parDefaut: 'taxe'),
@@ -416,6 +430,7 @@ Ressource get maintenances => Ressource(
   texteVide: t('Aucune maintenance pour l\'instant.'),
   texteSupprimer: t('Supprimer cette maintenance ?'),
   icone: Icons.car_repair,
+  image: 'outils',
   bronze: true,
   champs: [
     Champ('date', t('Date de la facture'), TypeChamp.date, obligatoire: true),
@@ -479,6 +494,7 @@ Ressource get pneus => Ressource(
   texteVide: t('Aucun pneu enregistré.'),
   texteSupprimer: t('Supprimer ce train de pneus ?'),
   icone: Icons.tire_repair,
+  image: 'pneus',
   champs: [
     Champ('position', t('Essieu'), TypeChamp.choix, obligatoire: true, choix: positionsPneus, parDefaut: 'les_deux'),
     Champ('monte', t('Monte'), TypeChamp.choix, obligatoire: true, choix: montesPneus, parDefaut: 'premiere',
@@ -515,6 +531,7 @@ Ressource get kilometrages => Ressource(
   texteVide: t('Aucun relevé pour l\'instant.'),
   texteSupprimer: t('Supprimer ce relevé ?'),
   icone: Icons.speed,
+  image: 'compteur',
   champs: [
     Champ('date', t('Date'), TypeChamp.date, obligatoire: true),
     Champ('kilometrage', t('Kilométrage'), TypeChamp.entier, obligatoire: true, suffixe: 'km'),
@@ -582,6 +599,7 @@ Ressource get cartes => Ressource(
   texteVide: t('Aucune carte pour l\'instant.'),
   texteSupprimer: t('Supprimer cette carte ? Les pleins déjà enregistrés sont conservés.'),
   icone: Icons.credit_card,
+  image: 'carte_carburant',
   champs: [
     Champ('nom', t('Nom de la carte'), TypeChamp.texte, obligatoire: true),
     Champ('fournisseur', t('Émetteur'), TypeChamp.texte, aide: t('TotalEnergies, Shell, Ionity, employeur…')),

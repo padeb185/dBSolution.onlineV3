@@ -87170,3 +87170,33 @@ msgstr "Αυτή η ενοικίαση έχει ολοκληρωθεί ή ακυ
 #: particulier/api/serializers.py
 msgid "Le véhicule d'une location ne peut pas être changé."
 msgstr "Το όχημα μιας ενοικίασης δεν μπορεί να αλλάξει."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/serializers.py
+msgid "État ou province inconnu pour ce pays."
+msgstr "Άγνωστη πολιτεία ή επαρχία για αυτή τη χώρα."
+
+#: particulier/models.py
+msgid "État / province de la plaque"
+msgstr "Πολιτεία / επαρχία πινακίδας"
+
+#: particulier/models.py
+msgid "Comté (plaque)"
+msgstr "Κομητεία (πινακίδα)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_exemplaire/models.py
+msgid "Province / État / département (plaque)"
+msgstr "Επαρχία / πολιτεία / νομός (πινακίδα)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Canada : province ou territoire ; Mexique : État (imprimé en haut de la plaque) ; France : département sur la bande bleue de droite."
+msgstr "Καναδάς: επαρχία ή έδαφος· Μεξικό: πολιτεία (στο πάνω μέρος της πινακίδας)· Γαλλία: νομός στη δεξιά μπλε λωρίδα."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Département inconnu."
+msgstr "Άγνωστος νομός."
+
+#: particulier/api/serializers.py
+msgid "État, province ou département inconnu pour ce pays."
+msgstr "Άγνωστη πολιτεία, επαρχία ή νομός για αυτή τη χώρα."

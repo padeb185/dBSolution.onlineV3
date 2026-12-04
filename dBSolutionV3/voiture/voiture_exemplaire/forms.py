@@ -197,8 +197,16 @@ class VoitureExemplaireForm(forms.ModelForm):
         """Canada / Mexique : province ou État obligatoire et cohérent avec le pays. Autre pays : effacé."""
         if "region_plaque" not in self.fields:
             return
-        from .plaques_regions import REGIONS
+        from .departements import DEPARTEMENTS
+        from .plaques_regions import PAYS_FRANCE, REGIONS
         pays = cleaned_data.get("pays")
+        if pays == PAYS_FRANCE:
+            # Département sur la bande droite : facultatif
+            region = (cleaned_data.get("region_plaque") or "").upper()
+            if region and region not in DEPARTEMENTS:
+                self.add_error("region_plaque", _("Département inconnu."))
+            cleaned_data["region_plaque"] = region
+            return
         if pays not in REGIONS:
             cleaned_data["region_plaque"] = ""
             return

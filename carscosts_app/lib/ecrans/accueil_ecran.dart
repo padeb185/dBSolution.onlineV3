@@ -6,6 +6,7 @@ import '../api/api_client.dart';
 import '../api/session.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
+import '../widgets/icone_couleur.dart';
 import '../widgets/bandeau_abonnement.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
@@ -151,7 +152,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                     child: Column(children: [
                       for (final r in rappels)
                         ListTile(
-                          leading: const Icon(Icons.notifications_active),
+                          leading: const IconeCouleur('cloche'),
                           title: Text(r['libelle'].toString()),
                           subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(noms[r['vehicule']] ?? ''),
@@ -205,6 +206,8 @@ class _AccueilEcranState extends State<AccueilEcran> {
                             child: Plaque(
                                 numero: v['immatriculation'].toString(),
                                 pays: v['pays_immatriculation'] as String?,
+                                region: v['region_plaque'] as String?,
+                                comte: v['comte_plaque'] as String?,
                                 hauteur: 24),
                           ),
                         Text(km(v['kilometrage_actuel'], Unites.de(v))),
@@ -220,7 +223,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                 if (vehicules.isNotEmpty)
                   Card(
                     child: ListTile(
-                      leading: const Icon(Icons.pie_chart),
+                      leading: const IconeCouleur('km'),
                       title: Text(t('Coût au km')),
                       subtitle: Text(t('Carburant, entretien, freins, pneus, assurance… total et camembert des coûts')),
                       trailing: const Icon(Icons.chevron_right),
@@ -231,7 +234,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                 if (vehicules.isNotEmpty)
                   Card(
                     child: ListTile(
-                      leading: const Icon(Icons.event_note),
+                      leading: const IconeCouleur('agenda'),
                       title: Text(t('Rappels d\'entretien')),
                       subtitle: Text(t('Prochains entretiens, freins avant / arrière et frais à prévoir')),
                       trailing: const Icon(Icons.chevron_right),
@@ -241,7 +244,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                 // Cartes carburant / recharge : ajout, utilisation (plein ou recharge pré-rempli), rapport
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.credit_card),
+                    leading: const IconeCouleur('carte_carburant'),
                     title: Text(t('Cartes carburant / recharge')),
                     subtitle: Text(t('Ajouter une carte, l\'utiliser pour un plein ou une recharge, rapport des dépenses')),
                     trailing: const Icon(Icons.chevron_right),
@@ -254,7 +257,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                 // Carte : stations, bornes de recharge, garages, dépanneurs, monteurs de pneus
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.map),
+                    leading: const IconeTeintee(Icons.map, Color(0xFF16A34A)),
                     title: Text(t('Carte')),
                     subtitle: Text(t('Stations, bornes de recharge, garages, dépanneurs et pneus autour de vous')),
                     trailing: const Icon(Icons.chevron_right),
@@ -264,7 +267,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                 // Simulateur d'achat (formule Bronze) : prêt, taxes, immatriculation, rapport financier
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.calculate),
+                    leading: const IconeTeintee(Icons.calculate, Color(0xFF7C3AED)),
                     title: Text(t('Simulateur d\'achat')),
                     subtitle: Text(t('Prêt, taxes de mise en circulation et de roulage, immatriculation, plaques, coût total')),
                     trailing: context.watch<Abonnement>().formule == 'gratuit'
@@ -276,7 +279,7 @@ class _AccueilEcranState extends State<AccueilEcran> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
-                    icon: const Icon(Icons.inventory_2_outlined),
+                    icon: const IconeCouleur('vendeur', taille: 24),
                     label: Text(t('Véhicules vendus ou archivés')),
                     onPressed: () async {
                       await Navigator.push(context, MaterialPageRoute(builder: (_) => const VehiculesVendusEcran()));

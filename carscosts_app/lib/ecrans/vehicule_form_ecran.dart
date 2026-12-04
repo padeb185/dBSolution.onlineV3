@@ -17,6 +17,7 @@ import '../widgets/logo_marque.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
 import '../modeles/pays.dart';
+import '../modeles/plaques_regions.dart';
 import '../widgets/plaque.dart';
 import 'formules_ecran.dart';
 import 'vin_ecran.dart';
@@ -44,6 +45,12 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
   String _energie = 'essence';
   String _typeVehicule = 'personnel';
   String _pays = 'BE';
+  // Plaques nord-américaines : État / province (et comté pour les États-Unis)
+  String _region = '';
+  final _comte = TextEditingController();
+  List<String> _comtes = const [];
+  // Formats d'immatriculation par pays (aide à la saisie, comme dans dBSolution)
+  static Map<String, List<String>> _formats = {};
   String? _miseEnCirculation;
   String? _dateAchat;
   bool _archive = false;
@@ -73,6 +80,15 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
             context.read<Session>().utilisateur?['pays_defaut'] as String?)
         ?.toUpperCase();
     _pays = paysImmatriculation.containsKey(pays) ? pays! : 'BE';
+    _region = (v['region_plaque'] as String?) ?? '';
+    _comte.text = (v['comte_plaque'] as String?) ?? '';
+    _chargerComtes();
+    if (_formats.isEmpty) {
+      context.read<ApiClient>().get('plaques/').then((r) {
+        final f = Map<String, dynamic>.from((r as Map)['formats'] as Map? ?? {});
+        if (mounted) setState(() => _formats = {for (final e in f.entries) e.key: List<String>.from(e.value as List)});
+      }).catchError((_) {});
+    }
     _miseEnCirculation = v['date_mise_en_circulation'] as String?;
     _dateAchat = v['date_achat'] as String?;
     _archive = v['archive'] == true;
@@ -87,8 +103,21 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
     if (kmAchat != null) _c['kilometrage_achat']!.text = _unites.depuisKm(kmAchat).round().toString();
   }
 
+  /// Comtés de l'État choisi (plaques des États-Unis), chargés depuis l'API
+  void _chargerComtes() {
+    if (_pays != 'US' || _region.isEmpty) {
+      _comtes = const [];
+      return;
+    }
+    final etat = _region;
+    context.read<ApiClient>().get('plaques/', params: {'etat': etat}).then((r) {
+      if (mounted && etat == _region) setState(() => _comtes = List<String>.from((r as Map)['comtes'] as List? ?? []));
+    }).catchError((_) {});
+  }
+
   @override
   void dispose() {
+    _comte.dispose();
     for (final c in _c.values) {
       c.dispose();
     }
@@ -131,6 +160,8 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
       'energie': _energie,
       'type_vehicule': _typeVehicule,
       'pays_immatriculation': _pays,
+      'region_plaque': regionsPlaque.containsKey(_pays) || _pays == 'FR' ? _region : '',
+      'comte_plaque': _pays == 'US' ? _comte.text.trim() : '',
       'date_mise_en_circulation': _miseEnCirculation,
       'date_achat': _dateAchat,
       'archive': _archive,
@@ -281,7 +312,10 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
                     aide: ch == null ? null : t('{kw} kW', {'kw': (ch * 0.73549875).round()}));
               },
             ),
-            _texte('immatriculation', t('Immatriculation')),
+            _texte('immatriculation', t('Immatriculation'),
+                aide: (_formats[_pays] ?? const []).isEmpty
+                    ? null
+                    : t('Formats : {formats}', {'formats': _formats[_pays]!.join(' · ')})),
             // Aperçu de la plaque (pays choisi ci-dessous)
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: _c['immatriculation']!,
@@ -291,7 +325,12 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: Plaque(numero: valeur.text.trim(), pays: _pays, hauteur: 36),
+                        child: Plaque(
+                            numero: valeur.text.trim(),
+                            pays: _pays,
+                            region: _region,
+                            comte: _comte.text,
+                            hauteur: 36),
                       ),
                     ),
             ),
@@ -324,9 +363,76 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
               child: ChampPays(
                 valeur: _pays,
                 libelle: t('Pays d\'immatriculation'),
-                onChanged: (code) => setState(() => _pays = code),
+                onChanged: (code) => setState(() {
+                  _pays = code;
+                  if (!((regionsPlaque[code]?.containsKey(_region) ?? false) ||
+                      (code == 'FR' && departementsFrance.containsKey(_region)))) {
+                    _region = '';
+                  }
+                  _chargerComtes();
+                }),
               ),
             ),
+            // États-Unis, Canada, Mexique : la plaque dépend de l'État / de la province
+            if (regionsPlaque.containsKey(_pays))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: DropdownButtonFormField<String>(
+                  key: ValueKey('region-$_pays'),
+                  initialValue: _region,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: _pays == 'CA' ? t('Province / territoire de la plaque') : t('État de la plaque'),
+                    border: const OutlineInputBorder(),
+                    errorText: _erreurs['region_plaque'],
+                  ),
+                  items: [
+                    DropdownMenuItem(value: '', child: Text(t('Non précisé'))),
+                    for (final e in (regionsPlaque[_pays]!.entries.toList()..sort((a, b) => a.value.nom.compareTo(b.value.nom))))
+                      DropdownMenuItem(value: e.key, child: Text(e.value.nom, overflow: TextOverflow.ellipsis)),
+                  ],
+                  onChanged: (code) => setState(() {
+                    _region = code ?? '';
+                    _comte.clear();
+                    _chargerComtes();
+                  }),
+                ),
+              ),
+            // France : numéro du département sur la bande bleue de droite (facultatif)
+            if (_pays == 'FR')
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: DropdownButtonFormField<String>(
+                  key: const ValueKey('departement'),
+                  initialValue: departementsFrance.containsKey(_region) ? _region : '',
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: t('Département (bande droite de la plaque)'),
+                    border: const OutlineInputBorder(),
+                    errorText: _erreurs['region_plaque'],
+                  ),
+                  items: [
+                    DropdownMenuItem(value: '', child: Text(t('Non précisé'))),
+                    for (final e in departementsFrance.entries)
+                      DropdownMenuItem(value: e.key, child: Text('${e.key} – ${e.value}', overflow: TextOverflow.ellipsis)),
+                  ],
+                  onChanged: (code) => setState(() => _region = code ?? ''),
+                ),
+              ),
+            if (_pays == 'US' && (etatsUsa[_region]?.comte ?? false))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: ChampSuggestions(
+                  controleur: _comte,
+                  libelle: t('Comté (imprimé sur la plaque)'),
+                  erreur: _erreurs['comte_plaque'],
+                  suggestions: (saisie) {
+                    final q = saisie.trim().toLowerCase();
+                    return [for (final c in _comtes) if (q.isEmpty || c.toLowerCase().startsWith(q)) c];
+                  },
+                  onChoisi: (_) => setState(() {}),
+                ),
+              ),
             _texte('annee', t('Année du modèle'), clavier: TextInputType.number),
             _date(t('Première mise en circulation'), _miseEnCirculation, (v) => _miseEnCirculation = v),
             _texte('couleur', t('Couleur')),
