@@ -87380,3 +87380,33 @@ msgstr "Χωρίς IBAN (ΗΠΑ, Καναδάς, Μεξικό, Αργεντιν�
 #: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
 msgid "Virement sur le compte"
 msgstr "Μεταφορά στον λογαριασμό"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/views.py
+#, python-format
+msgid "Ce véhicule est en lecture seule : votre formule actuelle permet %(n)d véhicule(s) modifiable(s). Renouvelez votre formule ou archivez un véhicule."
+msgstr "Αυτό το όχημα είναι μόνο για ανάγνωση: το τρέχον πρόγραμμά σας επιτρέπει %(n)d επεξεργάσιμο(α) όχημα(τα). Ανανεώστε το πρόγραμμα ή αρχειοθετήστε ένα όχημα."
+
+#: particulier/api/views.py
+msgid "Jeton invalide."
+msgstr "Μη έγκυρο διακριτικό."
+
+#: particulier/api/views.py
+msgid "Position invalide."
+msgstr "Μη έγκυρη θέση."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets est disponible à partir de la formule Bronze."
+msgstr "Η αυτόματη ανάγνωση αποδείξεων είναι διαθέσιμη από το πρόγραμμα Bronze."
+
+#: particulier/api/views.py
+msgid "Aucune photo à lire."
+msgstr "Δεν υπάρχει φωτογραφία για ανάγνωση."
+
+#: particulier/api/views.py
+msgid "Le service de carte (OpenStreetMap) ne répond pas, réessayez dans un instant."
+msgstr "Η υπηρεσία χαρτών (OpenStreetMap) δεν αποκρίνεται, δοκιμάστε ξανά σε λίγο."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
+msgstr "Η αυτόματη ανάγνωση αποδείξεων δεν είναι διαθέσιμη αυτή τη στιγμή."

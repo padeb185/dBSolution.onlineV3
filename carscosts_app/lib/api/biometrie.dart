@@ -8,14 +8,17 @@ import 'package:local_auth/local_auth.dart';
 import '../l10n/langue.dart';
 
 /// Déverrouillage biométrique (Face ID / Touch ID sur iPhone et Mac, empreinte ou visage sur Android,
-/// Windows Hello) : proposé après une connexion par mot de passe, demandé à l'ouverture de l'application
-/// et au retour après [delaiVerrou] en arrière-plan. Le jeton de session reste dans le stockage sécurisé.
+/// Windows Hello) : proposé après une connexion par mot de passe. Durée de bail : l'application reste
+/// déverrouillée [delaiVerrou] après sa mise en arrière-plan ou sa fermeture ; au-delà, elle demande la
+/// biométrie (au retour ou à la réouverture). Le jeton de session reste dans le stockage sécurisé.
 class Biometrie extends ChangeNotifier {
   final LocalAuthentication _auth = LocalAuthentication();
   static const FlutterSecureStorage _stockage = FlutterSecureStorage();
   static const _cleActive = 'biometrie_active';
   static const _cleProposee = 'biometrie_proposee';
-  static const delaiVerrou = Duration(minutes: 5);
+  /// Moment où l'application a quitté l'écran (arrière-plan ou fermeture), pour la durée de bail
+  static const _cleQuittee = 'biometrie_quittee_le';
+  static const delaiVerrou = Duration(minutes: 10);
 
   /// L'appareil a une biométrie configurée
   bool disponible = false;
@@ -28,6 +31,15 @@ class Biometrie extends ChangeNotifier {
 
   List<BiometricType> _types = const [];
   DateTime? _arrierePlanDepuis;
+  /// Dernière sortie enregistrée (application fermée puis rouverte)
+  DateTime? _quitteeLe;
+
+  /// Bail expiré : jamais quittée (premier lancement), date illisible, horloge reculée ou délai dépassé
+  bool _bailExpire(DateTime? depuis) {
+    if (depuis == null) return true;
+    final ecoule = DateTime.now().difference(depuis);
+    return ecoule.isNegative || ecoule >= delaiVerrou;
+  }
 
   Future<void> charger() async {
     try {
@@ -39,6 +51,7 @@ class Biometrie extends ChangeNotifier {
     }
     active = disponible && await _stockage.read(key: _cleActive) == '1';
     proposee = await _stockage.read(key: _cleProposee) == '1';
+    _quitteeLe = DateTime.tryParse(await _stockage.read(key: _cleQuittee) ?? '');
   }
 
   /// Nom de la méthode affiché à l'utilisateur
@@ -83,15 +96,23 @@ class Biometrie extends ChangeNotifier {
     await _stockage.write(key: _cleProposee, value: '1');
   }
 
-  /// Ouverture de l'application avec une session enregistrée
-  void auDemarrage(bool connecte) => verrouille = connecte && active;
+  /// Ouverture de l'application avec une session enregistrée : verrouillée si fermée depuis plus de [delaiVerrou]
+  void auDemarrage(bool connecte) => verrouille = connecte && active && _bailExpire(_quitteeLe);
 
-  void arrierePlan() => _arrierePlanDepuis = DateTime.now();
+  /// Arrière-plan ou fermeture : début du bail (enregistré pour une réouverture après fermeture).
+  /// Si l'application était verrouillée, le bail ne redémarre pas.
+  void arrierePlan() {
+    if (verrouille) return;
+    final maintenant = DateTime.now();
+    _arrierePlanDepuis = maintenant;
+    _quitteeLe = maintenant;
+    _stockage.write(key: _cleQuittee, value: maintenant.toIso8601String()).catchError((_) {});
+  }
 
   void premierPlan(bool connecte) {
     final depuis = _arrierePlanDepuis;
     _arrierePlanDepuis = null;
-    if (connecte && active && depuis != null && DateTime.now().difference(depuis) >= delaiVerrou) {
+    if (connecte && active && depuis != null && _bailExpire(depuis)) {
       verrouille = true;
       notifyListeners();
     }
@@ -102,8 +123,10 @@ class Biometrie extends ChangeNotifier {
     active = false;
     proposee = false;
     verrouille = false;
+    _quitteeLe = null;
     await _stockage.delete(key: _cleActive);
     await _stockage.delete(key: _cleProposee);
+    await _stockage.delete(key: _cleQuittee);
     notifyListeners();
   }
 }

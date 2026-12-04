@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
@@ -227,6 +227,7 @@ Ressource get pleins => Ressource(
     if (p['carburant'] != null) carburants[p['carburant']] ?? p['carburant'],
     if ((p['niveau_restant'] ?? '').toString().isNotEmpty)
       t('restant : {niveau}', {'niveau': niveauxCarburant[p['niveau_restant']] ?? p['niveau_restant']}),
+    if ((p['station'] ?? '').toString().isNotEmpty) p['station'],
     dateFr(p['date']),
     km(p['kilometrage'], u),
     if ((p['pays'] ?? '').toString().isNotEmpty) p['pays'],
@@ -270,6 +271,7 @@ Ressource get recharges => Ressource(
   titreLigne: (p, u) => '${nombre(p['quantite'])} kWh – ${euros(p['montant'])}',
   sousTitreLigne: (p, u) => [
     if ((p['lieu_recharge'] ?? '').toString().isNotEmpty) lieuxRecharge[p['lieu_recharge']] ?? p['lieu_recharge'],
+    if ((p['station'] ?? '').toString().isNotEmpty) p['station'],
     dateFr(p['date']),
     km(p['kilometrage'], u),
     if ((p['niveau_restant'] ?? '').toString().isNotEmpty)

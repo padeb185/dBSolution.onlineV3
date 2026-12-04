@@ -1,14 +1,15 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/ressources.dart';
+import '../modeles/stations.dart';
 import '../modeles/tva.dart';
 import '../widgets/champ_compte.dart';
 import '../widgets/champ_pays.dart';
@@ -46,6 +47,12 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
   final Map<String, String> _fichiers = {}; // champ → chemin local choisi
   Map<String, String> _erreurs = {};
   bool _envoi = false;
+
+  /// Pleins et recharges : station avec logo et ajout assisté par photo du ticket
+  bool get _avecStation => widget.ressource.chemin == 'pleins' || widget.ressource.chemin == 'recharges';
+  String get _typeStation => Stations.typeDe(widget.ressource.chemin);
+  final _focusStation = FocusNode();
+  bool _lecture = false;
 
   /// Choix chargés depuis l'API (Champ.choixDistants) : champ → {code: libellé}
   final Map<String, Map<String, String>> _choixCharges = {};
@@ -115,6 +122,11 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
       } else {
         _valeurs[c.nom] = existant ?? c.parDefaut;
       }
+    }
+    if (_avecStation) {
+      Stations.charger(context.read<ApiClient>(), _typeStation).then((_) {
+        if (mounted) setState(() {});
+      }, onError: (Object _) {}); // liste indisponible : saisie libre, sans logo
     }
     // Carte : réseau (Visa, carte carburant…) déduit du numéro complet contrôlé sur l'appareil
     if (widget.ressource.chemin == 'cartes') _valeurs['reseau'] = widget.element?['reseau'] ?? '';
@@ -283,7 +295,153 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
     for (final t in _textes.values) {
       t.dispose();
     }
+    _focusStation.dispose();
     super.dispose();
+  }
+
+  // ------------------------------------------------------------------ Ajout assisté (photo du ticket)
+  Widget _ajoutAssiste() => Card(
+        margin: const EdgeInsets.only(bottom: 16),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const Icon(Icons.document_scanner_outlined),
+              const SizedBox(width: 8),
+              Expanded(child: Text(t('Ajout assisté'), style: Theme.of(context).textTheme.titleMedium)),
+            ]),
+            const SizedBox(height: 6),
+            Text(widget.ressource.chemin == 'recharges'
+                ? t('Photographiez le ticket ou l\'écran de la borne : date, énergie, montant et réseau sont remplis automatiquement.')
+                : t('Photographiez le ticket ou la pompe : date, quantité, montant, carburant et station sont remplis automatiquement.')),
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              FilledButton.tonalIcon(
+                onPressed: _lecture ? null : () => _lireTicket(ImageSource.camera),
+                icon: const Icon(Icons.photo_camera),
+                label: Text(t('Photo du ticket')),
+              ),
+              OutlinedButton.icon(
+                onPressed: _lecture ? null : () => _lireTicket(ImageSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: Text(t('Galerie')),
+              ),
+            ]),
+            if (_lecture) ...[
+              const SizedBox(height: 10),
+              const LinearProgressIndicator(),
+              const SizedBox(height: 4),
+              Text(t('Lecture du ticket…'), style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ]),
+        ),
+      );
+
+  Future<void> _lireTicket(ImageSource source) async {
+    final image = await ImagePicker().pickImage(source: source, maxWidth: 2000, imageQuality: 85);
+    if (image == null || !mounted) return;
+    final api = context.read<ApiClient>();
+    final messager = ScaffoldMessenger.of(context);
+    setState(() {
+      _lecture = true;
+      // La photo devient la photo du ticket du plein
+      if (widget.ressource.champs.any((c) => c.nom == 'ticket')) _fichiers['ticket'] = image.path;
+    });
+    try {
+      final r = Map<String, dynamic>.from(await api.envoyerAvecFichiers(
+          'POST', 'lire-ticket/', {'type': _typeStation}, [FichierEnvoi('image', image.path)]) as Map);
+      if (!mounted) return;
+      var remplis = 0;
+      setState(() {
+        final date = '${r['date'] ?? ''}';
+        if (date.isNotEmpty) {
+          _valeurs['date'] = date;
+          remplis++;
+        }
+        final carburant = '${r['carburant'] ?? ''}';
+        if (widget.ressource.chemin == 'pleins' && carburantsPlein.containsKey(carburant)) {
+          _valeurs['carburant'] = carburant;
+          remplis++;
+        }
+        final quantite = enDouble(r['quantite']);
+        if (quantite != null && _textes['quantite'] != null) {
+          _textes['quantite']!.text =
+              _unites.depuisQuantite(quantite, _carburant).toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
+          remplis++;
+        }
+        final montant = enDouble(r['montant']);
+        if (montant != null && _textes['montant'] != null) {
+          _textes['montant']!.text = texteMontant(montant);
+          remplis++;
+        }
+        final station = '${r['station'] ?? ''}';
+        if (station.isNotEmpty && _textes['station'] != null) {
+          _textes['station']!.text = station;
+          remplis++;
+        }
+      });
+      messager.showSnackBar(SnackBar(
+          content: Text(t('Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.', {'n': remplis}))));
+    } on ApiException catch (e) {
+      messager.showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _lecture = false);
+    }
+  }
+
+  /// Station : enseignes de la liste avec leur logo (saisie libre possible)
+  Widget _champStation(Champ c) {
+    final icone = widget.ressource.chemin == 'recharges' ? Icons.ev_station : Icons.local_gas_station;
+    return RawAutocomplete<Station>(
+      textEditingController: _textes[c.nom]!,
+      focusNode: _focusStation,
+      displayStringForOption: (s) => s.nom,
+      optionsBuilder: (v) => Stations.filtrer(_typeStation, v.text).take(30),
+      onSelected: (_) => setState(() {}),
+      fieldViewBuilder: (context, controleur, focus, valider) => AnimatedBuilder(
+        animation: controleur,
+        builder: (context, _) => TextFormField(
+          controller: controleur,
+          focusNode: focus,
+          textCapitalization: TextCapitalization.words,
+          onFieldSubmitted: (_) => valider(),
+          decoration: InputDecoration(
+            labelText: c.libelle,
+            helperText: t('Choisissez l\'enseigne dans la liste ou saisissez un autre nom.'),
+            helperMaxLines: 2,
+            errorText: _erreurs[c.nom],
+            border: const OutlineInputBorder(),
+            prefixIcon: Padding(
+              padding: const EdgeInsets.all(8),
+              child: LogoStation(station: Stations.trouver(_typeStation, controleur.text), taille: 32, icone: icone),
+            ),
+          ),
+        ),
+      ),
+      optionsViewBuilder: (context, choisir, options) => Align(
+        alignment: Alignment.topLeft,
+        child: Material(
+          elevation: 4,
+          borderRadius: BorderRadius.circular(8),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: 280, maxWidth: MediaQuery.of(context).size.width - 32),
+            child: ListView(
+              padding: EdgeInsets.zero,
+              shrinkWrap: true,
+              children: [
+                for (final s in options)
+                  ListTile(
+                    leading: LogoStation(station: s, taille: 32, icone: icone),
+                    title: Text(s.nom),
+                    subtitle: s.zone.isEmpty ? null : Text(s.zone),
+                    onTap: () => choisir(s),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   // ------------------------------------------------------------------ Envoi
@@ -575,10 +733,13 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            if (_avecStation) _ajoutAssiste(),
             for (final c in r.champs)
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
-                child: c.nom == 'numero_fin' && r.chemin == 'cartes'
+                child: c.nom == 'station' && _avecStation
+                    ? _champStation(c)
+                    : c.nom == 'numero_fin' && r.chemin == 'cartes'
                     ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         ChampControleCarte(
                           reseauActuel: _valeurs['reseau'] as String?,

@@ -1010,6 +1010,48 @@ class PlaquesView(SchemaParticuliersMixin, APIView):
                          "regions": {pays: plaques.regions(pays) for pays in plaques.REGIONS_ISO}})
 
 
+class StationsView(SchemaParticuliersMixin, APIView):
+    """Enseignes de stations-service (?type=carburant) ou réseaux de recharge (?type=recharge), avec logo
+    (mêmes listes et logos que dBSolution)."""
+
+    def get(self, request):
+        from .. import stations
+        recharge = request.query_params.get("type") == "recharge"
+        return Response(stations.liste(recharge, request))
+
+
+class LireTicketView(SchemaParticuliersMixin, APIView):
+    """Ajout assisté : lecture d'une photo de ticket, de pompe ou de borne (POST image, type=carburant|recharge).
+    Renvoie date, quantité, montant, prix unitaire, carburant et station ; la photo n'est pas conservée ici
+    (l'application la joint ensuite au plein comme photo du ticket). Formule Bronze minimum."""
+    TAILLE_MAX = 5 * 1024 * 1024
+
+    def post(self, request):
+        import logging
+        from .. import stations
+        if abonnements.formule_effective(request.user) == "gratuit":
+            return Response({"detail": _("La lecture automatique des tickets est disponible à partir de la formule Bronze."),
+                             "code": "formule_requise", "formule_requise": "bronze"},
+                            status=status.HTTP_403_FORBIDDEN)
+        image = request.FILES.get("image")
+        if not image:
+            return Response({"detail": _("Aucune photo à lire.")}, status=status.HTTP_400_BAD_REQUEST)
+        if image.size > self.TAILLE_MAX:
+            return Response({"detail": _("Photo trop volumineuse (5 Mo maximum).")}, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            res = stations.lire_ticket(image.read(), image.content_type, request.data.get("type") == "recharge")
+        except RuntimeError:
+            return Response({"detail": _("La lecture automatique des tickets n'est pas disponible pour le moment.")},
+                            status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        except Exception:  # noqa: BLE001
+            logging.getLogger(__name__).exception("Lecture du ticket impossible")
+            return Response({"detail": _("Lecture impossible : réessayez avec une photo plus nette.")},
+                            status=status.HTTP_502_BAD_GATEWAY)
+        if not any(res.get(k) for k in ("quantite", "montant", "date", "station")):
+            return Response({"detail": _("Aucune valeur reconnue sur la photo.")}, status=status.HTTP_422_UNPROCESSABLE_ENTITY)
+        return Response(res)
+
+
 class ReferentielView(SchemaParticuliersMixin, APIView):
     """Création d'un véhicule page par page (référentiel de dBSolution, sinon catalogue de l'application) :
     sans paramètre : marques ; ?marque= : modèles ; ?marque=&modele= : générations ;

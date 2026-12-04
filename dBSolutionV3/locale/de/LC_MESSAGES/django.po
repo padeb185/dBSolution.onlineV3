@@ -87409,3 +87409,33 @@ msgstr "Ohne IBAN (USA, Kanada, Mexiko, Argentinien, China…): Ländercode vor 
 #: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
 msgid "Virement sur le compte"
 msgstr "Überweisung auf das Konto"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/views.py
+#, python-format
+msgid "Ce véhicule est en lecture seule : votre formule actuelle permet %(n)d véhicule(s) modifiable(s). Renouvelez votre formule ou archivez un véhicule."
+msgstr "Dieses Fahrzeug ist schreibgeschützt: Ihr aktueller Tarif erlaubt %(n)d bearbeitbare(s) Fahrzeug(e). Verlängern Sie Ihren Tarif oder archivieren Sie ein Fahrzeug."
+
+#: particulier/api/views.py
+msgid "Jeton invalide."
+msgstr "Ungültiges Token."
+
+#: particulier/api/views.py
+msgid "Position invalide."
+msgstr "Ungültige Position."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets est disponible à partir de la formule Bronze."
+msgstr "Das automatische Lesen von Belegen ist ab dem Bronze-Tarif verfügbar."
+
+#: particulier/api/views.py
+msgid "Aucune photo à lire."
+msgstr "Kein Foto zum Lesen."
+
+#: particulier/api/views.py
+msgid "Le service de carte (OpenStreetMap) ne répond pas, réessayez dans un instant."
+msgstr "Der Kartendienst (OpenStreetMap) antwortet nicht, versuchen Sie es gleich noch einmal."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
+msgstr "Das automatische Lesen von Belegen ist derzeit nicht verfügbar."

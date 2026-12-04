@@ -87358,3 +87358,33 @@ msgstr "Zonder IBAN (Verenigde Staten, Canada, Mexico, Argentinië, China…): l
 #: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
 msgid "Virement sur le compte"
 msgstr "Overschrijving op rekening"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/views.py
+#, python-format
+msgid "Ce véhicule est en lecture seule : votre formule actuelle permet %(n)d véhicule(s) modifiable(s). Renouvelez votre formule ou archivez un véhicule."
+msgstr "Dit voertuig is alleen-lezen: uw huidige formule staat %(n)d bewerkbaar voertuig(en) toe. Verleng uw formule of archiveer een voertuig."
+
+#: particulier/api/views.py
+msgid "Jeton invalide."
+msgstr "Ongeldig token."
+
+#: particulier/api/views.py
+msgid "Position invalide."
+msgstr "Ongeldige positie."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets est disponible à partir de la formule Bronze."
+msgstr "Het automatisch lezen van bonnetjes is beschikbaar vanaf de Bronze-formule."
+
+#: particulier/api/views.py
+msgid "Aucune photo à lire."
+msgstr "Geen foto om te lezen."
+
+#: particulier/api/views.py
+msgid "Le service de carte (OpenStreetMap) ne répond pas, réessayez dans un instant."
+msgstr "De kaartdienst (OpenStreetMap) reageert niet, probeer het zo opnieuw."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
+msgstr "Het automatisch lezen van bonnetjes is momenteel niet beschikbaar."

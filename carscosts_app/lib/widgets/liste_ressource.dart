@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../achats/abonnement.dart';
@@ -9,6 +9,7 @@ import '../ecrans/formulaire_ecran.dart';
 import '../ecrans/formules_ecran.dart';
 import '../ecrans/plan_entretien_ecran.dart';
 import '../modeles/ressources.dart';
+import '../modeles/stations.dart';
 import 'fichiers.dart';
 import 'format.dart';
 
@@ -67,6 +68,13 @@ class _ListeRessourceState extends State<ListeRessource> with AutomaticKeepAlive
   void initState() {
     super.initState();
     _charger();
+    // Pleins / recharges : logos des stations
+    final chemin = widget.ressource.chemin;
+    if (chemin == 'pleins' || chemin == 'recharges') {
+      Stations.charger(context.read<ApiClient>(), Stations.typeDe(chemin)).then((_) {
+        if (mounted) setState(() {});
+      }, onError: (Object _) {}); // liste indisponible : saisie libre, sans logo
+    }
   }
 
   bool get _verrouillee => widget.ressource.bronze && context.read<Abonnement>().formule == 'gratuit';
@@ -292,9 +300,12 @@ class _ListeRessourceState extends State<ListeRessource> with AutomaticKeepAlive
                 final montant = r.montantLigne?.call(e) ?? '';
                 final u = Unites.de(widget.vehicule);
                 final ticket = e['ticket'] as String?;
+                final station = Stations.trouver(Stations.typeDe(r.chemin), e['station'] as String?);
                 return ListTile(
                   leading: ticket != null
                       ? SizedBox(width: 48, height: 48, child: ImageProtegee(url: ticket, hauteur: 48))
+                      : station != null && station.logo.isNotEmpty
+                      ? LogoStation(station: station, taille: 40)
                       : (r.iconeLigne == null && r.image != null
                           ? r.iconeCouleur(taille: 36)
                           : CircleAvatar(child: Icon(r.iconeLigne?.call(e) ?? r.icone))),

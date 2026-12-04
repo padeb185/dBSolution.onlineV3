@@ -84362,3 +84362,33 @@ msgstr ""
 #: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
 msgid "Virement sur le compte"
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/views.py
+#, python-format
+msgid "Ce véhicule est en lecture seule : votre formule actuelle permet %(n)d véhicule(s) modifiable(s). Renouvelez votre formule ou archivez un véhicule."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Jeton invalide."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Position invalide."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets est disponible à partir de la formule Bronze."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Aucune photo à lire."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Le service de carte (OpenStreetMap) ne répond pas, réessayez dans un instant."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
+msgstr ""

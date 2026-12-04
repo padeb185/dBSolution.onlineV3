@@ -87318,3 +87318,33 @@ msgstr "Senza IBAN (Stati Uniti, Canada, Messico, Argentina, Cina…): codice pa
 #: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
 msgid "Virement sur le compte"
 msgstr "Bonifico sul conto"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/api/views.py
+#, python-format
+msgid "Ce véhicule est en lecture seule : votre formule actuelle permet %(n)d véhicule(s) modifiable(s). Renouvelez votre formule ou archivez un véhicule."
+msgstr "Questo veicolo è in sola lettura: il vostro piano attuale consente %(n)d veicolo/i modificabile/i. Rinnovate il piano o archiviate un veicolo."
+
+#: particulier/api/views.py
+msgid "Jeton invalide."
+msgstr "Token non valido."
+
+#: particulier/api/views.py
+msgid "Position invalide."
+msgstr "Posizione non valida."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets est disponible à partir de la formule Bronze."
+msgstr "La lettura automatica degli scontrini è disponibile a partire dal piano Bronze."
+
+#: particulier/api/views.py
+msgid "Aucune photo à lire."
+msgstr "Nessuna foto da leggere."
+
+#: particulier/api/views.py
+msgid "Le service de carte (OpenStreetMap) ne répond pas, réessayez dans un instant."
+msgstr "Il servizio di mappe (OpenStreetMap) non risponde, riprovate tra un momento."
+
+#: particulier/api/views.py
+msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
+msgstr "La lettura automatica degli scontrini non è disponibile al momento."

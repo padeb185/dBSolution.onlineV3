@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../l10n/langue.dart';
 import '../modeles/paiement.dart';
@@ -73,7 +73,7 @@ class ChampCompteBancaire extends StatelessWidget {
                 labelText: t('BIC / SWIFT'),
                 helperText: t('Facultatif avec un IBAN ; hors IBAN, il indique le pays de la banque.'),
                 helperMaxLines: 2,
-                errorText: erreurBic ?? erreurBicLocale(bic.text),
+                errorText: erreurBic ?? _erreurBicLocale(bic.text),
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -82,10 +82,11 @@ class ChampCompteBancaire extends StatelessWidget {
       },
     );
   }
-
-  /// Erreur de format du BIC une fois 8 caractères saisis
-  static String? erreurBicLocale(String texte) => normaliserBic(texte).length < 8 ? null : erreurBic(texte);
 }
+
+/// Erreur de format du BIC une fois 8 caractères saisis (fonction de paiement.dart : le champ
+/// `erreurBic` du widget porte le même nom, d'où cette fonction hors de la classe)
+String? _erreurBicLocale(String texte) => normaliserBic(texte).length < 8 ? null : erreurBic(texte);
 
 /// Contrôle d'une carte (bancaire ou carburant) sur l'appareil : réseau, longueur, clé de Luhn.
 /// Le numéro complet n'est jamais envoyé : [onValide] reçoit les 4 derniers chiffres et le code du réseau.
