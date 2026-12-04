@@ -48,6 +48,8 @@ POSTES = OrderedDict([
     ("freins_avant", (_("Disques et plaquettes avant"), "#dc2626", 60000, None, Decimal("250"))),
     ("freins_arriere", (_("Disques et plaquettes arrière"), "#f97316", 80000, None, Decimal("200"))),
     ("courroie", (_("Courroie de distribution"), "#0891b2", 120000, 72, Decimal("600"))),
+    # Pneus sans train encodé : un jeu complet (4 pneus) tous les 40 000 km
+    ("pneus", (_("Pneus"), "#16a34a", 40000, None, Decimal("500"))),
 ])
 
 

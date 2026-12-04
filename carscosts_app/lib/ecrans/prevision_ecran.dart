@@ -16,7 +16,17 @@ const couleursPrevision = <String, Color>{
   'freins_avant': Color(0xFFDC2626),
   'freins_arriere': Color(0xFFF97316),
   'courroie': Color(0xFF0891B2),
+  'pneus': Color(0xFF16A34A),
+  'pneus_avant': Color(0xFF16A34A),
+  'pneus_arriere': Color(0xFF65A30D),
+  'carburant': Color(0xFFEA580C),
+  'recharge': Color(0xFF0EA5E9),
+  'gnc': Color(0xFFA16207),
 };
+
+/// Couleurs du graphique annuel : entretien (pièces, pneus) et énergie (carburant, recharges)
+const _couleurEntretien = Color(0xFF2563EB);
+const _couleurEnergie = Color(0xFFEA580C);
 
 /// Icône en couleurs de chaque poste (assets/icones/)
 const iconesPrevision = <String, String>{
@@ -25,6 +35,12 @@ const iconesPrevision = <String, String>{
   'freins_avant': 'freins',
   'freins_arriere': 'freins',
   'courroie': 'courroie_de_distribution',
+  'pneus': 'pneus',
+  'pneus_avant': 'pneus',
+  'pneus_arriere': 'pneus',
+  'carburant': 'pompe_a_essence',
+  'recharge': 'electricite',
+  'gnc': 'pompe_a_essence',
 };
 
 /// Postes dont le rappel se règle ici (le petit entretien et la courroie : plan d'entretien).
@@ -226,6 +242,13 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
                       'non utilisée est perdue ; l\'échéance suivante repart du jour et du kilométrage réels.'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
+                const SizedBox(height: 6),
+                Text(
+                  t('Pneus : kilométrage moyen de vos trains remplacés, sinon 40 000 km (deux montes : chacune la moitié du temps). '
+                      'Énergie : kilométrage annuel × consommation moyenne (entre pleins complets, sinon consommation globale) '
+                      '× prix moyen des 12 derniers mois.'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
               ],
             );
           },
@@ -249,9 +272,14 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
           ),
         );
     final coutKm = enDouble(prevision['cout_km']);
+    final coutKmEnergie = enDouble(prevision['cout_km_energie']);
+    String parKm(double? v) =>
+        v == null ? '—' : '${nombre(_unites.miles ? v * Unites.kmParMile : v, decimales: 3)} €/${_unites.symboleDistance}';
     return Column(children: [
       Row(children: [
-        tuile(t('Frais prévus'), euros(prevision['total']), sous: t('sur {n} mois', {'n': '$_horizon'})),
+        tuile(t('Frais prévus'), euros(prevision['total']),
+            sous: '${t('sur {n} mois', {'n': '$_horizon'})}\n'
+                '${t('Entretien')} ${euros(prevision['total_entretien'])} · ${t('Énergie')} ${euros(prevision['total_energie'])}'),
         tuile(t('À mettre de côté'), '${euros(prevision['provision_mensuelle'])} / ${t('mois')}'),
       ]),
       Row(children: [
@@ -259,11 +287,11 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
             t('Kilométrage annuel'),
             '${km(d['km_par_an'], _unites)} / ${t('an')}',
             sous: d['source_km'] == 'historique' ? t('selon vos relevés') : t('estimation par défaut')),
-        tuile(
-            t('Entretien au km'),
-            coutKm == null
-                ? '—'
-                : '${nombre(_unites.miles ? coutKm * Unites.kmParMile : coutKm, decimales: 3)} €/${_unites.symboleDistance}'),
+        tuile(t('Entretien au km'), parKm(coutKm)),
+      ]),
+      Row(children: [
+        tuile(t('Énergie au km'), parKm(coutKmEnergie)),
+        tuile(t('Total au km'), parKm(enDouble(prevision['cout_km_total']))),
       ]),
     ]);
   }
@@ -422,7 +450,8 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
   Widget _frais(Map<String, dynamic> prevision) {
     final lignes = [for (final l in (prevision['lignes'] as List? ?? [])) Map<String, dynamic>.from(l as Map)];
     final annees = [for (final a in (prevision['par_annee'] as List? ?? [])) Map<String, dynamic>.from(a as Map)];
-    if (lignes.isEmpty) {
+    final energie = [for (final e in (prevision['energie'] as List? ?? [])) Map<String, dynamic>.from(e as Map)];
+    if (lignes.isEmpty && energie.isEmpty) {
       return Card(child: Padding(padding: const EdgeInsets.all(24), child: Text(t('Aucun frais prévu sur cette période.'))));
     }
     final g = Graduation(annees.fold<double>(0, (m, a) => (enDouble(a['total']) ?? 0) > m ? (enDouble(a['total']) ?? 0) : m));
@@ -454,19 +483,39 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
               ),
               barGroups: [
                 for (var i = 0; i < annees.length; i++)
-                  BarChartGroupData(x: i, barRods: [
-                    BarChartRodData(
-                      toY: enDouble(annees[i]['total']) ?? 0,
-                      width: 22,
-                      color: Theme.of(context).colorScheme.primary,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ]),
+                  () {
+                    final ent = enDouble(annees[i]['entretien']) ?? enDouble(annees[i]['total']) ?? 0;
+                    final nrj = enDouble(annees[i]['energie']) ?? 0;
+                    return BarChartGroupData(x: i, barRods: [
+                      BarChartRodData(
+                        toY: ent + nrj,
+                        width: 22,
+                        borderRadius: BorderRadius.circular(4),
+                        rodStackItems: [
+                          BarChartRodStackItem(0, ent, _couleurEntretien),
+                          BarChartRodStackItem(ent, ent + nrj, _couleurEnergie),
+                        ],
+                      ),
+                    ]);
+                  }(),
               ],
             )),
           ),
         ),
       ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Wrap(spacing: 16, children: [
+          for (final (libelle, couleur) in [(t('Entretien'), _couleurEntretien), (t('Énergie'), _couleurEnergie)])
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Container(width: 10, height: 10, color: couleur),
+              const SizedBox(width: 6),
+              Text(libelle, style: Theme.of(context).textTheme.bodySmall),
+            ]),
+        ]),
+      ),
+      for (final e in energie) _energie(e),
+      if (lignes.isNotEmpty)
       Card(
         child: Column(children: [
           for (final l in lignes)
@@ -480,6 +529,29 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
         ]),
       ),
     ]);
+  }
+
+  /// Carburant / recharges prévus : km × consommation × prix moyen
+  Widget _energie(Map<String, dynamic> e) {
+    final unite = '${e['unite']}';
+    final carburant = switch (unite) { 'kWh' => 'electricite', 'kg' => 'gnc', _ => 'sp95' };
+    final (conso, uniteConso) = _unites.consommation(enDouble(e['conso']) ?? 0, unite);
+    final quantite = _unites.depuisQuantite(enDouble(e['quantite']) ?? 0, carburant);
+    final prix = _unites.prixParQuantite(enDouble(e['prix_unitaire']) ?? 0, carburant);
+    final symbole = _unites.symboleQuantite(carburant);
+    return Card(
+      child: ListTile(
+        leading: IconeCouleur(iconesPrevision[e['code']] ?? 'pompe_a_essence', taille: 30),
+        title: Text('${e['libelle']}'),
+        subtitle: Text(
+          '${km(e['km'], _unites)} × ${nombre(conso)} $uniteConso'
+          '${e['source_conso'] == 'globale' ? ' (${t('consommation globale')})' : ''}\n'
+          '${nombre(quantite, decimales: 0)} $symbole × ${nombre(prix, decimales: 3)} €/$symbole',
+        ),
+        isThreeLine: true,
+        trailing: Text(euros(e['total']), style: const TextStyle(fontWeight: FontWeight.bold)),
+      ),
+    );
   }
 
   Widget _tropTot(List<Map<String, dynamic>> postes, Map<String, dynamic> d) {

@@ -13,7 +13,9 @@ Interventions reconnues :
                       (sans essieu : non compté) ; « les deux » : montant réparti selon les prix indicatifs ;
   • courroie        : entretien Distribution, maintenance Courroie de distribution.
 """
-from datetime import date
+import math
+from collections import OrderedDict
+from datetime import date, timedelta
 from decimal import Decimal
 
 from django.utils.translation import gettext as _g
@@ -21,6 +23,8 @@ from django.utils.translation import gettext as _g
 from core import plan_entretien as pe
 
 from . import rappels_auto
+
+ZERO = Decimal("0.00")
 
 TYPES_PETIT_ENTRETIEN = rappels_auto.TYPES_ENTRETIEN_PERIODIQUE                 # revision, vidange
 TYPES_PETITE_MAINTENANCE = rappels_auto.TYPES_MAINTENANCE_PERIODIQUE                # entretien, checkup
@@ -150,6 +154,7 @@ def prevision(vehicule, horizon_mois=36, simuler_km=None, simuler_date=None):
     liste, regl = postes(vehicule)
     km = vehicule.kilometrage_actuel
     res = pe.plan_complet(liste, km, points_km(vehicule), horizon_mois=horizon_mois)
+    completer(vehicule, res["prevision"], km, res["km_par_an"] / 365.0)
     for d in res["postes"]:
         d["reglage"] = regl[d["code"]]
     if simuler_km is not None or simuler_date is not None:
@@ -161,6 +166,150 @@ def prevision(vehicule, horizon_mois=36, simuler_km=None, simuler_date=None):
             for p in liste if p["actif"] and pe.base(p)]}
     res["vehicule"] = {"id": vehicule.pk, "libelle": str(vehicule)}
     return _json(res)
+
+
+# ------------------------------------------------------------------
+# Pneus et énergie (carburant, recharges) : ajoutés aux frais prévus
+# ------------------------------------------------------------------
+DUREE_PNEUS_KM = 40000                   # durée de vie d'un train sans historique de remplacement
+PRIX_TRAIN_PNEUS = Decimal("250")        # prix indicatif d'un train (2 pneus) monté, TVAC
+COULEURS_PNEUS = {"avant": "#16a34a", "arriere": "#65a30d"}
+COULEURS_ENERGIE = {"L": "#ea580c", "kWh": "#0ea5e9", "kg": "#a16207"}
+
+
+def _date_dans(jours, aujourdhui):
+    return aujourdhui + timedelta(days=max(0, math.ceil(jours)))
+
+
+def lignes_pneus(vehicule, km_actuel, kmj, aujourdhui, fin):
+    """
+    Remplacements prévus des trains de pneus en service : durée de vie = kilométrage moyen des trains
+    remplacés de l'essieu, sinon 40 000 km ; deux montes (été / hiver) sur un essieu : chacune roule la
+    moitié du temps. Coût : prix du train, sinon dernier prix connu de l'essieu, sinon prix indicatif.
+    Sans train encodé : poste « pneus » classique (jeu complet tous les 40 000 km depuis le dernier
+    entretien Pneus, sinon depuis l'achat / la mise en circulation).
+    """
+    from .calculs import statistiques_pneus
+    from .models import TrainPneus
+    tous = list(vehicule.trains_pneus.all())
+    if not tous:
+        evts = [_evt(e.date, e.kilometrage, e.montant) for e in vehicule.entretiens.all() if e.type == "pneus"]
+        evts += [_evt(m.date, m.kilometrage, m.total_tvac) for m in vehicule.maintenances.all()
+                 if m.type_maintenance == "pneus"]
+        p = pe.poste("pneus", historique=evts, origine=origine(vehicule), libelle=_g(pe.POSTES["pneus"][0]))
+        return pe.occurrences(p, km_actuel, kmj, aujourdhui, fin)
+    if kmj <= 0:
+        return []
+    stats = {s["position"]: s for s in statistiques_pneus(tous)["par_position"]}
+    types = dict(TrainPneus.TypePneus.choices)
+    res = []
+    for pos, lib_pos in TrainPneus.Position.choices:
+        actifs = [t for t in tous if t.actif and t.position == pos]
+        if not actifs:
+            continue
+        duree = stats.get(pos, {}).get("km_moyen_remplacement") or DUREE_PNEUS_KM
+        part = 1.0 / len({t.monte for t in actifs})
+        prix_connus = [t.prix for t in sorted(tous, key=lambda t: t.numero) if t.position == pos and t.prix]
+        for t in actifs:
+            prix = Decimal(t.prix or (prix_connus[-1] if prix_connus else PRIX_TRAIN_PNEUS))
+            km_train = max(0, duree - t.km_effectues(km_actuel))      # km encore à faire avec ce train
+            for _i in range(20):
+                jours = km_train / (kmj * part)
+                jour = _date_dans(jours, aujourdhui)
+                if jour > fin:
+                    break
+                res.append({"code": f"pneus_{pos}", "libelle": f"{_g('Pneus')} {lib_pos.lower()} ({types[t.type_pneus]})",
+                            "couleur": COULEURS_PNEUS[pos], "date": jour,
+                            "km": int(round(km_actuel + (jour - aujourdhui).days * kmj)), "cout": pe.arrondi(prix),
+                            "inclus": False})
+                km_train += duree
+    return res
+
+
+def _libelle_energie(unite):
+    from .calculs import POSTES_COUT_KM
+    from .models import Carburant
+    noms = dict(POSTES_COUT_KM)
+    return {"L": str(noms["carburant"]), "kWh": str(noms["recharge"])}.get(unite, str(Carburant.GNC.label))
+
+
+def energie(vehicule, km_actuel, kmj, aujourdhui, fin):
+    """
+    Carburant et recharges prévus : kilomètres de l'horizon × consommation × prix moyen.
+    Consommation : moyenne entre pleins complets, sinon consommation globale (quantités depuis le premier
+    plein ÷ kilomètres parcourus). Prix : moyenne pondérée des 12 derniers mois, sinon de tout l'historique.
+    Hybride rechargeable : carburant et électricité sont prévus séparément, chacun sur tous les kilomètres.
+    """
+    from .calculs import consommation, famille_carburant, famille_principale
+    pleins = [p for p in vehicule.pleins.all() if p.quantite and p.kilometrage]
+    familles = sorted({famille_carburant(p.carburant) for p in pleins}) or [famille_principale(vehicule)]
+    jours_total = (fin - aujourdhui).days
+    res = []
+    for unite in familles:
+        ps = sorted((p for p in pleins if famille_carburant(p.carburant) == unite), key=lambda p: (p.kilometrage, p.date))
+        conso, source = consommation(vehicule, unite)["moyenne"], "pleins_complets"
+        if conso is None and len(ps) >= 2 and ps[-1].kilometrage > ps[0].kilometrage:
+            q = sum((Decimal(p.quantite) for p in ps[1:]), ZERO)
+            conso, source = (q / (ps[-1].kilometrage - ps[0].kilometrage) * 100).quantize(Decimal("0.01")), "globale"
+        recents = [p for p in ps if p.montant and (aujourdhui - p.date).days <= 365] or [p for p in ps if p.montant]
+        quantite_prix = sum((Decimal(p.quantite) for p in recents), ZERO)
+        prix = (sum((Decimal(p.montant) for p in recents), ZERO) / quantite_prix).quantize(Decimal("0.001")) \
+            if quantite_prix else None
+        if conso is None or prix is None or kmj <= 0:
+            continue
+        km_horizon = jours_total * kmj
+        quantite = Decimal(str(km_horizon)) * conso / 100
+        par_annee, jour = OrderedDict(), aujourdhui
+        while jour < fin:
+            fin_annee = min(date(jour.year + 1, 1, 1), fin)
+            km_annee = Decimal(str((fin_annee - jour).days * kmj))
+            par_annee[jour.year] = pe.arrondi(km_annee * conso / 100 * prix)
+            jour = fin_annee
+        res.append({
+            "code": {"L": "carburant", "kWh": "recharge"}.get(unite, "gnc"), "libelle": _libelle_energie(unite),
+            "couleur": COULEURS_ENERGIE.get(unite, "#a16207"), "unite": unite, "conso": conso, "source_conso": source,
+            "prix_unitaire": prix, "km": int(round(km_horizon)), "quantite": pe.arrondi(quantite),
+            "total": pe.arrondi(quantite * prix), "par_annee": [{"annee": a, "total": v} for a, v in par_annee.items()],
+        })
+    return res
+
+
+def completer(vehicule, prev, km_actuel, kmj, aujourdhui=None):
+    """Ajoute pneus (lignes) et énergie à la prévision ; totaux : entretien, énergie et ensemble."""
+    aujourdhui = aujourdhui or date.today()
+    fin = prev["fin"]
+    pneus = lignes_pneus(vehicule, km_actuel, kmj, aujourdhui, fin)
+    prev["lignes"] = sorted(prev["lignes"] + pneus, key=lambda l: (l["date"], l["code"]))
+    total_entretien = sum((l["cout"] for l in prev["lignes"]), ZERO)
+    par_annee = OrderedDict()
+    for l in prev["lignes"]:
+        par_annee.setdefault(l["date"].year, {"entretien": ZERO, "energie": ZERO})["entretien"] += l["cout"]
+    par_poste = OrderedDict((p["code"], p) for p in prev["par_poste"])
+    for l in pneus:
+        p = par_poste.setdefault(l["code"], {"code": l["code"], "libelle": l["libelle"].split(" (")[0],
+                                               "couleur": l["couleur"], "total": ZERO})
+        p["total"] = pe.arrondi(p["total"] + l["cout"])
+    nrj = energie(vehicule, km_actuel, kmj, aujourdhui, fin)
+    total_energie = sum((e["total"] for e in nrj), ZERO)
+    for e in nrj:
+        for a in e["par_annee"]:
+            par_annee.setdefault(a["annee"], {"entretien": ZERO, "energie": ZERO})["energie"] += a["total"]
+        par_poste[e["code"]] = {"code": e["code"], "libelle": e["libelle"], "couleur": e["couleur"], "total": e["total"]}
+    total = total_entretien + total_energie
+    km_horizon = prev["km_horizon"]
+    horizon = prev["horizon_mois"]
+    prev.update({
+        "total": pe.arrondi(total), "total_entretien": pe.arrondi(total_entretien),
+        "total_energie": pe.arrondi(total_energie), "energie": nrj,
+        "par_annee": [{"annee": a, "entretien": pe.arrondi(v["entretien"]), "energie": pe.arrondi(v["energie"]),
+                       "total": pe.arrondi(v["entretien"] + v["energie"])} for a, v in sorted(par_annee.items())],
+        "par_poste": list(par_poste.values()),
+        "provision_mensuelle": pe.arrondi(total / horizon) if horizon else ZERO,
+        "cout_km": (total_entretien / km_horizon).quantize(Decimal("0.001")) if km_horizon else None,
+        "cout_km_energie": (total_energie / km_horizon).quantize(Decimal("0.001")) if km_horizon else None,
+        "cout_km_total": (total / km_horizon).quantize(Decimal("0.001")) if km_horizon else None,
+    })
+    return prev
 
 
 def appliquer(vehicule, donnees):
