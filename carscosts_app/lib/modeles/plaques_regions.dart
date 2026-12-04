@@ -1,5 +1,5 @@
-/// Plaques nord-américaines (généré depuis dBSolution : voiture/voiture_exemplaire/plaques_usa.py et
-/// plaques_regions.py, departements.py). Couleurs indicatives de la plaque standard ; ne pas modifier à la main.
+// Plaques nord-américaines (généré depuis dBSolution : voiture/voiture_exemplaire/plaques_usa.py et
+// plaques_regions.py, departements.py). Couleurs indicatives de la plaque standard ; ne pas modifier à la main.
 import 'package:flutter/material.dart';
 
 /// Style d'une plaque d'État / de province : nom imprimé en haut, fond, texte, devise en bas,
