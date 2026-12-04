@@ -109,6 +109,17 @@
                 <strong>{% trans "Intervalle d'entretien" %} :</strong>
                 {% if moteur.intervalle_km_entretien %}{{ moteur.intervalle_km_entretien|milliers }} km{% else %}—{% endif %}
             </p>
+            {% if moteur.a_courroie %}
+            <p>
+                <strong>{% trans "Remplacement de la courroie de distribution" %} :</strong>
+                {% if moteur.remplacement_courroie_km or moteur.remplacement_courroie_ans %}
+                    {% if moteur.remplacement_courroie_km %}{{ moteur.remplacement_courroie_km|milliers }} km{% endif %}
+                    {% if moteur.remplacement_courroie_km and moteur.remplacement_courroie_ans %} {% trans "ou" %} {% endif %}
+                    {% if moteur.remplacement_courroie_ans %}{% blocktrans count n=moteur.remplacement_courroie_ans %}{{ n }} an{% plural %}{{ n }} ans{% endblocktrans %}{% endif %}
+                    <span class="text-gray-500 text-sm">({% trans "le premier des deux termes atteint" %})</span>
+                {% else %}—{% endif %}
+            </p>
+            {% endif %}
             <br>
 
               <p>

@@ -351,6 +351,23 @@ class _PlanEntretienEcranState extends State<PlanEntretienEcran> {
               style: const TextStyle(fontWeight: FontWeight.w600)),
         ),
       Text(t('Depuis : {source}', {'source': source}), style: Theme.of(context).textTheme.bodySmall),
+      if (c['constructeur'] is Map) () {
+        final k = Map<String, dynamic>.from(c['constructeur'] as Map);
+        final kmK = (k['km'] as num?)?.toInt(), ansK = (k['ans'] as num?)?.toInt();
+        final valeur = [
+          if (kmK != null) km(kmK, _u),
+          if (ansK != null) t('{n} ans', {'n': '$ansK'}),
+        ].join(' ${t('ou')} ');
+        return Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            k['source'] == 'constructeur'
+                ? t('Préconisation constructeur : {valeur}', {'valeur': valeur})
+                : t('Préconisation constructeur inconnue : {valeur} par défaut', {'valeur': valeur}),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+          ),
+        );
+      }(),
       if (_courroieActif) ...[
         const SizedBox(height: 12),
         Text(t('Remplacement tous les'), style: Theme.of(context).textTheme.labelLarge),

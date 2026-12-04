@@ -177,6 +177,11 @@
             <label class="flex flex-col">{% trans "Gros entretien (km)" %}<input type="number" min="1000" step="1000" name="intervalle_gros_entretien" value="{{ exemplaire.intervalle_gros_entretien|default_if_none:'' }}" placeholder="{{ intervalle_gros_defaut }}" class="border rounded px-2 py-1"><span class="text-xs text-gray-500">{% trans "Vide : deux fois l'intervalle d'entretien (et 24 mois)." %}</span></label>
             <label class="flex flex-col">{% trans "Disques et plaquettes avant (km)" %}<input type="number" min="5000" step="1000" name="intervalle_freins_avant" value="{{ exemplaire.intervalle_freins_avant }}" class="border rounded px-2 py-1"></label>
             <label class="flex flex-col">{% trans "Disques et plaquettes arrière (km)" %}<input type="number" min="5000" step="1000" name="intervalle_freins_arriere" value="{{ exemplaire.intervalle_freins_arriere }}" class="border rounded px-2 py-1"></label>
+            {% if courroie %}
+            <div class="md:col-span-4"><p class="font-semibold">{% trans "Courroie de distribution" %}</p>
+                <p>{% if courroie.km %}{{ courroie.km|floatformat:"0g" }} km{% endif %}{% if courroie.km and courroie.ans %} {% trans "ou" %} {% endif %}{% if courroie.ans %}{{ courroie.ans }} {% trans "ans" %}{% endif %}</p>
+                <p class="text-xs text-gray-500">{% trans "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans." %}</p></div>
+            {% endif %}
             <div class="md:col-span-4"><button class="bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold">{% trans "Enregistrer" %}</button></div>
         </form>
     </div>

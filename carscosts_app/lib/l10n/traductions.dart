@@ -1069,6 +1069,9 @@ const traductions = <String, Map<String, String>>{
     'Énergie au km': 'Energie per km',
     'Total au km': 'Totaal per km',
     'consommation globale': 'globaal verbruik',
+    'ou': 'of',
+    'Préconisation constructeur : {valeur}': 'Aanbeveling fabrikant: {valeur}',
+    'Préconisation constructeur inconnue : {valeur} par défaut': 'Aanbeveling fabrikant onbekend: standaard {valeur}',
   },
   'en': {
     'Gratuit': 'Free',
@@ -2138,6 +2141,9 @@ const traductions = <String, Map<String, String>>{
     'Énergie au km': 'Energy per km',
     'Total au km': 'Total per km',
     'consommation globale': 'overall consumption',
+    'ou': 'or',
+    'Préconisation constructeur : {valeur}': 'Manufacturer recommendation: {valeur}',
+    'Préconisation constructeur inconnue : {valeur} par défaut': 'Manufacturer recommendation unknown: {valeur} by default',
   },
   'de': {
     'Gratuit': 'Kostenlos',
@@ -3207,6 +3213,9 @@ const traductions = <String, Map<String, String>>{
     'Énergie au km': 'Energie pro km',
     'Total au km': 'Gesamt pro km',
     'consommation globale': 'Gesamtverbrauch',
+    'ou': 'oder',
+    'Préconisation constructeur : {valeur}': 'Herstellerempfehlung: {valeur}',
+    'Préconisation constructeur inconnue : {valeur} par défaut': 'Herstellerempfehlung unbekannt: standardmäßig {valeur}',
   },
   'es': {
     'Gratuit': 'Gratis',
@@ -4276,6 +4285,9 @@ const traductions = <String, Map<String, String>>{
     'Énergie au km': 'Energía por km',
     'Total au km': 'Total por km',
     'consommation globale': 'consumo global',
+    'ou': 'o',
+    'Préconisation constructeur : {valeur}': 'Recomendación del fabricante: {valeur}',
+    'Préconisation constructeur inconnue : {valeur} par défaut': 'Recomendación del fabricante desconocida: {valeur} por defecto',
   },
   'it': {
     'Gratuit': 'Gratuito',
@@ -5345,6 +5357,9 @@ const traductions = <String, Map<String, String>>{
     'Énergie au km': 'Energia al km',
     'Total au km': 'Totale al km',
     'consommation globale': 'consumo globale',
+    'ou': 'o',
+    'Préconisation constructeur : {valeur}': 'Raccomandazione del costruttore: {valeur}',
+    'Préconisation constructeur inconnue : {valeur} par défaut': 'Raccomandazione del costruttore sconosciuta: {valeur} predefinito',
   },
   'el': {
     'Gratuit': 'Δωρεάν',
@@ -6414,5 +6429,8 @@ const traductions = <String, Map<String, String>>{
     'Énergie au km': 'Ενέργεια ανά km',
     'Total au km': 'Σύνολο ανά km',
     'consommation globale': 'συνολική κατανάλωση',
+    'ou': 'ή',
+    'Préconisation constructeur : {valeur}': 'Σύσταση κατασκευαστή: {valeur}',
+    'Préconisation constructeur inconnue : {valeur} par défaut': 'Άγνωστη σύσταση κατασκευαστή: {valeur} από προεπιλογή',
   },
 };

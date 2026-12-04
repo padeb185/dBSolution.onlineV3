@@ -22,8 +22,9 @@ KM_ENTRETIEN = [15000, 20000, 25000]          # + « autre » (kilométrage libr
 TYPES_ENTRETIEN_PERIODIQUE = ("revision", "vidange")
 TYPES_MAINTENANCE_PERIODIQUE = ("entretien", "checkup")
 # Courroie de distribution : remplacement au premier des deux (kilométrage ou années)
-KM_COURROIE = [60000, 90000, 100000, 120000, 150000, 180000, 240000]
-ANS_COURROIE = [4, 5, 6, 8, 10]
+KM_COURROIE = [60000, 90000, 100000, 120000, 140000, 150000, 160000, 175000, 180000, 200000, 210000, 240000]
+ANS_COURROIE = [4, 5, 6, 7, 8, 10]
+COURROIE_DEFAUT = (120000, 6)            # sans préconisation constructeur connue
 TYPES_ENTRETIEN_COURROIE = ("distribution",)
 TYPES_MAINTENANCE_COURROIE = ("COURROIE_DISTRI",)
 REGLE_CT_DEFAUT = (4, 2, None)   # pays sans règle : premier contrôle au 4e anniversaire, puis tous les 2 ans
@@ -41,6 +42,19 @@ CONTROLE_TECHNIQUE = {
 
 def est_electrique(vehicule):
     return vehicule.energie == "electrique"
+
+
+def sans_courroie(vehicule):
+    """Électrique, ou moteur à chaîne / à engrenages (distribution reprise du référentiel)."""
+    return est_electrique(vehicule) or (getattr(vehicule, "distribution", "") or "") in ("CHAINE", "ENGRENAGES", "AUCUNE")
+
+
+def courroie_constructeur(vehicule):
+    """(km, ans, source) : préconisation constructeur du véhicule (référentiel), sinon valeur par défaut."""
+    km, ans = getattr(vehicule, "courroie_km", None), getattr(vehicule, "courroie_ans", None)
+    if km or ans:
+        return km, ans, "constructeur"
+    return COURROIE_DEFAUT[0], COURROIE_DEFAUT[1], "defaut"
 
 
 def options_km(vehicule):
@@ -190,13 +204,16 @@ def plan(vehicule):
     rappel_ct = _rappel(vehicule, "controle_technique")
     rappel_c = _rappel(vehicule, "courroie")
     base_c = base_courroie(vehicule, rappel_c)
-    km_c = rappel_c.intervalle_km if rappel_c else 120000
-    mois_c = rappel_c.intervalle_mois if rappel_c else 72
+    km_constr, ans_constr, source_c = courroie_constructeur(vehicule)
+    km_c = rappel_c.intervalle_km if rappel_c else km_constr
+    mois_c = rappel_c.intervalle_mois if rappel_c else (ans_constr * 12 if ans_constr else None)
     km_actuel = vehicule.kilometrage_actuel
     return {
         "electrique": est_electrique(vehicule),
-        "courroie": None if est_electrique(vehicule) else {
+        "courroie": None if sans_courroie(vehicule) else {
             "rappel": _statut(rappel_c, vehicule),
+            # Préconisation constructeur (référentiel du moteur) : source « constructeur » ou « defaut »
+            "constructeur": {"km": km_constr, "ans": ans_constr, "source": source_c},
             "intervalle_km": km_c,
             "intervalle_ans": (mois_c // 12) if mois_c else None,
             "options_km": KM_COURROIE,

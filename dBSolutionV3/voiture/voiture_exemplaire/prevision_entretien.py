@@ -2,13 +2,15 @@
 Rappels d'entretien et prévision des frais d'un véhicule de la flotte (moteur commun : core/plan_entretien.py).
 
 Postes : petit entretien, gros entretien (grand / complet), disques et plaquettes avant (60 000 km par défaut)
-et arrière (80 000 km). Intervalles : ceux du véhicule (intervalle d'entretien, intervalle du gros entretien,
+et arrière (80 000 km), courroie de distribution (moteur à courroie : préconisation constructeur du moteur,
+remplacement_courroie_km / remplacement_courroie_ans, sinon 120 000 km ou 6 ans). Intervalles : ceux du véhicule (intervalle d'entretien, intervalle du gros entretien,
 intervalles des freins) ; durée : 12 mois (petit) et 24 mois (gros).
 
 Interventions reconnues :
   • petit entretien : entretien atelier « Petit entretien », maintenance externe Entretien / Check-up ;
   • gros entretien  : entretien atelier « Grand entretien » ou « Entretien complet » (remet aussi le petit à zéro) ;
-  • freins          : contrôle des freins avec plaquettes ou disques « Remplacé » à l'avant / à l'arrière.
+  • freins          : contrôle des freins avec plaquettes ou disques « Remplacé » à l'avant / à l'arrière ;
+  • courroie        : intervention « Courroie de distribution » (pièces + main-d'œuvre).
 
 Montants HTVA : pièces + main-d'œuvre de l'intervention (freins : part de l'essieu au prorata des pièces) ou
 total HTVA de la facture externe ; sans historique : prix indicatif TVAC ramené HTVA au taux du pays.
@@ -21,7 +23,8 @@ from django.utils.translation import gettext as _g
 
 from core import plan_entretien as pe
 
-CODES = ("petit_entretien", "gros_entretien", "freins_avant", "freins_arriere")
+CODES = ("petit_entretien", "gros_entretien", "freins_avant", "freins_arriere", "courroie")
+PIECES_COURROIE = ("courroie_distribution", "galet_enrouleur", "galet_tendeur", "pompe_a_eau", "refroidissement")
 TYPES_EXTERNES_PETIT = ("entretien", "checkup")
 MOIS = {"petit_entretien": 12, "gros_entretien": 24}
 
@@ -98,6 +101,20 @@ def evenements(ex):
             res["freins_arriere"].append({"date": jour, "km": km, "montant": pe.arrondi(m) if m else None})
 
     try:
+        from maintenance.autres_interventions.moteur.courroie.models import CourroieDistribution
+        for c in (CourroieDistribution.objects.filter(Q(voiture_exemplaire=ex) | Q(maintenance__voiture_exemplaire=ex))
+                  .select_related("maintenance").distinct()):
+            jour = _jour(c.maintenance, c.date)
+            if not jour:
+                continue
+            pieces = sum((Decimal(getattr(c, f"{x}_prix", 0) or 0) * Decimal(getattr(c, f"{x}_quantite", 1) or 1)
+                          for x in PIECES_COURROIE if getattr(c, f"{x}_prix", None)), Decimal(0))
+            m = pieces + _montant(c, "cout_main_oeuvre")
+            km = c.kilometres_chassis or (c.maintenance.kilometres_chassis if c.maintenance else None)
+            res["courroie"].append({"date": jour, "km": km, "montant": pe.arrondi(m) if m else None})
+    except Exception:
+        pass
+    try:
         from maintenance.maintenance_externe.models import MaintenanceExterne
         for m in MaintenanceExterne.objects.filter(voiture_exemplaire=ex, type_maintenance__in=TYPES_EXTERNES_PETIT):
             res["petit_entretien"].append({"date": m.date_facture, "km": m.kilometrage,
@@ -123,6 +140,18 @@ def origine(ex):
     return None
 
 
+def courroie(ex):
+    """(km, mois) du remplacement de la courroie de distribution, ou None si aucun moteur à courroie."""
+    moteurs = [m for m in ex.moteurs.all() if m.a_courroie]
+    if not moteurs:
+        return None
+    km, ans = moteurs[0].remplacement_courroie()
+    if not km and not ans:
+        km, mois = pe.POSTES["courroie"][2], pe.POSTES["courroie"][3]
+        return km, mois
+    return km, (ans * 12 if ans else None)
+
+
 def intervalles(ex):
     petit = ex.intervalle_entretien
     return {
@@ -137,11 +166,16 @@ def postes(ex, evts=None):
     from core.pays import taux_tva_defaut
     evts = evts if evts is not None else evenements(ex)
     km = intervalles(ex)
+    mois = dict(MOIS)
+    c = courroie(ex)
+    codes = CODES if c else tuple(x for x in CODES if x != "courroie")
+    if c:
+        km["courroie"], mois["courroie"] = c
     orig = origine(ex)
     coef = 1 + Decimal(taux_tva_defaut()) / 100
     res = []
-    for code in CODES:
-        p = pe.poste(code, km[code], MOIS.get(code, 0), historique=evts[code], origine=orig,
+    for code in codes:
+        p = pe.poste(code, km[code] or 0, mois.get(code) or 0, historique=evts[code], origine=orig,
                      libelle=_g(pe.POSTES[code][0]),
                      remises=evts["gros_entretien"] if code == "petit_entretien" else None)
         if p["source_cout"] == "indicatif":                   # prix indicatif TVAC → HTVA

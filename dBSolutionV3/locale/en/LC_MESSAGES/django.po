@@ -86946,3 +86946,39 @@ msgstr "The map service (OpenStreetMap) is not responding, try again in a moment
 #: particulier/api/views.py
 msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
 msgstr "Automatic receipt reading is not available at the moment."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (km)"
+msgstr "Timing belt replacement (km)"
+
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (années)"
+msgstr "Timing belt replacement (years)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Kilométrage constructeur avant remplacement de la courroie de distribution."
+msgstr "Manufacturer mileage before the timing belt must be replaced."
+
+#: voiture/voiture_moteur/models.py
+msgid "Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."
+msgstr "Manufacturer number of years before replacement (whichever comes first)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "le premier des deux termes atteint"
+msgstr "whichever comes first"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "%(n)s an"
+msgid_plural "%(n)s ans"
+msgstr[0] "%(n)s year"
+msgstr[1] "%(n)s years"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans."
+msgstr "Manufacturer recommendation for the engine (engine record: timing belt replacement), otherwise 120,000 km or 6 years."
+
+#: particulier/models.py
+msgid "Engrenages"
+msgstr "Gears"

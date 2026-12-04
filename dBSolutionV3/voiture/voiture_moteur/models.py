@@ -94,6 +94,13 @@ class MoteurVoiture(models.Model):
     kilometres_chassis = models.PositiveIntegerField(default=0, null=True, blank=True)
     numero_moteur = models.PositiveSmallIntegerField(default=1, null=True, blank=True)
     intervalle_km_entretien = models.PositiveIntegerField(default=15000, null=True, blank=True)
+    # Courroie de distribution : préconisation constructeur, le premier des deux termes atteint
+    remplacement_courroie_km = models.PositiveIntegerField(
+        _("Remplacement courroie (km)"), null=True, blank=True,
+        help_text=_("Kilométrage constructeur avant remplacement de la courroie de distribution."))
+    remplacement_courroie_ans = models.PositiveSmallIntegerField(
+        _("Remplacement courroie (années)"), null=True, blank=True,
+        help_text=_("Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."))
     date_creation = models.DateTimeField(auto_now_add=True)
 
     boite = models.ForeignKey(VoitureBoite, null=True, blank=True, on_delete=models.SET_NULL, related_name="moteurs")
@@ -116,6 +123,20 @@ class MoteurVoiture(models.Model):
 
     def __str__(self):
         return f"Moteur {self.motoriste} - {self.cylindree_l}L - {self.type_moteur} - {self.puissance_ch} ch"
+
+    @property
+    def a_courroie(self):
+        return (self.distribution or "").upper() == "COURROIE"
+
+    def remplacement_courroie(self):
+        """(km, ans) du remplacement de la courroie : valeurs saisies, sinon préconisation du référentiel ;
+        (None, None) pour un moteur sans courroie."""
+        if not self.a_courroie:
+            return None, None
+        if self.remplacement_courroie_km or self.remplacement_courroie_ans:
+            return self.remplacement_courroie_km, self.remplacement_courroie_ans
+        from .data.courroies import remplacement_courroie
+        return remplacement_courroie(self.motoriste, self.code_moteur, self.distribution)
 
     def prochain_entretien_km(self):
         return self.kilometres_moteur + self.intervalle_km_entretien
@@ -141,6 +162,7 @@ class MoteurVoiture(models.Model):
                     "puissance_tr_min", "couple_nm", "couple_tr_min",
                     "qualite_huile", "quantite_huile_l", "intervalle_km_entretien",
                     "alesage_mm", "course_mm", "taux_compression",
+                    "remplacement_courroie_km", "remplacement_courroie_ans",
                 ]
 
                 for champ in champs_a_copier:

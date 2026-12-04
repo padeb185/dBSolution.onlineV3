@@ -1312,7 +1312,7 @@ def prevision_entretien_view(request, exemplaire_id):
         messages.error(request, _("Accès refusé"))
         return redirect("utilisateurs:dashboard")
     from datetime import date as _date
-    from .prevision_entretien import prevision
+    from .prevision_entretien import courroie as _courroie, prevision
     exemplaire = get_object_or_404(_finance_queryset(request), id=exemplaire_id)
     if request.method == "POST":
         def entier(nom, mini):
@@ -1340,6 +1340,7 @@ def prevision_entretien_view(request, exemplaire_id):
         "exemplaire": exemplaire, "plan": plan, "horizon": horizon, "horizons": HORIZONS_PREVISION,
         "simuler_km": simuler_km, "simuler_date": simuler_date,
         "intervalle_gros_defaut": exemplaire.intervalle_entretien * 2,
+        "courroie": (lambda c: {"km": c[0], "ans": (c[1] // 12) if c[1] else None} if c else None)(_courroie(exemplaire)),
         "annees": [{"annee": a["annee"], "total": float(a["total"])} for a in plan["prevision"]["par_annee"]],
     })
 

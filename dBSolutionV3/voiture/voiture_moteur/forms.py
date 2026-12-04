@@ -40,6 +40,8 @@ class MoteurVoitureForm(forms.ModelForm):
             "alesage_mm": _("Alésage (mm)"),
             "course_mm": _("Course (mm)"),
             "taux_compression": _("Taux de compression"),
+            "remplacement_courroie_km": _("Remplacement courroie (km)"),
+            "remplacement_courroie_ans": _("Remplacement courroie (années)"),
         }
 
         widgets = {

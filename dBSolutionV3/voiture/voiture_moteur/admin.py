@@ -87,6 +87,8 @@ class MoteurVoitureAdmin(admin.ModelAdmin):
                 "numero_moteur",
                 "kilometres_chassis",
                 "intervalle_km_entretien",
+                "remplacement_courroie_km",
+                "remplacement_courroie_ans",
             )
         }),
 

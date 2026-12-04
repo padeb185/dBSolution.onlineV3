@@ -87348,3 +87348,39 @@ msgstr "Il servizio di mappe (OpenStreetMap) non risponde, riprovate tra un mome
 #: particulier/api/views.py
 msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
 msgstr "La lettura automatica degli scontrini non è disponibile al momento."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (km)"
+msgstr "Sostituzione cinghia di distribuzione (km)"
+
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (années)"
+msgstr "Sostituzione cinghia di distribuzione (anni)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Kilométrage constructeur avant remplacement de la courroie de distribution."
+msgstr "Chilometraggio del costruttore prima della sostituzione della cinghia di distribuzione."
+
+#: voiture/voiture_moteur/models.py
+msgid "Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."
+msgstr "Numero di anni del costruttore prima della sostituzione (a seconda di quale scadenza arriva prima)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "le premier des deux termes atteint"
+msgstr "a seconda di quale scadenza arriva prima"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "%(n)s an"
+msgid_plural "%(n)s ans"
+msgstr[0] "%(n)s anno"
+msgstr[1] "%(n)s anni"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans."
+msgstr "Raccomandazione del costruttore per il motore (scheda motore: sostituzione cinghia), altrimenti 120 000 km o 6 anni."
+
+#: particulier/models.py
+msgid "Engrenages"
+msgstr "Ingranaggi"

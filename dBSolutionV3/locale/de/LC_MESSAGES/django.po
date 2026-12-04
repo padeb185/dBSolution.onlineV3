@@ -87439,3 +87439,39 @@ msgstr "Der Kartendienst (OpenStreetMap) antwortet nicht, versuchen Sie es gleic
 #: particulier/api/views.py
 msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
 msgstr "Das automatische Lesen von Belegen ist derzeit nicht verfügbar."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (km)"
+msgstr "Zahnriemenwechsel (km)"
+
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (années)"
+msgstr "Zahnriemenwechsel (Jahre)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Kilométrage constructeur avant remplacement de la courroie de distribution."
+msgstr "Herstellerlaufleistung bis zum Wechsel des Zahnriemens."
+
+#: voiture/voiture_moteur/models.py
+msgid "Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."
+msgstr "Anzahl Jahre laut Hersteller bis zum Wechsel (je nachdem, was zuerst eintritt)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "le premier des deux termes atteint"
+msgstr "je nachdem, was zuerst eintritt"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "%(n)s an"
+msgid_plural "%(n)s ans"
+msgstr[0] "%(n)s Jahr"
+msgstr[1] "%(n)s Jahre"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans."
+msgstr "Herstellerempfehlung für den Motor (Motordatenblatt: Zahnriemenwechsel), sonst 120 000 km oder 6 Jahre."
+
+#: particulier/models.py
+msgid "Engrenages"
+msgstr "Zahnräder"

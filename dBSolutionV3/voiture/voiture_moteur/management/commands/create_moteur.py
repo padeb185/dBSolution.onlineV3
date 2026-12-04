@@ -93,6 +93,14 @@ class Command(BaseCommand):
                                    d.get("carburant"))
                     if r:
                         specs["alesage_mm"], specs["course_mm"] = Decimal(str(r[0])), Decimal(str(r[1]))
+                # Courroie de distribution : préconisation constructeur (données, sinon règles du référentiel)
+                from voiture.voiture_moteur.data.courroies import remplacement_courroie
+                km_c, ans_c = (d.get("remplacement_courroie_km"), d.get("remplacement_courroie_ans")) \
+                    if (d.get("remplacement_courroie_km") or d.get("remplacement_courroie_ans")) \
+                    else remplacement_courroie(motoriste, d["code_moteur"], d.get("distribution"))
+                if d.get("distribution") != "COURROIE":
+                    km_c = ans_c = None
+                specs["remplacement_courroie_km"], specs["remplacement_courroie_ans"] = km_c, ans_c
                 if specs["quantite_huile_l"] is not None:
                     specs["quantite_huile_l"] = Decimal(str(specs["quantite_huile_l"])).quantize(Decimal("0.01"))
                 tous = MoteurVoiture.objects.filter(motoriste__iexact=motoriste, code_moteur__iexact=d["code_moteur"])

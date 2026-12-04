@@ -330,6 +330,10 @@ class VariantesPage extends StatelessWidget {
           'version': e['version'] ?? e['libelle'],
           if (e['puissance_ch'] != null) 'puissance_ch': e['puissance_ch'],
           if (e['energie'] != null) 'energie': e['energie'],
+          // Distribution et préconisation constructeur de la courroie (référentiel du moteur)
+          if ((e['distribution'] ?? '') != '') 'distribution': e['distribution'],
+          if (e['courroie_km'] != null) 'courroie_km': e['courroie_km'],
+          if (e['courroie_ans'] != null) 'courroie_ans': e['courroie_ans'],
           // Année du modèle : seulement si la variante n'a été produite qu'une année
           if (e['annee_debut'] != null && e['annee_debut'] == e['annee_fin']) 'annee': e['annee_debut'],
         },

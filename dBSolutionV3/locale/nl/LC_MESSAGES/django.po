@@ -87388,3 +87388,39 @@ msgstr "De kaartdienst (OpenStreetMap) reageert niet, probeer het zo opnieuw."
 #: particulier/api/views.py
 msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
 msgstr "Het automatisch lezen van bonnetjes is momenteel niet beschikbaar."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (km)"
+msgstr "Vervanging distributieriem (km)"
+
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (années)"
+msgstr "Vervanging distributieriem (jaren)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Kilométrage constructeur avant remplacement de la courroie de distribution."
+msgstr "Kilometerstand van de fabrikant waarna de distributieriem moet worden vervangen."
+
+#: voiture/voiture_moteur/models.py
+msgid "Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."
+msgstr "Aantal jaren volgens de fabrikant vóór vervanging (wat het eerst komt)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "le premier des deux termes atteint"
+msgstr "wat het eerst komt"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "%(n)s an"
+msgid_plural "%(n)s ans"
+msgstr[0] "%(n)s jaar"
+msgstr[1] "%(n)s jaar"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans."
+msgstr "Aanbeveling van de fabrikant voor de motor (motorfiche: vervanging distributieriem), anders 120 000 km of 6 jaar."
+
+#: particulier/models.py
+msgid "Engrenages"
+msgstr "Tandwielen"

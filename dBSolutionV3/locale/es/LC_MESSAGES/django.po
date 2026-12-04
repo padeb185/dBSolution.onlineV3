@@ -87335,3 +87335,39 @@ msgstr "El servicio de mapas (OpenStreetMap) no responde, inténtelo de nuevo en
 #: particulier/api/views.py
 msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
 msgstr "La lectura automática de tiques no está disponible en este momento."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (km)"
+msgstr "Sustitución de la correa de distribución (km)"
+
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (années)"
+msgstr "Sustitución de la correa de distribución (años)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Kilométrage constructeur avant remplacement de la courroie de distribution."
+msgstr "Kilometraje del fabricante antes de sustituir la correa de distribución."
+
+#: voiture/voiture_moteur/models.py
+msgid "Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."
+msgstr "Número de años del fabricante antes de la sustitución (lo que ocurra primero)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "le premier des deux termes atteint"
+msgstr "lo que ocurra primero"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "%(n)s an"
+msgid_plural "%(n)s ans"
+msgstr[0] "%(n)s año"
+msgstr[1] "%(n)s años"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans."
+msgstr "Recomendación del fabricante para el motor (ficha del motor: sustitución de la correa), si no 120 000 km o 6 años."
+
+#: particulier/models.py
+msgid "Engrenages"
+msgstr "Engranajes"

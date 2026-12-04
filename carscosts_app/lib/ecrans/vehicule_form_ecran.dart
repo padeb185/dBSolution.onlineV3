@@ -44,6 +44,10 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
   ];
   final Map<String, TextEditingController> _c = {};
   String _energie = 'essence';
+  // Courroie de distribution : reprise du référentiel (variante choisie), conservée telle quelle
+  String _distribution = '';
+  int? _courroieKm;
+  int? _courroieAns;
   String _typeVehicule = 'personnel';
   String _pays = 'BE';
   // Plaques nord-américaines : État / province (et comté pour les États-Unis)
@@ -83,6 +87,9 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
           text: n == 'prix_achat' || n == 'valeur_estimee' ? texteMontant(v[n]) : v[n]?.toString() ?? '');
     }
     _energie = (v['energie'] as String?) ?? 'essence';
+    _distribution = (v['distribution'] as String?) ?? '';
+    _courroieKm = (v['courroie_km'] as num?)?.toInt();
+    _courroieAns = (v['courroie_ans'] as num?)?.toInt();
     _typeVehicule = (v['type_vehicule'] as String?) ?? 'personnel';
     // Nouveau véhicule : pays par défaut des réglages
     final pays = ((v['pays_immatriculation'] as String?) ??
@@ -238,6 +245,9 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
           : _unites.versKm(double.parse(v('kilometrage_achat')!)).round(),
       'valeur_estimee': v('valeur_estimee'),
       'energie': _energie,
+      'distribution': _distribution,
+      'courroie_km': _courroieKm,
+      'courroie_ans': _courroieAns,
       'type_vehicule': _typeVehicule,
       'pays_immatriculation': _pays,
       'plaque_personnalisee': _personnalisee,

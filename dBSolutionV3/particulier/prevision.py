@@ -108,7 +108,7 @@ def reglages(vehicule):
         "gros_entretien": (km_petit * 2, mois_petit * 2),
         "freins_avant": (pe.POSTES["freins_avant"][2], None),
         "freins_arriere": (pe.POSTES["freins_arriere"][2], None),
-        "courroie": (pe.POSTES["courroie"][2], pe.POSTES["courroie"][3]),
+        "courroie": (lambda c: (c[0], c[1] * 12 if c[1] else None))(rappels_auto.courroie_constructeur(vehicule)),
     }
     res = {}
     for code in CODES:
@@ -116,7 +116,7 @@ def reglages(vehicule):
         km, mois = defauts[code]
         if rappel and code != "petit_entretien":
             km, mois = rappel.intervalle_km, rappel.intervalle_mois
-        res[code] = {"actif": code != "courroie" or not rappels_auto.est_electrique(vehicule),
+        res[code] = {"actif": code != "courroie" or not rappels_auto.sans_courroie(vehicule),
                      "rappel": rappel.pk if rappel else None, "rappel_actif": bool(rappel and rappel.actif),
                      "intervalle_km": km, "intervalle_mois": mois}
     return res

@@ -87410,3 +87410,39 @@ msgstr "Η υπηρεσία χαρτών (OpenStreetMap) δεν αποκρίνε
 #: particulier/api/views.py
 msgid "La lecture automatique des tickets n'est pas disponible pour le moment."
 msgstr "Η αυτόματη ανάγνωση αποδείξεων δεν είναι διαθέσιμη αυτή τη στιγμή."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (km)"
+msgstr "Αντικατάσταση ιμάντα χρονισμού (km)"
+
+#: particulier/models.py voiture/voiture_moteur/forms.py voiture/voiture_moteur/models.py
+msgid "Remplacement courroie (années)"
+msgstr "Αντικατάσταση ιμάντα χρονισμού (έτη)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Kilométrage constructeur avant remplacement de la courroie de distribution."
+msgstr "Χιλιόμετρα κατασκευαστή πριν από την αντικατάσταση του ιμάντα χρονισμού."
+
+#: voiture/voiture_moteur/models.py
+msgid "Nombre d'années constructeur avant remplacement (le premier des deux termes atteint)."
+msgstr "Αριθμός ετών κατασκευαστή πριν από την αντικατάσταση (ό,τι συμβεί πρώτο)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "le premier des deux termes atteint"
+msgstr "ό,τι συμβεί πρώτο"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "%(n)s an"
+msgid_plural "%(n)s ans"
+msgstr[0] "%(n)s έτος"
+msgstr[1] "%(n)s έτη"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/prevision_entretien.html
+msgid "Préconisation constructeur du moteur (fiche moteur : remplacement courroie), sinon 120 000 km ou 6 ans."
+msgstr "Σύσταση κατασκευαστή για τον κινητήρα (καρτέλα κινητήρα: αντικατάσταση ιμάντα), αλλιώς 120 000 km ή 6 έτη."
+
+#: particulier/models.py
+msgid "Engrenages"
+msgstr "Γρανάζια"

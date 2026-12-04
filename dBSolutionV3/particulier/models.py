@@ -70,6 +70,11 @@ class Vehicule(models.Model):
     plaque_personnalisee = models.BooleanField(_("Plaque personnalisée"), default=False)
     vin = models.CharField(_("VIN"), max_length=17, blank=True)
     energie = models.CharField(_("Énergie"), max_length=12, choices=Energie.choices, default=Energie.ESSENCE)
+    # Distribution du moteur (reprise du référentiel à la création) et préconisation constructeur de la courroie
+    distribution = models.CharField(_("Distribution"), max_length=12, blank=True, choices=[
+        ("COURROIE", _("Courroie")), ("CHAINE", _("Chaîne")), ("ENGRENAGES", _("Engrenages")), ("AUCUNE", _("Aucune"))])
+    courroie_km = models.PositiveIntegerField(_("Remplacement courroie (km)"), null=True, blank=True)
+    courroie_ans = models.PositiveSmallIntegerField(_("Remplacement courroie (années)"), null=True, blank=True)
     # Usage du véhicule : règles de TVA et de déductibilité (utilitaire / location : TVA sur toute la part pro)
     type_vehicule = models.CharField(_("Type de véhicule"), max_length=12, default="personnel", choices=[
         ("personnel", _("Personnel")), ("utilitaire", _("Utilitaire")), ("societe", _("Société")),

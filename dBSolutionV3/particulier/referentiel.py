@@ -196,6 +196,16 @@ def generations(nom_marque, nom_modele):
     return {"source": "catalogue", "elements": res}
 
 
+def _courroie(moteurs):
+    """Distribution du moteur thermique et préconisation constructeur de la courroie (km, années)."""
+    thermiques = [mo for mo in moteurs if (mo.carburant or "") != "ELEC"]
+    if not thermiques:
+        return {"distribution": "AUCUNE" if moteurs else "", "courroie_km": None, "courroie_ans": None}
+    mo = thermiques[0]
+    km, ans = mo.remplacement_courroie() if hasattr(mo, "remplacement_courroie") else (None, None)
+    return {"distribution": "" if mo.distribution == "NC" else (mo.distribution or ""), "courroie_km": km, "courroie_ans": ans}
+
+
 def variantes(nom_marque, nom_modele, cle):
     """Variantes (motorisations) d'une génération : libellé, puissance, énergie, années, portes, places,
     réservoir, batterie ; « version » = texte proposé pour le champ Version du véhicule."""
@@ -221,6 +231,7 @@ def variantes(nom_marque, nom_modele, cle):
                 "batterie": m.capacite_batterie,
                 "moteurs": [" ".join(str(x) for x in (mo.motoriste, mo.code_moteur) if x) for mo in moteurs],
                 "remarques": m.remarques or "",
+                **_courroie(moteurs),
             })
         res.sort(key=lambda x: (x["energie"] or "", x["puissance_ch"] or 0, x["libelle"]))
         return {"source": "referentiel", "elements": res}
