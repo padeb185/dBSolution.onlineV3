@@ -6,9 +6,11 @@ import '../achats/abonnement.dart';
 import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
+import '../widgets/champ_compte.dart';
 import '../widgets/champ_pays.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
+import '../widgets/saisie_montant.dart';
 import 'formules_ecran.dart';
 
 Map<String, String> get regimesTvaVente => {
@@ -54,7 +56,8 @@ class VenteEcran extends StatefulWidget {
 
 class _VenteEcranState extends State<VenteEcran> {
   static const _textes = [
-    'kilometrage_vente', 'vendeur_nom', 'vendeur_adresse', 'vendeur_tva', 'acheteur_nom', 'acheteur_adresse',
+    'kilometrage_vente', 'vendeur_nom', 'vendeur_adresse', 'vendeur_tva', 'vendeur_compte', 'vendeur_bic',
+    'acheteur_nom', 'acheteur_adresse',
     'acheteur_tva', 'acheteur_email', 'acheteur_telephone', 'montant_saisi', 'taux_tva', 'pourcentage_taxable',
     'frais_vente', 'nombre_cles', 'etat_vehicule', 'garantie_mois', 'remarques',
   ];
@@ -109,7 +112,9 @@ class _VenteEcranState extends State<VenteEcran> {
         final valeur = source[n];
         _c[n]!.text = n == 'kilometrage_vente' && valeur != null
             ? _u.depuisKm(enDouble(valeur) ?? 0).round().toString()
-            : _texte(valeur);
+            : (n == 'montant_saisi' || n == 'frais_vente')
+                ? texteMontant(valeur)
+                : _texte(valeur);
       }
       if (vente == null) {
         _c['nombre_cles']!.text = '2';
@@ -138,7 +143,8 @@ class _VenteEcranState extends State<VenteEcran> {
     String? n(String c) => _c[c]!.text.trim().isEmpty ? null : _c[c]!.text.trim().replaceAll(',', '.');
     final km = double.tryParse(n('kilometrage_vente') ?? '');
     return {
-      for (final c in const ['vendeur_nom', 'vendeur_adresse', 'vendeur_tva', 'acheteur_nom', 'acheteur_adresse',
+      for (final c in const ['vendeur_nom', 'vendeur_adresse', 'vendeur_tva', 'vendeur_compte', 'vendeur_bic',
+        'acheteur_nom', 'acheteur_adresse',
         'acheteur_tva', 'acheteur_email', 'acheteur_telephone', 'etat_vehicule', 'remarques'])
         c: _c[c]!.text.trim(),
       'kilometrage_vente': km == null ? null : _u.versKm(km).round(),
@@ -221,6 +227,7 @@ class _VenteEcranState extends State<VenteEcran> {
           controller: _c[nom],
           enabled: !_vendue,
           keyboardType: clavier,
+          inputFormatters: formateursMontant(nom, suffixe),
           maxLines: lignes,
           decoration: InputDecoration(
             labelText: libelle,
@@ -534,6 +541,15 @@ class _VenteEcranState extends State<VenteEcran> {
                 _titre(t('Paiement')),
                 _choix('mode_paiement', t('Mode de paiement'),
                     {'virement': t('Virement'), 'especes': t('Espèces'), 'autre': t('Autre')}),
+                if (_v['mode_paiement'] == 'virement')
+                  ChampCompteBancaire(
+                    compte: _c['vendeur_compte']!,
+                    bic: _c['vendeur_bic']!,
+                    libelle: t('Compte du vendeur pour le virement'),
+                    erreurCompte: _erreurs['vendeur_compte'],
+                    erreurBic: _erreurs['vendeur_bic'],
+                    actif: !_vendue,
+                  ),
                 _date('date_paiement', t('Date du paiement')),
                 _titre(t('Documents remis')),
                 for (final d in documentsVente.entries)

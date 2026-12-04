@@ -182,6 +182,13 @@ class CarteSerializer(VehiculeChampMixin, serializers.ModelSerializer):
             raise serializers.ValidationError(_("Indiquez les 4 derniers chiffres de la carte."))
         return v
 
+    def validate_reseau(self, v):
+        from core.paiement import CODES_RESEAUX
+        v = (v or "").strip().lower()
+        if v and v not in CODES_RESEAUX:
+            raise serializers.ValidationError(_("Réseau de carte inconnu."))
+        return v
+
 
 class EntretienSerializer(VehiculeChampMixin, FichierMixin, serializers.ModelSerializer):
     fichiers = {"facture": "api_particulier:entretien-facture"}
@@ -435,8 +442,36 @@ class TrainPneusSerializer(VehiculeChampMixin, serializers.ModelSerializer):
         return data
 
 
-class VenteSerializer(serializers.ModelSerializer):
+class CompteBancaireMixin:
+    """Comptes bancaires (champ compte → champ BIC) : IBAN, ou compte hors IBAN (États-Unis, Canada, Mexique,
+    Argentine, Chine…) précédé du code pays ou rattaché au pays du BIC ; enregistrés sous forme normalisée."""
+    comptes_bancaires = {}
+
+    def valider_comptes(self, attrs):
+        from core.paiement import analyser_compte, erreur_bic, normaliser_bic
+        erreurs = {}
+        for champ_compte, champ_bic in self.comptes_bancaires.items():
+            if champ_bic in attrs:
+                bic = normaliser_bic(attrs[champ_bic])
+                message = erreur_bic(bic)
+                if message:
+                    erreurs[champ_bic] = [str(message)]
+                attrs[champ_bic] = bic
+            if attrs.get(champ_compte):
+                bic = attrs.get(champ_bic, getattr(self.instance, champ_bic, "") if self.instance else "")
+                r = analyser_compte(attrs[champ_compte], bic=bic)
+                if r["erreur"]:
+                    erreurs[champ_compte] = [str(r["erreur"])]
+                else:
+                    attrs[champ_compte] = r["normalise"]
+        if erreurs:
+            raise serializers.ValidationError(erreurs)
+        return attrs
+
+
+class VenteSerializer(CompteBancaireMixin, serializers.ModelSerializer):
     """Vente du véhicule ; prix HTVA / TVA / TVAC calculés par le serveur."""
+    comptes_bancaires = {"vendeur_compte": "vendeur_bic"}
 
     class Meta:
         model = VenteParticulier
@@ -446,13 +481,17 @@ class VenteSerializer(serializers.ModelSerializer):
     def validate_acheteur_pays(self, v):
         return valider_pays(v) if v else ""
 
+    def validate(self, attrs):
+        return self.valider_comptes(super().validate(attrs))
 
-class LocationSerializer(VehiculeChampMixin, serializers.ModelSerializer):
+
+class LocationSerializer(CompteBancaireMixin, VehiculeChampMixin, serializers.ModelSerializer):
     """Location entre particuliers ; calculs (jours, montant, km supplémentaires, caution à rendre), alertes
     et étapes possibles fournis par le serveur (location.py)."""
     statut_libelle = serializers.CharField(source="get_statut_display", read_only=True)
     etat = serializers.SerializerMethodField()
     vehicule_libelle = serializers.SerializerMethodField()
+    comptes_bancaires = {"loueur_compte": "loueur_bic"}
 
     class Meta:
         model = LocationParticulier
@@ -485,4 +524,4 @@ class LocationSerializer(VehiculeChampMixin, serializers.ModelSerializer):
                 {"km_retour": _("Le kilométrage au retour est inférieur au kilométrage au départ.")})
         if inst is not None and "vehicule" in data and data["vehicule"] != inst.vehicule:
             raise serializers.ValidationError({"vehicule": _("Le véhicule d'une location ne peut pas être changé.")})
-        return data
+        return self.valider_comptes(data)

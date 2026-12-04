@@ -197,6 +197,8 @@ class CarteCarburantParticulier(models.Model):
                                    help_text=_("TotalEnergies, Shell, Ionity, employeur…"))
     type_carte = models.CharField(_("Type"), max_length=10, choices=TypeCarte.choices, default=TypeCarte.CARBURANT)
     numero_fin = models.CharField(_("4 derniers chiffres"), max_length=4, blank=True)
+    # Réseau (Visa, Mastercard, carte carburant…) : numéro complet contrôlé sur l'appareil, jamais envoyé
+    reseau = models.CharField(_("Réseau"), max_length=20, blank=True)
     vehicule = models.ForeignKey(Vehicule, on_delete=models.SET_NULL, null=True, blank=True,
                                  related_name="cartes_carburant", verbose_name=_("Véhicule attribué"),
                                  help_text=_("Vide : carte utilisable pour tous vos véhicules."))
@@ -915,6 +917,11 @@ class VenteParticulier(models.Model):
     vendeur_nom = models.CharField(_("Nom du vendeur"), max_length=255, blank=True)
     vendeur_adresse = models.TextField(_("Adresse du vendeur"), blank=True)
     vendeur_tva = models.CharField(_("N° de TVA du vendeur"), max_length=30, blank=True)
+    # Compte du vendeur pour un paiement par virement : IBAN ou compte hors IBAN (US, CA, MX, CN…)
+    vendeur_compte = models.CharField(_("Compte bancaire du vendeur"), max_length=40, blank=True,
+                                      help_text=_("IBAN, ou code pays devant un compte hors IBAN "
+                                                  "(US 021000021 123456789)."))
+    vendeur_bic = models.CharField(_("BIC du vendeur"), max_length=11, blank=True)
     # Acheteur
     acheteur_type = models.CharField(_("Type d'acheteur"), max_length=15, default="particulier",
                                      choices=[("particulier", _("Particulier")), ("professionnel", _("Professionnel"))])
@@ -1021,6 +1028,11 @@ class LocationParticulier(models.Model):
     loueur_adresse = models.TextField(_("Adresse du loueur"), blank=True)
     loueur_telephone = models.CharField(_("Téléphone du loueur"), max_length=30, blank=True)
     loueur_email = models.EmailField(_("Email du loueur"), blank=True)
+    # Compte du loueur pour le paiement et la caution par virement : IBAN ou compte hors IBAN (US, CA, MX, CN…)
+    loueur_compte = models.CharField(_("Compte bancaire du loueur"), max_length=40, blank=True,
+                                     help_text=_("IBAN, ou code pays devant un compte hors IBAN "
+                                                 "(US 021000021 123456789)."))
+    loueur_bic = models.CharField(_("BIC du loueur"), max_length=11, blank=True)
     # Locataire (conducteur principal)
     locataire_nom = models.CharField(_("Nom et prénom du locataire"), max_length=255, blank=True)
     locataire_adresse = models.TextField(_("Adresse du locataire"), blank=True)

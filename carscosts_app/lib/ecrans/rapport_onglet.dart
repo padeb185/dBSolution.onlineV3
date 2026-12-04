@@ -349,12 +349,7 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
       Text(t('Par carburant'), style: Theme.of(context).textTheme.titleSmall),
       for (final g in c['par_type'] as List)
         _ligne('${carburants[g['code']] ?? g['code']} · ${g['nombre']}', euros(g['montant'])),
-      if ((c['par_pays'] as List).length > 1 || (c['par_pays'] as List).any((p) => p['pays'] != widget.vehicule['pays_immatriculation'])) ...[
-        const SizedBox(height: 8),
-        Text(t('Par pays (TVA)'), style: Theme.of(context).textTheme.titleSmall),
-        for (final p in c['par_pays'] as List)
-          _ligne('${paysImmatriculation[p['pays']] ?? p['pays']}', '${euros(p['montant'])} · ${t('TVA')} ${euros(p['tva'])}'),
-      ],
+      ..._tvaParPays(c['par_pays'] as List? ?? [], (q) => '${nombre(_u.depuisQuantite(q, type))} $unite'),
     ]));
   }
 
@@ -371,6 +366,7 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
           final v = _u.consommation(conso, 'kWh');
           return '${nombre(v.$1)} ${v.$2}';
         }()),
+      if ((enDouble(e['total_tva']) ?? 0) > 0) _ligne(t('dont TVA'), euros(e['total_tva'])),
       const SizedBox(height: 12),
       _graphiqueBarres([for (final m in e['par_mois'] as List) (m['mois'] as String, enDouble(m['montant']) ?? 0)],
           _couleurs['electricite']!, euros: true),
@@ -378,7 +374,70 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
       Text(t('Par lieu de recharge'), style: Theme.of(context).textTheme.titleSmall),
       for (final g in e['par_type'] as List)
         _ligne('${lieuxRecharge[g['code']] ?? t('Autre')} · ${nombre(g['quantite'])} kWh', euros(g['montant'])),
+      ..._tvaParPays(e['par_pays'] as List? ?? [], (q) => '${nombre(q)} kWh'),
     ]));
+  }
+
+  static const _palettePays = [
+    Color(0xFF2563EB), Color(0xFFF59E0B), Color(0xFF10B981), Color(0xFFEF4444),
+    Color(0xFF8B5CF6), Color(0xFF06B6D4), Color(0xFFEC4899), Color(0xFF64748B),
+  ];
+
+  /// TVA par pays de la station / de la recharge (comme dBSolution) : camembert de la TVA
+  /// et, par pays, montant TVAC, quantité, TVA et taux moyen.
+  List<Widget> _tvaParPays(List parPays, String Function(double) quantite) {
+    final lignes = [for (final p in parPays) Map<String, dynamic>.from(p as Map)];
+    if (lignes.isEmpty) return const [];
+    final totalTva = lignes.fold<double>(0, (s, p) => s + (enDouble(p['tva']) ?? 0));
+    return [
+      const SizedBox(height: 12),
+      Text(t('Par pays (TVA)'), style: Theme.of(context).textTheme.titleSmall),
+      const SizedBox(height: 8),
+      if (totalTva > 0 && lignes.length > 1)
+        SizedBox(
+          height: 160,
+          child: PieChart(PieChartData(
+            sectionsSpace: 2,
+            centerSpaceRadius: 36,
+            sections: [
+              for (var i = 0; i < lignes.length; i++)
+                PieChartSectionData(
+                  value: enDouble(lignes[i]['tva']) ?? 0,
+                  color: _palettePays[i % _palettePays.length],
+                  radius: 40,
+                  title: (enDouble(lignes[i]['tva']) ?? 0) * 100 / totalTva >= 8 ? '${lignes[i]['pays']}' : '',
+                  titleStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white),
+                ),
+            ],
+          )),
+        ),
+      for (var i = 0; i < lignes.length; i++) () {
+        final p = lignes[i];
+        final tva = enDouble(p['tva']) ?? 0, montant = enDouble(p['montant']) ?? 0;
+        final htva = montant - tva;
+        final taux = htva > 0 && tva > 0 ? tva * 100 / htva : null;
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(children: [
+            Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(color: _palettePays[i % _palettePays.length], shape: BoxShape.circle)),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(paysImmatriculation[p['pays']] ?? '${p['pays']}'),
+                Text(
+                    '${euros(montant)} · ${quantite(enDouble(p['quantite']) ?? 0)}'
+                    '${taux == null ? '' : ' · ${nombre(taux, decimales: (taux - taux.round()).abs() < 0.05 ? 0 : 1)} %'}',
+                    style: Theme.of(context).textTheme.bodySmall),
+              ]),
+            ),
+            Text('${t('TVA')} ${euros(tva)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+          ]),
+        );
+      }(),
+    ];
   }
 
   // ------------------------------------------------------------------ Financement

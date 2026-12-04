@@ -6,9 +6,11 @@ import '../achats/abonnement.dart';
 import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
+import '../widgets/champ_compte.dart';
 import '../widgets/champ_pays.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
+import '../widgets/saisie_montant.dart';
 import 'formules_ecran.dart';
 
 Map<String, String> get statutsLocation => {
@@ -202,7 +204,7 @@ class LocationEcran extends StatefulWidget {
 
 class _LocationEcranState extends State<LocationEcran> {
   static const _textes = [
-    'numero', 'loueur_nom', 'loueur_adresse', 'loueur_telephone', 'loueur_email',
+    'numero', 'loueur_nom', 'loueur_adresse', 'loueur_telephone', 'loueur_email', 'loueur_compte', 'loueur_bic',
     'locataire_nom', 'locataire_adresse', 'locataire_telephone', 'locataire_email', 'locataire_piece_identite',
     'locataire_permis_numero', 'conducteurs_additionnels', 'lieu_depart', 'lieu_retour',
     'prix', 'km_inclus', 'prix_km_supplementaire', 'caution', 'assurance_assureur', 'assurance_police', 'franchise',
@@ -274,9 +276,13 @@ class _LocationEcranState extends State<LocationEcran> {
     'prix', 'prix_km_supplementaire', 'caution', 'franchise', 'nombre_cles', 'frais_supplementaires', 'retenue_caution',
   };
 
+  /// Montants en € saisis à deux décimales (9 6 1 9 → 96,19)
+  static const _montants = {'prix', 'caution', 'franchise', 'frais_supplementaires', 'retenue_caution'};
+
   String _texte(String nom, dynamic v) {
     if (v == null) return '';
     if (_kms.contains(nom)) return _u.depuisKm(enDouble(v) ?? 0).round().toString();
+    if (_montants.contains(nom)) return texteMontant(v);
     final d = _numeriques.contains(nom) ? enDouble(v) : null;
     if (d == null) return v.toString();
     return d == d.roundToDouble() ? d.toInt().toString() : d.toString();
@@ -316,7 +322,7 @@ class _LocationEcranState extends State<LocationEcran> {
     return {
       'vehicule': widget.vehicule['id'],
       for (final c in const ['numero', 'loueur_nom', 'loueur_adresse', 'loueur_telephone', 'loueur_email',
-        'locataire_nom', 'locataire_adresse', 'locataire_telephone', 'locataire_email', 'locataire_piece_identite',
+        'loueur_compte', 'loueur_bic', 'locataire_nom', 'locataire_adresse', 'locataire_telephone', 'locataire_email', 'locataire_piece_identite',
         'locataire_permis_numero', 'conducteurs_additionnels', 'lieu_depart', 'lieu_retour', 'assurance_assureur',
         'assurance_police', 'etat_depart', 'dommages_depart', 'etat_retour', 'dommages_retour',
         'conditions_generales', 'remarques'])
@@ -411,6 +417,7 @@ class _LocationEcranState extends State<LocationEcran> {
           controller: _c[nom],
           enabled: actif && !_verrouille,
           keyboardType: clavier,
+          inputFormatters: _montants.contains(nom) ? formateursMontant(nom, suffixe) : null,
           minLines: lignes > 1 ? 2 : 1,
           maxLines: lignes,
           decoration: InputDecoration(
@@ -632,6 +639,14 @@ class _LocationEcranState extends State<LocationEcran> {
                 _champ('loueur_adresse', t('Adresse'), lignes: 3),
                 _champ('loueur_telephone', t('Téléphone'), clavier: TextInputType.phone),
                 _champ('loueur_email', t('Email'), clavier: TextInputType.emailAddress),
+                ChampCompteBancaire(
+                  compte: _c['loueur_compte']!,
+                  bic: _c['loueur_bic']!,
+                  libelle: t('Compte pour les virements (location, caution)'),
+                  erreurCompte: _erreurs['loueur_compte'],
+                  erreurBic: _erreurs['loueur_bic'],
+                  actif: !_verrouille,
+                ),
               ], sousTitre: _c['loueur_nom']!.text),
               _section(t('Locataire'), Icons.badge, [
                 _champ('locataire_nom', t('Nom et prénom du locataire')),

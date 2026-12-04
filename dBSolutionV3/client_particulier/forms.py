@@ -8,7 +8,7 @@ from .models import ClientParticulier
 
 
 def luhn_check(card_number: str) -> bool:
-    """Vérifie si un numéro de carte est valide selon Luhn"""
+    """Vérifie si un numéro de carte est valide selon Luhn (voir core.paiement pour le contrôle complet)."""
     # Nettoyage
     card_number = card_number.replace(" ", "").replace("-", "")
     if not card_number.isdigit() or len(card_number) < 12:
@@ -233,15 +233,12 @@ class ClientParticulierForm(forms.ModelForm):
         if not value:
             return None
 
-        value = str(value).replace(" ", "").replace("-", "")
-
-        if not value.isdigit():
-            raise forms.ValidationError("Numéro de carte invalide")
-
-        if not luhn_check(value):
-            raise forms.ValidationError("Numéro de carte invalide (Luhn)")
-
-        return value
+        # Réseau (Visa, Mastercard, Amex, UnionPay, Mir, RuPay…), longueur du réseau et clé de Luhn
+        from core.paiement import analyser_carte
+        r = analyser_carte(value)
+        if r["erreur"]:
+            raise forms.ValidationError(r["erreur"])
+        return r["numero"]
 
     def clean_numero_compte(self):
         # IBAN : nettoyage (sans espaces, majuscules), longueur du pays et clé mod 97

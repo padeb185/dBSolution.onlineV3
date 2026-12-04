@@ -456,3 +456,14 @@ class ProprietaireForm(forms.ModelForm):
         # IBAN : nettoyage (sans espaces, majuscules), longueur du pays et clé mod 97
         from core.iban import nettoyer_iban_formulaire
         return nettoyer_iban_formulaire(self.cleaned_data.get("numero_compte"))
+
+    def clean_numero_carte_bancaire(self):
+        # Réseau (Visa, Mastercard, Amex, UnionPay, Mir, RuPay…), longueur du réseau et clé de Luhn
+        from core.paiement import analyser_carte
+        valeur = self.cleaned_data.get("numero_carte_bancaire")
+        if not valeur:
+            return valeur
+        r = analyser_carte(valeur)
+        if r["erreur"]:
+            raise forms.ValidationError(r["erreur"])
+        return r["numero"]

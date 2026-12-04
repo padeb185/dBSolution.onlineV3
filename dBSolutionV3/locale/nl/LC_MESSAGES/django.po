@@ -87189,3 +87189,172 @@ msgstr "Gepersonaliseerd (%(min)d tot %(max)d tekens: A-Z, 0-9)"
 #, python-format
 msgid "Plaque personnalisée : de %(min)d à %(max)d caractères, lettres A-Z et chiffres uniquement."
 msgstr "Gepersonaliseerde plaat: %(min)d tot %(max)d tekens, alleen letters A-Z en cijfers."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: core/paiement.py
+msgid "Carte carburant"
+msgstr "Tankkaart"
+
+#: core/paiement.py
+msgid "routing number (9 chiffres) puis numéro de compte (4 à 17 chiffres), ex. 021000021 123456789"
+msgstr "routing number (9 cijfers) en daarna rekeningnummer (4 tot 17 cijfers), bv. 021000021 123456789"
+
+#: core/paiement.py
+msgid "transit (5 chiffres), institution (3) et compte (7 à 12), ex. 12345-003-1234567"
+msgstr "transit (5 cijfers), instelling (3) en rekening (7 tot 12), bv. 12345-003-1234567"
+
+#: core/paiement.py
+msgid "CLABE de 18 chiffres"
+msgstr "CLABE van 18 cijfers"
+
+#: core/paiement.py
+msgid "CBU ou CVU de 22 chiffres"
+msgstr "CBU of CVU van 22 cijfers"
+
+#: core/paiement.py
+msgid "numéro de compte de 8 à 34 chiffres"
+msgstr "rekeningnummer van 8 tot 34 cijfers"
+
+#: core/paiement.py
+msgid "Numéro de carte vide."
+msgstr "Kaartnummer is leeg."
+
+#: core/paiement.py
+msgid "Un BIC compte 8 ou 11 caractères : 4 lettres (banque), 2 lettres (pays), 2 caractères (ville) et éventuellement 3 (agence)."
+msgstr "Een BIC telt 8 of 11 tekens: 4 letters (bank), 2 letters (land), 2 tekens (plaats) en eventueel 3 (kantoor)."
+
+#: core/paiement.py
+msgid "numéro de compte (4 à 34 caractères) et BIC de la banque"
+msgstr "rekeningnummer (4 tot 34 tekens) en BIC van de bank"
+
+#: core/paiement.py
+msgid "Code pays inconnu au début du numéro de compte."
+msgstr "Onbekende landcode aan het begin van het rekeningnummer."
+
+#: core/paiement.py
+msgid "Le numéro de compte compte 4 à 34 caractères."
+msgstr "Het rekeningnummer telt 4 tot 34 tekens."
+
+#: core/paiement.py
+msgid "Le code CNAPS compte 12 chiffres."
+msgstr "De CNAPS-code telt 12 cijfers."
+
+#: core/paiement.py
+msgid "Un numéro de carte ne contient que des chiffres."
+msgstr "Een kaartnummer bevat alleen cijfers."
+
+#: core/paiement.py
+#, python-format
+msgid "IBAN de %(n)s caractères (%(pays)s + 2 chiffres de contrôle…)"
+msgstr "IBAN van %(n)s tekens (%(pays)s + 2 controlecijfers…)"
+
+#: core/paiement.py
+#, python-format
+msgid "Les comptes de ce pays s'indiquent en IBAN : %(format)s."
+msgstr "Rekeningen in dit land worden als IBAN opgegeven: %(format)s."
+
+#: core/paiement.py
+msgid "Routing number ABA incorrect (9 chiffres, clé 3-7-1) : vérifiez les chiffres."
+msgstr "Onjuist ABA-routing number (9 cijfers, controle 3-7-1): controleer de cijfers."
+
+#: core/paiement.py
+msgid "Compte canadien : transit (5 chiffres), institution (3) puis compte, ex. 12345-003-1234567."
+msgstr "Canadese rekening: transit (5 cijfers), instelling (3) en dan rekening, bv. 12345-003-1234567."
+
+#: core/paiement.py
+msgid "Le numéro de compte chinois compte 8 à 34 chiffres."
+msgstr "Een Chinees rekeningnummer telt 8 tot 34 cijfers."
+
+#: core/paiement.py
+msgid "Indiquez un IBAN, ou le code pays devant un compte hors IBAN (ex. US 021000021 123456789, CA 12345-003-1234567, MX + CLABE)."
+msgstr "Geef een IBAN op, of de landcode vóór een rekening zonder IBAN (bv. US 021000021 123456789, CA 12345-003-1234567, MX + CLABE)."
+
+#: core/paiement.py
+#, python-format
+msgid "La CLABE compte 18 chiffres (%(saisi)s saisis)."
+msgstr "Een CLABE telt 18 cijfers (%(saisi)s ingevoerd)."
+
+#: core/paiement.py
+msgid "CLABE incorrecte (chiffre de contrôle) : vérifiez les chiffres saisis."
+msgstr "Onjuiste CLABE (controlecijfer): controleer de ingevoerde cijfers."
+
+#: core/paiement.py
+#, python-format
+msgid "Le CBU / CVU compte 22 chiffres (%(saisi)s saisis)."
+msgstr "Een CBU / CVU telt 22 cijfers (%(saisi)s ingevoerd)."
+
+#: core/paiement.py
+msgid "CBU / CVU incorrect (chiffres de contrôle) : vérifiez les chiffres saisis."
+msgstr "Onjuiste CBU / CVU (controlecijfers): controleer de ingevoerde cijfers."
+
+#: core/paiement.py
+#, python-format
+msgid "Une carte %(reseau)s compte %(attendu)s chiffres (%(saisi)s saisis)."
+msgstr "Een %(reseau)s-kaart telt %(attendu)s cijfers (%(saisi)s ingevoerd)."
+
+#: core/paiement.py
+#, python-format
+msgid "Le numéro de compte américain compte 4 à 17 chiffres (%(saisi)s saisis)."
+msgstr "Een Amerikaans rekeningnummer telt 4 tot 17 cijfers (%(saisi)s ingevoerd)."
+
+#: core/paiement.py
+#, python-format
+msgid "Le numéro de compte canadien compte 7 à 12 chiffres (%(saisi)s saisis)."
+msgstr "Een Canadees rekeningnummer telt 7 tot 12 cijfers (%(saisi)s ingevoerd)."
+
+#: core/paiement.py
+#, python-format
+msgid "Un numéro de carte compte 12 à 19 chiffres (%(saisi)s saisis)."
+msgstr "Een kaartnummer telt 12 tot 19 cijfers (%(saisi)s ingevoerd)."
+
+#: core/paiement.py
+msgid "Numéro de carte incorrect (clé de Luhn) : vérifiez les chiffres saisis."
+msgstr "Onjuist kaartnummer (Luhn-controle): controleer de ingevoerde cijfers."
+
+#: fuel/models.py particulier/models.py
+msgid "Réseau"
+msgstr "Netwerk"
+
+#: fuel/cartes.py
+msgid "Numéro complet (contrôle)"
+msgstr "Volledig nummer (controle)"
+
+#: fuel/cartes.py
+msgid "Facultatif : réseau, longueur et clé de Luhn contrôlés, puis seuls les 4 derniers chiffres et le réseau sont enregistrés. Le numéro complet n'est jamais conservé."
+msgstr "Optioneel: netwerk, lengte en Luhn-controle worden nagekeken; daarna worden alleen de laatste 4 cijfers en het netwerk bewaard. Het volledige nummer wordt nooit bewaard."
+
+#: particulier/models.py
+msgid "Compte bancaire du vendeur"
+msgstr "Bankrekening van de verkoper"
+
+#: particulier/models.py
+msgid "BIC du vendeur"
+msgstr "BIC van de verkoper"
+
+#: particulier/models.py
+msgid "Compte bancaire du loueur"
+msgstr "Bankrekening van de verhuurder"
+
+#: particulier/models.py
+msgid "BIC du loueur"
+msgstr "BIC van de verhuurder"
+
+#: particulier/models.py
+msgid "IBAN, ou code pays devant un compte hors IBAN (US 021000021 123456789)."
+msgstr "IBAN, of landcode vóór een rekening zonder IBAN (US 021000021 123456789)."
+
+#: particulier/api/serializers.py
+msgid "Réseau de carte inconnu."
+msgstr "Onbekend kaartnetwerk."
+
+#: compta/forms.py
+msgid "IBAN ou numéro de compte"
+msgstr "IBAN of rekeningnummer"
+
+#: compta/forms.py
+msgid "Hors IBAN (États-Unis, Canada, Mexique, Argentine, Chine…) : code pays devant le numéro, ou BIC de la banque. Ex. US 021000021 123456789, CA 12345-003-1234567."
+msgstr "Zonder IBAN (Verenigde Staten, Canada, Mexico, Argentinië, China…): landcode vóór het nummer, of BIC van de bank. Bv. US 021000021 123456789, CA 12345-003-1234567."
+
+#: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
+msgid "Virement sur le compte"
+msgstr "Overschrijving op rekening"

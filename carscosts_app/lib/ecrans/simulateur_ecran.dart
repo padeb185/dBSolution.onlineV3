@@ -8,6 +8,7 @@ import '../api/session.dart';
 import '../l10n/langue.dart';
 import '../modeles/ressources.dart';
 import '../widgets/format.dart';
+import '../widgets/saisie_montant.dart';
 import 'formules_ecran.dart';
 
 /// Ouvre le simulateur d'achat (formule Bronze minimum).
@@ -40,7 +41,7 @@ class _SimulateurEcranState extends State<SimulateurEcran> {
   };
 
   final Map<String, TextEditingController> _c = {
-    for (final n in _champs) n: TextEditingController(text: _defauts[n] ?? ''),
+    for (final n in _champs) n: TextEditingController(text: n == 'apport' ? texteMontant(_defauts[n]) : _defauts[n] ?? ''),
   };
   String _pays = 'BE';
   String _region = 'wallonie';
@@ -99,6 +100,7 @@ class _SimulateurEcranState extends State<SimulateurEcran> {
         child: TextField(
           controller: _c[nom],
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: formateursMontant(nom, suffixe),
           decoration: InputDecoration(
               labelText: libelle, suffixText: suffixe, helperText: aide, helperMaxLines: 2,
               border: const OutlineInputBorder(), isDense: true),
@@ -130,7 +132,7 @@ class _SimulateurEcranState extends State<SimulateurEcran> {
 
   /// Imposer un montant (ex. taxe lue sur le calculateur officiel) ; vide : montant calculé.
   Future<void> _imposer(String code, String libelle, dynamic actuel) async {
-    final ctrl = TextEditingController(text: _forces[code] ?? '${enDouble(actuel) ?? ''}');
+    final ctrl = TextEditingController(text: texteMontant(_forces[code] ?? actuel));
     final choix = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -142,6 +144,7 @@ class _SimulateurEcranState extends State<SimulateurEcran> {
             controller: ctrl,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: const [SaisieMontant()],
             decoration: const InputDecoration(suffixText: '€', border: OutlineInputBorder()),
           ),
         ]),

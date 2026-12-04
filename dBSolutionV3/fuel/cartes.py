@@ -57,6 +57,13 @@ def verifier_carte(form, famille):
 
 
 class CarteCarburantForm(forms.ModelForm):
+    numero_complet = forms.CharField(
+        label=_("Numéro complet (contrôle)"), required=False, max_length=30,
+        widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "off", "placeholder": "7002 1234 5678 9012"}),
+        help_text=_("Facultatif : réseau, longueur et clé de Luhn contrôlés, puis seuls les 4 derniers chiffres "
+                    "et le réseau sont enregistrés. Le numéro complet n'est jamais conservé."))
+    field_order = ["nom", "fournisseur", "type_carte", "numero_complet", "numero_fin"]
+
     class Meta:
         model = CarteCarburant
         fields = ["nom", "fournisseur", "type_carte", "numero_fin", "voiture_exemplaire", "titulaire",
@@ -97,8 +104,22 @@ class CarteCarburantForm(forms.ModelForm):
             raise forms.ValidationError(_("Indiquez exactement les 4 derniers chiffres."))
         return n
 
+    def clean_numero_complet(self):
+        from core.paiement import analyser_carte
+        brut = (self.cleaned_data.get("numero_complet") or "").strip()
+        if not brut:
+            return ""
+        r = analyser_carte(brut)
+        if r["erreur"]:
+            raise forms.ValidationError(r["erreur"])
+        self.instance.reseau = r["reseau"]
+        return r["fin"]          # le numéro complet ne quitte pas le formulaire
+
     def clean(self):
         cleaned = super().clean()
+        if cleaned.get("numero_complet"):
+            cleaned["numero_fin"] = cleaned["numero_complet"]
+            self.instance.numero_fin = cleaned["numero_complet"]
         if cleaned.get("mode_paiement") == "INSTANTANE":
             cleaned["delai_paiement_jours"] = 0
         return cleaned

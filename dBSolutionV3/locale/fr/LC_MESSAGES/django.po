@@ -84193,3 +84193,172 @@ msgstr ""
 #, python-format
 msgid "Plaque personnalisée : de %(min)d à %(max)d caractères, lettres A-Z et chiffres uniquement."
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: core/paiement.py
+msgid "Carte carburant"
+msgstr ""
+
+#: core/paiement.py
+msgid "routing number (9 chiffres) puis numéro de compte (4 à 17 chiffres), ex. 021000021 123456789"
+msgstr ""
+
+#: core/paiement.py
+msgid "transit (5 chiffres), institution (3) et compte (7 à 12), ex. 12345-003-1234567"
+msgstr ""
+
+#: core/paiement.py
+msgid "CLABE de 18 chiffres"
+msgstr ""
+
+#: core/paiement.py
+msgid "CBU ou CVU de 22 chiffres"
+msgstr ""
+
+#: core/paiement.py
+msgid "numéro de compte de 8 à 34 chiffres"
+msgstr ""
+
+#: core/paiement.py
+msgid "Numéro de carte vide."
+msgstr ""
+
+#: core/paiement.py
+msgid "Un BIC compte 8 ou 11 caractères : 4 lettres (banque), 2 lettres (pays), 2 caractères (ville) et éventuellement 3 (agence)."
+msgstr ""
+
+#: core/paiement.py
+msgid "numéro de compte (4 à 34 caractères) et BIC de la banque"
+msgstr ""
+
+#: core/paiement.py
+msgid "Code pays inconnu au début du numéro de compte."
+msgstr ""
+
+#: core/paiement.py
+msgid "Le numéro de compte compte 4 à 34 caractères."
+msgstr ""
+
+#: core/paiement.py
+msgid "Le code CNAPS compte 12 chiffres."
+msgstr ""
+
+#: core/paiement.py
+msgid "Un numéro de carte ne contient que des chiffres."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "IBAN de %(n)s caractères (%(pays)s + 2 chiffres de contrôle…)"
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "Les comptes de ce pays s'indiquent en IBAN : %(format)s."
+msgstr ""
+
+#: core/paiement.py
+msgid "Routing number ABA incorrect (9 chiffres, clé 3-7-1) : vérifiez les chiffres."
+msgstr ""
+
+#: core/paiement.py
+msgid "Compte canadien : transit (5 chiffres), institution (3) puis compte, ex. 12345-003-1234567."
+msgstr ""
+
+#: core/paiement.py
+msgid "Le numéro de compte chinois compte 8 à 34 chiffres."
+msgstr ""
+
+#: core/paiement.py
+msgid "Indiquez un IBAN, ou le code pays devant un compte hors IBAN (ex. US 021000021 123456789, CA 12345-003-1234567, MX + CLABE)."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "La CLABE compte 18 chiffres (%(saisi)s saisis)."
+msgstr ""
+
+#: core/paiement.py
+msgid "CLABE incorrecte (chiffre de contrôle) : vérifiez les chiffres saisis."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "Le CBU / CVU compte 22 chiffres (%(saisi)s saisis)."
+msgstr ""
+
+#: core/paiement.py
+msgid "CBU / CVU incorrect (chiffres de contrôle) : vérifiez les chiffres saisis."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "Une carte %(reseau)s compte %(attendu)s chiffres (%(saisi)s saisis)."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "Le numéro de compte américain compte 4 à 17 chiffres (%(saisi)s saisis)."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "Le numéro de compte canadien compte 7 à 12 chiffres (%(saisi)s saisis)."
+msgstr ""
+
+#: core/paiement.py
+#, python-format
+msgid "Un numéro de carte compte 12 à 19 chiffres (%(saisi)s saisis)."
+msgstr ""
+
+#: core/paiement.py
+msgid "Numéro de carte incorrect (clé de Luhn) : vérifiez les chiffres saisis."
+msgstr ""
+
+#: fuel/models.py particulier/models.py
+msgid "Réseau"
+msgstr ""
+
+#: fuel/cartes.py
+msgid "Numéro complet (contrôle)"
+msgstr ""
+
+#: fuel/cartes.py
+msgid "Facultatif : réseau, longueur et clé de Luhn contrôlés, puis seuls les 4 derniers chiffres et le réseau sont enregistrés. Le numéro complet n'est jamais conservé."
+msgstr ""
+
+#: particulier/models.py
+msgid "Compte bancaire du vendeur"
+msgstr ""
+
+#: particulier/models.py
+msgid "BIC du vendeur"
+msgstr ""
+
+#: particulier/models.py
+msgid "Compte bancaire du loueur"
+msgstr ""
+
+#: particulier/models.py
+msgid "BIC du loueur"
+msgstr ""
+
+#: particulier/models.py
+msgid "IBAN, ou code pays devant un compte hors IBAN (US 021000021 123456789)."
+msgstr ""
+
+#: particulier/api/serializers.py
+msgid "Réseau de carte inconnu."
+msgstr ""
+
+#: compta/forms.py
+msgid "IBAN ou numéro de compte"
+msgstr ""
+
+#: compta/forms.py
+msgid "Hors IBAN (États-Unis, Canada, Mexique, Argentine, Chine…) : code pays devant le numéro, ou BIC de la banque. Ex. US 021000021 123456789, CA 12345-003-1234567."
+msgstr ""
+
+#: particulier/templates/particulier/pdf_cession.html particulier/templates/particulier/pdf_location.html
+msgid "Virement sur le compte"
+msgstr ""

@@ -1,4 +1,4 @@
-{% load i18n %}<!DOCTYPE html>
+{% load i18n format_numbers %}<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
     @page { size: A4; margin: 14mm 12mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 9px; color: #666; } }
@@ -72,6 +72,7 @@
     <tr><th>{% trans "Kilomètres inclus" %}</th><td>{% if loc.km_inclus %}{{ loc.km_inclus }} km · {% trans "km supplémentaire" %} : {{ loc.prix_km_supplementaire|floatformat:"3g" }} €{% else %}{% trans "Kilométrage illimité" %}{% endif %}</td></tr>
     <tr><th>{% trans "Carburant / recharge" %}</th><td>{{ loc.get_regle_carburant_display }}</td></tr>
     <tr><th>{% trans "Caution" %}</th><td>{% if loc.caution_mode == "aucune" or not loc.caution %}{% trans "Pas de caution" %}{% else %}{{ loc.caution|floatformat:"2g" }} € ({{ loc.get_caution_mode_display }}){% endif %}</td></tr>
+    {% if loc.loueur_compte and loc.mode_paiement == "virement" or loc.loueur_compte and loc.caution_mode == "virement" %}<tr><th>{% trans "Virement sur le compte" %}</th><td>{{ loc.loueur_compte|format_iban }}{% if loc.loueur_bic %} · BIC {{ loc.loueur_bic }}{% endif %} · {{ loc.loueur_nom }}</td></tr>{% endif %}
     <tr><th>{% trans "Assurance" %}</th><td>{{ loc.assurance_assureur|default:"—" }}{% if loc.assurance_police %} · {% trans "police n°" %} {{ loc.assurance_police }}{% endif %}{% if loc.franchise is not None %} · {% trans "franchise" %} : {{ loc.franchise|floatformat:"2g" }} €{% endif %}</td></tr>
 </table>
 

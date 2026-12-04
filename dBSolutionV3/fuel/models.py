@@ -505,6 +505,8 @@ class CarteCarburant(models.Model):
     type_carte = models.CharField(_("Type"), max_length=10, choices=Type.choices, default=Type.CARBURANT)
     numero_fin = models.CharField(_("4 derniers chiffres"), max_length=4, blank=True,
                                   help_text=_("Seuls les 4 derniers chiffres sont enregistrés (sécurité)."))
+    # Réseau déduit du numéro complet contrôlé à la saisie (Visa, Mastercard, carte carburant…), jamais enregistré
+    reseau = models.CharField(_("Réseau"), max_length=20, blank=True)
     voiture_exemplaire = models.ForeignKey("voiture_exemplaire.VoitureExemplaire", on_delete=models.SET_NULL,
                                            null=True, blank=True, related_name="cartes_carburant",
                                            verbose_name=_("Véhicule attribué"),
@@ -536,6 +538,11 @@ class CarteCarburant(models.Model):
         verbose_name = _("Carte carburant / recharge")
         verbose_name_plural = _("Cartes carburant / recharge")
         ordering = ["-actif", "nom"]
+
+    @property
+    def reseau_libelle(self):
+        from core.paiement import libelle_reseau
+        return libelle_reseau(self.reseau)
 
     def __str__(self):
         fin = f" •••• {self.numero_fin}" if self.numero_fin else ""

@@ -319,7 +319,10 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
     def _proposition_vente(self, vehicule):
         u = self.request.user
         adresse = getattr(u, "adresse", None)
+        from ..location import dernier_compte
+        compte, bic = dernier_compte(u)
         return {"vendeur_nom": f"{u.prenom or ''} {u.nom or ''}".strip(),
+                "vendeur_compte": compte, "vendeur_bic": bic,
                 "vendeur_adresse": f"{adresse.rue} {adresse.numero}\n{adresse.code_postal} {adresse.ville}".strip()
                 if adresse else "",
                 "kilometrage_vente": vehicule.kilometrage_actuel,

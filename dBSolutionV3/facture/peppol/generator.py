@@ -217,7 +217,9 @@ def generate_peppol_invoice(facture):
     iban = re.sub(r"\s", "", getattr(societe, "iban", "") or "")
     if iban:
         moyen = cac(root, "PaymentMeans")
-        cbc(moyen, "PaymentMeansCode", "58" if iban[:2].isalpha() else "30")
+        # 58 : virement SEPA (IBAN) ; 30 : virement (compte hors IBAN, ex. US021000021-123456789)
+        from core.iban import LONGUEURS as PAYS_IBAN
+        cbc(moyen, "PaymentMeansCode", "58" if iban[:2] in PAYS_IBAN else "30")
         cbc(moyen, "PaymentID", facture.numero)
         compte = cac(moyen, "PayeeFinancialAccount")
         cbc(compte, "ID", iban)

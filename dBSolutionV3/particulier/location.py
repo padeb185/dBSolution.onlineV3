@@ -213,6 +213,20 @@ def numero_suivant(user, annee=None):
     return f"LOC-{annee}-{n:03d}"
 
 
+def dernier_compte(user):
+    """(compte, BIC) du dernier contrat de location ou de vente de l'utilisateur, ("", "") sinon."""
+    from .models import LocationParticulier, VenteParticulier
+    loc = (LocationParticulier.objects.filter(vehicule__proprietaire=user).exclude(loueur_compte="")
+           .order_by("-created_at").values_list("loueur_compte", "loueur_bic", "created_at").first())
+    vente = (VenteParticulier.objects.filter(vehicule__proprietaire=user).exclude(vendeur_compte="")
+             .order_by("-created_at").values_list("vendeur_compte", "vendeur_bic", "created_at").first())
+    candidats = [c for c in (loc, vente) if c]
+    if not candidats:
+        return "", ""
+    compte, bic, _quand = max(candidats, key=lambda c: c[2])
+    return compte, bic
+
+
 def proposition(user, vehicule):
     """Contrat type prérempli : véhicule, coordonnées du loueur (dernier contrat, sinon compte), assurance
     (dernier document « Assurance »), kilométrage actuel, conditions générales types."""
@@ -221,7 +235,8 @@ def proposition(user, vehicule):
                .exclude(loueur_nom="").order_by("-created_at").first())
     if dernier:
         loueur = {"loueur_nom": dernier.loueur_nom, "loueur_adresse": dernier.loueur_adresse,
-                  "loueur_telephone": dernier.loueur_telephone, "loueur_email": dernier.loueur_email}
+                  "loueur_telephone": dernier.loueur_telephone, "loueur_email": dernier.loueur_email,
+                  "loueur_compte": dernier.loueur_compte, "loueur_bic": dernier.loueur_bic}
     else:
         adresse = getattr(user, "adresse", None)
         loueur = {
@@ -230,6 +245,7 @@ def proposition(user, vehicule):
             if adresse else "",
             "loueur_telephone": getattr(user, "telephone", "") or "",
             "loueur_email": getattr(user, "email", "") or "",
+            **dict(zip(("loueur_compte", "loueur_bic"), dernier_compte(user))),
         }
     assurance = vehicule.documents.filter(type="assurance").order_by("-date_expiration").first()
     reprise = dernier if dernier and dernier.vehicule_id == vehicule.pk else None

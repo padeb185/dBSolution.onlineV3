@@ -15,7 +15,7 @@
         {% csrf_token %}
         <h2 class="text-lg font-semibold border-b pb-1">{% trans "Carte" %}</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {% for field in form %}{% if field.name in "nom fournisseur type_carte numero_fin voiture_exemplaire titulaire date_expiration plafond_journalier plafond_mensuel" %}
+            {% for field in form %}{% if field.name in "nom fournisseur type_carte numero_complet numero_fin voiture_exemplaire titulaire date_expiration plafond_journalier plafond_mensuel" %}
             <div>
                 <label class="block font-semibold mb-1" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}</label>
                 {{ field }}

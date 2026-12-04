@@ -79,6 +79,10 @@ class CompteTresorerieForm(_ComptesNationauxMixin, forms.ModelForm):
     def __init__(self, *args, pays=None, **kwargs):
         super().__init__(*args, **kwargs)
         self._preparer_comptes(pays)
+        self.fields["iban"].label = _("IBAN ou numéro de compte")
+        self.fields["iban"].help_text = _(
+            "Hors IBAN (États-Unis, Canada, Mexique, Argentine, Chine…) : code pays devant le numéro, "
+            "ou BIC de la banque. Ex. US 021000021 123456789, CA 12345-003-1234567.")
         if self.plan and self.plan["code"] == "SKR03":
             self.fields["compte_pcmn"].help_text = _(
                 "SKR03 : 1000 pour la caisse (1001, 1002… pour d'autres caisses), "
@@ -101,11 +105,20 @@ class CompteTresorerieForm(_ComptesNationauxMixin, forms.ModelForm):
                 self.fields[nom].help_text = _("Figé : le compte contient déjà des mouvements (GoBD).")
 
     def clean_iban(self):
+        # IBAN, ou compte hors IBAN (États-Unis, Canada, Mexique, Chine…) : pays saisi devant ou pris du BIC
         iban = self.cleaned_data.get("iban")
         if not iban:
             return ""
         from core.iban import nettoyer_iban_formulaire
-        return nettoyer_iban_formulaire(iban) or ""
+        return nettoyer_iban_formulaire(iban, bic=self.data.get(self.add_prefix("bic"))) or ""
+
+    def clean_bic(self):
+        from core.paiement import erreur_bic, normaliser_bic
+        bic = normaliser_bic(self.cleaned_data.get("bic"))
+        message = erreur_bic(bic)
+        if message:
+            raise forms.ValidationError(message)
+        return bic
 
     def clean_compte_pcmn(self):
         if self.ouverture_figee:

@@ -16,6 +16,7 @@ import '../widgets/champ_suggestions.dart';
 import '../widgets/logo_marque.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
+import '../widgets/saisie_montant.dart';
 import '../modeles/pays.dart';
 import '../modeles/plaques_regions.dart';
 import '../widgets/plaque.dart';
@@ -78,7 +79,8 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
     super.initState();
     final v = widget.vehicule ?? widget.prerempli ?? {};
     for (final n in _textes) {
-      _c[n] = TextEditingController(text: v[n]?.toString() ?? '');
+      _c[n] = TextEditingController(
+          text: n == 'prix_achat' || n == 'valeur_estimee' ? texteMontant(v[n]) : v[n]?.toString() ?? '');
     }
     _energie = (v['energie'] as String?) ?? 'essence';
     _typeVehicule = (v['type_vehicule'] as String?) ?? 'personnel';
@@ -294,6 +296,7 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
       child: TextFormField(
         controller: _c[nom],
         keyboardType: clavier,
+        inputFormatters: formateursMontant(nom, suffixe),
         textCapitalization: nom == 'vin' || nom == 'immatriculation' ? TextCapitalization.characters : TextCapitalization.sentences,
         decoration: InputDecoration(
           labelText: libelle + (obligatoire ? ' *' : ''),

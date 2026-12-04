@@ -4,6 +4,7 @@ import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../widgets/format.dart';
 import '../widgets/icone_couleur.dart';
+import 'paiement.dart';
 import 'pays.dart';
 
 /// Type de champ d'un formulaire générique.
@@ -615,7 +616,11 @@ Ressource get cartes => Ressource(
     Champ('actif', t('Active'), TypeChamp.booleen, parDefaut: true),
     Champ('remarques', t('Remarques'), TypeChamp.texte),
   ],
-  titreLigne: (c, u) => [c['nom'], if ((c['numero_fin'] ?? '').toString().isNotEmpty) '•••• ${c['numero_fin']}'].join(' '),
+  titreLigne: (c, u) => [
+    c['nom'],
+    if ((c['numero_fin'] ?? '').toString().isNotEmpty) '•••• ${c['numero_fin']}',
+    if (libelleReseau(c['reseau'] as String?).isNotEmpty) '(${libelleReseau(c['reseau'] as String?)})',
+  ].join(' '),
   sousTitreLigne: (c, u) => [
     typesCarte[c['type_carte']] ?? '',
     if ((c['fournisseur'] ?? '').toString().isNotEmpty) c['fournisseur'],

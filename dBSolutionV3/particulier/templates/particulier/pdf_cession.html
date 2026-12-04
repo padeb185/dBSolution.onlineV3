@@ -1,4 +1,4 @@
-{% load i18n %}<!DOCTYPE html>
+{% load i18n format_numbers %}<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
     @page { size: A4; margin: 15mm 12mm; }
@@ -58,7 +58,7 @@
     <tr><th>{% trans "Date de la vente" %}</th><td>{{ vente.date_vente|date:"d/m/Y" }}</td></tr>
     <tr><th>{% trans "Date et heure de livraison" %}</th><td>{% if vente.date_livraison %}{{ vente.date_livraison|date:"d/m/Y" }}{% endif %} ......... h .........</td></tr>
     <tr><th>{% trans "Prix" %}</th><td>{{ vente.prix_tvac|floatformat:"2g" }} €{% if tva_affichee %} ({% trans "TVA comprise" %} : {{ vente.montant_tva|floatformat:"2g" }} €){% elif vente.regime_tva != "PRIVE" %} ({{ vente.get_regime_tva_display }}){% endif %}</td></tr>
-    <tr><th>{% trans "Mode de paiement" %}</th><td>{{ vente.get_mode_paiement_display }}{% if vente.date_paiement %} – {{ vente.date_paiement|date:"d/m/Y" }}{% endif %}</td></tr>
+    <tr><th>{% trans "Mode de paiement" %}</th><td>{{ vente.get_mode_paiement_display }}{% if vente.date_paiement %} – {{ vente.date_paiement|date:"d/m/Y" }}{% endif %}{% if vente.mode_paiement == "virement" and vente.vendeur_compte %}<br>{% trans "Virement sur le compte" %} {{ vente.vendeur_compte|format_iban }}{% if vente.vendeur_bic %} · BIC {{ vente.vendeur_bic }}{% endif %}{% endif %}</td></tr>
     <tr><th>{% trans "Nombre de clés remises" %}</th><td>{{ vente.nombre_cles }}</td></tr>
     <tr><th>{% trans "Documents remis" %}</th><td>
         {% if vente.doc_certificat_immatriculation %}☑{% else %}☐{% endif %} {% trans "Certificat d'immatriculation" %}<br>

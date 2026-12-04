@@ -10,9 +10,11 @@ import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/ressources.dart';
 import '../modeles/tva.dart';
+import '../widgets/champ_compte.dart';
 import '../widgets/champ_pays.dart';
 import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
+import '../widgets/saisie_montant.dart';
 
 bool get estMobile => Platform.isIOS || Platform.isAndroid;
 
@@ -85,8 +87,10 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
 
   /// Valeur du serveur (km, litres) → texte dans l'unité du véhicule
   String _texteInitial(Champ c, dynamic existant) {
-    if (existant == null) return (c.parDefaut ?? '').toString();
+    final montant = formateursMontant(c.nom, c.suffixe) != null;
+    if (existant == null) return montant ? texteMontant(c.parDefaut) : (c.parDefaut ?? '').toString();
     final v = enDouble(existant);
+    if (montant && v != null) return texteMontant(v);
     if (v == null) return existant.toString();
     if (_estDistance(c) && _unites.miles) return _unites.depuisKm(v).round().toString();
     if (c.nom == 'quantite') {
@@ -112,6 +116,8 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
         _valeurs[c.nom] = existant ?? c.parDefaut;
       }
     }
+    // Carte : réseau (Visa, carte carburant…) déduit du numéro complet contrôlé sur l'appareil
+    if (widget.ressource.chemin == 'cartes') _valeurs['reseau'] = widget.element?['reseau'] ?? '';
     if (widget.ressource.champs.any((c) => c.nom == 'carburant') && _valeurs['carburant'] == null) {
       _valeurs['carburant'] = carburantParDefaut(widget.vehicule?['energie'] as String?);
     }
@@ -137,7 +143,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
     final p = lire(_textes['pieces']!), m = lire(_textes['main_oeuvre']!);
     if (p == null && m == null) return;
     final total = (p ?? 0) + (m ?? 0);
-    _textes['montant']!.text = total.toStringAsFixed(2);
+    _textes['montant']!.text = texteMontant(total);
   }
 
   /// Assurance : prime mensuelle → prime annuelle (× 12), prime annuelle → prime mensuelle (÷ 12).
@@ -301,6 +307,8 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
         donnees[c.nom] = _valeurs[c.nom];
       }
     }
+    // Carte : seuls les 4 derniers chiffres et le réseau partent au serveur (jamais le numéro complet)
+    if (widget.ressource.chemin == 'cartes') donnees['reseau'] = _valeurs['reseau'] ?? '';
     final chemin = _modification
         ? '${widget.ressource.chemin}/${widget.element!['id']}/'
         : '${widget.ressource.chemin}/';
@@ -388,6 +396,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
           keyboardType: c.type == TypeChamp.texte
               ? TextInputType.text
               : TextInputType.numberWithOptions(decimal: c.type == TypeChamp.decimal),
+          inputFormatters: c.type == TypeChamp.decimal ? formateursMontant(c.nom, c.suffixe) : null,
           validator: (v) => c.obligatoire && (v == null || v.trim().isEmpty) ? t('Champ obligatoire') : null,
         );
       case TypeChamp.date:
@@ -569,7 +578,18 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
             for (final c in r.champs)
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
-                child: c.nom == 'taux_tva'
+                child: c.nom == 'numero_fin' && r.chemin == 'cartes'
+                    ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        ChampControleCarte(
+                          reseauActuel: _valeurs['reseau'] as String?,
+                          onValide: (fin, reseau) {
+                            _textes['numero_fin']?.text = fin;
+                            setState(() => _valeurs['reseau'] = reseau);
+                          },
+                        ),
+                        _champ(c),
+                      ])
+                    : c.nom == 'taux_tva'
                     ? Column(crossAxisAlignment: CrossAxisAlignment.start,
                         children: [_champ(c), _ventilationTva(), _totauxMaintenance()])
                     : c.nom == 'montant' && r.champs.any((x) => x.nom == 'mode_paiement')

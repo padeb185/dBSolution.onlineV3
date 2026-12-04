@@ -6,6 +6,7 @@ import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../widgets/format.dart';
+import '../widgets/saisie_montant.dart';
 import 'formules_ecran.dart';
 
 /// Types d'achat d'un véhicule
@@ -72,6 +73,9 @@ class _FinancementEcranState extends State<FinancementEcran> {
     super.dispose();
   }
 
+  /// Montants en € saisis à deux décimales (9 6 1 9 → 96,19)
+  static const _montants = {'apport', 'montant_emprunte', 'mensualite', 'premier_loyer', 'valeur_residuelle'};
+
   String _texte(dynamic v) => v == null ? '' : '$v'.replaceFirst(RegExp(r'\.0+$'), '');
 
   Future<void> _charger() async {
@@ -91,7 +95,7 @@ class _FinancementEcranState extends State<FinancementEcran> {
     _dateDebut = d['date_debut'] as String? ?? widget.vehicule['date_achat'] as String?;
     _optionLevee = d['option_levee'] == true;
     for (final n in _champs) {
-      _c[n]!.text = _texte(d[n]);
+      _c[n]!.text = _montants.contains(n) ? texteMontant(d[n]) : _texte(d[n]);
     }
     // Kilométrage autorisé et prix du km supplémentaire dans l'unité du véhicule (km ou miles)
     final kmAn = enDouble(d['km_annuels']);
@@ -145,6 +149,7 @@ class _FinancementEcranState extends State<FinancementEcran> {
         keyboardType: texte
             ? TextInputType.text
             : TextInputType.numberWithOptions(decimal: !entier),
+        inputFormatters: _montants.contains(nom) ? formateursMontant(nom, suffixe) : null,
         decoration: InputDecoration(
           labelText: libelle,
           suffixText: suffixe,
