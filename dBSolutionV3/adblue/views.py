@@ -716,6 +716,7 @@ def get_modeles(request):
     modeles = (
         VoitureModele.objects
         .filter(nom_modele__icontains=query)
+        .order_by("nom_modele")
         .values_list("nom_modele", flat=True)
         .distinct()[:10]
     )

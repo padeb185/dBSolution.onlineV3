@@ -24,7 +24,8 @@ _PERIODE = re.compile(r"^(\d{4})(?:-(\d{4})?)?$")
 
 
 def _cle(texte):
-    return (texte or "").strip().lower()
+    from .catalogue import cle_alpha
+    return cle_alpha(texte)
 
 
 # ------------------------------------------------------------------ Référentiel dBSolution
@@ -163,8 +164,8 @@ def _q_sans_fin():
 
 
 def _par_annee(res):
-    """Modèles récents d'abord (en production, puis par année de début décroissante), puis par nom."""
-    return sorted(res, key=lambda x: (x["annee_fin"] is not None, -(x["annee_debut"] or 0), _cle(x["nom"])))
+    """Modèles par ordre alphabétique (sans accents ni majuscules) ; à nom égal, les plus récents d'abord."""
+    return sorted(res, key=lambda x: (_cle(x["nom"]), -(x["annee_debut"] or 0)))
 
 
 def generations(nom_marque, nom_modele):

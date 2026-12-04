@@ -3,8 +3,9 @@ Modèles Ford nord-américains absents de ford.py (marché européen) : ancêtre
 Crestline, Fairlane, Thunderbird, Galaxie, LTD, Crown Victoria, Falcon, Mustang (1964-2014), Torino, Maverick, Pinto, Granada, Fairmont,
 Escort et Tempo nord-américains, Taurus, Probe, Five Hundred, Freestyle, Fusion (berline), Aerostar, Windstar / Freestar, Bronco
 (1966-1996), Bronco II, Bronco Sport, Explorer (thermique), Explorer Sport Trac, Expedition, Excursion, Escape (1re et 2e gén.), Edge,
-Flex, Ranger (1983-2012), F-150 et F-150 Lightning, Maverick pick-up. Mustang 2015+, Bronco 2024, Ranger T6, Kuga, GT et électriques
-dans ford.py ; Super Duty, Transit et utilitaires non repris. Moteurs repris de mercury.py, ford.py, lincoln.py, shelby.py et
+Flex, Ranger (1983-2012), F-150 et F-150 Lightning, Maverick pick-up, Super Duty F-250 / F-350 / F-450 (1999+), Escape 3e et 4e gén.
+(jumeaux du Kuga, 2013-2025), Transit et E-Transit nord-américains (2015+). Mustang 2015+, Bronco 2024, Ranger T6, Kuga, GT et électriques
+dans ford.py. Moteurs repris de mercury.py, ford.py, lincoln.py, shelby.py et
 navistar.py (mêmes codes) ; familles manquantes ajoutées. Puissances brutes jusqu'en 1971, nettes ensuite, converties en ch (× 1,014).
 Données indicatives.
 Saisie (SaisieMoteurs) : (nom, famille, couple_nm[, surcharges]) ; la puissance est le dernier nombre du nom."""
@@ -25,7 +26,8 @@ def v8(l, rpm, nmrpm, q=5.7, t="ATM"):
 REPRIS = {
     **FAMILLES_MERCURY,
     **{k: FAMILLES_FORD[k] for k in ("ECOBOOST-1.5", "ECOBOOST-1.5-3C", "ECOBOOST-2.0", "ECOBOOST-2.3", "ECOBOOST-V6-2.7", "ECOBOOST-V6-3.0", "ECOBOOST-V6-3.5",
-                                     "COYOTE-5.0", "COLOGNE-2.9", "Lion-3.0V6")},
+                                     "COYOTE-5.0", "COLOGNE-2.9", "Lion-3.0V6", "ECOBOOST-1.6", "DURATEC-2.5-HEV", "DURATEC-2.5-PHEV",
+                                     "DURATORQ-3.2")},
     **{k: FAMILLES_LINCOLN[k] for k in ("MODULAR-5.4", "AJ-V8-3.9", "ECOBOOST-V6-3.0-PHEV")},
     "PREDATOR-5.2S": FAMILLES_SHELBY["PREDATOR-5.2S"], "NAV-VT365-6.0": FAMILLES_NAVISTAR["NAV-VT365-6.0"],
 }
@@ -63,6 +65,12 @@ NOUVEAUX = {
     "ECOBOOST-V6-3.5-HEV": f("HYB_TE", E_, 3.5, C, 6, 6000, 3000, "5W30", 5.7, 15000, a="V"),
     "DURATEC-2.0-HEV": f("HYB_E", E_, 2.0, C, 4, 6000, 4000, "5W20", 4.7, 15000),
     "FORD-USA-EV": electrique(),
+    # Super Duty et Transit nord-américains (puissances SAE nettes)
+    "NAV-POWERSTROKE-6.4": f("TURBO", D, 6.4, C, 8, 3000, 2000, "15W40", 14.2, 10000, a="V"),
+    "FORD-SCORPION-6.7": f("TURBO", D, 6.7, C, 8, 2800, 1600, "10W30", 12.3, 10000, a="V"),
+    "FORD-GODZILLA-7.3": f("ATM", E_, 7.3, C, 8, 5500, 4000, "5W30", 7.6, 7500, a="V"),
+    "FORD-MINIZILLA-6.8": f("ATM", E_, 6.8, C, 8, 5250, 3900, "5W30", 7.6, 7500, a="V"),
+    "FORD-CYCLONE-3.5-PFDI": f("ATM", E_, 3.5, C, 6, 6500, 4000, "5W30", 5.7, 10000, a="V"),
 }
 FAMILLES = {**REPRIS, **NOUVEAUX}
 
@@ -290,6 +298,72 @@ mg(L, "F-150", "P702", "1", "2020-11", None,
    portes=4, places=5, reservoir=98, remarques="14e génération ; restylage 2024 ; " + IND)
 mg(L, "F-150 Lightning", "P702 EV", "1", "2022-04", "2025-12", [("Électrique 98 kWh 458", "FORD-USA-EV", 1050, {"batterie": 98}), ("Électrique 131 kWh 588", "FORD-USA-EV", 1050, {"batterie": 131})],
    portes=4, places=5, reservoir=0, remarques="Pick-up électrique à deux moteurs ; production arrêtée fin 2025 ; " + IND)
+
+
+# ---------------------------------------------------------------- Super Duty (F-250, F-350, F-450)
+SD = "Pick-up lourd Super Duty (cabine simple, Super Cab ou Crew Cab) ; " + IND
+for _m in ("F-250", "F-350"):
+    mg(L, _m, "1999", "1", "1998-01", "2004-08",
+       [("5.4 V8 264", "MODULAR-5.4", 475), ("6.8 V10 314", "FORD-TRITON-V10-6.8", 576),
+        ("Diesel 7.3 V8 Power Stroke 238", "NAV-POWERSTROKE-7.3", 678, {"fin": "2000-12"}),
+        ("Diesel 7.3 V8 Power Stroke 254", "NAV-POWERSTROKE-7.3", 685, {"debut": "2001-01", "fin": "2003-01"}),
+        ("Diesel 6.0 V8 Power Stroke 330", "NAV-VT365-6.0", 759, {"debut": "2002-10"})],
+       portes=4, places=6, reservoir=110, remarques=SD)
+    mg(L, _m, "1999", "2", "2004-09", "2007-03",
+       [("5.4 V8 3V 304", "MODULAR-5.4-3V", 495), ("6.8 V10 3V 367", "FORD-TRITON-V10-6.8", 620),
+        ("Diesel 6.0 V8 Power Stroke 330", "NAV-VT365-6.0", 773)],
+       portes=4, places=6, reservoir=110, remarques="Restylage 2005, freins agrandis ; " + SD)
+for _m in ("F-250", "F-350", "F-450"):
+    diesel_seul = _m == "F-450"
+    essence_2008 = [] if diesel_seul else [("5.4 V8 3V 304", "MODULAR-5.4-3V", 495), ("6.8 V10 3V 367", "FORD-TRITON-V10-6.8", 620)]
+    mg(L, _m, "2008", "1", "2007-02", "2010-08",
+       essence_2008 + [("Diesel 6.4 V8 Power Stroke 355", "NAV-POWERSTROKE-6.4", 881)],
+       portes=4, places=6, reservoir=132, remarques=("F-450 pick-up : diesel uniquement ; " if diesel_seul else "") + SD)
+    essence_2011 = [] if diesel_seul else [("6.2 V8 390", "FORD-BOSS-6.2", 549)]
+    mg(L, _m, "2011", "1", "2010-09", "2012-10",
+       essence_2011 + [("Diesel 6.7 V8 Power Stroke 395", "FORD-SCORPION-6.7", 997, {"fin": "2011-03"}),
+                       ("Diesel 6.7 V8 Power Stroke 406", "FORD-SCORPION-6.7", 1085, {"debut": "2011-04"})],
+       portes=4, places=6, reservoir=132, remarques="Premier Power Stroke conçu par Ford ; " + SD)
+    mg(L, _m, "2011", "2", "2012-11", "2016-08",
+       essence_2011 + [("Diesel 6.7 V8 Power Stroke 406", "FORD-SCORPION-6.7", 1085, {"fin": "2014-08"}),
+                       ("Diesel 6.7 V8 Power Stroke 446", "FORD-SCORPION-6.7", 1166, {"debut": "2014-09"})],
+       portes=4, places=6, reservoir=132, remarques="Freins 363 mm ; " + SD)
+    essence_2017 = [] if diesel_seul else [("6.2 V8 390", "FORD-BOSS-6.2", 583),
+                                           ("7.3 V8 Godzilla 436", "FORD-GODZILLA-7.3", 644, {"debut": "2019-09"})]
+    mg(L, _m, "2017", "1", "2016-09", "2022-08",
+       essence_2017 + [("Diesel 6.7 V8 Power Stroke 446", "FORD-SCORPION-6.7", 1254, {"fin": "2019-08"}),
+                       ("Diesel 6.7 V8 Power Stroke 482", "FORD-SCORPION-6.7", 1424, {"debut": "2019-09"})],
+       portes=4, places=6, reservoir=129, remarques="Carrosserie en aluminium ; " + SD)
+    essence_2023 = [] if diesel_seul else [("6.8 V8 411", "FORD-MINIZILLA-6.8", 603), ("7.3 V8 Godzilla 436", "FORD-GODZILLA-7.3", 658)]
+    mg(L, _m, "2023", "1", "2022-09", None,
+       essence_2023 + [("Diesel 6.7 V8 Power Stroke 482", "FORD-SCORPION-6.7", 1424),
+                       ("Diesel 6.7 V8 Power Stroke High Output 507", "FORD-SCORPION-6.7", 1627)],
+       portes=4, places=6, reservoir=129, remarques="Boîte automatique 10 rapports ; " + SD)
+
+# ---------------------------------------------------------------- Escape 3e et 4e générations (jumeaux du Kuga)
+mg(L, "Escape", "C520", "1", "2012-04", "2016-06",
+   [("2.5 170", "DURATEC-HE-2.5", 230), ("1.6 EcoBoost 180", "ECOBOOST-1.6", 249), ("2.0 EcoBoost 243", "ECOBOOST-2.0", 366)],
+   portes=5, places=5, reservoir=57, remarques="Jumeau du Kuga C520 ; " + IND)
+mg(L, "Escape", "C520", "2", "2016-07", "2019-06",
+   [("2.5 170", "DURATEC-HE-2.5", 230), ("1.5 EcoBoost 181", "ECOBOOST-1.5", 240), ("2.0 EcoBoost 248", "ECOBOOST-2.0", 373)],
+   portes=5, places=5, reservoir=57, remarques="Restylage ; " + IND)
+mg(L, "Escape", "C482", "1", "2019-08", "2025-12",
+   [("1.5 EcoBoost 184", "ECOBOOST-1.5-3C", 258), ("2.0 EcoBoost 253", "ECOBOOST-2.0", 380),
+    ("Hybrid 2.5 203", "DURATEC-2.5-HEV", 210), ("Plug-in Hybrid 2.5 213", "DURATEC-2.5-PHEV", 210, {"debut": "2021-06", "batterie": 14})],
+   portes=5, places=5, reservoir=56, remarques="Jumeau du Kuga C482 ; production arrêtée en décembre 2025 ; " + IND)
+
+# ---------------------------------------------------------------- Transit et E-Transit nord-américains
+mg(L, "Transit", "V363", "1", "2014-05", "2019-08",
+   [("3.7 V6 279", "FORD-CYCLONE-3.7", 353), ("3.5 V6 EcoBoost 314", "ECOBOOST-V6-3.5", 542),
+    ("Diesel 3.2 Power Stroke 188", "DURATORQ-3.2", 475)],
+   portes=4, places=3, reservoir=95, remarques="Fourgon grand volume (remplace l'E-Series), propulsion, boîte 6 rapports ; " + IND)
+mg(L, "Transit", "V363", "2", "2019-09", None,
+   [("3.5 V6 PFDi 279", "FORD-CYCLONE-3.5-PFDI", 355), ("3.5 V6 EcoBoost 314", "ECOBOOST-V6-3.5", 542)],
+   portes=4, places=3, reservoir=95, remarques="Restylage, boîte 10 rapports, transmission intégrale disponible ; " + IND)
+mg(L, "E-Transit", "V363 EV", "1", "2021-11", None,
+   [("Électrique 270", "FORD-USA-EV", 430, {"fin": "2024-06", "batterie": 68}),
+    ("Électrique 89 kWh 270", "FORD-USA-EV", 430, {"debut": "2023-09", "batterie": 89})],
+   portes=4, places=3, reservoir=0, remarques="Fourgon électrique, moteur arrière 198 kW ; batterie utile 68 puis 89 kWh ; " + IND)
 
 MOT = Motorisations("Ford", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

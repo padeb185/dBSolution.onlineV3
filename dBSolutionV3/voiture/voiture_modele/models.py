@@ -63,6 +63,8 @@ class VoitureModele(models.Model):
 
 
     class Meta:
+        # Ordre alphabétique des modèles partout (listes, formulaires, admin), puis génération par date
+        ordering = ["nom_modele", "annee_debut", "mois_debut", "generation", "phase", "nom_variante"]
         constraints = [
             models.UniqueConstraint(
                 fields=["voiture_marque", "nom_modele", "generation", "phase", "nom_variante"],

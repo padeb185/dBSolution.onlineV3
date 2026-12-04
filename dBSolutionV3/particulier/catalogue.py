@@ -28,6 +28,17 @@ def _nfc(texte):
     return unicodedata.normalize("NFC", texte).strip().lower()
 
 
+def cle_alpha(texte):
+    """Clé de tri alphabétique : sans accents ni majuscules (« Mégane » entre « Master » et « Modus »)."""
+    return "".join(c for c in unicodedata.normalize("NFKD", texte or "") if not unicodedata.combining(c)).casefold().strip()
+
+
+def trier(marques):
+    """Marques, puis modèles de chaque marque, par ordre alphabétique."""
+    return {m: dict(sorted(modeles.items(), key=lambda kv: cle_alpha(kv[0])))
+            for m, modeles in sorted(marques.items(), key=lambda kv: cle_alpha(kv[0]))}
+
+
 def logos(marques):
     """{marque: chemin statique du logo} : tous les logos + marques du catalogue
     (« Simca / Talbot » : logo de Simca, sinon de Talbot)."""
@@ -53,7 +64,7 @@ def catalogue():
     if _cache["mtime"] != mtime:
         with open(FICHIER, encoding="utf-8") as f:
             donnees = json.load(f)
-        marques = donnees.get("marques", {})
+        marques = trier(donnees.get("marques", {}))
         liste_logos = logos(marques)
         _cache.update(mtime=mtime, donnees={"version": f"{donnees.get('version', 1)}-{int(mtime)}-{len(liste_logos)}",
                                              "marques": marques, "logos": liste_logos})

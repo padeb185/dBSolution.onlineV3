@@ -108,8 +108,12 @@ class Catalogue {
     return logos.entries.where((e) => normaliserRecherche(e.key) == cle).firstOrNull?.value;
   }
 
+  /// Tri alphabétique sans tenir compte des majuscules ni des accents
+  static List<String> _alpha(Iterable<String> noms) =>
+      noms.toList()..sort((a, b) => normaliserRecherche(a).compareTo(normaliserRecherche(b)));
+
   static List<String> suggestionsMarques(String saisie) =>
-      [for (final m in marques.keys) if (correspond(m, saisie)) m];
+      _alpha([for (final m in marques.keys) if (correspond(m, saisie)) m]);
 
   static Map<String, List<Motorisation>> _modelesDe(String marque) {
     final cle = normaliserRecherche(marque);
@@ -118,7 +122,7 @@ class Catalogue {
 
   /// Modèles de la marque saisie (sans tenir compte des majuscules ni des accents)
   static List<String> suggestionsModeles(String marque, String saisie) =>
-      [for (final m in _modelesDe(marque).keys) if (correspond(m, saisie)) m];
+      _alpha([for (final m in _modelesDe(marque).keys) if (correspond(m, saisie)) m]);
 
   /// Versions (motorisations) du modèle saisi
   static List<Motorisation> motorisations(String marque, String modele) {
