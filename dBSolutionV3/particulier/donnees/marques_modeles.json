@@ -148,7 +148,7 @@
       "X2": [["sDrive20i", 170, "essence"], ["M35i xDrive", 300, "essence"], ["sDrive18d", 150, "diesel"], ["iX2 eDrive20", 204, "electrique"], ["iX2 xDrive30", 313, "electrique"]],
       "X3": [["20 xDrive", 208, "essence"], ["30e xDrive", 299, "phev"], ["M50 xDrive", 398, "essence"], ["20d xDrive", 197, "diesel"], ["40d xDrive", 303, "diesel"]],
       "X4": [["xDrive20i", 184, "essence"], ["xDrive30i", 245, "essence"], ["M40i", 360, "essence"], ["xDrive20d", 190, "diesel"], ["xDrive30d", 286, "diesel"]],
-      "X5": [["xDrive40i", 381, "essence"], ["xDrive50e", 489, "phev"], ["xDrive30d", 298, "diesel"], ["M60i", 530, "essence"], ["X5 M Competition", 625, "essence"], ["40 xDrive", 400, "essence", "2026-"], ["40d xDrive", 313, "diesel", "2026-"], ["50e xDrive", 489, "phev", "2027-"]],
+      "X5": [["xDrive40i", 381, "essence"], ["xDrive50e", 489, "phev"], ["xDrive30d", 298, "diesel"], ["M60i", 530, "essence"], ["X5 M Competition", 625, "essence"], ["40 xDrive", 400, "essence", "2026-"], ["40d xDrive", 313, "diesel", "2026-"], ["50e xDrive", 489, "phev", "2026-"]],
       "X6": [["xDrive40i", 381, "essence"], ["xDrive30d", 298, "diesel"], ["M60i", 530, "essence"], ["X6 M Competition", 625, "essence"]],
       "X7": [["xDrive40i", 381, "essence"], ["xDrive40d", 352, "diesel"], ["M60i", 530, "essence"]],
       "XM": [["Plug-in Hybrid", 653, "phev"], ["Label", 748, "phev"]],
@@ -182,7 +182,7 @@
       "Z1": [["2.5", 170, "essence", "1989-1991"]],
       "M1": [["3.5", 277, "essence", "1978-1981"]],
       "Z3 M": [["3.2", 321, "essence", "1997-2002"]],
-      "iX5": [["60 xDrive", 578, "electrique", "2027-"]]
+      "iX5": [["60 xDrive", 578, "electrique", "2026-"]]
     },
     "BYD": {
       "Atto 2": [["Électrique", 177, "electrique"]],
@@ -1338,7 +1338,7 @@
       "Golf VII (2012-2020)": [["1.2 TSI", 86, "essence", "2012-2017"], ["1.2 TSI", 105, "essence", "2012-2017"], ["1.0 TSI", 85, "essence", "2017-2020"], ["1.0 TSI", 110, "essence", "2015-2020"], ["1.4 TSI", 122, "essence", "2012-2017"], ["1.4 TSI", 125, "essence", "2014-2017"], ["1.4 TSI ACT", 140, "essence", "2012-2017"], ["1.4 TSI ACT", 150, "essence", "2014-2017"], ["1.5 TSI ACT", 130, "essence", "2017-2020"], ["1.5 TSI ACT", 150, "essence", "2017-2020"], ["R-Line 1.5 TSI", 150, "essence", "2017-2020"], ["GTI 2.0 TSI", 220, "essence", "2013-2017"], ["GTI Performance", 230, "essence", "2013-2017"], ["GTI", 230, "essence", "2017-2020"], ["GTI Performance", 245, "essence", "2017-2020"], ["GTI Clubsport", 265, "essence", "2016-2017"], ["GTI Clubsport S", 310, "essence", "2016"], ["GTI TCR", 290, "essence", "2019-2020"], ["Golf R 2.0 TSI", 300, "essence", "2013-2017"], ["Golf R 2.0 TSI", 310, "essence", "2017-2018"], ["Golf R 2.0 TSI", 300, "essence", "2018-2020"], ["GTE 1.4 TSI", 204, "phev", "2014-2020"], ["e-Golf", 115, "electrique", "2014-2017"], ["e-Golf", 136, "electrique", "2017-2020"], ["1.6 TDI", 90, "diesel", "2012-2020"], ["1.6 TDI", 105, "diesel", "2012-2017"], ["1.6 TDI", 110, "diesel", "2013-2020"], ["2.0 TDI", 150, "diesel", "2012-2020"], ["R-Line 2.0 TDI", 150, "diesel", "2013-2020"], ["GTD 2.0 TDI", 184, "diesel", "2013-2020"]],
       "Golf VIII (2020-)": [["1.0 TSI", 90, "essence", "2020-2024"], ["1.0 TSI", 110, "essence", "2020-2024"], ["1.0 eTSI", 110, "hybride", "2020-2024"], ["1.5 TSI", 116, "essence", "2024-"], ["1.5 TSI", 130, "essence", "2020-2024"], ["1.5 TSI", 150, "essence", "2020-2024"], ["1.5 eTSI", 130, "hybride", "2020-2024"], ["1.5 eTSI", 150, "hybride", "2020-"], ["R-Line 1.5 eTSI", 150, "hybride", "2020-"], ["1.5 eHybrid", 204, "phev", "2024-"], ["1.4 eHybrid", 204, "phev", "2020-2024"], ["GTE 1.4 eHybrid", 245, "phev", "2020-2024"], ["GTE 1.5 eHybrid", 272, "phev", "2024-"], ["GTI 2.0 TSI", 245, "essence", "2020-2024"], ["GTI 2.0 TSI", 265, "essence", "2024-"], ["GTI Clubsport", 300, "essence", "2021-"], ["GTI Edition 50", 325, "essence", "2025-"], ["Golf R 2.0 TSI", 320, "essence", "2020-2024"], ["Golf R 2.0 TSI", 333, "essence", "2024-"], ["Golf R 20 Years", 333, "essence", "2022-2023"], ["2.0 TDI", 115, "diesel", "2020-"], ["2.0 TDI", 150, "diesel", "2020-"], ["R-Line 2.0 TDI", 150, "diesel", "2020-"], ["GTD 2.0 TDI", 200, "diesel", "2020-2024"]],
       "Polo GTI (III-VI)": [["Polo III GTI 1.6 16V", 120, "essence", "1998-2001"], ["Polo IV GTI 1.8 T", 150, "essence", "2006-2009"], ["Polo IV GTI Cup Edition", 180, "essence", "2007-2008"], ["Polo V GTI 1.4 TSI", 180, "essence", "2010-2014"], ["Polo V GTI 1.8 TSI", 192, "essence", "2015-2017"], ["Polo VI GTI 2.0 TSI", 200, "essence", "2018-2021"], ["Polo VI GTI 2.0 TSI", 207, "essence", "2021-"], ["Polo R WRC 2.0 TSI", 220, "essence", "2013"]],
-      "ID. Polo": [["Électrique 37 kWh", 116, "electrique", "2026-"], ["Électrique 37 kWh", 135, "electrique", "2026-"], ["Électrique 52 kWh", 211, "electrique", "2026-"], ["GTI", 226, "electrique", "2027-"]],
+      "ID. Polo": [["Électrique 37 kWh", 116, "electrique", "2026-"], ["Électrique 37 kWh", 135, "electrique", "2026-"], ["Électrique 52 kWh", 211, "electrique", "2026-"]],
       "ID. Cross": [["Électrique 37 kWh", 116, "electrique", "2026-"], ["Électrique 37 kWh", 135, "electrique", "2026-"], ["Électrique 52 kWh", 211, "electrique", "2026-"]]
     },
     "Volvo": {

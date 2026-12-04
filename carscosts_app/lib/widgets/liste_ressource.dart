@@ -10,6 +10,7 @@ import '../ecrans/formules_ecran.dart';
 import '../ecrans/plan_entretien_ecran.dart';
 import '../modeles/ressources.dart';
 import '../modeles/stations.dart';
+import 'camembert_carburant.dart';
 import 'fichiers.dart';
 import 'format.dart';
 
@@ -203,6 +204,16 @@ class _ListeRessourceState extends State<ListeRessource> with AutomaticKeepAlive
     );
   }
 
+  /// Pleins / recharges : camembert par mois (année choisie), par année ou sur tout l'historique
+  Widget _camembert(List<Map<String, dynamic>> elements) => Card(
+        margin: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: CamembertCarburant(
+              elements: elements, unites: Unites.de(widget.vehicule), recharges: widget.ressource.chemin == 'recharges'),
+        ),
+      );
+
   /// Rappels : accès au plan d'entretien (entretien, contrôle technique, assurance)
   Widget _planEntretien() => Card(
         margin: const EdgeInsets.fromLTRB(12, 12, 12, 4),
@@ -288,13 +299,17 @@ class _ListeRessourceState extends State<ListeRessource> with AutomaticKeepAlive
               ]);
             }
             final stats = r.chemin == 'entretiens' || r.chemin == 'maintenances';
-            final entete = r.chemin == 'rappels' || stats ? 1 : 0;
+            final energie = r.chemin == 'pleins' || r.chemin == 'recharges';
+            final entete = r.chemin == 'rappels' || stats || energie ? 1 : 0;
             return ListView.separated(
               padding: const EdgeInsets.only(bottom: 88),
               itemCount: elements.length + entete,
               separatorBuilder: (_, __) => const Divider(height: 1),
               itemBuilder: (context, index) {
-                if (index < entete) return stats ? _statistiques(elements) : _planEntretien();
+                if (index < entete) {
+                  if (energie) return _camembert(elements);
+                  return stats ? _statistiques(elements) : _planEntretien();
+                }
                 final i = index - entete;
                 final e = elements[i];
                 final montant = r.montantLigne?.call(e) ?? '';

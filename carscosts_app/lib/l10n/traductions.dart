@@ -1062,6 +1062,9 @@ const traductions = <String, Map<String, String>>{
     'Lecture du ticket…': 'Bonnetje lezen…',
     'Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.': 'Bonnetje gelezen: {n} waarde(n) ingevuld. Controleer ze voor het opslaan.',
     'Choisissez l\'enseigne dans la liste ou saisissez un autre nom.': 'Kies het merk in de lijst of typ een andere naam.',
+    'Répartition': 'Verdeling',
+    'Tout': 'Alles',
+    'Aucune donnée': 'Geen gegevens',
   },
   'en': {
     'Gratuit': 'Free',
@@ -2124,6 +2127,9 @@ const traductions = <String, Map<String, String>>{
     'Lecture du ticket…': 'Reading the receipt…',
     'Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.': 'Receipt read: {n} value(s) filled in. Check them before saving.',
     'Choisissez l\'enseigne dans la liste ou saisissez un autre nom.': 'Choose the brand from the list or type another name.',
+    'Répartition': 'Breakdown',
+    'Tout': 'All',
+    'Aucune donnée': 'No data',
   },
   'de': {
     'Gratuit': 'Kostenlos',
@@ -3186,6 +3192,9 @@ const traductions = <String, Map<String, String>>{
     'Lecture du ticket…': 'Beleg wird gelesen…',
     'Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.': 'Beleg gelesen: {n} Wert(e) ausgefüllt. Bitte vor dem Speichern prüfen.',
     'Choisissez l\'enseigne dans la liste ou saisissez un autre nom.': 'Wählen Sie die Marke aus der Liste oder geben Sie einen anderen Namen ein.',
+    'Répartition': 'Verteilung',
+    'Tout': 'Alle',
+    'Aucune donnée': 'Keine Daten',
   },
   'es': {
     'Gratuit': 'Gratis',
@@ -4248,6 +4257,9 @@ const traductions = <String, Map<String, String>>{
     'Lecture du ticket…': 'Leyendo el tique…',
     'Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.': 'Tique leído: {n} valor(es) rellenado(s). Compruébelos antes de guardar.',
     'Choisissez l\'enseigne dans la liste ou saisissez un autre nom.': 'Elija la marca en la lista o escriba otro nombre.',
+    'Répartition': 'Reparto',
+    'Tout': 'Todo',
+    'Aucune donnée': 'Sin datos',
   },
   'it': {
     'Gratuit': 'Gratuito',
@@ -5310,6 +5322,9 @@ const traductions = <String, Map<String, String>>{
     'Lecture du ticket…': 'Lettura dello scontrino…',
     'Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.': 'Scontrino letto: {n} valore/i compilato/i. Verificateli prima di salvare.',
     'Choisissez l\'enseigne dans la liste ou saisissez un autre nom.': 'Scegliete l\'insegna dall\'elenco o digitate un altro nome.',
+    'Répartition': 'Ripartizione',
+    'Tout': 'Tutto',
+    'Aucune donnée': 'Nessun dato',
   },
   'el': {
     'Gratuit': 'Δωρεάν',
@@ -6372,5 +6387,8 @@ const traductions = <String, Map<String, String>>{
     'Lecture du ticket…': 'Ανάγνωση απόδειξης…',
     'Ticket lu : {n} valeur(s) remplie(s). Vérifiez-les avant d\'enregistrer.': 'Η απόδειξη διαβάστηκε: συμπληρώθηκαν {n} τιμές. Ελέγξτε τις πριν από την αποθήκευση.',
     'Choisissez l\'enseigne dans la liste ou saisissez un autre nom.': 'Επιλέξτε τη μάρκα από τη λίστα ή πληκτρολογήστε άλλο όνομα.',
+    'Répartition': 'Κατανομή',
+    'Tout': 'Όλα',
+    'Aucune donnée': 'Δεν υπάρχουν δεδομένα',
   },
 };

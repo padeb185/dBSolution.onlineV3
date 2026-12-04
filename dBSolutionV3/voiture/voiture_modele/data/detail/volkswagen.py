@@ -129,9 +129,8 @@ L += g("ID.3", "E1", "2", "2023-06", "2026-05",
 L += g("ID.3", "E1", "3", "2026-06", None, [("Neo 170", el(50)), ("Neo 190", el(58)), ("Neo 231", el(79))],
        reservoir=0, remarques="ID.3 Neo (restylage 2026, MEB+) ; date de livraison indicative")
 L += g("ID. Polo", "MEB+", "1", "2026-05", None,
-       [("ID. Polo 211", el(52)), ("ID. Polo 116", el(37, debut="2026-07")), ("ID. Polo 135", el(37, debut="2026-07")),
-        ("ID. Polo GTI 226", el(52, debut="2027-03"))], reservoir=0,
-       remarques="Citadine électrique traction (MEB+) ; GTI annoncée en 2027 (date indicative)")
+       [("ID. Polo 211", el(52)), ("ID. Polo 116", el(37, debut="2026-07")), ("ID. Polo 135", el(37, debut="2026-07"))], reservoir=0,
+       remarques="Citadine électrique traction (MEB+) ; ID. Polo GTI (226 ch) annoncée pour 2027 : à ajouter à sa sortie")
 L += g("ID. Cross", "MEB+", "1", "2026-10", None,
        [("ID. Cross 211", el(52)), ("ID. Cross 116", el(37, debut="2026-12")), ("ID. Cross 135", el(37, debut="2026-12"))],
        reservoir=0, remarques="SUV urbain électrique (Pampelune) ; dates indicatives")

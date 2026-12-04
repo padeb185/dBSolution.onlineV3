@@ -290,10 +290,10 @@ L += g("X5", "G05", "2", "2023-04", "2026-10",
        ["xDrive40i 381", ("xDrive50e 489", ph(26, 69)), "M60i 530", "xDrive30d 298", "xDrive40d 352"], places=5,
        reservoir=83, remarques="5 ou 7 places")
 L += g("X5", "G65", "1", "2026-11", None,
-       ["40 xDrive 400", "40d xDrive 313", ("50e xDrive 489", ph(26.5, 69, debut="2027-01"))], places=5, reservoir=83,
-       remarques="5e génération (Spartanburg) ; réservoirs indicatifs ; M60e xDrive (612 ch) non détaillé")
-L += g("iX5", "G65", "1", "2027-01", None, [("60 xDrive 578", el(141))], reservoir=0,
-       remarques="Premier X5 100 % électrique (Gen6, 800 V) ; date indicative")
+       ["40 xDrive 400", "40d xDrive 313", ("50e xDrive 489", ph(26.5, 69, debut="2026-12"))], places=5, reservoir=83,
+       remarques="5e génération (Spartanburg) ; 50e xDrive : commandes 2026, livraisons début 2027 ; réservoirs indicatifs ; M60e xDrive (612 ch) non détaillé")
+L += g("iX5", "G65", "1", "2026-12", None, [("60 xDrive 578", el(141))], reservoir=0,
+       remarques="Premier X5 100 % électrique (Gen6, 800 V) ; commandes 2026, livraisons début 2027")
 L += g("X6", "E71", "1", "2008-05", "2014-06",
        ["xDrive35i 306", "xDrive50i 407", ("ActiveHybrid X6 485", {"debut": "2009-12", "fin": "2011-12"}), "xDrive30d 235",
         ("xDrive30d 245", {"debut": "2010-04"}), "xDrive35d 286", ("xDrive40d 306", {"debut": "2010-04"}),
