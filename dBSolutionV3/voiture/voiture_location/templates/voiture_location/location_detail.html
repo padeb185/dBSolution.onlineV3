@@ -186,6 +186,16 @@
             {% endwith %}
         </div>
 
+        <!-- Caution et dommages -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-2">
+            <h2 class="text-lg font-semibold mb-2">🛡️ {% trans "Caution et dommages" %}</h2>
+            {% include "voiture_location/_caution_resume.html" %}
+            <a href="{% url 'voiture_location:location_caution' location_id=location.id %}"
+               class="mt-2 inline-block bg-amber-600 hover:bg-amber-500 text-white px-3 py-2 rounded text-sm font-semibold text-center">
+                {% trans "Gérer la caution et les dommages" %}
+            </a>
+        </div>
+
         <!-- Boutons -->
         <div class="w-full">
             <a href="{% url 'voiture_location:location_modifier' location_id=location.id %}"

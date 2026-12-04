@@ -87594,3 +87594,383 @@ msgstr "MwSt. (Btw)"
 #: core/pays.py
 msgid "Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"
 msgstr "BNB-Schema (belgisch) – niederländischer Jahresabschluss (Titel 9 Buch 2 BW) nicht verfügbar"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/models.py
+msgid "Constaté le"
+msgstr "Festgestellt am"
+
+#: voiture/voiture_location/models.py
+msgid "Pièces TVAC (€)"
+msgstr "Teile inkl. MwSt. (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Main-d'œuvre TVAC (€)"
+msgstr "Arbeitslohn inkl. MwSt. (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Devis / facture de réparation"
+msgstr "Reparaturangebot / -rechnung"
+
+#: voiture/voiture_location/models.py
+msgid "Photo"
+msgstr "Foto"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Dommage de location"
+msgstr "Mietschaden"
+
+#: voiture/voiture_location/models.py
+msgid "Dommages de location"
+msgstr "Mietschäden"
+
+#: voiture/voiture_location/models.py
+msgid "Montant de la caution (€)"
+msgstr "Kautionsbetrag (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Vide ou 0 : pas de caution."
+msgstr "Leer oder 0: keine Kaution."
+
+#: voiture/voiture_location/models.py
+msgid "Caution payée par"
+msgstr "Kaution bezahlt per"
+
+#: voiture/voiture_location/models.py
+msgid "Espèces : reçue en caisse ; virement, carte, chèque : reçue en banque."
+msgstr "Bar: in der Kasse erhalten; Überweisung, Karte, Scheck: auf der Bank erhalten."
+
+#: voiture/voiture_location/models.py
+msgid "Caution reçue le"
+msgstr "Kaution erhalten am"
+
+#: voiture/voiture_location/models.py
+msgid "Vide : caution attendue (pas encore reçue)."
+msgstr "Leer: Kaution erwartet (noch nicht erhalten)."
+
+#: voiture/voiture_location/models.py
+msgid "Montant retenu sur la caution (€)"
+msgstr "Von der Kaution einbehaltener Betrag (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Encaissé pour couvrir les réparations ; le reste est restitué au client."
+msgstr "Zur Deckung der Reparaturen vereinnahmt; der Rest wird dem Kunden erstattet."
+
+#: voiture/voiture_location/models.py
+msgid "Caution clôturée le"
+msgstr "Kaution abgeschlossen am"
+
+#: voiture/voiture_location/models.py
+msgid "Date de la restitution (ou de l'encaissement total)."
+msgstr "Datum der Rückzahlung (oder der vollständigen Vereinnahmung)."
+
+#: voiture/voiture_location/models.py
+msgid "Restitution par"
+msgstr "Erstattet per"
+
+#: voiture/voiture_location/models.py
+msgid "Motif de la retenue"
+msgstr "Grund des Einbehalts"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Réparations soumises à la TVA"
+msgstr "Reparaturen umsatzsteuerpflichtig"
+
+#: voiture/voiture_location/models.py
+msgid "Non coché : indemnité de dommages hors champ de la TVA (à valider par le comptable)."
+msgstr "Nicht angekreuzt: Schadenersatz nicht umsatzsteuerbar (vom Steuerberater zu bestätigen)."
+
+#: voiture/voiture_location/models.py
+msgid "Mécanique / moteur / boîte"
+msgstr "Mechanik / Motor / Getriebe"
+
+#: voiture/voiture_location/models.py
+msgid "Pneus et jantes"
+msgstr "Reifen und Felgen"
+
+#: voiture/voiture_location/models.py
+msgid "Vitrage / éclairage"
+msgstr "Verglasung / Beleuchtung"
+
+#: voiture/voiture_location/models.py
+msgid "Immobilisation du véhicule"
+msgstr "Ausfallzeit des Fahrzeugs"
+
+#: voiture/voiture_location/models.py
+msgid "Caution attendue"
+msgstr "Kaution erwartet"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Caution reçue"
+msgstr "Kaution erhalten"
+
+#: voiture/voiture_location/models.py
+msgid "Caution restituée"
+msgstr "Kaution erstattet"
+
+#: voiture/voiture_location/models.py
+msgid "Caution retenue en partie"
+msgstr "Kaution teilweise einbehalten"
+
+#: voiture/voiture_location/models.py
+msgid "Caution encaissée"
+msgstr "Kaution vereinnahmt"
+
+#: voiture/voiture_location/models.py
+msgid "La retenue ne peut pas dépasser la caution."
+msgstr "Der Einbehalt darf die Kaution nicht übersteigen."
+
+#: voiture/voiture_location/models.py
+msgid "La caution doit avoir été reçue avant d'être clôturée."
+msgstr "Die Kaution muss vor dem Abschluss erhalten worden sein."
+
+#: voiture/voiture_location/models.py
+msgid "La clôture ne peut pas précéder la réception de la caution."
+msgstr "Der Abschluss darf nicht vor dem Erhalt der Kaution liegen."
+
+#: voiture/voiture_location/models.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s €). Utilisez un virement ou une carte."
+msgstr "Barkaution abgelehnt: %(montant)s € übersteigt die in %(pays)s zulässige Grenze (%(plafond)s €). Verwenden Sie eine Überweisung oder eine Karte."
+
+#: voiture/voiture_location/forms.py
+msgid "Caution clôturée : rouvrez-la depuis la page Caution et dommages pour la modifier."
+msgstr "Kaution abgeschlossen: Öffnen Sie sie auf der Seite Kaution und Schäden erneut, um sie zu ändern."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le motif de la retenue (dommages constatés)."
+msgstr "Geben Sie den Grund des Einbehalts an (festgestellte Schäden)."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le montant des pièces et/ou de la main-d'œuvre."
+msgstr "Geben Sie den Betrag für Teile und/oder Arbeitslohn an."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée"
+msgstr "Kaution abgeschlossen"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte"
+msgstr "Kaution wieder geöffnet"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Facture des dommages de location"
+msgstr "Rechnung für Mietschäden"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution enregistrée."
+msgstr "Kaution gespeichert."
+
+#: voiture/voiture_location/views_caution.py
+msgid "La caution est clôturée : rouvrez-la avant de la modifier."
+msgstr "Die Kaution ist abgeschlossen: Öffnen Sie sie erneut, bevor Sie sie ändern."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Dommage ajouté : %(montant)s € TVAC."
+msgstr "Schaden hinzugefügt: %(montant)s € inkl. MwSt."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Dommage supprimé."
+msgstr "Schaden gelöscht."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Enregistrez d'abord la réception de la caution."
+msgstr "Erfassen Sie zuerst den Erhalt der Kaution."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée : entièrement retenue."
+msgstr "Kaution abgeschlossen: vollständig einbehalten."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte : la restitution et la retenue sont annulées."
+msgstr "Kaution wieder geöffnet: Rückzahlung und Einbehalt sind storniert."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Caution clôturée : %(rendu)s € à restituer au client (%(mode)s)."
+msgstr "Kaution abgeschlossen: %(rendu)s € an den Kunden zu erstatten (%(mode)s)."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "%(montant)s € de la retenue ne sont imputés sur aucune facture de dommages émise : facturez les dommages puis émettez la facture (la retenue y sera reprise automatiquement)."
+msgstr "%(montant)s € des Einbehalts sind keiner ausgestellten Schadensrechnung zugeordnet: Stellen Sie die Schäden in Rechnung und stellen Sie die Rechnung aus (der Einbehalt wird automatisch übernommen)."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Action inconnue."
+msgstr "Unbekannte Aktion."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Facture des dommages (brouillon) : %(montant)s € TVAC. Vérifiez-la puis émettez-la."
+msgstr "Schadensrechnung (Entwurf): %(montant)s € inkl. MwSt. Prüfen und dann ausstellen."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Les dommages sont déjà entièrement facturés."
+msgstr "Die Schäden sind bereits vollständig in Rechnung gestellt."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Les dommages déjà facturés dépassent le nouveau total (%(montant)s € TVAC) : établissez une note de crédit."
+msgstr "Die bereits berechneten Schäden übersteigen die neue Summe (%(montant)s € inkl. MwSt.): Erstellen Sie eine Gutschrift."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Caution et dommages"
+msgstr "Kaution und Schäden"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Paiement de la caution"
+msgstr "Zahlung der Kaution"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Enregistrer la caution"
+msgstr "Kaution speichern"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : débit caisse (espèces) ou banque / crédit 488000 Cautionnements reçus. La caution n'est pas un chiffre d'affaires et n'est pas soumise à la TVA."
+msgstr "Buchhaltung: Soll Kasse (bar) oder Bank / Haben 488000 Erhaltene Kautionen. Die Kaution ist kein Umsatz und nicht umsatzsteuerpflichtig."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Dommages constatés au retour"
+msgstr "Bei der Rückgabe festgestellte Schäden"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Ajouter le dommage"
+msgstr "Schaden hinzufügen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Montant des réparations"
+msgstr "Reparaturkosten"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Supprimer ce dommage ?"
+msgstr "Diesen Schaden löschen?"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Total des réparations"
+msgstr "Summe der Reparaturen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Couvert par la caution (retenue proposée)"
+msgstr "Durch die Kaution gedeckt (vorgeschlagener Einbehalt)"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Facturer les réparations au client"
+msgstr "Reparaturen dem Kunden in Rechnung stellen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %) : à valider par votre comptable selon le contrat de location."
+msgstr "Standardmäßig wird der Schadenersatz nicht umsatzsteuerbar (0 %) berechnet: von Ihrem Steuerberater gemäß Mietvertrag zu bestätigen."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Aucun dommage constaté."
+msgstr "Keine Schäden festgestellt."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Factures de dommages"
+msgstr "Schadensrechnungen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Retenue imputée"
+msgstr "Zugeordneter Einbehalt"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Restitution ou encaissement de la caution"
+msgstr "Rückzahlung oder Vereinnahmung der Kaution"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution ? La restitution et la retenue seront annulées."
+msgstr "Kaution wieder öffnen? Rückzahlung und Einbehalt werden storniert."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution"
+msgstr "Kaution wieder öffnen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "0 : caution intégralement restituée. Montant de la caution : caution intégralement encaissée."
+msgstr "0: Kaution vollständig erstattet. Kautionsbetrag: Kaution vollständig vereinnahmt."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Clôturer la caution"
+msgstr "Kaution abschließen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : restitution = débit 488000 / crédit caisse ou banque ; retenue = paiement de la facture de dommages (débit 488000 / crédit 400000 Clients)."
+msgstr "Buchhaltung: Rückzahlung = Soll 488000 / Haben Kasse oder Bank; Einbehalt = Zahlung der Schadensrechnung (Soll 488000 / Haben 400000 Kunden)."
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Reçue le"
+msgstr "Erhalten am"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Clôturée le"
+msgstr "Abgeschlossen am"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "retenue"
+msgstr "einbehalten"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "restituée"
+msgstr "erstattet"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Dommages"
+msgstr "Schäden"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "hors caution"
+msgstr "nicht durch die Kaution gedeckt"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location."
+msgstr "Sicherheit, die bei Rückgabe des Fahrzeugs erstattet oder ganz bzw. teilweise zur Deckung der Reparaturen einbehalten wird. Bar: in der Kasse erhalten; andere Zahlungsarten: auf der Bank erhalten. Rückzahlung und Schäden werden anschließend auf der Seite der Vermietung verwaltet."
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Gérer la caution et les dommages"
+msgstr "Kaution und Schäden verwalten"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "reçue le"
+msgstr "erhalten am"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Dommages constatés"
+msgstr "Festgestellte Schäden"
+
+#: facture/paiements.py
+msgid "Cautionnements reçus en numéraire"
+msgstr "Erhaltene Kautionen"
+
+#: facture/paiements.py
+msgid "Caution location"
+msgstr "Mietkaution"
+
+#: facture/paiements.py
+msgid "Restitution caution"
+msgstr "Rückzahlung der Kaution"
+
+#: facture/services.py
+msgid "Complément réparations des dommages"
+msgstr "Ergänzung Schadensreparaturen"
+
+#: facture/services.py
+#, python-format
+msgid "Réparation des dommages constatés au retour de la location du %(date)s (%(lieu)s)."
+msgstr "Reparatur der bei der Rückgabe festgestellten Schäden der Vermietung vom %(date)s (%(lieu)s)."
+
+#: facture/services.py
+msgid "Retenue sur caution"
+msgstr "Einbehalt aus Kaution"
+
+#: facture/services.py
+msgid "devis"
+msgstr "Angebot"
+
+#: compta/models.py
+msgid "Cautionnements reçus en numéraire (cautions de location)"
+msgstr "Erhaltene Kautionen (Mietkautionen)"
+
+#: compta/templates/compta/compte_journal.html
+msgid "caution location"
+msgstr "Mietkaution"

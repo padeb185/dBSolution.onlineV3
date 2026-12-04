@@ -87565,3 +87565,383 @@ msgstr "ΦΠΑ (Btw)"
 #: core/pays.py
 msgid "Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"
 msgstr "Σχήμα BNB (βελγικό) – ολλανδικές ετήσιες καταστάσεις (Τίτλος 9 Βιβλίο 2 BW) μη διαθέσιμες"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/models.py
+msgid "Constaté le"
+msgstr "Διαπιστώθηκε στις"
+
+#: voiture/voiture_location/models.py
+msgid "Pièces TVAC (€)"
+msgstr "Ανταλλακτικά με ΦΠΑ (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Main-d'œuvre TVAC (€)"
+msgstr "Εργατικά με ΦΠΑ (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Devis / facture de réparation"
+msgstr "Προσφορά / τιμολόγιο επισκευής"
+
+#: voiture/voiture_location/models.py
+msgid "Photo"
+msgstr "Φωτογραφία"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Dommage de location"
+msgstr "Ζημιά ενοικίασης"
+
+#: voiture/voiture_location/models.py
+msgid "Dommages de location"
+msgstr "Ζημιές ενοικίασης"
+
+#: voiture/voiture_location/models.py
+msgid "Montant de la caution (€)"
+msgstr "Ποσό εγγύησης (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Vide ou 0 : pas de caution."
+msgstr "Κενό ή 0: χωρίς εγγύηση."
+
+#: voiture/voiture_location/models.py
+msgid "Caution payée par"
+msgstr "Εγγύηση πληρωμένη με"
+
+#: voiture/voiture_location/models.py
+msgid "Espèces : reçue en caisse ; virement, carte, chèque : reçue en banque."
+msgstr "Μετρητά: είσπραξη στο ταμείο· μεταφορά, κάρτα, επιταγή: είσπραξη στην τράπεζα."
+
+#: voiture/voiture_location/models.py
+msgid "Caution reçue le"
+msgstr "Εγγύηση ελήφθη στις"
+
+#: voiture/voiture_location/models.py
+msgid "Vide : caution attendue (pas encore reçue)."
+msgstr "Κενό: αναμενόμενη εγγύηση (δεν έχει ληφθεί ακόμη)."
+
+#: voiture/voiture_location/models.py
+msgid "Montant retenu sur la caution (€)"
+msgstr "Ποσό που παρακρατήθηκε από την εγγύηση (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Encaissé pour couvrir les réparations ; le reste est restitué au client."
+msgstr "Εισπράττεται για την κάλυψη των επισκευών· το υπόλοιπο επιστρέφεται στον πελάτη."
+
+#: voiture/voiture_location/models.py
+msgid "Caution clôturée le"
+msgstr "Εγγύηση κλείστηκε στις"
+
+#: voiture/voiture_location/models.py
+msgid "Date de la restitution (ou de l'encaissement total)."
+msgstr "Ημερομηνία επιστροφής (ή πλήρους είσπραξης)."
+
+#: voiture/voiture_location/models.py
+msgid "Restitution par"
+msgstr "Επιστροφή με"
+
+#: voiture/voiture_location/models.py
+msgid "Motif de la retenue"
+msgstr "Αιτία παρακράτησης"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Réparations soumises à la TVA"
+msgstr "Επισκευές υποκείμενες σε ΦΠΑ"
+
+#: voiture/voiture_location/models.py
+msgid "Non coché : indemnité de dommages hors champ de la TVA (à valider par le comptable)."
+msgstr "Χωρίς επιλογή: αποζημίωση ζημιών εκτός πεδίου ΦΠΑ (προς επιβεβαίωση από τον λογιστή)."
+
+#: voiture/voiture_location/models.py
+msgid "Mécanique / moteur / boîte"
+msgstr "Μηχανικά / κινητήρας / κιβώτιο"
+
+#: voiture/voiture_location/models.py
+msgid "Pneus et jantes"
+msgstr "Ελαστικά και ζάντες"
+
+#: voiture/voiture_location/models.py
+msgid "Vitrage / éclairage"
+msgstr "Τζάμια / φωτισμός"
+
+#: voiture/voiture_location/models.py
+msgid "Immobilisation du véhicule"
+msgstr "Ακινητοποίηση του οχήματος"
+
+#: voiture/voiture_location/models.py
+msgid "Caution attendue"
+msgstr "Αναμενόμενη εγγύηση"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Caution reçue"
+msgstr "Εγγύηση ελήφθη"
+
+#: voiture/voiture_location/models.py
+msgid "Caution restituée"
+msgstr "Εγγύηση επιστράφηκε"
+
+#: voiture/voiture_location/models.py
+msgid "Caution retenue en partie"
+msgstr "Εγγύηση παρακρατήθηκε εν μέρει"
+
+#: voiture/voiture_location/models.py
+msgid "Caution encaissée"
+msgstr "Εγγύηση εισπράχθηκε"
+
+#: voiture/voiture_location/models.py
+msgid "La retenue ne peut pas dépasser la caution."
+msgstr "Η παρακράτηση δεν μπορεί να υπερβαίνει την εγγύηση."
+
+#: voiture/voiture_location/models.py
+msgid "La caution doit avoir été reçue avant d'être clôturée."
+msgstr "Η εγγύηση πρέπει να έχει ληφθεί πριν κλείσει."
+
+#: voiture/voiture_location/models.py
+msgid "La clôture ne peut pas précéder la réception de la caution."
+msgstr "Το κλείσιμο δεν μπορεί να προηγείται της λήψης της εγγύησης."
+
+#: voiture/voiture_location/models.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s €). Utilisez un virement ou une carte."
+msgstr "Η εγγύηση σε μετρητά απορρίφθηκε: %(montant)s € υπερβαίνει το επιτρεπόμενο όριο στη χώρα %(pays)s (%(plafond)s €). Χρησιμοποιήστε μεταφορά ή κάρτα."
+
+#: voiture/voiture_location/forms.py
+msgid "Caution clôturée : rouvrez-la depuis la page Caution et dommages pour la modifier."
+msgstr "Η εγγύηση έκλεισε: ανοίξτε την ξανά από τη σελίδα Εγγύηση και ζημιές για να την αλλάξετε."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le motif de la retenue (dommages constatés)."
+msgstr "Αναφέρετε την αιτία της παρακράτησης (διαπιστωμένες ζημιές)."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le montant des pièces et/ou de la main-d'œuvre."
+msgstr "Συμπληρώστε το ποσό ανταλλακτικών ή/και εργατικών."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée"
+msgstr "Εγγύηση έκλεισε"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte"
+msgstr "Εγγύηση άνοιξε ξανά"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Facture des dommages de location"
+msgstr "Τιμολόγιο ζημιών ενοικίασης"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution enregistrée."
+msgstr "Η εγγύηση αποθηκεύτηκε."
+
+#: voiture/voiture_location/views_caution.py
+msgid "La caution est clôturée : rouvrez-la avant de la modifier."
+msgstr "Η εγγύηση έχει κλείσει: ανοίξτε την ξανά πριν την αλλάξετε."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Dommage ajouté : %(montant)s € TVAC."
+msgstr "Η ζημιά προστέθηκε: %(montant)s € με ΦΠΑ."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Dommage supprimé."
+msgstr "Η ζημιά διαγράφηκε."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Enregistrez d'abord la réception de la caution."
+msgstr "Καταχωρίστε πρώτα τη λήψη της εγγύησης."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée : entièrement retenue."
+msgstr "Η εγγύηση έκλεισε: παρακρατήθηκε πλήρως."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte : la restitution et la retenue sont annulées."
+msgstr "Η εγγύηση άνοιξε ξανά: η επιστροφή και η παρακράτηση ακυρώθηκαν."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Caution clôturée : %(rendu)s € à restituer au client (%(mode)s)."
+msgstr "Η εγγύηση έκλεισε: %(rendu)s € προς επιστροφή στον πελάτη (%(mode)s)."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "%(montant)s € de la retenue ne sont imputés sur aucune facture de dommages émise : facturez les dommages puis émettez la facture (la retenue y sera reprise automatiquement)."
+msgstr "%(montant)s € της παρακράτησης δεν έχουν καταλογιστεί σε κανένα εκδοθέν τιμολόγιο ζημιών: τιμολογήστε τις ζημιές και εκδώστε το τιμολόγιο (η παρακράτηση θα μεταφερθεί αυτόματα)."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Action inconnue."
+msgstr "Άγνωστη ενέργεια."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Facture des dommages (brouillon) : %(montant)s € TVAC. Vérifiez-la puis émettez-la."
+msgstr "Τιμολόγιο ζημιών (πρόχειρο): %(montant)s € με ΦΠΑ. Ελέγξτε το και μετά εκδώστε το."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Les dommages sont déjà entièrement facturés."
+msgstr "Οι ζημιές έχουν ήδη τιμολογηθεί πλήρως."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Les dommages déjà facturés dépassent le nouveau total (%(montant)s € TVAC) : établissez une note de crédit."
+msgstr "Οι ήδη τιμολογημένες ζημιές υπερβαίνουν το νέο σύνολο (%(montant)s € με ΦΠΑ): εκδώστε πιστωτικό σημείωμα."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Caution et dommages"
+msgstr "Εγγύηση και ζημιές"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Paiement de la caution"
+msgstr "Πληρωμή της εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Enregistrer la caution"
+msgstr "Αποθήκευση εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : débit caisse (espèces) ou banque / crédit 488000 Cautionnements reçus. La caution n'est pas un chiffre d'affaires et n'est pas soumise à la TVA."
+msgstr "Λογιστική: χρέωση ταμείου (μετρητά) ή τράπεζας / πίστωση 488000 Ληφθείσες εγγυήσεις. Η εγγύηση δεν αποτελεί έσοδο και δεν υπόκειται σε ΦΠΑ."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Dommages constatés au retour"
+msgstr "Ζημιές που διαπιστώθηκαν κατά την επιστροφή"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Ajouter le dommage"
+msgstr "Προσθήκη ζημιάς"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Montant des réparations"
+msgstr "Κόστος επισκευών"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Supprimer ce dommage ?"
+msgstr "Διαγραφή αυτής της ζημιάς;"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Total des réparations"
+msgstr "Σύνολο επισκευών"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Couvert par la caution (retenue proposée)"
+msgstr "Καλύπτεται από την εγγύηση (προτεινόμενη παρακράτηση)"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Facturer les réparations au client"
+msgstr "Τιμολόγηση των επισκευών στον πελάτη"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %) : à valider par votre comptable selon le contrat de location."
+msgstr "Από προεπιλογή, η αποζημίωση ζημιών τιμολογείται εκτός πεδίου ΦΠΑ (0 %): προς επιβεβαίωση από τον λογιστή σας σύμφωνα με τη σύμβαση ενοικίασης."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Aucun dommage constaté."
+msgstr "Δεν διαπιστώθηκε ζημιά."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Factures de dommages"
+msgstr "Τιμολόγια ζημιών"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Retenue imputée"
+msgstr "Καταλογισμένη παρακράτηση"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Restitution ou encaissement de la caution"
+msgstr "Επιστροφή ή είσπραξη της εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution ? La restitution et la retenue seront annulées."
+msgstr "Να ανοίξει ξανά η εγγύηση; Η επιστροφή και η παρακράτηση θα ακυρωθούν."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution"
+msgstr "Επαναφορά εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "0 : caution intégralement restituée. Montant de la caution : caution intégralement encaissée."
+msgstr "0: η εγγύηση επιστρέφεται πλήρως. Ποσό εγγύησης: η εγγύηση εισπράττεται πλήρως."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Clôturer la caution"
+msgstr "Κλείσιμο εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : restitution = débit 488000 / crédit caisse ou banque ; retenue = paiement de la facture de dommages (débit 488000 / crédit 400000 Clients)."
+msgstr "Λογιστική: επιστροφή = χρέωση 488000 / πίστωση ταμείου ή τράπεζας· παρακράτηση = πληρωμή του τιμολογίου ζημιών (χρέωση 488000 / πίστωση 400000 Πελάτες)."
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Reçue le"
+msgstr "Ελήφθη στις"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Clôturée le"
+msgstr "Έκλεισε στις"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "retenue"
+msgstr "παρακρατήθηκε"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "restituée"
+msgstr "επιστράφηκε"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Dommages"
+msgstr "Ζημιές"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "hors caution"
+msgstr "εκτός εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location."
+msgstr "Εγγύηση που επιστρέφεται κατά την επιστροφή του οχήματος ή παρακρατείται εν όλω ή εν μέρει για την κάλυψη επισκευών. Μετρητά: είσπραξη στο ταμείο· άλλοι τρόποι: είσπραξη στην τράπεζα. Η επιστροφή και οι ζημιές διαχειρίζονται στη συνέχεια από τη σελίδα της ενοικίασης."
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Gérer la caution et les dommages"
+msgstr "Διαχείριση εγγύησης και ζημιών"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "reçue le"
+msgstr "ελήφθη στις"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Dommages constatés"
+msgstr "Διαπιστωμένες ζημιές"
+
+#: facture/paiements.py
+msgid "Cautionnements reçus en numéraire"
+msgstr "Ληφθείσες εγγυήσεις"
+
+#: facture/paiements.py
+msgid "Caution location"
+msgstr "Εγγύηση ενοικίασης"
+
+#: facture/paiements.py
+msgid "Restitution caution"
+msgstr "Επιστροφή εγγύησης"
+
+#: facture/services.py
+msgid "Complément réparations des dommages"
+msgstr "Συμπλήρωμα επισκευών ζημιών"
+
+#: facture/services.py
+#, python-format
+msgid "Réparation des dommages constatés au retour de la location du %(date)s (%(lieu)s)."
+msgstr "Επισκευή των ζημιών που διαπιστώθηκαν κατά την επιστροφή της ενοικίασης της %(date)s (%(lieu)s)."
+
+#: facture/services.py
+msgid "Retenue sur caution"
+msgstr "Παρακράτηση από εγγύηση"
+
+#: facture/services.py
+msgid "devis"
+msgstr "προσφορά"
+
+#: compta/models.py
+msgid "Cautionnements reçus en numéraire (cautions de location)"
+msgstr "Ληφθείσες εγγυήσεις (εγγυήσεις ενοικίασης)"
+
+#: compta/templates/compta/compte_journal.html
+msgid "caution location"
+msgstr "εγγύηση ενοικίασης"

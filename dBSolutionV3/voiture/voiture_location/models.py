@@ -373,6 +373,49 @@ class Location(models.Model):
     )
     payee = models.BooleanField(default=False, verbose_name=_("Payée"))
 
+    # Caution (circuit ou route) : reçue en caisse ou en banque, puis restituée, ou retenue en tout ou partie
+    # pour couvrir les réparations (dommages constatés au retour). Compte PCMN 488000 Cautionnements reçus.
+    caution_montant = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True, validators=[MinValueValidator(Decimal("0"))],
+        verbose_name=_("Montant de la caution (€)"), help_text=_("Vide ou 0 : pas de caution."),
+    )
+    caution_mode = models.CharField(
+        max_length=10, choices=[
+            ("ESPECES", _("Espèces (caisse)")),
+            ("VIREMENT", _("Virement bancaire")),
+            ("CARTE", _("Carte bancaire / Bancontact")),
+            ("CHEQUE", _("Chèque")),
+            ("AUTRE", _("Autre (banque)")),
+        ], default="VIREMENT",
+        verbose_name=_("Caution payée par"),
+        help_text=_("Espèces : reçue en caisse ; virement, carte, chèque : reçue en banque."),
+    )
+    caution_date = models.DateField(null=True, blank=True, verbose_name=_("Caution reçue le"),
+                                    help_text=_("Vide : caution attendue (pas encore reçue)."))
+    caution_retenue = models.DecimalField(
+        max_digits=10, decimal_places=2, default=Decimal("0"), validators=[MinValueValidator(Decimal("0"))],
+        verbose_name=_("Montant retenu sur la caution (€)"),
+        help_text=_("Encaissé pour couvrir les réparations ; le reste est restitué au client."),
+    )
+    caution_date_cloture = models.DateField(null=True, blank=True, verbose_name=_("Caution clôturée le"),
+                                            help_text=_("Date de la restitution (ou de l'encaissement total)."))
+    caution_mode_restitution = models.CharField(
+        max_length=10, choices=[
+            ("ESPECES", _("Espèces (caisse)")),
+            ("VIREMENT", _("Virement bancaire")),
+            ("CARTE", _("Carte bancaire / Bancontact")),
+            ("CHEQUE", _("Chèque")),
+            ("AUTRE", _("Autre (banque)")),
+        ], default="VIREMENT",
+        verbose_name=_("Restitution par"),
+    )
+    caution_motif = models.TextField(blank=True, default="", verbose_name=_("Motif de la retenue"))
+    # Dommages refacturés : indemnité hors champ de la TVA (par défaut) ou soumise au taux normal
+    dommages_soumis_tva = models.BooleanField(
+        default=False, verbose_name=_("Réparations soumises à la TVA"),
+        help_text=_("Non coché : indemnité de dommages hors champ de la TVA (à valider par le comptable)."),
+    )
+
     remarques = models.TextField(null=True, blank=True, verbose_name=_("Remarques"))
 
     # Trackday : la location fait partie d'un événement circuit (véhicule n° 1 à 200)
@@ -622,6 +665,71 @@ class Location(models.Model):
         refs = {l.reference for l in facture.lines.all() if l.location_id == self.pk}
         return refs == {"KM_SUPP"}
 
+    def _est_facture_dommages(self, facture):
+        """Facture ne contenant, pour cette location, que des réparations de dommages."""
+        refs = {l.reference for l in facture.lines.all() if l.location_id == self.pk}
+        return refs == {"DOMMAGES"}
+
+    @property
+    def factures_dommages(self):
+        if not self.pk:
+            return []
+        return [f for f in self.factures.all() if self._est_facture_dommages(f)]
+
+    # -------------------------
+    # CAUTION ET DOMMAGES
+    # -------------------------
+    @property
+    def a_caution(self):
+        return bool(self.caution_montant and self.caution_montant > 0)
+
+    @property
+    def caution_statut(self):
+        """SANS, ATTENDUE, RECUE, RESTITUEE, RETENUE (partielle) ou ENCAISSEE (totale)."""
+        if not self.a_caution:
+            return "SANS"
+        if not self.caution_date:
+            return "ATTENDUE"
+        if not self.caution_date_cloture:
+            return "RECUE"
+        retenue = Decimal(self.caution_retenue or 0)
+        if retenue <= 0:
+            return "RESTITUEE"
+        return "ENCAISSEE" if retenue >= Decimal(self.caution_montant) else "RETENUE"
+
+    @property
+    def caution_statut_display(self):
+        return {"SANS": _("Pas de caution"), "ATTENDUE": _("Caution attendue"), "RECUE": _("Caution reçue"),
+                "RESTITUEE": _("Caution restituée"), "RETENUE": _("Caution retenue en partie"),
+                "ENCAISSEE": _("Caution encaissée")}[self.caution_statut]
+
+    @property
+    def caution_restituee(self):
+        """Montant rendu au client à la clôture (caution − retenue)."""
+        if not self.a_caution or not self.caution_date_cloture:
+            return Decimal("0.00")
+        return max(Decimal(self.caution_montant) - Decimal(self.caution_retenue or 0), Decimal("0")).quantize(DEUX_DECIMALES)
+
+    @property
+    def dommages_liste(self):
+        return list(self.dommages.all()) if self.pk else []
+
+    @property
+    def total_dommages_tvac(self):
+        return sum((d.total_tvac for d in self.dommages_liste), Decimal("0.00")).quantize(DEUX_DECIMALES)
+
+    @property
+    def retenue_proposee(self):
+        """Retenue proposée : le montant des réparations, plafonné à la caution."""
+        if not self.a_caution:
+            return Decimal("0.00")
+        return min(self.total_dommages_tvac, Decimal(self.caution_montant)).quantize(DEUX_DECIMALES)
+
+    @property
+    def dommages_hors_caution(self):
+        """Réparations non couvertes par la retenue : à payer en plus par le client."""
+        return max(self.total_dommages_tvac - Decimal(self.caution_retenue or 0), Decimal("0")).quantize(DEUX_DECIMALES)
+
     @property
     def factures_complementaires(self):
         """Factures complémentaires (kilomètres supplémentaires facturés après émission de la facture)."""
@@ -632,7 +740,8 @@ class Location(models.Model):
     @property
     def facture(self):
         """Facture principale liée (émise de préférence, sinon brouillon), ou None."""
-        factures = [f for f in self.factures.all() if not self._est_facture_complementaire(f)]
+        factures = [f for f in self.factures.all()
+                    if not self._est_facture_complementaire(f) and not self._est_facture_dommages(f)]
         emises = [f for f in factures if f.statut == "EMISE"]
         return (emises or factures or [None])[0]
 
@@ -905,6 +1014,26 @@ class Location(models.Model):
             self.montant_acompte = None
             self.date_acompte = None
 
+        # Caution : retenue ≤ caution ; espèces soumises au plafond légal ; clôture après réception
+        if self.a_caution:
+            if Decimal(self.caution_retenue or 0) > Decimal(self.caution_montant):
+                errors["caution_retenue"] = _("La retenue ne peut pas dépasser la caution.")
+            if self.caution_date_cloture and not self.caution_date:
+                errors["caution_date_cloture"] = _("La caution doit avoir été reçue avant d'être clôturée.")
+            elif self.caution_date_cloture and self.caution_date and self.caution_date_cloture < self.caution_date:
+                errors["caution_date_cloture"] = _("La clôture ne peut pas précéder la réception de la caution.")
+            if self.caution_mode == "ESPECES" and self.caution_date:
+                from facture.paiements import depasse_plafond, plafond_especes
+                plafond = plafond_especes(self.pays_tva, self.caution_date)
+                if depasse_plafond(Decimal(self.caution_montant), plafond):
+                    errors["caution_mode"] = _(
+                        "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s "
+                        "(%(plafond)s €). Utilisez un virement ou une carte."
+                    ) % {"montant": self.caution_montant, "pays": self.pays_tva, "plafond": plafond["montant"]}
+        else:
+            self.caution_date = self.caution_date_cloture = None
+            self.caution_retenue = Decimal("0")
+
         # Solde en espèces : plafond légal sur le total reçu en espèces (acompte en espèces compris)
         if self.payee and self.mode_solde == "ESPECES" and "payee" not in errors and self.prix is not None:
             from facture.paiements import depasse_plafond, plafond_especes
@@ -921,6 +1050,46 @@ class Location(models.Model):
 
         if errors:
             raise ValidationError(errors)
+
+
+class DommageLocation(models.Model):
+    """Dommage constaté au retour d'une location : montant des réparations (pièces + main-d'œuvre TVAC)."""
+
+    class Categorie(models.TextChoices):
+        CARROSSERIE = "CARROSSERIE", _("Carrosserie")
+        MECANIQUE = "MECANIQUE", _("Mécanique / moteur / boîte")
+        PNEUS_JANTES = "PNEUS_JANTES", _("Pneus et jantes")
+        FREINS = "FREINS", _("Freins")
+        INTERIEUR = "INTERIEUR", _("Intérieur")
+        VITRAGE = "VITRAGE", _("Vitrage / éclairage")
+        IMMOBILISATION = "IMMOBILISATION", _("Immobilisation du véhicule")
+        AUTRE = "AUTRE", _("Autre")
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    location = models.ForeignKey(Location, on_delete=models.CASCADE, related_name="dommages",
+                                 verbose_name=_("Location"))
+    date_constat = models.DateField(_("Constaté le"))
+    categorie = models.CharField(_("Catégorie"), max_length=15, choices=Categorie.choices, default=Categorie.CARROSSERIE)
+    description = models.CharField(_("Description"), max_length=255)
+    montant_pieces = models.DecimalField(_("Pièces TVAC (€)"), max_digits=10, decimal_places=2, default=Decimal("0"),
+                                         validators=[MinValueValidator(Decimal("0"))])
+    montant_main_oeuvre = models.DecimalField(_("Main-d'œuvre TVAC (€)"), max_digits=10, decimal_places=2,
+                                              default=Decimal("0"), validators=[MinValueValidator(Decimal("0"))])
+    reference_devis = models.CharField(_("Devis / facture de réparation"), max_length=100, blank=True)
+    photo = models.ImageField(_("Photo"), upload_to="locations/dommages/%Y/%m/", null=True, blank=True)
+    created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Dommage de location")
+        verbose_name_plural = _("Dommages de location")
+        ordering = ["date_constat", "created_at"]
+
+    def __str__(self):
+        return f"{self.get_categorie_display()} – {self.description}"
+
+    @property
+    def total_tvac(self):
+        return (Decimal(self.montant_pieces or 0) + Decimal(self.montant_main_oeuvre or 0)).quantize(DEUX_DECIMALES)
 
 
 class PitLane(models.IntegerChoices):

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_reversements as vr, views_trackday as vt
+from . import views, views_caution as vc, views_reversements as vr, views_trackday as vt
 
 app_name = "voiture_location"
 
@@ -29,6 +29,7 @@ urlpatterns = [
          name="location_facturer_km_supplementaires"),
     path("<uuid:location_id>/", views.location_detail, name="location_detail"),
     path("<uuid:location_id>/pdf/", views.location_pdf, name="location_pdf"),
+    path("<uuid:location_id>/caution/", vc.location_caution, name="location_caution"),
     path("<uuid:location_id>/reversements/", vr.location_reversements, name="location_reversements"),
     path("<uuid:location_id>/modifier/", views.location_modifier, name="location_modifier"),
     path("<uuid:location_id>/supprimer/", views.location_supprimer, name="location_supprimer"),

@@ -249,6 +249,13 @@
         </div>
         {% include "voiture_location/_champ.html" with field=form.mode_solde %}
 
+        <!-- Caution (circuit ou route) -->
+        <h3 class="text-lg font-semibold mb-2 mt-4 border-b pb-1">{% trans "Caution" %}</h3>
+        <p class="text-sm text-gray-500 mb-3">{% trans "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location." %}</p>
+        {% include "voiture_location/_champ.html" with field=form.caution_montant %}
+        {% include "voiture_location/_champ.html" with field=form.caution_mode %}
+        {% include "voiture_location/_champ.html" with field=form.caution_date %}
+
         {% include "voiture_location/_vendeur_form.html" %}
 
         <!-- Boutons -->

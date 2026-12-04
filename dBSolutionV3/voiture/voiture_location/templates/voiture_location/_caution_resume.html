@@ -1,0 +1,21 @@
+{% load i18n %}
+{% with s=location.caution_statut %}
+<p><strong>{% trans "Caution" %} :</strong>
+    {% if s == "SANS" %}<span class="text-gray-500">{% trans "Pas de caution" %}</span>
+    {% else %}{{ location.caution_montant|floatformat:"2g" }} € –
+        <span class="px-2 py-0.5 rounded text-sm font-semibold
+            {% if s == 'ATTENDUE' %}bg-red-100 text-red-800{% elif s == 'RECUE' %}bg-yellow-100 text-yellow-800{% elif s == 'RESTITUEE' %}bg-green-100 text-green-800{% else %}bg-orange-100 text-orange-800{% endif %}">
+            {{ location.caution_statut_display }}</span>
+    {% endif %}
+</p>
+{% if location.caution_date %}<p class="text-sm">{% trans "Reçue le" %} {{ location.caution_date|date:"d/m/Y" }} ({{ location.get_caution_mode_display }})</p>{% endif %}
+{% if location.caution_date_cloture %}
+<p class="text-sm">{% trans "Clôturée le" %} {{ location.caution_date_cloture|date:"d/m/Y" }} :
+    {% trans "retenue" %} {{ location.caution_retenue|floatformat:"2g" }} € –
+    {% trans "restituée" %} {{ location.caution_restituee|floatformat:"2g" }} €{% if location.caution_restituee %} ({{ location.get_caution_mode_restitution_display }}){% endif %}</p>
+{% endif %}
+{% if location.total_dommages_tvac %}
+<p><strong>{% trans "Dommages" %} :</strong> {{ location.dommages_liste|length }} – {{ location.total_dommages_tvac|floatformat:"2g" }} € {% trans "TVAC" %}
+    {% if location.dommages_hors_caution and location.caution_date_cloture %}<span class="text-red-700">({% trans "hors caution" %} : {{ location.dommages_hors_caution|floatformat:"2g" }} €)</span>{% endif %}</p>
+{% endif %}
+{% endwith %}

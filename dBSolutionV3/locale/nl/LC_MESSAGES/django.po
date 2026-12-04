@@ -87543,3 +87543,383 @@ msgstr "Btw"
 #: core/pays.py
 msgid "Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"
 msgstr "BNB-schema (Belgisch) – jaarrekening (Titel 9 Boek 2 BW) niet beschikbaar"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/models.py
+msgid "Constaté le"
+msgstr "Vastgesteld op"
+
+#: voiture/voiture_location/models.py
+msgid "Pièces TVAC (€)"
+msgstr "Onderdelen incl. btw (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Main-d'œuvre TVAC (€)"
+msgstr "Arbeidsloon incl. btw (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Devis / facture de réparation"
+msgstr "Herstellingsofferte / -factuur"
+
+#: voiture/voiture_location/models.py
+msgid "Photo"
+msgstr "Foto"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Dommage de location"
+msgstr "Schade bij verhuur"
+
+#: voiture/voiture_location/models.py
+msgid "Dommages de location"
+msgstr "Schades bij verhuur"
+
+#: voiture/voiture_location/models.py
+msgid "Montant de la caution (€)"
+msgstr "Bedrag van de waarborg (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Vide ou 0 : pas de caution."
+msgstr "Leeg of 0: geen waarborg."
+
+#: voiture/voiture_location/models.py
+msgid "Caution payée par"
+msgstr "Waarborg betaald via"
+
+#: voiture/voiture_location/models.py
+msgid "Espèces : reçue en caisse ; virement, carte, chèque : reçue en banque."
+msgstr "Contant: ontvangen in de kas; overschrijving, kaart, cheque: ontvangen op de bank."
+
+#: voiture/voiture_location/models.py
+msgid "Caution reçue le"
+msgstr "Waarborg ontvangen op"
+
+#: voiture/voiture_location/models.py
+msgid "Vide : caution attendue (pas encore reçue)."
+msgstr "Leeg: waarborg verwacht (nog niet ontvangen)."
+
+#: voiture/voiture_location/models.py
+msgid "Montant retenu sur la caution (€)"
+msgstr "Op de waarborg ingehouden bedrag (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Encaissé pour couvrir les réparations ; le reste est restitué au client."
+msgstr "Geïnd om de herstellingen te dekken; de rest wordt aan de klant terugbetaald."
+
+#: voiture/voiture_location/models.py
+msgid "Caution clôturée le"
+msgstr "Waarborg afgesloten op"
+
+#: voiture/voiture_location/models.py
+msgid "Date de la restitution (ou de l'encaissement total)."
+msgstr "Datum van de terugbetaling (of van de volledige inning)."
+
+#: voiture/voiture_location/models.py
+msgid "Restitution par"
+msgstr "Terugbetaald via"
+
+#: voiture/voiture_location/models.py
+msgid "Motif de la retenue"
+msgstr "Reden van de inhouding"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Réparations soumises à la TVA"
+msgstr "Herstellingen onderworpen aan btw"
+
+#: voiture/voiture_location/models.py
+msgid "Non coché : indemnité de dommages hors champ de la TVA (à valider par le comptable)."
+msgstr "Niet aangevinkt: schadevergoeding buiten het toepassingsgebied van de btw (te bevestigen door de boekhouder)."
+
+#: voiture/voiture_location/models.py
+msgid "Mécanique / moteur / boîte"
+msgstr "Mechaniek / motor / versnellingsbak"
+
+#: voiture/voiture_location/models.py
+msgid "Pneus et jantes"
+msgstr "Banden en velgen"
+
+#: voiture/voiture_location/models.py
+msgid "Vitrage / éclairage"
+msgstr "Beglazing / verlichting"
+
+#: voiture/voiture_location/models.py
+msgid "Immobilisation du véhicule"
+msgstr "Immobilisatie van het voertuig"
+
+#: voiture/voiture_location/models.py
+msgid "Caution attendue"
+msgstr "Waarborg verwacht"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Caution reçue"
+msgstr "Waarborg ontvangen"
+
+#: voiture/voiture_location/models.py
+msgid "Caution restituée"
+msgstr "Waarborg terugbetaald"
+
+#: voiture/voiture_location/models.py
+msgid "Caution retenue en partie"
+msgstr "Waarborg deels ingehouden"
+
+#: voiture/voiture_location/models.py
+msgid "Caution encaissée"
+msgstr "Waarborg geïnd"
+
+#: voiture/voiture_location/models.py
+msgid "La retenue ne peut pas dépasser la caution."
+msgstr "De inhouding mag de waarborg niet overschrijden."
+
+#: voiture/voiture_location/models.py
+msgid "La caution doit avoir été reçue avant d'être clôturée."
+msgstr "De waarborg moet ontvangen zijn voordat hij wordt afgesloten."
+
+#: voiture/voiture_location/models.py
+msgid "La clôture ne peut pas précéder la réception de la caution."
+msgstr "De afsluiting mag niet vóór de ontvangst van de waarborg liggen."
+
+#: voiture/voiture_location/models.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s €). Utilisez un virement ou une carte."
+msgstr "Contante waarborg geweigerd: %(montant)s € overschrijdt het in %(pays)s toegestane plafond (%(plafond)s €). Gebruik een overschrijving of een kaart."
+
+#: voiture/voiture_location/forms.py
+msgid "Caution clôturée : rouvrez-la depuis la page Caution et dommages pour la modifier."
+msgstr "Waarborg afgesloten: heropen hem via de pagina Waarborg en schade om hem te wijzigen."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le motif de la retenue (dommages constatés)."
+msgstr "Geef de reden van de inhouding op (vastgestelde schade)."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le montant des pièces et/ou de la main-d'œuvre."
+msgstr "Vul het bedrag van de onderdelen en/of het arbeidsloon in."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée"
+msgstr "Waarborg afgesloten"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte"
+msgstr "Waarborg heropend"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Facture des dommages de location"
+msgstr "Factuur voor schade bij verhuur"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution enregistrée."
+msgstr "Waarborg opgeslagen."
+
+#: voiture/voiture_location/views_caution.py
+msgid "La caution est clôturée : rouvrez-la avant de la modifier."
+msgstr "De waarborg is afgesloten: heropen hem voordat u hem wijzigt."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Dommage ajouté : %(montant)s € TVAC."
+msgstr "Schade toegevoegd: %(montant)s € incl. btw."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Dommage supprimé."
+msgstr "Schade verwijderd."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Enregistrez d'abord la réception de la caution."
+msgstr "Registreer eerst de ontvangst van de waarborg."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée : entièrement retenue."
+msgstr "Waarborg afgesloten: volledig ingehouden."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte : la restitution et la retenue sont annulées."
+msgstr "Waarborg heropend: de terugbetaling en de inhouding zijn geannuleerd."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Caution clôturée : %(rendu)s € à restituer au client (%(mode)s)."
+msgstr "Waarborg afgesloten: %(rendu)s € terug te betalen aan de klant (%(mode)s)."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "%(montant)s € de la retenue ne sont imputés sur aucune facture de dommages émise : facturez les dommages puis émettez la facture (la retenue y sera reprise automatiquement)."
+msgstr "%(montant)s € van de inhouding is op geen enkele uitgereikte schadefactuur aangerekend: factureer de schade en reik de factuur uit (de inhouding wordt automatisch overgenomen)."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Action inconnue."
+msgstr "Onbekende actie."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Facture des dommages (brouillon) : %(montant)s € TVAC. Vérifiez-la puis émettez-la."
+msgstr "Schadefactuur (concept): %(montant)s € incl. btw. Controleer ze en reik ze dan uit."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Les dommages sont déjà entièrement facturés."
+msgstr "De schade is al volledig gefactureerd."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Les dommages déjà facturés dépassent le nouveau total (%(montant)s € TVAC) : établissez une note de crédit."
+msgstr "De reeds gefactureerde schade overschrijdt het nieuwe totaal (%(montant)s € incl. btw): maak een creditnota op."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Caution et dommages"
+msgstr "Waarborg en schade"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Paiement de la caution"
+msgstr "Betaling van de waarborg"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Enregistrer la caution"
+msgstr "Waarborg opslaan"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : débit caisse (espèces) ou banque / crédit 488000 Cautionnements reçus. La caution n'est pas un chiffre d'affaires et n'est pas soumise à la TVA."
+msgstr "Boekhouding: debet kas (contant) of bank / credit 488000 Ontvangen borgtochten in contanten. De waarborg is geen omzet en is niet onderworpen aan btw."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Dommages constatés au retour"
+msgstr "Bij terugkomst vastgestelde schade"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Ajouter le dommage"
+msgstr "Schade toevoegen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Montant des réparations"
+msgstr "Bedrag van de herstellingen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Supprimer ce dommage ?"
+msgstr "Deze schade verwijderen?"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Total des réparations"
+msgstr "Totaal herstellingen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Couvert par la caution (retenue proposée)"
+msgstr "Gedekt door de waarborg (voorgestelde inhouding)"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Facturer les réparations au client"
+msgstr "Herstellingen aan de klant factureren"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %) : à valider par votre comptable selon le contrat de location."
+msgstr "Standaard wordt de schadevergoeding buiten het toepassingsgebied van de btw gefactureerd (0 %): te bevestigen door uw boekhouder volgens het huurcontract."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Aucun dommage constaté."
+msgstr "Geen schade vastgesteld."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Factures de dommages"
+msgstr "Schadefacturen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Retenue imputée"
+msgstr "Aangerekende inhouding"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Restitution ou encaissement de la caution"
+msgstr "Terugbetaling of inning van de waarborg"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution ? La restitution et la retenue seront annulées."
+msgstr "De waarborg heropenen? De terugbetaling en de inhouding worden geannuleerd."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution"
+msgstr "Waarborg heropenen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "0 : caution intégralement restituée. Montant de la caution : caution intégralement encaissée."
+msgstr "0: waarborg volledig terugbetaald. Bedrag van de waarborg: waarborg volledig geïnd."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Clôturer la caution"
+msgstr "Waarborg afsluiten"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : restitution = débit 488000 / crédit caisse ou banque ; retenue = paiement de la facture de dommages (débit 488000 / crédit 400000 Clients)."
+msgstr "Boekhouding: terugbetaling = debet 488000 / credit kas of bank; inhouding = betaling van de schadefactuur (debet 488000 / credit 400000 Klanten)."
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Reçue le"
+msgstr "Ontvangen op"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Clôturée le"
+msgstr "Afgesloten op"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "retenue"
+msgstr "ingehouden"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "restituée"
+msgstr "terugbetaald"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Dommages"
+msgstr "Schade"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "hors caution"
+msgstr "niet gedekt door de waarborg"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location."
+msgstr "Waarborg terugbetaald bij terugkomst van het voertuig, of geheel of gedeeltelijk ingehouden om de herstellingen te dekken. Contant: ontvangen in de kas; andere wijzen: ontvangen op de bank. De terugbetaling en de schade worden daarna beheerd via de pagina van de verhuur."
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Gérer la caution et les dommages"
+msgstr "Waarborg en schade beheren"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "reçue le"
+msgstr "ontvangen op"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Dommages constatés"
+msgstr "Vastgestelde schade"
+
+#: facture/paiements.py
+msgid "Cautionnements reçus en numéraire"
+msgstr "Ontvangen borgtochten in contanten"
+
+#: facture/paiements.py
+msgid "Caution location"
+msgstr "Waarborg verhuur"
+
+#: facture/paiements.py
+msgid "Restitution caution"
+msgstr "Terugbetaling waarborg"
+
+#: facture/services.py
+msgid "Complément réparations des dommages"
+msgstr "Aanvulling herstelling schade"
+
+#: facture/services.py
+#, python-format
+msgid "Réparation des dommages constatés au retour de la location du %(date)s (%(lieu)s)."
+msgstr "Herstelling van de schade vastgesteld bij terugkomst van de verhuur van %(date)s (%(lieu)s)."
+
+#: facture/services.py
+msgid "Retenue sur caution"
+msgstr "Ingehouden op waarborg"
+
+#: facture/services.py
+msgid "devis"
+msgstr "offerte"
+
+#: compta/models.py
+msgid "Cautionnements reçus en numéraire (cautions de location)"
+msgstr "Ontvangen borgtochten in contanten (waarborgen verhuur)"
+
+#: compta/templates/compta/compte_journal.html
+msgid "caution location"
+msgstr "waarborg verhuur"

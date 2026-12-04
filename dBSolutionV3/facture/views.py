@@ -554,7 +554,7 @@ def _contexte_paiement(facture):
     pays = facture.pays_vendeur()
     return {
         "paiements": list(facture.paiements.select_related("cree_par").all()),
-        "modes_paiement": PaiementFacture.Mode.choices,
+        "modes_paiement": [c for c in PaiementFacture.Mode.choices if c[0] != PaiementFacture.Mode.CAUTION],
         "pays_vendeur": pays,
         "plafond_especes": plafond_especes(pays, aujourdhui),
         "plafond_especes_non_resident": plafond_especes(pays, aujourdhui, non_resident=True),
@@ -1061,7 +1061,8 @@ def facture_paiement_view(request, pk):
 
             else:
                 mode = request.POST.get("mode")
-                if mode not in PaiementFacture.Mode.values:
+                if mode not in PaiementFacture.Mode.values or mode == PaiementFacture.Mode.CAUTION:
+                    # La retenue sur caution est enregistrée depuis la location (page Caution et dommages)
                     raise ValueError(_("Mode de paiement inconnu."))
                 try:
                     montant = Decimal((request.POST.get("montant") or "0").replace(",", ".")).quantize(Decimal("0.01"))
@@ -1122,7 +1123,8 @@ def facture_paiement_view(request, pk):
 @login_required
 def caisse_banque_view(request):
     from .models import PaiementFacture
-    from .paiements import COMPTE_BANQUE, COMPTE_CAISSE, COMPTES, acomptes_locations_encaisses, ecritures_paiement
+    from .paiements import (COMPTE_BANQUE, COMPTE_CAISSE, COMPTES, acomptes_locations_encaisses, ecritures_paiement,
+                            mouvements_cautions)
 
     if not _peut(request.user, ROLES_FACTURATION):
         return _refuser(request)
@@ -1139,6 +1141,7 @@ def caisse_banque_view(request):
 
     paiements = (
         PaiementFacture.objects.filter(facture__societe=request.user.societe, date__year=annee)
+        .exclude(mode=PaiementFacture.Mode.CAUTION)  # retenue sur caution : ni caisse ni banque
         .select_related("facture", "cree_par")
         .order_by("date", "created_at")
     )
@@ -1147,6 +1150,8 @@ def caisse_banque_view(request):
     paiements = list(paiements)
     # Acomptes de location reçus (caisse / banque) pas encore repris sur une facture émise
     paiements += acomptes_locations_encaisses(request.user.societe, annee=annee, mois=mois if 1 <= mois <= 12 else None)
+    # Cautions de location reçues et restituées
+    paiements += mouvements_cautions(request.user.societe, annee=annee, mois=mois if 1 <= mois <= 12 else None)
     paiements.sort(key=lambda p: p.date)
 
     zero = Decimal("0.00")
@@ -1173,7 +1178,7 @@ def caisse_banque_view(request):
         for e in journal:
             p = e["paiement"]
             for l in e["lignes"]:
-                piece = (p.facture.numero if p.facture else "") or str(_("Acompte location"))
+                piece = (p.facture.numero if p.facture else "") or getattr(p, "piece", "") or str(_("Acompte location"))
                 w.writerow([p.date.strftime("%d/%m/%Y"), e["journal"], piece, l["compte"], l["intitule"],
                             l["libelle"], p.get_mode_display(), fmt(l["debit"]), fmt(l["credit"])])
         return response

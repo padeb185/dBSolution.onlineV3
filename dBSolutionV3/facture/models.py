@@ -1009,6 +1009,8 @@ class PaiementFacture(models.Model):
         CARTE = "CARTE", _("Carte bancaire / Bancontact")
         CHEQUE = "CHEQUE", _("Chèque")
         AUTRE = "AUTRE", _("Autre (banque)")
+        # Retenue sur la caution d'une location : 488000 Cautionnements reçus → 400000 Clients (sans caisse ni banque)
+        CAUTION = "CAUTION", _("Retenue sur la caution")
 
     facture = models.ForeignKey(
         Facture,
@@ -1058,6 +1060,11 @@ class PaiementFacture(models.Model):
     @property
     def est_especes(self):
         return self.mode == self.Mode.ESPECES
+
+    @property
+    def est_caution(self):
+        """Retenue sur caution : ni caisse ni banque (opération diverse 488000 → 400000)."""
+        return self.mode == self.Mode.CAUTION
 
     @property
     def compte(self):

@@ -49,6 +49,7 @@ COMPTES_CONTREPARTIE = [
     ("430000", _("Dettes financières à court terme")),
     ("480000", _("Dettes diverses")),
     ("460000", _("Acomptes reçus sur commandes")),
+    ("488000", _("Cautionnements reçus en numéraire (cautions de location)")),
     ("489000", _("Dettes envers les propriétaires (reversements de locations)")),
     ("490000", _("Charges à reporter")),
     ("492000", _("Charges à imputer")),
@@ -233,7 +234,8 @@ class CompteTresorerie(models.Model):
             if self.type == self.Type.CAISSE:
                 paiements = paiements.filter(mode=PaiementFacture.Mode.ESPECES)
             else:
-                paiements = paiements.exclude(mode=PaiementFacture.Mode.ESPECES)
+                # Retenue sur caution : ni caisse ni banque (488000 → 400000)
+                paiements = paiements.exclude(mode__in=[PaiementFacture.Mode.ESPECES, PaiementFacture.Mode.CAUTION])
             for p in paiements:
                 client = p.facture.nom_client_courant() or ""
                 L.append({
@@ -290,6 +292,22 @@ class CompteTresorerie(models.Model):
                     "entree": a.montant, "sortie": ZERO,
                     "contrepartie": "400000" if a.facture else "460000", "piece": a.piece,
                     "source": "acompte", "objet": a, "ordre": 2,
+                })
+        except Exception:
+            pass
+
+        # Cautions de location : reçues (entrée) puis restituées (sortie), contrepartie 488000
+        try:
+            from facture.paiements import COMPTE_CAUTIONS, mouvements_cautions
+            for m in mouvements_cautions(self.societe, debut=bornes_debut, fin=fin):
+                if m.est_especes != (self.type == self.Type.CAISSE):
+                    continue
+                L.append({
+                    "date": m.date, "libelle": m.libelle,
+                    "entree": m.montant if m.montant > 0 else ZERO,
+                    "sortie": -m.montant if m.montant < 0 else ZERO,
+                    "contrepartie": COMPTE_CAUTIONS, "piece": m.piece,
+                    "source": "caution", "objet": m, "ordre": 2,
                 })
         except Exception:
             pass

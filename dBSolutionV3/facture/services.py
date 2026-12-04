@@ -937,6 +937,131 @@ def ligne_km_supplementaires(facture, location, recalculer=True):
     return True
 
 
+REF_DOMMAGES = "DOMMAGES"
+
+
+def _lignes_dommages(facture, location):
+    return [l for l in facture.lines.all() if l.location_id == location.pk and l.reference == REF_DOMMAGES]
+
+
+@transaction.atomic
+def facturer_dommages(location, user):
+    """
+    Réparations des dommages constatés au retour d'une location → facture séparée (lignes « DOMMAGES »).
+    Brouillon existant : ses lignes sont régénérées depuis la liste des dommages.
+    Factures de dommages déjà émises : seul le solde restant est facturé (ligne « Complément »).
+    TVA : 0 % (indemnité hors champ) sauf si la location est cochée « Réparations soumises à la TVA ».
+    Retourne (facture, creee, solde_tvac) ; facture = None si rien à facturer.
+    """
+    from voiture.voiture_location.models import prix_htva_depuis_tvac
+
+    total = location.total_dommages_tvac
+    deja = Decimal("0.00")
+    brouillon = None
+    for f in location.factures_dommages:
+        if f.statut == Facture.Statut.EMISE:
+            deja += Decimal(f.signe) * sum((_tvac_ligne(l) for l in _lignes_dommages(f, location)), Decimal("0.00"))
+        elif brouillon is None:
+            brouillon = f
+    solde = arrondi(total - deja)
+
+    if brouillon is not None:
+        brouillon.lines.filter(location=location, reference=REF_DOMMAGES).delete()
+    if solde <= 0:
+        if brouillon is not None:
+            if not brouillon.lines.exists():
+                brouillon.delete()
+            else:
+                brouillon.recalculer_totaux()
+        return None, False, solde
+
+    creee = False
+    if brouillon is None:
+        principale = location.facture
+        particulier = location.client
+        if particulier is None and location.client_pilotage_id:
+            particulier = location.client_pilotage.client_particulier
+        brouillon = Facture.objects.create(
+            type_facture=principale.type_facture if principale else (
+                Facture.TypeFacture.PRO if location.societe_cliente_id else Facture.TypeFacture.CLIENT),
+            societe=(principale.societe if principale else None) or location.societe or getattr(user, "societe", None),
+            voiture_exemplaire=location.voiture_exemplaire,
+            client_particulier=principale.client_particulier if principale else (
+                None if location.societe_cliente_id else particulier),
+            societe_cliente=principale.societe_cliente if principale else location.societe_cliente,
+            autoliquidation=principale.autoliquidation if principale else False,
+            issue_date=timezone.localdate(),
+            due_date=timezone.localdate() + timedelta(days=30),
+            remarques=_("Réparation des dommages constatés au retour de la location du %(date)s (%(lieu)s).")
+                      % {"date": location.date_debut.strftime("%d/%m/%Y") if location.date_debut else "",
+                         "lieu": location.lieu},
+            cree_par=user,
+        )
+        brouillon.locations.add(location)
+        creee = True
+
+    taux = location.taux_tva if location.dommages_soumis_tva else Decimal("0.00")
+
+    def unitaire(tvac):
+        return prix_htva_depuis_tvac(tvac, taux) if taux else arrondi(tvac)
+
+    ordre = brouillon.lines.order_by("-ordre").values_list("ordre", flat=True).first() or 0
+    if deja == 0:
+        # Une ligne par dommage (montant TVAC des réparations)
+        lignes = [(f"{d.get_categorie_display()} – {d.description}"
+                   + (f" ({_('devis')} {d.reference_devis})" if d.reference_devis else ""), d.total_tvac)
+                  for d in location.dommages_liste if d.total_tvac > 0]
+    else:
+        lignes = [(_("Complément réparations des dommages"), solde)]
+    for description, tvac in lignes:
+        ordre += 1
+        FactureLine.objects.create(
+            facture=brouillon, location=location, ordre=ordre, reference=REF_DOMMAGES,
+            type_ligne=FactureLine.TypeLigne.AUTRE, description=str(description)[:255],
+            quantity=Decimal("1"), unit_cost=None, marge=Decimal("0.00"),
+            unit_price=unitaire(tvac), vat_rate=taux,
+        )
+    brouillon.recalculer_totaux()
+    return brouillon, creee, solde
+
+
+def synchroniser_retenue_caution(location):
+    """
+    Retenue sur la caution → paiement (mode CAUTION) des factures de dommages émises.
+    Écriture : débit 488000 Cautionnements reçus / crédit 400000 Clients (ni caisse ni banque).
+    Idempotent : les paiements CAUTION existants sont recalculés (caution rouverte → retenue annulée).
+    Retourne le montant de la retenue qui n'a pas pu être imputé faute de facture de dommages émise.
+    """
+    from django.utils.translation import gettext
+    from .models import PaiementFacture
+
+    factures = sorted((f for f in location.factures_dommages
+                       if f.statut == Facture.Statut.EMISE and not f.est_note),
+                      key=lambda f: (f.issue_date, f.numero or ""))
+    cible = Decimal("0.00")
+    if location.a_caution and location.caution_date and location.caution_date_cloture:
+        cible = arrondi(Decimal(location.caution_retenue or 0))
+    for f in factures:
+        existants = list(f.paiements.filter(mode=PaiementFacture.Mode.CAUTION))
+        non_ventile = f.montant_non_ventile
+        for p in existants:
+            p.delete()
+        f = Facture.objects.get(pk=f.pk)
+        reste = max(arrondi(Decimal(f.total or 0) - non_ventile - f.total_paiements_detailles - f.total_notes_credit),
+                    Decimal("0.00"))
+        montant = min(cible, reste)
+        if montant > 0:
+            PaiementFacture.objects.create(
+                facture=f, montant=montant, mode=PaiementFacture.Mode.CAUTION,
+                date=location.caution_date_cloture, reference=gettext("Retenue sur caution"),
+            )
+            cible -= montant
+        if existants or montant > 0:
+            f.recalculer_paiement(non_ventile)
+            f.save(update_fields=["statut_paiement", "montant_paye", "date_paiement", "updated_at"])
+    return max(cible, Decimal("0.00"))
+
+
 def creer_facture_depuis_diagnostic(diagnostic, type_facture, user):
     return creer_facture_depuis_maintenances([], type_facture, user, diagnostics=[diagnostic])
 
@@ -1054,6 +1179,10 @@ def emettre_facture(facture):
     # Location(s) facturée(s) : l'acompte déjà versé est repris sur la facture comme paiement détaillé
     # (même mode et même date : espèces = caisse, autres modes = banque)
     reprendre_acomptes_locations(facture)
+    # Facture de dommages : la retenue sur la caution (déjà clôturée) est imputée comme paiement
+    for location in facture.locations.all():
+        if location._est_facture_dommages(facture):
+            synchroniser_retenue_caution(location)
     # Véhicule à plusieurs propriétaires : part des autres propriétaires à leur reverser
     regenerer_reversements_facture(facture)
 
@@ -1162,7 +1291,7 @@ def reprendre_acomptes_locations(facture):
     reste = max(Decimal(facture.total or 0) - facture.total_paiements_detailles - non_ventile, Decimal("0.00"))
     crees = False
     for location in facture.locations.all():
-        if location._est_facture_complementaire(facture):
+        if location._est_facture_complementaire(facture) or location._est_facture_dommages(facture):
             continue
         if not (location.acompte and location.montant_acompte) or reste <= 0:
             continue

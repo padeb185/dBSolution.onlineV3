@@ -87490,3 +87490,383 @@ msgstr "IVA (Btw)"
 #: core/pays.py
 msgid "Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"
 msgstr "Esquema BNB (belga) – cuentas anuales neerlandesas (Título 9 Libro 2 BW) no disponibles"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/models.py
+msgid "Constaté le"
+msgstr "Constatado el"
+
+#: voiture/voiture_location/models.py
+msgid "Pièces TVAC (€)"
+msgstr "Piezas IVA incl. (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Main-d'œuvre TVAC (€)"
+msgstr "Mano de obra IVA incl. (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Devis / facture de réparation"
+msgstr "Presupuesto / factura de reparación"
+
+#: voiture/voiture_location/models.py
+msgid "Photo"
+msgstr "Foto"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Dommage de location"
+msgstr "Daño de alquiler"
+
+#: voiture/voiture_location/models.py
+msgid "Dommages de location"
+msgstr "Daños de alquiler"
+
+#: voiture/voiture_location/models.py
+msgid "Montant de la caution (€)"
+msgstr "Importe de la fianza (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Vide ou 0 : pas de caution."
+msgstr "Vacío o 0: sin fianza."
+
+#: voiture/voiture_location/models.py
+msgid "Caution payée par"
+msgstr "Fianza pagada con"
+
+#: voiture/voiture_location/models.py
+msgid "Espèces : reçue en caisse ; virement, carte, chèque : reçue en banque."
+msgstr "Efectivo: recibida en caja; transferencia, tarjeta, cheque: recibida en el banco."
+
+#: voiture/voiture_location/models.py
+msgid "Caution reçue le"
+msgstr "Fianza recibida el"
+
+#: voiture/voiture_location/models.py
+msgid "Vide : caution attendue (pas encore reçue)."
+msgstr "Vacío: fianza pendiente (aún no recibida)."
+
+#: voiture/voiture_location/models.py
+msgid "Montant retenu sur la caution (€)"
+msgstr "Importe retenido de la fianza (€)"
+
+#: voiture/voiture_location/models.py
+msgid "Encaissé pour couvrir les réparations ; le reste est restitué au client."
+msgstr "Cobrado para cubrir las reparaciones; el resto se devuelve al cliente."
+
+#: voiture/voiture_location/models.py
+msgid "Caution clôturée le"
+msgstr "Fianza cerrada el"
+
+#: voiture/voiture_location/models.py
+msgid "Date de la restitution (ou de l'encaissement total)."
+msgstr "Fecha de la devolución (o del cobro total)."
+
+#: voiture/voiture_location/models.py
+msgid "Restitution par"
+msgstr "Devuelta mediante"
+
+#: voiture/voiture_location/models.py
+msgid "Motif de la retenue"
+msgstr "Motivo de la retención"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Réparations soumises à la TVA"
+msgstr "Reparaciones sujetas a IVA"
+
+#: voiture/voiture_location/models.py
+msgid "Non coché : indemnité de dommages hors champ de la TVA (à valider par le comptable)."
+msgstr "Sin marcar: indemnización por daños no sujeta a IVA (a confirmar por el contable)."
+
+#: voiture/voiture_location/models.py
+msgid "Mécanique / moteur / boîte"
+msgstr "Mecánica / motor / caja de cambios"
+
+#: voiture/voiture_location/models.py
+msgid "Pneus et jantes"
+msgstr "Neumáticos y llantas"
+
+#: voiture/voiture_location/models.py
+msgid "Vitrage / éclairage"
+msgstr "Lunas / iluminación"
+
+#: voiture/voiture_location/models.py
+msgid "Immobilisation du véhicule"
+msgstr "Inmovilización del vehículo"
+
+#: voiture/voiture_location/models.py
+msgid "Caution attendue"
+msgstr "Fianza pendiente"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/views_caution.py
+msgid "Caution reçue"
+msgstr "Fianza recibida"
+
+#: voiture/voiture_location/models.py
+msgid "Caution restituée"
+msgstr "Fianza devuelta"
+
+#: voiture/voiture_location/models.py
+msgid "Caution retenue en partie"
+msgstr "Fianza retenida en parte"
+
+#: voiture/voiture_location/models.py
+msgid "Caution encaissée"
+msgstr "Fianza cobrada"
+
+#: voiture/voiture_location/models.py
+msgid "La retenue ne peut pas dépasser la caution."
+msgstr "La retención no puede superar la fianza."
+
+#: voiture/voiture_location/models.py
+msgid "La caution doit avoir été reçue avant d'être clôturée."
+msgstr "La fianza debe haberse recibido antes de cerrarla."
+
+#: voiture/voiture_location/models.py
+msgid "La clôture ne peut pas précéder la réception de la caution."
+msgstr "El cierre no puede ser anterior a la recepción de la fianza."
+
+#: voiture/voiture_location/models.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s €). Utilisez un virement ou une carte."
+msgstr "Fianza en efectivo rechazada: %(montant)s € supera el límite permitido en %(pays)s (%(plafond)s €). Utilice una transferencia o una tarjeta."
+
+#: voiture/voiture_location/forms.py
+msgid "Caution clôturée : rouvrez-la depuis la page Caution et dommages pour la modifier."
+msgstr "Fianza cerrada: reábrala desde la página Fianza y daños para modificarla."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le motif de la retenue (dommages constatés)."
+msgstr "Indique el motivo de la retención (daños constatados)."
+
+#: voiture/voiture_location/forms.py
+msgid "Indiquez le montant des pièces et/ou de la main-d'œuvre."
+msgstr "Indique el importe de las piezas y/o de la mano de obra."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée"
+msgstr "Fianza cerrada"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte"
+msgstr "Fianza reabierta"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Facture des dommages de location"
+msgstr "Factura de daños de alquiler"
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution enregistrée."
+msgstr "Fianza guardada."
+
+#: voiture/voiture_location/views_caution.py
+msgid "La caution est clôturée : rouvrez-la avant de la modifier."
+msgstr "La fianza está cerrada: reábrala antes de modificarla."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Dommage ajouté : %(montant)s € TVAC."
+msgstr "Daño añadido: %(montant)s € IVA incl."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Dommage supprimé."
+msgstr "Daño eliminado."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Enregistrez d'abord la réception de la caution."
+msgstr "Registre primero la recepción de la fianza."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution clôturée : entièrement retenue."
+msgstr "Fianza cerrada: retenida en su totalidad."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Caution rouverte : la restitution et la retenue sont annulées."
+msgstr "Fianza reabierta: la devolución y la retención quedan anuladas."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Caution clôturée : %(rendu)s € à restituer au client (%(mode)s)."
+msgstr "Fianza cerrada: %(rendu)s € a devolver al cliente (%(mode)s)."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "%(montant)s € de la retenue ne sont imputés sur aucune facture de dommages émise : facturez les dommages puis émettez la facture (la retenue y sera reprise automatiquement)."
+msgstr "%(montant)s € de la retención no están imputados a ninguna factura de daños emitida: facture los daños y emita la factura (la retención se aplicará automáticamente)."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Action inconnue."
+msgstr "Acción desconocida."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Facture des dommages (brouillon) : %(montant)s € TVAC. Vérifiez-la puis émettez-la."
+msgstr "Factura de daños (borrador): %(montant)s € IVA incl. Revísela y luego emítala."
+
+#: voiture/voiture_location/views_caution.py
+msgid "Les dommages sont déjà entièrement facturés."
+msgstr "Los daños ya están totalmente facturados."
+
+#: voiture/voiture_location/views_caution.py
+#, python-format
+msgid "Les dommages déjà facturés dépassent le nouveau total (%(montant)s € TVAC) : établissez une note de crédit."
+msgstr "Los daños ya facturados superan el nuevo total (%(montant)s € IVA incl.): emita una nota de crédito."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Caution et dommages"
+msgstr "Fianza y daños"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Paiement de la caution"
+msgstr "Pago de la fianza"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Enregistrer la caution"
+msgstr "Guardar la fianza"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : débit caisse (espèces) ou banque / crédit 488000 Cautionnements reçus. La caution n'est pas un chiffre d'affaires et n'est pas soumise à la TVA."
+msgstr "Contabilidad: debe caja (efectivo) o banco / haber 488000 Fianzas recibidas. La fianza no es un ingreso y no está sujeta a IVA."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Dommages constatés au retour"
+msgstr "Daños constatados a la devolución"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Ajouter le dommage"
+msgstr "Añadir el daño"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Montant des réparations"
+msgstr "Importe de las reparaciones"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Supprimer ce dommage ?"
+msgstr "¿Eliminar este daño?"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Total des réparations"
+msgstr "Total de las reparaciones"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Couvert par la caution (retenue proposée)"
+msgstr "Cubierto por la fianza (retención propuesta)"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Facturer les réparations au client"
+msgstr "Facturar las reparaciones al cliente"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %) : à valider par votre comptable selon le contrat de location."
+msgstr "Por defecto, la indemnización por daños se factura no sujeta a IVA (0 %): a confirmar por su contable según el contrato de alquiler."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Aucun dommage constaté."
+msgstr "Ningún daño constatado."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Factures de dommages"
+msgstr "Facturas de daños"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Retenue imputée"
+msgstr "Retención imputada"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Restitution ou encaissement de la caution"
+msgstr "Devolución o cobro de la fianza"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution ? La restitution et la retenue seront annulées."
+msgstr "¿Reabrir la fianza? La devolución y la retención se anularán."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Rouvrir la caution"
+msgstr "Reabrir la fianza"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "0 : caution intégralement restituée. Montant de la caution : caution intégralement encaissée."
+msgstr "0: fianza devuelta en su totalidad. Importe de la fianza: fianza cobrada en su totalidad."
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Clôturer la caution"
+msgstr "Cerrar la fianza"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "Comptabilité : restitution = débit 488000 / crédit caisse ou banque ; retenue = paiement de la facture de dommages (débit 488000 / crédit 400000 Clients)."
+msgstr "Contabilidad: devolución = debe 488000 / haber caja o banco; retención = pago de la factura de daños (debe 488000 / haber 400000 Clientes)."
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Reçue le"
+msgstr "Recibida el"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Clôturée le"
+msgstr "Cerrada el"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "retenue"
+msgstr "retenida"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "restituée"
+msgstr "devuelta"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "Dommages"
+msgstr "Daños"
+
+#: voiture/voiture_location/templates/voiture_location/_caution_resume.html
+msgid "hors caution"
+msgstr "no cubierto por la fianza"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location."
+msgstr "Garantía devuelta a la devolución del vehículo, o retenida total o parcialmente para cubrir las reparaciones. Efectivo: recibida en caja; otros medios: recibida en el banco. La devolución y los daños se gestionan después desde la página del alquiler."
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Gérer la caution et les dommages"
+msgstr "Gestionar la fianza y los daños"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "reçue le"
+msgstr "recibida el"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html
+msgid "Dommages constatés"
+msgstr "Daños constatados"
+
+#: facture/paiements.py
+msgid "Cautionnements reçus en numéraire"
+msgstr "Fianzas recibidas en efectivo"
+
+#: facture/paiements.py
+msgid "Caution location"
+msgstr "Fianza de alquiler"
+
+#: facture/paiements.py
+msgid "Restitution caution"
+msgstr "Devolución de la fianza"
+
+#: facture/services.py
+msgid "Complément réparations des dommages"
+msgstr "Complemento de reparaciones de daños"
+
+#: facture/services.py
+#, python-format
+msgid "Réparation des dommages constatés au retour de la location du %(date)s (%(lieu)s)."
+msgstr "Reparación de los daños constatados a la devolución del alquiler del %(date)s (%(lieu)s)."
+
+#: facture/services.py
+msgid "Retenue sur caution"
+msgstr "Retención de la fianza"
+
+#: facture/services.py
+msgid "devis"
+msgstr "presupuesto"
+
+#: compta/models.py
+msgid "Cautionnements reçus en numéraire (cautions de location)"
+msgstr "Fianzas recibidas en efectivo (fianzas de alquiler)"
+
+#: compta/templates/compta/compte_journal.html
+msgid "caution location"
+msgstr "fianza de alquiler"

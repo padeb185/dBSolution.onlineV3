@@ -78,17 +78,21 @@ COMPTE_BANQUE = "550000"
 COMPTE_CLIENTS = "400000"
 
 COMPTE_ACOMPTES = "460000"
+COMPTE_CAUTIONS = "488000"
 
 COMPTES = {
     COMPTE_CAISSE: _("Caisse – espèces"),
     COMPTE_BANQUE: _("Banque – compte courant"),
     COMPTE_CLIENTS: _("Clients"),
     COMPTE_ACOMPTES: _("Acomptes reçus sur commandes"),
+    COMPTE_CAUTIONS: _("Cautionnements reçus en numéraire"),
 }
 
 
 def compte_tresorerie(mode):
     from .models import PaiementFacture
+    if mode == PaiementFacture.Mode.CAUTION:
+        return COMPTE_CAUTIONS
     return COMPTE_CAISSE if mode == PaiementFacture.Mode.ESPECES else COMPTE_BANQUE
 
 
@@ -98,7 +102,7 @@ def ecritures_paiement(paiement):
     Encaissement : débit caisse ou banque / crédit clients.
     Remboursement au client (note de crédit, montant négatif) : débit clients / crédit caisse ou banque.
     """
-    if isinstance(paiement, EncaissementAcompte):
+    if isinstance(paiement, (EncaissementAcompte, MouvementCaution)):
         return paiement.ecritures()
     tresorerie = compte_tresorerie(paiement.mode)
     libelle = f"{paiement.facture.numero or ''} – {paiement.facture.nom_client_courant()}".strip(" –")
@@ -204,3 +208,81 @@ def acomptes_locations_encaisses(societe, debut=None, fin=None, annee=None, mois
             non_ventile[facture.pk] = reste - montant
         resultat.append(EncaissementAcompte(location, montant, facture))
     return resultat
+
+
+
+# ------------------------------------------------------------------
+# Cautions de location : réception (caisse / banque → 488000) et restitution (488000 → caisse / banque).
+# La retenue est un paiement de la facture de dommages (PaiementFacture mode CAUTION : 488000 → 400000).
+# ------------------------------------------------------------------
+class MouvementCaution:
+    """Même interface que PaiementFacture / EncaissementAcompte (page Caisse et banque, journal, trésorerie)."""
+
+    def __init__(self, location, sens):
+        self.location = location
+        self.sens = sens                                   # "RECEPTION" ou "RESTITUTION"
+        self.facture = None
+        self.cree_par = None
+        self.pk = None
+        if sens == "RECEPTION":
+            self.date = location.caution_date
+            self.mode = location.caution_mode
+            self.montant = Decimal(location.caution_montant).quantize(Decimal("0.01"))
+            self.reference = str(_("Caution location"))
+        else:
+            self.date = location.caution_date_cloture
+            self.mode = location.caution_mode_restitution
+            self.montant = -location.caution_restituee      # sortie de caisse / banque
+            self.reference = str(_("Restitution caution"))
+
+    @property
+    def est_especes(self):
+        return self.mode == "ESPECES"
+
+    def get_mode_display(self):
+        return dict(self.location._meta.get_field("caution_mode").choices).get(self.mode, self.mode)
+
+    @property
+    def compte(self):
+        return compte_tresorerie(self.mode)
+
+    @property
+    def piece(self):
+        return self.reference
+
+    @property
+    def libelle(self):
+        return " – ".join(filter(None, [self.reference, self.location.nom_locataire,
+                                        str(self.location.voiture_exemplaire or "")]))
+
+    def ecritures(self):
+        tresorerie = compte_tresorerie(self.mode)
+        m = abs(self.montant)
+        z = Decimal("0")
+        if self.sens == "RECEPTION":
+            return [
+                {"compte": tresorerie, "intitule": COMPTES[tresorerie], "libelle": self.libelle, "debit": m, "credit": z},
+                {"compte": COMPTE_CAUTIONS, "intitule": COMPTES[COMPTE_CAUTIONS], "libelle": self.libelle, "debit": z, "credit": m},
+            ]
+        return [
+            {"compte": COMPTE_CAUTIONS, "intitule": COMPTES[COMPTE_CAUTIONS], "libelle": self.libelle, "debit": m, "credit": z},
+            {"compte": tresorerie, "intitule": COMPTES[tresorerie], "libelle": self.libelle, "debit": z, "credit": m},
+        ]
+
+
+def mouvements_cautions(societe, debut=None, fin=None, annee=None, mois=None):
+    """Réceptions et restitutions de cautions de location sur la période (montant de la restitution négatif)."""
+    from django.apps import apps
+    Location = apps.get_model("voiture_location", "Location")
+    qs = (Location.objects.filter(societe=societe, caution_montant__gt=0, caution_date__isnull=False)
+          .select_related("voiture_exemplaire", "client", "societe_cliente", "client_pilotage__client_particulier"))
+    resultat = []
+    for location in qs:
+        for sens, jour in (("RECEPTION", location.caution_date), ("RESTITUTION", location.caution_date_cloture)):
+            if jour is None or (debut and jour < debut) or (fin and jour > fin) or (annee and jour.year != annee) \
+                    or (mois and jour.month != mois):
+                continue
+            m = MouvementCaution(location, sens)
+            if m.montant:
+                resultat.append(m)
+    return sorted(resultat, key=lambda m: m.date)

@@ -124,7 +124,8 @@ def ecritures_societe(societe, debut=None, fin=None, sources=None):
             if fin:
                 qs = qs.filter(date__lte=fin)
             for p in qs:
-                journal = "CAI" if p.est_especes else "BQ"
+                # Retenue sur caution : opération diverse 488000 → 400000 (ni caisse ni banque)
+                journal = "OD" if p.mode == PaiementFacture.Mode.CAUTION else "CAI" if p.est_especes else "BQ"
                 for l in ecritures_paiement(p):
                     E.append(_norm(l, "encaissement", p.facture.numero or "", journal, p.date))
             # Acomptes de location reçus, pas encore repris comme paiement d'une facture
@@ -132,6 +133,12 @@ def ecritures_societe(societe, debut=None, fin=None, sources=None):
             for p in acomptes_locations_encaisses(societe, debut=debut, fin=fin):
                 journal = "CAI" if p.est_especes else "BQ"
                 for l in ecritures_paiement(p):
+                    E.append(_norm(l, "encaissement", p.piece, journal, p.date))
+            # Cautions de location : réception et restitution (caisse / banque ↔ 488000 Cautionnements reçus)
+            from facture.paiements import mouvements_cautions
+            for p in mouvements_cautions(societe, debut=debut, fin=fin):
+                journal = "CAI" if p.est_especes else "BQ"
+                for l in p.ecritures():
                     E.append(_norm(l, "encaissement", p.piece, journal, p.date))
     except Exception:
         pass

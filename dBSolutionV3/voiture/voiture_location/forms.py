@@ -4,7 +4,7 @@ from django.utils.translation import gettext_lazy as _
 
 from utilisateurs.models import Utilisateur
 from voiture.voiture_exemplaire.models import VoitureExemplaire
-from .models import Location, Trackday
+from .models import DommageLocation, Location, Trackday
 from client_particulier.models import ClientParticulier
 from client_pilotage.models import ClientPilotage
 from societe_cliente.models import SocieteCliente
@@ -101,6 +101,9 @@ class LocationForm(forms.ModelForm):
             "mode_acompte",
             "payee",
             "mode_solde",
+            "caution_montant",
+            "caution_mode",
+            "caution_date",
             "remarques",
             "instructeur",
             "instructeur_heures",
@@ -122,6 +125,8 @@ class LocationForm(forms.ModelForm):
             "prix": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
             "montant_acompte": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
             "date_acompte": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "caution_montant": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+            "caution_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             "remarques": forms.Textarea(attrs={"rows": 3}),
             "instructeur_heures": forms.NumberInput(attrs={"step": "0.25", "min": "0"}),
             "instructeur_prix_heure": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
@@ -225,6 +230,12 @@ class LocationForm(forms.ModelForm):
 
         # Trackday et numéro de course
         _config_trackday(self, societe)
+
+        # Caution clôturée (restituée / retenue) : montant, mode et date figés (page « Caution et dommages »)
+        if not self.instance._state.adding and self.instance.caution_date_cloture:
+            for champ in ("caution_montant", "caution_mode", "caution_date"):
+                self.fields[champ].disabled = True
+            self.fields["caution_montant"].help_text = _("Caution clôturée : rouvrez-la depuis la page Caution et dommages pour la modifier.")
 
         # Ordre d'affichage : le client juste après le véhicule
         self.order_fields(["voiture_exemplaire", "locataire"])
@@ -500,3 +511,65 @@ class TrackdayCoutForm(forms.ModelForm):
 TrackdayCoutFormSet = forms.inlineformset_factory(
     Trackday, TrackdayCout, form=TrackdayCoutForm, extra=0, can_delete=True,
 )
+
+
+# -----------------------------
+# Caution et dommages
+# -----------------------------
+class CautionReceptionForm(forms.ModelForm):
+    """Réception de la caution : montant, mode (caisse / banque) et date."""
+
+    class Meta:
+        model = Location
+        fields = ("caution_montant", "caution_mode", "caution_date")
+        widgets = {
+            "caution_montant": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+            "caution_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+        }
+
+
+class CautionClotureForm(forms.ModelForm):
+    """Clôture de la caution : restitution totale, ou retenue (encaissement) pour couvrir les réparations."""
+
+    class Meta:
+        model = Location
+        fields = ("caution_retenue", "caution_motif", "caution_date_cloture", "caution_mode_restitution",
+                  "dommages_soumis_tva")
+        widgets = {
+            "caution_retenue": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+            "caution_date_cloture": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "caution_motif": forms.Textarea(attrs={"rows": 2}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["caution_date_cloture"].required = True
+        self.fields["caution_retenue"].required = False
+
+    def clean_caution_retenue(self):
+        return self.cleaned_data.get("caution_retenue") or 0
+
+    def clean(self):
+        cleaned = super().clean()
+        retenue = cleaned.get("caution_retenue") or 0
+        if retenue and not (cleaned.get("caution_motif") or "").strip():
+            self.add_error("caution_motif", _("Indiquez le motif de la retenue (dommages constatés)."))
+        return cleaned
+
+
+class DommageLocationForm(forms.ModelForm):
+    class Meta:
+        model = DommageLocation
+        fields = ("date_constat", "categorie", "description", "montant_pieces", "montant_main_oeuvre",
+                  "reference_devis", "photo")
+        widgets = {
+            "date_constat": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "montant_pieces": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+            "montant_main_oeuvre": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+        }
+
+    def clean(self):
+        cleaned = super().clean()
+        if not (cleaned.get("montant_pieces") or 0) and not (cleaned.get("montant_main_oeuvre") or 0):
+            raise forms.ValidationError(_("Indiquez le montant des pièces et/ou de la main-d'œuvre."))
+        return cleaned

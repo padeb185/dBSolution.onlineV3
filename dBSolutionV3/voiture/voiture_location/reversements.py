@@ -32,11 +32,12 @@ def parts_a_reverser(location):
 
 
 def base_facturee(location):
-    """Montant HTVA facturé pour la location (factures émises, notes de crédit déduites)."""
+    """Montant HTVA facturé pour la location (factures émises, notes de crédit déduites ; hors réparations de dommages)."""
     from facture.models import FactureLine
     total = ZERO
     for l in (FactureLine.objects.filter(location=location, facture__statut="EMISE",
-                                         facture__client_est_societe=False).select_related("facture")):
+                                         facture__client_est_societe=False)
+              .exclude(reference="DOMMAGES").select_related("facture")):
         total += _r(l.total_ht) * Decimal(getattr(l.facture, "signe", 1))
     return _r(total)
 

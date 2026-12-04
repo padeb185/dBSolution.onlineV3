@@ -401,6 +401,22 @@
             </div>
         {% endif %}
     {% endwith %}
+    {% if location.a_caution %}
+        <div style="margin-top:8px;"><span class="label">{% trans "Caution" %} :</span>
+            {{ location.caution_montant|floatformat:"2g" }} € – {{ location.caution_statut_display }}
+            {% if location.caution_date %}({% trans "reçue le" %} {{ location.caution_date|date:"d/m/Y" }}, {{ location.get_caution_mode_display }}){% endif %}
+            {% if location.caution_date_cloture %}– {% trans "retenue" %} {{ location.caution_retenue|floatformat:"2g" }} €, {% trans "restituée" %} {{ location.caution_restituee|floatformat:"2g" }} €{% endif %}
+        </div>
+    {% endif %}
+    {% if location.dommages_liste %}
+        <div style="margin-top:8px;"><span class="label">{% trans "Dommages constatés" %} :</span></div>
+        <ul style="margin:2px 0 0 18px;">
+        {% for d in location.dommages_liste %}
+            <li>{{ d.date_constat|date:"d/m/Y" }} – {{ d.get_categorie_display }} : {{ d.description }} – {{ d.total_tvac|floatformat:"2g" }} € {% trans "TVAC" %}</li>
+        {% endfor %}
+        </ul>
+        <div><span class="label">{% trans "Total des réparations" %} :</span> {{ location.total_dommages_tvac|floatformat:"2g" }} € {% trans "TVAC" %}</div>
+    {% endif %}
 </div>
 
 {% if location.remarques %}

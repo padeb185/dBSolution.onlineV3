@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Location, LocationBox
+from .models import DommageLocation, Location, LocationBox
 
 
 class LocationBoxInline(admin.TabularInline):
@@ -8,9 +8,15 @@ class LocationBoxInline(admin.TabularInline):
     extra = 0
 
 
+class DommageLocationInline(admin.TabularInline):
+    model = DommageLocation
+    extra = 0
+    fields = ("date_constat", "categorie", "description", "montant_pieces", "montant_main_oeuvre", "reference_devis", "photo")
+
+
 @admin.register(Location)
 class LocationAdmin(admin.ModelAdmin):
-    inlines = [LocationBoxInline]
+    inlines = [LocationBoxInline, DommageLocationInline]
     list_display = ("voiture_exemplaire", "type_location", "lieu", "date_debut", "kilometrage", "prix")
     list_filter = ("type_location", "circuit")
     search_fields = ("voiture_exemplaire__immatriculation", "route")
