@@ -77,8 +77,14 @@ class VehiculeSerializer(FichierMixin, serializers.ModelSerializer):
             data["region_plaque"] = ""
         if pays.upper() != "US":
             data["comte_plaque"] = ""
-        elif "comte_plaque" in data:
-            data["comte_plaque"] = (data["comte_plaque"] or "").strip()
+        elif "comte_plaque" in data or "region_plaque" in data:
+            # Comté de l'État choisi (comme dBSolution) : doit appartenir à l'État
+            comte = (data.get("comte_plaque", getattr(inst, "comte_plaque", "")) or "").strip()
+            etat = data.get("region_plaque", region)
+            inchange = inst is not None and comte == inst.comte_plaque and etat == inst.region_plaque
+            if comte and not inchange and comte not in plaques.comtes(etat):
+                raise serializers.ValidationError({"comte_plaque": _("Ce comté n'appartient pas à l'État choisi.")})
+            data["comte_plaque"] = comte
         return data
 
 

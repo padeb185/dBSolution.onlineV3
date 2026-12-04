@@ -500,19 +500,32 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
                   onChanged: (code) => setState(() => _region = code ?? ''),
                 ),
               ),
-            if (_pays == 'US' && (etatsUsa[_region]?.comte ?? false))
+            // États-Unis : comté de l'État choisi (comme dBSolution) ; imprimé en bas de la plaque dans les États
+            // qui l'indiquent (Géorgie, Tennessee, Floride…), ailleurs la devise de l'État reste affichée
+            if (_pays == 'US' && _region.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: ChampSuggestions(
-                  controleur: _comte,
-                  libelle: t('Comté (imprimé sur la plaque)'),
-                  erreur: _erreurs['comte_plaque'],
-                  suggestions: (saisie) {
-                    final q = saisie.trim().toLowerCase();
-                    return [for (final c in _comtes) if (q.isEmpty || c.toLowerCase().startsWith(q)) c];
-                  },
-                  onChoisi: (_) => setState(() {}),
-                ),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  ChampSuggestions(
+                    controleur: _comte,
+                    libelle: t('Comté'),
+                    erreur: _erreurs['comte_plaque'],
+                    suggestions: (saisie) {
+                      final q = saisie.trim().toLowerCase();
+                      return [for (final c in _comtes) if (q.isEmpty || c.toLowerCase().contains(q)) c];
+                    },
+                    onChoisi: (_) => setState(() {}),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, left: 12),
+                    child: Text(
+                      (etatsUsa[_region]?.comte ?? false)
+                          ? t('Imprimé sur la plaque de cet État.')
+                          : t('Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ]),
               ),
             _texte('annee', t('Année du modèle'), clavier: TextInputType.number),
             _date(t('Première mise en circulation'), _miseEnCirculation, (v) => _miseEnCirculation = v),

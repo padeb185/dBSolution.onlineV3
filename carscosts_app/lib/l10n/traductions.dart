@@ -1010,6 +1010,9 @@ const traductions = <String, Map<String, String>>{
     'Aucun format ne correspond : le numéro sera enregistré tel quel.': 'Geen enkel formaat komt overeen: het nummer wordt opgeslagen zoals ingevoerd.',
     '{n} / 8 caractères': '{n} / 8 tekens',
     'De 1 à 8 caractères, lettres A-Z et chiffres uniquement.': '1 tot 8 tekens, alleen letters A-Z en cijfers.',
+    'Comté': 'County',
+    'Imprimé sur la plaque de cet État.': 'Op de plaat van deze staat gedrukt.',
+    'Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).': 'Deze staat drukt de county niet op de plaat (het motto van de staat wordt getoond).',
   },
   'en': {
     'Gratuit': 'Free',
@@ -2020,6 +2023,9 @@ const traductions = <String, Map<String, String>>{
     'Aucun format ne correspond : le numéro sera enregistré tel quel.': 'No format matches: the number will be saved as entered.',
     '{n} / 8 caractères': '{n} / 8 characters',
     'De 1 à 8 caractères, lettres A-Z et chiffres uniquement.': '1 to 8 characters, letters A-Z and digits only.',
+    'Comté': 'County',
+    'Imprimé sur la plaque de cet État.': 'Printed on this state\'s plate.',
+    'Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).': 'This state does not print the county on the plate (the state motto is shown).',
   },
   'de': {
     'Gratuit': 'Kostenlos',
@@ -3030,6 +3036,9 @@ const traductions = <String, Map<String, String>>{
     'Aucun format ne correspond : le numéro sera enregistré tel quel.': 'Kein Format passt: Die Nummer wird wie eingegeben gespeichert.',
     '{n} / 8 caractères': '{n} / 8 Zeichen',
     'De 1 à 8 caractères, lettres A-Z et chiffres uniquement.': '1 bis 8 Zeichen, nur Buchstaben A-Z und Ziffern.',
+    'Comté': 'County',
+    'Imprimé sur la plaque de cet État.': 'Auf dem Kennzeichen dieses Bundesstaats aufgedruckt.',
+    'Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).': 'Dieser Bundesstaat druckt das County nicht auf das Kennzeichen (das Motto des Staates wird angezeigt).',
   },
   'es': {
     'Gratuit': 'Gratis',
@@ -4040,6 +4049,9 @@ const traductions = <String, Map<String, String>>{
     'Aucun format ne correspond : le numéro sera enregistré tel quel.': 'Ningún formato coincide: el número se guardará tal cual.',
     '{n} / 8 caractères': '{n} / 8 caracteres',
     'De 1 à 8 caractères, lettres A-Z et chiffres uniquement.': 'De 1 a 8 caracteres, solo letras A-Z y cifras.',
+    'Comté': 'Condado',
+    'Imprimé sur la plaque de cet État.': 'Impreso en la matrícula de este estado.',
+    'Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).': 'Este estado no imprime el condado en la matrícula (se muestra el lema del estado).',
   },
   'it': {
     'Gratuit': 'Gratuito',
@@ -5050,6 +5062,9 @@ const traductions = <String, Map<String, String>>{
     'Aucun format ne correspond : le numéro sera enregistré tel quel.': 'Nessun formato corrisponde: il numero sarà salvato così com\'è.',
     '{n} / 8 caractères': '{n} / 8 caratteri',
     'De 1 à 8 caractères, lettres A-Z et chiffres uniquement.': 'Da 1 a 8 caratteri, solo lettere A-Z e cifre.',
+    'Comté': 'Contea',
+    'Imprimé sur la plaque de cet État.': 'Stampata sulla targa di questo Stato.',
+    'Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).': 'Questo Stato non stampa la contea sulla targa (viene mostrato il motto dello Stato).',
   },
   'el': {
     'Gratuit': 'Δωρεάν',
@@ -6060,5 +6075,8 @@ const traductions = <String, Map<String, String>>{
     'Aucun format ne correspond : le numéro sera enregistré tel quel.': 'Καμία μορφή δεν ταιριάζει: ο αριθμός θα αποθηκευτεί όπως είναι.',
     '{n} / 8 caractères': '{n} / 8 χαρακτήρες',
     'De 1 à 8 caractères, lettres A-Z et chiffres uniquement.': '1 έως 8 χαρακτήρες, μόνο γράμματα A-Z και ψηφία.',
+    'Comté': 'Κομητεία',
+    'Imprimé sur la plaque de cet État.': 'Τυπώνεται στην πινακίδα αυτής της πολιτείας.',
+    'Cet État n\'imprime pas le comté sur la plaque (la devise de l\'État est affichée).': 'Αυτή η πολιτεία δεν τυπώνει την κομητεία στην πινακίδα (εμφανίζεται το σύνθημα της πολιτείας).',
   },
 };
