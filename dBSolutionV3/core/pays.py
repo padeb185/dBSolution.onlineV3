@@ -18,7 +18,8 @@ PAYS_DEFAUT = "BE"
 
 # Taux normal de TVA des pays hors UE gérés comme pays de société (hors États-Unis : sales tax par État)
 # Royaume-Uni : VAT 20 % (gov.uk, taux standard ; seuil d'immatriculation 90 000 £)
-TVA_HORS_UE = {"GB": 20}
+# Suisse : TVA 8,1 % (taux normal depuis le 1er janvier 2024 ; réduit 2,6 %, hébergement 3,8 %)
+TVA_HORS_UE = {"GB": 20, "CH": 8.1}
 
 # Profils nationaux : ce que l'application sait faire nativement pour chaque pays.
 # Le pays est celui de la société (nationalité : Societe.pays, sinon adresse). Pays gérés nativement :
@@ -81,6 +82,47 @@ PROFILS = {
         "bilan_natif": True,
     },
 }
+
+# Italie, Grèce, Suisse, Pays-Bas : journal, balance, comptes de trésorerie et contreparties dans le plan national
+# (compta/plans_comptables.py) ; comptes annuels encore au schéma BNB, paie nationale non disponible.
+PROFILS.update({
+    "IT": {
+        "taxe_nom": _("IVA"),
+        "plan_comptable": "PDC_IT",
+        "plan_comptable_nom": _("Piano dei conti (6 chiffres, bilancio CEE art. 2424-2425 c.c.)"),
+        "comptes_annuels": _("Schéma BNB (belge) – bilancio CEE (art. 2424 / 2425 c.c.) non disponible"),
+        "compta_native": True,
+        "paie_native": False,
+        "bilan_natif": False,
+    },
+    "GR": {
+        "taxe_nom": _("ΦΠΑ"),
+        "plan_comptable": "EGLS",
+        "plan_comptable_nom": _("ΕΓΛΣ – Ελληνικό Γενικό Λογιστικό Σχέδιο (ΠΔ 1123/1980)"),
+        "comptes_annuels": _("Schéma BNB (belge) – modèles ΕΛΠ (ν. 4308/2014) non disponibles"),
+        "compta_native": True,
+        "paie_native": False,
+        "bilan_natif": False,
+    },
+    "CH": {
+        "taxe_nom": _("TVA"),
+        "plan_comptable": "KMU",
+        "plan_comptable_nom": _("Plan comptable suisse PME (Kontenrahmen KMU)"),
+        "comptes_annuels": _("Schéma BNB (belge) – bilan et compte de résultat CO (art. 959a / 959b) non disponibles"),
+        "compta_native": True,
+        "paie_native": False,
+        "bilan_natif": False,
+    },
+    "NL": {
+        "taxe_nom": _("Btw"),
+        "plan_comptable": "GBS_NL",
+        "plan_comptable_nom": _("Grootboekschema (4 chiffres, schéma décimal usuel)"),
+        "comptes_annuels": _("Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"),
+        "compta_native": True,
+        "paie_native": False,
+        "bilan_natif": False,
+    },
+})
 
 PROFIL_GENERIQUE = {
     "taxe_nom": _("TVA"),

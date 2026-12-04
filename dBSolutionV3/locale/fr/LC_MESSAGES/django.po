@@ -84428,3 +84428,122 @@ msgstr ""
 #: particulier/models.py
 msgid "Engrenages"
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: compta/plans_comptables.py core/pays.py
+msgid "Piano dei conti (6 chiffres, bilancio CEE art. 2424-2425 c.c.)"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "commercialista"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Banca c/c 180100–180199, Cassa 182000–182099"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Piano dei conti : 182000 pour la caisse (182001, 182002… pour d'autres caisses), 180100 pour la banque (180101, 180102… pour d'autres comptes bancaires)."
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Ex. : 250100 debiti v/fornitori, 150100 crediti v/clienti, 320900 altri costi per servizi, 410200 ricavi per prestazioni…"
+msgstr ""
+
+#: compta/plans_comptables.py core/pays.py
+msgid "ΕΓΛΣ – Ελληνικό Γενικό Λογιστικό Σχέδιο (ΠΔ 1123/1980)"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "λογιστής – φοροτεχνικός"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Ταμείο 38.00.00–38.00.99, Καταθέσεις όψεως 38.03.00–38.03.99"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "ΕΓΛΣ : 38.00.00 pour la caisse (38.00.01, 38.00.02… pour d'autres caisses), 38.03.00 pour la banque (38.03.01, 38.03.02… pour d'autres comptes bancaires)."
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Ex. : 50.00 προμηθευτές, 30.00 πελάτες, 64.98 διάφορα έξοδα, 73.00 πωλήσεις υπηρεσιών… (avec ou sans points)"
+msgstr ""
+
+#: compta/plans_comptables.py core/pays.py
+msgid "Plan comptable suisse PME (Kontenrahmen KMU)"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "fiduciaire / expert-comptable"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Caisse 1000–1009, Banque 1020–1029"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Plan PME : 1000 pour la caisse (1001, 1002… pour d'autres caisses), 1020 pour la banque (1021, 1022… pour d'autres comptes bancaires)."
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Ex. : 2000 créanciers, 1100 débiteurs, 6700 autres charges d'exploitation, 3400 produits des prestations de services…"
+msgstr ""
+
+#: compta/plans_comptables.py core/pays.py
+msgid "Grootboekschema (4 chiffres, schéma décimal usuel)"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "boekhouder / accountant"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Kas 1000–1099, Bank 1100–1199"
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Grootboekschema : 1000 pour la caisse (1001, 1002… pour d'autres caisses), 1100 pour la banque (1101, 1102… pour d'autres comptes bancaires)."
+msgstr ""
+
+#: compta/plans_comptables.py
+msgid "Ex. : 1600 crediteuren, 1300 debiteuren, 4900 algemene kosten, 8000 omzet…"
+msgstr ""
+
+#: compta/forms.py
+#, python-format
+msgid "Compte de caisse attendu : %(plages)s."
+msgstr ""
+
+#: compta/forms.py
+#, python-format
+msgid "Compte bancaire attendu : %(plages)s."
+msgstr ""
+
+#: core/pays.py
+msgid "IVA"
+msgstr ""
+
+#: core/pays.py
+msgid "Schéma BNB (belge) – bilancio CEE (art. 2424 / 2425 c.c.) non disponible"
+msgstr ""
+
+#: core/pays.py
+msgid "ΦΠΑ"
+msgstr ""
+
+#: core/pays.py
+msgid "Schéma BNB (belge) – modèles ΕΛΠ (ν. 4308/2014) non disponibles"
+msgstr ""
+
+#: core/pays.py
+msgid "Schéma BNB (belge) – bilan et compte de résultat CO (art. 959a / 959b) non disponibles"
+msgstr ""
+
+#: core/pays.py
+msgid "Btw"
+msgstr ""
+
+#: core/pays.py
+msgid "Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"
+msgstr ""

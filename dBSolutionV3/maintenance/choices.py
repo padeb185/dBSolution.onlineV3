@@ -1879,6 +1879,7 @@ class TVAConfig:
     PAYS_HORS_UE = [
         ("GB", _("Royaume-Uni")),
         ("US", _("États-Unis")),
+        ("CH", _("Suisse")),
     ]
     PAYS_SOCIETE_CHOICES = PAYS_CHOICES + PAYS_HORS_UE
 

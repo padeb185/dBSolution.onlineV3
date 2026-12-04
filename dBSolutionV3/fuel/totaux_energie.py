@@ -50,7 +50,7 @@ def pays_societe_courant():
     from core.pays import pays_societe
     return pays_societe()
 
-PAYS_HORS_UE = {"GB"}
+PAYS_HORS_UE = {"GB", "CH"}
 
 FAMILLES = OrderedDict([
     ("carburant", {"label": gettext_noop("Carburants"), "compte": COMPTE_CARBURANT, "prefixe": "CARB"}),
