@@ -108,7 +108,11 @@ mg(L, "A1", "GB", "1", "2018-07", None,
 mg(L, "A2", "8Z", "1", "1999-11", "2005-08",
    [("1.4 75", "EA111-1.4", 126), ("1.6 FSI 110", "EA111-1.4", 155, {"debut": "2002-06"}), ("1.2 TDI 61", "TDI-1.2", 140),
     ("1.4 TDI 75", "TDI-1.4", 195), ("1.4 TDI 90", "TDI-1.4", 230, {"debut": "2003-09"})], reservoir=42,
-   remarques="Monospace compact en aluminium ; A2 e-tron électrique annoncée (livraisons 2027)")
+   remarques="Monospace compact en aluminium ; voir A2 e-tron (2026)")
+mg(L, "A2 e-tron", "MEB+", "1", "2026-12", None,
+   [("A2 e-tron 170", "MEB-EV", 350, el(50)), ("A2 e-tron 190", "MEB-EV", 350, el(58)), ("A2 e-tron 231", "MEB-EV", 350, el(79)),
+    ("A2 e-tron 326", "MEB-EV", 545, el(79))], reservoir=0,
+   remarques="Compacte électrique propulsion (Ingolstadt) ; batteries 52/61/84 kWh bruts")
 
 # ---------------------------------------------------------------- A3
 mg(L, "A3", "8L", "1", "1996-09", "2003-05",

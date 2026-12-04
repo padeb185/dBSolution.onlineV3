@@ -215,8 +215,12 @@ mg(L, "Elroq", "MEB", "E", "2024-11", None,
    [("50 170", "MEB-EV", 310, el(52)), ("60 204", "MEB-EV", 310, el(59)), ("85 286", "MEB-EV", 545, el(77)), ("RS 340", "MEB-AWD", 679, el(79, debut="2025-06"))],
    reservoir=0, remarques="SUV compact électrique")
 mg(L, "Epiq", "MEB+", "1", "2026-09", None,
-   [("35 115", "MEB-EV", 267, el(38)), ("40 135", "MEB-EV", 245, el(38)), ("55 211", "MEB-EV", 290, el(55))], reservoir=0,
-   remarques="SUV urbain électrique, traction ; couple de l'Epiq 55 indicatif")
+   [("35 115", "MEB-EV", 290, el(38)), ("40 135", "MEB-EV", 290, el(38)), ("55 211", "MEB-EV", 290, el(55))], reservoir=0,
+   remarques="SUV urbain électrique, traction ; moteur APP290 (290 Nm)")
+
+mg(L, "Peaq", "MEB+", "1", "2026-09", None,
+   [("60 204", "MEB-EV", 350, el(59)), ("90 286", "MEB-EV", 545, el(86)), ("90x 299", "MEB-AWD", 484, el(86))], places=7, reservoir=0,
+   remarques="Grand SUV électrique 5 ou 7 places ; couple du 90x indicatif")
 
 MOT = Motorisations("Volkswagen", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

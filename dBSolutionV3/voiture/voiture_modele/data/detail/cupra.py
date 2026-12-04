@@ -54,14 +54,14 @@ mg(L, "Born", "MEB", "1", "2021-11", "2026-05",
     ("Born e-Boost 231", "MEB-EV", 310, el(58)), ("Born e-Boost 77 kWh 231", "MEB-EV", 310, el(77, debut="2022-06")),
     ("VZ 326", "MEB-EV", 545, el(79, debut="2024-09"))], reservoir=0, remarques="Compacte électrique (Zwickau)")
 mg(L, "Born", "MEB", "2", "2026-06", None,
-   [("Born 190", "MEB-EV", 310, el(59)), ("Born 231", "MEB-EV", 310, el(79)), ("VZ 326", "MEB-EV", 545, el(79))], reservoir=0,
+   [("Born 190", "MEB-EV", 310, el(59)), ("Born 231", "MEB-EV", 545, el(79)), ("VZ 326", "MEB-EV", 545, el(79))], reservoir=0,
    remarques="Restylage (été 2026) ; puissances et batteries indicatives")
 mg(L, "Tavascan", "MEB", "1", "2024-06", None,
    [("Endurance 286", "MEB-EV", 545, el(77)), ("VZ 4Drive 340", "MEB-AWD", 679, el(77))], reservoir=0, remarques="SUV coupé électrique (produit en Chine)")
 mg(L, "Raval", "MEB+", "1", "2026-07", None,
-   [("V Endurance 211", "MEB-EV", 290, el(52)), ("VZ 226", "MEB-EV", 290, el(52)), ("Raval 116", "MEB-EV", 220, el(37, debut="2026-09")),
-    ("V Plus 135", "MEB-EV", 245, el(37, debut="2026-09"))], reservoir=0,
-   remarques="Citadine électrique (Martorell) ; couples indicatifs")
+   [("V Endurance 211", "MEB-EV", 290, el(52)), ("VZ 226", "MEB-EV", 290, el(52)), ("Raval 116", "MEB-EV", 290, el(37, debut="2026-09")),
+    ("V Plus 135", "MEB-EV", 290, el(37, debut="2026-09"))], reservoir=0,
+   remarques="Citadine électrique (Martorell) ; moteur APP290 (290 Nm)")
 
 MOT = Motorisations("Volkswagen", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

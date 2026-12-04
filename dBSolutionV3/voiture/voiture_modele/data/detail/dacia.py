@@ -53,9 +53,12 @@ mg(L, "Logan", "L52", "1", "2012-12", "2016-08",
 mg(L, "Logan", "L52", "2", "2016-09", "2020-12",
    [("SCe 75", "H4D", 97), ("TCe 90", "H4Bt", 140), ("1.5 dCi 90", "K9K", 220, {"fin": "2018-12"}), ("Blue dCi 95", "K9K", 220, {"debut": "2019-01"}),
     ("TCe 100 ECO-G 100", "H4Dt-LPG", 170, {"debut": "2019-09"})], portes=4, reservoir=50, remarques="Restylage, MCV et MCV Stepway")
-mg(L, "Logan", "LJI", "1", "2020-12", None,
+mg(L, "Logan", "LJI", "1", "2020-12", "2026-04",
    [("SCe 65", "H4D", 95), ("TCe 90", "H4Dt", 160), ("TCe 100 ECO-G 100", "H4Dt-LPG", 170)], portes=4, reservoir=50,
-   remarques="Berline (Europe de l'Est) ; restylage 2025 non détaillé")
+   remarques="Berline (Europe de l'Est)")
+mg(L, "Logan", "LJI", "2", "2026-05", None,
+   [("TCe 100", "H4Dt", 170), ("ECO-G 120", "HR12-LPG", 200)], portes=4, reservoir=50,
+   remarques="Restylage (Europe de l'Est, non vendu en France) ; ECO-G 120 en boîte automatique EDC")
 
 # ---------------------------------------------------------------- Sandero
 mg(L, "Sandero", "B90", "1", "2008-06", "2012-11",
@@ -83,7 +86,8 @@ mg(L, "Jogger", "RJI", "1", "2022-03", "2025-11",
    [("TCe 110", "H4Dt", 200), ("TCe 100 ECO-G 100", "H4Dt-LPG", 170), ("Hybrid 140", "HR16-ETECH", 148, {"debut": "2023-03"})], places=7, reservoir=50,
    remarques="Break 5 ou 7 places")
 mg(L, "Jogger", "RJI", "2", "2025-12", None,
-   [("TCe 100", "H4Dt", 170), ("ECO-G 120", "HR12-LPG", 200), ("Hybrid 155", "HR18-ETECH", 170)], places=7, reservoir=50, remarques="Restylage")
+   [("TCe 110", "H4Dt", 200), ("ECO-G 120", "HR12-LPG", 200), ("Hybrid 155", "HR18-ETECH", 170)], places=7, reservoir=50,
+   remarques="Restylage ; TCe 110 conservé en boîte manuelle 6")
 mg(L, "Lodgy", "J92", "1", "2012-03", "2022-06",
    [("1.6 MPI 85", "K7M", 134, {"fin": "2016-12"}), ("SCe 100", "H4M", 156, {"debut": "2014-09"}), ("TCe 115", "H5Ft", 190),
     ("TCe 130", "H5Ht", 240, {"debut": "2019-09"}), ("1.5 dCi 90", "K9K", 200, {"fin": "2018-12"}), ("1.5 dCi 110", "K9K", 240, {"fin": "2018-12"}),
@@ -107,12 +111,16 @@ mg(L, "Duster", "HJD", "1", "2018-01", "2024-03",
     ("1.5 dCi 110", "K9K", 260, {"fin": "2018-12"}), ("Blue dCi 115", "K9K", 260, {"debut": "2019-01"})], reservoir=50,
    remarques="SUV 4x2 et 4x4 ; restylage 2021")
 mg(L, "Duster", "CMF-B", "1", "2024-04", None,
-   [("TCe 130", "HR12-MHEV", 230), ("TCe 100 ECO-G 100", "H4Dt-LPG", 170), ("Hybrid 140", "HR16-ETECH", 148),
-    ("Hybrid-G 4x4 150", "HR12-HYBG", 230, {"debut": "2026-01"})], reservoir=50,
+   [("TCe 130", "HR12-MHEV", 230), ("TCe 100 ECO-G 100", "H4Dt-LPG", 170, {"fin": "2025-12"}), ("Hybrid 140", "HR16-ETECH", 148),
+    ("ECO-G 120", "HR12-LPG", 200, {"debut": "2026-01"}), ("Hybrid-G 4x4 150", "HR12-HYBG", 230, {"debut": "2026-01"})], reservoir=50,
    remarques="3e génération ; TCe 130 micro-hybride 4x2 ou 4x4 ; Hybrid-G 150 4x4 (GPL + moteur électrique arrière) : date indicative")
 mg(L, "Bigster", "CMF-B", "1", "2025-04", None,
    [("TCe 140", "HR12-MHEV", 230), ("ECO-G 140", "HR12-HYBG", 230), ("Hybrid 155", "HR18-ETECH", 170),
     ("Hybrid-G 4x4 150", "HR12-HYBG", 230, {"debut": "2026-01"})], reservoir=50, remarques="SUV segment C ; date Hybrid-G 150 4x4 indicative")
+
+mg(L, "Striker", "CMF-B", "1", "2026-10", None,
+   [("Mild Hybrid-G 140", "HR12-HYBG", 230), ("Hybrid 155", "HR18-ETECH", 170), ("Hybrid-G 4x4 150", "HR12-HYBG", 230)], reservoir=50,
+   remarques="Break surélevé segment C (4,62 m, base Bigster) ; date de lancement et réservoir indicatifs")
 
 # ---------------------------------------------------------------- Spring
 mg(L, "Spring", "BBG", "1", "2021-03", "2024-02",

@@ -361,7 +361,11 @@ mg(L, "Cayenne", "9YA", "2", "2023-04", None,
    [("Cayenne 353", "V6-3.0T", 500), ("Cayenne E-Hybrid 470", "V6-PHEV", 650, ph(26, 75)), ("Cayenne S 474", "V8-4.0TT", 600),
     ("Cayenne S E-Hybrid 519", "V6-PHEV", 750, ph(26, 75)), ("Cayenne GTS 500", "V8-4.0TT", 660, {"debut": "2024-03"}),
     ("Cayenne Turbo E-Hybrid 739", "V8-PHEV", 950, ph(26, 75)), ("Cayenne Turbo GT 659", "V8-4.0TT", 850)], reservoir=75,
-   remarques="SUV et Cayenne Coupé ; Cayenne électrique (2025) non détaillé")
+   remarques="SUV et Cayenne Coupé ; Cayenne électrique : génération PPE")
+mg(L, "Cayenne", "PPE", "1", "2026-06", None,
+   [("Cayenne Electric 442", "PPE-EV", 835, el(108)), ("Cayenne S Electric 666", "PPE-EV", 1080, el(108)),
+    ("Cayenne Turbo Electric 1156", "PPE-EV", 1500, el(108))], reservoir=0,
+   remarques="SUV et Coupé électriques (113 kWh bruts / 108 nets) ; puissances avec Launch Control")
 
 # ---------------------------------------------------------------- Macan
 mg(L, "Macan", "95B", "1", "2014-04", "2018-09",

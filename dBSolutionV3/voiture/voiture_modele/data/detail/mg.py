@@ -2,7 +2,7 @@
 MG britannique : TD, MGA, MGB, Midget, Metro, MGF/TF, ZR, ZS (Rover), XPower SV ; MG sous SAIC : MG3, MG4 EV, MG5 EV, MG6,
 MG7 (Chine), MG ZS (2017), MG ZS EV, MG HS/EHS, Marvel R, Cyberster, MGS5 EV, MGS6 EV.
 Moteurs Rover et BMW repris de land_rover.py, V8 Ford de lincoln.py (motoristes « Rover », « BMW », « Ford ») ; moteurs BMC,
-Triumph et SAIC ajoutés. Données anciennes indicatives. MG GT (Chine) et MG4 Urban non repris.
+Triumph et SAIC ajoutés. Données anciennes indicatives. MG GT (Chine) non repris.
 Saisie (SaisieMoteurs) : (nom, famille, couple_nm[, surcharges]) ; la puissance est le dernier nombre du nom."""
 from ._outil import Motorisations, SaisieMoteurs, electrique, famille as f
 from .land_rover import FAMILLES as FAMILLES_LR
@@ -120,6 +120,9 @@ mg(L, "MG4 EV", "EH32", "1", "2022-09", "2025-12",
 mg(L, "MG4 EV", "EH32", "2", "2026-01", None,
    [("Standard 170", "MG-EV", 250, el(51)), ("Comfort 204", "MG-EV", 250, el(64)), ("Extended Range 245", "MG-EV", 350, el(77))], portes=5, places=5, reservoir=0,
    remarques="Restylage européen ; données indicatives")
+mg(L, "MG4 Urban", "Urban", "1", "2026-02", None,
+   [("Standard Range 150", "MG-EV", 250, el(42)), ("Long Range 160", "MG-EV", 250, el(53))], portes=5, places=5, reservoir=0,
+   remarques="Traction, plateforme distincte du MG4 EV ; batterie semi-solide annoncée fin 2026")
 mg(L, "MG Cyberster", "Cyberster", "1", "2024-06", None, [("RWD 340", "MG-EV", 475, el(77)), ("AWD 510", "MG-EV", 725, el(77))], portes=2, places=2, reservoir=0,
    remarques="Roadster électrique à portes en élytre")
 mg(L, "MGS5 EV", "S5", "1", "2025-05", None, [("Standard 170", "MG-EV", 250, el(49)), ("Long Range 231", "MG-EV", 350, el(64))], portes=5, places=5, reservoir=0,

@@ -286,9 +286,14 @@ L += g("X5", "F15", "1", "2013-11", "2018-10",
 L += g("X5", "G05", "1", "2018-11", "2023-03",
        ["xDrive40i 340", "xDrive40i 333", "M50i 530", ("xDrive45e 394", ph(24, 69, debut="2019-09")), "xDrive25d 231",
         "xDrive30d 265", "xDrive30d 286", "M50d 400"], places=5, reservoir=83, remarques="5 ou 7 places")
-L += g("X5", "G05", "2", "2023-04", None,
+L += g("X5", "G05", "2", "2023-04", "2026-10",
        ["xDrive40i 381", ("xDrive50e 489", ph(26, 69)), "M60i 530", "xDrive30d 298", "xDrive40d 352"], places=5,
        reservoir=83, remarques="5 ou 7 places")
+L += g("X5", "G65", "1", "2026-11", None,
+       ["40 xDrive 400", "40d xDrive 313", ("50e xDrive 489", ph(26.5, 69, debut="2027-01"))], places=5, reservoir=83,
+       remarques="5e génération (Spartanburg) ; réservoirs indicatifs ; M60e xDrive (612 ch) non détaillé")
+L += g("iX5", "G65", "1", "2027-01", None, [("60 xDrive 578", el(141))], reservoir=0,
+       remarques="Premier X5 100 % électrique (Gen6, 800 V) ; date indicative")
 L += g("X6", "E71", "1", "2008-05", "2014-06",
        ["xDrive35i 306", "xDrive50i 407", ("ActiveHybrid X6 485", {"debut": "2009-12", "fin": "2011-12"}), "xDrive30d 235",
         ("xDrive30d 245", {"debut": "2010-04"}), "xDrive35d 286", ("xDrive40d 306", {"debut": "2010-04"}),
@@ -341,6 +346,8 @@ L += g("i3", "I01", "2", "2017-09", "2022-06",
        [("i3 170 94Ah", el(33, fin="2018-10")), ("i3 170 120Ah", el(42, debut="2018-11")), ("i3s 184", el(42)),
         ("i3 REx 170", {"reservoir": 9, "batterie": 33, "fin": "2018-10"})], places=4, reservoir=0,
        remarques="Citadine électrique")
+L += g("i3", "NA0", "1", "2026-10", None, [("50 xDrive 469", el(108.7)), ("40 xDrive 374", el(82.8, debut="2026-12"))],
+       portes=4, reservoir=0, remarques="Berline électrique Neue Klasse (Série 3 électrique) ; date du 40 xDrive indicative")
 L += g("i8", "I12", "1", "2014-06", "2018-03", [("i8 362", ph(7, 42))], portes=2, places=4, remarques="Coupé hybride rechargeable")
 L += g("i8", "I12", "2", "2018-04", "2020-06", [("i8 374", ph(12, 30))], portes=2, places=4,
        remarques="Coupé et Roadster hybrides rechargeables")
@@ -720,7 +727,9 @@ TABLE = {
     "xDrive45 408": ("BMW-EDRIVE5", 408, 700), "M70 659": ("BMW-EDRIVE5", 659, 1100), "iX3 286": ("BMW-EDRIVE5", 286, 400),
     "iX1 eDrive20 204": ("BMW-EDRIVE5", 204, 250), "iX1 xDrive30 313": ("BMW-EDRIVE5", 313, 494),
     "iX2 eDrive20 204": ("BMW-EDRIVE5", 204, 250), "iX2 xDrive30 313": ("BMW-EDRIVE5", 313, 494),
-    "50 xDrive 469": ("BMW-GEN6", 469, 645),
+    "50 xDrive 469": ("BMW-GEN6", 469, 645), "40 xDrive 374": ("BMW-GEN6", 374, 520),
+    "60 xDrive 578": ("BMW-GEN6", 578, 805), "40 xDrive 400": ("B58-MHEV", 400, 580),
+    "40d xDrive 313": ("B57-3.0", 313, 670), "50e xDrive 489": ("B58-PHEV", 489, 700),
     # --- BMW M
     "M1 277": (M, "M88-3.5", 277, 330), "1M 340": ("N54-3.0", 340, 450), "M2 370": ("N55-3.0", 370, 465),
     "M2 Competition 410": (M, "S55-3.0", 410, 550), "M2 CS 450": (M, "S55-3.0", 450, 550),

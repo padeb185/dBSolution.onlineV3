@@ -331,6 +331,9 @@ mg(L, "bZ4X", "XEAM10", "1", "2022-04", "2025-03",
 mg(L, "bZ4X", "XEAM10", "2", "2025-04", None,
    [("bZ4X 167", "eTNGA-EV", 268, el(58)), ("bZ4X 224", "eTNGA-EV", 268, el(73)), ("bZ4X AWD 343", "eTNGA-EV", 338, el(73))],
    reservoir=0, remarques="Restylage technique (batteries, puissances) ; appelé « bZ » dans certains pays")
+mg(L, "bZ4X Touring", "XEAM10", "1", "2026-05", None,
+   [("bZ4X Touring FWD 224", "eTNGA-EV", 268, el(75)), ("bZ4X Touring AWD 380", "eTNGA-EV", 537, el(75))], reservoir=0,
+   remarques="Break surélevé électrique (74,7 kWh bruts) ; couple AWD = 268,6 + 268,6 Nm")
 mg(L, "Mirai", "JPD10", "1", "2015-09", "2020-12", [("Mirai 154", "FCEV", 335)], portes=4, places=4, reservoir=0,
    remarques="Berline à pile à combustible (hydrogène 5 kg)")
 mg(L, "Mirai", "JPD20", "1", "2021-01", None, [("Mirai 182", "FCEV", 300)], portes=4, places=5, reservoir=0,

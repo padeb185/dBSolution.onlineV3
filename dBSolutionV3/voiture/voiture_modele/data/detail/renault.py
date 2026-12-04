@@ -28,6 +28,8 @@ L += g("Twingo", "AH", "1", "2014-09", "2019-08",
 L += g("Twingo", "AH", "2", "2019-09", "2024-12",
        ["1.0 SCe 65", ("0.9 TCe 95", {"fin": "2020-12"}), ("Electric 82", el(22, debut="2020-11"))],
        places=4, reservoir=35, remarques="5 portes, moteur arrière")
+L += g("Twingo", "AmpR Small", "1", "2026-03", None, [("E-Tech electric 82", el(27.5))], places=4, reservoir=0,
+       remarques="Twingo E-Tech électrique (4e génération, Slovénie) ; batterie LFP 27,5 kWh utiles ; date indicative")
 
 # ---------------------------------------------------------------- Clio
 L += g("Clio", "B/C/S", "1", "1998-03", "2001-05",
@@ -61,6 +63,10 @@ L += g("Clio", "BF", "2", "2023-06", "2026-03",
        ["1.0 SCe 65", "1.0 TCe 90", ("1.0 ECO-G 100", {"remarques": "Bicarburation essence / GPL"}),
         ("E-Tech full hybrid 145", {"reservoir": 39, "batterie": 1}), ("1.5 Blue dCi 100", {"fin": "2024-06"})],
        reservoir=42, remarques="Clio V — 5 portes")
+L += g("Clio", "VI", "1", "2026-01", None,
+       ["TCe 115", "TCe 115 EDC", ("Eco-G 120", {"debut": "2026-09", "remarques": "Bicarburation essence / GPL ; date indicative"}),
+        ("E-Tech full hybrid 160", {"reservoir": 39, "batterie": 1})],
+       reservoir=42, remarques="Clio VI (2026) — 5 portes ; réservoir TCe indicatif")
 
 # ---------------------------------------------------------------- Renault 5 / 4 E-Tech, Zoe
 L += g("Zoe", "X10", "1", "2012-12", "2019-08",
@@ -285,6 +291,9 @@ FAMILLES = {
     "HR12-ETECH-PHEV": f("HYB_TE", E_, 1.2, "CHAINE", 3, 5000, 1750, "0W20", 4.5, 30000),
     "HR16-ETECH": f("HYB_E", E_, 1.6, "CHAINE", 4, 5600, 3600, "0W20", 4.3, 30000),
     "HR16-ETECH-PHEV": f("HYB_E", E_, 1.6, "CHAINE", 4, 5600, 3600, "0W20", 4.3, 30000),
+    "HR18-ETECH": f("HYB_E", E_, 1.8, "CHAINE", 4, 5600, 3600, "0W20", 4.5, 30000),
+    "HR12-TCE": f("TURBO", E_, 1.2, "CHAINE", 3, 5000, 1750, "0W20", 4.5, 30000),
+    "HR12-LPG": f("TURBO", "LPG", 1.2, "CHAINE", 3, 5000, 1750, "0W20", 4.5, 30000),
     "F4RT": f("TURBO", E_, 2.0, "COURROIE", 4, 5000, 3250, "5W40", 5.2, 20000),
     "F4RT-RS": f("TURBO", E_, 2.0, "COURROIE", 4, 5500, 3000, "5W40", 5.2, 20000),
     "M5Mt": f("TURBO", E_, 1.6, "CHAINE", 4, 6000, 2000, "5W30", 4.8, 30000),
@@ -383,6 +392,10 @@ TABLE = {
     "E-Tech Electric 143": ("CMF-EV", 143, 300),
     "Urban Range 120": ("AMPR-EV", 120, 225), "Comfort Range 150": ("AMPR-EV", 150, 245),
     "Comfort Range 120": ("AMPR-EV", 120, 225),
+    "E-Tech electric 82": ("AMPR-EV", 82, 175),
+    # --- Clio VI (2026)
+    "TCe 115": ("HR12-TCE", 115, 190), "TCe 115 EDC": ("HR12-TCE", 115, 190), "Eco-G 120": ("HR12-LPG", 120, 200),
+    "E-Tech full hybrid 160": ("HR18-ETECH", 160, 172),
 }
 FAMILLES["F4P"] = f("ATM", E_, 1.8, "COURROIE", 4, 5750, 3750, "5W40", 5.2, 20000)
 

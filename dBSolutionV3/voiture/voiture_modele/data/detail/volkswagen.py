@@ -122,10 +122,19 @@ L += g("Golf", "Mk8", "2", "2024-04", None,
 L += g("ID.3", "E1", "1", "2020-09", "2023-05",
        [("Pure 150", el(45, debut="2021-06")), ("Pro 145", el(58)), ("Pro 204", el(58)), ("Pro S 204", el(77))],
        reservoir=0, remarques="Compacte électrique")
-L += g("ID.3", "E1", "2", "2023-06", None,
+L += g("ID.3", "E1", "2", "2023-06", "2026-05",
        [("Pure 150", el(52)), ("Pure 170", el(52, debut="2024-06")), ("Pro 204", el(59)), ("Pro S 231", el(79)),
         ("GTX 286", el(79, debut="2024-06")), ("GTX 326", el(79, debut="2024-06"))],
        reservoir=0, remarques="Compacte électrique")
+L += g("ID.3", "E1", "3", "2026-06", None, [("Neo 170", el(50)), ("Neo 190", el(58)), ("Neo 231", el(79))],
+       reservoir=0, remarques="ID.3 Neo (restylage 2026, MEB+) ; date de livraison indicative")
+L += g("ID. Polo", "MEB+", "1", "2026-05", None,
+       [("ID. Polo 211", el(52)), ("ID. Polo 116", el(37, debut="2026-07")), ("ID. Polo 135", el(37, debut="2026-07")),
+        ("ID. Polo GTI 226", el(52, debut="2027-03"))], reservoir=0,
+       remarques="Citadine électrique traction (MEB+) ; GTI annoncée en 2027 (date indicative)")
+L += g("ID. Cross", "MEB+", "1", "2026-10", None,
+       [("ID. Cross 211", el(52)), ("ID. Cross 116", el(37, debut="2026-12")), ("ID. Cross 135", el(37, debut="2026-12"))],
+       reservoir=0, remarques="SUV urbain électrique (Pampelune) ; dates indicatives")
 L += g("ID.4", "E2", "1", "2021-03", "2023-12",
        [("Pure 148", el(52)), ("Pure 170", el(52)), ("Pro 204", el(77)), ("GTX 299", el(77))],
        reservoir=0, remarques="SUV électrique")
@@ -542,6 +551,10 @@ TABLE = {
     "Pro S 204": ("MEB-EV", 204, 310), "Pro S 231": ("MEB-EV", 231, 545), "Pro 286": ("MEB-EV", 286, 545),
     "Pro S 286": ("MEB-EV", 286, 545), "GTX 286": ("MEB-EV", 286, 545),
     "GTX 299": ("MEB-AWD", 299, 460), "GTX 326": ("MEB-AWD", 326, 545), "GTX 340": ("MEB-AWD", 340, 679),
+    "Neo 170": ("MEB-EV", 170, 310), "Neo 190": ("MEB-EV", 190, 310), "Neo 231": ("MEB-EV", 231, 545),
+    "ID. Polo 116": ("MEB-EV", 116, 290), "ID. Polo 135": ("MEB-EV", 135, 290), "ID. Polo 211": ("MEB-EV", 211, 290),
+    "ID. Polo GTI 226": ("MEB-EV", 226, 290),
+    "ID. Cross 116": ("MEB-EV", 116, 290), "ID. Cross 135": ("MEB-EV", 135, 290), "ID. Cross 211": ("MEB-EV", 211, 290),
     "ABT e-Transporter 112": ("ABT-EV", 112, 200), "e-Crafter 136": ("ECRAFTER-EV", 136, 290),
 }
 

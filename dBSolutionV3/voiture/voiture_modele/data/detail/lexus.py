@@ -75,8 +75,12 @@ mg(L, "IS", "XE30", "1", "2013-06", "2020-08",
    portes=4, places=5, reservoir=66, remarques="Restylage 2016")
 mg(L, "IS", "XE30", "2", "2020-09", "2025-12", [("IS 300h 2.5 Hybride 223", "2AR-FXE", 221)], portes=4, places=5, reservoir=66,
    remarques="Second restylage ; retirée d'Europe ; date de fin indicative")
-mg(L, "ES", "XZ10", "1", "2018-12", None, [("ES 300h 2.5 Hybride 218", "A25A-FXS", 221)], portes=4, places=5, reservoir=50,
-   remarques="Première ES vendue en Europe ; restylage 2022 ; nouvelle génération annoncée")
+mg(L, "ES", "XZ10", "1", "2018-12", "2026-03", [("ES 300h 2.5 Hybride 218", "A25A-FXS", 221)], portes=4, places=5, reservoir=50,
+   remarques="Première ES vendue en Europe ; restylage 2022")
+mg(L, "ES", "ES (2026)", "1", "2026-04", None,
+   [("ES 300h 2.5 Hybride 201", "A25A-FXS", 221), ("ES 300h AWD 2.5 Hybride 201", "A25A-FXS", 221),
+    ("ES 350e 224", "eTNGA-EV", 268, el(77)), ("ES 500e 343", "eTNGA-EV", 338, el(75))], portes=4, places=5, reservoir=50,
+   remarques="8e génération (multi-énergies) ; couples électriques et réservoir indicatifs")
 mg(L, "CT", "A10", "1", "2011-01", "2020-12", [("CT 200h 1.8 Hybride 136", "2ZR-FXE", 142)], portes=5, places=5, reservoir=45, remarques="Restylages 2014 et 2017")
 
 # ---------------------------------------------------------------- coupés
