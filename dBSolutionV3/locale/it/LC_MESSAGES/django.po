@@ -87138,3 +87138,14 @@ msgstr "Dipartimento sconosciuto."
 #: particulier/api/serializers.py
 msgid "État, province ou département inconnu pour ce pays."
 msgstr "Stato, provincia o dipartimento sconosciuto per questo paese."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/plaques.py
+#, python-format
+msgid "Personnalisée (%(min)d à %(max)d caractères : A-Z, 0-9)"
+msgstr "Personalizzata (da %(min)d a %(max)d caratteri: A-Z, 0-9)"
+
+#: particulier/api/serializers.py
+#, python-format
+msgid "Plaque personnalisée : de %(min)d à %(max)d caractères, lettres A-Z et chiffres uniquement."
+msgstr "Targa personalizzata: da %(min)d a %(max)d caratteri, solo lettere A-Z e cifre."

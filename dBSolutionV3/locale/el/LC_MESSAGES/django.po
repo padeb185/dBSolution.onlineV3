@@ -87200,3 +87200,14 @@ msgstr "Άγνωστος νομός."
 #: particulier/api/serializers.py
 msgid "État, province ou département inconnu pour ce pays."
 msgstr "Άγνωστη πολιτεία, επαρχία ή νομός για αυτή τη χώρα."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/plaques.py
+#, python-format
+msgid "Personnalisée (%(min)d à %(max)d caractères : A-Z, 0-9)"
+msgstr "Εξατομικευμένη (%(min)d έως %(max)d χαρακτήρες: A-Z, 0-9)"
+
+#: particulier/api/serializers.py
+#, python-format
+msgid "Plaque personnalisée : de %(min)d à %(max)d caractères, lettres A-Z et chiffres uniquement."
+msgstr "Εξατομικευμένη πινακίδα: %(min)d έως %(max)d χαρακτήρες, μόνο γράμματα A-Z και ψηφία."

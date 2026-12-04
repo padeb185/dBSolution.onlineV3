@@ -56,9 +56,18 @@ class VehiculeSerializer(FichierMixin, serializers.ModelSerializer):
         from .. import plaques
         inst = self.instance
         pays = data.get("pays_immatriculation", getattr(inst, "pays_immatriculation", "")) or ""
-        if "immatriculation" in data or "pays_immatriculation" in data:
+        perso = data.get("plaque_personnalisee", getattr(inst, "plaque_personnalisee", False))
+        if "immatriculation" in data or "pays_immatriculation" in data or "plaque_personnalisee" in data:
             numero = data.get("immatriculation", getattr(inst, "immatriculation", ""))
-            data["immatriculation"] = plaques.mettre_en_forme(numero, pays)
+            if perso and numero:
+                propre = plaques.plaque_personnalisee(numero)
+                if propre is None:
+                    raise serializers.ValidationError({"immatriculation": _(
+                        "Plaque personnalisée : de %(min)d à %(max)d caractères, lettres A-Z et chiffres uniquement.")
+                        % {"min": plaques.PERSO_MIN, "max": plaques.PERSO_MAX}})
+                data["immatriculation"] = propre
+            else:
+                data["immatriculation"] = plaques.mettre_en_forme(numero, pays)
         region = (data.get("region_plaque", getattr(inst, "region_plaque", "")) or "").upper()
         if pays.upper() in plaques.REGIONS_ISO:
             if region and not plaques.region_valide(pays, region):

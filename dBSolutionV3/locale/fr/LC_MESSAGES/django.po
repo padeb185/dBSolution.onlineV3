@@ -84182,3 +84182,14 @@ msgstr ""
 #: particulier/api/serializers.py
 msgid "État, province ou département inconnu pour ce pays."
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/plaques.py
+#, python-format
+msgid "Personnalisée (%(min)d à %(max)d caractères : A-Z, 0-9)"
+msgstr ""
+
+#: particulier/api/serializers.py
+#, python-format
+msgid "Plaque personnalisée : de %(min)d à %(max)d caractères, lettres A-Z et chiffres uniquement."
+msgstr ""

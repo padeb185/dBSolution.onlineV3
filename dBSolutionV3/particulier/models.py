@@ -66,6 +66,8 @@ class Vehicule(models.Model):
     # Plaques nord-américaines (comme dBSolution) : État / province (US, CA, MX) et comté (US)
     region_plaque = models.CharField(_("État / province de la plaque"), max_length=3, blank=True)
     comte_plaque = models.CharField(_("Comté (plaque)"), max_length=60, blank=True)
+    # Plaque personnalisée (tous les pays) : 1 à 8 caractères A-Z / 0-9, sans mise au format officiel
+    plaque_personnalisee = models.BooleanField(_("Plaque personnalisée"), default=False)
     vin = models.CharField(_("VIN"), max_length=17, blank=True)
     energie = models.CharField(_("Énergie"), max_length=12, choices=Energie.choices, default=Energie.ESSENCE)
     # Usage du véhicule : règles de TVA et de déductibilité (utilitaire / location : TVA sur toute la part pro)

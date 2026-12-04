@@ -7,6 +7,10 @@ Plaques d'immatriculation des véhicules de particuliers, comme dans dBSolution 
     en forme du numéro (1ABC123 → 1-ABC-123) ; un numéro hors format reste accepté tel quel.
 Les pays sont des codes ISO (comme l'application) ; dBSolution les nomme en français (particulier/pays.py).
 """
+import re
+
+from django.utils.translation import gettext as _
+
 from voiture.voiture_exemplaire import departements, immatriculation, plaques_regions, plaques_usa
 
 from .pays import PAYS
@@ -38,10 +42,31 @@ def comte_sur_plaque(etat):
     return bool(v and v[4])
 
 
+# Plaque personnalisée (tous les pays) : 1 à 8 caractères, lettres A-Z et chiffres
+PERSO_MIN, PERSO_MAX = 1, 8
+REGEX_PERSO = r"^[A-Z0-9]{%d,%d}$" % (PERSO_MIN, PERSO_MAX)
+
+
 def formats():
-    """{ISO: [libellés des formats acceptés]} dans la langue de la requête."""
-    par_nom = immatriculation.exemples_par_pays()
-    return {iso: ex for iso, nom in NOMS.items() for ex in [par_nom.get(nom)] if ex}
+    """{ISO: [{"libelle", "regex"}]} : formats officiels du pays (regex sur la saisie normalisée : majuscules,
+    séparateurs ramenés à un espace), dans la langue de la requête."""
+    res = {}
+    for iso, nom in NOMS.items():
+        liste = immatriculation.FORMATS.get(nom)
+        if liste:
+            res[iso] = [{"libelle": str(libelle), "regex": regex.pattern} for libelle, regex, _gabarit in liste]
+    return res
+
+
+def format_personnalise():
+    return {"libelle": _("Personnalisée (%(min)d à %(max)d caractères : A-Z, 0-9)") % {"min": PERSO_MIN, "max": PERSO_MAX},
+            "regex": REGEX_PERSO}
+
+
+def plaque_personnalisee(numero):
+    """Numéro personnalisé sans séparateurs (« papa 1 » → « PAPA1 ») ou None s'il ne respecte pas 1-8 × A-Z/0-9."""
+    texte = re.sub(r"[\s\-‐-―._·/]+", "", (numero or "").upper())
+    return texte if re.match(REGEX_PERSO, texte) else None
 
 
 def mettre_en_forme(numero, pays):

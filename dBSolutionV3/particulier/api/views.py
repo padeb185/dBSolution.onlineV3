@@ -1003,7 +1003,7 @@ class PlaquesView(SchemaParticuliersMixin, APIView):
         if etat:
             return Response({"etat": etat.upper(), "comte_sur_plaque": plaques.comte_sur_plaque(etat),
                              "comtes": plaques.comtes(etat)})
-        return Response({"formats": plaques.formats(),
+        return Response({"formats": plaques.formats(), "personnalisee": plaques.format_personnalise(),
                          "regions": {pays: plaques.regions(pays) for pays in plaques.REGIONS_ISO}})
 
 

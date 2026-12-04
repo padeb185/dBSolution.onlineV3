@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'format.dart';
 
 /// Graduations de l'axe des valeurs (Y) des graphiques : pas « rond » (1, 2, 2,5, 5 × 10ⁿ) pour environ
-/// [nombre] graduations, maximum de l'axe aligné sur une graduation, et seules les graduations sont
-/// étiquetées (fl_chart ajoute sinon une étiquette au maximum réel, qui chevauche la graduation voisine).
+/// [nombre] graduations, maximum de l'axe aligné sur une graduation ; la valeur du haut de l'axe est
+/// toujours affichée et la graduation qu'elle recouvrirait juste en dessous est supprimée.
 class Graduation {
   Graduation._(this.pas, this.max);
 
@@ -34,8 +34,12 @@ class Graduation {
         reservedSize: reservedSize,
         interval: pas,
         getTitlesWidget: (v, meta) {
+          // La dernière valeur (haut de l'axe) est toujours affichée ; une graduation trop proche en dessous
+          // (moins de 3/4 de pas) serait recouverte : elle est supprimée.
+          final haut = (v - meta.max).abs() < 1e-9;
           final r = v / pas;
-          if ((r - r.roundToDouble()).abs() > 1e-6 || v > max + 1e-9) return const SizedBox.shrink();
+          final graduation = (r - r.roundToDouble()).abs() <= 1e-6;
+          if (!haut && (!graduation || meta.max - v < pas * 0.75)) return const SizedBox.shrink();
           return Padding(
             padding: const EdgeInsets.only(right: 4),
             child: Text(etiquette(v), style: TextStyle(fontSize: taille), textAlign: TextAlign.right),

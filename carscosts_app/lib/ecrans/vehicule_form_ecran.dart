@@ -50,7 +50,14 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
   final _comte = TextEditingController();
   List<String> _comtes = const [];
   // Formats d'immatriculation par pays (aide à la saisie, comme dans dBSolution)
-  static Map<String, List<String>> _formats = {};
+  // {ISO: [{libelle, regex}]} ; regex sur la saisie normalisée (majuscules, séparateurs → un espace)
+  static Map<String, List<Map<String, String>>> _formats = {};
+  // Plaque personnalisée (tous les pays) : 1 à 8 caractères A-Z / 0-9
+  static Map<String, String> _formatPerso = {
+    'libelle': 'Personnalisée (1 à 8 caractères : A-Z, 0-9)',
+    'regex': r'^[A-Z0-9]{1,8}$',
+  };
+  bool _personnalisee = false;
   String? _miseEnCirculation;
   String? _dateAchat;
   bool _archive = false;
@@ -83,10 +90,20 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
     _region = (v['region_plaque'] as String?) ?? '';
     _comte.text = (v['comte_plaque'] as String?) ?? '';
     _chargerComtes();
+    _personnalisee = v['plaque_personnalisee'] == true;
     if (_formats.isEmpty) {
       context.read<ApiClient>().get('plaques/').then((r) {
         final f = Map<String, dynamic>.from((r as Map)['formats'] as Map? ?? {});
-        if (mounted) setState(() => _formats = {for (final e in f.entries) e.key: List<String>.from(e.value as List)});
+        final perso = r['personnalisee'] as Map?;
+        if (mounted) {
+          setState(() {
+            _formats = {
+              for (final e in f.entries)
+                e.key: [for (final x in e.value as List) Map<String, String>.from((x as Map).map((k, v) => MapEntry('$k', '$v')))],
+            };
+            if (perso != null) _formatPerso = perso.map((k, v) => MapEntry('$k', '$v'));
+          });
+        }
       }).catchError((_) {});
     }
     _miseEnCirculation = v['date_mise_en_circulation'] as String?;
@@ -101,6 +118,67 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
     // Kilométrage à l'achat affiché dans l'unité du véhicule (enregistré en km)
     final kmAchat = enDouble(v['kilometrage_achat']);
     if (kmAchat != null) _c['kilometrage_achat']!.text = _unites.depuisKm(kmAchat).round().toString();
+  }
+
+  /// Saisie normalisée comme sur le serveur : majuscules, séparateurs (espace, tiret, point…) → un espace
+  static String _normaliser(String texte) =>
+      texte.toUpperCase().trim().replaceAll(RegExp(r'[\s\-\u2010-\u2015._·/]+'), ' ');
+
+  bool _correspond(Map<String, String> f, String texte) {
+    try {
+      return RegExp(f['regex'] ?? r'^$').hasMatch(texte);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Liste des formats de plaque du pays (✓ sur celui que suit la saisie) et choix « plaque personnalisée ».
+  Widget _formatsPlaque(String saisie) {
+    final normale = _normaliser(saisie);
+    final collee = normale.replaceAll(' ', '');
+    final formats = _formats[_pays] ?? const <Map<String, String>>[];
+    final petit = Theme.of(context).textTheme.bodySmall;
+    Widget ligne(Map<String, String> f, bool ok) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 1),
+          child: Row(children: [
+            Icon(ok ? Icons.check_circle : Icons.radio_button_unchecked,
+                size: 16, color: ok ? Colors.green : Theme.of(context).disabledColor),
+            const SizedBox(width: 6),
+            Expanded(child: Text(f['libelle'] ?? '', style: petit?.copyWith(fontWeight: ok ? FontWeight.bold : null))),
+          ]),
+        );
+    final persoOk = _correspond(_formatPerso, collee);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (!_personnalisee) ...[
+          if (formats.isEmpty)
+            Text(t('Format libre pour ce pays : lettres, chiffres, espaces et tirets.'), style: petit)
+          else ...[
+            Text(t('Formats acceptés'), style: petit?.copyWith(fontWeight: FontWeight.w600)),
+            for (final f in formats) ligne(f, normale.isNotEmpty && _correspond(f, normale)),
+            if (normale.isNotEmpty && !formats.any((f) => _correspond(f, normale)))
+              Text(t('Aucun format ne correspond : le numéro sera enregistré tel quel.'),
+                  style: petit?.copyWith(color: Colors.orange.shade800)),
+          ],
+        ],
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+          title: Text(t('Plaque personnalisée')),
+          subtitle: Text(_formatPerso['libelle'] ?? ''),
+          value: _personnalisee,
+          onChanged: (v) => setState(() => _personnalisee = v),
+        ),
+        if (_personnalisee && collee.isNotEmpty)
+          Text(
+            persoOk
+                ? t('{n} / 8 caractères', {'n': collee.length})
+                : t('De 1 à 8 caractères, lettres A-Z et chiffres uniquement.'),
+            style: petit?.copyWith(color: persoOk ? Colors.green.shade700 : Colors.red),
+          ),
+      ]),
+    );
   }
 
   /// Comtés de l'État choisi (plaques des États-Unis), chargés depuis l'API
@@ -160,6 +238,7 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
       'energie': _energie,
       'type_vehicule': _typeVehicule,
       'pays_immatriculation': _pays,
+      'plaque_personnalisee': _personnalisee,
       'region_plaque': regionsPlaque.containsKey(_pays) || _pays == 'FR' ? _region : '',
       'comte_plaque': _pays == 'US' ? _comte.text.trim() : '',
       'date_mise_en_circulation': _miseEnCirculation,
@@ -312,10 +391,12 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
                     aide: ch == null ? null : t('{kw} kW', {'kw': (ch * 0.73549875).round()}));
               },
             ),
-            _texte('immatriculation', t('Immatriculation'),
-                aide: (_formats[_pays] ?? const []).isEmpty
-                    ? null
-                    : t('Formats : {formats}', {'formats': _formats[_pays]!.join(' · ')})),
+            _texte('immatriculation', t('Immatriculation')),
+            // Formats du pays (comme dBSolution) : celui qui correspond à la saisie est coché ; plaque personnalisée
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _c['immatriculation']!,
+              builder: (context, valeur, _) => _formatsPlaque(valeur.text),
+            ),
             // Aperçu de la plaque (pays choisi ci-dessous)
             ValueListenableBuilder<TextEditingValue>(
               valueListenable: _c['immatriculation']!,
