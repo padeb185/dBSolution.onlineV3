@@ -567,7 +567,7 @@ class _LocationEcranState extends State<LocationEcran> {
         OutlinedButton.icon(
           onPressed: () async {
             if (!_verrouille && !await _enregistrer(silencieux: true)) return;
-            if (context.mounted) await ouvrirFichierProtege(context, 'locations/$_id/pdf/');
+            if (mounted) await ouvrirFichierProtege(context, 'locations/$_id/pdf/');
           },
           icon: const Icon(Icons.picture_as_pdf),
           label: Text(t('Contrat et état des lieux (PDF)')),

@@ -1,4 +1,5 @@
 import 'package:carscosts_app/api/api_client.dart';
+import 'package:carscosts_app/api/biometrie.dart';
 import 'package:carscosts_app/api/session.dart';
 import 'package:carscosts_app/ecrans/connexion_ecran.dart';
 import 'package:carscosts_app/l10n/langue.dart';
@@ -12,6 +13,8 @@ Widget _avecSession(Widget enfant, Session session) => MultiProvider(
         Provider<ApiClient>.value(value: session.api),
         ChangeNotifierProvider<Langue>.value(value: session.langue),
         ChangeNotifierProvider<Session>.value(value: session),
+        // Racine lit aussi la biométrie (déverrouillage Face ID / empreinte)
+        ChangeNotifierProvider<Biometrie>(create: (_) => Biometrie()),
       ],
       child: enfant,
     );

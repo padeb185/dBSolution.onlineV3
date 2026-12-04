@@ -300,7 +300,7 @@ class _DeductibiliteOngletState extends State<DeductibiliteOnglet> with Automati
   String _pct(dynamic v) => '${nombre(v, decimales: 0)} %';
 
   Widget _profil() {
-    final champ = (TextEditingController c, String libelle, String nom, {String suffixe = '%'}) => Padding(
+    Widget champ(TextEditingController c, String libelle, String nom, {String suffixe = '%'}) => Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: TextField(
             controller: c,

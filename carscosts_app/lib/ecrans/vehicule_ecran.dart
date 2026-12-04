@@ -266,7 +266,7 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                       ? const Chip(label: Text('Bronze'))
                       : const Icon(Icons.chevron_right),
                   onTap: () async {
-                    if (await ouvrirVente(context, _vehicule) && mounted) {
+                    if (await ouvrirVente(context, _vehicule) && context.mounted) {
                       final v = await context.read<ApiClient>().get('vehicules/$_id/');
                       if (mounted) {
                         setState(() {

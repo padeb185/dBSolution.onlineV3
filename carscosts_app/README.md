@@ -29,6 +29,7 @@ Deux terminaux :
 ```bash
 cd dBSolutionV3 && ./dev.sh          # API Django locale (port 8000), rechargée à chaque modification .py
 cd carscosts_app && ./dev.sh ios     # ou android / macos : l'app sur l'API locale
+cd carscosts_app && ./dev.sh iphone  # iPhone réel (câble ou même Wi-Fi) : API sur l'IP du Mac, ajoutée à Django par dev.sh
 ```
 
 Dans le terminal de l'app : `r` rechargement à chaud (Dart), `R` redémarrage complet, `q` quitter.

@@ -58,7 +58,7 @@ class _CarteEcranState extends State<CarteEcran> {
   static const _rayon = 5000;
 
   final _carte = MapController();
-  late Set<String> _categories = widget.categoriesInitiales ?? {for (final c in categoriesCarte) c.code};
+  late final Set<String> _categories = widget.categoriesInitiales ?? {for (final c in categoriesCarte) c.code};
   LatLng? _position;               // position de l'utilisateur
   LatLng _centreRecherche = _bruxelles;
   List<Map<String, dynamic>> _lieux = [];

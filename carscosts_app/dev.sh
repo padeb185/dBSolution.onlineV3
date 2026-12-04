@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Lance l'application sur l'API Django locale (démarrer d'abord dBSolutionV3/dev.sh).
 #   ./dev.sh ios        simulateur iPhone
+#   ./dev.sh iphone     iPhone réel (câble ou même Wi-Fi), API sur l'adresse IP du Mac
 #   ./dev.sh android    émulateur Android
 #   ./dev.sh macos      application Mac
 #   ./dev.sh            choix de l'appareil par Flutter (simulateur iPhone par défaut)
@@ -16,7 +17,8 @@ try:
 except Exception:
     liste = []
 for d in liste:
-    if d.get('emulator') and d.get('targetPlatform', '').startswith('$1'):
+    reel = '$2' == 'reel'
+    if d.get('emulator') != reel and d.get('targetPlatform', '').startswith('$1'):
         print(d['id']); break
 "
 }
@@ -31,6 +33,21 @@ case "$1" in
     fi
     ;;
   macos) API=http://127.0.0.1:8000/api/v1; APPAREIL=macos ;;
+  iphone)
+    # Adresse du Mac sur le réseau local (Wi-Fi en0, sinon Ethernet en1)
+    IP=$(ipconfig getifaddr en0 || ipconfig getifaddr en1)
+    if [[ -z "$IP" ]]; then
+      echo "Pas d'adresse réseau locale : connectez le Mac au même Wi-Fi que l'iPhone."; exit 1
+    fi
+    API=http://$IP:8000/api/v1
+    APPAREIL=$(appareil ios reel)
+    if [[ -z "$APPAREIL" ]]; then
+      echo "Aucun iPhone détecté : branchez-le (ou même Wi-Fi après un premier branchement), déverrouillez-le,"
+      echo "acceptez « Faire confiance à cet ordinateur » et activez Réglages > Confidentialité et sécurité > Mode développeur."
+      exit 1
+    fi
+    echo "Django doit accepter $IP : lancez dBSolutionV3/dev.sh (il l'ajoute tout seul)."
+    ;;
   *)
     API=http://127.0.0.1:8000/api/v1
     APPAREIL=$(appareil ios)
