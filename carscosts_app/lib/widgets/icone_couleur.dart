@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Icônes en couleurs (mêmes images que dBSolution : theme/static/icons, réduites dans assets/icones/).
 /// Nom = fichier sans extension (ex. 'km', 'pompe_a_essence'). Fichier absent : icône [repli] teintée.

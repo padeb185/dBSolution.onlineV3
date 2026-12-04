@@ -11,6 +11,8 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  # Material en paquet séparé (Flutter 3.47 : package:flutter/material.dart est obsolète)
+  material_ui: ^1.11.0
   intl: any
   http: ^1.2.2
   provider: ^6.1.2

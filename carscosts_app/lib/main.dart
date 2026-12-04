@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'achats/abonnement.dart';
@@ -68,11 +67,11 @@ class CarsCostsApp extends StatelessWidget {
       darkTheme: ThemeData(colorSchemeSeed: const Color(0xFF1E3A8A), brightness: Brightness.dark, useMaterial3: true),
       locale: _locales[code],
       supportedLocales: _locales.values,
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      // Textes de Flutter, Material et Cupertino (material_ui)
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      // Paquets qui importent encore package:flutter/material.dart (fl_chart, flutter_map…) : thème et
+      // traductions transmis à leurs widgets
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       home: const Racine(),
     );
   }

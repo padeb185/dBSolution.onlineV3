@@ -1,7 +1,7 @@
 import 'package:carscosts_app/modeles/pays.dart';
 import 'package:carscosts_app/widgets/plaque.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('Plaque belge : texte rouge foncé, bande UE avec « B »', (tester) async {
