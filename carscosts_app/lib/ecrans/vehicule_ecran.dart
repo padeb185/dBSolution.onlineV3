@@ -7,6 +7,7 @@ import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/ressources.dart';
+import '../widgets/axes.dart';
 import '../widgets/icone_couleur.dart';
 import '../widgets/bandeau_abonnement.dart';
 import '../widgets/fichiers.dart';
@@ -386,20 +387,18 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
   }
 
   Widget _graphique(List<Map> annees) {
+    // Axe Y : graduations rondes jusqu'au plus grand total annuel (étiquettes sans chevauchement)
+    final totaux = [for (final a in annees) _cles.fold<double>(0, (s, c) => s + (enDouble(a[c]) ?? 0))];
+    final g = Graduation(totaux.fold<double>(0, (m, v) => v > m ? v : m));
     return BarChart(
       BarChartData(
-        gridData: const FlGridData(show: true, drawVerticalLine: false),
+        maxY: g.max,
+        gridData: g.grille,
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
           topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
           rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          leftTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 48,
-              getTitlesWidget: (v, meta) => Text(nombre(v, decimales: 0), style: const TextStyle(fontSize: 10)),
-            ),
-          ),
+          leftTitles: AxisTitles(sideTitles: g.titres(reservedSize: 48, taille: 10)),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,

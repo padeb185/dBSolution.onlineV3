@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -8,6 +10,7 @@ import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/pays.dart';
 import '../modeles/ressources.dart';
+import '../widgets/axes.dart';
 import '../widgets/format.dart';
 import '../widgets/format.dart' as format;
 import 'financement_ecran.dart' show typesAchat;
@@ -270,9 +273,10 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
       SizedBox(
         height: 200,
         child: BarChart(BarChartData(
-          gridData: const FlGridData(show: true, drawVerticalLine: false),
+          maxY: _gMaintenance(parMois).max,
+          gridData: _gMaintenance(parMois).grille,
           borderData: FlBorderData(show: false),
-          titlesData: _titres(mois),
+          titlesData: _titres(mois, _gMaintenance(parMois)),
           barTouchData: BarTouchData(
             touchTooltipData: BarTouchTooltipData(
               getTooltipItem: (groupe, _, barre, __) => BarTooltipItem(
@@ -436,30 +440,31 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
         },
       );
 
-  FlTitlesData _titres(List<String> mois) => FlTitlesData(
+  FlTitlesData _titres(List<String> mois, Graduation g) => FlTitlesData(
         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-        leftTitles: AxisTitles(
-          sideTitles: SideTitles(
-            showTitles: true,
-            reservedSize: 44,
-            getTitlesWidget: (v, meta) => Text(nombre(v, decimales: 0), style: const TextStyle(fontSize: 9)),
-          ),
-        ),
+        leftTitles: AxisTitles(sideTitles: g.titres()),
         bottomTitles: AxisTitles(sideTitles: _axeMois(mois)),
       );
+
+  Graduation _gMaintenance(List<Map<String, dynamic>> parMois) => Graduation(parMois.fold<double>(
+      0,
+      (m, x) => math.max(m,
+          (enDouble(x['pieces']) ?? 0) + (enDouble(x['main_oeuvre']) ?? 0) + (enDouble(x['non_detaille']) ?? 0))));
 
   Widget _graphiqueBarres(List<(String, double)> valeurs, Color couleur, {bool euros = false}) {
     if (valeurs.every((v) => v.$2 == 0)) {
       return Padding(padding: const EdgeInsets.all(12), child: Text(t('Aucune donnée sur la période.')));
     }
     final mois = [for (final v in valeurs) v.$1];
+    final g = Graduation(valeurs.fold<double>(0, (m, v) => math.max(m, v.$2)));
     return SizedBox(
       height: 180,
       child: BarChart(BarChartData(
-        gridData: const FlGridData(show: true, drawVerticalLine: false),
+        maxY: g.max,
+        gridData: g.grille,
         borderData: FlBorderData(show: false),
-        titlesData: _titres(mois),
+        titlesData: _titres(mois, g),
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
             getTooltipItem: (groupe, _, barre, __) => BarTooltipItem(
@@ -484,12 +489,15 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
       return Padding(padding: const EdgeInsets.all(12), child: Text(t('Aucune donnée sur la période.')));
     }
     final mois = [for (final m in parMois) m['mois'] as String];
+    final g = Graduation(parMois.fold<double>(
+        0, (m, x) => math.max(m, _couleurs.keys.fold<double>(0, (s, k) => s + (enDouble(x[k]) ?? 0)))));
     return SizedBox(
       height: 220,
       child: BarChart(BarChartData(
-        gridData: const FlGridData(show: true, drawVerticalLine: false),
+        maxY: g.max,
+        gridData: g.grille,
         borderData: FlBorderData(show: false),
-        titlesData: _titres(mois),
+        titlesData: _titres(mois, g),
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
             getTooltipItem: (groupe, _, barre, __) => BarTooltipItem(
@@ -530,8 +538,12 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
           belowBarData: BarAreaData(show: true, color: c.withValues(alpha: 0.12)),
         );
     final maintenant = x(DateTime.now());
+    final g = Graduation(points.fold<double>(
+        0, (m, p) => math.max(m, math.max(enDouble(p['paye']) ?? 0, enDouble(p['reste']) ?? 0))));
     return LineChart(LineChartData(
-      gridData: const FlGridData(show: true, drawVerticalLine: false),
+      minY: 0,
+      maxY: g.max,
+      gridData: g.grille,
       borderData: FlBorderData(show: false),
       extraLinesData: ExtraLinesData(verticalLines: [
         VerticalLine(x: maintenant, color: Colors.grey, strokeWidth: 1, dashArray: [4, 4]),
@@ -539,13 +551,7 @@ class _RapportOngletState extends State<RapportOnglet> with AutomaticKeepAliveCl
       titlesData: FlTitlesData(
         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-        leftTitles: AxisTitles(
-          sideTitles: SideTitles(
-            showTitles: true,
-            reservedSize: 48,
-            getTitlesWidget: (v, meta) => Text(nombre(v, decimales: 0), style: const TextStyle(fontSize: 9)),
-          ),
-        ),
+        leftTitles: AxisTitles(sideTitles: g.titres(reservedSize: 48)),
         bottomTitles: AxisTitles(
           sideTitles: SideTitles(
             showTitles: true,

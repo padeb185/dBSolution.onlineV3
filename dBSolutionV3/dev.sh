@@ -5,6 +5,10 @@
 # Le serveur se recharge tout seul à chaque modification d'un fichier .py ;
 # le catalogue des marques (particulier/donnees/marques_modeles.json) est relu sans redémarrage.
 cd "${0:A:h}" || exit 1
+# Environnement Python du projet (Django) activé automatiquement s'il existe
+if [[ -z "$VIRTUAL_ENV" && -f .venv312/bin/activate ]]; then
+  source .venv312/bin/activate
+fi
 export DEBUG=True                       # achats de test acceptés, erreurs détaillées, HTTP local
 # iPhone réel sur le même Wi-Fi : l'adresse IP du Mac est acceptée par Django (ALLOWED_HOSTS_DEV)
 IP_LOCALE=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null)

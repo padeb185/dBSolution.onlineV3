@@ -1004,6 +1004,7 @@ const traductions = <String, Map<String, String>>{
     'Non précisé': 'Niet opgegeven',
     'Comté (imprimé sur la plaque)': 'County (op de plaat gedrukt)',
     'Département (bande droite de la plaque)': 'Departement (rechterband van de plaat)',
+    'demain': 'morgen',
   },
   'en': {
     'Gratuit': 'Free',
@@ -2008,6 +2009,7 @@ const traductions = <String, Map<String, String>>{
     'Non précisé': 'Not specified',
     'Comté (imprimé sur la plaque)': 'County (printed on the plate)',
     'Département (bande droite de la plaque)': 'Department (right-hand band of the plate)',
+    'demain': 'tomorrow',
   },
   'de': {
     'Gratuit': 'Kostenlos',
@@ -3012,6 +3014,7 @@ const traductions = <String, Map<String, String>>{
     'Non précisé': 'Nicht angegeben',
     'Comté (imprimé sur la plaque)': 'County (auf dem Kennzeichen)',
     'Département (bande droite de la plaque)': 'Département (rechter Streifen des Kennzeichens)',
+    'demain': 'morgen',
   },
   'es': {
     'Gratuit': 'Gratis',
@@ -4016,6 +4019,7 @@ const traductions = <String, Map<String, String>>{
     'Non précisé': 'Sin especificar',
     'Comté (imprimé sur la plaque)': 'Condado (impreso en la matrícula)',
     'Département (bande droite de la plaque)': 'Departamento (franja derecha de la matrícula)',
+    'demain': 'mañana',
   },
   'it': {
     'Gratuit': 'Gratuito',
@@ -5020,6 +5024,7 @@ const traductions = <String, Map<String, String>>{
     'Non précisé': 'Non specificato',
     'Comté (imprimé sur la plaque)': 'Contea (stampata sulla targa)',
     'Département (bande droite de la plaque)': 'Dipartimento (banda destra della targa)',
+    'demain': 'domani',
   },
   'el': {
     'Gratuit': 'Δωρεάν',
@@ -6024,5 +6029,6 @@ const traductions = <String, Map<String, String>>{
     'Non précisé': 'Δεν διευκρινίζεται',
     'Comté (imprimé sur la plaque)': 'Κομητεία (τυπωμένη στην πινακίδα)',
     'Département (bande droite de la plaque)': 'Νομός (δεξιά λωρίδα της πινακίδας)',
+    'demain': 'αύριο',
   },
 };

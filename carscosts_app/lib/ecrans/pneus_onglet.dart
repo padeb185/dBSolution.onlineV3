@@ -7,6 +7,7 @@ import '../api/api_client.dart';
 import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/ressources.dart';
+import '../widgets/axes.dart';
 import '../widgets/format.dart';
 import 'formulaire_ecran.dart';
 import 'formules_ecran.dart';
@@ -309,21 +310,17 @@ class _PneusOngletState extends State<PneusOnglet> with AutomaticKeepAliveClient
     if (valeurs.every((v) => v.$2 == 0)) {
       return Padding(padding: const EdgeInsets.all(8), child: Text(t('Aucune donnée.')));
     }
+    final g = Graduation(valeurs.fold<double>(0, (m, v) => v.$2 > m ? v.$2 : m));
     return SizedBox(
       height: 190,
       child: BarChart(BarChartData(
-        gridData: const FlGridData(show: true, drawVerticalLine: false),
+        maxY: g.max,
+        gridData: g.grille,
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
           topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
           rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          leftTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              reservedSize: 48,
-              getTitlesWidget: (v, meta) => Text(nombre(v, decimales: 0), style: const TextStyle(fontSize: 9)),
-            ),
-          ),
+          leftTitles: AxisTitles(sideTitles: g.titres(reservedSize: 48)),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,

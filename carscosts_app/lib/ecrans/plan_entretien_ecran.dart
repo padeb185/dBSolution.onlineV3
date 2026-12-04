@@ -211,8 +211,19 @@ class _PlanEntretienEcranState extends State<PlanEntretienEcran> {
   String _restant({String? echeanceDate, num? echeanceKm}) {
     final parties = <String>[];
     if (echeanceDate != null) {
-      final jours = DateTime.parse(echeanceDate).difference(DateTime.now()).inDays;
-      parties.add(jours >= 0 ? t('dans {n} jours', {'n': jours}) : t('dépassé de {n} jours', {'n': -jours}));
+      // Jours calendaires entre aujourd'hui et l'échéance (dates à minuit UTC : pas d'heure du jour qui
+      // retire un jour, pas de décalage au changement d'heure)
+      final e = DateTime.parse(echeanceDate);
+      final maintenant = DateTime.now();
+      final jours = DateTime.utc(e.year, e.month, e.day)
+          .difference(DateTime.utc(maintenant.year, maintenant.month, maintenant.day))
+          .inDays;
+      parties.add(switch (jours) {
+        0 => t('aujourd\'hui'),
+        1 => t('demain'),
+        > 1 => t('dans {n} jours', {'n': jours}),
+        _ => t('dépassé de {n} jours', {'n': -jours}),
+      });
     }
     if (echeanceKm != null) {
       final reste = echeanceKm - (enDouble(widget.vehicule['kilometrage_actuel']) ?? 0);
