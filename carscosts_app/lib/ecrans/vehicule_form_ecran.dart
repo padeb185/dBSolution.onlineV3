@@ -23,9 +23,12 @@ import 'vin_ecran.dart';
 
 /// Création / modification d'un véhicule (avec lecture du VIN).
 class VehiculeFormEcran extends StatefulWidget {
-  const VehiculeFormEcran({super.key, this.vehicule});
+  const VehiculeFormEcran({super.key, this.vehicule, this.prerempli});
 
   final Map<String, dynamic>? vehicule;
+
+  /// Nouveau véhicule : champs choisis page par page (marque, modèle, génération, variante)
+  final Map<String, dynamic>? prerempli;
 
   @override
   State<VehiculeFormEcran> createState() => _VehiculeFormEcranState();
@@ -59,7 +62,7 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
   @override
   void initState() {
     super.initState();
-    final v = widget.vehicule ?? {};
+    final v = widget.vehicule ?? widget.prerempli ?? {};
     for (final n in _textes) {
       _c[n] = TextEditingController(text: v[n]?.toString() ?? '');
     }

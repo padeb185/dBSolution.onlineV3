@@ -15,6 +15,7 @@ import '../widgets/logo_marque.dart';
 import '../widgets/plaque.dart';
 import 'carte_ecran.dart';
 import 'cartes_ecran.dart';
+import 'choix_vehicule_ecran.dart';
 import 'cout_km_ecran.dart';
 import 'prevision_ecran.dart';
 import 'formules_ecran.dart';
@@ -70,7 +71,11 @@ class _AccueilEcranState extends State<AccueilEcran> {
       return;
     }
     if (!mounted) return;
-    final ok = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => const VehiculeFormEcran()));
+    // Marque → modèle → génération → variante, puis le formulaire prérempli (ou saisie libre)
+    final choix = await choisirVehicule(context);
+    if (choix == null || !mounted) return;
+    final ok = await Navigator.push<bool>(
+        context, MaterialPageRoute(builder: (_) => VehiculeFormEcran(prerempli: choix.isEmpty ? null : choix)));
     if (ok == true) setState(_charger);
   }
 

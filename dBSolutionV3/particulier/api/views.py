@@ -992,6 +992,24 @@ class CatalogueView(SchemaParticuliersMixin, APIView):
 
 
 
+class ReferentielView(SchemaParticuliersMixin, APIView):
+    """Création d'un véhicule page par page (référentiel de dBSolution, sinon catalogue de l'application) :
+    sans paramètre : marques ; ?marque= : modèles ; ?marque=&modele= : générations ;
+    ?marque=&modele=&generation=<cle> : variantes (motorisations) avec puissance, énergie et années."""
+
+    def get(self, request):
+        from .. import referentiel
+        p = request.query_params
+        marque, modele, generation = p.get("marque", "").strip(), p.get("modele", "").strip(), p.get("generation")
+        if not marque:
+            return Response({"niveau": "marques", "elements": referentiel.marques()})
+        if not modele:
+            return Response({"niveau": "modeles", **referentiel.modeles(marque)})
+        if generation is None:
+            return Response({"niveau": "generations", **referentiel.generations(marque, modele)})
+        return Response({"niveau": "variantes", **referentiel.variantes(marque, modele, generation)})
+
+
 class LocationViewSet(ProprietaireViewSet):
     """Location du véhicule entre particuliers (?vehicule=) : contrat type prérempli (proposition), PDF du contrat
     et de l'état des lieux, remise du véhicule, retour (clôture), réouverture, annulation, résumé des revenus.
