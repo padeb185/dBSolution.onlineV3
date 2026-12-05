@@ -8,7 +8,13 @@ Calculs :
   • jours facturés : durée arrondie au jour supérieur (1 heure de tolérance), au moins 1 jour ;
   • montant de la location : prix × jours (tarif par jour) ou forfait ;
   • kilomètres supplémentaires : km parcourus − km inclus (0 km inclus : illimité) × prix du km supplémentaire ;
-  • total dû : location + km supplémentaires + frais supplémentaires ; caution à rendre : caution − retenue.
+  • total dû : location + km supplémentaires + frais supplémentaires ; caution à rendre : caution − retenue ;
+  • dommages au retour : montant des réparations (pièces + main-d'œuvre) ; à charge du locataire : tout, ou au plus
+    la franchise si l'assurance couvre la location ; retenue proposée : dommages à charge + km supplémentaires
+    + frais, dans la limite de la caution ; le reste est à réclamer au locataire.
+
+Caution : attendue → reçue (date, virement ou espèces) → rendue (date, mode), en tout ou en partie (retenue avec
+motif) ; statistiques des locations : revenus, occupation, cautions, réparations, bilan.
 
 Conditions générales : texte type (articles ci-dessous, traduits), copié dans le contrat et modifiable.
 Ce n'est pas un avis juridique : à adapter au besoin et à faire vérifier.
@@ -107,6 +113,14 @@ def calculer(loc):
     if loc.date_retour_effective and loc.date_fin and loc.date_retour_effective > loc.date_fin + TOLERANCE:
         retard_heures = round((loc.date_retour_effective - loc.date_fin).total_seconds() / 3600, 1)
     total = montant_location + montant_km + frais
+    # Dommages constatés au retour (montant des réparations)
+    dommages = list(loc.dommages.all()) if loc.pk and not loc._state.adding else []
+    total_dommages = sum((d.total for d in dommages), ZERO)
+    a_charge = total_dommages
+    if loc.franchise is not None and loc.assurance_location_autorisee:
+        a_charge = min(total_dommages, Decimal(loc.franchise))
+    du_retour = a_charge + montant_km + frais
+    retenue = Decimal(loc.retenue_caution or 0)
     return {
         "jours": jours,
         "montant_location": r2(montant_location),
@@ -120,7 +134,30 @@ def calculer(loc):
         "prix_par_jour": r2(montant_location / jours) if jours else None,
         "prix_par_km": (total / km_parcourus).quantize(Decimal("0.001")) if km_parcourus else None,
         "retard_heures": retard_heures,
+        "nombre_dommages": len(dommages),
+        "total_dommages": r2(total_dommages),
+        "dommages_a_charge": r2(a_charge),
+        "du_au_retour": r2(du_retour),
+        "retenue_proposee": r2(min(caution, du_retour)),
+        "reste_a_reclamer": r2(max(du_retour - retenue, ZERO)) if du_retour else ZERO,
+        "caution_statut": statut_caution(loc, caution),
     }
+
+
+def statut_caution(loc, caution=None):
+    """aucune | attendue | recue | rendue (en totalité) | retenue (en partie) | encaissee (en totalité)."""
+    if caution is None:
+        caution = Decimal(loc.caution or 0) if loc.caution_mode != "aucune" else ZERO
+    if not caution:
+        return "aucune"
+    if not loc.caution_recue_le:
+        return "attendue"
+    if not loc.caution_rendue_le:
+        return "recue"
+    retenue = Decimal(loc.retenue_caution or 0)
+    if not retenue:
+        return "rendue"
+    return "encaissee" if retenue >= caution else "retenue"
 
 
 def age(jour_naissance, a_la_date):
@@ -187,6 +224,22 @@ def alertes(loc):
         a("attention", _("Véhicule rendu avec %(h)s h de retard.") % {"h": calc["retard_heures"]})
     if loc.retenue_caution and loc.retenue_caution > calc["caution"]:
         a("erreur", _("La retenue dépasse la caution versée."))
+    # Suivi de la caution
+    if calc["caution"]:
+        if loc.caution_rendue_le and not loc.caution_recue_le:
+            a("erreur", _("Indiquez la date à laquelle la caution a été reçue avant sa restitution."))
+        elif loc.caution_rendue_le and loc.caution_recue_le and loc.caution_rendue_le < loc.caution_recue_le:
+            a("erreur", _("La caution ne peut pas être rendue avant d'avoir été reçue."))
+        if loc.statut in ("en_cours", "terminee") and not loc.caution_recue_le:
+            a("attention", _("Caution pas encore reçue : indiquez la date de réception."))
+        if loc.statut in ("terminee", "annulee") and loc.caution_recue_le and not loc.caution_rendue_le:
+            a("info", _("Pensez à rendre la caution : %(montant)s € à rendre.")
+              % {"montant": f"{calc['caution_a_rendre']:.2f}"})
+        if loc.retenue_caution and not (loc.retenue_motif or "").strip():
+            a("attention", _("Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."))
+    if calc["reste_a_reclamer"] and calc["total_dommages"]:
+        a("info", _("Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire.")
+          % {"montant": f"{calc['reste_a_reclamer']:.2f}"})
     return res
 
 
@@ -198,6 +251,9 @@ def etat(loc):
         "alertes": al,
         "peut_remettre": loc.statut == "brouillon" and not bloquant,
         "peut_cloturer": loc.statut == "en_cours" and loc.km_retour is not None and not bloquant,
+        # caution et dommages modifiables aussi après le retour (restitution souvent quelques jours plus tard)
+        "peut_gerer_caution": loc.statut != "brouillon" or bool(loc.caution_recue_le),
+        "peut_gerer_dommages": loc.statut in ("en_cours", "terminee"),
     }
 
 
@@ -322,3 +378,107 @@ def resume(locations):
     return {"nombre": res["nombre"], "jours": res["jours"], "km": res["km"], "revenus": str(r2(res["revenus"])),
             "par_annee": [{"annee": a, "revenus": str(r2(v))} for a, v in sorted(res["par_annee"].items())]}
 
+
+
+# ------------------------------------------------------------------ Caution (après le retour)
+CHAMPS_CAUTION = ("caution_recue_le", "caution_rendue_le", "caution_mode_restitution", "retenue_caution",
+                  "retenue_motif")
+
+
+def erreurs_caution(loc):
+    """Contrôle de la caution avant enregistrement : {champ: message}."""
+    caution = Decimal(loc.caution or 0) if loc.caution_mode != "aucune" else ZERO
+    err = {}
+    if not caution and (loc.caution_recue_le or loc.caution_rendue_le or loc.retenue_caution):
+        err["caution"] = _("Ce contrat ne prévoit pas de caution.")
+    if Decimal(loc.retenue_caution or 0) > caution:
+        err["retenue_caution"] = _("La retenue dépasse la caution versée.")
+    if loc.caution_rendue_le and not loc.caution_recue_le:
+        err["caution_recue_le"] = _("Indiquez la date à laquelle la caution a été reçue avant sa restitution.")
+    elif loc.caution_rendue_le and loc.caution_recue_le and loc.caution_rendue_le < loc.caution_recue_le:
+        err["caution_rendue_le"] = _("La caution ne peut pas être rendue avant d'avoir été reçue.")
+    if Decimal(loc.retenue_caution or 0) and not (loc.retenue_motif or "").strip():
+        err["retenue_motif"] = _("Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais).")
+    return err
+
+
+# ------------------------------------------------------------------ Statistiques des locations
+def statistiques(locations, annee=None, nb_vehicules=1):
+    """
+    Locations en cours ou terminées (rattachées à l'année de leur début) :
+      - chiffres de l'année : nombre, jours, km, revenus, moyennes, taux d'occupation ;
+      - cautions : reçues, retenues, encore à rendre ; dommages : réparations, à charge du locataire, reste à
+        réclamer au locataire (au-delà de la retenue, une fois la caution clôturée ou sans caution) ;
+      - séries : 12 mois de l'année, toutes les années, par véhicule.
+    """
+    aujourdhui = date.today()
+    annee = annee or aujourdhui.year
+    actives = [l for l in locations if l.statut in ("en_cours", "terminee")]
+    lignes = []
+    for loc in actives:
+        jour = timezone.localtime(loc.date_debut).date() if loc.date_debut else loc.created_at.date()
+        lignes.append((loc, jour, calculer(loc)))
+
+    def vide():
+        return {"nombre": 0, "jours": 0, "km": 0, "revenus": ZERO, "reparations": ZERO, "a_charge": ZERO,
+                "retenues": ZERO, "cautions_recues": ZERO, "a_reclamer": ZERO, "nb_dommages": 0}
+
+    def ajouter(acc, loc, c):
+        acc["nombre"] += 1
+        acc["jours"] += c["jours"] or 0
+        acc["km"] += c["km_parcourus"] or 0
+        acc["revenus"] += c["total_du"]
+        acc["reparations"] += c["total_dommages"]
+        acc["a_charge"] += c["dommages_a_charge"]
+        acc["nb_dommages"] += c["nombre_dommages"]
+        if c["total_dommages"] and (loc.caution_rendue_le or not c["caution"]):
+            acc["a_reclamer"] += c["reste_a_reclamer"]
+        if loc.caution_recue_le and c["caution"]:
+            acc["cautions_recues"] += c["caution"]
+            if loc.caution_rendue_le:
+                acc["retenues"] += Decimal(loc.retenue_caution or 0)
+
+    an, mois, annees, vehicules = vide(), {m: vide() for m in range(1, 13)}, {}, {}
+    a_rendre, nb_a_rendre = ZERO, 0
+    for loc, jour, c in lignes:
+        annees.setdefault(jour.year, vide())
+        ajouter(annees[jour.year], loc, c)
+        if loc.caution_recue_le and not loc.caution_rendue_le and c["caution"]:
+            a_rendre += c["caution_a_rendre"]
+            nb_a_rendre += 1
+        if jour.year != annee:
+            continue
+        ajouter(an, loc, c)
+        ajouter(mois[jour.month], loc, c)
+        v = vehicules.setdefault(loc.vehicule_id, {"vehicule": str(loc.vehicule_id), **vide(),
+                                                   "libelle": " ".join(x for x in (loc.vehicule.marque, loc.vehicule.modele,
+                                                                                   loc.vehicule.immatriculation) if x)})
+        ajouter(v, loc, c)
+
+    # Taux d'occupation : jours loués / jours de l'année écoulés (× véhicules)
+    if annee == aujourdhui.year:
+        jours_annee = (aujourdhui - date(annee, 1, 1)).days + 1
+    else:
+        jours_annee = (date(annee + 1, 1, 1) - date(annee, 1, 1)).days
+    capacite = jours_annee * max(nb_vehicules, 1)
+    occupation = min(Decimal(an["jours"]) * 100 / capacite, Decimal(100)).quantize(Decimal("0.1")) \
+        if capacite and annee <= aujourdhui.year else None
+
+    def js(acc):
+        return {k: (str(r2(v)) if isinstance(v, Decimal) else v) for k, v in acc.items()}
+
+    return {
+        "annee": annee,
+        "annees_disponibles": sorted(set(annees) | {aujourdhui.year}, reverse=True),
+        **js(an),
+        "revenu_moyen": str(r2(an["revenus"] / an["nombre"])) if an["nombre"] else None,
+        "revenu_par_jour": str(r2(an["revenus"] / an["jours"])) if an["jours"] else None,
+        "revenu_par_km": str((an["revenus"] / an["km"]).quantize(Decimal("0.001"))) if an["km"] else None,
+        "taux_occupation": str(occupation) if occupation is not None else None,
+        "nb_vehicules": nb_vehicules,
+        "cautions_a_rendre": str(r2(a_rendre)),
+        "nb_cautions_a_rendre": nb_a_rendre,
+        "par_mois": [{"mois": m, **js(mois[m])} for m in range(1, 13)],
+        "par_annee": [{"annee": a, **js(annees[a])} for a in sorted(annees)],
+        "par_vehicule": sorted((js(v) for v in vehicules.values()), key=lambda v: -float(v["revenus"])),
+    }

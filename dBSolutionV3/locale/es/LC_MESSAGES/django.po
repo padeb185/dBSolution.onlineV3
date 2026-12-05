@@ -87907,3 +87907,62 @@ msgstr "Facturado / no facturado (IVA incl.)"
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html
 msgid "Non facturé"
 msgstr "No facturado"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution rendue le"
+msgstr "Fianza devuelta el"
+
+#: particulier/models.py
+msgid "Caution rendue par"
+msgstr "Fianza devuelta mediante"
+
+#: particulier/location.py
+msgid "Ce contrat ne prévoit pas de caution."
+msgstr "Este contrato no prevé fianza."
+
+#: particulier/location.py
+msgid "Indiquez la date à laquelle la caution a été reçue avant sa restitution."
+msgstr "Indique la fecha en que se recibió la fianza antes de devolverla."
+
+#: particulier/location.py
+msgid "Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."
+msgstr "Indique el motivo de la retención de la fianza (daños, kilómetros, gastos)."
+
+#: particulier/location.py
+msgid "La caution ne peut pas être rendue avant d'avoir été reçue."
+msgstr "La fianza no puede devolverse antes de haberse recibido."
+
+#: particulier/location.py
+msgid "Caution pas encore reçue : indiquez la date de réception."
+msgstr "Fianza aún no recibida: indique la fecha de recepción."
+
+#: particulier/location.py
+#, python-format
+msgid "Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire."
+msgstr "Los importes debidos a la devolución superan la retención: quedan %(montant)s € por reclamar al arrendatario."
+
+#: particulier/location.py
+#, python-format
+msgid "Pensez à rendre la caution : %(montant)s € à rendre."
+msgstr "Recuerde devolver la fianza: %(montant)s € a devolver."
+
+#: particulier/api/serializers.py particulier/api/views.py
+msgid "Les dommages se notent au retour du véhicule (location en cours ou terminée)."
+msgstr "Los daños se anotan a la devolución del vehículo (alquiler en curso o terminado)."
+
+#: particulier/api/serializers.py
+msgid "La location d'un dommage ne peut pas être changée."
+msgstr "El alquiler de un daño no puede cambiarse."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages constatés au retour – montant des réparations"
+msgstr "Daños constatados a la devolución – importe de las reparaciones"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "À charge du locataire (limité à la franchise)"
+msgstr "A cargo del arrendatario (limitado a la franquicia)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Reste à payer par le locataire (au-delà de la retenue)"
+msgstr "Pendiente de pago por el arrendatario (más allá de la retención)"

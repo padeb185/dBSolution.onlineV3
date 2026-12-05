@@ -84964,3 +84964,62 @@ msgstr ""
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html
 msgid "Non facturé"
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution rendue le"
+msgstr ""
+
+#: particulier/models.py
+msgid "Caution rendue par"
+msgstr ""
+
+#: particulier/location.py
+msgid "Ce contrat ne prévoit pas de caution."
+msgstr ""
+
+#: particulier/location.py
+msgid "Indiquez la date à laquelle la caution a été reçue avant sa restitution."
+msgstr ""
+
+#: particulier/location.py
+msgid "Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."
+msgstr ""
+
+#: particulier/location.py
+msgid "La caution ne peut pas être rendue avant d'avoir été reçue."
+msgstr ""
+
+#: particulier/location.py
+msgid "Caution pas encore reçue : indiquez la date de réception."
+msgstr ""
+
+#: particulier/location.py
+#, python-format
+msgid "Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire."
+msgstr ""
+
+#: particulier/location.py
+#, python-format
+msgid "Pensez à rendre la caution : %(montant)s € à rendre."
+msgstr ""
+
+#: particulier/api/serializers.py particulier/api/views.py
+msgid "Les dommages se notent au retour du véhicule (location en cours ou terminée)."
+msgstr ""
+
+#: particulier/api/serializers.py
+msgid "La location d'un dommage ne peut pas être changée."
+msgstr ""
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages constatés au retour – montant des réparations"
+msgstr ""
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "À charge du locataire (limité à la franchise)"
+msgstr ""
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Reste à payer par le locataire (au-delà de la retenue)"
+msgstr ""

@@ -87960,3 +87960,62 @@ msgstr "Gefactureerd / niet gefactureerd (incl. btw)"
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html
 msgid "Non facturé"
 msgstr "Niet gefactureerd"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution rendue le"
+msgstr "Waarborg terugbetaald op"
+
+#: particulier/models.py
+msgid "Caution rendue par"
+msgstr "Waarborg terugbetaald via"
+
+#: particulier/location.py
+msgid "Ce contrat ne prévoit pas de caution."
+msgstr "Dit contract voorziet geen waarborg."
+
+#: particulier/location.py
+msgid "Indiquez la date à laquelle la caution a été reçue avant sa restitution."
+msgstr "Vul de datum in waarop de waarborg werd ontvangen voordat hij wordt terugbetaald."
+
+#: particulier/location.py
+msgid "Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."
+msgstr "Geef de reden van de inhouding op de waarborg op (schade, kilometers, kosten)."
+
+#: particulier/location.py
+msgid "La caution ne peut pas être rendue avant d'avoir été reçue."
+msgstr "De waarborg kan niet worden terugbetaald voordat hij is ontvangen."
+
+#: particulier/location.py
+msgid "Caution pas encore reçue : indiquez la date de réception."
+msgstr "Waarborg nog niet ontvangen: vul de ontvangstdatum in."
+
+#: particulier/location.py
+#, python-format
+msgid "Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire."
+msgstr "De bij terugkomst verschuldigde bedragen overschrijden de inhouding: %(montant)s € moet nog bij de huurder worden teruggevorderd."
+
+#: particulier/location.py
+#, python-format
+msgid "Pensez à rendre la caution : %(montant)s € à rendre."
+msgstr "Vergeet de waarborg niet terug te betalen: %(montant)s € terug te betalen."
+
+#: particulier/api/serializers.py particulier/api/views.py
+msgid "Les dommages se notent au retour du véhicule (location en cours ou terminée)."
+msgstr "Schade wordt genoteerd bij terugkomst van het voertuig (lopende of beëindigde verhuur)."
+
+#: particulier/api/serializers.py
+msgid "La location d'un dommage ne peut pas être changée."
+msgstr "De verhuur van een schade kan niet worden gewijzigd."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages constatés au retour – montant des réparations"
+msgstr "Bij terugkomst vastgestelde schade – herstellingskosten"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "À charge du locataire (limité à la franchise)"
+msgstr "Ten laste van de huurder (beperkt tot de vrijstelling)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Reste à payer par le locataire (au-delà de la retenue)"
+msgstr "Nog te betalen door de huurder (boven de inhouding)"

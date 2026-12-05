@@ -111,9 +111,28 @@
     <tr class="total"><th>{% trans "Total dû" %}</th><td style="text-align:right">{{ calcul.total_du|floatformat:"2g" }} €</td></tr>
     {% if calcul.caution %}<tr><th>{% trans "Caution versée" %}</th><td style="text-align:right">{{ calcul.caution|floatformat:"2g" }} €</td></tr>
     <tr><th>{% trans "Retenue sur la caution" %}</th><td style="text-align:right">{{ loc.retenue_caution|floatformat:"2g" }} €</td></tr>
-    <tr class="total"><th>{% trans "Caution à rendre" %}</th><td style="text-align:right">{{ calcul.caution_a_rendre|floatformat:"2g" }} €</td></tr>{% endif %}
+    {% if loc.retenue_motif %}<tr><th>{% trans "Motif de la retenue" %}</th><td>{{ loc.retenue_motif|linebreaksbr }}</td></tr>{% endif %}
+    <tr class="total"><th>{% trans "Caution à rendre" %}</th><td style="text-align:right">{{ calcul.caution_a_rendre|floatformat:"2g" }} €</td></tr>
+    {% if loc.caution_recue_le %}<tr><th>{% trans "Caution reçue le" %}</th><td style="text-align:right">{{ loc.caution_recue_le|date:"d/m/Y" }}</td></tr>{% endif %}
+    {% if loc.caution_rendue_le %}<tr><th>{% trans "Caution rendue le" %}</th><td style="text-align:right">{{ loc.caution_rendue_le|date:"d/m/Y" }} ({{ loc.get_caution_mode_restitution_display }})</td></tr>{% endif %}
+    {% endif %}
 </table>
 {% endif %}
+
+{% with dommages=loc.dommages.all %}{% if dommages %}
+<h2>{% trans "Dommages constatés au retour – montant des réparations" %}</h2>
+<table>
+    <tr><th>{% trans "Date" %}</th><th>{% trans "Dommage" %}</th><th style="text-align:right">{% trans "Pièces" %}</th><th style="text-align:right">{% trans "Main-d'œuvre" %}</th><th style="text-align:right">{% trans "Total" %}</th></tr>
+    {% for d in dommages %}
+    <tr><td>{{ d.date_constat|date:"d/m/Y" }}</td><td>{{ d.get_categorie_display }} : {{ d.description }}{% if d.reference_devis %} ({{ d.reference_devis }}){% endif %}</td>
+        <td style="text-align:right">{{ d.montant_pieces|floatformat:"2g" }} €</td><td style="text-align:right">{{ d.montant_main_oeuvre|floatformat:"2g" }} €</td>
+        <td style="text-align:right">{{ d.total|floatformat:"2g" }} €</td></tr>
+    {% endfor %}
+    <tr class="total"><th colspan="4">{% trans "Total des réparations" %}</th><td style="text-align:right">{{ calcul.total_dommages|floatformat:"2g" }} €</td></tr>
+    {% if calcul.dommages_a_charge != calcul.total_dommages %}<tr><th colspan="4">{% trans "À charge du locataire (limité à la franchise)" %}</th><td style="text-align:right">{{ calcul.dommages_a_charge|floatformat:"2g" }} €</td></tr>{% endif %}
+    {% if calcul.reste_a_reclamer %}<tr class="total"><th colspan="4">{% trans "Reste à payer par le locataire (au-delà de la retenue)" %}</th><td style="text-align:right">{{ calcul.reste_a_reclamer|floatformat:"2g" }} €</td></tr>{% endif %}
+</table>
+{% endif %}{% endwith %}
 
 <div class="signature">
     <div>{% trans "Départ – le loueur / le locataire (signatures)" %}</div>

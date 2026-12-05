@@ -88011,3 +88011,62 @@ msgstr "Berechnet / nicht berechnet (brutto)"
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html
 msgid "Non facturé"
 msgstr "Nicht berechnet"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution rendue le"
+msgstr "Kaution erstattet am"
+
+#: particulier/models.py
+msgid "Caution rendue par"
+msgstr "Kaution erstattet per"
+
+#: particulier/location.py
+msgid "Ce contrat ne prévoit pas de caution."
+msgstr "Dieser Vertrag sieht keine Kaution vor."
+
+#: particulier/location.py
+msgid "Indiquez la date à laquelle la caution a été reçue avant sa restitution."
+msgstr "Geben Sie das Datum des Erhalts der Kaution vor ihrer Rückzahlung an."
+
+#: particulier/location.py
+msgid "Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."
+msgstr "Geben Sie den Grund des Einbehalts von der Kaution an (Schäden, Kilometer, Kosten)."
+
+#: particulier/location.py
+msgid "La caution ne peut pas être rendue avant d'avoir été reçue."
+msgstr "Die Kaution kann nicht vor ihrem Erhalt erstattet werden."
+
+#: particulier/location.py
+msgid "Caution pas encore reçue : indiquez la date de réception."
+msgstr "Kaution noch nicht erhalten: Geben Sie das Eingangsdatum an."
+
+#: particulier/location.py
+#, python-format
+msgid "Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire."
+msgstr "Die bei Rückgabe fälligen Beträge übersteigen den Einbehalt: %(montant)s € sind noch vom Mieter zu fordern."
+
+#: particulier/location.py
+#, python-format
+msgid "Pensez à rendre la caution : %(montant)s € à rendre."
+msgstr "Denken Sie an die Rückzahlung der Kaution: %(montant)s € zu erstatten."
+
+#: particulier/api/serializers.py particulier/api/views.py
+msgid "Les dommages se notent au retour du véhicule (location en cours ou terminée)."
+msgstr "Schäden werden bei der Rückgabe des Fahrzeugs erfasst (laufende oder beendete Vermietung)."
+
+#: particulier/api/serializers.py
+msgid "La location d'un dommage ne peut pas être changée."
+msgstr "Die Vermietung eines Schadens kann nicht geändert werden."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages constatés au retour – montant des réparations"
+msgstr "Bei der Rückgabe festgestellte Schäden – Reparaturkosten"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "À charge du locataire (limité à la franchise)"
+msgstr "Zu Lasten des Mieters (auf die Selbstbeteiligung begrenzt)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Reste à payer par le locataire (au-delà de la retenue)"
+msgstr "Noch vom Mieter zu zahlen (über den Einbehalt hinaus)"

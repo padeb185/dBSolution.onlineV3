@@ -1102,6 +1102,13 @@ class LocationParticulier(models.Model):
                                                 validators=[MinValueValidator(0)])
     retenue_caution = models.DecimalField(_("Retenue sur la caution"), max_digits=10, decimal_places=2, default=ZERO,
                                           validators=[MinValueValidator(0)])
+    # Suivi de la caution : reçue (virement ou espèces), puis rendue au locataire, en tout ou en partie
+    caution_recue_le = models.DateField(_("Caution reçue le"), null=True, blank=True)
+    caution_rendue_le = models.DateField(_("Caution rendue le"), null=True, blank=True,
+                                         help_text=_("Date de la restitution (ou de l'encaissement total)."))
+    caution_mode_restitution = models.CharField(_("Caution rendue par"), max_length=10, default="virement",
+                                                choices=[("virement", _("Virement")), ("especes", _("Espèces"))])
+    retenue_motif = models.TextField(_("Motif de la retenue"), blank=True)
     # Conditions générales (texte type, modifiable) et remarques
     conditions_generales = models.TextField(_("Conditions générales de location"), blank=True)
     remarques = models.TextField(_("Remarques"), blank=True)
@@ -1115,3 +1122,53 @@ class LocationParticulier(models.Model):
 
     def __str__(self):
         return f"{self.numero or self.pk} – {self.vehicule} – {self.locataire_nom}"
+
+
+def chemin_dommage(instance, nom):
+    return _chemin(instance, nom, "dommages")
+
+
+class DommageLocationParticulier(models.Model):
+    """Dommage constaté au retour d'une location : montant des réparations (devis ou facture), photo."""
+
+    class Categorie(models.TextChoices):
+        CARROSSERIE = "carrosserie", _("Carrosserie")
+        MECANIQUE = "mecanique", _("Mécanique / moteur / boîte")
+        PNEUS_JANTES = "pneus_jantes", _("Pneus et jantes")
+        INTERIEUR = "interieur", _("Intérieur")
+        VITRAGE = "vitrage", _("Vitrage / éclairage")
+        IMMOBILISATION = "immobilisation", _("Immobilisation du véhicule")
+        AUTRE = "autre", _("Autre")
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    location = models.ForeignKey(LocationParticulier, on_delete=models.CASCADE, related_name="dommages")
+    date_constat = models.DateField(_("Constaté le"), default=date.today)
+    categorie = models.CharField(_("Catégorie"), max_length=15, choices=Categorie.choices, default=Categorie.CARROSSERIE)
+    description = models.CharField(_("Description"), max_length=255)
+    montant_pieces = models.DecimalField(_("Pièces"), max_digits=10, decimal_places=2, default=ZERO,
+                                         validators=[MinValueValidator(0)])
+    montant_main_oeuvre = models.DecimalField(_("Main-d'œuvre"), max_digits=10, decimal_places=2, default=ZERO,
+                                              validators=[MinValueValidator(0)])
+    reference_devis = models.CharField(_("Devis / facture de réparation"), max_length=100, blank=True)
+    photo = models.ImageField(_("Photo"), upload_to=chemin_dommage, null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Dommage de location")
+        verbose_name_plural = _("Dommages de location")
+        ordering = ["date_constat", "created_at"]
+
+    def __str__(self):
+        return f"{self.get_categorie_display()} – {self.description}"
+
+    @property
+    def vehicule(self):
+        return self.location.vehicule
+
+    @property
+    def vehicule_id(self):
+        return self.location.vehicule_id
+
+    @property
+    def total(self):
+        return (Decimal(self.montant_pieces or 0) + Decimal(self.montant_main_oeuvre or 0)).quantize(Decimal("0.01"))

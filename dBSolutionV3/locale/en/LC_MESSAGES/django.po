@@ -87518,3 +87518,62 @@ msgstr "Invoiced / not invoiced (incl. VAT)"
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html
 msgid "Non facturé"
 msgstr "Not invoiced"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution rendue le"
+msgstr "Deposit returned on"
+
+#: particulier/models.py
+msgid "Caution rendue par"
+msgstr "Deposit returned by"
+
+#: particulier/location.py
+msgid "Ce contrat ne prévoit pas de caution."
+msgstr "This contract does not include a deposit."
+
+#: particulier/location.py
+msgid "Indiquez la date à laquelle la caution a été reçue avant sa restitution."
+msgstr "Enter the date the deposit was received before it is returned."
+
+#: particulier/location.py
+msgid "Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."
+msgstr "Give the reason for withholding from the deposit (damage, kilometres, charges)."
+
+#: particulier/location.py
+msgid "La caution ne peut pas être rendue avant d'avoir été reçue."
+msgstr "The deposit cannot be returned before it has been received."
+
+#: particulier/location.py
+msgid "Caution pas encore reçue : indiquez la date de réception."
+msgstr "Deposit not received yet: enter the date of receipt."
+
+#: particulier/location.py
+#, python-format
+msgid "Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire."
+msgstr "The amounts due on return exceed the amount withheld: %(montant)s € remain to be claimed from the renter."
+
+#: particulier/location.py
+#, python-format
+msgid "Pensez à rendre la caution : %(montant)s € à rendre."
+msgstr "Remember to return the deposit: %(montant)s € to return."
+
+#: particulier/api/serializers.py particulier/api/views.py
+msgid "Les dommages se notent au retour du véhicule (location en cours ou terminée)."
+msgstr "Damage is recorded when the vehicle is returned (rental in progress or completed)."
+
+#: particulier/api/serializers.py
+msgid "La location d'un dommage ne peut pas être changée."
+msgstr "The rental of a damage record cannot be changed."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages constatés au retour – montant des réparations"
+msgstr "Damage found on return – repair costs"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "À charge du locataire (limité à la franchise)"
+msgstr "Payable by the renter (limited to the insurance excess)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Reste à payer par le locataire (au-delà de la retenue)"
+msgstr "Still payable by the renter (beyond the amount withheld)"

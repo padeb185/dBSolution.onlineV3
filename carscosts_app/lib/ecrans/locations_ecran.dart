@@ -1,3 +1,4 @@
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +13,7 @@ import '../widgets/fichiers.dart';
 import '../widgets/format.dart';
 import '../widgets/saisie_montant.dart';
 import 'formules_ecran.dart';
+import 'locations_stats_ecran.dart';
 
 Map<String, String> get statutsLocation => {
       'brouillon': t('Brouillon'),
@@ -35,6 +37,38 @@ Map<String, String> get modesCaution => {
       'virement': t('Virement'),
       'especes': t('Espèces'),
       'aucune': t('Pas de caution'),
+    };
+
+Map<String, String> get modesRestitution => {
+      'virement': t('Virement'),
+      'especes': t('Espèces'),
+    };
+
+Map<String, String> get statutsCaution => {
+      'aucune': t('Pas de caution'),
+      'attendue': t('Caution attendue'),
+      'recue': t('Caution reçue'),
+      'rendue': t('Caution rendue'),
+      'retenue': t('Caution retenue en partie'),
+      'encaissee': t('Caution encaissée'),
+    };
+
+Color couleurStatutCaution(String? s) => switch (s) {
+      'attendue' => Colors.red,
+      'recue' => Colors.orange,
+      'rendue' => Colors.green,
+      'retenue' || 'encaissee' => Colors.deepOrange,
+      _ => Colors.grey,
+    };
+
+Map<String, String> get categoriesDommage => {
+      'carrosserie': t('Carrosserie'),
+      'mecanique': t('Mécanique / moteur / boîte'),
+      'pneus_jantes': t('Pneus et jantes'),
+      'interieur': t('Intérieur'),
+      'vitrage': t('Vitrage / éclairage'),
+      'immobilisation': t('Immobilisation du véhicule'),
+      'autre': t('Autre'),
     };
 
 Map<String, String> get modesPaiementLocation => {
@@ -116,7 +150,17 @@ class _LocationsEcranState extends State<LocationsEcran> {
   Widget build(BuildContext context) {
     final u = Unites.de(widget.vehicule);
     return Scaffold(
-      appBar: AppBar(title: Text('${t('Locations')} – ${widget.vehicule['marque']} ${widget.vehicule['modele']}')),
+      appBar: AppBar(
+        title: Text('${t('Locations')} – ${widget.vehicule['marque']} ${widget.vehicule['modele']}'),
+        actions: [
+          IconButton(
+            tooltip: t('Statistiques des locations'),
+            icon: const Icon(Icons.bar_chart),
+            onPressed: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => LocationsStatsEcran(vehicule: widget.vehicule))),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _ouvrir(null),
         icon: const Icon(Icons.add),
@@ -174,7 +218,11 @@ class _LocationsEcranState extends State<LocationsEcran> {
                         '${l['numero'] ?? ''} · ${(l['locataire_nom'] ?? '').toString().isEmpty ? t('Locataire à compléter') : l['locataire_nom']}'),
                     subtitle: Text([
                       '${dateHeure(l['date_debut'])} → ${dateHeure(l['date_fin'])}',
-                      statutsLocation[l['statut']] ?? l['statut'].toString(),
+                      [
+                        statutsLocation[l['statut']] ?? l['statut'].toString(),
+                        if (!{'aucune', null}.contains(((l['etat'] as Map?)?['calcul'] as Map?)?['caution_statut']))
+                          statutsCaution[((l['etat'] as Map?)?['calcul'] as Map?)?['caution_statut']] ?? '',
+                      ].join(' · '),
                     ].join('\n')),
                     isThreeLine: true,
                     trailing: Text(euros(((l['etat'] as Map?)?['calcul'] as Map?)?['total_du']),
@@ -209,7 +257,7 @@ class _LocationEcranState extends State<LocationEcran> {
     'locataire_permis_numero', 'conducteurs_additionnels', 'lieu_depart', 'lieu_retour',
     'prix', 'km_inclus', 'prix_km_supplementaire', 'caution', 'assurance_assureur', 'assurance_police', 'franchise',
     'km_depart', 'nombre_cles', 'etat_depart', 'dommages_depart',
-    'km_retour', 'etat_retour', 'dommages_retour', 'frais_supplementaires', 'retenue_caution',
+    'km_retour', 'etat_retour', 'dommages_retour', 'frais_supplementaires', 'retenue_caution', 'retenue_motif',
     'conditions_generales', 'remarques',
   ];
   static const _kms = {'km_inclus', 'km_depart', 'km_retour'};
@@ -217,6 +265,8 @@ class _LocationEcranState extends State<LocationEcran> {
 
   final Map<String, TextEditingController> _c = {for (final n in _textes) n: TextEditingController()};
   final Map<String, dynamic> _v = {};
+  /// Suivi de la caution (enregistré à part : modifiable aussi après le retour du véhicule)
+  final Map<String, dynamic> _cau = {};
   Map<String, dynamic>? _location;
   String? _conditionsTypes;
   bool _charge = false;
@@ -307,6 +357,10 @@ class _LocationEcranState extends State<LocationEcran> {
       for (final b in _bools) {
         _v[b] = source[b] ?? (b != 'assurance_location_autorisee');
       }
+      _cau['caution_recue_le'] = source['caution_recue_le'];
+      _cau['caution_rendue_le'] = source['caution_rendue_le'];
+      _cau['caution_mode_restitution'] = source['caution_mode_restitution'] ?? source['caution_mode'] ?? 'virement';
+      if (_cau['caution_mode_restitution'] == 'aucune') _cau['caution_mode_restitution'] = 'virement';
       _location = nouveau ? null : source;
       _charge = true;
     });
@@ -336,7 +390,6 @@ class _LocationEcranState extends State<LocationEcran> {
       'km_retour': kmServeur('km_retour'),
       'nombre_cles': int.tryParse(n('nombre_cles') ?? '') ?? 1,
       'frais_supplementaires': n('frais_supplementaires') ?? '0',
-      'retenue_caution': n('retenue_caution') ?? '0',
       ..._v,
     };
   }
@@ -410,12 +463,13 @@ class _LocationEcranState extends State<LocationEcran> {
 
   // ------------------------------------------------------------------ Champs
   Widget _champ(String nom, String libelle,
-          {TextInputType? clavier, String? suffixe, int lignes = 1, String? aide, bool actif = true}) =>
+          {TextInputType? clavier, String? suffixe, int lignes = 1, String? aide, bool actif = true,
+          bool toujours = false}) =>
       Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: TextField(
           controller: _c[nom],
-          enabled: actif && !_verrouille,
+          enabled: actif && (toujours || !_verrouille),
           keyboardType: clavier,
           inputFormatters: _montants.contains(nom) ? formateursMontant(nom, suffixe) : null,
           minLines: lignes > 1 ? 2 : 1,
@@ -552,14 +606,230 @@ class _LocationEcranState extends State<LocationEcran> {
           if (frais > 0) ligne(t('Frais supplémentaires'), euros(frais)),
           const Divider(),
           ligne(t('Total dû'), euros(c['total_du']), gras: true),
+          if ((enDouble(c['total_dommages']) ?? 0) > 0) ...[
+            const Divider(),
+            ligne(t('Réparations des dommages'), euros(c['total_dommages'])),
+            if (c['dommages_a_charge'] != c['total_dommages'])
+              ligne(t('À charge du locataire (limité à la franchise)'), euros(c['dommages_a_charge'])),
+            ligne(t('Dû au retour (dommages, km, frais)'), euros(c['du_au_retour']), gras: true),
+          ],
           if (caution > 0) ...[
-            ligne(t('Caution'), euros(caution)),
+            const Divider(),
+            ligne(t('Caution'), '${euros(caution)} · ${statutsCaution[c['caution_statut']] ?? ''}'),
+            if ((enDouble(_location?['retenue_caution']) ?? 0) > 0)
+              ligne(t('Retenue sur la caution'), euros(_location?['retenue_caution'])),
             ligne(t('Caution à rendre'), euros(c['caution_a_rendre']), gras: true),
           ],
+          if ((enDouble(c['reste_a_reclamer']) ?? 0) > 0 && (enDouble(c['total_dommages']) ?? 0) > 0)
+            ligne(t('Reste à réclamer au locataire'), euros(c['reste_a_reclamer']), gras: true),
         ]),
       ),
     );
   }
+
+  // ------------------------------------------------------------------ Caution et dommages
+  Map<String, dynamic> get _calcul =>
+      ((_location?['etat'] as Map?)?['calcul'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{};
+
+  /// Recharge la location (état, dommages) sans toucher aux champs du contrat en cours de saisie
+  Future<void> _rafraichir() async {
+    if (_id == null) return;
+    try {
+      final r = Map<String, dynamic>.from(await context.read<ApiClient>().get('locations/$_id/') as Map);
+      if (mounted) setState(() => _location = r);
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  Future<void> _enregistrerCaution({bool rendreAujourdhui = false}) async {
+    final avant = _cau['caution_rendue_le'];
+    if (rendreAujourdhui) setState(() => _cau['caution_rendue_le'] = dateIso(DateTime.now()));
+    final retenue = _c['retenue_caution']!.text.trim();
+    try {
+      final r = Map<String, dynamic>.from(await context.read<ApiClient>().post('locations/$_id/caution/', {
+        'caution_recue_le': _cau['caution_recue_le'] ?? '',
+        'caution_rendue_le': _cau['caution_rendue_le'] ?? '',
+        'caution_mode_restitution': _cau['caution_mode_restitution'] ?? 'virement',
+        'retenue_caution': retenue.isEmpty ? '0' : retenue.replaceAll(',', '.'),
+        'retenue_motif': _c['retenue_motif']!.text.trim(),
+      }) as Map);
+      if (!mounted) return;
+      setState(() {
+        _location = r;
+        _erreurs = {};
+        _cau['caution_recue_le'] = r['caution_recue_le'];
+        _cau['caution_rendue_le'] = r['caution_rendue_le'];
+        _c['retenue_caution']!.text = texteMontant(r['retenue_caution']);
+        _c['retenue_motif']!.text = (r['retenue_motif'] ?? '').toString();
+      });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('Caution enregistrée.'))));
+    } on ApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        if (rendreAujourdhui) _cau['caution_rendue_le'] = avant;
+        _erreurs = e.champs;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  Widget _dateCaution(String nom, String libelle) {
+    final valeur = _cau[nom] as String?;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        onTap: () async {
+          final d = await showDatePicker(
+              context: context,
+              initialDate: DateTime.tryParse(valeur ?? '') ?? DateTime.now(),
+              firstDate: DateTime(2000),
+              lastDate: DateTime(2100));
+          if (d != null && mounted) setState(() => _cau[nom] = dateIso(d));
+        },
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: libelle,
+            errorText: _erreurs[nom],
+            border: const OutlineInputBorder(),
+            suffixIcon: valeur == null
+                ? const Icon(Icons.calendar_today)
+                : IconButton(icon: const Icon(Icons.clear), onPressed: () => setState(() => _cau[nom] = null)),
+          ),
+          child: Text(valeur == null ? '—' : dateFr(valeur)),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionCaution() {
+    final c = _calcul;
+    final caution = enDouble(c['caution']) ?? 0;
+    if (_id == null || caution <= 0) return const SizedBox.shrink();
+    final statut = c['caution_statut']?.toString();
+    final proposee = enDouble(c['retenue_proposee']) ?? 0;
+    final rendue = _cau['caution_rendue_le'] != null;
+    return _section(t('Suivi de la caution'), Icons.savings, [
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Chip(
+            avatar: CircleAvatar(backgroundColor: couleurStatutCaution(statut), radius: 6),
+            label: Text('${statutsCaution[statut] ?? ''} · ${euros(caution)} (${modesCaution[_v['caution_mode']] ?? ''})'),
+          ),
+        ),
+      ),
+      _dateCaution('caution_recue_le', t('Caution reçue le')),
+      if (_statut != 'brouillon') ...[
+        _champ('retenue_caution', t('Retenue sur la caution'),
+            suffixe: '€',
+            toujours: true,
+            clavier: const TextInputType.numberWithOptions(decimal: true),
+            aide: proposee > 0
+                ? t('Proposée : {montant} (dommages à charge, km et frais supplémentaires, dans la limite de la caution).',
+                    {'montant': euros(proposee)})
+                : t('0 : la caution est rendue en totalité.')),
+        if (proposee > 0)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => setState(() => _c['retenue_caution']!.text = texteMontant(proposee)),
+              icon: const Icon(Icons.calculate),
+              label: Text(t('Appliquer la retenue proposée')),
+            ),
+          ),
+        _champ('retenue_motif', t('Motif de la retenue'), lignes: 3, toujours: true),
+        _dateCaution('caution_rendue_le', t('Caution rendue le')),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: DropdownButtonFormField<String>(
+            key: ValueKey('restitution-${_cau['caution_mode_restitution']}'),
+            initialValue: modesRestitution.containsKey(_cau['caution_mode_restitution'])
+                ? _cau['caution_mode_restitution'] as String
+                : 'virement',
+            decoration: InputDecoration(labelText: t('Caution rendue par'), border: const OutlineInputBorder()),
+            items: [for (final e in modesRestitution.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+            onChanged: (x) => setState(() => _cau['caution_mode_restitution'] = x),
+          ),
+        ),
+      ],
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        FilledButton.icon(
+          onPressed: () => _enregistrerCaution(),
+          icon: const Icon(Icons.save),
+          label: Text(t('Enregistrer la caution')),
+        ),
+        if (_statut != 'brouillon' && !rendue && _cau['caution_recue_le'] != null)
+          OutlinedButton.icon(
+            onPressed: () => _enregistrerCaution(rendreAujourdhui: true),
+            icon: const Icon(Icons.undo),
+            label: Text(t('Caution rendue aujourd\'hui')),
+          ),
+      ]),
+    ], ouverte: _statut == 'terminee' && !rendue, sousTitre: statutsCaution[statut]);
+  }
+
+  Future<void> _ouvrirDommage(Map<String, dynamic>? dommage) async {
+    final ok = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+            fullscreenDialog: true, builder: (_) => DommageEcran(locationId: _id!, dommage: dommage)));
+    if (ok == true) await _rafraichir();
+  }
+
+  Widget _sectionDommages() {
+    if (_id == null || !(_statut == 'en_cours' || _statut == 'terminee')) return const SizedBox.shrink();
+    final c = _calcul;
+    final dommages = [for (final d in (_location?['dommages'] as List? ?? [])) Map<String, dynamic>.from(d as Map)];
+    final total = enDouble(c['total_dommages']) ?? 0;
+    Widget ligne(String l, String v, {bool gras = false}) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Row(children: [
+            Expanded(child: Text(l)),
+            Text(v, style: gras ? const TextStyle(fontWeight: FontWeight.bold) : null),
+          ]),
+        );
+    return _section(t('Dommages et réparations'), Icons.car_crash, [
+      if (dommages.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(t('Aucun dommage noté. En cas de problème au retour, notez chaque dommage avec le montant des '
+              'réparations (devis ou facture du garage) : la retenue sur la caution est calculée automatiquement.')),
+        ),
+      for (final d in dommages)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.build_circle_outlined),
+          title: Text('${d['categorie_libelle'] ?? ''} – ${d['description'] ?? ''}'),
+          subtitle: Text([
+            dateFr(d['date_constat']),
+            '${t('Pièces')} ${euros(d['montant_pieces'])} · ${t('Main-d\'œuvre')} ${euros(d['montant_main_oeuvre'])}',
+            if ((d['reference_devis'] ?? '').toString().isNotEmpty) '${d['reference_devis']}',
+          ].join('\n')),
+          isThreeLine: true,
+          trailing: Text(euros(d['total']), style: const TextStyle(fontWeight: FontWeight.bold)),
+          onTap: () => _ouvrirDommage(d),
+        ),
+      if (total > 0) ...[
+        const Divider(),
+        ligne(t('Total des réparations'), euros(total), gras: true),
+        if (c['dommages_a_charge'] != c['total_dommages'])
+          ligne(t('À charge du locataire (limité à la franchise)'), euros(c['dommages_a_charge'])),
+        ligne(t('Retenue proposée sur la caution'), euros(c['retenue_proposee'])),
+        const SizedBox(height: 8),
+      ],
+      Align(
+        alignment: Alignment.centerLeft,
+        child: OutlinedButton.icon(
+          onPressed: () => _ouvrirDommage(null),
+          icon: const Icon(Icons.add),
+          label: Text(t('Ajouter un dommage')),
+        ),
+      ),
+    ], ouverte: dommages.isNotEmpty && _statut == 'terminee', sousTitre: total > 0 ? euros(total) : null);
+  }
+
 
   List<Widget> _actions() {
     final etat = (_location?['etat'] as Map?)?.cast<String, dynamic>() ?? {};
@@ -712,8 +982,9 @@ class _LocationEcranState extends State<LocationEcran> {
                   _champ('etat_retour', t('État du véhicule au retour'), lignes: 4),
                   _champ('dommages_retour', t('Nouveaux dommages au retour'), lignes: 4),
                   _nombre('frais_supplementaires', t('Frais supplémentaires (carburant, nettoyage, retard…)'), suffixe: '€'),
-                  _nombre('retenue_caution', t('Retenue sur la caution'), suffixe: '€'),
                 ], ouverte: _statut == 'en_cours'),
+              _sectionDommages(),
+              _sectionCaution(),
               _section(t('Conditions générales de location'), Icons.gavel, [
                 _champ('conditions_generales', t('Conditions générales de location'), lignes: 18,
                     aide: t('Texte type modifiable. Ce n\'est pas un avis juridique : adaptez-le à votre situation.')),
@@ -731,6 +1002,231 @@ class _LocationEcranState extends State<LocationEcran> {
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 8, children: _actions()),
             ]),
+    );
+  }
+}
+
+
+/// Dommage constaté au retour : catégorie, description, montant des réparations (pièces, main-d'œuvre), devis, photo.
+class DommageEcran extends StatefulWidget {
+  const DommageEcran({super.key, required this.locationId, this.dommage});
+
+  final String locationId;
+  final Map<String, dynamic>? dommage;
+
+  @override
+  State<DommageEcran> createState() => _DommageEcranState();
+}
+
+class _DommageEcranState extends State<DommageEcran> {
+  final _description = TextEditingController();
+  final _pieces = TextEditingController();
+  final _mainOeuvre = TextEditingController();
+  final _devis = TextEditingController();
+  String _categorie = 'carrosserie';
+  String _date = dateIso(DateTime.now());
+  String? _photo;
+  bool _envoi = false;
+  Map<String, String> _erreurs = {};
+
+  String? get _id => widget.dommage?['id']?.toString();
+
+  @override
+  void initState() {
+    super.initState();
+    final d = widget.dommage;
+    if (d != null) {
+      _description.text = (d['description'] ?? '').toString();
+      _pieces.text = texteMontant(d['montant_pieces']);
+      _mainOeuvre.text = texteMontant(d['montant_main_oeuvre']);
+      _devis.text = (d['reference_devis'] ?? '').toString();
+      _categorie = (d['categorie'] ?? 'carrosserie').toString();
+      _date = (d['date_constat'] ?? _date).toString();
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in [_description, _pieces, _mainOeuvre, _devis]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  String _montant(TextEditingController c) => c.text.trim().isEmpty ? '0' : c.text.trim().replaceAll(',', '.');
+
+  double get _total => (double.tryParse(_montant(_pieces)) ?? 0) + (double.tryParse(_montant(_mainOeuvre)) ?? 0);
+
+  Future<void> _choisirPhoto(ImageSource source) async {
+    final image = await ImagePicker().pickImage(source: source, maxWidth: 2000, imageQuality: 85);
+    if (image != null && mounted) setState(() => _photo = image.path);
+  }
+
+  Future<void> _enregistrer() async {
+    setState(() {
+      _envoi = true;
+      _erreurs = {};
+    });
+    final donnees = <String, dynamic>{
+      'location': widget.locationId,
+      'date_constat': _date,
+      'categorie': _categorie,
+      'description': _description.text.trim(),
+      'montant_pieces': _montant(_pieces),
+      'montant_main_oeuvre': _montant(_mainOeuvre),
+      'reference_devis': _devis.text.trim(),
+    };
+    try {
+      final api = context.read<ApiClient>();
+      final chemin = _id == null ? 'locations-dommages/' : 'locations-dommages/$_id/';
+      if (_photo != null) {
+        await api.envoyerAvecFichiers(_id == null ? 'POST' : 'PATCH', chemin, donnees, [FichierEnvoi('photo', _photo!)]);
+      } else if (_id == null) {
+        await api.post(chemin, donnees);
+      } else {
+        await api.patch(chemin, donnees);
+      }
+      if (mounted) Navigator.pop(context, true);
+    } on ApiException catch (e) {
+      if (mounted) {
+        setState(() => _erreurs = e.champs);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      }
+    } finally {
+      if (mounted) setState(() => _envoi = false);
+    }
+  }
+
+  Future<void> _supprimer() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(t('Supprimer ce dommage ?')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('Annuler'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(t('Supprimer'))),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await context.read<ApiClient>().delete('locations-dommages/$_id/');
+      if (mounted) Navigator.pop(context, true);
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
+
+  Widget _champMontant(TextEditingController c, String nom, String libelle) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: TextField(
+          controller: c,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: formateursMontant(nom, '€'),
+          onChanged: (_) => setState(() {}),
+          decoration: InputDecoration(
+              labelText: libelle, suffixText: '€', errorText: _erreurs[nom], border: const OutlineInputBorder()),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final photoServeur = widget.dommage?['photo']?.toString();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_id == null ? t('Nouveau dommage') : t('Dommage')),
+        actions: [
+          if (_id != null)
+            IconButton(onPressed: _supprimer, icon: const Icon(Icons.delete_outline), tooltip: t('Supprimer')),
+        ],
+      ),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: InkWell(
+            onTap: () async {
+              final d = await showDatePicker(
+                  context: context,
+                  initialDate: DateTime.tryParse(_date) ?? DateTime.now(),
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime(2100));
+              if (d != null && mounted) setState(() => _date = dateIso(d));
+            },
+            child: InputDecorator(
+              decoration: InputDecoration(
+                  labelText: t('Constaté le'),
+                  border: const OutlineInputBorder(),
+                  suffixIcon: const Icon(Icons.calendar_today)),
+              child: Text(dateFr(_date)),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: DropdownButtonFormField<String>(
+            initialValue: categoriesDommage.containsKey(_categorie) ? _categorie : 'autre',
+            isExpanded: true,
+            decoration: InputDecoration(labelText: t('Catégorie'), border: const OutlineInputBorder()),
+            items: [for (final e in categoriesDommage.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+            onChanged: (x) => setState(() => _categorie = x ?? 'autre'),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: TextField(
+            controller: _description,
+            decoration: InputDecoration(
+                labelText: t('Description'),
+                hintText: t('Ex. : rayure portière avant droite, jante avant gauche frottée'),
+                errorText: _erreurs['description'],
+                border: const OutlineInputBorder()),
+          ),
+        ),
+        _champMontant(_pieces, 'montant_pieces', t('Pièces')),
+        _champMontant(_mainOeuvre, 'montant_main_oeuvre', t('Main-d\'œuvre')),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text('${t('Montant des réparations')} : ${euros(_total)}',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: TextField(
+            controller: _devis,
+            decoration: InputDecoration(
+                labelText: t('Devis / facture de réparation'),
+                helperText: t('Référence du devis ou de la facture du garage (à montrer au locataire).'),
+                helperMaxLines: 2,
+                border: const OutlineInputBorder()),
+          ),
+        ),
+        if (_photo == null && photoServeur != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: ImageProtegee(url: photoServeur, hauteur: 160),
+          ),
+        if (_photo != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(t('Nouvelle photo sélectionnée.'), style: const TextStyle(color: Colors.green)),
+          ),
+        Wrap(spacing: 8, children: [
+          OutlinedButton.icon(
+              onPressed: () => _choisirPhoto(ImageSource.camera),
+              icon: const Icon(Icons.photo_camera),
+              label: Text(t('Photo'))),
+          OutlinedButton.icon(
+              onPressed: () => _choisirPhoto(ImageSource.gallery),
+              icon: const Icon(Icons.photo_library),
+              label: Text(t('Galerie'))),
+        ]),
+        const SizedBox(height: 24),
+        FilledButton.icon(
+          onPressed: _envoi ? null : _enregistrer,
+          icon: const Icon(Icons.save),
+          label: Text(t('Enregistrer')),
+        ),
+      ]),
     );
   }
 }

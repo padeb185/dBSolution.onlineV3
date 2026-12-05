@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy
 from django.urls import reverse
 from rest_framework import serializers
 
-from ..models import CarteCarburantParticulier, LocationParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from ..models import CarteCarburantParticulier, DommageLocationParticulier, LocationParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 from .. import calculs
 
 
@@ -485,12 +485,45 @@ class VenteSerializer(CompteBancaireMixin, serializers.ModelSerializer):
         return self.valider_comptes(super().validate(attrs))
 
 
+class DommageLocationSerializer(FichierMixin, serializers.ModelSerializer):
+    """Dommage constaté au retour d'une location (montant des réparations, photo)."""
+    fichiers = {"photo": "api_particulier:dommage_location-photo"}
+    categorie_libelle = serializers.CharField(source="get_categorie_display", read_only=True)
+    total = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
+
+    class Meta:
+        model = DommageLocationParticulier
+        fields = "__all__"
+        read_only_fields = ["id", "created_at"]
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get("request")
+        if "location" in fields and request is not None:
+            fields["location"].queryset = LocationParticulier.objects.filter(vehicule__proprietaire=request.user)
+        return fields
+
+    def validate(self, data):
+        loc = data.get("location") or getattr(self.instance, "location", None)
+        if loc is not None and loc.statut not in ("en_cours", "terminee"):
+            raise serializers.ValidationError(
+                _("Les dommages se notent au retour du véhicule (location en cours ou terminée)."))
+        if self.instance is not None and "location" in data and data["location"] != self.instance.location:
+            raise serializers.ValidationError({"location": _("La location d'un dommage ne peut pas être changée.")})
+        pieces = data.get("montant_pieces", getattr(self.instance, "montant_pieces", 0)) or 0
+        mo = data.get("montant_main_oeuvre", getattr(self.instance, "montant_main_oeuvre", 0)) or 0
+        if not pieces and not mo:
+            raise serializers.ValidationError(_("Indiquez le montant des pièces et/ou de la main-d'œuvre."))
+        return data
+
+
 class LocationSerializer(CompteBancaireMixin, VehiculeChampMixin, serializers.ModelSerializer):
     """Location entre particuliers ; calculs (jours, montant, km supplémentaires, caution à rendre), alertes
     et étapes possibles fournis par le serveur (location.py)."""
     statut_libelle = serializers.CharField(source="get_statut_display", read_only=True)
     etat = serializers.SerializerMethodField()
     vehicule_libelle = serializers.SerializerMethodField()
+    dommages = serializers.SerializerMethodField()
     comptes_bancaires = {"loueur_compte": "loueur_bic"}
 
     class Meta:
@@ -501,6 +534,9 @@ class LocationSerializer(CompteBancaireMixin, VehiculeChampMixin, serializers.Mo
     def get_etat(self, obj):
         from .. import location
         return location.etat(obj)
+
+    def get_dommages(self, obj):
+        return DommageLocationSerializer(obj.dommages.all(), many=True, context=self.context).data
 
     def get_vehicule_libelle(self, obj):
         v = obj.vehicule
@@ -524,4 +560,11 @@ class LocationSerializer(CompteBancaireMixin, VehiculeChampMixin, serializers.Mo
                 {"km_retour": _("Le kilométrage au retour est inférieur au kilométrage au départ.")})
         if inst is not None and "vehicule" in data and data["vehicule"] != inst.vehicule:
             raise serializers.ValidationError({"vehicule": _("Le véhicule d'une location ne peut pas être changé.")})
+        # Caution : retenue ≤ caution, restitution après réception, motif de la retenue
+        from types import SimpleNamespace
+        from .. import location
+        champs = ("caution", "caution_mode") + location.CHAMPS_CAUTION
+        erreurs = location.erreurs_caution(SimpleNamespace(**{c: val(c) for c in champs}))
+        if erreurs:
+            raise serializers.ValidationError(erreurs)
         return self.valider_comptes(data)

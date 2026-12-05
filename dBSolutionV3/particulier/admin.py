@@ -5,7 +5,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from .comptes import activer
-from .models import AbonnementParticulier, AppareilNotification, JournalAbonnement, CompteParticulier, Financement, Depense, Document, Entretien, LocationParticulier, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from .models import AbonnementParticulier, AppareilNotification, DommageLocationParticulier, JournalAbonnement, CompteParticulier, Financement, Depense, Document, Entretien, LocationParticulier, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 
 
 def lien_fichier(modele, champ):
@@ -218,9 +218,17 @@ class TrainPneusAdmin(admin.ModelAdmin):
     list_filter = ("position", "monte", "actif", "type_pneus")
 
 
+class DommageLocationParticulierInline(admin.TabularInline):
+    model = DommageLocationParticulier
+    extra = 0
+    fields = ("date_constat", "categorie", "description", "montant_pieces", "montant_main_oeuvre", "reference_devis", "photo")
+
+
 @admin.register(LocationParticulier)
 class LocationParticulierAdmin(admin.ModelAdmin):
-    list_display = ("numero", "vehicule", "statut", "locataire_nom", "date_debut", "date_fin", "prix", "caution")
+    inlines = [DommageLocationParticulierInline]
+    list_display = ("numero", "vehicule", "statut", "locataire_nom", "date_debut", "date_fin", "prix", "caution",
+                    "caution_recue_le", "caution_rendue_le", "retenue_caution")
     list_filter = ("statut", "tarif")
     search_fields = ("numero", "locataire_nom", "vehicule__immatriculation")
 

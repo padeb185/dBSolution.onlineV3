@@ -1077,6 +1077,9 @@ class LocationViewSet(ProprietaireViewSet):
     model = LocationParticulier
     serializer_class = S.LocationSerializer
 
+    def get_queryset(self):
+        return super().get_queryset().prefetch_related("dommages")
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
         if abonnements.formule_effective(request.user) == "gratuit":
@@ -1142,6 +1145,48 @@ class LocationViewSet(ProprietaireViewSet):
         return self._etape(request, location.annuler, lambda e, l: l.statut in ("brouillon", "en_cours"),
                            _("Cette location ne peut plus être annulée."))
 
+    @action(detail=True, methods=["post"])
+    def caution(self, request, pk=None):
+        """Suivi de la caution, aussi après le retour : reçue le, rendue le (mode), retenue et motif."""
+        from rest_framework.exceptions import ValidationError
+        from .. import location
+        loc = self.get_object()
+        champs = S.LocationSerializer(context={"request": request}).fields
+        erreurs = {}
+        for nom in location.CHAMPS_CAUTION:
+            if nom not in request.data:
+                continue
+            brut = request.data.get(nom)
+            if nom.endswith("_le") and brut in ("", None):
+                setattr(loc, nom, None)
+                continue
+            try:
+                setattr(loc, nom, champs[nom].run_validation("" if brut is None else brut))
+            except ValidationError as e:
+                erreurs[nom] = e.detail
+        if erreurs:
+            raise ValidationError(erreurs)
+        erreurs = location.erreurs_caution(loc)
+        if erreurs:
+            raise ValidationError(erreurs)
+        loc.save(update_fields=list(location.CHAMPS_CAUTION) + ["updated_at"])
+        return Response(S.LocationSerializer(loc, context={"request": request}).data)
+
+    @action(detail=False)
+    def statistiques(self, request):
+        """Statistiques des locations (?vehicule=, ?annee=) : revenus, occupation, cautions, réparations, bilan."""
+        from .. import location
+        try:
+            annee = int(request.query_params.get("annee") or 0) or None
+        except ValueError:
+            annee = None
+        qs = self.get_queryset()
+        if request.query_params.get("vehicule"):
+            nb = 1
+        else:
+            nb = qs.exclude(statut__in=("brouillon", "annulee")).values("vehicule").distinct().count() or 1
+        return Response(location.statistiques(list(qs), annee, nb))
+
     @action(detail=False)
     def resume(self, request):
         """Revenus des locations (en cours et terminées), pour ?vehicule= ou tous les véhicules."""
@@ -1171,3 +1216,37 @@ class LocationViewSet(ProprietaireViewSet):
         nom = f"contrat_location_{loc.numero or loc.pk}.pdf".replace(" ", "_")
         reponse["Content-Disposition"] = f'inline; filename="{nom}"'
         return reponse
+
+
+
+class DommageLocationViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
+    """Dommages constatés au retour d'une location (?location=) : montant des réparations, photo."""
+    serializer_class = S.DommageLocationSerializer
+    permission_classes = [EstParticulier, VehiculeModifiable]
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if abonnements.formule_effective(request.user) == "gratuit":
+            exc = FormuleBronze()
+            exc.detail = {"detail": _("La location entre particuliers est disponible à partir de la formule Bronze."),
+                          "code": "formule_requise", "formule_requise": "bronze"}
+            raise exc
+
+    def get_queryset(self):
+        from ..models import DommageLocationParticulier
+        qs = (DommageLocationParticulier.objects.filter(location__vehicule__proprietaire=self.request.user)
+              .select_related("location__vehicule"))
+        if self.request.query_params.get("location"):
+            qs = qs.filter(location_id=self.request.query_params["location"])
+        return qs
+
+    def perform_destroy(self, instance):
+        if instance.location.statut not in ("en_cours", "terminee"):
+            from rest_framework.exceptions import ValidationError
+            raise ValidationError({"detail": _("Les dommages se notent au retour du véhicule "
+                                               "(location en cours ou terminée).")})
+        instance.delete()
+
+    @action(detail=True)
+    def photo(self, request, pk=None):
+        return servir_fichier(self.get_object().photo)

@@ -17,6 +17,7 @@ routeur.register("documents", views.DocumentViewSet, basename="document")
 routeur.register("rappels", views.RappelViewSet, basename="rappel")
 routeur.register("depenses", views.DepenseViewSet, basename="depense")
 routeur.register("cartes", views.CarteViewSet, basename="carte_carburant")
+routeur.register("locations-dommages", views.DommageLocationViewSet, basename="dommage_location")
 routeur.register("locations", views.LocationViewSet, basename="location")
 
 urlpatterns = [

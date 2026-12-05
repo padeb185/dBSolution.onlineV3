@@ -87982,3 +87982,62 @@ msgstr "Τιμολογημένα / μη τιμολογημένα (με ΦΠΑ)"
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html
 msgid "Non facturé"
 msgstr "Μη τιμολογημένο"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py particulier/templates/particulier/pdf_location.html
+msgid "Caution rendue le"
+msgstr "Εγγύηση επιστράφηκε στις"
+
+#: particulier/models.py
+msgid "Caution rendue par"
+msgstr "Εγγύηση επιστράφηκε με"
+
+#: particulier/location.py
+msgid "Ce contrat ne prévoit pas de caution."
+msgstr "Αυτή η σύμβαση δεν προβλέπει εγγύηση."
+
+#: particulier/location.py
+msgid "Indiquez la date à laquelle la caution a été reçue avant sa restitution."
+msgstr "Συμπληρώστε την ημερομηνία λήψης της εγγύησης πριν από την επιστροφή της."
+
+#: particulier/location.py
+msgid "Indiquez le motif de la retenue sur la caution (dommages, kilomètres, frais)."
+msgstr "Αναφέρετε την αιτία παρακράτησης από την εγγύηση (ζημιές, χιλιόμετρα, έξοδα)."
+
+#: particulier/location.py
+msgid "La caution ne peut pas être rendue avant d'avoir été reçue."
+msgstr "Η εγγύηση δεν μπορεί να επιστραφεί πριν ληφθεί."
+
+#: particulier/location.py
+msgid "Caution pas encore reçue : indiquez la date de réception."
+msgstr "Η εγγύηση δεν έχει ληφθεί ακόμη: συμπληρώστε την ημερομηνία λήψης."
+
+#: particulier/location.py
+#, python-format
+msgid "Les sommes dues au retour dépassent la retenue : %(montant)s € restent à réclamer au locataire."
+msgstr "Τα οφειλόμενα κατά την επιστροφή υπερβαίνουν την παρακράτηση: %(montant)s € μένουν να ζητηθούν από τον μισθωτή."
+
+#: particulier/location.py
+#, python-format
+msgid "Pensez à rendre la caution : %(montant)s € à rendre."
+msgstr "Μην ξεχάσετε να επιστρέψετε την εγγύηση: %(montant)s € προς επιστροφή."
+
+#: particulier/api/serializers.py particulier/api/views.py
+msgid "Les dommages se notent au retour du véhicule (location en cours ou terminée)."
+msgstr "Οι ζημιές καταγράφονται κατά την επιστροφή του οχήματος (ενοικίαση σε εξέλιξη ή ολοκληρωμένη)."
+
+#: particulier/api/serializers.py
+msgid "La location d'un dommage ne peut pas être changée."
+msgstr "Η ενοικίαση μιας ζημιάς δεν μπορεί να αλλάξει."
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Dommages constatés au retour – montant des réparations"
+msgstr "Ζημιές κατά την επιστροφή – κόστος επισκευών"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "À charge du locataire (limité à la franchise)"
+msgstr "Με επιβάρυνση του μισθωτή (έως την απαλλαγή)"
+
+#: particulier/templates/particulier/pdf_location.html
+msgid "Reste à payer par le locataire (au-delà de la retenue)"
+msgstr "Υπόλοιπο πληρωτέο από τον μισθωτή (πέραν της παρακράτησης)"
