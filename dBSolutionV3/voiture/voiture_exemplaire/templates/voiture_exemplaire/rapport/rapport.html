@@ -289,7 +289,7 @@
         <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Jours loués" %}</p><p class="text-2xl font-bold">{{ t.jours }}</p><p class="text-xs text-gray-500">{% if t.par_jour %}{{ t.par_jour|floatformat:"2g" }} € / {% trans "jour" %}{% endif %}</p></div>
         <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Kilomètres" %}</p><p class="text-2xl font-bold">{{ t.km|floatformat:"0g" }}</p><p class="text-xs text-gray-500">{% if t.par_km %}{{ t.par_km|floatformat:"3g" }} € / km{% endif %}</p></div>
         <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Moyenne par location" %}</p><p class="text-2xl font-bold">{% if t.moyenne %}{{ t.moyenne|floatformat:"0g" }} €{% else %}—{% endif %}</p></div>
-        <a href="{% url 'compta:creances_clients' %}" class="bg-white shadow rounded-lg p-4 hover:bg-blue-50" title="{% trans 'Créances clients' %}"><p class="text-gray-600 text-sm">{% trans "Reste à payer (TVAC)" %}</p><p class="text-2xl font-bold {% if t.reste > 0 %}text-orange-600{% else %}text-green-700{% endif %}">{{ t.reste|floatformat:"0g" }} €</p><p class="text-xs text-blue-700">{% trans "Créances clients" %} →</p></a>
+        <a href="{% url 'compta:creances_clients' %}" class="bg-white shadow rounded-lg p-4 hover:bg-blue-50" title="{% trans 'Créances clients' %}"><p class="text-gray-600 text-sm">{% trans "Reste à payer (TVAC)" %}</p><p class="text-2xl font-bold {% if t.reste > 0 %}text-red-600{% else %}text-green-700{% endif %}">{{ t.reste|floatformat:"0g" }} €</p><p class="text-xs text-blue-700">{% trans "Créances clients" %} →</p></a>
     </div>
 
     {% include "voiture_exemplaire/rapport/_graphiques.html" %}
@@ -331,11 +331,11 @@
                     <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ l.reste|default:0|unlocalize }}">
                         {% if l.reste > 0 and l.a_payer|length == 1 %}
                             {% with c=l.a_payer.0 %}
-                            <a href="{{ c.url }}" class="text-orange-600 font-semibold hover:underline" title="{{ c.libelle }} – {{ c.detail }}">{{ l.reste|floatformat:"2g" }}</a>
+                            <a href="{{ c.url }}" class="text-red-600 font-semibold hover:underline" title="{{ c.libelle }} – {{ c.detail }}">{{ l.reste|floatformat:"2g" }}</a>
                             {% endwith %}
                         {% elif l.reste > 0 %}
                             <details class="relative inline-block text-left">
-                                <summary class="cursor-pointer list-none text-orange-600 font-semibold hover:underline text-right">{{ l.reste|floatformat:"2g" }} ▾</summary>
+                                <summary class="cursor-pointer list-none text-red-600 font-semibold hover:underline text-right">{{ l.reste|floatformat:"2g" }} ▾</summary>
                                 <ul class="absolute right-0 z-10 mt-1 bg-white border border-gray-200 rounded shadow-lg p-2 space-y-1 min-w-[260px]">
                                     {% for c in l.a_payer %}
                                     <li><a href="{{ c.url }}" class="flex justify-between gap-3 px-2 py-1 rounded hover:bg-blue-50">
@@ -376,13 +376,13 @@
 </div>
 
 {{ graphiques_json|json_script:"rapport-graphiques" }}
-<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=4"></script>
 <script>
 (function () {
     var graphiques = JSON.parse(document.getElementById("rapport-graphiques").textContent);
     document.querySelectorAll("[data-camembert3d]").forEach(function (el) {
         var g = graphiques[parseInt(el.dataset.camembert3d, 10)];
-        if (g) Camembert3D.dessiner(el, g.parts, {titre: g.titre, vide: "{% trans 'Aucune donnée' as v %}{{ v|escapejs }}"});
+        if (g) Camembert3D.dessiner(el, g.parts, {couleurs: ["#2563eb", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b", "#0f766e", "#1e3a8a"], titre: g.titre, vide: "{% trans 'Aucune donnée' as v %}{{ v|escapejs }}"});
     });
 })();
 </script>
@@ -459,7 +459,7 @@ $(function () {
         type: "bar",
         data: {labels: mois, datasets: [
             {label: "{% trans 'Pièces' as a %}{{ a|escapejs }}", data: e.pieces, backgroundColor: "#2563eb"},
-            {label: "{% trans "Main-d'œuvre" as b %}{{ b|escapejs }}", data: e.main_oeuvre, backgroundColor: "#f59e0b"},
+            {label: "{% trans "Main-d'œuvre" as b %}{{ b|escapejs }}", data: e.main_oeuvre, backgroundColor: "#0891b2"},
             {label: "{% trans 'Autres' as c %}{{ c|escapejs }}", data: e.autres, backgroundColor: "#10b981"}
         ]},
         options: {responsive: true, maintainAspectRatio: false,

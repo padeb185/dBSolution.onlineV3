@@ -59,12 +59,12 @@
                     <td class="border px-3 py-2">{% if pr.date_prevue %}{{ pr.date_prevue|date:"d/m/Y" }}<div class="text-xs text-gray-500">{% blocktrans with km=pr.km_prevu|floatformat:"0g" %}vers {{ km }} km{% endblocktrans %}</div>{% else %}—{% endif %}</td>
                     <td class="border px-3 py-2 text-center">
                         {% if pr.statut == "en_retard" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-red-100 text-red-700">{% trans "En retard" %}</span>
-                        {% elif pr.statut == "proche" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-700">{% trans "Bientôt" %}</span>
+                        {% elif pr.statut == "proche" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-yellow-100 text-yellow-800">{% trans "Bientôt" %}</span>
                         {% elif pr.statut == "a_venir" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-green-100 text-green-700">{% trans "À venir" %}</span>
                         {% else %}<span class="px-2 py-1 rounded text-xs bg-gray-100 text-gray-600">{% trans "Inconnu" %}</span>{% endif %}
                     </td>
                     <td class="border px-3 py-2 text-right tabular-nums">{{ p.cout|floatformat:"2g" }} €<div class="text-xs text-gray-500">{% if p.source_cout == "historique" %}{% trans "dernier montant" %}{% else %}{% trans "prix indicatif" %}{% endif %}</div></td>
-                    <td class="border px-3 py-2 text-right tabular-nums">{% if calc and calc.perte %}<span class="text-orange-700 font-semibold">− {{ calc.perte|floatformat:"2g" }} €</span><div class="text-xs text-gray-500">{% blocktrans with pct=calc.part_perdue|floatformat:"0" km=calc.km_non_utilises|floatformat:"0g" %}{{ pct }} % non utilisés ({{ km }} km){% endblocktrans %}</div>{% elif calc and calc.retard %}<span class="text-red-700">{% trans "à faire" %}</span>{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if calc and calc.perte %}<span class="text-red-700 font-semibold">− {{ calc.perte|floatformat:"2g" }} €</span><div class="text-xs text-gray-500">{% blocktrans with pct=calc.part_perdue|floatformat:"0" km=calc.km_non_utilises|floatformat:"0g" %}{{ pct }} % non utilisés ({{ km }} km){% endblocktrans %}</div>{% elif calc and calc.retard %}<span class="text-red-700">{% trans "à faire" %}</span>{% else %}—{% endif %}</td>
                 </tr>
                 {% endwith %}
             {% endfor %}
@@ -160,7 +160,7 @@
                     <td class="border px-3 py-2">{{ l.date|date:"d/m/Y" }}</td>
                     <td class="border px-3 py-2 text-right tabular-nums">{% if l.km is not None %}{{ l.km|floatformat:"0g" }} km{% else %}—{% endif %}</td>
                     <td class="border px-3 py-2 text-right tabular-nums">{{ l.calcul.part_consommee|floatformat:"0" }} %</td>
-                    <td class="border px-3 py-2">{% if l.calcul.retard %}<span class="text-red-700">{% if l.calcul.depassement_km %}{% blocktrans with km=l.calcul.depassement_km|floatformat:"0g" %}en retard de {{ km }} km{% endblocktrans %}{% else %}{% trans "après l'échéance" %}{% endif %}</span>{% elif l.calcul.perte %}<span class="text-orange-700">{% blocktrans with km=l.calcul.km_non_utilises|floatformat:"0g" %}{{ km }} km trop tôt{% endblocktrans %}</span>{% else %}{% trans "au bon moment" %}{% endif %}</td>
+                    <td class="border px-3 py-2">{% if l.calcul.retard %}<span class="text-red-700">{% if l.calcul.depassement_km %}{% blocktrans with km=l.calcul.depassement_km|floatformat:"0g" %}en retard de {{ km }} km{% endblocktrans %}{% else %}{% trans "après l'échéance" %}{% endif %}</span>{% elif l.calcul.perte %}<span class="text-red-700">{% blocktrans with km=l.calcul.km_non_utilises|floatformat:"0g" %}{{ km }} km trop tôt{% endblocktrans %}</span>{% else %}{% trans "au bon moment" %}{% endif %}</td>
                     <td class="border px-3 py-2 text-right tabular-nums">{% if l.calcul.perte %}{{ l.calcul.perte|floatformat:"2g" }} €{% else %}—{% endif %}</td>
                 </tr>
             {% endif %}{% endfor %}{% endfor %}

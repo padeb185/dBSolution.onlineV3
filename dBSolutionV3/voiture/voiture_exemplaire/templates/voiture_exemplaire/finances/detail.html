@@ -52,7 +52,7 @@
             <dt class="text-gray-600">{{ c.label }}</dt>
             <dd>
                 {% if c.valeur is None %}
-                    <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 text-xs font-semibold">{% trans "Manquant" %}</span>
+                    <span class="px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-xs font-semibold">{% trans "Manquant" %}</span>
                 {% else %}
                     {{ c.valeur }}
                 {% endif %}
@@ -246,7 +246,7 @@
             <tr class="bg-yellow-50 font-semibold"><td class="border px-2 py-1" colspan="3">{% trans "Utilisation" %}</td></tr>
             {% for cle, e in r.energie.items %}
             <tr>
-                <td class="border px-2 py-1 pl-6">{% if e.estimation %}<a href="#carburant-estime" class="hover:underline" style="color:#c2410c">{{ e.label }}</a> <span class="text-gray-400 text-xs">(≈ {{ e.quantite|floatformat:"-2g" }} {{ e.unite }})</span>{% else %}{{ e.label }} <span class="text-gray-400 text-xs">({{ e.nb }} – {{ e.quantite|floatformat:"-2g" }} {{ e.unite }})</span>{% endif %}</td>
+                <td class="border px-2 py-1 pl-6">{% if e.estimation %}<a href="#carburant-estime" class="hover:underline" style="color:#1d4ed8">{{ e.label }}</a> <span class="text-gray-400 text-xs">(≈ {{ e.quantite|floatformat:"-2g" }} {{ e.unite }})</span>{% else %}{{ e.label }} <span class="text-gray-400 text-xs">({{ e.nb }} – {{ e.quantite|floatformat:"-2g" }} {{ e.unite }})</span>{% endif %}</td>
                 <td class="border px-2 py-1 text-right">{{ e.ht|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td>
             </tr>
             {% endfor %}
@@ -268,12 +268,12 @@
     <p class="text-sm text-gray-600 mb-6">
         {% trans "Kilomètres parcourus depuis l'achat" %} : <strong>{{ r.km|milliers }} km</strong>
         ({% trans "km châssis" %} {{ exemplaire.kilometres_chassis|default:0 }} − {% trans "km de départ" %} {{ r.km_depart }}).
-        {% if not r.km %}<span class="text-orange-700">{% trans "Coût au kilomètre indisponible : complétez le kilométrage de départ." %}</span>{% endif %}
+        {% if not r.km %}<span class="text-red-700">{% trans "Coût au kilomètre indisponible : complétez le kilométrage de départ." %}</span>{% endif %}
     </p>
 
     <!-- ================= CARBURANT NON ENCODÉ (ESTIMATION) ================= -->
     {% with c=r.carburant_estime %}
-    <div id="carburant-estime" class="rounded p-4 mb-6 text-sm" style="background:#fff7ed;border:1px solid #fed7aa">
+    <div id="carburant-estime" class="rounded p-4 mb-6 text-sm" style="background:#eff6ff;border:1px solid #bfdbfe">
         <h2 class="text-lg font-semibold mb-2">{% trans "Carburant non encodé (estimation)" %}</h2>
         {% if c.calculable %}
         <table class="table-auto border-collapse text-sm mb-2 bg-white">
@@ -302,11 +302,11 @@
             </tbody>
         </table>
         {% elif c.km_achat is None %}
-            <p style="color:#9a3412">{% trans "Complétez le kilométrage de départ (achat) pour estimer le carburant non encodé." %}</p>
+            <p style="color:#1e40af">{% trans "Complétez le kilométrage de départ (achat) pour estimer le carburant non encodé." %}</p>
         {% elif c.consommation and not c.km %}
-            <p style="color:#9a3412">{% blocktrans with achat=c.km_achat|milliers creation=c.km_creation|milliers %}Aucun kilomètre entre l'achat ({{ achat }} km) et la création du véhicule ({{ creation }} km).{% endblocktrans %}</p>
+            <p style="color:#1e40af">{% blocktrans with achat=c.km_achat|milliers creation=c.km_creation|milliers %}Aucun kilomètre entre l'achat ({{ achat }} km) et la création du véhicule ({{ creation }} km).{% endblocktrans %}</p>
         {% else %}
-            <p style="color:#9a3412">{% trans "Indiquez une consommation moyenne (L/100 km) dans les données financières pour estimer le carburant non encodé." %}</p>
+            <p style="color:#1e40af">{% trans "Indiquez une consommation moyenne (L/100 km) dans les données financières pour estimer le carburant non encodé." %}</p>
         {% endif %}
         <p class="text-xs text-gray-600 mt-2">
             {% trans "Approximation : consommation et prix modifiables dans les données financières." %}
@@ -535,13 +535,13 @@
     </div>
 </div>
 {{ graphiques_json|json_script:"finances-graphiques" }}
-<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=4"></script>
 <script>
 (function () {
     var graphiques = JSON.parse(document.getElementById("finances-graphiques").textContent);
     document.querySelectorAll("[data-camembert3d]").forEach(function (el) {
         var g = graphiques[parseInt(el.dataset.camembert3d, 10)];
-        if (g) Camembert3D.dessiner(el, g.parts, {titre: g.titre, vide: "{% trans 'Aucune donnée' as v %}{{ v|escapejs }}"});
+        if (g) Camembert3D.dessiner(el, g.parts, {couleurs: ["#2563eb", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b", "#0f766e", "#1e3a8a"], titre: g.titre, vide: "{% trans 'Aucune donnée' as v %}{{ v|escapejs }}"});
     });
 })();
 </script>

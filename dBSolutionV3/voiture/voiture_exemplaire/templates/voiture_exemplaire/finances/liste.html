@@ -33,7 +33,7 @@
         <a href="?filtre=incomplets{% if q %}&q={{ q|urlencode }}{% endif %}"
            class="bg-white shadow-md rounded-lg p-4 hover:bg-blue-50 {% if filtre == 'incomplets' %}ring-2 ring-blue-600{% endif %}">
             <p class="text-gray-600 text-sm">{% trans "À compléter" %}</p>
-            <p class="text-2xl font-bold text-orange-600">{{ nb_incomplets }}</p>
+            <p class="text-2xl font-bold text-red-600">{{ nb_incomplets }}</p>
         </a>
         <a href="?filtre=complets{% if q %}&q={{ q|urlencode }}{% endif %}"
            class="bg-white shadow-md rounded-lg p-4 hover:bg-blue-50 {% if filtre == 'complets' %}ring-2 ring-blue-600{% endif %}">
@@ -94,7 +94,7 @@
                         {% if ex.nb_manquants == 0 %}
                             <span class="px-2 py-1 rounded bg-green-100 text-green-800 text-xs font-semibold">{% trans "Complet" %}</span>
                         {% else %}
-                            <span class="px-2 py-1 rounded bg-orange-100 text-orange-800 text-xs font-semibold">
+                            <span class="px-2 py-1 rounded bg-yellow-100 text-yellow-800 text-xs font-semibold">
                                 {% blocktrans count n=ex.nb_manquants %}{{ n }} manquant{% plural %}{{ n }} manquants{% endblocktrans %}
                             </span>
                         {% endif %}

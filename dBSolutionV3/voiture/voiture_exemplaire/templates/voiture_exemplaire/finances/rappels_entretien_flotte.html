@@ -13,7 +13,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
         <div class="bg-white shadow rounded-lg p-4 border-l-4 border-red-600"><p class="text-gray-600 text-sm">{% trans "En retard" %}</p><p class="text-3xl font-bold">{{ rappels.compte.en_retard }}</p></div>
-        <div class="bg-white shadow rounded-lg p-4 border-l-4 border-orange-500"><p class="text-gray-600 text-sm">{% trans "Bientôt (30 jours ou 1 500 km)" %}</p><p class="text-3xl font-bold">{{ rappels.compte.proche }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4 border-l-4 border-yellow-500"><p class="text-gray-600 text-sm">{% trans "Bientôt (30 jours ou 1 500 km)" %}</p><p class="text-3xl font-bold">{{ rappels.compte.proche }}</p></div>
         <div class="bg-white shadow rounded-lg p-4 md:col-span-2"><p class="text-gray-600 text-sm">{% blocktrans with n=rappels.horizon_mois %}Frais prévus HTVA sur {{ n }} mois{% endblocktrans %}</p><p class="text-3xl font-bold">{{ rappels.total|floatformat:"2g" }} €</p>
             <p class="text-xs text-gray-500">{% for a in rappels.par_annee %}{{ a.annee }} : {{ a.total|floatformat:"2g" }} €{% if not forloop.last %} · {% endif %}{% endfor %}</p></div>
     </div>
@@ -48,7 +48,7 @@
                 <tr class="hover:bg-gray-50 cursor-pointer" onclick="window.location='{% url 'voiture_exemplaire:prevision_entretien' ex.id %}'">
                     <td class="border px-3 py-2 text-center">
                         {% if pr.statut == "en_retard" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-red-100 text-red-700">{% trans "En retard" %}</span>
-                        {% elif pr.statut == "proche" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-orange-100 text-orange-700">{% trans "Bientôt" %}</span>
+                        {% elif pr.statut == "proche" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-yellow-100 text-yellow-800">{% trans "Bientôt" %}</span>
                         {% elif pr.statut == "a_venir" %}<span class="px-2 py-1 rounded text-xs font-semibold bg-green-100 text-green-700">{% trans "À venir" %}</span>
                         {% else %}<span class="px-2 py-1 rounded text-xs bg-gray-100 text-gray-600">{% trans "Inconnu" %}</span>{% endif %}
                     </td>

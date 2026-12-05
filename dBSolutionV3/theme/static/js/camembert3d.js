@@ -3,6 +3,7 @@
  *   Camembert3D.dessiner(element, parts, {devise: "€", locale: "fr-BE"})
  *   Camembert3D.dessiner(element, parts, {nombre: true})   // comptages : entiers, sans devise
  *   parts = [{label: "Pièces", valeur: 1234.5}, ...]
+ *   Camembert3D.dessiner(element, parts, {couleurs: ["#2563eb", ...]})   // palette propre à la page
  * Ellipse inclinée + paroi avant extrudée ; info-bulle au survol ; légende avec montants et pourcentages.
  */
 (function () {
@@ -30,6 +31,7 @@
         var fmt = options.nombre
             ? function (v) { return v.toLocaleString(locale, {maximumFractionDigits: 0}) + (options.unite ? " " + options.unite : ""); }
             : function (v) { return v.toLocaleString(locale, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " " + devise; };
+        var palette = (options.couleurs && options.couleurs.length) ? options.couleurs : COULEURS;
         conteneur.innerHTML = "";
         parts = (parts || []).filter(function (p) { return p.valeur > 0; });
         var total = parts.reduce(function (s, p) { return s + p.valeur; }, 0);
@@ -53,7 +55,7 @@
         var a = -Math.PI / 2, tranches = [];
         parts.forEach(function (p, i) {
             var balayage = p.valeur / total * TAU;
-            tranches.push({p: p, i: i, a0: a, a1: a + balayage, couleur: COULEURS[i % COULEURS.length],
+            tranches.push({p: p, i: i, a0: a, a1: a + balayage, couleur: palette[i % palette.length],
                            pct: p.valeur / total * 100});
             a += balayage;
         });

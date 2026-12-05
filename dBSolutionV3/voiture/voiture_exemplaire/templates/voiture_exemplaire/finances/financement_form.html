@@ -46,7 +46,7 @@
     </div>
     {% include "voiture_exemplaire/finances/_messages.html" %}
 
-    <div class="mb-4 rounded-lg border px-4 py-3 text-sm {% if comptabilise %}border-sky-300 bg-sky-50 text-sky-900{% else %}border-amber-300 bg-amber-50 text-amber-900{% endif %}">
+    <div class="mb-4 rounded-lg border px-4 py-3 text-sm {% if comptabilise %}border-sky-300 bg-sky-50 text-sky-900{% else %}border-yellow-300 bg-yellow-50 text-yellow-900{% endif %}">
         <strong>{{ usage }}</strong> –
         {% if comptabilise %}
             {% blocktrans with tva=tva_auto|floatformat:"0" pays=pays %}comptabilisé : immobilisation et amortissement (achat, crédit, leasing financier) ou loyers en charge (renting). TVA déductible par défaut : {{ tva }} % ({{ pays }}).{% endblocktrans %}

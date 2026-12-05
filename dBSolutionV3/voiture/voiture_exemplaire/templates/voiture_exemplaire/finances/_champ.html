@@ -3,7 +3,7 @@
     <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
         {{ field.label }}
         {% if manquant_label and field.value is None or manquant_label and field.value == "" %}
-            <span class="ml-2 px-2 py-0.5 rounded bg-orange-100 text-orange-800 text-xs font-normal">{{ manquant_label }}</span>
+            <span class="ml-2 px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-xs font-normal">{{ manquant_label }}</span>
         {% endif %}
     </label>
 
