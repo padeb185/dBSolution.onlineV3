@@ -426,6 +426,7 @@ def ventes_detail(request):
     non_facturees = [l for l in locations if l.facture is None]
 
     return render(request, "voiture_location/ventes_detail.html", {
+        "graphiques": _graphiques_ventes_detail(locations, facturees, non_facturees),
         "locations": locations,
         "totaux": cumul(locations),
         "totaux_circuit": cumul([l for l in locations if l.type_location == "circuit"]),
@@ -442,6 +443,33 @@ def ventes_detail(request):
         "trimestres": range(1, 5),
         "peut_facturer": _peut_facturer(request.user),
     })
+
+
+def _graphiques_ventes_detail(locations, facturees, non_facturees):
+    """Graphiques 3D de la page Ventes détails : HTVA par véhicule (circuit / route), répartitions."""
+    f = lambda d: float(d or 0)
+    vehicules = {}
+    for l in locations:
+        cle = l.voiture_exemplaire_id
+        v = vehicules.setdefault(cle, {"nom": str(getattr(l.voiture_exemplaire, "immatriculation", "") or l.voiture_exemplaire or "—"),
+                                       "circuit": Decimal("0"), "route": Decimal("0"), "nb": 0})
+        v["circuit" if l.type_location == "circuit" else "route"] += l.prix_htva or 0
+        v["nb"] += 1
+    top = sorted(vehicules.values(), key=lambda v: v["circuit"] + v["route"], reverse=True)[:12]
+    somme = lambda liste, champ: f(sum((getattr(l, champ) or 0 for l in liste), Decimal("0")))
+    return {
+        "vehicules": {
+            "labels": [v["nom"] for v in top],
+            "circuit": [f(v["circuit"]) for v in top],
+            "route": [f(v["route"]) for v in top],
+            "nb": [v["nb"] for v in top],
+        },
+        "types": {
+            "circuit": somme([l for l in locations if l.type_location == "circuit"], "prix_htva"),
+            "route": somme([l for l in locations if l.type_location == "route"], "prix_htva"),
+        },
+        "facturation": {"facturees": somme(facturees, "prix_tvac"), "non_facturees": somme(non_facturees, "prix_tvac")},
+    }
 
 
 # -----------------------------
@@ -747,8 +775,11 @@ def _series_ventes(request, periode, voit_tout):
     # N-1 sur les mêmes mois (déjà commencés) pour une comparaison équitable
     total_mois["precedent"] = sum((m["precedent"] for m in par_mois if not m["futur"]), Decimal("0.00"))
     total_mois["evolution"] = evolution(total_mois["htva"], total_mois["precedent"])
+    # Matrice 3D années × mois (année la plus récente au fond du graphique)
+    matrice = [{"annee": a["annee"], "mois": [cumul([(a["annee"], m)]) for m in range(1, 13)]}
+               for a in reversed(par_annee)]
     return {"par_mois": par_mois, "par_trimestre": par_trimestre, "par_annee": par_annee,
-            "annee_serie": annee, "total_mois": total_mois}
+            "annee_serie": annee, "total_mois": total_mois, "matrice": matrice}
 
 
 def _graphiques_ventes(series, par_vendeur, top_lieux, totaux):
@@ -785,6 +816,13 @@ def _graphiques_ventes(series, par_vendeur, top_lieux, totaux):
             "htva": [f(l["htva"]) for l in top_lieux],
         },
         "types": {"circuit": totaux["nb_circuit"], "route": totaux["nb_route"]},
+        # Histogramme 3D années × mois
+        "matrice": {
+            "lignes": [str(r["annee"]) for r in series["matrice"]],
+            "colonnes": [date_format(datetime.date(2000, m, 1), "M") for m in range(1, 13)],
+            "htva": [[f(c["htva"]) for c in r["mois"]] for r in series["matrice"]],
+            "nb": [[c["nb"] for c in r["mois"]] for r in series["matrice"]],
+        },
     }
 
 

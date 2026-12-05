@@ -87923,3 +87923,40 @@ msgstr "Ontvangen borgtochten in contanten (waarborgen verhuur)"
 #: compta/templates/compta/compte_journal.html
 msgid "caution location"
 msgstr "waarborg verhuur"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Affichage des graphiques"
+msgstr "Weergave van de grafieken"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Ventes en 3D : années × mois"
+msgstr "Verkopen in 3D: jaren × maanden"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Une rangée par année (la plus récente au fond), une colonne par mois : comparez la saisonnalité d'une année à l'autre."
+msgstr "Eén rij per jaar (het meest recente achteraan), één kolom per maand: vergelijk de seizoensgebondenheid van jaar tot jaar."
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Glissez horizontalement pour faire pivoter le graphique"
+msgstr "Sleep horizontaal om de grafiek te draaien"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Chiffre d'affaires HTVA par véhicule"
+msgstr "Omzet excl. btw per voertuig"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Les 12 véhicules les plus loués sur la période, circuit et route."
+msgstr "De 12 meest verhuurde voertuigen over de periode, circuit en weg."
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Circuit / route (HTVA)"
+msgstr "Circuit / weg (excl. btw)"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Facturé / non facturé (TVAC)"
+msgstr "Gefactureerd / niet gefactureerd (incl. btw)"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Non facturé"
+msgstr "Niet gefactureerd"

@@ -87974,3 +87974,40 @@ msgstr "Erhaltene Kautionen (Mietkautionen)"
 #: compta/templates/compta/compte_journal.html
 msgid "caution location"
 msgstr "Mietkaution"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Affichage des graphiques"
+msgstr "Diagrammanzeige"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Ventes en 3D : années × mois"
+msgstr "Verkäufe in 3D: Jahre × Monate"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Une rangée par année (la plus récente au fond), une colonne par mois : comparez la saisonnalité d'une année à l'autre."
+msgstr "Eine Reihe pro Jahr (das jüngste hinten), eine Spalte pro Monat: Vergleichen Sie die Saisonalität von Jahr zu Jahr."
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Glissez horizontalement pour faire pivoter le graphique"
+msgstr "Horizontal ziehen, um das Diagramm zu drehen"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Chiffre d'affaires HTVA par véhicule"
+msgstr "Umsatz netto pro Fahrzeug"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Les 12 véhicules les plus loués sur la période, circuit et route."
+msgstr "Die 12 meistvermieteten Fahrzeuge im Zeitraum, Rennstrecke und Straße."
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Circuit / route (HTVA)"
+msgstr "Rennstrecke / Straße (netto)"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Facturé / non facturé (TVAC)"
+msgstr "Berechnet / nicht berechnet (brutto)"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Non facturé"
+msgstr "Nicht berechnet"

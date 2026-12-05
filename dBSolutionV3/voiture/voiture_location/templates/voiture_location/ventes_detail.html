@@ -136,6 +136,26 @@
     {% endif %}
 </div>
 
+<!-- Graphiques 3D -->
+{% if locations %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-semibold mb-1">{% trans "Chiffre d'affaires HTVA par véhicule" %}</h2>
+    <p class="text-sm text-gray-500 mb-3">{% trans "Les 12 véhicules les plus loués sur la période, circuit et route." %}</p>
+    <div id="g3d-vehicules"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Circuit / route (HTVA)" %}</h2>
+        <div id="g3d-types"></div>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Facturé / non facturé (TVAC)" %}</h2>
+        <div id="g3d-facturation"></div>
+    </div>
+</div>
+{{ graphiques|json_script:"graphiques-detail" }}
+{% endif %}
+
 <!-- Détail -->
 <table id="ventes-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
     <thead>
@@ -199,6 +219,32 @@
 
 <br><br>
 
+{% if locations %}
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script src="{% static 'js/graphiques3d.js' %}?v=1"></script>
+<script>
+(function () {
+    if (!window.Graphiques3D || !window.Camembert3D) { return; }
+    const G = JSON.parse(document.getElementById("graphiques-detail").textContent);
+    const langue = document.documentElement.lang || "fr-BE";
+    const euros = v => Number(v).toLocaleString(langue, {minimumFractionDigits: 0, maximumFractionDigits: 0}) + " €";
+    const vide = "{% trans 'Aucune location sur la période.' %}";
+    const nb = "{% trans 'Nombre de locations' %}";
+    const V = G.vehicules;
+    Graphiques3D.barres(document.getElementById("g3d-vehicules"), {
+        labels: V.labels,
+        series: [{nom: "{% trans 'Circuit' %}", valeurs: V.circuit, couleur: "#2563eb"},
+                 {nom: "{% trans 'Route' %}", valeurs: V.route, couleur: "#16a34a"}],
+        infos: V.nb.map(n => [nb + " : " + n])
+    }, {format: euros, vide: vide, hauteur: 320, inclinees: V.labels.length > 6});
+    Camembert3D.dessiner(document.getElementById("g3d-types"), [
+        {label: "{% trans 'Circuit' %}", valeur: G.types.circuit}, {label: "{% trans 'Route' %}", valeur: G.types.route}], {vide: vide});
+    Camembert3D.dessiner(document.getElementById("g3d-facturation"), [
+        {label: "{% trans 'Facturé' %}", valeur: G.facturation.facturees},
+        {label: "{% trans 'Non facturé' %}", valeur: G.facturation.non_facturees}], {vide: vide});
+})();
+</script>
+{% endif %}
 <script>
 $(document).ready(function () {
     $('#ventes-table').DataTable({

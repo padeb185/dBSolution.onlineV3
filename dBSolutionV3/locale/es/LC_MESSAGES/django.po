@@ -87870,3 +87870,40 @@ msgstr "Fianzas recibidas en efectivo (fianzas de alquiler)"
 #: compta/templates/compta/compte_journal.html
 msgid "caution location"
 msgstr "fianza de alquiler"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Affichage des graphiques"
+msgstr "Visualización de los gráficos"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Ventes en 3D : années × mois"
+msgstr "Ventas en 3D: años × meses"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Une rangée par année (la plus récente au fond), une colonne par mois : comparez la saisonnalité d'une année à l'autre."
+msgstr "Una fila por año (el más reciente al fondo), una columna por mes: compare la estacionalidad de un año a otro."
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Glissez horizontalement pour faire pivoter le graphique"
+msgstr "Arrastre horizontalmente para girar el gráfico"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Chiffre d'affaires HTVA par véhicule"
+msgstr "Facturación sin IVA por vehículo"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Les 12 véhicules les plus loués sur la période, circuit et route."
+msgstr "Los 12 vehículos más alquilados en el periodo, circuito y carretera."
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Circuit / route (HTVA)"
+msgstr "Circuito / carretera (sin IVA)"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Facturé / non facturé (TVAC)"
+msgstr "Facturado / no facturado (IVA incl.)"
+
+#: voiture/voiture_location/templates/voiture_location/ventes_detail.html
+msgid "Non facturé"
+msgstr "No facturado"

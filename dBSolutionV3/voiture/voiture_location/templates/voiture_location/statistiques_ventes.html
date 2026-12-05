@@ -227,6 +227,12 @@
     .sv-legende { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:4px; vertical-align:middle; }
 </style>
 
+<div class="flex flex-wrap items-center gap-2 mb-3" id="bascule-3d">
+    <span class="font-semibold text-gray-700">{% trans "Affichage des graphiques" %} :</span>
+    <button type="button" data-vue="2d" class="bouton-vue px-3 py-1 rounded font-semibold bg-gray-200 hover:bg-gray-300">2D</button>
+    <button type="button" data-vue="3d" class="bouton-vue px-3 py-1 rounded font-semibold bg-gray-200 hover:bg-gray-300">3D</button>
+</div>
+
 <div class="sv-carte mb-6">
     <h2 class="text-lg font-semibold mb-1 flex items-center gap-2">
         <img src="{% static 'icons/location_periode_prix.png' %}" alt="" class="w-8 h-8">
@@ -238,17 +244,20 @@
         &nbsp;&nbsp;<span class="sv-legende" style="background:#f59e0b"></span>{% trans "Nombre de ventes" %}
         {% if type_periode == "mois" or type_periode == "trimestre" %}&nbsp;&nbsp;— {% trans "les mois hors de la période choisie sont plus clairs" %}{% endif %}
     </p>
-    <div class="sv-graph"><canvas id="graph-mois"></canvas></div>
+    <div class="sv-graph vue-2d"><canvas id="graph-mois"></canvas></div>
+    <div class="vue-3d hidden" id="g3d-mois"></div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
     <div class="sv-carte">
         <h2 class="text-lg font-semibold mb-3">{% blocktrans with annee=annee_serie %}Par trimestre – {{ annee }}{% endblocktrans %}</h2>
-        <div class="sv-graph-petit"><canvas id="graph-trimestres"></canvas></div>
+        <div class="sv-graph-petit vue-2d"><canvas id="graph-trimestres"></canvas></div>
+        <div class="vue-3d hidden" id="g3d-trimestres"></div>
     </div>
     <div class="sv-carte">
         <h2 class="text-lg font-semibold mb-3">{% trans "Par année" %}</h2>
-        <div class="sv-graph-petit"><canvas id="graph-annees"></canvas></div>
+        <div class="sv-graph-petit vue-2d"><canvas id="graph-annees"></canvas></div>
+        <div class="vue-3d hidden" id="g3d-annees"></div>
     </div>
 </div>
 
@@ -267,6 +276,17 @@
         <div><h3 class="font-semibold mb-2">{% trans "Nombre de ventes" %}</h3>
             <div id="camembert-nb"></div></div>
     </div>
+</div>
+
+<!-- Histogramme 3D : années × mois, orientable -->
+<div class="sv-carte mb-6">
+    <div class="flex flex-wrap items-center gap-2 mb-2" id="onglets-matrice">
+        <h2 class="text-lg font-semibold mr-2">{% trans "Ventes en 3D : années × mois" %}</h2>
+        <button type="button" data-mesure="htva" class="onglet-m px-3 py-1 rounded font-semibold bg-blue-700 text-white">{% trans "HTVA" %}</button>
+        <button type="button" data-mesure="nb" class="onglet-m px-3 py-1 rounded font-semibold bg-gray-200 hover:bg-gray-300">{% trans "Nombre de ventes" %}</button>
+    </div>
+    <p class="text-sm text-gray-500 mb-2">{% trans "Une rangée par année (la plus récente au fond), une colonne par mois : comparez la saisonnalité d'une année à l'autre." %}</p>
+    <div id="matrice-3d"></div>
 </div>
 
 <!-- Par mois : tous les mois -->
@@ -389,16 +409,19 @@
     {% if voit_tout %}
     <div class="sv-carte">
         <h2 class="text-lg font-semibold mb-3">{% trans "Répartition par vendeur (HTVA)" %}</h2>
-        <div class="sv-graph-petit"><canvas id="graph-vendeurs"></canvas></div>
+        <div class="sv-graph-petit vue-2d"><canvas id="graph-vendeurs"></canvas></div>
+        <div class="vue-3d hidden" id="g3d-vendeurs"></div>
     </div>
     {% endif %}
     <div class="sv-carte">
         <h2 class="text-lg font-semibold mb-3">{% trans "Circuit / route (nombre de ventes)" %}</h2>
-        <div class="sv-graph-petit"><canvas id="graph-types"></canvas></div>
+        <div class="sv-graph-petit vue-2d"><canvas id="graph-types"></canvas></div>
+        <div class="vue-3d hidden" id="g3d-types"></div>
     </div>
     <div class="sv-carte">
         <h2 class="text-lg font-semibold mb-3">{% trans "Top circuits et routes (HTVA)" %}</h2>
-        <div class="sv-graph-petit"><canvas id="graph-lieux"></canvas></div>
+        <div class="sv-graph-petit vue-2d"><canvas id="graph-lieux"></canvas></div>
+        <div class="vue-3d hidden" id="g3d-lieux"></div>
     </div>
 </div>
 
@@ -508,7 +531,7 @@
         const c = document.getElementById(id);
         if (!c) { return true; }
         const p = document.createElement("p");
-        p.className = "text-gray-500 text-sm";
+        p.className = "text-gray-500 text-sm vue-2d";   // masqué aussi en 3D (le graphique 3D a son propre message)
         p.textContent = T.vide;
         c.parentNode.replaceWith(p);
         return true;
@@ -594,6 +617,78 @@
 })();
 </script>
 <script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script src="{% static 'js/graphiques3d.js' %}?v=1"></script>
+<script>
+(function () {
+    if (!window.Graphiques3D) { return; }
+    const G = JSON.parse(document.getElementById("graphiques-ventes").textContent);
+    const langue = document.documentElement.lang || "fr-BE";
+    const euros = v => Number(v).toLocaleString(langue, {minimumFractionDigits: 0, maximumFractionDigits: 0}) + " €";
+    const entier = v => Number(v).toLocaleString(langue, {maximumFractionDigits: 0});
+    const T = {
+        htva: "{% trans 'HTVA' %}", n1: "{% trans 'HTVA année précédente' %}", nb: "{% trans 'Nombre de ventes' %}",
+        circuit: "{% trans 'Circuit' %}", route: "{% trans 'Route' %}", vide: "{% trans 'Aucune location sur la période.' %}",
+        max: "{% trans 'Max' %}", pivoter: "{% trans 'Glissez horizontalement pour faire pivoter le graphique' %}"
+    };
+    const avecNb = (nbs) => (nbs || []).map(n => (n === null || n === undefined) ? [] : [T.nb + " : " + n]);
+
+    // Histogramme 3D années × mois (toujours en 3D)
+    const MX = G.matrice;
+    function matrice(mesure) {
+        Graphiques3D.matrice(document.getElementById("matrice-3d"),
+            {lignes: MX.lignes, colonnes: MX.colonnes, valeurs: MX[mesure]},
+            {format: mesure === "nb" ? entier : euros, vide: T.vide, libelleMax: T.max, aideRotation: T.pivoter});
+        document.querySelectorAll("#onglets-matrice .onglet-m").forEach(b => {
+            b.className = "onglet-m px-3 py-1 rounded font-semibold " + (b.dataset.mesure === mesure ? "bg-blue-700 text-white" : "bg-gray-200 hover:bg-gray-300");
+        });
+    }
+    document.querySelectorAll("#onglets-matrice .onglet-m").forEach(b => b.addEventListener("click", () => matrice(b.dataset.mesure)));
+    matrice("htva");
+
+    // Versions 3D des graphiques (dessinées une fois, à la première bascule en 3D)
+    let dessines = false;
+    function dessiner3d() {
+        if (dessines) { return; }
+        dessines = true;
+        const M = G.mois, series = [{nom: T.htva, valeurs: M.htva, couleur: "#2563eb", clairs: M.periode.map(p => !p)}];
+        if (M.comparaison) { series.push({nom: T.n1, valeurs: M.precedent, couleur: "#9ca3af"}); }
+        Graphiques3D.barres(document.getElementById("g3d-mois"), {labels: M.labels, series: series, infos: avecNb(M.nb)},
+                            {format: euros, vide: T.vide, hauteur: 300, legende: true});
+        Graphiques3D.barres(document.getElementById("g3d-trimestres"), {labels: G.trimestres.labels, series: [
+            {nom: T.htva, valeurs: G.trimestres.htva, couleur: "#2563eb"},
+            {nom: T.n1, valeurs: G.trimestres.precedent, couleur: "#9ca3af"}]}, {format: euros, vide: T.vide, hauteur: 260});
+        Graphiques3D.barres(document.getElementById("g3d-annees"), {labels: G.annees.labels,
+            series: [{nom: T.htva, valeurs: G.annees.htva, couleur: "#2563eb"}], infos: avecNb(G.annees.nb)},
+            {format: euros, vide: T.vide, hauteur: 260});
+        Graphiques3D.barres(document.getElementById("g3d-lieux"), {labels: G.lieux.labels,
+            series: [{nom: T.htva, valeurs: G.lieux.htva, couleur: "#16a34a"}]},
+            {format: euros, vide: T.vide, hauteur: 300, inclinees: true});
+        if (window.Camembert3D) {
+            const parts = (lab, val) => lab.map((l, i) => ({label: l, valeur: Number(val[i]) || 0}));
+            const v = document.getElementById("g3d-vendeurs");
+            if (v) { Camembert3D.dessiner(v, parts(G.vendeurs.labels, G.vendeurs.htva), {vide: T.vide}); }
+            Camembert3D.dessiner(document.getElementById("g3d-types"),
+                [{label: T.circuit, valeur: G.types.circuit}, {label: T.route, valeur: G.types.route}], {nombre: true, vide: T.vide});
+        }
+    }
+
+    // Bascule 2D / 3D, mémorisée dans le navigateur
+    const CLE = "dbs_ventes_graphiques";
+    function vue(mode) {
+        if (mode === "3d") { dessiner3d(); }
+        document.querySelectorAll(".vue-2d").forEach(e => e.classList.toggle("hidden", mode === "3d"));
+        document.querySelectorAll(".vue-3d").forEach(e => e.classList.toggle("hidden", mode !== "3d"));
+        document.querySelectorAll("#bascule-3d .bouton-vue").forEach(b => {
+            b.className = "bouton-vue px-3 py-1 rounded font-semibold " + (b.dataset.vue === mode ? "bg-blue-700 text-white" : "bg-gray-200 hover:bg-gray-300");
+        });
+        try { localStorage.setItem(CLE, mode); } catch (e) { /* stockage indisponible */ }
+    }
+    document.querySelectorAll("#bascule-3d .bouton-vue").forEach(b => b.addEventListener("click", () => vue(b.dataset.vue)));
+    let initial = "3d";
+    try { initial = localStorage.getItem(CLE) || "3d"; } catch (e) { /* stockage indisponible */ }
+    vue(initial);
+})();
+</script>
 <script>
 (function () {
     if (!window.Camembert3D || !Camembert3D.dessiner) { return; }
