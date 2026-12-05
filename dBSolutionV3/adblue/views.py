@@ -992,7 +992,7 @@ class AdBlueStatView(LoginRequiredMixin, TemplateView):
                 * Decimal("100")
                 / data["km"]
             )
-            for mois, data in stats_mois.items()
+            for mois, data in sorted(stats_mois.items(), key=lambda x: x[0])  # mois dans l'ordre chronologique
             if data["km"] > 0
         }
 
@@ -1002,7 +1002,7 @@ class AdBlueStatView(LoginRequiredMixin, TemplateView):
                 * Decimal("100")
                 / data["km"]
             )
-            for annee, data in stats_an.items()
+            for annee, data in sorted(stats_an.items(), key=lambda x: x[0])
             if data["km"] > 0
         }
 
