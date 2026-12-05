@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from django.shortcuts import render, get_object_or_404
 from django.shortcuts import  redirect
@@ -589,91 +590,144 @@ def liste_exemplaires_all(request):
     )
 
 
+def _intervalle_propose(modele):
+    """Intervalle d'entretien proposé d'après le(s) moteur(s) du modèle (le plus fréquent), sinon None."""
+    from collections import Counter
+    from .models import intervalle_entretien_valide
+    intervalles = Counter(
+        intervalle_entretien_valide(km) for km in
+        MoteurVoiture.objects.filter(voitures_modeles=modele).values_list("intervalle_km_entretien", flat=True) if km
+    )
+    return intervalles.most_common(1)[0][0] if intervalles else None
+
+
+def _creer_exemplaire(request, form, modele):
+    """Enregistre le véhicule (formulaire valide) pour le modèle choisi ; liaisons automatiques et messages."""
+    instance = form.save(commit=False)
+    annee = form.cleaned_data.get("annee_production")
+    instance.voiture_modele = modele
+    instance.voiture_marque = modele.voiture_marque
+    instance.societe = request.user.societe
+    instance.est_apres_2010 = bool(annee and annee > 2010)
+    instance.save()
+
+    # Moteur / boîte / embrayage : liés d'office si le modèle n'en a qu'un de compatible
+    for composant in lier_composants_uniques(instance):
+        messages.info(request, _("Lié automatiquement : %(composant)s") % {"composant": composant})
+    # Intervalle d'entretien : celui du moteur lié (si l'utilisateur n'a rien changé à la proposition)
+    moteurs = list(instance.moteurs.all()[:2])
+    if len(moteurs) == 1:
+        from .models import intervalle_entretien_valide
+        intervalle = intervalle_entretien_valide(moteurs[0].intervalle_km_entretien)
+        if intervalle and "kilometres_entretien" not in form.changed_data and intervalle != instance.kilometres_entretien:
+            instance.kilometres_entretien = intervalle
+            instance.save(update_fields=["kilometres_entretien"])
+
+    messages.success(request, _("Véhicule '%(vehicule)s' créé avec succès.") % {
+        "vehicule": f"{instance.voiture_marque} {instance.immatriculation}"})
+    return instance
+
+
 @login_required
 def ajouter_exemplaire_all(request, modele_id):
-
-    modele = get_object_or_404(
-        VoitureModele,
-        id=modele_id
-    )
+    """Ajout d'un véhicule depuis la fiche d'un modèle (modèle déjà choisi)."""
+    modele = get_object_or_404(VoitureModele, id=modele_id)
     marque = modele.voiture_marque
 
     if request.method == "POST":
-        form = VoitureExemplaireForm(
-            request.POST,
-            user=request.user
-        )
-
+        form = VoitureExemplaireForm(request.POST, user=request.user)
         if form.is_valid():
-            instance = form.save(commit=False)
-
-            annee = form.cleaned_data.get("annee_production")
-
-            instance.voiture_modele = modele
-            instance.voiture_marque = marque
-            instance.societe = request.user.societe
-            instance.est_apres_2010 = bool(
-                annee and annee > 2010
-            )
-
-            instance.save()
-
-            # Moteur / boîte / embrayage : liés d'office si le modèle n'en a qu'un de compatible
-            for composant in lier_composants_uniques(instance):
-                messages.info(request, _("Lié automatiquement : %(composant)s") % {"composant": composant})
-            # Intervalle d'entretien : celui du moteur lié (si l'utilisateur n'a rien changé à la proposition)
-            moteurs = list(instance.moteurs.all()[:2])
-            if len(moteurs) == 1:
-                from .models import intervalle_entretien_valide
-                intervalle = intervalle_entretien_valide(moteurs[0].intervalle_km_entretien)
-                if intervalle and "kilometres_entretien" not in form.changed_data and intervalle != instance.kilometres_entretien:
-                    instance.kilometres_entretien = intervalle
-                    instance.save(update_fields=["kilometres_entretien"])
-
-            messages.success(
-                request,
-                _("Véhicule '%(vehicule)s' créé avec succès.") % {
-                    "vehicule": (
-                        f"{instance.voiture_marque} "
-                        f"{instance.immatriculation}"
-                    )
-                }
-            )
-
-
+            _creer_exemplaire(request, form, modele)
             return redirect(
                 f"{reverse('voiture_exemplaire:voiture_exemplaire', kwargs={'modele_id': modele.id})}?saved=1"
             )
-
     else:
-        initial = {
-            "voiture_marque": marque,
-            "voiture_modele": modele,
-        }
-        # Intervalle d'entretien proposé d'après le(s) moteur(s) du modèle (le plus fréquent)
-        from collections import Counter
-        from .models import intervalle_entretien_valide
-        intervalles = Counter(
-            intervalle_entretien_valide(km) for km in
-            MoteurVoiture.objects.filter(voitures_modeles=modele)
-            .values_list("intervalle_km_entretien", flat=True) if km
-        )
-        if intervalles:
-            initial["kilometres_entretien"] = intervalles.most_common(1)[0][0]
-        form = VoitureExemplaireForm(
-            user=request.user,
-            initial=initial,
-        )
+        initial = {"voiture_marque": marque, "voiture_modele": modele}
+        intervalle = _intervalle_propose(modele)
+        if intervalle:
+            initial["kilometres_entretien"] = intervalle
+        form = VoitureExemplaireForm(user=request.user, initial=initial)
 
-    return render(
-        request,
-        "voiture_exemplaire/ajouter_exemplaire_all.html",
-        {
-            "form": form,
-            "modele": modele,
-            "marque": marque,
-        }
-    )
+    return render(request, "voiture_exemplaire/ajouter_exemplaire_all.html", {
+        "form": form,
+        "modele": modele,
+        "marque": marque,
+    })
+
+
+@login_required
+def ajouter_exemplaire(request):
+    """
+    Ajout d'un véhicule depuis la liste des véhicules : marque → modèle → génération → variante (référentiel des
+    modèles), puis les données du véhicule. ?modele=<id> : sélection préremplie.
+    """
+    if request.method == "POST":
+        form = VoitureExemplaireForm(request.POST, user=request.user, cascade=True)
+        if form.is_valid():
+            instance = _creer_exemplaire(request, form, form.cleaned_data["voiture_modele"])
+            return redirect("voiture_exemplaire:voiture_exemplaire_detail", exemplaire_id=instance.pk)
+        modele_choisi = form.cleaned_data.get("voiture_modele") if hasattr(form, "cleaned_data") else None
+    else:
+        initial = {}
+        modele_choisi = None
+        modele_id = request.GET.get("modele")
+        if modele_id:
+            try:
+                modele_choisi = VoitureModele.objects.select_related("voiture_marque").get(pk=modele_id)
+            except (VoitureModele.DoesNotExist, ValueError, ValidationError):
+                modele_choisi = None
+        if modele_choisi:
+            initial = {"voiture_marque": modele_choisi.voiture_marque, "voiture_modele": modele_choisi}
+            intervalle = _intervalle_propose(modele_choisi)
+            if intervalle:
+                initial["kilometres_entretien"] = intervalle
+        form = VoitureExemplaireForm(user=request.user, initial=initial, cascade=True)
+
+    return render(request, "voiture_exemplaire/ajouter_exemplaire.html", {
+        "form": form,
+        "modele_choisi": modele_choisi,
+    })
+
+
+@login_required
+def referentiel_modeles(request):
+    """
+    Modèles d'une marque (?marque=<id>) pour le formulaire d'ajout : modèle, génération, phase, variante, années,
+    portes, places, réservoir / batterie, moteurs compatibles et intervalle d'entretien proposé.
+    """
+    from collections import Counter
+    from .models import intervalle_entretien_valide
+    marque = request.GET.get("marque")
+    if not marque:
+        return JsonResponse({"modeles": []})
+    try:
+        qs = (VoitureModele.objects.filter(voiture_marque_id=marque)
+              .prefetch_related("moteurs").order_by("nom_modele", "annee_debut", "generation", "phase", "nom_variante"))
+        modeles = list(qs)
+    except (ValueError, ValidationError):
+        return JsonResponse({"modeles": []})
+    resultat = []
+    for m in modeles:
+        moteurs = list(m.moteurs.all())
+        intervalles = Counter(intervalle_entretien_valide(x.intervalle_km_entretien)
+                              for x in moteurs if x.intervalle_km_entretien)
+        resultat.append({
+            "id": str(m.pk),
+            "modele": (m.nom_modele or "").strip(),
+            "generation": (m.generation or "").strip(),
+            "phase": (m.phase or "").strip(),
+            "variante": (m.nom_variante or "").strip(),
+            "annee_debut": m.annee_debut, "annee_fin": m.annee_fin,
+            "mois_debut": m.mois_debut, "mois_fin": m.mois_fin,
+            "portes": m.get_nombre_portes_display() if m.nombre_portes else "",
+            "places": m.nbre_places,
+            "reservoir": float(m.taille_reservoir) if m.taille_reservoir else None,
+            "batterie": m.capacite_batterie,
+            "moteurs": [" ".join(str(x) for x in (mo.code_moteur, f"{mo.puissance_ch} ch" if mo.puissance_ch else "")
+                                 if x).strip() for mo in moteurs][:4],
+            "intervalle_entretien": intervalles.most_common(1)[0][0] if intervalles else None,
+        })
+    return JsonResponse({"modeles": resultat})
 
 
 

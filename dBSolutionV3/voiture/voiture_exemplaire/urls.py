@@ -27,6 +27,8 @@ urlpatterns = [
     path("modele/<uuid:id_modele>/", liste_exemplaires, name="liste_exemplaires"),
 
     path('exemplaires/', liste_exemplaires_all, name='liste_exemplaires_all'),
+    path('exemplaires/ajouter/', views.ajouter_exemplaire, name='ajouter_exemplaire'),
+    path('exemplaires/referentiel-modeles/', views.referentiel_modeles, name='referentiel_modeles'),
 
     path('exemplaire/<uuid:exemplaire_id>/lier-boite/',lier_boite_exemplaire,name='lier_boite_exemplaire'),
 

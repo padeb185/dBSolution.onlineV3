@@ -110,6 +110,8 @@ class VoitureExemplaireForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         self.user = kwargs.pop("user", None)
+        # cascade : marque → modèle → génération → variante choisis dans la page (voiture_modele en champ caché)
+        self.cascade = kwargs.pop("cascade", False)
         super().__init__(*args, **kwargs)
 
         self.fields["date_mise_en_circulation"].widget.format = "%Y-%m-%d"
@@ -124,6 +126,16 @@ class VoitureExemplaireForm(forms.ModelForm):
             champ.widget = SelectModeleParMarque(attrs=ancien.attrs, choices=ancien.choices)
             champ.widget.choices = champ.choices
             champ.widget.is_required = champ.required
+
+        if self.cascade:
+            from ..voiture_marque.models import VoitureMarque
+            self.fields["voiture_marque"].queryset = (VoitureMarque.objects.filter(modeles__isnull=False)
+                                                      .distinct().order_by("nom_marque"))
+            self.fields["voiture_marque"].required = True
+            self.fields["voiture_modele"].required = True
+            self.fields["voiture_modele"].widget = forms.HiddenInput()
+            self.fields["voiture_modele"].error_messages["required"] = _(
+                "Choisissez le modèle, la génération et la variante du véhicule.")
 
         # Plaques USA : État puis comté (liste filtrée par l'État, rechargée côté navigateur)
         if "comte_us" in self.fields:

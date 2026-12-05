@@ -85023,3 +85023,44 @@ msgstr ""
 #: particulier/templates/particulier/pdf_location.html
 msgid "Reste à payer par le locataire (au-delà de la retenue)"
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_exemplaire/forms.py
+msgid "Choisissez le modèle, la génération et la variante du véhicule."
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Choisissez la marque, le modèle, la génération et la variante, puis complétez les données du véhicule."
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Chargement des modèles…"
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Le modèle ou la variante n'existe pas encore ?"
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Données du véhicule"
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Génération non précisée"
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Aucun modèle pour cette marque : créez-le d’abord."
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Portes"
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Places"
+msgstr ""
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "aujourd’hui"
+msgstr ""
