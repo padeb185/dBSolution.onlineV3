@@ -40,8 +40,88 @@ class TypeRessortRappel(models.TextChoices):
     TENDER = "TENDER", _("Tender (double raideur)")
 
 
+class DiagonaleCross(models.TextChoices):
+    AVG_ARD = "AVG_ARD", _("AVG + ARD (cross classique)")
+    AVD_ARG = "AVD_ARG", _("AVD + ARG (wedge circuit ovale)")
+
+
 COINS = [("avg", _("AVG")), ("avd", _("AVD")), ("arg", _("ARG")), ("ard", _("ARD"))]
 COINS_AV = [("avg", _("AVG")), ("avd", _("AVD"))]
+G = Decimal("9.80665")
+DIAGONALES = {"AVG_ARD": (("avg", "ard"), ("avd", "arg")), "AVD_ARG": (("avd", "arg"), ("avg", "ard"))}
+
+
+def _q(x, pas="0.1"):
+    return Decimal(x).quantize(Decimal(pas), rounding=ROUND_HALF_UP)
+
+
+def calcul_pesee(v, avec_pilote=False, poids_pilote=None, cross_cible=None, diagonale="AVG_ARD",
+                 raideur_av=None, raideur_ar=None, levier_av=None, levier_ar=None):
+    """
+    Répartition des masses à partir des 4 poids de roue v = {"avg", "avd", "arg", "ard"} (kg) :
+    total, % avant / arrière, % gauche / droite, cross (diagonale choisie, en % et en kg), diagonale opposée,
+    écart à la cible et masse à faire passer d'une diagonale à l'autre.
+
+    Réglage de précharge estimé (« jacking ») : châssis supposé rigide, barres anti-roulis déconnectées ;
+    raideur à la roue = raideur du ressort × rapport de levier² ; monter la précharge d'un coin de δ (à la roue)
+    charge ce coin et le coin opposé en diagonale de F = δ × K et décharge les deux autres de F, avec
+    1/K = Σ 1/raideur à la roue des 4 coins (quatre ressorts en série). La diagonale gagne donc 2F.
+    Réglage au ressort (écrou de précharge) = δ × rapport de levier. Estimation : à vérifier par une nouvelle pesée.
+    """
+    if any(v.get(c) is None for c, _l in COINS):
+        return None
+    v = {c: Decimal(v[c]) for c, _l in COINS}
+    total = sum(v.values(), Decimal("0"))
+    if total <= 0:
+        return None
+
+    def pct(x):
+        return _q(x * 100 / total)
+
+    diag, opposee = DIAGONALES.get(diagonale or "AVG_ARD", DIAGONALES["AVG_ARD"])
+    cross_kg = v[diag[0]] + v[diag[1]]
+    oppose_kg = v[opposee[0]] + v[opposee[1]]
+    cross = pct(cross_kg)
+    res = {
+        "coins": v,
+        "total": total,
+        "avant": v["avg"] + v["avd"], "arriere": v["arg"] + v["ard"],
+        "gauche": v["avg"] + v["arg"], "droite": v["avd"] + v["ard"],
+        "pct_avant": pct(v["avg"] + v["avd"]), "pct_arriere": pct(v["arg"] + v["ard"]),
+        "pct_gauche": pct(v["avg"] + v["arg"]), "pct_droite": pct(v["avd"] + v["ard"]),
+        "diagonale": "+".join(c.upper() for c in diag), "diagonale_opposee": "+".join(c.upper() for c in opposee),
+        "cross": cross, "cross_oppose": pct(oppose_kg),
+        "cross_kg": cross_kg, "cross_oppose_kg": oppose_kg, "ecart_diagonales_kg": cross_kg - oppose_kg,
+        "sans_pilote": (total - Decimal(poids_pilote)) if avec_pilote and poids_pilote else None,
+        "cible": None, "ecart": None, "transfert_kg": None, "transfert_abs": None, "a_charger": "",
+        "a_la_cible": None, "reglage": None,
+    }
+    if cross_cible is None:
+        return res
+    cible = Decimal(cross_cible)
+    ecart = cross_kg * 100 / total - cible                   # calculé sur les valeurs exactes (pas arrondies)
+    transfert = _q(cible * total / 100 - cross_kg)          # > 0 : charger la diagonale du cross
+    res.update({"cible": cible, "ecart": _q(ecart), "transfert_kg": transfert, "transfert_abs": abs(transfert),
+                "a_la_cible": abs(ecart) < Decimal("0.15"),
+                "a_charger": " + ".join(c.upper() for c in (diag if transfert > 0 else opposee))})
+    if res["a_la_cible"] or not raideur_av or not raideur_ar:
+        return res
+    mr_av = Decimal(levier_av or 1)
+    mr_ar = Decimal(levier_ar or 1)
+    k_roue = {"av": Decimal(raideur_av) * mr_av * mr_av, "ar": Decimal(raideur_ar) * mr_ar * mr_ar}   # N/mm
+    if k_roue["av"] <= 0 or k_roue["ar"] <= 0:
+        return res
+    k = 1 / (2 / k_roue["av"] + 2 / k_roue["ar"])
+    force = abs(transfert) * G / 2                           # N à chaque roue
+    delta_roue = force / k                                   # mm, mesuré à la roue
+    charger = diag if transfert > 0 else opposee             # coins à monter (précharge +)
+    alleger = opposee if transfert > 0 else diag             # ou coins à descendre (précharge −)
+    res["reglage"] = {
+        "k_jacking": _q(k), "delta_roue": _q(delta_roue),
+        "ressort_av": _q(delta_roue * mr_av), "ressort_ar": _q(delta_roue * mr_ar),
+        "monter": [c.upper() for c in charger], "descendre": [c.upper() for c in alleger],
+    }
+    return res
 
 
 class GeometrieCourse(TechnicienMixin, models.Model):
@@ -261,6 +341,21 @@ class GeometrieCourse(TechnicienMixin, models.Model):
     pression_froid_avd = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True, verbose_name=_("Pression à froid AVD (bar)"))
     pression_froid_arg = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True, verbose_name=_("Pression à froid ARG (bar)"))
     pression_froid_ard = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True, verbose_name=_("Pression à froid ARD (bar)"))
+
+    # --- Cross : cible et données pour estimer le réglage de précharge ---
+    cross_diagonale = models.CharField(max_length=8, choices=DiagonaleCross.choices, default=DiagonaleCross.AVG_ARD,
+                                       verbose_name=_("Diagonale du cross"))
+    cross_cible = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True, default=Decimal("50.0"),
+                                      verbose_name=_("Cross cible (%)"),
+                                      help_text=_("50 % : voiture équilibrée en virage à gauche comme à droite."))
+    rapport_levier_av = models.DecimalField(max_digits=4, decimal_places=3, null=True, blank=True,
+                                            verbose_name=_("Rapport de levier AV"),
+                                            help_text=_("Débattement du ressort / débattement de la roue ; "
+                                                        "1 si le ressort agit directement sur la roue."))
+    rapport_levier_ar = models.DecimalField(max_digits=4, decimal_places=3, null=True, blank=True,
+                                            verbose_name=_("Rapport de levier AR"),
+                                            help_text=_("Débattement du ressort / débattement de la roue ; "
+                                                        "1 si le ressort agit directement sur la roue."))
 
     remarques = models.TextField(blank=True, verbose_name=_("Remarques de l'ingénieur"))
 
@@ -552,34 +647,18 @@ class GeometrieCourse(TechnicienMixin, models.Model):
     # ======================================================
     # PESÉE : répartitions et cross
     # ======================================================
+    def options_cross(self):
+        return {"cross_cible": self.cross_cible, "diagonale": self.cross_diagonale,
+                "raideur_av": self.ressort_raideur_av, "raideur_ar": self.ressort_raideur_ar,
+                "levier_av": self.rapport_levier_av, "levier_ar": self.rapport_levier_ar}
+
     def pesee(self, etat):
         """
-        Répartition des masses pour etat = "avant" ou "apres" (géométrie) :
-        total, % avant, % gauche, cross (AVG + ARD) et poids sans pilote.
+        Répartition des masses pour etat = "avant" ou "apres" (géométrie) : total, % avant, % gauche,
+        cross (diagonale choisie), écart à la cible, masse à transférer et précharge estimée.
         """
         v = {c: getattr(self, f"poids_{etat}_{c}") for c, _l in COINS}
-        if any(x is None for x in v.values()):
-            return None
-        total = sum(v.values(), Decimal("0"))
-        if total <= 0:
-            return None
-
-        def pct(x):
-            return (x * 100 / total).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-
-        sans_pilote = None
-        if self.pesee_avec_pilote and self.poids_pilote:
-            sans_pilote = total - self.poids_pilote
-        return {
-            "coins": v,
-            "total": total,
-            "avant": v["avg"] + v["avd"], "arriere": v["arg"] + v["ard"],
-            "gauche": v["avg"] + v["arg"], "droite": v["avd"] + v["ard"],
-            "pct_avant": pct(v["avg"] + v["avd"]), "pct_arriere": pct(v["arg"] + v["ard"]),
-            "pct_gauche": pct(v["avg"] + v["arg"]), "pct_droite": pct(v["avd"] + v["ard"]),
-            "cross": pct(v["avg"] + v["ard"]), "cross_oppose": pct(v["avd"] + v["arg"]),
-            "sans_pilote": sans_pilote,
-        }
+        return calcul_pesee(v, self.pesee_avec_pilote, self.poids_pilote, **self.options_cross())
 
     @property
     def pesee_avant(self):
@@ -598,7 +677,19 @@ class GeometrieCourse(TechnicienMixin, models.Model):
 
     @property
     def pesees_affichage(self):
-        return [(_("Avant géométrie"), self.pesee_avant), (_("Après géométrie"), self.pesee_apres)]
+        """Toutes les pesées dans l'ordre : avant géométrie, étapes, après géométrie."""
+        res = [(_("Avant géométrie"), self.pesee_avant)]
+        res += [(e.titre, e.pesee) for e in self.etapes_liste if e.pesee]
+        res.append((_("Après géométrie"), self.pesee_apres))
+        return res
+
+    @property
+    def etapes_liste(self):
+        if not self.pk:
+            return []
+        if not hasattr(self, "_etapes_cache"):
+            self._etapes_cache = list(self.etapes.all())
+        return self._etapes_cache
 
     @property
     def sections_fiche(self):
@@ -655,3 +746,102 @@ class GeometrieCourse(TechnicienMixin, models.Model):
         return (total_pieces + cout_main_oeuvre).quantize(
             Decimal("0.01"), rounding=ROUND_HALF_UP
         )
+
+
+
+class EtapeGeometrieCourse(models.Model):
+    """
+    Étape d'un contrôle de géométrie course : un passage de réglages (hauteur, carrossage, chasse, pincement,
+    précharge, amortisseurs) et/ou une pesée. Un contrôle peut compter autant d'étapes que nécessaire
+    (ex. pesée 1 → réglage des hauteurs → pesée 2 → correction du cross → pesée 3).
+    """
+    geometrie = models.ForeignKey(GeometrieCourse, on_delete=models.CASCADE, related_name="etapes",
+                                  verbose_name=_("Géométrie course"))
+    ordre = models.PositiveSmallIntegerField(default=1, verbose_name=_("Ordre"))
+    libelle = models.CharField(max_length=120, blank=True, verbose_name=_("Libellé de l'étape"),
+                               help_text=_("Ex. : réglage des hauteurs, correction du cross, pesée de contrôle…"))
+
+    # --- Pesée ---
+    poids_avg = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Poids AVG (kg)"))
+    poids_avd = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Poids AVD (kg)"))
+    poids_arg = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Poids ARG (kg)"))
+    poids_ard = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Poids ARD (kg)"))
+    pesee_avec_pilote = models.BooleanField(default=True, verbose_name=_("Pesée avec pilote (ou lest équivalent)"))
+    poids_pilote = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                       verbose_name=_("Poids du pilote équipé (kg)"),
+                                       help_text=_("Vide : celui de la fiche."))
+    carburant_litres = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                           verbose_name=_("Carburant à bord (L)"))
+
+    # --- Réglages et mesures après le passage ---
+    hauteur_avg = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Hauteur AVG (mm)"))
+    hauteur_avd = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Hauteur AVD (mm)"))
+    hauteur_arg = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Hauteur ARG (mm)"))
+    hauteur_ard = models.DecimalField(max_digits=6, decimal_places=1, null=True, blank=True, verbose_name=_("Hauteur ARD (mm)"))
+    carrossage_avg = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Carrossage AVG (°)"))
+    carrossage_avd = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Carrossage AVD (°)"))
+    carrossage_arg = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Carrossage ARG (°)"))
+    carrossage_ard = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Carrossage ARD (°)"))
+    chasse_avg = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Chasse AVG (°)"))
+    chasse_avd = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Chasse AVD (°)"))
+    pincement_avg = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Pincement AVG"))
+    pincement_avd = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Pincement AVD"))
+    pincement_arg = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Pincement ARG"))
+    pincement_ard = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True, verbose_name=_("Pincement ARD"))
+    precharge_avg = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True, verbose_name=_("Précharge AVG (mm)"))
+    precharge_avd = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True, verbose_name=_("Précharge AVD (mm)"))
+    precharge_arg = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True, verbose_name=_("Précharge ARG (mm)"))
+    precharge_ard = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True, verbose_name=_("Précharge ARD (mm)"))
+    compression_clics_avg = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression AVG (clics)"))
+    compression_clics_avd = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression AVD (clics)"))
+    compression_clics_arg = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression ARG (clics)"))
+    compression_clics_ard = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression ARD (clics)"))
+    compression_hv_clics_avg = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression haute vitesse AVG (clics)"))
+    compression_hv_clics_avd = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression haute vitesse AVD (clics)"))
+    compression_hv_clics_arg = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression haute vitesse ARG (clics)"))
+    compression_hv_clics_ard = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Compression haute vitesse ARD (clics)"))
+    detente_clics_avg = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Détente AVG (clics)"))
+    detente_clics_avd = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Détente AVD (clics)"))
+    detente_clics_arg = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Détente ARG (clics)"))
+    detente_clics_ard = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Détente ARD (clics)"))
+
+    remarques = models.TextField(blank=True, verbose_name=_("Remarques"))
+    created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Étape de réglage / pesée")
+        verbose_name_plural = _("Étapes de réglage / pesée")
+        ordering = ["ordre", "id"]
+
+    def __str__(self):
+        return self.titre
+
+    @property
+    def titre(self):
+        base = _("Étape %(n)s") % {"n": self.ordre}
+        return f"{base} – {self.libelle}" if self.libelle else base
+
+    @property
+    def pesee(self):
+        geo = self.geometrie
+        v = {c: getattr(self, f"poids_{c}") for c, _l in COINS}
+        return calcul_pesee(v, self.pesee_avec_pilote, self.poids_pilote or geo.poids_pilote, **geo.options_cross())
+
+    @property
+    def sections(self):
+        """Mesures et réglages saisis pour l'étape (sections vides omises)."""
+        unite_pincement = {"DEGRES": "°", "MINUTES": "′", "MM": "mm"}.get(self.geometrie.unite_pincement, "")
+        definitions = [
+            (_("Géométrie"), [_("Hauteur (mm)"), _("Carrossage (°)"), _("Pincement") + (f" ({unite_pincement})" if unite_pincement else "")],
+             ["hauteur", "carrossage", "pincement"], COINS),
+            (_("Chasse (°)"), [_("Chasse")], ["chasse"], COINS_AV),
+            (_("Précharge des ressorts (mm)"), [_("Précharge")], ["precharge"], COINS),
+            (_("Amortisseurs (clics)"), [_("Compression"), _("Compression HV"), _("Détente")],
+             ["compression_clics", "compression_hv_clics", "detente_clics"], COINS),
+        ]
+        res = []
+        for titre, entetes, bases, coins in definitions:
+            lignes = [{"coin": label, "valeurs": [getattr(self, f"{b}_{c}") for b in bases]} for c, label in coins]
+            if any(v is not None for l in lignes for v in l["valeurs"]):
+                res.append({"titre": titre, "entetes": entetes, "lignes": lignes})
+        return res

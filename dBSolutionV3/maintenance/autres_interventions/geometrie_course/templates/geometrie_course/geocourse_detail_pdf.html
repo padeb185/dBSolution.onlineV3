@@ -224,16 +224,34 @@
     </div>
 </div>
 
+{% if geo.cross_cible is not None %}<p style="margin:2px 0;"><span class="label">{% trans "Cross cible" %} :</span> {{ geo.cross_cible }} % · {{ geo.get_cross_diagonale_display }}</p>{% endif %}
 {% for titre, p in geo.pesees_affichage %}{% if p %}
 <div class="titre-fiche">{% trans "Répartition des masses" %} – {{ titre }}</div>
 <table class="kpi"><tr>
     <td><span class="v">{{ p.total }} kg</span><span class="l">{% trans "Total" %}</span></td>
     <td><span class="v">{{ p.pct_avant }} / {{ p.pct_arriere }} %</span><span class="l">{% trans "Avant / arrière" %}</span></td>
     <td><span class="v">{{ p.pct_gauche }} / {{ p.pct_droite }} %</span><span class="l">{% trans "Gauche / droite" %}</span></td>
-    <td class="cross"><span class="v">{{ p.cross }} %</span><span class="l">{% trans "Cross (AVG + ARD)" %}</span></td>
+    <td class="cross"><span class="v">{{ p.cross }} % ({{ p.cross_kg }} kg)</span><span class="l">{% trans "Cross" %} {{ p.diagonale }}</span></td>
+    <td><span class="v">{% if p.ecart is not None %}{% if p.ecart > 0 %}+{% endif %}{{ p.ecart }} pt · {{ p.transfert_abs }} kg{% else %}-{% endif %}</span><span class="l">{% trans "Écart à la cible" %}</span></td>
     <td><span class="v">{% if p.sans_pilote is not None %}{{ p.sans_pilote }} kg{% else %}-{% endif %}</span><span class="l">{% trans "Sans pilote" %}</span></td>
 </tr></table>
+{% if p.cible is not None and not p.a_la_cible %}<p style="margin:2px 0 6px 0;font-size:9px;">↳ {% include "geometrie_course/partials/_reglage_cross.html" %}</p>{% endif %}
 {% endif %}{% endfor %}
+
+{% if geo.etapes_liste %}
+<h2>{% trans "Étapes de réglage et pesées" %}</h2>
+{% for e in geo.etapes_liste %}
+<div class="titre-fiche">{{ e.titre }}</div>
+{% with p=e.pesee %}{% if p %}
+<p style="margin:2px 0;">AVG {{ p.coins.avg }} · AVD {{ p.coins.avd }} · ARG {{ p.coins.arg }} · ARD {{ p.coins.ard }} kg — {% trans "Total" %} {{ p.total }} kg · {% trans "Cross" %} {{ p.cross }} %{% if p.ecart is not None %} ({% if p.ecart > 0 %}+{% endif %}{{ p.ecart }} pt){% endif %}</p>
+{% endif %}{% endwith %}
+{% for sct in e.sections %}
+<table class="fiche"><thead><tr><th>{{ sct.titre }}</th>{% for h in sct.entetes %}<th style="text-align:right">{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for l in sct.lignes %}<tr><td class="coin">{{ l.coin }}</td>{% for v in l.valeurs %}<td class="n">{{ v|default_if_none:"-" }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+{% endfor %}
+{% if e.remarques %}<p style="margin:2px 0;font-style:italic;">{{ e.remarques|linebreaksbr }}</p>{% endif %}
+{% endfor %}
+{% endif %}
 
 <!-- ================= MESURES PAR COIN ================= -->
 

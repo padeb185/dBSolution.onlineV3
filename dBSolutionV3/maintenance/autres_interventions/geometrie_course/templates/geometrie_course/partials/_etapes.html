@@ -1,0 +1,50 @@
+{% load i18n %}
+<!-- ================= ÉTAPES : PLUSIEURS RÉGLAGES ET PESÉES ================= -->
+{% trans "Étapes de réglage et pesées" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="balance-pesee.png" titre=titre %}
+<p class="text-sm text-gray-600 mb-3">{% trans "Ajoutez autant d'étapes que nécessaire entre la mesure « avant » et la mesure « après » : par exemple pesée, réglage des hauteurs, nouvelle pesée, correction du cross… Chaque étape peut contenir une pesée, des réglages, ou les deux." %}</p>
+{{ etapes.management_form }}
+{% if etapes.non_form_errors %}<p class="text-red-600 text-sm">{{ etapes.non_form_errors|striptags }}</p>{% endif %}
+<div id="etapes-liste">
+    {% for ef in etapes %}
+        {% include "geometrie_course/partials/_etape_form.html" with numero=forloop.counter %}
+    {% endfor %}
+</div>
+<template id="etape-modele">
+    {% include "geometrie_course/partials/_etape_form.html" with ef=etapes.empty_form numero="__numero__" %}
+</template>
+<button type="button" id="etape-ajouter"
+        class="w-full border-2 border-dashed border-indigo-300 text-indigo-800 rounded-lg py-3 font-semibold hover:bg-indigo-50">
+    ＋ {% trans "Ajouter une étape (réglage / pesée)" %}
+</button>
+<script>
+(function () {
+    var liste = document.getElementById("etapes-liste");
+    var modele = document.getElementById("etape-modele");
+    var bouton = document.getElementById("etape-ajouter");
+    var total = document.getElementById("id_etapes-TOTAL_FORMS");
+    if (!liste || !modele || !bouton || !total) return;
+    function renumeroter() {
+        var n = 0;
+        liste.querySelectorAll(".etape-carte").forEach(function (c) {
+            var suppr = c.querySelector('input[name$="-DELETE"]');
+            c.style.opacity = suppr && suppr.checked ? "0.5" : "";
+            if (!(suppr && suppr.checked)) { n += 1; }
+            c.querySelector(".etape-numero").textContent = suppr && suppr.checked ? "—" : n;
+        });
+    }
+    bouton.addEventListener("click", function () {
+        var index = Number(total.value);
+        var html = modele.innerHTML.replace(/__prefix__/g, index).replace(/__numero__/g, index + 1);
+        liste.insertAdjacentHTML("beforeend", html);
+        total.value = index + 1;
+        renumeroter();
+        var cartes = liste.querySelectorAll(".etape-carte");
+        var nouvelle = cartes[cartes.length - 1];
+        nouvelle.scrollIntoView({behavior: "smooth", block: "start"});
+        if (window.GeoCourse) window.GeoCourse.maj();
+    });
+    liste.addEventListener("change", function (e) { if (e.target.name && e.target.name.slice(-7) === "-DELETE") renumeroter(); });
+    renumeroter();
+})();
+</script>

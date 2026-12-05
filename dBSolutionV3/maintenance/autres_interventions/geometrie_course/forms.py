@@ -8,7 +8,7 @@ from django.utils.translation import gettext_lazy as _
 from maindoeuvre.models import MainDoeuvre
 from maintenance.choices import RouesSerrageEtat
 
-from .models import COINS, COINS_AV, GeometrieCourse
+from .models import COINS, COINS_AV, EtapeGeometrieCourse, GeometrieCourse
 
 
 
@@ -151,6 +151,7 @@ class GeometrieCourseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
                 "ressort": [self[f"ressort_{x}_{e}"] for x in ("type", "marque", "raideur", "longueur")],
                 "rappel": [self[f"ressort_rappel_{x}_{e}"] for x in ("type", "raideur", "longueur")],
                 "barre": self[f"barre_antiroulis_{e}"],
+                "levier": self[f"rapport_levier_{e}"],
             }
             for e, titre in (("av", _("Essieu avant")), ("ar", _("Essieu arrière")))
         ]
@@ -225,3 +226,77 @@ class GeometrieCourseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
             self.save_m2m()
 
         return instance
+
+
+# ======================================================
+# ÉTAPES : plusieurs réglages et pesées sur un même contrôle
+# ======================================================
+class EtapeGeometrieCourseForm(forms.ModelForm):
+    class Meta:
+        model = EtapeGeometrieCourse
+        exclude = ["geometrie", "ordre", "created_at"]
+        widgets = {"remarques": forms.Textarea(attrs={"rows": 2})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for nom, champ in self.fields.items():
+            if isinstance(champ, forms.DecimalField):
+                champ.widget.attrs.setdefault("step", "0.01" if champ.decimal_places == 2 else "0.1")
+                champ.widget.attrs.setdefault("inputmode", "decimal")
+            elif isinstance(champ, forms.IntegerField):
+                champ.widget.attrs.update({"min": 0, "inputmode": "numeric"})
+        # Pesée en direct (JS) : repérage des champs de poids et du pilote
+        for c, _l in COINS:
+            self.fields[f"poids_{c}"].widget.attrs["data-poids"] = c
+        self.fields["poids_pilote"].widget.attrs["data-pilote"] = "1"
+        self.fields["pesee_avec_pilote"].widget.attrs["data-avec-pilote"] = "1"
+
+    def _grille(self, bases, entetes, coins=COINS):
+        return {"entetes": list(entetes), "coins": [
+            {"coin": label, "code": c, "champs": [(e, self[f"{b}_{c}"]) for e, b in zip(entetes, bases)]}
+            for c, label in coins]}
+
+    @property
+    def grille_pesee(self):
+        return self._grille(["poids"], [_("Poids (kg)")])
+
+    @property
+    def grille_geometrie(self):
+        return self._grille(["hauteur", "carrossage", "pincement"], [_("Hauteur (mm)"), _("Carrossage (°)"), _("Pincement")])
+
+    @property
+    def grille_chasse(self):
+        return self._grille(["chasse"], [_("Chasse (°)")], COINS_AV)
+
+    @property
+    def grille_precharge(self):
+        return self._grille(["precharge"], [_("Précharge (mm)")])
+
+    @property
+    def grille_amortisseurs(self):
+        return self._grille(["compression_clics", "compression_hv_clics", "detente_clics"],
+                            [_("Compression"), _("Compression HV"), _("Détente")])
+
+
+class BaseEtapeFormSet(forms.BaseInlineFormSet):
+    def save(self, commit=True):
+        """Ordre des étapes = ordre d'affichage dans le formulaire."""
+        instances = super().save(commit=False)
+        for obj in self.deleted_objects:
+            obj.delete()
+        ordre = 0
+        for f in self.forms:
+            if f in self.deleted_forms or not f.instance.pk and not f.has_changed():
+                continue
+            ordre += 1
+            f.instance.ordre = ordre
+            if commit:
+                f.instance.geometrie = self.instance
+                f.instance.save()
+        return instances
+
+
+EtapeFormSet = forms.inlineformset_factory(
+    GeometrieCourse, EtapeGeometrieCourse, form=EtapeGeometrieCourseForm, formset=BaseEtapeFormSet,
+    extra=0, can_delete=True,
+)

@@ -87618,3 +87618,266 @@ msgstr "Seats"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
 msgid "aujourd’hui"
 msgstr "today"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "AVG + ARD (cross classique)"
+msgstr "AVG + ARD (classic cross weight)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "AVD + ARG (wedge circuit ovale)"
+msgstr "AVD + ARG (oval track wedge)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Étape de réglage / pesée"
+msgstr "Setup / weighing step"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Étapes de réglage / pesée"
+msgstr "Setup / weighing steps"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Diagonale du cross"
+msgstr "Cross weight diagonal"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Cross cible (%)"
+msgstr "Target cross weight (%)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "50 % : voiture équilibrée en virage à gauche comme à droite."
+msgstr "50 %: car balanced in left-hand and right-hand corners."
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Rapport de levier AV"
+msgstr "Front motion ratio"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Débattement du ressort / débattement de la roue ; 1 si le ressort agit directement sur la roue."
+msgstr "Spring travel / wheel travel; 1 if the spring acts directly on the wheel."
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Rapport de levier AR"
+msgstr "Rear motion ratio"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Libellé de l'étape"
+msgstr "Step label"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Ex. : réglage des hauteurs, correction du cross, pesée de contrôle…"
+msgstr "E.g.: ride height adjustment, cross weight correction, check weighing…"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids AVG (kg)"
+msgstr "Weight AVG (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids AVD (kg)"
+msgstr "Weight AVD (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids ARG (kg)"
+msgstr "Weight ARG (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids ARD (kg)"
+msgstr "Weight ARD (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Vide : celui de la fiche."
+msgstr "Empty: the one on the sheet."
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur AVG (mm)"
+msgstr "Ride height AVG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur AVD (mm)"
+msgstr "Ride height AVD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur ARG (mm)"
+msgstr "Ride height ARG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur ARD (mm)"
+msgstr "Ride height ARD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage AVG (°)"
+msgstr "Camber AVG (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage AVD (°)"
+msgstr "Camber AVD (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage ARG (°)"
+msgstr "Camber ARG (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage ARD (°)"
+msgstr "Camber ARD (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse AVG (°)"
+msgstr "Caster AVG (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse AVD (°)"
+msgstr "Caster AVD (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement AVG"
+msgstr "Toe AVG"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement AVD"
+msgstr "Toe AVD"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement ARG"
+msgstr "Toe ARG"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement ARD"
+msgstr "Toe ARD"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge AVG (mm)"
+msgstr "Preload AVG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge AVD (mm)"
+msgstr "Preload AVD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge ARG (mm)"
+msgstr "Preload ARG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge ARD (mm)"
+msgstr "Preload ARD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+#, python-format
+msgid "Étape %(n)s"
+msgstr "Step %(n)s"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse (°)"
+msgstr "Caster (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge des ressorts (mm)"
+msgstr "Spring preload (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur (mm)"
+msgstr "Ride height (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage (°)"
+msgstr "Camber (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge"
+msgstr "Preload"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py
+msgid "Poids (kg)"
+msgstr "Weight (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py
+msgid "Précharge (mm)"
+msgstr "Preload (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Réglage de précharge estimé à partir des raideurs de ressort et des rapports de levier (section Ressorts), barres anti-roulis déconnectées : à confirmer par une nouvelle pesée."
+msgstr "Preload adjustment estimated from the spring rates and motion ratios (Springs section), anti-roll bars disconnected: confirm with a new weighing."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "Monter la précharge de %(coins)s"
+msgstr "Raise the preload on %(coins)s"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "ou baisser celle de %(coins)s"
+msgstr "or lower it on %(coins)s"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Cross à la cible."
+msgstr "Cross weight on target."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "Charger la diagonale %(d)s de %(kg)s kg."
+msgstr "Add %(kg)s kg to the %(d)s diagonal."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Indiquez les raideurs des ressorts AV et AR pour estimer le réglage de précharge."
+msgstr "Enter the front and rear spring rates to estimate the preload adjustment."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr "by about %(av)s mm on a front corner or %(ar)s mm on a rear corner (at the spring), or half on each of the two corners of the diagonal."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_kpi_pesee.html
+msgid "Cross"
+msgstr "Cross weight"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_kpi_pesee.html
+msgid "Écart à la cible / à transférer"
+msgstr "Deviation from target / to transfer"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Étapes de réglage et pesées"
+msgstr "Setup steps and weighings"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html
+msgid "Ajoutez autant d'étapes que nécessaire entre la mesure « avant » et la mesure « après » : par exemple pesée, réglage des hauteurs, nouvelle pesée, correction du cross… Chaque étape peut contenir une pesée, des réglages, ou les deux."
+msgstr "Add as many steps as needed between the 'before' and 'after' measurements: for example weighing, ride height adjustment, new weighing, cross weight correction… Each step can contain a weighing, settings, or both."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html
+msgid "Ajouter une étape (réglage / pesée)"
+msgstr "Add a step (setup / weighing)"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Étape"
+msgstr "Step"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Supprimer l'étape"
+msgstr "Delete the step"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Pesée"
+msgstr "Weighing"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Réglages de l'étape (géométrie, précharge, amortisseurs)"
+msgstr "Step settings (alignment, preload, dampers)"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html
+#, python-format
+msgid "Monter la précharge de %(m)s ou baisser celle de %(b)s d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr "Raise the preload on %(m)s or lower it on %(b)s by about %(av)s mm on a front corner or %(ar)s mm on a rear corner (at the spring), or half on each of the two corners of the diagonal."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Écart à la cible"
+msgstr "Deviation from target"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Réglage de précharge estimé (châssis rigide, barres anti-roulis déconnectées) : à confirmer par une nouvelle pesée."
+msgstr "Estimated preload adjustment (rigid chassis, anti-roll bars disconnected): confirm with a new weighing."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Rapport de levier"
+msgstr "Motion ratio"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
+msgid "Cross cible"
+msgstr "Target cross weight"

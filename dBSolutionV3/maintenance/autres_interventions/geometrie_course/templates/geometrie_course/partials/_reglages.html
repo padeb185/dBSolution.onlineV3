@@ -16,20 +16,16 @@
 {% include "geometrie_course/partials/titre_section.html" with icone="balance-pesee.png" titre=titre %}
 {% include "geometrie_course/partials/_coins.html" with grille=form.grille_pesee unite=_("Poids en kg") %}
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.cross_diagonale %}
+    {% include "geometrie_course/partials/champ.html" with field=form.cross_cible %}
+</div>
+<div class="grid grid-cols-1 gap-3 mb-2">
     {% for etat, titre_etat in form.etats_pesee %}
-    <div class="rounded-lg border border-gray-200 bg-white p-3" id="pesee-{{ etat }}">
-        <p class="font-semibold mb-2">{{ titre_etat }}</p>
-        <div class="grid grid-cols-3 gap-2 text-center text-sm">
-            <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Total" %}</span><span data-r="total" class="font-bold tabular-nums">—</span></div>
-            <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Avant / arrière" %}</span><span data-r="av" class="font-bold tabular-nums">—</span></div>
-            <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Gauche / droite" %}</span><span data-r="g" class="font-bold tabular-nums">—</span></div>
-            <div class="rounded bg-orange-50 border border-orange-200 p-2 col-span-2"><span class="block text-xs text-orange-700">{% trans "Cross (AVG + ARD)" %}</span><span data-r="cross" class="font-bold text-orange-700 tabular-nums">—</span></div>
-            <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Sans pilote" %}</span><span data-r="sp" class="font-bold tabular-nums">—</span></div>
-        </div>
-    </div>
+    {% with "pesee-"|add:etat as id_bloc %}{% include "geometrie_course/partials/_kpi_pesee.html" with titre_bloc=titre_etat %}{% endwith %}
     {% endfor %}
 </div>
+<p class="text-xs text-gray-500 mb-2">{% trans "Réglage de précharge estimé à partir des raideurs de ressort et des rapports de levier (section Ressorts), barres anti-roulis déconnectées : à confirmer par une nouvelle pesée." %}</p>
 
 <!-- ================= HAUTEUR DE CAISSE ================= -->
 {% trans "Hauteur de caisse" as titre %}
@@ -79,6 +75,7 @@
         </p>
         {% for field in essieu.rappel %}{% include "geometrie_course/partials/champ.html" %}{% endfor %}
         {% include "geometrie_course/partials/champ.html" with field=essieu.barre %}
+        {% include "geometrie_course/partials/champ.html" with field=essieu.levier %}
     </div>
     {% endfor %}
 </div>
@@ -93,33 +90,84 @@
 {% include "geometrie_course/partials/titre_section.html" with icone="geometrie-course.png" titre=titre %}
 {% include "geometrie_course/partials/champ.html" with field=form.remarques %}
 
+{% if etapes %}{% include "geometrie_course/partials/_etapes.html" %}{% endif %}
+
 <script>
-(function () {
-    // Pesée : total, répartitions et cross calculés en direct
+/* Pesée : total, répartitions, cross, écart à la cible et précharge estimée (même calcul que models.calcul_pesee) */
+window.GeoCourse = (function () {
     var COINS = ["avg", "avd", "arg", "ard"];
-    function n(id) { var e = document.getElementById(id); if (!e) return NaN; var v = String(e.value).replace(",", "."); return v === "" ? NaN : Number(v); }
+    var DIAG = {AVG_ARD: [["avg", "ard"], ["avd", "arg"]], AVD_ARG: [["avd", "arg"], ["avg", "ard"]]};
+    var T = {
+        monter: "{% trans "Monter la précharge de %(coins)s" as t_monter %}{{ t_monter|escapejs }}",
+        descendre: "{% trans "ou baisser celle de %(coins)s" as t_descendre %}{{ t_descendre|escapejs }}",
+        av: "{% trans "AV" as t_av %}{{ t_av|escapejs }}", ar: "{% trans "AR" as t_ar %}{{ t_ar|escapejs }}",
+        ou: "{% trans "ou" as t_ou %}{{ t_ou|escapejs }}",
+        cible: "{% trans "Cross à la cible." as t_cible %}{{ t_cible|escapejs }}",
+        ajouter: "{% trans "Charger la diagonale %(d)s de %(kg)s kg." as t_ajouter %}{{ t_ajouter|escapejs }}",
+        sansRaideur: "{% trans "Indiquez les raideurs des ressorts AV et AR pour estimer le réglage de précharge." as t_sansRaideur %}{{ t_sansRaideur|escapejs }}",
+        parCoin: "{% trans "d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale." as t_parCoin %}{{ t_parCoin|escapejs }}"
+    };
+    function nombre(el) { if (!el) return NaN; var v = String(el.value).replace(",", "."); return v === "" ? NaN : Number(v); }
+    function id(x) { return document.getElementById(x); }
     function f(x, d) { return x.toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d}); }
-    function maj() {
-        ["avant", "apres"].forEach(function (etat) {
-            var bloc = document.getElementById("pesee-" + etat);
-            if (!bloc) return;
-            var v = {}; COINS.forEach(function (c) { v[c] = n("id_poids_" + etat + "_" + c); });
-            var ok = COINS.every(function (c) { return !isNaN(v[c]); });
-            var total = ok ? v.avg + v.avd + v.arg + v.ard : 0;
-            function set(k, t) { bloc.querySelector('[data-r="' + k + '"]').textContent = t; }
-            if (!ok || total <= 0) { ["total", "av", "g", "cross", "sp"].forEach(function (k) { set(k, "—"); }); return; }
-            var p = function (x) { return f(x * 100 / total, 1) + " %"; };
-            set("total", f(total, 1) + " kg");
-            set("av", p(v.avg + v.avd) + " / " + p(v.arg + v.ard));
-            set("g", p(v.avg + v.arg) + " / " + p(v.avd + v.ard));
-            set("cross", p(v.avg + v.ard));
-            var pilote = n("id_poids_pilote"), avec = document.getElementById("id_pesee_avec_pilote");
-            set("sp", (avec && avec.checked && !isNaN(pilote)) ? f(total - pilote, 1) + " kg" : "—");
-        });
+    function options() {
+        return {
+            diag: (id("id_cross_diagonale") || {}).value || "AVG_ARD",
+            cible: nombre(id("id_cross_cible")),
+            kAv: nombre(id("id_ressort_raideur_av")), kAr: nombre(id("id_ressort_raideur_ar")),
+            mrAv: nombre(id("id_rapport_levier_av")), mrAr: nombre(id("id_rapport_levier_ar")),
+            pilote: nombre(id("id_poids_pilote"))
+        };
     }
-    document.querySelectorAll('input[id^="id_poids_"], #id_pesee_avec_pilote').forEach(function (e) {
-        e.addEventListener("input", maj); e.addEventListener("change", maj);
-    });
-    maj();
+    function afficher(bloc, v, avecPilote, pilote) {
+        if (!bloc) return;
+        function set(k, t) { var e = bloc.querySelector('[data-r="' + k + '"]'); if (e) e.textContent = t; }
+        var o = options();
+        var ok = COINS.every(function (c) { return !isNaN(v[c]); });
+        var total = ok ? v.avg + v.avd + v.arg + v.ard : 0;
+        if (!ok || total <= 0) { ["total", "av", "g", "cross", "sp", "ecart", "reglage", "diag"].forEach(function (k) { set(k, k === "reglage" || k === "diag" ? "" : "—"); }); return; }
+        var p = function (x) { return f(x * 100 / total, 1) + " %"; };
+        var d = DIAG[o.diag] || DIAG.AVG_ARD, cKg = v[d[0][0]] + v[d[0][1]];
+        var cross = Math.round(cKg * 1000 / total) / 10;
+        set("total", f(total, 1) + " kg");
+        set("av", p(v.avg + v.avd) + " / " + p(v.arg + v.ard));
+        set("g", p(v.avg + v.arg) + " / " + p(v.avd + v.ard));
+        set("diag", "(" + d[0].join(" + ").toUpperCase() + ")");
+        set("cross", f(cross, 1) + " % · " + f(cKg, 1) + " kg");
+        pilote = isNaN(pilote) ? o.pilote : pilote;
+        set("sp", (avecPilote && !isNaN(pilote)) ? f(total - pilote, 1) + " kg" : "—");
+        if (isNaN(o.cible)) { set("ecart", "—"); set("reglage", ""); return; }
+        var ecart = cKg * 100 / total - o.cible, transfert = Math.round((o.cible * total / 100 - cKg) * 10) / 10;
+        set("ecart", (ecart > 0 ? "+" : "") + f(ecart, 1) + " pt · " + f(Math.abs(transfert), 1) + " kg");
+        if (Math.abs(ecart) < 0.15) { set("reglage", T.cible); return; }
+        var charger = transfert > 0 ? d[0] : d[1], alleger = transfert > 0 ? d[1] : d[0];
+        var texte = T.ajouter.replace("%(d)s", charger.join(" + ").toUpperCase()).replace("%(kg)s", f(Math.abs(transfert), 1));
+        if (isNaN(o.kAv) || isNaN(o.kAr) || o.kAv <= 0 || o.kAr <= 0) { set("reglage", texte + " " + T.sansRaideur); return; }
+        var mrAv = isNaN(o.mrAv) ? 1 : o.mrAv, mrAr = isNaN(o.mrAr) ? 1 : o.mrAr;
+        var kRoueAv = o.kAv * mrAv * mrAv, kRoueAr = o.kAr * mrAr * mrAr;
+        var K = 1 / (2 / kRoueAv + 2 / kRoueAr), force = Math.abs(transfert) * 9.80665 / 2, delta = force / K;
+        var maj = function (l) { return l.map(function (c) { return c.toUpperCase(); }).join(" " + T.ou + " "); };
+        set("reglage", texte + " " + T.monter.replace("%(coins)s", maj(charger)) + " "
+            + T.descendre.replace("%(coins)s", maj(alleger)) + " "
+            + T.parCoin.replace("%(av)s", f(delta * mrAv, 1)).replace("%(ar)s", f(delta * mrAr, 1)));
+    }
+    function majFiche() {
+        ["avant", "apres"].forEach(function (etat) {
+            var v = {}; COINS.forEach(function (c) { v[c] = nombre(id("id_poids_" + etat + "_" + c)); });
+            var avec = id("id_pesee_avec_pilote");
+            afficher(id("pesee-" + etat), v, avec && avec.checked, NaN);
+        });
+        document.querySelectorAll(".etape-pesee").forEach(majEtape);
+    }
+    function majEtape(carte) {
+        var v = {}; COINS.forEach(function (c) { v[c] = nombre(carte.querySelector('[data-poids="' + c + '"]')); });
+        var avec = carte.querySelector("[data-avec-pilote]");
+        afficher(carte.querySelector(".bloc-pesee"), v, avec && avec.checked, nombre(carte.querySelector("[data-pilote]")));
+    }
+    document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("form")) majFiche(); });
+    document.addEventListener("change", function (e) { if (e.target.closest && e.target.closest("form")) majFiche(); });
+    document.addEventListener("DOMContentLoaded", majFiche);
+    majFiche();
+    return {maj: majFiche};
 })();
 </script>

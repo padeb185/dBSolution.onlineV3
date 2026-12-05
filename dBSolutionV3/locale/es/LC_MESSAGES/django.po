@@ -88007,3 +88007,266 @@ msgstr "Plazas"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
 msgid "aujourd’hui"
 msgstr "hoy"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "AVG + ARD (cross classique)"
+msgstr "AVG + ARD (cross clásico)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "AVD + ARG (wedge circuit ovale)"
+msgstr "AVD + ARG (wedge circuito oval)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Étape de réglage / pesée"
+msgstr "Etapa de reglaje / pesaje"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Étapes de réglage / pesée"
+msgstr "Etapas de reglaje / pesaje"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Diagonale du cross"
+msgstr "Diagonal del cross"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Cross cible (%)"
+msgstr "Cross objetivo (%)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "50 % : voiture équilibrée en virage à gauche comme à droite."
+msgstr "50 %: coche equilibrado en curvas a izquierda y derecha."
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Rapport de levier AV"
+msgstr "Relación de palanca delantera"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Débattement du ressort / débattement de la roue ; 1 si le ressort agit directement sur la roue."
+msgstr "Recorrido del muelle / recorrido de la rueda; 1 si el muelle actúa directamente sobre la rueda."
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Rapport de levier AR"
+msgstr "Relación de palanca trasera"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Libellé de l'étape"
+msgstr "Nombre de la etapa"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Ex. : réglage des hauteurs, correction du cross, pesée de contrôle…"
+msgstr "Ej.: reglaje de alturas, corrección del cross, pesaje de control…"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids AVG (kg)"
+msgstr "Peso AVG (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids AVD (kg)"
+msgstr "Peso AVD (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids ARG (kg)"
+msgstr "Peso ARG (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids ARD (kg)"
+msgstr "Peso ARD (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Vide : celui de la fiche."
+msgstr "Vacío: el de la ficha."
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur AVG (mm)"
+msgstr "Altura AVG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur AVD (mm)"
+msgstr "Altura AVD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur ARG (mm)"
+msgstr "Altura ARG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur ARD (mm)"
+msgstr "Altura ARD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage AVG (°)"
+msgstr "Caída AVG (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage AVD (°)"
+msgstr "Caída AVD (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage ARG (°)"
+msgstr "Caída ARG (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage ARD (°)"
+msgstr "Caída ARD (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse AVG (°)"
+msgstr "Avance AVG (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse AVD (°)"
+msgstr "Avance AVD (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement AVG"
+msgstr "Convergencia AVG"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement AVD"
+msgstr "Convergencia AVD"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement ARG"
+msgstr "Convergencia ARG"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement ARD"
+msgstr "Convergencia ARD"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge AVG (mm)"
+msgstr "Precarga AVG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge AVD (mm)"
+msgstr "Precarga AVD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge ARG (mm)"
+msgstr "Precarga ARG (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge ARD (mm)"
+msgstr "Precarga ARD (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+#, python-format
+msgid "Étape %(n)s"
+msgstr "Etapa %(n)s"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse (°)"
+msgstr "Avance (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge des ressorts (mm)"
+msgstr "Precarga de los muelles (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur (mm)"
+msgstr "Altura (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage (°)"
+msgstr "Caída (°)"
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge"
+msgstr "Precarga"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py
+msgid "Poids (kg)"
+msgstr "Peso (kg)"
+
+#: maintenance/autres_interventions/geometrie_course/forms.py
+msgid "Précharge (mm)"
+msgstr "Precarga (mm)"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Réglage de précharge estimé à partir des raideurs de ressort et des rapports de levier (section Ressorts), barres anti-roulis déconnectées : à confirmer par une nouvelle pesée."
+msgstr "Reglaje de precarga estimado a partir de las durezas de muelle y las relaciones de palanca (sección Muelles), barras estabilizadoras desconectadas: a confirmar con un nuevo pesaje."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "Monter la précharge de %(coins)s"
+msgstr "Aumentar la precarga de %(coins)s"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "ou baisser celle de %(coins)s"
+msgstr "o reducir la de %(coins)s"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Cross à la cible."
+msgstr "Cross en el objetivo."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "Charger la diagonale %(d)s de %(kg)s kg."
+msgstr "Cargar la diagonal %(d)s con %(kg)s kg."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Indiquez les raideurs des ressorts AV et AR pour estimer le réglage de précharge."
+msgstr "Indique las durezas de muelle delanteras y traseras para estimar el reglaje de precarga."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr "unos %(av)s mm en una esquina delantera o %(ar)s mm en una esquina trasera (en el muelle), o la mitad en cada una de las dos esquinas de la diagonal."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_kpi_pesee.html
+msgid "Cross"
+msgstr "Cross"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_kpi_pesee.html
+msgid "Écart à la cible / à transférer"
+msgstr "Desviación del objetivo / a transferir"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Étapes de réglage et pesées"
+msgstr "Etapas de reglaje y pesajes"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html
+msgid "Ajoutez autant d'étapes que nécessaire entre la mesure « avant » et la mesure « après » : par exemple pesée, réglage des hauteurs, nouvelle pesée, correction du cross… Chaque étape peut contenir une pesée, des réglages, ou les deux."
+msgstr "Añada tantas etapas como necesite entre la medición «antes» y la medición «después»: por ejemplo pesaje, reglaje de alturas, nuevo pesaje, corrección del cross… Cada etapa puede contener un pesaje, reglajes o ambos."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html
+msgid "Ajouter une étape (réglage / pesée)"
+msgstr "Añadir una etapa (reglaje / pesaje)"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Étape"
+msgstr "Etapa"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Supprimer l'étape"
+msgstr "Eliminar la etapa"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Pesée"
+msgstr "Pesaje"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Réglages de l'étape (géométrie, précharge, amortisseurs)"
+msgstr "Reglajes de la etapa (geometría, precarga, amortiguadores)"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html
+#, python-format
+msgid "Monter la précharge de %(m)s ou baisser celle de %(b)s d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr "Aumentar la precarga de %(m)s o reducir la de %(b)s unos %(av)s mm en una esquina delantera o %(ar)s mm en una esquina trasera (en el muelle), o la mitad en cada una de las dos esquinas de la diagonal."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Écart à la cible"
+msgstr "Desviación del objetivo"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Réglage de précharge estimé (châssis rigide, barres anti-roulis déconnectées) : à confirmer par une nouvelle pesée."
+msgstr "Reglaje de precarga estimado (chasis rígido, barras estabilizadoras desconectadas): a confirmar con un nuevo pesaje."
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Rapport de levier"
+msgstr "Relación de palanca"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
+msgid "Cross cible"
+msgstr "Cross objetivo"

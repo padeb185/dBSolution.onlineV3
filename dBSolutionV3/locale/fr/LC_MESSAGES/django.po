@@ -85064,3 +85064,266 @@ msgstr ""
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
 msgid "aujourd’hui"
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "AVG + ARD (cross classique)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "AVD + ARG (wedge circuit ovale)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Étape de réglage / pesée"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Étapes de réglage / pesée"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Diagonale du cross"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Cross cible (%)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "50 % : voiture équilibrée en virage à gauche comme à droite."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Rapport de levier AV"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Débattement du ressort / débattement de la roue ; 1 si le ressort agit directement sur la roue."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Rapport de levier AR"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Libellé de l'étape"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Ex. : réglage des hauteurs, correction du cross, pesée de contrôle…"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids AVG (kg)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids AVD (kg)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids ARG (kg)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Poids ARD (kg)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Vide : celui de la fiche."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur AVG (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur AVD (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur ARG (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur ARD (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage AVG (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage AVD (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage ARG (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage ARD (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse AVG (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse AVD (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement AVG"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement AVD"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement ARG"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Pincement ARD"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge AVG (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge AVD (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge ARG (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge ARD (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+#, python-format
+msgid "Étape %(n)s"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Chasse (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge des ressorts (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Hauteur (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/forms.py maintenance/autres_interventions/geometrie_course/models.py
+msgid "Carrossage (°)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/models.py
+msgid "Précharge"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/forms.py
+msgid "Poids (kg)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/forms.py
+msgid "Précharge (mm)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Réglage de précharge estimé à partir des raideurs de ressort et des rapports de levier (section Ressorts), barres anti-roulis déconnectées : à confirmer par une nouvelle pesée."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "Monter la précharge de %(coins)s"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "ou baisser celle de %(coins)s"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Cross à la cible."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "Charger la diagonale %(d)s de %(kg)s kg."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+msgid "Indiquez les raideurs des ressorts AV et AR pour estimer le réglage de précharge."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglages.html
+#, python-format
+msgid "d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_kpi_pesee.html
+msgid "Cross"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_kpi_pesee.html
+msgid "Écart à la cible / à transférer"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Étapes de réglage et pesées"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html
+msgid "Ajoutez autant d'étapes que nécessaire entre la mesure « avant » et la mesure « après » : par exemple pesée, réglage des hauteurs, nouvelle pesée, correction du cross… Chaque étape peut contenir une pesée, des réglages, ou les deux."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etapes.html
+msgid "Ajouter une étape (réglage / pesée)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Étape"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Supprimer l'étape"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Pesée"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_etape_form.html
+msgid "Réglages de l'étape (géométrie, précharge, amortisseurs)"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_reglage_cross.html
+#, python-format
+msgid "Monter la précharge de %(m)s ou baisser celle de %(b)s d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Écart à la cible"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Réglage de précharge estimé (châssis rigide, barres anti-roulis déconnectées) : à confirmer par une nouvelle pesée."
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/partials/_fiche_detail.html
+msgid "Rapport de levier"
+msgstr ""
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
+msgid "Cross cible"
+msgstr ""

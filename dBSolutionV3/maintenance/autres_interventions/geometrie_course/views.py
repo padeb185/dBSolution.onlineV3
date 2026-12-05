@@ -20,7 +20,7 @@ from maintenance.models import Maintenance
 from utilisateurs.models import UserLog
 from voiture.voiture_exemplaire.models import VoitureExemplaire
 
-from .forms import GeometrieCourseForm
+from .forms import EtapeFormSet, GeometrieCourseForm
 from .models import GeometrieCourse
 
 
@@ -116,8 +116,9 @@ def geocourse_check_view(request, exemplaire_id):
     # =========================
     if request.method == "POST":
         form = GeometrieCourseForm(request.POST, user=request.user, exemplaire=exemplaire)
+        etapes = EtapeFormSet(request.POST, instance=GeometrieCourse(), prefix="etapes")
 
-        if form.is_valid():
+        if form.is_valid() and etapes.is_valid():
             try:
                 with transaction.atomic():
                     km = form.cleaned_data.get("kilometrage_geometrie")
@@ -185,6 +186,10 @@ def geocourse_check_view(request, exemplaire_id):
                     # à jour le véhicule.
                     geo.kilometres_chassis = ancien_kilometrage
                     geo.save()
+
+                    # Étapes de réglage / pesée
+                    etapes.instance = geo
+                    etapes.save()
 
                     if km is not None:
 
@@ -255,12 +260,14 @@ def geocourse_check_view(request, exemplaire_id):
         geo.assign_technicien(request.user)
 
         form = GeometrieCourseForm(instance=geo, user=request.user, exemplaire=exemplaire)
+        etapes = EtapeFormSet(instance=GeometrieCourse(), prefix="etapes")
 
     return render(request, "geometrie_course/geocourse_check.html", {
         "exemplaire": exemplaire,
         "immatriculation": exemplaire.immatriculation,
         "maintenance": maintenance,
         "form": form,
+        "etapes": etapes,
         "now": timezone.now(),
     })
 
@@ -272,7 +279,7 @@ def geocourse_check_view(request, exemplaire_id):
 @login_required
 def geocourse_detail_view(request, geo_id):
     geo = get_object_or_404(
-        _geos_du_tenant(request).select_related("voiture_exemplaire", "main_oeuvre"),
+        _geos_du_tenant(request).select_related("voiture_exemplaire", "main_oeuvre").prefetch_related("etapes"),
         id=geo_id,
     )
 
@@ -306,8 +313,9 @@ def modifier_geocourse_view(request, geo_id):
             user=request.user,
             exemplaire=exemplaire,
         )
+        etapes = EtapeFormSet(request.POST, instance=geo, prefix="etapes")
 
-        if form.is_valid():
+        if form.is_valid() and etapes.is_valid():
             try:
                 with transaction.atomic():
                     km = form.cleaned_data.get("kilometrage_geometrie")
@@ -330,8 +338,9 @@ def modifier_geocourse_view(request, geo_id):
                     geo.kilometrage_variation = (km - km_avant) if km is not None else 0
                     geo.assign_technicien(request.user)
 
-                    # Mise à jour du véhicule
-                    if km is not None:
+                    # Mise à jour du véhicule : seulement si le kilométrage du contrôle dépasse celui du
+                    # véhicule (modifier un ancien contrôle ne doit pas faire reculer le compteur)
+                    if km is not None and km > (exemplaire.kilometres_chassis or 0):
                         exemplaire.kilometres_chassis = km
                         exemplaire.date_derniere_intervention = (
                             timezone.localtime(timezone.now()).date()
@@ -341,6 +350,8 @@ def modifier_geocourse_view(request, geo_id):
 
                     geo.save()
                     form.save_m2m()
+                    etapes.instance = geo
+                    etapes.save()
 
                     ACTION_MODIFICATION_GEO_COURSE = gettext_noop("Modification de la géométrie course")
                     UserLog.objects.create(
@@ -362,9 +373,11 @@ def modifier_geocourse_view(request, geo_id):
 
     else:
         form = GeometrieCourseForm(instance=geo, user=request.user, exemplaire=exemplaire)
+        etapes = EtapeFormSet(instance=geo, prefix="etapes")
 
     return render(request, "geometrie_course/modifier_geocourse.html", {
         "form": form,
+        "etapes": etapes,
         "geo": geo,
         "exemplaire": exemplaire,
     })
@@ -451,7 +464,7 @@ def geocourse_pdf_view(request, geo_id):
             "tech_technicien",
             "tech_societe",
             "main_oeuvre",
-        ),
+        ).prefetch_related("etapes"),
         id=geo_id,
     )
     rapport = geo.generer_rapport_remplacement()
