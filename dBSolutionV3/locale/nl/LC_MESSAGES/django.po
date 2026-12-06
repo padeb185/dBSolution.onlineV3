@@ -88323,3 +88323,124 @@ msgstr "Hefboomverhouding"
 #: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
 msgid "Cross cible"
 msgstr "Doel-cross"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plateforme"
+msgstr "Platform"
+
+#: particulier/models.py
+msgid "Clients directs"
+msgstr "Rechtstreekse klanten"
+
+#: particulier/models.py
+msgid "Autre plateforme"
+msgstr "Ander platform"
+
+#: particulier/models.py
+msgid "Nombre de courses"
+msgstr "Aantal ritten"
+
+#: particulier/models.py
+msgid "Montant des courses (brut)"
+msgstr "Ritprijzen (bruto)"
+
+#: particulier/models.py
+msgid "Commission de la plateforme"
+msgstr "Commissie van het platform"
+
+#: particulier/models.py
+msgid "Pourboires"
+msgstr "Fooien"
+
+#: particulier/models.py
+msgid "Primes et promotions"
+msgstr "Bonussen en promoties"
+
+#: particulier/models.py
+msgid "Montant net versé"
+msgstr "Netto uitbetaald bedrag"
+
+#: particulier/models.py
+msgid "Heures en ligne"
+msgstr "Uren online"
+
+#: particulier/models.py
+msgid "Kilomètres en course"
+msgstr "Kilometers met passagiers"
+
+#: particulier/models.py
+msgid "Référence d'import"
+msgstr "Importreferentie"
+
+#: particulier/models.py
+msgid "Revenu VTC"
+msgstr "VTC-inkomsten"
+
+#: particulier/models.py
+msgid "Revenus VTC"
+msgstr "VTC-inkomsten"
+
+#: particulier/models.py
+msgid "Prix payé par les clients, avant la commission."
+msgstr "Door de klanten betaalde prijs, vóór de commissie."
+
+#: particulier/models.py
+msgid "Vide : brut − commission + pourboires + primes."
+msgstr "Leeg: bruto − commissie + fooien + bonussen."
+
+#: particulier/models.py
+msgid "VTC / taxi"
+msgstr "VTC / taxi"
+
+#: particulier/models.py
+msgid "Saisie"
+msgstr "Ingave"
+
+#: particulier/models.py
+msgid "Import"
+msgstr "Import"
+
+#: particulier/vtc.py
+msgid "Choisissez la colonne de la date."
+msgstr "Kies de datumkolom."
+
+#: particulier/vtc.py
+msgid "Aucune ligne lisible : vérifiez les colonnes choisies."
+msgstr "Geen leesbare rijen: controleer de gekozen kolommen."
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : frais comptés sur toute la part professionnelle ; vérifiez les règles de votre pays pour les véhicules de transport rémunéré de personnes."
+msgstr "VTC / taxi: kosten gerekend op het volledige beroepsgedeelte; controleer de regels van uw land voor voertuigen voor bezoldigd personenvervoer."
+
+#: particulier/deductibilite.py
+msgid "Belgique, VTC / taxi : la limite de 50 % de la TVA ne s'applique pas à un véhicule utilisé exclusivement pour le transport rémunéré de personnes (art. 45, § 2 du Code TVA), et la limitation des frais de voiture ne s'applique pas à une voiture affectée exclusivement à un service de taxis ou à la location avec chauffeur, exemptée à ce titre de la taxe de circulation (art. 66 CIR)."
+msgstr "België, VTC / taxi: de btw-beperking van 50 % geldt niet voor een voertuig dat uitsluitend wordt gebruikt voor bezoldigd personenvervoer (art. 45, § 2 Btw-wetboek), en de beperking van de autokosten geldt niet voor een wagen die uitsluitend is ingezet voor een taxidienst of verhuur met chauffeur en daarom vrijgesteld is van verkeersbelasting (art. 66 WIB)."
+
+#: particulier/deductibilite.py
+msgid "France, VTC / taxi : l'exclusion de la TVA des voitures de tourisme ne vise pas les véhicules affectés au transport public de voyageurs ; à confirmer avec votre comptable pour une activité VTC."
+msgstr "Frankrijk, VTC / taxi: de btw-uitsluiting voor personenwagens geldt niet voor voertuigen voor openbaar personenvervoer; te bevestigen door uw boekhouder voor een VTC-activiteit."
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : part professionnelle (limites des voitures de tourisme non applicables)"
+msgstr "VTC / taxi: beroepsgedeelte (beperkingen voor personenwagens niet van toepassing)"
+
+#: particulier/api/serializers.py
+msgid "La fin de la période doit être après le début."
+msgstr "Het einde van de periode moet na het begin liggen."
+
+#: particulier/api/views.py
+msgid "Le suivi des revenus VTC est disponible à partir de la formule Bronze."
+msgstr "Het opvolgen van VTC-inkomsten is beschikbaar vanaf het Bronze-abonnement."
+
+#: particulier/api/views.py
+msgid "Choisissez le fichier CSV du relevé."
+msgstr "Kies het CSV-bestand van het overzicht."
+
+#: particulier/api/views.py
+msgid "Fichier trop volumineux (5 Mo au plus)."
+msgstr "Bestand te groot (maximaal 5 MB)."
+
+#: particulier/api/views.py
+msgid "Association des colonnes invalide."
+msgstr "Ongeldige koppeling van de kolommen."

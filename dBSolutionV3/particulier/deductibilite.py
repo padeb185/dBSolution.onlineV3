@@ -125,6 +125,8 @@ def taux_impot(vehicule, profil, annee, regle):
     """Part des frais déductible (%) avant l'usage professionnel, et une explication."""
     if profil.taux_impot_manuel is not None:
         return D(profil.taux_impot_manuel), _("taux imposé dans le profil")
+    if vehicule.type_vehicule == "vtc":
+        return D(100), _("VTC / taxi : part professionnelle (limites des voitures de tourisme non applicables)")
     if vehicule.type_vehicule in ("utilitaire", "location"):
         return D(100), _("véhicule utilitaire ou de location : part professionnelle")
     mode = regle["impot"] if regle else "prorata"
@@ -151,9 +153,20 @@ def taux_impot(vehicule, profil, annee, regle):
 
 # Statut proposé selon le type de véhicule (profil fiscal pas encore enregistré)
 STATUT_PAR_TYPE = {"personnel": "particulier", "utilitaire": "independant", "societe": "societe",
-                   "location": "societe"}
+                   "location": "societe", "vtc": "independant"}
 N_UTILITAIRE = _("Véhicule utilitaire ou de location : TVA récupérable sur toute la part professionnelle "
                  "(les limites des voitures de tourisme ne s'appliquent pas).")
+# VTC / taxi : véhicule affecté au transport rémunéré de personnes
+N_VTC = {
+    "BE": _("Belgique, VTC / taxi : la limite de 50 % de la TVA ne s'applique pas à un véhicule utilisé exclusivement "
+            "pour le transport rémunéré de personnes (art. 45, § 2 du Code TVA), et la limitation des frais de voiture "
+            "ne s'applique pas à une voiture affectée exclusivement à un service de taxis ou à la location avec "
+            "chauffeur, exemptée à ce titre de la taxe de circulation (art. 66 CIR)."),
+    "FR": _("France, VTC / taxi : l'exclusion de la TVA des voitures de tourisme ne vise pas les véhicules affectés "
+            "au transport public de voyageurs ; à confirmer avec votre comptable pour une activité VTC."),
+}
+N_VTC_AUTRE = _("VTC / taxi : frais comptés sur toute la part professionnelle ; vérifiez les règles de votre pays "
+                "pour les véhicules de transport rémunéré de personnes.")
 
 
 def profil_fiscal(vehicule):
@@ -170,7 +183,7 @@ def regles_tva(vehicule, profil):
     regle = REGLES.get(pays)
     mode = regle["mode"] if regle else None
     taux_regle = (regle.get("tva_ve") if regle and vehicule.energie == "electrique" else None) or (regle or {}).get("tva")
-    if vehicule.type_vehicule in ("utilitaire", "location"):
+    if vehicule.type_vehicule in ("utilitaire", "location", "vtc"):
         mode, taux_regle = "prorata", _uniforme(100)
     prive = profil.statut == "particulier"
     usage = D(min(profil.usage_pro, 100))
@@ -316,7 +329,8 @@ def deductibilite(vehicule, annee=None, aujourdhui=None):
         "totaux": {"montant": total("montant"), "tva": total("tva"), "tva_deductible": total("tva_deductible"),
                    "deductible_impot": total("deductible_impot")},
         "notes": ([str(N_UTILITAIRE)] if vehicule.type_vehicule in ("utilitaire", "location") else [])
-                 + [str(n) for n in (regle or {}).get("notes", [])],
+                 + ([str(N_VTC.get(pays, N_VTC_AUTRE))] if vehicule.type_vehicule == "vtc"
+                    else [str(n) for n in (regle or {}).get("notes", [])]),
     }
 
 

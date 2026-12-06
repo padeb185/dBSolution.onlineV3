@@ -78,7 +78,7 @@ class Vehicule(models.Model):
     # Usage du véhicule : règles de TVA et de déductibilité (utilitaire / location : TVA sur toute la part pro)
     type_vehicule = models.CharField(_("Type de véhicule"), max_length=12, default="personnel", choices=[
         ("personnel", _("Personnel")), ("utilitaire", _("Utilitaire")), ("societe", _("Société")),
-        ("location", _("Location"))])
+        ("location", _("Location")), ("vtc", _("VTC / taxi"))])
     annee = models.PositiveSmallIntegerField(_("Année du modèle"), null=True, blank=True)
     date_mise_en_circulation = models.DateField(_("Première mise en circulation"), null=True, blank=True)
     date_achat = models.DateField(_("Date d'achat"), null=True, blank=True)
@@ -1172,3 +1172,63 @@ class DommageLocationParticulier(models.Model):
     @property
     def total(self):
         return (Decimal(self.montant_pieces or 0) + Decimal(self.montant_main_oeuvre or 0)).quantize(Decimal("0.01"))
+
+
+
+class PlateformeVTC(models.TextChoices):
+    UBER = "uber", "Uber"
+    BOLT = "bolt", "Bolt"
+    HEETCH = "heetch", "Heetch"
+    FREENOW = "freenow", "FREENOW"
+    CABIFY = "cabify", "Cabify"
+    DIRECT = "direct", _("Clients directs")
+    AUTRE = "autre", _("Autre plateforme")
+
+
+class RevenuVTC(models.Model):
+    """
+    Revenus d'un chauffeur VTC sur une période (jour, semaine…) et une plateforme : montant payé par les clients
+    (brut), commission de la plateforme, pourboires, primes et montant net versé ; heures en ligne, courses et km
+    en course. Saisi à la main ou importé depuis un relevé CSV de la plateforme (vtc.py).
+    """
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    vehicule = models.ForeignKey(Vehicule, on_delete=models.CASCADE, related_name="revenus_vtc")
+    plateforme = models.CharField(_("Plateforme"), max_length=10, choices=PlateformeVTC.choices,
+                                  default=PlateformeVTC.UBER)
+    date_debut = models.DateField(_("Du"))
+    date_fin = models.DateField(_("Au"), null=True, blank=True, help_text=_("Vide : une seule journée."))
+    courses = models.PositiveIntegerField(_("Nombre de courses"), null=True, blank=True)
+    brut = models.DecimalField(_("Montant des courses (brut)"), max_digits=10, decimal_places=2, default=ZERO,
+                               help_text=_("Prix payé par les clients, avant la commission."))
+    commission = models.DecimalField(_("Commission de la plateforme"), max_digits=10, decimal_places=2, default=ZERO,
+                                     validators=[MinValueValidator(0)])
+    pourboires = models.DecimalField(_("Pourboires"), max_digits=10, decimal_places=2, default=ZERO,
+                                     validators=[MinValueValidator(0)])
+    bonus = models.DecimalField(_("Primes et promotions"), max_digits=10, decimal_places=2, default=ZERO)
+    net = models.DecimalField(_("Montant net versé"), max_digits=10, decimal_places=2, null=True, blank=True,
+                              help_text=_("Vide : brut − commission + pourboires + primes."))
+    heures_en_ligne = models.DecimalField(_("Heures en ligne"), max_digits=6, decimal_places=2, null=True, blank=True,
+                                          validators=[MinValueValidator(0)])
+    km_en_course = models.PositiveIntegerField(_("Kilomètres en course"), null=True, blank=True)
+    source = models.CharField(_("Source"), max_length=8, default="manuel",
+                              choices=[("manuel", _("Saisie")), ("import", _("Import"))])
+    reference = models.CharField(_("Référence d'import"), max_length=80, blank=True, db_index=True)
+    remarques = models.TextField(_("Remarques"), blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Revenu VTC")
+        verbose_name_plural = _("Revenus VTC")
+        ordering = ["-date_debut", "plateforme"]
+
+    def __str__(self):
+        return f"{self.get_plateforme_display()} {self.date_debut} – {self.vehicule}"
+
+    @property
+    def net_calcule(self):
+        return (Decimal(self.brut or 0) - Decimal(self.commission or 0) + Decimal(self.pourboires or 0)
+                + Decimal(self.bonus or 0)).quantize(Decimal("0.01"))
+
+    @property
+    def net_effectif(self):
+        return Decimal(self.net) if self.net is not None else self.net_calcule

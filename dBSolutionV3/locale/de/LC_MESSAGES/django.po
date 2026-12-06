@@ -88374,3 +88374,124 @@ msgstr "Übersetzungsverhältnis"
 #: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
 msgid "Cross cible"
 msgstr "Ziel-Cross"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plateforme"
+msgstr "Plattform"
+
+#: particulier/models.py
+msgid "Clients directs"
+msgstr "Direktkunden"
+
+#: particulier/models.py
+msgid "Autre plateforme"
+msgstr "Andere Plattform"
+
+#: particulier/models.py
+msgid "Nombre de courses"
+msgstr "Anzahl der Fahrten"
+
+#: particulier/models.py
+msgid "Montant des courses (brut)"
+msgstr "Fahrpreise (brutto)"
+
+#: particulier/models.py
+msgid "Commission de la plateforme"
+msgstr "Provision der Plattform"
+
+#: particulier/models.py
+msgid "Pourboires"
+msgstr "Trinkgelder"
+
+#: particulier/models.py
+msgid "Primes et promotions"
+msgstr "Prämien und Aktionen"
+
+#: particulier/models.py
+msgid "Montant net versé"
+msgstr "Ausgezahlter Nettobetrag"
+
+#: particulier/models.py
+msgid "Heures en ligne"
+msgstr "Stunden online"
+
+#: particulier/models.py
+msgid "Kilomètres en course"
+msgstr "Kilometer mit Fahrgast"
+
+#: particulier/models.py
+msgid "Référence d'import"
+msgstr "Importreferenz"
+
+#: particulier/models.py
+msgid "Revenu VTC"
+msgstr "VTC-Einnahmen"
+
+#: particulier/models.py
+msgid "Revenus VTC"
+msgstr "VTC-Einnahmen"
+
+#: particulier/models.py
+msgid "Prix payé par les clients, avant la commission."
+msgstr "Von den Kunden bezahlter Preis, vor der Provision."
+
+#: particulier/models.py
+msgid "Vide : brut − commission + pourboires + primes."
+msgstr "Leer: brutto − Provision + Trinkgelder + Prämien."
+
+#: particulier/models.py
+msgid "VTC / taxi"
+msgstr "Mietwagen mit Fahrer / Taxi"
+
+#: particulier/models.py
+msgid "Saisie"
+msgstr "Eingabe"
+
+#: particulier/models.py
+msgid "Import"
+msgstr "Import"
+
+#: particulier/vtc.py
+msgid "Choisissez la colonne de la date."
+msgstr "Wählen Sie die Datumsspalte."
+
+#: particulier/vtc.py
+msgid "Aucune ligne lisible : vérifiez les colonnes choisies."
+msgstr "Keine lesbaren Zeilen: Prüfen Sie die gewählten Spalten."
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : frais comptés sur toute la part professionnelle ; vérifiez les règles de votre pays pour les véhicules de transport rémunéré de personnes."
+msgstr "Mietwagen / Taxi: Kosten auf den gesamten betrieblichen Anteil gerechnet; prüfen Sie die Regeln Ihres Landes für Fahrzeuge zur entgeltlichen Personenbeförderung."
+
+#: particulier/deductibilite.py
+msgid "Belgique, VTC / taxi : la limite de 50 % de la TVA ne s'applique pas à un véhicule utilisé exclusivement pour le transport rémunéré de personnes (art. 45, § 2 du Code TVA), et la limitation des frais de voiture ne s'applique pas à une voiture affectée exclusivement à un service de taxis ou à la location avec chauffeur, exemptée à ce titre de la taxe de circulation (art. 66 CIR)."
+msgstr "Belgien, Mietwagen / Taxi: Die MwSt.-Grenze von 50 % gilt nicht für ein Fahrzeug, das ausschließlich zur entgeltlichen Personenbeförderung genutzt wird (Art. 45 § 2 MwStGB), und die Begrenzung der Fahrzeugkosten gilt nicht für ein Fahrzeug, das ausschließlich für einen Taxidienst oder die Vermietung mit Fahrer eingesetzt und deshalb von der Verkehrssteuer befreit ist (Art. 66 EStGB)."
+
+#: particulier/deductibilite.py
+msgid "France, VTC / taxi : l'exclusion de la TVA des voitures de tourisme ne vise pas les véhicules affectés au transport public de voyageurs ; à confirmer avec votre comptable pour une activité VTC."
+msgstr "Frankreich, Mietwagen / Taxi: Der MwSt.-Ausschluss für Pkw gilt nicht für Fahrzeuge des öffentlichen Personenverkehrs; für eine Mietwagentätigkeit mit Ihrem Steuerberater zu bestätigen."
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : part professionnelle (limites des voitures de tourisme non applicables)"
+msgstr "Mietwagen / Taxi: betrieblicher Anteil (Pkw-Grenzen nicht anwendbar)"
+
+#: particulier/api/serializers.py
+msgid "La fin de la période doit être après le début."
+msgstr "Das Ende des Zeitraums muss nach dem Beginn liegen."
+
+#: particulier/api/views.py
+msgid "Le suivi des revenus VTC est disponible à partir de la formule Bronze."
+msgstr "Die Erfassung der VTC-Einnahmen ist ab dem Bronze-Tarif verfügbar."
+
+#: particulier/api/views.py
+msgid "Choisissez le fichier CSV du relevé."
+msgstr "Wählen Sie die CSV-Datei der Abrechnung."
+
+#: particulier/api/views.py
+msgid "Fichier trop volumineux (5 Mo au plus)."
+msgstr "Datei zu groß (höchstens 5 MB)."
+
+#: particulier/api/views.py
+msgid "Association des colonnes invalide."
+msgstr "Ungültige Spaltenzuordnung."

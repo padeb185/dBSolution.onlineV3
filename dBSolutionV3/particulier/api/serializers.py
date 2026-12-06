@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy
 from django.urls import reverse
 from rest_framework import serializers
 
-from ..models import CarteCarburantParticulier, DommageLocationParticulier, LocationParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from ..models import CarteCarburantParticulier, DommageLocationParticulier, RevenuVTC, LocationParticulier, Depense, Document, Entretien, Financement, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 from .. import calculs
 
 
@@ -568,3 +568,22 @@ class LocationSerializer(CompteBancaireMixin, VehiculeChampMixin, serializers.Mo
         if erreurs:
             raise serializers.ValidationError(erreurs)
         return self.valider_comptes(data)
+
+
+
+class RevenuVTCSerializer(VehiculeChampMixin, serializers.ModelSerializer):
+    """Revenus VTC d'une période et d'une plateforme ; net calculé si absent."""
+    plateforme_libelle = serializers.CharField(source="get_plateforme_display", read_only=True)
+    net_effectif = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
+
+    class Meta:
+        model = RevenuVTC
+        fields = "__all__"
+        read_only_fields = ["id", "created_at", "source", "reference"]
+
+    def validate(self, data):
+        debut = data.get("date_debut", getattr(self.instance, "date_debut", None))
+        fin = data.get("date_fin", getattr(self.instance, "date_fin", None))
+        if debut and fin and fin < debut:
+            raise serializers.ValidationError({"date_fin": _("La fin de la période doit être après le début.")})
+        return data

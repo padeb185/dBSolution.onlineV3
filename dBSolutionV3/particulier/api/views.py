@@ -15,7 +15,7 @@ from rest_framework.views import APIView
 
 from .. import abonnements, calculs
 from ..comptes import supprimer_compte
-from ..models import Depense, LocationParticulier, Document, Entretien, MaintenanceParticulier, Plein, TrainPneus, Rappel, ReleveKilometrique, Vehicule
+from ..models import Depense, LocationParticulier, RevenuVTC, Document, Entretien, MaintenanceParticulier, Plein, TrainPneus, Rappel, ReleveKilometrique, Vehicule
 from . import serializers as S
 from .base import (ROLE_PARTICULIER, EstParticulier, LimiteConnexion, SchemaParticuliersMixin,
                    schema_particuliers, servir_fichier)
@@ -1250,3 +1250,70 @@ class DommageLocationViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
     @action(detail=True)
     def photo(self, request, pk=None):
         return servir_fichier(self.get_object().photo)
+
+
+
+class RevenuVTCViewSet(ProprietaireViewSet):
+    """
+    Revenus d'un chauffeur VTC (?vehicule=, ?annee=) : saisie, import d'un relevé CSV de plateforme (aperçu puis
+    confirmation) et rentabilité de l'année. Formule Bronze minimum.
+    """
+    model = RevenuVTC
+    serializer_class = S.RevenuVTCSerializer
+
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if abonnements.formule_effective(request.user) == "gratuit":
+            exc = FormuleBronze()
+            exc.detail = {"detail": _("Le suivi des revenus VTC est disponible à partir de la formule Bronze."),
+                          "code": "formule_requise", "formule_requise": "bronze"}
+            raise exc
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        annee = self.request.query_params.get("annee")
+        if annee and annee.isdigit():
+            qs = qs.filter(date_debut__year=int(annee))
+        return qs
+
+    @action(detail=False, methods=["post"], url_path="import")
+    def importer(self, request):
+        """
+        Relevé CSV (fichier) d'une plateforme pour un véhicule : aperçu (colonnes détectées, revenus par jour), puis
+        enregistrement avec confirmer=1. colonnes (JSON {champ: entête}) : association choisie par l'utilisateur.
+        """
+        import json
+        from rest_framework.exceptions import ValidationError
+        from .. import vtc
+        from ..models import PlateformeVTC
+        vehicule = get_object_or_404(Vehicule, pk=request.data.get("vehicule"), proprietaire=request.user)
+        controler_ecriture(request.user, vehicule.pk)
+        fichier = request.FILES.get("fichier")
+        if not fichier:
+            raise ValidationError({"fichier": _("Choisissez le fichier CSV du relevé.")})
+        if fichier.size > 5 * 1024 * 1024:
+            raise ValidationError({"fichier": _("Fichier trop volumineux (5 Mo au plus).")})
+        plateforme = request.data.get("plateforme") or "autre"
+        if plateforme not in PlateformeVTC.values:
+            raise ValidationError({"plateforme": _("Plateforme inconnue.")})
+        colonnes = None
+        if request.data.get("colonnes"):
+            try:
+                colonnes = json.loads(request.data["colonnes"])
+            except ValueError:
+                raise ValidationError({"colonnes": _("Association des colonnes invalide.")})
+        contenu = fichier.read()
+        if str(request.data.get("confirmer")) in ("1", "true", "True"):
+            with transaction.atomic():
+                resultat = vtc.importer(vehicule, contenu, plateforme, colonnes)
+        else:
+            resultat = vtc.apercu(contenu, plateforme, colonnes)
+        return Response(resultat)
+
+    @action(detail=False)
+    def rentabilite(self, request):
+        """Rentabilité de l'année pour ?vehicule= : revenus, coûts du véhicule, bénéfice, par heure / km / mois."""
+        from .. import vtc
+        vehicule = get_object_or_404(Vehicule, pk=request.query_params.get("vehicule"), proprietaire=request.user)
+        annee = request.query_params.get("annee")
+        return Response(vtc.rentabilite(vehicule, int(annee) if annee and annee.isdigit() else None))

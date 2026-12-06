@@ -19,6 +19,7 @@ routeur.register("depenses", views.DepenseViewSet, basename="depense")
 routeur.register("cartes", views.CarteViewSet, basename="carte_carburant")
 routeur.register("locations-dommages", views.DommageLocationViewSet, basename="dommage_location")
 routeur.register("locations", views.LocationViewSet, basename="location")
+routeur.register("revenus-vtc", views.RevenuVTCViewSet, basename="revenu_vtc")
 
 urlpatterns = [
     path("auth/inscription/", views.InscriptionView.as_view(), name="inscription"),

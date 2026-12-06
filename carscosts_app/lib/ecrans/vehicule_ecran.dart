@@ -17,6 +17,7 @@ import '../widgets/logo_marque.dart';
 import '../widgets/plaque.dart';
 import 'cout_km_ecran.dart';
 import 'locations_ecran.dart';
+import 'vtc_ecran.dart';
 import 'prevision_ecran.dart';
 import 'deductibilite_onglet.dart';
 import 'financement_ecran.dart';
@@ -247,6 +248,19 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                   onTap: () => ouvrirRecapitulatif(context, _vehicule),
                 ),
               ),
+              // Chauffeur VTC (formule Bronze minimum) : revenus par plateforme, rentabilité, import des relevés
+              if (_vehicule['type_vehicule'] == 'vtc')
+                Card(
+                  child: ListTile(
+                    leading: const IconeTeintee(Icons.local_taxi, Colors.black87),
+                    title: Text(t('Chauffeur VTC : revenus et rentabilité')),
+                    subtitle: Text(t('Uber, Bolt… : revenus, commissions, bénéfice par heure et par km, import des relevés')),
+                    trailing: context.watch<Abonnement>().formule == 'gratuit'
+                        ? const Chip(label: Text('Bronze'))
+                        : const Icon(Icons.chevron_right),
+                    onTap: () => ouvrirVtc(context, _vehicule),
+                  ),
+                ),
               // Location à un autre particulier (formule Bronze minimum) : contrat prérempli, état des lieux, PDF
               if (_vehicule['archive'] != true)
                 Card(

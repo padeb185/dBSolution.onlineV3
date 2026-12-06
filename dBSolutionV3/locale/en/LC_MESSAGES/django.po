@@ -87881,3 +87881,124 @@ msgstr "Motion ratio"
 #: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
 msgid "Cross cible"
 msgstr "Target cross weight"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plateforme"
+msgstr "Platform"
+
+#: particulier/models.py
+msgid "Clients directs"
+msgstr "Direct customers"
+
+#: particulier/models.py
+msgid "Autre plateforme"
+msgstr "Other platform"
+
+#: particulier/models.py
+msgid "Nombre de courses"
+msgstr "Number of trips"
+
+#: particulier/models.py
+msgid "Montant des courses (brut)"
+msgstr "Trip fares (gross)"
+
+#: particulier/models.py
+msgid "Commission de la plateforme"
+msgstr "Platform commission"
+
+#: particulier/models.py
+msgid "Pourboires"
+msgstr "Tips"
+
+#: particulier/models.py
+msgid "Primes et promotions"
+msgstr "Bonuses and promotions"
+
+#: particulier/models.py
+msgid "Montant net versé"
+msgstr "Net amount paid out"
+
+#: particulier/models.py
+msgid "Heures en ligne"
+msgstr "Hours online"
+
+#: particulier/models.py
+msgid "Kilomètres en course"
+msgstr "Kilometres with passengers"
+
+#: particulier/models.py
+msgid "Référence d'import"
+msgstr "Import reference"
+
+#: particulier/models.py
+msgid "Revenu VTC"
+msgstr "Ride-hailing income"
+
+#: particulier/models.py
+msgid "Revenus VTC"
+msgstr "Ride-hailing income"
+
+#: particulier/models.py
+msgid "Prix payé par les clients, avant la commission."
+msgstr "Price paid by customers, before the commission."
+
+#: particulier/models.py
+msgid "Vide : brut − commission + pourboires + primes."
+msgstr "Empty: gross − commission + tips + bonuses."
+
+#: particulier/models.py
+msgid "VTC / taxi"
+msgstr "Ride-hailing / taxi"
+
+#: particulier/models.py
+msgid "Saisie"
+msgstr "Manual entry"
+
+#: particulier/models.py
+msgid "Import"
+msgstr "Import"
+
+#: particulier/vtc.py
+msgid "Choisissez la colonne de la date."
+msgstr "Choose the date column."
+
+#: particulier/vtc.py
+msgid "Aucune ligne lisible : vérifiez les colonnes choisies."
+msgstr "No readable rows: check the chosen columns."
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : frais comptés sur toute la part professionnelle ; vérifiez les règles de votre pays pour les véhicules de transport rémunéré de personnes."
+msgstr "Ride-hailing / taxi: costs counted on the whole business share; check your country's rules for vehicles used for paid passenger transport."
+
+#: particulier/deductibilite.py
+msgid "Belgique, VTC / taxi : la limite de 50 % de la TVA ne s'applique pas à un véhicule utilisé exclusivement pour le transport rémunéré de personnes (art. 45, § 2 du Code TVA), et la limitation des frais de voiture ne s'applique pas à une voiture affectée exclusivement à un service de taxis ou à la location avec chauffeur, exemptée à ce titre de la taxe de circulation (art. 66 CIR)."
+msgstr "Belgium, ride-hailing / taxi: the 50% VAT limit does not apply to a vehicle used exclusively for paid passenger transport (art. 45, § 2 of the VAT Code), and the car expense limitation does not apply to a car used exclusively for a taxi or chauffeur-driven hire service and exempt from road tax for that reason (art. 66 ITC)."
+
+#: particulier/deductibilite.py
+msgid "France, VTC / taxi : l'exclusion de la TVA des voitures de tourisme ne vise pas les véhicules affectés au transport public de voyageurs ; à confirmer avec votre comptable pour une activité VTC."
+msgstr "France, ride-hailing / taxi: the VAT exclusion for passenger cars does not cover vehicles used for public passenger transport; to be confirmed with your accountant for a ride-hailing business."
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : part professionnelle (limites des voitures de tourisme non applicables)"
+msgstr "Ride-hailing / taxi: business share (passenger car limits do not apply)"
+
+#: particulier/api/serializers.py
+msgid "La fin de la période doit être après le début."
+msgstr "The end of the period must be after the start."
+
+#: particulier/api/views.py
+msgid "Le suivi des revenus VTC est disponible à partir de la formule Bronze."
+msgstr "Ride-hailing income tracking is available from the Bronze plan."
+
+#: particulier/api/views.py
+msgid "Choisissez le fichier CSV du relevé."
+msgstr "Choose the CSV file of the statement."
+
+#: particulier/api/views.py
+msgid "Fichier trop volumineux (5 Mo au plus)."
+msgstr "File too large (5 MB maximum)."
+
+#: particulier/api/views.py
+msgid "Association des colonnes invalide."
+msgstr "Invalid column mapping."

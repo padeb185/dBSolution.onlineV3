@@ -85327,3 +85327,124 @@ msgstr ""
 #: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/geocourse_detail_pdf.html
 msgid "Cross cible"
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/models.py
+msgid "Plateforme"
+msgstr ""
+
+#: particulier/models.py
+msgid "Clients directs"
+msgstr ""
+
+#: particulier/models.py
+msgid "Autre plateforme"
+msgstr ""
+
+#: particulier/models.py
+msgid "Nombre de courses"
+msgstr ""
+
+#: particulier/models.py
+msgid "Montant des courses (brut)"
+msgstr ""
+
+#: particulier/models.py
+msgid "Commission de la plateforme"
+msgstr ""
+
+#: particulier/models.py
+msgid "Pourboires"
+msgstr ""
+
+#: particulier/models.py
+msgid "Primes et promotions"
+msgstr ""
+
+#: particulier/models.py
+msgid "Montant net versé"
+msgstr ""
+
+#: particulier/models.py
+msgid "Heures en ligne"
+msgstr ""
+
+#: particulier/models.py
+msgid "Kilomètres en course"
+msgstr ""
+
+#: particulier/models.py
+msgid "Référence d'import"
+msgstr ""
+
+#: particulier/models.py
+msgid "Revenu VTC"
+msgstr ""
+
+#: particulier/models.py
+msgid "Revenus VTC"
+msgstr ""
+
+#: particulier/models.py
+msgid "Prix payé par les clients, avant la commission."
+msgstr ""
+
+#: particulier/models.py
+msgid "Vide : brut − commission + pourboires + primes."
+msgstr ""
+
+#: particulier/models.py
+msgid "VTC / taxi"
+msgstr ""
+
+#: particulier/models.py
+msgid "Saisie"
+msgstr ""
+
+#: particulier/models.py
+msgid "Import"
+msgstr ""
+
+#: particulier/vtc.py
+msgid "Choisissez la colonne de la date."
+msgstr ""
+
+#: particulier/vtc.py
+msgid "Aucune ligne lisible : vérifiez les colonnes choisies."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : frais comptés sur toute la part professionnelle ; vérifiez les règles de votre pays pour les véhicules de transport rémunéré de personnes."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Belgique, VTC / taxi : la limite de 50 % de la TVA ne s'applique pas à un véhicule utilisé exclusivement pour le transport rémunéré de personnes (art. 45, § 2 du Code TVA), et la limitation des frais de voiture ne s'applique pas à une voiture affectée exclusivement à un service de taxis ou à la location avec chauffeur, exemptée à ce titre de la taxe de circulation (art. 66 CIR)."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "France, VTC / taxi : l'exclusion de la TVA des voitures de tourisme ne vise pas les véhicules affectés au transport public de voyageurs ; à confirmer avec votre comptable pour une activité VTC."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "VTC / taxi : part professionnelle (limites des voitures de tourisme non applicables)"
+msgstr ""
+
+#: particulier/api/serializers.py
+msgid "La fin de la période doit être après le début."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Le suivi des revenus VTC est disponible à partir de la formule Bronze."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Choisissez le fichier CSV du relevé."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Fichier trop volumineux (5 Mo au plus)."
+msgstr ""
+
+#: particulier/api/views.py
+msgid "Association des colonnes invalide."
+msgstr ""

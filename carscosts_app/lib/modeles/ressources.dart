@@ -471,6 +471,7 @@ Map<String, String> get typesVehicule => {
   'utilitaire': t('Utilitaire'),
   'societe': t('Société'),
   'location': t('Location'),
+  'vtc': t('VTC / taxi'),
 };
 
 Map<String, String> get positionsPneus => {
