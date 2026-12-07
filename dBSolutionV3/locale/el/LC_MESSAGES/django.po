@@ -88466,3 +88466,243 @@ msgstr "Πολύ μεγάλο αρχείο (έως 5 MB)."
 #: particulier/api/views.py
 msgid "Association des colonnes invalide."
 msgstr "Μη έγκυρη αντιστοίχιση στηλών."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/options_circuit.py
+msgid "Caméra embarquée"
+msgstr "Ενσωματωμένη κάμερα"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Video VBOX (vidéo + données)"
+msgstr "Video VBOX (βίντεο + δεδομένα)"
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Boîtier chrono"
+msgstr "Χρονόμετρο γύρου"
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Casque avec radio"
+msgstr "Κράνος με ασύρματο"
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Autre option"
+msgstr "Άλλη επιλογή"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Nürburgring, sessions publiques (Touristenfahrten) : filmer et chronométrer sont interdits. En trackday privé, suivez le règlement de l'organisateur."
+msgstr "Nürburgring, δημόσιες συνεδρίες (Touristenfahrten): η βιντεοσκόπηση και η χρονομέτρηση απαγορεύονται. Σε ιδιωτικό trackday ισχύουν οι κανόνες του διοργανωτή."
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (circuit dans la base des boîtiers)"
+msgstr "Χρονόμετρο GPS (πίστα στη βάση της συσκευής)"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (AiM Solo 2, VBOX Laptimer, Garmin Catalyst) : ligne de départ reconnue automatiquement. Transpondeur MYLAPS TR2 seulement si le circuit ou l'organisateur chronomètre avec des boucles MYLAPS (souvent pas en trackday)."
+msgstr "Χρονόμετρο GPS (AiM Solo 2, VBOX Laptimer, Garmin Catalyst): η γραμμή εκκίνησης αναγνωρίζεται αυτόματα. Πομποδέκτης MYLAPS TR2 μόνο αν η πίστα ή ο διοργανωτής χρονομετρεί με βρόχους MYLAPS (συχνά όχι σε trackday)."
+
+#: voiture/voiture_location/options_circuit.py
+msgid "MYLAPS (boucles) + temps au tour GPS MYLAPS X2 RaceLink"
+msgstr "MYLAPS (βρόχοι) + χρόνοι γύρου GPS MYLAPS X2 RaceLink"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (AiM Solo 2, VBOX) pour le client ; transpondeur MYLAPS TR2 ou X2 pour apparaître dans le chronométrage officiel quand il est actif."
+msgstr "Χρονόμετρο GPS (AiM Solo 2, VBOX) για τον πελάτη· πομποδέκτης MYLAPS TR2 ή X2 για εμφάνιση στην επίσημη χρονομέτρηση όταν είναι ενεργή."
+
+#: voiture/voiture_location/models.py
+msgid "Option matériel"
+msgstr "Επιλογή εξοπλισμού"
+
+#: voiture/voiture_exemplaire/rapport.py voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Options matériel"
+msgstr "Επιλογές εξοπλισμού"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "N° de l'appareil"
+msgstr "Αρ. συσκευής"
+
+#: voiture/voiture_location/models.py
+msgid "Numéro de série ou repère interne du matériel prêté."
+msgstr "Σειριακός αριθμός ή εσωτερική σήμανση του εξοπλισμού που δανείστηκε."
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Matériel rendu"
+msgstr "Ο εξοπλισμός επιστράφηκε"
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Caméra embarquée, Video VBOX, boîtier chrono, casque avec radio… Le prix unitaire est TVAC et s'ajoute au prix de la location."
+msgstr "Ενσωματωμένη κάμερα, Video VBOX, χρονόμετρο, κράνος με ασύρματο… Η τιμή μονάδας περιλαμβάνει ΦΠΑ και προστίθεται στην τιμή της μίσθωσης."
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Chronométrage sur ce circuit"
+msgstr "Χρονομέτρηση σε αυτή την πίστα"
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Video VBOX"
+msgstr "Video VBOX"
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Total options TVAC"
+msgstr "Σύνολο επιλογών με ΦΠΑ"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Rendu"
+msgstr "Επιστράφηκε"
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "Options matériel louées"
+msgstr "Επιλογές εξοπλισμού που μισθώθηκαν"
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "rendu"
+msgstr "επιστράφηκε"
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "Cochez « Matériel rendu » dans la location une fois le matériel récupéré."
+msgstr "Επιλέξτε «Ο εξοπλισμός επιστράφηκε» στη μίσθωση μόλις παραληφθεί ο εξοπλισμός."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/deductibilite.py
+msgid "Exception de l'art. 45, § 2 du Code TVA (véhicule utilisé exclusivement pour le transport rémunéré de personnes) : pas de limite de 50 % ; impôt : l'art. 66 CIR ne s'applique pas aux taxis et à la location avec chauffeur."
+msgstr "Εξαίρεση του άρθρου 45 § 2 του Κώδικα ΦΠΑ (όχημα που χρησιμοποιείται αποκλειστικά για επί πληρωμή μεταφορά προσώπων): χωρίς όριο 50 %· φόρος εισοδήματος: το άρθρο 66 CIR δεν ισχύει για ταξί και μίσθωση με οδηγό."
+
+#: particulier/deductibilite.py
+msgid "Véhicule de catégorie M affecté au transport public de voyageurs : il ouvre droit à déduction, la TVA du carburant est alors déductible dans les conditions de droit commun (100 %). Sinon : gazole et essence 80 %, GPL / GNV et électricité 100 %. À confirmer avec votre comptable pour un VTC."
+msgstr "Όχημα κατηγορίας M που χρησιμοποιείται για δημόσια μεταφορά επιβατών: δίνει δικαίωμα έκπτωσης, ο ΦΠΑ καυσίμου εκπίπτει τότε με τους γενικούς κανόνες (100 %). Αλλιώς: πετρέλαιο και βενζίνη 80 %, υγραέριο / φυσικό αέριο και ηλεκτρισμός 100 %. Προς επιβεβαίωση από τον λογιστή σας για δραστηριότητα VTC."
+
+#: particulier/deductibilite.py
+msgid "Taxis seulement (pas les VTC) : remboursement partiel de l'accise sur le gazole et l'essence."
+msgstr "Μόνο ταξί (όχι VTC): μερική επιστροφή του ειδικού φόρου κατανάλωσης σε πετρέλαιο και βενζίνη."
+
+#: particulier/deductibilite.py
+msgid "Taxi / NCC : véhicule « objet de l'activité propre de l'entreprise » (art. 19-bis1 DPR 633/72) : TVA et frais à 100 %."
+msgstr "Ταξί / NCC: όχημα «αντικείμενο της κύριας δραστηριότητας της επιχείρησης» (άρθρο 19-bis1 DPR 633/72): ΦΠΑ και έξοδα 100 %."
+
+#: particulier/deductibilite.py
+msgid "Art. 95 Tres LIVA : un véhicule utilisé pour le transport de voyageurs contre rémunération est présumé affecté à 100 % à l'activité."
+msgstr "Άρθρο 95 Tres LIVA: όχημα που χρησιμοποιείται για επί πληρωμή μεταφορά επιβατών τεκμαίρεται ότι διατίθεται 100 % στη δραστηριότητα."
+
+#: particulier/deductibilite.py
+msgid "TVA récupérable sur la part professionnelle : 100 % pour un véhicule utilisé uniquement en VTC."
+msgstr "Ο ΦΠΑ ανακτάται για το επαγγελματικό μέρος: 100 % για όχημα που χρησιμοποιείται μόνο ως VTC."
+
+#: particulier/deductibilite.py
+msgid "Règle non vérifiée pour ce pays : la part professionnelle est appliquée."
+msgstr "Ο κανόνας δεν έχει επαληθευτεί για αυτή τη χώρα: εφαρμόζεται το επαγγελματικό μέρος."
+
+#: particulier/deductibilite.py
+msgid "Recharge à domicile : seule l'électricité du véhicule compte (compteur ou relevé de la borne)."
+msgstr "Φόρτιση στο σπίτι: μετράει μόνο ο ηλεκτρισμός του οχήματος (μετρητής ή ένδειξη του φορτιστή)."
+
+#: particulier/deductibilite.py
+msgid "L'AdBlue n'est pas un carburant : il suit la règle des frais du véhicule (entretien)."
+msgstr "Το AdBlue δεν είναι καύσιμο: ακολουθεί τον κανόνα των εξόδων του οχήματος (συντήρηση)."
+
+#: particulier/deductibilite.py
+msgid "L'AdBlue n'est pas un carburant (pas de limite de 80 %) : il suit le régime du véhicule, 100 % s'il ouvre droit à déduction. À confirmer."
+msgstr "Το AdBlue δεν είναι καύσιμο (χωρίς όριο 80 %): ακολουθεί το καθεστώς του οχήματος, 100 % αν δίνει δικαίωμα έκπτωσης. Προς επιβεβαίωση."
+
+#: particulier/vtc.py
+msgid "Électricité (recharges)"
+msgstr "Ηλεκτρισμός (φορτίσεις)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_pneus/models.py voiture/voiture_pneus/templates/voiture_pneus/list.html voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Homologation constructeur"
+msgstr "Έγκριση κατασκευαστή"
+
+#: voiture/voiture_pneus/models.py
+msgid "Ex. * (BMW, Mini), MO (Mercedes-Benz), AO (Audi) : pneu conseillé par ce constructeur."
+msgstr "Π.χ. * (BMW, Mini), MO (Mercedes-Benz), AO (Audi): ελαστικό που συνιστά αυτός ο κατασκευαστής."
+
+#: voiture/voiture_pneus/models.py voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Prix approximatif TVAC (€)"
+msgstr "Ενδεικτική τιμή με ΦΠΑ (€)"
+
+#: voiture/voiture_pneus/models.py
+msgid "Par pneu ; ordre de grandeur constaté chez les sites marchands ou estimé."
+msgstr "Ανά ελαστικό· τάξη μεγέθους από ηλεκτρονικά καταστήματα ή εκτίμηση."
+
+#: voiture/voiture_pneus/models.py
+msgid "Origine du prix"
+msgstr "Προέλευση τιμής"
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix constaté"
+msgstr "Τιμή που παρατηρήθηκε"
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix estimé"
+msgstr "Εκτιμώμενη τιμή"
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix saisi"
+msgstr "Καταχωρισμένη τιμή"
+
+#: particulier/api/views.py voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html voiture/voiture_pneus/views.py
+msgid "Indiquez la largeur, la hauteur et le diamètre de jante."
+msgstr "Δώστε πλάτος, ύψος και διάμετρο ζάντας."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Pneus conseillés par le constructeur et prix approximatif"
+msgstr "Ελαστικά που συνιστά ο κατασκευαστής και ενδεικτική τιμή"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Indiquez la marque du véhicule et la dimension (largeur, hauteur, jante) : les pneus homologués par cette marque (* BMW, MO Mercedes, AO Audi, N0 Porsche…) apparaissent en premier."
+msgstr "Δώστε τη μάρκα του οχήματος και τη διάσταση (πλάτος, ύψος, ζάντα): τα ελαστικά με έγκριση αυτής της μάρκας (* BMW, MO Mercedes, AO Audi, N0 Porsche…) εμφανίζονται πρώτα."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Marque du véhicule"
+msgstr "Μάρκα οχήματος"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Indices"
+msgstr "Δείκτες"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html voiture/voiture_pneus/templates/voiture_pneus/list.html
+msgid "Prix approx."
+msgstr "Ενδεικτ. τιμή"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "constaté"
+msgstr "παρατηρήθηκε"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "estimé"
+msgstr "εκτίμηση"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Conseillé"
+msgstr "Συνιστάται"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Aucun pneu de cette dimension dans le référentiel."
+msgstr "Κανένα ελαστικό αυτής της διάστασης στον κατάλογο."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "{n} pneu(s) dont {h} homologué(s) par {marque}."
+msgstr "{n} ελαστικό(-ά), από τα οποία {h} με έγκριση {marque}."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Prix TVAC par pneu, ordre de grandeur"
+msgstr "Τιμή με ΦΠΑ ανά ελαστικό, τάξη μεγέθους"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Objectif – montant HTVA"
+msgstr "Στόχος – ποσό χωρίς ΦΠΑ"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Objectif – nombre de ventes"
+msgstr "Στόχος – αριθμός πωλήσεων"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Réalisé (objectif atteint)"
+msgstr "Πραγματοποιήθηκε (ο στόχος επιτεύχθηκε)"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Reste de l’objectif"
+msgstr "Υπόλοιπο στόχου"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Surplus au-delà de l’objectif"
+msgstr "Πλεόνασμα πέραν του στόχου"

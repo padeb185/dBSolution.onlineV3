@@ -91,7 +91,7 @@
             <p><strong>{% trans "Date de début" %} :</strong> {{ location.date_debut|date:"d/m/Y" }}</p>
             <p><strong>{% trans "Date de fin" %} :</strong> {{ location.date_fin|date:"d/m/Y"|default:"—" }}</p>
             <p><strong>{% trans "Créneau horaire" %} :</strong> {% if location.heure_debut or location.heure_fin %}{{ location.heure_debut|time:"H:i"|default:"00:00" }} – {{ location.heure_fin|time:"H:i"|default:"24:00" }}{% else %}{% trans "Journée entière" %}{% endif %}</p>
-            {% if location.instructeur_id and not location.boxes_liste %}
+            {% if location.instructeur_id and not location.boxes_liste and not location.options_liste or location.options_liste and not location.boxes_liste %}
             <p><strong>{% trans "Véhicule (TVAC)" %} :</strong> {{ location.prix_vehicule_tvac|floatformat:"2g" }} €</p>
             {% endif %}
             {% with boxes=location.boxes_liste %}{% if boxes %}
@@ -115,6 +115,34 @@
                         </tr>
                     {% endfor %}
                     <tr class="font-semibold bg-gray-50"><td class="border px-2 py-1" colspan="3">{% trans "Total box TVAC" %}</td><td class="border px-2 py-1 text-right">{{ location.total_boxes_tvac|floatformat:"2g" }} €</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}{% endwith %}
+            {% with options=location.options_liste %}{% if options %}
+            <div>
+                <p class="font-semibold mb-1">{% trans "Options matériel" %} :</p>
+                <table class="w-full text-sm border border-gray-200">
+                    <thead><tr class="bg-gray-100">
+                        <th class="border px-2 py-1 text-left">{% trans "Option" %}</th>
+                        <th class="border px-2 py-1 text-left">{% trans "N° de l'appareil" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Quantité" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Prix unitaire TVAC" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Total TVAC" %}</th>
+                        <th class="border px-2 py-1 text-center">{% trans "Rendu" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for o in options %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ o.libelle }}{% if o.remarque %}<br><span class="text-xs text-gray-500">{{ o.remarque }}</span>{% endif %}</td>
+                            <td class="border px-2 py-1">{{ o.numero_appareil|default:"—" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ o.quantite }}</td>
+                            <td class="border px-2 py-1 text-right">{{ o.prix_unitaire|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ o.total_tvac|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-center">{% if o.rendu %}<span class="text-green-700">✔</span>{% else %}<span class="text-orange-700">{% trans "à récupérer" %}</span>{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="font-semibold bg-gray-50"><td class="border px-2 py-1" colspan="4">{% trans "Total options TVAC" %}</td><td class="border px-2 py-1 text-right">{{ location.total_options_tvac|floatformat:"2g" }} €</td><td class="border"></td></tr>
                     </tbody>
                 </table>
             </div>

@@ -53,6 +53,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
   String get _typeStation => Stations.typeDe(widget.ressource.chemin);
   final _focusStation = FocusNode();
   bool _lecture = false;
+  int _versionChamps = 0;   // reconstruit les champs avec recherche après un remplissage automatique
 
   /// Choix chargés depuis l'API (Champ.choixDistants) : champ → {code: libellé}
   final Map<String, Map<String, String>> _choixCharges = {};
@@ -444,6 +445,95 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
     );
   }
 
+  // ------------------------------------------------------------------ Pneus conseillés
+  /// Pneus du référentiel pour la dimension saisie (ou celle des pneus actuels), homologués par la marque du
+  /// véhicule en premier, avec un prix approximatif ; un choix remplit marque, modèle, indices et prix.
+  Future<void> _conseilsPneus() async {
+    final api = context.read<ApiClient>();
+    String texte(String nom) => _textes[nom]?.text.trim() ?? '';
+    Map<String, dynamic> r;
+    try {
+      r = Map<String, dynamic>.from(await api.get('pneus/conseils/', params: {
+        'vehicule': widget.vehiculeId,
+        if (texte('largeur').isNotEmpty) 'largeur': texte('largeur'),
+        if (texte('hauteur').isNotEmpty) 'hauteur': texte('hauteur'),
+        if (texte('jante').isNotEmpty) 'jante': texte('jante'),
+        if (_valeurs['type_pneus'] != null) 'type': '${_valeurs['type_pneus']}',
+      }) as Map);
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      return;
+    }
+    if (!mounted) return;
+    final pneus = [for (final p in (r['pneus'] as List? ?? [])) Map<String, dynamic>.from(p as Map)];
+    final nombre = _valeurs['position'] == 'les_deux' ? 4 : 2;
+    final choisi = await showModalBottomSheet<Map<String, dynamic>>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.75,
+        builder: (ctx, defilement) => ListView(controller: defilement, padding: const EdgeInsets.all(12), children: [
+          Text('${t('Pneus conseillés')} · ${r['dimension']}', style: Theme.of(ctx).textTheme.titleMedium),
+          Text(t('{n} pneu(s) dont {h} homologué(s) par {marque}.', {
+            'n': '${r['total']}', 'h': '${r['homologues']}', 'marque': '${r['marque'] ?? '—'}'}),
+              style: Theme.of(ctx).textTheme.bodySmall),
+          if (pneus.isEmpty)
+            Padding(padding: const EdgeInsets.all(16), child: Text(t('Aucun pneu de cette dimension dans le référentiel.'))),
+          for (final p in pneus)
+            Card(
+              color: p['homologue'] == true ? Colors.green.shade50 : null,
+              child: ListTile(
+                onTap: () => Navigator.pop(ctx, p),
+                title: Text('${p['manufacturier']} ${p['gamme']}'),
+                subtitle: Text([
+                  '${p['indice_charge']}${p['indice_vitesse']}',
+                  typesPneus[p['type_pneus']] ?? '${p['type_pneus']}',
+                  if ((p['homologation'] ?? '').toString().isNotEmpty) '✔ ${p['homologation']}',
+                  if ((p['marquages'] ?? '').toString().isNotEmpty) '${p['marquages']}',
+                  if ((p['vehicules'] ?? '').toString().isNotEmpty) '${p['vehicules']}',
+                ].join(' · ')),
+                trailing: p['prix'] == null
+                    ? null
+                    : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text('≈ ${euros(p['prix'])}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Text(p['prix_mode'] == 'releve' ? t('constaté') : t('estimé'),
+                              style: Theme.of(ctx).textTheme.bodySmall),
+                        ]),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Text('${t('Prix TVAC par pneu, ordre de grandeur')} – ${r['source_prix'] ?? ''}',
+              style: Theme.of(ctx).textTheme.bodySmall),
+        ]),
+      ),
+    );
+    if (choisi == null || !mounted) return;
+    setState(() {
+      // Marque : libellé de la liste des fabricants s'il existe, sinon le nom du référentiel
+      final fabricants = _choixCharges['marque'] ?? const <String, String>{};
+      final nom = '${choisi['manufacturier']}'.replaceAll('_', ' ').toLowerCase();
+      _valeurs['marque'] = fabricants.keys.firstWhere((k) => k.toLowerCase() == nom || (fabricants[k] ?? '').toLowerCase() == nom,
+          orElse: () => nom.split(' ').map((m) => m.isEmpty ? m : '${m[0].toUpperCase()}${m.substring(1)}').join(' '));
+      _valeurs['type_pneus'] = choisi['type_pneus'];
+      _textes['modele']?.text = '${choisi['gamme']}';
+      _textes['largeur']?.text = '${choisi['largeur']}';
+      _textes['hauteur']?.text = '${choisi['hauteur']}';
+      _textes['jante']?.text = '${choisi['jante']}';
+      _textes['indice_charge']?.text = '${choisi['indice_charge']}';
+      _textes['indice_vitesse']?.text = '${choisi['indice_vitesse']}';
+      final prix = enDouble(choisi['prix']);
+      if (prix != null && (_textes['prix']?.text.trim().isEmpty ?? false)) {
+        _textes['prix']?.text = (prix * nombre).toStringAsFixed(2);   // prix total des pneus du (des) essieu(x)
+      }
+      _versionChamps++;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(t('Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.', {'n': '$nombre'}))));
+  }
+
   // ------------------------------------------------------------------ Envoi
   Future<void> _enregistrer() async {
     if (!_cle.currentState!.validate()) return;
@@ -605,7 +695,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
         if (c.recherche) return _champRecherche(c, options, decoration);
         return DropdownButtonFormField<String>(
           // Choix distants : reconstruit une fois la liste chargée (la valeur doit exister dans la liste)
-          key: c.choixDistants != null ? ValueKey('${c.nom}-${options.length}') : null,
+          key: ValueKey('${c.nom}-${options.length}-$_versionChamps'),
           initialValue: options.containsKey(_valeurs[c.nom]) ? _valeurs[c.nom] as String? : null,
           isExpanded: true,
           decoration: decoration,
@@ -635,6 +725,7 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
     String norm(String x) => x.toLowerCase().trim();
     final actuelle = _valeurs[c.nom] as String?;
     return Autocomplete<String>(
+      key: ValueKey('${c.nom}-$_versionChamps'),
       initialValue: TextEditingValue(text: actuelle == null ? '' : (options[actuelle] ?? actuelle)),
       displayStringForOption: (code) => options[code] ?? code,
       optionsBuilder: (saisie) {
@@ -749,6 +840,16 @@ class _FormulaireEcranState extends State<FormulaireEcran> {
                           },
                         ),
                         _champ(c),
+                      ])
+                    : c.nom == 'indice_vitesse' && r.chemin == 'pneus'
+                    ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        _champ(c),
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          onPressed: _conseilsPneus,
+                          icon: const Icon(Icons.verified_outlined),
+                          label: Text(t('Pneus conseillés et prix approximatif')),
+                        ),
                       ])
                     : c.nom == 'taux_tva'
                     ? Column(crossAxisAlignment: CrossAxisAlignment.start,

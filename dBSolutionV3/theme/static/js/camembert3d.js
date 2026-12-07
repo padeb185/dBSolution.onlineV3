@@ -4,6 +4,7 @@
  *   Camembert3D.dessiner(element, parts, {nombre: true})   // comptages : entiers, sans devise
  *   parts = [{label: "Pièces", valeur: 1234.5}, ...]
  *   Camembert3D.dessiner(element, parts, {couleurs: ["#2563eb", ...]})   // palette propre à la page
+ *   parts = [{label: "Réalisé", valeur: 800, couleur: "#16a34a"}, ...]   // couleur imposée pour une part
  * Ellipse inclinée + paroi avant extrudée ; info-bulle au survol ; légende avec montants et pourcentages.
  */
 (function () {
@@ -55,7 +56,7 @@
         var a = -Math.PI / 2, tranches = [];
         parts.forEach(function (p, i) {
             var balayage = p.valeur / total * TAU;
-            tranches.push({p: p, i: i, a0: a, a1: a + balayage, couleur: palette[i % palette.length],
+            tranches.push({p: p, i: i, a0: a, a1: a + balayage, couleur: p.couleur || palette[i % palette.length],
                            pct: p.valeur / total * 100});
             a += balayage;
         });

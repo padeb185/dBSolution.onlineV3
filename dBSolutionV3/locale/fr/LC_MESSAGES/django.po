@@ -85448,3 +85448,243 @@ msgstr ""
 #: particulier/api/views.py
 msgid "Association des colonnes invalide."
 msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/options_circuit.py
+msgid "Caméra embarquée"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Video VBOX (vidéo + données)"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Boîtier chrono"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Casque avec radio"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Autre option"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Nürburgring, sessions publiques (Touristenfahrten) : filmer et chronométrer sont interdits. En trackday privé, suivez le règlement de l'organisateur."
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (circuit dans la base des boîtiers)"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (AiM Solo 2, VBOX Laptimer, Garmin Catalyst) : ligne de départ reconnue automatiquement. Transpondeur MYLAPS TR2 seulement si le circuit ou l'organisateur chronomètre avec des boucles MYLAPS (souvent pas en trackday)."
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py
+msgid "MYLAPS (boucles) + temps au tour GPS MYLAPS X2 RaceLink"
+msgstr ""
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (AiM Solo 2, VBOX) pour le client ; transpondeur MYLAPS TR2 ou X2 pour apparaître dans le chronométrage officiel quand il est actif."
+msgstr ""
+
+#: voiture/voiture_location/models.py
+msgid "Option matériel"
+msgstr ""
+
+#: voiture/voiture_exemplaire/rapport.py voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Options matériel"
+msgstr ""
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "N° de l'appareil"
+msgstr ""
+
+#: voiture/voiture_location/models.py
+msgid "Numéro de série ou repère interne du matériel prêté."
+msgstr ""
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Matériel rendu"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Caméra embarquée, Video VBOX, boîtier chrono, casque avec radio… Le prix unitaire est TVAC et s'ajoute au prix de la location."
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Chronométrage sur ce circuit"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Video VBOX"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Total options TVAC"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Rendu"
+msgstr ""
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "Options matériel louées"
+msgstr ""
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "rendu"
+msgstr ""
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "Cochez « Matériel rendu » dans la location une fois le matériel récupéré."
+msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/deductibilite.py
+msgid "Exception de l'art. 45, § 2 du Code TVA (véhicule utilisé exclusivement pour le transport rémunéré de personnes) : pas de limite de 50 % ; impôt : l'art. 66 CIR ne s'applique pas aux taxis et à la location avec chauffeur."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Véhicule de catégorie M affecté au transport public de voyageurs : il ouvre droit à déduction, la TVA du carburant est alors déductible dans les conditions de droit commun (100 %). Sinon : gazole et essence 80 %, GPL / GNV et électricité 100 %. À confirmer avec votre comptable pour un VTC."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Taxis seulement (pas les VTC) : remboursement partiel de l'accise sur le gazole et l'essence."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Taxi / NCC : véhicule « objet de l'activité propre de l'entreprise » (art. 19-bis1 DPR 633/72) : TVA et frais à 100 %."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Art. 95 Tres LIVA : un véhicule utilisé pour le transport de voyageurs contre rémunération est présumé affecté à 100 % à l'activité."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "TVA récupérable sur la part professionnelle : 100 % pour un véhicule utilisé uniquement en VTC."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Règle non vérifiée pour ce pays : la part professionnelle est appliquée."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "Recharge à domicile : seule l'électricité du véhicule compte (compteur ou relevé de la borne)."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "L'AdBlue n'est pas un carburant : il suit la règle des frais du véhicule (entretien)."
+msgstr ""
+
+#: particulier/deductibilite.py
+msgid "L'AdBlue n'est pas un carburant (pas de limite de 80 %) : il suit le régime du véhicule, 100 % s'il ouvre droit à déduction. À confirmer."
+msgstr ""
+
+#: particulier/vtc.py
+msgid "Électricité (recharges)"
+msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_pneus/models.py voiture/voiture_pneus/templates/voiture_pneus/list.html voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Homologation constructeur"
+msgstr ""
+
+#: voiture/voiture_pneus/models.py
+msgid "Ex. * (BMW, Mini), MO (Mercedes-Benz), AO (Audi) : pneu conseillé par ce constructeur."
+msgstr ""
+
+#: voiture/voiture_pneus/models.py voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Prix approximatif TVAC (€)"
+msgstr ""
+
+#: voiture/voiture_pneus/models.py
+msgid "Par pneu ; ordre de grandeur constaté chez les sites marchands ou estimé."
+msgstr ""
+
+#: voiture/voiture_pneus/models.py
+msgid "Origine du prix"
+msgstr ""
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix constaté"
+msgstr ""
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix estimé"
+msgstr ""
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix saisi"
+msgstr ""
+
+#: particulier/api/views.py voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html voiture/voiture_pneus/views.py
+msgid "Indiquez la largeur, la hauteur et le diamètre de jante."
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Pneus conseillés par le constructeur et prix approximatif"
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Indiquez la marque du véhicule et la dimension (largeur, hauteur, jante) : les pneus homologués par cette marque (* BMW, MO Mercedes, AO Audi, N0 Porsche…) apparaissent en premier."
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Marque du véhicule"
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Indices"
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html voiture/voiture_pneus/templates/voiture_pneus/list.html
+msgid "Prix approx."
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "constaté"
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "estimé"
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Conseillé"
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Aucun pneu de cette dimension dans le référentiel."
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "{n} pneu(s) dont {h} homologué(s) par {marque}."
+msgstr ""
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Prix TVAC par pneu, ordre de grandeur"
+msgstr ""
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Objectif – montant HTVA"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Objectif – nombre de ventes"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Réalisé (objectif atteint)"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Reste de l’objectif"
+msgstr ""
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Surplus au-delà de l’objectif"
+msgstr ""

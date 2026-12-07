@@ -1,6 +1,11 @@
 from django.contrib import admin
 
-from .models import DommageLocation, Location, LocationBox
+from .models import DommageLocation, Location, LocationBox, LocationOption
+
+
+class LocationOptionInline(admin.TabularInline):
+    model = LocationOption
+    extra = 0
 
 
 class LocationBoxInline(admin.TabularInline):
@@ -16,7 +21,7 @@ class DommageLocationInline(admin.TabularInline):
 
 @admin.register(Location)
 class LocationAdmin(admin.ModelAdmin):
-    inlines = [LocationBoxInline, DommageLocationInline]
+    inlines = [LocationBoxInline, LocationOptionInline, DommageLocationInline]
     list_display = ("voiture_exemplaire", "type_location", "lieu", "date_debut", "kilometrage", "prix")
     list_filter = ("type_location", "circuit")
     search_fields = ("voiture_exemplaire__immatriculation", "route")

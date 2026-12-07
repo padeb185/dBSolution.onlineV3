@@ -44,7 +44,8 @@
         if (tl && prix) {
             var boxes = window.totalBoxes ? window.totalBoxes() : 0;
             var deuxieme = window.totalDeuxiemePilote ? window.totalDeuxiemePilote() : 0;
-            tl.textContent = fmt(Math.round((num(prix.value) + boxes + t + deuxieme) * 100) / 100);
+            var options = window.totalOptions ? window.totalOptions() : 0;
+            tl.textContent = fmt(Math.round((num(prix.value) + boxes + options + t + deuxieme) * 100) / 100);
         }
     }
 

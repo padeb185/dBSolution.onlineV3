@@ -59,6 +59,7 @@ class _DeductibiliteOngletState extends State<DeductibiliteOnglet> with Automati
         'maintenances': t('Maintenances (garage)'),
         'assurances_taxes': t('Assurances et taxes (sans TVA)'),
         'amendes': t('Amendes (non déductibles)'),
+        'adblue': t('AdBlue'),
         'autres': t('Autres frais (parking, lavage, accessoires…)'),
         'achat_tva': t('Achat du véhicule (TVA)'),
         'amortissement': t('Amortissement de l\'achat'),

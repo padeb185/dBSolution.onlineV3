@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import liste_pneus, ajouter_pneus_simple, pneus_detail_view, modifier_pneus_view, delete_pneus_view, manufacturiers_view
+from .views import suggestions_pneus, liste_pneus, ajouter_pneus_simple, pneus_detail_view, modifier_pneus_view, delete_pneus_view, manufacturiers_view
 
 app_name = 'voiture_pneus'
 
@@ -10,6 +10,9 @@ urlpatterns = [
     path('manufacturiers/', manufacturiers_view, name='manufacturiers'),
 
     path('ajouter/', ajouter_pneus_simple, name='ajouter_pneus_simple'),
+
+    # Pneus conseillés (homologation constructeur) + prix approximatif (JSON)
+    path('suggestions/', suggestions_pneus, name='suggestions'),
 
     # DETAIL
     path("<uuid:pneu_id>/", pneus_detail_view, name="pneus_detail"),

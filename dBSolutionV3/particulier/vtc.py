@@ -12,12 +12,19 @@ Import CSV (Uber, Bolt, Heetch, FREENOW… ou tableur) :
 Rentabilité (année) : revenus nets (par plateforme, par mois), heures, courses, km en course ; coûts du véhicule
 (rapport de calculs.py : énergie, entretiens, assurance, taxes, financement…) et amortissement de l'achat
 (déductibilité) ; bénéfice = revenus nets − coûts − amortissement ; revenus et bénéfice par heure et par km.
+
+Net par période (jour, semaine ISO, mois, année) : chaque revenu est réparti également sur les jours de sa période ;
+les coûts d'un mois sont répartis sur ses jours, l'amortissement sur les jours de l'année.
+
+Énergie (carburant, électricité, AdBlue) : montants de l'année, TVA déductible et part déductible à l'impôt,
+avec les règles du pays d'immatriculation pour un véhicule VTC / taxi (deductibilite.regles_energie_vtc).
 """
 import csv
 import io
 import re
 import unicodedata
-from datetime import date, datetime
+import calendar
+from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 
 from django.utils.translation import gettext as _
@@ -248,7 +255,10 @@ def rentabilite(vehicule, annee=None, aujourdhui=None):
     s = lambda x: str(Decimal(x).quantize(Decimal("0.01")))  # noqa: E731
     par = lambda num, den, pas="0.01": str((num / den).quantize(Decimal(pas))) if den else None  # noqa: E731
     couts_mois = {c["mois"]: Decimal(c["total"]) for c in couts["par_mois"]}
+    periodes = net_par_periode(revenus, annee, couts_mois, amortissement, aujourdhui)
     return {
+        "periodes": periodes,
+        "energie": energie(vehicule, ded),
         "annee": annee,
         "revenus": {**{c: s(tot[c]) for c in ("brut", "commission", "pourboires", "bonus", "net")},
                     "taux_commission": par(tot["commission"] * 100, tot["brut"], "0.1"),
@@ -271,3 +281,142 @@ def rentabilite(vehicule, annee=None, aujourdhui=None):
                       "heures": s(par_mois[m]["heures"]), "courses": par_mois[m]["courses"]} for m in mois],
         "annees": sorted({r.date_debut.year for r in vehicule.revenus_vtc.all()} | {aujourdhui.year}, reverse=True),
     }
+
+
+# ------------------------------------------------------------------ Net par jour, semaine, mois, année
+def _q(x):
+    return str(Decimal(x).quantize(Decimal("0.01")))
+
+
+def net_par_periode(revenus, annee, couts_mois, amortissement=ZERO, aujourdhui=None):
+    """
+    Net, coûts et bénéfice par jour (jours avec revenus), par semaine ISO et par mois, total de l'année et moyennes
+    (par jour, semaine et mois travaillés). Un revenu sur plusieurs jours est réparti également sur ces jours.
+    """
+    aujourdhui = aujourdhui or date.today()
+    debut = date(annee, 1, 1)
+    fin = min(date(annee, 12, 31), aujourdhui) if annee == aujourdhui.year else date(annee, 12, 31)
+    jours_annee = 366 if calendar.isleap(annee) else 365
+
+    net_jour = {}
+    for r in revenus:
+        dernier = r.date_fin if r.date_fin and r.date_fin >= r.date_debut else r.date_debut
+        n = (dernier - r.date_debut).days + 1
+        part = Decimal(r.net_effectif) / n
+        for i in range(n):
+            j = r.date_debut + timedelta(days=i)
+            if j.year == annee:
+                net_jour[j] = net_jour.get(j, ZERO) + part
+
+    def cout_jour(j):
+        mois = f"{j.year}-{j.month:02d}"
+        # Mois en cours : coûts répartis sur les jours écoulés
+        jours = fin.day if (j.year, j.month) == (fin.year, fin.month) else calendar.monthrange(j.year, j.month)[1]
+        return (couts_mois.get(mois, ZERO) / jours
+                + Decimal(amortissement) / jours_annee)
+
+    # Semaines ISO de l'année (jusqu'à aujourd'hui pour l'année en cours), jours sans revenu compris
+    semaines = {}
+    j = debut
+    while j <= max(fin, debut):
+        an, num, _jour = j.isocalendar()
+        cle = f"{an}-W{num:02d}"
+        s = semaines.setdefault(cle, {"semaine": cle, "debut": j - timedelta(days=j.weekday()), "net": ZERO,
+                                      "couts": ZERO, "jours": 0})
+        s["net"] += net_jour.get(j, ZERO)
+        s["couts"] += cout_jour(j)
+        if net_jour.get(j):
+            s["jours"] += 1
+        j += timedelta(days=1)
+    # Revenus après la date limite (saisis en avance) : ajoutés à leur semaine
+    for jj, net in net_jour.items():
+        if jj > fin:
+            an, num, _jour = jj.isocalendar()
+            cle = f"{an}-W{num:02d}"
+            s = semaines.setdefault(cle, {"semaine": cle, "debut": jj - timedelta(days=jj.weekday()), "net": ZERO,
+                                          "couts": ZERO, "jours": 0})
+            s["net"] += net
+            s["jours"] += 1
+
+    mois = {}
+    for jj, net in net_jour.items():
+        m = mois.setdefault(jj.month, {"net": ZERO, "jours": 0})
+        m["net"] += net
+        m["jours"] += 1
+    liste_mois = []
+    for numero in range(1, 13):
+        cle = f"{annee}-{numero:02d}"
+        if date(annee, numero, 1) > fin and numero not in mois:
+            continue
+        net = mois.get(numero, {}).get("net", ZERO)
+        dernier_jour = min(date(annee, numero, calendar.monthrange(annee, numero)[1]), fin)
+        jours_mois = max((dernier_jour - date(annee, numero, 1)).days + 1, 0)
+        couts = couts_mois.get(cle, ZERO) + Decimal(amortissement) * jours_mois / jours_annee
+        liste_mois.append({"mois": cle, "net": _q(net), "couts": _q(couts), "benefice": _q(net - couts),
+                           "jours": mois.get(numero, {}).get("jours", 0)})
+
+    total_net = sum(net_jour.values(), ZERO)
+    # Amortissement compté sur les jours écoulés de l'année (année en cours : jusqu'à aujourd'hui)
+    total_couts = sum(couts_mois.values(), ZERO) + Decimal(amortissement) * ((fin - debut).days + 1) / jours_annee
+    jours_travailles = len([v for v in net_jour.values() if v])
+    semaines_travaillees = len([s for s in semaines.values() if s["jours"]])
+    mois_travailles = len([m for m in mois.values() if m["net"]])
+    moyenne = lambda total, n: _q(total / n) if n else None  # noqa: E731
+    meilleur = max(net_jour.items(), key=lambda kv: kv[1]) if net_jour else None
+    meilleure_semaine = max(semaines.values(), key=lambda s: s["net"]) if semaines_travaillees else None
+    return {
+        "jour": {
+            "jours_travailles": jours_travailles,
+            "net_moyen": moyenne(total_net, jours_travailles),
+            "benefice_moyen": moyenne(total_net - total_couts, jours_travailles),
+            "meilleur": {"date": meilleur[0], "net": _q(meilleur[1])} if meilleur else None,
+            "liste": [{"date": jj, "net": _q(net), "couts": _q(cout_jour(jj)), "benefice": _q(net - cout_jour(jj))}
+                      for jj, net in sorted(net_jour.items(), reverse=True)],
+        },
+        "semaine": {
+            "semaines_travaillees": semaines_travaillees,
+            "net_moyen": moyenne(total_net, semaines_travaillees),
+            "benefice_moyen": moyenne(total_net - total_couts, semaines_travaillees),
+            "meilleure": ({"semaine": meilleure_semaine["semaine"], "net": _q(meilleure_semaine["net"])}
+                          if meilleure_semaine else None),
+            "liste": [{"semaine": s["semaine"], "debut": s["debut"], "net": _q(s["net"]), "couts": _q(s["couts"]),
+                       "benefice": _q(s["net"] - s["couts"]), "jours": s["jours"]}
+                      for s in sorted(semaines.values(), key=lambda s: s["semaine"])],
+        },
+        "mois": {
+            "mois_travailles": mois_travailles,
+            "net_moyen": moyenne(total_net, mois_travailles),
+            "benefice_moyen": moyenne(total_net - total_couts, mois_travailles),
+            "liste": liste_mois,
+        },
+        "annee": {"net": _q(total_net), "couts": _q(total_couts), "benefice": _q(total_net - total_couts),
+                  "jours_travailles": jours_travailles},
+    }
+
+
+# ------------------------------------------------------------------ Carburant, électricité, AdBlue
+def energie(vehicule, ded):
+    """Montants de l'année et déduction (TVA, impôt) du carburant, de l'électricité et de l'AdBlue, règles du pays."""
+    from .deductibilite import regles_energie_vtc
+    regles = regles_energie_vtc(ded["pays"])
+    libelles = {"carburant": _("Carburant"), "electricite": _("Électricité (recharges)"), "adblue": _("AdBlue")}
+    lignes = []
+    for code in ("carburant", "electricite", "adblue"):
+        ls = [l for l in ded["lignes"] if l["code"] == code]
+        somme = lambda cle: sum((Decimal(l[cle]) for l in ls), ZERO)  # noqa: E731
+        montant, tva = somme("montant"), somme("tva")
+        tva_ded, imp = somme("tva_deductible"), somme("deductible_impot")
+        taux_tva, taux_impot, notes = regles[code]
+        lignes.append({
+            "code": code, "libelle": str(libelles[code]),
+            "montant": _q(montant), "tva": _q(tva), "tva_deductible": _q(tva_ded), "deductible_impot": _q(imp),
+            "taux_tva_regle": taux_tva, "taux_impot_regle": taux_impot,
+            "taux_tva_applique": _q(tva_ded * 100 / tva) if tva else None,
+            "taux_impot_applique": _q(imp * 100 / (montant - tva_ded)) if montant - tva_ded else None,
+            "notes": notes,
+        })
+    total = lambda cle: _q(sum((Decimal(l[cle]) for l in lignes), ZERO))  # noqa: E731
+    return {"pays": ded["pays"], "statut": ded["profil"]["statut"], "usage_pro": ded["profil"]["usage_pro"],
+            "lignes": lignes,
+            "totaux": {"montant": total("montant"), "tva_deductible": total("tva_deductible"),
+                       "deductible_impot": total("deductible_impot")}}

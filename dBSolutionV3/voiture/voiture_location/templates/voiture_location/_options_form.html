@@ -1,0 +1,172 @@
+{% load i18n static %}
+{% comment %}Options matériel (formset « opt ») : caméra, Video VBOX, boîtier chrono, casque avec radio… Prix unitaire TVAC.{% endcomment %}
+<h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+    <img src="{% static 'icons/secu_camera.png' %}" alt="{% trans 'Options' %}" class="w-20 h-20">
+    {% trans "Options matériel" %}
+</h2>
+<p class="text-sm text-gray-500 mb-3">{% trans "Caméra embarquée, Video VBOX, boîtier chrono, casque avec radio… Le prix unitaire est TVAC et s'ajoute au prix de la location." %}</p>
+
+<div id="conseil-chrono" class="hidden border border-blue-200 bg-blue-50 rounded-lg p-3 mb-3 text-sm">
+    <p class="font-semibold text-blue-900">⏱ {% trans "Chronométrage sur ce circuit" %} : <span id="conseil-systeme"></span></p>
+    <p class="text-blue-900 mt-1" id="conseil-texte"></p>
+</div>
+<div id="alerte-film" class="hidden border border-red-300 bg-red-50 rounded-lg p-3 mb-3 text-sm font-semibold text-red-700"></div>
+
+{{ options_fs.management_form }}
+{% if options_fs.non_form_errors %}<div class="text-red-600 text-sm mb-2">{{ options_fs.non_form_errors }}</div>{% endif %}
+
+{% with C="block text-xs font-semibold text-gray-600 mb-1" %}
+<div id="lignes-option">
+{% for f in options_fs %}
+<div class="ligne-option border border-gray-300 rounded-lg p-3 mb-3 bg-gray-50">
+    <div class="flex items-center justify-between mb-2">
+        <span class="font-semibold text-gray-700">{% trans "Option" %} <span class="numero-ligne-option">{{ forloop.counter }}</span></span>
+        {% if f.instance.pk %}<label class="text-sm text-red-700 flex items-center gap-1">{{ f.DELETE }} {% trans "Supprimer" %}</label>{% else %}<button type="button" class="retirer-option text-sm text-red-700 hover:underline">{% trans "Supprimer" %}</button>{% endif %}
+    </div>
+    {% for h in f.hidden_fields %}{{ h }}{% endfor %}
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div><label class="{{ C }}">{% trans "Option" %}</label>{{ f.type_option }}</div>
+        <div class="sm:col-span-2"><label class="{{ C }}">{% trans "Modèle" %}</label>{{ f.modele }}{% for e in f.modele.errors %}<p class="text-red-600 text-xs">{{ e }}</p>{% endfor %}</div>
+        <div><label class="{{ C }}">{% trans "Quantité" %}</label>{{ f.quantite }}{% for e in f.quantite.errors %}<p class="text-red-600 text-xs">{{ e }}</p>{% endfor %}</div>
+        <div><label class="{{ C }}">{% trans "Prix unitaire TVAC (€)" %}</label>{{ f.prix_unitaire }}{% for e in f.prix_unitaire.errors %}<p class="text-red-600 text-xs">{{ e }}</p>{% endfor %}</div>
+        <div class="sm:col-span-2"><label class="{{ C }}">{% trans "N° de l'appareil" %}</label>{{ f.numero_appareil }}</div>
+        <div class="sm:col-span-2"><label class="{{ C }}">{% trans "Remarque" %}</label>{{ f.remarque }}</div>
+        <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 text-sm">{{ f.rendu }} {% trans "Matériel rendu" %}</label></div>
+    </div>
+    <p class="text-right text-sm mt-2">{% trans "Total" %} : <strong class="total-ligne-option">—</strong></p>
+</div>
+{% endfor %}
+</div>
+
+<template id="modele-option">
+<div class="ligne-option border border-gray-300 rounded-lg p-3 mb-3 bg-gray-50">
+    <div class="flex items-center justify-between mb-2">
+        <span class="font-semibold text-gray-700">{% trans "Option" %} <span class="numero-ligne-option"></span></span>
+        <button type="button" class="retirer-option text-sm text-red-700 hover:underline">{% trans "Supprimer" %}</button>
+    </div>
+    {% for h in options_fs.empty_form.hidden_fields %}{{ h }}{% endfor %}
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div><label class="{{ C }}">{% trans "Option" %}</label>{{ options_fs.empty_form.type_option }}</div>
+        <div class="sm:col-span-2"><label class="{{ C }}">{% trans "Modèle" %}</label>{{ options_fs.empty_form.modele }}</div>
+        <div><label class="{{ C }}">{% trans "Quantité" %}</label>{{ options_fs.empty_form.quantite }}</div>
+        <div><label class="{{ C }}">{% trans "Prix unitaire TVAC (€)" %}</label>{{ options_fs.empty_form.prix_unitaire }}</div>
+        <div class="sm:col-span-2"><label class="{{ C }}">{% trans "N° de l'appareil" %}</label>{{ options_fs.empty_form.numero_appareil }}</div>
+        <div class="sm:col-span-2"><label class="{{ C }}">{% trans "Remarque" %}</label>{{ options_fs.empty_form.remarque }}</div>
+        <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 text-sm">{{ options_fs.empty_form.rendu }} {% trans "Matériel rendu" %}</label></div>
+    </div>
+    <p class="text-right text-sm mt-2">{% trans "Total" %} : <strong class="total-ligne-option">—</strong></p>
+</div>
+</template>
+{% endwith %}
+
+<div class="flex flex-wrap gap-2 mb-3">
+    <button type="button" class="ajouter-option bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold" data-type="camera">+ {% trans "Caméra" %}</button>
+    <button type="button" class="ajouter-option bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold" data-type="video_vbox">+ {% trans "Video VBOX" %}</button>
+    <button type="button" class="ajouter-option bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold" data-type="chrono">+ {% trans "Boîtier chrono" %}</button>
+    <button type="button" class="ajouter-option bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold" data-type="casque_radio">+ {% trans "Casque avec radio" %}</button>
+    <button type="button" class="ajouter-option bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold" data-type="autre">+ {% trans "Autre option" %}</button>
+</div>
+<div id="resume-option" class="bg-gray-50 border rounded p-3 text-sm space-y-1 mb-4 hidden">
+    <div class="flex justify-between"><span>{% trans "Total options TVAC" %}</span><strong id="total-option">—</strong></div>
+</div>
+
+{{ options_data|json_script:"options-data" }}
+<script>
+(function () {
+    var donnees = JSON.parse(document.getElementById('options-data').textContent);
+    var total = document.getElementById('id_opt-TOTAL_FORMS');
+    var corps = document.getElementById('lignes-option');
+    var modele = document.getElementById('modele-option');
+    var form = corps.closest('form');
+    var fmt = function (v) { return v.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €'; };
+    var num = function (v) { var x = parseFloat(String(v || '').replace(',', '.')); return isNaN(x) ? 0 : x; };
+
+    // Listes de suggestions de modèles (une par type d'option)
+    Object.keys(donnees.modeles).forEach(function (type) {
+        var dl = document.createElement('datalist');
+        dl.id = 'modeles-option-' + type;
+        donnees.modeles[type].forEach(function (m) { var o = document.createElement('option'); o.value = m; dl.appendChild(o); });
+        form.appendChild(dl);
+    });
+
+    function lignes() {
+        return Array.prototype.filter.call(corps.querySelectorAll('.ligne-option'), function (l) {
+            var del = l.querySelector('[name$="-DELETE"]'); return !(del && del.checked);
+        });
+    }
+    function circuit() {
+        var type = form.querySelector('[name="type_location"]');
+        if (type && type.value && type.value !== 'circuit') return '';
+        var c = form.querySelector('[name="circuit"]');
+        return c ? c.value : '';
+    }
+    window.totalOptions = function () {
+        var t = 0;
+        lignes().forEach(function (l) {
+            t += Math.round(num(l.querySelector('[name$="-quantite"]').value) * num(l.querySelector('[name$="-prix_unitaire"]').value) * 100) / 100;
+        });
+        return Math.round(t * 100) / 100;
+    };
+    function lier(l) {
+        var type = l.querySelector('[name$="-type_option"]'), m = l.querySelector('[name$="-modele"]');
+        if (type && m) m.setAttribute('list', 'modeles-option-' + type.value);
+    }
+    function maj() {
+        corps.querySelectorAll('.ligne-option').forEach(function (l, i) {
+            l.querySelector('.numero-ligne-option').textContent = i + 1;
+            lier(l);
+            var q = num(l.querySelector('[name$="-quantite"]').value), p = num(l.querySelector('[name$="-prix_unitaire"]').value);
+            l.querySelector('.total-ligne-option').textContent = fmt(Math.round(q * p * 100) / 100);
+        });
+        document.getElementById('resume-option').classList.toggle('hidden', !corps.querySelector('.ligne-option'));
+        document.getElementById('total-option').textContent = fmt(window.totalOptions());
+
+        // Conseil chrono et alerte « filmer / chronométrer interdit » selon le circuit
+        var c = circuit(), conseil = c ? donnees.circuits[c] : null;
+        var types = lignes().map(function (l) { return l.querySelector('[name$="-type_option"]').value; });
+        var boite = document.getElementById('conseil-chrono');
+        boite.classList.toggle('hidden', !conseil);
+        if (conseil) {
+            document.getElementById('conseil-systeme').textContent = conseil.systeme;
+            document.getElementById('conseil-texte').textContent = conseil.conseil;
+        }
+        var alerte = document.getElementById('alerte-film');
+        var filme = types.some(function (t) { return donnees.types_film.indexOf(t) >= 0; });
+        alerte.textContent = conseil && conseil.alerte ? '⚠ ' + conseil.alerte : '';
+        alerte.classList.toggle('hidden', !(conseil && conseil.alerte && filme));
+    }
+    form.querySelectorAll('.ajouter-option').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var n = parseInt(total.value, 10);
+            var tmp = document.createElement('div');
+            tmp.innerHTML = modele.innerHTML.replace(/__prefix__/g, n);
+            var ligne = tmp.firstElementChild;
+            ligne.querySelector('[name$="-type_option"]').value = b.dataset.type;
+            // Boîtier chrono : modèle conseillé pour le circuit choisi
+            var c = circuit();
+            if (b.dataset.type === 'chrono' && c && donnees.circuits[c]) ligne.querySelector('[name$="-modele"]').value = donnees.circuits[c].modele;
+            // Reprend le prix d'une option du même type déjà saisie
+            lignes().forEach(function (l) {
+                if (l.querySelector('[name$="-type_option"]').value === b.dataset.type) {
+                    ligne.querySelector('[name$="-prix_unitaire"]').value = l.querySelector('[name$="-prix_unitaire"]').value;
+                }
+            });
+            corps.appendChild(ligne);
+            total.value = n + 1;
+            maj();
+            ligne.querySelector('[name$="-modele"]').focus();
+            form.dispatchEvent(new Event('change'));
+        });
+    });
+    form.addEventListener('click', function (ev) {
+        var b = ev.target.closest('.retirer-option');
+        if (!b) return;
+        b.closest('.ligne-option').remove();
+        maj();
+        form.dispatchEvent(new Event('change'));
+    });
+    form.addEventListener('input', maj);
+    form.addEventListener('change', maj);
+    maj();
+})();
+</script>

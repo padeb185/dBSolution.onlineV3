@@ -45,10 +45,33 @@
                 <strong>{% trans "Taille" %} :</strong>
                 {{ pneus.pneus_largeur }} {{ pneus.pneus_hauteur }} {{ pneus.pneus_jante }}
             </p>
+            {% if imperial_tenant %}
+            <p>
+                <strong>{% trans "Dimension US" %} :</strong>
+                {{ pneus|taille_us }}
+            </p>
+            <p>
+                <strong>{% trans "Indice de charge" %} :</strong>
+                {{ pneus.indice_charge }}{% if pneus.indice_charge|charge_lbs %} – {{ pneus.indice_charge|charge_lbs }} lb / {% trans "pneu" %}{% endif %}
+            </p>
+            {% endif %}
               <p>
                 <strong>{% trans "N° OEM" %} :</strong>
                 {{ pneus.numero_oem }}
             </p>
+            {% if pneus.homologation %}
+            <p>
+                <strong>{% trans "Homologation constructeur" %} :</strong>
+                <span class="text-green-800 font-semibold">✔ {{ pneus.homologation }}</span>
+            </p>
+            {% endif %}
+            {% if pneus.prix_indicatif is not None %}
+            <p>
+                <strong>{% trans "Prix approximatif TVAC (€)" %} :</strong>
+                {{ pneus.prix_indicatif|floatformat:"0" }} € / {% trans "pneu" %}
+                {% if pneus.prix_mode %}<span class="text-gray-500 text-sm">({{ pneus.get_prix_mode_display }})</span>{% endif %}
+            </p>
+            {% endif %}
         </div>
 
         <!-- Peppol -->

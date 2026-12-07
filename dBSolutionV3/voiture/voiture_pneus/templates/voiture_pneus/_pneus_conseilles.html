@@ -1,0 +1,112 @@
+{% load i18n %}
+{% comment %}Pneus conseillés : homologués par la marque du véhicule d'abord, avec prix approximatif ; « Choisir » remplit le formulaire.{% endcomment %}
+<div id="bloc-conseil-pneus" class="border border-blue-200 bg-blue-50 rounded-lg p-4">
+    <p class="font-semibold text-blue-900 mb-1">🛞 {% trans "Pneus conseillés par le constructeur et prix approximatif" %}</p>
+    <p class="text-sm text-gray-600 mb-3">{% trans "Indiquez la marque du véhicule et la dimension (largeur, hauteur, jante) : les pneus homologués par cette marque (* BMW, MO Mercedes, AO Audi, N0 Porsche…) apparaissent en premier." %}</p>
+    <div class="flex flex-wrap gap-2 items-end">
+        <div class="flex-1 min-w-[180px]">
+            <label for="conseil-marque" class="block text-xs font-semibold text-gray-600 mb-1">{% trans "Marque du véhicule" %}</label>
+            <input id="conseil-marque" type="text" list="conseil-marques" class="border rounded px-3 py-2 w-full bg-white" autocomplete="off">
+            <datalist id="conseil-marques">{% for m in marques_vehicule %}<option value="{{ m }}">{% endfor %}</datalist>
+        </div>
+        <button type="button" id="conseil-chercher" class="bg-blue-700 hover:bg-blue-600 text-white px-4 py-2 rounded font-semibold">{% trans "Chercher" %}</button>
+    </div>
+    <p id="conseil-message" class="text-sm mt-2 hidden"></p>
+    <div id="conseil-resultats" class="mt-3 hidden overflow-x-auto">
+        <table class="w-full text-sm border border-gray-200 bg-white">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-1 text-left">{% trans "Pneu" %}</th>
+                <th class="border px-2 py-1 text-left">{% trans "Indices" %}</th>
+                <th class="border px-2 py-1 text-left">{% trans "Homologation" %}</th>
+                <th class="border px-2 py-1 text-right">{% trans "Prix approx." %}</th>
+                <th class="border px-2 py-1"></th>
+            </tr></thead>
+            <tbody id="conseil-lignes"></tbody>
+        </table>
+        <p id="conseil-source" class="text-xs text-gray-500 mt-1"></p>
+    </div>
+</div>
+
+{% trans "Choisir" as t_choisir %}{% trans "constaté" as t_constate %}{% trans "estimé" as t_estime %}
+{% trans "Conseillé" as t_conseille %}{% trans "Indiquez la largeur, la hauteur et le diamètre de jante." as t_dim %}
+{% trans "Aucun pneu de cette dimension dans le référentiel." as t_aucun %}
+{% trans "{n} pneu(s) dont {h} homologué(s) par {marque}." as t_resume %}
+{% trans "Prix TVAC par pneu, ordre de grandeur" as t_source %}
+<script>
+(function () {
+    var form = document.getElementById('bloc-conseil-pneus').closest('form');
+    var champ = function (n) { return form.querySelector('[name="' + n + '"]'); };
+    var url = "{% url 'voiture_pneus:suggestions' %}";
+    var msg = document.getElementById('conseil-message');
+    var saisons = {% if saisons_json %}{{ saisons_json|safe }}{% else %}{}{% endif %};
+    var imperial = {{ imperial_tenant|yesno:"true,false" }};
+    function texte(t) { var s = document.createElement('span'); s.textContent = t; return s.innerHTML; }
+
+    function choisir(p) {
+        var set = function (n, v) { var c = champ(n); if (c) { c.value = v; c.dispatchEvent(new Event('change')); } };
+        set('manufacturier', p.manufacturier);
+        set('nom_type', p.gamme);
+        set('type_pneus', p.type_pneus);
+        set('indice_charge', p.indice_charge);
+        set('indice_vitesse', p.indice_vitesse);
+        set('numero_oem', p.numero_oem || '');
+        set('homologation', p.homologation || '');
+        set('prix_indicatif', p.prix || '');
+        set('prix_mode', p.prix_mode || '');
+        champ('nom_type') && champ('nom_type').scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+    // Prix modifié à la main : origine « saisi »
+    var prix = champ('prix_indicatif');
+    if (prix) prix.addEventListener('input', function () { var m = champ('prix_mode'); if (m) m.value = 'saisie'; });
+
+    document.getElementById('conseil-chercher').addEventListener('click', function () {
+        var l = champ('pneus_largeur'), h = champ('pneus_hauteur'), j = champ('pneus_jante'), t = champ('type_pneus');
+        var us = champ('dimension_us');
+        if (us && us.value.trim()) {
+            var m = us.value.trim().match(/^(?:P|LT)?\s*(\d{3})\s*\/\s*(\d{2})\s*Z?R?\s*(\d{2})/i);
+            var f = us.value.trim().match(/^(\d{2}(?:\.\d)?)\s*[xX]\s*(\d{1,2}(?:\.\d{1,2})?)\s*-?\s*Z?R?\s*(\d{2})/);
+            if (m) { l.value = m[1]; h.value = m[2]; j.value = m[3]; }
+            else if (f) {
+                var largeur = Math.round((parseFloat(f[2]) * 25.4 - 5) / 10) * 10 + 5;
+                var serie = Math.round(((parseFloat(f[1]) - parseFloat(f[3])) / 2 * 25.4) / largeur * 100 / 5) * 5;
+                l.value = largeur; h.value = serie; j.value = f[3];
+            }
+        }
+        if (!(l && l.value && h && h.value && j && j.value)) {
+            msg.textContent = "{{ t_dim|escapejs }}"; msg.className = 'text-sm mt-2 text-red-700'; return;
+        }
+        var marque = document.getElementById('conseil-marque').value;
+        var q = new URLSearchParams({largeur: l.value, hauteur: h.value, jante: j.value, marque: marque,
+                                     type: t ? t.value : ''});
+        fetch(url + '?' + q.toString(), {credentials: 'same-origin'}).then(function (r) { return r.json(); }).then(function (d) {
+            var corps = document.getElementById('conseil-lignes');
+            corps.innerHTML = '';
+            document.getElementById('conseil-resultats').classList.toggle('hidden', !d.pneus || !d.pneus.length);
+            if (!d.pneus || !d.pneus.length) {
+                msg.textContent = d.detail || "{{ t_aucun|escapejs }}"; msg.className = 'text-sm mt-2 text-orange-700'; return;
+            }
+            if (imperial && d.dimension_us) { var dl = champ('dimension_us'); if (dl && !dl.value) dl.placeholder = d.dimension_us.p_metrique + ' · ' + d.dimension_us.flottaison; }
+            msg.textContent = "{{ t_resume|escapejs }}".replace('{n}', d.total).replace('{h}', d.homologues).replace('{marque}', d.marque || '—');
+            msg.className = 'text-sm mt-2 text-blue-900';
+            d.pneus.forEach(function (p) {
+                var tr = document.createElement('tr');
+                if (p.homologue) tr.className = 'bg-green-50';
+                tr.innerHTML =
+                    '<td class="border px-2 py-1">' + texte(p.manufacturier) + ' ' + texte(p.gamme) +
+                        (p.homologue ? ' <span class="ml-1 text-xs font-semibold text-green-800 bg-green-200 rounded px-1">✔ {{ t_conseille|escapejs }}</span>' : '') +
+                        '<br><span class="text-xs text-gray-500">' + texte(saisons[p.type_pneus] || p.type_pneus) + (p.marquages ? ' · ' + texte(p.marquages) : '') + '</span>' +
+                        (p.vehicules ? '<br><span class="text-xs text-green-800">' + texte(p.vehicules) + '</span>' : '') + '</td>' +
+                    '<td class="border px-2 py-1">' + texte(p.indice_charge + p.indice_vitesse) +
+                        (imperial && p.charge_lbs ? '<br><span class="text-xs text-gray-500">' + texte(p.charge_lbs + ' lb') + '</span>' : '') + '</td>' +
+                    '<td class="border px-2 py-1">' + texte(p.homologation || '—') + '</td>' +
+                    '<td class="border px-2 py-1 text-right">' + (p.prix ? texte(p.prix) + ' €<br><span class="text-xs text-gray-500">' +
+                        (p.prix_mode === 'releve' ? "{{ t_constate|escapejs }}" : "{{ t_estime|escapejs }}") + '</span>' : '—') + '</td>' +
+                    '<td class="border px-2 py-1 text-center"><button type="button" class="bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded text-xs font-semibold">{{ t_choisir|escapejs }}</button></td>';
+                tr.querySelector('button').addEventListener('click', function () { choisir(p); });
+                corps.appendChild(tr);
+            });
+            document.getElementById('conseil-source').textContent = "{{ t_source|escapejs }} – " + d.source_prix;
+        }).catch(function () { msg.textContent = '—'; });
+    });
+})();
+</script>

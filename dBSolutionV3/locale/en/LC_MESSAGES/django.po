@@ -88002,3 +88002,243 @@ msgstr "File too large (5 MB maximum)."
 #: particulier/api/views.py
 msgid "Association des colonnes invalide."
 msgstr "Invalid column mapping."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/options_circuit.py
+msgid "Caméra embarquée"
+msgstr "On-board camera"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Video VBOX (vidéo + données)"
+msgstr "Video VBOX (video + data)"
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Boîtier chrono"
+msgstr "Lap timer"
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Casque avec radio"
+msgstr "Helmet with radio"
+
+#: voiture/voiture_location/options_circuit.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Autre option"
+msgstr "Other option"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Nürburgring, sessions publiques (Touristenfahrten) : filmer et chronométrer sont interdits. En trackday privé, suivez le règlement de l'organisateur."
+msgstr "Nürburgring, public sessions (Touristenfahrten): filming and lap timing are prohibited. For a private track day, follow the organiser’s rules."
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (circuit dans la base des boîtiers)"
+msgstr "GPS lap timer (track in the device database)"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (AiM Solo 2, VBOX Laptimer, Garmin Catalyst) : ligne de départ reconnue automatiquement. Transpondeur MYLAPS TR2 seulement si le circuit ou l'organisateur chronomètre avec des boucles MYLAPS (souvent pas en trackday)."
+msgstr "GPS lap timer (AiM Solo 2, VBOX Laptimer, Garmin Catalyst): start line recognised automatically. MYLAPS TR2 transponder only if the circuit or organiser times with MYLAPS loops (often not at track days)."
+
+#: voiture/voiture_location/options_circuit.py
+msgid "MYLAPS (boucles) + temps au tour GPS MYLAPS X2 RaceLink"
+msgstr "MYLAPS (loops) + MYLAPS X2 RaceLink GPS lap times"
+
+#: voiture/voiture_location/options_circuit.py
+msgid "Boîtier GPS (AiM Solo 2, VBOX) pour le client ; transpondeur MYLAPS TR2 ou X2 pour apparaître dans le chronométrage officiel quand il est actif."
+msgstr "GPS lap timer (AiM Solo 2, VBOX) for the customer; MYLAPS TR2 or X2 transponder to appear in the official timing when it is active."
+
+#: voiture/voiture_location/models.py
+msgid "Option matériel"
+msgstr "Equipment option"
+
+#: voiture/voiture_exemplaire/rapport.py voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Options matériel"
+msgstr "Equipment options"
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "N° de l'appareil"
+msgstr "Device no."
+
+#: voiture/voiture_location/models.py
+msgid "Numéro de série ou repère interne du matériel prêté."
+msgstr "Serial number or internal tag of the equipment lent."
+
+#: voiture/voiture_location/models.py voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Matériel rendu"
+msgstr "Equipment returned"
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Caméra embarquée, Video VBOX, boîtier chrono, casque avec radio… Le prix unitaire est TVAC et s'ajoute au prix de la location."
+msgstr "On-board camera, Video VBOX, lap timer, helmet with radio… The unit price includes VAT and is added to the rental price."
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Chronométrage sur ce circuit"
+msgstr "Timing at this circuit"
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html
+msgid "Video VBOX"
+msgstr "Video VBOX"
+
+#: voiture/voiture_location/templates/voiture_location/_options_form.html voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Total options TVAC"
+msgstr "Total options incl. VAT"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "Rendu"
+msgstr "Returned"
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "Options matériel louées"
+msgstr "Equipment options rented"
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "rendu"
+msgstr "returned"
+
+#: agenda/templates/agenda/agenda_location_controle.html
+msgid "Cochez « Matériel rendu » dans la location une fois le matériel récupéré."
+msgstr "Tick “Equipment returned” in the rental once the equipment has been collected."
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: particulier/deductibilite.py
+msgid "Exception de l'art. 45, § 2 du Code TVA (véhicule utilisé exclusivement pour le transport rémunéré de personnes) : pas de limite de 50 % ; impôt : l'art. 66 CIR ne s'applique pas aux taxis et à la location avec chauffeur."
+msgstr "Exception in art. 45 § 2 of the VAT Code (vehicle used exclusively for paid passenger transport): no 50% limit; income tax: art. 66 ITC does not apply to taxis and chauffeur-driven hire."
+
+#: particulier/deductibilite.py
+msgid "Véhicule de catégorie M affecté au transport public de voyageurs : il ouvre droit à déduction, la TVA du carburant est alors déductible dans les conditions de droit commun (100 %). Sinon : gazole et essence 80 %, GPL / GNV et électricité 100 %. À confirmer avec votre comptable pour un VTC."
+msgstr "Category M vehicle used for public passenger transport: it gives a right to deduction, so fuel VAT is deductible under the ordinary rules (100%). Otherwise: diesel and petrol 80%, LPG / CNG and electricity 100%. To be confirmed with your accountant for a ride-hailing business."
+
+#: particulier/deductibilite.py
+msgid "Taxis seulement (pas les VTC) : remboursement partiel de l'accise sur le gazole et l'essence."
+msgstr "Taxis only (not ride-hailing): partial refund of excise duty on diesel and petrol."
+
+#: particulier/deductibilite.py
+msgid "Taxi / NCC : véhicule « objet de l'activité propre de l'entreprise » (art. 19-bis1 DPR 633/72) : TVA et frais à 100 %."
+msgstr "Taxi / NCC: vehicle that is “the object of the company’s own activity” (art. 19-bis1 DPR 633/72): VAT and costs at 100%."
+
+#: particulier/deductibilite.py
+msgid "Art. 95 Tres LIVA : un véhicule utilisé pour le transport de voyageurs contre rémunération est présumé affecté à 100 % à l'activité."
+msgstr "Art. 95 Tres LIVA: a vehicle used for paid passenger transport is presumed to be 100% assigned to the business."
+
+#: particulier/deductibilite.py
+msgid "TVA récupérable sur la part professionnelle : 100 % pour un véhicule utilisé uniquement en VTC."
+msgstr "VAT recoverable on the business share: 100% for a vehicle used only for ride-hailing."
+
+#: particulier/deductibilite.py
+msgid "Règle non vérifiée pour ce pays : la part professionnelle est appliquée."
+msgstr "Rule not verified for this country: the business share is applied."
+
+#: particulier/deductibilite.py
+msgid "Recharge à domicile : seule l'électricité du véhicule compte (compteur ou relevé de la borne)."
+msgstr "Home charging: only the vehicle’s electricity counts (meter or charger reading)."
+
+#: particulier/deductibilite.py
+msgid "L'AdBlue n'est pas un carburant : il suit la règle des frais du véhicule (entretien)."
+msgstr "AdBlue is not a fuel: it follows the rule for vehicle costs (servicing)."
+
+#: particulier/deductibilite.py
+msgid "L'AdBlue n'est pas un carburant (pas de limite de 80 %) : il suit le régime du véhicule, 100 % s'il ouvre droit à déduction. À confirmer."
+msgstr "AdBlue is not a fuel (no 80% limit): it follows the vehicle’s regime, 100% if the vehicle gives a right to deduction. To be confirmed."
+
+#: particulier/vtc.py
+msgid "Électricité (recharges)"
+msgstr "Electricity (charging)"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_pneus/models.py voiture/voiture_pneus/templates/voiture_pneus/list.html voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Homologation constructeur"
+msgstr "Manufacturer approval"
+
+#: voiture/voiture_pneus/models.py
+msgid "Ex. * (BMW, Mini), MO (Mercedes-Benz), AO (Audi) : pneu conseillé par ce constructeur."
+msgstr "E.g. * (BMW, Mini), MO (Mercedes-Benz), AO (Audi): tyre recommended by this car maker."
+
+#: voiture/voiture_pneus/models.py voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Prix approximatif TVAC (€)"
+msgstr "Approximate price incl. VAT (€)"
+
+#: voiture/voiture_pneus/models.py
+msgid "Par pneu ; ordre de grandeur constaté chez les sites marchands ou estimé."
+msgstr "Per tyre; order of magnitude seen at online shops or estimated."
+
+#: voiture/voiture_pneus/models.py
+msgid "Origine du prix"
+msgstr "Price origin"
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix constaté"
+msgstr "Observed price"
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix estimé"
+msgstr "Estimated price"
+
+#: voiture/voiture_pneus/models.py
+msgid "Prix saisi"
+msgstr "Price entered"
+
+#: particulier/api/views.py voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html voiture/voiture_pneus/views.py
+msgid "Indiquez la largeur, la hauteur et le diamètre de jante."
+msgstr "Enter the width, the aspect ratio and the rim diameter."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Pneus conseillés par le constructeur et prix approximatif"
+msgstr "Tyres recommended by the car maker and approximate price"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Indiquez la marque du véhicule et la dimension (largeur, hauteur, jante) : les pneus homologués par cette marque (* BMW, MO Mercedes, AO Audi, N0 Porsche…) apparaissent en premier."
+msgstr "Enter the vehicle make and the size (width, aspect ratio, rim): tyres approved by this make (* BMW, MO Mercedes, AO Audi, N0 Porsche…) are shown first."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Marque du véhicule"
+msgstr "Vehicle make"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Indices"
+msgstr "Indices"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html voiture/voiture_pneus/templates/voiture_pneus/list.html
+msgid "Prix approx."
+msgstr "Approx. price"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "constaté"
+msgstr "observed"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "estimé"
+msgstr "estimated"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Conseillé"
+msgstr "Recommended"
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Aucun pneu de cette dimension dans le référentiel."
+msgstr "No tyre of this size in the catalogue."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "{n} pneu(s) dont {h} homologué(s) par {marque}."
+msgstr "{n} tyre(s), {h} approved by {marque}."
+
+#: voiture/voiture_pneus/templates/voiture_pneus/_pneus_conseilles.html
+msgid "Prix TVAC par pneu, ordre de grandeur"
+msgstr "Price incl. VAT per tyre, order of magnitude"
+
+# --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Objectif – montant HTVA"
+msgstr "Target – amount excl. VAT"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Objectif – nombre de ventes"
+msgstr "Target – number of sales"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Réalisé (objectif atteint)"
+msgstr "Achieved (target reached)"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Reste de l’objectif"
+msgstr "Remaining target"
+
+#: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
+msgid "Surplus au-delà de l’objectif"
+msgstr "Surplus above target"

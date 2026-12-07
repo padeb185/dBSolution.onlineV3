@@ -195,13 +195,13 @@ def rapport_locations(societe, annee=None):
           .select_related("voiture_exemplaire__voiture_marque", "voiture_exemplaire__voiture_modele",
                           "client", "societe_cliente", "client_pilotage__client_particulier", "instructeur",
                           "societe")
-          .prefetch_related("boxes", "factures__lines"))
+          .prefetch_related("boxes", "options", "factures__lines"))
     if annee:
         qs = qs.filter(date_debut__year=annee)
 
     composantes = OrderedDict([
         ("vehicule", [_("Location du véhicule"), ZERO]), ("boxes", [_("Box en pit lane"), ZERO]),
-        ("instructeur", [_("Instructeur"), ZERO]), ("deuxieme_pilote", [_("Deuxième pilote"), ZERO]),
+        ("options", [_("Options matériel"), ZERO]), ("instructeur", [_("Instructeur"), ZERO]), ("deuxieme_pilote", [_("Deuxième pilote"), ZERO]),
         ("carburant", [_("Carburant inclus"), ZERO]), ("km_supp", [_("Kilomètres supplémentaires"), ZERO]),
     ])
     par_vehicule, par_lieu = OrderedDict(), OrderedDict()
@@ -214,6 +214,7 @@ def rapport_locations(societe, annee=None):
         htva = lambda tvac: prix_htva_depuis_tvac(tvac, taux)
         parts = {
             "vehicule": htva(loc.prix_vehicule_tvac), "boxes": htva(loc.total_boxes_tvac),
+            "options": htva(loc.total_options_tvac),
             "instructeur": htva(loc.total_instructeur_tvac), "deuxieme_pilote": htva(loc.total_deuxieme_pilote_tvac),
             "carburant": htva(loc.total_carburant_tvac), "km_supp": htva(loc.total_km_supplementaires_tvac),
         }

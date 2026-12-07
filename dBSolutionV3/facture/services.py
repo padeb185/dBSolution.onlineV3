@@ -795,6 +795,28 @@ def creer_facture_depuis_location(location, type_facture, user):
             unit_price=location.total_carburant_htva,
             vat_rate=location.taux_tva,
         )
+    # Options matériel (caméra, Video VBOX, boîtier chrono, casque radio…) : une ligne par option
+    for ordre, option in enumerate(location.options_liste, start=len(location.boxes_liste) + 5):
+        quantite, unitaire, description = Decimal(option.quantite), option.prix_unitaire_htva, option.libelle
+        base = quantite * unitaire
+        tva = (base * location.taux_tva / Decimal("100")).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        if base + tva != option.total_tvac:
+            # Arrondi : une seule ligne au total, pour retomber exactement sur le prix TVAC
+            description = f"{option.libelle} ({option.quantite} × {option.prix_unitaire} € TVAC)"
+            quantite, unitaire = Decimal("1"), prix_htva_depuis_tvac(option.total_tvac, location.taux_tva)
+        FactureLine.objects.create(
+            facture=facture,
+            location=location,
+            ordre=ordre,
+            type_ligne=FactureLine.TypeLigne.LOCATION,
+            description=description[:255],
+            reference="OPTION",
+            quantity=quantite,
+            unit_cost=None,
+            marge=Decimal("0.00"),
+            unit_price=unitaire,
+            vat_rate=location.taux_tva,
+        )
     # Kilomètres supplémentaires (constatés au retour)
     ligne_km_supplementaires(facture, location, recalculer=False)
     facture.recalculer_totaux()

@@ -157,6 +157,20 @@ class VoiturePneus(models.Model):
     )
 
     numero_oem = models.CharField(max_length=50, blank=True, null=True)
+    # Homologation constructeur (pneu conseillé par la marque du véhicule) et prix approximatif
+    homologation = models.CharField(
+        max_length=150, blank=True, default="", verbose_name=_("Homologation constructeur"),
+        help_text=_("Ex. * (BMW, Mini), MO (Mercedes-Benz), AO (Audi) : pneu conseillé par ce constructeur."),
+    )
+    prix_indicatif = models.DecimalField(
+        max_digits=8, decimal_places=2, null=True, blank=True, verbose_name=_("Prix approximatif TVAC (€)"),
+        help_text=_("Par pneu ; ordre de grandeur constaté chez les sites marchands ou estimé."),
+    )
+    prix_mode = models.CharField(
+        max_length=12, blank=True, default="",
+        choices=[("releve", _("Prix constaté")), ("estimation", _("Prix estimé")), ("saisie", _("Prix saisi"))],
+        verbose_name=_("Origine du prix"),
+    )
 
 
     pneus_largeur = models.CharField(max_length=15, default="175", verbose_name=_("Largeur du pneu"))
@@ -235,6 +249,11 @@ class VoiturePneus(models.Model):
         self.kilometre_pneus = 0
         self.date_remplacement = date or timezone.now().date()
         self.save()
+
+    def homologue_pour(self, marque_vehicule):
+        """Pneu homologué (conseillé) par la marque du véhicule ?"""
+        from .conseil import homologue_pour
+        return homologue_pour(self.homologation, marque_vehicule)
 
     @property
     def taille(self):

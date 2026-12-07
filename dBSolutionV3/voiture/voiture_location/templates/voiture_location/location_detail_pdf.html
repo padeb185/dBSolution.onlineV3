@@ -330,7 +330,7 @@
         </thead>
         <tbody>
             {% with boxes=location.boxes_liste %}
-            {% if boxes or location.instructeur_id or location.total_deuxieme_pilote_tvac or location.carburant_inclus or location.total_km_supplementaires_tvac %}
+            {% if boxes or location.options_liste or location.instructeur_id or location.total_deuxieme_pilote_tvac or location.carburant_inclus or location.total_km_supplementaires_tvac %}
             <tr>
                 <td>{{ location.libelle_facture }}</td>
                 <td class="text-right">{{ location.prix_vehicule_htva|floatformat:"2g" }} €</td>
@@ -343,6 +343,14 @@
                 <td class="text-right"></td>
                 <td class="text-right"></td>
                 <td class="text-right">{{ b.total_tvac|floatformat:"2g" }} €</td>
+            </tr>
+            {% endfor %}
+            {% for o in location.options_liste %}
+            <tr>
+                <td>{{ o.libelle }}{% if o.numero_appareil %} – {% trans "n°" %} {{ o.numero_appareil }}{% endif %} ({{ o.quantite }} × {{ o.prix_unitaire|floatformat:"2g" }} € {% trans "TVAC" %})</td>
+                <td class="text-right"></td>
+                <td class="text-right"></td>
+                <td class="text-right">{{ o.total_tvac|floatformat:"2g" }} €</td>
             </tr>
             {% endfor %}
             {% if location.total_deuxieme_pilote_tvac %}

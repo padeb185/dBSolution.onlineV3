@@ -22,12 +22,13 @@ from .calculs import ZERO, ajouter_mois, financement, paiements_documents, r2
 from .tva import taux_tva, ventiler
 
 
-def _t(achat, location, entretien, essence, diesel=None, gpl=None, gnc=None, electricite=None):
-    """Taux de TVA déductibles (%) par catégorie de frais."""
+def _t(achat, location, entretien, essence, diesel=None, gpl=None, gnc=None, electricite=None, adblue=None):
+    """Taux de TVA déductibles (%) par catégorie de frais. L'AdBlue (pas un carburant) suit l'entretien."""
     diesel = essence if diesel is None else diesel
     return {"achat": achat, "location": location, "entretien": entretien, "essence": essence, "diesel": diesel,
             "gpl": diesel if gpl is None else gpl, "gnc": diesel if gnc is None else gnc,
-            "electricite": essence if electricite is None else electricite}
+            "electricite": essence if electricite is None else electricite,
+            "adblue": entretien if adblue is None else adblue}
 
 
 def _uniforme(taux):
@@ -169,6 +170,51 @@ N_VTC_AUTRE = _("VTC / taxi : frais comptés sur toute la part professionnelle ;
                 "pour les véhicules de transport rémunéré de personnes.")
 
 
+# ------------------------------------------------------------------ VTC / taxi : carburant, électricité, AdBlue
+# Taux (% de la part professionnelle) de TVA et d'impôt pour un véhicule affecté au transport rémunéré de personnes.
+# None : pas de règle vérifiée pour ce pays (part professionnelle).
+_N_BE_VTC = _("Exception de l'art. 45, § 2 du Code TVA (véhicule utilisé exclusivement pour le transport rémunéré de "
+              "personnes) : pas de limite de 50 % ; impôt : l'art. 66 CIR ne s'applique pas aux taxis et à la location "
+              "avec chauffeur.")
+_N_FR_VTC = _("Véhicule de catégorie M affecté au transport public de voyageurs : il ouvre droit à déduction, la TVA "
+              "du carburant est alors déductible dans les conditions de droit commun (100 %). Sinon : gazole et "
+              "essence 80 %, GPL / GNV et électricité 100 %. À confirmer avec votre comptable pour un VTC.")
+_N_FR_TAXI = _("Taxis seulement (pas les VTC) : remboursement partiel de l'accise sur le gazole et l'essence.")
+_N_IT_VTC = _("Taxi / NCC : véhicule « objet de l'activité propre de l'entreprise » (art. 19-bis1 DPR 633/72) : "
+              "TVA et frais à 100 %.")
+_N_ES_VTC = _("Art. 95 Tres LIVA : un véhicule utilisé pour le transport de voyageurs contre rémunération est présumé "
+              "affecté à 100 % à l'activité.")
+_N_PRORATA_VTC = _("TVA récupérable sur la part professionnelle : 100 % pour un véhicule utilisé uniquement en VTC.")
+_N_AUTRE_VTC = _("Règle non vérifiée pour ce pays : la part professionnelle est appliquée.")
+_N_DOMICILE = _("Recharge à domicile : seule l'électricité du véhicule compte (compteur ou relevé de la borne).")
+_N_ADBLUE = _("L'AdBlue n'est pas un carburant : il suit la règle des frais du véhicule (entretien).")
+_N_ADBLUE_FR = _("L'AdBlue n'est pas un carburant (pas de limite de 80 %) : il suit le régime du véhicule, 100 % "
+                 "s'il ouvre droit à déduction. À confirmer.")
+
+REGLES_ENERGIE_VTC = {
+    "BE": {"carburant": (100, 100, [_N_BE_VTC]), "electricite": (100, 100, [_N_BE_VTC, _N_DOMICILE]),
+           "adblue": (100, 100, [_N_ADBLUE])},
+    "FR": {"carburant": (100, 100, [_N_FR_VTC, _N_FR_TAXI]), "electricite": (100, 100, [_N_DOMICILE]),
+           "adblue": (100, 100, [_N_ADBLUE_FR])},
+    "IT": {"carburant": (100, 100, [_N_IT_VTC]), "electricite": (100, 100, [_N_IT_VTC]), "adblue": (100, 100, [_N_IT_VTC])},
+    "ES": {"carburant": (100, 100, [_N_ES_VTC]), "electricite": (100, 100, [_N_ES_VTC]), "adblue": (100, 100, [_N_ES_VTC])},
+}
+for _p in ("DE", "NL", "LU"):
+    REGLES_ENERGIE_VTC[_p] = {"carburant": (100, 100, [_N_PRORATA_VTC]),
+                              "electricite": (100, 100, [_N_PRORATA_VTC, _N_DOMICILE]),
+                              "adblue": (100, 100, [_N_ADBLUE])}
+
+
+def regles_energie_vtc(pays):
+    """{énergie: (taux TVA %, taux impôt %, [notes])} pour un VTC ; taux None si le pays n'a pas de règle vérifiée."""
+    regle = REGLES_ENERGIE_VTC.get((pays or "").upper())
+    if regle:
+        return {k: (tva, imp, [str(n) for n in notes]) for k, (tva, imp, notes) in regle.items()}
+    return {k: (None, None, [str(_N_AUTRE_VTC)] + ([str(_N_DOMICILE)] if k == "electricite" else [])
+                + ([str(_N_ADBLUE)] if k == "adblue" else []))
+            for k in ("carburant", "electricite", "adblue")}
+
+
 def profil_fiscal(vehicule):
     from .models import ProfilFiscal
     profil = ProfilFiscal.objects.filter(vehicule=vehicule).first()
@@ -265,6 +311,8 @@ def deductibilite(vehicule, annee=None, aujourdhui=None):
     sans_tva += depenses.pop("taxe", ZERO) + depenses.pop("assurance", ZERO)
     ligne("assurances_taxes", sans_tva)
     ligne("amendes", depenses.pop("amende", ZERO), deductible_impot=False)
+    adblue = depenses.pop("adblue", ZERO)
+    ligne("adblue", adblue, tva_std(adblue), "adblue")
     autres = sum(depenses.values(), ZERO)
     ligne("autres", autres, tva_std(autres), "entretien")
 
@@ -375,7 +423,9 @@ def journal_tva(vehicule, annee=None, periode="trimestre", aujourdhui=None):
                     t.prix, tva_std(t.prix), "entretien")
     for d in vehicule.depenses.all():
         if d.categorie not in ("taxe", "assurance", "amende"):     # sans TVA ou jamais déductibles
-            ajouter(d.date, "autres", d.libelle or d.get_categorie_display(), d.montant, tva_std(d.montant), "entretien")
+            adblue = d.categorie == "adblue"
+            ajouter(d.date, "adblue" if adblue else "autres", d.libelle or d.get_categorie_display(), d.montant,
+                    tva_std(d.montant), "adblue" if adblue else "entretien")
     fin = financement(vehicule, aujourdhui)
     type_achat = fin["type_achat"] if fin else "comptant"
     if type_achat in ("comptant", "pret") and vehicule.prix_achat:

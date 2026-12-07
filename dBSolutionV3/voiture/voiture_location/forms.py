@@ -419,6 +419,38 @@ LocationBoxFormSet = forms.inlineformset_factory(
 
 
 # =====================================================================
+# OPTIONS MATÉRIEL (caméra, Video VBOX, boîtier chrono, casque radio…)
+# =====================================================================
+from .models import LocationOption  # noqa: E402
+
+
+class LocationOptionForm(forms.ModelForm):
+    class Meta:
+        model = LocationOption
+        fields = ["type_option", "modele", "numero_appareil", "quantite", "prix_unitaire", "rendu", "remarque"]
+        widgets = {
+            "type_option": forms.Select(attrs={"class": _C_BOX}),
+            "modele": forms.TextInput(attrs={"class": _C_BOX, "autocomplete": "off"}),
+            "numero_appareil": forms.TextInput(attrs={"class": _C_BOX}),
+            "quantite": forms.NumberInput(attrs={"class": _C_BOX, "min": "1"}),
+            "prix_unitaire": forms.NumberInput(attrs={"class": _C_BOX, "min": "0", "step": "0.01"}),
+            "rendu": forms.CheckboxInput(attrs={"class": "form-checkbox h-5 w-5 text-green-600"}),
+            "remarque": forms.TextInput(attrs={"class": _C_BOX}),
+        }
+
+    def has_changed(self):
+        # Une ligne ajoutée (même laissée aux valeurs par défaut, ex. caméra offerte) est enregistrée
+        if not self.instance.pk and self.is_bound and self.add_prefix("type_option") in self.data:
+            return True
+        return super().has_changed()
+
+
+LocationOptionFormSet = forms.inlineformset_factory(
+    Location, LocationOption, form=LocationOptionForm, extra=0, can_delete=True,
+)
+
+
+# =====================================================================
 # INTERDICTIONS DE LOCATION
 # =====================================================================
 from .models import InterdictionLocation  # noqa: E402

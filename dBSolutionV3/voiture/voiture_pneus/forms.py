@@ -58,6 +58,15 @@ class VoiturePneusForm(forms.ModelForm):
                 "placeholder": "Ex: 16"
             }),
 
+            "homologation": forms.TextInput(attrs={
+                "class": "border rounded px-4 py-2 w-full",
+                "placeholder": "* (BMW, Mini)"
+            }),
+            "prix_indicatif": forms.NumberInput(attrs={
+                "class": "border rounded px-4 py-2 w-full", "step": "0.01", "min": "0",
+            }),
+            "prix_mode": forms.HiddenInput(),
+
             # -------------------------
             # SELECTS
             # -------------------------
@@ -78,14 +87,63 @@ class VoiturePneusForm(forms.ModelForm):
             }),
         }
 
-    def __init__(self, *args, **kwargs):
+    # Saisie d'une dimension US (sociétés en système impérial) : remplit largeur / hauteur / jante
+    dimension_us = forms.CharField(
+        required=False, max_length=30, label=_("Dimension US"),
+        help_text=_("P225/45R17, LT245/75R16 ou flottaison 31x10.50R15 (équivalence métrique approchée)."),
+        widget=forms.TextInput(attrs={"class": "border rounded px-4 py-2 w-full", "placeholder": "P225/45R17, 31x10.50R15"}),
+    )
+
+    def __init__(self, *args, imperial=None, **kwargs):
         super().__init__(*args, **kwargs)
+        from core.pays import pays_societe
+        from .imperial import imperial_par_defaut, libelle_charge
+        self.imperial = imperial_par_defaut(pays_societe()) if imperial is None else imperial
+        if self.imperial:
+            # Dimension US en tête des dimensions ; largeur / hauteur / jante déduites si elle est remplie
+            champs = dict(self.fields)
+            us = champs.pop("dimension_us")
+            self.fields = {}
+            for nom, champ in champs.items():
+                if nom == "pneus_largeur":
+                    self.fields["dimension_us"] = us
+                self.fields[nom] = champ
+            self.fields.setdefault("dimension_us", us)
+            for nom in ("pneus_largeur", "pneus_hauteur", "pneus_jante"):
+                self.fields[nom].required = False
+        else:
+            del self.fields["dimension_us"]
 
         # si tu utilises TextChoices
         self.fields["emplacement"].choices = VoiturePneus.EmplacementPneus.choices
         self.fields["type_pneus"].choices = VoiturePneus.TypePneus.choices
         self.fields["indice_vitesse"].choices = VoiturePneus.IndiceVitesse.choices
         self.fields["indice_charge"].choices = VoiturePneus.IndiceCharge.choices
+        if self.imperial:
+            # « 91 (1356 lb / 615 kg) »
+            self.fields["indice_charge"].choices = [(c, libelle_charge(c, imperial=True))
+                                                    for c, _l in VoiturePneus.IndiceCharge.choices]
+
+    def clean(self):
+        cleaned = super().clean()
+        if self.imperial:
+            from .imperial import lire_dimension
+            texte = (cleaned.get("dimension_us") or "").strip()
+            if texte:
+                d = lire_dimension(texte)
+                if d is None:
+                    self.add_error("dimension_us", _("Dimension non reconnue (ex. P225/45R17, LT245/75R16, 31x10.50R15)."))
+                else:
+                    cleaned["pneus_largeur"], cleaned["pneus_hauteur"], cleaned["pneus_jante"] = \
+                        d["largeur"], d["hauteur"], d["jante"]
+            for nom in ("pneus_largeur", "pneus_hauteur", "pneus_jante"):
+                if not cleaned.get(nom):
+                    self.add_error(nom, _("Ce champ est obligatoire (ou remplissez la dimension US)."))
+        # Prix modifié à la main : origine « saisi »
+        if "prix_indicatif" in self.changed_data and cleaned.get("prix_mode") != "releve" \
+                and cleaned.get("prix_mode") != "estimation":
+            cleaned["prix_mode"] = "saisie" if cleaned.get("prix_indicatif") is not None else ""
+        return cleaned
 
     def clean_manufacturier(self):
         manufacturier = self.cleaned_data.get("manufacturier")

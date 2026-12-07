@@ -124,6 +124,7 @@ Map<String, String> get categoriesDepense => {
   'accessoire': t('Accessoires / équipements'),
   'amende': t('Amende'),
   'financement': t('Crédit / leasing'),
+  'adblue': t('AdBlue'),
   'autre': t('Autre'),
 };
 

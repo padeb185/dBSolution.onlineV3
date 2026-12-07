@@ -84,6 +84,16 @@ def pneus_detail_view(request, pneu_id):
 
 
 
+def _contexte_conseil(request):
+    """Marques des véhicules de la société (liste de choix) et libellés des saisons, pour les pneus conseillés."""
+    import json
+    VoitureMarque = apps.get_model("voiture_marque", "VoitureMarque")
+    marques = (VoitureMarque.objects.filter(societe=request.user.societe).order_by("nom_marque")
+               .values_list("nom_marque", flat=True).distinct())
+    return {"marques_vehicule": list(marques),
+            "saisons_json": json.dumps({c: str(l) for c, l in VoiturePneus.TypePneus.choices})}
+
+
 @login_required
 def ajouter_pneus_simple(request):
     tenant = request.user.societe
@@ -121,6 +131,7 @@ def ajouter_pneus_simple(request):
         "voiture_pneus/ajouter_pneus_simple.html",
         {
             "form": form,
+            **_contexte_conseil(request),
         },
     )
 
@@ -163,6 +174,7 @@ def modifier_pneus_view(request, pneu_id):
         {
             "form": form,
             "pneus": pneus,
+            **_contexte_conseil(request),
         },
     )
 
@@ -319,3 +331,31 @@ def manufacturiers_view(request):
         lignes.append({"code": code, "nom": str(libelle), **infos(code), "nombre": comptes.get(code, 0)})
     lignes.sort(key=lambda l: l["nom"].casefold())
     return render(request, "voiture_pneus/manufacturiers.html", {"manufacturiers": lignes})
+
+
+# =====================================================================
+# PNEUS CONSEILLÉS (homologation constructeur) ET PRIX APPROXIMATIF
+# =====================================================================
+@login_required
+def suggestions_pneus(request):
+    """
+    JSON : pneus du référentiel pour une dimension, ceux homologués par la marque du véhicule en premier,
+    avec un prix approximatif. ?largeur=225&hauteur=45&jante=18&type=ete&marque=BMW (ou &exemplaire=<id>).
+    Dimensions absentes : celles des pneus actuels de l'exemplaire.
+    """
+    from django.http import JsonResponse
+    from .conseil import suggestions
+    g = request.GET
+    marque, largeur, hauteur, jante = g.get("marque", ""), g.get("largeur"), g.get("hauteur"), g.get("jante")
+    if g.get("exemplaire"):
+        VoitureExemplaire = apps.get_model("voiture_exemplaire", "VoitureExemplaire")
+        ex = (VoitureExemplaire.objects.filter(pk=g["exemplaire"], societe=request.user.societe)
+              .select_related("voiture_marque").first())
+        if ex:
+            marque = marque or (ex.voiture_marque.nom_marque if ex.voiture_marque_id else "")
+            actuel = ex.pneu_avant
+            if actuel and not (largeur and hauteur and jante):
+                largeur, hauteur, jante = actuel.pneus_largeur, actuel.pneus_hauteur, actuel.pneus_jante
+    if not (largeur and hauteur and jante):
+        return JsonResponse({"detail": _("Indiquez la largeur, la hauteur et le diamètre de jante.")}, status=400)
+    return JsonResponse(suggestions(marque, largeur, hauteur, jante, g.get("type") or None))

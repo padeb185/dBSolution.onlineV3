@@ -269,6 +269,7 @@ class InscriptionSerializer(serializers.Serializer):
     pays = serializers.CharField(max_length=2, required=False)
     unite_distance = serializers.ChoiceField(choices=["km", "mi"], required=False)
     unite_volume = serializers.ChoiceField(choices=["L", "gal_us", "gal_uk"], required=False)
+    systeme_mesure = serializers.ChoiceField(choices=["metrique", "imperial"], required=False)
 
     def validate_pays(self, v):
         return valider_pays(v)
@@ -298,8 +299,9 @@ class UtilisateurSerializer(serializers.Serializer):
     pays_defaut = serializers.CharField(max_length=2, required=False)
     unite_distance = serializers.ChoiceField(choices=["km", "mi"], required=False)
     unite_volume = serializers.ChoiceField(choices=["L", "gal_us", "gal_uk"], required=False)
+    systeme_mesure = serializers.ChoiceField(choices=["metrique", "imperial"], required=False)
 
-    PREFERENCES = ("langue", "pays_defaut", "unite_distance", "unite_volume")
+    PREFERENCES = ("langue", "pays_defaut", "unite_distance", "unite_volume", "systeme_mesure")
 
     def validate_pays_defaut(self, v):
         return valider_pays(v)
@@ -315,6 +317,7 @@ class UtilisateurSerializer(serializers.Serializer):
         data["pays_defaut"] = prefs.pays_defaut if prefs else "BE"
         data["unite_distance"] = prefs.unite_distance if prefs else "km"
         data["unite_volume"] = prefs.unite_volume if prefs else "L"
+        data["systeme_mesure"] = prefs.systeme_mesure if prefs else "metrique"
         return data
 
     def update(self, instance, data):
@@ -424,6 +427,10 @@ class TrainPneusSerializer(VehiculeChampMixin, serializers.ModelSerializer):
     km_montage = serializers.IntegerField(min_value=0, required=False, allow_null=True)
     km_effectues = serializers.SerializerMethodField()
     taille = serializers.CharField(read_only=True)
+    # Système impérial : charge en livres, dimension US ; saisie possible d'une dimension US (P / LT / flottaison)
+    charge_lbs = serializers.SerializerMethodField()
+    taille_us = serializers.SerializerMethodField()
+    dimension_us = serializers.CharField(write_only=True, required=False, allow_blank=True, max_length=30)
     monte_libelle = serializers.CharField(source="get_monte_display", read_only=True)
     type_libelle = serializers.CharField(source="get_type_pneus_display", read_only=True)
 
@@ -436,7 +443,24 @@ class TrainPneusSerializer(VehiculeChampMixin, serializers.ModelSerializer):
     def get_km_effectues(self, obj):
         return obj.km_effectues()
 
+    def get_charge_lbs(self, obj):
+        from voiture.voiture_pneus.imperial import charge_lbs
+        return charge_lbs(obj.indice_charge)
+
+    def get_taille_us(self, obj):
+        from voiture.voiture_pneus.imperial import dimension_us
+        d = dimension_us(obj.largeur, obj.hauteur, obj.jante)
+        return f"{d['p_metrique']} · {d['flottaison']}" if d else ""
+
     def validate(self, data):
+        texte = (data.pop("dimension_us", "") or "").strip()
+        if texte:
+            from voiture.voiture_pneus.imperial import lire_dimension
+            d = lire_dimension(texte)
+            if d is None:
+                raise serializers.ValidationError(
+                    {"dimension_us": _("Dimension non reconnue (ex. P225/45R17, LT245/75R16, 31x10.50R15).")})
+            data["largeur"], data["hauteur"], data["jante"] = d["largeur"], d["hauteur"], d["jante"]
         if self.instance is not None and data.get("position") == "les_deux":
             raise serializers.ValidationError({"position": _("Choisissez l'essieu : avant ou arrière.")})
         return data

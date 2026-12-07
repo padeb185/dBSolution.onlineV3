@@ -7,6 +7,8 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils.translation import gettext, gettext_lazy as _, ngettext
 
+from .options_circuit import TypeOption
+
 
 DEUX_DECIMALES = Decimal("0.01")
 
@@ -543,6 +545,19 @@ class Location(models.Model):
     def total_boxes_tvac(self):
         return sum((b.total_tvac for b in self.boxes_liste), Decimal("0.00")).quantize(DEUX_DECIMALES)
 
+    # Options matériel (caméra, Video VBOX, boîtier chrono, casque radio…)
+    @property
+    def options_liste(self):
+        return list(self.options.all()) if self.pk else []
+
+    @property
+    def total_options_tvac(self):
+        return sum((o.total_tvac for o in self.options_liste), Decimal("0.00")).quantize(DEUX_DECIMALES)
+
+    @property
+    def options_a_rendre(self):
+        return [o for o in self.options_liste if not o.rendu]
+
     # Instructeur : heures × prix à l'heure TVAC
     @property
     def total_instructeur_tvac(self):
@@ -645,7 +660,7 @@ class Location(models.Model):
 
     @property
     def prix_tvac(self):
-        return (self.prix_vehicule_tvac + self.total_boxes_tvac + self.total_instructeur_tvac
+        return (self.prix_vehicule_tvac + self.total_boxes_tvac + self.total_options_tvac + self.total_instructeur_tvac
                 + self.total_deuxieme_pilote_tvac + self.total_carburant_tvac
                 + self.total_km_supplementaires_tvac).quantize(DEUX_DECIMALES)
 
@@ -1124,6 +1139,47 @@ class LocationBox(models.Model):
     @property
     def libelle(self):
         return gettext("Box %(numero)s – %(pit_lane)s") % {"numero": self.numero, "pit_lane": self.get_pit_lane_display()}
+
+    @property
+    def total_tvac(self):
+        return (Decimal(self.quantite or 0) * Decimal(str(self.prix_unitaire or 0))).quantize(DEUX_DECIMALES, rounding=ROUND_HALF_UP)
+
+    @property
+    def prix_unitaire_htva(self):
+        return prix_htva_depuis_tvac(self.prix_unitaire, self.location.taux_tva)
+
+
+class LocationOption(models.Model):
+    """Option matériel louée avec la location (caméra, Video VBOX, boîtier chrono, casque radio…). Prix TVAC."""
+    location = models.ForeignKey(Location, on_delete=models.CASCADE, related_name="options",
+                                 verbose_name=_("Location"))
+    type_option = models.CharField(max_length=20, choices=TypeOption.choices, default=TypeOption.CAMERA,
+                                   verbose_name=_("Option"))
+    modele = models.CharField(max_length=100, blank=True, default="", verbose_name=_("Modèle"))
+    numero_appareil = models.CharField(max_length=60, blank=True, default="", verbose_name=_("N° de l'appareil"),
+                                       help_text=_("Numéro de série ou repère interne du matériel prêté."))
+    quantite = models.PositiveSmallIntegerField(default=1, validators=[MinValueValidator(1)],
+                                                verbose_name=_("Quantité"))
+    prix_unitaire = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0"),
+                                        validators=[MinValueValidator(Decimal("0"))],
+                                        verbose_name=_("Prix unitaire TVAC (€)"))
+    rendu = models.BooleanField(default=False, verbose_name=_("Matériel rendu"))
+    remarque = models.CharField(max_length=255, blank=True, default="", verbose_name=_("Remarque"))
+
+    class Meta:
+        verbose_name = _("Option matériel")
+        verbose_name_plural = _("Options matériel")
+        ordering = ["type_option", "id"]
+
+    def __str__(self):
+        return self.libelle
+
+    @property
+    def libelle(self):
+        texte = self.get_type_option_display()
+        if self.modele:
+            texte = f"{texte} – {self.modele}"
+        return texte
 
     @property
     def total_tvac(self):

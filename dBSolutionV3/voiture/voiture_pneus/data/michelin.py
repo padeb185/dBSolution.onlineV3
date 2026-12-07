@@ -383,6 +383,7 @@ GAMMES = {
 }
 
 RE_LIGNE = re.compile(r"^(\d{3})/(\d{2})\s*Z?R\s*(\d{2})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
+RE_ZR = re.compile(r"\s\((\d{2,3})\s*([WY])\)|\s(\d{2,3})\s*\(([WY])\)")
 RE_OE = re.compile(r"(?<!\S)(\*|\+|[A-Z][A-Z0-9*\-]{0,7})\s*\(([^)]+)\)")
 NORMALISATION = (("RUNFLAT (R/F)", "R-F"), ("Runflat (R/F)", "R-F"), ("Runflat (ZP)", "ZP"), ("Seal Inside", "S-I"),
                  ("Rim_Guard", "RG"), ("Rim Guard", "RG"), ("ELECT+ (", "ELECT + ("),
@@ -394,10 +395,17 @@ MARQUES_SIMPLES = {"XL", "EV", "RG", "FSL", "FRV", "M+S", "3PMSF", "ZP", "C"}
 
 def analyser(ligne):
     """'225/40R19 93Y * (BMW, Mini) XL RG' -> dict ; None si la ligne n'est pas une dimension."""
-    m = RE_LIGNE.match(ligne.strip())
+    ligne = ligne.strip()
+    # « (99Y) » ou « 99(Y) » : indice entre parenthèses = homologué AU-DELÀ de la vitesse (ZR W > 270, ZR Y > 300 km/h)
+    m_zr = RE_ZR.search(ligne)
+    if m_zr:
+        ligne = ligne[:m_zr.start()] + f" {m_zr.group(1) or m_zr.group(3)}{m_zr.group(2) or m_zr.group(4)} " + ligne[m_zr.end():]
+    m = RE_LIGNE.match(ligne)
     if not m:
         return None
     largeur, serie, jante, charge, vitesse, reste = m.groups()
+    if m_zr:
+        vitesse = f"ZR {vitesse}"
     for avant, apres in NORMALISATION:
         reste = reste.replace(avant, apres)
     oe = [f"{code} ({qui})" for code, qui in RE_OE.findall(reste)]

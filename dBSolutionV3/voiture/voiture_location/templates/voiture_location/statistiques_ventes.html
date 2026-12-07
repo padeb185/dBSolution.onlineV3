@@ -115,6 +115,24 @@
     {% if avancement.objectif_nb %}
     <p class="text-sm text-gray-600 mt-1">{% trans "Nombre de ventes" %} : <strong>{{ totaux.nb }} / {{ avancement.objectif_nb }}</strong> ({{ avancement.pct_nb|floatformat:"1g" }} %)</p>
     {% endif %}
+    {% if camembert_objectif %}
+    <!-- Camemberts 3D : réalisé en vert, reste de l'objectif en bleu, surplus en or -->
+    <div class="grid grid-cols-1 {% if camembert_objectif.htva and camembert_objectif.nb %}md:grid-cols-2{% endif %} gap-6 mt-5">
+        {% if camembert_objectif.htva %}
+        <div>
+            <h3 class="text-sm font-semibold text-gray-600 mb-2 text-center">{% trans "Objectif – montant HTVA" %}</h3>
+            <div id="camembert-objectif-htva"></div>
+        </div>
+        {% endif %}
+        {% if camembert_objectif.nb %}
+        <div>
+            <h3 class="text-sm font-semibold text-gray-600 mb-2 text-center">{% trans "Objectif – nombre de ventes" %}</h3>
+            <div id="camembert-objectif-nb"></div>
+        </div>
+        {% endif %}
+    </div>
+    {{ camembert_objectif|json_script:"camembert-objectif" }}
+    {% endif %}
 </div>
 {% elif peut_objectifs %}
 <div class="bg-white shadow-md rounded-lg p-4 mb-6 text-sm text-gray-600">
@@ -616,7 +634,7 @@
     }
 })();
 </script>
-<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script src="{% static 'js/camembert3d.js' %}?v=4"></script>
 <script src="{% static 'js/graphiques3d.js' %}?v=1"></script>
 <script>
 (function () {
@@ -687,6 +705,26 @@
     let initial = "3d";
     try { initial = localStorage.getItem(CLE) || "3d"; } catch (e) { /* stockage indisponible */ }
     vue(initial);
+})();
+</script>
+<script>
+(function () {
+    // Objectif de vente : réalisé (vert), reste de l'objectif (bleu), surplus au-delà de l'objectif (or)
+    const source = document.getElementById("camembert-objectif");
+    if (!window.Camembert3D || !source) { return; }
+    const O = JSON.parse(source.textContent);
+    const T = {
+        realise: "{% trans 'Réalisé' %}", atteint: "{% trans 'Réalisé (objectif atteint)' %}",
+        reste: "{% trans 'Reste de l’objectif' %}", surplus: "{% trans 'Surplus au-delà de l’objectif' %}",
+        vide: "{% trans 'Aucune vente' %}"
+    };
+    const parts = d => [
+        {label: d.atteint ? T.atteint : T.realise, valeur: d.realise, couleur: "#16a34a"},
+        {label: T.reste, valeur: d.reste, couleur: "#2563eb"},
+        {label: T.surplus, valeur: d.surplus, couleur: "#d4a017"},
+    ];
+    if (O.htva) { Camembert3D.dessiner(document.getElementById("camembert-objectif-htva"), parts(O.htva), {vide: T.vide}); }
+    if (O.nb) { Camembert3D.dessiner(document.getElementById("camembert-objectif-nb"), parts(O.nb), {nombre: true, vide: T.vide}); }
 })();
 </script>
 <script>

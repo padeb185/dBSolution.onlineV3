@@ -10,7 +10,8 @@ from django.utils.translation import gettext as _, gettext_noop
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
-from .forms import LocationBoxFormSet, LocationForm, LocationVehiculeSupForm
+from .options_circuit import donnees_formulaire
+from .forms import LocationBoxFormSet, LocationForm, LocationOptionFormSet, LocationVehiculeSupForm
 from .models import Location, ObjectifVente, Trackday
 
 ROLES_AUTORISES = ["vendeur", "direction", "chef_mecanicien", "chef_atelier"]
@@ -52,7 +53,7 @@ def _queryset(request):
             "vendeur",
             "trackday",
         )
-        .prefetch_related("factures", "boxes")
+        .prefetch_related("factures", "boxes", "options")
     )
 
 
@@ -99,6 +100,7 @@ def location_ajouter(request):
     trackday_post = _trackday_demande(request, request.POST.get("trackday")) if request.method == "POST" else None
     # Box en pit lane : rattachés à la location du véhicule 1
     boxes_fs = LocationBoxFormSet(request.POST or None, instance=Location(), prefix="box")
+    options_fs = LocationOptionFormSet(request.POST or None, instance=Location(), prefix="opt")
     if trackday_post is not None:
         boxes_fs.limite_box = trackday_post.nombre_box
 
@@ -124,6 +126,7 @@ def location_ajouter(request):
             principal_ok = False
         sup_ok = all([f.is_valid() for f in forms_sup])
         principal_ok = boxes_fs.is_valid() and principal_ok
+        principal_ok = options_fs.is_valid() and principal_ok
         doublons = _vehicules_en_double(form, forms_sup)
         if doublons:
             form.add_error(None, _("Le véhicule %(v)s est sélectionné plusieurs fois.") % {"v": ", ".join(doublons)})
@@ -140,6 +143,8 @@ def location_ajouter(request):
                 location.save()
                 boxes_fs.instance = location
                 boxes_fs.save()
+                options_fs.instance = location
+                options_fs.save()
                 _log(request.user, ACTION_CREATION_LOCATION, location)
                 creees = [location]
                 for f in forms_sup:
@@ -180,6 +185,8 @@ def location_ajouter(request):
         "champs_vehicule": CHAMPS_VEHICULE,
         "remise": remise_brute if request.method == "POST" else "0",
         "boxes_fs": boxes_fs,
+        "options_fs": options_fs,
+        "options_data": donnees_formulaire(),
         "prix_instructeurs": form.prix_instructeurs,
     })
 
@@ -260,14 +267,17 @@ def location_modifier(request, location_id):
     location = get_object_or_404(_queryset(request), id=location_id)
     form = LocationForm(request.POST or None, instance=location, user=request.user)
     boxes_fs = LocationBoxFormSet(request.POST or None, instance=location, prefix="box")
+    options_fs = LocationOptionFormSet(request.POST or None, instance=location, prefix="opt")
     trackday = (_trackday_demande(request, request.POST.get("trackday")) if request.method == "POST"
                 else location.trackday)
     if trackday is not None:
         boxes_fs.limite_box = trackday.nombre_box
-    if request.method == "POST" and all([form.is_valid(), boxes_fs.is_valid()]):
+    if request.method == "POST" and all([form.is_valid(), boxes_fs.is_valid(), options_fs.is_valid()]):
         location = form.save()
         boxes_fs.save()
-        getattr(location, "_prefetched_objects_cache", {}).pop("boxes", None)  # total box à jour
+        options_fs.save()
+        for cache in ("boxes", "options"):  # totaux à jour
+            getattr(location, "_prefetched_objects_cache", {}).pop(cache, None)
         location.synchroniser_paiement_facture()
         _log(request.user, ACTION_MODIFICATION_LOCATION, location)
         messages.success(request, _("Location '%(loc)s' mise à jour.") % {"loc": location})
@@ -276,6 +286,8 @@ def location_modifier(request, location_id):
     return render(request, "voiture_location/location_form.html", {
         "form": form, "location": location, "taux_tva": location.taux_tva,
         "boxes_fs": boxes_fs,
+        "options_fs": options_fs,
+        "options_data": donnees_formulaire(),
         "trackdays_data": _trackdays_data(form),
         "prix_instructeurs": form.prix_instructeurs,
     })
@@ -690,6 +702,7 @@ def _statistiques(request, voit_tout):
         "par_mois": par_mois,
         "top_lieux": top_lieux,
         "avancement": avancement_global,
+        "camembert_objectif": _camembert_objectif(totaux, avancement_global),
         "a_objectifs": bool(objectifs),
         "peut_objectifs": _voit_tout(request.user),
     })
@@ -886,6 +899,25 @@ def _objectifs_periode(societe, periode, vendeur=None):
         if o.nombre_ventes:
             r["nombre"] = (r["nombre"] or 0) + o.nombre_ventes
     return {k: v for k, v in resultat.items() if v["montant"] or v["nombre"]}
+
+
+def _camembert_objectif(stats, avancement):
+    """Données des camemberts 3D de l'objectif : réalisé (vert), reste de l'objectif (bleu), surplus (or).
+    Montant HTVA et, si un objectif en nombre existe, nombre de ventes ; None sans objectif."""
+    if not avancement or not (avancement.get("objectif_htva") or avancement.get("objectif_nb")):
+        return None
+
+    def parts(realise, objectif):
+        realise, objectif = float(realise or 0), float(objectif or 0)
+        return {"realise": min(realise, objectif), "reste": max(objectif - realise, 0.0),
+                "surplus": max(realise - objectif, 0.0), "atteint": realise >= objectif}
+
+    res = {}
+    if avancement.get("objectif_htva"):
+        res["htva"] = parts(stats["htva"], avancement["objectif_htva"])
+    if avancement.get("objectif_nb"):
+        res["nb"] = parts(stats["nb"], avancement["objectif_nb"])
+    return res
 
 
 def _avancement(stats, objectif):

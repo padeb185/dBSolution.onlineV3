@@ -16,7 +16,6 @@ MARQUES = [
     'AM General',
     'AMC',
     'American Bantam',
-    'AMG',
     'Amilcar',
     'Amphicar',
     'Anteros',

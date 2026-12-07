@@ -56,12 +56,13 @@ class InscriptionView(APIView):
                 )
                 with schema_context(schema_particuliers()):
                     from ..models import PreferencesParticulier
-                    from ..models import unites_par_defaut
+                    from ..models import systeme_par_defaut, unites_par_defaut
                     pays = d.get("pays") or "BE"
                     distance, volume = unites_par_defaut(pays)
                     PreferencesParticulier.objects.create(
                         utilisateur=user, langue=d.get("langue") or "fr", pays_defaut=pays,
-                        unite_distance=d.get("unite_distance") or distance, unite_volume=d.get("unite_volume") or volume)
+                        unite_distance=d.get("unite_distance") or distance, unite_volume=d.get("unite_volume") or volume,
+                        systeme_mesure=d.get("systeme_mesure") or systeme_par_defaut(pays))
             return _reponse_connexion(user, status.HTTP_201_CREATED)
 
 
@@ -610,6 +611,25 @@ class PneusViewSet(ProprietaireViewSet):
         hors_marques = {FabricantPneus.CHOISIR, FabricantPneus.CONSTRUCTEUR, FabricantPneus.AUTRE}
         return Response([{"code": str(l), "libelle": str(l)}
                          for c, l in FabricantPneus.choices if c not in hors_marques])
+
+    @action(detail=False)
+    def conseils(self, request):
+        """Pneus conseillés pour le véhicule : référentiel de dBSolution pour la dimension, homologués par la marque
+        du véhicule en premier (* BMW, MO Mercedes, AO Audi…), avec un prix approximatif.
+        ?vehicule=…&largeur=225&hauteur=45&jante=18&type=ete (dimension absente : celle des pneus actuels)."""
+        from voiture.voiture_pneus.conseil import suggestions
+        vehicule = get_object_or_404(Vehicule, pk=request.query_params.get("vehicule"), proprietaire=request.user)
+        q = request.query_params
+        largeur, hauteur, jante = q.get("largeur"), q.get("hauteur"), q.get("jante")
+        if not (largeur and hauteur and jante):
+            actuel = (TrainPneus.objects.filter(vehicule=vehicule, actif=True).exclude(largeur="")
+                      .order_by("-est_monte", "position").first())
+            if actuel:
+                largeur, hauteur, jante = actuel.largeur, actuel.hauteur, actuel.jante
+        if not (largeur and hauteur and jante):
+            return Response({"detail": _("Indiquez la largeur, la hauteur et le diamètre de jante.")},
+                            status=status.HTTP_400_BAD_REQUEST)
+        return Response(suggestions(vehicule.marque, largeur, hauteur, jante, q.get("type") or None))
 
     def create(self, request, *args, **kwargs):
         ser = self.get_serializer(data=request.data)

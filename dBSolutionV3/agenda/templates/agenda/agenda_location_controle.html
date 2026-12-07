@@ -215,6 +215,20 @@
             {% endif %}
         </div>
 
+        {% with options=location.options_liste %}{% if options %}
+        <!-- Options matériel à récupérer -->
+        <div class="md:col-span-2 border rounded p-3 bg-gray-50">
+            <p class="font-semibold mb-1">🎥 {% trans "Options matériel louées" %}</p>
+            <ul class="text-sm space-y-1">
+                {% for o in options %}
+                <li>{{ o.libelle }}{% if o.quantite > 1 %} × {{ o.quantite }}{% endif %}{% if o.numero_appareil %} – {% trans "n°" %} {{ o.numero_appareil }}{% endif %}
+                    {% if o.rendu %}<span class="text-green-700 font-semibold">✔ {% trans "rendu" %}</span>{% else %}<span class="text-orange-700 font-semibold">{% trans "à récupérer" %}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+            <p class="text-xs text-gray-500 mt-1">{% trans "Cochez « Matériel rendu » dans la location une fois le matériel récupéré." %}</p>
+        </div>
+        {% endif %}{% endwith %}
+
         <!-- Tag -->
         <div class="md:col-span-2">
             {% include "agenda/partials/choix_tuiles.html" with field=form_retour.tag_retour %}

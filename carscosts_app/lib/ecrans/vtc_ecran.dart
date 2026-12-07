@@ -64,6 +64,7 @@ class VtcEcran extends StatefulWidget {
 class _VtcEcranState extends State<VtcEcran> {
   late Future<List<dynamic>> _donnees;
   int _annee = DateTime.now().year;
+  String _periode = 'semaine';
 
   String get _id => '${widget.vehicule['id']}';
   Unites get _u => Unites.de(widget.vehicule);
@@ -140,9 +141,11 @@ class _VtcEcranState extends State<VtcEcran> {
                 ),
               ]),
               _bilan(r),
+              _periodes(r),
               _graphique(r),
               _plateformes(r),
               _couts(r),
+              _energie(r),
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
                 child: Text(t('Revenus saisis ou importés'), style: Theme.of(context).textTheme.titleMedium),
@@ -357,6 +360,165 @@ class _VtcEcranState extends State<VtcEcran> {
           Text(t('Coûts encodés dans l\'application pour ce véhicule (pleins, entretiens, assurance, financement…) ; '
               'amortissement selon la durée du profil fiscal.'),
               style: Theme.of(context).textTheme.bodySmall),
+        ]),
+      ),
+    );
+  }
+
+  /// Net, coûts et bénéfice par jour, semaine, mois et année.
+  Widget _periodes(Map<String, dynamic> r) {
+    final p = (r['periodes'] as Map?)?.cast<String, dynamic>();
+    if (p == null) return const SizedBox.shrink();
+    final bloc = (p[_periode] as Map).cast<String, dynamic>();
+    final style = Theme.of(context).textTheme;
+    Color signe(dynamic v) => (enDouble(v) ?? 0) >= 0 ? Colors.green.shade700 : Colors.red.shade700;
+
+    Widget ligne(String titre, Map l, {String? sousTitre}) => ListTile(
+          dense: true,
+          contentPadding: EdgeInsets.zero,
+          title: Text(titre),
+          subtitle: Text([
+            if (sousTitre != null) sousTitre,
+            '${t('Coûts')} ${euros(l['couts'])}',
+            '${t('Bénéfice')} ${euros(l['benefice'])}',
+          ].join(' · ')),
+          trailing: Text(euros(l['net']), style: const TextStyle(fontWeight: FontWeight.bold)),
+        );
+
+    final tuiles = <Widget>[];
+    final lignes = <Widget>[];
+    switch (_periode) {
+      case 'jour':
+        tuiles.addAll([
+          _tuile(t('Jours travaillés'), '${bloc['jours_travailles']}'),
+          if (bloc['net_moyen'] != null) _tuile(t('Net par jour travaillé'), euros(bloc['net_moyen'])),
+          if (bloc['benefice_moyen'] != null)
+            _tuile(t('Bénéfice par jour travaillé'), euros(bloc['benefice_moyen']), couleur: signe(bloc['benefice_moyen'])),
+          if (bloc['meilleur'] != null)
+            _tuile(t('Meilleur jour'), '${euros((bloc['meilleur'] as Map)['net'])} · ${dateFr((bloc['meilleur'] as Map)['date'])}'),
+        ]);
+        final jours = [for (final j in (bloc['liste'] as List)) Map<String, dynamic>.from(j as Map)];
+        for (final j in jours.take(31)) {
+          lignes.add(ligne(dateFr(j['date']), j));
+        }
+        if (jours.length > 31) {
+          lignes.add(Text(t('… et {n} autre(s) jour(s)', {'n': '${jours.length - 31}'}), style: style.bodySmall));
+        }
+      case 'semaine':
+        tuiles.addAll([
+          _tuile(t('Semaines travaillées'), '${bloc['semaines_travaillees']}'),
+          if (bloc['net_moyen'] != null) _tuile(t('Net par semaine travaillée'), euros(bloc['net_moyen'])),
+          if (bloc['benefice_moyen'] != null)
+            _tuile(t('Bénéfice par semaine travaillée'), euros(bloc['benefice_moyen']), couleur: signe(bloc['benefice_moyen'])),
+          if (bloc['meilleure'] != null)
+            _tuile(t('Meilleure semaine'), '${euros((bloc['meilleure'] as Map)['net'])} · ${(bloc['meilleure'] as Map)['semaine']}'),
+        ]);
+        final semaines = [for (final x in (bloc['liste'] as List)) Map<String, dynamic>.from(x as Map)];
+        for (final x in semaines.reversed) {
+          final numero = x['semaine'].toString().split('-W').last;
+          lignes.add(ligne(t('Semaine {n} (du {date})', {'n': numero, 'date': dateFr(x['debut'])}), x,
+              sousTitre: t('{n} jour(s)', {'n': '${x['jours']}'})));
+        }
+      case 'mois':
+        tuiles.addAll([
+          _tuile(t('Mois travaillés'), '${bloc['mois_travailles']}'),
+          if (bloc['net_moyen'] != null) _tuile(t('Net par mois travaillé'), euros(bloc['net_moyen'])),
+          if (bloc['benefice_moyen'] != null)
+            _tuile(t('Bénéfice par mois travaillé'), euros(bloc['benefice_moyen']), couleur: signe(bloc['benefice_moyen'])),
+        ]);
+        for (final x in [for (final m in (bloc['liste'] as List)) Map<String, dynamic>.from(m as Map)].reversed) {
+          final d = DateTime.tryParse('${x['mois']}-01');
+          lignes.add(ligne(d == null ? '${x['mois']}' : DateFormat.yMMMM(localeIntl).format(d), x,
+              sousTitre: t('{n} jour(s)', {'n': '${x['jours']}'})));
+        }
+      default:
+        tuiles.addAll([
+          _tuile(t('Revenus nets'), euros(bloc['net'])),
+          _tuile(t('Coûts du véhicule'), euros(bloc['couts'])),
+          _tuile(t('Bénéfice'), euros(bloc['benefice']), couleur: signe(bloc['benefice'])),
+          _tuile(t('Jours travaillés'), '${bloc['jours_travailles']}'),
+        ]);
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(t('Net par période'), style: style.titleMedium),
+          const SizedBox(height: 8),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SegmentedButton<String>(
+              segments: [
+                ButtonSegment(value: 'jour', label: Text(t('Jour'))),
+                ButtonSegment(value: 'semaine', label: Text(t('Semaine'))),
+                ButtonSegment(value: 'mois', label: Text(t('Mois'))),
+                ButtonSegment(value: 'annee', label: Text(t('Année'))),
+              ],
+              selected: {_periode},
+              onSelectionChanged: (s) => setState(() => _periode = s.first),
+            ),
+          ),
+          Wrap(children: tuiles),
+          if (lignes.isNotEmpty) ...[
+            const Divider(),
+            SizedBox(height: math.min(360, lignes.length * 64.0), child: ListView(children: lignes)),
+          ],
+          const SizedBox(height: 6),
+          Text(t('Un revenu sur plusieurs jours est réparti sur ces jours ; les coûts du mois sont répartis sur ses '
+              'jours et l\'amortissement sur l\'année (jusqu\'à aujourd\'hui pour l\'année en cours).'),
+              style: style.bodySmall),
+        ]),
+      ),
+    );
+  }
+
+  /// Carburant, électricité et AdBlue : montants et déduction (TVA, impôt) selon le pays.
+  Widget _energie(Map<String, dynamic> r) {
+    final e = (r['energie'] as Map?)?.cast<String, dynamic>();
+    if (e == null) return const SizedBox.shrink();
+    final style = Theme.of(context).textTheme;
+    final lignes = [for (final l in (e['lignes'] as List)) Map<String, dynamic>.from(l as Map)];
+    String taux(dynamic v) => v == null ? t('part professionnelle') : '${nombre(v, decimales: 0)} %';
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(t('Carburant, électricité, AdBlue : déduction ({pays})', {'pays': '${e['pays'] ?? '—'}'}),
+              style: style.titleMedium),
+          if (e['statut'] == 'particulier')
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(t('Profil fiscal « particulier » : rien n\'est déductible. Choisissez « indépendant » ou '
+                  '« société » dans le profil fiscal du véhicule.'), style: style.bodySmall?.copyWith(color: Colors.red.shade700)),
+            ),
+          for (final l in lignes) ...[
+            const Divider(),
+            Row(children: [
+              Expanded(child: Text('${l['libelle']}', style: const TextStyle(fontWeight: FontWeight.bold))),
+              Text(euros(l['montant']), style: const TextStyle(fontWeight: FontWeight.bold)),
+            ]),
+            Text('${t('Règle')} : ${t('TVA')} ${taux(l['taux_tva_regle'])} · ${t('impôt')} ${taux(l['taux_impot_regle'])}',
+                style: style.bodySmall),
+            if ((enDouble(l['montant']) ?? 0) != 0)
+              Text('${t('TVA déductible')} ${euros(l['tva_deductible'])} · ${t('Déductible à l\'impôt')} ${euros(l['deductible_impot'])}',
+                  style: style.bodySmall),
+            for (final n in (l['notes'] as List? ?? []))
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text('• $n', style: style.bodySmall?.copyWith(color: Colors.grey.shade700)),
+              ),
+          ],
+          const Divider(),
+          Row(children: [
+            Expanded(child: Text(t('Total'), style: const TextStyle(fontWeight: FontWeight.bold))),
+            Text(euros((e['totaux'] as Map)['montant']), style: const TextStyle(fontWeight: FontWeight.bold)),
+          ]),
+          Text('${t('TVA déductible')} ${euros((e['totaux'] as Map)['tva_deductible'])} · '
+              '${t('Déductible à l\'impôt')} ${euros((e['totaux'] as Map)['deductible_impot'])}', style: style.bodySmall),
+          const SizedBox(height: 6),
+          Text(t('AdBlue : encodez-le comme dépense « AdBlue ». Règles indicatives, à valider par votre comptable.'),
+              style: style.bodySmall),
         ]),
       ),
     );

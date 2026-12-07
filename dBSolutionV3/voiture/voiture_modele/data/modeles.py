@@ -49,16 +49,6 @@ MODELES = {
     ],
     'American Bantam': [
     ],
-    'AMG': [
-        {"modele": 'C 36 AMG', "generation": 'W202', "variante": 'Berline', "portes": 4, "places": 5, "reservoir": 62, "annee_debut": 1993, "annee_fin": 1997},
-        {"modele": 'CLK GTR', "variante": 'Supercar', "portes": 2, "places": 2, "annee_debut": 1998, "annee_fin": 1999},
-        {"modele": 'E 60 AMG', "generation": 'W124', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1993, "annee_fin": 1995},
-        {"modele": 'GT', "generation": 'C190', "variante": 'Coupé / Roadster', "portes": 2, "places": 2, "reservoir": 65, "annee_debut": 2014, "annee_fin": 2021},
-        {"modele": 'GT Black Series', "generation": 'C190', "variante": 'Coupé', "portes": 2, "places": 2, "reservoir": 75, "annee_debut": 2020, "annee_fin": 2021},
-        {"modele": 'Hammer', "generation": 'W124', "variante": 'Berline', "portes": 4, "places": 5, "annee_debut": 1986, "annee_fin": 1990},
-        {"modele": 'ONE', "variante": 'Hypercar hybride', "portes": 2, "places": 2, "annee_debut": 2022, "annee_fin": 2024},
-        {"modele": 'SLS AMG', "generation": 'C197', "variante": 'Coupé', "portes": 2, "places": 2, "reservoir": 85, "annee_debut": 2010, "annee_fin": 2014},
-    ],
     'Amilcar': [
     ],
     'Amphicar': [
@@ -667,28 +657,7 @@ MODELES = {
     'Melkus': [
     ],
     'Mercedes-AMG': [
-        {"modele": 'AMG ONE', "variante": 'Hypercar', "portes": 2, "places": 2, "reservoir": 65},
-        {"modele": 'C36', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 70},
-        {"modele": 'C55', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 70},
-        {"modele": 'C63', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 66},
-        {"modele": 'C63 S', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 66},
-        {"modele": 'CLK63', "variante": 'AMG', "portes": 2, "places": 4, "reservoir": 80},
-        {"modele": 'E36', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
-        {"modele": 'E55', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
-        {"modele": 'E63', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
-        {"modele": 'E63 S', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
-        {"modele": 'GLC 63', "variante": 'AMG', "portes": 5, "places": 5, "reservoir": 66},
-        {"modele": 'GLE 63', "variante": 'AMG', "portes": 5, "places": 5, "reservoir": 93},
-        {"modele": 'GT', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'GT Black Series', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'GT C', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'GT R', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 70},
-        {"modele": 'S63', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 80},
-        {"modele": 'S70', "variante": 'AMG', "portes": 4, "places": 5, "reservoir": 90},
-        {"modele": 'SL55', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 90},
-        {"modele": 'SL60', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'SL63', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 80},
-        {"modele": 'SLK55', "variante": 'AMG', "portes": 2, "places": 2, "reservoir": 60},
+        # Modèles datés (générations, phases, moteurs) : data/detail/mercedes.py (LA) et mercedes_amg_course.py
     ],
     'Mercedes-Benz': [
     ],

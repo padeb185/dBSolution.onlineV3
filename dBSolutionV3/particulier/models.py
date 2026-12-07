@@ -422,6 +422,7 @@ class CategorieDepense(models.TextChoices):
     ACCESSOIRE = "accessoire", _("Accessoires / équipements")
     AMENDE = "amende", _("Amende")
     FINANCEMENT = "financement", _("Crédit / leasing")
+    ADBLUE = "adblue", _("AdBlue")
     AUTRE = "autre", _("Autre")
 
 
@@ -591,6 +592,12 @@ class UniteVolume(models.TextChoices):
     GAL_UK = "gal_uk", _("Gallons impériaux (UK)")
 
 
+class SystemeMesure(models.TextChoices):
+    """Pneus : indice de charge en kg ou en livres, dimensions métriques ou US (pouces), pression en bar ou psi."""
+    METRIQUE = "metrique", _("Métrique (kg, mm, bar)")
+    IMPERIAL = "imperial", _("Impérial (lb, pouces, psi)")
+
+
 # Pays en miles (et gallons US) ; Royaume-Uni : miles, carburant en litres (consommation en mpg impériaux)
 PAYS_MILES = {"US", "GB", "LR", "MM", "PR", "GU", "VI", "AS", "MP", "UM"}
 PAYS_GALLONS_US = {"US", "LR", "PR", "GU", "VI", "AS", "MP", "UM"}
@@ -602,6 +609,12 @@ def unites_par_defaut(pays):
     return ("mi" if pays in PAYS_MILES else "km", "gal_us" if pays in PAYS_GALLONS_US else "L")
 
 
+def systeme_par_defaut(pays):
+    """Système de mesure des pneus d'après le pays (États-Unis… : livres et pouces)."""
+    from voiture.voiture_pneus.imperial import imperial_par_defaut
+    return SystemeMesure.IMPERIAL if imperial_par_defaut(pays) else SystemeMesure.METRIQUE
+
+
 class PreferencesParticulier(models.Model):
     """Réglages de l'application d'un particulier (langue, pays par défaut, unités).
     Les données restent enregistrées en km et en litres : l'application convertit à l'affichage et à la saisie."""
@@ -611,6 +624,8 @@ class PreferencesParticulier(models.Model):
     pays_defaut = models.CharField(_("Pays d'immatriculation par défaut"), max_length=2, default="BE")
     unite_distance = models.CharField(_("Distances"), max_length=2, choices=UniteDistance.choices, default="km")
     unite_volume = models.CharField(_("Volumes de carburant"), max_length=6, choices=UniteVolume.choices, default="L")
+    systeme_mesure = models.CharField(_("Pneus : système de mesure"), max_length=8, choices=SystemeMesure.choices,
+                                      default=SystemeMesure.METRIQUE)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

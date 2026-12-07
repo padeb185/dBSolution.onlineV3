@@ -14,6 +14,7 @@ Exemples :
         ex. MICHELIN;Pilot Sport 5;ete;245/40R19 98Y XL
             CONTINENTAL;PremiumContact 7;ete;205/55R16 91V
 
+Prix approximatif (data/prix.py : relevé ou estimation) et homologation constructeur renseignés.
 Un pneu du référentiel = pneu de la société non lié à un exemplaire ; clé : manufacturier, gamme,
 dimension, indices et homologation. Les pneus saisis ou montés sur un véhicule ne sont jamais modifiés.
 """
@@ -28,6 +29,7 @@ from societe.models import Societe
 from voiture.progression import Progression
 from voiture.voiture_pneus.data import tous_les_pneus
 from voiture.voiture_pneus.data.michelin import analyser
+from voiture.voiture_pneus.data.prix import prix_indicatif
 from voiture.voiture_pneus.models import VoiturePneus
 
 TYPES = set(VoiturePneus.TypePneus.values)
@@ -43,6 +45,8 @@ def _remarques(d):
         parties.append(f"Marquages : {d['marquages']}")
     if d.get("homologation"):
         parties.append(f"Homologation : {d['homologation']}")
+    if d.get("vehicules"):
+        parties.append(f"Monte d'origine : {d['vehicules']}")
     parties.append("Référentiel catalogue (données indicatives)")
     return " · ".join(parties)
 
@@ -143,7 +147,10 @@ class Command(BaseCommand):
                    pneus_largeur=d["pneus_largeur"], pneus_hauteur=d["pneus_hauteur"], pneus_jante=d["pneus_jante"],
                    indice_charge=d["indice_charge"], indice_vitesse=d["indice_vitesse"],
                    numero_oem=d["numero_oem"] or None)
-        valeurs = {"type_pneus": d["type_pneus"], "remarques": _remarques(d)}
+        prix = prix_indicatif(d["manufacturier"], d["nom_type"], d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"])
+        valeurs = {"type_pneus": d["type_pneus"], "remarques": _remarques(d),
+                   "homologation": (d.get("homologation") or "")[:150],
+                   "prix_indicatif": prix["prix"] if prix else None, "prix_mode": prix["mode"] if prix else ""}
         obj = (VoiturePneus.objects.filter(voitures_exemplaires__isnull=True, **cle)
                .order_by("created_at").first())
         if obj is None:
@@ -154,6 +161,9 @@ class Command(BaseCommand):
             diff = {k: v for k, v in valeurs.items() if getattr(obj, k) != v}
             if obj.remarques and "Référentiel catalogue" not in obj.remarques:
                 diff.pop("remarques", None)        # remarques saisies au garage conservées
+            if obj.prix_mode == "saisie":
+                diff.pop("prix_indicatif", None)   # prix saisi au garage conservé
+                diff.pop("prix_mode", None)
             if diff:
                 VoiturePneus.objects.filter(pk=obj.pk).update(**diff)
                 st["maj"] += 1
