@@ -33,6 +33,34 @@ class PneusFerrariTests(_SimpleTestCase):
         self.assertTrue(any("Ferrari" in (p.get("vehicules") or "") for p in tous_les_pneus()))
 
 
+class PneusVagTests(_SimpleTestCase):
+    """Pneus Pirelli homologués groupe Volkswagen (Audi AO / R0 / RO1…, VW-SEAT-Cupra-Skoda « + »)."""
+
+    def test_lignes_valides(self):
+        from .data.vag import LIGNES, pneus_vag
+        pneus = pneus_vag()
+        lignes = [l for l in LIGNES.strip().splitlines() if l.strip()]
+        self.assertEqual(len(pneus), len(lignes))          # aucune ligne ignorée ni en double
+        for p in pneus:
+            self.assertTrue(p["homologation"])
+            self.assertTrue(p["vehicules"])
+
+    def test_exemples(self):
+        from .data.vag import pneus_vag
+        par_cle = {(p["nom_type"], p["pneus_largeur"], p["pneus_hauteur"], p["pneus_jante"], p["indice_charge"],
+                    p["indice_vitesse"], p["numero_oem"]): p for p in pneus_vag()}
+        vw = par_cle[("Cinturato P7 (P7C2)", "235", "45", "18", "94", "W", "+")]
+        self.assertEqual(vw["vehicules"], "Volkswagen, SEAT, Cupra, Skoda")
+        mixte = par_cle[("Scorpion", "235", "55", "19", "101", "T", "AO, +")]
+        self.assertEqual(mixte["vehicules"], "Audi ; Volkswagen, SEAT, Cupra, Skoda")
+        self.assertIn(("P Zero (PZ4)", "295", "35", "19", "104", "ZR Y", "AO"), par_cle)
+        self.assertEqual(par_cle[("Scorpion Winter", "255", "50", "20", "109", "H", "AO")]["type_pneus"], "hiver")
+
+    def test_dans_le_referentiel(self):
+        from .data import tous_les_pneus
+        self.assertTrue(any("Skoda" in (p.get("vehicules") or "") for p in tous_les_pneus()))
+
+
 class UnitesPneusTests(_SimpleTestCase):
     """Indices de charge (kg / lb), de vitesse (km/h / mph) et choix des unités d'affichage."""
 
