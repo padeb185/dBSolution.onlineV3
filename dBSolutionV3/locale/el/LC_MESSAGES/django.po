@@ -90398,3 +90398,130 @@ msgid ""
 msgstr ""
 "Βελγική εξατομικευμένη πινακίδα: τουλάχιστον ένα γράμμα, έως 8 χαρακτήρες "
 "μαζί με τις παύλες."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_bandeau_vendu.html
+msgid "Vendu"
+msgstr "Πωλήθηκε"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_bandeau_vendu.html
+#, python-format
+msgid "Vendu le %(date)s"
+msgstr "Πωλήθηκε στις %(date)s"
+
+#: voiture/voiture_vente/stats.py
+msgid "janv."
+msgstr "Ιαν"
+
+#: voiture/voiture_vente/stats.py
+msgid "févr."
+msgstr "Φεβ"
+
+#: voiture/voiture_vente/stats.py
+msgid "mars"
+msgstr "Μαρ"
+
+#: voiture/voiture_vente/stats.py
+msgid "avr."
+msgstr "Απρ"
+
+#: voiture/voiture_vente/stats.py
+msgid "mai"
+msgstr "Μαΐ"
+
+#: voiture/voiture_vente/stats.py
+msgid "juin"
+msgstr "Ιουν"
+
+#: voiture/voiture_vente/stats.py
+msgid "juil."
+msgstr "Ιουλ"
+
+#: voiture/voiture_vente/stats.py
+msgid "août"
+msgstr "Αυγ"
+
+#: voiture/voiture_vente/stats.py
+msgid "sept."
+msgstr "Σεπ"
+
+#: voiture/voiture_vente/stats.py
+msgid "oct."
+msgstr "Οκτ"
+
+#: voiture/voiture_vente/stats.py
+msgid "nov."
+msgstr "Νοε"
+
+#: voiture/voiture_vente/stats.py
+msgid "déc."
+msgstr "Δεκ"
+
+#: voiture/voiture_vente/stats.py
+msgid "Marque inconnue"
+msgstr "Άγνωστη μάρκα"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Statistiques des ventes de véhicules"
+msgstr "Στατιστικά πωλήσεων οχημάτων"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Factures de vente émises (brouillons et ventes annulées exclus)"
+msgstr "Εκδοθέντα τιμολόγια πώλησης (εκτός πρόχειρων και ακυρωμένων πωλήσεων)"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Aucune vente émise sur la période."
+msgstr "Καμία εκδοθείσα πώληση στην περίοδο."
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Véhicules vendus"
+msgstr "Οχήματα που πωλήθηκαν"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Prix moyen HTVA"
+msgstr "Μέση τιμή χωρίς ΦΠΑ"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Durée moyenne de détention"
+msgstr "Μέση διάρκεια κατοχής"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Écart avec la valeur estimée"
+msgstr "Διαφορά από την εκτιμώμενη αξία"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Résultat des véhicules vendus"
+msgstr "Αποτέλεσμα των οχημάτων που πωλήθηκαν"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid ""
+"Plus-value : prix HTVA − valeur nette comptable (ventes liées à une "
+"immobilisation). Résultat : locations + prix de vente − coût total du "
+"véhicule − frais de vente."
+msgstr ""
+"Υπεραξία: τιμή χωρίς ΦΠΑ − καθαρή λογιστική αξία (πωλήσεις συνδεδεμένες με "
+"πάγιο). Αποτέλεσμα: μισθώσεις + τιμή πώλησης − συνολικό κόστος οχήματος − "
+"έξοδα πώλησης."
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Ventes par année"
+msgstr "Πωλήσεις ανά έτος"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par marque"
+msgstr "Ανά μάρκα"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par régime de TVA"
+msgstr "Ανά καθεστώς ΦΠΑ"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par type d'acheteur"
+msgstr "Ανά τύπο αγοραστή"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Détail des ventes"
+msgstr "Λεπτομέρειες πωλήσεων"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Valeur estimée"
+msgstr "Εκτιμώμενη αξία"

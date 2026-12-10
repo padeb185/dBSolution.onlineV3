@@ -37,31 +37,31 @@
 
 <div class="bg-white shadow-md rounded-lg p-4 mb-4">
     <div class="flex flex-wrap items-end gap-3">
-        <input id="search-voiture_marque" type="text"
+        <input id="search-voiture_marque" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Marque' %}">
 
-        <input id="search-nom_modele" type="text"
+        <input id="search-nom_modele" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Modèle' %}">
 
-        <input id="search-nom_variante" type="text"
+        <input id="search-nom_variante" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[120px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Variante' %}">
 
-        <input id="search-nombre_portes" type="text"
+        <input id="search-nombre_portes" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Nombre de portes' %}">
 
-        <input id="search-nbre_places" type="text"
+        <input id="search-nbre_places" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Nombre de places' %}">
 
-        <input id="search-taille_reservoir" type="text"
+        <input id="search-taille_reservoir" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Réservoir en litres' %}">
 
-        <input id="search-capacite_batterie" type="text"
+        <input id="search-capacite_batterie" type="text" autocomplete="off"
                class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                placeholder="{% trans 'Batterie en kWh' %}">
     </div>
@@ -99,11 +99,11 @@
                 {% endwith %}
             </td>
             <td class="border px-4 py-2">{{ voiture_modele.nom_modele }}</td>
-            <td class="border px-4 py-2">{{ voiture_modele.nom_variante }}</td>
+            <td class="border px-4 py-2">{{ voiture_modele.nom_variante|default_if_none:"" }}</td>
             <td class="border px-4 py-2">{{ voiture_modele.nombre_portes }}</td>
-            <td class="border px-4 py-2">{{ voiture_modele.nbre_places }}</td>
-            <td class="border px-4 py-2">{{ voiture_modele.taille_reservoir}}</td>
-            <td class="border px-4 py-2">{{ voiture_modele.capacite_batterie }}</td>
+            <td class="border px-4 py-2">{{ voiture_modele.nbre_places|default_if_none:"" }}</td>
+            <td class="border px-4 py-2">{{ voiture_modele.taille_reservoir|default_if_none:0 }}</td>
+            <td class="border px-4 py-2">{{ voiture_modele.capacite_batterie|default_if_none:0 }}</td>
             <td class="border px-4 py-2 text-center">
                 <a href="{% url 'voiture_modele:voiture_modele_detail' voiture_modele.id %}"
                      class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">
@@ -146,30 +146,24 @@ $(document).ready(function() {
                 previous: "{% trans 'Précédent' %}"
             }
         },
-        order: [[0, "asc"]]
+        order: [[0, "asc"]],
+        // Recherches, tri, page et nombre de lignes gardés pendant la session (onglet) : retrouvés au retour
+        // depuis la fiche d'un modèle (bouton Retour du navigateur ou lien vers la liste)
+        stateSave: true,
+        stateDuration: -1
     });
 
-    // Filtres par colonne
-    $('#search-voiture_marque').on('keyup', function () {
-        table.column(0).search(this.value).draw();
-    });
-    $('#search-nom_modele').on('keyup', function () {
-        table.column(1).search(this.value).draw();
-    });
-    $('#search-nom_variante').on('keyup', function () {
-        table.column(2).search(this.value).draw();
-    });
-    $('#search-nombre_portes').on('keyup', function () {
-        table.column(3).search(this.value).draw();
-    });
-     $('#search-nbre_places').on('keyup', function () {
-        table.column(4).search(this.value).draw();
-    });
-     $('#search-taille_reservoir').on('keyup', function () {
-        table.column(5).search(this.value).draw();
-    });
-     $('#search-capacite_batterie').on('keyup', function () {
-        table.column(6).search(this.value).draw();
+    // Filtres par colonne : valeurs restaurées depuis l'état sauvegardé (retour sur la liste)
+    var filtres = ["voiture_marque", "nom_modele", "nom_variante", "nombre_portes",
+                   "nbre_places", "taille_reservoir", "capacite_batterie"];
+    filtres.forEach(function (nom, colonne) {
+        var champ = $('#search-' + nom);
+        champ.val(table.column(colonne).search());
+        champ.on('input', function () {
+            if (table.column(colonne).search() !== this.value) {
+                table.column(colonne).search(this.value).draw();
+            }
+        });
     });
 
 

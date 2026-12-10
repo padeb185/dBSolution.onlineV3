@@ -60,3 +60,33 @@ class OutilsTests(SimpleTestCase):
         self.assertEqual((r["annees_restantes"], r["montant"]), (2, D("1680.00")))
         vente.regime_tva = "NORMAL"
         self.assertIsNone(calculs.revision_tva(vente, "BE"))
+
+
+class StatistiquesTests(SimpleTestCase):
+    """Statistiques des ventes émises : totaux, périodes, regroupements et bilan."""
+
+    def _vente(self, jour, htva, marque, payee=True, regime="NORMAL", acheteur="PARTICULIER"):
+        return SimpleNamespace(
+            date_vente=jour, numero=f"VH-{jour:%m%d}", prix_htva=D(htva), montant_tva=D(htva) * D("0.21"),
+            prix_tvac=D(htva) * D("1.21"), frais_vente_htva=D("100"), date_paiement=jour if payee else None,
+            exemplaire=SimpleNamespace(voiture_marque=marque), regime_tva=regime, type_acheteur=acheteur,
+            get_regime_tva_display=lambda: regime, get_type_acheteur_display=lambda: acheteur)
+
+    def test_totaux_et_regroupements(self):
+        from .stats import statistiques
+        ventes = [self._vente(date(2026, 3, 5), "10000", "Audi"),
+                  self._vente(date(2026, 3, 20), "20000", "BMW", payee=False),
+                  self._vente(date(2025, 6, 1), "5000", "Audi")]
+        bilan = lambda v: {"plus_value": D("500.00"), "ecart_estimation": D("-100.00"), "resultat": D("1000.00"),
+                           "mois": 24, "km": 30000}
+        s = statistiques(ventes, annee=2026, bilan=bilan)
+        t = s["totaux"]
+        self.assertEqual((t["nb"], t["htva"], t["frais"]), (2, D("30000.00"), D("200.00")))
+        self.assertEqual((t["a_encaisser_nb"], t["a_encaisser"]), (1, D("24200.00")))
+        self.assertEqual((t["plus_value"], t["resultat"], t["duree_moyenne"]), (D("1000.00"), D("2000.00"), 24.0))
+        self.assertEqual(len(s["periodes"]), 12)                       # année choisie : 12 mois
+        self.assertEqual(s["periodes"][2]["nb"], 2)                    # mars
+        self.assertEqual([g["libelle"] for g in s["par_marque"]], ["BMW", "Audi"])
+        toutes = statistiques(ventes, avec_bilan=False)
+        self.assertEqual([p["libelle"] for p in toutes["periodes"]], ["2025", "2026"])
+        self.assertEqual(toutes["totaux"]["prix_moyen"], D("11666.67"))

@@ -34,9 +34,11 @@
 
         {% for ex in exemplaires %}
         <a href="{% url 'maintenance:choisir_type' exemplaire_id=ex.id %}"
-           class="exemplaire-card bg-white shadow-md transition duration-300 hover:shadow-lg hover:bg-blue-50 rounded-lg p-4 flex flex-col gap-4 cursor-pointer"
+           style="position:relative;overflow:hidden" class="exemplaire-card bg-white shadow-md transition duration-300 hover:shadow-lg hover:bg-blue-50 rounded-lg p-4 flex flex-col gap-4 cursor-pointer{% if ex.vendu_le %} opacity-90{% endif %}"
            data-marque="{{ ex.voiture_marque.nom_marque|lower }}"
            data-immatriculation="{{ ex.immatriculation|lower }}">
+
+            {% include "voiture_exemplaire/partials/_bandeau_vendu.html" %}
 
             {% comment %} Gestion des plaques par pays {% endcomment %}
             {% include "maintenance/partials/plaque.html" with exemplaire=ex taille="grande" %}

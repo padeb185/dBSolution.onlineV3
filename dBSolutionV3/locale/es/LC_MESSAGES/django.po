@@ -90315,3 +90315,130 @@ msgid ""
 msgstr ""
 "Matrícula personalizada belga: al menos una letra, 8 caracteres como máximo "
 "guiones incluidos."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_bandeau_vendu.html
+msgid "Vendu"
+msgstr "Vendido"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_bandeau_vendu.html
+#, python-format
+msgid "Vendu le %(date)s"
+msgstr "Vendido el %(date)s"
+
+#: voiture/voiture_vente/stats.py
+msgid "janv."
+msgstr "ene."
+
+#: voiture/voiture_vente/stats.py
+msgid "févr."
+msgstr "feb."
+
+#: voiture/voiture_vente/stats.py
+msgid "mars"
+msgstr "mar."
+
+#: voiture/voiture_vente/stats.py
+msgid "avr."
+msgstr "abr."
+
+#: voiture/voiture_vente/stats.py
+msgid "mai"
+msgstr "may."
+
+#: voiture/voiture_vente/stats.py
+msgid "juin"
+msgstr "jun."
+
+#: voiture/voiture_vente/stats.py
+msgid "juil."
+msgstr "jul."
+
+#: voiture/voiture_vente/stats.py
+msgid "août"
+msgstr "ago."
+
+#: voiture/voiture_vente/stats.py
+msgid "sept."
+msgstr "sep."
+
+#: voiture/voiture_vente/stats.py
+msgid "oct."
+msgstr "oct."
+
+#: voiture/voiture_vente/stats.py
+msgid "nov."
+msgstr "nov."
+
+#: voiture/voiture_vente/stats.py
+msgid "déc."
+msgstr "dic."
+
+#: voiture/voiture_vente/stats.py
+msgid "Marque inconnue"
+msgstr "Marca desconocida"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Statistiques des ventes de véhicules"
+msgstr "Estadísticas de ventas de vehículos"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Factures de vente émises (brouillons et ventes annulées exclus)"
+msgstr "Facturas de venta emitidas (borradores y ventas anuladas excluidos)"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Aucune vente émise sur la période."
+msgstr "Ninguna venta emitida en el período."
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Véhicules vendus"
+msgstr "Vehículos vendidos"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Prix moyen HTVA"
+msgstr "Precio medio sin IVA"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Durée moyenne de détention"
+msgstr "Duración media de tenencia"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Écart avec la valeur estimée"
+msgstr "Diferencia con el valor estimado"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Résultat des véhicules vendus"
+msgstr "Resultado de los vehículos vendidos"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid ""
+"Plus-value : prix HTVA − valeur nette comptable (ventes liées à une "
+"immobilisation). Résultat : locations + prix de vente − coût total du "
+"véhicule − frais de vente."
+msgstr ""
+"Plusvalía: precio sin IVA − valor neto contable (ventas vinculadas a un "
+"inmovilizado). Resultado: alquileres + precio de venta − coste total del "
+"vehículo − gastos de venta."
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Ventes par année"
+msgstr "Ventas por año"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par marque"
+msgstr "Por marca"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par régime de TVA"
+msgstr "Por régimen de IVA"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par type d'acheteur"
+msgstr "Por tipo de comprador"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Détail des ventes"
+msgstr "Detalle de las ventas"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Valeur estimée"
+msgstr "Valor estimado"

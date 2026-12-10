@@ -560,6 +560,16 @@ class VoitureExemplaire(models.Model):
         return self.kilometres_entretien or self.INTERVALLE_ENTRETIEN_DEFAUT
 
     @property
+    def vendu_le(self):
+        """Date de vente si une facture de vente du véhicule est émise (non annulée), sinon None.
+        Préchargé par precharger_alertes() dans les listes (une requête pour tous les véhicules)."""
+        if not hasattr(self, "_vendu_le"):
+            from voiture.voiture_vente.models import VenteVehicule
+            self._vendu_le = (VenteVehicule.objects.filter(exemplaire_id=self.pk, statut=VenteVehicule.Statut.EMISE)
+                              .order_by("-date_vente").values_list("date_vente", flat=True).first())
+        return self._vendu_le
+
+    @property
     def km_debut_moteur(self):
         """Kilométrage châssis au montage du moteur actuel (0 = moteur d'origine)."""
         return self.kilometres_remplacement_moteur or 0
@@ -707,16 +717,31 @@ class VoitureExemplaire(models.Model):
             self.kilometres_embrayage = km_chassis
 
 
+def filtre_vendus(exemplaires, vendus=True):
+    """Véhicules vendus (facture de vente émise, non annulée) ou, avec vendus=False, ceux encore en flotte."""
+    from django.db.models import Exists, OuterRef
+    from voiture.voiture_vente.models import VenteVehicule
+    vente = Exists(VenteVehicule.objects.filter(exemplaire=OuterRef("pk"), statut=VenteVehicule.Statut.EMISE))
+    return exemplaires.filter(vente) if vendus else exemplaires.exclude(vente)
+
+
 def precharger_alertes(exemplaires):
     """
     Listes de véhicules : lit en UNE requête les rodages au tag vert
-    (kilométrage du rodage effectué pour le moteur actuel), au lieu d'une requête par véhicule.
+    (kilométrage du rodage effectué pour le moteur actuel), au lieu d'une requête par véhicule,
+    et en une requête les ventes émises (ex.vendu_le : bandeau « Vendu »).
     """
     from maintenance.autres_interventions.moteur.rodage.models import Rodage
     exemplaires = list(exemplaires)
     par_id = {ex.pk: ex for ex in exemplaires}
     for ex in exemplaires:
         ex._km_rodage_effectue = None
+        ex._vendu_le = None
+    # Véhicules vendus (facture de vente émise) : bandeau « Vendu » dans les listes
+    from voiture.voiture_vente.models import VenteVehicule
+    for vid, date_vente in VenteVehicule.objects.filter(exemplaire_id__in=par_id, statut=VenteVehicule.Statut.EMISE) \
+            .values_list("exemplaire_id", "date_vente"):
+        par_id[vid]._vendu_le = date_vente
     for vid, km in Rodage.objects.filter(voiture_exemplaire_id__in=par_id, tag="VERT").values_list(
             "voiture_exemplaire_id", "kilometres_rodage"):
         ex = par_id.get(vid)

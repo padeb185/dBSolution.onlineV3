@@ -90368,3 +90368,131 @@ msgid ""
 msgstr ""
 "Belgische gepersonaliseerde nummerplaat: minstens één letter, maximaal 8 "
 "tekens streepjes inbegrepen."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_bandeau_vendu.html
+msgid "Vendu"
+msgstr "Verkocht"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_bandeau_vendu.html
+#, python-format
+msgid "Vendu le %(date)s"
+msgstr "Verkocht op %(date)s"
+
+#: voiture/voiture_vente/stats.py
+msgid "janv."
+msgstr "jan."
+
+#: voiture/voiture_vente/stats.py
+msgid "févr."
+msgstr "feb."
+
+#: voiture/voiture_vente/stats.py
+msgid "mars"
+msgstr "mrt."
+
+#: voiture/voiture_vente/stats.py
+msgid "avr."
+msgstr "apr."
+
+#: voiture/voiture_vente/stats.py
+msgid "mai"
+msgstr "mei"
+
+#: voiture/voiture_vente/stats.py
+msgid "juin"
+msgstr "jun."
+
+#: voiture/voiture_vente/stats.py
+msgid "juil."
+msgstr "jul."
+
+#: voiture/voiture_vente/stats.py
+msgid "août"
+msgstr "aug."
+
+#: voiture/voiture_vente/stats.py
+msgid "sept."
+msgstr "sep."
+
+#: voiture/voiture_vente/stats.py
+msgid "oct."
+msgstr "okt."
+
+#: voiture/voiture_vente/stats.py
+msgid "nov."
+msgstr "nov."
+
+#: voiture/voiture_vente/stats.py
+msgid "déc."
+msgstr "dec."
+
+#: voiture/voiture_vente/stats.py
+msgid "Marque inconnue"
+msgstr "Onbekend merk"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Statistiques des ventes de véhicules"
+msgstr "Statistieken van de voertuigverkopen"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Factures de vente émises (brouillons et ventes annulées exclus)"
+msgstr ""
+"Uitgereikte verkoopfacturen (concepten en geannuleerde verkopen uitgesloten)"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Aucune vente émise sur la période."
+msgstr "Geen uitgereikte verkoop in de periode."
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Véhicules vendus"
+msgstr "Verkochte voertuigen"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Prix moyen HTVA"
+msgstr "Gemiddelde prijs excl. btw"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Durée moyenne de détention"
+msgstr "Gemiddelde bezitsduur"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Écart avec la valeur estimée"
+msgstr "Verschil met de geschatte waarde"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Résultat des véhicules vendus"
+msgstr "Resultaat van de verkochte voertuigen"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid ""
+"Plus-value : prix HTVA − valeur nette comptable (ventes liées à une "
+"immobilisation). Résultat : locations + prix de vente − coût total du "
+"véhicule − frais de vente."
+msgstr ""
+"Meerwaarde: prijs excl. btw − nettoboekwaarde (verkopen gekoppeld aan een "
+"vast actief). Resultaat: verhuur + verkoopprijs − totale kosten van het "
+"voertuig − verkoopkosten."
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Ventes par année"
+msgstr "Verkopen per jaar"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par marque"
+msgstr "Per merk"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par régime de TVA"
+msgstr "Per btw-regeling"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Par type d'acheteur"
+msgstr "Per type koper"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Détail des ventes"
+msgstr "Detail van de verkopen"
+
+#: voiture/voiture_vente/templates/voiture_vente/statistiques.html
+msgid "Valeur estimée"
+msgstr "Geschatte waarde"

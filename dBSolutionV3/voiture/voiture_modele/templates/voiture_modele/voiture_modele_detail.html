@@ -71,7 +71,7 @@
             </p>
             <p>
                 <strong>{% trans "Batterie" %} :</strong>
-                {% if voiture_modele.capacite_batterie %}{{ voiture_modele.capacite_batterie }} kWh{% else %}—{% endif %}
+                {{ voiture_modele.capacite_batterie|default_if_none:0 }} kWh
             </p>
 
 

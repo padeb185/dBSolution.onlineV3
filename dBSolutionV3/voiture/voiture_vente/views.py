@@ -66,6 +66,34 @@ def liste(request):
 
 
 # ------------------------------------------------------------------
+# Statistiques
+# ------------------------------------------------------------------
+@never_cache
+@login_required
+def statistiques(request):
+    """Statistiques des ventes émises : par année (toutes) ou par mois (année choisie), marques, TVA, bilan."""
+    if not _autorise(request.user):
+        return _refuser(request)
+    from .stats import statistiques as calculer
+    emises = list(_ventes(request).filter(statut=VenteVehicule.Statut.EMISE))
+    annees = sorted({v.date_vente.year for v in emises if v.date_vente}, reverse=True)
+    annee = request.GET.get("annee", "")
+    annee_int = int(annee) if annee.isdigit() else None
+    s = calculer(emises, annee=annee_int)
+    graphe = {
+        "periodes": {"libelles": [str(p["libelle"]) for p in s["periodes"]],
+                     "htva": [float(p["htva"]) for p in s["periodes"]],
+                     "nb": [p["nb"] for p in s["periodes"]]},
+        "marques": {"libelles": [m["libelle"] for m in s["par_marque"]],
+                    "htva": [float(m["htva"]) for m in s["par_marque"]]},
+    }
+    return render(request, "voiture_vente/statistiques.html", {
+        **s, "annees": annees, "annee": annee if annee_int else "",
+        "graphe": graphe,
+    })
+
+
+# ------------------------------------------------------------------
 # Création
 # ------------------------------------------------------------------
 def _vehicules_vendables(request):

@@ -12,7 +12,10 @@
                 <p class="text-gray-600">{% trans "Revente des véhicules de la flotte : facture, cession et bilan" %}</p>
             </div>
         </div>
-        <a href="{% url 'voiture_vente:nouvelle' %}" class="vv-btn vv-btn-vente">+ {% trans "Vendre un véhicule" %}</a>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'voiture_vente:statistiques' %}{% if annee %}?annee={{ annee }}{% endif %}" class="vv-btn" style="background:#1e3a8a">📊 {% trans "Statistiques" %}</a>
+            <a href="{% url 'voiture_vente:nouvelle' %}" class="vv-btn vv-btn-vente">+ {% trans "Vendre un véhicule" %}</a>
+        </div>
     </div>
     {% include "voiture_exemplaire/finances/_messages.html" %}
 

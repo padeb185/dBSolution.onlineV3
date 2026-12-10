@@ -600,8 +600,13 @@ def liste_exemplaires_all(request):
         'voiture_marque', 'voiture_modele', 'voiture_moteur'
     ).all().order_by('id')
 
+    # Véhicules vendus (facture de vente émise) : onglet à part (?vendus=1), retirés de la liste de la flotte
+    from voiture.voiture_exemplaire.models import TypeUtilisation, filtre_vendus, precharger_alertes
+    vendus = request.GET.get("vendus") == "1"
+    nb_vendus = filtre_vendus(exemplaires).count() if not vendus else None
+    exemplaires = filtre_vendus(exemplaires, vendus=vendus)
+
     # Filtre par type d'utilisation (ex. ?utilisation=utilitaire : véhicules utilitaires de la société)
-    from voiture.voiture_exemplaire.models import TypeUtilisation, precharger_alertes
     utilisation = request.GET.get("utilisation", "")
     if utilisation in TypeUtilisation.values:
         exemplaires = exemplaires.filter(type_utilisation=utilisation)
@@ -618,6 +623,8 @@ def liste_exemplaires_all(request):
             'exemplaires': exemplaires,
             'utilisation': utilisation,
             'utilisation_label': dict(TypeUtilisation.choices).get(utilisation, ""),
+            'vendus': vendus,
+            'nb_vendus': nb_vendus,
         }
     )
 

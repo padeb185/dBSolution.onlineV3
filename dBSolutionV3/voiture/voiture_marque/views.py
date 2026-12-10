@@ -176,7 +176,9 @@ def dashboard_voiture_view(request):
 
     marques = VoitureMarque.objects.all().order_by("nom_marque")
     modeles = VoitureModele.objects.all().order_by("nom_modele")
-    exemplaires = VoitureExemplaire.objects.all().order_by("-id")
+    from voiture.voiture_exemplaire.models import filtre_vendus
+    tous = VoitureExemplaire.objects.all().order_by("-id")
+    exemplaires = filtre_vendus(tous, vendus=False)        # flotte actuelle (véhicules vendus à part)
 
     return render(
         request,
@@ -189,6 +191,7 @@ def dashboard_voiture_view(request):
             "total_exemplaires": exemplaires.count(),
             "total_remorques": _total_remorques(user),
             "total_utilitaires": exemplaires.filter(type_utilisation="utilitaire").count(),
+            "total_vendus": filtre_vendus(tous).count(),
             "marques": marques,
             "modele": modeles,
             "exemplaires": exemplaires,
