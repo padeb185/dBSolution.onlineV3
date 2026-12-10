@@ -6,7 +6,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from core.pays import pays_tenant_defaut
 from maintenance.choices import FabricantLubrifiant, RouesSerrageEtat, TAUX_HORAIRE_CHOICES, FabricantEmbrayage, \
-    FabricantJointSpi, TVAConfig
+    FabricantJointSpi, TVAConfig, FabricantPiece
 from maintenance.entretien.models import LiquideFreinsQualite
 from maintenance.models import Maintenance
 from maintenance.services import sync_maintenance
@@ -22,6 +22,26 @@ class EtatOKNotOK(models.TextChoices):
     REMPLACE = "REMPLACE", _("Remplacé")
 
 
+
+
+class TypeEmbrayageBoite(models.TextChoices):
+    """Type d'embrayage selon la boîte du véhicule : décide des pièces proposées dans le formulaire."""
+    MANUEL = "MANUEL", _("Boîte manuelle (mono-disque)")
+    ROBOTISE = "ROBOTISE", _("Boîte robotisée (embrayage piloté par actionneur)")
+    DOUBLE_SEC = "DOUBLE_SEC", _("Double embrayage à sec (DSG DQ200, EDC, Powershift…)")
+    DOUBLE_HUILE = "DOUBLE_HUILE", _("Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)")
+    SANS = "SANS", _("Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)")
+
+
+# Pièces des boîtes robotisées et à double embrayage (rapport de remplacement)
+PIECES_BOITE_AUTO = ("double_embrayage", "butees_k1_k2", "actionneur_embrayage", "huile_boite_dct",
+                     "filtre_huile_dct")
+
+
+class EtatApprentissage(models.TextChoices):
+    A_FAIRE = "A_FAIRE", _("À faire")
+    FAIT = "FAIT", _("Fait")
+    NON_REQUIS = "NON_REQUIS", _("Non requis")
 
 
 class Embrayage(TechnicienMixin, models.Model):
@@ -229,6 +249,48 @@ class Embrayage(TechnicienMixin, models.Model):
 
 
 
+    # ======================================================
+    # BOÎTES AUTOMATIQUES : robotisée et double embrayage
+    # ======================================================
+    type_embrayage_boite = models.CharField(_("Type d'embrayage"), max_length=20, choices=TypeEmbrayageBoite.choices,
+                                            default=TypeEmbrayageBoite.MANUEL)
+
+    # --- Double embrayage (K1 / K2) ---
+    double_embrayage = models.CharField(max_length=25, choices=EtatOKNotOK.choices, default=EtatOKNotOK.OK, verbose_name=_("Double embrayage (K1 / K2)"))
+    double_embrayage_fabricant = models.CharField(max_length=25, choices=FabricantEmbrayage.choices, default=FabricantEmbrayage.CHOISIR, verbose_name=_("Fabricant"))
+    double_embrayage_quantite = models.PositiveIntegerField(default=0, verbose_name=_("Quantité"))
+    double_embrayage_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    # --- Butées et leviers K1 / K2 (double embrayage à sec) ---
+    butees_k1_k2 = models.CharField(max_length=25, choices=EtatOKNotOK.choices, default=EtatOKNotOK.OK, verbose_name=_("Butées et leviers K1 / K2"))
+    butees_k1_k2_fabricant = models.CharField(max_length=25, choices=FabricantEmbrayage.choices, default=FabricantEmbrayage.CHOISIR, verbose_name=_("Fabricant"))
+    butees_k1_k2_quantite = models.PositiveIntegerField(default=0, verbose_name=_("Quantité"))
+    butees_k1_k2_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    # --- Actionneur d'embrayage / mécatronique (robotisée, double embrayage) ---
+    actionneur_embrayage = models.CharField(max_length=25, choices=EtatOKNotOK.choices, default=EtatOKNotOK.OK, verbose_name=_("Actionneur d'embrayage / mécatronique"))
+    actionneur_embrayage_fabricant = models.CharField(max_length=25, choices=FabricantEmbrayage.choices, default=FabricantEmbrayage.CHOISIR, verbose_name=_("Fabricant"))
+    actionneur_embrayage_quantite = models.PositiveIntegerField(default=0, verbose_name=_("Quantité"))
+    actionneur_embrayage_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    # --- Huile et filtre de boîte (embrayages à bain d'huile) ---
+    huile_boite_dct = models.CharField(max_length=25, choices=EtatOKNotOK.choices, default=EtatOKNotOK.OK, verbose_name=_("Huile de boîte (embrayages à bain d'huile)"))
+    huile_boite_dct_fabricant = models.CharField(max_length=25, choices=FabricantLubrifiant.choices, default=FabricantLubrifiant.CHOISIR, verbose_name=_("Fabricant de l'huile"))
+    huile_boite_dct_quantite = models.DecimalField(max_digits=5, decimal_places=2, default=0, verbose_name=_("Quantité d'huile (L)"), validators=[StepValueValidator(0.1)])
+    huile_boite_dct_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA par litre"))
+
+    filtre_huile_dct = models.CharField(max_length=25, choices=EtatOKNotOK.choices, default=EtatOKNotOK.OK, verbose_name=_("Filtre à huile de boîte"))
+    filtre_huile_dct_fabricant = models.CharField(max_length=25, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    filtre_huile_dct_quantite = models.PositiveIntegerField(default=0, verbose_name=_("Quantité"))
+    filtre_huile_dct_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    # --- Apprentissage des embrayages (outil de diagnostic) ---
+    apprentissage_embrayage = models.CharField(
+        _("Apprentissage / adaptation des embrayages"), max_length=12, choices=EtatApprentissage.choices,
+        default=EtatApprentissage.NON_REQUIS,
+        help_text=_("Réglage de base / adaptation au diagnostic après remplacement de l'embrayage ou de "
+                    "l'actionneur (point de patinage, course des embrayages)."))
+
     serrage_roues = models.CharField(max_length=25, choices=RouesSerrageEtat.choices, default=RouesSerrageEtat.A_FAIRE,verbose_name=_("Serrage des roues"))
 
     remarques = models.TextField(
@@ -358,6 +420,8 @@ class Embrayage(TechnicienMixin, models.Model):
         self.calcul_piece("joint_spi_vilebrequin")
         self.calcul_piece("joint_spi_boite")
         self.calcul_piece("liquide_frein")
+        for prefix in PIECES_BOITE_AUTO:
+            self.calcul_piece(prefix)
 
 
 
@@ -484,6 +548,17 @@ class Embrayage(TechnicienMixin, models.Model):
     # -------------------------
     from decimal import Decimal
 
+    def composants_boite_auto(self):
+        """État des pièces propres aux boîtes robotisées / à double embrayage (PDF), selon le type."""
+        from .type_boite import champ_masque
+        lignes = []
+        for nom in (*PIECES_BOITE_AUTO, "apprentissage_embrayage"):
+            if champ_masque(nom, self.type_embrayage_boite):
+                continue
+            lignes.append({"libelle": self._meta.get_field(nom).verbose_name, "etat": getattr(self, nom),
+                           "etat_label": getattr(self, f"get_{nom}_display")()})
+        return lignes
+
     def generer_rapport_remplacement(self):
         rapport = []
         total_pieces = Decimal("0.00")
@@ -498,6 +573,7 @@ class Embrayage(TechnicienMixin, models.Model):
             "joint_spi_vilebrequin",
             "joint_spi_boite",
             "liquide_frein",
+            *PIECES_BOITE_AUTO,
         ]
 
         for field_name in pieces:

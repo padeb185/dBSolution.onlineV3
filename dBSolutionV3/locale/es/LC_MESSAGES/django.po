@@ -91968,6 +91968,75 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Horquilla observada: de %(mini)s € a %(maxi)s € sin IVA."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Caja manual (monodisco)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Caja robotizada (embrague accionado por actuador)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Doble embrague en seco (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr ""
+"Embragues en baño de aceite (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr "Caja automática sin embrague (convertidor de par, CVT, reductora)"
+
+msgid "Non requis"
+msgstr "No necesario"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Aprendizaje / adaptación de los embragues"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Doble embrague (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "Cojinetes de empuje y palancas K1 / K2"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Actuador de embrague / mecatrónica"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Aceite de caja (embragues en baño de aceite)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Ajuste básico / adaptación con el equipo de diagnosis tras sustituir el "
+"embrague o el actuador (punto de embrague, carrera de los embragues)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Elegido manualmente; según la caja del vehículo:"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Deducido de la caja y del embrague del vehículo; solo se proponen las piezas"
+" de este tipo."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"Esta caja no tiene embrague que sustituir. Para la caja, el convertidor o el"
+" cambio de aceite, utilice la intervención «Caja automática»."
+
+msgid "Changer le type d'embrayage"
+msgstr "Cambiar el tipo de embrague"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr "Los datos no guardados se pierden al cambiar de tipo."
+
+msgid "Apprentissage des embrayages"
+msgstr "Aprendizaje de los embragues"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

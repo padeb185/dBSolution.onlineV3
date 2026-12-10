@@ -92031,6 +92031,75 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Παρατηρούμενο εύρος: %(mini)s € έως %(maxi)s € χωρίς ΦΠΑ."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Μηχανικό κιβώτιο (μονός δίσκος)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Ρομποτικό κιβώτιο (συμπλέκτης με ενεργοποιητή)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Ξηρός διπλός συμπλέκτης (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr "Υγροί συμπλέκτες (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr "Αυτόματο κιβώτιο χωρίς συμπλέκτη (μετατροπέας ροπής, CVT, μειωτήρας)"
+
+msgid "Non requis"
+msgstr "Δεν απαιτείται"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Εκμάθηση / προσαρμογή συμπλεκτών"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Διπλός συμπλέκτης (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "Ρουλεμάν και μοχλοί K1 / K2"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Ενεργοποιητής συμπλέκτη / μηχατρονική"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Λάδι κιβωτίου (υγροί συμπλέκτες)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Βασική ρύθμιση / προσαρμογή με το διαγνωστικό μετά την αντικατάσταση του "
+"συμπλέκτη ή του ενεργοποιητή (σημείο εμπλοκής, διαδρομή συμπλεκτών)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Επιλέχθηκε χειροκίνητα· σύμφωνα με το κιβώτιο του οχήματος:"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Προκύπτει από το κιβώτιο και τον συμπλέκτη του οχήματος· προτείνονται μόνο "
+"τα εξαρτήματα αυτού του τύπου."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"Αυτό το κιβώτιο δεν έχει συμπλέκτη προς αντικατάσταση. Για το κιβώτιο, τον "
+"μετατροπέα ή την αλλαγή λαδιού, χρησιμοποιήστε την εργασία «Αυτόματο "
+"κιβώτιο»."
+
+msgid "Changer le type d'embrayage"
+msgstr "Αλλαγή τύπου συμπλέκτη"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr "Τα μη αποθηκευμένα δεδομένα χάνονται με την αλλαγή τύπου."
+
+msgid "Apprentissage des embrayages"
+msgstr "Εκμάθηση συμπλεκτών"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

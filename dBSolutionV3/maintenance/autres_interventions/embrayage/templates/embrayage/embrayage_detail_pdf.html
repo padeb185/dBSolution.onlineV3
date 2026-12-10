@@ -611,6 +611,22 @@
                 </td>
             </tr>
 
+            {# Boîtes robotisées et à double embrayage #}
+            {% if embrayage.type_embrayage_boite != "MANUEL" %}
+            <tr>
+                <td>{% trans "Type d'embrayage" %}</td>
+                <td>{{ embrayage.get_type_embrayage_boite_display }}</td>
+            </tr>
+            {% endif %}
+            {% for c in embrayage.composants_boite_auto %}
+            <tr>
+                <td>{{ c.libelle }}</td>
+                <td>
+                    <span class="{% if c.etat == 'OK' or c.etat == 'FAIT' %}etat-vert{% elif c.etat == 'NOT_OK' or c.etat == 'A_FAIRE' %}etat-rouge{% elif c.etat == 'REMPLACE' %}etat-bleu{% else %}etat-gris{% endif %}">{{ c.etat_label }}</span>
+                </td>
+            </tr>
+            {% endfor %}
+
         </tbody>
     </table>
 

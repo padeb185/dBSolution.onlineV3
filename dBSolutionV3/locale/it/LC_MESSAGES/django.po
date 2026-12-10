@@ -91946,6 +91946,76 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Intervallo rilevato: da %(mini)s € a %(maxi)s € IVA esclusa."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Cambio manuale (monodisco)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Cambio robotizzato (frizione azionata da attuatore)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Doppia frizione a secco (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr "Frizioni a bagno d'olio (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr ""
+"Cambio automatico senza frizione (convertitore di coppia, CVT, riduttore)"
+
+msgid "Non requis"
+msgstr "Non richiesto"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Apprendimento / adattamento delle frizioni"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Doppia frizione (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "Reggispinta e leve K1 / K2"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Attuatore frizione / meccatronica"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Olio del cambio (frizioni a bagno d'olio)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Impostazione di base / adattamento con lo strumento di diagnosi dopo la "
+"sostituzione della frizione o dell'attuatore (punto di stacco, corsa delle "
+"frizioni)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Scelto manualmente; secondo il cambio del veicolo:"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Dedotto dal cambio e dalla frizione del veicolo; vengono proposti solo i "
+"ricambi di questo tipo."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"Questo cambio non ha una frizione da sostituire. Per il cambio, il "
+"convertitore o il cambio olio, usate l'intervento «Cambio automatico»."
+
+msgid "Changer le type d'embrayage"
+msgstr "Cambia il tipo di frizione"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr "I dati non salvati vanno persi cambiando tipo."
+
+msgid "Apprentissage des embrayages"
+msgstr "Apprendimento delle frizioni"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

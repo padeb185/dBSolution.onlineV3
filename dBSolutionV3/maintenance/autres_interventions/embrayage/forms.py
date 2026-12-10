@@ -34,7 +34,7 @@ class EmbrayageForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
             "kilometres_moteur",
             "kilometres_embrayage",
             "kilometrage_embrayage",
-
+            "type_embrayage_boite",
         }
         widgets = {
             'maintenance': forms.HiddenInput(),
@@ -54,7 +54,16 @@ class EmbrayageForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         self.user = kwargs.pop('user', None)
         self.exemplaire = kwargs.pop('exemplaire', None)
+        type_embrayage = kwargs.pop('type_embrayage', None)
         super().__init__(*args, **kwargs)
+
+        # Boîte automatique / robotisée / manuelle : seules les pièces de ce type d'embrayage sont proposées
+        # (les champs retirés gardent la valeur de l'instance)
+        from .type_boite import champ_masque
+        type_embrayage = type_embrayage or getattr(self.instance, "type_embrayage_boite", None)
+        for nom in list(self.fields):
+            if champ_masque(nom, type_embrayage):
+                del self.fields[nom]
 
         # =========================
         # VARIATION KILOMÉTRAGE

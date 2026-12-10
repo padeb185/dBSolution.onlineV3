@@ -1,0 +1,25 @@
+{% load i18n %}
+{# Bandeau : type d'embrayage (manuelle, robotisée, double embrayage, automatique sans embrayage). #}
+<div style="margin:1rem 0;padding:0.9rem 1.1rem;border-radius:0.5rem;background:{% if type_embrayage == 'SANS' %}#fef3c7{% else %}#eff6ff{% endif %};border:1px solid {% if type_embrayage == 'SANS' %}#f59e0b{% else %}#93c5fd{% endif %};">
+    <p style="font-weight:700;">⚙️ {% trans "Type d'embrayage" %} : {{ type_embrayage_libelle }}</p>
+    {% if type_embrayage != type_embrayage_detecte %}
+        <p style="font-size:0.85rem;color:#4b5563;">{% trans "Choisi manuellement ; d'après la boîte du véhicule :" %}
+            {% for code, libelle in types_embrayage %}{% if code == type_embrayage_detecte %}{{ libelle }}{% endif %}{% endfor %}</p>
+    {% else %}
+        <p style="font-size:0.85rem;color:#4b5563;">{% trans "Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce type sont proposées." %}</p>
+    {% endif %}
+    {% if type_embrayage == 'SANS' %}
+        <p style="margin-top:0.4rem;">{% trans "Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur ou la vidange, utilisez l'intervention « Boîte automatique »." %}
+            <a href="{% url 'bte_auto:bte_auto_list' exemplaire.id %}" style="color:#1d4ed8;text-decoration:underline;font-weight:600;">{% trans "Boîte automatique" %}</a></p>
+    {% endif %}
+    <details style="margin-top:0.4rem;">
+        <summary style="cursor:pointer;color:#1d4ed8;font-size:0.9rem;">{% trans "Changer le type d'embrayage" %}</summary>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.4rem;">
+            {% for code, libelle in types_embrayage %}
+                <a href="?type_embrayage={{ code }}"
+                   style="padding:0.3rem 0.7rem;border-radius:9999px;font-size:0.85rem;{% if code == type_embrayage %}background:#1d4ed8;color:#fff;{% else %}background:#e5e7eb;color:#111827;{% endif %}">{{ libelle }}</a>
+            {% endfor %}
+        </div>
+        <p style="font-size:0.8rem;color:#6b7280;margin-top:0.3rem;">{% trans "Les données saisies non enregistrées sont perdues en changeant de type." %}</p>
+    </details>
+</div>

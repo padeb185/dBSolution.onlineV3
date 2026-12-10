@@ -88744,6 +88744,77 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Boîte manuelle (mono-disque)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Boîte robotisée (embrayage piloté par actionneur)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr ""
+"Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+
+msgid "Non requis"
+msgstr "Non requis"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Apprentissage / adaptation des embrayages"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Double embrayage (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "Butées et leviers K1 / K2"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Actionneur d'embrayage / mécatronique"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Huile de boîte (embrayages à bain d'huile)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Choisi manuellement ; d'après la boîte du véhicule :"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+
+msgid "Changer le type d'embrayage"
+msgstr "Changer le type d'embrayage"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+
+msgid "Apprentissage des embrayages"
+msgstr "Apprentissage des embrayages"
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

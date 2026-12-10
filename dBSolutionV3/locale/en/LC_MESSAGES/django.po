@@ -91629,6 +91629,75 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Observed range: %(mini)s € to %(maxi)s € excl. VAT."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Manual gearbox (single plate)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Automated manual gearbox (actuator-operated clutch)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Dry dual clutch (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr "Wet clutches (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr ""
+"Automatic gearbox without clutch (torque converter, CVT, reduction gear)"
+
+msgid "Non requis"
+msgstr "Not required"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Clutch learning / adaptation"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Dual clutch (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "K1 / K2 release bearings and levers"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Clutch actuator / mechatronics"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Gearbox oil (wet clutches)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Basic setting / adaptation with the diagnostic tool after replacing the "
+"clutch or the actuator (bite point, clutch travel)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Chosen manually; according to the vehicle's gearbox:"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Deduced from the vehicle's gearbox and clutch; only the parts for this type "
+"are offered."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"This gearbox has no clutch to replace. For the gearbox, torque converter or "
+"oil change, use the “Automatic gearbox” job."
+
+msgid "Changer le type d'embrayage"
+msgstr "Change the clutch type"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr "Unsaved data is lost when changing the type."
+
+msgid "Apprentissage des embrayages"
+msgstr "Clutch learning"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

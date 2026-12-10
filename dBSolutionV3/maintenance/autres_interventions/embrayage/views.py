@@ -124,6 +124,12 @@ def embrayage_form_view(request, exemplaire_id):
         messages.error(request, _("Accès refusé."))
         return redirect("utilisateurs:dashboard")
 
+    # Type d'embrayage (boîte manuelle, robotisée, double embrayage, automatique sans embrayage)
+    from .models import EtatApprentissage, TypeEmbrayageBoite
+    from .type_boite import type_demande, type_embrayage_vehicule
+    type_detecte = type_embrayage_vehicule(exemplaire)
+    type_embrayage = type_demande(request, type_detecte)
+
     # =========================================================
     # POST
     # =========================================================
@@ -134,6 +140,10 @@ def embrayage_form_view(request, exemplaire_id):
             kilometres_chassis=exemplaire.kilometres_chassis,
         )
         instance_embrayage.assign_technicien(request.user)
+        instance_embrayage.type_embrayage_boite = type_embrayage
+        if type_embrayage in (TypeEmbrayageBoite.ROBOTISE, TypeEmbrayageBoite.DOUBLE_SEC,
+                              TypeEmbrayageBoite.DOUBLE_HUILE):
+            instance_embrayage.apprentissage_embrayage = EtatApprentissage.A_FAIRE
 
         form = EmbrayageForm(
             request.POST,
@@ -312,6 +322,10 @@ def embrayage_form_view(request, exemplaire_id):
             kilometres_embrayage=exemplaire.kilometres_embrayage or 0,
         )
         instance_embrayage.assign_technicien(request.user)
+        instance_embrayage.type_embrayage_boite = type_embrayage
+        if type_embrayage in (TypeEmbrayageBoite.ROBOTISE, TypeEmbrayageBoite.DOUBLE_SEC,
+                              TypeEmbrayageBoite.DOUBLE_HUILE):
+            instance_embrayage.apprentissage_embrayage = EtatApprentissage.A_FAIRE
 
         form = EmbrayageForm(
             instance=instance_embrayage,
@@ -326,6 +340,7 @@ def embrayage_form_view(request, exemplaire_id):
         "form": form,
         "sections": _sections_embrayage(form),
         "now": timezone.now(),
+        **_contexte_type(type_embrayage, type_detecte),
     })
 
 
@@ -368,6 +383,10 @@ def modifier_embrayage_view(request, embrayage_id):
     ):
         messages.error(request, _("Accès refusé"))
         return redirect("utilisateurs:dashboard")
+
+    from .type_boite import type_demande, type_embrayage_vehicule
+    type_detecte = type_embrayage_vehicule(exemplaire)
+    embrayage.type_embrayage_boite = type_demande(request, embrayage.type_embrayage_boite)
 
     # =========================================================
     # VALEURS ENREGISTRÉES (lues en base, avant le formulaire)
@@ -535,6 +554,7 @@ def modifier_embrayage_view(request, embrayage_id):
         "embrayage": embrayage,
         "sections": _sections_embrayage(form),
         "exemplaire": exemplaire,
+        **_contexte_type(embrayage.type_embrayage_boite, type_detecte),
     })
 
 
@@ -657,12 +677,23 @@ def delete_embrayage_view(request, embrayage_id):
 
 
 
+def _contexte_type(type_embrayage, type_detecte):
+    """Bandeau du formulaire : type d'embrayage retenu, type déduit du véhicule et choix possibles."""
+    from .models import TypeEmbrayageBoite
+    return {
+        "type_embrayage": type_embrayage,
+        "type_embrayage_libelle": TypeEmbrayageBoite(type_embrayage).label,
+        "type_embrayage_detecte": type_detecte,
+        "types_embrayage": TypeEmbrayageBoite.choices,
+    }
+
+
 def _sections_embrayage(form):
 
     def champs(mot):
         return [form[f.name] for f in form if mot in f.name]
 
-    return [
+    sections = [
         {"title": _("Kilométrage"), "icon": "icons/compteur.png", "fields": champs("kilo")},
         {"title": _("Disque d'embrayage"), "icon": "icons/disque-dembrayage.png", "fields": champs("disque_embrayage")},
         {"title": _("Plateau d'embrayage"), "icon": "icons/plateau-emb.png", "fields": champs("mecanisme_embrayage")},
@@ -673,6 +704,13 @@ def _sections_embrayage(form):
         {"title": _("Joint SPI vilebrequin"), "icon": "icons/joint-spi.png", "fields": champs("joint_spi_vilebrequin")},
         {"title": _("Joint SPI boite"), "icon": "icons/joint-spi.png", "fields": champs("joint_spi_boite")},
         {"title": _("Liquide de frein"), "icon": "icons/liquide_frein.png", "fields": champs("liquide_frein")},
+        # Boîtes robotisées et à double embrayage
+        {"title": _("Double embrayage (K1 / K2)"), "icon": "icons/disque-dembrayage.png", "fields": champs("double_embrayage")},
+        {"title": _("Butées et leviers K1 / K2"), "icon": "icons/butee-emb.png", "fields": champs("butees_k1_k2")},
+        {"title": _("Actionneur d'embrayage / mécatronique"), "icon": "icons/fourchette-emb.png", "fields": champs("actionneur_embrayage")},
+        {"title": _("Huile de boîte"), "icon": "icons/liquide_frein.png", "fields": champs("huile_boite_dct")},
+        {"title": _("Filtre à huile de boîte"), "icon": "icons/joint-spi.png", "fields": champs("filtre_huile_dct")},
+        {"title": _("Apprentissage des embrayages"), "icon": "icons/compteur.png", "fields": champs("apprentissage")},
         {"title": _("Etiquette"), "icon": "icons/tag.png", "fields": champs("tag")},
         {"title": _("Pays"), "icon": "icons/pays.png", "fields": champs("pays")},
         {"title": _("Remarques"), "icon": "icons/notes.png", "fields": champs("remarques")},
@@ -680,6 +718,8 @@ def _sections_embrayage(form):
         {"title": _("Technicien"), "icon": "icons/mecanicien.png", "fields": champs("tech")},
         {"title": _("Taux horaire"), "icon": "icons/taux.png", "fields": champs("taux")},
     ]
+    # Sections sans champ (pièces d'un autre type d'embrayage) : non affichées
+    return [sct for sct in sections if sct["fields"]]
 
 
 

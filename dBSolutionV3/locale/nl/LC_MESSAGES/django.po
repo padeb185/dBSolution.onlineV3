@@ -92013,6 +92013,77 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Vastgestelde vork: %(mini)s € tot %(maxi)s € excl. btw."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Handgeschakelde versnellingsbak (enkelvoudige plaat)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Gerobotiseerde versnellingsbak (koppeling bediend door actuator)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Droge dubbele koppeling (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr "Natte koppelingen (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr ""
+"Automatische versnellingsbak zonder koppeling (koppelomvormer, CVT, "
+"reductiekast)"
+
+msgid "Non requis"
+msgstr "Niet vereist"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Inleren / adaptatie van de koppelingen"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Dubbele koppeling (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "Druklagers en hefbomen K1 / K2"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Koppelingsactuator / mechatronica"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Versnellingsbakolie (natte koppelingen)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Basisinstelling / adaptatie met het diagnosetoestel na vervanging van de "
+"koppeling of de actuator (aangrijpingspunt, koppelingsslag)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Handmatig gekozen; volgens de versnellingsbak van het voertuig:"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Afgeleid van de versnellingsbak en de koppeling van het voertuig; enkel de "
+"onderdelen van dit type worden voorgesteld."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"Deze versnellingsbak heeft geen koppeling om te vervangen. Gebruik voor de "
+"bak, de koppelomvormer of de olieverversing de interventie „Automatische "
+"versnellingsbak”."
+
+msgid "Changer le type d'embrayage"
+msgstr "Koppelingstype wijzigen"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr "Niet-opgeslagen gegevens gaan verloren bij het wijzigen van het type."
+
+msgid "Apprentissage des embrayages"
+msgstr "Inleren van de koppelingen"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

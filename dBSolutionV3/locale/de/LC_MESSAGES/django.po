@@ -92074,6 +92074,76 @@ msgstr[1] ""
 msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
 msgstr "Festgestellte Spanne: %(mini)s € bis %(maxi)s € ohne MwSt."
 
+msgid "Boîte manuelle (mono-disque)"
+msgstr "Schaltgetriebe (Einscheibenkupplung)"
+
+msgid "Boîte robotisée (embrayage piloté par actionneur)"
+msgstr "Automatisiertes Schaltgetriebe (Kupplung per Aktuator)"
+
+msgid "Double embrayage à sec (DSG DQ200, EDC, Powershift…)"
+msgstr "Trockene Doppelkupplung (DSG DQ200, EDC, Powershift…)"
+
+msgid "Embrayages à bain d'huile (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+msgstr "Nasse Kupplungen (DSG DQ250/381, S tronic, PDK, Multitronic…)"
+
+msgid ""
+"Boîte automatique sans embrayage (convertisseur de couple, CVT, réducteur)"
+msgstr ""
+"Automatikgetriebe ohne Kupplung (Drehmomentwandler, CVT, "
+"Untersetzungsgetriebe)"
+
+msgid "Non requis"
+msgstr "Nicht erforderlich"
+
+msgid "Apprentissage / adaptation des embrayages"
+msgstr "Kupplung anlernen / Adaption"
+
+msgid "Double embrayage (K1 / K2)"
+msgstr "Doppelkupplung (K1 / K2)"
+
+msgid "Butées et leviers K1 / K2"
+msgstr "Ausrücklager und Hebel K1 / K2"
+
+msgid "Actionneur d'embrayage / mécatronique"
+msgstr "Kupplungsaktuator / Mechatronik"
+
+msgid "Huile de boîte (embrayages à bain d'huile)"
+msgstr "Getriebeöl (nasse Kupplungen)"
+
+msgid ""
+"Réglage de base / adaptation au diagnostic après remplacement de l'embrayage"
+" ou de l'actionneur (point de patinage, course des embrayages)."
+msgstr ""
+"Grundeinstellung / Adaption mit dem Diagnosegerät nach dem Wechsel der "
+"Kupplung oder des Aktuators (Schleifpunkt, Kupplungsweg)."
+
+msgid "Choisi manuellement ; d'après la boîte du véhicule :"
+msgstr "Manuell gewählt; laut Getriebe des Fahrzeugs:"
+
+msgid ""
+"Déduit de la boîte et de l'embrayage du véhicule ; seules les pièces de ce "
+"type sont proposées."
+msgstr ""
+"Aus Getriebe und Kupplung des Fahrzeugs abgeleitet; nur die Teile dieses "
+"Typs werden angeboten."
+
+msgid ""
+"Cette boîte n'a pas d'embrayage à remplacer. Pour la boîte, le convertisseur"
+" ou la vidange, utilisez l'intervention « Boîte automatique »."
+msgstr ""
+"Dieses Getriebe hat keine Kupplung zum Wechseln. Für Getriebe, Wandler oder "
+"Ölwechsel nutzen Sie den Auftrag „Automatikgetriebe“."
+
+msgid "Changer le type d'embrayage"
+msgstr "Kupplungstyp ändern"
+
+msgid ""
+"Les données saisies non enregistrées sont perdues en changeant de type."
+msgstr "Nicht gespeicherte Eingaben gehen beim Typwechsel verloren."
+
+msgid "Apprentissage des embrayages"
+msgstr "Kupplung anlernen"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
