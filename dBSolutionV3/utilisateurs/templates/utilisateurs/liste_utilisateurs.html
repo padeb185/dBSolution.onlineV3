@@ -62,7 +62,9 @@
     {% endif %}
 
     <a href="{% url 'utilisateurs:creer_utilisateur' %}"
-       class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded w-full text-center">
+       class="mt-4 bg-blue-600 text-white px-4 py-2 rounded w-full text-center"
+       style="display:flex;align-items:center;justify-content:center;gap:0.6rem;">
+       <img src="{% static 'icons/utilisateur-ajouter.svg' %}" alt="" style="width:32px;height:32px;background:#fff;border-radius:9999px;padding:2px;">
        {% trans "Créer un nouvel utilisateur" %}
     </a>
 </div>

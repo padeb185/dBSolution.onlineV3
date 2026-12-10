@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Créer un utilisateur">
+  <!-- Silhouette : tête et buste -->
+  <circle cx="26" cy="22" r="11" fill="#2563eb"/>
+  <path d="M6 56 c0-12 9-20 20-20 s20 8 20 20 z" fill="#2563eb"/>
+  <path d="M19 40 l7 8 l7-8" fill="#bfdbfe"/>
+  <!-- Pastille + -->
+  <circle cx="50" cy="15" r="11" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <path d="M50 9 v12 M44 15 h12" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
