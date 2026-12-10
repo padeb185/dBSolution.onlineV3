@@ -61,6 +61,28 @@ class PneusVagTests(_SimpleTestCase):
         self.assertTrue(any("Skoda" in (p.get("vehicules") or "") for p in tous_les_pneus()))
 
 
+class PneusLamborghiniBentleyTests(_SimpleTestCase):
+    """Pneus Pirelli homologués Lamborghini (L, L1) et Bentley (B, B1, BH, BH1, BL)."""
+
+    def test_lignes_valides(self):
+        from .data.lamborghini_bentley import LIGNES, pneus_lamborghini_bentley
+        pneus = pneus_lamborghini_bentley()
+        self.assertEqual(len(pneus), len([l for l in LIGNES.strip().splitlines() if l.strip()]))
+        for p in pneus:
+            self.assertTrue(p["vehicules"].startswith(("Lamborghini", "Bentley")), p["vehicules"])
+            self.assertNotIn("non précisé", p["vehicules"])
+
+    def test_exemples(self):
+        from .data.lamborghini_bentley import pneus_lamborghini_bentley
+        par_cle = {(p["nom_type"], p["pneus_largeur"], p["pneus_hauteur"], p["pneus_jante"], p["indice_charge"],
+                    p["indice_vitesse"], p["numero_oem"]): p for p in pneus_lamborghini_bentley()}
+        urus = par_cle[("P Zero (PZ5)", "285", "40", "22", "110", "ZR Y", "L1")]
+        self.assertEqual(urus["vehicules"], "Lamborghini Urus 22\" (AV)")
+        bentayga = par_cle[("P Zero", "285", "40", "22", "110", "ZR Y", "B1")]
+        self.assertEqual(bentayga["vehicules"], "Bentley Bentayga 22\"")
+        self.assertEqual(par_cle[("Winter Sottozero 3", "305", "35", "21", "109", "W", "B")]["type_pneus"], "hiver")
+
+
 class UnitesPneusTests(_SimpleTestCase):
     """Indices de charge (kg / lb), de vitesse (km/h / mph) et choix des unités d'affichage."""
 
