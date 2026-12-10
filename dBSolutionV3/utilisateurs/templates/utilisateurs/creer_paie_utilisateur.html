@@ -189,7 +189,7 @@
             afficher([
                 "voiture_valeur_catalogue", "voiture_co2", "voiture_carburant",
                 "voiture_date_immatriculation", "voiture_commandee_apres_07_2023",
-                "voiture_contribution_personnelle"
+                "voiture_contribution_personnelle", "gb_taux_bik_voiture"
             ], voiture && voiture.checked);
             afficher(["double_pecule_ce_mois", "conges_simple_pecule"], !statut || statut.value === "employe");
         afficher(["conges_pecule_ouvrier_annuel"], !!statut && statut.value === "ouvrier");

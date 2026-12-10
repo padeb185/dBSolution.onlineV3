@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Créer un véhicule">
+  <path d="M6 38 l4-10 c1.5-3.5 4-5 7.5-5 h17 c3.5 0 6 1.5 8 4.5 l5 7.5 h4 c2.5 0 4.5 2 4.5 4.5 V44 H6 z" fill="#2563eb"/>
+  <path d="M15 33 l3-6.5 c.8-1.6 2-2.5 3.8-2.5 H28 v9 z" fill="#bfdbfe"/>
+  <path d="M31 33 v-9 h4.5 c1.8 0 3.2.8 4.3 2.4 L44 33 z" fill="#bfdbfe"/>
+  <rect x="4" y="42" width="54" height="4" rx="1.5" fill="#1e3a8a"/>
+  <circle cx="17" cy="46" r="6.5" fill="#111827"/><circle cx="17" cy="46" r="2.8" fill="#9ca3af"/>
+  <circle cx="46" cy="46" r="6.5" fill="#111827"/><circle cx="46" cy="46" r="2.8" fill="#9ca3af"/>
+  <circle cx="50" cy="15" r="11" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <path d="M50 9 v12 M44 15 h12" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,61 @@
 from django.test import TestCase
 
 # Create your tests here.
+
+
+
+from django.test import SimpleTestCase as _SimpleTestCase
+
+
+class PneusFerrariTests(_SimpleTestCase):
+    """Pneus homologués Ferrari (marquages Pirelli F / F0x, Michelin K1 / K2 / K3)."""
+
+    def test_lignes_valides_et_marquage_ferrari(self):
+        from .data.ferrari import LIGNES, pneus_ferrari
+        pneus = pneus_ferrari()
+        lignes = [l for l in LIGNES.strip().splitlines() if l.strip()]
+        self.assertEqual(len(pneus), len(lignes))          # aucune ligne ignorée ni en double
+        for p in pneus:
+            self.assertIn("(Ferrari)", p["homologation"])
+            self.assertTrue(p["vehicules"].startswith("Ferrari "))
+            self.assertIn(p["manufacturier"], ("PIRELLI", "MICHELIN"))
+
+    def test_exemples(self):
+        from .data.ferrari import pneus_ferrari
+        cles = {(p["manufacturier"], p["nom_type"], p["pneus_largeur"], p["pneus_hauteur"], p["pneus_jante"],
+                 p["indice_charge"], p["indice_vitesse"], p["numero_oem"]) for p in pneus_ferrari()}
+        self.assertIn(("MICHELIN", "Pilot Sport 4 S", "245", "35", "20", "95", "ZR Y", "K1"), cles)   # 296 GTB
+        self.assertIn(("PIRELLI", "P Zero (PZ4)", "305", "30", "20", "103", "ZR Y", "F02"), cles)
+        self.assertIn(("MICHELIN", "Pilot Alpin 5 SUV", "255", "35", "22", "99", "W", "K1"), cles)   # Purosangue
+
+    def test_dans_le_referentiel(self):
+        from .data import tous_les_pneus
+        self.assertTrue(any("Ferrari" in (p.get("vehicules") or "") for p in tous_les_pneus()))
+
+
+class UnitesPneusTests(_SimpleTestCase):
+    """Indices de charge (kg / lb), de vitesse (km/h / mph) et choix des unités d'affichage."""
+
+    def test_vitesse_kmh_mph(self):
+        from .imperial import libelle_vitesse, vitesse_kmh, vitesse_mph
+        self.assertEqual((vitesse_kmh("V"), vitesse_mph("V")), (240, 149))
+        self.assertEqual((vitesse_kmh("H"), vitesse_mph("H")), (210, 130))
+        self.assertEqual(vitesse_mph("ZR Y"), 186)
+        self.assertEqual(libelle_vitesse("ZR Y", mph=True), "ZR Y (>186 mph / >300 km/h)")
+        self.assertEqual(libelle_vitesse("W"), "W (270 km/h)")
+        self.assertIsNone(vitesse_mph(""))
+
+    def test_indices(self):
+        from .imperial import libelle_indices
+        self.assertEqual(libelle_indices("91", "V"), "91V")
+        self.assertEqual(libelle_indices("91", "V", imperial=True, mph=True), "91V · 1356 lb · 149 mph")
+        self.assertEqual(libelle_indices("95", "ZR Y", mph=True), "95Y · >186 mph")
+
+    def test_choix_des_unites(self):
+        from .imperial import preferences_affichage as p
+        self.assertEqual(p("US"), {"imperial": True, "mph": True})            # utilisateur aux États-Unis
+        self.assertEqual(p("GB"), {"imperial": False, "mph": True})           # miles, charge en kg
+        self.assertEqual(p("BE"), {"imperial": False, "mph": False})
+        self.assertEqual(p("BE", distance="mi"), {"imperial": True, "mph": True})   # compteur en miles
+        self.assertEqual(p("BE", systeme="imperial"), {"imperial": True, "mph": True})
+        self.assertEqual(p("US", systeme="metrique", distance="km"), {"imperial": False, "mph": False})

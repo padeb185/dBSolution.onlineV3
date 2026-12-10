@@ -118,24 +118,55 @@ def _choix_composants(exemplaire, modele_cls, relation_modele, ordre):
     return compatibles, autres
 
 
-def lier_composants_uniques(exemplaire):
+def lier_composants_uniques(exemplaire, boite=None):
     """
     À la création d'un véhicule : lie automatiquement le moteur, la boîte, l'embrayage et les
     freins avant / arrière quand le modèle n'en a qu'un seul de compatible. Retourne la liste des composants liés.
+
+    boite : boîte choisie dans le formulaire (modèle existant en manuelle et en automatique). L'embrayage suit
+    la boîte : celui du référentiel lié à cette boîte ; aucun pour une boîte automatique sans embrayage
+    (convertisseur, e-CVT, réducteur…).
     """
+    from ..voiture_boite.models import TypeBoite
     from ..voiture_embrayage.models import VoitureEmbrayage as _Embrayage
     from ..voiture_freins_tambours.models import VoitureFreinsTambour as _Tambour
     lies = []
     if not exemplaire.voiture_modele_id:
         return lies
-    for cls, rel in ((MoteurVoiture, "moteurs"), (VoitureBoite, "boites"), (_Embrayage, "embrayages"),
-                     (VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar"),
-                     (_Tambour, "freins_tambours")):
-        qs = cls.objects.filter(voitures_modeles=exemplaire.voiture_modele_id).distinct()
+    modele_id = exemplaire.voiture_modele_id
+
+    def lier(composant):
+        composant.voitures_exemplaires.add(exemplaire)
+        lies.append(composant)
+
+    # Moteur
+    moteurs = MoteurVoiture.objects.filter(voitures_modeles=modele_id).distinct()
+    if moteurs.count() == 1 and not exemplaire.moteurs.exists():
+        lier(moteurs.first())
+
+    # Boîte : celle choisie, sinon la seule compatible
+    if boite is None:
+        boites = VoitureBoite.objects.filter(voitures_modeles=modele_id).distinct()
+        if boites.count() == 1:
+            boite = boites.first()
+    if boite is not None and not exemplaire.boites.filter(pk=boite.pk).exists():
+        lier(boite)
+
+    # Embrayage : d'après la boîte quand le référentiel les relie
+    if not exemplaire.embrayages.exists():
+        embrayages = _Embrayage.objects.filter(voitures_modeles=modele_id).distinct()
+        if boite is not None and boite.embrayages.exists():
+            embrayages = embrayages.filter(boites=boite)
+        elif boite is not None and boite.type_de_boite != TypeBoite.MANUELLE:
+            embrayages = _Embrayage.objects.none()      # automatique sans embrayage à entretenir
+        if embrayages.count() == 1:
+            lier(embrayages.first())
+
+    # Freins
+    for cls, rel in ((VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar"), (_Tambour, "freins_tambours")):
+        qs = cls.objects.filter(voitures_modeles=modele_id).distinct()
         if qs.count() == 1 and not getattr(exemplaire, rel).exists():
-            composant = qs.first()
-            composant.voitures_exemplaires.add(exemplaire)
-            lies.append(composant)
+            lier(qs.first())
     return lies
 
 
@@ -611,8 +642,9 @@ def _creer_exemplaire(request, form, modele):
     instance.est_apres_2010 = bool(annee and annee > 2010)
     instance.save()
 
-    # Moteur / boîte / embrayage : liés d'office si le modèle n'en a qu'un de compatible
-    for composant in lier_composants_uniques(instance):
+    # Moteur / boîte / embrayage : boîte choisie (manuelle ou automatique) ou seule compatible ;
+    # les autres composants sont liés d'office si le modèle n'en a qu'un de compatible
+    for composant in lier_composants_uniques(instance, boite=getattr(form, "boite_choisie", None)):
         messages.info(request, _("Lié automatiquement : %(composant)s") % {"composant": composant})
     # Intervalle d'entretien : celui du moteur lié (si l'utilisateur n'a rien changé à la proposition)
     moteurs = list(instance.moteurs.all()[:2])
@@ -635,7 +667,7 @@ def ajouter_exemplaire_all(request, modele_id):
     marque = modele.voiture_marque
 
     if request.method == "POST":
-        form = VoitureExemplaireForm(request.POST, user=request.user)
+        form = VoitureExemplaireForm(request.POST, user=request.user, modele=modele)
         if form.is_valid():
             _creer_exemplaire(request, form, modele)
             return redirect(
@@ -646,7 +678,7 @@ def ajouter_exemplaire_all(request, modele_id):
         intervalle = _intervalle_propose(modele)
         if intervalle:
             initial["kilometres_entretien"] = intervalle
-        form = VoitureExemplaireForm(user=request.user, initial=initial)
+        form = VoitureExemplaireForm(user=request.user, initial=initial, modele=modele)
 
     return render(request, "voiture_exemplaire/ajouter_exemplaire_all.html", {
         "form": form,
@@ -697,12 +729,13 @@ def referentiel_modeles(request):
     """
     from collections import Counter
     from .models import intervalle_entretien_valide
+    from ..voiture_boite.choix import ORDRE_TYPES, boites_json
     marque = request.GET.get("marque")
     if not marque:
         return JsonResponse({"modeles": []})
     try:
         qs = (VoitureModele.objects.filter(voiture_marque_id=marque)
-              .prefetch_related("moteurs").order_by("nom_modele", "annee_debut", "generation", "phase", "nom_variante"))
+              .prefetch_related("moteurs", "boites").order_by("nom_modele", "annee_debut", "generation", "phase", "nom_variante"))
         modeles = list(qs)
     except (ValueError, ValidationError):
         return JsonResponse({"modeles": []})
@@ -726,6 +759,10 @@ def referentiel_modeles(request):
             "moteurs": [" ".join(str(x) for x in (mo.code_moteur, f"{mo.puissance_ch} ch" if mo.puissance_ch else "")
                                  if x).strip() for mo in moteurs][:4],
             "intervalle_entretien": intervalles.most_common(1)[0][0] if intervalles else None,
+            # Boîtes compatibles (manuelle d'abord) : choix si plusieurs, liaison d'office si une seule
+            "boites": boites_json(sorted(m.boites.all(), key=lambda b: (ORDRE_TYPES.get(b.type_de_boite, 9),
+                                                                       b.nombre_rapport or 0, b.fabricant or "",
+                                                                       b.nom_du_type or ""))),
         })
     return JsonResponse({"modeles": resultat})
 

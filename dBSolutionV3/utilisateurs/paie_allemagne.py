@@ -368,7 +368,7 @@ def calculer_paie(brut, statut="employe", steuerklasse=1, kirchensteuer=False, b
 # ==================================================================
 # FICHE DE PAIE
 # ==================================================================
-def lignes_fiche(r, ligne, salaire_brut_heure=None, heures=None, heures_sup=None, majoration=0):
+def lignes_fiche(r, ligne, salaire_brut_heure=None, heures=None, heures_sup=None, majoration=0, devise="€"):
     lignes = [ligne(_("Salaire de base (Grundgehalt)"), base=heures or None, taux=salaire_brut_heure,
                     unite_taux="€/h", montant=r["brut_base"], signe="+")]
     if r["montant_heures_sup"]:

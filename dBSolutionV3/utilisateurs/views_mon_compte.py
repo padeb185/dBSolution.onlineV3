@@ -24,6 +24,20 @@ def _heures_minutes(minutes):
     return f"{h}h{m:02d}"
 
 
+@login_required
+def preferences_unites_view(request):
+    """Mon compte : système de mesure (pneus en kg / lb, km/h / mph, dimensions métriques / US)."""
+    from django.contrib import messages
+    if request.method == "POST":
+        valeur = request.POST.get("systeme_mesure", "")
+        choix = {c for c, _l in type(request.user).SYSTEME_MESURE_CHOICES}
+        if valeur in choix:
+            request.user.systeme_mesure = valeur
+            request.user.save(update_fields=["systeme_mesure"])
+            messages.success(request, _("Système de mesure enregistré."))
+    return redirect("utilisateurs:mon_compte")
+
+
 @never_cache
 @login_required
 def mon_compte_view(request):

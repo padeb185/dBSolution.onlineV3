@@ -389,7 +389,8 @@ class _PneusOngletState extends State<PneusOnglet> with AutomaticKeepAliveClient
     final details = [
       positionsPneus[p['position']] ?? '',
       typesPneus[p['type_pneus']] ?? '',
-      if ((p['taille'] ?? '') != '') p['taille'],
+      // Dimension et indices selon les unités du compte (impérial : dimension US, livres, mph)
+      if ((p['taille_affichee'] ?? p['taille'] ?? '') != '') p['taille_affichee'] ?? p['taille'],
       t('train n°{n}', {'n': p['numero']}),
     ].join(' · ');
     final dates = historique

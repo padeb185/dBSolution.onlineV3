@@ -118,6 +118,17 @@ class Utilisateur(AbstractBaseUser, PermissionsMixin):
         help_text=_("Direction et vendeur : peut donner des coachings de pilotage "
                     "(choix de l'instructeur d'une location, planning des coachings)."),
     )
+    # Unités d'affichage (pneus : charge en kg / lb, vitesse en km/h / mph, dimensions métriques / US)
+    SYSTEME_MESURE_CHOICES = [
+        ("", _("Automatique (selon le pays de la société)")),
+        ("metrique", _("Métrique (km, kg, mm, bar, km/h)")),
+        ("imperial", _("Impérial / US (miles, livres, pouces, psi, mph)")),
+    ]
+    systeme_mesure = models.CharField(
+        max_length=8, choices=SYSTEME_MESURE_CHOICES, blank=True, default="",
+        verbose_name=_("Système de mesure"),
+        help_text=_("Automatique : impérial pour une société établie aux États-Unis ; vitesses en mph au Royaume-Uni."),
+    )
 
     adresse = models.ForeignKey(
         Adresse,
@@ -460,6 +471,39 @@ class Bundesland(models.TextChoices):
     ST = "ST", "Sachsen-Anhalt"
     SH = "SH", "Schleswig-Holstein"
     TH = "TH", "Thüringen"
+
+
+class EffectifFrance(models.TextChoices):
+    MOINS_11 = "moins_11", _("Moins de 11 salariés")
+    DE_11_A_49 = "11_49", _("11 à 49 salariés")
+    PLUS_50 = "50_et_plus", _("50 salariés et plus")
+
+
+class CategorieNI(models.TextChoices):
+    A = "A", _("A – standard")
+    M = "M", _("M – moins de 21 ans (employeur 0 % jusqu'à l'UST)")
+    H = "H", _("H – apprenti de moins de 25 ans (employeur 0 % jusqu'à l'UST)")
+    C = "C", _("C – âge de la pension d'État atteint (pas de NI salarié)")
+    X = "X", _("X – non soumis (moins de 16 ans)")
+
+
+class PlanPretEtudiant(models.TextChoices):
+    AUCUN = "", _("Aucun")
+    PLAN_1 = "1", _("Plan 1")
+    PLAN_2 = "2", _("Plan 2")
+    PLAN_4 = "4", _("Plan 4 (Écosse)")
+    PLAN_5 = "5", _("Plan 5")
+
+
+class ModePension(models.TextChoices):
+    NET_PAY = "net_pay", _("Net pay arrangement (déduite avant impôt)")
+    RAS = "ras", _("Relief at source (déduite après impôt, 80 %)")
+
+
+class StatutW4(models.TextChoices):
+    SINGLE = "single", _("Single ou Married filing separately")
+    MARRIED = "married", _("Married filing jointly")
+    HEAD = "head", _("Head of household")
 
 
 class CommissionParitaire(models.TextChoices):
@@ -861,7 +905,140 @@ class PaieUtilisateur(models.Model):
     montant_kirchensteuer = models.DecimalField(
         max_digits=10, decimal_places=2, blank=True, null=True, verbose_name=_("Kirchensteuer"),
     )
-    de_detail_cotisations = models.JSONField(blank=True, null=True, editable=False)
+    # Détail du calcul national (DE, FR, GB, US) : cotisations par branche, montants par organisme
+    de_detail_cotisations = models.JSONField(blank=True, null=True, editable=False,
+                                             verbose_name=_("Détail du calcul national"))
+
+    # -------------------------
+    # FRANCE (société établie en France : bulletin de paie, DSN, prélèvement à la source)
+    # -------------------------
+    fr_cadre = models.BooleanField(default=False, verbose_name=_("Cadre (AGIRC-ARRCO, APEC, prévoyance 1,50 %)"))
+    fr_effectif = models.CharField(
+        max_length=12, choices=EffectifFrance.choices, default=EffectifFrance.MOINS_11,
+        verbose_name=_("Effectif de l'entreprise"),
+        help_text=_("FNAL, formation professionnelle, versement mobilité et coefficient de la RGDU."),
+    )
+    fr_taux_at = models.DecimalField(
+        max_digits=5, decimal_places=2, default=Decimal("2.00"), validators=[MinValueValidator(0)],
+        verbose_name=_("Taux accidents du travail (AT/MP, %)"),
+        help_text=_("Taux notifié par la CARSAT sur net-entreprises.fr."),
+    )
+    fr_taux_pas = models.DecimalField(
+        max_digits=5, decimal_places=2, blank=True, null=True,
+        validators=[MinValueValidator(0), MaxValueValidator(60)],
+        verbose_name=_("Taux de prélèvement à la source (%)"),
+        help_text=_("Taux personnalisé transmis par la DGFiP (retour DSN). Vide : grille du taux neutre."),
+    )
+    fr_taux_versement_mobilite = models.DecimalField(
+        max_digits=5, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Versement mobilité (%, 11 salariés et plus)"),
+    )
+    fr_mutuelle_salarie = models.DecimalField(
+        max_digits=8, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Complémentaire santé – part salariale (mensuelle)"),
+    )
+    fr_mutuelle_employeur = models.DecimalField(
+        max_digits=8, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Complémentaire santé – part patronale (au moins 50 %)"),
+    )
+    fr_alsace_moselle = models.BooleanField(default=False, verbose_name=_("Établissement en Alsace-Moselle"))
+    fr_rgdu = models.BooleanField(
+        default=True, verbose_name=_("Appliquer la réduction générale (RGDU)"),
+        help_text=_("Allègement des cotisations patronales jusqu'à 3 SMIC."),
+    )
+
+    # -------------------------
+    # ROYAUME-UNI (PAYE / RTI)
+    # -------------------------
+    gb_tax_code = models.CharField(
+        max_length=12, default="1257L", verbose_name=_("Tax code"),
+        help_text=_("Code fourni par HMRC : 1257L, BR, D0, D1, NT, 0T, K…, préfixe S (Écosse) ou C (pays de Galles)."),
+    )
+    gb_categorie_ni = models.CharField(
+        max_length=1, choices=CategorieNI.choices, default=CategorieNI.A,
+        verbose_name=_("Catégorie National Insurance"),
+    )
+    gb_plan_pret = models.CharField(
+        max_length=1, choices=PlanPretEtudiant.choices, blank=True, default="",
+        verbose_name=_("Prêt étudiant (student loan)"),
+    )
+    gb_pret_postgrad = models.BooleanField(default=False, verbose_name=_("Prêt postgraduate (6 %)"))
+    gb_pension_salarie = models.DecimalField(
+        max_digits=5, decimal_places=2, default=Decimal("5.00"), validators=[MinValueValidator(0)],
+        verbose_name=_("Pension – cotisation salarié (%)"),
+    )
+    gb_pension_employeur = models.DecimalField(
+        max_digits=5, decimal_places=2, default=Decimal("3.00"), validators=[MinValueValidator(0)],
+        verbose_name=_("Pension – cotisation employeur (%)"),
+        help_text=_("Auto-enrolment : minimum 3 % employeur et 8 % au total sur les qualifying earnings."),
+    )
+    gb_pension_mode = models.CharField(
+        max_length=8, choices=ModePension.choices, default=ModePension.NET_PAY,
+        verbose_name=_("Mode de la pension"),
+    )
+    gb_pension_sur_total = models.BooleanField(
+        default=False, verbose_name=_("Pension calculée sur tout le salaire"),
+        help_text=_("Sinon : sur les qualifying earnings (de 6 240 à 50 270 £ par an)."),
+    )
+    gb_taux_bik_voiture = models.DecimalField(
+        max_digits=5, decimal_places=2, blank=True, null=True, validators=[MinValueValidator(0)],
+        verbose_name=_("Voiture : appropriate percentage (%)"),
+        help_text=_("Pourcentage selon le CO2 (P11D). Vide : 4 % électrique, 37 % thermique."),
+    )
+
+    # -------------------------
+    # ÉTATS-UNIS (Form W-4, FICA, FUTA / SUTA)
+    # -------------------------
+    us_statut_w4 = models.CharField(
+        max_length=8, choices=StatutW4.choices, default=StatutW4.SINGLE,
+        verbose_name=_("Statut fiscal (Form W-4, Step 1c)"),
+    )
+    us_w4_step2 = models.BooleanField(
+        default=False, verbose_name=_("Form W-4 Step 2 coché (plusieurs emplois / conjoint actif)"),
+    )
+    us_w4_credits = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Step 3 : crédits pour personnes à charge (annuel)"),
+    )
+    us_w4_autres_revenus = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Step 4a : autres revenus (annuel)"),
+    )
+    us_w4_deductions = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Step 4b : déductions (annuel)"),
+    )
+    us_retenue_supplementaire = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Step 4c : retenue supplémentaire (par paie)"),
+    )
+    us_taux_401k = models.DecimalField(
+        max_digits=5, decimal_places=2, default=0, validators=[MinValueValidator(0), MaxValueValidator(100)],
+        verbose_name=_("401(k) – cotisation salarié (%, pré-impôt)"),
+    )
+    us_taux_abondement_401k = models.DecimalField(
+        max_digits=5, decimal_places=2, default=0, validators=[MinValueValidator(0), MaxValueValidator(100)],
+        verbose_name=_("401(k) – abondement employeur (%)"),
+    )
+    us_taux_impot_etat = models.DecimalField(
+        max_digits=5, decimal_places=2, blank=True, null=True, validators=[MinValueValidator(0)],
+        verbose_name=_("Retenue d'impôt de l'État (%)"),
+        help_text=_("Taux effectif de retenue de l'État. Vide : 0 % (ex. Texas, Floride, Nevada, Washington)."),
+    )
+    us_taux_suta = models.DecimalField(
+        max_digits=5, decimal_places=2, default=Decimal("2.70"), validators=[MinValueValidator(0)],
+        verbose_name=_("SUTA – taux de chômage de l'État (%)"),
+    )
+    us_plafond_suta = models.DecimalField(
+        max_digits=10, decimal_places=2, default=Decimal("7000"), validators=[MinValueValidator(0)],
+        verbose_name=_("SUTA – plafond annuel par salarié"),
+    )
+
+    # Retenues fiscales complémentaires : impôt de l'État (US), prêt étudiant (GB)
+    montant_autres_impots = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True,
+        verbose_name=_("Autres retenues fiscales (impôt d'État, prêt étudiant)"),
+    )
 
     # -------------------------
     # DIRIGEANT D'ENTREPRISE (administrateur / gérant)
@@ -998,6 +1175,98 @@ class PaieUtilisateur(models.Model):
     def est_paie_allemande(self):
         return self.pays_paie == "DE"
 
+    @property
+    def moteur_paie(self):
+        """Module de calcul du pays de la société (paie_allemagne, paie_france…) ou None (paie belge)."""
+        from .paie_pays import moteur
+        return moteur(self.pays_paie)
+
+    @property
+    def est_paie_nationale(self):
+        """Paie calculée par un moteur national autre que belge (DE, FR, GB, US)."""
+        from .paie_pays import a_moteur_national
+        return a_moteur_national(self.pays_paie)
+
+    @property
+    def regles_paie(self):
+        """Libellés, organismes, échéances et devise de la paie du pays."""
+        from .paie_pays import regles_paie
+        return regles_paie(self.pays_paie)
+
+    @property
+    def devise(self):
+        from .paie_pays import devise
+        return devise(self.pays_paie)[1]
+
+    def _voiture_dict(self):
+        if not self.voiture_societe:
+            return None
+        return {
+            "valeur_catalogue": self.voiture_valeur_catalogue,
+            "co2": self.voiture_co2,
+            "carburant": self.voiture_carburant,
+            "date_immatriculation": self.voiture_date_immatriculation,
+            "commandee_apres_07_2023": self.voiture_commandee_apres_07_2023,
+            "contribution_personnelle": self.voiture_contribution_personnelle,
+        }
+
+    def _cumul_annee(self):
+        """Salaires soumis des mois précédents de l'année (plafonds annuels américains)."""
+        from decimal import Decimal
+        z = Decimal("0")
+        if not self.utilisateur_id or not self.annee or not self.mois:
+            return {"brut": z}
+        total = z
+        for p in (PaieUtilisateur.objects.filter(utilisateur_id=self.utilisateur_id, annee=self.annee,
+                                                 mois__lt=self.mois).exclude(pk=self.pk)):
+            total += Decimal(p.salaire_brut_majore or p.salaire_brut_mensuel or 0)
+        return {"brut": total}
+
+    def _parametres_nationaux(self, pays):
+        """Paramètres propres au pays, passés au moteur de calcul."""
+        if pays == "FR":
+            return {
+                "cadre": self.fr_cadre, "effectif": self.fr_effectif, "taux_at": self.fr_taux_at,
+                "taux_pas": self.fr_taux_pas, "taux_versement_mobilite": self.fr_taux_versement_mobilite,
+                "mutuelle_salarie": self.fr_mutuelle_salarie, "mutuelle_employeur": self.fr_mutuelle_employeur,
+                "alsace_moselle": self.fr_alsace_moselle, "rgdu": self.fr_rgdu,
+            }
+        if pays == "GB":
+            return {
+                "tax_code": self.gb_tax_code, "categorie_ni": self.gb_categorie_ni, "plan_pret": self.gb_plan_pret,
+                "pret_postgrad": self.gb_pret_postgrad, "pension_salarie": self.gb_pension_salarie,
+                "pension_employeur": self.gb_pension_employeur, "pension_mode": self.gb_pension_mode,
+                "pension_sur_total": self.gb_pension_sur_total, "taux_bik_voiture": self.gb_taux_bik_voiture,
+            }
+        if pays == "US":
+            return {
+                "statut_w4": self.us_statut_w4, "step2": self.us_w4_step2, "credits_w4": self.us_w4_credits,
+                "autres_revenus_w4": self.us_w4_autres_revenus, "deductions_w4": self.us_w4_deductions,
+                "retenue_supplementaire": self.us_retenue_supplementaire, "taux_401k": self.us_taux_401k,
+                "taux_abondement_401k": self.us_taux_abondement_401k, "taux_impot_etat": self.us_taux_impot_etat,
+                "taux_suta": self.us_taux_suta, "plafond_suta": self.us_plafond_suta,
+                "cumul_annee": self._cumul_annee(),
+            }
+        return {}
+
+    def _resultat_calcul_national(self, date_paie):
+        """Appelle le moteur national (France, Royaume-Uni, États-Unis)."""
+        pays = self.pays_paie
+        return self.moteur_paie.calculer_paie(
+            self.salaire_brut_mensuel,
+            statut=self.statut_travailleur,
+            regime_travail=self.regime_travail,
+            taux_horaire=self.salaire_brut_heure,
+            heures_sup=self.heures_supplementaires,
+            majoration_heures_sup=self.majoration_heures_sup,
+            atn_autres=self.atn_autres,
+            voiture=self._voiture_dict(),
+            date_paie=date_paie,
+            conges_jours_pris=self.conges_jours_pris,
+            conges_jours_droit=self.conges_jours_droit,
+            **self._parametres_nationaux(pays),
+        )
+
     def _resultat_calcul_allemagne(self, date_paie):
         from .paie_allemagne import calculer_paie as calculer_paie_de
         voiture = None
@@ -1031,11 +1300,14 @@ class PaieUtilisateur(models.Model):
         from datetime import date
         from .paie_belgique import calculer_paie
 
-        if self.est_paie_allemande:
+        if self.est_paie_nationale:
             try:
-                return self._resultat_calcul_allemagne(date(int(self.annee), int(self.mois), 1))
+                date_paie = date(int(self.annee), int(self.mois), 1)
             except (TypeError, ValueError):
-                return self._resultat_calcul_allemagne(date.today())
+                date_paie = date.today()
+            if self.est_paie_allemande:
+                return self._resultat_calcul_allemagne(date_paie)
+            return self._resultat_calcul_national(date_paie)
 
         voiture = None
         if self.voiture_societe:
@@ -1136,8 +1408,8 @@ class PaieUtilisateur(models.Model):
         if self.cout_employeur_cible and not getattr(self, "_resolution_en_cours", False):
             return self._calculer_depuis_cout()
 
-        if self.est_paie_allemande:
-            return self._calculer_allemagne()
+        if self.est_paie_nationale:
+            return self._calculer_national()
 
         if self.statut_travailleur == "dirigeant":
             return self._calculer_dirigeant()
@@ -1209,25 +1481,61 @@ class PaieUtilisateur(models.Model):
         ).quantize(Decimal("0.01"))
         return r
 
-    def _calculer_allemagne(self):
-        """Paie allemande : salaire minimum légal (Mindestlohn), Lohnsteuer, Soli, KiSt, Sozialversicherung."""
+    # Salaire horaire minimum légal par pays (le taux horaire saisi ne peut pas être inférieur)
+    @staticmethod
+    def _minimum_horaire(pays):
         from decimal import Decimal
-        from .paie_allemagne import MINDESTLOHN, HEURES_MOIS_TEMPS_PLEIN as HEURES_DE
+        if pays == "DE":
+            from .paie_allemagne import MINDESTLOHN
+            return MINDESTLOHN
+        if pays == "FR":
+            from .paie_france import SMIC_HORAIRE
+            return SMIC_HORAIRE
+        if pays == "GB":
+            from .paie_royaume_uni import NATIONAL_LIVING_WAGE
+            return NATIONAL_LIVING_WAGE
+        if pays == "US":
+            from .paie_etats_unis import SALAIRE_MINIMUM_FEDERAL
+            return SALAIRE_MINIMUM_FEDERAL
+        return Decimal("0")
+
+    @staticmethod
+    def _json(valeur):
+        """Decimal → str (récursif) pour le stockage JSON du détail."""
+        from decimal import Decimal
+        if isinstance(valeur, Decimal):
+            return str(valeur)
+        if isinstance(valeur, dict):
+            return {k: PaieUtilisateur._json(v) for k, v in valeur.items()}
+        if isinstance(valeur, (list, tuple)):
+            return [PaieUtilisateur._json(v) for v in valeur]
+        return valeur
+
+    def _calculer_national(self):
+        """
+        Paie nationale (Allemagne, France, Royaume-Uni, États-Unis) : salaire minimum légal du pays,
+        impôt retenu à la source, cotisations sociales salarié et employeur selon le moteur du pays.
+        """
+        from decimal import Decimal
         z = Decimal("0")
+        pays = self.pays_paie
+        module = self.moteur_paie
+        heures_temps_plein = getattr(module, "HEURES_MOIS_TEMPS_PLEIN", Decimal("173.33"))
         fraction = (Decimal(self.regime_travail or 100) / 100) or Decimal("1")
         dirigeant = self.statut_travailleur == "dirigeant"
 
         if dirigeant and self.dirigeant_remuneration_annuelle:
             self.salaire_brut_mensuel = (Decimal(self.dirigeant_remuneration_annuelle) / 12).quantize(Decimal("0.01"))
-        if not dirigeant and self.salaire_brut_heure and self.salaire_brut_heure < MINDESTLOHN:
-            self.salaire_brut_heure = MINDESTLOHN      # le taux horaire ne peut pas être inférieur au Mindestlohn
+        minimum = self._minimum_horaire(pays)
+        if not dirigeant and self.salaire_brut_heure and self.salaire_brut_heure < minimum:
+            self.salaire_brut_heure = minimum      # le taux horaire ne peut pas être inférieur au minimum légal
         heures = self.nombre_heures_preste or z
         if heures > 0 and self.salaire_brut_heure:
             self.salaire_brut_mensuel = (heures * self.salaire_brut_heure).quantize(Decimal("0.01"))
         if not self.salaire_brut_mensuel:
             return None
         if not self.salaire_brut_heure and fraction:
-            self.salaire_brut_heure = (self.salaire_brut_mensuel / (HEURES_DE * fraction)).quantize(Decimal("0.01"))
+            self.salaire_brut_heure = (self.salaire_brut_mensuel / (heures_temps_plein * fraction)).quantize(Decimal("0.01"))
 
         # champs propres à la Belgique : sans objet
         self.commission_paritaire = self.commission_paritaire or "AUTRE"
@@ -1245,14 +1553,24 @@ class PaieUtilisateur(models.Model):
         self.salaire_imposable = r["imposable"]
         self.montant_precompte = r["precompte"]
         self.taux_precompte_professionnel = r["taux_precompte"]
-        self.montant_soli = r["soli"]
-        self.montant_kirchensteuer = r["kirchensteuer"]
+        self.montant_soli = r.get("soli") or (z if pays == "DE" else None)
+        self.montant_kirchensteuer = r.get("kirchensteuer") or (z if pays == "DE" else None)
+        self.montant_autres_impots = (r.get("impot_etat") or r.get("pret_etudiant") or z) if pays in ("GB", "US") else None
         self.csss = z
-        self.de_detail_cotisations = {
-            "sv": [{k: (str(v) if isinstance(v, Decimal) else v) for k, v in l.items()} for l in r["sv"]],
-            "autres": [{k: (str(v) if isinstance(v, Decimal) else v) for k, v in l.items()} for l in r["autres_patronales"]],
-            "minijob": r["minijob"], "midijob": r["midijob"], "pauschsteuer": str(r["pauschsteuer"]),
-        }
+        if pays == "DE":
+            self.de_detail_cotisations = self._json({
+                "pays": "DE", "sv": r["sv"], "autres": r["autres_patronales"],
+                "minijob": r["minijob"], "midijob": r["midijob"], "pauschsteuer": r["pauschsteuer"],
+            })
+        else:
+            self.de_detail_cotisations = self._json({
+                "pays": pays,
+                "par_organisme": r.get("par_organisme") or {},
+                "lignes": r.get("lignes_cotisations") or [],
+                "reduction_generale": r.get("reduction_generale"),
+                "coefficient_rgdu": r.get("coefficient_rgdu"),
+                "impots_total": r.get("impots_total"),
+            })
         self.double_pecule_brut = self.double_pecule_net = None
         self.double_pecule_onss = self.double_pecule_precompte = None
         self.treizieme_mois_brut = self.treizieme_mois_net = None
@@ -1266,12 +1584,15 @@ class PaieUtilisateur(models.Model):
         self.salaire_net_mois = r["net"]
         self.taux_charges_patronales = r["taux_patronal"]
         self.cotisations_patronales = r["cotisations_patronales_nettes"]
-        self.reduction_structurelle = z
+        self.reduction_structurelle = r.get("reduction_generale") or z     # France : RGDU
         self.cotisations_vacances = z
         self.cotisation_co2 = z
         self.salaire_brut_mensuel_employeur = r["brut_employeur"]
         self.salaire_total = (r["brut_employeur"] + (self.conges_payes or z)).quantize(Decimal("0.01"))
         return r
+
+    # nom historique (Allemagne, premier pays ajouté)
+    _calculer_allemagne = _calculer_national
 
     @staticmethod
     def _cout_mensuel(r):
@@ -1335,7 +1656,9 @@ class PaieUtilisateur(models.Model):
                 else:
                     # Commission paritaire : taux horaire effectif sur un horaire de 38 h / semaine × régime
                     fraction = (Decimal(self.regime_travail or 100) / 100) or Decimal("1")
-                    self.salaire_brut_heure = (self.salaire_brut_mensuel / (Decimal("164.67") * fraction)).quantize(Decimal("0.01"))
+                    heures_ref = (getattr(self.moteur_paie, "HEURES_MOIS_TEMPS_PLEIN", Decimal("164.67"))
+                                  if self.est_paie_nationale else Decimal("164.67"))
+                    self.salaire_brut_heure = (self.salaire_brut_mensuel / (heures_ref * fraction)).quantize(Decimal("0.01"))
             return r
         finally:
             self._resolution_en_cours = False
@@ -1401,14 +1724,16 @@ class PaieUtilisateur(models.Model):
         if not r:
             return None
 
-        def ligne(libelle, base=None, taux=None, montant=None, signe="", style="", unite_taux="%", unite="€"):
-            return {"libelle": libelle, "base": base, "taux": taux, "unite_taux": unite_taux,
-                    "montant": montant, "signe": signe, "style": style, "unite": unite}
+        devise = self.devise
 
-        if r.get("pays") == "DE":
-            from .paie_allemagne import lignes_fiche
-            return {"lignes": lignes_fiche(r, ligne, self.salaire_brut_heure, self.nombre_heures_preste or None,
-                                           self.heures_supplementaires, int(self.majoration_heures_sup or 0)),
+        def ligne(libelle, base=None, taux=None, montant=None, signe="", style="", unite_taux="%", unite=None):
+            return {"libelle": libelle, "base": base, "taux": taux, "unite_taux": unite_taux,
+                    "montant": montant, "signe": signe, "style": style, "unite": unite or devise}
+
+        if r.get("pays") in ("DE", "FR", "GB", "US"):
+            return {"lignes": self.moteur_paie.lignes_fiche(
+                        r, ligne, self.salaire_brut_heure, self.nombre_heures_preste or None,
+                        self.heures_supplementaires, int(self.majoration_heures_sup or 0), devise=devise),
                     "net": r["net"], "resultat": r}
 
         if self.statut_travailleur == "dirigeant":
@@ -1581,6 +1906,20 @@ class PaieUtilisateur(models.Model):
         from .paie_belgique import ecritures_paie
 
         z = Decimal("0")
+        if self.est_paie_nationale and not self.est_paie_allemande:
+            # France, Royaume-Uni, États-Unis : dettes ventilées par organisme (détail du calcul)
+            detail = self.de_detail_cotisations or {}
+            par_organisme = detail.get("par_organisme")
+            if not par_organisme and self.salaire_brut_mensuel:
+                par_organisme = self._json((self._resultat_calcul() or {}).get("par_organisme") or {})
+            return self.moteur_paie.ecritures_paie(
+                self.statut_travailleur,
+                (self.salaire_brut_mensuel or z) + (self.montant_heures_sup or z),
+                par_organisme=par_organisme or {},
+                impots=(self.montant_precompte or z) + (self.montant_autres_impots or z),
+                net_salaire=self.net_salaire,
+                date_paiement=self.date_paiement if avec_paiement else None,
+            )
         if self.est_paie_allemande:
             from .paie_allemagne import ecritures_paie as ecritures_paie_de
             pauschsteuer = Decimal(str((self.de_detail_cotisations or {}).get("pauschsteuer") or 0))
@@ -1629,6 +1968,13 @@ class PaieUtilisateur(models.Model):
             cotisations_independant=(self.dirigeant_cotisations_sociales or z)
             if self.statut_travailleur == "dirigeant" and self.dirigeant_cotisations_prises_en_charge else z,
         )
+
+    def ecritures_comptables_nationales(self, avec_paiement=True):
+        """Écritures dans le plan comptable du pays de la société (SKR03, PCG, nominal codes UK, US GAAP)."""
+        from compta.plans_comptables import convertir_ecritures, plan_du_pays
+        lignes = self.ecritures_comptables(avec_paiement=avec_paiement)
+        pays = self.pays_paie
+        return convertir_ecritures(lignes, pays) if plan_du_pays(pays) else lignes
 
     def save(self, *args, **kwargs):
         self.calculer()

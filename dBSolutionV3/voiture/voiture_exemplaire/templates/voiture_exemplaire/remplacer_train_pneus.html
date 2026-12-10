@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% load pneus_tags %}
 {% load static %}
 
 {% block content %}
@@ -71,7 +72,7 @@
                 {% for pneu in pneus %}
                     <option value="{{ pneu.id }}">
                         {{ pneu.get_manufacturier_display }} {{ pneu.get_type_pneus_display }} {{ pneu.nom_type|default:"" }}
-                        {{ pneu.taille }} {{ pneu.indice_charge }}{{ pneu.indice_vitesse }}
+                        {{ pneu.taille }} {% indices_pneu pneu %}
                         {% if pneu.emplacement == 'avant_arriere' %}({% trans "Av. et Ar." %}){% endif %}
                     </option>
                 {% empty %}

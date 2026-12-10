@@ -40,6 +40,7 @@
     var msg = document.getElementById('conseil-message');
     var saisons = {% if saisons_json %}{{ saisons_json|safe }}{% else %}{}{% endif %};
     var imperial = {{ imperial_tenant|yesno:"true,false" }};
+    var mph = {{ mph_tenant|yesno:"true,false" }};
     function texte(t) { var s = document.createElement('span'); s.textContent = t; return s.innerHTML; }
 
     function choisir(p) {
@@ -97,7 +98,8 @@
                         '<br><span class="text-xs text-gray-500">' + texte(saisons[p.type_pneus] || p.type_pneus) + (p.marquages ? ' · ' + texte(p.marquages) : '') + '</span>' +
                         (p.vehicules ? '<br><span class="text-xs text-green-800">' + texte(p.vehicules) + '</span>' : '') + '</td>' +
                     '<td class="border px-2 py-1">' + texte(p.indice_charge + p.indice_vitesse) +
-                        (imperial && p.charge_lbs ? '<br><span class="text-xs text-gray-500">' + texte(p.charge_lbs + ' lb') + '</span>' : '') + '</td>' +
+                        (imperial && p.charge_lbs ? '<br><span class="text-xs text-gray-500">' + texte(p.charge_lbs + ' lb') + '</span>' : '') +
+                        (mph && p.vitesse_mph ? '<br><span class="text-xs text-gray-500">' + texte((String(p.indice_vitesse).indexOf('ZR') === 0 ? '>' : '') + p.vitesse_mph + ' mph') + '</span>' : '') + '</td>' +
                     '<td class="border px-2 py-1">' + texte(p.homologation || '—') + '</td>' +
                     '<td class="border px-2 py-1 text-right">' + (p.prix ? texte(p.prix) + ' €<br><span class="text-xs text-gray-500">' +
                         (p.prix_mode === 'releve' ? "{{ t_constate|escapejs }}" : "{{ t_estime|escapejs }}") + '</span>' : '—') + '</td>' +

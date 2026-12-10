@@ -94,11 +94,15 @@ class VoiturePneusForm(forms.ModelForm):
         widget=forms.TextInput(attrs={"class": "border rounded px-4 py-2 w-full", "placeholder": "P225/45R17, 31x10.50R15"}),
     )
 
-    def __init__(self, *args, imperial=None, **kwargs):
+    def __init__(self, *args, imperial=None, mph=None, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         from core.pays import pays_societe
-        from .imperial import imperial_par_defaut, libelle_charge
-        self.imperial = imperial_par_defaut(pays_societe()) if imperial is None else imperial
+        from .imperial import libelle_charge, libelle_vitesse, preferences_affichage, preferences_utilisateur
+        # Unités : préférence de l'utilisateur (Mon compte), sinon pays de la société (États-Unis : impérial)
+        unites = preferences_utilisateur(user, pays_societe()) if user is not None \
+            else preferences_affichage(pays_societe())
+        self.imperial = unites["imperial"] if imperial is None else imperial
+        self.mph = (unites["mph"] or self.imperial) if mph is None else mph
         if self.imperial:
             # Dimension US en tête des dimensions ; largeur / hauteur / jante déduites si elle est remplie
             champs = dict(self.fields)
@@ -123,6 +127,10 @@ class VoiturePneusForm(forms.ModelForm):
             # « 91 (1356 lb / 615 kg) »
             self.fields["indice_charge"].choices = [(c, libelle_charge(c, imperial=True))
                                                     for c, _l in VoiturePneus.IndiceCharge.choices]
+        if self.mph:
+            # « V (149 mph / 240 km/h) »
+            self.fields["indice_vitesse"].choices = [(c, libelle_vitesse(c, mph=True))
+                                                     for c, _l in VoiturePneus.IndiceVitesse.choices]
 
     def clean(self):
         cleaned = super().clean()

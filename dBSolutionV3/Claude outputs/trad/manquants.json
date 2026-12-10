@@ -1,0 +1,2695 @@
+[
+ {
+  "ctx": null,
+  "id": "Paie française 2026 : cotisations URSSAF et AGIRC-ARRCO (tranches 1 et 2, CEG, CET), CSG / CRDS, réduction générale dégressive unique (RGDU), prélèvement à la source (taux personnalisé ou grille du taux neutre). Comptabilisation en PCG (641, 645, 421, 431, 437, 442). Estimation à faire valider par votre expert-comptable ou logiciel de paie (DSN).",
+  "pl": null,
+  "files": [
+   "./core/templates/core/_avertissement_pays.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Paie britannique 2026-27 (montants en £) : PAYE selon le tax code (barème écossais avec le préfixe S, calcul Month 1), National Insurance Class 1, Class 1A, student loans, pension auto-enrolment. Comptabilisation en nominal codes (7000, 7006, 2210, 2211, 2230). Estimation à faire valider par votre accountant ou logiciel RTI.",
+  "pl": null,
+  "files": [
+   "./core/templates/core/_avertissement_pays.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Paie américaine 2026 (montants en $) : retenue fédérale (Pub. 15-T, Form W-4), Social Security et Medicare (FICA), FUTA, SUTA et retenue de l'État (%(etat)s) aux taux saisis, 401(k). Comptabilisation en US GAAP (6000, 6050, 2110, 2120, 2125). Estimation à faire valider par votre CPA ou logiciel de paie (Forms 941 / 940 / W-2).",
+  "pl": null,
+  "files": [
+   "./core/templates/core/_avertissement_pays.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Journal et balance en plan de comptes US GAAP – faites valider les écritures par votre comptable (CPA).",
+  "pl": null,
+  "files": [
+   "./core/templates/core/_avertissement_pays.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Enregistrer ces tolérances comme données constructeur du moteur",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Elles seront reprises automatiquement dans les prochaines métrologies de ce moteur, sur tous les véhicules qui en sont équipés.",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Données constructeur reprises de",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Vous pouvez les corriger pour cette intervention.",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Aucune tolérance constructeur enregistrée pour le moteur %(m)s %(c)s.",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Les saisir dans le référentiel",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "ou cochez la case ci-dessous après les avoir saisies ici.",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Métrologie %(immat)s du %(date)s",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/views.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Aucun moteur lié au véhicule : les tolérances n'ont pas été enregistrées comme données constructeur.",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/views.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Aucune tolérance saisie : rien n'a été enregistré comme donnée constructeur.",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/views.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tolérances constructeur de %(moteur)s mises à jour (%(n)s valeur(s)).",
+  "pl": null,
+  "files": [
+   "./maintenance/autres_interventions/moteur/metrologie_moteur/views.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Gross Wages",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Directors Salaries",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employers N.I.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employers Pensions",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "P.A.Y.E. (HMRC)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "National Insurance (HMRC)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension Fund",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net Wages",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Bank Current Account",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "A – standard",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "M – moins de 21 ans (employeur 0 % jusqu'à l'UST)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "H – apprenti de moins de 25 ans (employeur 0 % jusqu'à l'UST)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "C – âge de la pension d'État atteint (pas de NI salarié)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "X – non soumis (moins de 16 ans)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Plan 1",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Plan 2",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Plan 4 (Écosse)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Plan 5",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net pay arrangement (déduite avant impôt)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Relief at source (déduite après impôt, 80 %)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Gross pay",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer's National Insurance (Class 1 / 1A)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer's pension contribution",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PAYE income tax and student loan",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "National Insurance (employee + employer)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension contributions (employee + employer)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net pay",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salaire de base (basic pay)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Rémunération brute (gross pay)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Rémunération imposable (taxable pay)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net à payer (net pay)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Payment of net pay",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Heures supplémentaires (overtime)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension salarié (net pay arrangement)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantages en nature payrollés (benefits in kind)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Income tax PAYE (tax code %(c)s%(e)s)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Remboursement de prêt étudiant",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension salarié (relief at source, 80 %)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension employeur",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Congés (holiday) : droit annuel",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Congés (holiday) : jours pris ce mois",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "National Insurance (catégorie %(c)s)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": ", Écosse",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_royaume_uni.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Moins de 11 salariés",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "11 à 49 salariés",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "50 salariés et plus",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Single ou Married filing separately",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Married filing jointly",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Head of household",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Particulier (application)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Automatique (selon le pays de la société)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Métrique (km, kg, mm, bar, km/h)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Impérial / US (miles, livres, pouces, psi, mph)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Système de mesure",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py",
+   "./utilisateurs/templates/utilisateurs/mon_compte.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Automatique : impérial pour une société établie aux États-Unis ; vitesses en mph au Royaume-Uni.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Détail du calcul national",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cadre (AGIRC-ARRCO, APEC, prévoyance 1,50 %)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Effectif de l'entreprise",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FNAL, formation professionnelle, versement mobilité et coefficient de la RGDU.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux accidents du travail (AT/MP, %)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux notifié par la CARSAT sur net-entreprises.fr.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux de prélèvement à la source (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux personnalisé transmis par la DGFiP (retour DSN). Vide : grille du taux neutre.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Versement mobilité (%, 11 salariés et plus)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Complémentaire santé – part salariale (mensuelle)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Complémentaire santé – part patronale (au moins 50 %)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Établissement en Alsace-Moselle",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Appliquer la réduction générale (RGDU)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Allègement des cotisations patronales jusqu'à 3 SMIC.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tax code",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Code fourni par HMRC : 1257L, BR, D0, D1, NT, 0T, K…, préfixe S (Écosse) ou C (pays de Galles).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Catégorie National Insurance",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prêt étudiant (student loan)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prêt postgraduate (6 %)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension – cotisation salarié (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension – cotisation employeur (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Auto-enrolment : minimum 3 % employeur et 8 % au total sur les qualifying earnings.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Mode de la pension",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension calculée sur tout le salaire",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Sinon : sur les qualifying earnings (de 6 240 à 50 270 £ par an).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Voiture : appropriate percentage (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pourcentage selon le CO2 (P11D). Vide : 4 % électrique, 37 % thermique.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Statut fiscal (Form W-4, Step 1c)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Form W-4 Step 2 coché (plusieurs emplois / conjoint actif)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Step 3 : crédits pour personnes à charge (annuel)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Step 4a : autres revenus (annuel)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Step 4b : déductions (annuel)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Step 4c : retenue supplémentaire (par paie)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k) – cotisation salarié (%, pré-impôt)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k) – abondement employeur (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Retenue d'impôt de l'État (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux effectif de retenue de l'État. Vide : 0 % (ex. Texas, Floride, Nevada, Washington).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "SUTA – taux de chômage de l'État (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "SUTA – plafond annuel par salarié",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Autres retenues fiscales (impôt d'État, prêt étudiant)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salaries",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Wages – Hourly",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Officers' Compensation",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Payroll Taxes – Employer",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employee Benefits – 401(k) match",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal and State Income Tax Withholding",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FICA Payable",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal and State Unemployment Tax Payable",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k) Contributions Payable",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Accrued Wages Payable",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Bank",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Single or Married filing separately",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer FICA, FUTA and SUTA",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer 401(k) match",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal and state income tax withheld",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FICA – Social Security and Medicare (employee + employer)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FUTA and SUTA",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k) contributions (employee + employer)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salaire de base (regular pay)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salaire imposable (federal taxable wages)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal income tax withholding",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Medicare",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantages imposables (taxable fringe benefits)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k) – cotisation salarié (pré-impôt)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "State income tax withholding",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Social Security (OASDI)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Additional Medicare tax",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k) – abondement employeur",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PTO : droit annuel",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PTO : jours pris ce mois",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Heures supplémentaires (overtime, majoration %(m)s %%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_etats_unis.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Assiette des cotisations (brut + avantages en nature)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux des cotisations salariales (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations et contributions salariales (y c. CSG / CRDS)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net imposable",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux du prélèvement à la source appliqué (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prélèvement à la source",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_france.py",
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Réduction générale dégressive unique (RGDU)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations patronales (après RGDU)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Coût d'achat TTC du véhicule",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Rémunération annuelle du président",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Droit annuel aux congés payés (jours ouvrables)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantage en nature véhicule",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Total des avantages en nature",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Gross pay (base National Insurance)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux de National Insurance salarié (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "National Insurance salarié",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taxable pay",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux effectif de PAYE (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PAYE income tax",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer NI, Class 1A et pension employeur",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "List price (P11D)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Rémunération annuelle du director",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Droit annuel aux congés (5,6 semaines)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Benefit in kind – voiture",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Total des benefits in kind",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salaires soumis à la FICA",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux FICA salarié (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FICA salarié (Social Security + Medicare)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal taxable wages",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taux effectif de retenue fédérale (%)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer FICA, FUTA, SUTA et 401(k)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Rémunération annuelle de l'officer",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Majoration des heures supplémentaires (%, FLSA : 50)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PTO annuel (jours, selon contrat)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantages imposables (mensuel)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Total des avantages imposables",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employé et ouvrier sont traités de la même façon (cadre : case ci-dessous). « Dirigeant » = président de SAS / SASU assimilé salarié : pas d'assurance chômage ni d'AGS. Le gérant majoritaire de SARL (non salarié) n'a pas de bulletin de paie.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "« Dirigeant » = company director (National Insurance calculé ici sur une base mensuelle).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "« Dirigeant » = corporate officer (salarié de la corporation : FICA et retenues identiques).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salarié",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Président de SAS / SASU (assimilé salarié)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Entreprise",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Complémentaire santé",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employee",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Director",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PAYE et National Insurance",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pension (auto-enrolment)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py",
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Congés (holiday)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantages en nature (benefits in kind, payrollés)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Officer (dirigeant)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal income tax (Form W-4)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "État et chômage",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "401(k)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Congés (PTO)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantages imposables (fringe benefits)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Montants calculés selon les règles françaises 2026 (cotisations URSSAF et AGIRC-ARRCO, plafond mensuel de la Sécurité sociale 4 005 €, CSG / CRDS sur 98,25 %% du brut, réduction générale dégressive unique, prélèvement à la source au taux personnalisé ou à la grille du taux neutre). Estimation : à faire valider par l'expert-comptable ou le logiciel de paie (DSN).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_pdf.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Montants calculés selon les règles britanniques de l'année fiscale 2026-27 (PAYE selon le tax code, base Month 1, National Insurance Class 1, student loans, pension auto-enrolment). Estimation : à faire valider par l'accountant ou le logiciel de paie RTI.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_pdf.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Montants calculés selon les règles américaines 2026 (retenue fédérale – IRS Pub. 15-T, méthode du pourcentage, Form W-4 ; Social Security et Medicare ; retenue d'État au taux saisi ; 401(k)). Estimation : à faire valider par le CPA ou le logiciel de paie.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_pdf.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Impôt d'État",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prêt étudiant",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "%(titre)s – à verser",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Enregistrer un versement (impôt retenu, cotisations)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Balance des comptes (%(plan)s)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Unités",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/mon_compte.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Pneus : indice de charge en kg ou en livres, indice de vitesse en km/h ou en mph, dimensions métriques ou US (P225/45R17, 31x10.50R15).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/templates/utilisateurs/mon_compte.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "secrétariat social",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations salariales",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "National Insurance",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer NI et pension",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "accountant",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Federal income tax",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FICA",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Employer FICA, FUTA, SUTA",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "CPA",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Lohnsteuer, Soli et Kirchensteuer (Finanzamt)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Lohnsteuer-Anmeldung et paiement au plus tard le 10 du mois suivant.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Beitragsnachweis et paiement le troisième jour ouvré avant la fin du mois travaillé.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prélèvement à la source (DGFiP, via la DSN)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Reversé avec la DSN : le 15 du mois suivant (le 5 pour les entreprises de 50 salariés et plus).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "URSSAF, AGIRC-ARRCO, mutuelle / prévoyance (DSN)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "DSN mensuelle et paiement le 15 du mois suivant (le 5 pour 50 salariés et plus).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "PAYE, National Insurance et prêts étudiants (HMRC)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FPS (RTI) à chaque paie ; paiement à HMRC au plus tard le 22 du mois suivant (période fiscale du 6 au 5).",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations salarié et employeur versées au fonds de pension au plus tard le 22 du mois suivant.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Retenues fédérales et d'État, FICA (IRS – EFTPS)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Dépôt mensuel : au plus tard le 15 du mois suivant (Form 941 trimestriel). Retenue d'État : selon le calendrier de l'État.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FUTA et SUTA (chômage)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FUTA : dépôt trimestriel si le cumul dépasse 500 $ (Form 940 annuel) ; SUTA : déclaration trimestrielle à l'État, à la fin du mois qui suit le trimestre.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_pays.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Système de mesure enregistré.",
+  "pl": null,
+  "files": [
+   "./utilisateurs/views_mon_compte.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Salaires, appointements",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Rémunération du dirigeant (président de SAS)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations à l'URSSAF",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations aux caisses de retraite (AGIRC-ARRCO)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations de prévoyance et complémentaire santé",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prélèvement à la source (DGFiP)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Sécurité sociale (URSSAF)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Caisses de retraite complémentaire (AGIRC-ARRCO)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Mutuelle et prévoyance",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Personnel – rémunérations dues",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "URSSAF",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "AGIRC-ARRCO",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "mutuelle / prévoyance",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Assurance maladie, maternité, invalidité, décès",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Contribution solidarité autonomie",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Accidents du travail – maladies professionnelles",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Assurance vieillesse plafonnée",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Assurance vieillesse déplafonnée",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Retraite complémentaire AGIRC-ARRCO tranche 1",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Contribution d'équilibre général (CEG) tranche 1",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Allocations familiales",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Contribution à la formation professionnelle",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Taxe d'apprentissage",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Contribution au dialogue social",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "CSG déductible de l'impôt sur le revenu",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "CSG non déductible",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "CRDS",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Total des cotisations et contributions salariales",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net à payer avant impôt sur le revenu",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Net payé",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Total versé par l'employeur",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Maladie – régime local Alsace-Moselle",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Retraite complémentaire AGIRC-ARRCO tranche 2",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Contribution d'équilibre général (CEG) tranche 2",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Contribution d'équilibre technique (CET)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "APEC (cadres)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Prévoyance cadre (décès, 1,50 % tranche 1)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "FNAL (aide au logement)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Assurance chômage",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "AGS (garantie des salaires)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Versement mobilité",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Complémentaire santé (mutuelle)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Avantage en nature – véhicule",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Autres avantages en nature",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Réduction de cotisations salariales – heures supplémentaires",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Impôt sur le revenu prélevé à la source (taux non personnalisé)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Impôt sur le revenu prélevé à la source (taux personnalisé)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Allègement de cotisations employeur (RGDU)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Congés payés : droit annuel (jours ouvrables)",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Congés payés : jours pris ce mois",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations patronales – %(o)s",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotisations salariales et patronales – %(o)s",
+  "pl": null,
+  "files": [
+   "./utilisateurs/paie_france.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Dimension US",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_pneus/forms.py",
+   "./voiture/voiture_pneus/templates/voiture_pneus/list.html",
+   "./voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "P225/45R17, LT245/75R16 ou flottaison 31x10.50R15 (équivalence métrique approchée).",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_pneus/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Dimension non reconnue (ex. P225/45R17, LT245/75R16, 31x10.50R15).",
+  "pl": null,
+  "files": [
+   "./particulier/api/serializers.py",
+   "./voiture/voiture_pneus/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Ce champ est obligatoire (ou remplissez la dimension US).",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_pneus/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Créer un véhicule",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_marque/templates/voiture_marque/dashboard_voiture.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Marque, modèle, génération, puis les données du véhicule",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_marque/templates/voiture_marque/dashboard_voiture.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Coussinets – jeux de fonctionnement",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Chambre de combustion",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tolérances constructeur « %(t)s » enregistrées.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/views_tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tolérances constructeur « %(t)s » supprimées.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/views_tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Renseignez au moins une tolérance.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/forms_tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Des tolérances existent déjà pour ce constructeur et ce code moteur.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/forms_tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Le maxi doit être supérieur ou égal au mini.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/forms_tolerances.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Constructeur (motoriste)",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tolérances constructeur (métrologie)",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/models.py",
+   "./voiture/voiture_moteur/templates/voiture_moteur/list.html",
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html",
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Vide : tolérances générales du constructeur, appliquées à tous ses moteurs (complétées par celles du code moteur).",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Ex. manuel de réparation, RTA n°…, Elsa, WIS, métrologie du véhicule…",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "tous moteurs",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/models.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Données des manuels constructeur, par constructeur (code moteur vide : règles générales) et par moteur. Elles sont reprises automatiquement à la création d'une métrologie moteur ; les valeurs du code moteur priment sur celles du constructeur.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Ajouter des tolérances",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tous les constructeurs",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tolérances renseignées",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tous moteurs (général)",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Supprimer ces tolérances constructeur ?",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » dans une métrologie moteur.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Tolérances constructeur : %(t)s",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerance_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Ajouter des tolérances constructeur",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerance_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cotes en millimètres, au centième. Code moteur vide : tolérances générales du constructeur, appliquées à tous ses moteurs (le code moteur les complète ou les remplace). Laissez vide une tolérance inconnue.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/tolerance_form.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Modifier les tolérances %(code)s",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Saisir les tolérances %(code)s",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Règles générales %(m)s",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Reprises automatiquement à la création d'une métrologie moteur sur un véhicule équipé de ce moteur.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "général constructeur",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Aucune tolérance constructeur pour ce moteur.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Boîte manuelle",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_boite/choix.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "%(n)s rapports",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_boite/choix.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Cette boîte ne correspond pas au modèle choisi.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "La boîte et l'embrayage correspondant sont liés au véhicule.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Ce modèle existe avec plusieurs boîtes : choisissez celle du véhicule.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Le modèle existe en boîte manuelle et automatique : choisissez celle du véhicule.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Plusieurs boîtes sont possibles pour ce modèle : choisissez celle du véhicule.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/forms.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "liée automatiquement",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Existe en boîte manuelle et automatique : choisissez la boîte ci-dessous.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Plusieurs boîtes possibles : choisissez la boîte ci-dessous.",
+  "pl": null,
+  "files": [
+   "./voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Choix invalide pour le carburant restant.",
+  "pl": null,
+  "files": [
+   "./particulier/api/serializers.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Une recharge électrique s'enregistre dans les recharges.",
+  "pl": null,
+  "files": [
+   "./particulier/api/serializers.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Choix invalide pour la batterie restante.",
+  "pl": null,
+  "files": [
+   "./particulier/api/serializers.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Indiquez la durée du contrat en mois.",
+  "pl": null,
+  "files": [
+   "./particulier/api/serializers.py"
+  ]
+ },
+ {
+  "ctx": null,
+  "id": "Indiquez le loyer mensuel.",
+  "pl": null,
+  "files": [
+   "./particulier/api/serializers.py"
+  ]
+ }
+]

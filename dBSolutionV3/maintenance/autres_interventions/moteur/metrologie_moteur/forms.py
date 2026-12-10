@@ -18,6 +18,14 @@ class MetrologieMoteurForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
     temps_heures = forms.IntegerField(required=False, min_value=0)
     temps_minutes = forms.IntegerField(required=False, min_value=0, max_value=59)
 
+    # Données constructeur : mémoriser les tolérances saisies pour le moteur (motoriste + code moteur)
+    enregistrer_tolerances_constructeur = forms.BooleanField(
+        required=False,
+        label=_("Enregistrer ces tolérances comme données constructeur du moteur"),
+        help_text=_("Elles seront reprises automatiquement dans les prochaines métrologies de ce moteur, "
+                    "sur tous les véhicules qui en sont équipés."),
+    )
+
     kilometrage_variation = forms.IntegerField(
         required=False,
         label=_("Variation du kilométrage"),

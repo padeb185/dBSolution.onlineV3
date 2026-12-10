@@ -128,6 +128,8 @@ class ReglagesEcran extends StatelessWidget {
   static Map<String, String> get _distances => {'km': t('Kilomètres'), 'mi': t('Miles')};
   static Map<String, String> get _volumes =>
       {'L': t('Litres'), 'gal_us': t('Gallons US'), 'gal_uk': t('Gallons impériaux (UK)')};
+  static Map<String, String> get _systemes =>
+      {'metrique': t('Métrique (kg, mm, km/h)'), 'imperial': t('Impérial (livres, pouces, mph)')};
 
   Future<void> _unite(BuildContext context, String champ, String titre, Map<String, String> choix, String actuel) async {
     final session = context.read<Session>();
@@ -287,6 +289,17 @@ class ReglagesEcran extends StatelessWidget {
             subtitle: Text(_volumes[Unites.compte.volume] ?? ''),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _unite(context, 'unite_volume', t('Volumes de carburant'), _volumes, Unites.compte.volume),
+          ),
+          ListTile(
+            leading: const Icon(Icons.tire_repair),
+            title: Text(t('Pneus : système de mesure')),
+            subtitle: Text([
+              _systemes[(session.utilisateur?['systeme_mesure'] as String?) ?? 'metrique'] ?? '',
+              t('Indice de charge en kg ou en livres, vitesse en km/h ou en mph, dimensions métriques ou US.'),
+            ].join('\n')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => _unite(context, 'systeme_mesure', t('Pneus : système de mesure'), _systemes,
+                (session.utilisateur?['systeme_mesure'] as String?) ?? 'metrique'),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

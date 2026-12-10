@@ -1,0 +1,164 @@
+"""
+Tolérances constructeur de métrologie moteur, par constructeur et par moteur (ToleranceMoteur).
+
+Deux niveaux, du plus général au plus précis :
+  1. constructeur seul (code moteur vide) : règles générales du motoriste (ex. jeu à la coupe des segments) ;
+  2. constructeur + code moteur (ex. Volkswagen EA888) : données du manuel de réparation de ce moteur.
+Le niveau moteur complète / remplace le niveau constructeur, champ par champ. Le code moteur est comparé
+sans tenir compte de la casse, des espaces et des tirets (« EA888 », « ea 888 », « EA-888 »).
+
+À la création d'une métrologie, ces tolérances sont reprises pour le moteur monté sur le véhicule ;
+une métrologie peut aussi enregistrer ses tolérances comme données constructeur du moteur.
+
+    from voiture.voiture_moteur.tolerances import tolerances_pour, enregistrer_tolerances
+    valeurs, sources = tolerances_pour("Volkswagen", "EA888")
+
+Aucune valeur n'est livrée d'office : les tolérances viennent des manuels constructeur (RTA, ETAI, Elsa,
+WIS, TIS…) saisis dans l'application, d'un CSV (commande recuperer_tolerances_moteurs) ou des métrologies.
+"""
+import re
+
+from django.utils.translation import gettext_lazy as _
+
+# (champ, libellé, groupe) – mêmes noms que les champs tol_* de MetrologieMoteur
+CHAMPS_TOLERANCES = [
+    ("tol_chemise_diametre_min", _("Chemise : diamètre mini"), "chemise"),
+    ("tol_chemise_diametre_max", _("Chemise : diamètre maxi (usure)"), "chemise"),
+    ("tol_chemise_ovalisation_max", _("Chemise : ovalisation maxi"), "chemise"),
+    ("tol_chemise_conicite_max", _("Chemise : conicité maxi"), "chemise"),
+    ("tol_jeu_piston_min", _("Jeu piston / chemise mini"), "chemise"),
+    ("tol_jeu_piston_max", _("Jeu piston / chemise maxi"), "chemise"),
+    ("tol_segment_feu_min", _("Segment de feu : jeu à la coupe mini"), "segments"),
+    ("tol_segment_feu_max", _("Segment de feu : jeu à la coupe maxi"), "segments"),
+    ("tol_segment_etancheite_min", _("Segment d'étanchéité : jeu à la coupe mini"), "segments"),
+    ("tol_segment_etancheite_max", _("Segment d'étanchéité : jeu à la coupe maxi"), "segments"),
+    ("tol_segment_racleur_min", _("Segment racleur : jeu à la coupe mini"), "segments"),
+    ("tol_segment_racleur_max", _("Segment racleur : jeu à la coupe maxi"), "segments"),
+    ("tol_maneton_diametre_min", _("Maneton : diamètre mini"), "vilebrequin"),
+    ("tol_maneton_diametre_max", _("Maneton : diamètre maxi"), "vilebrequin"),
+    ("tol_maneton_ovalisation_max", _("Maneton : ovalisation maxi"), "vilebrequin"),
+    ("tol_maneton_conicite_max", _("Maneton : conicité maxi"), "vilebrequin"),
+    ("tol_tourillon_diametre_min", _("Tourillon : diamètre mini"), "vilebrequin"),
+    ("tol_tourillon_diametre_max", _("Tourillon : diamètre maxi"), "vilebrequin"),
+    ("tol_tourillon_ovalisation_max", _("Tourillon : ovalisation maxi"), "vilebrequin"),
+    ("tol_tourillon_conicite_max", _("Tourillon : conicité maxi"), "vilebrequin"),
+    ("tol_jeu_maneton_min", _("Jeu coussinets de bielle / maneton mini"), "coussinets"),
+    ("tol_jeu_maneton_max", _("Jeu coussinets de bielle / maneton maxi"), "coussinets"),
+    ("tol_jeu_tourillon_min", _("Jeu coussinets de palier / tourillon mini"), "coussinets"),
+    ("tol_jeu_tourillon_max", _("Jeu coussinets de palier / tourillon maxi"), "coussinets"),
+    ("tol_pied_bielle_ovalisation_max", _("Pied de bielle : ovalisation maxi"), "bielle"),
+    ("tol_jeu_pied_bielle_min", _("Jeu axe / pied de bielle mini"), "bielle"),
+    ("tol_jeu_pied_bielle_max", _("Jeu axe / pied de bielle maxi"), "bielle"),
+]
+# Données constructeur complémentaires (chambre de combustion)
+CHAMPS_CHAMBRE = [
+    ("volume_chambre_nominal_cm3", _("Volume de la chambre de combustion constructeur (cm³)"), "chambre"),
+    ("volume_complementaire_cm3", _("Volume joint de culasse + piston (cm³)"), "chambre"),
+]
+CHAMPS = [c for c, _l, _g in CHAMPS_TOLERANCES + CHAMPS_CHAMBRE]
+
+GROUPES = [
+    ("chemise", _("Chemises et pistons")),
+    ("segments", _("Segments – jeu à la coupe")),
+    ("vilebrequin", _("Vilebrequin – manetons et tourillons")),
+    ("coussinets", _("Coussinets – jeux de fonctionnement")),
+    ("bielle", _("Pied de bielle")),
+    ("chambre", _("Chambre de combustion")),
+]
+
+
+def normaliser_code(code):
+    """« EA-888 » / « ea 888 » → « EA888 » (comparaison des codes moteur)."""
+    return re.sub(r"[\s\-_./]", "", str(code or "")).upper()
+
+
+def normaliser_motoriste(motoriste):
+    return " ".join(str(motoriste or "").split()).casefold()
+
+
+def fusionner(generale=None, specifique=None):
+    """
+    Valeurs du niveau constructeur complétées / remplacées par celles du niveau moteur.
+    generale, specifique : dict {champ: valeur} (ou None). Retourne (valeurs, origine {champ: "moteur"|"constructeur"}).
+    """
+    valeurs, origine = {}, {}
+    for niveau, donnees in (("constructeur", generale or {}), ("moteur", specifique or {})):
+        for champ in CHAMPS:
+            v = donnees.get(champ)
+            if v not in (None, ""):
+                valeurs[champ] = v
+                origine[champ] = niveau
+    return valeurs, origine
+
+
+def _valeurs_objet(obj):
+    return {c: getattr(obj, c) for c in CHAMPS} if obj is not None else {}
+
+
+def references(motoriste, code_moteur=""):
+    """(référence constructeur, référence moteur) : objets ToleranceMoteur ou None."""
+    from .models import ToleranceMoteur
+    cle_m = normaliser_motoriste(motoriste)
+    if not cle_m:
+        return None, None
+    cle_c = normaliser_code(code_moteur)
+    generale = specifique = None
+    for t in ToleranceMoteur.objects.filter(motoriste__iexact=" ".join(str(motoriste).split())):
+        if normaliser_motoriste(t.motoriste) != cle_m:
+            continue
+        code = normaliser_code(t.code_moteur)
+        if not code:
+            generale = t
+        elif cle_c and code == cle_c:
+            specifique = t
+    return generale, specifique
+
+
+def tolerances_pour(motoriste, code_moteur=""):
+    """
+    Tolérances constructeur d'un moteur : (valeurs {champ: Decimal}, sources [ToleranceMoteur]).
+    Les valeurs du code moteur priment sur celles du constructeur.
+    """
+    generale, specifique = references(motoriste, code_moteur)
+    valeurs, _origine = fusionner(_valeurs_objet(generale), _valeurs_objet(specifique))
+    return valeurs, [t for t in (specifique, generale) if t is not None]
+
+
+def tolerances_moteur(moteur):
+    """Raccourci pour une fiche MoteurVoiture."""
+    if moteur is None:
+        return {}, []
+    return tolerances_pour(moteur.motoriste, moteur.code_moteur)
+
+
+def enregistrer_tolerances(motoriste, code_moteur, valeurs, source="", ecraser=False):
+    """
+    Crée ou complète la référence (motoriste, code moteur) avec les valeurs non vides.
+    ecraser=False : seuls les champs vides de la référence sont remplis.
+    Retourne (référence, nombre de champs modifiés).
+    """
+    from .models import ToleranceMoteur
+    motoriste = " ".join(str(motoriste or "").split())
+    if not motoriste:
+        return None, 0
+    _generale, specifique = references(motoriste, code_moteur)
+    if not normaliser_code(code_moteur):
+        specifique = _generale
+    ref = specifique or ToleranceMoteur(motoriste=motoriste, code_moteur=str(code_moteur or "").strip())
+    modifies = 0
+    for champ in CHAMPS:
+        v = valeurs.get(champ)
+        if v in (None, ""):
+            continue
+        if ecraser or getattr(ref, champ) in (None, ""):
+            if getattr(ref, champ) != v:
+                setattr(ref, champ, v)
+                modifies += 1
+    if source and (ecraser or not ref.source):
+        ref.source = source[:120]
+    if modifies or ref.pk is None:
+        if any(getattr(ref, c) not in (None, "") for c in CHAMPS):
+            ref.save()
+        else:
+            return None, 0
+    return ref, modifies

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load i18n widget_tweaks static %}
+{% load pneus_tags %}
 
 {% block content %}
 <br>
@@ -425,7 +426,7 @@
                         <p><span class="font-semibold">{% trans "Marque :" %}</span> {{ pneu.get_manufacturier_display }}</p>
                         <p><span class="font-semibold">{% trans "Type :" %}</span> {{ pneu.get_type_pneus_display }} {{ pneu.nom_type|default:"" }}</p>
                         <p><span class="font-semibold">{% trans "Taille :" %}</span> {{ pneu.taille }}</p>
-                        <p><span class="font-semibold">{% trans "Indices :" %}</span> {{ pneu.indice_charge }}{{ pneu.indice_vitesse }}</p>
+                        <p><span class="font-semibold">{% trans "Indices :" %}</span> {% indices_pneu pneu %}</p>
                         {% if pneu.numero_oem %}
                             <p><span class="font-semibold">{% trans "N° OEM :" %}</span> {{ pneu.numero_oem }}</p>
                         {% endif %}
@@ -488,7 +489,7 @@
                         <p><span class="font-semibold">{% trans "Marque :" %}</span> {{ pneu.get_manufacturier_display }}</p>
                         <p><span class="font-semibold">{% trans "Type :" %}</span> {{ pneu.get_type_pneus_display }} {{ pneu.nom_type|default:"" }}</p>
                         <p><span class="font-semibold">{% trans "Taille :" %}</span> {{ pneu.taille }}</p>
-                        <p><span class="font-semibold">{% trans "Indices :" %}</span> {{ pneu.indice_charge }}{{ pneu.indice_vitesse }}</p>
+                        <p><span class="font-semibold">{% trans "Indices :" %}</span> {% indices_pneu pneu %}</p>
                         {% if pneu.numero_oem %}
                             <p><span class="font-semibold">{% trans "N° OEM :" %}</span> {{ pneu.numero_oem }}</p>
                         {% endif %}

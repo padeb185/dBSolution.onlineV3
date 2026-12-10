@@ -8,9 +8,21 @@
 <div class="mb-6 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
     {% trans "Paie allemande 2026 : Lohnsteuer (classes I à VI), Solidaritätszuschlag, Kirchensteuer, cotisations sociales, Minijob et Midijob. Estimation à faire valider par votre Steuerberater ou logiciel de paie (DEÜV / ELStAM)." %}
 </div>
+{% elif module == "paie" and profil_pays_tenant.code == "FR" %}
+<div class="mb-6 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+    {% trans "Paie française 2026 : cotisations URSSAF et AGIRC-ARRCO (tranches 1 et 2, CEG, CET), CSG / CRDS, réduction générale dégressive unique (RGDU), prélèvement à la source (taux personnalisé ou grille du taux neutre). Comptabilisation en PCG (641, 645, 421, 431, 437, 442). Estimation à faire valider par votre expert-comptable ou logiciel de paie (DSN)." %}
+</div>
+{% elif module == "paie" and profil_pays_tenant.code == "GB" %}
+<div class="mb-6 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+    {% trans "Paie britannique 2026-27 (montants en £) : PAYE selon le tax code (barème écossais avec le préfixe S, calcul Month 1), National Insurance Class 1, Class 1A, student loans, pension auto-enrolment. Comptabilisation en nominal codes (7000, 7006, 2210, 2211, 2230). Estimation à faire valider par votre accountant ou logiciel RTI." %}
+</div>
+{% elif module == "paie" and profil_pays_tenant.code == "US" %}
+<div class="mb-6 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+    {% blocktrans with etat=profil_pays_tenant.etat_nom %}Paie américaine 2026 (montants en $) : retenue fédérale (Pub. 15-T, Form W-4), Social Security et Medicare (FICA), FUTA, SUTA et retenue de l'État ({{ etat }}) aux taux saisis, 401(k). Comptabilisation en US GAAP (6000, 6050, 2110, 2120, 2125). Estimation à faire valider par votre CPA ou logiciel de paie (Forms 941 / 940 / W-2).{% endblocktrans %}
+</div>
 {% elif module != "paie" and profil_pays_tenant.code == "US" %}
-<div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-    {% blocktrans with etat=profil_pays_tenant.etat_nom taux=profil_pays_tenant.taux_tva_normal %}Votre société est établie aux États-Unis ({{ etat }}) : la taxe appliquée par défaut est la sales tax de l'État ({{ taux }} %, hors taxes locales). Le plan de comptes US GAAP n'est pas encore disponible : la comptabilité utilise le plan belge (PCMN) – faites valider les écritures par votre comptable (CPA).{% endblocktrans %}
+<div class="mb-6 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+    {% blocktrans with etat=profil_pays_tenant.etat_nom taux=profil_pays_tenant.taux_tva_normal %}Votre société est établie aux États-Unis ({{ etat }}) : la taxe appliquée par défaut est la sales tax de l'État ({{ taux }} %, hors taxes locales). Journal et balance en plan de comptes US GAAP – faites valider les écritures par votre comptable (CPA).{% endblocktrans %}
 </div>
 {% elif module != "paie" and not profil_pays_tenant.compta_native %}
 <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">

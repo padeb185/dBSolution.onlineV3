@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import MoteurVoiture
+from .models import MoteurVoiture, ToleranceMoteur
 
 
 @admin.register(MoteurVoiture)
@@ -107,3 +107,9 @@ class MoteurVoitureAdmin(admin.ModelAdmin):
             )
         }),
     )
+
+@admin.register(ToleranceMoteur)
+class ToleranceMoteurAdmin(admin.ModelAdmin):
+    list_display = ("motoriste", "code_moteur", "source", "updated_at")
+    list_filter = ("motoriste",)
+    search_fields = ("motoriste", "code_moteur", "source")

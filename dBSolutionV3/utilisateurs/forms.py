@@ -271,6 +271,7 @@ class PaieUtilisateurForm(forms.ModelForm):
         "csss",
         "montant_soli",
         "montant_kirchensteuer",
+        "montant_autres_impots",
         "double_pecule_brut",
         "double_pecule_net",
         "treizieme_mois_brut",
@@ -305,6 +306,13 @@ class PaieUtilisateurForm(forms.ModelForm):
         "cout_employeur_cible",
         "de_steuerklasse", "de_bundesland", "de_kirchensteuer", "de_kinderfreibetraege",
         "de_kinderlos_zuschlag", "de_zusatzbeitrag_kv", "de_taux_umlagen",
+        "fr_cadre", "fr_effectif", "fr_taux_at", "fr_taux_pas", "fr_taux_versement_mobilite",
+        "fr_mutuelle_salarie", "fr_mutuelle_employeur", "fr_alsace_moselle", "fr_rgdu",
+        "gb_tax_code", "gb_categorie_ni", "gb_plan_pret", "gb_pret_postgrad", "gb_pension_salarie",
+        "gb_pension_employeur", "gb_pension_mode", "gb_pension_sur_total", "gb_taux_bik_voiture",
+        "us_statut_w4", "us_w4_step2", "us_w4_credits", "us_w4_autres_revenus", "us_w4_deductions",
+        "us_retenue_supplementaire", "us_taux_401k", "us_taux_abondement_401k", "us_taux_impot_etat",
+        "us_taux_suta", "us_plafond_suta",
     ]
 
     # Champs propres à chaque pays (retirés du formulaire pour l'autre pays)
@@ -312,6 +320,25 @@ class PaieUtilisateurForm(forms.ModelForm):
         "de_steuerklasse", "de_bundesland", "de_kirchensteuer", "de_kinderfreibetraege",
         "de_kinderlos_zuschlag", "de_zusatzbeitrag_kv", "de_taux_umlagen", "montant_soli", "montant_kirchensteuer",
     ]
+    CHAMPS_FRANCE = [
+        "fr_cadre", "fr_effectif", "fr_taux_at", "fr_taux_pas", "fr_taux_versement_mobilite",
+        "fr_mutuelle_salarie", "fr_mutuelle_employeur", "fr_alsace_moselle", "fr_rgdu",
+    ]
+    CHAMPS_ROYAUME_UNI = [
+        "gb_tax_code", "gb_categorie_ni", "gb_plan_pret", "gb_pret_postgrad", "gb_pension_salarie",
+        "gb_pension_employeur", "gb_pension_mode", "gb_pension_sur_total", "gb_taux_bik_voiture",
+    ]
+    CHAMPS_ETATS_UNIS = [
+        "us_statut_w4", "us_w4_step2", "us_w4_credits", "us_w4_autres_revenus", "us_w4_deductions",
+        "us_retenue_supplementaire", "us_taux_401k", "us_taux_abondement_401k", "us_taux_impot_etat",
+        "us_taux_suta", "us_plafond_suta",
+    ]
+    # Champs nationaux de chaque pays (retirés du formulaire des autres pays)
+    CHAMPS_PAR_PAYS = {
+        "DE": CHAMPS_ALLEMAGNE, "FR": CHAMPS_FRANCE, "GB": CHAMPS_ROYAUME_UNI, "US": CHAMPS_ETATS_UNIS,
+    }
+    CHAMPS_VOITURE = ["voiture_societe", "voiture_valeur_catalogue", "voiture_carburant",
+                      "voiture_contribution_personnelle"]
     CHAMPS_BELGIQUE = [
         "commission_paritaire", "categorie_cp", "classe_cp200", "annees_experience", "anciennete_un_an",
         "situation_familiale", "parent_isole", "nombre_enfants_handicapes", "beneficiaire_handicape",
@@ -365,6 +392,139 @@ class PaieUtilisateurForm(forms.ModelForm):
         "voiture_valeur_catalogue": _("Prix catalogue brut (1 %-Regelung)"),
         "dirigeant_remuneration_annuelle": _("Rémunération annuelle du gérant"),
         "majoration_heures_sup": _("Majoration des heures supplémentaires (%)"),
+    }
+
+    SECTIONS_FRANCE = [
+        (_("Salarié"), ["utilisateur", "statut_travailleur", "fr_cadre", "regime_travail"]),
+        (_("Président de SAS / SASU (assimilé salarié)"), ["dirigeant_remuneration_annuelle"]),
+        (_("Entreprise"), ["fr_effectif", "fr_taux_at", "fr_taux_versement_mobilite", "fr_alsace_moselle",
+                           "fr_rgdu"]),
+        (_("Prélèvement à la source"), ["fr_taux_pas"]),
+        (_("Complémentaire santé"), ["fr_mutuelle_salarie", "fr_mutuelle_employeur"]),
+        (_("Prestations et salaire"), [
+            "cout_employeur_cible", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
+            "salaire_brut_mensuel", "heures_supplementaires", "majoration_heures_sup",
+        ]),
+        (_("Congés payés"), ["conges_jours_droit", "conges_jours_pris", "conges_payes"]),
+        (_("Avantages en nature"), [
+            "atn_autres", "voiture_societe", "voiture_valeur_catalogue", "voiture_carburant",
+            "voiture_contribution_personnelle",
+        ]),
+        (_("Calcul du salaire"), [
+            "montant_heures_sup", "salaire_brut_majore", "taux_onss", "montant_onss", "atn_voiture", "atn_total",
+            "salaire_imposable", "taux_precompte_professionnel", "montant_precompte", "conges_jours_solde",
+            "salaire_net_mois", "reduction_structurelle", "cotisations_patronales",
+            "salaire_brut_mensuel_employeur", "salaire_total",
+        ]),
+    ]
+    LIBELLES_FRANCE = {
+        "statut_travailleur": _("Statut"),
+        "salaire_brut_majore": _("Assiette des cotisations (brut + avantages en nature)"),
+        "taux_onss": _("Taux des cotisations salariales (%)"),
+        "montant_onss": _("Cotisations et contributions salariales (y c. CSG / CRDS)"),
+        "salaire_imposable": _("Net imposable"),
+        "taux_precompte_professionnel": _("Taux du prélèvement à la source appliqué (%)"),
+        "montant_precompte": _("Prélèvement à la source"),
+        "reduction_structurelle": _("Réduction générale dégressive unique (RGDU)"),
+        "cotisations_patronales": _("Cotisations patronales (après RGDU)"),
+        "voiture_valeur_catalogue": _("Coût d'achat TTC du véhicule"),
+        "dirigeant_remuneration_annuelle": _("Rémunération annuelle du président"),
+        "majoration_heures_sup": _("Majoration des heures supplémentaires (%)"),
+        "conges_jours_droit": _("Droit annuel aux congés payés (jours ouvrables)"),
+        "atn_voiture": _("Avantage en nature véhicule"),
+        "atn_total": _("Total des avantages en nature"),
+    }
+
+    SECTIONS_ROYAUME_UNI = [
+        (_("Employee"), ["utilisateur", "statut_travailleur", "regime_travail"]),
+        (_("Director"), ["dirigeant_remuneration_annuelle"]),
+        (_("PAYE et National Insurance"), ["gb_tax_code", "gb_categorie_ni", "gb_plan_pret", "gb_pret_postgrad"]),
+        (_("Pension (auto-enrolment)"), [
+            "gb_pension_salarie", "gb_pension_employeur", "gb_pension_mode", "gb_pension_sur_total",
+        ]),
+        (_("Prestations et salaire"), [
+            "cout_employeur_cible", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
+            "salaire_brut_mensuel", "heures_supplementaires", "majoration_heures_sup",
+        ]),
+        (_("Congés (holiday)"), ["conges_jours_droit", "conges_jours_pris", "conges_payes"]),
+        (_("Avantages en nature (benefits in kind, payrollés)"), [
+            "atn_autres", "voiture_societe", "voiture_valeur_catalogue", "voiture_carburant", "gb_taux_bik_voiture",
+            "voiture_contribution_personnelle",
+        ]),
+        (_("Calcul du salaire"), [
+            "montant_heures_sup", "salaire_brut_majore", "taux_onss", "montant_onss", "atn_voiture", "atn_total",
+            "salaire_imposable", "taux_precompte_professionnel", "montant_precompte", "montant_autres_impots",
+            "conges_jours_solde", "salaire_net_mois", "cotisations_patronales", "salaire_brut_mensuel_employeur",
+            "salaire_total",
+        ]),
+    ]
+    LIBELLES_ROYAUME_UNI = {
+        "statut_travailleur": _("Statut"),
+        "salaire_brut_majore": _("Gross pay (base National Insurance)"),
+        "taux_onss": _("Taux de National Insurance salarié (%)"),
+        "montant_onss": _("National Insurance salarié"),
+        "salaire_imposable": _("Taxable pay"),
+        "taux_precompte_professionnel": _("Taux effectif de PAYE (%)"),
+        "montant_precompte": _("PAYE income tax"),
+        "montant_autres_impots": _("Remboursement de prêt étudiant"),
+        "cotisations_patronales": _("Employer NI, Class 1A et pension employeur"),
+        "voiture_valeur_catalogue": _("List price (P11D)"),
+        "dirigeant_remuneration_annuelle": _("Rémunération annuelle du director"),
+        "majoration_heures_sup": _("Majoration des heures supplémentaires (%)"),
+        "conges_jours_droit": _("Droit annuel aux congés (5,6 semaines)"),
+        "atn_voiture": _("Benefit in kind – voiture"),
+        "atn_total": _("Total des benefits in kind"),
+    }
+
+    SECTIONS_ETATS_UNIS = [
+        (_("Employee"), ["utilisateur", "statut_travailleur", "regime_travail"]),
+        (_("Officer (dirigeant)"), ["dirigeant_remuneration_annuelle"]),
+        (_("Federal income tax (Form W-4)"), [
+            "us_statut_w4", "us_w4_step2", "us_w4_credits", "us_w4_autres_revenus", "us_w4_deductions",
+            "us_retenue_supplementaire",
+        ]),
+        (_("État et chômage"), ["us_taux_impot_etat", "us_taux_suta", "us_plafond_suta"]),
+        (_("401(k)"), ["us_taux_401k", "us_taux_abondement_401k"]),
+        (_("Prestations et salaire"), [
+            "cout_employeur_cible", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
+            "salaire_brut_mensuel", "heures_supplementaires", "majoration_heures_sup",
+        ]),
+        (_("Congés (PTO)"), ["conges_jours_droit", "conges_jours_pris", "conges_payes"]),
+        (_("Avantages imposables (fringe benefits)"), ["atn_autres"]),
+        (_("Calcul du salaire"), [
+            "montant_heures_sup", "salaire_brut_majore", "taux_onss", "montant_onss", "atn_total",
+            "salaire_imposable", "taux_precompte_professionnel", "montant_precompte", "montant_autres_impots",
+            "conges_jours_solde", "salaire_net_mois", "cotisations_patronales", "salaire_brut_mensuel_employeur",
+            "salaire_total",
+        ]),
+    ]
+    LIBELLES_ETATS_UNIS = {
+        "statut_travailleur": _("Statut"),
+        "salaire_brut_majore": _("Salaires soumis à la FICA"),
+        "taux_onss": _("Taux FICA salarié (%)"),
+        "montant_onss": _("FICA salarié (Social Security + Medicare)"),
+        "salaire_imposable": _("Federal taxable wages"),
+        "taux_precompte_professionnel": _("Taux effectif de retenue fédérale (%)"),
+        "montant_precompte": _("Federal income tax withholding"),
+        "montant_autres_impots": _("State income tax withholding"),
+        "cotisations_patronales": _("Employer FICA, FUTA, SUTA et 401(k)"),
+        "dirigeant_remuneration_annuelle": _("Rémunération annuelle de l'officer"),
+        "majoration_heures_sup": _("Majoration des heures supplémentaires (%, FLSA : 50)"),
+        "conges_jours_droit": _("PTO annuel (jours, selon contrat)"),
+        "atn_autres": _("Avantages imposables (mensuel)"),
+        "atn_total": _("Total des avantages imposables"),
+    }
+
+    SECTIONS_PAR_PAYS = {"FR": SECTIONS_FRANCE, "GB": SECTIONS_ROYAUME_UNI, "US": SECTIONS_ETATS_UNIS}
+    LIBELLES_PAR_PAYS = {"FR": LIBELLES_FRANCE, "GB": LIBELLES_ROYAUME_UNI, "US": LIBELLES_ETATS_UNIS}
+    AIDE_STATUT = {
+        "DE": _("Employé et ouvrier sont traités de la même façon. « Dirigeant » = gérant associé majoritaire "
+                "(Geschäftsführer), non soumis aux assurances sociales."),
+        "FR": _("Employé et ouvrier sont traités de la même façon (cadre : case ci-dessous). « Dirigeant » = président "
+                "de SAS / SASU assimilé salarié : pas d'assurance chômage ni d'AGS. Le gérant majoritaire de SARL "
+                "(non salarié) n'a pas de bulletin de paie."),
+        "GB": _("« Dirigeant » = company director (National Insurance calculé ici sur une base mensuelle)."),
+        "US": _("« Dirigeant » = corporate officer (salarié de la corporation : FICA et retenues identiques)."),
     }
 
     SECTIONS = [
@@ -422,18 +582,27 @@ class PaieUtilisateurForm(forms.ModelForm):
         from core.pays import pays_societe
         self.pays = pays_societe(societe)
         self.est_allemagne = self.pays == "DE"
-        for nom in (self.CHAMPS_BELGIQUE if self.est_allemagne else self.CHAMPS_ALLEMAGNE):
+        self.est_paie_nationale = self.pays in self.CHAMPS_PAR_PAYS
+        # Champs des autres pays retirés ; champs belges retirés pour une paie nationale
+        a_retirer = [nom for code, noms in self.CHAMPS_PAR_PAYS.items() if code != self.pays for nom in noms]
+        if self.est_paie_nationale:
+            a_retirer += self.CHAMPS_BELGIQUE
+        if self.pays == "US":
+            a_retirer += self.CHAMPS_VOITURE + ["atn_voiture"]   # véhicule : avantage imposable saisi
+        if self.pays not in ("GB", "US"):
+            a_retirer.append("montant_autres_impots")
+        if self.pays == "FR":
+            a_retirer.remove("reduction_structurelle")           # France : RGDU
+        for nom in a_retirer:
             self.fields.pop(nom, None)
-        if self.est_allemagne:
-            for nom, libelle in self.LIBELLES_ALLEMAGNE.items():
+        if self.est_paie_nationale:
+            libelles = self.LIBELLES_ALLEMAGNE if self.est_allemagne else self.LIBELLES_PAR_PAYS.get(self.pays, {})
+            for nom, libelle in libelles.items():
                 if nom in self.fields:
                     self.fields[nom].label = libelle
                     self.fields[nom].help_text = ""
             if "statut_travailleur" in self.fields:
-                self.fields["statut_travailleur"].help_text = _(
-                    "Employé et ouvrier sont traités de la même façon. « Dirigeant » = gérant associé majoritaire "
-                    "(Geschäftsführer), non soumis aux assurances sociales."
-                )
+                self.fields["statut_travailleur"].help_text = self.AIDE_STATUT.get(self.pays, "")
 
         for nom in self.CHAMPS_CALCULES:
             if nom in self.fields:
@@ -478,7 +647,10 @@ class PaieUtilisateurForm(forms.ModelForm):
             )
 
     def sections(self):
-        sections = self.SECTIONS_ALLEMAGNE if getattr(self, "est_allemagne", False) else self.SECTIONS
+        if getattr(self, "est_allemagne", False):
+            sections = self.SECTIONS_ALLEMAGNE
+        else:
+            sections = self.SECTIONS_PAR_PAYS.get(getattr(self, "pays", ""), self.SECTIONS)
         return [
             (titre, [self[nom] for nom in noms if nom in self.fields])
             for titre, noms in sections

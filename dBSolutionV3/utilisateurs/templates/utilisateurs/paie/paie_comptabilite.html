@@ -38,16 +38,16 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
     <div class="bg-white shadow-md rounded-lg p-5 border-l-4 border-green-600">
         <p class="text-gray-500 text-sm">{% trans "Salaires nets à payer (455)" %}</p>
-        <p class="text-2xl font-bold text-green-700">{{ total_a_payer|floatformat:"2g" }} €</p>
-        <p class="text-gray-500 text-xs">{% trans "Déjà payé" %} : {{ total_paye|floatformat:"2g" }} €</p>
+        <p class="text-2xl font-bold text-green-700">{{ total_a_payer|floatformat:"2g" }} {{ devise }}</p>
+        <p class="text-gray-500 text-xs">{% trans "Déjà payé" %} : {{ total_paye|floatformat:"2g" }} {{ devise }}</p>
     </div>
     <div class="bg-white shadow-md rounded-lg p-5 border-l-4 border-red-600">
-        <p class="text-gray-500 text-sm">{% trans "Précompte professionnel à verser – SPF Finances (453)" %}</p>
-        <p class="text-2xl font-bold text-red-700">{{ total_precompte|floatformat:"2g" }} €</p>
+        <p class="text-gray-500 text-sm">{% blocktrans with titre=regles.impot.0 %}{{ titre }} – à verser{% endblocktrans %}</p>
+        <p class="text-2xl font-bold text-red-700">{{ total_precompte|floatformat:"2g" }} {{ devise }}</p>
     </div>
     <div class="bg-white shadow-md rounded-lg p-5 border-l-4 border-blue-600">
-        <p class="text-gray-500 text-sm">{% trans "Cotisations à verser – ONSS (454)" %}</p>
-        <p class="text-2xl font-bold text-blue-700">{{ total_onss|floatformat:"2g" }} €</p>
+        <p class="text-gray-500 text-sm">{% blocktrans with titre=regles.social.0 %}{{ titre }} – à verser{% endblocktrans %}</p>
+        <p class="text-2xl font-bold text-blue-700">{{ total_onss|floatformat:"2g" }} {{ devise }}</p>
     </div>
 </div>
 
@@ -76,7 +76,7 @@
                     </td>
                     <td class="border px-3 py-2">{{ paie.mois|stringformat:"02d" }}/{{ paie.annee }}</td>
                     <td class="border px-3 py-2"><span class="font-mono">{{ paie.utilisateur.iban_masque|default:"—" }}</span></td>
-                    <td class="border px-3 py-2 text-right font-semibold">{{ paie.net_a_payer|floatformat:"2g" }} €</td>
+                    <td class="border px-3 py-2 text-right font-semibold">{{ paie.net_a_payer|floatformat:"2g" }} {{ devise }}</td>
                     <td class="border px-3 py-2 text-center">
                         <form method="post" action="{% url 'utilisateurs:paie_payer' paie.pk %}" class="flex gap-2 justify-center">
                             {% csrf_token %}
@@ -117,7 +117,7 @@
                     <td class="border px-3 py-2"><a href="{% url 'utilisateurs:paiement_conges_modifier' pc.pk %}" class="text-blue-700 hover:underline">{{ pc.nom_travailleur }}</a></td>
                     <td class="border px-3 py-2">{{ pc.get_type_display }} {{ pc.annee }}</td>
                     <td class="border px-3 py-2"><span class="font-mono">{{ pc.utilisateur.iban_masque|default:"—" }}</span></td>
-                    <td class="border px-3 py-2 text-right font-semibold">{{ pc.net|floatformat:"2g" }} €</td>
+                    <td class="border px-3 py-2 text-right font-semibold">{{ pc.net|floatformat:"2g" }} {{ devise }}</td>
                     <td class="border px-3 py-2 text-center">
                         <form method="post" action="{% url 'utilisateurs:paiement_conges_payer' pc.pk %}" class="flex gap-2 justify-center">
                             {% csrf_token %}
@@ -136,8 +136,8 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
     <!-- Précompte -->
     <div class="bg-white shadow-md rounded-lg p-6">
-        <h2 class="text-lg font-semibold mb-1">{% trans "Précompte professionnel (SPF Finances)" %}</h2>
-        <p class="text-gray-500 text-sm mb-4">{% trans "Déclaration et paiement mensuels, au plus tard le 15 du mois suivant." %}</p>
+        <h2 class="text-lg font-semibold mb-1">{{ regles.impot.0 }}</h2>
+        <p class="text-gray-500 text-sm mb-4">{{ regles.impot.1 }}</p>
         <table class="min-w-full table-auto border-collapse border border-gray-200">
             <thead>
                 <tr class="bg-gray-100">
@@ -151,7 +151,7 @@
                 <tr class="{% if p.echeance < aujourdhui %}text-gray-400{% endif %}">
                     <td class="border px-3 py-2">{{ p.periode }}</td>
                     <td class="border px-3 py-2">{{ p.echeance|date:"d/m/Y" }}</td>
-                    <td class="border px-3 py-2 text-right">{{ p.montant|floatformat:"2g" }} €</td>
+                    <td class="border px-3 py-2 text-right">{{ p.montant|floatformat:"2g" }} {{ devise }}</td>
                 </tr>
                 {% empty %}
                 <tr><td colspan="3" class="border px-3 py-2 text-gray-500">{% trans "Aucune paie." %}</td></tr>
@@ -162,12 +162,12 @@
 
     <!-- ONSS -->
     <div class="bg-white shadow-md rounded-lg p-6">
-        <h2 class="text-lg font-semibold mb-1">{% trans "ONSS (cotisations sociales)" %}</h2>
-        <p class="text-gray-500 text-sm mb-4">{% trans "Solde trimestriel à payer au plus tard le dernier jour du mois qui suit le trimestre (provisions mensuelles selon votre régime)." %}</p>
+        <h2 class="text-lg font-semibold mb-1">{{ regles.social.0 }}</h2>
+        <p class="text-gray-500 text-sm mb-4">{{ regles.social.1 }}</p>
         <table class="min-w-full table-auto border-collapse border border-gray-200">
             <thead>
                 <tr class="bg-gray-100">
-                    <th class="border px-3 py-2 text-left">{% trans "Trimestre" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Période" %}</th>
                     <th class="border px-3 py-2 text-left">{% trans "Échéance" %}</th>
                     <th class="border px-3 py-2 text-right">{% trans "Montant" %}</th>
                 </tr>
@@ -177,7 +177,7 @@
                 <tr class="{% if o.echeance < aujourdhui %}text-gray-400{% endif %}">
                     <td class="border px-3 py-2">{{ o.periode }}</td>
                     <td class="border px-3 py-2">{{ o.echeance|date:"d/m/Y" }}</td>
-                    <td class="border px-3 py-2 text-right">{{ o.montant|floatformat:"2g" }} €</td>
+                    <td class="border px-3 py-2 text-right">{{ o.montant|floatformat:"2g" }} {{ devise }}</td>
                 </tr>
                 {% empty %}
                 <tr><td colspan="3" class="border px-3 py-2 text-gray-500">{% trans "Aucune paie." %}</td></tr>
@@ -187,7 +187,8 @@
     </div>
 </div>
 
-<!-- Congés payés : qui paie quoi -->
+<!-- Congés payés : qui paie quoi (Belgique) -->
+{% if pays_paie == "BE" %}
 <div class="bg-white shadow-md rounded-lg p-6 mb-8">
     <h2 class="text-lg font-semibold mb-2">{% trans "Congés payés : coût employeur et paiements" %}</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-700">
@@ -216,7 +217,7 @@
             <tr>
                 <td class="border px-3 py-2">{{ v.periode }}</td>
                 <td class="border px-3 py-2">{{ v.echeance|date:"d/m/Y" }}</td>
-                <td class="border px-3 py-2 text-right">{{ v.montant|floatformat:"2g" }} €</td>
+                <td class="border px-3 py-2 text-right">{{ v.montant|floatformat:"2g" }} {{ devise }}</td>
             </tr>
         {% endfor %}
         </tbody>
@@ -228,10 +229,18 @@
     <a href="{{ url_versements }}?annee={{ annee }}" class="inline-block mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer un versement (ONSS, précompte, vacances)" %}</a>
     {% endif %}
 </div>
+{% else %}
+{% url 'compta:salaires_compta' as url_versements %}
+{% if url_versements %}
+<div class="mb-8">
+    <a href="{{ url_versements }}?annee={{ annee }}" class="inline-block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer un versement (impôt retenu, cotisations)" %}</a>
+</div>
+{% endif %}
+{% endif %}
 
 <!-- Balance par compte -->
 <div class="bg-white shadow-md rounded-lg p-6 mb-8">
-    <h2 class="text-lg font-semibold mb-4">{% trans "Balance des comptes (PCMN)" %}</h2>
+    <h2 class="text-lg font-semibold mb-4">{% blocktrans with plan=plan_nom %}Balance des comptes ({{ plan }}){% endblocktrans %}</h2>
     <div class="overflow-x-auto">
         <table class="min-w-full table-auto border-collapse border border-gray-200">
             <thead>

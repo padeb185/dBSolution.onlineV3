@@ -75,6 +75,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const cp = document.getElementById("id_commission_paritaire");
     const voiture = document.getElementById("id_voiture_societe");
     const statut = document.getElementById("id_statut_travailleur");
+    // Pays de la paie (nationalité de la société) : BE, DE, FR, GB, US…
+    const paysPaie = "{{ form.pays|default:'BE'|escapejs }}";
+    // France, Royaume-Uni, États-Unis : le dirigeant est salarié (cotisations et congés comme les autres)
+    const dirigeantSalarie = ["FR", "GB", "US"].includes(paysPaie);
 
     const afficher = (noms, visible) => noms.forEach(nom => {
         const bloc = document.getElementById("bloc_" + nom);
@@ -88,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         afficher([
             "voiture_valeur_catalogue", "voiture_co2", "voiture_carburant",
             "voiture_date_immatriculation", "voiture_commandee_apres_07_2023",
-            "voiture_contribution_personnelle"
+            "voiture_contribution_personnelle", "gb_taux_bik_voiture"
         ], voiture && voiture.checked);
         afficher(["double_pecule_ce_mois", "conges_simple_pecule"], !statut || statut.value === "employe");
         afficher(["conges_pecule_ouvrier_annuel"], !!statut && statut.value === "ouvrier");
@@ -98,10 +102,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Dirigeant d'entreprise : rémunération annuelle + bonus sur CA, pas d'ONSS / CP / congés / 13e mois
         const dirigeant = !!statut && statut.value === "dirigeant";
+        if (dirigeant && dirigeantSalarie) {
+            afficher(["salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste", "heures_supplementaires",
+                      "majoration_heures_sup", "montant_heures_sup"], false);
+        }
         afficher(["dirigeant_remuneration_annuelle", "dirigeant_bonus_taux_ca", "dirigeant_chiffre_affaires",
                   "dirigeant_bonus_ce_mois", "dirigeant_cotisations_prises_en_charge",
                   "dirigeant_cotisations_sociales", "dirigeant_bonus_brut", "dirigeant_bonus_net"], dirigeant);
-        if (dirigeant) {
+        if (dirigeant && !dirigeantSalarie) {
             afficher(["commission_paritaire", "categorie_cp", "classe_cp200", "annees_experience", "anciennete_un_an",
                       "regime_travail", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
                       "heures_supplementaires", "majoration_heures_sup", "taux_charges_patronales",

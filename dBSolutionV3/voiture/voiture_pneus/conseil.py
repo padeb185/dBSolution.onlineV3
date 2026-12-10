@@ -11,7 +11,7 @@ from functools import lru_cache
 
 from .data import tous_les_pneus
 from .data.prix import SOURCE, prix_indicatif
-from .imperial import charge_lbs, dimension_us
+from .imperial import charge_lbs, dimension_us, vitesse_mph
 
 # Code d'homologation → marques (si la parenthèse du référentiel ne les cite pas)
 CODES_HOMOLOGATION = {
@@ -81,6 +81,7 @@ def suggestions(marque_vehicule, largeur, hauteur, jante, type_pneus=None, limit
             "prix": str(prix["prix"]) if prix else None,
             "prix_mode": prix["mode"] if prix else None,
             "charge_lbs": charge_lbs(d["indice_charge"]),
+            "vitesse_mph": vitesse_mph(d["indice_vitesse"]),
         })
     res.sort(key=lambda p: (not p["homologue"], bool(type_pneus) and p["type_pneus"] != type_pneus,
                             p["prix"] is None, float(p["prix"] or 0)))

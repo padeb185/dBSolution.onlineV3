@@ -39,6 +39,11 @@ urlpatterns = [
         views_mon_compte.mon_compte_view,
         name="mon_compte",
     ),
+    path(
+        "mon-compte/unites/",
+        views_mon_compte.preferences_unites_view,
+        name="preferences_unites",
+    ),
 
     path(
         "totp/setup/",

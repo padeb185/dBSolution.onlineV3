@@ -54,7 +54,8 @@
     <form method="post" class="mt-6">
         {% csrf_token %}
 
-        {% for field in form %}
+        {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+        {% for field in form.visible_fields %}
             <div class="mb-4" id="champ-{{ field.name }}">
                 <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
                     {{ field.label }}
@@ -72,7 +73,7 @@
                 {% if field.name == "immatriculation" %}
                     <p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p>
                 {% endif %}
-                {% if field.help_text and field.name == "comte_us" or field.help_text and field.name == "region_plaque" %}
+                {% if field.help_text and field.name == "comte_us" or field.help_text and field.name == "region_plaque" or field.help_text and field.name == "boite_vitesse" %}
                     <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
                 {% endif %}
 

@@ -102,6 +102,7 @@ def ajouter_pneus_simple(request):
         form = VoiturePneusForm(
             request.POST,
             request.FILES or None,
+            user=request.user,
         )
 
         if form.is_valid():
@@ -124,7 +125,7 @@ def ajouter_pneus_simple(request):
         )
 
     else:
-        form = VoiturePneusForm()
+        form = VoiturePneusForm(user=request.user)
 
     return render(
         request,
@@ -147,6 +148,7 @@ def modifier_pneus_view(request, pneu_id):
             request.POST,
             request.FILES or None,
             instance=pneus,
+            user=request.user,
         )
 
         if form.is_valid():
@@ -166,7 +168,7 @@ def modifier_pneus_view(request, pneu_id):
         )
 
     else:
-        form = VoiturePneusForm(instance=pneus)
+        form = VoiturePneusForm(instance=pneus, user=request.user)
 
     return render(
         request,

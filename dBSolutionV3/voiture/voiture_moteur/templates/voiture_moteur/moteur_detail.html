@@ -151,6 +151,45 @@
 
 
 
+    <!-- Tolérances constructeur de métrologie -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-2">
+            <h2 class="text-lg font-semibold">{% trans "Tolérances constructeur (métrologie)" %}</h2>
+            <div class="flex gap-2">
+                <a href="{% url 'voiture_moteur:tolerances_du_moteur' moteur.id %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+                    {% if tolerance_moteur %}{% blocktrans with code=moteur.code_moteur %}Modifier les tolérances {{ code }}{% endblocktrans %}{% else %}{% blocktrans with code=moteur.code_moteur %}Saisir les tolérances {{ code }}{% endblocktrans %}{% endif %}
+                </a>
+                {% if tolerance_generale %}
+                <a href="{% url 'voiture_moteur:tolerance_modifier' tolerance_generale.pk %}?next={{ request.path|urlencode }}" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 font-semibold">{% blocktrans with m=moteur.motoriste %}Règles générales {{ m }}{% endblocktrans %}</a>
+                {% else %}
+                <a href="{% url 'voiture_moteur:tolerance_ajouter' %}?motoriste={{ moteur.motoriste|urlencode }}&next={{ request.path|urlencode }}" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 font-semibold">{% blocktrans with m=moteur.motoriste %}Règles générales {{ m }}{% endblocktrans %}</a>
+                {% endif %}
+            </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-3">{% trans "Reprises automatiquement à la création d'une métrologie moteur sur un véhicule équipé de ce moteur." %}
+            {% if tolerance_moteur.source %}{% trans "Source" %} : {{ tolerance_moteur.source }}.{% endif %}</p>
+        {% if tolerances %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for titre, lignes in tolerances %}
+            <div>
+                <h3 class="font-semibold mb-1">{{ titre }}</h3>
+                <table class="min-w-full text-sm border-collapse">
+                    {% for l in lignes %}
+                    <tr class="border-b">
+                        <td class="py-1 pr-3">{{ l.libelle }}</td>
+                        <td class="py-1 pr-3 text-right font-mono">{{ l.valeur|floatformat:2 }}{% if "cm³" in l.libelle %} cm³{% else %} mm{% endif %}</td>
+                        <td class="py-1 text-xs text-gray-500">{% if l.origine == "constructeur" %}{% trans "général constructeur" %}{% else %}{{ moteur.code_moteur }}{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="text-gray-500">{% trans "Aucune tolérance constructeur pour ce moteur." %}</p>
+        {% endif %}
+    </div>
+
     <!-- Historique des interventions -->
     <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
         <h2 class="text-lg font-semibold mb-4">{% trans "Historique des interventions" %}</h2>

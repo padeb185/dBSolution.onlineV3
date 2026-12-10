@@ -106,7 +106,7 @@
     </div>
     <div>
         <dl>
-            <dt>{% trans "Taux horaire brut" %}</dt><dd>{{ paie.salaire_brut_heure|default:0|floatformat:"2g" }} €/h</dd>
+            <dt>{% trans "Taux horaire brut" %}</dt><dd>{{ paie.salaire_brut_heure|default:0|floatformat:"2g" }} {{ paie.devise }}/h</dd>
             <dt>{% trans "Heures supplémentaires" %}</dt><dd>{{ paie.heures_supplementaires|floatformat:"-2g" }} h{% if paie.heures_supplementaires %} (+{{ paie.majoration_heures_sup }} %){% endif %}</dd>
         </dl>
     </div>
@@ -131,7 +131,7 @@
             <td class="n">{% if l.base is not None %}{{ l.base|floatformat:"2g" }}{% endif %}</td>
             <td class="n">{% if l.taux is not None %}{{ l.taux|floatformat:"2g" }} {{ l.unite_taux }}{% endif %}</td>
             <td class="n {% if l.signe == '-' %}moins{% elif l.signe == '+' %}plus{% endif %}">
-                {% if l.montant is not None %}{% if l.signe == '-' %}− {% elif l.signe == '+' %}+ {% endif %}{% if l.unite == "j" %}{{ l.montant|floatformat:"-1g" }} {% trans "jours" %}{% else %}{{ l.montant|floatformat:"2g" }} €{% endif %}{% endif %}
+                {% if l.montant is not None %}{% if l.signe == '-' %}− {% elif l.signe == '+' %}+ {% endif %}{% if l.unite == "j" %}{{ l.montant|floatformat:"-1g" }} {% trans "jours" %}{% else %}{{ l.montant|floatformat:"2g" }} {{ paie.devise }}{% endif %}{% endif %}
             </td>
         </tr>
     {% endfor %}
@@ -140,7 +140,7 @@
 
 <div class="net">
     <span>{% trans "Net à payer" %}</span>
-    <span>{{ fiche.net|floatformat:"2g" }} €</span>
+    <span>{{ fiche.net|floatformat:"2g" }} {{ paie.devise }}</span>
 </div>
 {% if travailleur.numero_compte_bancaire %}
     <p class="paiement">{% trans "Versé sur le compte" %} {{ travailleur.numero_compte_bancaire|format_iban }}{% if paie.date_paiement %} {% trans "le" %} {{ paie.date_paiement|date:"d/m/Y" }}{% endif %}.</p>
@@ -150,7 +150,7 @@
 {% endif %}
 
 <p class="note">
-    {% if paie.est_paie_allemande %}{% trans "Montants calculés selon les règles allemandes 2026 (Lohnsteuer – § 32a EStG et Programmablaufplan 2026, Solidaritätszuschlag, Kirchensteuer, cotisations sociales KV / PV / RV / AV plafonnées). Estimation : à faire valider par le Steuerberater ou le logiciel de paie." %}{% else %}{% blocktrans %}Montants calculés selon les barèmes belges {{ annee_parametres }} (ONSS, précompte professionnel – formule-clé, cotisation spéciale de sécurité sociale, bonus à l'emploi). Le taux de précompte indiqué est le taux effectif sur la rémunération imposable.{% endblocktrans %}{% endif %}
+    {% if paie.pays_paie == "FR" %}{% trans "Montants calculés selon les règles françaises 2026 (cotisations URSSAF et AGIRC-ARRCO, plafond mensuel de la Sécurité sociale 4 005 €, CSG / CRDS sur 98,25 % du brut, réduction générale dégressive unique, prélèvement à la source au taux personnalisé ou à la grille du taux neutre). Estimation : à faire valider par l'expert-comptable ou le logiciel de paie (DSN)." %}{% elif paie.pays_paie == "GB" %}{% trans "Montants calculés selon les règles britanniques de l'année fiscale 2026-27 (PAYE selon le tax code, base Month 1, National Insurance Class 1, student loans, pension auto-enrolment). Estimation : à faire valider par l'accountant ou le logiciel de paie RTI." %}{% elif paie.pays_paie == "US" %}{% trans "Montants calculés selon les règles américaines 2026 (retenue fédérale – IRS Pub. 15-T, méthode du pourcentage, Form W-4 ; Social Security et Medicare ; retenue d'État au taux saisi ; 401(k)). Estimation : à faire valider par le CPA ou le logiciel de paie." %}{% elif paie.est_paie_allemande %}{% trans "Montants calculés selon les règles allemandes 2026 (Lohnsteuer – § 32a EStG et Programmablaufplan 2026, Solidaritätszuschlag, Kirchensteuer, cotisations sociales KV / PV / RV / AV plafonnées). Estimation : à faire valider par le Steuerberater ou le logiciel de paie." %}{% else %}{% blocktrans %}Montants calculés selon les barèmes belges {{ annee_parametres }} (ONSS, précompte professionnel – formule-clé, cotisation spéciale de sécurité sociale, bonus à l'emploi). Le taux de précompte indiqué est le taux effectif sur la rémunération imposable.{% endblocktrans %}{% endif %}
     <br>{% trans "Document généré le" %} {{ date_export|date:"d/m/Y H:i" }}.
 </p>
 

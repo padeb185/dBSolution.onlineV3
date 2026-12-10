@@ -135,6 +135,26 @@
             </a>
             {% endif %}
         </div>
+
+        {% if not vue_direction %}
+        <!-- ================================================== -->
+        <!-- UNITÉS : SYSTÈME DE MESURE -->
+        <!-- ================================================== -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-3">📏 {% trans "Unités" %}</h2>
+            <form method="post" action="{% url 'utilisateurs:preferences_unites' %}">
+                {% csrf_token %}
+                <label for="systeme_mesure" class="block text-sm font-semibold mb-1">{% trans "Système de mesure" %}</label>
+                <select id="systeme_mesure" name="systeme_mesure" class="border rounded px-3 py-2 w-full mb-2" onchange="this.form.submit()">
+                    {% for code, libelle in u.SYSTEME_MESURE_CHOICES %}
+                    <option value="{{ code }}" {% if u.systeme_mesure == code %}selected{% endif %}>{{ libelle }}</option>
+                    {% endfor %}
+                </select>
+                <p class="text-xs text-gray-500">{% trans "Pneus : indice de charge en kg ou en livres, indice de vitesse en km/h ou en mph, dimensions métriques ou US (P225/45R17, 31x10.50R15)." %}</p>
+                <noscript><button type="submit" class="mt-2 bg-blue-700 text-white px-4 py-2 rounded">{% trans "Enregistrer" %}</button></noscript>
+            </form>
+        </div>
+        {% endif %}
     </div>
 
     <!-- ================================================== -->

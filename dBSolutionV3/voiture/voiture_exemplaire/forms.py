@@ -112,7 +112,10 @@ class VoitureExemplaireForm(forms.ModelForm):
         self.user = kwargs.pop("user", None)
         # cascade : marque → modèle → génération → variante choisis dans la page (voiture_modele en champ caché)
         self.cascade = kwargs.pop("cascade", False)
+        # Ajout depuis la fiche d'un modèle : modèle imposé (boîtes proposées d'après ce modèle)
+        self.modele_impose = kwargs.pop("modele", None)
         super().__init__(*args, **kwargs)
+        self.boite_choisie = None
 
         self.fields["date_mise_en_circulation"].widget.format = "%Y-%m-%d"
         self.fields["date_achat"].required = False
@@ -136,6 +139,11 @@ class VoitureExemplaireForm(forms.ModelForm):
             self.fields["voiture_modele"].widget = forms.HiddenInput()
             self.fields["voiture_modele"].error_messages["required"] = _(
                 "Choisissez le modèle, la génération et la variante du véhicule.")
+
+        # Boîte de vitesses (création uniquement) : choix entre manuelle et automatique quand le modèle
+        # propose les deux ; une seule boîte compatible (ex. seulement automatique) → liée d'office.
+        if self.instance._state.adding:      # (pk UUID déjà renseigné avant l'enregistrement)
+            self._ajouter_champ_boite()
 
         # Plaques USA : État puis comté (liste filtrée par l'État, rechargée côté navigateur)
         if "comte_us" in self.fields:
@@ -168,6 +176,59 @@ class VoitureExemplaireForm(forms.ModelForm):
                 "style": "text-transform:uppercase",
                 "autocomplete": "off",
             })
+
+    # ------------------------------------------------------------------
+    # Boîte de vitesses
+    # ------------------------------------------------------------------
+    def _modele_pour_boites(self):
+        """Modèle dont on propose les boîtes : imposé, soumis (formulaire renvoyé) ou initial."""
+        if self.modele_impose is not None:
+            return self.modele_impose
+        if self.is_bound:
+            return self.data.get(self.add_prefix("voiture_modele")) or None
+        modele = self.initial.get("voiture_modele")
+        return getattr(modele, "pk", modele) or None
+
+    def _ajouter_champ_boite(self):
+        from ..voiture_boite.choix import boites_compatibles, choix_boites, est_manuelle
+        boites = boites_compatibles(self._modele_pour_boites())
+        mixte = any(est_manuelle(b) for b in boites) and not all(est_manuelle(b) for b in boites)
+        champ = forms.ChoiceField(
+            label=_("Boîte de vitesses"),
+            required=False,
+            choices=[("", _("— Choisir —"))] + choix_boites(boites),
+            help_text=(_("Le modèle existe en boîte manuelle et automatique : choisissez celle du véhicule.")
+                       if mixte or self.cascade else
+                       _("Plusieurs boîtes sont possibles pour ce modèle : choisissez celle du véhicule."))
+                      + " " + _("La boîte et l'embrayage correspondant sont liés au véhicule."),
+        )
+        if not self.cascade and len(boites) <= 1:
+            # Une seule boîte (ex. seulement automatique) ou aucune : rien à choisir, liaison d'office
+            champ.widget = forms.HiddenInput()
+            champ.help_text = ""
+        # le champ suit directement le modèle dans le formulaire
+        champs = list(self.fields.items())
+        position = next((i + 1 for i, (nom, _f) in enumerate(champs) if nom == "voiture_modele"), 0)
+        champs.insert(position, ("boite_vitesse", champ))
+        self.fields = type(self.fields)(champs)
+
+    def _valider_boite(self, cleaned_data):
+        """Boîte obligatoire quand le modèle en propose plusieurs ; elle doit appartenir au modèle."""
+        if "boite_vitesse" not in self.fields:
+            return
+        from ..voiture_boite.choix import boites_compatibles
+        modele = self.modele_impose or cleaned_data.get("voiture_modele")
+        boites = boites_compatibles(modele)
+        valeur = cleaned_data.get("boite_vitesse") or ""
+        if not valeur:
+            if len(boites) > 1:
+                self.add_error("boite_vitesse", _("Ce modèle existe avec plusieurs boîtes : choisissez celle du véhicule."))
+            elif len(boites) == 1:
+                self.boite_choisie = boites[0]
+            return
+        self.boite_choisie = next((b for b in boites if str(b.pk) == str(valeur)), None)
+        if self.boite_choisie is None:
+            self.add_error("boite_vitesse", _("Cette boîte ne correspond pas au modèle choisi."))
 
     def _valider_immatriculation(self, cleaned_data):
         """Contrôle du format selon le pays — seulement si la plaque ou le pays change,
@@ -251,6 +312,7 @@ class VoitureExemplaireForm(forms.ModelForm):
             self.add_error("voiture_modele", _("Ce modèle n'appartient pas à la marque choisie."))
 
         valider_kilometrage_achat(self, cleaned_data)
+        self._valider_boite(cleaned_data)
         self._valider_immatriculation(cleaned_data)
         self._valider_plaque_usa(cleaned_data)
         self._valider_region_plaque(cleaned_data)

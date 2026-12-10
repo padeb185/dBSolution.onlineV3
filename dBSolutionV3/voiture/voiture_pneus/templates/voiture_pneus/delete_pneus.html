@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static pneus_tags %}
 
 {% block content %}
 
@@ -75,14 +75,14 @@
             <dt class="text-gray-600">{% trans "Dimension" %}</dt>
             <dd class="font-medium">
                 {{ pneus.pneus_largeur }}/{{ pneus.pneus_hauteur }} R{{ pneus.pneus_jante }}
-                {{ pneus.indice_charge }}{{ pneus.indice_vitesse }}
+                {% indices_pneu pneus %}
             </dd>
 
             <dt class="text-gray-600">{% trans "Indice de charge" %}</dt>
             <dd class="font-medium">{{ pneus.get_indice_charge_display }}</dd>
 
             <dt class="text-gray-600">{% trans "Indice de vitesse" %}</dt>
-            <dd class="font-medium">{{ pneus.get_indice_vitesse_display }}</dd>
+            <dd class="font-medium">{{ pneus.indice_vitesse|vitesse_libelle:mph_tenant }}</dd>
 
             <dt class="text-gray-600">{% trans "Trains avant" %}</dt>
             <dd class="font-medium">{{ pneus.nombre_trains_av|default_if_none:"—" }}</dd>

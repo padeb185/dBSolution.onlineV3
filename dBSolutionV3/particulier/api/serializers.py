@@ -321,8 +321,14 @@ class UtilisateurSerializer(serializers.Serializer):
         return data
 
     def update(self, instance, data):
-        from ..models import PreferencesParticulier
+        from ..models import PreferencesParticulier, systeme_par_defaut
         prefs = {k: data.pop(k) for k in self.PREFERENCES if k in data}
+        # Distances en miles → pneus en livres, pouces et mph (sauf choix explicite du système de mesure) ;
+        # retour aux kilomètres → système du pays
+        if "unite_distance" in prefs and "systeme_mesure" not in prefs:
+            actuelles = PreferencesParticulier.objects.filter(utilisateur=instance).first()
+            pays = prefs.get("pays_defaut") or (actuelles.pays_defaut if actuelles else "")
+            prefs["systeme_mesure"] = "imperial" if prefs["unite_distance"] == "mi" else systeme_par_defaut(pays)
         for k, v in data.items():
             setattr(instance, k, v)
         if data:
@@ -442,6 +448,55 @@ class TrainPneusSerializer(VehiculeChampMixin, serializers.ModelSerializer):
 
     def get_km_effectues(self, obj):
         return obj.km_effectues()
+
+    # Affichage selon les préférences (système de mesure, distances) : « 91V · 1356 lb · 149 mph »
+    charge_kg = serializers.SerializerMethodField()
+    vitesse_kmh = serializers.SerializerMethodField()
+    vitesse_mph = serializers.SerializerMethodField()
+    indices_affiches = serializers.SerializerMethodField()
+    taille_affichee = serializers.SerializerMethodField()
+
+    def _unites(self):
+        if "_unites_pneus" not in self.context:
+            from voiture.voiture_pneus.imperial import preferences_affichage
+            from ..models import PreferencesParticulier
+            user = getattr(self.context.get("request"), "user", None)
+            prefs = PreferencesParticulier.objects.filter(utilisateur=user).first() \
+                if getattr(user, "is_authenticated", False) else None
+            self.context["_unites_pneus"] = preferences_affichage(
+                prefs.pays_defaut if prefs else "", prefs.systeme_mesure if prefs else "",
+                prefs.unite_distance if prefs else "")
+        return self.context["_unites_pneus"]
+
+    def get_charge_kg(self, obj):
+        from voiture.voiture_pneus.imperial import charge_kg
+        return charge_kg(obj.indice_charge)
+
+    def get_vitesse_kmh(self, obj):
+        from voiture.voiture_pneus.imperial import vitesse_kmh
+        return vitesse_kmh(obj.indice_vitesse)
+
+    def get_vitesse_mph(self, obj):
+        from voiture.voiture_pneus.imperial import vitesse_mph
+        return vitesse_mph(obj.indice_vitesse)
+
+    def get_indices_affiches(self, obj):
+        from voiture.voiture_pneus.imperial import libelle_indices
+        u = self._unites()
+        return libelle_indices(obj.indice_charge, obj.indice_vitesse, imperial=u["imperial"], mph=u["mph"])
+
+    def get_taille_affichee(self, obj):
+        """Dimension et indices selon les unités du compte :
+        « 225/45 R17 91V » ; impérial : « 225/45 R17 91V · P225/45R17 · 25.0x8.9R17 · 1356 lb · 149 mph »."""
+        taille = obj.taille if hasattr(obj, "taille") else ""
+        taille = (taille() if callable(taille) else taille) or ""
+        parties = [taille] if taille else []
+        if self._unites()["imperial"]:
+            us = self.get_taille_us(obj)
+            if us:
+                parties.append(us)
+        parties += self.get_indices_affiches(obj).split(" · ")[1:]     # livres, mph
+        return " · ".join(parties)
 
     def get_charge_lbs(self, obj):
         from voiture.voiture_pneus.imperial import charge_lbs

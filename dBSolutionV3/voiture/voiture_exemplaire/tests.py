@@ -62,3 +62,51 @@ class RentabiliteVenteTests(_SimpleTestCase):
         p = _postes_vehicule(N(), self._r(False))
         self.assertEqual(p["couts"]["cession"][1]["frais_vente"][1], _D("0.00"))
         self.assertNotIn("VH", str(p["gains"]["revente"][0]))
+
+
+class ChoixBoiteTests(_SimpleTestCase):
+    """Création d'un véhicule : boîte manuelle ou automatique selon le référentiel du modèle."""
+
+    def _boite(self, type_, rapports, nom):
+        from ..voiture_boite.models import VoitureBoite
+        return VoitureBoite(type_de_boite=type_, nombre_rapport=rapports, fabricant="Volkswagen", nom_du_type=nom)
+
+    def test_libelles_et_groupes(self):
+        from ..voiture_boite.choix import choix_boites, libelle_boite
+        manuelle = self._boite("MANUELLE", 6, "MQ250")
+        auto = self._boite("AUTOMATIQUE", 7, "DSG DQ200")
+        self.assertEqual(libelle_boite(manuelle), "Manuelle 6 rapports – Volkswagen MQ250")
+        groupes = choix_boites([manuelle, auto])
+        self.assertEqual([g for g, _c in groupes], ["Boîte manuelle", "Boîte automatique"])
+
+    def _form(self, boites, valeur=""):
+        from unittest import mock
+        from .forms import VoitureExemplaireForm
+        with mock.patch("voiture.voiture_boite.choix.boites_compatibles", return_value=boites):
+            form = VoitureExemplaireForm.__new__(VoitureExemplaireForm)
+            form.fields = {"boite_vitesse": None}
+            form.modele_impose = object()
+            form.boite_choisie = None
+            erreurs = []
+            form.add_error = lambda champ, msg: erreurs.append(champ)
+            form._valider_boite({"boite_vitesse": valeur})
+        return form, erreurs
+
+    def test_manuelle_et_automatique_choix_obligatoire(self):
+        manuelle, auto = self._boite("MANUELLE", 6, "MQ250"), self._boite("AUTOMATIQUE", 7, "DSG")
+        _f, erreurs = self._form([manuelle, auto])
+        self.assertEqual(erreurs, ["boite_vitesse"])
+        form, erreurs = self._form([manuelle, auto], str(auto.pk))
+        self.assertEqual(erreurs, [])
+        self.assertIs(form.boite_choisie, auto)
+
+    def test_seulement_automatique_liee_d_office(self):
+        auto = self._boite("AUTOMATIQUE", 8, "ZF 8HP")
+        form, erreurs = self._form([auto])
+        self.assertEqual(erreurs, [])
+        self.assertIs(form.boite_choisie, auto)
+
+    def test_boite_d_un_autre_modele_refusee(self):
+        from ..voiture_boite.models import VoitureBoite
+        _f, erreurs = self._form([self._boite("MANUELLE", 5, "02T")], str(VoitureBoite().pk))
+        self.assertEqual(erreurs, ["boite_vitesse"])

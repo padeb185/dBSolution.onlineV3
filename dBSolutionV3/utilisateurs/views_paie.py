@@ -481,46 +481,85 @@ def paie_comptabilite(request):
     annee, mois, paies = _paies_periode(request)
     z = Decimal("0")
 
+    # ---- Pays de la paie (nationalité de la société) : plan comptable, organismes, échéances
+    from core.pays import pays_societe
+    from compta.plans_comptables import convertir_ecritures, plan_du_pays
+    from .paie_pays import echeance, periode, regles_paie
+    pays = pays_societe(_societe(request))
+    regles = regles_paie(pays)
+    plan = plan_du_pays(pays)
+
+    def national(lignes):
+        """Lignes converties dans le plan national (SKR03, PCG, nominal codes UK, US GAAP), sinon PCMN."""
+        return convertir_ecritures(lignes, pays) if plan else lignes
+
     # ---- Balance par compte
-    balance = OrderedDict((c, {"compte": c, "intitule": i, "debit": z, "credit": z}) for c, i in COMPTES.items())
+    if pays == "BE" or not plan:
+        balance = OrderedDict((c, {"compte": c, "intitule": i, "debit": z, "credit": z}) for c, i in COMPTES.items())
+    else:
+        balance = OrderedDict()
     journal = []
     for paie in paies:
-        lignes = paie.ecritures_comptables()
+        lignes = national(paie.ecritures_comptables())
         journal.append({"paie": paie, "lignes": lignes})
         for l in lignes:
-            b = balance[l["compte"]]
+            b = balance.setdefault(l["compte"], {"compte": l["compte"], "intitule": l["intitule"], "debit": z, "credit": z})
             b["debit"] += l["debit"]
             b["credit"] += l["credit"]
     # ---- Paiements de congés / pécules hors paie
     conges = _paiements_conges_periode(request, annee, mois)
     journal_conges = []
     for pc in conges:
-        lignes = pc.ecritures()
+        lignes = national(pc.ecritures())
         journal_conges.append({"paiement": pc, "lignes": lignes})
         for l in lignes:
             b = balance.setdefault(l["compte"], {"compte": l["compte"], "intitule": l["intitule"], "debit": z, "credit": z})
             b["debit"] += l["debit"]
             b["credit"] += l["credit"]
-    balance = [b for b in balance.values() if b["debit"] or b["credit"]]
+    balance = sorted((b for b in balance.values() if b["debit"] or b["credit"]), key=lambda b: str(b["compte"]))
     for b in balance:
         b["solde"] = b["debit"] - b["credit"]
     total_debit = sum((b["debit"] for b in balance), z)
     total_credit = sum((b["credit"] for b in balance), z)
 
-    # ---- Précompte à verser au SPF Finances (mensuel, le 15 du mois suivant)
+    # ---- Impôt retenu à la source à verser (précompte, Lohnsteuer, PAS, PAYE, federal / state withholding)
     precompte = OrderedDict()
-    # ---- ONSS à verser (trimestriel, fin du mois qui suit le trimestre)
+    # ---- Cotisations sociales à verser (ONSS, Krankenkassen, URSSAF / AGIRC-ARRCO, HMRC NI + pension, FICA / FUTA / SUTA)
     onss = OrderedDict()
     vacances_annuelles = OrderedDict()
+
+    def ajouter(table, cle_regle, an, m, montant):
+        cle, libelle = periode(pays, cle_regle, an, m)
+        if cle not in table:
+            table[cle] = {"periode": libelle, "echeance": echeance(pays, cle_regle, an, m), "montant": z}
+        table[cle]["montant"] += montant
+
     for paie in paies:
+        if paie.est_paie_nationale:
+            impot = (paie.montant_precompte or z) + (paie.montant_soli or z) + (paie.montant_kirchensteuer or z) \
+                + (paie.montant_autres_impots or z)
+            social = (paie.montant_onss or z) + (paie.cotisations_patronales or z)
+            if pays == "US":
+                # FICA et retenues fédérales : dépôt mensuel IRS ; FUTA / SUTA : trimestriels
+                detail = (paie.de_detail_cotisations or {}).get("par_organisme") or {}
+                irs, etat = detail.get("irs") or {}, detail.get("etat") or {}
+                chomage = Decimal(str(irs.get("futa") or 0)) + Decimal(str(etat.get("suta") or 0))
+                impot += Decimal(str(irs.get("sal") or 0)) + Decimal(str(irs.get("pat") or 0))
+                social = chomage      # l'abondement 401(k) est versé au plan, hors organismes publics
+            elif pays == "GB":
+                # PAYE + NI à HMRC le 22 ; la pension est versée au fonds (même échéance)
+                detail = (paie.de_detail_cotisations or {}).get("par_organisme") or {}
+                pension = detail.get("pension") or {}
+                hmrc = detail.get("hmrc") or {}
+                impot += Decimal(str(hmrc.get("sal") or 0)) + Decimal(str(hmrc.get("pat") or 0))
+                social = Decimal(str(pension.get("sal") or 0)) + Decimal(str(pension.get("pat") or 0))
+            ajouter(precompte, "impot", paie.annee, paie.mois, impot)
+            ajouter(onss, "social", paie.annee, paie.mois, social)
+            continue
+
         pp = ((paie.montant_precompte or z) + (paie.double_pecule_precompte or z) + (paie.treizieme_mois_precompte or z)
               + (paie.dirigeant_bonus_precompte or z))
-        cle = paie.mois
-        if cle not in precompte:
-            m_suiv, a_suiv = (1, paie.annee + 1) if paie.mois == 12 else (paie.mois + 1, paie.annee)
-            precompte[cle] = {"periode": f"{paie.mois:02d}/{paie.annee}",
-                              "echeance": date(a_suiv, m_suiv, 15), "montant": z}
-        precompte[cle]["montant"] += pp
+        ajouter(precompte, "impot", paie.annee, paie.mois, pp)
 
         montant_onss = (
             (paie.montant_onss or z) + (paie.csss or z) + (paie.cotisations_patronales or z)
@@ -532,28 +571,11 @@ def paie_comptabilite(request):
             v = vacances_annuelles.setdefault(paie.annee, {
                 "periode": str(paie.annee), "echeance": date(paie.annee + 1, 4, 30), "montant": z})
             v["montant"] += repartition_vacances_ouvrier(paie.cotisations_vacances)[1]
-        trimestre = (paie.mois - 1) // 3 + 1
-        if trimestre not in onss:
-            m_ech = trimestre * 3 + 1
-            a_ech = paie.annee + 1 if m_ech > 12 else paie.annee
-            m_ech = 1 if m_ech > 12 else m_ech
-            onss[trimestre] = {"periode": f"T{trimestre} {paie.annee}",
-                               "echeance": _dernier_jour(a_ech, m_ech), "montant": z}
-        onss[trimestre]["montant"] += montant_onss
+        ajouter(onss, "social", paie.annee, paie.mois, montant_onss)
 
     for pc in conges:
-        cle = pc.date.month
-        if cle not in precompte:
-            m_suiv, a_suiv = (1, pc.date.year + 1) if cle == 12 else (cle + 1, pc.date.year)
-            precompte[cle] = {"periode": f"{cle:02d}/{pc.date.year}", "echeance": date(a_suiv, m_suiv, 15), "montant": z}
-        precompte[cle]["montant"] += pc.precompte or z
-        trimestre = (cle - 1) // 3 + 1
-        if trimestre not in onss:
-            m_ech = trimestre * 3 + 1
-            a_ech = pc.date.year + 1 if m_ech > 12 else pc.date.year
-            m_ech = 1 if m_ech > 12 else m_ech
-            onss[trimestre] = {"periode": f"T{trimestre} {pc.date.year}", "echeance": _dernier_jour(a_ech, m_ech), "montant": z}
-        onss[trimestre]["montant"] += (pc.onss or z) + (pc.cotisations_patronales or z)
+        ajouter(precompte, "impot", pc.date.year, pc.date.month, pc.precompte or z)
+        ajouter(onss, "social", pc.date.year, pc.date.month, (pc.onss or z) + (pc.cotisations_patronales or z))
     precompte = OrderedDict(sorted(precompte.items()))
     onss = OrderedDict(sorted(onss.items()))
 
@@ -582,6 +604,10 @@ def paie_comptabilite(request):
         "total_vacances_annuelles": sum((v["montant"] for v in vacances_annuelles.values()), z),
         "conges_non_payes": [pc for pc in conges if not pc.est_paye],
         "aujourdhui": timezone.now().date(),
+        "pays_paie": pays,
+        "regles": regles,
+        "plan_nom": plan["nom"] if plan else _("PCMN"),
+        "devise": regles["devise_symbole"],
     })
 
 
@@ -608,10 +634,18 @@ def paie_comptabilite_csv(request):
     def fmt(x):
         return f"{x:.2f}".replace(".", ",") if x else ""
 
+    # Comptes dans le plan national du pays de la société (SKR03, PCG, nominal codes UK, US GAAP)
+    from core.pays import pays_societe
+    from compta.plans_comptables import convertir_ecritures, plan_du_pays
+    pays = pays_societe(_societe(request))
+
+    def national(lignes):
+        return convertir_ecritures(lignes, pays) if plan_du_pays(pays) else lignes
+
     for paie in paies:
         piece = f"PAIE-{paie.annee}{paie.mois:02d}-{paie.pk}"
         travailleur = f"{paie.utilisateur.prenom} {paie.utilisateur.nom}"
-        for l in paie.ecritures_comptables():
+        for l in national(paie.ecritures_comptables()):
             jour = paie.date_paiement if l["type"] == "paiement" else _dernier_jour(paie.annee, paie.mois)
             journal = "BQ" if l["type"] == "paiement" else "OD"
             w.writerow([jour.strftime("%d/%m/%Y"), journal, piece, l["compte"], l["intitule"],
@@ -619,7 +653,7 @@ def paie_comptabilite_csv(request):
 
     for pc in _paiements_conges_periode(request, annee, mois):
         travailleur = pc.nom_travailleur
-        for l in pc.ecritures():
+        for l in national(pc.ecritures()):
             w.writerow([l["date"].strftime("%d/%m/%Y"), l["journal"], pc.piece, l["compte"], l["intitule"],
                         l["libelle"], travailleur, fmt(l["debit"]), fmt(l["credit"])])
 

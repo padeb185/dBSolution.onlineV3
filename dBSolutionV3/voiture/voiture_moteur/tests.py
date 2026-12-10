@@ -23,3 +23,35 @@ class ArchitectureParDefautTests(_SimpleTestCase):
         self.assertEqual(architecture_par_defaut("Mazda", "RX8-1.3-Rotary", 2, "WANKEL"), "ROTATIF")
         self.assertEqual(architecture_par_defaut("Tesla", "Model3", 0, "ELEC"), "SANS")
         self.assertEqual(architecture_par_defaut("Ford", "5.0_Coyote_V8", 8, "ATM"), "V")
+
+
+class TolerancesConstructeurTests(_SimpleTestCase):
+    """Tolérances constructeur de métrologie : par constructeur et par moteur."""
+
+    def test_champs_identiques_a_la_metrologie_et_au_referentiel(self):
+        from maintenance.autres_interventions.moteur.metrologie_moteur.models import MetrologieMoteur
+        from .models import ToleranceMoteur
+        from .tolerances import CHAMPS, CHAMPS_TOLERANCES
+        tol_metrologie = {f.name for f in MetrologieMoteur._meta.fields if f.name.startswith("tol_")}
+        self.assertEqual({c for c, _l, _g in CHAMPS_TOLERANCES}, tol_metrologie)
+        champs_ref = {f.name for f in ToleranceMoteur._meta.fields}
+        self.assertTrue(set(CHAMPS) <= champs_ref)
+        self.assertTrue(set(CHAMPS) <= {f.name for f in MetrologieMoteur._meta.fields})
+
+    def test_le_code_moteur_prime_sur_le_constructeur(self):
+        from decimal import Decimal as D
+        from .tolerances import fusionner
+        valeurs, origine = fusionner(
+            {"tol_segment_feu_min": D("0.20"), "tol_segment_feu_max": D("0.40"), "tol_jeu_piston_max": None},
+            {"tol_segment_feu_max": D("0.50"), "tol_jeu_piston_max": D("0.08")},
+        )
+        self.assertEqual(valeurs["tol_segment_feu_min"], D("0.20"))
+        self.assertEqual(origine["tol_segment_feu_min"], "constructeur")
+        self.assertEqual(valeurs["tol_segment_feu_max"], D("0.50"))
+        self.assertEqual(origine["tol_segment_feu_max"], "moteur")
+        self.assertEqual(valeurs["tol_jeu_piston_max"], D("0.08"))
+
+    def test_normalisation_code_moteur(self):
+        from .tolerances import normaliser_code
+        self.assertEqual(normaliser_code("EA-888"), normaliser_code("ea 888"))
+        self.assertEqual(normaliser_code(""), "")

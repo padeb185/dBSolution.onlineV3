@@ -50,11 +50,15 @@
                 <strong>{% trans "Dimension US" %} :</strong>
                 {{ pneus|taille_us }}
             </p>
+            {% endif %}
             <p>
                 <strong>{% trans "Indice de charge" %} :</strong>
-                {{ pneus.indice_charge }}{% if pneus.indice_charge|charge_lbs %} – {{ pneus.indice_charge|charge_lbs }} lb / {% trans "pneu" %}{% endif %}
+                {{ pneus.get_indice_charge_display }}{% if imperial_tenant and pneus.indice_charge|charge_lbs %} – {{ pneus.indice_charge|charge_lbs }} lb / {% trans "pneu" %}{% endif %}
             </p>
-            {% endif %}
+            <p>
+                <strong>{% trans "Indice de vitesse" %} :</strong>
+                {{ pneus.indice_vitesse|vitesse_libelle:mph_tenant }}
+            </p>
               <p>
                 <strong>{% trans "N° OEM" %} :</strong>
                 {{ pneus.numero_oem }}

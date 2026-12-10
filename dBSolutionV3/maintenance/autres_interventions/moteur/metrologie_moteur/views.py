@@ -61,8 +61,32 @@ def _sections(form):
     }
 
 
-def _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrologie=None):
+def _enregistrer_tolerances_constructeur(request, form, obj, exemplaire):
+    """Case cochée : les tolérances de la métrologie deviennent les données constructeur du moteur."""
+    if not form.cleaned_data.get("enregistrer_tolerances_constructeur"):
+        return
+    from voiture.voiture_moteur.tolerances import CHAMPS, enregistrer_tolerances
+    moteur = obj.moteur_lie or moteur_actuel(exemplaire)
+    if moteur is None:
+        messages.warning(request, _("Aucun moteur lié au véhicule : les tolérances n'ont pas été enregistrées "
+                                    "comme données constructeur."))
+        return
+    source = _("Métrologie %(immat)s du %(date)s") % {
+        "immat": exemplaire.immatriculation if exemplaire else "", "date": timezone.localdate().strftime("%d/%m/%Y")}
+    ref, modifies = enregistrer_tolerances(moteur.motoriste, moteur.code_moteur,
+                                           {c: getattr(obj, c, None) for c in CHAMPS}, source=source, ecraser=True)
+    if ref is None:
+        messages.warning(request, _("Aucune tolérance saisie : rien n'a été enregistré comme donnée constructeur."))
+    else:
+        messages.success(request, _("Tolérances constructeur de %(moteur)s mises à jour (%(n)s valeur(s)).") % {
+            "moteur": ref, "n": modifies})
+
+
+def _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrologie=None, moteur=None,
+              tolerances_sources=None):
     return {
+        "moteur": moteur,
+        "tolerances_sources": tolerances_sources or [],
         "form": form,
         "sections": _sections(form),
         "cylindres_fs": cylindres_fs,
@@ -195,6 +219,7 @@ def metrologie_form_view(request, exemplaire_id):
                     form.enregistrer_main_oeuvre(obj)
                     obj.save()
                     _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs)
+                    _enregistrer_tolerances_constructeur(request, form, obj, exemplaire)
 
                 UserLog.objects.create(
                     utilisateur=request.user,
@@ -251,6 +276,12 @@ def metrologie_form_view(request, exemplaire_id):
                 d, c, _v = calcul_cylindree(nouveau.alesage_nominal, nouveau.course_nominale,
                                             nouveau.cylindree_constructeur_cm3, nouveau.nombre_cylindres)
                 nouveau.alesage_nominal, nouveau.course_nominale = d, c
+        # Données constructeur : tolérances du moteur (code moteur) complétées par celles du constructeur ;
+        # elles priment sur celles reprises de la dernière métrologie du véhicule
+        from voiture.voiture_moteur.tolerances import tolerances_moteur
+        valeurs_ref, tolerances_sources = tolerances_moteur(moteur)
+        for champ, valeur in valeurs_ref.items():
+            setattr(nouveau, champ, valeur)
         nouveau.assign_technicien(request.user)
         # Manetons et tourillons selon l'architecture (en ligne 4 cyl. : 4 / 5, V8 : 4 / 5), sauf nombres repris
         n = nouveau.nombre_cylindres or 4
@@ -266,8 +297,13 @@ def metrologie_form_view(request, exemplaire_id):
         ])
         tourillons_fs = _formset_initial(MesureTourillonFormSet, nb_tour, "tour")
 
+    if request.method == "POST":
+        from voiture.voiture_moteur.tolerances import tolerances_moteur
+        moteur = moteur_actuel(exemplaire)
+        tolerances_sources = tolerances_moteur(moteur)[1]
     return render(request, "metrologie_moteur/metrologie_form.html",
-                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire))
+                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, moteur=moteur,
+                            tolerances_sources=tolerances_sources))
 
 
 # ------------------------------------------------------------------
@@ -333,6 +369,7 @@ def modifier_metrologie_view(request, metrologie_id):
                     obj.kilometres_chassis = km_avant
                     obj.save()
                     _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs)
+                    _enregistrer_tolerances_constructeur(request, form, obj, exemplaire)
 
                 UserLog.objects.create(
                     utilisateur=request.user,
@@ -352,8 +389,11 @@ def modifier_metrologie_view(request, metrologie_id):
         manetons_fs = MesureManetonFormSet(instance=metrologie, prefix="man")
         tourillons_fs = MesureTourillonFormSet(instance=metrologie, prefix="tour")
 
+    from voiture.voiture_moteur.tolerances import tolerances_moteur
+    moteur = metrologie.moteur_lie or moteur_actuel(exemplaire)
     return render(request, "metrologie_moteur/metrologie_form.html",
-                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrologie))
+                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrologie, moteur=moteur,
+                            tolerances_sources=tolerances_moteur(moteur)[1]))
 
 
 # ------------------------------------------------------------------

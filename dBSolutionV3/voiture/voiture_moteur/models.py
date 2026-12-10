@@ -138,6 +138,11 @@ class MoteurVoiture(models.Model):
         from .data.courroies import remplacement_courroie
         return remplacement_courroie(self.motoriste, self.code_moteur, self.distribution)
 
+    def tolerances_constructeur(self):
+        """Tolérances de métrologie du constructeur pour ce moteur : (valeurs, sources) – voir tolerances.py."""
+        from .tolerances import tolerances_moteur
+        return tolerances_moteur(self)
+
     def prochain_entretien_km(self):
         return self.kilometres_moteur + self.intervalle_km_entretien
 
@@ -173,4 +178,102 @@ class MoteurVoiture(models.Model):
             self.architecture = architecture_par_defaut(
                 self.motoriste, self.code_moteur, self.nombre_cylindres, self.type_moteur)
 
+        super().save(*args, **kwargs)
+
+
+
+# =====================================================================
+# TOLÉRANCES CONSTRUCTEUR DE MÉTROLOGIE (par constructeur et par moteur)
+# =====================================================================
+def _cote(verbose_name):
+    """Cote en millimètres, au centième (comme la métrologie moteur)."""
+    return models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True, verbose_name=verbose_name)
+
+
+class ToleranceMoteur(models.Model):
+    """
+    Données constructeur de métrologie : tolérances d'un moteur (motoriste + code moteur) ou règles générales
+    d'un constructeur (code moteur vide). Reprises à la création d'une métrologie moteur
+    (voiture/voiture_moteur/tolerances.py).
+    """
+    motoriste = models.CharField(_("Constructeur (motoriste)"), max_length=40)
+    code_moteur = models.CharField(
+        _("Code moteur"), max_length=50, blank=True, default="",
+        help_text=_("Vide : tolérances générales du constructeur, appliquées à tous ses moteurs "
+                    "(complétées par celles du code moteur)."),
+    )
+    source = models.CharField(
+        _("Source"), max_length=120, blank=True, default="",
+        help_text=_("Ex. manuel de réparation, RTA n°…, Elsa, WIS, métrologie du véhicule…"),
+    )
+
+    tol_chemise_diametre_min = _cote(_("Chemise : diamètre mini"))
+    tol_chemise_diametre_max = _cote(_("Chemise : diamètre maxi (usure)"))
+    tol_chemise_ovalisation_max = _cote(_("Chemise : ovalisation maxi"))
+    tol_chemise_conicite_max = _cote(_("Chemise : conicité maxi"))
+    tol_jeu_piston_min = _cote(_("Jeu piston / chemise mini"))
+    tol_jeu_piston_max = _cote(_("Jeu piston / chemise maxi"))
+    tol_segment_feu_min = _cote(_("Segment de feu : jeu à la coupe mini"))
+    tol_segment_feu_max = _cote(_("Segment de feu : jeu à la coupe maxi"))
+    tol_segment_etancheite_min = _cote(_("Segment d'étanchéité : jeu à la coupe mini"))
+    tol_segment_etancheite_max = _cote(_("Segment d'étanchéité : jeu à la coupe maxi"))
+    tol_segment_racleur_min = _cote(_("Segment racleur : jeu à la coupe mini"))
+    tol_segment_racleur_max = _cote(_("Segment racleur : jeu à la coupe maxi"))
+    tol_maneton_diametre_min = _cote(_("Maneton : diamètre mini"))
+    tol_maneton_diametre_max = _cote(_("Maneton : diamètre maxi"))
+    tol_maneton_ovalisation_max = _cote(_("Maneton : ovalisation maxi"))
+    tol_maneton_conicite_max = _cote(_("Maneton : conicité maxi"))
+    tol_tourillon_diametre_min = _cote(_("Tourillon : diamètre mini"))
+    tol_tourillon_diametre_max = _cote(_("Tourillon : diamètre maxi"))
+    tol_tourillon_ovalisation_max = _cote(_("Tourillon : ovalisation maxi"))
+    tol_tourillon_conicite_max = _cote(_("Tourillon : conicité maxi"))
+    tol_jeu_maneton_min = _cote(_("Jeu coussinets de bielle / maneton mini"))
+    tol_jeu_maneton_max = _cote(_("Jeu coussinets de bielle / maneton maxi"))
+    tol_jeu_tourillon_min = _cote(_("Jeu coussinets de palier / tourillon mini"))
+    tol_jeu_tourillon_max = _cote(_("Jeu coussinets de palier / tourillon maxi"))
+    tol_pied_bielle_ovalisation_max = _cote(_("Pied de bielle : ovalisation maxi"))
+    tol_jeu_pied_bielle_min = _cote(_("Jeu axe / pied de bielle mini"))
+    tol_jeu_pied_bielle_max = _cote(_("Jeu axe / pied de bielle maxi"))
+    volume_chambre_nominal_cm3 = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True,
+                                 verbose_name=_("Volume de la chambre de combustion constructeur (cm³)"))
+    volume_complementaire_cm3 = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True,
+                                verbose_name=_("Volume joint de culasse + piston (cm³)"))
+
+    remarques = models.TextField(_("Remarques"), blank=True, default="")
+    created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Tolérances constructeur (métrologie)")
+        verbose_name_plural = _("Tolérances constructeur (métrologie)")
+        ordering = ["motoriste", "code_moteur"]
+        constraints = [
+            models.UniqueConstraint(fields=["motoriste", "code_moteur"], name="tolerance_moteur_unique"),
+        ]
+
+    def __str__(self):
+        return f"{self.motoriste} {self.code_moteur}".strip() if self.code_moteur else \
+            f"{self.motoriste} – " + str(_("tous moteurs"))
+
+    @property
+    def est_generale(self):
+        return not (self.code_moteur or "").strip()
+
+    @property
+    def nombre_renseignees(self):
+        from .tolerances import CHAMPS
+        return sum(1 for c in CHAMPS if getattr(self, c) is not None)
+
+    def moteurs(self):
+        """Fiches moteur concernées (même motoriste ; même code moteur sauf pour une référence générale)."""
+        from .tolerances import normaliser_code
+        qs = MoteurVoiture.objects.filter(motoriste__iexact=self.motoriste)
+        if self.est_generale:
+            return qs
+        code = normaliser_code(self.code_moteur)
+        return [m for m in qs if normaliser_code(m.code_moteur) == code]
+
+    def save(self, *args, **kwargs):
+        self.motoriste = " ".join((self.motoriste or "").split())
+        self.code_moteur = (self.code_moteur or "").strip()
         super().save(*args, **kwargs)

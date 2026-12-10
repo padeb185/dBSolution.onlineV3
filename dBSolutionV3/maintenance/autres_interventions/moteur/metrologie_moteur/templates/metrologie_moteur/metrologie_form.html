@@ -92,6 +92,19 @@
         <details class="border rounded p-4 bg-gray-50" {% if not metrologie %}open{% endif %}>
             <summary class="text-xl font-semibold cursor-pointer">{% trans "Tolérances constructeur" %}</summary>
             <p class="text-sm text-gray-600 mt-2">{% trans "Laissez vide une tolérance inconnue : la cote correspondante ne sera pas contrôlée." %}</p>
+            {% if moteur %}
+            <div class="mt-3 p-3 rounded border text-sm {% if tolerances_sources %}bg-green-50 border-green-200 text-green-900{% else %}bg-amber-50 border-amber-200 text-amber-900{% endif %}">
+                {% if tolerances_sources %}
+                    {% trans "Données constructeur reprises de" %} :
+                    {% for t in tolerances_sources %}<a href="{% url 'voiture_moteur:tolerance_modifier' t.pk %}" class="underline" target="_blank">{{ t }}</a>{% if t.source %} ({{ t.source }}){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}.
+                    {% if not metrologie %}{% trans "Vous pouvez les corriger pour cette intervention." %}{% endif %}
+                {% else %}
+                    {% blocktrans with m=moteur.motoriste c=moteur.code_moteur %}Aucune tolérance constructeur enregistrée pour le moteur {{ m }} {{ c }}.{% endblocktrans %}
+                    <a href="{% url 'voiture_moteur:tolerances_du_moteur' moteur.id %}" class="underline" target="_blank">{% trans "Les saisir dans le référentiel" %}</a>
+                    {% trans "ou cochez la case ci-dessous après les avoir saisies ici." %}
+                {% endif %}
+            </div>
+            {% endif %}
             <h3 class="font-semibold mt-4 mb-2">{% trans "Chemises et pistons" %}</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">{% for field in sections.tol_chemise %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
             <h3 class="font-semibold mt-4 mb-2">{% trans "Segments – jeu à la coupe" %}</h3>
@@ -102,6 +115,13 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">{% for field in sections.tol_coussinets %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
             <h3 class="font-semibold mt-4 mb-2">{% trans "Pied de bielle" %}</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">{% for field in sections.tol_bielle %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
+            {% if moteur and form.enregistrer_tolerances_constructeur %}
+            <label class="flex items-start gap-2 mt-4 p-3 bg-white border rounded">
+                {{ form.enregistrer_tolerances_constructeur }}
+                <span><span class="font-semibold">{{ form.enregistrer_tolerances_constructeur.label }} {{ moteur.motoriste }} {{ moteur.code_moteur }}</span><br>
+                <span class="text-xs text-gray-500">{{ form.enregistrer_tolerances_constructeur.help_text }}</span></span>
+            </label>
+            {% endif %}
         </details>
 
         <!-- CHEMISES / PISTONS -->
