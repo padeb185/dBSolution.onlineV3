@@ -41,11 +41,26 @@
 <div id="bloc-remplacement" class="mb-4 rounded-lg border border-orange-200 bg-orange-50 p-4">
     <p class="font-semibold mb-1">{% trans "Remplacement" %} : <span id="roues-remplacees" class="font-mono"></span></p>
     <p class="text-xs text-gray-500 mb-3">{% trans "Pour 2 pneus, la roue opposée du même essieu est remplacée aussi." %}</p>
-    {% include "crevaison/partials/champ.html" with field=form.pneu_fabricant %}
-    {% include "crevaison/partials/champ.html" with field=form.pneu_nouveau %}
-    {% include "crevaison/partials/champ.html" with field=form.pneu_dimension %}
+    <!-- Pneu monté sur l'essieu de la roue crevée (train actif) -->
+    <div class="mb-3 rounded border border-gray-200 bg-white p-3 text-sm">
+        <span class="font-semibold">{% trans "Pneu monté" %} :</span>
+        <span id="pneu-monte" class="ml-1"></span>
+    </div>
+    <div class="mb-3 flex flex-wrap gap-4" id="choix-pneu">
+        {% for radio in form.choix_pneu %}
+            <label class="inline-flex items-center gap-2 font-semibold cursor-pointer">{{ radio.tag }} {{ radio.choice_label }}</label>
+        {% endfor %}
+    </div>
+    {% if form.choix_pneu.errors %}<p class="text-red-600 text-sm mb-2">{{ form.choix_pneu.errors|striptags }}</p>{% endif %}
+    <!-- Autre pneu : manufacturier, puis gamme / taille / indices filtrés -->
+    <div id="bloc-autre-pneu">
+        {% include "crevaison/partials/champ.html" with field=form.pneu_fabricant %}
+        {% include "crevaison/partials/champ.html" with field=form.pneu_nouveau %}
+        {% include "crevaison/partials/champ.html" with field=form.pneu_dimension %}
+    </div>
     {% include "crevaison/partials/champ.html" with field=form.pneu_prix %}
 </div>
+{{ form.pneus_montes_json|json_script:"pneus-montes" }}
 
 <!-- ================= VALVE / ÉQUILIBRAGE / PRESSION ================= -->
 {% trans "Valve, équilibrage et pression" as titre %}
@@ -85,5 +100,40 @@
     document.querySelectorAll('input[name="solution"], #id_roue, #id_localisation, #id_valve_remplacee, #id_equilibrage')
         .forEach(function (e) { e.addEventListener("change", maj); });
     maj();
+
+    // ---------- Pneu de remplacement : pneu monté ou autre pneu (manufacturier → pneus filtrés)
+    var MONTES = {};
+    try { MONTES = JSON.parse(document.getElementById("pneus-montes").textContent) || {}; } catch (e) {}
+    var AUCUN = "{% trans 'aucun pneu enregistré sur cet essieu' as t %}{{ t|escapejs }}";
+    var fab = document.getElementById("id_pneu_fabricant"), pneu = document.getElementById("id_pneu_nouveau"),
+        dim = document.getElementById("id_pneu_dimension");
+    var toutes = pneu ? Array.from(pneu.options).map(function (o) { return o.cloneNode(true); }) : [];
+    function essieu() {
+        var r = roue ? roue.value : "";
+        return (r === "AVG" || r === "AVD") ? "avant" : ((r === "ARG" || r === "ARD") ? "arriere" : "");
+    }
+    function filtrer() {
+        if (!pneu) return;
+        var garde = pneu.value, f = fab ? fab.value : "";
+        pneu.innerHTML = "";
+        toutes.forEach(function (o) {
+            if (!o.value || (f && f !== "CHOISIR" && o.dataset.fabricant === f)) pneu.appendChild(o.cloneNode(true));
+        });
+        if (Array.from(pneu.options).some(function (o) { return o.value === garde; })) pneu.value = garde;
+    }
+    function majPneu() {
+        var m = MONTES[essieu()];
+        document.getElementById("pneu-monte").textContent = m ? m.libelle : AUCUN;
+        var c = document.querySelector('input[name="choix_pneu"]:checked');
+        document.getElementById("bloc-autre-pneu").style.display = (c && c.value === "AUTRE") ? "" : "none";
+    }
+    if (fab) fab.addEventListener("change", function () { filtrer(); });
+    if (pneu) pneu.addEventListener("change", function () {
+        var o = pneu.options[pneu.selectedIndex];
+        if (o && o.dataset.dimension && dim) dim.value = o.dataset.dimension;
+    });
+    document.querySelectorAll('input[name="choix_pneu"], #id_roue').forEach(function (e) { e.addEventListener("change", majPneu); });
+    filtrer();
+    majPneu();
 })();
 </script>

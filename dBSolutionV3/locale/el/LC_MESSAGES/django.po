@@ -90547,3 +90547,43 @@ msgid ""
 msgstr ""
 "Κανένα όχημα δεν έχει πωληθεί: ένα όχημα εμφανίζεται εδώ μόλις εκδοθεί το "
 "τιμολόγιο πώλησης."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu de remplacement"
+msgstr "Ελαστικό αντικατάστασης"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu (gamme, taille, indices)"
+msgstr "Ελαστικό (σειρά, διάσταση, δείκτες)"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid ""
+"Choisissez d'abord le manufacturier : la liste ne montre que ses pneus."
+msgstr ""
+"Επιλέξτε πρώτα τον κατασκευαστή: η λίστα δείχνει μόνο τα ελαστικά του."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Même pneu que le pneu monté"
+msgstr "Ίδιο ελαστικό με το τοποθετημένο"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Autre pneu"
+msgstr "Άλλο ελαστικό"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."
+msgstr ""
+"Δεν υπάρχει γνωστό τοποθετημένο ελαστικό για αυτόν τον τροχό: επιλέξτε « "
+"Άλλο ελαστικό »."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le manufacturier du nouveau pneu."
+msgstr "Επιλέξτε τον κατασκευαστή του νέου ελαστικού."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le pneu ou indiquez sa dimension."
+msgstr "Επιλέξτε το ελαστικό ή συμπληρώστε τη διάστασή του."
+
+#: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
+msgid "aucun pneu enregistré sur cet essieu"
+msgstr "κανένα ελαστικό καταχωρισμένο σε αυτόν τον άξονα"

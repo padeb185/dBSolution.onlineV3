@@ -90518,3 +90518,40 @@ msgid ""
 msgstr ""
 "Geen verkocht voertuig: een voertuig verschijnt hier zodra de verkoopfactuur"
 " is uitgereikt."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu de remplacement"
+msgstr "Vervangband"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu (gamme, taille, indices)"
+msgstr "Band (gamma, maat, indexen)"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid ""
+"Choisissez d'abord le manufacturier : la liste ne montre que ses pneus."
+msgstr "Kies eerst de fabrikant: de lijst toont alleen zijn banden."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Même pneu que le pneu monté"
+msgstr "Zelfde band als de gemonteerde"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Autre pneu"
+msgstr "Andere band"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."
+msgstr "Geen gekende gemonteerde band voor dit wiel: kies « Andere band »."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le manufacturier du nouveau pneu."
+msgstr "Kies de fabrikant van de nieuwe band."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le pneu ou indiquez sa dimension."
+msgstr "Kies de band of geef de maat op."
+
+#: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
+msgid "aucun pneu enregistré sur cet essieu"
+msgstr "geen band geregistreerd op deze as"

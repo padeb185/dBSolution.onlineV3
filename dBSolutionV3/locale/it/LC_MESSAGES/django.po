@@ -90472,3 +90472,43 @@ msgid ""
 msgstr ""
 "Nessun veicolo venduto: un veicolo compare qui non appena la sua fattura di "
 "vendita è emessa."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu de remplacement"
+msgstr "Pneumatico di ricambio"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu (gamme, taille, indices)"
+msgstr "Pneumatico (gamma, misura, indici)"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid ""
+"Choisissez d'abord le manufacturier : la liste ne montre que ses pneus."
+msgstr ""
+"Scegliete prima il produttore: l'elenco mostra solo i suoi pneumatici."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Même pneu que le pneu monté"
+msgstr "Stesso pneumatico di quello montato"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Autre pneu"
+msgstr "Altro pneumatico"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."
+msgstr ""
+"Nessun pneumatico montato noto per questa ruota: scegliete « Altro "
+"pneumatico »."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le manufacturier du nouveau pneu."
+msgstr "Scegliete il produttore del nuovo pneumatico."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le pneu ou indiquez sa dimension."
+msgstr "Scegliete il pneumatico o indicatene la misura."
+
+#: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
+msgid "aucun pneu enregistré sur cet essieu"
+msgstr "nessun pneumatico registrato su questo asse"

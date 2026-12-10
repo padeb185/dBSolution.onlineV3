@@ -90566,3 +90566,42 @@ msgid ""
 msgstr ""
 "Kein verkauftes Fahrzeug: Ein Fahrzeug erscheint hier, sobald seine "
 "Verkaufsrechnung ausgestellt ist."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu de remplacement"
+msgstr "Ersatzreifen"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu (gamme, taille, indices)"
+msgstr "Reifen (Modell, Größe, Indizes)"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid ""
+"Choisissez d'abord le manufacturier : la liste ne montre que ses pneus."
+msgstr "Wählen Sie zuerst den Hersteller: Die Liste zeigt nur dessen Reifen."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Même pneu que le pneu monté"
+msgstr "Gleicher Reifen wie der montierte"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Autre pneu"
+msgstr "Anderer Reifen"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."
+msgstr ""
+"Kein bekannter montierter Reifen für dieses Rad: Wählen Sie « Anderer Reifen"
+" »."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le manufacturier du nouveau pneu."
+msgstr "Wählen Sie den Hersteller des neuen Reifens."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le pneu ou indiquez sa dimension."
+msgstr "Wählen Sie den Reifen oder geben Sie seine Größe an."
+
+#: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
+msgid "aucun pneu enregistré sur cet essieu"
+msgstr "kein Reifen auf dieser Achse erfasst"

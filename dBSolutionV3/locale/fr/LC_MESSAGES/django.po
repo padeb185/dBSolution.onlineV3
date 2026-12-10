@@ -87517,3 +87517,41 @@ msgid ""
 msgstr ""
 "Aucun véhicule vendu : un véhicule apparaît ici dès que sa facture de vente "
 "est émise."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu de remplacement"
+msgstr "Pneu de remplacement"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Pneu (gamme, taille, indices)"
+msgstr "Pneu (gamme, taille, indices)"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid ""
+"Choisissez d'abord le manufacturier : la liste ne montre que ses pneus."
+msgstr ""
+"Choisissez d'abord le manufacturier : la liste ne montre que ses pneus."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Même pneu que le pneu monté"
+msgstr "Même pneu que le pneu monté"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Autre pneu"
+msgstr "Autre pneu"
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."
+msgstr "Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le manufacturier du nouveau pneu."
+msgstr "Choisissez le manufacturier du nouveau pneu."
+
+#: maintenance/pneus/crevaison/forms.py
+msgid "Choisissez le pneu ou indiquez sa dimension."
+msgstr "Choisissez le pneu ou indiquez sa dimension."
+
+#: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
+msgid "aucun pneu enregistré sur cet essieu"
+msgstr "aucun pneu enregistré sur cet essieu"

@@ -8,7 +8,56 @@ from django.utils.translation import gettext_lazy as _
 from maindoeuvre.models import MainDoeuvre
 from maintenance.choices import RouesSerrageEtat
 
-from .models import Crevaison
+from .models import Crevaison, RoueCrevaison, SolutionCrevaison
+
+
+def dimension_pneu(pneu):
+    """« 225/45 R17 94Y » (ZR : « 245/35 ZR20 95Y ») d'après un pneu du référentiel ou du véhicule."""
+    if pneu is None:
+        return ""
+    vitesse = (pneu.indice_vitesse or "").strip()
+    zr = vitesse.startswith("ZR")
+    taille = f"{pneu.pneus_largeur}/{pneu.pneus_hauteur} {'ZR' if zr else 'R'}{pneu.pneus_jante}"
+    indices = f"{pneu.indice_charge or ''}{vitesse.replace('ZR', '').strip()}"
+    return f"{taille} {indices}".strip()
+
+
+def libelle_pneu(pneu):
+    """« Pilot Sport 5 – 225/45 R17 94Y XL (AO) » : nom, taille, indices et homologation."""
+    morceaux = [pneu.nom_type or pneu.get_type_pneus_display(), "–", dimension_pneu(pneu)]
+    if getattr(pneu, "numero_oem", ""):
+        morceaux.append(f"({pneu.numero_oem})")
+    return " ".join(m for m in morceaux if m)
+
+
+def pneus_montes(exemplaire):
+    """{"avant": pneu, "arriere": pneu} : pneus du train monté (sinon pneus liés au véhicule)."""
+    if exemplaire is None:
+        return {"avant": None, "arriere": None}
+    from voiture.voiture_pneus.models import TrainPneus
+    from voiture.voiture_pneus.services_trains import train_monte
+    res = {}
+    for position, secours in ((TrainPneus.Position.AVANT, "pneu_avant"), (TrainPneus.Position.ARRIERE, "pneu_arriere")):
+        train = train_monte(exemplaire, position)
+        res[position] = (train.voiture_pneus if train and train.voiture_pneus_id else None) or getattr(exemplaire, secours)
+    return res
+
+
+def essieu_de_la_roue(roue):
+    return "avant" if roue in (RoueCrevaison.AVG, RoueCrevaison.AVD) else (
+        "arriere" if roue in (RoueCrevaison.ARG, RoueCrevaison.ARD) else None)
+
+
+class SelectPneu(forms.Select):
+    """Options marquées data-fabricant / data-dimension (filtre par manufacturier côté navigateur)."""
+
+    def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
+        option = super().create_option(name, value, label, selected, index, subindex=subindex, attrs=attrs)
+        pneu = getattr(value, "instance", None)
+        if pneu is not None:
+            option["attrs"]["data-fabricant"] = pneu.manufacturier
+            option["attrs"]["data-dimension"] = dimension_pneu(pneu)
+        return option
 
 
 
@@ -16,6 +65,15 @@ from .models import Crevaison
 class CrevaisonForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
     temps_heures = forms.IntegerField(required=False, min_value=0)
     temps_minutes = forms.IntegerField(required=False, min_value=0, max_value=59)
+
+    # Remplacement : même pneu que celui monté sur l'essieu, ou autre pneu (manufacturier → gamme, taille, indices)
+    choix_pneu = forms.ChoiceField(
+        required=False,
+        label=_("Pneu de remplacement"),
+        choices=[("MEME", _("Même pneu que le pneu monté")), ("AUTRE", _("Autre pneu"))],
+        initial="MEME",
+        widget=forms.RadioSelect,
+    )
 
     kilometrage_variation = forms.IntegerField(
         required=False,
@@ -61,9 +119,20 @@ class CrevaisonForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
             self.fields["pression_bar"].widget.attrs.update({"step": "0.05", "min": "0", "inputmode": "decimal"})
         if "remarques" in self.fields:
             self.fields["remarques"].widget = forms.Textarea(attrs={"rows": 3})
+        # Pneus montés (train actif) et choix du pneu de remplacement
+        self.pneus_montes = pneus_montes(self.exemplaire)
         if "pneu_nouveau" in self.fields:
             from voiture.voiture_pneus.models import VoiturePneus
-            self.fields["pneu_nouveau"].queryset = VoiturePneus.objects.all()
+            champ = self.fields["pneu_nouveau"]
+            champ.queryset = VoiturePneus.objects.order_by("manufacturier", "nom_type", "pneus_jante",
+                                                           "pneus_largeur", "pneus_hauteur", "indice_charge")
+            champ.label_from_instance = libelle_pneu
+            champ.widget = SelectPneu(choices=champ.choices)
+            champ.label = _("Pneu (gamme, taille, indices)")
+            champ.help_text = _("Choisissez d'abord le manufacturier : la liste ne montre que ses pneus.")
+        if self.instance.pk and self.instance.pneu_nouveau_id:
+            monte = self.pneus_montes.get(essieu_de_la_roue(self.instance.roue))
+            self.fields["choix_pneu"].initial = "MEME" if monte and monte.pk == self.instance.pneu_nouveau_id else "AUTRE"
         # Choix en boutons radio (solution et type de réparation)
         if "solution" in self.fields:
             self.fields["solution"].widget = forms.RadioSelect(choices=self.fields["solution"].choices)
@@ -127,6 +196,43 @@ class CrevaisonForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
                 % {"km": minimum}
             )
         return km
+
+    @property
+    def pneus_montes_json(self):
+        """Pour le formulaire : {"avant": {"libelle": …}, "arriere": …} (pneu monté affiché selon la roue)."""
+        return {pos: ({"id": str(p.pk), "libelle": f"{p.get_manufacturier_display()} {libelle_pneu(p)}"} if p else None)
+                for pos, p in self.pneus_montes.items()}
+
+    def clean(self):
+        cleaned = super().clean()
+        solution = cleaned.get("solution")
+        if solution not in (SolutionCrevaison.REMPLACEMENT_1, SolutionCrevaison.REMPLACEMENT_2):
+            return cleaned
+        from maintenance.choices import FabricantPneus
+        choix = cleaned.get("choix_pneu") or "MEME"
+        if choix == "MEME":
+            monte = self.pneus_montes.get(essieu_de_la_roue(cleaned.get("roue")))
+            if monte is None:
+                self.add_error("choix_pneu", _("Aucun pneu monté connu pour cette roue : choisissez « Autre pneu »."))
+                return cleaned
+            cleaned["pneu_nouveau"] = monte
+            cleaned["pneu_fabricant"] = monte.manufacturier
+            cleaned["pneu_dimension"] = dimension_pneu(monte)
+        else:
+            pneu = cleaned.get("pneu_nouveau")
+            if pneu is not None:
+                cleaned["pneu_fabricant"] = pneu.manufacturier
+                if not cleaned.get("pneu_dimension"):
+                    cleaned["pneu_dimension"] = dimension_pneu(pneu)
+            if cleaned.get("pneu_fabricant") in (None, "", FabricantPneus.CHOISIR):
+                self.add_error("pneu_fabricant", _("Choisissez le manufacturier du nouveau pneu."))
+            elif pneu is None and not cleaned.get("pneu_dimension"):
+                self.add_error("pneu_nouveau", _("Choisissez le pneu ou indiquez sa dimension."))
+        # valeurs reportées sur l'instance (le ModelForm les a déjà copiées avant clean())
+        for champ in ("pneu_nouveau", "pneu_fabricant", "pneu_dimension"):
+            if champ in cleaned:
+                setattr(self.instance, champ, cleaned[champ])
+        return cleaned
 
     def clean_serrage_roues(self):
         serrage_roues = self.cleaned_data.get("serrage_roues")
