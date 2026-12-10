@@ -90263,3 +90263,138 @@ msgstr "Συμπληρώστε τη διάρκεια της σύμβασης σ�
 #: particulier/api/serializers.py
 msgid "Indiquez le loyer mensuel."
 msgstr "Συμπληρώστε το μηνιαίο μίσθωμα."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Dateless (AB 1234)"
+msgstr "Dateless (AB 1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Dateless (1234 AB)"
+msgstr "Dateless (1234 AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (W 12345A, GU 123AB)"
+msgstr "Τυπική (W 12345A, GU 123AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (191-D-12345)"
+msgstr "Τυπική (191-D-12345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 123)"
+msgstr "Τυπική (ABC 123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB 12 345)"
+msgstr "Τυπική (AB 12 345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 123, ABC 12A)"
+msgstr "Τυπική (ABC 123, ABC 12A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC-123)"
+msgstr "Τυπική (ABC-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (123 ABC)"
+msgstr "Τυπική (123 ABC)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB-1234)"
+msgstr "Τυπική (AB-1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (WA 12345, KR 1234A)"
+msgstr "Τυπική (WA 12345, KR 1234A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (1AB 2345)"
+msgstr "Τυπική (1AB 2345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (BA-123AB)"
+msgstr "Τυπική (BA-123AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Actuel (AA AA-123)"
+msgstr "Τρέχουσα (AA AA-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (LJ AB-123)"
+msgstr "Τυπική (LJ AB-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ZG 1234-AB)"
+msgstr "Τυπική (ZG 1234-AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (B 123 ABC, CJ 12 ABC)"
+msgstr "Τυπική (B 123 ABC, CJ 12 ABC)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (CA 1234 AB)"
+msgstr "Τυπική (CA 1234 AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB 12345)"
+msgstr "Τυπική (AB 12345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Plaque personnalisée : lettres A-Z et chiffres uniquement."
+msgstr "Εξατομικευμένη πινακίδα: μόνο γράμματα A-Z και ψηφία."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Plaque personnalisée belge : au moins une lettre."
+msgstr "Βελγική εξατομικευμένη πινακίδα: τουλάχιστον ένα γράμμα."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+#, python-format
+msgid ""
+"Plaque personnalisée belge : %(max)s caractères maximum, tirets compris "
+"(%(plaque)s)."
+msgstr ""
+"Βελγική εξατομικευμένη πινακίδα: έως %(max)s χαρακτήρες, συμπεριλαμβανομένων"
+" των παυλών (%(plaque)s)."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+#, python-format
+msgid ""
+"Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s. "
+"Plaque personnalisée : cochez la case sous l'immatriculation."
+msgstr ""
+"Μη έγκυρος αριθμός κυκλοφορίας για %(pays)s. Αποδεκτές μορφές: %(formats)s. "
+"Εξατομικευμένη πινακίδα: επιλέξτε το πλαίσιο κάτω από τον αριθμό "
+"κυκλοφορίας."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid ""
+"Combinaison choisie par le propriétaire. Belgique : 8 caractères maximum, "
+"tirets compris, au moins une lettre (1-PIERRE)."
+msgstr ""
+"Συνδυασμός που επέλεξε ο ιδιοκτήτης. Βέλγιο: έως 8 χαρακτήρες, "
+"συμπεριλαμβανομένων των παυλών, τουλάχιστον ένα γράμμα (1-PIERRE)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Belgique : 8 caractères maximum, tirets compris, au moins une lettre "
+"(1-PIERRE)."
+msgstr ""
+"Βέλγιο: έως 8 χαρακτήρες, συμπεριλαμβανομένων των παυλών, τουλάχιστον ένα "
+"γράμμα (1-PIERRE)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Format non reconnu pour ce pays : vérifiez la plaque ou cochez « Plaque "
+"personnalisée »."
+msgstr ""
+"Η μορφή δεν αναγνωρίστηκε για αυτή τη χώρα: ελέγξτε την πινακίδα ή επιλέξτε "
+"« Εξατομικευμένη πινακίδα »."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Plaque personnalisée belge : au moins une lettre, 8 caractères maximum "
+"tirets compris."
+msgstr ""
+"Βελγική εξατομικευμένη πινακίδα: τουλάχιστον ένα γράμμα, έως 8 χαρακτήρες "
+"μαζί με τις παύλες."

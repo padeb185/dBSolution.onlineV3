@@ -90234,3 +90234,137 @@ msgstr "Geef de duur van het contract in maanden op."
 #: particulier/api/serializers.py
 msgid "Indiquez le loyer mensuel."
 msgstr "Geef de maandelijkse huurprijs op."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Dateless (AB 1234)"
+msgstr "Dateless (AB 1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Dateless (1234 AB)"
+msgstr "Dateless (1234 AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (W 12345A, GU 123AB)"
+msgstr "Standaard (W 12345A, GU 123AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (191-D-12345)"
+msgstr "Standaard (191-D-12345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 123)"
+msgstr "Standaard (ABC 123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB 12 345)"
+msgstr "Standaard (AB 12 345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 123, ABC 12A)"
+msgstr "Standaard (ABC 123, ABC 12A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC-123)"
+msgstr "Standaard (ABC-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (123 ABC)"
+msgstr "Standaard (123 ABC)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB-1234)"
+msgstr "Standaard (AB-1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (WA 12345, KR 1234A)"
+msgstr "Standaard (WA 12345, KR 1234A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (1AB 2345)"
+msgstr "Standaard (1AB 2345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (BA-123AB)"
+msgstr "Standaard (BA-123AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Actuel (AA AA-123)"
+msgstr "Huidig (AA AA-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (LJ AB-123)"
+msgstr "Standaard (LJ AB-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ZG 1234-AB)"
+msgstr "Standaard (ZG 1234-AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (B 123 ABC, CJ 12 ABC)"
+msgstr "Standaard (B 123 ABC, CJ 12 ABC)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (CA 1234 AB)"
+msgstr "Standaard (CA 1234 AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB 12345)"
+msgstr "Standaard (AB 12345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Plaque personnalisée : lettres A-Z et chiffres uniquement."
+msgstr "Gepersonaliseerde nummerplaat: alleen letters A-Z en cijfers."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Plaque personnalisée belge : au moins une lettre."
+msgstr "Belgische gepersonaliseerde nummerplaat: minstens één letter."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+#, python-format
+msgid ""
+"Plaque personnalisée belge : %(max)s caractères maximum, tirets compris "
+"(%(plaque)s)."
+msgstr ""
+"Belgische gepersonaliseerde nummerplaat: maximaal %(max)s tekens, streepjes "
+"inbegrepen (%(plaque)s)."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+#, python-format
+msgid ""
+"Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s. "
+"Plaque personnalisée : cochez la case sous l'immatriculation."
+msgstr ""
+"Ongeldige nummerplaat voor %(pays)s. Toegelaten formaten: %(formats)s. "
+"Gepersonaliseerde nummerplaat: vink het vakje onder de nummerplaat aan."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid ""
+"Combinaison choisie par le propriétaire. Belgique : 8 caractères maximum, "
+"tirets compris, au moins une lettre (1-PIERRE)."
+msgstr ""
+"Combinatie gekozen door de eigenaar. België: maximaal 8 tekens, streepjes "
+"inbegrepen, minstens één letter (1-PIERRE)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Belgique : 8 caractères maximum, tirets compris, au moins une lettre "
+"(1-PIERRE)."
+msgstr ""
+"België: maximaal 8 tekens, streepjes inbegrepen, minstens één letter "
+"(1-PIERRE)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Format non reconnu pour ce pays : vérifiez la plaque ou cochez « Plaque "
+"personnalisée »."
+msgstr ""
+"Formaat niet herkend voor dit land: controleer de nummerplaat of vink « "
+"Gepersonaliseerde nummerplaat » aan."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Plaque personnalisée belge : au moins une lettre, 8 caractères maximum "
+"tirets compris."
+msgstr ""
+"Belgische gepersonaliseerde nummerplaat: minstens één letter, maximaal 8 "
+"tekens streepjes inbegrepen."

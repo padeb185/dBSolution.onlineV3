@@ -113,32 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-<script>
-/* Formats de plaque acceptés selon le pays choisi */
-document.addEventListener("DOMContentLoaded", function () {
-    const immat = document.getElementById("id_immatriculation");
-    const pays = document.getElementById("id_pays");
-    const aide = document.getElementById("aide-immatriculation");
-    if (!immat || !pays || !aide) return;
-    let formats = {};
-    try { formats = JSON.parse(immat.dataset.formats || "{}"); } catch (e) {}
-    const libelle = "{{ _('Formats acceptés')|escapejs }}";
-    const libre = "{{ _('Lettres, chiffres, espaces et tirets (12 caractères max.)')|escapejs }}";
-    function maj() {
-        const liste = formats[pays.value];
-        aide.textContent = liste && liste.length ? libelle + " : " + liste.join(" · ") : libre;
-        const m = liste && liste.length ? liste[0].match(/\(([^)]*)\)/) : null;
-        immat.placeholder = m ? m[1] : "";
-    }
-    pays.addEventListener("change", maj);
-    immat.addEventListener("input", function () {
-        const pos = immat.selectionStart;
-        immat.value = immat.value.toUpperCase();
-        immat.setSelectionRange(pos, pos);
-    });
-    maj();
-});
-</script>
+{% include "voiture_exemplaire/partials/_saisie_plaque_script.html" %}
 <script>
 /* Plaques USA : État et comté visibles seulement pour les États-Unis ; comtés filtrés par l'État */
 document.addEventListener("DOMContentLoaded", function () {

@@ -87234,3 +87234,137 @@ msgstr "Indiquez la durée du contrat en mois."
 #: particulier/api/serializers.py
 msgid "Indiquez le loyer mensuel."
 msgstr "Indiquez le loyer mensuel."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Dateless (AB 1234)"
+msgstr "Dateless (AB 1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Dateless (1234 AB)"
+msgstr "Dateless (1234 AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (W 12345A, GU 123AB)"
+msgstr "Standard (W 12345A, GU 123AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (191-D-12345)"
+msgstr "Standard (191-D-12345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 123)"
+msgstr "Standard (ABC 123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB 12 345)"
+msgstr "Standard (AB 12 345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC 123, ABC 12A)"
+msgstr "Standard (ABC 123, ABC 12A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ABC-123)"
+msgstr "Standard (ABC-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (123 ABC)"
+msgstr "Standard (123 ABC)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB-1234)"
+msgstr "Standard (AB-1234)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (WA 12345, KR 1234A)"
+msgstr "Standard (WA 12345, KR 1234A)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (1AB 2345)"
+msgstr "Standard (1AB 2345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (BA-123AB)"
+msgstr "Standard (BA-123AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Actuel (AA AA-123)"
+msgstr "Actuel (AA AA-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (LJ AB-123)"
+msgstr "Standard (LJ AB-123)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (ZG 1234-AB)"
+msgstr "Standard (ZG 1234-AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (B 123 ABC, CJ 12 ABC)"
+msgstr "Standard (B 123 ABC, CJ 12 ABC)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (CA 1234 AB)"
+msgstr "Standard (CA 1234 AB)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Standard (AB 12345)"
+msgstr "Standard (AB 12345)"
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Plaque personnalisée : lettres A-Z et chiffres uniquement."
+msgstr "Plaque personnalisée : lettres A-Z et chiffres uniquement."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+msgid "Plaque personnalisée belge : au moins une lettre."
+msgstr "Plaque personnalisée belge : au moins une lettre."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+#, python-format
+msgid ""
+"Plaque personnalisée belge : %(max)s caractères maximum, tirets compris "
+"(%(plaque)s)."
+msgstr ""
+"Plaque personnalisée belge : %(max)s caractères maximum, tirets compris "
+"(%(plaque)s)."
+
+#: voiture/voiture_exemplaire/immatriculation.py
+#, python-format
+msgid ""
+"Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s. "
+"Plaque personnalisée : cochez la case sous l'immatriculation."
+msgstr ""
+"Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s. "
+"Plaque personnalisée : cochez la case sous l'immatriculation."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid ""
+"Combinaison choisie par le propriétaire. Belgique : 8 caractères maximum, "
+"tirets compris, au moins une lettre (1-PIERRE)."
+msgstr ""
+"Combinaison choisie par le propriétaire. Belgique : 8 caractères maximum, "
+"tirets compris, au moins une lettre (1-PIERRE)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Belgique : 8 caractères maximum, tirets compris, au moins une lettre "
+"(1-PIERRE)."
+msgstr ""
+"Belgique : 8 caractères maximum, tirets compris, au moins une lettre "
+"(1-PIERRE)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Format non reconnu pour ce pays : vérifiez la plaque ou cochez « Plaque "
+"personnalisée »."
+msgstr ""
+"Format non reconnu pour ce pays : vérifiez la plaque ou cochez « Plaque "
+"personnalisée »."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/_saisie_plaque_script.html
+msgid ""
+"Plaque personnalisée belge : au moins une lettre, 8 caractères maximum "
+"tirets compris."
+msgstr ""
+"Plaque personnalisée belge : au moins une lettre, 8 caractères maximum "
+"tirets compris."

@@ -75,18 +75,29 @@
         <fieldset class="border rounded-lg p-4 mb-6" id="bloc-donnees">
             <legend class="px-2 font-semibold text-lg">2. {% trans "Données du véhicule" %}</legend>
             {% for field in form %}
+            {% if field.name == "plaque_personnalisee" %}
+            <div class="mb-4 -mt-2" id="champ-plaque_personnalisee">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    {{ field }}
+                    <span class="font-semibold">{{ field.label }}</span>
+                </label>
+                <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
+                {% if field.errors %}<div class="text-red-600 text-sm mt-1">{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+            </div>
+            {% else %}
                 {% if field.name != "voiture_marque" and field.name != "voiture_modele" and field.name != "boite_vitesse" %}
                 <div class="mb-4" id="champ-{{ field.name }}">
                     <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
                         {{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}
                     </label>
                     {% if field.errors %}{% render_field field class+="input input-error" %}{% else %}{% render_field field class+="input" %}{% endif %}
-                    {% if field.name == "immatriculation" %}<p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p>{% endif %}
+                    {% if field.name == "immatriculation" %}<p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p><p id="apercu-immatriculation" class="text-sm text-green-700 font-semibold mt-1 hidden"></p>{% endif %}
                     {% if field.help_text %}<p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>{% endif %}
                     {% if field.errors %}<div class="text-red-600 text-sm mt-1">{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
                 </div>
                 {% endif %}
-            {% endfor %}
+            {% endif %}
+        {% endfor %}
         </fieldset>
 
         <div class="flex gap-3 mt-6">

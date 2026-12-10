@@ -8,11 +8,13 @@ sont écrites sur cette forme normalisée avec des séparateurs facultatifs
 (« ?»), le gabarit reconstruit la forme officielle à partir des groupes.
 
 Pour ajouter un format : ajouter une ligne dans FORMATS[<pays>].
+Plaque personnalisée (tous pays) : valider_immatriculation(valeur, pays, perso=True).
+Les regex servent aussi à la mise en forme pendant la saisie (regles_par_pays → JavaScript) :
+n'y utiliser que des constructions communes à Python et à JavaScript.
 """
 import re
 
 from django.core.exceptions import ValidationError
-from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 
 LONGUEUR_MAX = 12  # = VoitureExemplaire.immatriculation.max_length
@@ -27,9 +29,9 @@ def _rx(motif):
     return re.compile(r"^" + motif + r"$")
 
 
-# Belgique — plaque personnalisée : nombre de caractères accepté
-BE_PERSO_MIN = 5
-BE_PERSO_MAX = 5
+# Belgique — plaque personnalisée (DIV) : 8 caractères maximum, tirets compris, au moins une lettre ;
+# un tiret sépare les groupes de lettres et de chiffres (1-PIERRE, P-1-ERRE).
+BE_PERSO_MAX = 8
 
 
 def _sidecodes(codes, sep="-"):
@@ -54,14 +56,6 @@ FORMATS = {
         (_("Remorque (Q-ABC-123)"), _rx(r"(Q)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
         (_("Ancien format (ABC-123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}"),
         (_("Ancien format (123-ABC)"), _rx(r"(\d{3})" + S + r"([A-Z]{3})"), "{0}-{1}"),
-        (
-            format_lazy(
-                _("Personnalisée ({n} caractères)"),
-                n=BE_PERSO_MIN if BE_PERSO_MIN == BE_PERSO_MAX else f"{BE_PERSO_MIN}-{BE_PERSO_MAX}",
-            ),
-            _rx(r"(?=[A-Z0-9]*[A-Z])([A-Z0-9]{%d,%d})" % (BE_PERSO_MIN, BE_PERSO_MAX)),
-            "{0}",
-        ),
     ],
     "Luxembourg": [
         (_("Standard (AB 1234)"), _rx(r"([A-Z]{2})" + S + r"(\d{3,4})"), "{0} {1}"),
@@ -96,6 +90,8 @@ FORMATS = {
         (_("Préfixe (A123 BCD)"), _rx(r"([A-Z]\d{1,3})" + S + r"([A-Z]{3})"), "{0} {1}"),
         (_("Suffixe (ABC 123D)"), _rx(r"([A-Z]{3})" + S + r"(\d{1,3}[A-Z])"), "{0} {1}"),
         (_("Irlande du Nord (ABZ 1234)"), _rx(r"(?=[A-Z]*[IZ])([A-Z]{2,3})" + S + r"(\d{1,4})"), "{0} {1}"),
+        (_("Dateless (AB 1234)"), _rx(r"([A-Z]{1,3})" + S + r"(\d{1,4})"), "{0} {1}"),
+        (_("Dateless (1234 AB)"), _rx(r"(\d{1,4})" + S + r"([A-Z]{1,3})"), "{0} {1}"),
     ],
     # Grèce : 3 lettres communes aux alphabets grec et latin + 4 chiffres (les lettres grecques saisies sont converties)
     "Grèce": [
@@ -120,6 +116,64 @@ FORMATS = {
         (_("Ancien (ABC-123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}"),
         (_("Ciudad de México (A12-BCD)"), _rx(r"([A-Z]\d{2})" + S + r"([A-Z]{3})"), "{0}-{1}"),
         (_("Ciudad de México (123-ABC)"), _rx(r"(\d{3})" + S + r"([A-Z]{3})"), "{0}-{1}"),
+    ],
+    "Autriche": [
+        (_("Standard (W 12345A, GU 123AB)"), _rx(r"([A-Z]{1,2})" + S + r"([0-9A-Z]{3,6})"), "{0} {1}"),
+    ],
+    "Irlande": [
+        (_("Standard (191-D-12345)"), _rx(r"(\d{2,3})" + S + r"([A-Z]{1,2})" + S + r"(\d{1,6})"), "{0}-{1}-{2}"),
+    ],
+    "Chypre": [
+        (_("Standard (ABC 123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0} {1}"),
+    ],
+    "Malte": [
+        (_("Standard (ABC 123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0} {1}"),
+    ],
+    "Danemark": [
+        (_("Standard (AB 12 345)"), _rx(r"([A-Z]{2})" + S + r"(\d{2})" + S + r"(\d{3})"), "{0} {1} {2}"),
+    ],
+    "Suède": [
+        (_("Standard (ABC 123, ABC 12A)"), _rx(r"([A-Z]{3})" + S + r"(\d{2}[A-Z0-9])"), "{0} {1}"),
+    ],
+    "Finlande": [
+        (_("Standard (ABC-123)"), _rx(r"([A-Z]{2,3})" + S + r"(\d{1,3})"), "{0}-{1}"),
+    ],
+    "Estonie": [
+        (_("Standard (123 ABC)"), _rx(r"(\d{3})" + S + r"([A-Z]{3})"), "{0} {1}"),
+    ],
+    "Lettonie": [
+        (_("Standard (AB-1234)"), _rx(r"([A-Z]{2})" + S + r"(\d{1,4})"), "{0}-{1}"),
+    ],
+    "Lituanie": [
+        (_("Standard (ABC 123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0} {1}"),
+    ],
+    "Pologne": [
+        (_("Standard (WA 12345, KR 1234A)"), _rx(r"([A-Z]{2,3})" + S + r"([0-9A-Z]{4,5})"), "{0} {1}"),
+    ],
+    "Tchéquie": [
+        (_("Standard (1AB 2345)"), _rx(r"(\d[A-Z][A-Z0-9])" + S + r"(\d{4})"), "{0} {1}"),
+    ],
+    "Slovaquie": [
+        (_("Standard (BA-123AB)"), _rx(r"([A-Z]{2})" + S + r"(\d{3})" + S + r"([A-Z]{2})"), "{0}-{1}{2}"),
+    ],
+    "Hongrie": [
+        (_("Actuel (AA AA-123)"), _rx(r"([A-Z]{2})" + S + r"([A-Z]{2})" + S + r"(\d{3})"), "{0} {1}-{2}"),
+        (_("Ancien (ABC-123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}"),
+    ],
+    "Slovénie": [
+        (_("Standard (LJ AB-123)"), _rx(r"([A-Z]{2})" + S + r"([A-Z0-9]{1,3})" + S + r"([A-Z0-9]{2,3})"), "{0} {1}-{2}"),
+    ],
+    "Croatie": [
+        (_("Standard (ZG 1234-AB)"), _rx(r"([A-Z]{2})" + S + r"(\d{3,4})" + S + r"([A-Z]{1,2})"), "{0} {1}-{2}"),
+    ],
+    "Roumanie": [
+        (_("Standard (B 123 ABC, CJ 12 ABC)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{2,3})" + S + r"([A-Z]{3})"), "{0} {1} {2}"),
+    ],
+    "Bulgarie": [
+        (_("Standard (CA 1234 AB)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{4})" + S + r"([A-Z]{2})"), "{0} {1} {2}"),
+    ],
+    "Norvège": [
+        (_("Standard (AB 12345)"), _rx(r"([A-Z]{2})" + S + r"(\d{4,5})"), "{0} {1}"),
     ],
     "Suisse": [
         (_("Standard (ZH 123456)"), _rx(r"([A-Z]{2})" + S + r"(\d{1,6})"), "{0} {1}"),
@@ -152,7 +206,48 @@ def exemples_par_pays():
     return {pays: exemples(pays) for pays in FORMATS}
 
 
-def valider_immatriculation(valeur, pays=None):
+def regles_par_pays():
+    """Pour la mise en forme pendant la saisie : {pays: [[libellé, regex, gabarit], …]}."""
+    return {pays: [[str(libelle), regex.pattern, gabarit] for libelle, regex, gabarit in formats]
+            for pays, formats in FORMATS.items()}
+
+
+def _generique(valeur):
+    """Saisie libre nettoyée : lettres et chiffres, espaces et tirets conservés (un seul à la suite)."""
+    saisie = re.sub(r"\s+", " ", (valeur or "").strip().upper().translate(_GREC_LATIN))
+    saisie = re.sub(r"[\u2010-\u2015._·/]", "-", saisie)
+    saisie = re.sub(r" ?- ?", "-", saisie)
+    saisie = re.sub(r"-{2,}", "-", saisie).strip("-")
+    if not _GENERIQUE.match(saisie):
+        raise ValidationError(
+            _("L'immatriculation ne peut contenir que des lettres, des chiffres, des espaces et des tirets."),
+            code="caracteres",
+        )
+    return saisie
+
+
+def plaque_personnalisee(valeur, pays=None):
+    """
+    Plaque personnalisée (tous pays) : combinaison choisie par le propriétaire.
+    Belgique (règles DIV) : groupes de lettres et de chiffres séparés par un tiret, au moins une lettre,
+    8 caractères maximum tirets compris (« 1pierre » → « 1-PIERRE »). Autres pays : saisie libre nettoyée.
+    """
+    if pays == "Belgique":
+        groupes = re.findall(r"[A-Z]+|\d+", normaliser_saisie(valeur))
+        if not groupes or re.sub(r"[A-Z0-9 ]", "", normaliser_saisie(valeur)):
+            raise ValidationError(_("Plaque personnalisée : lettres A-Z et chiffres uniquement."), code="caracteres")
+        resultat = "-".join(groupes)
+        if not re.search(r"[A-Z]", resultat):
+            raise ValidationError(_("Plaque personnalisée belge : au moins une lettre."), code="perso_lettre")
+        if len(resultat) > BE_PERSO_MAX:
+            raise ValidationError(
+                _("Plaque personnalisée belge : %(max)s caractères maximum, tirets compris (%(plaque)s)."),
+                params={"max": BE_PERSO_MAX, "plaque": resultat}, code="perso_longueur")
+        return resultat
+    return _generique(valeur)
+
+
+def valider_immatriculation(valeur, pays=None, perso=False):
     """
     Retourne l'immatriculation au format officiel du pays.
     Lève ValidationError si elle ne correspond à aucun format connu.
@@ -162,7 +257,9 @@ def valider_immatriculation(valeur, pays=None):
         raise ValidationError(_("Indiquez l'immatriculation."))
 
     formats = FORMATS.get(pays)
-    if formats:
+    if perso:
+        resultat = plaque_personnalisee(valeur, pays)
+    elif formats:
         for _libelle, regex, gabarit in formats:
             m = regex.match(saisie)
             if m:
@@ -170,20 +267,13 @@ def valider_immatriculation(valeur, pays=None):
                 break
         else:
             raise ValidationError(
-                _("Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s."),
+                _("Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s. "
+                  "Plaque personnalisée : cochez la case sous l'immatriculation."),
                 params={"pays": pays, "formats": " ; ".join(exemples(pays))},
                 code="format_pays",
             )
     else:
-        saisie = re.sub(r"\s+", " ", (valeur or "").strip().upper())
-        saisie = re.sub(r"[\u2010-\u2015]", "-", saisie)
-        saisie = re.sub(r" ?- ?", "-", saisie)
-        if not _GENERIQUE.match(saisie):
-            raise ValidationError(
-                _("L'immatriculation ne peut contenir que des lettres, des chiffres, des espaces et des tirets."),
-                code="caracteres",
-            )
-        resultat = saisie
+        resultat = _generique(valeur)
 
     if len(resultat) > LONGUEUR_MAX:
         raise ValidationError(

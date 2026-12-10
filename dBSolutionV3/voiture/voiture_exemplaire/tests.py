@@ -128,3 +128,45 @@ class ChoixBoiteTests(_SimpleTestCase):
         from ..voiture_boite.models import VoitureBoite
         _f, erreurs = self._form([self._boite("MANUELLE", 5, "02T")], str(VoitureBoite().pk))
         self.assertEqual(erreurs, ["boite_vitesse"])
+
+
+class SaisiePlaqueTests(_SimpleTestCase):
+    """Plaque tapée sans séparateurs → format officiel du pays ; plaque personnalisée (tous pays)."""
+
+    def test_exemples_benelux_france(self):
+        from .immatriculation import valider_immatriculation as v
+        self.assertEqual(v("1EJH814", "Belgique"), "1-EJH-814")
+        self.assertEqual(v("ht3251", "Luxembourg"), "HT 3251")
+        self.assertEqual(v("AB232RG", "France"), "AB-232-RG")
+
+    def test_autres_pays(self):
+        from .immatriculation import valider_immatriculation as v
+        cas = {
+            ("ab12345", "Norvège"): "AB 12345", ("ca1234ab", "Bulgarie"): "CA 1234 AB",
+            ("191D12345", "Irlande"): "191-D-12345", ("ABC12A", "Suède"): "ABC 12A",
+            ("ab12345", "Danemark"): "AB 12 345", ("1AB2345", "Tchéquie"): "1AB 2345",
+            ("ZG1234AB", "Croatie"): "ZG 1234-AB", ("B123ABC", "Roumanie"): "B 123 ABC",
+            ("AB1234", "Royaume-Uni"): "AB 1234", ("AB12CDE", "Royaume-Uni"): "AB12 CDE",
+            ("AA AA 123", "Hongrie"): "AA AA-123",
+        }
+        for (saisie, pays), attendu in cas.items():
+            self.assertEqual(v(saisie, pays), attendu, pays)
+
+    def test_plaque_personnalisee(self):
+        from django.core.exceptions import ValidationError
+        from .immatriculation import valider_immatriculation as v
+        self.assertEqual(v("1pierre", "Belgique", perso=True), "1-PIERRE")
+        self.assertEqual(v("p 1 erre", "Belgique", perso=True), "P-1-ERRE")
+        self.assertEqual(v("PHILIPPE", "Belgique", perso=True), "PHILIPPE")
+        for invalide in ("12345", "PHILIPPE1"):          # chiffres seuls ; plus de 8 caractères
+            with self.assertRaises(ValidationError):
+                v(invalide, "Belgique", perso=True)
+        self.assertEqual(v("papa 1", "France", perso=True), "PAPA 1")
+        with self.assertRaises(ValidationError):            # format inconnu sans la case « personnalisée »
+            v("PAPA1", "France")
+
+    def test_regles_transmises_au_navigateur(self):
+        from .immatriculation import FORMATS, regles_par_pays
+        r = regles_par_pays()
+        self.assertEqual(set(r), set(FORMATS))
+        self.assertEqual(r["Belgique"][0][2], "{0}-{1}-{2}")

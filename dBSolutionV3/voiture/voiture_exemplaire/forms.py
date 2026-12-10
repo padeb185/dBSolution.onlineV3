@@ -2,7 +2,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 from .models import VoitureExemplaire
 from .utils_vin import VinDecoderService
-from .immatriculation import exemples_par_pays, valider_immatriculation
+from .immatriculation import exemples_par_pays, regles_par_pays, valider_immatriculation
 import json
 
 INVALID_VIN_CHARS = set("IOQ")
@@ -53,13 +53,22 @@ class VoitureExemplaireForm(forms.ModelForm):
         label=_("Date de mise en circulation")
     )
 
+    # Plaque personnalisée (tous pays) : combinaison choisie, hors des formats officiels du pays
+    plaque_personnalisee = forms.BooleanField(
+        required=False,
+        label=_("Plaque personnalisée"),
+        help_text=_("Combinaison choisie par le propriétaire. Belgique : 8 caractères maximum, tirets compris, "
+                    "au moins une lettre (1-PIERRE)."),
+    )
+
     class Meta:
         model = VoitureExemplaire
         fields = (
             "voiture_marque",
             "voiture_modele",
-            "immatriculation",
             "pays",
+            "immatriculation",
+            "plaque_personnalisee",
             "etat_us",
             "comte_us",
             "region_plaque",
@@ -171,7 +180,14 @@ class VoitureExemplaireForm(forms.ModelForm):
 
         # Aide à la saisie : formats de plaque acceptés par pays (lu par le JS du template)
         if "immatriculation" in self.fields:
+            # Fiche existante dont la plaque ne suit aucun format du pays : case « personnalisée » cochée
+            if self.instance.pk and self.instance.immatriculation and not self.is_bound:
+                try:
+                    valider_immatriculation(self.instance.immatriculation, self.instance.pays)
+                except forms.ValidationError:
+                    self.fields["plaque_personnalisee"].initial = True
             self.fields["immatriculation"].widget.attrs.update({
+                "data-regles": json.dumps(regles_par_pays(), ensure_ascii=False),
                 "data-formats": json.dumps(exemples_par_pays(), ensure_ascii=False),
                 "style": "text-transform:uppercase",
                 "autocomplete": "off",
@@ -237,6 +253,7 @@ class VoitureExemplaireForm(forms.ModelForm):
         if not immat:
             return
         pays = cleaned_data.get("pays")
+        perso = bool(cleaned_data.get("plaque_personnalisee"))
         inchange = (
             self.instance.pk
             and immat == self.instance.immatriculation
@@ -245,7 +262,7 @@ class VoitureExemplaireForm(forms.ModelForm):
         if inchange:
             return
         try:
-            cleaned_data["immatriculation"] = valider_immatriculation(immat, pays)
+            cleaned_data["immatriculation"] = valider_immatriculation(immat, pays, perso=perso)
         except forms.ValidationError as e:
             self.add_error("immatriculation", e)
 
