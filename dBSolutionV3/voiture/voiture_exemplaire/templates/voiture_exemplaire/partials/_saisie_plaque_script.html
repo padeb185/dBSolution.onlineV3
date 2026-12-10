@@ -1,0 +1,108 @@
+{% load i18n %}
+<script>
+/*
+ * Saisie de la plaque : pays choisi d'abord, puis la plaque tapée sans séparateurs est mise au format du pays
+ * (1EJH814 → 1-EJH-814 en Belgique, HT3251 → HT 3251 au Luxembourg, AB232RG → AB-232-RG en France…).
+ * Mêmes règles que voiture_exemplaire/immatriculation.py (regex transmises par le formulaire : data-regles).
+ * Aperçu pendant la frappe ; la plaque est réécrite en quittant le champ et à l'enregistrement.
+ */
+document.addEventListener("DOMContentLoaded", function () {
+    const immat = document.getElementById("id_immatriculation");
+    const pays = document.getElementById("id_pays");
+    const aide = document.getElementById("aide-immatriculation");
+    const apercu = document.getElementById("apercu-immatriculation");
+    const perso = document.getElementById("id_plaque_personnalisee");
+    if (!immat || !pays) return;
+    let formats = {}, regles = {};
+    try { formats = JSON.parse(immat.dataset.formats || "{}"); } catch (e) {}
+    try { regles = JSON.parse(immat.dataset.regles || "{}"); } catch (e) {}
+    const T = {
+        acceptes: "{% trans 'Formats acceptés' as t %}{{ t|escapejs }}",
+        libre: "{% trans 'Lettres, chiffres, espaces et tirets (12 caractères max.)' as t %}{{ t|escapejs }}",
+        perso: "{% trans 'Plaque personnalisée' as t %}{{ t|escapejs }}",
+        persoBe: "{% trans 'Belgique : 8 caractères maximum, tirets compris, au moins une lettre (1-PIERRE).' as t %}{{ t|escapejs }}",
+        inconnu: "{% trans 'Format non reconnu pour ce pays : vérifiez la plaque ou cochez « Plaque personnalisée ».' as t %}{{ t|escapejs }}",
+        persoInvalide: "{% trans 'Plaque personnalisée belge : au moins une lettre, 8 caractères maximum tirets compris.' as t %}{{ t|escapejs }}"
+    };
+    const GREC = {"Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I", "Κ": "K", "Μ": "M", "Ν": "N",
+                  "Ο": "O", "Ρ": "P", "Τ": "T", "Υ": "Y", "Χ": "X"};
+    const compiles = {};
+    function regexDe(source) {
+        if (!(source in compiles)) {
+            try { compiles[source] = new RegExp(source); } catch (e) { compiles[source] = null; }
+        }
+        return compiles[source];
+    }
+    function normaliser(v) {
+        return (v || "").trim().toUpperCase().replace(/[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ]/g, c => GREC[c])
+            .replace(/[\s\-‐-―._·/]+/g, " ").trim();
+    }
+    function generique(v) {
+        return (v || "").trim().toUpperCase().replace(/[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ]/g, c => GREC[c])
+            .replace(/\s+/g, " ").replace(/[‐-―._·/]/g, "-").replace(/ ?- ?/g, "-")
+            .replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
+    }
+    // {valeur, libelle} au format du pays, ou null si aucun format ne correspond
+    function formater(valeur) {
+        const saisie = normaliser(valeur);
+        if (!saisie) return null;
+        if (perso && perso.checked) {
+            if (pays.value === "Belgique") {
+                const groupes = saisie.match(/[A-Z]+|\d+/g) || [];
+                const r = groupes.join("-");
+                if (!groupes.length || /[^A-Z0-9 ]/.test(saisie) || !/[A-Z]/.test(r) || r.length > 8) return null;
+                return {valeur: r, libelle: T.perso};
+            }
+            return {valeur: generique(valeur), libelle: T.perso};
+        }
+        const liste = regles[pays.value];
+        if (!liste || !liste.length) return {valeur: generique(valeur), libelle: ""};
+        for (const [libelle, source, gabarit] of liste) {
+            const rx = regexDe(source);
+            const m = rx ? saisie.match(rx) : null;
+            if (m) return {valeur: gabarit.replace(/\{(\d+)\}/g, (_x, i) => m[+i + 1] || ""), libelle: libelle};
+        }
+        return null;
+    }
+    function majAide() {
+        if (!aide) return;
+        const liste = formats[pays.value];
+        let texte = liste && liste.length ? T.acceptes + " : " + liste.join(" · ") : T.libre;
+        if (perso && perso.checked) texte = T.perso + (pays.value === "Belgique" ? " – " + T.persoBe : "");
+        aide.textContent = texte;
+        const m = liste && liste.length ? liste[0].match(/\(([^)]*)\)/) : null;
+        immat.placeholder = perso && perso.checked ? "" : (m ? m[1].split(",")[0] : "");
+    }
+    function majApercu() {
+        if (!apercu) return;
+        const brut = immat.value.trim();
+        if (!brut) { apercu.classList.add("hidden"); return; }
+        const r = formater(brut);
+        apercu.classList.remove("hidden");
+        if (r) {
+            apercu.className = "text-sm text-green-700 font-semibold mt-1";
+            apercu.textContent = "→ " + r.valeur + (r.libelle ? "  (" + r.libelle + ")" : "");
+        } else {
+            apercu.className = "text-sm text-orange-700 mt-1";
+            apercu.textContent = perso && perso.checked && pays.value === "Belgique" ? T.persoInvalide : T.inconnu;
+        }
+    }
+    function appliquer() {
+        const r = formater(immat.value);
+        if (r && r.valeur.length <= 12) immat.value = r.valeur;
+        majApercu();
+    }
+    immat.addEventListener("input", function () {
+        const pos = immat.selectionStart;
+        immat.value = immat.value.toUpperCase();
+        immat.setSelectionRange(pos, pos);
+        majApercu();
+    });
+    immat.addEventListener("blur", appliquer);
+    pays.addEventListener("change", function () { majAide(); appliquer(); });
+    if (perso) perso.addEventListener("change", function () { majAide(); appliquer(); });
+    if (immat.form) immat.form.addEventListener("submit", appliquer);
+    majAide();
+    majApercu();
+});
+</script>
