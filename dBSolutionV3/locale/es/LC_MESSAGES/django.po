@@ -90502,3 +90502,116 @@ msgstr "Elija el neumático o indique su medida."
 #: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
 msgid "aucun pneu enregistré sur cet essieu"
 msgstr "ningún neumático registrado en este eje"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Au déclenchement du témoin (électrique)"
+msgstr "Al encenderse el testigo (eléctrico)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Témoin d'entretien allumé le"
+msgstr "Testigo de mantenimiento encendido desde"
+
+#: voiture/voiture_exemplaire/models.py
+msgid ""
+"Entretien au témoin : date d'allumage du témoin d'entretien au tableau de "
+"bord."
+msgstr ""
+"Mantenimiento al testigo: fecha en que se encendió el testigo de "
+"mantenimiento en el salpicadero."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/alertes_km.html
+#, python-format
+msgid "Témoin d'entretien allumé depuis le %(date)s : entretien à faire"
+msgstr ""
+"Testigo de mantenimiento encendido desde el %(date)s: mantenimiento "
+"pendiente"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "au déclenchement du témoin"
+msgstr "al encenderse el testigo"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "allumage du témoin"
+msgstr "encendido del testigo"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Éteindre le témoin (entretien fait ailleurs)"
+msgstr "Apagar el testigo (mantenimiento hecho en otro lugar)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Témoin allumé le"
+msgstr "Testigo encendido desde"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Signaler le témoin d'entretien allumé"
+msgstr "Señalar el testigo de mantenimiento encendido"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Le témoin s'éteint automatiquement à l'enregistrement d'un entretien."
+msgstr "El testigo se apaga automáticamente al registrar un mantenimiento."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien éteint."
+msgstr "Testigo de mantenimiento apagado."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien allumé : entretien à prévoir."
+msgstr "Testigo de mantenimiento encendido: mantenimiento a planificar."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Moteur électrique : entretien du véhicule au déclenchement du témoin."
+msgstr "Motor eléctrico: mantenimiento del vehículo al encenderse el testigo."
+
+#: voiture/voiture_vente/forms.py
+msgid "Registre national"
+msgstr "Registro nacional"
+
+#: voiture/voiture_vente/forms.py
+msgid "Permis de conduire"
+msgstr "Permiso de conducir"
+
+#: voiture/voiture_vente/forms.py
+msgid "N° de TVA"
+msgstr "N.º de IVA"
+
+#: voiture/voiture_vente/forms.py
+msgid "N° d'entreprise"
+msgstr "N.º de empresa"
+
+#: voiture/voiture_vente/forms.py
+msgid "Peppol"
+msgstr "Peppol"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid ""
+"Choisissez le manufacturier, puis le nom et la taille : la liste des pneus "
+"se filtre. Option vide : même référence que les pneus montés."
+msgstr ""
+"Elija el fabricante, luego el nombre y la medida: la lista de neumáticos se "
+"filtra. Opción vacía: misma referencia que los neumáticos montados."
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Garder la même référence que le train actuel —"
+msgstr "— Mantener la misma referencia que el tren actual —"
+
+#: voiture/voiture_pneus/services_trains.py
+#, python-format
+msgid "— Garder la même référence (%(pneu)s) —"
+msgstr "— Mantener la misma referencia (%(pneu)s) —"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Tous —"
+msgstr "— Todos —"
+
+#: voiture/voiture_vente/models.py
+msgid "an(s)"
+msgstr "año(s)"
+
+#: voiture/voiture_vente/models.py
+msgid "Unité de la garantie"
+msgstr "Unidad de la garantía"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html
+#, python-format
+msgid "Garantie commerciale : %(g)s."
+msgstr "Garantía comercial: %(g)s."

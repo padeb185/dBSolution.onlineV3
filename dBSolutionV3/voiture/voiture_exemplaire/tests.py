@@ -170,3 +170,33 @@ class SaisiePlaqueTests(_SimpleTestCase):
         r = regles_par_pays()
         self.assertEqual(set(r), set(FORMATS))
         self.assertEqual(r["Belgique"][0][2], "{0}-{1}-{2}")
+
+
+class EntretienTemoinTests(_SimpleTestCase):
+    """Voitures électriques : entretien au déclenchement du témoin (et non au kilométrage)."""
+
+    def test_intervalle_valide_ne_propose_jamais_le_temoin(self):
+        from .models import KilometresEntretien, intervalle_entretien_valide, intervalle_moteur
+        from types import SimpleNamespace
+        self.assertEqual(intervalle_entretien_valide(2000), 5000)
+        self.assertEqual(intervalle_entretien_valide(31000), 30000)
+        self.assertEqual(intervalle_moteur(SimpleNamespace(type_moteur="ELEC", carburant="ELEC",
+                                                           intervalle_km_entretien=30000)), KilometresEntretien.TEMOIN)
+        self.assertEqual(intervalle_moteur(SimpleNamespace(type_moteur="TURBO", carburant="ESS",
+                                                           intervalle_km_entretien=14500)), 15000)
+
+    def test_alerte_au_temoin(self):
+        from datetime import date
+        from unittest import mock
+        from .models import KilometresEntretien, VoitureExemplaire
+        ex = VoitureExemplaire(kilometres_entretien=KilometresEntretien.TEMOIN, kilometres_chassis=90000,
+                               kilometres_moteur=90000)
+        with mock.patch.object(VoitureExemplaire, "premier_entretien_fait", new=True), \
+                mock.patch.object(VoitureExemplaire, "km_rodage_effectue", new=None):
+            self.assertTrue(ex.entretien_au_temoin)
+            self.assertIsNone(ex.alerte_entretien)            # 90 000 km mais témoin éteint : pas d'alerte
+            self.assertIsNone(ex.prochain_entretien_km)
+            ex.temoin_entretien_le = date(2026, 12, 1)
+            self.assertEqual(ex.alerte_entretien["temoin"], date(2026, 12, 1))
+            ex.kilometres_entretien = 15000                      # intervalle kilométrique : comportement inchangé
+            self.assertIsNotNone(ex.alerte_entretien)

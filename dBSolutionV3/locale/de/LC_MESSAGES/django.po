@@ -90605,3 +90605,115 @@ msgstr "Wählen Sie den Reifen oder geben Sie seine Größe an."
 #: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
 msgid "aucun pneu enregistré sur cet essieu"
 msgstr "kein Reifen auf dieser Achse erfasst"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Au déclenchement du témoin (électrique)"
+msgstr "Beim Aufleuchten der Kontrollleuchte (elektrisch)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Témoin d'entretien allumé le"
+msgstr "Serviceleuchte an seit"
+
+#: voiture/voiture_exemplaire/models.py
+msgid ""
+"Entretien au témoin : date d'allumage du témoin d'entretien au tableau de "
+"bord."
+msgstr ""
+"Wartung nach Kontrollleuchte: Datum, an dem die Serviceleuchte im "
+"Armaturenbrett aufleuchtete."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/alertes_km.html
+#, python-format
+msgid "Témoin d'entretien allumé depuis le %(date)s : entretien à faire"
+msgstr "Serviceleuchte an seit %(date)s: Wartung fällig"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "au déclenchement du témoin"
+msgstr "beim Aufleuchten der Kontrollleuchte"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "allumage du témoin"
+msgstr "Kontrollleuchte leuchtet auf"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Éteindre le témoin (entretien fait ailleurs)"
+msgstr "Kontrollleuchte ausschalten (Wartung anderswo durchgeführt)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Témoin allumé le"
+msgstr "Kontrollleuchte an seit"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Signaler le témoin d'entretien allumé"
+msgstr "Serviceleuchte melden"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Le témoin s'éteint automatiquement à l'enregistrement d'un entretien."
+msgstr "Die Kontrollleuchte erlischt automatisch beim Erfassen einer Wartung."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien éteint."
+msgstr "Serviceleuchte ausgeschaltet."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien allumé : entretien à prévoir."
+msgstr "Serviceleuchte an: Wartung einplanen."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Moteur électrique : entretien du véhicule au déclenchement du témoin."
+msgstr ""
+"Elektromotor: Wartung des Fahrzeugs beim Aufleuchten der Kontrollleuchte."
+
+#: voiture/voiture_vente/forms.py
+msgid "Registre national"
+msgstr "Nationalregisternummer"
+
+#: voiture/voiture_vente/forms.py
+msgid "Permis de conduire"
+msgstr "Führerschein"
+
+#: voiture/voiture_vente/forms.py
+msgid "N° de TVA"
+msgstr "USt-IdNr."
+
+#: voiture/voiture_vente/forms.py
+msgid "N° d'entreprise"
+msgstr "Unternehmensnr."
+
+#: voiture/voiture_vente/forms.py
+msgid "Peppol"
+msgstr "Peppol"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid ""
+"Choisissez le manufacturier, puis le nom et la taille : la liste des pneus "
+"se filtre. Option vide : même référence que les pneus montés."
+msgstr ""
+"Wählen Sie den Hersteller, dann Namen und Größe: Die Reifenliste wird "
+"gefiltert. Leere Option: gleiche Referenz wie die montierten Reifen."
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Garder la même référence que le train actuel —"
+msgstr "— Gleiche Referenz wie der aktuelle Satz behalten —"
+
+#: voiture/voiture_pneus/services_trains.py
+#, python-format
+msgid "— Garder la même référence (%(pneu)s) —"
+msgstr "— Gleiche Referenz behalten (%(pneu)s) —"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Tous —"
+msgstr "— Alle —"
+
+#: voiture/voiture_vente/models.py
+msgid "an(s)"
+msgstr "Jahr(e)"
+
+#: voiture/voiture_vente/models.py
+msgid "Unité de la garantie"
+msgstr "Garantieeinheit"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html
+#, python-format
+msgid "Garantie commerciale : %(g)s."
+msgstr "Händlergarantie: %(g)s."

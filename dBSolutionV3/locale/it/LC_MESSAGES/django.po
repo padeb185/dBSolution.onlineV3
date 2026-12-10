@@ -90512,3 +90512,115 @@ msgstr "Scegliete il pneumatico o indicatene la misura."
 #: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
 msgid "aucun pneu enregistré sur cet essieu"
 msgstr "nessun pneumatico registrato su questo asse"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Au déclenchement du témoin (électrique)"
+msgstr "All'accensione della spia (elettrico)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Témoin d'entretien allumé le"
+msgstr "Spia di manutenzione accesa dal"
+
+#: voiture/voiture_exemplaire/models.py
+msgid ""
+"Entretien au témoin : date d'allumage du témoin d'entretien au tableau de "
+"bord."
+msgstr ""
+"Manutenzione alla spia: data di accensione della spia di manutenzione sul "
+"cruscotto."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/alertes_km.html
+#, python-format
+msgid "Témoin d'entretien allumé depuis le %(date)s : entretien à faire"
+msgstr "Spia di manutenzione accesa dal %(date)s: manutenzione da fare"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "au déclenchement du témoin"
+msgstr "all'accensione della spia"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "allumage du témoin"
+msgstr "accensione della spia"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Éteindre le témoin (entretien fait ailleurs)"
+msgstr "Spegnere la spia (manutenzione fatta altrove)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Témoin allumé le"
+msgstr "Spia accesa dal"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Signaler le témoin d'entretien allumé"
+msgstr "Segnala la spia di manutenzione accesa"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Le témoin s'éteint automatiquement à l'enregistrement d'un entretien."
+msgstr ""
+"La spia si spegne automaticamente alla registrazione di una manutenzione."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien éteint."
+msgstr "Spia di manutenzione spenta."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien allumé : entretien à prévoir."
+msgstr "Spia di manutenzione accesa: manutenzione da pianificare."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Moteur électrique : entretien du véhicule au déclenchement du témoin."
+msgstr "Motore elettrico: manutenzione del veicolo all'accensione della spia."
+
+#: voiture/voiture_vente/forms.py
+msgid "Registre national"
+msgstr "Registro nazionale"
+
+#: voiture/voiture_vente/forms.py
+msgid "Permis de conduire"
+msgstr "Patente di guida"
+
+#: voiture/voiture_vente/forms.py
+msgid "N° de TVA"
+msgstr "Partita IVA"
+
+#: voiture/voiture_vente/forms.py
+msgid "N° d'entreprise"
+msgstr "N. d'impresa"
+
+#: voiture/voiture_vente/forms.py
+msgid "Peppol"
+msgstr "Peppol"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid ""
+"Choisissez le manufacturier, puis le nom et la taille : la liste des pneus "
+"se filtre. Option vide : même référence que les pneus montés."
+msgstr ""
+"Scegliete il produttore, poi il nome e la misura: l'elenco dei pneumatici si"
+" filtra. Opzione vuota: stesso riferimento dei pneumatici montati."
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Garder la même référence que le train actuel —"
+msgstr "— Mantieni lo stesso riferimento del treno attuale —"
+
+#: voiture/voiture_pneus/services_trains.py
+#, python-format
+msgid "— Garder la même référence (%(pneu)s) —"
+msgstr "— Mantieni lo stesso riferimento (%(pneu)s) —"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Tous —"
+msgstr "— Tutti —"
+
+#: voiture/voiture_vente/models.py
+msgid "an(s)"
+msgstr "anno/i"
+
+#: voiture/voiture_vente/models.py
+msgid "Unité de la garantie"
+msgstr "Unità della garanzia"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html
+#, python-format
+msgid "Garantie commerciale : %(g)s."
+msgstr "Garanzia commerciale: %(g)s."

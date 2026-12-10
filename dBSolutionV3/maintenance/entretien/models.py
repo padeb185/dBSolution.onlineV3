@@ -1035,6 +1035,11 @@ class Entretien(TechnicienMixin, models.Model):
 
         if creation and self.voiture_exemplaire_id:
             compter_entretiens(self.voiture_exemplaire_id, self.voiture_exemplaire)
+            # Entretien au témoin (voiture électrique) : l'entretien fait éteint le témoin
+            if self.type_entretien in (TypeEntretien.PETIT, TypeEntretien.GRAND, TypeEntretien.COMPLET):
+                from voiture.voiture_exemplaire.models import VoitureExemplaire
+                VoitureExemplaire.objects.filter(pk=self.voiture_exemplaire_id).update(temoin_entretien_le=None)
+                self.voiture_exemplaire.temoin_entretien_le = None
 
     def delete(self, *args, **kwargs):
         exemplaire_id = self.voiture_exemplaire_id

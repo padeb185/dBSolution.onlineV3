@@ -19,6 +19,7 @@ urlpatterns = [
     path('exemplaire/<uuid:exemplaire_id>/', voiture_exemplaire_detail, name='voiture_exemplaire_detail'),
 
     path('exemplaire/<uuid:exemplaire_id>/modifier/', modifier_exemplaire, name='modifier_exemplaire'),
+    path('exemplaire/<uuid:exemplaire_id>/temoin-entretien/', views.temoin_entretien, name='temoin_entretien'),
 
     path('autocomplete-moteur/', moteur_autocomplete, name='moteur_autocomplete'),
 

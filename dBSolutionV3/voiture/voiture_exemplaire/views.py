@@ -20,6 +20,7 @@ from ..voiture_pneus.models import VoiturePneus, TrainPneus
 from ..voiture_pneus import services_trains as trains_services
 from django.db.models import Q
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 from django.utils.dateparse import parse_date
 from django.db.models.deletion import ProtectedError
 
@@ -401,13 +402,16 @@ def lier_moteur_exemplaire(request, exemplaire_id):
             premier_moteur = not exemplaire.moteurs.exists()
             moteur.voitures_exemplaires.add(exemplaire)
             # Premier moteur lié : l'intervalle d'entretien du véhicule suit celui du moteur
-            from .models import intervalle_entretien_valide
-            intervalle = intervalle_entretien_valide(moteur.intervalle_km_entretien)
-            if premier_moteur and intervalle and intervalle != exemplaire.kilometres_entretien:
+            from .models import KilometresEntretien, intervalle_moteur
+            intervalle = intervalle_moteur(moteur)
+            if premier_moteur and intervalle is not None and intervalle != exemplaire.kilometres_entretien:
                 exemplaire.kilometres_entretien = intervalle
                 exemplaire.save(update_fields=["kilometres_entretien"])
-                messages.info(request, _("Intervalle d'entretien du véhicule réglé sur celui du moteur : %(km)s km")
-                              % {"km": f"{intervalle:,}".replace(",", " ")})
+                if intervalle == KilometresEntretien.TEMOIN:
+                    messages.info(request, _("Moteur électrique : entretien du véhicule au déclenchement du témoin."))
+                else:
+                    messages.info(request, _("Intervalle d'entretien du véhicule réglé sur celui du moteur : %(km)s km")
+                                  % {"km": f"{intervalle:,}".replace(",", " ")})
             messages.success(request, _("Le moteur a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation})
 
 
@@ -629,13 +633,35 @@ def liste_exemplaires_all(request):
     )
 
 
+@login_required
+@require_POST
+def temoin_entretien(request, exemplaire_id):
+    """Entretien au témoin : signaler le témoin d'entretien allumé (date du jour ou saisie) ou l'éteindre."""
+    from datetime import date as _date
+    from django.utils import timezone
+    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
+    if request.POST.get("action") == "eteindre":
+        exemplaire.temoin_entretien_le = None
+        messages.success(request, _("Témoin d'entretien éteint."))
+    else:
+        try:
+            jour = _date.fromisoformat(request.POST.get("date") or "")
+        except ValueError:
+            jour = timezone.localdate()
+        exemplaire.temoin_entretien_le = min(jour, timezone.localdate())
+        messages.warning(request, _("Témoin d'entretien allumé : entretien à prévoir."))
+    exemplaire.save(update_fields=["temoin_entretien_le"])
+    return redirect("voiture_exemplaire:voiture_exemplaire_detail", exemplaire_id=exemplaire.pk)
+
+
 def _intervalle_propose(modele):
-    """Intervalle d'entretien proposé d'après le(s) moteur(s) du modèle (le plus fréquent), sinon None."""
+    """Intervalle d'entretien proposé d'après le(s) moteur(s) du modèle (le plus fréquent) : au témoin (0)
+    pour un modèle électrique, sinon None si inconnu."""
     from collections import Counter
-    from .models import intervalle_entretien_valide
+    from .models import intervalle_moteur
     intervalles = Counter(
-        intervalle_entretien_valide(km) for km in
-        MoteurVoiture.objects.filter(voitures_modeles=modele).values_list("intervalle_km_entretien", flat=True) if km
+        i for i in (intervalle_moteur(m) for m in MoteurVoiture.objects.filter(voitures_modeles=modele)
+                    .only("type_moteur", "carburant", "intervalle_km_entretien")) if i is not None
     )
     return intervalles.most_common(1)[0][0] if intervalles else None
 
@@ -657,9 +683,10 @@ def _creer_exemplaire(request, form, modele):
     # Intervalle d'entretien : celui du moteur lié (si l'utilisateur n'a rien changé à la proposition)
     moteurs = list(instance.moteurs.all()[:2])
     if len(moteurs) == 1:
-        from .models import intervalle_entretien_valide
-        intervalle = intervalle_entretien_valide(moteurs[0].intervalle_km_entretien)
-        if intervalle and "kilometres_entretien" not in form.changed_data and intervalle != instance.kilometres_entretien:
+        from .models import intervalle_moteur
+        intervalle = intervalle_moteur(moteurs[0])
+        if intervalle is not None and "kilometres_entretien" not in form.changed_data \
+                and intervalle != instance.kilometres_entretien:
             instance.kilometres_entretien = intervalle
             instance.save(update_fields=["kilometres_entretien"])
 
@@ -684,7 +711,7 @@ def ajouter_exemplaire_all(request, modele_id):
     else:
         initial = {"voiture_marque": marque, "voiture_modele": modele}
         intervalle = _intervalle_propose(modele)
-        if intervalle:
+        if intervalle is not None:
             initial["kilometres_entretien"] = intervalle
         form = VoitureExemplaireForm(user=request.user, initial=initial, modele=modele)
 
@@ -719,7 +746,7 @@ def ajouter_exemplaire(request):
         if modele_choisi:
             initial = {"voiture_marque": modele_choisi.voiture_marque, "voiture_modele": modele_choisi}
             intervalle = _intervalle_propose(modele_choisi)
-            if intervalle:
+            if intervalle is not None:
                 initial["kilometres_entretien"] = intervalle
         form = VoitureExemplaireForm(user=request.user, initial=initial, cascade=True)
 

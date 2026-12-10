@@ -76,6 +76,8 @@ class KilometresRodage(models.IntegerChoices):
     KM_5000 = 5000, _("5000 km")
 
 class KilometresEntretien(models.IntegerChoices):
+    # Voitures électriques (et véhicules à entretien variable) : entretien quand le témoin s'allume
+    TEMOIN = 0, _("Au déclenchement du témoin (électrique)")
     KM_5000 = 5000, _("5000 km")
     KM_6000 = 6000, _("6000 km")
     KM_7000 = 7000, _("7000 km")
@@ -92,10 +94,22 @@ class KilometresEntretien(models.IntegerChoices):
 
 
 def intervalle_entretien_valide(km):
-    """Intervalle d'entretien d'un moteur ramené au choix le plus proche (None si inconnu)."""
+    """Intervalle d'entretien d'un moteur ramené au choix kilométrique le plus proche (None si inconnu)."""
     if not km:
         return None
-    return min(KilometresEntretien.values, key=lambda v: abs(v - km))
+    return min((v for v in KilometresEntretien.values if v), key=lambda v: abs(v - km))
+
+
+def moteur_electrique(moteur):
+    return getattr(moteur, "type_moteur", "") == "ELEC" or getattr(moteur, "carburant", "") == "ELEC"
+
+
+def intervalle_moteur(moteur):
+    """Intervalle proposé pour un véhicule d'après son moteur : au témoin (0) pour un moteur électrique,
+    sinon l'intervalle du moteur ramené au choix le plus proche (None si inconnu)."""
+    if moteur_electrique(moteur):
+        return KilometresEntretien.TEMOIN
+    return intervalle_entretien_valide(getattr(moteur, "intervalle_km_entretien", None))
 
 
 class VoitureExemplaire(models.Model):
@@ -253,6 +267,11 @@ class VoitureExemplaire(models.Model):
         default=80000, verbose_name=_("Disques et plaquettes arrière (km)"))
 
     kilometres_dernier_entretien = models.PositiveIntegerField(default=0, null=True, blank=True)
+    # Entretien « au témoin » : date à laquelle le témoin d'entretien s'est allumé (vide : éteint).
+    # Remis à vide à l'enregistrement d'un entretien (petit, grand ou complet).
+    temoin_entretien_le = models.DateField(
+        null=True, blank=True, verbose_name=_("Témoin d'entretien allumé le"),
+        help_text=_("Entretien au témoin : date d'allumage du témoin d'entretien au tableau de bord."))
 
     # Compteurs d'entretiens (mis à jour à chaque entretien créé ou supprimé)
     nb_entretiens = models.PositiveIntegerField(default=0, editable=False, verbose_name=_("Nombre d'entretiens"))
@@ -555,8 +574,14 @@ class VoitureExemplaire(models.Model):
     INTERVALLE_ENTRETIEN_DEFAUT = 15000
 
     @property
+    def entretien_au_temoin(self):
+        """Entretien déclenché par le témoin du tableau de bord (voitures électriques) et non par un kilométrage."""
+        return self.kilometres_entretien == KilometresEntretien.TEMOIN
+
+    @property
     def intervalle_entretien(self):
-        """Intervalle d'entretien choisi sur le véhicule (kilometres_entretien), 15 000 km par défaut."""
+        """Intervalle d'entretien choisi sur le véhicule (kilometres_entretien), 15 000 km par défaut
+        (entretien au témoin : 15 000 km servent seulement d'estimation pour la prévision d'entretien)."""
         return self.kilometres_entretien or self.INTERVALLE_ENTRETIEN_DEFAUT
 
     @property
@@ -656,19 +681,27 @@ class VoitureExemplaire(models.Model):
 
     @property
     def prochain_entretien_km(self):
-        """Kilométrage châssis du prochain entretien (None si rien ne sert de référence)."""
+        """Kilométrage châssis du prochain entretien (None si rien ne sert de référence ou entretien au témoin)."""
+        if self.entretien_au_temoin:
+            return None
         ref = self.km_reference_entretien
         return None if ref is None else ref + self.intervalle_entretien
 
     @property
     def alerte_entretien(self):
         """
-        None, ou {"depasse": km, "seuil": km, "premier": bool} :
+        None, ou {"depasse": km, "seuil": km, "premier": bool} ({"temoin": date, …} pour l'entretien au témoin) :
         - rodage effectué : alerte quand km châssis > km du rodage effectué + intervalle ;
         - ensuite : km châssis > km du dernier entretien + intervalle ;
         - sans rodage ni entretien depuis le montage du moteur :
           km moteur > distance de rodage + intervalle (moteur neuf) ou > intervalle.
         """
+        if self.entretien_au_temoin:
+            # Entretien au témoin : alerte seulement quand le témoin est signalé allumé
+            if self.temoin_entretien_le:
+                return {"temoin": self.temoin_entretien_le, "depasse": 0, "seuil": None,
+                        "premier": not self.premier_entretien_fait}
+            return None
         intervalle = self.intervalle_entretien
         ref = self.km_reference_entretien
         if ref is not None:

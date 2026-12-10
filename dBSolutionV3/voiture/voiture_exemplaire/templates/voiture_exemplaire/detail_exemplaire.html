@@ -54,10 +54,32 @@
             <p><strong>{% trans "Kilométrage du dernier entretien" %}:</strong> {{ exemplaire.kilometres_dernier_entretien|milliers }} km</p>
             <p><strong>{% trans "Nombre d'entretiens" %}:</strong> {{ exemplaire.nb_entretiens }}
                ({% trans "petits" %} : {{ exemplaire.nb_petits_entretiens }} · {% trans "grands" %} : {{ exemplaire.nb_grands_entretiens }})</p>
-            <p><strong>{% trans "Intervalle d'entretien" %}:</strong> {{ exemplaire.intervalle_entretien|milliers }} km · <strong>{% trans "Kilométrage de rodage" %}:</strong> {% if exemplaire.sans_rodage %}{{ exemplaire.get_kilometres_rodage_display }}{% else %}{{ exemplaire.kilometres_rodage|milliers }} km{% endif %}</p>
+            <p><strong>{% trans "Intervalle d'entretien" %}:</strong> {% if exemplaire.entretien_au_temoin %}{% trans "au déclenchement du témoin" %}{% else %}{{ exemplaire.intervalle_entretien|milliers }} km{% endif %} · <strong>{% trans "Kilométrage de rodage" %}:</strong> {% if exemplaire.sans_rodage %}{{ exemplaire.get_kilometres_rodage_display }}{% else %}{{ exemplaire.kilometres_rodage|milliers }} km{% endif %}</p>
             <p><strong>{% trans "Rodage effectué à" %}:</strong> {% if exemplaire.km_rodage_effectue is not None %}{{ exemplaire.km_rodage_effectue|milliers }} km{% else %}—{% endif %}
-               · <strong>{% trans "Prochain entretien à" %}:</strong> {% if exemplaire.prochain_entretien_km %}{{ exemplaire.prochain_entretien_km|milliers }} km{% else %}—{% endif %}</p>
+               · <strong>{% trans "Prochain entretien à" %}:</strong> {% if exemplaire.entretien_au_temoin %}{% trans "allumage du témoin" %}{% elif exemplaire.prochain_entretien_km %}{{ exemplaire.prochain_entretien_km|milliers }} km{% else %}—{% endif %}</p>
             {% include "voiture_exemplaire/partials/alertes_km.html" with ex=exemplaire %}
+            {% if exemplaire.entretien_au_temoin %}
+            <!-- Entretien au témoin (voiture électrique) : signaler l'allumage du témoin d'entretien / l'éteindre -->
+            <form method="post" action="{% url 'voiture_exemplaire:temoin_entretien' exemplaire.id %}"
+                  class="mt-2 flex flex-wrap items-center gap-2" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                {% csrf_token %}
+                {% if exemplaire.temoin_entretien_le %}
+                    <input type="hidden" name="action" value="eteindre">
+                    <button type="submit" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-500 font-semibold">
+                        {% trans "Éteindre le témoin (entretien fait ailleurs)" %}
+                    </button>
+                {% else %}
+                    <input type="hidden" name="action" value="allumer">
+                    <label class="text-sm">{% trans "Témoin allumé le" %}
+                        <input type="date" name="date" value="{% now 'Y-m-d' %}" max="{% now 'Y-m-d' %}" class="border rounded px-2 py-1 ml-1">
+                    </label>
+                    <button type="submit" class="bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-500 font-semibold">
+                        🔧 {% trans "Signaler le témoin d'entretien allumé" %}
+                    </button>
+                {% endif %}
+            </form>
+            <p class="text-xs text-gray-500 mt-1">{% trans "Le témoin s'éteint automatiquement à l'enregistrement d'un entretien." %}</p>
+            {% endif %}
             <br>
             <p><strong>{% trans "Coté conducteur" %}:</strong> {{ exemplaire.get_cote_conduite_display }}</p>
             <br>

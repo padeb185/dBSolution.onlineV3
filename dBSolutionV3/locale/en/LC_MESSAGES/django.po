@@ -90098,3 +90098,114 @@ msgstr "Choose the tyre or enter its size."
 #: maintenance/pneus/crevaison/templates/crevaison/partials/_crevaison.html
 msgid "aucun pneu enregistré sur cet essieu"
 msgstr "no tyre recorded on this axle"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Au déclenchement du témoin (électrique)"
+msgstr "When the warning light comes on (electric)"
+
+#: voiture/voiture_exemplaire/models.py
+msgid "Témoin d'entretien allumé le"
+msgstr "Service warning light on since"
+
+#: voiture/voiture_exemplaire/models.py
+msgid ""
+"Entretien au témoin : date d'allumage du témoin d'entretien au tableau de "
+"bord."
+msgstr ""
+"Service at the warning light: date the service warning light came on on the "
+"dashboard."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/partials/alertes_km.html
+#, python-format
+msgid "Témoin d'entretien allumé depuis le %(date)s : entretien à faire"
+msgstr "Service warning light on since %(date)s: service due"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "au déclenchement du témoin"
+msgstr "when the warning light comes on"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "allumage du témoin"
+msgstr "warning light comes on"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Éteindre le témoin (entretien fait ailleurs)"
+msgstr "Turn off the warning light (service done elsewhere)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Témoin allumé le"
+msgstr "Warning light on since"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Signaler le témoin d'entretien allumé"
+msgstr "Report the service warning light on"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/detail_exemplaire.html
+msgid "Le témoin s'éteint automatiquement à l'enregistrement d'un entretien."
+msgstr "The warning light turns off automatically when a service is recorded."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien éteint."
+msgstr "Service warning light turned off."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Témoin d'entretien allumé : entretien à prévoir."
+msgstr "Service warning light on: service to be planned."
+
+#: voiture/voiture_exemplaire/views.py
+msgid "Moteur électrique : entretien du véhicule au déclenchement du témoin."
+msgstr "Electric motor: vehicle serviced when the warning light comes on."
+
+#: voiture/voiture_vente/forms.py
+msgid "Registre national"
+msgstr "National register no."
+
+#: voiture/voiture_vente/forms.py
+msgid "Permis de conduire"
+msgstr "Driving licence"
+
+#: voiture/voiture_vente/forms.py
+msgid "N° de TVA"
+msgstr "VAT no."
+
+#: voiture/voiture_vente/forms.py
+msgid "N° d'entreprise"
+msgstr "Company no."
+
+#: voiture/voiture_vente/forms.py
+msgid "Peppol"
+msgstr "Peppol"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid ""
+"Choisissez le manufacturier, puis le nom et la taille : la liste des pneus "
+"se filtre. Option vide : même référence que les pneus montés."
+msgstr ""
+"Choose the manufacturer, then the name and size: the tyre list is filtered. "
+"Empty option: same reference as the fitted tyres."
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Garder la même référence que le train actuel —"
+msgstr "— Keep the same reference as the current set —"
+
+#: voiture/voiture_pneus/services_trains.py
+#, python-format
+msgid "— Garder la même référence (%(pneu)s) —"
+msgstr "— Keep the same reference (%(pneu)s) —"
+
+#: voiture/voiture_pneus/services_trains.py
+msgid "— Tous —"
+msgstr "— All —"
+
+#: voiture/voiture_vente/models.py
+msgid "an(s)"
+msgstr "year(s)"
+
+#: voiture/voiture_vente/models.py
+msgid "Unité de la garantie"
+msgstr "Warranty unit"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html
+#, python-format
+msgid "Garantie commerciale : %(g)s."
+msgstr "Commercial warranty: %(g)s."
