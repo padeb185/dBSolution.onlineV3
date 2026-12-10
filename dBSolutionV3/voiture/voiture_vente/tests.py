@@ -147,3 +147,28 @@ class GarantieTests(SimpleTestCase):
         with mock.patch("django.db.models.Model.save"), mock.patch.object(VenteVehicule, "recalculer"):
             v.save()
         self.assertEqual(v.garantie_mois, 24)
+
+
+class ConditionsGeneralesVenteTests(SimpleTestCase):
+    """Modèles standard de conditions générales de vente de véhicules."""
+
+    def test_professionnel_par_pays(self):
+        from .cgv import texte_professionnel
+        be, fr, gb = texte_professionnel("BE"), texte_professionnel("FR"), texte_professionnel("GB")
+        self.assertIn("1649bis", be)
+        self.assertIn("15 %", be)
+        self.assertIn("L217-3", fr)
+        self.assertNotIn("1649bis", gb)
+        self.assertTrue(be.startswith("1. "))
+
+    def test_particulier(self):
+        from .cgv import texte_particulier
+        self.assertIn("Car-Pass", texte_particulier("be"))
+        self.assertIn("situation", texte_particulier("FR"))
+
+    def test_blocs(self):
+        from .cgv import blocs, texte_particulier
+        b = blocs(texte_particulier("BE"))
+        self.assertEqual(len(b), 8)
+        self.assertTrue(b[0]["titre"].startswith("1. "))
+        self.assertEqual(blocs(""), [])

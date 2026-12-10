@@ -981,6 +981,8 @@ class VenteParticulier(models.Model):
     etat_vehicule = models.TextField(_("État du véhicule / défauts connus"), blank=True)
     garantie_mois = models.PositiveSmallIntegerField(_("Garantie (mois)"), default=0)
     remarques = models.TextField(_("Remarques"), blank=True)
+    # Conditions générales de vente entre particuliers (texte type modifiable, voiture_vente/cgv.py)
+    conditions_generales = models.TextField(_("Conditions générales de vente"), blank=True)
     # Avant la vente (pour l'annulation)
     valeur_estimee_avant = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)

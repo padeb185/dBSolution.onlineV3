@@ -283,9 +283,13 @@ def pdf(request, pk, document):
     from django.template.loader import render_to_string
     from weasyprint import HTML
 
+    from .cgv import conditions_vente_pdf
+
     html = render_to_string(DOCUMENTS[document], {
         "vente": vente, "ex": vente.exemplaire, "societe": request.user.societe,
         "note_credit": document == "note-credit", "date_export": timezone.now(),
+        # Conditions générales de vente : sur la facture uniquement (pas sur la note de crédit)
+        "conditions_generales": conditions_vente_pdf(vente.societe) if document == "facture" else [],
     }, request=request)
     contenu = HTML(string=html, base_url=request.build_absolute_uri()).write_pdf()
     noms = {"facture": _("Facture"), "note-credit": _("Note_de_credit"), "cession": _("Certificat_de_cession")}

@@ -1227,6 +1227,7 @@ const traductions = <String, Map<String, String>>{
     'Prix TVAC par pneu, ordre de grandeur': 'Prijs incl. btw per band, grootteorde',
     'Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.': 'Band gekozen; geschatte prijs voor {n} banden, te corrigeren met de betaalde prijs.',
     'Pneus conseillés et prix approximatif': 'Aanbevolen banden en geschatte prijs',
+    'Conditions générales de vente': 'Algemene verkoopvoorwaarden',
   },
   'en': {
     'Gratuit': 'Free',
@@ -2454,6 +2455,7 @@ const traductions = <String, Map<String, String>>{
     'Prix TVAC par pneu, ordre de grandeur': 'Price incl. VAT per tyre, order of magnitude',
     'Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.': 'Tyre chosen; approximate price for {n} tyres, to be corrected with the price paid.',
     'Pneus conseillés et prix approximatif': 'Recommended tyres and approximate price',
+    'Conditions générales de vente': 'General terms and conditions of sale',
   },
   'de': {
     'Gratuit': 'Kostenlos',
@@ -3681,6 +3683,7 @@ const traductions = <String, Map<String, String>>{
     'Prix TVAC par pneu, ordre de grandeur': 'Preis inkl. MwSt. pro Reifen, Größenordnung',
     'Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.': 'Reifen gewählt; ungefährer Preis für {n} Reifen, mit dem bezahlten Preis zu korrigieren.',
     'Pneus conseillés et prix approximatif': 'Empfohlene Reifen und ungefährer Preis',
+    'Conditions générales de vente': 'Allgemeine Verkaufsbedingungen',
   },
   'es': {
     'Gratuit': 'Gratis',
@@ -4908,6 +4911,7 @@ const traductions = <String, Map<String, String>>{
     'Prix TVAC par pneu, ordre de grandeur': 'Precio IVA incluido por neumático, orden de magnitud',
     'Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.': 'Neumático elegido; precio aproximado para {n} neumáticos, a corregir con el precio pagado.',
     'Pneus conseillés et prix approximatif': 'Neumáticos recomendados y precio aproximado',
+    'Conditions générales de vente': 'Condiciones generales de venta',
   },
   'it': {
     'Gratuit': 'Gratuito',
@@ -6135,6 +6139,7 @@ const traductions = <String, Map<String, String>>{
     'Prix TVAC par pneu, ordre de grandeur': 'Prezzo IVA inclusa per pneumatico, ordine di grandezza',
     'Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.': 'Pneumatico scelto; prezzo indicativo per {n} pneumatici, da correggere con il prezzo pagato.',
     'Pneus conseillés et prix approximatif': 'Pneumatici consigliati e prezzo indicativo',
+    'Conditions générales de vente': 'Condizioni generali di vendita',
   },
   'el': {
     'Gratuit': 'Δωρεάν',
@@ -7362,5 +7367,6 @@ const traductions = <String, Map<String, String>>{
     'Prix TVAC par pneu, ordre de grandeur': 'Τιμή με ΦΠΑ ανά ελαστικό, τάξη μεγέθους',
     'Pneu choisi ; prix approximatif pour {n} pneus, à corriger avec le prix payé.': 'Επιλέχθηκε ελαστικό· ενδεικτική τιμή για {n} ελαστικά, προς διόρθωση με την τιμή που πληρώθηκε.',
     'Pneus conseillés et prix approximatif': 'Συνιστώμενα ελαστικά και ενδεικτική τιμή',
+    'Conditions générales de vente': 'Γενικοί όροι πώλησης',
   },
 };

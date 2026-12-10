@@ -1380,10 +1380,21 @@ def conditions_generales_view(request):
     if not (request.user.is_superuser or getattr(request.user, "role", None) == "direction"):
         return _refuser(request)
     societe = request.user.societe
+    from core.pays import pays_societe
+    from voiture.voiture_vente.cgv import texte_professionnel
+
     blocs = []
     for type_conditions, libelle in ConditionsGenerales.Type.choices:
         cg, _creee = ConditionsGenerales.objects.get_or_create(societe=societe, type_conditions=type_conditions)
-        blocs.append({"cg": cg, "libelle": libelle, "prefixe": type_conditions.lower()})
+        modele = ""
+        if type_conditions == ConditionsGenerales.Type.VENTE:
+            # Vente de véhicules : modèle standard du pays de la société, proposé tant que le texte est vide
+            modele = texte_professionnel(pays_societe(societe))
+            if _creee or (not cg.texte.strip() and not cg.modifie_par_id):
+                cg.titre = str(_("Conditions générales de vente de véhicules"))
+                cg.texte = modele
+                cg.save()
+        blocs.append({"cg": cg, "libelle": libelle, "prefixe": type_conditions.lower(), "modele": modele})
 
     if request.method == "POST":
         for b in blocs:

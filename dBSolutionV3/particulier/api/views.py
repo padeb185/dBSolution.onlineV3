@@ -313,11 +313,16 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
 
     def _reponse_vente(self, vehicule, vente):
         from .. import vente as module_vente
+        from voiture.voiture_vente.cgv import texte_particulier
+        types = texte_particulier(vehicule.pays_immatriculation)   # bouton « Rétablir le texte type »
         if vente is None:
-            return Response({"vente": None, "proposition": self._proposition_vente(vehicule)})
-        return Response({"vente": S.VenteSerializer(vente).data, **module_vente.etat(vente)})
+            return Response({"vente": None, "proposition": self._proposition_vente(vehicule),
+                             "conditions_generales_types": types})
+        return Response({"vente": S.VenteSerializer(vente).data, **module_vente.etat(vente),
+                         "conditions_generales_types": types})
 
     def _proposition_vente(self, vehicule):
+        from voiture.voiture_vente.cgv import texte_particulier
         u = self.request.user
         adresse = getattr(u, "adresse", None)
         from ..location import dernier_compte
@@ -329,7 +334,8 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
                 "kilometrage_vente": vehicule.kilometrage_actuel,
                 "montant_saisi": vehicule.valeur_estimee,
                 "doc_car_pass": (vehicule.pays_immatriculation or "").upper() == "BE",
-                "doc_ct_occasion": (vehicule.pays_immatriculation or "").upper() == "BE"}
+                "doc_ct_occasion": (vehicule.pays_immatriculation or "").upper() == "BE",
+                "conditions_generales": texte_particulier(vehicule.pays_immatriculation)}
 
     @action(detail=True, methods=["get", "put", "delete"])
     def vente(self, request, pk=None):
@@ -400,8 +406,9 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
 
     @action(detail=True, url_path="vente/pdf")
     def pdf_vente(self, request, pk=None):
-        """Certificat de cession et bon de livraison (PDF, à signer par les deux parties)."""
+        """Certificat de cession et bon de livraison (PDF, à signer par les deux parties), conditions générales."""
         from django.http import HttpResponse
+        from voiture.voiture_vente import cgv
         from django.template.loader import render_to_string
         from weasyprint import HTML
         from .. import vente as module_vente
@@ -415,7 +422,8 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
             "vente": vente, "v": vente.vehicule, "mention": module_vente.mention_legale(vente),
             "plaque": plaque_svg(vente.vehicule.immatriculation, vente.vehicule.pays_immatriculation, 28,
                                  vente.vehicule.region_plaque, vente.vehicule.comte_plaque),
-            "tva_affichee": vente.regime_tva in ("NORMAL",)})
+            "tva_affichee": vente.regime_tva in ("NORMAL",),
+            "conditions": cgv.blocs(vente.conditions_generales)})
         reponse = HttpResponse(HTML(string=html).write_pdf(), content_type="application/pdf")
         nom = f"cession_{vente.vehicule.immatriculation or vente.vehicule.marque}.pdf".replace(" ", "_")
         reponse["Content-Disposition"] = f'inline; filename="{nom}"'

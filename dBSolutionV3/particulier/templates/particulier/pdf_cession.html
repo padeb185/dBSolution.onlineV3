@@ -79,6 +79,14 @@
     {% trans "À compter de la date et de l'heure de livraison, l'acheteur est seul responsable du véhicule (assurance, infractions, immatriculation à son nom). En Belgique, la plaque d'immatriculation reste la propriété du vendeur ; l'acheteur fait immatriculer le véhicule à son nom." %}
 </div>
 
+{% if conditions %}
+<h2 style="font-size:11px;margin:10px 0 4px 0;">{% trans "Conditions générales de vente" %}</h2>
+<div class="petit" style="column-count:2;column-gap:6mm;text-align:justify;">
+{% for bloc in conditions %}<p style="margin:0 0 4px 0;">{% if bloc.titre %}<strong>{{ bloc.titre }}</strong><br>{% endif %}{{ bloc.texte|linebreaksbr }}</p>{% endfor %}
+</div>
+<p class="petit">{% trans "L'acheteur reconnaît avoir lu les conditions générales de vente ci-dessus et les accepter." %}</p>
+{% endif %}
+
 <div class="signature">
     <div><strong>{% trans "Le vendeur" %}</strong><br><span class="petit">{% trans "Date, nom et signature" %}</span></div>
     <div><strong>{% trans "L'acheteur" %}</strong><br><span class="petit">{% trans "« Lu et approuvé », date et signature" %}</span></div>

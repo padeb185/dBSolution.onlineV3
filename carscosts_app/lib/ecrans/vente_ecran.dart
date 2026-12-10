@@ -59,12 +59,13 @@ class _VenteEcranState extends State<VenteEcran> {
     'kilometrage_vente', 'vendeur_nom', 'vendeur_adresse', 'vendeur_tva', 'vendeur_compte', 'vendeur_bic',
     'acheteur_nom', 'acheteur_adresse',
     'acheteur_tva', 'acheteur_email', 'acheteur_telephone', 'montant_saisi', 'taux_tva', 'pourcentage_taxable',
-    'frais_vente', 'nombre_cles', 'etat_vehicule', 'garantie_mois', 'remarques',
+    'frais_vente', 'nombre_cles', 'etat_vehicule', 'garantie_mois', 'remarques', 'conditions_generales',
   ];
 
   final Map<String, TextEditingController> _c = {for (final n in _textes) n: TextEditingController()};
   final Map<String, dynamic> _v = {};
   Map<String, dynamic>? _etat; // vente, alertes, bilan, mention
+  String? _conditionsTypes; // texte type des conditions générales de vente (pays du véhicule)
   String? _statut;
   bool _charge = false;
   bool _envoi = false;
@@ -108,6 +109,7 @@ class _VenteEcranState extends State<VenteEcran> {
     final vente = (r['vente'] as Map?)?.cast<String, dynamic>();
     final source = vente ?? (r['proposition'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{};
     setState(() {
+      _conditionsTypes = r['conditions_generales_types']?.toString() ?? _conditionsTypes;
       for (final n in _textes) {
         final valeur = source[n];
         _c[n]!.text = n == 'kilometrage_vente' && valeur != null
@@ -145,7 +147,8 @@ class _VenteEcranState extends State<VenteEcran> {
     return {
       for (final c in const ['vendeur_nom', 'vendeur_adresse', 'vendeur_tva', 'vendeur_compte', 'vendeur_bic',
         'acheteur_nom', 'acheteur_adresse',
-        'acheteur_tva', 'acheteur_email', 'acheteur_telephone', 'etat_vehicule', 'remarques'])
+        'acheteur_tva', 'acheteur_email', 'acheteur_telephone', 'etat_vehicule', 'remarques',
+        'conditions_generales'])
         c: _c[c]!.text.trim(),
       'kilometrage_vente': km == null ? null : _u.versKm(km).round(),
       'montant_saisi': n('montant_saisi') ?? '0',
@@ -564,6 +567,18 @@ class _VenteEcranState extends State<VenteEcran> {
                 _champ('garantie_mois', t('Garantie (mois)'),
                     clavier: TextInputType.number, aide: t('0 : aucune garantie commerciale')),
                 _champ('remarques', t('Remarques'), lignes: 2),
+                _titre(t('Conditions générales de vente')),
+                _champ('conditions_generales', t('Conditions générales de vente'), lignes: 14,
+                    aide: t('Texte type modifiable. Ce n\'est pas un avis juridique : adaptez-le à votre situation.')),
+                if (!_vendue && _conditionsTypes != null)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => setState(() => _c['conditions_generales']!.text = _conditionsTypes!),
+                      icon: const Icon(Icons.restore),
+                      label: Text(t('Rétablir le texte type')),
+                    ),
+                  ),
                 const SizedBox(height: 8),
                 if (!_vendue)
                   FilledButton.tonalIcon(

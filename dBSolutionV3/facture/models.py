@@ -1073,7 +1073,7 @@ class PaiementFacture(models.Model):
 
 
 # =====================================================================
-# Conditions générales de vente (Direction) : atelier et location
+# Conditions générales de vente (Direction) : atelier, location et vente de véhicules
 # =====================================================================
 class ConditionsGenerales(models.Model):
     """Texte des conditions générales, imprimé à la fin des factures (et du bon de location)."""
@@ -1081,6 +1081,7 @@ class ConditionsGenerales(models.Model):
     class Type(models.TextChoices):
         ATELIER = "ATELIER", _("Atelier (maintenances, diagnostics, pièces)")
         LOCATION = "LOCATION", _("Location de véhicules")
+        VENTE = "VENTE", _("Vente de véhicules")
 
     societe = models.ForeignKey("societe.Societe", on_delete=models.CASCADE, related_name="conditions_generales")
     type_conditions = models.CharField(_("Type"), max_length=10, choices=Type.choices)

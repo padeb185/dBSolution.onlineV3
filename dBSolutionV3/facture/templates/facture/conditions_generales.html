@@ -10,6 +10,7 @@
     </h1>
     <p class="text-gray-600 text-sm mb-4">
         {% trans "Imprimées en dernière page des factures : conditions « atelier » pour les maintenances, diagnostics et pièces, conditions « location » pour les locations (et sur le bon de location). Une facture qui contient les deux reçoit les deux. Pas sur les notes de crédit." %}
+        {% trans "Les conditions « vente de véhicules » sont imprimées sur les factures de vente de véhicules ; un modèle standard adapté au pays de la société est proposé." %}
     </p>
     {% include "partials/messages.html" %}
 
@@ -26,6 +27,17 @@
                       class="border rounded px-3 py-2 w-full font-mono text-sm"
                       placeholder="{% trans 'Article 1 – Objet…' %}">{{ b.cg.texte }}</textarea>
             <p class="text-gray-500 text-xs mt-1">{% trans "Un paragraphe par bloc de texte ; laissez une ligne vide entre deux articles." %}</p>
+            {% if b.modele %}
+            <div style="margin-top:0.5rem;padding:0.6rem 0.8rem;border-radius:0.375rem;background:#fef3c7;color:#92400e;font-size:0.85rem;">
+                {% trans "Modèle standard : ce n'est pas un avis juridique. Faites-le vérifier et complétez les passages entre crochets [ ]." %}
+            </div>
+            {% with id_modele=b.prefixe|add:"-modele" %}{{ b.modele|json_script:id_modele }}{% endwith %}
+            {% trans "Remplacer le texte par le modèle standard ?" as question_modele %}
+            <button type="button" style="margin-top:0.5rem;padding:0.4rem 0.9rem;border-radius:0.375rem;background:#e5e7eb;font-weight:600;"
+                    onclick="if (confirm('{{ question_modele|escapejs }}')) { document.getElementById('{{ b.prefixe }}-texte').value = JSON.parse(document.getElementById('{{ b.prefixe }}-modele').textContent); }">
+                ↺ {% trans "Rétablir le modèle standard" %}
+            </button>
+            {% endif %}
             <label class="inline-flex items-center gap-2 mt-3">
                 <input type="checkbox" name="{{ b.prefixe }}-actif" {% if b.cg.actif %}checked{% endif %} class="h-5 w-5">
                 <span class="font-semibold">{% trans "Imprimer sur les factures" %}</span>

@@ -69,6 +69,9 @@
     <div class="mention petit">
         {% if vente.garantie_duree %}{% blocktrans with g=vente.garantie_libelle %}Garantie commerciale : {{ g }}.{% endblocktrans %}{% else %}{% trans "Véhicule vendu sans garantie commerciale." %}{% endif %}
         {% if vente.type_acheteur == "PARTICULIER" %}{% trans "La garantie légale de conformité s'applique conformément au droit de la consommation." %}{% endif %}
+        {% if conditions_generales %}{% trans "Les conditions générales de vente jointes en dernière page font partie de la présente vente." %}{% endif %}
     </div>
 {% endif %}
+
+{% include "facture/_conditions_generales_pdf.html" %}
 </body></html>
