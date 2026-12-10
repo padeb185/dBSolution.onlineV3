@@ -90525,3 +90525,25 @@ msgstr "Λεπτομέρειες πωλήσεων"
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html
 msgid "Valeur estimée"
 msgstr "Εκτιμώμενη αξία"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid "Véhicules de la flotte"
+msgstr "Οχήματα του στόλου"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Véhicules dont la facture de vente est émise : historique, maintenances et "
+"finances restent consultables. Une vente annulée (note de crédit) remet le "
+"véhicule dans la flotte."
+msgstr ""
+"Οχήματα με εκδοθέν τιμολόγιο πώλησης: το ιστορικό, οι συντηρήσεις και τα "
+"οικονομικά παραμένουν διαθέσιμα. Μια ακυρωμένη πώληση (πιστωτικό) επαναφέρει"
+" το όχημα στον στόλο."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Aucun véhicule vendu : un véhicule apparaît ici dès que sa facture de vente "
+"est émise."
+msgstr ""
+"Κανένα όχημα δεν έχει πωληθεί: ένα όχημα εμφανίζεται εδώ μόλις εκδοθεί το "
+"τιμολόγιο πώλησης."

@@ -90442,3 +90442,25 @@ msgstr "Detalle de las ventas"
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html
 msgid "Valeur estimée"
 msgstr "Valor estimado"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid "Véhicules de la flotte"
+msgstr "Vehículos de la flota"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Véhicules dont la facture de vente est émise : historique, maintenances et "
+"finances restent consultables. Une vente annulée (note de crédit) remet le "
+"véhicule dans la flotte."
+msgstr ""
+"Vehículos con factura de venta emitida: el historial, los mantenimientos y "
+"las finanzas siguen disponibles. Una venta anulada (nota de crédito) "
+"devuelve el vehículo a la flota."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Aucun véhicule vendu : un véhicule apparaît ici dès que sa facture de vente "
+"est émise."
+msgstr ""
+"Ningún vehículo vendido: un vehículo aparece aquí en cuanto se emite su "
+"factura de venta."

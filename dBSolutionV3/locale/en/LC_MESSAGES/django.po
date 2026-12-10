@@ -90039,3 +90039,25 @@ msgstr "Sales details"
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html
 msgid "Valeur estimée"
 msgstr "Estimated value"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid "Véhicules de la flotte"
+msgstr "Fleet vehicles"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Véhicules dont la facture de vente est émise : historique, maintenances et "
+"finances restent consultables. Une vente annulée (note de crédit) remet le "
+"véhicule dans la flotte."
+msgstr ""
+"Vehicles whose sales invoice has been issued: history, maintenance and "
+"finances remain available. A cancelled sale (credit note) puts the vehicle "
+"back in the fleet."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Aucun véhicule vendu : un véhicule apparaît ici dès que sa facture de vente "
+"est émise."
+msgstr ""
+"No vehicle sold: a vehicle appears here as soon as its sales invoice is "
+"issued."

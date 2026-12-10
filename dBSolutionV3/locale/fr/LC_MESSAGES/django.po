@@ -87495,3 +87495,25 @@ msgstr "Détail des ventes"
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html
 msgid "Valeur estimée"
 msgstr "Valeur estimée"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid "Véhicules de la flotte"
+msgstr "Véhicules de la flotte"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Véhicules dont la facture de vente est émise : historique, maintenances et "
+"finances restent consultables. Une vente annulée (note de crédit) remet le "
+"véhicule dans la flotte."
+msgstr ""
+"Véhicules dont la facture de vente est émise : historique, maintenances et "
+"finances restent consultables. Une vente annulée (note de crédit) remet le "
+"véhicule dans la flotte."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/list.html
+msgid ""
+"Aucun véhicule vendu : un véhicule apparaît ici dès que sa facture de vente "
+"est émise."
+msgstr ""
+"Aucun véhicule vendu : un véhicule apparaît ici dès que sa facture de vente "
+"est émise."
