@@ -85688,3 +85688,1549 @@ msgstr ""
 #: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html
 msgid "Surplus au-delà de l’objectif"
 msgstr ""
+
+#: core/templates/core/_avertissement_pays.html
+msgid ""
+"Paie française 2026 : cotisations URSSAF et AGIRC-ARRCO (tranches 1 et 2, "
+"CEG, CET), CSG / CRDS, réduction générale dégressive unique (RGDU), "
+"prélèvement à la source (taux personnalisé ou grille du taux neutre). "
+"Comptabilisation en PCG (641, 645, 421, 431, 437, 442). Estimation à faire "
+"valider par votre expert-comptable ou logiciel de paie (DSN)."
+msgstr ""
+"Paie française 2026 : cotisations URSSAF et AGIRC-ARRCO (tranches 1 et 2, "
+"CEG, CET), CSG / CRDS, réduction générale dégressive unique (RGDU), "
+"prélèvement à la source (taux personnalisé ou grille du taux neutre). "
+"Comptabilisation en PCG (641, 645, 421, 431, 437, 442). Estimation à faire "
+"valider par votre expert-comptable ou logiciel de paie (DSN)."
+
+#: core/templates/core/_avertissement_pays.html
+msgid ""
+"Paie britannique 2026-27 (montants en £) : PAYE selon le tax code (barème "
+"écossais avec le préfixe S, calcul Month 1), National Insurance Class 1, "
+"Class 1A, student loans, pension auto-enrolment. Comptabilisation en nominal"
+" codes (7000, 7006, 2210, 2211, 2230). Estimation à faire valider par votre "
+"accountant ou logiciel RTI."
+msgstr ""
+"Paie britannique 2026-27 (montants en £) : PAYE selon le tax code (barème "
+"écossais avec le préfixe S, calcul Month 1), National Insurance Class 1, "
+"Class 1A, student loans, pension auto-enrolment. Comptabilisation en nominal"
+" codes (7000, 7006, 2210, 2211, 2230). Estimation à faire valider par votre "
+"accountant ou logiciel RTI."
+
+#: core/templates/core/_avertissement_pays.html
+#, python-format
+msgid ""
+"Paie américaine 2026 (montants en $) : retenue fédérale (Pub. 15-T, Form "
+"W-4), Social Security et Medicare (FICA), FUTA, SUTA et retenue de l'État "
+"(%(etat)s) aux taux saisis, 401(k). Comptabilisation en US GAAP (6000, 6050,"
+" 2110, 2120, 2125). Estimation à faire valider par votre CPA ou logiciel de "
+"paie (Forms 941 / 940 / W-2)."
+msgstr ""
+"Paie américaine 2026 (montants en $) : retenue fédérale (Pub. 15-T, Form "
+"W-4), Social Security et Medicare (FICA), FUTA, SUTA et retenue de l'État "
+"(%(etat)s) aux taux saisis, 401(k). Comptabilisation en US GAAP (6000, 6050,"
+" 2110, 2120, 2125). Estimation à faire valider par votre CPA ou logiciel de "
+"paie (Forms 941 / 940 / W-2)."
+
+#: core/templates/core/_avertissement_pays.html
+#, python-format
+msgid ""
+"Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par "
+"défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Journal"
+" et balance en plan de comptes US GAAP – faites valider les écritures par "
+"votre comptable (CPA)."
+msgstr ""
+"Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par "
+"défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Journal"
+" et balance en plan de comptes US GAAP – faites valider les écritures par "
+"votre comptable (CPA)."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/forms.py
+msgid "Enregistrer ces tolérances comme données constructeur du moteur"
+msgstr "Enregistrer ces tolérances comme données constructeur du moteur"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/forms.py
+msgid ""
+"Elles seront reprises automatiquement dans les prochaines métrologies de ce "
+"moteur, sur tous les véhicules qui en sont équipés."
+msgstr ""
+"Elles seront reprises automatiquement dans les prochaines métrologies de ce "
+"moteur, sur tous les véhicules qui en sont équipés."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html
+msgid "Données constructeur reprises de"
+msgstr "Données constructeur reprises de"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html
+msgid "Vous pouvez les corriger pour cette intervention."
+msgstr "Vous pouvez les corriger pour cette intervention."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html
+#, python-format
+msgid "Aucune tolérance constructeur enregistrée pour le moteur %(m)s %(c)s."
+msgstr "Aucune tolérance constructeur enregistrée pour le moteur %(m)s %(c)s."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html
+msgid "Les saisir dans le référentiel"
+msgstr "Les saisir dans le référentiel"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html
+msgid "ou cochez la case ci-dessous après les avoir saisies ici."
+msgstr "ou cochez la case ci-dessous après les avoir saisies ici."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/views.py
+#, python-format
+msgid "Métrologie %(immat)s du %(date)s"
+msgstr "Métrologie %(immat)s du %(date)s"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/views.py
+msgid ""
+"Aucun moteur lié au véhicule : les tolérances n'ont pas été enregistrées "
+"comme données constructeur."
+msgstr ""
+"Aucun moteur lié au véhicule : les tolérances n'ont pas été enregistrées "
+"comme données constructeur."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/views.py
+msgid ""
+"Aucune tolérance saisie : rien n'a été enregistré comme donnée constructeur."
+msgstr ""
+"Aucune tolérance saisie : rien n'a été enregistré comme donnée constructeur."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/views.py
+#, python-format
+msgid "Tolérances constructeur de %(moteur)s mises à jour (%(n)s valeur(s))."
+msgstr "Tolérances constructeur de %(moteur)s mises à jour (%(n)s valeur(s))."
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Gross Wages"
+msgstr "Gross Wages"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Directors Salaries"
+msgstr "Directors Salaries"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Employers N.I."
+msgstr "Employers N.I."
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Employers Pensions"
+msgstr "Employers Pensions"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "P.A.Y.E. (HMRC)"
+msgstr "P.A.Y.E. (HMRC)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "National Insurance (HMRC)"
+msgstr "National Insurance (HMRC)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Pension Fund"
+msgstr "Pension Fund"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Net Wages"
+msgstr "Net Wages"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Bank Current Account"
+msgstr "Bank Current Account"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "A – standard"
+msgstr "A – standard"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "M – moins de 21 ans (employeur 0 % jusqu'à l'UST)"
+msgstr "M – moins de 21 ans (employeur 0 % jusqu'à l'UST)"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "H – apprenti de moins de 25 ans (employeur 0 % jusqu'à l'UST)"
+msgstr "H – apprenti de moins de 25 ans (employeur 0 % jusqu'à l'UST)"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "C – âge de la pension d'État atteint (pas de NI salarié)"
+msgstr "C – âge de la pension d'État atteint (pas de NI salarié)"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "X – non soumis (moins de 16 ans)"
+msgstr "X – non soumis (moins de 16 ans)"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "Plan 1"
+msgstr "Plan 1"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "Plan 2"
+msgstr "Plan 2"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "Plan 4 (Écosse)"
+msgstr "Plan 4 (Écosse)"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "Plan 5"
+msgstr "Plan 5"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "Net pay arrangement (déduite avant impôt)"
+msgstr "Net pay arrangement (déduite avant impôt)"
+
+#: utilisateurs/models.py utilisateurs/paie_royaume_uni.py
+msgid "Relief at source (déduite après impôt, 80 %)"
+msgstr "Relief at source (déduite après impôt, 80 %)"
+
+#: utilisateurs/paie_etats_unis.py utilisateurs/paie_royaume_uni.py
+msgid "Gross pay"
+msgstr "Gross pay"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Employer's National Insurance (Class 1 / 1A)"
+msgstr "Employer's National Insurance (Class 1 / 1A)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Employer's pension contribution"
+msgstr "Employer's pension contribution"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "PAYE income tax and student loan"
+msgstr "PAYE income tax and student loan"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "National Insurance (employee + employer)"
+msgstr "National Insurance (employee + employer)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Pension contributions (employee + employer)"
+msgstr "Pension contributions (employee + employer)"
+
+#: utilisateurs/paie_etats_unis.py utilisateurs/paie_royaume_uni.py
+msgid "Net pay"
+msgstr "Net pay"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Salaire de base (basic pay)"
+msgstr "Salaire de base (basic pay)"
+
+#: utilisateurs/paie_etats_unis.py utilisateurs/paie_royaume_uni.py
+msgid "Rémunération brute (gross pay)"
+msgstr "Rémunération brute (gross pay)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Rémunération imposable (taxable pay)"
+msgstr "Rémunération imposable (taxable pay)"
+
+#: utilisateurs/paie_etats_unis.py utilisateurs/paie_royaume_uni.py
+msgid "Net à payer (net pay)"
+msgstr "Net à payer (net pay)"
+
+#: utilisateurs/paie_etats_unis.py utilisateurs/paie_royaume_uni.py
+msgid "Payment of net pay"
+msgstr "Payment of net pay"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Heures supplémentaires (overtime)"
+msgstr "Heures supplémentaires (overtime)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Pension salarié (net pay arrangement)"
+msgstr "Pension salarié (net pay arrangement)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Avantages en nature payrollés (benefits in kind)"
+msgstr "Avantages en nature payrollés (benefits in kind)"
+
+#: utilisateurs/paie_royaume_uni.py
+#, python-format
+msgid "Income tax PAYE (tax code %(c)s%(e)s)"
+msgstr "Income tax PAYE (tax code %(c)s%(e)s)"
+
+#: utilisateurs/forms.py utilisateurs/paie_royaume_uni.py
+msgid "Remboursement de prêt étudiant"
+msgstr "Remboursement de prêt étudiant"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Pension salarié (relief at source, 80 %)"
+msgstr "Pension salarié (relief at source, 80 %)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Pension employeur"
+msgstr "Pension employeur"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Congés (holiday) : droit annuel"
+msgstr "Congés (holiday) : droit annuel"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid "Congés (holiday) : jours pris ce mois"
+msgstr "Congés (holiday) : jours pris ce mois"
+
+#: utilisateurs/paie_royaume_uni.py
+#, python-format
+msgid "National Insurance (catégorie %(c)s)"
+msgstr "National Insurance (catégorie %(c)s)"
+
+#: utilisateurs/paie_royaume_uni.py
+msgid ", Écosse"
+msgstr ", Écosse"
+
+#: utilisateurs/models.py utilisateurs/paie_france.py
+msgid "Moins de 11 salariés"
+msgstr "Moins de 11 salariés"
+
+#: utilisateurs/models.py utilisateurs/paie_france.py
+msgid "11 à 49 salariés"
+msgstr "11 à 49 salariés"
+
+#: utilisateurs/models.py utilisateurs/paie_france.py
+msgid "50 salariés et plus"
+msgstr "50 salariés et plus"
+
+#: utilisateurs/models.py
+msgid "Single ou Married filing separately"
+msgstr "Single ou Married filing separately"
+
+#: utilisateurs/models.py utilisateurs/paie_etats_unis.py
+msgid "Married filing jointly"
+msgstr "Married filing jointly"
+
+#: utilisateurs/models.py utilisateurs/paie_etats_unis.py
+msgid "Head of household"
+msgstr "Head of household"
+
+#: utilisateurs/models.py
+msgid "Particulier (application)"
+msgstr "Particulier (application)"
+
+#: utilisateurs/models.py
+msgid "Automatique (selon le pays de la société)"
+msgstr "Automatique (selon le pays de la société)"
+
+#: utilisateurs/models.py
+msgid "Métrique (km, kg, mm, bar, km/h)"
+msgstr "Métrique (km, kg, mm, bar, km/h)"
+
+#: utilisateurs/models.py
+msgid "Impérial / US (miles, livres, pouces, psi, mph)"
+msgstr "Impérial / US (miles, livres, pouces, psi, mph)"
+
+#: utilisateurs/models.py utilisateurs/templates/utilisateurs/mon_compte.html
+msgid "Système de mesure"
+msgstr "Système de mesure"
+
+#: utilisateurs/models.py
+msgid ""
+"Automatique : impérial pour une société établie aux États-Unis ; vitesses en"
+" mph au Royaume-Uni."
+msgstr ""
+"Automatique : impérial pour une société établie aux États-Unis ; vitesses en"
+" mph au Royaume-Uni."
+
+#: utilisateurs/models.py
+msgid "Détail du calcul national"
+msgstr "Détail du calcul national"
+
+#: utilisateurs/models.py
+msgid "Cadre (AGIRC-ARRCO, APEC, prévoyance 1,50 %)"
+msgstr "Cadre (AGIRC-ARRCO, APEC, prévoyance 1,50 %)"
+
+#: utilisateurs/models.py
+msgid "Effectif de l'entreprise"
+msgstr "Effectif de l'entreprise"
+
+#: utilisateurs/models.py
+msgid ""
+"FNAL, formation professionnelle, versement mobilité et coefficient de la "
+"RGDU."
+msgstr ""
+"FNAL, formation professionnelle, versement mobilité et coefficient de la "
+"RGDU."
+
+#: utilisateurs/models.py
+msgid "Taux accidents du travail (AT/MP, %)"
+msgstr "Taux accidents du travail (AT/MP, %)"
+
+#: utilisateurs/models.py
+msgid "Taux notifié par la CARSAT sur net-entreprises.fr."
+msgstr "Taux notifié par la CARSAT sur net-entreprises.fr."
+
+#: utilisateurs/models.py
+msgid "Taux de prélèvement à la source (%)"
+msgstr "Taux de prélèvement à la source (%)"
+
+#: utilisateurs/models.py
+msgid ""
+"Taux personnalisé transmis par la DGFiP (retour DSN). Vide : grille du taux "
+"neutre."
+msgstr ""
+"Taux personnalisé transmis par la DGFiP (retour DSN). Vide : grille du taux "
+"neutre."
+
+#: utilisateurs/models.py
+msgid "Versement mobilité (%, 11 salariés et plus)"
+msgstr "Versement mobilité (%, 11 salariés et plus)"
+
+#: utilisateurs/models.py
+msgid "Complémentaire santé – part salariale (mensuelle)"
+msgstr "Complémentaire santé – part salariale (mensuelle)"
+
+#: utilisateurs/models.py
+msgid "Complémentaire santé – part patronale (au moins 50 %)"
+msgstr "Complémentaire santé – part patronale (au moins 50 %)"
+
+#: utilisateurs/models.py
+msgid "Établissement en Alsace-Moselle"
+msgstr "Établissement en Alsace-Moselle"
+
+#: utilisateurs/models.py
+msgid "Appliquer la réduction générale (RGDU)"
+msgstr "Appliquer la réduction générale (RGDU)"
+
+#: utilisateurs/models.py
+msgid "Allègement des cotisations patronales jusqu'à 3 SMIC."
+msgstr "Allègement des cotisations patronales jusqu'à 3 SMIC."
+
+#: utilisateurs/models.py
+msgid "Tax code"
+msgstr "Tax code"
+
+#: utilisateurs/models.py
+msgid ""
+"Code fourni par HMRC : 1257L, BR, D0, D1, NT, 0T, K…, préfixe S (Écosse) ou "
+"C (pays de Galles)."
+msgstr ""
+"Code fourni par HMRC : 1257L, BR, D0, D1, NT, 0T, K…, préfixe S (Écosse) ou "
+"C (pays de Galles)."
+
+#: utilisateurs/models.py
+msgid "Catégorie National Insurance"
+msgstr "Catégorie National Insurance"
+
+#: utilisateurs/models.py
+msgid "Prêt étudiant (student loan)"
+msgstr "Prêt étudiant (student loan)"
+
+#: utilisateurs/models.py
+msgid "Prêt postgraduate (6 %)"
+msgstr "Prêt postgraduate (6 %)"
+
+#: utilisateurs/models.py
+msgid "Pension – cotisation salarié (%)"
+msgstr "Pension – cotisation salarié (%)"
+
+#: utilisateurs/models.py
+msgid "Pension – cotisation employeur (%)"
+msgstr "Pension – cotisation employeur (%)"
+
+#: utilisateurs/models.py
+msgid ""
+"Auto-enrolment : minimum 3 % employeur et 8 % au total sur les qualifying "
+"earnings."
+msgstr ""
+"Auto-enrolment : minimum 3 % employeur et 8 % au total sur les qualifying "
+"earnings."
+
+#: utilisateurs/models.py
+msgid "Mode de la pension"
+msgstr "Mode de la pension"
+
+#: utilisateurs/models.py
+msgid "Pension calculée sur tout le salaire"
+msgstr "Pension calculée sur tout le salaire"
+
+#: utilisateurs/models.py
+msgid "Sinon : sur les qualifying earnings (de 6 240 à 50 270 £ par an)."
+msgstr "Sinon : sur les qualifying earnings (de 6 240 à 50 270 £ par an)."
+
+#: utilisateurs/models.py
+msgid "Voiture : appropriate percentage (%)"
+msgstr "Voiture : appropriate percentage (%)"
+
+#: utilisateurs/models.py
+msgid ""
+"Pourcentage selon le CO2 (P11D). Vide : 4 % électrique, 37 % thermique."
+msgstr ""
+"Pourcentage selon le CO2 (P11D). Vide : 4 % électrique, 37 % thermique."
+
+#: utilisateurs/models.py
+msgid "Statut fiscal (Form W-4, Step 1c)"
+msgstr "Statut fiscal (Form W-4, Step 1c)"
+
+#: utilisateurs/models.py
+msgid "Form W-4 Step 2 coché (plusieurs emplois / conjoint actif)"
+msgstr "Form W-4 Step 2 coché (plusieurs emplois / conjoint actif)"
+
+#: utilisateurs/models.py
+msgid "Step 3 : crédits pour personnes à charge (annuel)"
+msgstr "Step 3 : crédits pour personnes à charge (annuel)"
+
+#: utilisateurs/models.py
+msgid "Step 4a : autres revenus (annuel)"
+msgstr "Step 4a : autres revenus (annuel)"
+
+#: utilisateurs/models.py
+msgid "Step 4b : déductions (annuel)"
+msgstr "Step 4b : déductions (annuel)"
+
+#: utilisateurs/models.py
+msgid "Step 4c : retenue supplémentaire (par paie)"
+msgstr "Step 4c : retenue supplémentaire (par paie)"
+
+#: utilisateurs/models.py
+msgid "401(k) – cotisation salarié (%, pré-impôt)"
+msgstr "401(k) – cotisation salarié (%, pré-impôt)"
+
+#: utilisateurs/models.py
+msgid "401(k) – abondement employeur (%)"
+msgstr "401(k) – abondement employeur (%)"
+
+#: utilisateurs/models.py
+msgid "Retenue d'impôt de l'État (%)"
+msgstr "Retenue d'impôt de l'État (%)"
+
+#: utilisateurs/models.py
+msgid ""
+"Taux effectif de retenue de l'État. Vide : 0 % (ex. Texas, Floride, Nevada, "
+"Washington)."
+msgstr ""
+"Taux effectif de retenue de l'État. Vide : 0 % (ex. Texas, Floride, Nevada, "
+"Washington)."
+
+#: utilisateurs/models.py
+msgid "SUTA – taux de chômage de l'État (%)"
+msgstr "SUTA – taux de chômage de l'État (%)"
+
+#: utilisateurs/models.py
+msgid "SUTA – plafond annuel par salarié"
+msgstr "SUTA – plafond annuel par salarié"
+
+#: utilisateurs/models.py
+msgid "Autres retenues fiscales (impôt d'État, prêt étudiant)"
+msgstr "Autres retenues fiscales (impôt d'État, prêt étudiant)"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Salaries"
+msgstr "Salaries"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Wages – Hourly"
+msgstr "Wages – Hourly"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Officers' Compensation"
+msgstr "Officers' Compensation"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Payroll Taxes – Employer"
+msgstr "Payroll Taxes – Employer"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Employee Benefits – 401(k) match"
+msgstr "Employee Benefits – 401(k) match"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Federal and State Income Tax Withholding"
+msgstr "Federal and State Income Tax Withholding"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "FICA Payable"
+msgstr "FICA Payable"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Federal and State Unemployment Tax Payable"
+msgstr "Federal and State Unemployment Tax Payable"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "401(k) Contributions Payable"
+msgstr "401(k) Contributions Payable"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Accrued Wages Payable"
+msgstr "Accrued Wages Payable"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Bank"
+msgstr "Bank"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Single or Married filing separately"
+msgstr "Single or Married filing separately"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Employer FICA, FUTA and SUTA"
+msgstr "Employer FICA, FUTA and SUTA"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Employer 401(k) match"
+msgstr "Employer 401(k) match"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Federal and state income tax withheld"
+msgstr "Federal and state income tax withheld"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "FICA – Social Security and Medicare (employee + employer)"
+msgstr "FICA – Social Security and Medicare (employee + employer)"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "FUTA and SUTA"
+msgstr "FUTA and SUTA"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "401(k) contributions (employee + employer)"
+msgstr "401(k) contributions (employee + employer)"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Salaire de base (regular pay)"
+msgstr "Salaire de base (regular pay)"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Salaire imposable (federal taxable wages)"
+msgstr "Salaire imposable (federal taxable wages)"
+
+#: utilisateurs/forms.py utilisateurs/paie_etats_unis.py
+msgid "Federal income tax withholding"
+msgstr "Federal income tax withholding"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Medicare"
+msgstr "Medicare"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Avantages imposables (taxable fringe benefits)"
+msgstr "Avantages imposables (taxable fringe benefits)"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "401(k) – cotisation salarié (pré-impôt)"
+msgstr "401(k) – cotisation salarié (pré-impôt)"
+
+#: utilisateurs/forms.py utilisateurs/paie_etats_unis.py
+msgid "State income tax withholding"
+msgstr "State income tax withholding"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Social Security (OASDI)"
+msgstr "Social Security (OASDI)"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "Additional Medicare tax"
+msgstr "Additional Medicare tax"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "401(k) – abondement employeur"
+msgstr "401(k) – abondement employeur"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "PTO : droit annuel"
+msgstr "PTO : droit annuel"
+
+#: utilisateurs/paie_etats_unis.py
+msgid "PTO : jours pris ce mois"
+msgstr "PTO : jours pris ce mois"
+
+#: utilisateurs/paie_etats_unis.py
+#, python-format
+msgid "Heures supplémentaires (overtime, majoration %(m)s %%)"
+msgstr "Heures supplémentaires (overtime, majoration %(m)s %%)"
+
+#: utilisateurs/forms.py
+msgid "Assiette des cotisations (brut + avantages en nature)"
+msgstr "Assiette des cotisations (brut + avantages en nature)"
+
+#: utilisateurs/forms.py
+msgid "Taux des cotisations salariales (%)"
+msgstr "Taux des cotisations salariales (%)"
+
+#: utilisateurs/forms.py
+msgid "Cotisations et contributions salariales (y c. CSG / CRDS)"
+msgstr "Cotisations et contributions salariales (y c. CSG / CRDS)"
+
+#: utilisateurs/forms.py utilisateurs/paie_france.py
+msgid "Net imposable"
+msgstr "Net imposable"
+
+#: utilisateurs/forms.py
+msgid "Taux du prélèvement à la source appliqué (%)"
+msgstr "Taux du prélèvement à la source appliqué (%)"
+
+#: utilisateurs/forms.py utilisateurs/paie_france.py utilisateurs/paie_pays.py
+msgid "Prélèvement à la source"
+msgstr "Prélèvement à la source"
+
+#: utilisateurs/forms.py
+msgid "Réduction générale dégressive unique (RGDU)"
+msgstr "Réduction générale dégressive unique (RGDU)"
+
+#: utilisateurs/forms.py utilisateurs/paie_pays.py
+msgid "Cotisations patronales (après RGDU)"
+msgstr "Cotisations patronales (après RGDU)"
+
+#: utilisateurs/forms.py
+msgid "Coût d'achat TTC du véhicule"
+msgstr "Coût d'achat TTC du véhicule"
+
+#: utilisateurs/forms.py
+msgid "Rémunération annuelle du président"
+msgstr "Rémunération annuelle du président"
+
+#: utilisateurs/forms.py
+msgid "Droit annuel aux congés payés (jours ouvrables)"
+msgstr "Droit annuel aux congés payés (jours ouvrables)"
+
+#: utilisateurs/forms.py
+msgid "Avantage en nature véhicule"
+msgstr "Avantage en nature véhicule"
+
+#: utilisateurs/forms.py
+msgid "Total des avantages en nature"
+msgstr "Total des avantages en nature"
+
+#: utilisateurs/forms.py
+msgid "Gross pay (base National Insurance)"
+msgstr "Gross pay (base National Insurance)"
+
+#: utilisateurs/forms.py
+msgid "Taux de National Insurance salarié (%)"
+msgstr "Taux de National Insurance salarié (%)"
+
+#: utilisateurs/forms.py
+msgid "National Insurance salarié"
+msgstr "National Insurance salarié"
+
+#: utilisateurs/forms.py
+msgid "Taxable pay"
+msgstr "Taxable pay"
+
+#: utilisateurs/forms.py
+msgid "Taux effectif de PAYE (%)"
+msgstr "Taux effectif de PAYE (%)"
+
+#: utilisateurs/forms.py utilisateurs/paie_pays.py
+msgid "PAYE income tax"
+msgstr "PAYE income tax"
+
+#: utilisateurs/forms.py
+msgid "Employer NI, Class 1A et pension employeur"
+msgstr "Employer NI, Class 1A et pension employeur"
+
+#: utilisateurs/forms.py
+msgid "List price (P11D)"
+msgstr "List price (P11D)"
+
+#: utilisateurs/forms.py
+msgid "Rémunération annuelle du director"
+msgstr "Rémunération annuelle du director"
+
+#: utilisateurs/forms.py
+msgid "Droit annuel aux congés (5,6 semaines)"
+msgstr "Droit annuel aux congés (5,6 semaines)"
+
+#: utilisateurs/forms.py
+msgid "Benefit in kind – voiture"
+msgstr "Benefit in kind – voiture"
+
+#: utilisateurs/forms.py
+msgid "Total des benefits in kind"
+msgstr "Total des benefits in kind"
+
+#: utilisateurs/forms.py
+msgid "Salaires soumis à la FICA"
+msgstr "Salaires soumis à la FICA"
+
+#: utilisateurs/forms.py
+msgid "Taux FICA salarié (%)"
+msgstr "Taux FICA salarié (%)"
+
+#: utilisateurs/forms.py
+msgid "FICA salarié (Social Security + Medicare)"
+msgstr "FICA salarié (Social Security + Medicare)"
+
+#: utilisateurs/forms.py
+msgid "Federal taxable wages"
+msgstr "Federal taxable wages"
+
+#: utilisateurs/forms.py
+msgid "Taux effectif de retenue fédérale (%)"
+msgstr "Taux effectif de retenue fédérale (%)"
+
+#: utilisateurs/forms.py
+msgid "Employer FICA, FUTA, SUTA et 401(k)"
+msgstr "Employer FICA, FUTA, SUTA et 401(k)"
+
+#: utilisateurs/forms.py
+msgid "Rémunération annuelle de l'officer"
+msgstr "Rémunération annuelle de l'officer"
+
+#: utilisateurs/forms.py
+msgid "Majoration des heures supplémentaires (%, FLSA : 50)"
+msgstr "Majoration des heures supplémentaires (%, FLSA : 50)"
+
+#: utilisateurs/forms.py
+msgid "PTO annuel (jours, selon contrat)"
+msgstr "PTO annuel (jours, selon contrat)"
+
+#: utilisateurs/forms.py
+msgid "Avantages imposables (mensuel)"
+msgstr "Avantages imposables (mensuel)"
+
+#: utilisateurs/forms.py
+msgid "Total des avantages imposables"
+msgstr "Total des avantages imposables"
+
+#: utilisateurs/forms.py
+msgid ""
+"Employé et ouvrier sont traités de la même façon (cadre : case ci-dessous). "
+"« Dirigeant » = président de SAS / SASU assimilé salarié : pas d'assurance "
+"chômage ni d'AGS. Le gérant majoritaire de SARL (non salarié) n'a pas de "
+"bulletin de paie."
+msgstr ""
+"Employé et ouvrier sont traités de la même façon (cadre : case ci-dessous). "
+"« Dirigeant » = président de SAS / SASU assimilé salarié : pas d'assurance "
+"chômage ni d'AGS. Le gérant majoritaire de SARL (non salarié) n'a pas de "
+"bulletin de paie."
+
+#: utilisateurs/forms.py
+msgid ""
+"« Dirigeant » = company director (National Insurance calculé ici sur une "
+"base mensuelle)."
+msgstr ""
+"« Dirigeant » = company director (National Insurance calculé ici sur une "
+"base mensuelle)."
+
+#: utilisateurs/forms.py
+msgid ""
+"« Dirigeant » = corporate officer (salarié de la corporation : FICA et "
+"retenues identiques)."
+msgstr ""
+"« Dirigeant » = corporate officer (salarié de la corporation : FICA et "
+"retenues identiques)."
+
+#: utilisateurs/forms.py
+msgid "Salarié"
+msgstr "Salarié"
+
+#: utilisateurs/forms.py
+msgid "Président de SAS / SASU (assimilé salarié)"
+msgstr "Président de SAS / SASU (assimilé salarié)"
+
+#: utilisateurs/forms.py
+msgid "Entreprise"
+msgstr "Entreprise"
+
+#: utilisateurs/forms.py
+msgid "Complémentaire santé"
+msgstr "Complémentaire santé"
+
+#: utilisateurs/forms.py
+msgid "Employee"
+msgstr "Employee"
+
+#: utilisateurs/forms.py
+msgid "Director"
+msgstr "Director"
+
+#: utilisateurs/forms.py
+msgid "PAYE et National Insurance"
+msgstr "PAYE et National Insurance"
+
+#: utilisateurs/forms.py utilisateurs/paie_pays.py
+msgid "Pension (auto-enrolment)"
+msgstr "Pension (auto-enrolment)"
+
+#: utilisateurs/forms.py
+msgid "Congés (holiday)"
+msgstr "Congés (holiday)"
+
+#: utilisateurs/forms.py
+msgid "Avantages en nature (benefits in kind, payrollés)"
+msgstr "Avantages en nature (benefits in kind, payrollés)"
+
+#: utilisateurs/forms.py
+msgid "Officer (dirigeant)"
+msgstr "Officer (dirigeant)"
+
+#: utilisateurs/forms.py
+msgid "Federal income tax (Form W-4)"
+msgstr "Federal income tax (Form W-4)"
+
+#: utilisateurs/forms.py
+msgid "État et chômage"
+msgstr "État et chômage"
+
+#: utilisateurs/forms.py
+msgid "401(k)"
+msgstr "401(k)"
+
+#: utilisateurs/forms.py
+msgid "Congés (PTO)"
+msgstr "Congés (PTO)"
+
+#: utilisateurs/forms.py
+msgid "Avantages imposables (fringe benefits)"
+msgstr "Avantages imposables (fringe benefits)"
+
+#: utilisateurs/templates/utilisateurs/paie/paie_pdf.html
+#, python-format
+msgid ""
+"Montants calculés selon les règles françaises 2026 (cotisations URSSAF et "
+"AGIRC-ARRCO, plafond mensuel de la Sécurité sociale 4 005 €, CSG / CRDS sur "
+"98,25 %% du brut, réduction générale dégressive unique, prélèvement à la "
+"source au taux personnalisé ou à la grille du taux neutre). Estimation : à "
+"faire valider par l'expert-comptable ou le logiciel de paie (DSN)."
+msgstr ""
+"Montants calculés selon les règles françaises 2026 (cotisations URSSAF et "
+"AGIRC-ARRCO, plafond mensuel de la Sécurité sociale 4 005 €, CSG / CRDS sur "
+"98,25 %% du brut, réduction générale dégressive unique, prélèvement à la "
+"source au taux personnalisé ou à la grille du taux neutre). Estimation : à "
+"faire valider par l'expert-comptable ou le logiciel de paie (DSN)."
+
+#: utilisateurs/templates/utilisateurs/paie/paie_pdf.html
+msgid ""
+"Montants calculés selon les règles britanniques de l'année fiscale 2026-27 "
+"(PAYE selon le tax code, base Month 1, National Insurance Class 1, student "
+"loans, pension auto-enrolment). Estimation : à faire valider par "
+"l'accountant ou le logiciel de paie RTI."
+msgstr ""
+"Montants calculés selon les règles britanniques de l'année fiscale 2026-27 "
+"(PAYE selon le tax code, base Month 1, National Insurance Class 1, student "
+"loans, pension auto-enrolment). Estimation : à faire valider par "
+"l'accountant ou le logiciel de paie RTI."
+
+#: utilisateurs/templates/utilisateurs/paie/paie_pdf.html
+msgid ""
+"Montants calculés selon les règles américaines 2026 (retenue fédérale – IRS "
+"Pub. 15-T, méthode du pourcentage, Form W-4 ; Social Security et Medicare ; "
+"retenue d'État au taux saisi ; 401(k)). Estimation : à faire valider par le "
+"CPA ou le logiciel de paie."
+msgstr ""
+"Montants calculés selon les règles américaines 2026 (retenue fédérale – IRS "
+"Pub. 15-T, méthode du pourcentage, Form W-4 ; Social Security et Medicare ; "
+"retenue d'État au taux saisi ; 401(k)). Estimation : à faire valider par le "
+"CPA ou le logiciel de paie."
+
+#: utilisateurs/templates/utilisateurs/paie/paie_detail.html
+msgid "Impôt d'État"
+msgstr "Impôt d'État"
+
+#: utilisateurs/templates/utilisateurs/paie/paie_detail.html
+msgid "Prêt étudiant"
+msgstr "Prêt étudiant"
+
+#: utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html
+#, python-format
+msgid "%(titre)s – à verser"
+msgstr "%(titre)s – à verser"
+
+#: utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html
+msgid "Enregistrer un versement (impôt retenu, cotisations)"
+msgstr "Enregistrer un versement (impôt retenu, cotisations)"
+
+#: utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html
+#, python-format
+msgid "Balance des comptes (%(plan)s)"
+msgstr "Balance des comptes (%(plan)s)"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html
+msgid "Unités"
+msgstr "Unités"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html
+msgid ""
+"Pneus : indice de charge en kg ou en livres, indice de vitesse en km/h ou en"
+" mph, dimensions métriques ou US (P225/45R17, 31x10.50R15)."
+msgstr ""
+"Pneus : indice de charge en kg ou en livres, indice de vitesse en km/h ou en"
+" mph, dimensions métriques ou US (P225/45R17, 31x10.50R15)."
+
+#: utilisateurs/paie_pays.py
+msgid "secrétariat social"
+msgstr "secrétariat social"
+
+#: utilisateurs/paie_pays.py
+msgid "Cotisations salariales"
+msgstr "Cotisations salariales"
+
+#: utilisateurs/paie_pays.py
+msgid "National Insurance"
+msgstr "National Insurance"
+
+#: utilisateurs/paie_pays.py
+msgid "Employer NI et pension"
+msgstr "Employer NI et pension"
+
+#: utilisateurs/paie_pays.py
+msgid "accountant"
+msgstr "accountant"
+
+#: utilisateurs/paie_pays.py
+msgid "Federal income tax"
+msgstr "Federal income tax"
+
+#: utilisateurs/paie_pays.py
+msgid "FICA"
+msgstr "FICA"
+
+#: utilisateurs/paie_pays.py
+msgid "Employer FICA, FUTA, SUTA"
+msgstr "Employer FICA, FUTA, SUTA"
+
+#: utilisateurs/paie_pays.py
+msgid "CPA"
+msgstr "CPA"
+
+#: utilisateurs/paie_pays.py
+msgid "Lohnsteuer, Soli et Kirchensteuer (Finanzamt)"
+msgstr "Lohnsteuer, Soli et Kirchensteuer (Finanzamt)"
+
+#: utilisateurs/paie_pays.py
+msgid "Lohnsteuer-Anmeldung et paiement au plus tard le 10 du mois suivant."
+msgstr "Lohnsteuer-Anmeldung et paiement au plus tard le 10 du mois suivant."
+
+#: utilisateurs/paie_pays.py
+msgid "Sozialversicherung (Krankenkassen / Minijob-Zentrale)"
+msgstr "Sozialversicherung (Krankenkassen / Minijob-Zentrale)"
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"Beitragsnachweis et paiement le troisième jour ouvré avant la fin du mois "
+"travaillé."
+msgstr ""
+"Beitragsnachweis et paiement le troisième jour ouvré avant la fin du mois "
+"travaillé."
+
+#: utilisateurs/paie_pays.py
+msgid "Prélèvement à la source (DGFiP, via la DSN)"
+msgstr "Prélèvement à la source (DGFiP, via la DSN)"
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"Reversé avec la DSN : le 15 du mois suivant (le 5 pour les entreprises de 50"
+" salariés et plus)."
+msgstr ""
+"Reversé avec la DSN : le 15 du mois suivant (le 5 pour les entreprises de 50"
+" salariés et plus)."
+
+#: utilisateurs/paie_pays.py
+msgid "URSSAF, AGIRC-ARRCO, mutuelle / prévoyance (DSN)"
+msgstr "URSSAF, AGIRC-ARRCO, mutuelle / prévoyance (DSN)"
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"DSN mensuelle et paiement le 15 du mois suivant (le 5 pour 50 salariés et "
+"plus)."
+msgstr ""
+"DSN mensuelle et paiement le 15 du mois suivant (le 5 pour 50 salariés et "
+"plus)."
+
+#: utilisateurs/paie_pays.py
+msgid "PAYE, National Insurance et prêts étudiants (HMRC)"
+msgstr "PAYE, National Insurance et prêts étudiants (HMRC)"
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"FPS (RTI) à chaque paie ; paiement à HMRC au plus tard le 22 du mois suivant"
+" (période fiscale du 6 au 5)."
+msgstr ""
+"FPS (RTI) à chaque paie ; paiement à HMRC au plus tard le 22 du mois suivant"
+" (période fiscale du 6 au 5)."
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"Cotisations salarié et employeur versées au fonds de pension au plus tard le"
+" 22 du mois suivant."
+msgstr ""
+"Cotisations salarié et employeur versées au fonds de pension au plus tard le"
+" 22 du mois suivant."
+
+#: utilisateurs/paie_pays.py
+msgid "Retenues fédérales et d'État, FICA (IRS – EFTPS)"
+msgstr "Retenues fédérales et d'État, FICA (IRS – EFTPS)"
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"Dépôt mensuel : au plus tard le 15 du mois suivant (Form 941 trimestriel). "
+"Retenue d'État : selon le calendrier de l'État."
+msgstr ""
+"Dépôt mensuel : au plus tard le 15 du mois suivant (Form 941 trimestriel). "
+"Retenue d'État : selon le calendrier de l'État."
+
+#: utilisateurs/paie_pays.py
+msgid "FUTA et SUTA (chômage)"
+msgstr "FUTA et SUTA (chômage)"
+
+#: utilisateurs/paie_pays.py
+msgid ""
+"FUTA : dépôt trimestriel si le cumul dépasse 500 $ (Form 940 annuel) ; SUTA "
+": déclaration trimestrielle à l'État, à la fin du mois qui suit le "
+"trimestre."
+msgstr ""
+"FUTA : dépôt trimestriel si le cumul dépasse 500 $ (Form 940 annuel) ; SUTA "
+": déclaration trimestrielle à l'État, à la fin du mois qui suit le "
+"trimestre."
+
+#: utilisateurs/views_mon_compte.py
+msgid "Système de mesure enregistré."
+msgstr "Système de mesure enregistré."
+
+#: utilisateurs/paie_france.py
+msgid "Salaires, appointements"
+msgstr "Salaires, appointements"
+
+#: utilisateurs/paie_france.py
+msgid "Rémunération du dirigeant (président de SAS)"
+msgstr "Rémunération du dirigeant (président de SAS)"
+
+#: utilisateurs/paie_france.py
+msgid "Cotisations à l'URSSAF"
+msgstr "Cotisations à l'URSSAF"
+
+#: utilisateurs/paie_france.py
+msgid "Cotisations aux caisses de retraite (AGIRC-ARRCO)"
+msgstr "Cotisations aux caisses de retraite (AGIRC-ARRCO)"
+
+#: utilisateurs/paie_france.py
+msgid "Cotisations de prévoyance et complémentaire santé"
+msgstr "Cotisations de prévoyance et complémentaire santé"
+
+#: utilisateurs/paie_france.py
+msgid "Prélèvement à la source (DGFiP)"
+msgstr "Prélèvement à la source (DGFiP)"
+
+#: utilisateurs/paie_france.py
+msgid "Sécurité sociale (URSSAF)"
+msgstr "Sécurité sociale (URSSAF)"
+
+#: utilisateurs/paie_france.py
+msgid "Caisses de retraite complémentaire (AGIRC-ARRCO)"
+msgstr "Caisses de retraite complémentaire (AGIRC-ARRCO)"
+
+#: utilisateurs/paie_france.py
+msgid "Mutuelle et prévoyance"
+msgstr "Mutuelle et prévoyance"
+
+#: utilisateurs/paie_france.py
+msgid "Personnel – rémunérations dues"
+msgstr "Personnel – rémunérations dues"
+
+#: utilisateurs/paie_france.py
+msgid "URSSAF"
+msgstr "URSSAF"
+
+#: utilisateurs/paie_france.py
+msgid "AGIRC-ARRCO"
+msgstr "AGIRC-ARRCO"
+
+#: utilisateurs/paie_france.py
+msgid "mutuelle / prévoyance"
+msgstr "mutuelle / prévoyance"
+
+#: utilisateurs/paie_france.py
+msgid "Assurance maladie, maternité, invalidité, décès"
+msgstr "Assurance maladie, maternité, invalidité, décès"
+
+#: utilisateurs/paie_france.py
+msgid "Contribution solidarité autonomie"
+msgstr "Contribution solidarité autonomie"
+
+#: utilisateurs/paie_france.py
+msgid "Accidents du travail – maladies professionnelles"
+msgstr "Accidents du travail – maladies professionnelles"
+
+#: utilisateurs/paie_france.py
+msgid "Assurance vieillesse plafonnée"
+msgstr "Assurance vieillesse plafonnée"
+
+#: utilisateurs/paie_france.py
+msgid "Assurance vieillesse déplafonnée"
+msgstr "Assurance vieillesse déplafonnée"
+
+#: utilisateurs/paie_france.py
+msgid "Retraite complémentaire AGIRC-ARRCO tranche 1"
+msgstr "Retraite complémentaire AGIRC-ARRCO tranche 1"
+
+#: utilisateurs/paie_france.py
+msgid "Contribution d'équilibre général (CEG) tranche 1"
+msgstr "Contribution d'équilibre général (CEG) tranche 1"
+
+#: utilisateurs/paie_france.py
+msgid "Allocations familiales"
+msgstr "Allocations familiales"
+
+#: utilisateurs/paie_france.py
+msgid "Contribution à la formation professionnelle"
+msgstr "Contribution à la formation professionnelle"
+
+#: utilisateurs/paie_france.py
+msgid "Taxe d'apprentissage"
+msgstr "Taxe d'apprentissage"
+
+#: utilisateurs/paie_france.py
+msgid "Contribution au dialogue social"
+msgstr "Contribution au dialogue social"
+
+#: utilisateurs/paie_france.py
+msgid "CSG déductible de l'impôt sur le revenu"
+msgstr "CSG déductible de l'impôt sur le revenu"
+
+#: utilisateurs/paie_france.py
+msgid "CSG non déductible"
+msgstr "CSG non déductible"
+
+#: utilisateurs/paie_france.py
+msgid "CRDS"
+msgstr "CRDS"
+
+#: utilisateurs/paie_france.py
+msgid "Total des cotisations et contributions salariales"
+msgstr "Total des cotisations et contributions salariales"
+
+#: utilisateurs/paie_france.py
+msgid "Net à payer avant impôt sur le revenu"
+msgstr "Net à payer avant impôt sur le revenu"
+
+#: utilisateurs/paie_france.py
+msgid "Net payé"
+msgstr "Net payé"
+
+#: utilisateurs/paie_france.py
+msgid "Total versé par l'employeur"
+msgstr "Total versé par l'employeur"
+
+#: utilisateurs/paie_france.py
+msgid "Maladie – régime local Alsace-Moselle"
+msgstr "Maladie – régime local Alsace-Moselle"
+
+#: utilisateurs/paie_france.py
+msgid "Retraite complémentaire AGIRC-ARRCO tranche 2"
+msgstr "Retraite complémentaire AGIRC-ARRCO tranche 2"
+
+#: utilisateurs/paie_france.py
+msgid "Contribution d'équilibre général (CEG) tranche 2"
+msgstr "Contribution d'équilibre général (CEG) tranche 2"
+
+#: utilisateurs/paie_france.py
+msgid "Contribution d'équilibre technique (CET)"
+msgstr "Contribution d'équilibre technique (CET)"
+
+#: utilisateurs/paie_france.py
+msgid "APEC (cadres)"
+msgstr "APEC (cadres)"
+
+#: utilisateurs/paie_france.py
+msgid "Prévoyance cadre (décès, 1,50 % tranche 1)"
+msgstr "Prévoyance cadre (décès, 1,50 % tranche 1)"
+
+#: utilisateurs/paie_france.py
+msgid "FNAL (aide au logement)"
+msgstr "FNAL (aide au logement)"
+
+#: utilisateurs/paie_france.py
+msgid "Assurance chômage"
+msgstr "Assurance chômage"
+
+#: utilisateurs/paie_france.py
+msgid "AGS (garantie des salaires)"
+msgstr "AGS (garantie des salaires)"
+
+#: utilisateurs/paie_france.py
+msgid "Versement mobilité"
+msgstr "Versement mobilité"
+
+#: utilisateurs/paie_france.py
+msgid "Complémentaire santé (mutuelle)"
+msgstr "Complémentaire santé (mutuelle)"
+
+#: utilisateurs/paie_france.py
+msgid "Avantage en nature – véhicule"
+msgstr "Avantage en nature – véhicule"
+
+#: utilisateurs/paie_france.py
+msgid "Autres avantages en nature"
+msgstr "Autres avantages en nature"
+
+#: utilisateurs/paie_france.py
+msgid "Réduction de cotisations salariales – heures supplémentaires"
+msgstr "Réduction de cotisations salariales – heures supplémentaires"
+
+#: utilisateurs/paie_france.py
+msgid "Impôt sur le revenu prélevé à la source (taux non personnalisé)"
+msgstr "Impôt sur le revenu prélevé à la source (taux non personnalisé)"
+
+#: utilisateurs/paie_france.py
+msgid "Impôt sur le revenu prélevé à la source (taux personnalisé)"
+msgstr "Impôt sur le revenu prélevé à la source (taux personnalisé)"
+
+#: utilisateurs/paie_france.py
+msgid "Allègement de cotisations employeur (RGDU)"
+msgstr "Allègement de cotisations employeur (RGDU)"
+
+#: utilisateurs/paie_france.py
+msgid "Congés payés : droit annuel (jours ouvrables)"
+msgstr "Congés payés : droit annuel (jours ouvrables)"
+
+#: utilisateurs/paie_france.py
+msgid "Congés payés : jours pris ce mois"
+msgstr "Congés payés : jours pris ce mois"
+
+#: utilisateurs/paie_france.py
+#, python-format
+msgid "Cotisations patronales – %(o)s"
+msgstr "Cotisations patronales – %(o)s"
+
+#: utilisateurs/paie_france.py
+#, python-format
+msgid "Cotisations salariales et patronales – %(o)s"
+msgstr "Cotisations salariales et patronales – %(o)s"
+
+#: voiture/voiture_pneus/forms.py
+#: voiture/voiture_pneus/templates/voiture_pneus/list.html
+#: voiture/voiture_pneus/templates/voiture_pneus/pneus_detail.html
+msgid "Dimension US"
+msgstr "Dimension US"
+
+#: voiture/voiture_pneus/forms.py
+msgid ""
+"P225/45R17, LT245/75R16 ou flottaison 31x10.50R15 (équivalence métrique "
+"approchée)."
+msgstr ""
+"P225/45R17, LT245/75R16 ou flottaison 31x10.50R15 (équivalence métrique "
+"approchée)."
+
+#: particulier/api/serializers.py voiture/voiture_pneus/forms.py
+msgid "Dimension non reconnue (ex. P225/45R17, LT245/75R16, 31x10.50R15)."
+msgstr "Dimension non reconnue (ex. P225/45R17, LT245/75R16, 31x10.50R15)."
+
+#: voiture/voiture_pneus/forms.py
+msgid "Ce champ est obligatoire (ou remplissez la dimension US)."
+msgstr "Ce champ est obligatoire (ou remplissez la dimension US)."
+
+#: voiture/voiture_marque/templates/voiture_marque/dashboard_voiture.html
+msgid "Créer un véhicule"
+msgstr "Créer un véhicule"
+
+#: voiture/voiture_marque/templates/voiture_marque/dashboard_voiture.html
+msgid "Marque, modèle, génération, puis les données du véhicule"
+msgstr "Marque, modèle, génération, puis les données du véhicule"
+
+#: voiture/voiture_moteur/tolerances.py
+msgid "Coussinets – jeux de fonctionnement"
+msgstr "Coussinets – jeux de fonctionnement"
+
+#: voiture/voiture_moteur/tolerances.py
+msgid "Chambre de combustion"
+msgstr "Chambre de combustion"
+
+#: voiture/voiture_moteur/views_tolerances.py
+#, python-format
+msgid "Tolérances constructeur « %(t)s » enregistrées."
+msgstr "Tolérances constructeur « %(t)s » enregistrées."
+
+#: voiture/voiture_moteur/views_tolerances.py
+#, python-format
+msgid "Tolérances constructeur « %(t)s » supprimées."
+msgstr "Tolérances constructeur « %(t)s » supprimées."
+
+#: voiture/voiture_moteur/forms_tolerances.py
+msgid "Renseignez au moins une tolérance."
+msgstr "Renseignez au moins une tolérance."
+
+#: voiture/voiture_moteur/forms_tolerances.py
+msgid "Des tolérances existent déjà pour ce constructeur et ce code moteur."
+msgstr "Des tolérances existent déjà pour ce constructeur et ce code moteur."
+
+#: voiture/voiture_moteur/forms_tolerances.py
+msgid "Le maxi doit être supérieur ou égal au mini."
+msgstr "Le maxi doit être supérieur ou égal au mini."
+
+#: voiture/voiture_moteur/models.py
+msgid "Constructeur (motoriste)"
+msgstr "Constructeur (motoriste)"
+
+#: voiture/voiture_moteur/models.py
+#: voiture/voiture_moteur/templates/voiture_moteur/list.html
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid "Tolérances constructeur (métrologie)"
+msgstr "Tolérances constructeur (métrologie)"
+
+#: voiture/voiture_moteur/models.py
+msgid ""
+"Vide : tolérances générales du constructeur, appliquées à tous ses moteurs "
+"(complétées par celles du code moteur)."
+msgstr ""
+"Vide : tolérances générales du constructeur, appliquées à tous ses moteurs "
+"(complétées par celles du code moteur)."
+
+#: voiture/voiture_moteur/models.py
+msgid "Ex. manuel de réparation, RTA n°…, Elsa, WIS, métrologie du véhicule…"
+msgstr "Ex. manuel de réparation, RTA n°…, Elsa, WIS, métrologie du véhicule…"
+
+#: voiture/voiture_moteur/models.py
+msgid "tous moteurs"
+msgstr "tous moteurs"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid ""
+"Données des manuels constructeur, par constructeur (code moteur vide : "
+"règles générales) et par moteur. Elles sont reprises automatiquement à la "
+"création d'une métrologie moteur ; les valeurs du code moteur priment sur "
+"celles du constructeur."
+msgstr ""
+"Données des manuels constructeur, par constructeur (code moteur vide : "
+"règles générales) et par moteur. Elles sont reprises automatiquement à la "
+"création d'une métrologie moteur ; les valeurs du code moteur priment sur "
+"celles du constructeur."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid "Ajouter des tolérances"
+msgstr "Ajouter des tolérances"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid "Tous les constructeurs"
+msgstr "Tous les constructeurs"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid "Tolérances renseignées"
+msgstr "Tolérances renseignées"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid "Tous moteurs (général)"
+msgstr "Tous moteurs (général)"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid "Supprimer ces tolérances constructeur ?"
+msgstr "Supprimer ces tolérances constructeur ?"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerances_list.html
+msgid ""
+"Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, "
+"ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » "
+"dans une métrologie moteur."
+msgstr ""
+"Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, "
+"ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » "
+"dans une métrologie moteur."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerance_form.html
+#, python-format
+msgid "Tolérances constructeur : %(t)s"
+msgstr "Tolérances constructeur : %(t)s"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerance_form.html
+msgid "Ajouter des tolérances constructeur"
+msgstr "Ajouter des tolérances constructeur"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/tolerance_form.html
+msgid ""
+"Cotes en millimètres, au centième. Code moteur vide : tolérances générales "
+"du constructeur, appliquées à tous ses moteurs (le code moteur les complète "
+"ou les remplace). Laissez vide une tolérance inconnue."
+msgstr ""
+"Cotes en millimètres, au centième. Code moteur vide : tolérances générales "
+"du constructeur, appliquées à tous ses moteurs (le code moteur les complète "
+"ou les remplace). Laissez vide une tolérance inconnue."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "Modifier les tolérances %(code)s"
+msgstr "Modifier les tolérances %(code)s"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "Saisir les tolérances %(code)s"
+msgstr "Saisir les tolérances %(code)s"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+#, python-format
+msgid "Règles générales %(m)s"
+msgstr "Règles générales %(m)s"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid ""
+"Reprises automatiquement à la création d'une métrologie moteur sur un "
+"véhicule équipé de ce moteur."
+msgstr ""
+"Reprises automatiquement à la création d'une métrologie moteur sur un "
+"véhicule équipé de ce moteur."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "général constructeur"
+msgstr "général constructeur"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Aucune tolérance constructeur pour ce moteur."
+msgstr "Aucune tolérance constructeur pour ce moteur."
+
+#: voiture/voiture_boite/choix.py
+msgid "Boîte manuelle"
+msgstr "Boîte manuelle"
+
+#: voiture/voiture_boite/choix.py
+#, python-format
+msgid "%(n)s rapports"
+msgstr "%(n)s rapports"
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Cette boîte ne correspond pas au modèle choisi."
+msgstr "Cette boîte ne correspond pas au modèle choisi."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "La boîte et l'embrayage correspondant sont liés au véhicule."
+msgstr "La boîte et l'embrayage correspondant sont liés au véhicule."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid "Ce modèle existe avec plusieurs boîtes : choisissez celle du véhicule."
+msgstr ""
+"Ce modèle existe avec plusieurs boîtes : choisissez celle du véhicule."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid ""
+"Le modèle existe en boîte manuelle et automatique : choisissez celle du "
+"véhicule."
+msgstr ""
+"Le modèle existe en boîte manuelle et automatique : choisissez celle du "
+"véhicule."
+
+#: voiture/voiture_exemplaire/forms.py
+msgid ""
+"Plusieurs boîtes sont possibles pour ce modèle : choisissez celle du "
+"véhicule."
+msgstr ""
+"Plusieurs boîtes sont possibles pour ce modèle : choisissez celle du "
+"véhicule."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "liée automatiquement"
+msgstr "liée automatiquement"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid ""
+"Existe en boîte manuelle et automatique : choisissez la boîte ci-dessous."
+msgstr ""
+"Existe en boîte manuelle et automatique : choisissez la boîte ci-dessous."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/ajouter_exemplaire.html
+msgid "Plusieurs boîtes possibles : choisissez la boîte ci-dessous."
+msgstr "Plusieurs boîtes possibles : choisissez la boîte ci-dessous."
+
+#: particulier/api/serializers.py
+msgid "Choix invalide pour le carburant restant."
+msgstr "Choix invalide pour le carburant restant."
+
+#: particulier/api/serializers.py
+msgid "Une recharge électrique s'enregistre dans les recharges."
+msgstr "Une recharge électrique s'enregistre dans les recharges."
+
+#: particulier/api/serializers.py
+msgid "Choix invalide pour la batterie restante."
+msgstr "Choix invalide pour la batterie restante."
+
+#: particulier/api/serializers.py
+msgid "Indiquez la durée du contrat en mois."
+msgstr "Indiquez la durée du contrat en mois."
+
+#: particulier/api/serializers.py
+msgid "Indiquez le loyer mensuel."
+msgstr "Indiquez le loyer mensuel."

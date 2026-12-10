@@ -1,0 +1,3986 @@
+[
+{
+"ctx": null,
+"id": "Paie française 2026 : cotisations URSSAF et AGIRC-ARRCO (tranches 1 et 2, CEG, CET), CSG / CRDS, réduction générale dégressive unique (RGDU), prélèvement à la source (taux personnalisé ou grille du taux neutre). Comptabilisation en PCG (641, 645, 421, 431, 437, 442). Estimation à faire valider par votre expert-comptable ou logiciel de paie (DSN).",
+"t": {
+"en": "French payroll 2026: URSSAF and AGIRC-ARRCO contributions (brackets 1 and 2, CEG, CET), CSG / CRDS, single degressive general reduction (RGDU), withholding tax (personalised rate or neutral-rate scale). Booked under the French PCG (641, 645, 421, 431, 437, 442). Estimate to be validated by your chartered accountant or payroll software (DSN).",
+"nl": "Franse loonberekening 2026: URSSAF- en AGIRC-ARRCO-bijdragen (schijven 1 en 2, CEG, CET), CSG / CRDS, algemene degressieve vermindering (RGDU), bronheffing (persoonlijk tarief of neutrale schaal). Boeking volgens het Franse PCG (641, 645, 421, 431, 437, 442). Raming, te laten valideren door uw accountant of loonsoftware (DSN).",
+"de": "Französische Lohnabrechnung 2026: URSSAF- und AGIRC-ARRCO-Beiträge (Tranchen 1 und 2, CEG, CET), CSG / CRDS, degressive allgemeine Ermäßigung (RGDU), Quellensteuer (persönlicher Satz oder neutrale Tabelle). Buchung nach dem französischen PCG (641, 645, 421, 431, 437, 442). Schätzung, von Ihrem Steuerberater oder Ihrer Lohnsoftware (DSN) zu bestätigen.",
+"it": "Paga francese 2026: contributi URSSAF e AGIRC-ARRCO (fasce 1 e 2, CEG, CET), CSG / CRDS, riduzione generale degressiva unica (RGDU), ritenuta alla fonte (aliquota personalizzata o tabella dell'aliquota neutra). Contabilizzazione secondo il PCG francese (641, 645, 421, 431, 437, 442). Stima da far convalidare dal commercialista o dal software paghe (DSN).",
+"el": "Γαλλική μισθοδοσία 2026: εισφορές URSSAF και AGIRC-ARRCO (κλίμακες 1 και 2, CEG, CET), CSG / CRDS, ενιαία φθίνουσα γενική μείωση (RGDU), παρακράτηση στην πηγή (εξατομικευμένος συντελεστής ή κλίμακα ουδέτερου συντελεστή). Λογιστική εγγραφή κατά το γαλλικό PCG (641, 645, 421, 431, 437, 442). Εκτίμηση προς επικύρωση από τον λογιστή σας ή το λογισμικό μισθοδοσίας (DSN).",
+"es": "Nómina francesa 2026: cotizaciones URSSAF y AGIRC-ARRCO (tramos 1 y 2, CEG, CET), CSG / CRDS, reducción general degresiva única (RGDU), retención en la fuente (tipo personalizado o escala del tipo neutro). Contabilización según el PCG francés (641, 645, 421, 431, 437, 442). Estimación que debe validar su asesor contable o software de nóminas (DSN)."
+}
+},
+{
+"ctx": null,
+"id": "Paie britannique 2026-27 (montants en £) : PAYE selon le tax code (barème écossais avec le préfixe S, calcul Month 1), National Insurance Class 1, Class 1A, student loans, pension auto-enrolment. Comptabilisation en nominal codes (7000, 7006, 2210, 2211, 2230). Estimation à faire valider par votre accountant ou logiciel RTI.",
+"t": {
+"en": "UK payroll 2026-27 (amounts in £): PAYE according to the tax code (Scottish rates with the S prefix, Month 1 basis), National Insurance Class 1, Class 1A, student loans, pension auto-enrolment. Booked under nominal codes (7000, 7006, 2210, 2211, 2230). Estimate to be validated by your accountant or RTI software.",
+"nl": "Britse loonberekening 2026-27 (bedragen in £): PAYE volgens de tax code (Schotse schaal met prefix S, Month 1-basis), National Insurance Class 1, Class 1A, student loans, pensioen auto-enrolment. Boeking in nominal codes (7000, 7006, 2210, 2211, 2230). Raming, te laten valideren door uw accountant of RTI-software.",
+"de": "Britische Lohnabrechnung 2026-27 (Beträge in £): PAYE nach Tax Code (schottischer Tarif mit Präfix S, Month-1-Basis), National Insurance Class 1, Class 1A, Student Loans, Pension Auto-Enrolment. Buchung in Nominal Codes (7000, 7006, 2210, 2211, 2230). Schätzung, von Ihrem Accountant oder Ihrer RTI-Software zu bestätigen.",
+"it": "Paga britannica 2026-27 (importi in £): PAYE secondo il tax code (aliquote scozzesi con prefisso S, base Month 1), National Insurance Class 1, Class 1A, student loans, pensione auto-enrolment. Contabilizzazione in nominal codes (7000, 7006, 2210, 2211, 2230). Stima da far convalidare dal vostro accountant o software RTI.",
+"el": "Βρετανική μισθοδοσία 2026-27 (ποσά σε £): PAYE βάσει tax code (σκωτσέζικη κλίμακα με πρόθεμα S, βάση Month 1), National Insurance Class 1, Class 1A, student loans, σύνταξη auto-enrolment. Λογιστική εγγραφή σε nominal codes (7000, 7006, 2210, 2211, 2230). Εκτίμηση προς επικύρωση από τον accountant σας ή το λογισμικό RTI.",
+"es": "Nómina británica 2026-27 (importes en £): PAYE según el tax code (escala escocesa con prefijo S, base Month 1), National Insurance Class 1, Class 1A, student loans, pensión auto-enrolment. Contabilización en nominal codes (7000, 7006, 2210, 2211, 2230). Estimación que debe validar su accountant o software RTI."
+}
+},
+{
+"ctx": null,
+"id": "Paie américaine 2026 (montants en $) : retenue fédérale (Pub. 15-T, Form W-4), Social Security et Medicare (FICA), FUTA, SUTA et retenue de l'État (%(etat)s) aux taux saisis, 401(k). Comptabilisation en US GAAP (6000, 6050, 2110, 2120, 2125). Estimation à faire valider par votre CPA ou logiciel de paie (Forms 941 / 940 / W-2).",
+"t": {
+"en": "US payroll 2026 (amounts in $): federal withholding (Pub. 15-T, Form W-4), Social Security and Medicare (FICA), FUTA, SUTA and state withholding (%(etat)s) at the rates entered, 401(k). Booked under US GAAP (6000, 6050, 2110, 2120, 2125). Estimate to be validated by your CPA or payroll software (Forms 941 / 940 / W-2).",
+"nl": "Amerikaanse loonberekening 2026 (bedragen in $): federale inhouding (Pub. 15-T, Form W-4), Social Security en Medicare (FICA), FUTA, SUTA en staatsinhouding (%(etat)s) tegen de ingevoerde tarieven, 401(k). Boeking volgens US GAAP (6000, 6050, 2110, 2120, 2125). Raming, te laten valideren door uw CPA of loonsoftware (Forms 941 / 940 / W-2).",
+"de": "US-Lohnabrechnung 2026 (Beträge in $): Bundesquellensteuer (Pub. 15-T, Form W-4), Social Security und Medicare (FICA), FUTA, SUTA und Staatsquellensteuer (%(etat)s) zu den erfassten Sätzen, 401(k). Buchung nach US GAAP (6000, 6050, 2110, 2120, 2125). Schätzung, von Ihrem CPA oder Ihrer Lohnsoftware zu bestätigen (Forms 941 / 940 / W-2).",
+"it": "Paga statunitense 2026 (importi in $): ritenuta federale (Pub. 15-T, Form W-4), Social Security e Medicare (FICA), FUTA, SUTA e ritenuta statale (%(etat)s) alle aliquote inserite, 401(k). Contabilizzazione secondo US GAAP (6000, 6050, 2110, 2120, 2125). Stima da far convalidare dal vostro CPA o software paghe (Forms 941 / 940 / W-2).",
+"el": "Αμερικανική μισθοδοσία 2026 (ποσά σε $): ομοσπονδιακή παρακράτηση (Pub. 15-T, Form W-4), Social Security και Medicare (FICA), FUTA, SUTA και πολιτειακή παρακράτηση (%(etat)s) με τους καταχωρισμένους συντελεστές, 401(k). Λογιστική εγγραφή κατά US GAAP (6000, 6050, 2110, 2120, 2125). Εκτίμηση προς επικύρωση από τον CPA σας ή το λογισμικό μισθοδοσίας (Forms 941 / 940 / W-2).",
+"es": "Nómina estadounidense 2026 (importes en $): retención federal (Pub. 15-T, Form W-4), Social Security y Medicare (FICA), FUTA, SUTA y retención estatal (%(etat)s) a los tipos introducidos, 401(k). Contabilización según US GAAP (6000, 6050, 2110, 2120, 2125). Estimación que debe validar su CPA o software de nóminas (Forms 941 / 940 / W-2)."
+}
+},
+{
+"ctx": null,
+"id": "Votre société est établie aux États-Unis (%(etat)s) : la taxe appliquée par défaut est la sales tax de l'État (%(taux)s %%, hors taxes locales). Journal et balance en plan de comptes US GAAP – faites valider les écritures par votre comptable (CPA).",
+"t": {
+"en": "Your company is established in the United States (%(etat)s): the default tax applied is the state sales tax (%(taux)s %%, excluding local taxes). Journal and trial balance in a US GAAP chart of accounts – have the entries validated by your accountant (CPA).",
+"nl": "Uw bedrijf is gevestigd in de Verenigde Staten (%(etat)s): de standaard toegepaste belasting is de sales tax van de staat (%(taux)s %%, exclusief lokale belastingen). Dagboek en proefbalans volgens een US GAAP-rekeningschema – laat de boekingen valideren door uw accountant (CPA).",
+"de": "Ihr Unternehmen hat seinen Sitz in den Vereinigten Staaten (%(etat)s): Standardmäßig wird die Sales Tax des Bundesstaats angewendet (%(taux)s %%, ohne lokale Steuern). Journal und Saldenliste im US-GAAP-Kontenplan – lassen Sie die Buchungen von Ihrem Steuerberater (CPA) prüfen.",
+"it": "La vostra società ha sede negli Stati Uniti (%(etat)s): l'imposta applicata per impostazione predefinita è la sales tax dello Stato (%(taux)s %%, escluse le imposte locali). Giornale e bilancio di verifica secondo un piano dei conti US GAAP – fate convalidare le scritture dal vostro commercialista (CPA).",
+"el": "Η εταιρεία σας είναι εγκατεστημένη στις Ηνωμένες Πολιτείες (%(etat)s): ο φόρος που εφαρμόζεται εξ ορισμού είναι ο sales tax της πολιτείας (%(taux)s %%, χωρίς τοπικούς φόρους). Ημερολόγιο και ισοζύγιο σε λογιστικό σχέδιο US GAAP – ζητήστε επικύρωση των εγγραφών από τον λογιστή σας (CPA).",
+"es": "Su empresa está establecida en Estados Unidos (%(etat)s): el impuesto aplicado por defecto es el sales tax del estado (%(taux)s %%, sin impuestos locales). Diario y balance de sumas y saldos en un plan de cuentas US GAAP: haga validar los asientos por su contable (CPA)."
+}
+},
+{
+"ctx": null,
+"id": "Enregistrer ces tolérances comme données constructeur du moteur",
+"t": {
+"en": "Save these tolerances as the engine's manufacturer data",
+"nl": "Deze toleranties opslaan als fabrieksgegevens van de motor",
+"de": "Diese Toleranzen als Herstellerdaten des Motors speichern",
+"it": "Salva queste tolleranze come dati costruttore del motore",
+"el": "Αποθήκευση αυτών των ανοχών ως δεδομένα κατασκευαστή του κινητήρα",
+"es": "Guardar estas tolerancias como datos del fabricante del motor"
+}
+},
+{
+"ctx": null,
+"id": "Elles seront reprises automatiquement dans les prochaines métrologies de ce moteur, sur tous les véhicules qui en sont équipés.",
+"t": {
+"en": "They will be applied automatically to the next metrology checks of this engine, on every vehicle fitted with it.",
+"nl": "Ze worden automatisch overgenomen in de volgende metrologieën van deze motor, op alle voertuigen die ermee zijn uitgerust.",
+"de": "Sie werden automatisch in die nächsten Messungen dieses Motors übernommen, bei allen damit ausgestatteten Fahrzeugen.",
+"it": "Saranno riprese automaticamente nelle prossime metrologie di questo motore, su tutti i veicoli che ne sono dotati.",
+"el": "Θα εφαρμόζονται αυτόματα στις επόμενες μετρολογίες αυτού του κινητήρα, σε όλα τα οχήματα που τον φέρουν.",
+"es": "Se aplicarán automáticamente en las próximas metrologías de este motor, en todos los vehículos que lo montan."
+}
+},
+{
+"ctx": null,
+"id": "Données constructeur reprises de",
+"t": {
+"en": "Manufacturer data taken from",
+"nl": "Fabrieksgegevens overgenomen van",
+"de": "Herstellerdaten übernommen aus",
+"it": "Dati costruttore ripresi da",
+"el": "Δεδομένα κατασκευαστή από",
+"es": "Datos del fabricante tomados de"
+}
+},
+{
+"ctx": null,
+"id": "Vous pouvez les corriger pour cette intervention.",
+"t": {
+"en": "You can correct them for this job.",
+"nl": "U kunt ze voor deze interventie corrigeren.",
+"de": "Sie können sie für diesen Eingriff korrigieren.",
+"it": "Potete correggerli per questo intervento.",
+"el": "Μπορείτε να τα διορθώσετε για αυτή την εργασία.",
+"es": "Puede corregirlos para esta intervención."
+}
+},
+{
+"ctx": null,
+"id": "Aucune tolérance constructeur enregistrée pour le moteur %(m)s %(c)s.",
+"t": {
+"en": "No manufacturer tolerances saved for engine %(m)s %(c)s.",
+"nl": "Geen fabriekstoleranties opgeslagen voor motor %(m)s %(c)s.",
+"de": "Keine Herstellertoleranzen für den Motor %(m)s %(c)s gespeichert.",
+"it": "Nessuna tolleranza costruttore registrata per il motore %(m)s %(c)s.",
+"el": "Δεν υπάρχουν καταχωρισμένες ανοχές κατασκευαστή για τον κινητήρα %(m)s %(c)s.",
+"es": "No hay tolerancias del fabricante registradas para el motor %(m)s %(c)s."
+}
+},
+{
+"ctx": null,
+"id": "Les saisir dans le référentiel",
+"t": {
+"en": "Enter them in the reference data",
+"nl": "Invoeren in het referentiebestand",
+"de": "Im Referenzverzeichnis erfassen",
+"it": "Inseritele nell'archivio di riferimento",
+"el": "Καταχώριση στο αρχείο αναφοράς",
+"es": "Introducirlas en el repertorio de referencia"
+}
+},
+{
+"ctx": null,
+"id": "ou cochez la case ci-dessous après les avoir saisies ici.",
+"t": {
+"en": "or tick the box below after entering them here.",
+"nl": "of vink het vakje hieronder aan nadat u ze hier hebt ingevoerd.",
+"de": "oder kreuzen Sie das Kästchen unten an, nachdem Sie sie hier erfasst haben.",
+"it": "oppure spuntate la casella qui sotto dopo averle inserite qui.",
+"el": "ή επιλέξτε το παρακάτω πλαίσιο αφού τις καταχωρίσετε εδώ.",
+"es": "o marque la casilla de abajo después de introducirlas aquí."
+}
+},
+{
+"ctx": null,
+"id": "Métrologie %(immat)s du %(date)s",
+"t": {
+"en": "Metrology %(immat)s of %(date)s",
+"nl": "Metrologie %(immat)s van %(date)s",
+"de": "Messung %(immat)s vom %(date)s",
+"it": "Metrologia %(immat)s del %(date)s",
+"el": "Μετρολογία %(immat)s της %(date)s",
+"es": "Metrología %(immat)s del %(date)s"
+}
+},
+{
+"ctx": null,
+"id": "Aucun moteur lié au véhicule : les tolérances n'ont pas été enregistrées comme données constructeur.",
+"t": {
+"en": "No engine linked to the vehicle: the tolerances were not saved as manufacturer data.",
+"nl": "Geen motor gekoppeld aan het voertuig: de toleranties zijn niet opgeslagen als fabrieksgegevens.",
+"de": "Kein Motor mit dem Fahrzeug verknüpft: Die Toleranzen wurden nicht als Herstellerdaten gespeichert.",
+"it": "Nessun motore collegato al veicolo: le tolleranze non sono state registrate come dati costruttore.",
+"el": "Δεν υπάρχει κινητήρας συνδεδεμένος με το όχημα: οι ανοχές δεν αποθηκεύτηκαν ως δεδομένα κατασκευαστή.",
+"es": "Ningún motor vinculado al vehículo: las tolerancias no se han guardado como datos del fabricante."
+}
+},
+{
+"ctx": null,
+"id": "Aucune tolérance saisie : rien n'a été enregistré comme donnée constructeur.",
+"t": {
+"en": "No tolerance entered: nothing was saved as manufacturer data.",
+"nl": "Geen tolerantie ingevoerd: niets opgeslagen als fabrieksgegevens.",
+"de": "Keine Toleranz erfasst: Nichts wurde als Herstellerdaten gespeichert.",
+"it": "Nessuna tolleranza inserita: nulla è stato registrato come dato costruttore.",
+"el": "Δεν καταχωρίστηκε ανοχή: τίποτα δεν αποθηκεύτηκε ως δεδομένα κατασκευαστή.",
+"es": "Ninguna tolerancia introducida: no se ha guardado nada como dato del fabricante."
+}
+},
+{
+"ctx": null,
+"id": "Tolérances constructeur de %(moteur)s mises à jour (%(n)s valeur(s)).",
+"t": {
+"en": "Manufacturer tolerances of %(moteur)s updated (%(n)s value(s)).",
+"nl": "Fabriekstoleranties van %(moteur)s bijgewerkt (%(n)s waarde(n)).",
+"de": "Herstellertoleranzen von %(moteur)s aktualisiert (%(n)s Wert(e)).",
+"it": "Tolleranze costruttore di %(moteur)s aggiornate (%(n)s valore/i).",
+"el": "Οι ανοχές κατασκευαστή του %(moteur)s ενημερώθηκαν (%(n)s τιμή/ές).",
+"es": "Tolerancias del fabricante de %(moteur)s actualizadas (%(n)s valor(es))."
+}
+},
+{
+"ctx": null,
+"id": "Gross Wages",
+"t": {
+"en": "Gross Wages",
+"nl": "Gross Wages",
+"de": "Gross Wages",
+"it": "Gross Wages",
+"el": "Gross Wages",
+"es": "Gross Wages"
+}
+},
+{
+"ctx": null,
+"id": "Directors Salaries",
+"t": {
+"en": "Directors Salaries",
+"nl": "Directors Salaries",
+"de": "Directors Salaries",
+"it": "Directors Salaries",
+"el": "Directors Salaries",
+"es": "Directors Salaries"
+}
+},
+{
+"ctx": null,
+"id": "Employers N.I.",
+"t": {
+"en": "Employers N.I.",
+"nl": "Employers N.I.",
+"de": "Employers N.I.",
+"it": "Employers N.I.",
+"el": "Employers N.I.",
+"es": "Employers N.I."
+}
+},
+{
+"ctx": null,
+"id": "Employers Pensions",
+"t": {
+"en": "Employers Pensions",
+"nl": "Employers Pensions",
+"de": "Employers Pensions",
+"it": "Employers Pensions",
+"el": "Employers Pensions",
+"es": "Employers Pensions"
+}
+},
+{
+"ctx": null,
+"id": "P.A.Y.E. (HMRC)",
+"t": {
+"en": "P.A.Y.E. (HMRC)",
+"nl": "P.A.Y.E. (HMRC)",
+"de": "P.A.Y.E. (HMRC)",
+"it": "P.A.Y.E. (HMRC)",
+"el": "P.A.Y.E. (HMRC)",
+"es": "P.A.Y.E. (HMRC)"
+}
+},
+{
+"ctx": null,
+"id": "National Insurance (HMRC)",
+"t": {
+"en": "National Insurance (HMRC)",
+"nl": "National Insurance (HMRC)",
+"de": "National Insurance (HMRC)",
+"it": "National Insurance (HMRC)",
+"el": "National Insurance (HMRC)",
+"es": "National Insurance (HMRC)"
+}
+},
+{
+"ctx": null,
+"id": "Pension Fund",
+"t": {
+"en": "Pension Fund",
+"nl": "Pension Fund",
+"de": "Pension Fund",
+"it": "Pension Fund",
+"el": "Pension Fund",
+"es": "Pension Fund"
+}
+},
+{
+"ctx": null,
+"id": "Net Wages",
+"t": {
+"en": "Net Wages",
+"nl": "Net Wages",
+"de": "Net Wages",
+"it": "Net Wages",
+"el": "Net Wages",
+"es": "Net Wages"
+}
+},
+{
+"ctx": null,
+"id": "Bank Current Account",
+"t": {
+"en": "Bank Current Account",
+"nl": "Bank Current Account",
+"de": "Bank Current Account",
+"it": "Bank Current Account",
+"el": "Bank Current Account",
+"es": "Bank Current Account"
+}
+},
+{
+"ctx": null,
+"id": "A – standard",
+"t": {
+"en": "A – standard",
+"nl": "A – standaard",
+"de": "A – Standard",
+"it": "A – standard",
+"el": "A – τυπική",
+"es": "A – estándar"
+}
+},
+{
+"ctx": null,
+"id": "M – moins de 21 ans (employeur 0 % jusqu'à l'UST)",
+"t": {
+"en": "M – under 21 (employer 0% up to the UST)",
+"nl": "M – jonger dan 21 (werkgever 0 % tot de UST)",
+"de": "M – unter 21 Jahren (Arbeitgeber 0 % bis zur UST)",
+"it": "M – meno di 21 anni (datore 0 % fino all'UST)",
+"el": "M – κάτω των 21 (εργοδότης 0 % έως το UST)",
+"es": "M – menor de 21 años (empleador 0 % hasta el UST)"
+}
+},
+{
+"ctx": null,
+"id": "H – apprenti de moins de 25 ans (employeur 0 % jusqu'à l'UST)",
+"t": {
+"en": "H – apprentice under 25 (employer 0% up to the UST)",
+"nl": "H – leerling jonger dan 25 (werkgever 0 % tot de UST)",
+"de": "H – Auszubildender unter 25 (Arbeitgeber 0 % bis zur UST)",
+"it": "H – apprendista sotto i 25 anni (datore 0 % fino all'UST)",
+"el": "H – μαθητευόμενος κάτω των 25 (εργοδότης 0 % έως το UST)",
+"es": "H – aprendiz menor de 25 años (empleador 0 % hasta el UST)"
+}
+},
+{
+"ctx": null,
+"id": "C – âge de la pension d'État atteint (pas de NI salarié)",
+"t": {
+"en": "C – State Pension age reached (no employee NI)",
+"nl": "C – AOW-leeftijd (State Pension) bereikt (geen NI werknemer)",
+"de": "C – Rentenalter (State Pension) erreicht (keine Arbeitnehmer-NI)",
+"it": "C – età della pensione statale raggiunta (nessuna NI dipendente)",
+"el": "C – συμπληρωμένη ηλικία κρατικής σύνταξης (χωρίς NI εργαζομένου)",
+"es": "C – edad de la pensión estatal alcanzada (sin NI del empleado)"
+}
+},
+{
+"ctx": null,
+"id": "X – non soumis (moins de 16 ans)",
+"t": {
+"en": "X – not liable (under 16)",
+"nl": "X – niet onderworpen (jonger dan 16)",
+"de": "X – nicht beitragspflichtig (unter 16)",
+"it": "X – non soggetto (meno di 16 anni)",
+"el": "X – μη υπόχρεος (κάτω των 16)",
+"es": "X – no sujeto (menor de 16 años)"
+}
+},
+{
+"ctx": null,
+"id": "Plan 1",
+"t": {
+"en": "Plan 1",
+"nl": "Plan 1",
+"de": "Plan 1",
+"it": "Plan 1",
+"el": "Plan 1",
+"es": "Plan 1"
+}
+},
+{
+"ctx": null,
+"id": "Plan 2",
+"t": {
+"en": "Plan 2",
+"nl": "Plan 2",
+"de": "Plan 2",
+"it": "Plan 2",
+"el": "Plan 2",
+"es": "Plan 2"
+}
+},
+{
+"ctx": null,
+"id": "Plan 4 (Écosse)",
+"t": {
+"en": "Plan 4 (Scotland)",
+"nl": "Plan 4 (Schotland)",
+"de": "Plan 4 (Schottland)",
+"it": "Plan 4 (Scozia)",
+"el": "Plan 4 (Σκωτία)",
+"es": "Plan 4 (Escocia)"
+}
+},
+{
+"ctx": null,
+"id": "Plan 5",
+"t": {
+"en": "Plan 5",
+"nl": "Plan 5",
+"de": "Plan 5",
+"it": "Plan 5",
+"el": "Plan 5",
+"es": "Plan 5"
+}
+},
+{
+"ctx": null,
+"id": "Net pay arrangement (déduite avant impôt)",
+"t": {
+"en": "Net pay arrangement (deducted before tax)",
+"nl": "Net pay arrangement (vóór belasting afgetrokken)",
+"de": "Net Pay Arrangement (vor Steuern abgezogen)",
+"it": "Net pay arrangement (dedotta prima delle imposte)",
+"el": "Net pay arrangement (αφαιρείται πριν από τον φόρο)",
+"es": "Net pay arrangement (deducida antes de impuestos)"
+}
+},
+{
+"ctx": null,
+"id": "Relief at source (déduite après impôt, 80 %)",
+"t": {
+"en": "Relief at source (deducted after tax, 80%)",
+"nl": "Relief at source (na belasting afgetrokken, 80 %)",
+"de": "Relief at Source (nach Steuern abgezogen, 80 %)",
+"it": "Relief at source (dedotta dopo le imposte, 80 %)",
+"el": "Relief at source (αφαιρείται μετά τον φόρο, 80 %)",
+"es": "Relief at source (deducida después de impuestos, 80 %)"
+}
+},
+{
+"ctx": null,
+"id": "Gross pay",
+"t": {
+"en": "Gross pay",
+"nl": "Gross pay",
+"de": "Gross pay",
+"it": "Gross pay",
+"el": "Gross pay",
+"es": "Gross pay"
+}
+},
+{
+"ctx": null,
+"id": "Employer's National Insurance (Class 1 / 1A)",
+"t": {
+"en": "Employer's National Insurance (Class 1 / 1A)",
+"nl": "Employer's National Insurance (Class 1 / 1A)",
+"de": "Employer's National Insurance (Class 1 / 1A)",
+"it": "Employer's National Insurance (Class 1 / 1A)",
+"el": "Employer's National Insurance (Class 1 / 1A)",
+"es": "Employer's National Insurance (Class 1 / 1A)"
+}
+},
+{
+"ctx": null,
+"id": "Employer's pension contribution",
+"t": {
+"en": "Employer's pension contribution",
+"nl": "Employer's pension contribution",
+"de": "Employer's pension contribution",
+"it": "Employer's pension contribution",
+"el": "Employer's pension contribution",
+"es": "Employer's pension contribution"
+}
+},
+{
+"ctx": null,
+"id": "PAYE income tax and student loan",
+"t": {
+"en": "PAYE income tax and student loan",
+"nl": "PAYE income tax and student loan",
+"de": "PAYE income tax and student loan",
+"it": "PAYE income tax and student loan",
+"el": "PAYE income tax and student loan",
+"es": "PAYE income tax and student loan"
+}
+},
+{
+"ctx": null,
+"id": "National Insurance (employee + employer)",
+"t": {
+"en": "National Insurance (employee + employer)",
+"nl": "National Insurance (employee + employer)",
+"de": "National Insurance (employee + employer)",
+"it": "National Insurance (employee + employer)",
+"el": "National Insurance (employee + employer)",
+"es": "National Insurance (employee + employer)"
+}
+},
+{
+"ctx": null,
+"id": "Pension contributions (employee + employer)",
+"t": {
+"en": "Pension contributions (employee + employer)",
+"nl": "Pension contributions (employee + employer)",
+"de": "Pension contributions (employee + employer)",
+"it": "Pension contributions (employee + employer)",
+"el": "Pension contributions (employee + employer)",
+"es": "Pension contributions (employee + employer)"
+}
+},
+{
+"ctx": null,
+"id": "Net pay",
+"t": {
+"en": "Net pay",
+"nl": "Net pay",
+"de": "Net pay",
+"it": "Net pay",
+"el": "Net pay",
+"es": "Net pay"
+}
+},
+{
+"ctx": null,
+"id": "Salaire de base (basic pay)",
+"t": {
+"en": "Basic pay",
+"nl": "Basissalaris (basic pay)",
+"de": "Grundgehalt (basic pay)",
+"it": "Retribuzione base (basic pay)",
+"el": "Βασικός μισθός (basic pay)",
+"es": "Salario base (basic pay)"
+}
+},
+{
+"ctx": null,
+"id": "Rémunération brute (gross pay)",
+"t": {
+"en": "Gross pay",
+"nl": "Brutoloon (gross pay)",
+"de": "Bruttolohn (gross pay)",
+"it": "Retribuzione lorda (gross pay)",
+"el": "Ακαθάριστες αποδοχές (gross pay)",
+"es": "Retribución bruta (gross pay)"
+}
+},
+{
+"ctx": null,
+"id": "Rémunération imposable (taxable pay)",
+"t": {
+"en": "Taxable pay",
+"nl": "Belastbaar loon (taxable pay)",
+"de": "Steuerpflichtiger Lohn (taxable pay)",
+"it": "Retribuzione imponibile (taxable pay)",
+"el": "Φορολογητέες αποδοχές (taxable pay)",
+"es": "Retribución imponible (taxable pay)"
+}
+},
+{
+"ctx": null,
+"id": "Net à payer (net pay)",
+"t": {
+"en": "Net pay",
+"nl": "Netto te betalen (net pay)",
+"de": "Auszahlungsbetrag (net pay)",
+"it": "Netto da pagare (net pay)",
+"el": "Καθαρό πληρωτέο (net pay)",
+"es": "Líquido a pagar (net pay)"
+}
+},
+{
+"ctx": null,
+"id": "Payment of net pay",
+"t": {
+"en": "Payment of net pay",
+"nl": "Payment of net pay",
+"de": "Payment of net pay",
+"it": "Payment of net pay",
+"el": "Payment of net pay",
+"es": "Payment of net pay"
+}
+},
+{
+"ctx": null,
+"id": "Heures supplémentaires (overtime)",
+"t": {
+"en": "Overtime",
+"nl": "Overuren (overtime)",
+"de": "Überstunden (overtime)",
+"it": "Straordinari (overtime)",
+"el": "Υπερωρίες (overtime)",
+"es": "Horas extraordinarias (overtime)"
+}
+},
+{
+"ctx": null,
+"id": "Pension salarié (net pay arrangement)",
+"t": {
+"en": "Employee pension (net pay arrangement)",
+"nl": "Pensioen werknemer (net pay arrangement)",
+"de": "Arbeitnehmerpension (Net Pay Arrangement)",
+"it": "Pensione dipendente (net pay arrangement)",
+"el": "Σύνταξη εργαζομένου (net pay arrangement)",
+"es": "Pensión del empleado (net pay arrangement)"
+}
+},
+{
+"ctx": null,
+"id": "Avantages en nature payrollés (benefits in kind)",
+"t": {
+"en": "Payrolled benefits in kind",
+"nl": "Verloonde voordelen in natura (benefits in kind)",
+"de": "Über die Lohnabrechnung versteuerte Sachbezüge (benefits in kind)",
+"it": "Fringe benefit in busta paga (benefits in kind)",
+"el": "Παροχές σε είδος μέσω μισθοδοσίας (benefits in kind)",
+"es": "Retribuciones en especie en nómina (benefits in kind)"
+}
+},
+{
+"ctx": null,
+"id": "Income tax PAYE (tax code %(c)s%(e)s)",
+"t": {
+"en": "Income tax PAYE (tax code %(c)s%(e)s)",
+"nl": "Income tax PAYE (tax code %(c)s%(e)s)",
+"de": "Income tax PAYE (tax code %(c)s%(e)s)",
+"it": "Income tax PAYE (tax code %(c)s%(e)s)",
+"el": "Income tax PAYE (tax code %(c)s%(e)s)",
+"es": "Income tax PAYE (tax code %(c)s%(e)s)"
+}
+},
+{
+"ctx": null,
+"id": "Remboursement de prêt étudiant",
+"t": {
+"en": "Student loan repayment",
+"nl": "Terugbetaling studielening",
+"de": "Rückzahlung des Studienkredits",
+"it": "Rimborso del prestito studentesco",
+"el": "Αποπληρωμή φοιτητικού δανείου",
+"es": "Reembolso del préstamo estudiantil"
+}
+},
+{
+"ctx": null,
+"id": "Pension salarié (relief at source, 80 %)",
+"t": {
+"en": "Employee pension (relief at source, 80%)",
+"nl": "Pensioen werknemer (relief at source, 80 %)",
+"de": "Arbeitnehmerpension (Relief at Source, 80 %)",
+"it": "Pensione dipendente (relief at source, 80 %)",
+"el": "Σύνταξη εργαζομένου (relief at source, 80 %)",
+"es": "Pensión del empleado (relief at source, 80 %)"
+}
+},
+{
+"ctx": null,
+"id": "Pension employeur",
+"t": {
+"en": "Employer pension",
+"nl": "Pensioen werkgever",
+"de": "Arbeitgeberpension",
+"it": "Pensione datore di lavoro",
+"el": "Σύνταξη εργοδότη",
+"es": "Pensión del empleador"
+}
+},
+{
+"ctx": null,
+"id": "Congés (holiday) : droit annuel",
+"t": {
+"en": "Holiday: annual entitlement",
+"nl": "Vakantie (holiday): jaarlijks recht",
+"de": "Urlaub (holiday): Jahresanspruch",
+"it": "Ferie (holiday): diritto annuale",
+"el": "Άδεια (holiday): ετήσιο δικαίωμα",
+"es": "Vacaciones (holiday): derecho anual"
+}
+},
+{
+"ctx": null,
+"id": "Congés (holiday) : jours pris ce mois",
+"t": {
+"en": "Holiday: days taken this month",
+"nl": "Vakantie (holiday): deze maand opgenomen dagen",
+"de": "Urlaub (holiday): in diesem Monat genommene Tage",
+"it": "Ferie (holiday): giorni presi questo mese",
+"el": "Άδεια (holiday): ημέρες που λήφθηκαν αυτόν τον μήνα",
+"es": "Vacaciones (holiday): días disfrutados este mes"
+}
+},
+{
+"ctx": null,
+"id": "National Insurance (catégorie %(c)s)",
+"t": {
+"en": "National Insurance (category %(c)s)",
+"nl": "National Insurance (categorie %(c)s)",
+"de": "National Insurance (Kategorie %(c)s)",
+"it": "National Insurance (categoria %(c)s)",
+"el": "National Insurance (κατηγορία %(c)s)",
+"es": "National Insurance (categoría %(c)s)"
+}
+},
+{
+"ctx": null,
+"id": ", Écosse",
+"t": {
+"en": ", Scotland",
+"nl": ", Schotland",
+"de": ", Schottland",
+"it": ", Scozia",
+"el": ", Σκωτία",
+"es": ", Escocia"
+}
+},
+{
+"ctx": null,
+"id": "Moins de 11 salariés",
+"t": {
+"en": "Fewer than 11 employees",
+"nl": "Minder dan 11 werknemers",
+"de": "Weniger als 11 Beschäftigte",
+"it": "Meno di 11 dipendenti",
+"el": "Λιγότεροι από 11 εργαζόμενοι",
+"es": "Menos de 11 empleados"
+}
+},
+{
+"ctx": null,
+"id": "11 à 49 salariés",
+"t": {
+"en": "11 to 49 employees",
+"nl": "11 tot 49 werknemers",
+"de": "11 bis 49 Beschäftigte",
+"it": "Da 11 a 49 dipendenti",
+"el": "11 έως 49 εργαζόμενοι",
+"es": "De 11 a 49 empleados"
+}
+},
+{
+"ctx": null,
+"id": "50 salariés et plus",
+"t": {
+"en": "50 employees or more",
+"nl": "50 werknemers en meer",
+"de": "50 Beschäftigte und mehr",
+"it": "50 dipendenti e oltre",
+"el": "50 εργαζόμενοι και άνω",
+"es": "50 empleados o más"
+}
+},
+{
+"ctx": null,
+"id": "Single ou Married filing separately",
+"t": {
+"en": "Single or Married filing separately",
+"nl": "Single of Married filing separately",
+"de": "Single oder Married filing separately",
+"it": "Single o Married filing separately",
+"el": "Single ή Married filing separately",
+"es": "Single o Married filing separately"
+}
+},
+{
+"ctx": null,
+"id": "Married filing jointly",
+"t": {
+"en": "Married filing jointly",
+"nl": "Married filing jointly",
+"de": "Married filing jointly",
+"it": "Married filing jointly",
+"el": "Married filing jointly",
+"es": "Married filing jointly"
+}
+},
+{
+"ctx": null,
+"id": "Head of household",
+"t": {
+"en": "Head of household",
+"nl": "Head of household",
+"de": "Head of household",
+"it": "Head of household",
+"el": "Head of household",
+"es": "Head of household"
+}
+},
+{
+"ctx": null,
+"id": "Particulier (application)",
+"t": {
+"en": "Private individual (app)",
+"nl": "Particulier (app)",
+"de": "Privatperson (App)",
+"it": "Privato (app)",
+"el": "Ιδιώτης (εφαρμογή)",
+"es": "Particular (aplicación)"
+}
+},
+{
+"ctx": null,
+"id": "Automatique (selon le pays de la société)",
+"t": {
+"en": "Automatic (according to the company's country)",
+"nl": "Automatisch (volgens het land van het bedrijf)",
+"de": "Automatisch (je nach Land des Unternehmens)",
+"it": "Automatico (secondo il paese della società)",
+"el": "Αυτόματο (ανάλογα με τη χώρα της εταιρείας)",
+"es": "Automático (según el país de la empresa)"
+}
+},
+{
+"ctx": null,
+"id": "Métrique (km, kg, mm, bar, km/h)",
+"t": {
+"en": "Metric (km, kg, mm, bar, km/h)",
+"nl": "Metrisch (km, kg, mm, bar, km/h)",
+"de": "Metrisch (km, kg, mm, bar, km/h)",
+"it": "Metrico (km, kg, mm, bar, km/h)",
+"el": "Μετρικό (km, kg, mm, bar, km/h)",
+"es": "Métrico (km, kg, mm, bar, km/h)"
+}
+},
+{
+"ctx": null,
+"id": "Impérial / US (miles, livres, pouces, psi, mph)",
+"t": {
+"en": "Imperial / US (miles, pounds, inches, psi, mph)",
+"nl": "Imperiaal / VS (mijlen, ponden, inches, psi, mph)",
+"de": "Imperial / US (Meilen, Pfund, Zoll, psi, mph)",
+"it": "Imperiale / USA (miglia, libbre, pollici, psi, mph)",
+"el": "Αυτοκρατορικό / ΗΠΑ (μίλια, λίβρες, ίντσες, psi, mph)",
+"es": "Imperial / EE. UU. (millas, libras, pulgadas, psi, mph)"
+}
+},
+{
+"ctx": null,
+"id": "Système de mesure",
+"t": {
+"en": "Measurement system",
+"nl": "Meetsysteem",
+"de": "Maßsystem",
+"it": "Sistema di misura",
+"el": "Σύστημα μέτρησης",
+"es": "Sistema de medida"
+}
+},
+{
+"ctx": null,
+"id": "Automatique : impérial pour une société établie aux États-Unis ; vitesses en mph au Royaume-Uni.",
+"t": {
+"en": "Automatic: imperial for a company established in the United States; speeds in mph in the United Kingdom.",
+"nl": "Automatisch: imperiaal voor een bedrijf gevestigd in de Verenigde Staten; snelheden in mph in het Verenigd Koninkrijk.",
+"de": "Automatisch: imperial für ein Unternehmen mit Sitz in den USA; Geschwindigkeiten in mph im Vereinigten Königreich.",
+"it": "Automatico: imperiale per una società con sede negli Stati Uniti; velocità in mph nel Regno Unito.",
+"el": "Αυτόματο: αυτοκρατορικό για εταιρεία εγκατεστημένη στις ΗΠΑ· ταχύτητες σε mph στο Ηνωμένο Βασίλειο.",
+"es": "Automático: imperial para una empresa establecida en Estados Unidos; velocidades en mph en el Reino Unido."
+}
+},
+{
+"ctx": null,
+"id": "Détail du calcul national",
+"t": {
+"en": "National calculation details",
+"nl": "Details van de nationale berekening",
+"de": "Details der nationalen Berechnung",
+"it": "Dettaglio del calcolo nazionale",
+"el": "Λεπτομέρειες εθνικού υπολογισμού",
+"es": "Detalle del cálculo nacional"
+}
+},
+{
+"ctx": null,
+"id": "Cadre (AGIRC-ARRCO, APEC, prévoyance 1,50 %)",
+"t": {
+"en": "Executive (cadre: AGIRC-ARRCO, APEC, 1.50% provident cover)",
+"nl": "Kaderlid (cadre: AGIRC-ARRCO, APEC, voorzorg 1,50 %)",
+"de": "Leitender Angestellter (cadre: AGIRC-ARRCO, APEC, Vorsorge 1,50 %)",
+"it": "Quadro (cadre: AGIRC-ARRCO, APEC, previdenza 1,50 %)",
+"el": "Στέλεχος (cadre: AGIRC-ARRCO, APEC, πρόνοια 1,50 %)",
+"es": "Directivo (cadre: AGIRC-ARRCO, APEC, previsión 1,50 %)"
+}
+},
+{
+"ctx": null,
+"id": "Effectif de l'entreprise",
+"t": {
+"en": "Company headcount",
+"nl": "Personeelsbestand van het bedrijf",
+"de": "Beschäftigtenzahl des Unternehmens",
+"it": "Organico dell'azienda",
+"el": "Αριθμός εργαζομένων της επιχείρησης",
+"es": "Plantilla de la empresa"
+}
+},
+{
+"ctx": null,
+"id": "FNAL, formation professionnelle, versement mobilité et coefficient de la RGDU.",
+"t": {
+"en": "FNAL, vocational training, mobility contribution and RGDU coefficient.",
+"nl": "FNAL, beroepsopleiding, mobiliteitsbijdrage en RGDU-coëfficiënt.",
+"de": "FNAL, Berufsbildung, Mobilitätsabgabe und RGDU-Koeffizient.",
+"it": "FNAL, formazione professionale, contributo mobilità e coefficiente RGDU.",
+"el": "FNAL, επαγγελματική κατάρτιση, εισφορά κινητικότητας και συντελεστής RGDU.",
+"es": "FNAL, formación profesional, contribución de movilidad y coeficiente de la RGDU."
+}
+},
+{
+"ctx": null,
+"id": "Taux accidents du travail (AT/MP, %)",
+"t": {
+"en": "Work accident rate (AT/MP, %)",
+"nl": "Tarief arbeidsongevallen (AT/MP, %)",
+"de": "Arbeitsunfallsatz (AT/MP, %)",
+"it": "Aliquota infortuni sul lavoro (AT/MP, %)",
+"el": "Συντελεστής εργατικών ατυχημάτων (AT/MP, %)",
+"es": "Tipo de accidentes de trabajo (AT/MP, %)"
+}
+},
+{
+"ctx": null,
+"id": "Taux notifié par la CARSAT sur net-entreprises.fr.",
+"t": {
+"en": "Rate notified by the CARSAT on net-entreprises.fr.",
+"nl": "Tarief meegedeeld door de CARSAT op net-entreprises.fr.",
+"de": "Von der CARSAT auf net-entreprises.fr mitgeteilter Satz.",
+"it": "Aliquota notificata dalla CARSAT su net-entreprises.fr.",
+"el": "Συντελεστής που κοινοποιείται από τη CARSAT στο net-entreprises.fr.",
+"es": "Tipo notificado por la CARSAT en net-entreprises.fr."
+}
+},
+{
+"ctx": null,
+"id": "Taux de prélèvement à la source (%)",
+"t": {
+"en": "Withholding tax rate (%)",
+"nl": "Tarief bronheffing (%)",
+"de": "Quellensteuersatz (%)",
+"it": "Aliquota della ritenuta alla fonte (%)",
+"el": "Συντελεστής παρακράτησης στην πηγή (%)",
+"es": "Tipo de retención en la fuente (%)"
+}
+},
+{
+"ctx": null,
+"id": "Taux personnalisé transmis par la DGFiP (retour DSN). Vide : grille du taux neutre.",
+"t": {
+"en": "Personalised rate sent by the DGFiP (DSN return). Empty: neutral-rate scale.",
+"nl": "Persoonlijk tarief doorgegeven door de DGFiP (DSN-terugmelding). Leeg: neutrale schaal.",
+"de": "Von der DGFiP übermittelter persönlicher Satz (DSN-Rückmeldung). Leer: neutrale Tabelle.",
+"it": "Aliquota personalizzata trasmessa dalla DGFiP (ritorno DSN). Vuoto: tabella dell'aliquota neutra.",
+"el": "Εξατομικευμένος συντελεστής από τη DGFiP (επιστροφή DSN). Κενό: κλίμακα ουδέτερου συντελεστή.",
+"es": "Tipo personalizado comunicado por la DGFiP (retorno DSN). Vacío: escala del tipo neutro."
+}
+},
+{
+"ctx": null,
+"id": "Versement mobilité (%, 11 salariés et plus)",
+"t": {
+"en": "Mobility contribution (%, 11 employees or more)",
+"nl": "Mobiliteitsbijdrage (%, 11 werknemers en meer)",
+"de": "Mobilitätsabgabe (%, ab 11 Beschäftigten)",
+"it": "Contributo mobilità (%, da 11 dipendenti)",
+"el": "Εισφορά κινητικότητας (%, 11 εργαζόμενοι και άνω)",
+"es": "Contribución de movilidad (%, 11 empleados o más)"
+}
+},
+{
+"ctx": null,
+"id": "Complémentaire santé – part salariale (mensuelle)",
+"t": {
+"en": "Supplementary health insurance – employee share (monthly)",
+"nl": "Aanvullende ziekteverzekering – werknemersdeel (maandelijks)",
+"de": "Zusatzkrankenversicherung – Arbeitnehmeranteil (monatlich)",
+"it": "Assicurazione sanitaria integrativa – quota dipendente (mensile)",
+"el": "Συμπληρωματική ασφάλιση υγείας – μερίδιο εργαζομένου (μηνιαίο)",
+"es": "Seguro médico complementario – parte del empleado (mensual)"
+}
+},
+{
+"ctx": null,
+"id": "Complémentaire santé – part patronale (au moins 50 %)",
+"t": {
+"en": "Supplementary health insurance – employer share (at least 50%)",
+"nl": "Aanvullende ziekteverzekering – werkgeversdeel (minstens 50 %)",
+"de": "Zusatzkrankenversicherung – Arbeitgeberanteil (mindestens 50 %)",
+"it": "Assicurazione sanitaria integrativa – quota datore (almeno 50 %)",
+"el": "Συμπληρωματική ασφάλιση υγείας – μερίδιο εργοδότη (τουλάχιστον 50 %)",
+"es": "Seguro médico complementario – parte del empleador (al menos 50 %)"
+}
+},
+{
+"ctx": null,
+"id": "Établissement en Alsace-Moselle",
+"t": {
+"en": "Establishment in Alsace-Moselle",
+"nl": "Vestiging in Elzas-Moezel",
+"de": "Betriebsstätte in Elsass-Mosel",
+"it": "Sede in Alsazia-Mosella",
+"el": "Εγκατάσταση στην Αλσατία-Μοζέλα",
+"es": "Establecimiento en Alsacia-Mosela"
+}
+},
+{
+"ctx": null,
+"id": "Appliquer la réduction générale (RGDU)",
+"t": {
+"en": "Apply the general reduction (RGDU)",
+"nl": "De algemene vermindering (RGDU) toepassen",
+"de": "Allgemeine Ermäßigung (RGDU) anwenden",
+"it": "Applica la riduzione generale (RGDU)",
+"el": "Εφαρμογή της γενικής μείωσης (RGDU)",
+"es": "Aplicar la reducción general (RGDU)"
+}
+},
+{
+"ctx": null,
+"id": "Allègement des cotisations patronales jusqu'à 3 SMIC.",
+"t": {
+"en": "Reduction in employer contributions up to 3 times the SMIC.",
+"nl": "Verlaging van de werkgeversbijdragen tot 3 keer het SMIC.",
+"de": "Senkung der Arbeitgeberbeiträge bis zum 3-fachen SMIC.",
+"it": "Sgravio dei contributi datoriali fino a 3 SMIC.",
+"el": "Ελάφρυνση εργοδοτικών εισφορών έως 3 φορές τον SMIC.",
+"es": "Reducción de las cotizaciones empresariales hasta 3 SMIC."
+}
+},
+{
+"ctx": null,
+"id": "Tax code",
+"t": {
+"en": "Tax code",
+"nl": "Tax code",
+"de": "Tax code",
+"it": "Tax code",
+"el": "Tax code",
+"es": "Tax code"
+}
+},
+{
+"ctx": null,
+"id": "Code fourni par HMRC : 1257L, BR, D0, D1, NT, 0T, K…, préfixe S (Écosse) ou C (pays de Galles).",
+"t": {
+"en": "Code supplied by HMRC: 1257L, BR, D0, D1, NT, 0T, K…, prefix S (Scotland) or C (Wales).",
+"nl": "Code verstrekt door HMRC: 1257L, BR, D0, D1, NT, 0T, K…, prefix S (Schotland) of C (Wales).",
+"de": "Von HMRC mitgeteilter Code: 1257L, BR, D0, D1, NT, 0T, K…, Präfix S (Schottland) oder C (Wales).",
+"it": "Codice fornito da HMRC: 1257L, BR, D0, D1, NT, 0T, K…, prefisso S (Scozia) o C (Galles).",
+"el": "Κωδικός από την HMRC: 1257L, BR, D0, D1, NT, 0T, K…, πρόθεμα S (Σκωτία) ή C (Ουαλία).",
+"es": "Código facilitado por HMRC: 1257L, BR, D0, D1, NT, 0T, K…, prefijo S (Escocia) o C (Gales)."
+}
+},
+{
+"ctx": null,
+"id": "Catégorie National Insurance",
+"t": {
+"en": "National Insurance category",
+"nl": "National Insurance-categorie",
+"de": "National-Insurance-Kategorie",
+"it": "Categoria National Insurance",
+"el": "Κατηγορία National Insurance",
+"es": "Categoría de National Insurance"
+}
+},
+{
+"ctx": null,
+"id": "Prêt étudiant (student loan)",
+"t": {
+"en": "Student loan",
+"nl": "Studielening (student loan)",
+"de": "Studienkredit (student loan)",
+"it": "Prestito studentesco (student loan)",
+"el": "Φοιτητικό δάνειο (student loan)",
+"es": "Préstamo estudiantil (student loan)"
+}
+},
+{
+"ctx": null,
+"id": "Prêt postgraduate (6 %)",
+"t": {
+"en": "Postgraduate loan (6%)",
+"nl": "Postgraduate-lening (6 %)",
+"de": "Postgraduate-Kredit (6 %)",
+"it": "Prestito postgraduate (6 %)",
+"el": "Μεταπτυχιακό δάνειο (6 %)",
+"es": "Préstamo postgraduate (6 %)"
+}
+},
+{
+"ctx": null,
+"id": "Pension – cotisation salarié (%)",
+"t": {
+"en": "Pension – employee contribution (%)",
+"nl": "Pensioen – bijdrage werknemer (%)",
+"de": "Pension – Arbeitnehmerbeitrag (%)",
+"it": "Pensione – contributo dipendente (%)",
+"el": "Σύνταξη – εισφορά εργαζομένου (%)",
+"es": "Pensión – aportación del empleado (%)"
+}
+},
+{
+"ctx": null,
+"id": "Pension – cotisation employeur (%)",
+"t": {
+"en": "Pension – employer contribution (%)",
+"nl": "Pensioen – bijdrage werkgever (%)",
+"de": "Pension – Arbeitgeberbeitrag (%)",
+"it": "Pensione – contributo datore (%)",
+"el": "Σύνταξη – εισφορά εργοδότη (%)",
+"es": "Pensión – aportación del empleador (%)"
+}
+},
+{
+"ctx": null,
+"id": "Auto-enrolment : minimum 3 % employeur et 8 % au total sur les qualifying earnings.",
+"t": {
+"en": "Auto-enrolment: minimum 3% employer and 8% in total on qualifying earnings.",
+"nl": "Auto-enrolment: minimaal 3 % werkgever en 8 % in totaal op de qualifying earnings.",
+"de": "Auto-Enrolment: mindestens 3 % Arbeitgeber und 8 % insgesamt auf die Qualifying Earnings.",
+"it": "Auto-enrolment: minimo 3 % datore e 8 % in totale sui qualifying earnings.",
+"el": "Auto-enrolment: τουλάχιστον 3 % εργοδότης και 8 % συνολικά επί των qualifying earnings.",
+"es": "Auto-enrolment: mínimo 3 % empleador y 8 % en total sobre los qualifying earnings."
+}
+},
+{
+"ctx": null,
+"id": "Mode de la pension",
+"t": {
+"en": "Pension method",
+"nl": "Pensioenmethode",
+"de": "Pensionsverfahren",
+"it": "Modalità della pensione",
+"el": "Τρόπος σύνταξης",
+"es": "Modalidad de la pensión"
+}
+},
+{
+"ctx": null,
+"id": "Pension calculée sur tout le salaire",
+"t": {
+"en": "Pension calculated on the whole salary",
+"nl": "Pensioen berekend op het volledige salaris",
+"de": "Pension auf das gesamte Gehalt berechnet",
+"it": "Pensione calcolata su tutto lo stipendio",
+"el": "Σύνταξη υπολογισμένη σε όλο τον μισθό",
+"es": "Pensión calculada sobre todo el salario"
+}
+},
+{
+"ctx": null,
+"id": "Sinon : sur les qualifying earnings (de 6 240 à 50 270 £ par an).",
+"t": {
+"en": "Otherwise: on qualifying earnings (£6,240 to £50,270 a year).",
+"nl": "Anders: op de qualifying earnings (van 6 240 tot 50 270 £ per jaar).",
+"de": "Sonst: auf die Qualifying Earnings (6 240 bis 50 270 £ pro Jahr).",
+"it": "Altrimenti: sui qualifying earnings (da 6 240 a 50 270 £ all'anno).",
+"el": "Διαφορετικά: επί των qualifying earnings (6 240 έως 50 270 £ ετησίως).",
+"es": "Si no: sobre los qualifying earnings (de 6 240 a 50 270 £ al año)."
+}
+},
+{
+"ctx": null,
+"id": "Voiture : appropriate percentage (%)",
+"t": {
+"en": "Car: appropriate percentage (%)",
+"nl": "Auto: appropriate percentage (%)",
+"de": "Fahrzeug: Appropriate Percentage (%)",
+"it": "Auto: appropriate percentage (%)",
+"el": "Αυτοκίνητο: appropriate percentage (%)",
+"es": "Coche: appropriate percentage (%)"
+}
+},
+{
+"ctx": null,
+"id": "Pourcentage selon le CO2 (P11D). Vide : 4 % électrique, 37 % thermique.",
+"t": {
+"en": "Percentage based on CO2 (P11D). Empty: 4% electric, 37% combustion.",
+"nl": "Percentage volgens CO2 (P11D). Leeg: 4 % elektrisch, 37 % verbranding.",
+"de": "Prozentsatz nach CO2 (P11D). Leer: 4 % elektrisch, 37 % Verbrenner.",
+"it": "Percentuale secondo la CO2 (P11D). Vuoto: 4 % elettrica, 37 % termica.",
+"el": "Ποσοστό βάσει CO2 (P11D). Κενό: 4 % ηλεκτρικό, 37 % θερμικό.",
+"es": "Porcentaje según el CO2 (P11D). Vacío: 4 % eléctrico, 37 % combustión."
+}
+},
+{
+"ctx": null,
+"id": "Statut fiscal (Form W-4, Step 1c)",
+"t": {
+"en": "Filing status (Form W-4, Step 1c)",
+"nl": "Fiscale status (Form W-4, Step 1c)",
+"de": "Steuerstatus (Form W-4, Step 1c)",
+"it": "Stato fiscale (Form W-4, Step 1c)",
+"el": "Φορολογική κατάσταση (Form W-4, Step 1c)",
+"es": "Situación fiscal (Form W-4, Step 1c)"
+}
+},
+{
+"ctx": null,
+"id": "Form W-4 Step 2 coché (plusieurs emplois / conjoint actif)",
+"t": {
+"en": "Form W-4 Step 2 checked (multiple jobs / working spouse)",
+"nl": "Form W-4 Step 2 aangevinkt (meerdere banen / werkende partner)",
+"de": "Form W-4 Step 2 angekreuzt (mehrere Jobs / berufstätiger Ehepartner)",
+"it": "Form W-4 Step 2 spuntato (più impieghi / coniuge che lavora)",
+"el": "Form W-4 Step 2 επιλεγμένο (πολλές εργασίες / εργαζόμενος σύζυγος)",
+"es": "Form W-4 Step 2 marcado (varios empleos / cónyuge que trabaja)"
+}
+},
+{
+"ctx": null,
+"id": "Step 3 : crédits pour personnes à charge (annuel)",
+"t": {
+"en": "Step 3: dependent credits (annual)",
+"nl": "Step 3: kredieten voor personen ten laste (jaarlijks)",
+"de": "Step 3: Freibeträge für Unterhaltsberechtigte (jährlich)",
+"it": "Step 3: crediti per familiari a carico (annuale)",
+"el": "Step 3: πιστώσεις για εξαρτώμενα μέλη (ετήσιες)",
+"es": "Step 3: créditos por personas a cargo (anual)"
+}
+},
+{
+"ctx": null,
+"id": "Step 4a : autres revenus (annuel)",
+"t": {
+"en": "Step 4a: other income (annual)",
+"nl": "Step 4a: andere inkomsten (jaarlijks)",
+"de": "Step 4a: sonstige Einkünfte (jährlich)",
+"it": "Step 4a: altri redditi (annuale)",
+"el": "Step 4a: λοιπά εισοδήματα (ετήσια)",
+"es": "Step 4a: otros ingresos (anual)"
+}
+},
+{
+"ctx": null,
+"id": "Step 4b : déductions (annuel)",
+"t": {
+"en": "Step 4b: deductions (annual)",
+"nl": "Step 4b: aftrekposten (jaarlijks)",
+"de": "Step 4b: Abzüge (jährlich)",
+"it": "Step 4b: deduzioni (annuale)",
+"el": "Step 4b: εκπτώσεις (ετήσιες)",
+"es": "Step 4b: deducciones (anual)"
+}
+},
+{
+"ctx": null,
+"id": "Step 4c : retenue supplémentaire (par paie)",
+"t": {
+"en": "Step 4c: extra withholding (per pay period)",
+"nl": "Step 4c: extra inhouding (per loonperiode)",
+"de": "Step 4c: zusätzliche Einbehaltung (pro Abrechnung)",
+"it": "Step 4c: ritenuta aggiuntiva (per busta paga)",
+"el": "Step 4c: πρόσθετη παρακράτηση (ανά μισθοδοσία)",
+"es": "Step 4c: retención adicional (por nómina)"
+}
+},
+{
+"ctx": null,
+"id": "401(k) – cotisation salarié (%, pré-impôt)",
+"t": {
+"en": "401(k) – employee contribution (%, pre-tax)",
+"nl": "401(k) – bijdrage werknemer (%, vóór belasting)",
+"de": "401(k) – Arbeitnehmerbeitrag (%, vor Steuern)",
+"it": "401(k) – contributo dipendente (%, ante imposte)",
+"el": "401(k) – εισφορά εργαζομένου (%, προ φόρων)",
+"es": "401(k) – aportación del empleado (%, antes de impuestos)"
+}
+},
+{
+"ctx": null,
+"id": "401(k) – abondement employeur (%)",
+"t": {
+"en": "401(k) – employer match (%)",
+"nl": "401(k) – werkgeversbijdrage (match, %)",
+"de": "401(k) – Arbeitgeberzuschuss (Match, %)",
+"it": "401(k) – contributo del datore (match, %)",
+"el": "401(k) – αντιστοιχία εργοδότη (match, %)",
+"es": "401(k) – aportación del empleador (match, %)"
+}
+},
+{
+"ctx": null,
+"id": "Retenue d'impôt de l'État (%)",
+"t": {
+"en": "State income tax withholding (%)",
+"nl": "Inhouding staatsbelasting (%)",
+"de": "Einbehaltung der Staatssteuer (%)",
+"it": "Ritenuta dell'imposta statale (%)",
+"el": "Παρακράτηση πολιτειακού φόρου (%)",
+"es": "Retención del impuesto estatal (%)"
+}
+},
+{
+"ctx": null,
+"id": "Taux effectif de retenue de l'État. Vide : 0 % (ex. Texas, Floride, Nevada, Washington).",
+"t": {
+"en": "Effective state withholding rate. Empty: 0% (e.g. Texas, Florida, Nevada, Washington).",
+"nl": "Effectief tarief van de staatsinhouding. Leeg: 0 % (bv. Texas, Florida, Nevada, Washington).",
+"de": "Effektiver Einbehaltungssatz des Bundesstaats. Leer: 0 % (z. B. Texas, Florida, Nevada, Washington).",
+"it": "Aliquota effettiva della ritenuta statale. Vuoto: 0 % (es. Texas, Florida, Nevada, Washington).",
+"el": "Πραγματικός συντελεστής πολιτειακής παρακράτησης. Κενό: 0 % (π.χ. Τέξας, Φλόριντα, Νεβάδα, Ουάσινγκτον).",
+"es": "Tipo efectivo de retención estatal. Vacío: 0 % (p. ej. Texas, Florida, Nevada, Washington)."
+}
+},
+{
+"ctx": null,
+"id": "SUTA – taux de chômage de l'État (%)",
+"t": {
+"en": "SUTA – state unemployment rate (%)",
+"nl": "SUTA – werkloosheidstarief van de staat (%)",
+"de": "SUTA – Arbeitslosensatz des Bundesstaats (%)",
+"it": "SUTA – aliquota di disoccupazione statale (%)",
+"el": "SUTA – πολιτειακός συντελεστής ανεργίας (%)",
+"es": "SUTA – tipo de desempleo estatal (%)"
+}
+},
+{
+"ctx": null,
+"id": "SUTA – plafond annuel par salarié",
+"t": {
+"en": "SUTA – annual wage base per employee",
+"nl": "SUTA – jaarlijks plafond per werknemer",
+"de": "SUTA – jährliche Bemessungsgrenze pro Beschäftigtem",
+"it": "SUTA – massimale annuo per dipendente",
+"el": "SUTA – ετήσιο ανώτατο όριο ανά εργαζόμενο",
+"es": "SUTA – tope anual por empleado"
+}
+},
+{
+"ctx": null,
+"id": "Autres retenues fiscales (impôt d'État, prêt étudiant)",
+"t": {
+"en": "Other tax withholdings (state tax, student loan)",
+"nl": "Andere fiscale inhoudingen (staatsbelasting, studielening)",
+"de": "Sonstige Steuereinbehalte (Staatssteuer, Studienkredit)",
+"it": "Altre ritenute fiscali (imposta statale, prestito studentesco)",
+"el": "Λοιπές φορολογικές παρακρατήσεις (πολιτειακός φόρος, φοιτητικό δάνειο)",
+"es": "Otras retenciones fiscales (impuesto estatal, préstamo estudiantil)"
+}
+},
+{
+"ctx": null,
+"id": "Salaries",
+"t": {
+"en": "Salaries",
+"nl": "Salaries",
+"de": "Salaries",
+"it": "Salaries",
+"el": "Salaries",
+"es": "Salaries"
+}
+},
+{
+"ctx": null,
+"id": "Wages – Hourly",
+"t": {
+"en": "Wages – Hourly",
+"nl": "Wages – Hourly",
+"de": "Wages – Hourly",
+"it": "Wages – Hourly",
+"el": "Wages – Hourly",
+"es": "Wages – Hourly"
+}
+},
+{
+"ctx": null,
+"id": "Officers' Compensation",
+"t": {
+"en": "Officers' Compensation",
+"nl": "Officers' Compensation",
+"de": "Officers' Compensation",
+"it": "Officers' Compensation",
+"el": "Officers' Compensation",
+"es": "Officers' Compensation"
+}
+},
+{
+"ctx": null,
+"id": "Payroll Taxes – Employer",
+"t": {
+"en": "Payroll Taxes – Employer",
+"nl": "Payroll Taxes – Employer",
+"de": "Payroll Taxes – Employer",
+"it": "Payroll Taxes – Employer",
+"el": "Payroll Taxes – Employer",
+"es": "Payroll Taxes – Employer"
+}
+},
+{
+"ctx": null,
+"id": "Employee Benefits – 401(k) match",
+"t": {
+"en": "Employee Benefits – 401(k) match",
+"nl": "Employee Benefits – 401(k) match",
+"de": "Employee Benefits – 401(k) match",
+"it": "Employee Benefits – 401(k) match",
+"el": "Employee Benefits – 401(k) match",
+"es": "Employee Benefits – 401(k) match"
+}
+},
+{
+"ctx": null,
+"id": "Federal and State Income Tax Withholding",
+"t": {
+"en": "Federal and State Income Tax Withholding",
+"nl": "Federal and State Income Tax Withholding",
+"de": "Federal and State Income Tax Withholding",
+"it": "Federal and State Income Tax Withholding",
+"el": "Federal and State Income Tax Withholding",
+"es": "Federal and State Income Tax Withholding"
+}
+},
+{
+"ctx": null,
+"id": "FICA Payable",
+"t": {
+"en": "FICA Payable",
+"nl": "FICA Payable",
+"de": "FICA Payable",
+"it": "FICA Payable",
+"el": "FICA Payable",
+"es": "FICA Payable"
+}
+},
+{
+"ctx": null,
+"id": "Federal and State Unemployment Tax Payable",
+"t": {
+"en": "Federal and State Unemployment Tax Payable",
+"nl": "Federal and State Unemployment Tax Payable",
+"de": "Federal and State Unemployment Tax Payable",
+"it": "Federal and State Unemployment Tax Payable",
+"el": "Federal and State Unemployment Tax Payable",
+"es": "Federal and State Unemployment Tax Payable"
+}
+},
+{
+"ctx": null,
+"id": "401(k) Contributions Payable",
+"t": {
+"en": "401(k) Contributions Payable",
+"nl": "401(k) Contributions Payable",
+"de": "401(k) Contributions Payable",
+"it": "401(k) Contributions Payable",
+"el": "401(k) Contributions Payable",
+"es": "401(k) Contributions Payable"
+}
+},
+{
+"ctx": null,
+"id": "Accrued Wages Payable",
+"t": {
+"en": "Accrued Wages Payable",
+"nl": "Accrued Wages Payable",
+"de": "Accrued Wages Payable",
+"it": "Accrued Wages Payable",
+"el": "Accrued Wages Payable",
+"es": "Accrued Wages Payable"
+}
+},
+{
+"ctx": null,
+"id": "Bank",
+"t": {
+"en": "Bank",
+"nl": "Bank",
+"de": "Bank",
+"it": "Bank",
+"el": "Bank",
+"es": "Bank"
+}
+},
+{
+"ctx": null,
+"id": "Single or Married filing separately",
+"t": {
+"en": "Single or Married filing separately",
+"nl": "Single or Married filing separately",
+"de": "Single or Married filing separately",
+"it": "Single or Married filing separately",
+"el": "Single or Married filing separately",
+"es": "Single or Married filing separately"
+}
+},
+{
+"ctx": null,
+"id": "Employer FICA, FUTA and SUTA",
+"t": {
+"en": "Employer FICA, FUTA and SUTA",
+"nl": "Employer FICA, FUTA and SUTA",
+"de": "Employer FICA, FUTA and SUTA",
+"it": "Employer FICA, FUTA and SUTA",
+"el": "Employer FICA, FUTA and SUTA",
+"es": "Employer FICA, FUTA and SUTA"
+}
+},
+{
+"ctx": null,
+"id": "Employer 401(k) match",
+"t": {
+"en": "Employer 401(k) match",
+"nl": "Employer 401(k) match",
+"de": "Employer 401(k) match",
+"it": "Employer 401(k) match",
+"el": "Employer 401(k) match",
+"es": "Employer 401(k) match"
+}
+},
+{
+"ctx": null,
+"id": "Federal and state income tax withheld",
+"t": {
+"en": "Federal and state income tax withheld",
+"nl": "Federal and state income tax withheld",
+"de": "Federal and state income tax withheld",
+"it": "Federal and state income tax withheld",
+"el": "Federal and state income tax withheld",
+"es": "Federal and state income tax withheld"
+}
+},
+{
+"ctx": null,
+"id": "FICA – Social Security and Medicare (employee + employer)",
+"t": {
+"en": "FICA – Social Security and Medicare (employee + employer)",
+"nl": "FICA – Social Security and Medicare (employee + employer)",
+"de": "FICA – Social Security and Medicare (employee + employer)",
+"it": "FICA – Social Security and Medicare (employee + employer)",
+"el": "FICA – Social Security and Medicare (employee + employer)",
+"es": "FICA – Social Security and Medicare (employee + employer)"
+}
+},
+{
+"ctx": null,
+"id": "FUTA and SUTA",
+"t": {
+"en": "FUTA and SUTA",
+"nl": "FUTA and SUTA",
+"de": "FUTA and SUTA",
+"it": "FUTA and SUTA",
+"el": "FUTA and SUTA",
+"es": "FUTA and SUTA"
+}
+},
+{
+"ctx": null,
+"id": "401(k) contributions (employee + employer)",
+"t": {
+"en": "401(k) contributions (employee + employer)",
+"nl": "401(k) contributions (employee + employer)",
+"de": "401(k) contributions (employee + employer)",
+"it": "401(k) contributions (employee + employer)",
+"el": "401(k) contributions (employee + employer)",
+"es": "401(k) contributions (employee + employer)"
+}
+},
+{
+"ctx": null,
+"id": "Salaire de base (regular pay)",
+"t": {
+"en": "Regular pay",
+"nl": "Basissalaris (regular pay)",
+"de": "Grundgehalt (regular pay)",
+"it": "Retribuzione base (regular pay)",
+"el": "Βασικός μισθός (regular pay)",
+"es": "Salario base (regular pay)"
+}
+},
+{
+"ctx": null,
+"id": "Salaire imposable (federal taxable wages)",
+"t": {
+"en": "Federal taxable wages",
+"nl": "Belastbaar loon (federal taxable wages)",
+"de": "Steuerpflichtiger Lohn (federal taxable wages)",
+"it": "Retribuzione imponibile (federal taxable wages)",
+"el": "Φορολογητέες αποδοχές (federal taxable wages)",
+"es": "Salario imponible (federal taxable wages)"
+}
+},
+{
+"ctx": null,
+"id": "Federal income tax withholding",
+"t": {
+"en": "Federal income tax withholding",
+"nl": "Federal income tax withholding",
+"de": "Federal income tax withholding",
+"it": "Federal income tax withholding",
+"el": "Federal income tax withholding",
+"es": "Federal income tax withholding"
+}
+},
+{
+"ctx": null,
+"id": "Medicare",
+"t": {
+"en": "Medicare",
+"nl": "Medicare",
+"de": "Medicare",
+"it": "Medicare",
+"el": "Medicare",
+"es": "Medicare"
+}
+},
+{
+"ctx": null,
+"id": "Avantages imposables (taxable fringe benefits)",
+"t": {
+"en": "Taxable fringe benefits",
+"nl": "Belastbare voordelen (taxable fringe benefits)",
+"de": "Steuerpflichtige Zusatzleistungen (taxable fringe benefits)",
+"it": "Benefit imponibili (taxable fringe benefits)",
+"el": "Φορολογητέες παροχές (taxable fringe benefits)",
+"es": "Beneficios imponibles (taxable fringe benefits)"
+}
+},
+{
+"ctx": null,
+"id": "401(k) – cotisation salarié (pré-impôt)",
+"t": {
+"en": "401(k) – employee contribution (pre-tax)",
+"nl": "401(k) – bijdrage werknemer (vóór belasting)",
+"de": "401(k) – Arbeitnehmerbeitrag (vor Steuern)",
+"it": "401(k) – contributo dipendente (ante imposte)",
+"el": "401(k) – εισφορά εργαζομένου (προ φόρων)",
+"es": "401(k) – aportación del empleado (antes de impuestos)"
+}
+},
+{
+"ctx": null,
+"id": "State income tax withholding",
+"t": {
+"en": "State income tax withholding",
+"nl": "State income tax withholding",
+"de": "State income tax withholding",
+"it": "State income tax withholding",
+"el": "State income tax withholding",
+"es": "State income tax withholding"
+}
+},
+{
+"ctx": null,
+"id": "Social Security (OASDI)",
+"t": {
+"en": "Social Security (OASDI)",
+"nl": "Social Security (OASDI)",
+"de": "Social Security (OASDI)",
+"it": "Social Security (OASDI)",
+"el": "Social Security (OASDI)",
+"es": "Social Security (OASDI)"
+}
+},
+{
+"ctx": null,
+"id": "Additional Medicare tax",
+"t": {
+"en": "Additional Medicare tax",
+"nl": "Additional Medicare tax",
+"de": "Additional Medicare tax",
+"it": "Additional Medicare tax",
+"el": "Additional Medicare tax",
+"es": "Additional Medicare tax"
+}
+},
+{
+"ctx": null,
+"id": "401(k) – abondement employeur",
+"t": {
+"en": "401(k) – employer match",
+"nl": "401(k) – werkgeversbijdrage (match)",
+"de": "401(k) – Arbeitgeberzuschuss (Match)",
+"it": "401(k) – contributo del datore (match)",
+"el": "401(k) – αντιστοιχία εργοδότη (match)",
+"es": "401(k) – aportación del empleador (match)"
+}
+},
+{
+"ctx": null,
+"id": "PTO : droit annuel",
+"t": {
+"en": "PTO: annual entitlement",
+"nl": "PTO: jaarlijks recht",
+"de": "PTO: Jahresanspruch",
+"it": "PTO: diritto annuale",
+"el": "PTO: ετήσιο δικαίωμα",
+"es": "PTO: derecho anual"
+}
+},
+{
+"ctx": null,
+"id": "PTO : jours pris ce mois",
+"t": {
+"en": "PTO: days taken this month",
+"nl": "PTO: deze maand opgenomen dagen",
+"de": "PTO: in diesem Monat genommene Tage",
+"it": "PTO: giorni presi questo mese",
+"el": "PTO: ημέρες που λήφθηκαν αυτόν τον μήνα",
+"es": "PTO: días disfrutados este mes"
+}
+},
+{
+"ctx": null,
+"id": "Heures supplémentaires (overtime, majoration %(m)s %%)",
+"t": {
+"en": "Overtime (premium %(m)s %%)",
+"nl": "Overuren (overtime, toeslag %(m)s %%)",
+"de": "Überstunden (overtime, Zuschlag %(m)s %%)",
+"it": "Straordinari (overtime, maggiorazione %(m)s %%)",
+"el": "Υπερωρίες (overtime, προσαύξηση %(m)s %%)",
+"es": "Horas extraordinarias (overtime, recargo %(m)s %%)"
+}
+},
+{
+"ctx": null,
+"id": "Assiette des cotisations (brut + avantages en nature)",
+"t": {
+"en": "Contribution base (gross + benefits in kind)",
+"nl": "Bijdragegrondslag (bruto + voordelen in natura)",
+"de": "Beitragsbemessungsgrundlage (brutto + Sachbezüge)",
+"it": "Imponibile contributivo (lordo + fringe benefit)",
+"el": "Βάση εισφορών (ακαθάριστα + παροχές σε είδος)",
+"es": "Base de cotización (bruto + retribuciones en especie)"
+}
+},
+{
+"ctx": null,
+"id": "Taux des cotisations salariales (%)",
+"t": {
+"en": "Employee contribution rate (%)",
+"nl": "Tarief werknemersbijdragen (%)",
+"de": "Satz der Arbeitnehmerbeiträge (%)",
+"it": "Aliquota contributi dipendente (%)",
+"el": "Συντελεστής εισφορών εργαζομένου (%)",
+"es": "Tipo de cotización del empleado (%)"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations et contributions salariales (y c. CSG / CRDS)",
+"t": {
+"en": "Employee contributions (incl. CSG / CRDS)",
+"nl": "Werknemersbijdragen (incl. CSG / CRDS)",
+"de": "Arbeitnehmerbeiträge (inkl. CSG / CRDS)",
+"it": "Contributi dipendente (incl. CSG / CRDS)",
+"el": "Εισφορές εργαζομένου (συμπ. CSG / CRDS)",
+"es": "Cotizaciones del empleado (incl. CSG / CRDS)"
+}
+},
+{
+"ctx": null,
+"id": "Net imposable",
+"t": {
+"en": "Taxable net",
+"nl": "Belastbaar netto",
+"de": "Steuerpflichtiges Netto",
+"it": "Netto imponibile",
+"el": "Φορολογητέο καθαρό",
+"es": "Neto imponible"
+}
+},
+{
+"ctx": null,
+"id": "Taux du prélèvement à la source appliqué (%)",
+"t": {
+"en": "Withholding tax rate applied (%)",
+"nl": "Toegepast tarief bronheffing (%)",
+"de": "Angewandter Quellensteuersatz (%)",
+"it": "Aliquota della ritenuta alla fonte applicata (%)",
+"el": "Εφαρμοσμένος συντελεστής παρακράτησης στην πηγή (%)",
+"es": "Tipo de retención en la fuente aplicado (%)"
+}
+},
+{
+"ctx": null,
+"id": "Prélèvement à la source",
+"t": {
+"en": "Withholding tax",
+"nl": "Bronheffing",
+"de": "Quellensteuer",
+"it": "Ritenuta alla fonte",
+"el": "Παρακράτηση στην πηγή",
+"es": "Retención en la fuente"
+}
+},
+{
+"ctx": null,
+"id": "Réduction générale dégressive unique (RGDU)",
+"t": {
+"en": "Single degressive general reduction (RGDU)",
+"nl": "Algemene degressieve vermindering (RGDU)",
+"de": "Degressive allgemeine Ermäßigung (RGDU)",
+"it": "Riduzione generale degressiva unica (RGDU)",
+"el": "Ενιαία φθίνουσα γενική μείωση (RGDU)",
+"es": "Reducción general degresiva única (RGDU)"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations patronales (après RGDU)",
+"t": {
+"en": "Employer contributions (after RGDU)",
+"nl": "Werkgeversbijdragen (na RGDU)",
+"de": "Arbeitgeberbeiträge (nach RGDU)",
+"it": "Contributi datoriali (dopo RGDU)",
+"el": "Εργοδοτικές εισφορές (μετά τη RGDU)",
+"es": "Cotizaciones empresariales (después de la RGDU)"
+}
+},
+{
+"ctx": null,
+"id": "Coût d'achat TTC du véhicule",
+"t": {
+"en": "Vehicle purchase cost incl. VAT",
+"nl": "Aankoopprijs van het voertuig incl. btw",
+"de": "Anschaffungskosten des Fahrzeugs inkl. MwSt.",
+"it": "Costo d'acquisto del veicolo IVA inclusa",
+"el": "Κόστος αγοράς οχήματος με ΦΠΑ",
+"es": "Coste de compra del vehículo IVA incluido"
+}
+},
+{
+"ctx": null,
+"id": "Rémunération annuelle du président",
+"t": {
+"en": "President's annual remuneration",
+"nl": "Jaarlijkse bezoldiging van de voorzitter",
+"de": "Jahresvergütung des Präsidenten",
+"it": "Retribuzione annua del presidente",
+"el": "Ετήσιες αποδοχές του προέδρου",
+"es": "Retribución anual del presidente"
+}
+},
+{
+"ctx": null,
+"id": "Droit annuel aux congés payés (jours ouvrables)",
+"t": {
+"en": "Annual paid leave entitlement (working days)",
+"nl": "Jaarlijks recht op betaald verlof (werkdagen)",
+"de": "Jährlicher Anspruch auf bezahlten Urlaub (Werktage)",
+"it": "Diritto annuo alle ferie retribuite (giorni lavorativi)",
+"el": "Ετήσιο δικαίωμα άδειας μετ' αποδοχών (εργάσιμες ημέρες)",
+"es": "Derecho anual a vacaciones pagadas (días laborables)"
+}
+},
+{
+"ctx": null,
+"id": "Avantage en nature véhicule",
+"t": {
+"en": "Vehicle benefit in kind",
+"nl": "Voordeel van alle aard voertuig",
+"de": "Sachbezug Fahrzeug",
+"it": "Fringe benefit veicolo",
+"el": "Παροχή σε είδος – όχημα",
+"es": "Retribución en especie – vehículo"
+}
+},
+{
+"ctx": null,
+"id": "Total des avantages en nature",
+"t": {
+"en": "Total benefits in kind",
+"nl": "Totaal voordelen in natura",
+"de": "Summe der Sachbezüge",
+"it": "Totale fringe benefit",
+"el": "Σύνολο παροχών σε είδος",
+"es": "Total de retribuciones en especie"
+}
+},
+{
+"ctx": null,
+"id": "Gross pay (base National Insurance)",
+"t": {
+"en": "Gross pay (National Insurance base)",
+"nl": "Gross pay (grondslag National Insurance)",
+"de": "Gross Pay (National-Insurance-Basis)",
+"it": "Gross pay (base National Insurance)",
+"el": "Gross pay (βάση National Insurance)",
+"es": "Gross pay (base de National Insurance)"
+}
+},
+{
+"ctx": null,
+"id": "Taux de National Insurance salarié (%)",
+"t": {
+"en": "Employee National Insurance rate (%)",
+"nl": "Tarief National Insurance werknemer (%)",
+"de": "National-Insurance-Satz Arbeitnehmer (%)",
+"it": "Aliquota National Insurance dipendente (%)",
+"el": "Συντελεστής National Insurance εργαζομένου (%)",
+"es": "Tipo de National Insurance del empleado (%)"
+}
+},
+{
+"ctx": null,
+"id": "National Insurance salarié",
+"t": {
+"en": "Employee National Insurance",
+"nl": "National Insurance werknemer",
+"de": "National Insurance Arbeitnehmer",
+"it": "National Insurance dipendente",
+"el": "National Insurance εργαζομένου",
+"es": "National Insurance del empleado"
+}
+},
+{
+"ctx": null,
+"id": "Taxable pay",
+"t": {
+"en": "Taxable pay",
+"nl": "Taxable pay",
+"de": "Taxable pay",
+"it": "Taxable pay",
+"el": "Taxable pay",
+"es": "Taxable pay"
+}
+},
+{
+"ctx": null,
+"id": "Taux effectif de PAYE (%)",
+"t": {
+"en": "Effective PAYE rate (%)",
+"nl": "Effectief PAYE-tarief (%)",
+"de": "Effektiver PAYE-Satz (%)",
+"it": "Aliquota effettiva PAYE (%)",
+"el": "Πραγματικός συντελεστής PAYE (%)",
+"es": "Tipo efectivo de PAYE (%)"
+}
+},
+{
+"ctx": null,
+"id": "PAYE income tax",
+"t": {
+"en": "PAYE income tax",
+"nl": "PAYE income tax",
+"de": "PAYE income tax",
+"it": "PAYE income tax",
+"el": "PAYE income tax",
+"es": "PAYE income tax"
+}
+},
+{
+"ctx": null,
+"id": "Employer NI, Class 1A et pension employeur",
+"t": {
+"en": "Employer NI, Class 1A and employer pension",
+"nl": "Employer NI, Class 1A en pensioen werkgever",
+"de": "Employer NI, Class 1A und Arbeitgeberpension",
+"it": "Employer NI, Class 1A e pensione datore",
+"el": "Employer NI, Class 1A και σύνταξη εργοδότη",
+"es": "Employer NI, Class 1A y pensión del empleador"
+}
+},
+{
+"ctx": null,
+"id": "List price (P11D)",
+"t": {
+"en": "List price (P11D)",
+"nl": "List price (P11D)",
+"de": "List price (P11D)",
+"it": "List price (P11D)",
+"el": "List price (P11D)",
+"es": "List price (P11D)"
+}
+},
+{
+"ctx": null,
+"id": "Rémunération annuelle du director",
+"t": {
+"en": "Director's annual remuneration",
+"nl": "Jaarlijkse bezoldiging van de director",
+"de": "Jahresvergütung des Directors",
+"it": "Retribuzione annua del director",
+"el": "Ετήσιες αποδοχές του director",
+"es": "Retribución anual del director"
+}
+},
+{
+"ctx": null,
+"id": "Droit annuel aux congés (5,6 semaines)",
+"t": {
+"en": "Annual holiday entitlement (5.6 weeks)",
+"nl": "Jaarlijks vakantierecht (5,6 weken)",
+"de": "Jährlicher Urlaubsanspruch (5,6 Wochen)",
+"it": "Diritto annuo alle ferie (5,6 settimane)",
+"el": "Ετήσιο δικαίωμα άδειας (5,6 εβδομάδες)",
+"es": "Derecho anual a vacaciones (5,6 semanas)"
+}
+},
+{
+"ctx": null,
+"id": "Benefit in kind – voiture",
+"t": {
+"en": "Benefit in kind – car",
+"nl": "Benefit in kind – auto",
+"de": "Benefit in kind – Fahrzeug",
+"it": "Benefit in kind – auto",
+"el": "Benefit in kind – αυτοκίνητο",
+"es": "Benefit in kind – coche"
+}
+},
+{
+"ctx": null,
+"id": "Total des benefits in kind",
+"t": {
+"en": "Total benefits in kind",
+"nl": "Totaal benefits in kind",
+"de": "Summe der Benefits in Kind",
+"it": "Totale benefits in kind",
+"el": "Σύνολο benefits in kind",
+"es": "Total de benefits in kind"
+}
+},
+{
+"ctx": null,
+"id": "Salaires soumis à la FICA",
+"t": {
+"en": "Wages subject to FICA",
+"nl": "Lonen onderworpen aan FICA",
+"de": "FICA-pflichtige Löhne",
+"it": "Retribuzioni soggette a FICA",
+"el": "Αποδοχές υποκείμενες σε FICA",
+"es": "Salarios sujetos a FICA"
+}
+},
+{
+"ctx": null,
+"id": "Taux FICA salarié (%)",
+"t": {
+"en": "Employee FICA rate (%)",
+"nl": "FICA-tarief werknemer (%)",
+"de": "FICA-Satz Arbeitnehmer (%)",
+"it": "Aliquota FICA dipendente (%)",
+"el": "Συντελεστής FICA εργαζομένου (%)",
+"es": "Tipo FICA del empleado (%)"
+}
+},
+{
+"ctx": null,
+"id": "FICA salarié (Social Security + Medicare)",
+"t": {
+"en": "Employee FICA (Social Security + Medicare)",
+"nl": "FICA werknemer (Social Security + Medicare)",
+"de": "FICA Arbeitnehmer (Social Security + Medicare)",
+"it": "FICA dipendente (Social Security + Medicare)",
+"el": "FICA εργαζομένου (Social Security + Medicare)",
+"es": "FICA del empleado (Social Security + Medicare)"
+}
+},
+{
+"ctx": null,
+"id": "Federal taxable wages",
+"t": {
+"en": "Federal taxable wages",
+"nl": "Federal taxable wages",
+"de": "Federal taxable wages",
+"it": "Federal taxable wages",
+"el": "Federal taxable wages",
+"es": "Federal taxable wages"
+}
+},
+{
+"ctx": null,
+"id": "Taux effectif de retenue fédérale (%)",
+"t": {
+"en": "Effective federal withholding rate (%)",
+"nl": "Effectief federaal inhoudingstarief (%)",
+"de": "Effektiver Bundeseinbehaltungssatz (%)",
+"it": "Aliquota effettiva della ritenuta federale (%)",
+"el": "Πραγματικός συντελεστής ομοσπονδιακής παρακράτησης (%)",
+"es": "Tipo efectivo de retención federal (%)"
+}
+},
+{
+"ctx": null,
+"id": "Employer FICA, FUTA, SUTA et 401(k)",
+"t": {
+"en": "Employer FICA, FUTA, SUTA and 401(k)",
+"nl": "Employer FICA, FUTA, SUTA en 401(k)",
+"de": "Employer FICA, FUTA, SUTA und 401(k)",
+"it": "Employer FICA, FUTA, SUTA e 401(k)",
+"el": "Employer FICA, FUTA, SUTA και 401(k)",
+"es": "Employer FICA, FUTA, SUTA y 401(k)"
+}
+},
+{
+"ctx": null,
+"id": "Rémunération annuelle de l'officer",
+"t": {
+"en": "Officer's annual remuneration",
+"nl": "Jaarlijkse bezoldiging van de officer",
+"de": "Jahresvergütung des Officers",
+"it": "Retribuzione annua dell'officer",
+"el": "Ετήσιες αποδοχές του officer",
+"es": "Retribución anual del officer"
+}
+},
+{
+"ctx": null,
+"id": "Majoration des heures supplémentaires (%, FLSA : 50)",
+"t": {
+"en": "Overtime premium (%, FLSA: 50)",
+"nl": "Toeslag overuren (%, FLSA: 50)",
+"de": "Überstundenzuschlag (%, FLSA: 50)",
+"it": "Maggiorazione straordinari (%, FLSA: 50)",
+"el": "Προσαύξηση υπερωριών (%, FLSA: 50)",
+"es": "Recargo de horas extraordinarias (%, FLSA: 50)"
+}
+},
+{
+"ctx": null,
+"id": "PTO annuel (jours, selon contrat)",
+"t": {
+"en": "Annual PTO (days, per contract)",
+"nl": "Jaarlijkse PTO (dagen, volgens contract)",
+"de": "Jährlicher PTO (Tage, laut Vertrag)",
+"it": "PTO annuale (giorni, secondo contratto)",
+"el": "Ετήσιο PTO (ημέρες, βάσει σύμβασης)",
+"es": "PTO anual (días, según contrato)"
+}
+},
+{
+"ctx": null,
+"id": "Avantages imposables (mensuel)",
+"t": {
+"en": "Taxable fringe benefits (monthly)",
+"nl": "Belastbare voordelen (maandelijks)",
+"de": "Steuerpflichtige Zusatzleistungen (monatlich)",
+"it": "Benefit imponibili (mensili)",
+"el": "Φορολογητέες παροχές (μηνιαίες)",
+"es": "Beneficios imponibles (mensuales)"
+}
+},
+{
+"ctx": null,
+"id": "Total des avantages imposables",
+"t": {
+"en": "Total taxable fringe benefits",
+"nl": "Totaal belastbare voordelen",
+"de": "Summe der steuerpflichtigen Zusatzleistungen",
+"it": "Totale benefit imponibili",
+"el": "Σύνολο φορολογητέων παροχών",
+"es": "Total de beneficios imponibles"
+}
+},
+{
+"ctx": null,
+"id": "Employé et ouvrier sont traités de la même façon (cadre : case ci-dessous). « Dirigeant » = président de SAS / SASU assimilé salarié : pas d'assurance chômage ni d'AGS. Le gérant majoritaire de SARL (non salarié) n'a pas de bulletin de paie.",
+"t": {
+"en": "Employees and workers are treated the same way (executive: box below). « Director » = president of an SAS / SASU treated as an employee: no unemployment insurance or AGS. The majority manager of a SARL (not an employee) has no payslip.",
+"nl": "Bedienden en arbeiders worden op dezelfde manier behandeld (kaderlid: vakje hieronder). « Bestuurder » = voorzitter van een SAS / SASU, gelijkgesteld met werknemer: geen werkloosheidsverzekering of AGS. De meerderheidszaakvoerder van een SARL (geen werknemer) heeft geen loonstrook.",
+"de": "Angestellte und Arbeiter werden gleich behandelt (leitender Angestellter: Kästchen unten). « Geschäftsführer » = Präsident einer SAS / SASU, Arbeitnehmern gleichgestellt: keine Arbeitslosenversicherung und keine AGS. Der Mehrheitsgeschäftsführer einer SARL (kein Arbeitnehmer) erhält keine Lohnabrechnung.",
+"it": "Impiegati e operai sono trattati allo stesso modo (quadro: casella qui sotto). « Dirigente » = presidente di SAS / SASU assimilato a dipendente: niente assicurazione contro la disoccupazione né AGS. L'amministratore di maggioranza di una SARL (non dipendente) non ha busta paga.",
+"el": "Υπάλληλοι και εργάτες αντιμετωπίζονται με τον ίδιο τρόπο (στέλεχος: πλαίσιο παρακάτω). « Διευθυντής » = πρόεδρος SAS / SASU εξομοιούμενος με μισθωτό: χωρίς ασφάλιση ανεργίας ούτε AGS. Ο πλειοψηφικός διαχειριστής SARL (μη μισθωτός) δεν έχει εκκαθαριστικό μισθοδοσίας.",
+"es": "Empleados y obreros se tratan de la misma forma (directivo: casilla de abajo). « Directivo » = presidente de SAS / SASU asimilado a asalariado: sin seguro de desempleo ni AGS. El gerente mayoritario de una SARL (no asalariado) no tiene nómina."
+}
+},
+{
+"ctx": null,
+"id": "« Dirigeant » = company director (National Insurance calculé ici sur une base mensuelle).",
+"t": {
+"en": "« Director » = company director (National Insurance calculated here on a monthly basis).",
+"nl": "« Bestuurder » = company director (National Insurance hier op maandbasis berekend).",
+"de": "« Geschäftsführer » = Company Director (National Insurance hier auf Monatsbasis berechnet).",
+"it": "« Dirigente » = company director (National Insurance calcolata qui su base mensile).",
+"el": "« Διευθυντής » = company director (National Insurance υπολογίζεται εδώ σε μηνιαία βάση).",
+"es": "« Directivo » = company director (National Insurance calculada aquí en base mensual)."
+}
+},
+{
+"ctx": null,
+"id": "« Dirigeant » = corporate officer (salarié de la corporation : FICA et retenues identiques).",
+"t": {
+"en": "« Director » = corporate officer (employee of the corporation: same FICA and withholdings).",
+"nl": "« Bestuurder » = corporate officer (werknemer van de corporation: zelfde FICA en inhoudingen).",
+"de": "« Geschäftsführer » = Corporate Officer (Arbeitnehmer der Corporation: gleiche FICA und Einbehalte).",
+"it": "« Dirigente » = corporate officer (dipendente della corporation: FICA e ritenute identiche).",
+"el": "« Διευθυντής » = corporate officer (μισθωτός της corporation: ίδιο FICA και παρακρατήσεις).",
+"es": "« Directivo » = corporate officer (asalariado de la corporation: mismas FICA y retenciones)."
+}
+},
+{
+"ctx": null,
+"id": "Salarié",
+"t": {
+"en": "Employee",
+"nl": "Werknemer",
+"de": "Arbeitnehmer",
+"it": "Dipendente",
+"el": "Μισθωτός",
+"es": "Asalariado"
+}
+},
+{
+"ctx": null,
+"id": "Président de SAS / SASU (assimilé salarié)",
+"t": {
+"en": "President of an SAS / SASU (treated as employee)",
+"nl": "Voorzitter van een SAS / SASU (gelijkgesteld met werknemer)",
+"de": "Präsident einer SAS / SASU (Arbeitnehmern gleichgestellt)",
+"it": "Presidente di SAS / SASU (assimilato a dipendente)",
+"el": "Πρόεδρος SAS / SASU (εξομοιούμενος με μισθωτό)",
+"es": "Presidente de SAS / SASU (asimilado a asalariado)"
+}
+},
+{
+"ctx": null,
+"id": "Entreprise",
+"t": {
+"en": "Company",
+"nl": "Onderneming",
+"de": "Unternehmen",
+"it": "Azienda",
+"el": "Επιχείρηση",
+"es": "Empresa"
+}
+},
+{
+"ctx": null,
+"id": "Complémentaire santé",
+"t": {
+"en": "Supplementary health insurance",
+"nl": "Aanvullende ziekteverzekering",
+"de": "Zusatzkrankenversicherung",
+"it": "Assicurazione sanitaria integrativa",
+"el": "Συμπληρωματική ασφάλιση υγείας",
+"es": "Seguro médico complementario"
+}
+},
+{
+"ctx": null,
+"id": "Employee",
+"t": {
+"en": "Employee",
+"nl": "Werknemer (employee)",
+"de": "Arbeitnehmer (employee)",
+"it": "Dipendente (employee)",
+"el": "Εργαζόμενος (employee)",
+"es": "Empleado (employee)"
+}
+},
+{
+"ctx": null,
+"id": "Director",
+"t": {
+"en": "Director",
+"nl": "Director",
+"de": "Director",
+"it": "Director",
+"el": "Director",
+"es": "Director"
+}
+},
+{
+"ctx": null,
+"id": "PAYE et National Insurance",
+"t": {
+"en": "PAYE and National Insurance",
+"nl": "PAYE en National Insurance",
+"de": "PAYE und National Insurance",
+"it": "PAYE e National Insurance",
+"el": "PAYE και National Insurance",
+"es": "PAYE y National Insurance"
+}
+},
+{
+"ctx": null,
+"id": "Pension (auto-enrolment)",
+"t": {
+"en": "Pension (auto-enrolment)",
+"nl": "Pensioen (auto-enrolment)",
+"de": "Pension (Auto-Enrolment)",
+"it": "Pensione (auto-enrolment)",
+"el": "Σύνταξη (auto-enrolment)",
+"es": "Pensión (auto-enrolment)"
+}
+},
+{
+"ctx": null,
+"id": "Congés (holiday)",
+"t": {
+"en": "Holiday",
+"nl": "Vakantie (holiday)",
+"de": "Urlaub (holiday)",
+"it": "Ferie (holiday)",
+"el": "Άδεια (holiday)",
+"es": "Vacaciones (holiday)"
+}
+},
+{
+"ctx": null,
+"id": "Avantages en nature (benefits in kind, payrollés)",
+"t": {
+"en": "Payrolled benefits in kind",
+"nl": "Voordelen in natura (benefits in kind, verloond)",
+"de": "Sachbezüge (benefits in kind, über die Lohnabrechnung)",
+"it": "Fringe benefit (benefits in kind, in busta paga)",
+"el": "Παροχές σε είδος (benefits in kind, μέσω μισθοδοσίας)",
+"es": "Retribuciones en especie (benefits in kind, en nómina)"
+}
+},
+{
+"ctx": null,
+"id": "Officer (dirigeant)",
+"t": {
+"en": "Officer (director)",
+"nl": "Officer (bestuurder)",
+"de": "Officer (Geschäftsführer)",
+"it": "Officer (dirigente)",
+"el": "Officer (διευθυντής)",
+"es": "Officer (directivo)"
+}
+},
+{
+"ctx": null,
+"id": "Federal income tax (Form W-4)",
+"t": {
+"en": "Federal income tax (Form W-4)",
+"nl": "Federal income tax (Form W-4)",
+"de": "Federal income tax (Form W-4)",
+"it": "Federal income tax (Form W-4)",
+"el": "Federal income tax (Form W-4)",
+"es": "Federal income tax (Form W-4)"
+}
+},
+{
+"ctx": null,
+"id": "État et chômage",
+"t": {
+"en": "State and unemployment",
+"nl": "Staat en werkloosheid",
+"de": "Bundesstaat und Arbeitslosigkeit",
+"it": "Stato e disoccupazione",
+"el": "Πολιτεία και ανεργία",
+"es": "Estado y desempleo"
+}
+},
+{
+"ctx": null,
+"id": "401(k)",
+"t": {
+"en": "401(k)",
+"nl": "401(k)",
+"de": "401(k)",
+"it": "401(k)",
+"el": "401(k)",
+"es": "401(k)"
+}
+},
+{
+"ctx": null,
+"id": "Congés (PTO)",
+"t": {
+"en": "Leave (PTO)",
+"nl": "Verlof (PTO)",
+"de": "Urlaub (PTO)",
+"it": "Ferie (PTO)",
+"el": "Άδεια (PTO)",
+"es": "Vacaciones (PTO)"
+}
+},
+{
+"ctx": null,
+"id": "Avantages imposables (fringe benefits)",
+"t": {
+"en": "Taxable fringe benefits",
+"nl": "Belastbare voordelen (fringe benefits)",
+"de": "Steuerpflichtige Zusatzleistungen (fringe benefits)",
+"it": "Benefit imponibili (fringe benefits)",
+"el": "Φορολογητέες παροχές (fringe benefits)",
+"es": "Beneficios imponibles (fringe benefits)"
+}
+},
+{
+"ctx": null,
+"id": "Montants calculés selon les règles françaises 2026 (cotisations URSSAF et AGIRC-ARRCO, plafond mensuel de la Sécurité sociale 4 005 €, CSG / CRDS sur 98,25 %% du brut, réduction générale dégressive unique, prélèvement à la source au taux personnalisé ou à la grille du taux neutre). Estimation : à faire valider par l'expert-comptable ou le logiciel de paie (DSN).",
+"t": {
+"en": "Amounts calculated under the 2026 French rules (URSSAF and AGIRC-ARRCO contributions, monthly social security ceiling €4,005, CSG / CRDS on 98.25%% of gross, single degressive general reduction, withholding tax at the personalised rate or neutral-rate scale). Estimate: to be validated by the chartered accountant or payroll software (DSN).",
+"nl": "Bedragen berekend volgens de Franse regels 2026 (URSSAF- en AGIRC-ARRCO-bijdragen, maandelijks plafond van de sociale zekerheid 4 005 €, CSG / CRDS op 98,25 %% van het brutoloon, algemene degressieve vermindering, bronheffing tegen het persoonlijk tarief of de neutrale schaal). Raming: te laten valideren door de accountant of de loonsoftware (DSN).",
+"de": "Beträge nach den französischen Regeln 2026 berechnet (URSSAF- und AGIRC-ARRCO-Beiträge, monatliche Beitragsbemessungsgrenze 4 005 €, CSG / CRDS auf 98,25 %% des Bruttolohns, degressive allgemeine Ermäßigung, Quellensteuer zum persönlichen Satz oder nach neutraler Tabelle). Schätzung: vom Steuerberater oder der Lohnsoftware (DSN) zu bestätigen.",
+"it": "Importi calcolati secondo le regole francesi 2026 (contributi URSSAF e AGIRC-ARRCO, massimale mensile della previdenza sociale 4 005 €, CSG / CRDS sul 98,25 %% del lordo, riduzione generale degressiva unica, ritenuta alla fonte all'aliquota personalizzata o alla tabella dell'aliquota neutra). Stima: da far convalidare dal commercialista o dal software paghe (DSN).",
+"el": "Ποσά υπολογισμένα σύμφωνα με τους γαλλικούς κανόνες 2026 (εισφορές URSSAF και AGIRC-ARRCO, μηνιαίο ανώτατο όριο κοινωνικής ασφάλισης 4 005 €, CSG / CRDS επί του 98,25 %% των ακαθάριστων, ενιαία φθίνουσα γενική μείωση, παρακράτηση στην πηγή με εξατομικευμένο συντελεστή ή κλίμακα ουδέτερου συντελεστή). Εκτίμηση: προς επικύρωση από τον λογιστή ή το λογισμικό μισθοδοσίας (DSN).",
+"es": "Importes calculados según las normas francesas 2026 (cotizaciones URSSAF y AGIRC-ARRCO, tope mensual de la seguridad social 4 005 €, CSG / CRDS sobre el 98,25 %% del bruto, reducción general degresiva única, retención en la fuente al tipo personalizado o según la escala del tipo neutro). Estimación: debe validarla el asesor contable o el software de nóminas (DSN)."
+}
+},
+{
+"ctx": null,
+"id": "Montants calculés selon les règles britanniques de l'année fiscale 2026-27 (PAYE selon le tax code, base Month 1, National Insurance Class 1, student loans, pension auto-enrolment). Estimation : à faire valider par l'accountant ou le logiciel de paie RTI.",
+"t": {
+"en": "Amounts calculated under the UK rules for the 2026-27 tax year (PAYE according to the tax code, Month 1 basis, National Insurance Class 1, student loans, pension auto-enrolment). Estimate: to be validated by the accountant or RTI payroll software.",
+"nl": "Bedragen berekend volgens de Britse regels van het belastingjaar 2026-27 (PAYE volgens de tax code, Month 1-basis, National Insurance Class 1, student loans, pensioen auto-enrolment). Raming: te laten valideren door de accountant of de RTI-loonsoftware.",
+"de": "Beträge nach den britischen Regeln des Steuerjahres 2026-27 berechnet (PAYE nach Tax Code, Month-1-Basis, National Insurance Class 1, Student Loans, Pension Auto-Enrolment). Schätzung: vom Accountant oder der RTI-Lohnsoftware zu bestätigen.",
+"it": "Importi calcolati secondo le regole britanniche dell'anno fiscale 2026-27 (PAYE secondo il tax code, base Month 1, National Insurance Class 1, student loans, pensione auto-enrolment). Stima: da far convalidare dall'accountant o dal software paghe RTI.",
+"el": "Ποσά υπολογισμένα σύμφωνα με τους βρετανικούς κανόνες του φορολογικού έτους 2026-27 (PAYE βάσει tax code, βάση Month 1, National Insurance Class 1, student loans, σύνταξη auto-enrolment). Εκτίμηση: προς επικύρωση από τον accountant ή το λογισμικό μισθοδοσίας RTI.",
+"es": "Importes calculados según las normas británicas del año fiscal 2026-27 (PAYE según el tax code, base Month 1, National Insurance Class 1, student loans, pensión auto-enrolment). Estimación: debe validarla el accountant o el software de nóminas RTI."
+}
+},
+{
+"ctx": null,
+"id": "Montants calculés selon les règles américaines 2026 (retenue fédérale – IRS Pub. 15-T, méthode du pourcentage, Form W-4 ; Social Security et Medicare ; retenue d'État au taux saisi ; 401(k)). Estimation : à faire valider par le CPA ou le logiciel de paie.",
+"t": {
+"en": "Amounts calculated under the 2026 US rules (federal withholding – IRS Pub. 15-T, percentage method, Form W-4; Social Security and Medicare; state withholding at the rate entered; 401(k)). Estimate: to be validated by the CPA or payroll software.",
+"nl": "Bedragen berekend volgens de Amerikaanse regels 2026 (federale inhouding – IRS Pub. 15-T, percentagemethode, Form W-4; Social Security en Medicare; staatsinhouding tegen het ingevoerde tarief; 401(k)). Raming: te laten valideren door de CPA of de loonsoftware.",
+"de": "Beträge nach den US-Regeln 2026 berechnet (Bundesquellensteuer – IRS Pub. 15-T, Prozentverfahren, Form W-4; Social Security und Medicare; Staatsquellensteuer zum erfassten Satz; 401(k)). Schätzung: vom CPA oder der Lohnsoftware zu bestätigen.",
+"it": "Importi calcolati secondo le regole statunitensi 2026 (ritenuta federale – IRS Pub. 15-T, metodo percentuale, Form W-4; Social Security e Medicare; ritenuta statale all'aliquota inserita; 401(k)). Stima: da far convalidare dal CPA o dal software paghe.",
+"el": "Ποσά υπολογισμένα σύμφωνα με τους αμερικανικούς κανόνες 2026 (ομοσπονδιακή παρακράτηση – IRS Pub. 15-T, μέθοδος ποσοστού, Form W-4· Social Security και Medicare· πολιτειακή παρακράτηση με τον καταχωρισμένο συντελεστή· 401(k)). Εκτίμηση: προς επικύρωση από τον CPA ή το λογισμικό μισθοδοσίας.",
+"es": "Importes calculados según las normas estadounidenses 2026 (retención federal – IRS Pub. 15-T, método de porcentaje, Form W-4; Social Security y Medicare; retención estatal al tipo introducido; 401(k)). Estimación: debe validarla el CPA o el software de nóminas."
+}
+},
+{
+"ctx": null,
+"id": "Impôt d'État",
+"t": {
+"en": "State tax",
+"nl": "Staatsbelasting",
+"de": "Staatssteuer",
+"it": "Imposta statale",
+"el": "Πολιτειακός φόρος",
+"es": "Impuesto estatal"
+}
+},
+{
+"ctx": null,
+"id": "Prêt étudiant",
+"t": {
+"en": "Student loan",
+"nl": "Studielening",
+"de": "Studienkredit",
+"it": "Prestito studentesco",
+"el": "Φοιτητικό δάνειο",
+"es": "Préstamo estudiantil"
+}
+},
+{
+"ctx": null,
+"id": "%(titre)s – à verser",
+"t": {
+"en": "%(titre)s – payable",
+"nl": "%(titre)s – te betalen",
+"de": "%(titre)s – abzuführen",
+"it": "%(titre)s – da versare",
+"el": "%(titre)s – προς καταβολή",
+"es": "%(titre)s – a pagar"
+}
+},
+{
+"ctx": null,
+"id": "Enregistrer un versement (impôt retenu, cotisations)",
+"t": {
+"en": "Record a payment (tax withheld, contributions)",
+"nl": "Een betaling registreren (ingehouden belasting, bijdragen)",
+"de": "Eine Zahlung erfassen (einbehaltene Steuer, Beiträge)",
+"it": "Registra un versamento (imposta trattenuta, contributi)",
+"el": "Καταχώριση πληρωμής (παρακρατημένος φόρος, εισφορές)",
+"es": "Registrar un pago (impuesto retenido, cotizaciones)"
+}
+},
+{
+"ctx": null,
+"id": "Balance des comptes (%(plan)s)",
+"t": {
+"en": "Trial balance (%(plan)s)",
+"nl": "Proefbalans (%(plan)s)",
+"de": "Saldenliste (%(plan)s)",
+"it": "Bilancio di verifica (%(plan)s)",
+"el": "Ισοζύγιο λογαριασμών (%(plan)s)",
+"es": "Balance de sumas y saldos (%(plan)s)"
+}
+},
+{
+"ctx": null,
+"id": "Unités",
+"t": {
+"en": "Units",
+"nl": "Eenheden",
+"de": "Einheiten",
+"it": "Unità",
+"el": "Μονάδες",
+"es": "Unidades"
+}
+},
+{
+"ctx": null,
+"id": "Pneus : indice de charge en kg ou en livres, indice de vitesse en km/h ou en mph, dimensions métriques ou US (P225/45R17, 31x10.50R15).",
+"t": {
+"en": "Tyres: load index in kg or pounds, speed index in km/h or mph, metric or US sizes (P225/45R17, 31x10.50R15).",
+"nl": "Banden: laadindex in kg of ponden, snelheidsindex in km/u of mph, metrische of Amerikaanse maten (P225/45R17, 31x10.50R15).",
+"de": "Reifen: Lastindex in kg oder Pfund, Geschwindigkeitsindex in km/h oder mph, metrische oder US-Größen (P225/45R17, 31x10.50R15).",
+"it": "Pneumatici: indice di carico in kg o libbre, indice di velocità in km/h o mph, misure metriche o USA (P225/45R17, 31x10.50R15).",
+"el": "Ελαστικά: δείκτης φορτίου σε kg ή λίβρες, δείκτης ταχύτητας σε km/h ή mph, μετρικές ή αμερικανικές διαστάσεις (P225/45R17, 31x10.50R15).",
+"es": "Neumáticos: índice de carga en kg o libras, índice de velocidad en km/h o mph, medidas métricas o de EE. UU. (P225/45R17, 31x10.50R15)."
+}
+},
+{
+"ctx": null,
+"id": "secrétariat social",
+"t": {
+"en": "payroll office",
+"nl": "sociaal secretariaat",
+"de": "Lohnbüro",
+"it": "consulente del lavoro",
+"el": "γραφείο μισθοδοσίας",
+"es": "gestoría laboral"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations salariales",
+"t": {
+"en": "Employee contributions",
+"nl": "Werknemersbijdragen",
+"de": "Arbeitnehmerbeiträge",
+"it": "Contributi dipendente",
+"el": "Εισφορές εργαζομένου",
+"es": "Cotizaciones del empleado"
+}
+},
+{
+"ctx": null,
+"id": "National Insurance",
+"t": {
+"en": "National Insurance",
+"nl": "National Insurance",
+"de": "National Insurance",
+"it": "National Insurance",
+"el": "National Insurance",
+"es": "National Insurance"
+}
+},
+{
+"ctx": null,
+"id": "Employer NI et pension",
+"t": {
+"en": "Employer NI and pension",
+"nl": "Employer NI en pensioen",
+"de": "Employer NI und Pension",
+"it": "Employer NI e pensione",
+"el": "Employer NI και σύνταξη",
+"es": "Employer NI y pensión"
+}
+},
+{
+"ctx": null,
+"id": "accountant",
+"t": {
+"en": "accountant",
+"nl": "accountant",
+"de": "accountant",
+"it": "accountant",
+"el": "accountant",
+"es": "accountant"
+}
+},
+{
+"ctx": null,
+"id": "Federal income tax",
+"t": {
+"en": "Federal income tax",
+"nl": "Federal income tax",
+"de": "Federal income tax",
+"it": "Federal income tax",
+"el": "Federal income tax",
+"es": "Federal income tax"
+}
+},
+{
+"ctx": null,
+"id": "FICA",
+"t": {
+"en": "FICA",
+"nl": "FICA",
+"de": "FICA",
+"it": "FICA",
+"el": "FICA",
+"es": "FICA"
+}
+},
+{
+"ctx": null,
+"id": "Employer FICA, FUTA, SUTA",
+"t": {
+"en": "Employer FICA, FUTA, SUTA",
+"nl": "Employer FICA, FUTA, SUTA",
+"de": "Employer FICA, FUTA, SUTA",
+"it": "Employer FICA, FUTA, SUTA",
+"el": "Employer FICA, FUTA, SUTA",
+"es": "Employer FICA, FUTA, SUTA"
+}
+},
+{
+"ctx": null,
+"id": "CPA",
+"t": {
+"en": "CPA",
+"nl": "CPA",
+"de": "CPA",
+"it": "CPA",
+"el": "CPA",
+"es": "CPA"
+}
+},
+{
+"ctx": null,
+"id": "Lohnsteuer, Soli et Kirchensteuer (Finanzamt)",
+"t": {
+"en": "Lohnsteuer, Soli and Kirchensteuer (Finanzamt)",
+"nl": "Lohnsteuer, Soli en Kirchensteuer (Finanzamt)",
+"de": "Lohnsteuer, Soli und Kirchensteuer (Finanzamt)",
+"it": "Lohnsteuer, Soli e Kirchensteuer (Finanzamt)",
+"el": "Lohnsteuer, Soli και Kirchensteuer (Finanzamt)",
+"es": "Lohnsteuer, Soli y Kirchensteuer (Finanzamt)"
+}
+},
+{
+"ctx": null,
+"id": "Lohnsteuer-Anmeldung et paiement au plus tard le 10 du mois suivant.",
+"t": {
+"en": "Lohnsteuer-Anmeldung and payment by the 10th of the following month.",
+"nl": "Lohnsteuer-Anmeldung en betaling uiterlijk de 10e van de volgende maand.",
+"de": "Lohnsteuer-Anmeldung und Zahlung spätestens am 10. des Folgemonats.",
+"it": "Lohnsteuer-Anmeldung e pagamento entro il 10 del mese successivo.",
+"el": "Lohnsteuer-Anmeldung και πληρωμή έως τη 10η του επόμενου μήνα.",
+"es": "Lohnsteuer-Anmeldung y pago a más tardar el día 10 del mes siguiente."
+}
+},
+{
+"ctx": null,
+"id": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+"t": {
+"en": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+"nl": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+"de": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+"it": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+"el": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)",
+"es": "Sozialversicherung (Krankenkassen / Minijob-Zentrale)"
+}
+},
+{
+"ctx": null,
+"id": "Beitragsnachweis et paiement le troisième jour ouvré avant la fin du mois travaillé.",
+"t": {
+"en": "Beitragsnachweis and payment on the third working day before the end of the month worked.",
+"nl": "Beitragsnachweis en betaling op de derde werkdag vóór het einde van de gewerkte maand.",
+"de": "Beitragsnachweis und Zahlung am drittletzten Bankarbeitstag des Arbeitsmonats.",
+"it": "Beitragsnachweis e pagamento il terzo giorno lavorativo prima della fine del mese lavorato.",
+"el": "Beitragsnachweis και πληρωμή την τρίτη εργάσιμη ημέρα πριν από το τέλος του μήνα εργασίας.",
+"es": "Beitragsnachweis y pago el tercer día hábil antes del final del mes trabajado."
+}
+},
+{
+"ctx": null,
+"id": "Prélèvement à la source (DGFiP, via la DSN)",
+"t": {
+"en": "Withholding tax (DGFiP, via the DSN)",
+"nl": "Bronheffing (DGFiP, via de DSN)",
+"de": "Quellensteuer (DGFiP, über die DSN)",
+"it": "Ritenuta alla fonte (DGFiP, tramite la DSN)",
+"el": "Παρακράτηση στην πηγή (DGFiP, μέσω της DSN)",
+"es": "Retención en la fuente (DGFiP, a través de la DSN)"
+}
+},
+{
+"ctx": null,
+"id": "Reversé avec la DSN : le 15 du mois suivant (le 5 pour les entreprises de 50 salariés et plus).",
+"t": {
+"en": "Paid with the DSN: on the 15th of the following month (the 5th for companies with 50 or more employees).",
+"nl": "Afgedragen met de DSN: de 15e van de volgende maand (de 5e voor ondernemingen met 50 of meer werknemers).",
+"de": "Mit der DSN abgeführt: am 15. des Folgemonats (am 5. für Unternehmen ab 50 Beschäftigten).",
+"it": "Versata con la DSN: il 15 del mese successivo (il 5 per le aziende con 50 dipendenti e oltre).",
+"el": "Αποδίδεται με τη DSN: στις 15 του επόμενου μήνα (στις 5 για επιχειρήσεις με 50 εργαζόμενους και άνω).",
+"es": "Ingresada con la DSN: el día 15 del mes siguiente (el 5 para empresas de 50 empleados o más)."
+}
+},
+{
+"ctx": null,
+"id": "URSSAF, AGIRC-ARRCO, mutuelle / prévoyance (DSN)",
+"t": {
+"en": "URSSAF, AGIRC-ARRCO, health / provident insurance (DSN)",
+"nl": "URSSAF, AGIRC-ARRCO, ziekenfonds / voorzorg (DSN)",
+"de": "URSSAF, AGIRC-ARRCO, Zusatzkrankenversicherung / Vorsorge (DSN)",
+"it": "URSSAF, AGIRC-ARRCO, mutua / previdenza (DSN)",
+"el": "URSSAF, AGIRC-ARRCO, ασφάλιση υγείας / πρόνοια (DSN)",
+"es": "URSSAF, AGIRC-ARRCO, mutua / previsión (DSN)"
+}
+},
+{
+"ctx": null,
+"id": "DSN mensuelle et paiement le 15 du mois suivant (le 5 pour 50 salariés et plus).",
+"t": {
+"en": "Monthly DSN and payment on the 15th of the following month (the 5th for 50 or more employees).",
+"nl": "Maandelijkse DSN en betaling de 15e van de volgende maand (de 5e vanaf 50 werknemers).",
+"de": "Monatliche DSN und Zahlung am 15. des Folgemonats (am 5. ab 50 Beschäftigten).",
+"it": "DSN mensile e pagamento il 15 del mese successivo (il 5 per 50 dipendenti e oltre).",
+"el": "Μηνιαία DSN και πληρωμή στις 15 του επόμενου μήνα (στις 5 για 50 εργαζόμενους και άνω).",
+"es": "DSN mensual y pago el día 15 del mes siguiente (el 5 para 50 empleados o más)."
+}
+},
+{
+"ctx": null,
+"id": "PAYE, National Insurance et prêts étudiants (HMRC)",
+"t": {
+"en": "PAYE, National Insurance and student loans (HMRC)",
+"nl": "PAYE, National Insurance en studieleningen (HMRC)",
+"de": "PAYE, National Insurance und Studienkredite (HMRC)",
+"it": "PAYE, National Insurance e prestiti studenteschi (HMRC)",
+"el": "PAYE, National Insurance και φοιτητικά δάνεια (HMRC)",
+"es": "PAYE, National Insurance y préstamos estudiantiles (HMRC)"
+}
+},
+{
+"ctx": null,
+"id": "FPS (RTI) à chaque paie ; paiement à HMRC au plus tard le 22 du mois suivant (période fiscale du 6 au 5).",
+"t": {
+"en": "FPS (RTI) with every payroll; payment to HMRC by the 22nd of the following month (tax period from the 6th to the 5th).",
+"nl": "FPS (RTI) bij elke loonverwerking; betaling aan HMRC uiterlijk de 22e van de volgende maand (belastingperiode van de 6e tot de 5e).",
+"de": "FPS (RTI) bei jeder Abrechnung; Zahlung an HMRC spätestens am 22. des Folgemonats (Steuerperiode vom 6. bis 5.).",
+"it": "FPS (RTI) a ogni busta paga; pagamento a HMRC entro il 22 del mese successivo (periodo fiscale dal 6 al 5).",
+"el": "FPS (RTI) σε κάθε μισθοδοσία· πληρωμή στην HMRC έως τις 22 του επόμενου μήνα (φορολογική περίοδος από 6 έως 5).",
+"es": "FPS (RTI) en cada nómina; pago a HMRC a más tardar el día 22 del mes siguiente (periodo fiscal del 6 al 5)."
+}
+},
+{
+"ctx": null,
+"id": "Cotisations salarié et employeur versées au fonds de pension au plus tard le 22 du mois suivant.",
+"t": {
+"en": "Employee and employer contributions paid to the pension fund by the 22nd of the following month.",
+"nl": "Bijdragen van werknemer en werkgever gestort in het pensioenfonds uiterlijk de 22e van de volgende maand.",
+"de": "Arbeitnehmer- und Arbeitgeberbeiträge spätestens am 22. des Folgemonats an den Pensionsfonds überwiesen.",
+"it": "Contributi di dipendente e datore versati al fondo pensione entro il 22 del mese successivo.",
+"el": "Εισφορές εργαζομένου και εργοδότη καταβάλλονται στο συνταξιοδοτικό ταμείο έως τις 22 του επόμενου μήνα.",
+"es": "Aportaciones del empleado y del empleador ingresadas en el fondo de pensiones a más tardar el día 22 del mes siguiente."
+}
+},
+{
+"ctx": null,
+"id": "Retenues fédérales et d'État, FICA (IRS – EFTPS)",
+"t": {
+"en": "Federal and state withholdings, FICA (IRS – EFTPS)",
+"nl": "Federale en staatsinhoudingen, FICA (IRS – EFTPS)",
+"de": "Bundes- und Staatseinbehalte, FICA (IRS – EFTPS)",
+"it": "Ritenute federali e statali, FICA (IRS – EFTPS)",
+"el": "Ομοσπονδιακές και πολιτειακές παρακρατήσεις, FICA (IRS – EFTPS)",
+"es": "Retenciones federales y estatales, FICA (IRS – EFTPS)"
+}
+},
+{
+"ctx": null,
+"id": "Dépôt mensuel : au plus tard le 15 du mois suivant (Form 941 trimestriel). Retenue d'État : selon le calendrier de l'État.",
+"t": {
+"en": "Monthly deposit: by the 15th of the following month (quarterly Form 941). State withholding: according to the state's schedule.",
+"nl": "Maandelijkse storting: uiterlijk de 15e van de volgende maand (driemaandelijks Form 941). Staatsinhouding: volgens de kalender van de staat.",
+"de": "Monatliche Einzahlung: spätestens am 15. des Folgemonats (vierteljährliches Form 941). Staatseinbehalt: nach dem Kalender des Bundesstaats.",
+"it": "Versamento mensile: entro il 15 del mese successivo (Form 941 trimestrale). Ritenuta statale: secondo il calendario dello Stato.",
+"el": "Μηνιαία κατάθεση: έως τις 15 του επόμενου μήνα (τριμηνιαίο Form 941). Πολιτειακή παρακράτηση: σύμφωνα με το ημερολόγιο της πολιτείας.",
+"es": "Depósito mensual: a más tardar el día 15 del mes siguiente (Form 941 trimestral). Retención estatal: según el calendario del estado."
+}
+},
+{
+"ctx": null,
+"id": "FUTA et SUTA (chômage)",
+"t": {
+"en": "FUTA and SUTA (unemployment)",
+"nl": "FUTA en SUTA (werkloosheid)",
+"de": "FUTA und SUTA (Arbeitslosigkeit)",
+"it": "FUTA e SUTA (disoccupazione)",
+"el": "FUTA και SUTA (ανεργία)",
+"es": "FUTA y SUTA (desempleo)"
+}
+},
+{
+"ctx": null,
+"id": "FUTA : dépôt trimestriel si le cumul dépasse 500 $ (Form 940 annuel) ; SUTA : déclaration trimestrielle à l'État, à la fin du mois qui suit le trimestre.",
+"t": {
+"en": "FUTA: quarterly deposit if the total exceeds $500 (annual Form 940); SUTA: quarterly return to the state, at the end of the month following the quarter.",
+"nl": "FUTA: driemaandelijkse storting als het totaal 500 $ overschrijdt (jaarlijks Form 940); SUTA: driemaandelijkse aangifte bij de staat, aan het einde van de maand na het kwartaal.",
+"de": "FUTA: vierteljährliche Einzahlung, wenn die Summe 500 $ übersteigt (jährliches Form 940); SUTA: vierteljährliche Meldung an den Bundesstaat, am Ende des Monats nach dem Quartal.",
+"it": "FUTA: versamento trimestrale se il cumulo supera 500 $ (Form 940 annuale); SUTA: dichiarazione trimestrale allo Stato, alla fine del mese successivo al trimestre.",
+"el": "FUTA: τριμηνιαία κατάθεση εάν το σύνολο υπερβαίνει τα 500 $ (ετήσιο Form 940)· SUTA: τριμηνιαία δήλωση στην πολιτεία, στο τέλος του μήνα που ακολουθεί το τρίμηνο.",
+"es": "FUTA: depósito trimestral si el acumulado supera 500 $ (Form 940 anual); SUTA: declaración trimestral al estado, al final del mes siguiente al trimestre."
+}
+},
+{
+"ctx": null,
+"id": "Système de mesure enregistré.",
+"t": {
+"en": "Measurement system saved.",
+"nl": "Meetsysteem opgeslagen.",
+"de": "Maßsystem gespeichert.",
+"it": "Sistema di misura registrato.",
+"el": "Το σύστημα μέτρησης αποθηκεύτηκε.",
+"es": "Sistema de medida guardado."
+}
+},
+{
+"ctx": null,
+"id": "Salaires, appointements",
+"t": {
+"en": "Salaries and wages",
+"nl": "Lonen en wedden",
+"de": "Löhne und Gehälter",
+"it": "Salari e stipendi",
+"el": "Μισθοί και ημερομίσθια",
+"es": "Sueldos y salarios"
+}
+},
+{
+"ctx": null,
+"id": "Rémunération du dirigeant (président de SAS)",
+"t": {
+"en": "Director's remuneration (SAS president)",
+"nl": "Bezoldiging van de bestuurder (voorzitter van een SAS)",
+"de": "Vergütung des Geschäftsführers (Präsident einer SAS)",
+"it": "Retribuzione del dirigente (presidente di SAS)",
+"el": "Αποδοχές διευθυντή (πρόεδρος SAS)",
+"es": "Retribución del directivo (presidente de SAS)"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations à l'URSSAF",
+"t": {
+"en": "URSSAF contributions",
+"nl": "Bijdragen aan de URSSAF",
+"de": "Beiträge an die URSSAF",
+"it": "Contributi URSSAF",
+"el": "Εισφορές στην URSSAF",
+"es": "Cotizaciones a la URSSAF"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations aux caisses de retraite (AGIRC-ARRCO)",
+"t": {
+"en": "Pension fund contributions (AGIRC-ARRCO)",
+"nl": "Bijdragen aan de pensioenkassen (AGIRC-ARRCO)",
+"de": "Beiträge an die Rentenkassen (AGIRC-ARRCO)",
+"it": "Contributi alle casse pensione (AGIRC-ARRCO)",
+"el": "Εισφορές στα συνταξιοδοτικά ταμεία (AGIRC-ARRCO)",
+"es": "Cotizaciones a las cajas de pensiones (AGIRC-ARRCO)"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations de prévoyance et complémentaire santé",
+"t": {
+"en": "Provident and supplementary health insurance contributions",
+"nl": "Bijdragen voorzorg en aanvullende ziekteverzekering",
+"de": "Beiträge zur Vorsorge und Zusatzkrankenversicherung",
+"it": "Contributi di previdenza e assicurazione sanitaria integrativa",
+"el": "Εισφορές πρόνοιας και συμπληρωματικής ασφάλισης υγείας",
+"es": "Cotizaciones de previsión y seguro médico complementario"
+}
+},
+{
+"ctx": null,
+"id": "Prélèvement à la source (DGFiP)",
+"t": {
+"en": "Withholding tax (DGFiP)",
+"nl": "Bronheffing (DGFiP)",
+"de": "Quellensteuer (DGFiP)",
+"it": "Ritenuta alla fonte (DGFiP)",
+"el": "Παρακράτηση στην πηγή (DGFiP)",
+"es": "Retención en la fuente (DGFiP)"
+}
+},
+{
+"ctx": null,
+"id": "Sécurité sociale (URSSAF)",
+"t": {
+"en": "Social security (URSSAF)",
+"nl": "Sociale zekerheid (URSSAF)",
+"de": "Sozialversicherung (URSSAF)",
+"it": "Previdenza sociale (URSSAF)",
+"el": "Κοινωνική ασφάλιση (URSSAF)",
+"es": "Seguridad social (URSSAF)"
+}
+},
+{
+"ctx": null,
+"id": "Caisses de retraite complémentaire (AGIRC-ARRCO)",
+"t": {
+"en": "Supplementary pension funds (AGIRC-ARRCO)",
+"nl": "Aanvullende pensioenkassen (AGIRC-ARRCO)",
+"de": "Zusatzrentenkassen (AGIRC-ARRCO)",
+"it": "Casse di pensione integrativa (AGIRC-ARRCO)",
+"el": "Ταμεία επικουρικής σύνταξης (AGIRC-ARRCO)",
+"es": "Cajas de pensión complementaria (AGIRC-ARRCO)"
+}
+},
+{
+"ctx": null,
+"id": "Mutuelle et prévoyance",
+"t": {
+"en": "Health and provident insurance",
+"nl": "Ziekenfonds en voorzorg",
+"de": "Zusatzkrankenversicherung und Vorsorge",
+"it": "Mutua e previdenza",
+"el": "Ασφάλιση υγείας και πρόνοια",
+"es": "Mutua y previsión"
+}
+},
+{
+"ctx": null,
+"id": "Personnel – rémunérations dues",
+"t": {
+"en": "Staff – remuneration payable",
+"nl": "Personeel – verschuldigde bezoldigingen",
+"de": "Personal – geschuldete Vergütungen",
+"it": "Personale – retribuzioni dovute",
+"el": "Προσωπικό – οφειλόμενες αποδοχές",
+"es": "Personal – remuneraciones pendientes de pago"
+}
+},
+{
+"ctx": null,
+"id": "URSSAF",
+"t": {
+"en": "URSSAF",
+"nl": "URSSAF",
+"de": "URSSAF",
+"it": "URSSAF",
+"el": "URSSAF",
+"es": "URSSAF"
+}
+},
+{
+"ctx": null,
+"id": "AGIRC-ARRCO",
+"t": {
+"en": "AGIRC-ARRCO",
+"nl": "AGIRC-ARRCO",
+"de": "AGIRC-ARRCO",
+"it": "AGIRC-ARRCO",
+"el": "AGIRC-ARRCO",
+"es": "AGIRC-ARRCO"
+}
+},
+{
+"ctx": null,
+"id": "mutuelle / prévoyance",
+"t": {
+"en": "health / provident insurance",
+"nl": "ziekenfonds / voorzorg",
+"de": "Zusatzkrankenversicherung / Vorsorge",
+"it": "mutua / previdenza",
+"el": "ασφάλιση υγείας / πρόνοια",
+"es": "mutua / previsión"
+}
+},
+{
+"ctx": null,
+"id": "Assurance maladie, maternité, invalidité, décès",
+"t": {
+"en": "Sickness, maternity, disability, death insurance",
+"nl": "Ziekte-, moederschaps-, invaliditeits- en overlijdensverzekering",
+"de": "Kranken-, Mutterschafts-, Invaliditäts- und Todesfallversicherung",
+"it": "Assicurazione malattia, maternità, invalidità, decesso",
+"el": "Ασφάλιση ασθένειας, μητρότητας, αναπηρίας, θανάτου",
+"es": "Seguro de enfermedad, maternidad, invalidez, fallecimiento"
+}
+},
+{
+"ctx": null,
+"id": "Contribution solidarité autonomie",
+"t": {
+"en": "Solidarity autonomy contribution (CSA)",
+"nl": "Solidariteitsbijdrage autonomie (CSA)",
+"de": "Solidaritätsbeitrag Autonomie (CSA)",
+"it": "Contributo di solidarietà autonomia (CSA)",
+"el": "Εισφορά αλληλεγγύης αυτονομίας (CSA)",
+"es": "Contribución de solidaridad autonomía (CSA)"
+}
+},
+{
+"ctx": null,
+"id": "Accidents du travail – maladies professionnelles",
+"t": {
+"en": "Work accidents – occupational diseases",
+"nl": "Arbeidsongevallen – beroepsziekten",
+"de": "Arbeitsunfälle – Berufskrankheiten",
+"it": "Infortuni sul lavoro – malattie professionali",
+"el": "Εργατικά ατυχήματα – επαγγελματικές ασθένειες",
+"es": "Accidentes de trabajo – enfermedades profesionales"
+}
+},
+{
+"ctx": null,
+"id": "Assurance vieillesse plafonnée",
+"t": {
+"en": "Old-age insurance (capped)",
+"nl": "Ouderdomsverzekering (begrensd)",
+"de": "Rentenversicherung (gedeckelt)",
+"it": "Assicurazione vecchiaia (con massimale)",
+"el": "Ασφάλιση γήρατος (με ανώτατο όριο)",
+"es": "Seguro de vejez (con tope)"
+}
+},
+{
+"ctx": null,
+"id": "Assurance vieillesse déplafonnée",
+"t": {
+"en": "Old-age insurance (uncapped)",
+"nl": "Ouderdomsverzekering (onbegrensd)",
+"de": "Rentenversicherung (ungedeckelt)",
+"it": "Assicurazione vecchiaia (senza massimale)",
+"el": "Ασφάλιση γήρατος (χωρίς ανώτατο όριο)",
+"es": "Seguro de vejez (sin tope)"
+}
+},
+{
+"ctx": null,
+"id": "Retraite complémentaire AGIRC-ARRCO tranche 1",
+"t": {
+"en": "AGIRC-ARRCO supplementary pension bracket 1",
+"nl": "Aanvullend pensioen AGIRC-ARRCO schijf 1",
+"de": "Zusatzrente AGIRC-ARRCO Tranche 1",
+"it": "Pensione integrativa AGIRC-ARRCO fascia 1",
+"el": "Επικουρική σύνταξη AGIRC-ARRCO κλίμακα 1",
+"es": "Pensión complementaria AGIRC-ARRCO tramo 1"
+}
+},
+{
+"ctx": null,
+"id": "Contribution d'équilibre général (CEG) tranche 1",
+"t": {
+"en": "General balancing contribution (CEG) bracket 1",
+"nl": "Algemene evenwichtsbijdrage (CEG) schijf 1",
+"de": "Allgemeiner Ausgleichsbeitrag (CEG) Tranche 1",
+"it": "Contributo di equilibrio generale (CEG) fascia 1",
+"el": "Γενική εισφορά εξισορρόπησης (CEG) κλίμακα 1",
+"es": "Contribución de equilibrio general (CEG) tramo 1"
+}
+},
+{
+"ctx": null,
+"id": "Allocations familiales",
+"t": {
+"en": "Family allowances",
+"nl": "Kinderbijslag",
+"de": "Familienbeihilfen",
+"it": "Assegni familiari",
+"el": "Οικογενειακά επιδόματα",
+"es": "Prestaciones familiares"
+}
+},
+{
+"ctx": null,
+"id": "Contribution à la formation professionnelle",
+"t": {
+"en": "Vocational training contribution",
+"nl": "Bijdrage voor beroepsopleiding",
+"de": "Beitrag zur Berufsbildung",
+"it": "Contributo alla formazione professionale",
+"el": "Εισφορά επαγγελματικής κατάρτισης",
+"es": "Contribución a la formación profesional"
+}
+},
+{
+"ctx": null,
+"id": "Taxe d'apprentissage",
+"t": {
+"en": "Apprenticeship tax",
+"nl": "Leerlingbelasting",
+"de": "Ausbildungsabgabe",
+"it": "Tassa di apprendistato",
+"el": "Φόρος μαθητείας",
+"es": "Tasa de aprendizaje"
+}
+},
+{
+"ctx": null,
+"id": "Contribution au dialogue social",
+"t": {
+"en": "Social dialogue contribution",
+"nl": "Bijdrage voor de sociale dialoog",
+"de": "Beitrag zum sozialen Dialog",
+"it": "Contributo al dialogo sociale",
+"el": "Εισφορά κοινωνικού διαλόγου",
+"es": "Contribución al diálogo social"
+}
+},
+{
+"ctx": null,
+"id": "CSG déductible de l'impôt sur le revenu",
+"t": {
+"en": "CSG deductible from income tax",
+"nl": "CSG aftrekbaar van de inkomstenbelasting",
+"de": "Von der Einkommensteuer abzugsfähige CSG",
+"it": "CSG deducibile dall'imposta sul reddito",
+"el": "CSG εκπιπτόμενη από τον φόρο εισοδήματος",
+"es": "CSG deducible del impuesto sobre la renta"
+}
+},
+{
+"ctx": null,
+"id": "CSG non déductible",
+"t": {
+"en": "Non-deductible CSG",
+"nl": "Niet-aftrekbare CSG",
+"de": "Nicht abzugsfähige CSG",
+"it": "CSG non deducibile",
+"el": "Μη εκπιπτόμενη CSG",
+"es": "CSG no deducible"
+}
+},
+{
+"ctx": null,
+"id": "CRDS",
+"t": {
+"en": "CRDS",
+"nl": "CRDS",
+"de": "CRDS",
+"it": "CRDS",
+"el": "CRDS",
+"es": "CRDS"
+}
+},
+{
+"ctx": null,
+"id": "Total des cotisations et contributions salariales",
+"t": {
+"en": "Total employee contributions",
+"nl": "Totaal werknemersbijdragen",
+"de": "Summe der Arbeitnehmerbeiträge",
+"it": "Totale contributi dipendente",
+"el": "Σύνολο εισφορών εργαζομένου",
+"es": "Total de cotizaciones del empleado"
+}
+},
+{
+"ctx": null,
+"id": "Net à payer avant impôt sur le revenu",
+"t": {
+"en": "Net pay before income tax",
+"nl": "Netto te betalen vóór inkomstenbelasting",
+"de": "Auszahlungsbetrag vor Einkommensteuer",
+"it": "Netto da pagare prima dell'imposta sul reddito",
+"el": "Καθαρό πληρωτέο πριν από τον φόρο εισοδήματος",
+"es": "Líquido a pagar antes del impuesto sobre la renta"
+}
+},
+{
+"ctx": null,
+"id": "Net payé",
+"t": {
+"en": "Net paid",
+"nl": "Netto betaald",
+"de": "Ausgezahlter Nettobetrag",
+"it": "Netto pagato",
+"el": "Καθαρό καταβληθέν",
+"es": "Neto pagado"
+}
+},
+{
+"ctx": null,
+"id": "Total versé par l'employeur",
+"t": {
+"en": "Total paid by the employer",
+"nl": "Totaal betaald door de werkgever",
+"de": "Gesamtaufwand des Arbeitgebers",
+"it": "Totale versato dal datore di lavoro",
+"el": "Σύνολο καταβληθέν από τον εργοδότη",
+"es": "Total abonado por el empleador"
+}
+},
+{
+"ctx": null,
+"id": "Maladie – régime local Alsace-Moselle",
+"t": {
+"en": "Sickness – Alsace-Moselle local scheme",
+"nl": "Ziekte – lokale regeling Elzas-Moezel",
+"de": "Krankheit – lokale Regelung Elsass-Mosel",
+"it": "Malattia – regime locale Alsazia-Mosella",
+"el": "Ασθένεια – τοπικό καθεστώς Αλσατίας-Μοζέλας",
+"es": "Enfermedad – régimen local de Alsacia-Mosela"
+}
+},
+{
+"ctx": null,
+"id": "Retraite complémentaire AGIRC-ARRCO tranche 2",
+"t": {
+"en": "AGIRC-ARRCO supplementary pension bracket 2",
+"nl": "Aanvullend pensioen AGIRC-ARRCO schijf 2",
+"de": "Zusatzrente AGIRC-ARRCO Tranche 2",
+"it": "Pensione integrativa AGIRC-ARRCO fascia 2",
+"el": "Επικουρική σύνταξη AGIRC-ARRCO κλίμακα 2",
+"es": "Pensión complementaria AGIRC-ARRCO tramo 2"
+}
+},
+{
+"ctx": null,
+"id": "Contribution d'équilibre général (CEG) tranche 2",
+"t": {
+"en": "General balancing contribution (CEG) bracket 2",
+"nl": "Algemene evenwichtsbijdrage (CEG) schijf 2",
+"de": "Allgemeiner Ausgleichsbeitrag (CEG) Tranche 2",
+"it": "Contributo di equilibrio generale (CEG) fascia 2",
+"el": "Γενική εισφορά εξισορρόπησης (CEG) κλίμακα 2",
+"es": "Contribución de equilibrio general (CEG) tramo 2"
+}
+},
+{
+"ctx": null,
+"id": "Contribution d'équilibre technique (CET)",
+"t": {
+"en": "Technical balancing contribution (CET)",
+"nl": "Technische evenwichtsbijdrage (CET)",
+"de": "Technischer Ausgleichsbeitrag (CET)",
+"it": "Contributo di equilibrio tecnico (CET)",
+"el": "Τεχνική εισφορά εξισορρόπησης (CET)",
+"es": "Contribución de equilibrio técnico (CET)"
+}
+},
+{
+"ctx": null,
+"id": "APEC (cadres)",
+"t": {
+"en": "APEC (executives)",
+"nl": "APEC (kaderleden)",
+"de": "APEC (leitende Angestellte)",
+"it": "APEC (quadri)",
+"el": "APEC (στελέχη)",
+"es": "APEC (directivos)"
+}
+},
+{
+"ctx": null,
+"id": "Prévoyance cadre (décès, 1,50 % tranche 1)",
+"t": {
+"en": "Executive provident cover (death, 1.50% bracket 1)",
+"nl": "Voorzorg kaderleden (overlijden, 1,50 % schijf 1)",
+"de": "Vorsorge leitende Angestellte (Tod, 1,50 % Tranche 1)",
+"it": "Previdenza quadri (decesso, 1,50 % fascia 1)",
+"el": "Πρόνοια στελεχών (θάνατος, 1,50 % κλίμακα 1)",
+"es": "Previsión de directivos (fallecimiento, 1,50 % tramo 1)"
+}
+},
+{
+"ctx": null,
+"id": "FNAL (aide au logement)",
+"t": {
+"en": "FNAL (housing aid)",
+"nl": "FNAL (huisvestingssteun)",
+"de": "FNAL (Wohnbeihilfe)",
+"it": "FNAL (aiuto all'alloggio)",
+"el": "FNAL (στεγαστική ενίσχυση)",
+"es": "FNAL (ayuda a la vivienda)"
+}
+},
+{
+"ctx": null,
+"id": "Assurance chômage",
+"t": {
+"en": "Unemployment insurance",
+"nl": "Werkloosheidsverzekering",
+"de": "Arbeitslosenversicherung",
+"it": "Assicurazione contro la disoccupazione",
+"el": "Ασφάλιση ανεργίας",
+"es": "Seguro de desempleo"
+}
+},
+{
+"ctx": null,
+"id": "AGS (garantie des salaires)",
+"t": {
+"en": "AGS (wage guarantee)",
+"nl": "AGS (loongarantie)",
+"de": "AGS (Lohngarantie)",
+"it": "AGS (garanzia dei salari)",
+"el": "AGS (εγγύηση μισθών)",
+"es": "AGS (garantía salarial)"
+}
+},
+{
+"ctx": null,
+"id": "Versement mobilité",
+"t": {
+"en": "Mobility contribution",
+"nl": "Mobiliteitsbijdrage",
+"de": "Mobilitätsabgabe",
+"it": "Contributo mobilità",
+"el": "Εισφορά κινητικότητας",
+"es": "Contribución de movilidad"
+}
+},
+{
+"ctx": null,
+"id": "Complémentaire santé (mutuelle)",
+"t": {
+"en": "Supplementary health insurance (mutuelle)",
+"nl": "Aanvullende ziekteverzekering (ziekenfonds)",
+"de": "Zusatzkrankenversicherung (Mutuelle)",
+"it": "Assicurazione sanitaria integrativa (mutua)",
+"el": "Συμπληρωματική ασφάλιση υγείας (mutuelle)",
+"es": "Seguro médico complementario (mutua)"
+}
+},
+{
+"ctx": null,
+"id": "Avantage en nature – véhicule",
+"t": {
+"en": "Benefit in kind – vehicle",
+"nl": "Voordeel van alle aard – voertuig",
+"de": "Sachbezug – Fahrzeug",
+"it": "Fringe benefit – veicolo",
+"el": "Παροχή σε είδος – όχημα",
+"es": "Retribución en especie – vehículo"
+}
+},
+{
+"ctx": null,
+"id": "Autres avantages en nature",
+"t": {
+"en": "Other benefits in kind",
+"nl": "Andere voordelen in natura",
+"de": "Sonstige Sachbezüge",
+"it": "Altri fringe benefit",
+"el": "Λοιπές παροχές σε είδος",
+"es": "Otras retribuciones en especie"
+}
+},
+{
+"ctx": null,
+"id": "Réduction de cotisations salariales – heures supplémentaires",
+"t": {
+"en": "Reduction in employee contributions – overtime",
+"nl": "Vermindering van werknemersbijdragen – overuren",
+"de": "Ermäßigung der Arbeitnehmerbeiträge – Überstunden",
+"it": "Riduzione dei contributi dipendente – straordinari",
+"el": "Μείωση εισφορών εργαζομένου – υπερωρίες",
+"es": "Reducción de cotizaciones del empleado – horas extraordinarias"
+}
+},
+{
+"ctx": null,
+"id": "Impôt sur le revenu prélevé à la source (taux non personnalisé)",
+"t": {
+"en": "Income tax withheld at source (non-personalised rate)",
+"nl": "Inkomstenbelasting ingehouden aan de bron (niet-persoonlijk tarief)",
+"de": "An der Quelle einbehaltene Einkommensteuer (nicht persönlicher Satz)",
+"it": "Imposta sul reddito trattenuta alla fonte (aliquota non personalizzata)",
+"el": "Φόρος εισοδήματος παρακρατούμενος στην πηγή (μη εξατομικευμένος συντελεστής)",
+"es": "Impuesto sobre la renta retenido en la fuente (tipo no personalizado)"
+}
+},
+{
+"ctx": null,
+"id": "Impôt sur le revenu prélevé à la source (taux personnalisé)",
+"t": {
+"en": "Income tax withheld at source (personalised rate)",
+"nl": "Inkomstenbelasting ingehouden aan de bron (persoonlijk tarief)",
+"de": "An der Quelle einbehaltene Einkommensteuer (persönlicher Satz)",
+"it": "Imposta sul reddito trattenuta alla fonte (aliquota personalizzata)",
+"el": "Φόρος εισοδήματος παρακρατούμενος στην πηγή (εξατομικευμένος συντελεστής)",
+"es": "Impuesto sobre la renta retenido en la fuente (tipo personalizado)"
+}
+},
+{
+"ctx": null,
+"id": "Allègement de cotisations employeur (RGDU)",
+"t": {
+"en": "Reduction in employer contributions (RGDU)",
+"nl": "Verlaging van werkgeversbijdragen (RGDU)",
+"de": "Senkung der Arbeitgeberbeiträge (RGDU)",
+"it": "Sgravio dei contributi datoriali (RGDU)",
+"el": "Ελάφρυνση εργοδοτικών εισφορών (RGDU)",
+"es": "Reducción de cotizaciones empresariales (RGDU)"
+}
+},
+{
+"ctx": null,
+"id": "Congés payés : droit annuel (jours ouvrables)",
+"t": {
+"en": "Paid leave: annual entitlement (working days)",
+"nl": "Betaald verlof: jaarlijks recht (werkdagen)",
+"de": "Bezahlter Urlaub: Jahresanspruch (Werktage)",
+"it": "Ferie retribuite: diritto annuale (giorni lavorativi)",
+"el": "Άδεια μετ' αποδοχών: ετήσιο δικαίωμα (εργάσιμες ημέρες)",
+"es": "Vacaciones pagadas: derecho anual (días laborables)"
+}
+},
+{
+"ctx": null,
+"id": "Congés payés : jours pris ce mois",
+"t": {
+"en": "Paid leave: days taken this month",
+"nl": "Betaald verlof: deze maand opgenomen dagen",
+"de": "Bezahlter Urlaub: in diesem Monat genommene Tage",
+"it": "Ferie retribuite: giorni presi questo mese",
+"el": "Άδεια μετ' αποδοχών: ημέρες που λήφθηκαν αυτόν τον μήνα",
+"es": "Vacaciones pagadas: días disfrutados este mes"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations patronales – %(o)s",
+"t": {
+"en": "Employer contributions – %(o)s",
+"nl": "Werkgeversbijdragen – %(o)s",
+"de": "Arbeitgeberbeiträge – %(o)s",
+"it": "Contributi datoriali – %(o)s",
+"el": "Εργοδοτικές εισφορές – %(o)s",
+"es": "Cotizaciones empresariales – %(o)s"
+}
+},
+{
+"ctx": null,
+"id": "Cotisations salariales et patronales – %(o)s",
+"t": {
+"en": "Employee and employer contributions – %(o)s",
+"nl": "Werknemers- en werkgeversbijdragen – %(o)s",
+"de": "Arbeitnehmer- und Arbeitgeberbeiträge – %(o)s",
+"it": "Contributi dipendente e datore – %(o)s",
+"el": "Εισφορές εργαζομένου και εργοδότη – %(o)s",
+"es": "Cotizaciones del empleado y del empleador – %(o)s"
+}
+},
+{
+"ctx": null,
+"id": "Dimension US",
+"t": {
+"en": "US size",
+"nl": "Amerikaanse maat",
+"de": "US-Größe",
+"it": "Misura USA",
+"el": "Αμερικανική διάσταση",
+"es": "Medida EE. UU."
+}
+},
+{
+"ctx": null,
+"id": "P225/45R17, LT245/75R16 ou flottaison 31x10.50R15 (équivalence métrique approchée).",
+"t": {
+"en": "P225/45R17, LT245/75R16 or flotation 31x10.50R15 (approximate metric equivalent).",
+"nl": "P225/45R17, LT245/75R16 of flotation 31x10.50R15 (benaderde metrische equivalent).",
+"de": "P225/45R17, LT245/75R16 oder Flotation 31x10.50R15 (ungefähre metrische Entsprechung).",
+"it": "P225/45R17, LT245/75R16 o flotation 31x10.50R15 (equivalenza metrica approssimativa).",
+"el": "P225/45R17, LT245/75R16 ή flotation 31x10.50R15 (κατά προσέγγιση μετρική αντιστοιχία).",
+"es": "P225/45R17, LT245/75R16 o flotación 31x10.50R15 (equivalencia métrica aproximada)."
+}
+},
+{
+"ctx": null,
+"id": "Dimension non reconnue (ex. P225/45R17, LT245/75R16, 31x10.50R15).",
+"t": {
+"en": "Size not recognised (e.g. P225/45R17, LT245/75R16, 31x10.50R15).",
+"nl": "Maat niet herkend (bv. P225/45R17, LT245/75R16, 31x10.50R15).",
+"de": "Größe nicht erkannt (z. B. P225/45R17, LT245/75R16, 31x10.50R15).",
+"it": "Misura non riconosciuta (es. P225/45R17, LT245/75R16, 31x10.50R15).",
+"el": "Η διάσταση δεν αναγνωρίστηκε (π.χ. P225/45R17, LT245/75R16, 31x10.50R15).",
+"es": "Medida no reconocida (p. ej. P225/45R17, LT245/75R16, 31x10.50R15)."
+}
+},
+{
+"ctx": null,
+"id": "Ce champ est obligatoire (ou remplissez la dimension US).",
+"t": {
+"en": "This field is required (or fill in the US size).",
+"nl": "Dit veld is verplicht (of vul de Amerikaanse maat in).",
+"de": "Dieses Feld ist erforderlich (oder geben Sie die US-Größe an).",
+"it": "Questo campo è obbligatorio (oppure compilate la misura USA).",
+"el": "Αυτό το πεδίο είναι υποχρεωτικό (ή συμπληρώστε την αμερικανική διάσταση).",
+"es": "Este campo es obligatorio (o rellene la medida EE. UU.)."
+}
+},
+{
+"ctx": null,
+"id": "Créer un véhicule",
+"t": {
+"en": "Create a vehicle",
+"nl": "Een voertuig aanmaken",
+"de": "Fahrzeug anlegen",
+"it": "Crea un veicolo",
+"el": "Δημιουργία οχήματος",
+"es": "Crear un vehículo"
+}
+},
+{
+"ctx": null,
+"id": "Marque, modèle, génération, puis les données du véhicule",
+"t": {
+"en": "Make, model, generation, then the vehicle's details",
+"nl": "Merk, model, generatie, daarna de gegevens van het voertuig",
+"de": "Marke, Modell, Generation, dann die Fahrzeugdaten",
+"it": "Marca, modello, generazione, poi i dati del veicolo",
+"el": "Μάρκα, μοντέλο, γενιά και στη συνέχεια τα στοιχεία του οχήματος",
+"es": "Marca, modelo, generación y luego los datos del vehículo"
+}
+},
+{
+"ctx": null,
+"id": "Coussinets – jeux de fonctionnement",
+"t": {
+"en": "Bearings – running clearances",
+"nl": "Lagerschalen – werkingsspelingen",
+"de": "Lagerschalen – Betriebsspiele",
+"it": "Bronzine – giochi di funzionamento",
+"el": "Κουζινέτα – διάκενα λειτουργίας",
+"es": "Cojinetes – holguras de funcionamiento"
+}
+},
+{
+"ctx": null,
+"id": "Chambre de combustion",
+"t": {
+"en": "Combustion chamber",
+"nl": "Verbrandingskamer",
+"de": "Brennraum",
+"it": "Camera di combustione",
+"el": "Θάλαμος καύσης",
+"es": "Cámara de combustión"
+}
+},
+{
+"ctx": null,
+"id": "Tolérances constructeur « %(t)s » enregistrées.",
+"t": {
+"en": "Manufacturer tolerances « %(t)s » saved.",
+"nl": "Fabriekstoleranties « %(t)s » opgeslagen.",
+"de": "Herstellertoleranzen « %(t)s » gespeichert.",
+"it": "Tolleranze costruttore « %(t)s » registrate.",
+"el": "Οι ανοχές κατασκευαστή « %(t)s » αποθηκεύτηκαν.",
+"es": "Tolerancias del fabricante « %(t)s » guardadas."
+}
+},
+{
+"ctx": null,
+"id": "Tolérances constructeur « %(t)s » supprimées.",
+"t": {
+"en": "Manufacturer tolerances « %(t)s » deleted.",
+"nl": "Fabriekstoleranties « %(t)s » verwijderd.",
+"de": "Herstellertoleranzen « %(t)s » gelöscht.",
+"it": "Tolleranze costruttore « %(t)s » eliminate.",
+"el": "Οι ανοχές κατασκευαστή « %(t)s » διαγράφηκαν.",
+"es": "Tolerancias del fabricante « %(t)s » eliminadas."
+}
+},
+{
+"ctx": null,
+"id": "Renseignez au moins une tolérance.",
+"t": {
+"en": "Enter at least one tolerance.",
+"nl": "Vul minstens één tolerantie in.",
+"de": "Geben Sie mindestens eine Toleranz an.",
+"it": "Inserite almeno una tolleranza.",
+"el": "Συμπληρώστε τουλάχιστον μία ανοχή.",
+"es": "Indique al menos una tolerancia."
+}
+},
+{
+"ctx": null,
+"id": "Des tolérances existent déjà pour ce constructeur et ce code moteur.",
+"t": {
+"en": "Tolerances already exist for this manufacturer and engine code.",
+"nl": "Er bestaan al toleranties voor deze fabrikant en deze motorcode.",
+"de": "Für diesen Hersteller und diesen Motorcode gibt es bereits Toleranzen.",
+"it": "Esistono già tolleranze per questo costruttore e questo codice motore.",
+"el": "Υπάρχουν ήδη ανοχές για αυτόν τον κατασκευαστή και αυτόν τον κωδικό κινητήρα.",
+"es": "Ya existen tolerancias para este fabricante y este código de motor."
+}
+},
+{
+"ctx": null,
+"id": "Le maxi doit être supérieur ou égal au mini.",
+"t": {
+"en": "The maximum must be greater than or equal to the minimum.",
+"nl": "Het maximum moet groter dan of gelijk aan het minimum zijn.",
+"de": "Der Höchstwert muss größer oder gleich dem Mindestwert sein.",
+"it": "Il massimo deve essere maggiore o uguale al minimo.",
+"el": "Η μέγιστη τιμή πρέπει να είναι μεγαλύτερη ή ίση με την ελάχιστη.",
+"es": "El máximo debe ser mayor o igual que el mínimo."
+}
+},
+{
+"ctx": null,
+"id": "Constructeur (motoriste)",
+"t": {
+"en": "Manufacturer (engine maker)",
+"nl": "Fabrikant (motorbouwer)",
+"de": "Hersteller (Motorenhersteller)",
+"it": "Costruttore (motorista)",
+"el": "Κατασκευαστής (κατασκευαστής κινητήρων)",
+"es": "Fabricante (motorista)"
+}
+},
+{
+"ctx": null,
+"id": "Tolérances constructeur (métrologie)",
+"t": {
+"en": "Manufacturer tolerances (metrology)",
+"nl": "Fabriekstoleranties (metrologie)",
+"de": "Herstellertoleranzen (Messtechnik)",
+"it": "Tolleranze costruttore (metrologia)",
+"el": "Ανοχές κατασκευαστή (μετρολογία)",
+"es": "Tolerancias del fabricante (metrología)"
+}
+},
+{
+"ctx": null,
+"id": "Vide : tolérances générales du constructeur, appliquées à tous ses moteurs (complétées par celles du code moteur).",
+"t": {
+"en": "Empty: the manufacturer's general tolerances, applied to all its engines (supplemented by those of the engine code).",
+"nl": "Leeg: algemene toleranties van de fabrikant, toegepast op al zijn motoren (aangevuld met die van de motorcode).",
+"de": "Leer: allgemeine Toleranzen des Herstellers, für alle seine Motoren (ergänzt durch die des Motorcodes).",
+"it": "Vuoto: tolleranze generali del costruttore, applicate a tutti i suoi motori (completate da quelle del codice motore).",
+"el": "Κενό: γενικές ανοχές του κατασκευαστή, για όλους τους κινητήρες του (συμπληρώνονται από αυτές του κωδικού κινητήρα).",
+"es": "Vacío: tolerancias generales del fabricante, aplicadas a todos sus motores (completadas por las del código de motor)."
+}
+},
+{
+"ctx": null,
+"id": "Ex. manuel de réparation, RTA n°…, Elsa, WIS, métrologie du véhicule…",
+"t": {
+"en": "E.g. workshop manual, RTA no.…, Elsa, WIS, vehicle metrology…",
+"nl": "Bv. werkplaatshandboek, RTA nr.…, Elsa, WIS, metrologie van het voertuig…",
+"de": "Z. B. Werkstatthandbuch, RTA Nr.…, Elsa, WIS, Messung am Fahrzeug…",
+"it": "Es. manuale d'officina, RTA n°…, Elsa, WIS, metrologia del veicolo…",
+"el": "Π.χ. εγχειρίδιο συνεργείου, RTA αρ.…, Elsa, WIS, μετρολογία του οχήματος…",
+"es": "P. ej. manual de taller, RTA n.º…, Elsa, WIS, metrología del vehículo…"
+}
+},
+{
+"ctx": null,
+"id": "tous moteurs",
+"t": {
+"en": "all engines",
+"nl": "alle motoren",
+"de": "alle Motoren",
+"it": "tutti i motori",
+"el": "όλοι οι κινητήρες",
+"es": "todos los motores"
+}
+},
+{
+"ctx": null,
+"id": "Données des manuels constructeur, par constructeur (code moteur vide : règles générales) et par moteur. Elles sont reprises automatiquement à la création d'une métrologie moteur ; les valeurs du code moteur priment sur celles du constructeur.",
+"t": {
+"en": "Data from manufacturer manuals, per manufacturer (empty engine code: general rules) and per engine. It is applied automatically when an engine metrology is created; the engine code values take precedence over the manufacturer's.",
+"nl": "Gegevens uit de fabriekshandboeken, per fabrikant (lege motorcode: algemene regels) en per motor. Ze worden automatisch overgenomen bij het aanmaken van een motormetrologie; de waarden van de motorcode hebben voorrang op die van de fabrikant.",
+"de": "Daten aus den Herstellerhandbüchern, pro Hersteller (leerer Motorcode: allgemeine Regeln) und pro Motor. Sie werden beim Anlegen einer Motormessung automatisch übernommen; die Werte des Motorcodes haben Vorrang vor denen des Herstellers.",
+"it": "Dati dei manuali del costruttore, per costruttore (codice motore vuoto: regole generali) e per motore. Vengono ripresi automaticamente alla creazione di una metrologia motore; i valori del codice motore prevalgono su quelli del costruttore.",
+"el": "Δεδομένα από τα εγχειρίδια κατασκευαστή, ανά κατασκευαστή (κενός κωδικός κινητήρα: γενικοί κανόνες) και ανά κινητήρα. Εφαρμόζονται αυτόματα κατά τη δημιουργία μετρολογίας κινητήρα· οι τιμές του κωδικού κινητήρα υπερισχύουν εκείνων του κατασκευαστή.",
+"es": "Datos de los manuales del fabricante, por fabricante (código de motor vacío: reglas generales) y por motor. Se aplican automáticamente al crear una metrología de motor; los valores del código de motor prevalecen sobre los del fabricante."
+}
+},
+{
+"ctx": null,
+"id": "Ajouter des tolérances",
+"t": {
+"en": "Add tolerances",
+"nl": "Toleranties toevoegen",
+"de": "Toleranzen hinzufügen",
+"it": "Aggiungi tolleranze",
+"el": "Προσθήκη ανοχών",
+"es": "Añadir tolerancias"
+}
+},
+{
+"ctx": null,
+"id": "Tous les constructeurs",
+"t": {
+"en": "All manufacturers",
+"nl": "Alle fabrikanten",
+"de": "Alle Hersteller",
+"it": "Tutti i costruttori",
+"el": "Όλοι οι κατασκευαστές",
+"es": "Todos los fabricantes"
+}
+},
+{
+"ctx": null,
+"id": "Tolérances renseignées",
+"t": {
+"en": "Tolerances entered",
+"nl": "Ingevulde toleranties",
+"de": "Erfasste Toleranzen",
+"it": "Tolleranze inserite",
+"el": "Καταχωρισμένες ανοχές",
+"es": "Tolerancias introducidas"
+}
+},
+{
+"ctx": null,
+"id": "Tous moteurs (général)",
+"t": {
+"en": "All engines (general)",
+"nl": "Alle motoren (algemeen)",
+"de": "Alle Motoren (allgemein)",
+"it": "Tutti i motori (generale)",
+"el": "Όλοι οι κινητήρες (γενικά)",
+"es": "Todos los motores (general)"
+}
+},
+{
+"ctx": null,
+"id": "Supprimer ces tolérances constructeur ?",
+"t": {
+"en": "Delete these manufacturer tolerances?",
+"nl": "Deze fabriekstoleranties verwijderen?",
+"de": "Diese Herstellertoleranzen löschen?",
+"it": "Eliminare queste tolleranze costruttore?",
+"el": "Διαγραφή αυτών των ανοχών κατασκευαστή;",
+"es": "¿Eliminar estas tolerancias del fabricante?"
+}
+},
+{
+"ctx": null,
+"id": "Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » dans une métrologie moteur.",
+"t": {
+"en": "No manufacturer tolerances. Enter them from an engine record, add them here, or tick « Save as manufacturer tolerances » in an engine metrology.",
+"nl": "Geen fabriekstoleranties. Voer ze in vanuit een motorfiche, voeg ze hier toe, of vink « Opslaan als fabriekstoleranties » aan in een motormetrologie.",
+"de": "Keine Herstellertoleranzen. Erfassen Sie sie über ein Motordatenblatt, fügen Sie sie hier hinzu oder kreuzen Sie « Als Herstellertoleranzen speichern » in einer Motormessung an.",
+"it": "Nessuna tolleranza costruttore. Inseritele da una scheda motore, aggiungetele qui oppure spuntate « Salva come tolleranze costruttore » in una metrologia motore.",
+"el": "Δεν υπάρχουν ανοχές κατασκευαστή. Καταχωρίστε τις από μια καρτέλα κινητήρα, προσθέστε τις εδώ ή επιλέξτε « Αποθήκευση ως ανοχές κατασκευαστή » σε μια μετρολογία κινητήρα.",
+"es": "No hay tolerancias del fabricante. Introdúzcalas desde una ficha de motor, añádalas aquí o marque « Guardar como tolerancias del fabricante » en una metrología de motor."
+}
+},
+{
+"ctx": null,
+"id": "Tolérances constructeur : %(t)s",
+"t": {
+"en": "Manufacturer tolerances: %(t)s",
+"nl": "Fabriekstoleranties: %(t)s",
+"de": "Herstellertoleranzen: %(t)s",
+"it": "Tolleranze costruttore: %(t)s",
+"el": "Ανοχές κατασκευαστή: %(t)s",
+"es": "Tolerancias del fabricante: %(t)s"
+}
+},
+{
+"ctx": null,
+"id": "Ajouter des tolérances constructeur",
+"t": {
+"en": "Add manufacturer tolerances",
+"nl": "Fabriekstoleranties toevoegen",
+"de": "Herstellertoleranzen hinzufügen",
+"it": "Aggiungi tolleranze costruttore",
+"el": "Προσθήκη ανοχών κατασκευαστή",
+"es": "Añadir tolerancias del fabricante"
+}
+},
+{
+"ctx": null,
+"id": "Cotes en millimètres, au centième. Code moteur vide : tolérances générales du constructeur, appliquées à tous ses moteurs (le code moteur les complète ou les remplace). Laissez vide une tolérance inconnue.",
+"t": {
+"en": "Dimensions in millimetres, to the hundredth. Empty engine code: the manufacturer's general tolerances, applied to all its engines (the engine code supplements or replaces them). Leave an unknown tolerance empty.",
+"nl": "Maten in millimeter, tot op de honderdste. Lege motorcode: algemene toleranties van de fabrikant, toegepast op al zijn motoren (de motorcode vult ze aan of vervangt ze). Laat een onbekende tolerantie leeg.",
+"de": "Maße in Millimetern, auf das Hundertstel. Leerer Motorcode: allgemeine Toleranzen des Herstellers, für alle seine Motoren (der Motorcode ergänzt oder ersetzt sie). Lassen Sie eine unbekannte Toleranz leer.",
+"it": "Quote in millimetri, al centesimo. Codice motore vuoto: tolleranze generali del costruttore, applicate a tutti i suoi motori (il codice motore le completa o le sostituisce). Lasciate vuota una tolleranza sconosciuta.",
+"el": "Διαστάσεις σε χιλιοστά, με ακρίβεια εκατοστού του χιλιοστού. Κενός κωδικός κινητήρα: γενικές ανοχές του κατασκευαστή, για όλους τους κινητήρες του (ο κωδικός κινητήρα τις συμπληρώνει ή τις αντικαθιστά). Αφήστε κενή μια άγνωστη ανοχή.",
+"es": "Cotas en milímetros, con precisión de centésimas. Código de motor vacío: tolerancias generales del fabricante, aplicadas a todos sus motores (el código de motor las completa o las sustituye). Deje vacía una tolerancia desconocida."
+}
+},
+{
+"ctx": null,
+"id": "Modifier les tolérances %(code)s",
+"t": {
+"en": "Edit the %(code)s tolerances",
+"nl": "De toleranties %(code)s wijzigen",
+"de": "Toleranzen %(code)s bearbeiten",
+"it": "Modifica le tolleranze %(code)s",
+"el": "Επεξεργασία των ανοχών %(code)s",
+"es": "Modificar las tolerancias %(code)s"
+}
+},
+{
+"ctx": null,
+"id": "Saisir les tolérances %(code)s",
+"t": {
+"en": "Enter the %(code)s tolerances",
+"nl": "De toleranties %(code)s invoeren",
+"de": "Toleranzen %(code)s erfassen",
+"it": "Inserisci le tolleranze %(code)s",
+"el": "Καταχώριση των ανοχών %(code)s",
+"es": "Introducir las tolerancias %(code)s"
+}
+},
+{
+"ctx": null,
+"id": "Règles générales %(m)s",
+"t": {
+"en": "%(m)s general rules",
+"nl": "Algemene regels %(m)s",
+"de": "Allgemeine Regeln %(m)s",
+"it": "Regole generali %(m)s",
+"el": "Γενικοί κανόνες %(m)s",
+"es": "Reglas generales %(m)s"
+}
+},
+{
+"ctx": null,
+"id": "Reprises automatiquement à la création d'une métrologie moteur sur un véhicule équipé de ce moteur.",
+"t": {
+"en": "Applied automatically when an engine metrology is created on a vehicle fitted with this engine.",
+"nl": "Automatisch overgenomen bij het aanmaken van een motormetrologie op een voertuig met deze motor.",
+"de": "Werden beim Anlegen einer Motormessung an einem Fahrzeug mit diesem Motor automatisch übernommen.",
+"it": "Riprese automaticamente alla creazione di una metrologia motore su un veicolo dotato di questo motore.",
+"el": "Εφαρμόζονται αυτόματα κατά τη δημιουργία μετρολογίας κινητήρα σε όχημα με αυτόν τον κινητήρα.",
+"es": "Se aplican automáticamente al crear una metrología de motor en un vehículo equipado con este motor."
+}
+},
+{
+"ctx": null,
+"id": "général constructeur",
+"t": {
+"en": "manufacturer general",
+"nl": "algemeen fabrikant",
+"de": "allgemein Hersteller",
+"it": "generale costruttore",
+"el": "γενικά κατασκευαστή",
+"es": "general del fabricante"
+}
+},
+{
+"ctx": null,
+"id": "Aucune tolérance constructeur pour ce moteur.",
+"t": {
+"en": "No manufacturer tolerances for this engine.",
+"nl": "Geen fabriekstoleranties voor deze motor.",
+"de": "Keine Herstellertoleranzen für diesen Motor.",
+"it": "Nessuna tolleranza costruttore per questo motore.",
+"el": "Δεν υπάρχουν ανοχές κατασκευαστή για αυτόν τον κινητήρα.",
+"es": "No hay tolerancias del fabricante para este motor."
+}
+},
+{
+"ctx": null,
+"id": "Boîte manuelle",
+"t": {
+"en": "Manual gearbox",
+"nl": "Manuele versnellingsbak",
+"de": "Schaltgetriebe",
+"it": "Cambio manuale",
+"el": "Μηχανικό κιβώτιο",
+"es": "Caja de cambios manual"
+}
+},
+{
+"ctx": null,
+"id": "%(n)s rapports",
+"t": {
+"en": "%(n)s speeds",
+"nl": "%(n)s versnellingen",
+"de": "%(n)s Gänge",
+"it": "%(n)s marce",
+"el": "%(n)s σχέσεις",
+"es": "%(n)s velocidades"
+}
+},
+{
+"ctx": null,
+"id": "Cette boîte ne correspond pas au modèle choisi.",
+"t": {
+"en": "This gearbox does not match the selected model.",
+"nl": "Deze versnellingsbak komt niet overeen met het gekozen model.",
+"de": "Dieses Getriebe passt nicht zum gewählten Modell.",
+"it": "Questo cambio non corrisponde al modello scelto.",
+"el": "Αυτό το κιβώτιο δεν αντιστοιχεί στο επιλεγμένο μοντέλο.",
+"es": "Esta caja de cambios no corresponde al modelo elegido."
+}
+},
+{
+"ctx": null,
+"id": "La boîte et l'embrayage correspondant sont liés au véhicule.",
+"t": {
+"en": "The gearbox and the matching clutch are linked to the vehicle.",
+"nl": "De versnellingsbak en de bijbehorende koppeling zijn aan het voertuig gekoppeld.",
+"de": "Das Getriebe und die passende Kupplung sind mit dem Fahrzeug verknüpft.",
+"it": "Il cambio e la frizione corrispondente sono collegati al veicolo.",
+"el": "Το κιβώτιο και ο αντίστοιχος συμπλέκτης συνδέθηκαν με το όχημα.",
+"es": "La caja de cambios y el embrague correspondiente están vinculados al vehículo."
+}
+},
+{
+"ctx": null,
+"id": "Ce modèle existe avec plusieurs boîtes : choisissez celle du véhicule.",
+"t": {
+"en": "This model exists with several gearboxes: choose the vehicle's one.",
+"nl": "Dit model bestaat met meerdere versnellingsbakken: kies die van het voertuig.",
+"de": "Dieses Modell gibt es mit mehreren Getrieben: Wählen Sie das des Fahrzeugs.",
+"it": "Questo modello esiste con più cambi: scegliete quello del veicolo.",
+"el": "Αυτό το μοντέλο υπάρχει με πολλά κιβώτια: επιλέξτε αυτό του οχήματος.",
+"es": "Este modelo existe con varias cajas de cambios: elija la del vehículo."
+}
+},
+{
+"ctx": null,
+"id": "Le modèle existe en boîte manuelle et automatique : choisissez celle du véhicule.",
+"t": {
+"en": "The model exists with manual and automatic gearboxes: choose the vehicle's one.",
+"nl": "Het model bestaat met manuele en automatische versnellingsbak: kies die van het voertuig.",
+"de": "Das Modell gibt es mit Schalt- und Automatikgetriebe: Wählen Sie das des Fahrzeugs.",
+"it": "Il modello esiste con cambio manuale e automatico: scegliete quello del veicolo.",
+"el": "Το μοντέλο υπάρχει με μηχανικό και αυτόματο κιβώτιο: επιλέξτε αυτό του οχήματος.",
+"es": "El modelo existe con caja manual y automática: elija la del vehículo."
+}
+},
+{
+"ctx": null,
+"id": "Plusieurs boîtes sont possibles pour ce modèle : choisissez celle du véhicule.",
+"t": {
+"en": "Several gearboxes are possible for this model: choose the vehicle's one.",
+"nl": "Er zijn meerdere versnellingsbakken mogelijk voor dit model: kies die van het voertuig.",
+"de": "Für dieses Modell sind mehrere Getriebe möglich: Wählen Sie das des Fahrzeugs.",
+"it": "Per questo modello sono possibili più cambi: scegliete quello del veicolo.",
+"el": "Για αυτό το μοντέλο είναι δυνατά πολλά κιβώτια: επιλέξτε αυτό του οχήματος.",
+"es": "Para este modelo son posibles varias cajas de cambios: elija la del vehículo."
+}
+},
+{
+"ctx": null,
+"id": "liée automatiquement",
+"t": {
+"en": "linked automatically",
+"nl": "automatisch gekoppeld",
+"de": "automatisch verknüpft",
+"it": "collegata automaticamente",
+"el": "συνδέθηκε αυτόματα",
+"es": "vinculada automáticamente"
+}
+},
+{
+"ctx": null,
+"id": "Existe en boîte manuelle et automatique : choisissez la boîte ci-dessous.",
+"t": {
+"en": "Available with manual and automatic gearboxes: choose the gearbox below.",
+"nl": "Bestaat met manuele en automatische versnellingsbak: kies hieronder de versnellingsbak.",
+"de": "Mit Schalt- und Automatikgetriebe erhältlich: Wählen Sie unten das Getriebe.",
+"it": "Esiste con cambio manuale e automatico: scegliete il cambio qui sotto.",
+"el": "Υπάρχει με μηχανικό και αυτόματο κιβώτιο: επιλέξτε το κιβώτιο παρακάτω.",
+"es": "Existe con caja manual y automática: elija la caja de cambios abajo."
+}
+},
+{
+"ctx": null,
+"id": "Plusieurs boîtes possibles : choisissez la boîte ci-dessous.",
+"t": {
+"en": "Several gearboxes possible: choose the gearbox below.",
+"nl": "Meerdere versnellingsbakken mogelijk: kies hieronder de versnellingsbak.",
+"de": "Mehrere Getriebe möglich: Wählen Sie unten das Getriebe.",
+"it": "Più cambi possibili: scegliete il cambio qui sotto.",
+"el": "Πολλά κιβώτια δυνατά: επιλέξτε το κιβώτιο παρακάτω.",
+"es": "Varias cajas de cambios posibles: elija la caja abajo."
+}
+},
+{
+"ctx": null,
+"id": "Choix invalide pour le carburant restant.",
+"t": {
+"en": "Invalid choice for the remaining fuel.",
+"nl": "Ongeldige keuze voor de resterende brandstof.",
+"de": "Ungültige Auswahl für den verbleibenden Kraftstoff.",
+"it": "Scelta non valida per il carburante rimanente.",
+"el": "Μη έγκυρη επιλογή για το υπόλοιπο καύσιμο.",
+"es": "Opción no válida para el combustible restante."
+}
+},
+{
+"ctx": null,
+"id": "Une recharge électrique s'enregistre dans les recharges.",
+"t": {
+"en": "An electric charge is recorded in the charges.",
+"nl": "Een elektrische laadbeurt wordt geregistreerd bij de laadbeurten.",
+"de": "Ein elektrischer Ladevorgang wird unter den Ladevorgängen erfasst.",
+"it": "Una ricarica elettrica si registra nelle ricariche.",
+"el": "Μια ηλεκτρική φόρτιση καταχωρίζεται στις φορτίσεις.",
+"es": "Una recarga eléctrica se registra en las recargas."
+}
+},
+{
+"ctx": null,
+"id": "Choix invalide pour la batterie restante.",
+"t": {
+"en": "Invalid choice for the remaining battery.",
+"nl": "Ongeldige keuze voor de resterende batterij.",
+"de": "Ungültige Auswahl für die verbleibende Batterie.",
+"it": "Scelta non valida per la batteria rimanente.",
+"el": "Μη έγκυρη επιλογή για την υπόλοιπη μπαταρία.",
+"es": "Opción no válida para la batería restante."
+}
+},
+{
+"ctx": null,
+"id": "Indiquez la durée du contrat en mois.",
+"t": {
+"en": "Enter the contract duration in months.",
+"nl": "Geef de duur van het contract in maanden op.",
+"de": "Geben Sie die Vertragsdauer in Monaten an.",
+"it": "Indicate la durata del contratto in mesi.",
+"el": "Συμπληρώστε τη διάρκεια της σύμβασης σε μήνες.",
+"es": "Indique la duración del contrato en meses."
+}
+},
+{
+"ctx": null,
+"id": "Indiquez le loyer mensuel.",
+"t": {
+"en": "Enter the monthly rent.",
+"nl": "Geef de maandelijkse huurprijs op.",
+"de": "Geben Sie die Monatsmiete an.",
+"it": "Indicate il canone mensile.",
+"el": "Συμπληρώστε το μηνιαίο μίσθωμα.",
+"es": "Indique el alquiler mensual."
+}
+}
+]

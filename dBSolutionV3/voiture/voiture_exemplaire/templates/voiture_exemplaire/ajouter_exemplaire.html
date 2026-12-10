@@ -50,20 +50,20 @@
                 <label for="c-variante" class="block font-semibold mb-1">{% trans "Variante" %} <span class="text-red-600">*</span></label>
                 <select id="c-variante" class="input" disabled></select>
             </div>
-            {{ form.voiture_modele }}
-            {% if form.voiture_modele.errors %}<p class="text-red-600 text-sm">{{ form.voiture_modele.errors|striptags }}</p>{% endif %}
-
-            <div id="c-resume" class="hidden mt-3 p-3 bg-white border border-blue-200 rounded text-sm"></div>
-
             {% if form.boite_vitesse %}
-            <!-- Boîte de vitesses : choix si le modèle existe en manuelle et en automatique (rempli par le script) -->
-            <div class="mt-4{% if not form.boite_vitesse.errors %} hidden{% endif %}" id="champ-boite_vitesse">
+            <!-- Boîte de vitesses : affichée seulement si plusieurs boîtes existent pour la variante choisie (rempli par le script) -->
+            <div class="mb-2 mt-4{% if not form.boite_vitesse.errors %} hidden{% endif %}" id="champ-boite_vitesse">
                 <label for="{{ form.boite_vitesse.id_for_label }}" class="block font-semibold mb-1">{{ form.boite_vitesse.label }} <span class="text-red-600">*</span></label>
                 {% if form.boite_vitesse.errors %}{% render_field form.boite_vitesse class+="input input-error" %}{% else %}{% render_field form.boite_vitesse class+="input" %}{% endif %}
                 <p class="text-xs text-gray-500 mt-1">{{ form.boite_vitesse.help_text }}</p>
                 {% if form.boite_vitesse.errors %}<p class="text-red-600 text-sm">{{ form.boite_vitesse.errors|striptags }}</p>{% endif %}
             </div>
             {% endif %}
+            {{ form.voiture_modele }}
+            {% if form.voiture_modele.errors %}<p class="text-red-600 text-sm">{{ form.voiture_modele.errors|striptags }}</p>{% endif %}
+
+            <div id="c-resume" class="hidden mt-3 p-3 bg-white border border-blue-200 rounded text-sm"></div>
+
             <p id="c-chargement" class="hidden text-sm text-gray-500 mt-2">{% trans "Chargement des modèles…" %}</p>
             <p class="text-xs text-gray-500 mt-3">
                 {% trans "Le modèle ou la variante n'existe pas encore ?" %}

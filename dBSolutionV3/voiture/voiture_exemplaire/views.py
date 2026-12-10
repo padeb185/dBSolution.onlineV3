@@ -146,9 +146,10 @@ def lier_composants_uniques(exemplaire, boite=None):
 
     # Boîte : celle choisie, sinon la seule compatible
     if boite is None:
-        boites = VoitureBoite.objects.filter(voitures_modeles=modele_id).distinct()
-        if boites.count() == 1:
-            boite = boites.first()
+        from ..voiture_boite.choix import boites_compatibles
+        boites = boites_compatibles(exemplaire.voiture_modele)
+        if len(boites) == 1:
+            boite = boites[0]
     if boite is not None and not exemplaire.boites.filter(pk=boite.pk).exists():
         lier(boite)
 
@@ -729,7 +730,7 @@ def referentiel_modeles(request):
     """
     from collections import Counter
     from .models import intervalle_entretien_valide
-    from ..voiture_boite.choix import ORDRE_TYPES, boites_json
+    from ..voiture_boite.choix import boites_json, boites_par_variante
     marque = request.GET.get("marque")
     if not marque:
         return JsonResponse({"modeles": []})
@@ -739,6 +740,8 @@ def referentiel_modeles(request):
         modeles = list(qs)
     except (ValueError, ValidationError):
         return JsonResponse({"modeles": []})
+    # Boîtes par variante (sinon celles de la génération, puis du modèle) : choix si plusieurs
+    boites = boites_par_variante(modeles)
     resultat = []
     for m in modeles:
         moteurs = list(m.moteurs.all())
@@ -760,9 +763,7 @@ def referentiel_modeles(request):
                                  if x).strip() for mo in moteurs][:4],
             "intervalle_entretien": intervalles.most_common(1)[0][0] if intervalles else None,
             # Boîtes compatibles (manuelle d'abord) : choix si plusieurs, liaison d'office si une seule
-            "boites": boites_json(sorted(m.boites.all(), key=lambda b: (ORDRE_TYPES.get(b.type_de_boite, 9),
-                                                                       b.nombre_rapport or 0, b.fabricant or "",
-                                                                       b.nom_du_type or ""))),
+            "boites": boites_json(boites[m.pk]),
         })
     return JsonResponse({"modeles": resultat})
 

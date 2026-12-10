@@ -106,6 +106,24 @@ class ChoixBoiteTests(_SimpleTestCase):
         self.assertEqual(erreurs, [])
         self.assertIs(form.boite_choisie, auto)
 
+    def test_boites_heritees_de_la_generation_puis_du_modele(self):
+        """Variante sans boîte liée : boîtes des autres variantes de sa génération, sinon du modèle."""
+        from types import SimpleNamespace
+        from ..voiture_boite.choix import boites_par_variante
+        manuelle, auto, dsg = (self._boite("MANUELLE", 6, "MQ250"), self._boite("AUTOMATIQUE", 8, "AQ8"),
+                               self._boite("AUTOMATIQUE", 7, "DQ381"))
+
+        def variante(nom, gen, boites):
+            return SimpleNamespace(pk=nom, nom_modele="Golf", generation=gen, phase="",
+                                   boites=SimpleNamespace(all=lambda: boites))
+        v1, v2 = variante("v1", "VIII", [manuelle, auto]), variante("v2", "VIII", [])
+        v3, v4 = variante("v3", "VII", [dsg]), variante("v4", "VI", [])
+        r = boites_par_variante([v1, v2, v3, v4])
+        self.assertEqual(r["v1"], [manuelle, auto])          # boîtes propres
+        self.assertEqual(r["v2"], [manuelle, auto])          # héritées de la génération VIII
+        self.assertEqual(r["v3"], [dsg])                     # une seule : liée d'office (pas de choix)
+        self.assertEqual(r["v4"], [manuelle, dsg, auto])     # génération sans boîte : celles du modèle
+
     def test_boite_d_un_autre_modele_refusee(self):
         from ..voiture_boite.models import VoitureBoite
         _f, erreurs = self._form([self._boite("MANUELLE", 5, "02T")], str(VoitureBoite().pk))

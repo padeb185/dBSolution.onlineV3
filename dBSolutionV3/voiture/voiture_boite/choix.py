@@ -5,6 +5,10 @@ Choix de la boîte de vitesses à la création d'un véhicule, d'après le réf�
   - le modèle n'a qu'une boîte (ex. seulement une automatique : pas de version manuelle) → liée d'office ;
   - plusieurs boîtes du même type (ex. deux automatiques) → l'utilisateur choisit aussi.
 
+Boîtes d'une variante (marque › modèle › génération › phase › variante) : celles liées à la variante ;
+si aucune n'y est liée dans le référentiel, celles des autres variantes de la même génération / phase,
+puis celles du modèle (toutes générations).
+
     from voiture.voiture_boite.choix import boites_compatibles, choix_boites, libelle_boite
 """
 from django.core.exceptions import ValidationError
@@ -21,17 +25,60 @@ def est_manuelle(boite):
     return boite.type_de_boite == TypeBoite.MANUELLE
 
 
-def boites_compatibles(modele):
-    """Boîtes du référentiel liées au modèle, manuelle(s) d'abord."""
-    if not modele:
-        return []
-    modele_id = getattr(modele, "pk", modele)
-    try:
-        boites = list(VoitureBoite.objects.filter(voitures_modeles=modele_id).distinct())
-    except (ValueError, TypeError, ValidationError):
-        return []
+def trier(boites):
+    """Manuelle(s) d'abord, puis par nombre de rapports, fabricant et nom."""
     return sorted(boites, key=lambda b: (ORDRE_TYPES.get(b.type_de_boite, 9), b.nombre_rapport or 0,
                                          b.fabricant or "", b.nom_du_type or ""))
+
+
+def _cle_generation(m):
+    return ((m.nom_modele or "").strip().casefold(), (m.generation or "").strip().casefold(),
+            (m.phase or "").strip().casefold())
+
+
+def boites_par_variante(modeles):
+    """
+    {id de variante: [boîtes]} pour des VoitureModele d'une même marque (boîtes préchargées) :
+    boîtes de la variante, sinon celles de sa génération / phase, sinon celles du modèle.
+    """
+    propres = {m.pk: list(m.boites.all()) for m in modeles}
+    par_gen, par_modele = {}, {}
+    for m in modeles:
+        cle = _cle_generation(m)
+        for b in propres[m.pk]:
+            par_gen.setdefault(cle, {})[b.pk] = b
+            par_modele.setdefault(cle[0], {})[b.pk] = b
+    resultat = {}
+    for m in modeles:
+        cle = _cle_generation(m)
+        boites = propres[m.pk] or list(par_gen.get(cle, {}).values()) or list(par_modele.get(cle[0], {}).values())
+        resultat[m.pk] = trier(boites)
+    return resultat
+
+
+def boites_compatibles(modele):
+    """Boîtes proposées pour la variante choisie (même règle que boites_par_variante), manuelle(s) d'abord."""
+    if not modele:
+        return []
+    from voiture.voiture_modele.models import VoitureModele
+    try:
+        if not isinstance(modele, VoitureModele):
+            modele = VoitureModele.objects.filter(pk=getattr(modele, "pk", modele)).first()
+        if modele is None:
+            return []
+        boites = list(VoitureBoite.objects.filter(voitures_modeles=modele.pk).distinct())
+        if not boites:
+            freres = VoitureModele.objects.filter(voiture_marque_id=modele.voiture_marque_id,
+                                                  nom_modele__iexact=(modele.nom_modele or "").strip())
+            cle = _cle_generation(modele)
+            meme_gen = [m.pk for m in freres.only("pk", "nom_modele", "generation", "phase")
+                        if _cle_generation(m) == cle]
+            boites = list(VoitureBoite.objects.filter(voitures_modeles__in=meme_gen).distinct())
+            if not boites:
+                boites = list(VoitureBoite.objects.filter(voitures_modeles__in=freres).distinct())
+    except (ValueError, TypeError, ValidationError):
+        return []
+    return trier(boites)
 
 
 def libelle_boite(boite):
