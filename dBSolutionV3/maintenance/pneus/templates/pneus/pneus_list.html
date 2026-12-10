@@ -44,19 +44,16 @@
 
 <br>
 {% if is_checkup_allowed %}
-<div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:stretch">
     <a href="{% url 'pneus:controle_pneus' exemplaire.id %}"
-      class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+      class="bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center inline-block">
         {% trans "Ajouter un controle des pneus" %}
     </a>
+    <!-- Crevaison : même taille que le bouton voisin, en rouge, sans icône -->
     <a href="{% url 'crevaison:crevaison_list' exemplaire.id %}"
-       class="btn-crevaison ml-2 px-5 py-4 rounded font-semibold text-center">
-        🛞 {% trans "Crevaison" %}
+       class="bg-red-700 text-white px-5 py-4 rounded hover:bg-red-500 font-semibold text-center inline-block">
+        {% trans "Crevaison" %}
     </a>
-    <style>
-        .btn-crevaison { background-color: #ea580c; color: #fff; display: inline-block; transition: background-color .2s; }
-        .btn-crevaison:hover, .btn-crevaison:focus { background-color: #fb923c; color: #fff; }
-    </style>
 </div>
 {% endif %}
 <br>
