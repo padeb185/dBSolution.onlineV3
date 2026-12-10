@@ -43,6 +43,11 @@
             <div class="vv-grille">
                 {% include "voiture_vente/_champ.html" with field=form.client_particulier classe="vv-large acheteur-part" %}
                 {% include "voiture_vente/_champ.html" with field=form.societe_cliente classe="vv-large acheteur-pro" %}
+                <!-- Fiche du client choisi : adresse, pays, carte d'identité, IBAN… (coordonnées reportées ci-dessous) -->
+                <div id="fiche-client" class="vv-large" style="display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:12px 14px">
+                    <p id="fiche-client-titre" style="font-weight:700;color:#0c4a6e;margin-bottom:6px"></p>
+                    <dl id="fiche-client-details" style="display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.875rem;margin:0"></dl>
+                </div>
                 {% include "voiture_vente/_champ.html" with field=form.acheteur_nom %}
                 {% include "voiture_vente/_champ.html" with field=form.acheteur_pays %}
                 {% include "voiture_vente/_champ.html" with field=form.acheteur_adresse classe="vv-large" %}
@@ -91,7 +96,16 @@
             </div>
             <div class="vv-grille">
                 {% include "voiture_vente/_champ.html" with field=form.nombre_cles %}
-                {% include "voiture_vente/_champ.html" with field=form.garantie_mois unite=form.UNITES.garantie_mois %}
+                <!-- Garantie commerciale : durée + unité (mois ou années) -->
+                <div id="bloc_garantie">
+                    <label for="{{ form.garantie_duree.id_for_label }}" class="vv-label">{{ form.garantie_duree.label }}</label>
+                    <div class="vv-saisie{% if form.garantie_duree.errors or form.garantie_unite.errors %} vv-erreur{% endif %}" style="gap:8px">
+                        {{ form.garantie_duree }}
+                        <span style="flex:0 0 9rem">{{ form.garantie_unite }}</span>
+                    </div>
+                    {% if form.garantie_duree.help_text %}<p class="vv-aide">{{ form.garantie_duree.help_text }}</p>{% endif %}
+                    {% for e in form.garantie_duree.errors %}<p class="vv-msg-erreur">{{ e }}</p>{% endfor %}
+                </div>
                 {% include "voiture_vente/_champ.html" with field=form.etat_vehicule classe="vv-large" %}
                 {% include "voiture_vente/_champ.html" with field=form.remarques classe="vv-large" %}
             </div>
@@ -104,6 +118,7 @@
     </form>
 </div>
 
+{{ form.fiches_clients|json_script:"fiches-clients" }}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const coche = n => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; };
@@ -139,6 +154,46 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     document.querySelectorAll("form input, form select").forEach(e => { e.addEventListener("input", maj); e.addEventListener("change", maj); });
     maj();
+
+    // ---------- Fiche client : données affichées et coordonnées de l'acheteur reportées au choix du client
+    let FICHES = {};
+    try { FICHES = JSON.parse(document.getElementById("fiches-clients").textContent) || {}; } catch (e) {}
+    const blocFiche = document.getElementById("fiche-client");
+    function ficheChoisie() {
+        const pro = coche("type_acheteur") === "PROFESSIONNEL";
+        const sel = document.getElementById(pro ? "id_societe_cliente" : "id_client_particulier");
+        return sel && sel.value ? (FICHES[pro ? "PROFESSIONNEL" : "PARTICULIER"] || {})[sel.value] : null;
+    }
+    function afficherFiche() {
+        const f = ficheChoisie();
+        if (!blocFiche) return;
+        if (!f) { blocFiche.style.display = "none"; return; }
+        document.getElementById("fiche-client-titre").textContent = f.titre;
+        const dl = document.getElementById("fiche-client-details");
+        dl.innerHTML = "";
+        f.details.forEach(function (d) {
+            const dt = document.createElement("dt"), dd = document.createElement("dd");
+            dt.textContent = d[0]; dt.style.color = "#6b7280";
+            dd.textContent = d[1]; dd.style.margin = "0"; dd.style.fontWeight = "600";
+            dl.appendChild(dt); dl.appendChild(dd);
+        });
+        blocFiche.style.display = "";
+    }
+    function reporter() {
+        const f = ficheChoisie();
+        if (!f) return;
+        Object.entries(f.champs).forEach(function ([nom, valeur]) {
+            const e = document.getElementById("id_" + nom);
+            if (e && !e.disabled) e.value = valeur;
+        });
+        maj();
+    }
+    ["id_client_particulier", "id_societe_cliente"].forEach(function (id) {
+        const e = document.getElementById(id);
+        if (e) e.addEventListener("change", function () { reporter(); afficherFiche(); });
+    });
+    document.querySelectorAll('input[name="type_acheteur"]').forEach(e => e.addEventListener("change", afficherFiche));
+    afficherFiche();
 });
 </script>
 {% endblock %}

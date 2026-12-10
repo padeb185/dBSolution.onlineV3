@@ -214,7 +214,7 @@ def alertes(vente, pays="BE"):
 
     if vente.immobilisation is None and fv is not None and fv.mode in (fv.Mode.ACHAT, fv.Mode.CREDIT, fv.Mode.LEASING) and fv.comptabilise:
         A.append(("attention", _("Aucune immobilisation liée : la sortie de l'actif et la plus-value ne seront pas comptabilisées.")))
-    if vente.type_acheteur == "PARTICULIER" and not vente.garantie_mois:
+    if vente.type_acheteur == "PARTICULIER" and not vente.garantie_duree:
         A.append(("info", _("Vente à un consommateur : la garantie légale de conformité s'applique (au moins 1 an pour un bien d'occasion vendu par un professionnel).")))
     return A
 

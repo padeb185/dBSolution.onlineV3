@@ -137,3 +137,33 @@ class UnitesPneusTests(_SimpleTestCase):
         self.assertEqual(p("BE", distance="mi"), {"imperial": True, "mph": True})   # compteur en miles
         self.assertEqual(p("BE", systeme="imperial"), {"imperial": True, "mph": True})
         self.assertEqual(p("US", systeme="metrique", distance="km"), {"imperial": False, "mph": False})
+
+
+class PneuCascadeMaintenanceTests(_SimpleTestCase):
+    """Maintenances pneus : manufacturier → nom → taille → pneu, option vide = même référence."""
+
+    def test_ordre_des_champs_et_widget(self):
+        from maintenance.pneus.forms import ControlePneusForm
+        from .widgets import SelectPneuCascade
+        form = ControlePneusForm(user=None, exemplaire=None)
+        noms = [n for n in form.fields if n.startswith("pneu_train_av")]
+        i = noms.index("pneu_train_av_fabricant")
+        self.assertLess(i, noms.index("pneu_train_av_filtre_nom"))
+        self.assertEqual(noms[noms.index("pneu_train_av_filtre_nom"):noms.index("pneu_train_av_nouveau") + 1],
+                         ["pneu_train_av_filtre_nom", "pneu_train_av_filtre_taille", "pneu_train_av_nouveau"])
+        self.assertIsInstance(form.fields["pneu_train_ar_nouveau"].widget, SelectPneuCascade)
+        self.assertIn("même référence", str(form.fields["pneu_train_av_nouveau"].empty_label))
+
+    def test_libelle_et_options(self):
+        from types import SimpleNamespace
+        from .widgets import SelectPneuCascade, libelle_pneu, taille_pneu
+        p = SimpleNamespace(pk=1, manufacturier="MICHELIN", nom_type="Pilot Sport 5", pneus_largeur="225",
+                            pneus_hauteur="45", pneus_jante="17", indice_charge="94", indice_vitesse="ZR Y",
+                            numero_oem="AO", get_type_pneus_display=lambda: "Été")
+        self.assertEqual(taille_pneu(p), "225/45 ZR17")
+        self.assertEqual(libelle_pneu(p), "Pilot Sport 5 – 225/45 ZR17 94Y (AO)")
+        w = SelectPneuCascade(prefixe="pneu_train_av", textes={"tous": "— Tous —"})
+        opt = w.create_option("x", SimpleNamespace(instance=p, __str__=lambda s: "1"), "lib", False, 0)
+        self.assertEqual((opt["attrs"]["data-fabricant"], opt["attrs"]["data-taille"]), ("MICHELIN", "225/45 ZR17"))
+        html = w.render("pneu_train_av_nouveau", None, {"id": "id_pneu_train_av_nouveau"})
+        self.assertIn('id_" + p + "_filtre_nom', html)

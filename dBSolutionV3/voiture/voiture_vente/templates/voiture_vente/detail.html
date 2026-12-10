@@ -154,7 +154,7 @@
             <dt class="text-gray-600">{% trans "Kilométrage à la vente" %}</dt><dd>{% if vente.kilometrage_vente %}{{ vente.kilometrage_vente|milliers }} km{% else %}—{% endif %}</dd>
             <dt class="text-gray-600">{% trans "Livraison" %}</dt><dd>{{ vente.date_livraison|date:"d/m/Y"|default:"—" }}</dd>
             <dt class="text-gray-600">{% trans "Clés" %}</dt><dd>{{ vente.nombre_cles }}</dd>
-            <dt class="text-gray-600">{% trans "Garantie" %}</dt><dd>{% if vente.garantie_mois %}{{ vente.garantie_mois }} {% trans "mois" %}{% else %}{% trans "aucune garantie commerciale" %}{% endif %}</dd>
+            <dt class="text-gray-600">{% trans "Garantie" %}</dt><dd>{% if vente.garantie_duree %}{{ vente.garantie_libelle }}{% else %}{% trans "aucune garantie commerciale" %}{% endif %}</dd>
         </dl>
         <ul class="text-sm mt-3 grid sm:grid-cols-2 gap-1">
             <li>{% if vente.doc_certificat_immatriculation %}✔{% else %}✘{% endif %} {% trans "Certificat d'immatriculation" %}</li>

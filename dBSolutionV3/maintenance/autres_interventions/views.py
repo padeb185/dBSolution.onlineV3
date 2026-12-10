@@ -680,6 +680,10 @@ def dashboard_geometrie_view(request, exemplaire_id):
          "url": reverse("geometrie_course:geocourse_list", kwargs={"exemplaire_id": exemplaire.id}),
          "icone": "icons/geometrie-course.png",
          "total": GeometrieCourse.objects.filter(voiture_exemplaire=exemplaire).count()},
+        {"label": _("Réglages ingénieur"), "detail": _("Réglage ingénieur 1, 2, 3… sur une même page"),
+         "url": reverse("geometrie_course:reglages_ingenieur", kwargs={"exemplaire_id": exemplaire.id}),
+         "icone": "icons/geometrie-course.png",
+         "total": GeometrieCourse.objects.filter(voiture_exemplaire=exemplaire).count()},
     ]
     return render(request, "autres_interventions/dashboard_groupe.html", {
         "exemplaire": exemplaire,

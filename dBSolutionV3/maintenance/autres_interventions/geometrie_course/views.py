@@ -22,6 +22,7 @@ from voiture.voiture_exemplaire.models import VoitureExemplaire
 
 from .forms import EtapeFormSet, GeometrieCourseForm
 from .models import GeometrieCourse
+from .reglages import geos_du_vehicule, numero_geo, tableau_reglages
 
 
 ROLES_AUTORISES = [
@@ -88,6 +89,13 @@ class GeometrieCourseListView(ListView):
             )
 
         context["is_checkup_allowed"] = self.request.user.role in ROLES_AUTORISES
+
+        # Numéro « Géo n » : rang chronologique (la liste est triée par -id)
+        geos = list(context["geos"])
+        total = len(geos)
+        for index, geo in enumerate(geos):
+            geo.numero = total - index
+        context["geos"] = geos
         return context
 
 
@@ -283,10 +291,38 @@ def geocourse_detail_view(request, geo_id):
         id=geo_id,
     )
 
+    numero = numero_geo(geo)
+    voisins = _geos_du_tenant(request).filter(voiture_exemplaire_id=geo.voiture_exemplaire_id)
+    precedente = voisins.filter(id__lt=geo.id).order_by("-id").values_list("id", flat=True).first()
+    suivante = voisins.filter(id__gt=geo.id).order_by("id").values_list("id", flat=True).first()
+
     return render(request, "geometrie_course/geocourse_detail.html", {
         "geo": geo,
         "exemplaire": geo.voiture_exemplaire,
         "rapport": geo.generer_rapport_remplacement(),
+        "numero": numero,
+        "geo_precedente": precedente,
+        "geo_suivante": suivante,
+    })
+
+
+# -----------------------------
+# Réglages ingénieur : toutes les fiches du véhicule sur une même page
+# -----------------------------
+@never_cache
+@login_required
+def reglages_ingenieur_view(request, exemplaire_id):
+    exemplaire = get_object_or_404(
+        VoitureExemplaire.objects.filter(_filtre_tenant_exemplaire(request.user.societe)),
+        id=exemplaire_id,
+    )
+    geos = list(geos_du_vehicule(_geos_du_tenant(request), exemplaire.id))
+    colonnes = [{"numero": i, "geo": g} for i, g in enumerate(geos, start=1)]
+
+    return render(request, "geometrie_course/reglages_ingenieur.html", {
+        "exemplaire": exemplaire,
+        "colonnes": colonnes,
+        "sections": tableau_reglages(geos),
     })
 
 

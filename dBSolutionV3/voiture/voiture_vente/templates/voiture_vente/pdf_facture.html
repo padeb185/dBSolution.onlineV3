@@ -67,7 +67,7 @@
         <div class="mention">{% trans "Merci d'effectuer le paiement sur le compte" %} <strong>{{ societe.iban|format_iban }}</strong> {% trans "en mentionnant la référence" %} <strong>{{ vente.numero }}</strong>. {% trans "Le véhicule reste la propriété du vendeur jusqu'au paiement complet du prix." %}</div>
     {% endif %}
     <div class="mention petit">
-        {% if vente.garantie_mois %}{% blocktrans with m=vente.garantie_mois %}Garantie commerciale : {{ m }} mois.{% endblocktrans %}{% else %}{% trans "Véhicule vendu sans garantie commerciale." %}{% endif %}
+        {% if vente.garantie_duree %}{% blocktrans with g=vente.garantie_libelle %}Garantie commerciale : {{ g }}.{% endblocktrans %}{% else %}{% trans "Véhicule vendu sans garantie commerciale." %}{% endif %}
         {% if vente.type_acheteur == "PARTICULIER" %}{% trans "La garantie légale de conformité s'applique conformément au droit de la consommation." %}{% endif %}
     </div>
 {% endif %}

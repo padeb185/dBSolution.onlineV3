@@ -18,6 +18,7 @@ from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction
 from django.utils.translation import gettext as _g
+from django.utils.translation import ngettext
 from django.utils.translation import gettext_lazy as _
 
 from core.pays import taux_tva_defaut
@@ -28,6 +29,11 @@ from . import calculs
 ZERO = Decimal("0.00")
 HORS_UE = "ZZ"
 PAYS_ACHETEUR = list(TVAConfig.PAYS_CHOICES) + [(HORS_UE, _("Hors Union européenne"))]
+
+
+class UniteGarantie(models.TextChoices):
+    MOIS = "MOIS", _("mois")
+    ANS = "ANS", _("an(s)")
 
 
 class VenteVehicule(models.Model):
@@ -135,10 +141,14 @@ class VenteVehicule(models.Model):
     doc_controle_technique = models.BooleanField(_("Certificat de contrôle technique"), default=False)
     nombre_cles = models.PositiveSmallIntegerField(_("Nombre de clés"), default=2)
     etat_vehicule = models.TextField(_("État du véhicule / défauts connus"), blank=True)
-    garantie_mois = models.PositiveSmallIntegerField(
-        _("Garantie (mois)"), null=True, blank=True,
+    # Garantie commerciale : durée saisie en mois ou en années ; garantie_mois = durée convertie en mois
+    garantie_duree = models.PositiveSmallIntegerField(
+        _("Garantie"), null=True, blank=True,
         help_text=_("Vide : vendu sans garantie commerciale (la garantie légale reste due à un consommateur)."),
     )
+    garantie_unite = models.CharField(_("Unité de la garantie"), max_length=5, choices=UniteGarantie.choices,
+                                      default=UniteGarantie.MOIS)
+    garantie_mois = models.PositiveSmallIntegerField(_("Garantie (mois)"), null=True, blank=True, editable=False)
     remarques = models.TextField(_("Remarques"), blank=True)
 
     # ---------------- Suivi
@@ -215,7 +225,18 @@ class VenteVehicule(models.Model):
     def alertes(self):
         return calculs.alertes(self, self.pays)
 
+    @property
+    def garantie_libelle(self):
+        """« 18 mois », « 1 an », « 2 ans » ; vide sans garantie commerciale."""
+        if not self.garantie_duree:
+            return ""
+        if self.garantie_unite == UniteGarantie.ANS:
+            return ngettext("%(n)s an", "%(n)s ans", self.garantie_duree) % {"n": self.garantie_duree}
+        return _g("%(n)s mois") % {"n": self.garantie_duree}
+
     def save(self, *args, **kwargs):
+        self.garantie_mois = (self.garantie_duree * (12 if self.garantie_unite == UniteGarantie.ANS else 1)
+                              if self.garantie_duree else None)
         if self.est_brouillon:
             self.recalculer()
         super().save(*args, **kwargs)

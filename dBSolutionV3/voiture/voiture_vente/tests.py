@@ -90,3 +90,60 @@ class StatistiquesTests(SimpleTestCase):
         toutes = statistiques(ventes, avec_bilan=False)
         self.assertEqual([p["libelle"] for p in toutes["periodes"]], ["2025", "2026"])
         self.assertEqual(toutes["totaux"]["prix_moyen"], D("11666.67"))
+
+
+class FichesClientsTests(SimpleTestCase):
+    """Formulaire de vente : fiche du client choisi (coordonnées reportées, données affichées)."""
+
+    def test_fiches(self):
+        from .forms import VenteVehiculeForm
+
+        class QS(list):
+            def select_related(self, *a):
+                return self
+
+        adr = SimpleNamespace(rue="Rue Neuve", numero="12", boite="", code_postal="1000", ville="Bruxelles",
+                              pays="Belgique", code_pays="BE")
+        part = SimpleNamespace(pk=1, prenom="Jean", nom="Dupont", adresse=adr, adresse_id=1, email="j@d.be",
+                               numero_telephone="+32470000000", date_naissance=date(1980, 5, 4),
+                               numero_carte_id="592-1234567-89", numero_registre_national="80.05.04-123.45",
+                               numero_permis="", numero_compte="BE68 5390 0754 7034", numero_carte_bancaire="4111111111111111")
+        pro = SimpleNamespace(pk=2, nom_societe_cliente="Garage SA", adresse=None, adresse_id=None, email="",
+                              numero_telephone="", numero_tva="BE0123456789", numero_entreprise="0123.456.789",
+                              peppol_id="", directeur_nom_prenom="", numero_compte="")
+        form = VenteVehiculeForm.__new__(VenteVehiculeForm)
+        form.fields = {"client_particulier": SimpleNamespace(queryset=QS([part])),
+                       "societe_cliente": SimpleNamespace(queryset=QS([pro]))}
+        f = form.fiches_clients()
+        p = f["PARTICULIER"]["1"]
+        self.assertEqual(p["champs"]["acheteur_nom"], "Jean Dupont")
+        self.assertEqual((p["champs"]["acheteur_adresse"], p["champs"]["acheteur_pays"]),
+                         ("Rue Neuve 12\n1000 Bruxelles\nBelgique", "BE"))
+        libelles = dict(p["details"])
+        self.assertEqual(libelles["Carte d'identité"], "592-1234567-89")
+        self.assertEqual(libelles["IBAN"], "BE68 5390 0754 7034")
+        self.assertNotIn("4111111111111111", str(f))                 # carte bancaire jamais transmise
+        self.assertNotIn("Permis de conduire", libelles)               # champs vides non affichés
+        self.assertEqual(f["PROFESSIONNEL"]["2"]["champs"]["acheteur_tva"], "BE0123456789")
+
+
+class GarantieTests(SimpleTestCase):
+    """Garantie commerciale en mois ou en années."""
+
+    def test_libelle_et_conversion(self):
+        from unittest import mock
+        from django.utils import translation
+        from .models import UniteGarantie, VenteVehicule
+        with translation.override("fr"):
+            v = VenteVehicule(garantie_duree=2, garantie_unite=UniteGarantie.ANS)
+            self.assertEqual(v.garantie_libelle, "2 ans")
+            v.garantie_duree = 1
+            self.assertEqual(v.garantie_libelle, "1 an")
+            v.garantie_duree, v.garantie_unite = 18, UniteGarantie.MOIS
+            self.assertEqual(v.garantie_libelle, "18 mois")
+            v.garantie_duree = None
+            self.assertEqual(v.garantie_libelle, "")
+        v = VenteVehicule(garantie_duree=2, garantie_unite=UniteGarantie.ANS)
+        with mock.patch("django.db.models.Model.save"), mock.patch.object(VenteVehicule, "recalculer"):
+            v.save()
+        self.assertEqual(v.garantie_mois, 24)

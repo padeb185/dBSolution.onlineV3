@@ -17,7 +17,7 @@ class VenteVehiculeForm(forms.ModelForm):
             "frais_vente_htva", "mention_tva", "immobilisation",
             "mode_paiement", "date_paiement", "compte_encaissement",
             "doc_certificat_immatriculation", "doc_coc", "doc_carnet_entretien", "doc_car_pass",
-            "doc_controle_technique", "nombre_cles", "etat_vehicule", "garantie_mois", "remarques",
+            "doc_controle_technique", "nombre_cles", "etat_vehicule", "garantie_duree", "garantie_unite", "remarques",
         ]
         widgets = {
             "date_vente": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
@@ -30,8 +30,59 @@ class VenteVehiculeForm(forms.ModelForm):
             "regime_tva": forms.RadioSelect,
         }
 
+    def fiches_clients(self):
+        """
+        Fiches des clients (particuliers et sociétés) pour le formulaire : coordonnées reportées dans les champs
+        de l'acheteur au choix du client, et données affichées (adresse, pays, carte d'identité, IBAN…).
+        Le numéro de carte bancaire n'est jamais transmis.
+        """
+        def ajouter(details, libelle, valeur):
+            if valeur not in (None, ""):
+                details.append([str(libelle), str(valeur)])
+
+        def adresse(c):
+            texte, code = VenteVehicule._adresse(getattr(c, "adresse", None))
+            return texte, code
+
+        fiches = {"PARTICULIER": {}, "PROFESSIONNEL": {}}
+        for c in self.fields["client_particulier"].queryset.select_related("adresse"):
+            texte, code = adresse(c)
+            details = []
+            ajouter(details, _("Adresse"), texte.replace("\n", ", "))
+            ajouter(details, _("Pays"), getattr(c.adresse, "pays", "") if c.adresse_id else "")
+            ajouter(details, _("Date de naissance"), c.date_naissance.strftime("%d/%m/%Y") if c.date_naissance else "")
+            ajouter(details, _("Carte d'identité"), c.numero_carte_id)
+            ajouter(details, _("Registre national"), c.numero_registre_national)
+            ajouter(details, _("Permis de conduire"), c.numero_permis)
+            ajouter(details, _("IBAN"), c.numero_compte)
+            ajouter(details, _("Téléphone"), c.numero_telephone)
+            ajouter(details, _("Email"), c.email)
+            fiches["PARTICULIER"][str(c.pk)] = {
+                "titre": f"{c.prenom} {c.nom}".strip(), "details": details,
+                "champs": {"acheteur_nom": f"{c.prenom} {c.nom}".strip(), "acheteur_adresse": texte,
+                           "acheteur_pays": code, "acheteur_tva": "", "acheteur_email": c.email or "",
+                           "acheteur_telephone": str(c.numero_telephone or "")[:30]}}
+        for c in self.fields["societe_cliente"].queryset.select_related("adresse"):
+            texte, code = adresse(c)
+            details = []
+            ajouter(details, _("Adresse"), texte.replace("\n", ", "))
+            ajouter(details, _("Pays"), getattr(c.adresse, "pays", "") if c.adresse_id else "")
+            ajouter(details, _("N° de TVA"), c.numero_tva)
+            ajouter(details, _("N° d'entreprise"), c.numero_entreprise)
+            ajouter(details, _("Peppol"), c.peppol_id)
+            ajouter(details, _("Directeur"), c.directeur_nom_prenom)
+            ajouter(details, _("IBAN"), c.numero_compte)
+            ajouter(details, _("Téléphone"), c.numero_telephone)
+            ajouter(details, _("Email"), c.email)
+            fiches["PROFESSIONNEL"][str(c.pk)] = {
+                "titre": c.nom_societe_cliente or "", "details": details,
+                "champs": {"acheteur_nom": c.nom_societe_cliente or "", "acheteur_adresse": texte,
+                           "acheteur_pays": code, "acheteur_tva": c.numero_tva or "", "acheteur_email": c.email or "",
+                           "acheteur_telephone": str(c.numero_telephone or "")[:30]}}
+        return fiches
+
     UNITES = {"montant_saisi": "€", "taux_tva": "%", "pourcentage_taxable": "%", "prix_achat_marge": "€",
-              "frais_vente_htva": "€", "kilometrage_vente": "km", "garantie_mois": _("mois")}
+              "frais_vente_htva": "€", "kilometrage_vente": "km"}
 
     def __init__(self, *args, societe=None, exemplaire=None, **kwargs):
         super().__init__(*args, **kwargs)

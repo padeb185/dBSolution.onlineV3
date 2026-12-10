@@ -255,11 +255,12 @@ def _date_intervention(instance):
 
 @transaction.atomic
 def appliquer_remplacement_maintenance(exemplaire, position, origine, nouveau_pneu=None, km=None, date=None):
-    existant = TrainPneus.objects.filter(origine=origine).first()
+    existant = TrainPneus.objects.filter(origine=origine).select_related("train_remplace").first()
     if existant:
-        # Déjà enregistré : on ne fait que suivre un changement de référence
-        if nouveau_pneu and existant.voiture_pneus_id != nouveau_pneu.id:
-            existant.voiture_pneus = nouveau_pneu
+        # Déjà enregistré : on suit un changement de référence ; « même référence » (vide) = celle du train remplacé
+        cible = nouveau_pneu or (existant.train_remplace.voiture_pneus if existant.train_remplace_id else None)
+        if cible is not None and existant.voiture_pneus_id != cible.id:
+            existant.voiture_pneus = cible
             existant.save()
             synchroniser_liens(exemplaire)
         return existant
@@ -427,6 +428,12 @@ def synchroniser_depuis_maintenance(instance):
         etat = getattr(instance, champ, None)
         pneu = getattr(instance, f"{champ}_nouveau", None)
 
+        # Manufacturier de la maintenance aligné sur le pneu choisi (contrôle des données des pneus montés)
+        champ_fab = f"{champ}_fabricant"
+        if pneu is not None and hasattr(instance, champ_fab) and getattr(instance, champ_fab) != pneu.manufacturier:
+            type(instance).objects.filter(pk=instance.pk).update(**{champ_fab: pneu.manufacturier})
+            setattr(instance, champ_fab, pneu.manufacturier)
+
         if etat == ETAT_REMPLACE:
             annuler_changement_monte_maintenance(origine)
             appliquer_remplacement_maintenance(exemplaire, position, origine, nouveau_pneu=pneu, km=km, date=date)
@@ -462,6 +469,10 @@ def preparer_formulaire_maintenance(form, exemplaire=None, user=None):
 
     societe = getattr(user, "societe", None) if user else None
 
+    from django import forms as dj_forms
+    from django.utils.translation import gettext
+    from .widgets import SelectPneuCascade, libelle_pneu
+
     for position, champ in CHAMPS_TRAIN:
         champ_pneu = form.fields.get(f"{champ}_nouveau")
         if champ_pneu is not None:
@@ -470,8 +481,36 @@ def preparer_formulaire_maintenance(form, exemplaire=None, user=None):
             )
             if user is not None:
                 qs = qs.filter(Q(societe=societe) | Q(societe__isnull=True))
-            champ_pneu.queryset = qs.order_by("manufacturier")
-            champ_pneu.empty_label = "— Même référence que le train actuel —"
+            champ_pneu.queryset = qs.order_by("manufacturier", "nom_type", "pneus_jante", "pneus_largeur",
+                                              "pneus_hauteur", "indice_charge")
+            champ_pneu.label_from_instance = libelle_pneu
+            # Option vide : garder la même référence que le train monté (rappelée dans le libellé)
+            actuel = train_monte(exemplaire, position) if exemplaire is not None and getattr(exemplaire, "pk", None) else None
+            if actuel and actuel.voiture_pneus_id:
+                p = actuel.voiture_pneus
+                champ_pneu.empty_label = gettext("— Garder la même référence (%(pneu)s) —") % {
+                    "pneu": f"{p.get_manufacturier_display()} {libelle_pneu(p)}"}
+            else:
+                champ_pneu.empty_label = gettext("— Garder la même référence que le train actuel —")
+            champ_pneu.widget = SelectPneuCascade(prefixe=champ, textes={"tous": gettext("— Tous —")},
+                                                  choices=champ_pneu.choices)
+            champ_pneu.help_text = gettext("Choisissez le manufacturier, puis le nom et la taille : la liste des pneus "
+                                      "se filtre. Option vide : même référence que les pneus montés.")
+            # Filtres en cascade (hors modèle) : nom puis taille, juste avant le choix du pneu
+            filtres = {
+                f"{champ}_filtre_nom": dj_forms.CharField(required=False, label=gettext("Nom du pneu"),
+                                                          widget=dj_forms.Select(choices=[("", "—")])),
+                f"{champ}_filtre_taille": dj_forms.CharField(required=False, label=gettext("Taille"),
+                                                             widget=dj_forms.Select(choices=[("", "—")])),
+            }
+            ordre = []
+            for nom, f in form.fields.items():
+                if nom in filtres:
+                    continue
+                if nom == f"{champ}_nouveau":
+                    ordre.extend(filtres.items())
+                ordre.append((nom, f))
+            form.fields = type(form.fields)(ordre)
 
         champ_etat = form.fields.get(champ)
         if champ_etat is not None and exemplaire is not None:

@@ -8,7 +8,32 @@
     {% url 'geometrie_course:geocourse_pdf' geo.pk as url_pdf %}
     {% url 'geometrie_course:delete_geocourse' geo.pk as url_delete %}
     {% if exemplaire %}{% url 'geometrie_course:geocourse_list' exemplaire.id as url_list %}{% endif %}
-    {% trans "Détail de la géométrie course" as titre %}
+    {% blocktrans with n=numero asvar titre %}Détail de la géométrie course — Géo {{ n }}{% endblocktrans %}
+
+    {# Navigation entre les géos du véhicule et lien vers les réglages ingénieur #}
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin:1rem 0;">
+        {% if geo_precedente %}
+        <a href="{% url 'geometrie_course:geocourse_detail' geo_precedente %}"
+           style="padding:0.5rem 1rem;border-radius:0.375rem;background:#e5e7eb;color:#111827;font-weight:600;">
+            ← {% blocktrans with n=numero|add:"-1" %}Géo {{ n }}{% endblocktrans %}
+        </a>
+        {% endif %}
+        <span style="padding:0.5rem 1rem;border-radius:9999px;background:#e0e7ff;color:#3730a3;font-weight:700;">
+            {% blocktrans with n=numero %}Géo {{ n }}{% endblocktrans %}
+        </span>
+        {% if geo_suivante %}
+        <a href="{% url 'geometrie_course:geocourse_detail' geo_suivante %}"
+           style="padding:0.5rem 1rem;border-radius:0.375rem;background:#e5e7eb;color:#111827;font-weight:600;">
+            {% blocktrans with n=numero|add:"1" %}Géo {{ n }}{% endblocktrans %} →
+        </a>
+        {% endif %}
+        {% if exemplaire %}
+        <a href="{% url 'geometrie_course:reglages_ingenieur' exemplaire.id %}"
+           style="padding:0.5rem 1rem;border-radius:0.375rem;background:#4338ca;color:#fff;font-weight:600;">
+            🛠️ {% trans "Réglages ingénieur" %}
+        </a>
+        {% endif %}
+    </div>
 
     {% include "maintenance/partials/intervention_detail.html" with obj=geo km_controle=geo.kilometrage_geometrie icone="geometrie-course.png" extra_template="geometrie_course/partials/_fiche_detail.html" %}
 {% endblock %}
