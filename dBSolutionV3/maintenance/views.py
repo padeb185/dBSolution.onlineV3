@@ -78,6 +78,10 @@ def liste_maintenance_all(request):
         # Alertes rodage / entretien : rodages validés chargés en une requête
         from voiture.voiture_exemplaire.models import precharger_alertes
         exemplaires = precharger_alertes(exemplaires)
+        # Véhicules vendus (facture de vente émise) en dessous des véhicules de la flotte
+        for ex in exemplaires:
+            ex.est_vendu = ex.vendu_le is not None
+        exemplaires.sort(key=lambda ex: ex.est_vendu)
 
     return render(
         request,

@@ -33,10 +33,19 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="exemplaires-container">
 
         {% for ex in exemplaires %}
+        {% ifchanged ex.est_vendu %}{% if ex.est_vendu %}
+        <!-- Séparation : véhicules vendus en dessous de la flotte -->
+        <div class="separateur-vendus md:col-span-2" style="grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin-top:12px;">
+            <span style="flex:1;height:1px;background:#fca5a5"></span>
+            <span style="color:#991b1b;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem">{% trans "Véhicules vendus" %}</span>
+            <span style="flex:1;height:1px;background:#fca5a5"></span>
+        </div>
+        {% endif %}{% endifchanged %}
         <a href="{% url 'maintenance:choisir_type' exemplaire_id=ex.id %}"
            style="position:relative;overflow:hidden" class="exemplaire-card bg-white shadow-md transition duration-300 hover:shadow-lg hover:bg-blue-50 rounded-lg p-4 flex flex-col gap-4 cursor-pointer{% if ex.vendu_le %} opacity-90{% endif %}"
            data-marque="{{ ex.voiture_marque.nom_marque|lower }}"
-           data-immatriculation="{{ ex.immatriculation|lower }}">
+           data-immatriculation="{{ ex.immatriculation|lower }}"
+           data-vendu="{% if ex.vendu_le %}1{% else %}0{% endif %}">
 
             {% include "voiture_exemplaire/partials/_bandeau_vendu.html" %}
 
@@ -137,6 +146,11 @@
 
             card.style.display = show ? "flex" : "none";
         });
+        const separateur = document.querySelector(".separateur-vendus");
+        if (separateur) {
+            const vendusVisibles = Array.from(cards).some(c => c.dataset.vendu === "1" && c.style.display !== "none");
+            separateur.style.display = vendusVisibles ? "flex" : "none";
+        }
     }
 
     inputMarque.addEventListener("input", filterCards);
