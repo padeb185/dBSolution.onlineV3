@@ -83,6 +83,34 @@ class PneusLamborghiniBentleyTests(_SimpleTestCase):
         self.assertEqual(par_cle[("Winter Sottozero 3", "305", "35", "21", "109", "W", "B")]["type_pneus"], "hiver")
 
 
+class PneusMiniTests(_SimpleTestCase):
+    """Pneus de la liste officielle MINI (monte d'origine, Standard / RSC)."""
+
+    def test_lignes_valides_et_cles_uniques(self):
+        from .data.mini import MODELES, analyser_mini, pneus_mini
+        for bloc in MODELES.values():
+            for ligne in bloc.strip().splitlines():
+                if ligne.strip():
+                    self.assertIsNotNone(analyser_mini(ligne.split("|")[1]), ligne)
+        pneus = pneus_mini()
+        cles = [(p["manufacturier"], p["nom_type"], p["pneus_largeur"], p["pneus_hauteur"], p["pneus_jante"],
+                 p["indice_charge"], p["indice_vitesse"], p["numero_oem"]) for p in pneus]
+        self.assertEqual(len(cles), len(set(cles)))       # aucun pneu perdu par le dédoublonnage du référentiel
+
+    def test_exemples(self):
+        from .data.mini import pneus_mini
+        par_cle = {(p["manufacturier"], p["nom_type"], p["pneus_largeur"], p["pneus_hauteur"], p["pneus_jante"],
+                    p["indice_charge"], p["indice_vitesse"]): p for p in pneus_mini()}
+        rsc = par_cle[("HANKOOK", "Monte d'origine MINI Run Flat", "205", "45", "17", "88", "W")]
+        self.assertIn("MINI John Cooper Works (F66)", rsc["vehicules"])
+        self.assertEqual(par_cle[("CONTINENTAL", "Monte d'origine MINI M+S", "205", "65", "17", "100", "H")]
+                         ["type_pneus"], "4saisons")
+
+    def test_dans_le_referentiel(self):
+        from .data import tous_les_pneus
+        self.assertTrue(any("MINI Countryman" in (p.get("vehicules") or "") for p in tous_les_pneus()))
+
+
 class UnitesPneusTests(_SimpleTestCase):
     """Indices de charge (kg / lb), de vitesse (km/h / mph) et choix des unités d'affichage."""
 

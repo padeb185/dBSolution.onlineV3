@@ -1880,6 +1880,39 @@ REGLES = [(groupe, re.compile(motif), carb, cyl, d, c, famille) for groupe, moti
 
 COTES = {
     # ("Volkswagen", "EA888-2.0TSI-245ch"): (82.5, 92.8, 9.3),
+    # Codes que les règles ne reconnaissent pas : cotes relevées sur les articles Wikipédia des familles de moteurs
+    # (décembre 2026), contrôlées par le calcul de la cylindrée (voir tests).
+    ("Mercedes-Benz", "OM654-1.6-122ch"): (78.0, 83.6),      # OM654 DE16, 1 597 cm³
+    ("Mercedes-Benz", "OM654-1.6-160ch"): (78.0, 83.6),
+    ("Mitsubishi", "3A90-1.0-71ch"): (75.0, 75.4),            # 3A90, 999 cm³
+    ("Ford", "FORD-TRITON-V10-6.8-314ch"): (90.2, 105.8),    # Modular / Triton V10, 6 760 cm³
+    ("Ford", "FORD-TRITON-V10-6.8-367ch"): (90.2, 105.8),
+    ("Ford", "FORD-SCORPION-6.7-395ch"): (99.1, 108.0),      # Power Stroke 6.7 « Scorpion »
+    ("Ford", "FORD-SCORPION-6.7-406ch"): (99.1, 108.0),
+    ("Ford", "FORD-SCORPION-6.7-446ch"): (99.1, 108.0),
+    ("Ford", "FORD-SCORPION-6.7-482ch"): (99.1, 108.0),
+    ("Ford", "FORD-SCORPION-6.7-507ch"): (99.1, 108.0),
+    ("Ford", "FORD-CYCLONE-3.3-294ch"): (90.4, 86.7),        # Cyclone 3.3, 3 339 cm³
+    ("Ford", "FORD-CYCLONE-3.5-PFDI-279ch"): (92.5, 86.7),   # Cyclone 3.5, 3 496 cm³
+    ("Nissan", "VK50VE-390ch"): (95.5, 87.7),                 # VK50VE, 5 026 cm³
+    ("Nissan", "NISSAN-VK56-5.6-460ch"): (98.0, 92.0),        # VK56DE, 5 552 cm³
+    ("Toyota", "8GR-FXS-359ch"): (94.0, 83.0),                # 8GR-FXS, 3 456 cm³
+    ("BMW M", "S38B36"): (93.4, 86.0),                        # S38B36, 3 535 cm³
+    ("BMW M", "S38-3.6-315ch"): (93.4, 86.0),
+    ("BMW M", "S38-3.8-340ch"): (94.6, 90.0),                 # S38B38, 3 795 cm³
+    ("BMW M", "S14-2.5-238ch"): (95.0, 87.0),                 # S14B25, 2 467 cm³
+    ("BMW M", "S50-3.0-286ch"): (86.0, 85.8),                 # S50B30, 2 990 cm³
+    ("BMW", "BMW-M30-2.8-170ch"): (86.0, 80.0),               # M30B28, 2 788 cm³
+    ("Mazda", "SKY-D-3.3-MHEV-200ch"): (86.0, 94.2),          # Skyactiv-D 3.3, 3 283 cm³
+    ("Mazda", "SKY-D-3.3-MHEV-254ch"): (86.0, 94.2),
+    ("Mazda", "SKY-G-3.3T-MHEV-284ch"): (86.0, 94.2),         # Skyactiv-G 3.3 turbo, 3 283 cm³
+    ("Mazda", "SKY-G-3.3T-MHEV-345ch"): (86.0, 94.2),
+    ("Jaguar", "AJ-V6-2.0-157ch"): (81.6, 66.8),              # AJ20 : vendu « 2.0 », 2 099 cm³ réels
+    ("Volvo", "B4194T-200ch"): (81.0, 90.0),                  # B4194T, 1 855 cm³
+    ("Seat", "1.4-16V"): (76.5, 75.6),                        # EA111 1.4 16V MPI, 1 390 cm³
+    ("Citroën", "I4_1.9L_D"): (83.0, 88.0),                   # XUD9, 1 905 cm³
+    ("Honda", "B18-172ch"): (81.0, 87.2),                     # B18C, 1 797 cm³
+    ("Honda", "B18-197ch"): (81.0, 87.2),                     # B18C Type R
 }
 
 

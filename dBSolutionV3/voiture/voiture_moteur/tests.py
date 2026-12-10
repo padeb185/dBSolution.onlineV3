@@ -55,3 +55,24 @@ class TolerancesConstructeurTests(_SimpleTestCase):
         from .tolerances import normaliser_code
         self.assertEqual(normaliser_code("EA-888"), normaliser_code("ea 888"))
         self.assertEqual(normaliser_code(""), "")
+
+
+class CotesExactesTests(_SimpleTestCase):
+    """Cotes exactes (COTES) : chaque moteur existe dans le référentiel et la cylindrée calculée correspond."""
+
+    # Cylindrée commerciale ≠ cylindrée réelle (AJ20 vendu « 2.0 », 2 099 cm³)
+    EXCEPTIONS = {("Jaguar", "AJ-V6-2.0-157ch")}
+
+    def test_cotes_coherentes(self):
+        from .data.cotes import COTES, cotes_pour, cylindree_cm3
+        from .data.moteurs import MOTEURS
+        index = {(m, d["code_moteur"]): d for m, liste in MOTEURS.items() for d in liste}
+        for (motoriste, code), valeurs in COTES.items():
+            d = index.get((motoriste, code))
+            self.assertIsNotNone(d, f"{motoriste} {code} absent de moteurs.py")
+            self.assertEqual(cotes_pour(motoriste, code, d["cylindree_l"], d["nombre_cylindres"])[:2], valeurs[:2])
+            if (motoriste, code) in self.EXCEPTIONS:
+                continue
+            calcul = cylindree_cm3(valeurs[0], valeurs[1], d["nombre_cylindres"])
+            cible = d["cylindree_l"] * 1000
+            self.assertLessEqual(abs(calcul - cible), max(60, cible * 0.025), f"{motoriste} {code}")
