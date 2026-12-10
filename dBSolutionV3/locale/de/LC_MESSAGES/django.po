@@ -91978,6 +91978,102 @@ msgstr ""
 "Der Käufer bestätigt, die obigen Allgemeinen Geschäftsbedingungen gelesen zu"
 " haben und sie anzunehmen."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Kostenschätzung für den Zahnriemenwechsel"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Berechnet aus den in der Werkstatt erfassten Wechseln: durchschnittliche "
+"Teilekosten (Einkaufspreis ohne MwSt. für Satz, Rollen, Wasserpumpe, "
+"Kühlmittel) und tatsächlich aufgewendete Arbeitszeit, zum gewählten "
+"Stundensatz. Je mehr Wechsel, desto zuverlässiger die Schätzung."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Stundensatz ohne MwSt. (€/h)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "Inkl. MwSt. berechnet mit %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Schätzung ohne MwSt."
+
+msgid "Estimation TVAC"
+msgstr "Schätzung inkl. MwSt."
+
+msgid "Fourchette constatée HTVA"
+msgstr "Festgestellte Spanne ohne MwSt."
+
+msgid "Moins de 3 remplacements"
+msgstr "Weniger als 3 Wechsel"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "%(n)s Wechsel berücksichtigt."
+msgstr[1] "%(n)s Wechsel berücksichtigt."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"Die Teile sind zum Einkaufspreis angegeben: Fügen Sie für ein Angebot Ihre "
+"Marge hinzu. Die festgestellten Spannen gelten zum Stundensatz des "
+"jeweiligen Auftrags."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr ""
+"Noch keine Schätzung: In der Werkstatt ist kein Zahnriemenwechsel erfasst."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Geschätzter Preis eines Wechsels"
+
+msgid "Estimations par constructeur"
+msgstr "Schätzungen nach Hersteller"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Teile (Einkaufspreis ohne MwSt.)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Basierend auf %(n)s Wechsel mit demselben Motor."
+msgstr[1] "Basierend auf %(n)s Wechseln mit demselben Motor."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Basierend auf %(n)s Wechsel am selben Modell."
+msgstr[1] "Basierend auf %(n)s Wechseln am selben Modell."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Basierend auf %(n)s Wechsel beim selben Hersteller."
+msgstr[1] "Basierend auf %(n)s Wechseln beim selben Hersteller."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"Keine Historie für diesen Hersteller: Werkstattdurchschnitt (%(n)s Wechsel)."
+msgstr[1] ""
+"Keine Historie für diesen Hersteller: Werkstattdurchschnitt (%(n)s Wechsel)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Festgestellte Spanne: %(mini)s € bis %(maxi)s € ohne MwSt."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

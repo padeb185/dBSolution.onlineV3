@@ -1,0 +1,30 @@
+{% load i18n %}
+{# Encadré : estimation du prix d'un remplacement de courroie pour un véhicule. Variables : estimation, taux, exemplaire #}
+<div style="background:#fff;border-left:4px solid #2563eb;border-radius:0.5rem;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:1rem 1.25rem;margin:1rem 0;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h2 style="font-weight:700;font-size:1.1rem;">💶 {% trans "Estimation du prix d'un remplacement" %}</h2>
+        <a href="{% url 'courroie:estimation_courroie' %}?exemplaire={{ exemplaire.id }}"
+           style="color:#1d4ed8;text-decoration:underline;font-weight:600;">{% trans "Estimations par constructeur" %}</a>
+    </div>
+    {% if estimation %}
+    {% with s=estimation.stats %}
+    <p style="font-size:1.6rem;font-weight:800;margin:0.4rem 0;">
+        {{ s.htva|floatformat:"2g" }} € <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">{% trans "HTVA" %}</span>
+        · {{ s.tvac|floatformat:"2g" }} € <span style="font-size:0.9rem;font-weight:600;color:#6b7280;">{% trans "TVAC" %}</span>
+    </p>
+    <p style="color:#374151;font-size:0.9rem;">
+        {% trans "Pièces (prix d'achat HTVA)" %} : {{ s.pieces|floatformat:"2g" }} € ·
+        {% trans "Main-d'œuvre" %} : {{ s.temps }} × {{ taux|floatformat:"2g" }} €/h = {{ s.main_oeuvre|floatformat:"2g" }} €
+    </p>
+    <p style="color:#6b7280;font-size:0.85rem;margin-top:0.25rem;">
+        {% if estimation.base == "moteur" %}{% blocktrans count n=s.nombre %}Basé sur {{ n }} remplacement avec le même moteur.{% plural %}Basé sur {{ n }} remplacements avec le même moteur.{% endblocktrans %}
+        {% elif estimation.base == "modele" %}{% blocktrans count n=s.nombre %}Basé sur {{ n }} remplacement sur le même modèle.{% plural %}Basé sur {{ n }} remplacements sur le même modèle.{% endblocktrans %}
+        {% elif estimation.base == "marque" %}{% blocktrans count n=s.nombre %}Basé sur {{ n }} remplacement chez le même constructeur.{% plural %}Basé sur {{ n }} remplacements chez le même constructeur.{% endblocktrans %}
+        {% else %}{% blocktrans count n=s.nombre %}Aucun historique pour ce constructeur : moyenne de l'atelier ({{ n }} remplacement).{% plural %}Aucun historique pour ce constructeur : moyenne de l'atelier ({{ n }} remplacements).{% endblocktrans %}{% endif %}
+        {% blocktrans with mini=s.total_min|floatformat:"2g" maxi=s.total_max|floatformat:"2g" %}Fourchette constatée : {{ mini }} € à {{ maxi }} € HTVA.{% endblocktrans %}
+    </p>
+    {% endwith %}
+    {% else %}
+    <p style="color:#6b7280;margin-top:0.4rem;">{% trans "Pas encore d'estimation : aucun remplacement de courroie de distribution enregistré dans l'atelier." %}</p>
+    {% endif %}
+</div>

@@ -91535,6 +91535,100 @@ msgstr ""
 "The buyer acknowledges having read and accepted the general terms and "
 "conditions of sale above."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Timing belt replacement estimate"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Calculated from the replacements recorded in the workshop: average parts "
+"cost (purchase price excl. VAT of the kit, pulleys, water pump, coolant) and"
+" labour time actually spent, at the chosen hourly rate. The more "
+"replacements there are, the more reliable the estimate."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Hourly rate excl. VAT (€/h)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "Incl. VAT calculated at %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Estimate excl. VAT"
+
+msgid "Estimation TVAC"
+msgstr "Estimate incl. VAT"
+
+msgid "Fourchette constatée HTVA"
+msgstr "Observed range excl. VAT"
+
+msgid "Moins de 3 remplacements"
+msgstr "Fewer than 3 replacements"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "%(n)s replacement taken into account."
+msgstr[1] "%(n)s replacements taken into account."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"Parts are at purchase price: add your margin for a quote. Observed ranges "
+"are at the hourly rate of each job."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr "No estimate yet: no timing belt replacement recorded in the workshop."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Estimated price of a replacement"
+
+msgid "Estimations par constructeur"
+msgstr "Estimates by manufacturer"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Parts (purchase price excl. VAT)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Based on %(n)s replacement with the same engine."
+msgstr[1] "Based on %(n)s replacements with the same engine."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Based on %(n)s replacement on the same model."
+msgstr[1] "Based on %(n)s replacements on the same model."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Based on %(n)s replacement for the same manufacturer."
+msgstr[1] "Based on %(n)s replacements for the same manufacturer."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"No history for this manufacturer: workshop average (%(n)s replacement)."
+msgstr[1] ""
+"No history for this manufacturer: workshop average (%(n)s replacements)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Observed range: %(mini)s € to %(maxi)s € excl. VAT."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

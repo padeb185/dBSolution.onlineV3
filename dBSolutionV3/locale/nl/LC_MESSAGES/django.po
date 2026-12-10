@@ -91914,6 +91914,105 @@ msgstr ""
 "De koper erkent de bovenstaande algemene verkoopvoorwaarden te hebben "
 "gelezen en te aanvaarden."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Raming van de vervanging van de distributieriem"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Berekend op basis van de vervangingen die in de werkplaats zijn "
+"geregistreerd: gemiddelde kost van de onderdelen (aankoopprijs excl. btw van"
+" de kit, rollen, waterpomp, koelvloeistof) en de werkelijk bestede "
+"arbeidstijd, tegen het gekozen uurtarief. Hoe meer vervangingen, hoe "
+"betrouwbaarder de raming."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Uurtarief excl. btw (€/u)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "Incl. btw berekend aan %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Raming excl. btw"
+
+msgid "Estimation TVAC"
+msgstr "Raming incl. btw"
+
+msgid "Fourchette constatée HTVA"
+msgstr "Vastgestelde vork excl. btw"
+
+msgid "Moins de 3 remplacements"
+msgstr "Minder dan 3 vervangingen"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "%(n)s vervanging in aanmerking genomen."
+msgstr[1] "%(n)s vervangingen in aanmerking genomen."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"De onderdelen staan tegen aankoopprijs: voeg uw marge toe voor een offerte. "
+"De vastgestelde vorken zijn tegen het uurtarief van elke interventie."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr ""
+"Nog geen raming: geen vervanging van de distributieriem geregistreerd in de "
+"werkplaats."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Geraamde prijs van een vervanging"
+
+msgid "Estimations par constructeur"
+msgstr "Ramingen per constructeur"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Onderdelen (aankoopprijs excl. btw)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Gebaseerd op %(n)s vervanging met dezelfde motor."
+msgstr[1] "Gebaseerd op %(n)s vervangingen met dezelfde motor."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Gebaseerd op %(n)s vervanging op hetzelfde model."
+msgstr[1] "Gebaseerd op %(n)s vervangingen op hetzelfde model."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Gebaseerd op %(n)s vervanging bij dezelfde constructeur."
+msgstr[1] "Gebaseerd op %(n)s vervangingen bij dezelfde constructeur."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"Geen historiek voor deze constructeur: gemiddelde van de werkplaats (%(n)s "
+"vervanging)."
+msgstr[1] ""
+"Geen historiek voor deze constructeur: gemiddelde van de werkplaats (%(n)s "
+"vervangingen)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Vastgestelde vork: %(mini)s € tot %(maxi)s € excl. btw."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

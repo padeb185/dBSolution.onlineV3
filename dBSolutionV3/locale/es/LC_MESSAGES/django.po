@@ -91871,6 +91871,103 @@ msgstr ""
 "El comprador reconoce haber leído y aceptado las condiciones generales de "
 "venta anteriores."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Estimación de la sustitución de la correa de distribución"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Calculada a partir de las sustituciones registradas en el taller: media de "
+"las piezas (precio de compra sin IVA del kit, rodillos, bomba de agua, "
+"líquido) y del tiempo de mano de obra realmente empleado, a la tarifa "
+"horaria elegida. Cuantas más sustituciones haya, más fiable será la "
+"estimación."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Tarifa horaria sin IVA (€/h)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "Con IVA calculado al %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Estimación sin IVA"
+
+msgid "Estimation TVAC"
+msgstr "Estimación con IVA"
+
+msgid "Fourchette constatée HTVA"
+msgstr "Horquilla observada sin IVA"
+
+msgid "Moins de 3 remplacements"
+msgstr "Menos de 3 sustituciones"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "%(n)s sustitución tenida en cuenta."
+msgstr[1] "%(n)s sustituciones tenidas en cuenta."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"Las piezas están a precio de compra: añada su margen para un presupuesto. "
+"Las horquillas observadas están a la tarifa horaria de cada intervención."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr ""
+"Aún no hay estimación: no se ha registrado ninguna sustitución de correa de "
+"distribución en el taller."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Precio estimado de una sustitución"
+
+msgid "Estimations par constructeur"
+msgstr "Estimaciones por fabricante"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Piezas (precio de compra sin IVA)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Basado en %(n)s sustitución con el mismo motor."
+msgstr[1] "Basado en %(n)s sustituciones con el mismo motor."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Basado en %(n)s sustitución en el mismo modelo."
+msgstr[1] "Basado en %(n)s sustituciones en el mismo modelo."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Basado en %(n)s sustitución del mismo fabricante."
+msgstr[1] "Basado en %(n)s sustituciones del mismo fabricante."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"Sin historial para este fabricante: media del taller (%(n)s sustitución)."
+msgstr[1] ""
+"Sin historial para este fabricante: media del taller (%(n)s sustituciones)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Horquilla observada: de %(mini)s € a %(maxi)s € sin IVA."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

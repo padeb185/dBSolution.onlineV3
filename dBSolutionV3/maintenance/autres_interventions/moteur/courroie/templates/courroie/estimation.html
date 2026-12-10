@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Estimation du remplacement de la courroie de distribution" %}{% endblock %}
+
+{% block content %}
+<br>
+<div class="p-4 max-w-6xl mx-auto">
+<h1 class="text-2xl font-bold mb-2 flex items-center gap-3">
+    <img src="{% static 'icons/courroie-de-distribution.png' %}" alt="" class="w-16 h-16">
+    {% trans "Estimation du remplacement de la courroie de distribution" %}
+</h1>
+<p style="color:#4b5563;font-size:0.9rem;margin-bottom:1rem;">
+    {% trans "Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de remplacements, plus l'estimation est fiable." %}
+</p>
+
+<form method="get" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:flex-end;margin-bottom:1rem;">
+    {% if exemplaire %}<input type="hidden" name="exemplaire" value="{{ exemplaire.id }}">{% endif %}
+    <label style="display:flex;flex-direction:column;font-weight:600;">
+        {% trans "Taux horaire HTVA (€/h)" %}
+        <input type="number" name="taux" step="0.01" min="0" value="{{ taux|stringformat:'s' }}"
+               class="border rounded px-3 py-2" style="width:10rem;">
+    </label>
+    <button type="submit" class="bg-blue-700 text-white px-5 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Recalculer" %}</button>
+    <span style="color:#6b7280;font-size:0.85rem;">{% blocktrans with t=taux_tva %}TVAC calculée à {{ t }} %.{% endblocktrans %}</span>
+</form>
+
+{% if exemplaire %}
+    <h2 class="text-lg font-semibold">{{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }} {{ exemplaire.immatriculation|default:"" }}</h2>
+    {% include "courroie/_estimation_vehicule.html" with estimation=estimation_vehicule %}
+{% endif %}
+
+{% if constructeurs %}
+<div class="bg-white shadow-md rounded-lg" style="overflow-x:auto;">
+<table style="border-collapse:collapse;width:100%;font-size:0.9rem;">
+    <thead>
+        <tr style="background:#1f2937;color:#fff;text-align:right;">
+            <th style="padding:0.6rem;text-align:left;">{% trans "Constructeur" %} / {% trans "Modèle" %} / {% trans "Moteur" %}</th>
+            <th style="padding:0.6rem;">{% trans "Remplacements" %}</th>
+            <th style="padding:0.6rem;">{% trans "Pièces HTVA" %}</th>
+            <th style="padding:0.6rem;">{% trans "Temps moyen" %}</th>
+            <th style="padding:0.6rem;">{% trans "Main-d'œuvre" %}</th>
+            <th style="padding:0.6rem;">{% trans "Estimation HTVA" %}</th>
+            <th style="padding:0.6rem;">{% trans "Estimation TVAC" %}</th>
+            <th style="padding:0.6rem;">{% trans "Fourchette constatée HTVA" %}</th>
+        </tr>
+    </thead>
+    {% for c in constructeurs %}
+    <tbody>
+        {% with s=c.stats %}
+        <tr style="background:#e5e7eb;font-weight:700;text-align:right;">
+            <td style="padding:0.5rem;text-align:left;">
+                <span style="display:inline-flex;align-items:center;gap:0.5rem;">
+                    <img src="{% static 'images/marques/' %}{{ c.marque|lower }}.png" alt="" style="width:28px;height:28px;object-fit:contain;" onerror="this.remove()">
+                    {{ c.marque }}
+                    {% if s.fiabilite == "faible" %}<span title="{% trans 'Moins de 3 remplacements' %}" style="font-size:0.75rem;font-weight:600;background:#fef3c7;color:#92400e;padding:0 0.4rem;border-radius:9999px;">{% trans "indicatif" %}</span>{% endif %}
+                </span>
+            </td>
+            <td style="padding:0.5rem;">{{ s.nombre }}</td>
+            <td style="padding:0.5rem;">{{ s.pieces|floatformat:"2g" }} €</td>
+            <td style="padding:0.5rem;">{{ s.temps }}</td>
+            <td style="padding:0.5rem;">{{ s.main_oeuvre|floatformat:"2g" }} €</td>
+            <td style="padding:0.5rem;">{{ s.htva|floatformat:"2g" }} €</td>
+            <td style="padding:0.5rem;">{{ s.tvac|floatformat:"2g" }} €</td>
+            <td style="padding:0.5rem;font-weight:400;">{{ s.total_min|floatformat:"2g" }} – {{ s.total_max|floatformat:"2g" }} €</td>
+        </tr>
+        {% endwith %}
+        {% for m in c.modeles %}
+        {% with s=m.stats %}
+        <tr style="border-bottom:1px solid #e5e7eb;text-align:right;">
+            <td style="padding:0.4rem 0.5rem 0.4rem 2.5rem;text-align:left;">{{ m.modele }} <span style="color:#6b7280;">· {{ m.moteur }}</span></td>
+            <td style="padding:0.4rem;">{{ s.nombre }}</td>
+            <td style="padding:0.4rem;">{{ s.pieces|floatformat:"2g" }} €</td>
+            <td style="padding:0.4rem;">{{ s.temps }}</td>
+            <td style="padding:0.4rem;">{{ s.main_oeuvre|floatformat:"2g" }} €</td>
+            <td style="padding:0.4rem;">{{ s.htva|floatformat:"2g" }} €</td>
+            <td style="padding:0.4rem;">{{ s.tvac|floatformat:"2g" }} €</td>
+            <td style="padding:0.4rem;">{{ s.total_min|floatformat:"2g" }} – {{ s.total_max|floatformat:"2g" }} €</td>
+        </tr>
+        {% endwith %}
+        {% endfor %}
+    </tbody>
+    {% endfor %}
+</table>
+</div>
+<p style="color:#6b7280;font-size:0.8rem;margin-top:0.5rem;">
+    {% blocktrans count n=nombre %}{{ n }} remplacement pris en compte.{% plural %}{{ n }} remplacements pris en compte.{% endblocktrans %}
+    {% trans "Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les fourchettes constatées sont au taux horaire de chaque intervention." %}
+</p>
+{% else %}
+<div class="bg-white shadow-md rounded-lg p-6">
+    {% trans "Pas encore d'estimation : aucun remplacement de courroie de distribution enregistré dans l'atelier." %}
+</div>
+{% endif %}
+
+<br>
+{% if exemplaire %}
+<a href="{% url 'courroie:courroie_list' exemplaire.id %}" class="bg-gray-600 text-white px-5 py-3 rounded hover:bg-gray-500 font-semibold">{% trans "Retour" %}</a>
+{% endif %}
+</div>
+{% endblock %}

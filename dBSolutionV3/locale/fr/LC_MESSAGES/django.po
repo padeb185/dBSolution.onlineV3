@@ -88646,6 +88646,104 @@ msgstr ""
 "L'acheteur reconnaît avoir lu les conditions générales de vente ci-dessus et"
 " les accepter."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Estimation du remplacement de la courroie de distribution"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Taux horaire HTVA (€/h)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "TVAC calculée à %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Estimation HTVA"
+
+msgid "Estimation TVAC"
+msgstr "Estimation TVAC"
+
+msgid "Fourchette constatée HTVA"
+msgstr "Fourchette constatée HTVA"
+
+msgid "Moins de 3 remplacements"
+msgstr "Moins de 3 remplacements"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "%(n)s remplacement pris en compte."
+msgstr[1] "%(n)s remplacements pris en compte."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Estimation du prix d'un remplacement"
+
+msgid "Estimations par constructeur"
+msgstr "Estimations par constructeur"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Pièces (prix d'achat HTVA)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Basé sur %(n)s remplacement avec le même moteur."
+msgstr[1] "Basé sur %(n)s remplacements avec le même moteur."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Basé sur %(n)s remplacement sur le même modèle."
+msgstr[1] "Basé sur %(n)s remplacements sur le même modèle."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Basé sur %(n)s remplacement chez le même constructeur."
+msgstr[1] "Basé sur %(n)s remplacements chez le même constructeur."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgstr[1] ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

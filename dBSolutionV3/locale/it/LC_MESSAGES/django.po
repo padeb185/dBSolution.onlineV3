@@ -91847,6 +91847,105 @@ msgstr ""
 "L'acquirente dichiara di aver letto e di accettare le condizioni generali di"
 " vendita sopra riportate."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Stima della sostituzione della cinghia di distribuzione"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Calcolata in base alle sostituzioni registrate in officina: media dei "
+"ricambi (prezzo d'acquisto IVA esclusa del kit, rulli, pompa dell'acqua, "
+"liquido) e del tempo di manodopera effettivamente impiegato, alla tariffa "
+"oraria scelta. Più sostituzioni ci sono, più la stima è affidabile."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Tariffa oraria IVA esclusa (€/h)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "IVA inclusa calcolata al %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Stima IVA esclusa"
+
+msgid "Estimation TVAC"
+msgstr "Stima IVA inclusa"
+
+msgid "Fourchette constatée HTVA"
+msgstr "Intervallo rilevato IVA esclusa"
+
+msgid "Moins de 3 remplacements"
+msgstr "Meno di 3 sostituzioni"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "%(n)s sostituzione considerata."
+msgstr[1] "%(n)s sostituzioni considerate."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"I ricambi sono al prezzo d'acquisto: aggiungete il vostro margine per un "
+"preventivo. Gli intervalli rilevati sono alla tariffa oraria di ciascun "
+"intervento."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr ""
+"Nessuna stima per ora: nessuna sostituzione della cinghia di distribuzione "
+"registrata in officina."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Prezzo stimato di una sostituzione"
+
+msgid "Estimations par constructeur"
+msgstr "Stime per costruttore"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Ricambi (prezzo d'acquisto IVA esclusa)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Basata su %(n)s sostituzione con lo stesso motore."
+msgstr[1] "Basata su %(n)s sostituzioni con lo stesso motore."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Basata su %(n)s sostituzione sullo stesso modello."
+msgstr[1] "Basata su %(n)s sostituzioni sullo stesso modello."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Basata su %(n)s sostituzione presso lo stesso costruttore."
+msgstr[1] "Basata su %(n)s sostituzioni presso lo stesso costruttore."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"Nessuno storico per questo costruttore: media dell'officina (%(n)s "
+"sostituzione)."
+msgstr[1] ""
+"Nessuno storico per questo costruttore: media dell'officina (%(n)s "
+"sostituzioni)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Intervallo rilevato: da %(mini)s € a %(maxi)s € IVA esclusa."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

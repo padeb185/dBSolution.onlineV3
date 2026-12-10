@@ -1,12 +1,14 @@
 # maintenance/check_up/urls.py
 from django.urls import path
 from .views import CourroieDistributionListView, courroie_form_view, modifier_courroie_view, courroie_detail_view, \
-    courroie_detail_pdf_view, delete_courroie_view
+    courroie_detail_pdf_view, delete_courroie_view, estimation_courroie_view
 
 app_name = "courroie"
 
 
 urlpatterns = [
+
+    path('courroie/estimation/', estimation_courroie_view, name='estimation_courroie'),
 
     path('courroie/<uuid:exemplaire_id>/liste/', CourroieDistributionListView.as_view(),name='courroie_list'),
 

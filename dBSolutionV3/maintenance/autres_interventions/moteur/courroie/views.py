@@ -65,6 +65,13 @@ class CourroieDistributionListView(ListView):
 
         context["is_checkup_allowed"] = self.request.user.role in roles_autorises
 
+        # Estimation du prix d'un remplacement pour ce véhicule (historique de l'atelier)
+        if context.get("exemplaire"):
+            from .estimation import pour_vehicule
+            lignes, taux, taux_tva = _contexte_estimation(self.request)
+            context["estimation_vehicule"] = pour_vehicule(lignes, context["exemplaire"], taux, taux_tva)
+            context["estimation_taux"] = taux
+
         return context
 
 
@@ -1093,3 +1100,63 @@ def courroie_detail_pdf_view(request, pk):
     )
 
     return response
+
+
+# -----------------------------
+# Estimation du prix d'un remplacement de courroie de distribution, par constructeur
+# -----------------------------
+def _contexte_estimation(request):
+    """Lignes d'historique de l'atelier, taux horaire et taux de TVA retenus."""
+    from core.pays import pays_societe
+    from maintenance.choices import TVAConfig
+    from .estimation import ligne, remplacements, taux_horaire_recent
+
+    qs = CourroieDistribution.objects.filter(q_intervention_tenant(request.user))
+    lignes = [ligne(c) for c in remplacements(qs)]
+    taux = None
+    saisi = (request.GET.get("taux") or "").replace(",", ".").strip()
+    if saisi:
+        try:
+            from decimal import Decimal, InvalidOperation
+            taux = Decimal(saisi)
+            if taux < 0 or taux > 1000:
+                taux = None
+        except (InvalidOperation, ValueError):
+            taux = None
+    if taux is None:
+        from decimal import Decimal
+        taux = taux_horaire_recent(lignes) or Decimal("50.00")
+    taux_tva = TVAConfig.get_tva(pays_societe(getattr(request.user, "societe", None)))
+    return lignes, taux, taux_tva
+
+
+@never_cache
+@login_required
+@atelier_requis
+def estimation_courroie_view(request):
+    from .estimation import par_constructeur, pour_vehicule
+
+    lignes, taux, taux_tva = _contexte_estimation(request)
+    exemplaire = None
+    estimation_vehicule = None
+    exemplaire_id = request.GET.get("exemplaire")
+    if exemplaire_id:
+        try:
+            vehicules = VoitureExemplaire.objects.select_related("voiture_modele__voiture_marque", "voiture_moteur")
+            if not request.user.is_superuser:
+                societe = request.user.societe
+                vehicules = vehicules.filter(Q(client__societe=societe) | Q(client__isnull=True, societe=societe))
+            exemplaire = vehicules.filter(id=exemplaire_id).first()
+        except (ValueError, ValidationError):
+            exemplaire = None
+        if exemplaire:
+            estimation_vehicule = pour_vehicule(lignes, exemplaire, taux, taux_tva)
+
+    return render(request, "courroie/estimation.html", {
+        "constructeurs": par_constructeur(lignes, taux, taux_tva),
+        "nombre": len(lignes),
+        "taux": taux,
+        "taux_tva": taux_tva,
+        "exemplaire": exemplaire,
+        "estimation_vehicule": estimation_vehicule,
+    })

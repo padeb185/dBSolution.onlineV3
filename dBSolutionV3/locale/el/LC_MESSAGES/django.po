@@ -91933,6 +91933,104 @@ msgstr ""
 "Ο αγοραστής δηλώνει ότι διάβασε και αποδέχεται τους παραπάνω γενικούς όρους "
 "πώλησης."
 
+msgid "Estimation du remplacement de la courroie de distribution"
+msgstr "Εκτίμηση αντικατάστασης ιμάντα χρονισμού"
+
+msgid ""
+"Calculée à partir des remplacements enregistrés dans l'atelier : moyenne des"
+" pièces (prix d'achat HTVA du kit, galets, pompe à eau, liquide) et du temps"
+" de main-d'œuvre réellement passé, au taux horaire choisi. Plus il y a de "
+"remplacements, plus l'estimation est fiable."
+msgstr ""
+"Υπολογίζεται από τις αντικαταστάσεις που έχουν καταχωριστεί στο συνεργείο: "
+"μέσο κόστος ανταλλακτικών (τιμή αγοράς χωρίς ΦΠΑ του σετ, ροδανών, αντλίας "
+"νερού, ψυκτικού) και πραγματικός χρόνος εργασίας, με την επιλεγμένη ωριαία "
+"χρέωση. Όσο περισσότερες αντικαταστάσεις, τόσο πιο αξιόπιστη η εκτίμηση."
+
+msgid "Taux horaire HTVA (€/h)"
+msgstr "Ωριαία χρέωση χωρίς ΦΠΑ (€/ώρα)"
+
+#, python-format
+msgid "TVAC calculée à %(t)s %%."
+msgstr "Με ΦΠΑ υπολογισμένο στο %(t)s %%."
+
+msgid "Estimation HTVA"
+msgstr "Εκτίμηση χωρίς ΦΠΑ"
+
+msgid "Estimation TVAC"
+msgstr "Εκτίμηση με ΦΠΑ"
+
+msgid "Fourchette constatée HTVA"
+msgstr "Παρατηρούμενο εύρος χωρίς ΦΠΑ"
+
+msgid "Moins de 3 remplacements"
+msgstr "Λιγότερες από 3 αντικαταστάσεις"
+
+#, python-format
+msgid "%(n)s remplacement pris en compte."
+msgid_plural "%(n)s remplacements pris en compte."
+msgstr[0] "Λήφθηκε υπόψη %(n)s αντικατάσταση."
+msgstr[1] "Λήφθηκαν υπόψη %(n)s αντικαταστάσεις."
+
+msgid ""
+"Les pièces sont au prix d'achat : ajoutez votre marge pour un devis. Les "
+"fourchettes constatées sont au taux horaire de chaque intervention."
+msgstr ""
+"Τα ανταλλακτικά είναι σε τιμή αγοράς: προσθέστε το περιθώριό σας για "
+"προσφορά. Τα παρατηρούμενα εύρη είναι με την ωριαία χρέωση κάθε εργασίας."
+
+msgid ""
+"Pas encore d'estimation : aucun remplacement de courroie de distribution "
+"enregistré dans l'atelier."
+msgstr ""
+"Δεν υπάρχει ακόμη εκτίμηση: καμία αντικατάσταση ιμάντα χρονισμού δεν έχει "
+"καταχωριστεί στο συνεργείο."
+
+msgid "Estimation du prix d'un remplacement"
+msgstr "Εκτιμώμενη τιμή αντικατάστασης"
+
+msgid "Estimations par constructeur"
+msgstr "Εκτιμήσεις ανά κατασκευαστή"
+
+msgid "Pièces (prix d'achat HTVA)"
+msgstr "Ανταλλακτικά (τιμή αγοράς χωρίς ΦΠΑ)"
+
+#, python-format
+msgid "Basé sur %(n)s remplacement avec le même moteur."
+msgid_plural "Basé sur %(n)s remplacements avec le même moteur."
+msgstr[0] "Με βάση %(n)s αντικατάσταση με τον ίδιο κινητήρα."
+msgstr[1] "Με βάση %(n)s αντικαταστάσεις με τον ίδιο κινητήρα."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement sur le même modèle."
+msgid_plural "Basé sur %(n)s remplacements sur le même modèle."
+msgstr[0] "Με βάση %(n)s αντικατάσταση στο ίδιο μοντέλο."
+msgstr[1] "Με βάση %(n)s αντικαταστάσεις στο ίδιο μοντέλο."
+
+#, python-format
+msgid "Basé sur %(n)s remplacement chez le même constructeur."
+msgid_plural "Basé sur %(n)s remplacements chez le même constructeur."
+msgstr[0] "Με βάση %(n)s αντικατάσταση στον ίδιο κατασκευαστή."
+msgstr[1] "Με βάση %(n)s αντικαταστάσεις στον ίδιο κατασκευαστή."
+
+#, python-format
+msgid ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacement)."
+msgid_plural ""
+"Aucun historique pour ce constructeur : moyenne de l'atelier (%(n)s "
+"remplacements)."
+msgstr[0] ""
+"Κανένα ιστορικό για αυτόν τον κατασκευαστή: μέσος όρος του συνεργείου (%(n)s"
+" αντικατάσταση)."
+msgstr[1] ""
+"Κανένα ιστορικό για αυτόν τον κατασκευαστή: μέσος όρος του συνεργείου (%(n)s"
+" αντικαταστάσεις)."
+
+#, python-format
+msgid "Fourchette constatée : %(mini)s € à %(maxi)s € HTVA."
+msgstr "Παρατηρούμενο εύρος: %(mini)s € έως %(maxi)s € χωρίς ΦΠΑ."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
