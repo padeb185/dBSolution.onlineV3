@@ -70,6 +70,10 @@ class LicenceSociete(models.Model):
     statut_paiement = models.CharField(_("Paiement"), max_length=10, choices=StatutPaiementLicence.choices,
                                        default=StatutPaiementLicence.OK)
     renouvellement_auto = models.BooleanField(_("Prélèvement automatique actif"), default=False)
+    prix_mensuel_personnalise = models.DecimalField(
+        _("Prix mensuel HT personnalisé"), max_digits=10, decimal_places=2, null=True, blank=True,
+        help_text=_("Vide : prix calculé avec le tarif (base + utilisateurs + modules)."))
+    remarques = models.TextField(_("Remarques internes"), blank=True)
     email_facturation = models.EmailField(_("E-mail de facturation"), blank=True,
                                           help_text=_("Vide : e-mail des utilisateurs Direction."))
     stripe_client = models.CharField(_("Client Stripe"), max_length=64, blank=True)

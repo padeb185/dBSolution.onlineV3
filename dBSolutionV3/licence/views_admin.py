@@ -1,0 +1,188 @@
+"""
+Facturation des licences – administration de la plateforme (superadministrateurs) :
+vue d'ensemble des sociétés, tarif, licence d'une société (dates, prix, paiements, factures, rappels).
+"""
+import uuid
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.db.models import Max
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
+from django.views.decorators.cache import never_cache
+
+from .etat import etat_societe
+from .models import (FactureLicence, LicenceSociete, PeriodeLicence, StatutPaiementLicence, TarifLicence)
+from .prix import prix_societe
+
+
+def est_superadmin(user):
+    return user.is_authenticated and user.is_staff and user.is_superuser
+
+
+def superadmin(vue):
+    return never_cache(login_required(user_passes_test(est_superadmin)(vue)))
+
+
+def _societes():
+    from django.conf import settings
+    from django_tenants.utils import get_public_schema_name
+    from societe.models import Societe
+    exclus = {get_public_schema_name(), getattr(settings, "PARTICULIERS_SCHEMA", "particuliers")}
+    return Societe.objects.exclude(schema_name__in=exclus).order_by("nom")
+
+
+def _decimal(valeur, defaut=None):
+    v = (valeur or "").replace(",", ".").replace(" ", "").strip()
+    if not v:
+        return defaut
+    try:
+        d = Decimal(v)
+    except InvalidOperation:
+        raise ValueError(valeur)
+    if d < 0:
+        raise ValueError(valeur)
+    return d.quantize(Decimal("0.01"))
+
+
+def _date(valeur):
+    v = (valeur or "").strip()
+    if not v:
+        return None
+    return date.fromisoformat(v)
+
+
+@superadmin
+def facturation_liste(request):
+    tarif = TarifLicence.courant()
+    licences = {l.societe_id: l for l in LicenceSociete.objects.all()}
+    dernieres = dict(FactureLicence.objects.filter(statut="paid").values("licence__societe_id")
+                     .annotate(d=Max("date")).values_list("licence__societe_id", "d"))
+    lignes, mrr, a_relancer = [], Decimal("0"), 0
+    filtre = request.GET.get("filtre") or ""
+    for s in _societes():
+        lic = licences.get(s.pk)
+        if lic is not None:
+            s.licence = lic          # évite une requête par société
+        et = etat_societe(s)
+        p = prix_societe(s, tarif)
+        if lic and lic.facturation_active:
+            mrr += p["annuel"] / 12 if lic.periode == PeriodeLicence.ANNUELLE else p["mensuel"]
+            if et.a_payer:
+                a_relancer += 1
+        ligne = {"societe": s, "licence": lic, "etat": et, "prix": p, "derniere": dernieres.get(s.pk)}
+        if filtre == "facturees" and not (lic and lic.facturation_active):
+            continue
+        if filtre == "a_payer" and not (lic and lic.facturation_active and et.a_payer):
+            continue
+        lignes.append(ligne)
+    return render(request, "licence/admin/liste.html", {
+        "lignes": lignes, "tarif": tarif, "mrr": mrr.quantize(Decimal("0.01")), "arr": (mrr * 12).quantize(Decimal("0.01")),
+        "a_relancer": a_relancer, "filtre": filtre,
+        "nb_facturees": sum(1 for l in licences.values() if l.facturation_active),
+    })
+
+
+@superadmin
+def facturation_tarif(request):
+    from societe.modules import MODULES
+    tarif = TarifLicence.objects.order_by("-modifie_le").first() or TarifLicence()
+    if request.method == "POST":
+        try:
+            tarif.devise = (request.POST.get("devise") or "EUR").strip().upper()[:3] or "EUR"
+            tarif.prix_base_mensuel = _decimal(request.POST.get("prix_base_mensuel"), Decimal("0"))
+            tarif.prix_utilisateur_mensuel = _decimal(request.POST.get("prix_utilisateur_mensuel"), Decimal("0"))
+            tarif.prix_module_mensuel = _decimal(request.POST.get("prix_module_mensuel"), Decimal("0"))
+            remise = _decimal(request.POST.get("remise_annuelle"), Decimal("0"))
+            if remise > 100:
+                raise ValueError(remise)
+            tarif.remise_annuelle = remise
+            tarif.jours_grace = max(int(request.POST.get("jours_grace") or 0), 0)
+            particuliers = {}
+            for code in MODULES:
+                v = _decimal(request.POST.get(f"module_{code}"))
+                if v is not None:
+                    particuliers[code] = str(v)
+            tarif.prix_par_module = particuliers
+        except (ValueError, TypeError):
+            messages.error(request, _("Une valeur est invalide : utilisez des nombres positifs (remise de 0 à 100 %)."))
+        else:
+            tarif.save()
+            messages.success(request, _("Tarif enregistré. Les abonnements Stripe en cours gardent leur prix tant "
+                                        "qu'ils ne sont pas mis à jour (bouton « Mettre l'abonnement à jour »)."))
+            return redirect("licence:admin_tarif")
+    modules = [{"code": c, "libelle": v[0], "prix": (tarif.prix_par_module or {}).get(c, "")} for c, v in MODULES.items()]
+    return render(request, "licence/admin/tarif.html", {"tarif": tarif, "modules": modules})
+
+
+@superadmin
+def facturation_societe(request, pk):
+    from societe.models import Societe
+    societe = get_object_or_404(_societes(), pk=pk)
+    licence, _cree = LicenceSociete.objects.get_or_create(societe=societe)
+    if request.method == "POST":
+        action = request.POST.get("action")
+        try:
+            if action == "licence":
+                licence.facturation_active = request.POST.get("facturation_active") == "on"
+                periode = request.POST.get("periode")
+                if periode in PeriodeLicence.values:
+                    licence.periode = periode
+                licence.date_fin = _date(request.POST.get("date_fin"))
+                statut = request.POST.get("statut_paiement")
+                if statut in StatutPaiementLicence.values:
+                    licence.statut_paiement = statut
+                licence.prix_mensuel_personnalise = _decimal(request.POST.get("prix_mensuel_personnalise"))
+                licence.email_facturation = (request.POST.get("email_facturation") or "").strip()[:254]
+                licence.remarques = (request.POST.get("remarques") or "").strip()
+                licence.full_clean(exclude=["societe"])
+                licence.save()
+                essai = request.POST.get("on_trial") == "on"
+                Societe.objects.filter(pk=societe.pk).update(
+                    on_trial=essai, paid_until=licence.date_fin or societe.paid_until)
+                messages.success(request, _("Licence de %(s)s enregistrée.") % {"s": societe.nom})
+            elif action == "paiement":
+                montant = _decimal(request.POST.get("montant"))
+                jour = _date(request.POST.get("date")) or date.today()
+                jusqu = _date(request.POST.get("jusqu_au"))
+                if not montant:
+                    raise ValueError("montant")
+                ttc = montant
+                FactureLicence.objects.create(
+                    licence=licence, stripe_facture=f"manuel-{uuid.uuid4().hex[:20]}",
+                    numero=(request.POST.get("numero") or "").strip()[:64], date=jour,
+                    periode_debut=_date(request.POST.get("depuis")), periode_fin=jusqu,
+                    devise=TarifLicence.courant().devise, montant_ht=_decimal(request.POST.get("montant_ht"), ttc),
+                    montant_tva=(ttc - (_decimal(request.POST.get("montant_ht"), ttc))).quantize(Decimal("0.01")),
+                    montant_ttc=ttc, statut="paid")
+                if jusqu and (licence.date_fin is None or jusqu > licence.date_fin):
+                    licence.date_fin = jusqu
+                licence.statut_paiement = StatutPaiementLicence.OK
+                licence.lecture_seule_depuis = None
+                licence.save()
+                if licence.date_fin:
+                    Societe.objects.filter(pk=societe.pk).update(paid_until=licence.date_fin, on_trial=False)
+                messages.success(request, _("Paiement enregistré."))
+            elif action == "supprimer_paiement":
+                FactureLicence.objects.filter(licence=licence, pk=request.POST.get("facture"),
+                                              stripe_facture__startswith="manuel-").delete()
+                messages.success(request, _("Paiement manuel supprimé (la date « payée jusqu'au » n'est pas "
+                                            "modifiée)."))
+        except (ValueError, TypeError):
+            messages.error(request, _("Une valeur est invalide : vérifiez les montants et les dates."))
+        except Exception as e:
+            from django.core.exceptions import ValidationError
+            if not isinstance(e, ValidationError):
+                raise
+            messages.error(request, "; ".join(e.messages))
+        return redirect("licence:admin_societe", pk=societe.pk)
+    societe.refresh_from_db()
+    return render(request, "licence/admin/societe.html", {
+        "societe": societe, "licence": licence, "etat": etat_societe(societe),
+        "mensuel": prix_societe(societe, periode=PeriodeLicence.MENSUELLE),
+        "annuel": prix_societe(societe, periode=PeriodeLicence.ANNUELLE),
+        "factures": licence.factures.all(), "rappels": licence.rappels.all()[:30],
+        "periodes": PeriodeLicence.choices, "statuts": StatutPaiementLicence.choices,
+    })

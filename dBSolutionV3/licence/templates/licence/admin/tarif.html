@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Tarif des licences" %}{% endblock %}
+{% block content %}
+<br>
+<div class="p-6 max-w-4xl mx-auto">
+    <h1 class="text-2xl font-bold mb-4">{% trans "Tarif des licences" %}</h1>
+    {% include "partials/messages.html" %}
+    <form method="post" class="bg-white shadow rounded-lg p-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <label class="text-sm font-semibold">{% trans "Prix de base par mois (HT)" %}<input name="prix_base_mensuel" value="{{ tarif.prix_base_mensuel|stringformat:'s' }}" inputmode="decimal" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Prix par utilisateur et par mois (HT)" %}<input name="prix_utilisateur_mensuel" value="{{ tarif.prix_utilisateur_mensuel|stringformat:'s' }}" inputmode="decimal" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Prix par module et par mois (HT)" %}<input name="prix_module_mensuel" value="{{ tarif.prix_module_mensuel|stringformat:'s' }}" inputmode="decimal" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Remise annuelle (%)" %}<input name="remise_annuelle" value="{{ tarif.remise_annuelle|stringformat:'s' }}" inputmode="decimal" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Délai de grâce (jours)" %}<input name="jours_grace" type="number" min="0" value="{{ tarif.jours_grace }}" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Devise" %}<input name="devise" maxlength="3" value="{{ tarif.devise }}" class="mt-1 border rounded p-2 w-full"></label>
+        </div>
+        <h2 class="font-semibold mb-1">{% trans "Prix particuliers des modules" %}</h2>
+        <p class="text-xs text-gray-500 mb-3">{% trans "Vide : prix par module ci-dessus. 0 : module compris dans le prix de base." %}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+            {% for m in modules %}
+            <label class="text-sm">{{ m.libelle }}<input name="module_{{ m.code }}" value="{{ m.prix }}" inputmode="decimal" class="mt-1 border rounded p-2 w-full" placeholder="{{ tarif.prix_module_mensuel|stringformat:'s' }}"></label>
+            {% endfor %}
+        </div>
+        <div class="flex gap-3">
+            <button class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% url 'licence:admin_liste' %}" class="px-5 py-3 rounded bg-gray-300 hover:bg-gray-400">{% trans "Retour" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

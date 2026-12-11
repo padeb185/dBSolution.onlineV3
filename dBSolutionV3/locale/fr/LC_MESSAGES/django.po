@@ -91389,6 +91389,138 @@ msgstr ""
 " ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
 "locations apparaissent d'après les box attribués dans chaque location."
 
+msgid "Facturation des licences"
+msgstr "Facturation des licences"
+
+msgid "Sociétés facturées"
+msgstr "Sociétés facturées"
+
+msgid "Revenu mensuel HT (estimé)"
+msgstr "Revenu mensuel HT (estimé)"
+
+msgid "Revenu annuel HT (estimé)"
+msgstr "Revenu annuel HT (estimé)"
+
+msgid "À payer / à relancer"
+msgstr "À payer / à relancer"
+
+msgid "Prix annuel HT"
+msgstr "Prix annuel HT"
+
+msgid "Dernier paiement"
+msgstr "Dernier paiement"
+
+msgid "essai"
+msgstr "essai"
+
+msgid "Lecture seule"
+msgstr "Lecture seule"
+
+msgid "Délai de grâce"
+msgstr "Délai de grâce"
+
+msgid "Aucune société."
+msgstr "Aucune société."
+
+msgid ""
+"* prix convenu avec la société. Revenus estimés : licences facturées au prix"
+" actuel (annuel ramené au mois)."
+msgstr ""
+"* prix convenu avec la société. Revenus estimés : licences facturées au prix"
+" actuel (annuel ramené au mois)."
+
+msgid "Libre (non facturée)"
+msgstr "Libre (non facturée)"
+
+msgid "Prix mensuel HT personnalisé"
+msgstr "Prix mensuel HT personnalisé"
+
+msgid "Remarques internes"
+msgstr "Remarques internes"
+
+msgid "Prélèvement automatique Stripe actif."
+msgstr "Prélèvement automatique Stripe actif."
+
+msgid "Enregistrer un paiement"
+msgstr "Enregistrer un paiement"
+
+msgid ""
+"Paiement reçu hors Stripe (virement…). Prolonge la date « payée jusqu'au »."
+msgstr ""
+"Paiement reçu hors Stripe (virement…). Prolonge la date « payée jusqu'au »."
+
+msgid "au (payée jusqu'au)"
+msgstr "au (payée jusqu'au)"
+
+msgid "Factures et paiements"
+msgstr "Factures et paiements"
+
+msgid "Manuel"
+msgstr "Manuel"
+
+msgid "Rappels envoyés"
+msgstr "Rappels envoyés"
+
+msgid "Aucun rappel envoyé."
+msgstr "Aucun rappel envoyé."
+
+msgid "Retour à la facturation des licences"
+msgstr "Retour à la facturation des licences"
+
+msgid "Vide : prix du tarif"
+msgstr "Vide : prix du tarif"
+
+msgid "Vide : = TTC"
+msgstr "Vide : = TTC"
+
+#, python-format
+msgid "%(n)s utilisateurs maximum"
+msgstr "%(n)s utilisateurs maximum"
+
+msgid ""
+"Vide : prix par module ci-dessus. 0 : module compris dans le prix de base."
+msgstr ""
+"Vide : prix par module ci-dessus. 0 : module compris dans le prix de base."
+
+msgid ""
+"Une valeur est invalide : utilisez des nombres positifs (remise de 0 à 100 "
+"%)."
+msgstr ""
+"Une valeur est invalide : utilisez des nombres positifs (remise de 0 à 100 "
+"%)."
+
+msgid ""
+"Tarif enregistré. Les abonnements Stripe en cours gardent leur prix tant "
+"qu'ils ne sont pas mis à jour (bouton « Mettre l'abonnement à jour »)."
+msgstr ""
+"Tarif enregistré. Les abonnements Stripe en cours gardent leur prix tant "
+"qu'ils ne sont pas mis à jour (bouton « Mettre l'abonnement à jour »)."
+
+#, python-format
+msgid "Licence de %(s)s enregistrée."
+msgstr "Licence de %(s)s enregistrée."
+
+msgid ""
+"Paiement manuel supprimé (la date « payée jusqu'au » n'est pas modifiée)."
+msgstr ""
+"Paiement manuel supprimé (la date « payée jusqu'au » n'est pas modifiée)."
+
+msgid "Une valeur est invalide : vérifiez les montants et les dates."
+msgstr "Une valeur est invalide : vérifiez les montants et les dates."
+
+msgid "Vide : prix calculé avec le tarif (base + utilisateurs + modules)."
+msgstr "Vide : prix calculé avec le tarif (base + utilisateurs + modules)."
+
+msgid "Licence (prix convenu)"
+msgstr "Licence (prix convenu)"
+
+msgid ""
+"Tarif, prix par société, dates de paiement, paiements reçus, factures et "
+"rappels."
+msgstr ""
+"Tarif, prix par société, dates de paiement, paiements reçus, factures et "
+"rappels."
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

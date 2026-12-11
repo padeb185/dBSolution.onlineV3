@@ -104,3 +104,11 @@ class MiddlewareEtBandeauTests(SimpleTestCase):
         self.assertIn("lecture seule", self._bandeau(E.calculer(True, date(2020, 1, 1), jours_grace=0)))
         self.assertIn("régularisez", self._bandeau(E.EtatLicence(E.GRACE, date(2026, 1, 1), date(2026, 1, 15), -3)))
         self.assertEqual(self._bandeau(E.EtatLicence(E.LIBRE)).strip(), "")
+
+
+class PrixPersonnaliseTests(SimpleTestCase):
+    def test_prix_convenu(self):
+        d = detail_prix(tarif(), 3, ["location"], "annuelle", Decimal("50"))
+        self.assertEqual((d["mensuel"], d["annuel"], d["montant"]), (Decimal("50.00"), Decimal("540.00"), Decimal("540.00")))
+        self.assertTrue(d["personnalise"])
+        self.assertEqual(len(d["lignes"]), 1)

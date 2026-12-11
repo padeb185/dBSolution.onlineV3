@@ -70,6 +70,15 @@
             <img src="{% static 'icons/admin_tenants.png' %}" alt="{% trans 'Tenants' %}" style="width:60px; height:60px; margin-right:10px;">
         </a>
 
+        <a href="{% url 'licence:admin_liste' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Facturation des licences" %}</h2>
+                <p>{% trans "Tarif, prix par société, dates de paiement, paiements reçus, factures et rappels." %}</p>
+            </div>
+            <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Facturation des licences' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
         <a href="{% url 'monitoring:tableau' %}"
            class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
             <div>

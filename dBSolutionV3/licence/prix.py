@@ -40,12 +40,20 @@ def modules_factures(societe):
     return list(TOUS) if modules is None else [m for m in TOUS if m in modules]
 
 
-def detail_prix(tarif, nb_utilisateurs, modules, periode="mensuelle"):
+def detail_prix(tarif, nb_utilisateurs, modules, periode="mensuelle", prix_personnalise=None):
     """
     Lignes et totaux HT : {"lignes": [(code, libellé, quantité, prix unitaire mensuel, total mensuel)],
     "mensuel": Decimal, "annuel": Decimal, "periode": …, "montant": prix de la période choisie}.
+    prix_personnalise : prix mensuel HT convenu avec la société (remplace le calcul du tarif).
     """
     from societe.modules import MODULES
+    if prix_personnalise not in (None, ""):
+        mensuel = arrondi(prix_personnalise)
+        remise = _dec(tarif.remise_annuelle) / 100
+        annuel = arrondi(mensuel * 12 * (1 - remise))
+        return {"lignes": [("base", _("Licence (prix convenu)"), 1, mensuel, mensuel)], "mensuel": mensuel,
+                "annuel": annuel, "periode": periode, "montant": annuel if periode == "annuelle" else mensuel,
+                "devise": tarif.devise, "remise_annuelle": _dec(tarif.remise_annuelle), "personnalise": True}
     lignes = []
     base = arrondi(tarif.prix_base_mensuel)
     lignes.append(("base", _("Licence de base"), 1, base, base))
@@ -72,7 +80,8 @@ def prix_societe(societe, tarif=None, periode=None):
     tarif = tarif or TarifLicence.courant()
     licence = getattr(societe, "licence", None) if getattr(societe, "pk", None) else None
     periode = periode or getattr(licence, "periode", None) or "mensuelle"
-    return detail_prix(tarif, getattr(societe, "max_utilisateurs", 0), modules_factures(societe), periode)
+    return detail_prix(tarif, getattr(societe, "max_utilisateurs", 0), modules_factures(societe), periode,
+                       getattr(licence, "prix_mensuel_personnalise", None))
 
 
 def regime_tva(pays_client, numero_tva="", pays_vendeur=None):

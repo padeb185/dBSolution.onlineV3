@@ -94591,6 +94591,137 @@ msgstr ""
 "veicoli nello stesso box. I veicoli dei nostri noleggi compaiono secondo i "
 "box assegnati in ogni noleggio."
 
+msgid "Facturation des licences"
+msgstr "Fatturazione delle licenze"
+
+msgid "Sociétés facturées"
+msgstr "Società fatturate"
+
+msgid "Revenu mensuel HT (estimé)"
+msgstr "Ricavo mensile IVA esclusa (stimato)"
+
+msgid "Revenu annuel HT (estimé)"
+msgstr "Ricavo annuale IVA esclusa (stimato)"
+
+msgid "À payer / à relancer"
+msgstr "Da pagare / da sollecitare"
+
+msgid "Prix annuel HT"
+msgstr "Prezzo annuale IVA esclusa"
+
+msgid "Dernier paiement"
+msgstr "Ultimo pagamento"
+
+msgid "essai"
+msgstr "prova"
+
+msgid "Lecture seule"
+msgstr "Sola lettura"
+
+msgid "Délai de grâce"
+msgstr "Periodo di tolleranza"
+
+msgid "Aucune société."
+msgstr "Nessuna società."
+
+msgid ""
+"* prix convenu avec la société. Revenus estimés : licences facturées au prix"
+" actuel (annuel ramené au mois)."
+msgstr ""
+"* prezzo concordato con la società. Ricavi stimati: licenze fatturate al "
+"prezzo attuale (annuale riportato al mese)."
+
+msgid "Libre (non facturée)"
+msgstr "Libera (non fatturata)"
+
+msgid "Prix mensuel HT personnalisé"
+msgstr "Prezzo mensile personalizzato IVA esclusa"
+
+msgid "Remarques internes"
+msgstr "Note interne"
+
+msgid "Prélèvement automatique Stripe actif."
+msgstr "Addebito automatico Stripe attivo."
+
+msgid "Enregistrer un paiement"
+msgstr "Registra un pagamento"
+
+msgid ""
+"Paiement reçu hors Stripe (virement…). Prolonge la date « payée jusqu'au »."
+msgstr ""
+"Pagamento ricevuto fuori Stripe (bonifico…). Prolunga la data «pagata fino "
+"al»."
+
+msgid "au (payée jusqu'au)"
+msgstr "al (pagata fino al)"
+
+msgid "Factures et paiements"
+msgstr "Fatture e pagamenti"
+
+msgid "Manuel"
+msgstr "Manuale"
+
+msgid "Rappels envoyés"
+msgstr "Promemoria inviati"
+
+msgid "Aucun rappel envoyé."
+msgstr "Nessun promemoria inviato."
+
+msgid "Retour à la facturation des licences"
+msgstr "Torna alla fatturazione delle licenze"
+
+msgid "Vide : prix du tarif"
+msgstr "Vuoto: prezzo del listino"
+
+msgid "Vide : = TTC"
+msgstr "Vuoto: = IVA inclusa"
+
+#, python-format
+msgid "%(n)s utilisateurs maximum"
+msgstr "massimo %(n)s utenti"
+
+msgid ""
+"Vide : prix par module ci-dessus. 0 : module compris dans le prix de base."
+msgstr ""
+"Vuoto: prezzo per modulo qui sopra. 0: modulo compreso nel prezzo base."
+
+msgid ""
+"Une valeur est invalide : utilisez des nombres positifs (remise de 0 à 100 "
+"%)."
+msgstr "Un valore non è valido: usate numeri positivi (sconto da 0 a 100 %)."
+
+msgid ""
+"Tarif enregistré. Les abonnements Stripe en cours gardent leur prix tant "
+"qu'ils ne sont pas mis à jour (bouton « Mettre l'abonnement à jour »)."
+msgstr ""
+"Listino salvato. Gli abbonamenti Stripe in corso mantengono il loro prezzo "
+"finché non vengono aggiornati (pulsante «Aggiorna l'abbonamento»)."
+
+#, python-format
+msgid "Licence de %(s)s enregistrée."
+msgstr "Licenza di %(s)s salvata."
+
+msgid ""
+"Paiement manuel supprimé (la date « payée jusqu'au » n'est pas modifiée)."
+msgstr ""
+"Pagamento manuale eliminato (la data «pagata fino al» non viene modificata)."
+
+msgid "Une valeur est invalide : vérifiez les montants et les dates."
+msgstr "Un valore non è valido: verificate importi e date."
+
+msgid "Vide : prix calculé avec le tarif (base + utilisateurs + modules)."
+msgstr "Vuoto: prezzo calcolato con il listino (base + utenti + moduli)."
+
+msgid "Licence (prix convenu)"
+msgstr "Licenza (prezzo concordato)"
+
+msgid ""
+"Tarif, prix par société, dates de paiement, paiements reçus, factures et "
+"rappels."
+msgstr ""
+"Listino, prezzo per società, date di pagamento, pagamenti ricevuti, fatture "
+"e promemoria."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

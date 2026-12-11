@@ -94675,6 +94675,140 @@ msgstr ""
 "πορτοκαλί: πολλά οχήματα στο ίδιο box. Τα οχήματα των ενοικιάσεών μας "
 "εμφανίζονται σύμφωνα με τα box που έχουν ανατεθεί σε κάθε ενοικίαση."
 
+msgid "Facturation des licences"
+msgstr "Τιμολόγηση αδειών"
+
+msgid "Sociétés facturées"
+msgstr "Τιμολογούμενες εταιρείες"
+
+msgid "Revenu mensuel HT (estimé)"
+msgstr "Μηνιαία έσοδα χωρίς ΦΠΑ (εκτίμηση)"
+
+msgid "Revenu annuel HT (estimé)"
+msgstr "Ετήσια έσοδα χωρίς ΦΠΑ (εκτίμηση)"
+
+msgid "À payer / à relancer"
+msgstr "Προς πληρωμή / υπενθύμιση"
+
+msgid "Prix annuel HT"
+msgstr "Ετήσια τιμή χωρίς ΦΠΑ"
+
+msgid "Dernier paiement"
+msgstr "Τελευταία πληρωμή"
+
+msgid "essai"
+msgstr "δοκιμή"
+
+msgid "Lecture seule"
+msgstr "Μόνο ανάγνωση"
+
+msgid "Délai de grâce"
+msgstr "Περίοδος χάριτος"
+
+msgid "Aucune société."
+msgstr "Καμία εταιρεία."
+
+msgid ""
+"* prix convenu avec la société. Revenus estimés : licences facturées au prix"
+" actuel (annuel ramené au mois)."
+msgstr ""
+"* τιμή που συμφωνήθηκε με την εταιρεία. Εκτιμώμενα έσοδα: τιμολογούμενες "
+"άδειες στην τρέχουσα τιμή (ετήσια αναγόμενη σε μήνα)."
+
+msgid "Libre (non facturée)"
+msgstr "Ελεύθερη (χωρίς τιμολόγηση)"
+
+msgid "Prix mensuel HT personnalisé"
+msgstr "Εξατομικευμένη μηνιαία τιμή χωρίς ΦΠΑ"
+
+msgid "Remarques internes"
+msgstr "Εσωτερικές παρατηρήσεις"
+
+msgid "Prélèvement automatique Stripe actif."
+msgstr "Ενεργή αυτόματη χρέωση Stripe."
+
+msgid "Enregistrer un paiement"
+msgstr "Καταχώριση πληρωμής"
+
+msgid ""
+"Paiement reçu hors Stripe (virement…). Prolonge la date « payée jusqu'au »."
+msgstr ""
+"Πληρωμή εκτός Stripe (έμβασμα…). Παρατείνει την ημερομηνία «πληρωμένη έως»."
+
+msgid "au (payée jusqu'au)"
+msgstr "έως (πληρωμένη έως)"
+
+msgid "Factures et paiements"
+msgstr "Τιμολόγια και πληρωμές"
+
+msgid "Manuel"
+msgstr "Χειροκίνητα"
+
+msgid "Rappels envoyés"
+msgstr "Υπενθυμίσεις που στάλθηκαν"
+
+msgid "Aucun rappel envoyé."
+msgstr "Δεν στάλθηκε υπενθύμιση."
+
+msgid "Retour à la facturation des licences"
+msgstr "Επιστροφή στην τιμολόγηση αδειών"
+
+msgid "Vide : prix du tarif"
+msgstr "Κενό: τιμή τιμοκαταλόγου"
+
+msgid "Vide : = TTC"
+msgstr "Κενό: = με ΦΠΑ"
+
+#, python-format
+msgid "%(n)s utilisateurs maximum"
+msgstr "έως %(n)s χρήστες"
+
+msgid ""
+"Vide : prix par module ci-dessus. 0 : module compris dans le prix de base."
+msgstr ""
+"Κενό: τιμή ανά ενότητα παραπάνω. 0: η ενότητα περιλαμβάνεται στη βασική "
+"τιμή."
+
+msgid ""
+"Une valeur est invalide : utilisez des nombres positifs (remise de 0 à 100 "
+"%)."
+msgstr ""
+"Μια τιμή δεν είναι έγκυρη: χρησιμοποιήστε θετικούς αριθμούς (έκπτωση από 0 "
+"έως 100 %)."
+
+msgid ""
+"Tarif enregistré. Les abonnements Stripe en cours gardent leur prix tant "
+"qu'ils ne sont pas mis à jour (bouton « Mettre l'abonnement à jour »)."
+msgstr ""
+"Ο τιμοκατάλογος αποθηκεύτηκε. Οι τρέχουσες συνδρομές Stripe διατηρούν την "
+"τιμή τους μέχρι να ενημερωθούν (κουμπί «Ενημέρωση συνδρομής»)."
+
+#, python-format
+msgid "Licence de %(s)s enregistrée."
+msgstr "Η άδεια της %(s)s αποθηκεύτηκε."
+
+msgid ""
+"Paiement manuel supprimé (la date « payée jusqu'au » n'est pas modifiée)."
+msgstr ""
+"Η χειροκίνητη πληρωμή διαγράφηκε (η ημερομηνία «πληρωμένη έως» δεν αλλάζει)."
+
+msgid "Une valeur est invalide : vérifiez les montants et les dates."
+msgstr "Μια τιμή δεν είναι έγκυρη: ελέγξτε τα ποσά και τις ημερομηνίες."
+
+msgid "Vide : prix calculé avec le tarif (base + utilisateurs + modules)."
+msgstr ""
+"Κενό: τιμή υπολογισμένη από τον τιμοκατάλογο (βάση + χρήστες + ενότητες)."
+
+msgid "Licence (prix convenu)"
+msgstr "Άδεια (συμφωνημένη τιμή)"
+
+msgid ""
+"Tarif, prix par société, dates de paiement, paiements reçus, factures et "
+"rappels."
+msgstr ""
+"Τιμοκατάλογος, τιμή ανά εταιρεία, ημερομηνίες πληρωμής, ληφθείσες πληρωμές, "
+"τιμολόγια και υπενθυμίσεις."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
