@@ -596,6 +596,9 @@ def _lier_systeme_freinage(request, exemplaire_id, modele_cls, relation, ordre, 
         # Le modèle du véhicule est équipé de ce système : il rejoint les modèles équipés
         if exemplaire.voiture_modele_id:
             frein.voitures_modeles.add(exemplaire.voiture_modele_id)
+        # … et son constructeur rejoint les fabricants du système
+        if getattr(exemplaire, "voiture_marque_id", None):
+            frein.fabricants.add(exemplaire.voiture_marque_id)
         if cote == "av":
             msg = _("Le système de freinage avant a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.")
         else:

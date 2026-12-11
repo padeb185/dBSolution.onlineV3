@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="p-6 w-full ml-[-10px] mr-[10px]">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+       <h1 class="text-2xl font-bold flex items-center gap-4">
+           {% with image_name=freins.marque_disques_ar|slugify %}
+            <img src="{% static 'disque-de-frein/'|add:image_name|add:'.png' %}"
+                 alt="{{ freins.marque_disques_av }}"
+                 class="w-12 h-12"
+                 onerror="this.onerror=null;this.src='{% static 'icons/disque-de-frein.png' %}';">
+            {% endwith %}
+            <span>{% trans "Détails des freins arrière :" %}</span>
+
+           <span class="text-black-700">{{ freins.marque_disques_ar }}</span>
+        </h1>
+    </div>
+
+
+    <!-- Messages -->
+       {% include "partials/messages.html" %}
+
+    <!-- Système et modèles équipés -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-2">{% trans "Système de freinage" %} : {{ frein.libelle }}</h2>
+        <p><strong>{% trans "Type de frein" %} :</strong> {{ frein.get_type_frein_display }}</p>
+        <p><strong>{% trans "Perçage (trous × entraxe)" %} :</strong> {{ frein.percage|default:"-" }}
+           – <strong>{% trans "alésage du moyeu" %} :</strong> {% if frein.alesage %}{{ frein.alesage }} mm{% else %}-{% endif %}</p>
+        {% if frein.type_frein == "TAMBOUR" %}
+            <p><strong>{% trans "Diamètre du tambour (mm)" %} :</strong> {{ frein.diametre_tambour|default:"-" }}
+               – {% trans "maximum" %} <span class="text-red-500">{{ frein.diametre_max_tambour|default:"-" }}</span></p>
+            <p><strong>{% trans "Épaisseur des garnitures (mm)" %} :</strong> {{ frein.epaisseur_garnitures|default:"-" }}
+               – {% trans "minimum" %} <span class="text-red-500">{{ frein.epaisseur_min_garnitures|default:"-" }}</span></p>
+        {% elif frein.marque_etrier or frein.nombre_pistons %}
+            <p><strong>{% trans "Étrier" %} :</strong> {{ frein.marque_etrier|default:"-" }}{% if frein.nombre_pistons %} – {% blocktrans count n=frein.nombre_pistons %}{{ n }} piston{% plural %}{{ n }} pistons{% endblocktrans %}{% endif %}</p>
+        {% endif %}
+        <h3 class="font-semibold mt-4 mb-1">{% trans "Modèles équipés" %} ({{ frein.voitures_modeles.count }})</h3>
+        {% with modeles=frein.voitures_modeles.all %}
+        {% if modeles %}
+            <ul class="list-disc ml-6 text-sm">
+                {% for m in modeles %}<li>{{ m.voiture_marque }} {{ m }}</li>{% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-sm text-gray-500">{% trans "Aucun modèle lié : modifiez le système pour indiquer les modèles équipés." %}</p>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+
+
+    <!-- Infos principales -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+        <!-- Informations générales -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2">
+                {% trans "Informations générales" %}
+            </h2>
+
+            <p>
+                <strong>{% trans "Marque" %} :</strong>
+                {{ frein.marque_disques_ar|default:"-" }}
+            </p>
+
+            <p>
+                <strong>{% trans "Numéro OEM des disques" %} :</strong>
+                {{ frein.numero_oem_disques_ar|default:"-" }}
+            </p>
+
+            <p>
+                <strong>{% trans "Diamètre du disque" %} :</strong>
+                {{ frein.taille_disque_ar|default:"-" }}
+            </p>
+
+            <p>
+                <strong>{% trans "Epaisseur du disque" %} :</strong>
+                 <span class="text-green-500">
+                {{ frein.epaisseur_disque_ar|default:"-" }}
+                 </span>
+            </p>
+
+            <p>
+                <strong>{% trans "Epaisseur minimum du disque" %} :</strong>
+                <span class="text-red-500">
+                    {{ frein.epaisseur_min_disque_ar|default:"-" }}
+                </span>
+            </p>
+
+             <p>
+                <strong>{% trans "Numéro OEM des plaquettes" %} :</strong>
+                {{ frein.numero_oem_plaquettes_ar|default:"-" }}
+            </p>
+
+             <p>
+                <strong>{% trans "Epaisseur des plaquettes" %} :</strong>
+                {{ frein.plaquettes_ar|default:"-" }}
+            </p>
+        </div>
+
+        <!-- Peppol -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-4">
+                {% trans "Remarques" %}
+            </h2>
+
+            <p>
+                <strong>{% trans "Remarques" %} :</strong>
+                {{ frein.remarques|default:"-" }}
+            </p>
+
+        </div>
+
+        <div class="mt-auto w-full">
+            <a href="{% url 'voiture_freins_ar:modifier_freins_ar' frein.id %}" class="block w-full">
+                <button type="button"
+                        class="w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+                    {% trans "Modifier les freins arrière" %}
+                </button>
+            </a>
+        </div>
+        {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
+            <div class="mt-auto w-full">
+                <a href="{% url 'voiture_freins_ar:delete_frein_ar' frein.id %}" class="block w-full">
+                    <button type="button" class="w-full bg-red-700 text-white px-4 py-2 rounded hover:hover:bg-red-400 font-semibold">
+                        {% trans "Supprimer le système de freinage arrière" %}
+                    </button>
+                </a>
+            </div>
+        {% endif %}
+        <br>
+    </div>
+
+
+
+    <!-- Métadonnées -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4">
+            {% trans "Métadonnées" %}
+        </h2>
+
+        <p>
+            <strong>{% trans "Créé le" %} :</strong>
+            {{ frein.created_at|date:"d/m/Y H:i" }}
+        </p>
+        <p>
+            <strong>{% trans "Mis à jour le" %} :</strong>
+            {{ frein.updated_at|date:"d/m/Y H:i" }}
+        </p>
+    </div>
+
+
+    {% if form.errors %}
+        <div style="background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px;">
+            <strong>{% trans "Erreurs :" %}</strong>
+            <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ field.label }} : {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <br>
+    <!-- Actions -->
+    <div class="mb-4">
+        <a href="{% url 'voiture_freins_ar:freins_ar_list' %}"
+          class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+            {% trans "Retour à la liste des freins arrière" %}
+        </a>
+    </div>
+</div>
+
+{% if request.GET.saved == "1" or request.GET.deleted == "1" %}
+<script>
+    // Enregistre les messages Django pour la page qu'on va recharger
+    const flash = [
+        {% for message in messages %}
+        { text: "{{ message|escapejs }}", tags: "{{ message.tags }}" },
+        {% endfor %}
+    ];
+    sessionStorage.setItem("flashMessages", JSON.stringify(flash));
+    sessionStorage.setItem("reloadAfterBack", "1");
+
+    // Retour immédiat (plus besoin d'attendre 5 s)
+    window.history.go({% if request.GET.deleted == "1" %}-3{% else %}-2{% endif %});
+</script>
+{% endif %}
+
+{% endblock %}

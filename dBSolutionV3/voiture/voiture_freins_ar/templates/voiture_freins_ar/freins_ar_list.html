@@ -26,6 +26,7 @@
 
 <br><br>
 
+{% include "voiture_freins_av/partials/filtre_fabricant.html" %}
 <div class="bg-white shadow-md rounded-lg p-4 mb-4">
     <div class="flex flex-wrap gap-3 items-end">
         <input id="search-modeles_ar" type="text"
@@ -72,7 +73,7 @@
     <tbody>
         {% for frein_ar in freins_ar %}
         <tr>
-            <td class="border px-3 py-2">{{ frein_ar.libelle }} <span class="text-xs text-gray-500">({{ frein_ar.get_type_frein_display }})</span></td>
+            <td class="border px-3 py-2">{{ frein_ar.libelle }} <span class="text-xs text-gray-500">({{ frein_ar.get_type_frein_display }})</span>{% with f=frein_ar.fabricants_noms %}{% if f %}<br><span class="text-xs text-blue-700">{{ f|join:", " }}</span>{% endif %}{% endwith %}</td>
             <td class="border px-3 py-2 text-sm align-top min-w-[200px] max-w-[340px]" data-search="{{ frein_ar.modeles_recherche }}">
                 {% with groupes=frein_ar.modeles_groupes %}
                 {% for g in groupes %}

@@ -5,7 +5,20 @@
 
 <br>
 
-<h1 class="text-2xl font-bold mb-6">{% trans "Bienvenue sur le tableau de bord" %}</h1>
+<h1 class="text-2xl font-bold mb-6">{% trans "Tableau de bord des freins" %}</h1>
+
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h2 class="text-lg font-semibold">{% trans "Systèmes de freinage" %}</h2>
+    <p class="text-gray-600 text-sm">{% trans "Avant + arrière + tambours" %}</p>
+  </div>
+  <div class="text-3xl font-bold text-blue-800">{{ total_systemes }}</div>
+  <div class="flex gap-6 text-sm">
+    <span>{% trans "Avant" %} : <strong>{{ total_freins }}</strong></span>
+    <span>{% trans "Arrière" %} : <strong>{{ total_freins_ar }}</strong></span>
+    <span>{% trans "Tambours" %} : <strong>{{ total_tambours }}</strong></span>
+  </div>
+</div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
@@ -47,6 +60,33 @@
   </a>
 
 </div>
+
+{% if par_fabricant %}
+<div class="bg-white shadow-md rounded-lg p-6 mt-6 overflow-x-auto">
+  <h2 class="text-lg font-semibold mb-3">{% trans "Par fabricant (constructeur)" %}</h2>
+  <table class="min-w-full text-sm border">
+    <thead class="bg-gray-100"><tr>
+      <th class="border px-3 py-2 text-left">{% trans "Fabricant" %}</th>
+      <th class="border px-3 py-2 text-right">{% trans "Avant" %}</th>
+      <th class="border px-3 py-2 text-right">{% trans "Arrière" %}</th>
+      <th class="border px-3 py-2 text-right">{% trans "Tambours" %}</th>
+      <th class="border px-3 py-2 text-right">{% trans "Total" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for l in par_fabricant %}
+      <tr>
+        <td class="border px-3 py-2 font-semibold">{{ l.nom }}</td>
+        <td class="border px-3 py-2 text-right">{% if l.marque_id and l.av %}<a class="text-blue-700 underline" href="{% url 'voiture_freins_av:freins_av_list' %}?fabricant={{ l.marque_id }}">{{ l.av }}</a>{% else %}{{ l.av }}{% endif %}</td>
+        <td class="border px-3 py-2 text-right">{% if l.marque_id and l.ar %}<a class="text-blue-700 underline" href="{% url 'voiture_freins_ar:freins_ar_list' %}?fabricant={{ l.marque_id }}">{{ l.ar }}</a>{% else %}{{ l.ar }}{% endif %}</td>
+        <td class="border px-3 py-2 text-right">{% if l.marque_id and l.tambours %}<a class="text-blue-700 underline" href="{% url 'voiture_freins_tambours:tambours_list' %}?fabricant={{ l.marque_id }}">{{ l.tambours }}</a>{% else %}{{ l.tambours }}{% endif %}</td>
+        <td class="border px-3 py-2 text-right font-semibold">{{ l.total }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="text-xs text-gray-500 mt-2">{% trans "Un système qui équipe plusieurs constructeurs est compté chez chacun d'eux." %}</p>
+</div>
+{% endif %}
 <br>
 <br>
 <br>

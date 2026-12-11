@@ -95657,6 +95657,120 @@ msgstr ""
 "Ο χρεωμένος χρόνος (%(f)s) διαφέρει από τον συνολικό χρόνο των μηχανικών "
 "(%(t)s)."
 
+msgid "Fabricants (constructeurs automobiles)"
+msgstr "Κατασκευαστές (αυτοκινήτων)"
+
+msgid ""
+"Un ou plusieurs constructeurs. Complété automatiquement par les marques des "
+"modèles équipés."
+msgstr ""
+"Ένας ή περισσότεροι κατασκευαστές. Συμπληρώνεται αυτόματα με τις μάρκες των "
+"εξοπλισμένων μοντέλων."
+
+msgid ""
+"Un ou plusieurs constructeurs automobiles (Ctrl / Cmd + clic). Les marques "
+"des modèles équipés sont ajoutées automatiquement."
+msgstr ""
+"Ένας ή περισσότεροι κατασκευαστές (Ctrl / Cmd + κλικ). Οι μάρκες των "
+"εξοπλισμένων μοντέλων προστίθενται αυτόματα."
+
+msgid "Fabricant (constructeur)"
+msgstr "Κατασκευαστής"
+
+msgid "Tous les fabricants"
+msgstr "Όλοι οι κατασκευαστές"
+
+msgid "Retirer le filtre"
+msgstr "Αφαίρεση φίλτρου"
+
+msgid "Tableau de bord des freins"
+msgstr "Πίνακας φρένων"
+
+msgid "Systèmes de freinage"
+msgstr "Συστήματα πέδησης"
+
+msgid "Avant + arrière + tambours"
+msgstr "Εμπρός + πίσω + ταμπούρα"
+
+msgid "Par fabricant (constructeur)"
+msgstr "Ανά κατασκευαστή"
+
+msgid "Sans fabricant"
+msgstr "Χωρίς κατασκευαστή"
+
+msgid ""
+"Un système qui équipe plusieurs constructeurs est compté chez chacun d'eux."
+msgstr "Ένα σύστημα που εξοπλίζει πολλούς κατασκευαστές μετράται σε καθέναν."
+
+msgid "Équipe / team"
+msgstr "Ομάδα"
+
+msgid "Catering"
+msgstr "Catering"
+
+msgid "Sécurité / secours"
+msgstr "Ασφάλεια / διάσωση"
+
+msgid "Organisation"
+msgstr "Οργάνωση"
+
+msgid "Utilisation du box"
+msgstr "Χρήση του box"
+
+msgid "Nom de l'entreprise"
+msgstr "Επωνυμία εταιρείας"
+
+msgid "Nombre de box"
+msgstr "Αριθμός box"
+
+msgid "Définir"
+msgstr "Ορισμός"
+
+msgid ""
+"Aucun box défini pour ce Trackday : indiquez le nombre de box ci-dessus."
+msgstr ""
+"Δεν έχουν οριστεί box για αυτό το Trackday: συμπληρώστε τον αριθμό των box "
+"παραπάνω."
+
+msgid "Nos locations"
+msgstr "Οι μισθώσεις μας"
+
+#, python-format
+msgid "Le nombre de box doit être compris entre 0 et %(max)s."
+msgstr "Ο αριθμός των box πρέπει να είναι από 0 έως %(max)s."
+
+#, python-format
+msgid ""
+"Impossible de passer à %(n)s box : box occupé(s) n° %(liste)s. Libérez-les "
+"d'abord."
+msgstr ""
+"Αδύνατη η αλλαγή σε %(n)s box: κατειλημμένα box αρ. %(liste)s. Ελευθερώστε "
+"τα πρώτα."
+
+#, python-format
+msgid "Nombre de box : %(a)s → %(n)s."
+msgstr "Αριθμός box: %(a)s → %(n)s."
+
+#, python-format
+msgid ""
+"Le box n° %(b)s de la pit lane est occupé : libérez-le ou indiquez au moins "
+"%(b)s box."
+msgstr ""
+"Το box αρ. %(b)s του pit lane είναι κατειλημμένο: ελευθερώστε το ή ορίστε "
+"τουλάχιστον %(b)s box."
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge "
+": sécurité ; violet : organisation. Les véhicules de nos locations "
+"apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Box αριστερά της πίστας, χωρισμένα από τη λωρίδα των pit (pit walk) και τον "
+"τοίχο. Βέλη: φορά κίνησης. Μπλε: κατειλημμένο· κίτρινο: πολλά οχήματα στο "
+"ίδιο box· πορτοκαλί: catering· κόκκινο: ασφάλεια· μωβ: οργάνωση. Τα οχήματα "
+"των μισθώσεών μας εμφανίζονται βάσει των box κάθε μίσθωσης."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -23,6 +23,14 @@
 .pl-edit form{display:grid;gap:4px;margin-top:4px}
 .pl-edit input{border:1px solid #cbd5e1;border-radius:4px;padding:3px 6px;font-size:12px;width:100%}
 .pl-ecran .pl-box{min-height:64px}.pl-ecran .pl-occupant .pl-team{font-size:18px}
+.pl-edit select{border:1px solid #cbd5e1;border-radius:4px;padding:3px 6px;font-size:12px;width:100%;background:#fff}
+.pl-box.pl-CATERING{background:#fff7ed}.pl-box.pl-CATERING .pl-num{background:#ea580c}
+.pl-box.pl-SECURITE{background:#fef2f2}.pl-box.pl-SECURITE .pl-num{background:#dc2626}
+.pl-box.pl-ORGANISATION{background:#f5f3ff}.pl-box.pl-ORGANISATION .pl-num{background:#7c3aed}
+.pl-box.pl-AUTRE{background:#f1f5f9}.pl-box.pl-AUTRE .pl-num{background:#475569}
+.pl-usage{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:1px 6px;border-radius:9999px;color:#fff}
+.pl-usage.CATERING{background:#ea580c}.pl-usage.SECURITE{background:#dc2626}.pl-usage.ORGANISATION{background:#7c3aed}.pl-usage.AUTRE{background:#475569}
+.pl-resume span{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
 </style>
 <div class="p-6 {% if ecran %}pl-ecran{% endif %}">
     <h1 class="text-2xl font-bold mb-1">{% trans "Pit Lane" %} – {% if trackday.nom %}{{ trackday.nom }} – {% endif %}{{ trackday.get_circuit_display }}</h1>
@@ -43,13 +51,26 @@
                 </select></label>
             <noscript><button class="td-btn td-btn-gris">{% trans "Appliquer" %}</button></noscript>
         </form>
+        <form method="post" class="flex gap-2 items-end">
+            {% csrf_token %}<input type="hidden" name="action" value="nombre_box">
+            <label class="text-sm">{% trans "Nombre de box" %}<br>
+                <input type="number" name="nombre_box" min="0" max="{{ max_box }}" value="{{ trackday.nombre_box }}" class="border rounded p-2 w-24"></label>
+            <button class="td-btn">{% if trackday.nombre_box %}{% trans "Modifier" %}{% else %}{% trans "Définir" %}{% endif %}</button>
+        </form>
         <a href="?ecran=1" target="_blank" class="td-btn">{% trans "Écran / impression" %}</a>
         <a href="{% url 'voiture_location:trackday_detail' trackday.pk %}" class="td-btn td-btn-gris">{% trans "Retour au Trackday" %}</a>
     </div>
     {% endif %}
 
     {% if not trackday.nombre_box %}
-        <p class="text-gray-600">{% trans "Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « Modifier »." %}</p>
+        <p class="text-gray-600">{% trans "Aucun box défini pour ce Trackday : indiquez le nombre de box ci-dessus." %}</p>
+    {% else %}
+        <p class="pl-resume text-sm mb-4">
+            <span><strong>{{ resume_usages.total }}</strong> {% trans "box" %}</span>
+            {% for libelle, code, n in resume_usages.usages %}<span>{% if code != "EQUIPE" %}<span class="pl-usage {{ code }}">{{ libelle }}</span>{% else %}{{ libelle }}{% endif %} <strong>{{ n }}</strong></span>{% endfor %}
+            {% if resume_usages.locations %}<span>{% trans "Nos locations" %} <strong>{{ resume_usages.locations }}</strong></span>{% endif %}
+            <span class="text-gray-500">{% trans "Libres" %} <strong>{{ resume_usages.libres }}</strong></span>
+        </p>
     {% endif %}
 
     <div class="flex flex-wrap gap-8">
@@ -67,10 +88,11 @@
                 <div class="pl-piste" style="font-size:12px">{% if descendent %}↓{% else %}↑{% endif %}</div>
 
                 {% for l in lane.lignes %}
-                <div class="pl-box {% if l.locations|length > 1 %}pl-double{% elif l.occupant or l.locations %}pl-pris{% endif %}" id="box-{{ lane.code }}-{{ l.numero }}">
+                <div class="pl-box {% if l.locations|length > 1 %}pl-double{% elif l.occupant and l.occupant.usage != 'EQUIPE' %}pl-{{ l.occupant.usage }}{% elif l.occupant or l.locations %}pl-pris{% endif %}" id="box-{{ lane.code }}-{{ l.numero }}">
                     <div class="pl-num">{{ l.numero }}</div>
                     <div class="pl-occupant">
                         {% if l.occupant %}
+                            {% if l.occupant.usage != "EQUIPE" %}<div><span class="pl-usage {{ l.occupant.usage }}">{{ l.occupant.icone }} {{ l.occupant.get_usage_display }}</span></div>{% endif %}
                             {% if l.occupant.team %}<div class="pl-team">{{ l.occupant.team }}</div>{% endif %}
                             {% if l.occupant.societe %}<div class="pl-soc">{{ l.occupant.societe }}</div>{% endif %}
                             {% if l.occupant.remarque %}<div class="text-gray-500">{{ l.occupant.remarque }}</div>{% endif %}
@@ -83,8 +105,11 @@
                             <form method="post">
                                 {% csrf_token %}
                                 <input type="hidden" name="numero" value="{{ l.numero }}"><input type="hidden" name="pit_lane" value="{{ lane.code }}">
-                                <input name="team" maxlength="120" placeholder="{% trans 'Team' %}" value="{{ l.occupant.team|default:'' }}">
-                                <input name="societe" maxlength="120" placeholder="{% trans 'Société' %}" value="{{ l.occupant.societe|default:'' }}">
+                                <select name="usage" class="pl-usage-choix">
+                                    {% for v, lib in usages %}<option value="{{ v }}" {% if l.occupant and v == l.occupant.usage %}selected{% endif %}>{{ lib }}</option>{% endfor %}
+                                </select>
+                                <input name="team" maxlength="120" placeholder="{% trans 'Team' %}" value="{{ l.occupant.team|default:'' }}" class="pl-champ-team">
+                                <input name="societe" maxlength="120" placeholder="{% trans "Nom de l'entreprise" %}" value="{{ l.occupant.societe|default:'' }}">
                                 <input name="remarque" maxlength="120" placeholder="{% trans 'Remarque' %}" value="{{ l.occupant.remarque|default:'' }}">
                                 <div class="flex gap-2">
                                     <button class="td-btn" style="padding:4px 10px;font-size:12px" name="action" value="enregistrer">{% trans "Enregistrer" %}</button>
@@ -107,7 +132,16 @@
         </div>
     {% endif %}{% endfor %}
     </div>
-    <p class="text-xs text-gray-500 mt-3">{% trans "Box à gauche de la piste, séparés de la piste par la voie des stands (pit walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé ; orange : plusieurs véhicules dans le même box. Les véhicules de nos locations apparaissent d'après les box attribués dans chaque location." %}</p>
+    <p class="text-xs text-gray-500 mt-3">{% trans "Box à gauche de la piste, séparés de la piste par la voie des stands (pit walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge : sécurité ; violet : organisation. Les véhicules de nos locations apparaissent d'après les box attribués dans chaque location." %}</p>
 </div>
 {% if ecran %}<script>setTimeout(function () { location.reload(); }, 60000);</script>{% endif %}
+<script>
+// Catering, sécurité, organisation : seulement le nom de l'entreprise (pas de team)
+document.querySelectorAll(".pl-edit form").forEach(function (f) {
+    const choix = f.querySelector(".pl-usage-choix"), team = f.querySelector(".pl-champ-team");
+    if (!choix || !team) return;
+    function maj() { team.style.display = choix.value === "EQUIPE" ? "" : "none"; }
+    choix.addEventListener("change", maj); maj();
+});
+</script>
 {% endblock %}

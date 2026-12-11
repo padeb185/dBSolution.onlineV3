@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Pit Lane" %} – {{ trackday }}{% endblock %}
+{% block content %}
+{% include "voiture_location/trackday/_styles.html" %}
+<style>
+.pl-plan{display:grid;grid-template-columns:minmax(220px,320px) 110px 14px minmax(120px,170px);border:2px solid #334155;border-radius:8px;overflow:hidden;background:#0f172a}
+.pl-entete{background:#1e293b;color:#e2e8f0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;text-align:center}
+.pl-extremite{background:#1e293b;color:#fde68a;font-size:12px;font-weight:700;padding:6px;text-align:center}
+.pl-box{background:#f8fafc;border-bottom:1px solid #cbd5e1;border-right:3px solid #64748b;min-height:54px;padding:4px 8px;display:flex;gap:8px;align-items:center;scroll-margin-top:90px}
+.pl-box.pl-pris{background:#eff6ff}
+.pl-box.pl-double{background:#fffbeb}
+.pl-num{flex:0 0 auto;min-width:38px;height:38px;border-radius:6px;background:#1e3a8a;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.pl-occupant{flex:1;min-width:0;font-size:12px;line-height:1.25}
+.pl-occupant .pl-team{font-weight:800;font-size:14px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-occupant .pl-soc{color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-occupant .pl-loc{color:#1d4ed8;font-weight:600}
+.pl-voie{background:#4b5563;border-bottom:1px dashed #6b7280;display:flex;align-items:center;justify-content:center;color:#fde047;font-size:20px;font-weight:900}
+.pl-mur{background:repeating-linear-gradient(180deg,#dc2626 0 14px,#f8fafc 14px 28px)}
+.pl-piste{background:#111827;border-bottom:1px solid #1f2937;display:flex;align-items:center;justify-content:center;color:#f8fafc;font-size:22px;font-weight:900;border-left:4px solid #f8fafc}
+.pl-edit summary{cursor:pointer;color:#1d4ed8;font-size:12px;list-style:none}
+.pl-edit summary::-webkit-details-marker{display:none}
+.pl-edit form{display:grid;gap:4px;margin-top:4px}
+.pl-edit input{border:1px solid #cbd5e1;border-radius:4px;padding:3px 6px;font-size:12px;width:100%}
+.pl-ecran .pl-box{min-height:64px}.pl-ecran .pl-occupant .pl-team{font-size:18px}
+</style>
+<div class="p-6 {% if ecran %}pl-ecran{% endif %}">
+    <h1 class="text-2xl font-bold mb-1">{% trans "Pit Lane" %} – {% if trackday.nom %}{{ trackday.nom }} – {% endif %}{{ trackday.get_circuit_display }}</h1>
+    <p class="text-gray-600 mb-4">{{ trackday.periode_affichage }} · {{ trackday.get_sens_circuit_display }} · {{ trackday.get_pit_numerotation_display }}</p>
+    {% include "voiture_location/_messages.html" %}
+
+    {% if not ecran %}
+    <div class="flex flex-wrap gap-2 mb-4 items-end">
+        <form method="post" class="flex flex-wrap gap-2 items-end">
+            {% csrf_token %}<input type="hidden" name="action" value="reglages">
+            <label class="text-sm">{% trans "Numérotation des box" %}<br>
+                <select name="pit_numerotation" class="border rounded p-2" onchange="this.form.submit()">
+                    {% for v, l in numerotations %}<option value="{{ v }}" {% if v == trackday.pit_numerotation %}selected{% endif %}>{{ l }}</option>{% endfor %}
+                </select></label>
+            <label class="text-sm">{% trans "Sens du circuit" %}<br>
+                <select name="sens_circuit" class="border rounded p-2" onchange="this.form.submit()">
+                    {% for v, l in sens %}<option value="{{ v }}" {% if v == trackday.sens_circuit %}selected{% endif %}>{{ l }}</option>{% endfor %}
+                </select></label>
+            <noscript><button class="td-btn td-btn-gris">{% trans "Appliquer" %}</button></noscript>
+        </form>
+        <a href="?ecran=1" target="_blank" class="td-btn">{% trans "Écran / impression" %}</a>
+        <a href="{% url 'voiture_location:trackday_detail' trackday.pk %}" class="td-btn td-btn-gris">{% trans "Retour au Trackday" %}</a>
+    </div>
+    {% endif %}
+
+    {% if not trackday.nombre_box %}
+        <p class="text-gray-600">{% trans "Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « Modifier »." %}</p>
+    {% endif %}
+
+    <div class="flex flex-wrap gap-8">
+    {% for lane in lanes %}{% if trackday.nombre_box %}
+        <div>
+            {% if lanes|length > 1 %}<h2 class="td-titre">{{ lane.pit_lane }}</h2>{% endif %}
+            <div class="pl-plan">
+                <div class="pl-entete">{% trans "Box" %}</div>
+                <div class="pl-entete">{% trans "Pit lane / pit walk" %}</div>
+                <div class="pl-entete" title="{% trans 'Mur des stands' %}"></div>
+                <div class="pl-entete">{% trans "Piste" %}</div>
+
+                <div class="pl-extremite" style="grid-column:1 / span 2">{% if descendent %}↓ {% trans "Entrée des stands" %}{% else %}↑ {% trans "Sortie des stands" %}{% endif %}</div>
+                <div class="pl-mur"></div>
+                <div class="pl-piste" style="font-size:12px">{% if descendent %}↓{% else %}↑{% endif %}</div>
+
+                {% for l in lane.lignes %}
+                <div class="pl-box {% if l.locations|length > 1 %}pl-double{% elif l.occupant or l.locations %}pl-pris{% endif %}" id="box-{{ lane.code }}-{{ l.numero }}">
+                    <div class="pl-num">{{ l.numero }}</div>
+                    <div class="pl-occupant">
+                        {% if l.occupant %}
+                            {% if l.occupant.team %}<div class="pl-team">{{ l.occupant.team }}</div>{% endif %}
+                            {% if l.occupant.societe %}<div class="pl-soc">{{ l.occupant.societe }}</div>{% endif %}
+                            {% if l.occupant.remarque %}<div class="text-gray-500">{{ l.occupant.remarque }}</div>{% endif %}
+                        {% endif %}
+                        {% for loc in l.locations %}<div class="pl-loc">{% if loc.numero_course %}#{{ loc.numero_course }} {% endif %}{{ loc.nom_locataire|default:"—" }} · {{ loc.voiture_exemplaire.voiture_modele.nom_modele }}</div>{% endfor %}
+                        {% if not l.occupant and not l.locations %}<div class="text-gray-400">{% trans "libre" %}</div>{% endif %}
+                        {% if not ecran %}
+                        <details class="pl-edit">
+                            <summary>{% if l.occupant %}{% trans "Modifier" %}{% else %}{% trans "Attribuer" %}{% endif %}</summary>
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="numero" value="{{ l.numero }}"><input type="hidden" name="pit_lane" value="{{ lane.code }}">
+                                <input name="team" maxlength="120" placeholder="{% trans 'Team' %}" value="{{ l.occupant.team|default:'' }}">
+                                <input name="societe" maxlength="120" placeholder="{% trans 'Société' %}" value="{{ l.occupant.societe|default:'' }}">
+                                <input name="remarque" maxlength="120" placeholder="{% trans 'Remarque' %}" value="{{ l.occupant.remarque|default:'' }}">
+                                <div class="flex gap-2">
+                                    <button class="td-btn" style="padding:4px 10px;font-size:12px" name="action" value="enregistrer">{% trans "Enregistrer" %}</button>
+                                    {% if l.occupant %}<button class="td-btn td-btn-rouge" style="padding:4px 10px;font-size:12px" name="action" value="liberer">{% trans "Libérer" %}</button>{% endif %}
+                                </div>
+                            </form>
+                        </details>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="pl-voie">{% if forloop.counter|divisibleby:3 %}{% if descendent %}↓{% else %}↑{% endif %}{% endif %}</div>
+                <div class="pl-mur"></div>
+                <div class="pl-piste">{% if forloop.counter|divisibleby:2 %}{% if descendent %}↓{% else %}↑{% endif %}{% endif %}</div>
+                {% endfor %}
+
+                <div class="pl-extremite" style="grid-column:1 / span 2">{% if descendent %}↓ {% trans "Sortie des stands" %}{% else %}↑ {% trans "Entrée des stands" %}{% endif %}</div>
+                <div class="pl-mur"></div>
+                <div class="pl-piste" style="font-size:12px">{% if descendent %}↓{% else %}↑{% endif %}</div>
+            </div>
+        </div>
+    {% endif %}{% endfor %}
+    </div>
+    <p class="text-xs text-gray-500 mt-3">{% trans "Box à gauche de la piste, séparés de la piste par la voie des stands (pit walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé ; orange : plusieurs véhicules dans le même box. Les véhicules de nos locations apparaissent d'après les box attribués dans chaque location." %}</p>
+</div>
+{% if ecran %}<script>setTimeout(function () { location.reload(); }, 60000);</script>{% endif %}
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Freins à tambours" %}{% endblock %}
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6 flex items-center">
+    <img src="{% static 'icons/tambour-de-frein.png' %}" alt="{% trans 'Tambours' %}" style="width:60px; height:60px; margin-right:10px;">
+    {% trans "Liste des freins à tambours" %}
+</h1>
+
+{% include "partials/messages.html" %}
+
+<div class="mb-8">
+    <a href="{% url 'voiture_freins_tambours:ajouter_tambour' %}"
+       class="inline-block bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Ajouter des freins à tambours" %}
+    </a>
+</div>
+
+<div class="bg-white shadow-md rounded-lg p-4 mb-4">
+    <div class="flex flex-wrap gap-3 items-end">
+        <input id="search-modeles" type="text" class="flex-1 min-w-[150px] border rounded px-3 py-2" placeholder="{% trans 'Modèles équipés' %}">
+        <input id="search-essieu" type="text" class="flex-1 min-w-[120px] border rounded px-3 py-2" placeholder="{% trans 'Essieu' %}">
+        <input id="search-diametre" type="text" class="flex-1 min-w-[120px] border rounded px-3 py-2" placeholder="{% trans 'Diamètre du tambour' %}">
+        <input id="search-percage" type="text" class="flex-1 min-w-[120px] border rounded px-3 py-2" placeholder="{% trans 'Perçage' %}">
+    </div>
+</div>
+
+<div class="w-full overflow-x-auto">
+<table id="tambours-table" class="w-full table-auto border-collapse border border-gray-200 bg-white text-sm">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border px-3 py-2">{% trans "Tambours" %}</th>
+            <th class="border px-3 py-2">{% trans "Modèles équipés" %}</th>
+            <th class="border px-3 py-2">{% trans "Essieu" %}</th>
+            <th class="border px-3 py-2">{% trans "Diamètre du tambour (mm)" %}</th>
+            <th class="border px-3 py-2">{% trans "Diamètre maximum du tambour (mm)" %}</th>
+            <th class="border px-3 py-2">{% trans "Perçage" %}</th>
+            <th class="border px-3 py-2 text-center">{% trans "Info" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for t in tambours %}
+        <tr>
+            <td class="border px-3 py-2">{{ t.libelle }}</td>
+            <td class="border px-3 py-2 text-sm align-top min-w-[200px] max-w-[340px]" data-search="{{ t.modeles_recherche }}">
+                {% with groupes=t.modeles_groupes %}
+                {% for g in groupes %}
+                    {% if forloop.counter == 4 %}<details class="mt-1"><summary class="cursor-pointer text-blue-600 text-xs">+ {{ groupes|length|add:"-3" }} {% trans "autre(s) modèle(s)" %}</summary>{% endif %}
+                    {% if g.details|length > 1 %}
+                        <details>
+                            <summary class="cursor-pointer">{{ g.titre }} <span class="text-xs text-gray-500">({{ g.details|length }})</span></summary>
+                            <ul class="ml-4 list-disc text-xs text-gray-600">{% for d in g.details %}<li>{{ d }}</li>{% endfor %}</ul>
+                        </details>
+                    {% else %}
+                        <div>{{ g.titre }}{% if g.details %} <span class="text-xs text-gray-500">{{ g.details.0 }}</span>{% endif %}</div>
+                    {% endif %}
+                    {% if forloop.last and forloop.counter >= 4 %}</details>{% endif %}
+                {% empty %}-{% endfor %}
+                {% endwith %}
+            </td>
+            <td class="border px-3 py-2">{{ t.get_essieu_display }}</td>
+            <td class="border px-3 py-2"><span class="text-green-600">{{ t.diametre_tambour|default:"-" }}</span></td>
+            <td class="border px-3 py-2"><span class="text-red-600">{{ t.diametre_max_tambour|default:"-" }}</span></td>
+            <td class="border px-3 py-2">{{ t.percage|default:"-" }}</td>
+            <td class="border px-3 py-2 text-center">
+                <a href="{% url 'voiture_freins_tambours:tambour_detail' tambour_id=t.id %}" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700">{% trans "Info" %}</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+<br><br>
+<a href="{% url 'voiture_freins_av:dashboard_frein' %}" class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+    {% trans "Retour au tableau de bord freins" %}
+</a>
+<br><br>
+<script>
+$(document).ready(function () {
+    var table = $('#tambours-table').DataTable({
+        language: {
+            emptyTable: "{% trans 'Aucun élément enregistré.' %}",
+            search: "{% trans 'Recherche globale :' %}",
+            lengthMenu: "{% trans 'Afficher _MENU_ éléments' %}",
+            info: "{% trans 'Affichage de _START_ à _END_ sur _TOTAL_ tambours' %}",
+            infoEmpty: "{% trans 'Aucun tambour trouvé' %}",
+            zeroRecords: "{% trans 'Aucun tambour trouvé' %}",
+            paginate: {first: "{% trans 'Premier' %}", last: "{% trans 'Dernier' %}", next: "{% trans 'Suivant' %}", previous: "{% trans 'Précédent' %}"}
+        },
+        autoWidth: false,
+        order: [[0, "asc"]]
+    });
+    $('#search-modeles').on('keyup', function () { table.column(1).search(this.value).draw(); });
+    $('#search-essieu').on('keyup', function () { table.column(2).search(this.value).draw(); });
+    $('#search-diametre').on('keyup', function () { table.column(3).search(this.value).draw(); });
+    $('#search-percage').on('keyup', function () { table.column(5).search(this.value).draw(); });
+});
+</script>
+{% endblock %}

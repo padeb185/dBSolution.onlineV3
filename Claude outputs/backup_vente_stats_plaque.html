@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Statistiques des ventes de véhicules" %}{% endblock %}
+{% block content %}
+{% include "voiture_vente/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:72rem">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div class="flex items-center gap-4">
+            {% include "voiture_vente/_icone.html" with classe="w-[56px] h-[56px]" %}
+            <div>
+                <h1 class="text-2xl font-bold">{% trans "Statistiques des ventes de véhicules" %}</h1>
+                <p class="text-gray-600">{% trans "Factures de vente émises (brouillons et ventes annulées exclus)" %}</p>
+            </div>
+        </div>
+        <a href="{% url 'voiture_vente:liste' %}{% if annee %}?annee={{ annee }}{% endif %}" class="vv-btn" style="background:#6b7280">← {% trans "Ventes" %}</a>
+    </div>
+
+    <form method="get" class="flex flex-wrap gap-3 mb-4">
+        <select name="annee" class="border border-gray-300 rounded-lg px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Toutes les années" %}</option>
+            {% for a in annees %}<option value="{{ a }}" {% if annee == a|stringformat:"s" %}selected{% endif %}>{{ a }}</option>{% endfor %}
+        </select>
+    </form>
+
+    {% if not totaux.nb %}
+        <div class="vv-carte text-gray-600">{% trans "Aucune vente émise sur la période." %}</div>
+    {% else %}
+
+    <dl class="vv-kpi mb-4">
+        <div><dt>{% trans "Véhicules vendus" %}</dt><dd>{{ totaux.nb }}</dd></div>
+        <div><dt>{% trans "Chiffre d'affaires HTVA" %}</dt><dd>{{ totaux.htva|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "TVA" %}</dt><dd>{{ totaux.tva|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Total TVAC" %}</dt><dd>{{ totaux.tvac|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Prix moyen HTVA" %}</dt><dd>{{ totaux.prix_moyen|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Frais de vente HTVA" %}</dt><dd>{{ totaux.frais|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "À encaisser" %}</dt><dd class="{% if totaux.a_encaisser_nb %}vv-neg{% endif %}">{{ totaux.a_encaisser|floatformat:"2g" }} € <span class="text-xs text-gray-500">({{ totaux.a_encaisser_nb }})</span></dd></div>
+        <div><dt>{% trans "Durée moyenne de détention" %}</dt><dd>{% if totaux.duree_moyenne is not None %}{{ totaux.duree_moyenne }} {% trans "mois" %}{% else %}—{% endif %}</dd></div>
+    </dl>
+    <dl class="vv-kpi mb-4">
+        <div><dt>{% trans "Plus / moins-value comptable" %}{% if totaux.nb_plus_value < totaux.nb %} <span class="text-xs">({{ totaux.nb_plus_value }}/{{ totaux.nb }})</span>{% endif %}</dt>
+            <dd class="{% if totaux.plus_value >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{{ totaux.plus_value|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Écart avec la valeur estimée" %}{% if totaux.nb_ecart < totaux.nb %} <span class="text-xs">({{ totaux.nb_ecart }}/{{ totaux.nb }})</span>{% endif %}</dt>
+            <dd class="{% if totaux.ecart >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{{ totaux.ecart|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Résultat des véhicules vendus" %}</dt>
+            <dd class="{% if totaux.resultat >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{{ totaux.resultat|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Kilomètres parcourus" %}</dt><dd>{{ totaux.km_total|floatformat:"0g" }} km</dd></div>
+    </dl>
+    <p class="text-xs text-gray-500 mb-4">
+        {% trans "Plus-value : prix HTVA − valeur nette comptable (ventes liées à une immobilisation). Résultat : locations + prix de vente − coût total du véhicule − frais de vente." %}
+    </p>
+
+    <div class="vv-grille">
+        <div class="vv-carte vv-large">
+            <h2 class="vv-titre">{% if annee %}{% blocktrans %}Ventes par mois – {{ annee }}{% endblocktrans %}{% else %}{% trans "Ventes par année" %}{% endif %}</h2>
+            <div style="position:relative;height:280px"><canvas id="graph-periodes"></canvas></div>
+            <div class="overflow-x-auto mt-4">
+                <table class="vv-table">
+                    <thead><tr><th>{% if annee %}{% trans "Mois" %}{% else %}{% trans "Année" %}{% endif %}</th>
+                        <th class="num">{% trans "Ventes" %}</th><th class="num">{% trans "HTVA" %}</th>
+                        <th class="num">{% trans "TVAC" %}</th><th class="num">{% trans "Prix moyen HTVA" %}</th></tr></thead>
+                    <tbody>
+                    {% for p in periodes %}
+                        <tr><td>{{ p.libelle }}</td><td class="num">{{ p.nb }}</td><td class="num">{{ p.htva|floatformat:"2g" }} €</td>
+                            <td class="num">{{ p.tvac|floatformat:"2g" }} €</td><td class="num">{% if p.nb %}{{ p.moyenne|floatformat:"2g" }} €{% else %}—{% endif %}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="vv-carte">
+            <h2 class="vv-titre">{% trans "Par marque" %}</h2>
+            <div style="position:relative;height:220px"><canvas id="graph-marques"></canvas></div>
+            <table class="vv-table mt-4">
+                <thead><tr><th>{% trans "Marque" %}</th><th class="num">{% trans "Ventes" %}</th><th class="num">{% trans "HTVA" %}</th><th class="num">{% trans "Moyenne" %}</th></tr></thead>
+                <tbody>{% for g in par_marque %}<tr><td>{{ g.libelle }}</td><td class="num">{{ g.nb }}</td><td class="num">{{ g.htva|floatformat:"2g" }} €</td><td class="num">{{ g.moyenne|floatformat:"2g" }} €</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+
+        <div class="vv-carte">
+            <h2 class="vv-titre">{% trans "Par régime de TVA" %}</h2>
+            <table class="vv-table">
+                <thead><tr><th>{% trans "Régime" %}</th><th class="num">{% trans "Ventes" %}</th><th class="num">{% trans "HTVA" %}</th><th class="num">{% trans "TVAC" %}</th></tr></thead>
+                <tbody>{% for g in par_regime %}<tr><td class="text-xs">{{ g.libelle }}</td><td class="num">{{ g.nb }}</td><td class="num">{{ g.htva|floatformat:"2g" }} €</td><td class="num">{{ g.tvac|floatformat:"2g" }} €</td></tr>{% endfor %}</tbody>
+            </table>
+            <h2 class="vv-titre mt-6">{% trans "Par type d'acheteur" %}</h2>
+            <table class="vv-table">
+                <thead><tr><th>{% trans "Acheteur" %}</th><th class="num">{% trans "Ventes" %}</th><th class="num">{% trans "HTVA" %}</th><th class="num">{% trans "Moyenne" %}</th></tr></thead>
+                <tbody>{% for g in par_acheteur %}<tr><td>{{ g.libelle }}</td><td class="num">{{ g.nb }}</td><td class="num">{{ g.htva|floatformat:"2g" }} €</td><td class="num">{{ g.moyenne|floatformat:"2g" }} €</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+
+        <div class="vv-carte vv-large">
+            <h2 class="vv-titre">{% trans "Détail des ventes" %}</h2>
+            <div class="overflow-x-auto">
+                <table class="vv-table">
+                    <thead><tr>
+                        <th>{% trans "N°" %}</th><th>{% trans "Date" %}</th><th>{% trans "Véhicule" %}</th>
+                        <th class="num">{% trans "Prix HTVA" %}</th><th class="num">{% trans "Valeur estimée" %}</th>
+                        <th class="num">{% trans "Écart" %}</th><th class="num">{% trans "Plus-value" %}</th>
+                        <th class="num">{% trans "Détention" %}</th><th class="num">{% trans "Résultat" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for l in lignes %}{% with v=l.vente b=l.bilan %}
+                        <tr class="vv-ligne-clic" onclick="window.location='{% url 'voiture_vente:detail' v.pk %}'">
+                            <td class="font-mono">{{ v.numero|default:"—" }}</td>
+                            <td>{{ v.date_vente|date:"d/m/Y" }}</td>
+                            <td>{{ v.exemplaire.voiture_marque }} {{ v.exemplaire.voiture_modele.nom_modele }} <span class="text-gray-500 text-xs">{{ v.exemplaire.immatriculation }}</span></td>
+                            <td class="num">{{ v.prix_htva|floatformat:"2g" }} €</td>
+                            <td class="num">{% if b.valeur_estimee is not None %}{{ b.valeur_estimee|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                            <td class="num {% if b.ecart_estimation >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{% if b.ecart_estimation is not None %}{{ b.ecart_estimation|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                            <td class="num {% if b.plus_value >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{% if b.plus_value is not None %}{{ b.plus_value|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                            <td class="num">{% if b.mois %}{{ b.mois }} {% trans "mois" %}{% else %}—{% endif %}</td>
+                            <td class="num font-semibold {% if b.resultat >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{% if b.resultat is not None %}{{ b.resultat|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                        </tr>
+                    {% endwith %}{% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% if totaux.nb %}
+{{ graphe|json_script:"donnees-graphes" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof Chart === "undefined") { return; }
+    const G = JSON.parse(document.getElementById("donnees-graphes").textContent);
+    const euros = v => new Intl.NumberFormat(document.documentElement.lang || "fr", {style: "currency", currency: "EUR", maximumFractionDigits: 0}).format(v);
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    new Chart(document.getElementById("graph-periodes"), {
+        data: {
+            labels: G.periodes.libelles,
+            datasets: [
+                {type: "bar", label: "{% trans "Chiffre d'affaires HTVA" as t %}{{ t|escapejs }}", data: G.periodes.htva, backgroundColor: "#2563eb", yAxisID: "y"},
+                {type: "line", label: "{% trans "Véhicules vendus" as t %}{{ t|escapejs }}", data: G.periodes.nb, borderColor: "#16a34a", backgroundColor: "#16a34a", yAxisID: "nb", tension: .2}
+            ]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: {tooltip: {callbacks: {label: c => c.dataset.yAxisID === "y" ? c.dataset.label + " : " + euros(c.raw) : c.dataset.label + " : " + c.raw}}},
+            scales: {
+                y: {beginAtZero: true, ticks: {callback: v => euros(v)}},
+                nb: {position: "right", beginAtZero: true, grid: {drawOnChartArea: false}, ticks: {precision: 0}}
+            }
+        }
+    });
+    const couleurs = ["#2563eb", "#16a34a", "#f59e0b", "#dc2626", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c", "#475569"];
+    new Chart(document.getElementById("graph-marques"), {
+        type: "doughnut",
+        data: {labels: G.marques.libelles, datasets: [{data: G.marques.htva, backgroundColor: G.marques.libelles.map((_x, i) => couleurs[i % couleurs.length])}]},
+        options: {maintainAspectRatio: false, plugins: {legend: {position: "right"}, tooltip: {callbacks: {label: c => c.label + " : " + euros(c.raw)}}}}
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

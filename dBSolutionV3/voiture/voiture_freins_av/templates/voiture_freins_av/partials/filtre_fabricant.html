@@ -1,0 +1,11 @@
+{% load i18n %}
+{# Filtre des listes de freins par fabricant (constructeur automobile) – paramètre GET « fabricant » #}
+<form method="get" class="bg-white shadow-md rounded-lg p-4 mb-4 flex flex-wrap items-end gap-3">
+    <label class="text-sm font-semibold">{% trans "Fabricant (constructeur)" %}
+        <select name="fabricant" onchange="this.form.submit()" class="block mt-1 border rounded px-3 py-2 min-w-[220px]">
+            <option value="">{% trans "Tous les fabricants" %}</option>
+            {% for m in marques %}<option value="{{ m.pk }}" {% if fabricant_id == m.pk|stringformat:"s" %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select>
+    </label>
+    {% if fabricant_id %}<a href="?" class="text-blue-700 underline text-sm pb-2">{% trans "Retirer le filtre" %}</a>{% endif %}
+</form>

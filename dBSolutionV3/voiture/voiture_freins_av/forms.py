@@ -19,7 +19,7 @@ class ModelesEquipesMixin:
     Champ « Constructeur » (filtre, non enregistré) et liste des modèles équipés
     (marque, modèle, génération, phase, variante) : un système équipe plusieurs modèles.
     """
-    ORDRE_DEBUT = ["designation", "type_frein", "constructeur", "voitures_modeles"]
+    ORDRE_DEBUT = ["designation", "type_frein", "fabricants", "constructeur", "voitures_modeles"]
 
     def configurer_modeles(self):
         from voiture.voiture_marque.models import VoitureMarque
@@ -37,12 +37,25 @@ class ModelesEquipesMixin:
         champ.widget = SelectModelesParMarque(attrs={"size": 10, "class": "input", "data-modeles-equipes": "1"})
         champ.widget.choices = champ.choices
         champ.help_text = _("Ctrl / Cmd + clic pour en choisir plusieurs. Un même système peut équiper plusieurs modèles.")
+        if "fabricants" in self.fields:
+            fab = self.fields["fabricants"]
+            fab.queryset = VoitureMarque.objects.all().order_by("nom_marque")
+            fab.widget = forms.SelectMultiple(attrs={"size": 6, "class": "input"})
+            fab.widget.choices = fab.choices
+            fab.help_text = _("Un ou plusieurs constructeurs automobiles (Ctrl / Cmd + clic). "
+                              "Les marques des modèles équipés sont ajoutées automatiquement.")
         ordre = self.ORDRE_DEBUT + [n for n in self.fields if n not in self.ORDRE_DEBUT]
         self.order_fields(ordre)
         if self.instance.pk:
             premier = self.instance.voitures_modeles.select_related("voiture_marque").first()
             if premier:
                 self.fields["constructeur"].initial = premier.voiture_marque_id
+
+    def _save_m2m(self):
+        super()._save_m2m()
+        # Fabricants complétés par les marques des modèles équipés
+        from voiture.voiture_freins_av.fabricants import completer_fabricants
+        completer_fabricants(self.instance)
 
 
 class VoitureFreinsAVForm(ModelesEquipesMixin, forms.ModelForm):

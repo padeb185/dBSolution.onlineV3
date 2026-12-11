@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block content %}
+<div class="max-w-xl mx-auto p-6 bg-white rounded shadow mt-16 mb-4">
+    <h1 class="text-xl font-bold mb-4 flex items-center gap-3">
+        <img src="{% static 'icons/tambour-de-frein.png' %}" alt="" style="width:48px; height:48px;">
+        {% trans "Supprimer les tambours" %}
+    </h1>
+    <p class="mb-2">{% blocktrans with t=tambour.libelle %}Voulez-vous vraiment supprimer « {{ t }} » ?{% endblocktrans %}</p>
+    {% with n=tambour.voitures_exemplaires.count %}{% if n %}
+        <p class="mb-4 text-red-700">{% blocktrans count n=n %}{{ n }} véhicule est lié à ces tambours : le lien sera supprimé.{% plural %}{{ n }} véhicules sont liés à ces tambours : les liens seront supprimés.{% endblocktrans %}</p>
+    {% endif %}{% endwith %}
+    <form method="post" class="flex gap-3">
+        {% csrf_token %}
+        <button type="submit" class="flex-1 bg-red-700 text-white px-5 py-3 rounded hover:bg-red-400 font-semibold">{% trans "Supprimer" %}</button>
+        <a href="{% url 'voiture_freins_tambours:tambour_detail' tambour_id=tambour.id %}" class="flex-1 bg-gray-300 px-5 py-3 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load i18n widget_tweaks static %}
+
+
+{% block content %}
+<div class="max-w-xl mx-auto mt-16 mb-16 space-y-2">
+
+    <div class="p-6 bg-white rounded shadow">
+
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold flex items-center gap-4">
+                {% with image_name=frein.marque_disques_ar|slugify %}
+                    <img src="{% static 'disque-de-frein/'|add:image_name|add:'.png' %}"
+                         alt="{{ frein.marque_disques_ar }}"
+                         class="w-12 h-12"
+                         onerror="this.src='{% static 'icons/disque-de-frein.png' %}';">
+                {% endwith %}
+                <span>{% trans "Modifier les freins arrière :" %}</span>
+                <span class="text-gray-900">{{ frein.marque_disques_ar }}</span>
+            </h1>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-3 px-4 py-2 rounded
+                    {% if message.tags == 'success' %}
+                        bg-green-100 text-green-800 border border-green-300
+                    {% else %}
+                        bg-red-100 text-red-800 border border-red-300
+                    {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.errors %}
+            <div class="mb-4 bg-red-100 text-red-800 border border-red-300 p-3 rounded">
+                <strong>{% trans "Erreurs :" %}</strong>
+                <ul class="list-disc ml-5 mt-2">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ field.label }} : {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                    {# Case à cocher : sur la même ligne que son intitulé #}
+                    <div class="flex items-center gap-2">
+                        {% render_field field class+="h-4 w-4" %}
+                        <label for="{{ field.id_for_label }}" class="font-semibold">
+                            {{ field.label }}
+                        </label>
+                    </div>
+                {% else %}
+                    <div>
+                        <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span class="text-red-600">*</span>
+                            {% endif %}
+                        </label>
+
+                        {% if field.errors %}
+                            {% render_field field class+="input input-error w-full" %}
+                        {% else %}
+                            {% render_field field class+="input w-full" %}
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <p class="text-gray-500 text-sm mt-1">{{ field.help_text }}</p>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="text-red-600 text-sm mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="flex gap-3 pt-2">
+                <button type="submit"
+                        class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+                    {% trans "Enregistrer" %}
+                </button>
+
+                <a href="{% url 'voiture_freins_ar:freins_ar_detail' frein_ar_id=frein.id %}"
+                   class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">
+                    {% trans "Annuler" %}
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <a href="{% url 'voiture_freins_ar:freins_ar_detail' frein_ar_id=frein.id %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour aux détails des freins arrière" %}
+    </a>
+
+</div>
+
+
+
+<style>
+.input {
+    width: 100% !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+}
+</style>
+
+<script>
+     function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie) {
+            document.cookie.split(';').forEach(c => {
+                c = c.trim();
+                if (c.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(c.slice(name.length + 1));
+                }
+            });
+        }
+        return cookieValue;
+    }
+
+    const csrftoken = getCookie('csrftoken');
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+
+    const decimalInputs = [
+        "id_taille_disque_ar",
+        "id_epaisseur_disque_ar",
+        "id_epaisseur_min_disque_ar",
+        "id_plaquettes_ar"
+    ];
+
+    decimalInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        input.placeholder = "XXX,X";
+
+        input.addEventListener("input", function () {
+            // Remplace point par virgule
+            this.value = this.value.replace(".", ",");
+
+            // Supprime caractères non valides
+            this.value = this.value.replace(/[^0-9,]/g, "");
+
+            // Une seule virgule autorisée
+            const parts = this.value.split(",");
+            if (parts.length > 2) {
+                this.value = parts[0] + "," + parts[1];
+            }
+
+            // Limite à 2 décimales
+            if (parts[1]?.length > 2) {
+                this.value = parts[0] + "," + parts[1].slice(0, 2);
+            }
+        });
+    });
+});
+</script>
+
+{% include "voiture_freins_av/partials/filtre_modeles.html" %}
+{% endblock %}
+

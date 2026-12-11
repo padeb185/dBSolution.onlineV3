@@ -1,0 +1,16 @@
+{% load i18n %}{# Filtre « Constructeur » → modèles équipés (options data-marque), modèles déjà choisis toujours visibles #}
+<script>
+(function () {
+    const marque = document.getElementById("id_constructeur");
+    const liste = document.querySelector('select[data-modeles-equipes]');
+    if (!marque || !liste) return;
+    function filtrer() {
+        const m = marque.value;
+        Array.from(liste.options).forEach(function (o) {
+            o.hidden = !!m && o.dataset.marque !== m && !o.selected;
+        });
+    }
+    marque.addEventListener("change", filtrer);
+    filtrer();
+})();
+</script>

@@ -95635,6 +95635,122 @@ msgstr ""
 "Gefactureerde tijd (%(f)s) verschilt van de samengetelde tijd van de "
 "mecaniciens (%(t)s)."
 
+msgid "Fabricants (constructeurs automobiles)"
+msgstr "Fabrikanten (autoconstructeurs)"
+
+msgid ""
+"Un ou plusieurs constructeurs. Complété automatiquement par les marques des "
+"modèles équipés."
+msgstr ""
+"Eén of meer constructeurs. Automatisch aangevuld met de merken van de "
+"uitgeruste modellen."
+
+msgid ""
+"Un ou plusieurs constructeurs automobiles (Ctrl / Cmd + clic). Les marques "
+"des modèles équipés sont ajoutées automatiquement."
+msgstr ""
+"Eén of meer autoconstructeurs (Ctrl / Cmd + klik). De merken van de "
+"uitgeruste modellen worden automatisch toegevoegd."
+
+msgid "Fabricant (constructeur)"
+msgstr "Fabrikant (constructeur)"
+
+msgid "Tous les fabricants"
+msgstr "Alle fabrikanten"
+
+msgid "Retirer le filtre"
+msgstr "Filter verwijderen"
+
+msgid "Tableau de bord des freins"
+msgstr "Dashboard remmen"
+
+msgid "Systèmes de freinage"
+msgstr "Remsystemen"
+
+msgid "Avant + arrière + tambours"
+msgstr "Voor + achter + trommels"
+
+msgid "Par fabricant (constructeur)"
+msgstr "Per fabrikant (constructeur)"
+
+msgid "Sans fabricant"
+msgstr "Zonder fabrikant"
+
+msgid ""
+"Un système qui équipe plusieurs constructeurs est compté chez chacun d'eux."
+msgstr ""
+"Een systeem dat meerdere constructeurs uitrust, wordt bij elk van hen "
+"meegeteld."
+
+msgid "Équipe / team"
+msgstr "Team"
+
+msgid "Catering"
+msgstr "Catering"
+
+msgid "Sécurité / secours"
+msgstr "Veiligheid / hulpdiensten"
+
+msgid "Organisation"
+msgstr "Organisatie"
+
+msgid "Utilisation du box"
+msgstr "Gebruik van de box"
+
+msgid "Nom de l'entreprise"
+msgstr "Naam van de onderneming"
+
+msgid "Nombre de box"
+msgstr "Aantal boxen"
+
+msgid "Définir"
+msgstr "Instellen"
+
+msgid ""
+"Aucun box défini pour ce Trackday : indiquez le nombre de box ci-dessus."
+msgstr ""
+"Geen boxen gedefinieerd voor deze Trackday: vul hierboven het aantal boxen "
+"in."
+
+msgid "Nos locations"
+msgstr "Onze verhuringen"
+
+#, python-format
+msgid "Le nombre de box doit être compris entre 0 et %(max)s."
+msgstr "Het aantal boxen moet tussen 0 en %(max)s liggen."
+
+#, python-format
+msgid ""
+"Impossible de passer à %(n)s box : box occupé(s) n° %(liste)s. Libérez-les "
+"d'abord."
+msgstr ""
+"Kan niet naar %(n)s boxen: box(en) nr. %(liste)s bezet. Maak ze eerst vrij."
+
+#, python-format
+msgid "Nombre de box : %(a)s → %(n)s."
+msgstr "Aantal boxen: %(a)s → %(n)s."
+
+#, python-format
+msgid ""
+"Le box n° %(b)s de la pit lane est occupé : libérez-le ou indiquez au moins "
+"%(b)s box."
+msgstr ""
+"Box nr. %(b)s van de pitlane is bezet: maak hem vrij of vul minstens %(b)s "
+"boxen in."
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge "
+": sécurité ; violet : organisation. Les véhicules de nos locations "
+"apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Boxen links van de baan, gescheiden door de pitstraat (pit walk) en de "
+"pitmuur. Pijlen: rijrichting. Blauw: box bezet; geel: meerdere voertuigen in"
+" dezelfde box; oranje: catering; rood: veiligheid; paars: organisatie. "
+"Voertuigen van onze verhuringen verschijnen volgens de boxen toegewezen in "
+"elke verhuring."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

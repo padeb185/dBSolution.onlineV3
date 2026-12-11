@@ -384,7 +384,7 @@ class LocationBoxForm(forms.ModelForm):
         model = LocationBox
         fields = ["numero", "pit_lane", "quantite", "prix_unitaire"]
         widgets = {
-            "numero": forms.NumberInput(attrs={"class": _C_BOX, "min": "1", "max": "100", "placeholder": "1 – 100"}),
+            "numero": forms.NumberInput(attrs={"class": _C_BOX, "min": "1", "max": "200", "placeholder": "1 – 200"}),
             "pit_lane": forms.Select(attrs={"class": _C_BOX}),
             "quantite": forms.NumberInput(attrs={"class": _C_BOX, "min": "1"}),
             "prix_unitaire": forms.NumberInput(attrs={"class": _C_BOX, "min": "0", "step": "0.01"}),
@@ -514,7 +514,7 @@ class TrackdayForm(forms.ModelForm):
             "date_debut": forms.DateInput(attrs={"type": "date", "class": _C_TD}, format="%Y-%m-%d"),
             "date_fin": forms.DateInput(attrs={"type": "date", "class": _C_TD}, format="%Y-%m-%d"),
             "organisateur": forms.TextInput(attrs={"class": _C_TD}),
-            "nombre_box": forms.NumberInput(attrs={"class": _C_TD, "min": "0", "max": "100"}),
+            "nombre_box": forms.NumberInput(attrs={"class": _C_TD, "min": "0", "max": "200"}),
             "places_vehicules": forms.NumberInput(attrs={"class": _C_TD, "min": "1", "max": "200"}),
             "pit_numerotation": forms.Select(attrs={"class": _C_TD}),
             "sens_circuit": forms.Select(attrs={"class": _C_TD}),
@@ -530,6 +530,13 @@ class TrackdayForm(forms.ModelForm):
             if plus_haut and plus_haut > n:
                 raise forms.ValidationError(
                     _("Le box n° %(b)s est déjà attribué : indiquez au moins %(b)s box.") % {"b": plus_haut})
+            from .models import BoxPitLane
+            occupe = (BoxPitLane.objects.filter(trackday=self.instance, numero__gt=n)
+                      .order_by("-numero").values_list("numero", flat=True).first())
+            if occupe:
+                raise forms.ValidationError(
+                    _("Le box n° %(b)s de la pit lane est occupé : libérez-le ou indiquez au moins %(b)s box.")
+                    % {"b": occupe})
         return n
 
 

@@ -30,10 +30,16 @@ def liste_freins_av(request, societe_id=None):
     if societe_id:
         societe = Societe.objects.get(id=societe_id)
 
+    from .fabricants import filtrer_par_fabricant, marques_utilisees
     with tenant_context(societe):
-        freins = VoitureFreinsAV.objects.filter(societe=societe)
+        tous = VoitureFreinsAV.objects.filter(societe=societe)
+        fabricant_id = request.GET.get("fabricant") or ""
+        freins = filtrer_par_fabricant(tous, fabricant_id).prefetch_related(
+            "fabricants", "voitures_modeles__voiture_marque", "voitures_modeles__moteurs")
+        marques = list(marques_utilisees(tous))
 
-    return render(request, "voiture_freins_av/freins_av_list.html", {"freins": freins, "societe": societe})
+    return render(request, "voiture_freins_av/freins_av_list.html", {
+        "freins": freins, "societe": societe, "marques": marques, "fabricant_id": fabricant_id})
 
 
 
@@ -142,6 +148,28 @@ def modifier_freins_av_view(request, frein_av_id):
         },
     )
 
+def _comptes_par_fabricant(freins, freins_ar, tambours):
+    """Nombre de systèmes avant, arrière et à tambours par fabricant (constructeur), + « sans fabricant »."""
+    from django.utils.translation import gettext as _g
+    from voiture.voiture_marque.models import VoitureMarque
+    lignes = {}
+    sans = {"av": 0, "ar": 0, "tambours": 0}
+    for cle, qs in (("av", freins), ("ar", freins_ar), ("tambours", tambours)):
+        for s in qs.prefetch_related("fabricants", "voitures_modeles"):
+            ids = {m.pk for m in s.fabricants.all()} | {m.voiture_marque_id for m in s.voitures_modeles.all() if m.voiture_marque_id}
+            if not ids:
+                sans[cle] += 1
+            for i in ids:
+                lignes.setdefault(i, {"av": 0, "ar": 0, "tambours": 0})[cle] += 1
+    noms = {m.pk: str(m) for m in VoitureMarque.objects.filter(pk__in=list(lignes))}
+    res = [{"marque_id": i, "nom": noms.get(i, "?"), **c, "total": c["av"] + c["ar"] + c["tambours"]}
+           for i, c in lignes.items()]
+    res.sort(key=lambda l: (-l["total"], l["nom"]))
+    if any(sans.values()):
+        res.append({"marque_id": None, "nom": _g("Sans fabricant"), **sans, "total": sum(sans.values())})
+    return res
+
+
 @never_cache
 @login_required
 def dashboard_frein_view(request):
@@ -173,7 +201,9 @@ def dashboard_frein_view(request):
             total_freins = freins.count()
             total_freins_ar = freins_ar.count()
             from voiture.voiture_freins_tambours.models import VoitureFreinsTambour
-            total_tambours = VoitureFreinsTambour.objects.filter(societe=societe).count()
+            tambours = VoitureFreinsTambour.objects.filter(societe=societe)
+            total_tambours = tambours.count()
+            context["par_fabricant"] = _comptes_par_fabricant(freins, freins_ar, tambours)
 
     else:
         freins = []
@@ -185,6 +215,7 @@ def dashboard_frein_view(request):
         'total_freins': total_freins,
         'total_freins_ar': total_freins_ar,
         'total_tambours': total_tambours,
+        'total_systemes': total_freins + total_freins_ar + total_tambours,
 
 
 

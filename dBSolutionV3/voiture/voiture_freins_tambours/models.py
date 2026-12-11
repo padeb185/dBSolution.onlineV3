@@ -8,6 +8,7 @@ Les tambours étaient auparavant enregistrés comme systèmes de freinage avant 
 import uuid
 
 from django.db import models
+from voiture.voiture_freins_av.fabricants import champ_fabricants, fabricants_effectifs
 from django.utils.translation import gettext_lazy as _
 
 
@@ -27,6 +28,8 @@ class VoitureFreinsTambour(models.Model):
         help_text=_("Ex : Tambours Ø 228 mm – 4 × 100"),
     )
     essieu = models.CharField(_("Essieu"), max_length=2, choices=Essieu.choices, default=Essieu.AR)
+    # Un ou plusieurs constructeurs automobiles (filtre des listes et de « Lier des freins »)
+    fabricants = champ_fabricants()
     voitures_modeles = models.ManyToManyField(
         "voiture_modele.VoitureModele", related_name="freins_tambours", blank=True,
         verbose_name=_("Modèles équipés"),
@@ -75,6 +78,11 @@ class VoitureFreinsTambour(models.Model):
         verbose_name_plural = _("Freins à tambours")
         ordering = ["essieu", "designation"]
 
+
+    @property
+    def fabricants_noms(self):
+        """Fabricants (fiche + marques des modèles équipés), triés."""
+        return fabricants_effectifs(self)
     def __str__(self):
         return self.libelle
 

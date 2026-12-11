@@ -95701,6 +95701,121 @@ msgid ""
 msgstr ""
 "Berechnete Zeit (%(f)s) weicht von der Gesamtzeit der Mechaniker (%(t)s) ab."
 
+msgid "Fabricants (constructeurs automobiles)"
+msgstr "Hersteller (Automobilhersteller)"
+
+msgid ""
+"Un ou plusieurs constructeurs. Complété automatiquement par les marques des "
+"modèles équipés."
+msgstr ""
+"Ein oder mehrere Hersteller. Wird automatisch mit den Marken der "
+"ausgerüsteten Modelle ergänzt."
+
+msgid ""
+"Un ou plusieurs constructeurs automobiles (Ctrl / Cmd + clic). Les marques "
+"des modèles équipés sont ajoutées automatiquement."
+msgstr ""
+"Ein oder mehrere Automobilhersteller (Strg / Cmd + Klick). Die Marken der "
+"ausgerüsteten Modelle werden automatisch hinzugefügt."
+
+msgid "Fabricant (constructeur)"
+msgstr "Hersteller (Automobilhersteller)"
+
+msgid "Tous les fabricants"
+msgstr "Alle Hersteller"
+
+msgid "Retirer le filtre"
+msgstr "Filter entfernen"
+
+msgid "Tableau de bord des freins"
+msgstr "Bremsen-Dashboard"
+
+msgid "Systèmes de freinage"
+msgstr "Bremssysteme"
+
+msgid "Avant + arrière + tambours"
+msgstr "Vorne + hinten + Trommeln"
+
+msgid "Par fabricant (constructeur)"
+msgstr "Nach Hersteller"
+
+msgid "Sans fabricant"
+msgstr "Ohne Hersteller"
+
+msgid ""
+"Un système qui équipe plusieurs constructeurs est compté chez chacun d'eux."
+msgstr "Ein System, das mehrere Hersteller ausrüstet, wird bei jedem gezählt."
+
+msgid "Équipe / team"
+msgstr "Team"
+
+msgid "Catering"
+msgstr "Catering"
+
+msgid "Sécurité / secours"
+msgstr "Sicherheit / Rettung"
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Utilisation du box"
+msgstr "Nutzung der Box"
+
+msgid "Nom de l'entreprise"
+msgstr "Name des Unternehmens"
+
+msgid "Nombre de box"
+msgstr "Anzahl der Boxen"
+
+msgid "Définir"
+msgstr "Festlegen"
+
+msgid ""
+"Aucun box défini pour ce Trackday : indiquez le nombre de box ci-dessus."
+msgstr ""
+"Für diesen Trackday sind keine Boxen festgelegt: geben Sie oben die Anzahl "
+"der Boxen ein."
+
+msgid "Nos locations"
+msgstr "Unsere Vermietungen"
+
+#, python-format
+msgid "Le nombre de box doit être compris entre 0 et %(max)s."
+msgstr "Die Anzahl der Boxen muss zwischen 0 und %(max)s liegen."
+
+#, python-format
+msgid ""
+"Impossible de passer à %(n)s box : box occupé(s) n° %(liste)s. Libérez-les "
+"d'abord."
+msgstr ""
+"Wechsel auf %(n)s Boxen nicht möglich: Box(en) Nr. %(liste)s belegt. Geben "
+"Sie sie zuerst frei."
+
+#, python-format
+msgid "Nombre de box : %(a)s → %(n)s."
+msgstr "Anzahl der Boxen: %(a)s → %(n)s."
+
+#, python-format
+msgid ""
+"Le box n° %(b)s de la pit lane est occupé : libérez-le ou indiquez au moins "
+"%(b)s box."
+msgstr ""
+"Box Nr. %(b)s der Boxengasse ist belegt: geben Sie sie frei oder geben Sie "
+"mindestens %(b)s Boxen an."
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge "
+": sécurité ; violet : organisation. Les véhicules de nos locations "
+"apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Boxen links der Strecke, getrennt durch die Boxengasse (Pit Walk) und die "
+"Boxenmauer. Pfeile: Fahrtrichtung. Blau: Box belegt; gelb: mehrere Fahrzeuge"
+" in derselben Box; orange: Catering; rot: Sicherheit; violett: Organisation."
+" Fahrzeuge unserer Vermietungen erscheinen gemäß den in jeder Vermietung "
+"zugewiesenen Boxen."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

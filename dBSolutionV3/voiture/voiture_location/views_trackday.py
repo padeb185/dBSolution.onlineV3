@@ -190,6 +190,21 @@ def trackday_affichage(request, pk):
 
 
 # ------------------------------------------------------------------ pit lane
+def _resume_usages(trackday):
+    """Nombre de box par utilisation (équipes, catering, sécurité, organisation…) + box libres."""
+    from .models import UsageBox
+    comptes = {u: 0 for u in UsageBox.values}
+    pris = set()
+    for b in trackday.boxes_pit_lane.all():
+        comptes[b.usage] = comptes.get(b.usage, 0) + 1
+        pris.add((b.pit_lane, b.numero))
+    locations = {(b.pit_lane, b.numero) for loc in trackday.locations_liste() for b in loc.boxes.all()}
+    nb_loc = len(locations - pris)
+    total = trackday.nombre_box or 0
+    return {"usages": [(UsageBox(u).label, u, n) for u, n in comptes.items() if n],
+            "locations": nb_loc, "libres": max(0, total - len(pris | locations)), "total": total}
+
+
 @never_cache
 @login_required
 def trackday_pit_lane(request, pk):
@@ -197,7 +212,7 @@ def trackday_pit_lane(request, pk):
     Plan de la pit lane : box en colonne (numérotés de haut en bas ou de bas en haut), voie des stands
     (pit walk), mur des stands et piste, flèches selon le sens du circuit. Chaque box : société, team.
     """
-    from .models import BoxPitLane, NumerotationPitLane, PitLane, SensCircuit
+    from .models import MAX_BOX, BoxPitLane, NumerotationPitLane, PitLane, SensCircuit, UsageBox
     if not _autorise(request.user):
         return _refus(request)
     trackday = get_object_or_404(_trackdays(request), pk=pk)
@@ -211,6 +226,28 @@ def trackday_pit_lane(request, pk):
                 trackday.sens_circuit = sens
             trackday.save(update_fields=["pit_numerotation", "sens_circuit", "updated_at"])
             return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
+        if action == "nombre_box":
+            from .models import LocationBox, MAX_BOX
+            try:
+                n = int(request.POST.get("nombre_box") or 0)
+            except ValueError:
+                n = -1
+            if not 0 <= n <= MAX_BOX:
+                messages.error(request, _("Le nombre de box doit être compris entre 0 et %(max)s.") % {"max": MAX_BOX})
+                return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
+            # Réduction : pas en dessous d'un box occupé (pit lane ou location)
+            occupes = sorted(set(BoxPitLane.objects.filter(trackday=trackday, numero__gt=n).values_list("numero", flat=True))
+                             | set(LocationBox.objects.filter(location__trackday=trackday, numero__gt=n)
+                                   .values_list("numero", flat=True)))
+            if occupes:
+                messages.error(request, _("Impossible de passer à %(n)s box : box occupé(s) n° %(liste)s. "
+                                          "Libérez-les d'abord.") % {"n": n, "liste": ", ".join(map(str, occupes))})
+                return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
+            ancien = trackday.nombre_box or 0
+            trackday.nombre_box = n
+            trackday.save(update_fields=["nombre_box", "updated_at"])
+            messages.success(request, _("Nombre de box : %(a)s → %(n)s.") % {"a": ancien, "n": n})
+            return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
         try:
             numero = int(request.POST.get("numero") or 0)
             lane = int(request.POST.get("pit_lane") or PitLane.PIT_LANE_1)
@@ -223,12 +260,18 @@ def trackday_pit_lane(request, pk):
             BoxPitLane.objects.filter(trackday=trackday, pit_lane=lane, numero=numero).delete()
             messages.success(request, _("Box %(n)s libéré.") % {"n": numero})
         else:
+            from .models import UsageBox
             societe = (request.POST.get("societe") or "").strip()[:120]
             team = (request.POST.get("team") or "").strip()[:120]
             remarque = (request.POST.get("remarque") or "").strip()[:120]
-            if societe or team or remarque:
+            usage = request.POST.get("usage") or UsageBox.EQUIPE
+            if usage not in UsageBox.values:
+                usage = UsageBox.EQUIPE
+            if usage != UsageBox.EQUIPE:
+                team = ""          # catering, sécurité, organisation : entreprise (pas de team)
+            if societe or team or remarque or usage != UsageBox.EQUIPE:
                 BoxPitLane.objects.update_or_create(trackday=trackday, pit_lane=lane, numero=numero, defaults={
-                    "societe": societe, "team": team, "remarque": remarque})
+                    "usage": usage, "societe": societe, "team": team, "remarque": remarque})
                 messages.success(request, _("Box %(n)s enregistré.") % {"n": numero})
             else:
                 BoxPitLane.objects.filter(trackday=trackday, pit_lane=lane, numero=numero).delete()
@@ -237,6 +280,8 @@ def trackday_pit_lane(request, pk):
         "trackday": trackday, "lanes": trackday.pit_lane_plan(),
         "descendent": trackday.voitures_descendent,
         "numerotations": NumerotationPitLane.choices, "sens": SensCircuit.choices,
+        "usages": UsageBox.choices, "resume_usages": _resume_usages(trackday),
+        "max_box": MAX_BOX,
         "ecran": request.GET.get("ecran") == "1",
     })
 

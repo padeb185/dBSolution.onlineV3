@@ -19079,7 +19079,7 @@ msgstr ""
 #: voiture/voiture_location/models.py:1237
 #: voiture/voiture_remorque/models.py:21 voiture/voiture_vente/models.py:53
 msgid "Autre"
-msgstr ""
+msgstr "Autre"
 
 #: facture/models.py:765 facture/templates/facture/_entete_facture.html:41
 #: facture/templates/facture/maintenances_a_facturer.html:154
@@ -33153,7 +33153,7 @@ msgstr ""
 #: voiture/voiture_jantes/templates/voiture_jantes/list.html:33
 #: voiture/voiture_pneus/models.py:99 voiture/voiture_pneus/models.py:255
 msgid "Avant"
-msgstr ""
+msgstr "Avant"
 
 #: maintenance/autres_interventions/arbre_transmission/models.py:25
 #: maintenance/autres_interventions/boite_transfert/models.py:31
@@ -33172,7 +33172,7 @@ msgstr "Central"
 #: voiture/voiture_jantes/templates/voiture_jantes/list.html:34
 #: voiture/voiture_pneus/models.py:100 voiture/voiture_pneus/models.py:256
 msgid "Arrière"
-msgstr ""
+msgstr "Arrière"
 
 #: maintenance/autres_interventions/arbre_transmission/models.py:27
 msgid "Arbre avant (4x4)"
@@ -62135,7 +62135,7 @@ msgstr ""
 
 #: maintenance/systeme_freinage/tambours/templates/tambours/tambours_detail_pdf.html:395
 msgid "Tambours"
-msgstr ""
+msgstr "Tambours"
 
 #: maintenance/systeme_freinage/tambours/templates/tambours/tambours_detail_pdf.html:426
 #: voiture/voiture_embrayage/models.py:14
@@ -92369,6 +92369,121 @@ msgid ""
 "Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
 msgstr ""
 "Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
+
+msgid "Fabricants (constructeurs automobiles)"
+msgstr "Fabricants (constructeurs automobiles)"
+
+msgid ""
+"Un ou plusieurs constructeurs. Complété automatiquement par les marques des "
+"modèles équipés."
+msgstr ""
+"Un ou plusieurs constructeurs. Complété automatiquement par les marques des "
+"modèles équipés."
+
+msgid ""
+"Un ou plusieurs constructeurs automobiles (Ctrl / Cmd + clic). Les marques "
+"des modèles équipés sont ajoutées automatiquement."
+msgstr ""
+"Un ou plusieurs constructeurs automobiles (Ctrl / Cmd + clic). Les marques "
+"des modèles équipés sont ajoutées automatiquement."
+
+msgid "Fabricant (constructeur)"
+msgstr "Fabricant (constructeur)"
+
+msgid "Tous les fabricants"
+msgstr "Tous les fabricants"
+
+msgid "Retirer le filtre"
+msgstr "Retirer le filtre"
+
+msgid "Tableau de bord des freins"
+msgstr "Tableau de bord des freins"
+
+msgid "Systèmes de freinage"
+msgstr "Systèmes de freinage"
+
+msgid "Avant + arrière + tambours"
+msgstr "Avant + arrière + tambours"
+
+msgid "Par fabricant (constructeur)"
+msgstr "Par fabricant (constructeur)"
+
+msgid "Sans fabricant"
+msgstr "Sans fabricant"
+
+msgid ""
+"Un système qui équipe plusieurs constructeurs est compté chez chacun d'eux."
+msgstr ""
+"Un système qui équipe plusieurs constructeurs est compté chez chacun d'eux."
+
+msgid "Équipe / team"
+msgstr "Équipe / team"
+
+msgid "Catering"
+msgstr "Catering"
+
+msgid "Sécurité / secours"
+msgstr "Sécurité / secours"
+
+msgid "Organisation"
+msgstr "Organisation"
+
+msgid "Utilisation du box"
+msgstr "Utilisation du box"
+
+msgid "Nom de l'entreprise"
+msgstr "Nom de l'entreprise"
+
+msgid "Nombre de box"
+msgstr "Nombre de box"
+
+msgid "Définir"
+msgstr "Définir"
+
+msgid ""
+"Aucun box défini pour ce Trackday : indiquez le nombre de box ci-dessus."
+msgstr ""
+"Aucun box défini pour ce Trackday : indiquez le nombre de box ci-dessus."
+
+msgid "Nos locations"
+msgstr "Nos locations"
+
+#, python-format
+msgid "Le nombre de box doit être compris entre 0 et %(max)s."
+msgstr "Le nombre de box doit être compris entre 0 et %(max)s."
+
+#, python-format
+msgid ""
+"Impossible de passer à %(n)s box : box occupé(s) n° %(liste)s. Libérez-les "
+"d'abord."
+msgstr ""
+"Impossible de passer à %(n)s box : box occupé(s) n° %(liste)s. Libérez-les "
+"d'abord."
+
+#, python-format
+msgid "Nombre de box : %(a)s → %(n)s."
+msgstr "Nombre de box : %(a)s → %(n)s."
+
+#, python-format
+msgid ""
+"Le box n° %(b)s de la pit lane est occupé : libérez-le ou indiquez au moins "
+"%(b)s box."
+msgstr ""
+"Le box n° %(b)s de la pit lane est occupé : libérez-le ou indiquez au moins "
+"%(b)s box."
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge "
+": sécurité ; violet : organisation. Les véhicules de nos locations "
+"apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge "
+": sécurité ; violet : organisation. Les véhicules de nos locations "
+"apparaissent d'après les box attribués dans chaque location."
 
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"

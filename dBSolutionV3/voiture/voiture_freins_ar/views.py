@@ -169,15 +169,19 @@ def liste_freins_ar(request, societe_id=None):
             id=societe_id,
         )
 
-    freins_ar = VoitureFreinsAR.objects.filter(
-        societe=societe,
-    )
+    from voiture.voiture_freins_av.fabricants import filtrer_par_fabricant, marques_utilisees
+    tous = VoitureFreinsAR.objects.filter(societe=societe)
+    fabricant_id = request.GET.get("fabricant") or ""
+    freins_ar = filtrer_par_fabricant(tous, fabricant_id).prefetch_related(
+        "fabricants", "voitures_modeles__voiture_marque", "voitures_modeles__moteurs")
 
     return render(
         request,
         "voiture_freins_ar/freins_ar_list.html",
         {
             "freins_ar": freins_ar,
+            "marques": list(marques_utilisees(tous)),
+            "fabricant_id": fabricant_id,
         },
     )
     return render(request, "voiture_freins_ar/freins_ar_list.html", {

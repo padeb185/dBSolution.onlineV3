@@ -1,5 +1,6 @@
 import uuid
 from django.db import models
+from voiture.voiture_freins_av.fabricants import champ_fabricants, fabricants_effectifs
 from django.utils.translation import gettext_lazy as _
 from voiture.voiture_freins_av.models import MatiereFrein, TypeDisqueFrein, MatierePlaquetteFrein, TypeFrein
 
@@ -28,6 +29,8 @@ class VoitureFreinsAR(models.Model):
     type_frein = models.CharField(
         _("Type de frein"), max_length=10, choices=TypeFrein.choices, default=TypeFrein.DISQUE,
     )
+    # Un ou plusieurs constructeurs automobiles (filtre des listes et de « Lier des freins »)
+    fabricants = champ_fabricants()
     voitures_modeles = models.ManyToManyField(
         "voiture_modele.VoitureModele",
         related_name="freins_ar",
@@ -128,6 +131,11 @@ class VoitureFreinsAR(models.Model):
         verbose_name = "Voiture – Freins Arrière"
         verbose_name_plural = "Voitures – Freins Arrière"
 
+
+    @property
+    def fabricants_noms(self):
+        """Fabricants (fiche + marques des modèles équipés), triés."""
+        return fabricants_effectifs(self)
     def __str__(self):
         return self.libelle
 

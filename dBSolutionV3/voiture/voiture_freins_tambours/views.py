@@ -21,8 +21,13 @@ def _tambours(request):
 @never_cache
 @login_required
 def liste_tambours(request):
-    tambours = _tambours(request).prefetch_related("voitures_modeles__voiture_marque", "voitures_modeles__moteurs")
-    return render(request, "voiture_freins_tambours/tambours_list.html", {"tambours": tambours})
+    from voiture.voiture_freins_av.fabricants import filtrer_par_fabricant, marques_utilisees
+    tous = _tambours(request)
+    fabricant_id = request.GET.get("fabricant") or ""
+    tambours = filtrer_par_fabricant(tous, fabricant_id).prefetch_related(
+        "fabricants", "voitures_modeles__voiture_marque", "voitures_modeles__moteurs")
+    return render(request, "voiture_freins_tambours/tambours_list.html", {
+        "tambours": tambours, "marques": list(marques_utilisees(tous)), "fabricant_id": fabricant_id})
 
 
 @never_cache

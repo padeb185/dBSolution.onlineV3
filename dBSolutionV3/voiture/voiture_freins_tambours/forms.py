@@ -15,7 +15,7 @@ EXEMPLES = {
 
 
 class VoitureFreinsTambourForm(ModelesEquipesMixin, forms.ModelForm):
-    ORDRE_DEBUT = ["designation", "essieu", "constructeur", "voitures_modeles"]
+    ORDRE_DEBUT = ["designation", "essieu", "fabricants", "constructeur", "voitures_modeles"]
 
     class Meta:
         model = VoitureFreinsTambour
@@ -36,7 +36,7 @@ class VoitureFreinsTambourForm(ModelesEquipesMixin, forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.configurer_modeles()
         for nom, champ in self.fields.items():
-            if nom in ("voitures_modeles", "constructeur"):
+            if nom in ("voitures_modeles", "constructeur", "fabricants"):
                 continue
             champ.widget.attrs.setdefault("class", "border rounded px-3 py-2 w-full text-sm")
             if EXEMPLES.get(nom):

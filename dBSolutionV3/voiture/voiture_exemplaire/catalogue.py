@@ -117,6 +117,17 @@ def filtre_vehicule(exemplaire, type_composant, qs):
     (du plus précis au plus large). Retourne (queryset, [critères appliqués]).
     """
     modele = exemplaire.voiture_modele
+    if type_composant in ("frein", "frein_ar"):
+        # Freins : systèmes du constructeur du véhicule (fabricants de la fiche ou modèles équipés) ;
+        # aucun système pour ce constructeur → tout le catalogue
+        from voiture.voiture_freins_av.fabricants import filtrer_par_fabricant
+        marque_id = getattr(exemplaire, "voiture_marque_id", None) or (modele.voiture_marque_id if modele else None)
+        if marque_id:
+            filtre = filtrer_par_fabricant(qs, marque_id)
+            if filtre.exists():
+                marque = getattr(exemplaire, "voiture_marque", None) or (modele.voiture_marque if modele else "")
+                return filtre, [str(marque)]
+        return qs, []
     if type_composant not in ("moteur", "boite", "embrayage") or modele is None:
         return qs, []
     from django.db.models import Q

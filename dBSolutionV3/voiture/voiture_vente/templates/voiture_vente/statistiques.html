@@ -105,7 +105,7 @@
                         <tr class="vv-ligne-clic" onclick="window.location='{% url 'voiture_vente:detail' v.pk %}'">
                             <td class="font-mono">{{ v.numero|default:"—" }}</td>
                             <td>{{ v.date_vente|date:"d/m/Y" }}</td>
-                            <td>{{ v.exemplaire.voiture_marque }} {{ v.exemplaire.voiture_modele.nom_modele }} <span class="text-gray-500 text-xs">{{ v.exemplaire.immatriculation }}</span></td>
+                            <td><div class="flex flex-wrap items-center gap-2"><span>{{ v.exemplaire.voiture_marque }} {{ v.exemplaire.voiture_modele.nom_modele }}</span>{% if v.exemplaire.immatriculation %}{% include "maintenance/partials/plaque.html" with exemplaire=v.exemplaire taille="petite" %}{% endif %}</div></td>
                             <td class="num">{{ v.prix_htva|floatformat:"2g" }} €</td>
                             <td class="num">{% if b.valeur_estimee is not None %}{{ b.valeur_estimee|floatformat:"2g" }} €{% else %}—{% endif %}</td>
                             <td class="num {% if b.ecart_estimation >= 0 %}vv-pos{% else %}vv-neg{% endif %}">{% if b.ecart_estimation is not None %}{{ b.ecart_estimation|floatformat:"2g" }} €{% else %}—{% endif %}</td>

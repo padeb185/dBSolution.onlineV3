@@ -1126,7 +1126,7 @@ class LocationBox(models.Model):
     location = models.ForeignKey(Location, on_delete=models.CASCADE, related_name="boxes",
                                  verbose_name=_("Location"))
     numero = models.PositiveSmallIntegerField(
-        validators=[MinValueValidator(1), MaxValueValidator(100)],
+        validators=[MinValueValidator(1), MaxValueValidator(200)],
         verbose_name=_("Numéro du box"),
     )
     pit_lane = models.PositiveSmallIntegerField(choices=PitLane.choices, default=PitLane.PIT_LANE_1,
@@ -1363,6 +1363,9 @@ class SensCircuit(models.TextChoices):
     ANTI_HORAIRE = "anti_horaire", _("Sens anti-horaire")
 
 
+MAX_BOX = 200   # nombre maximal de box d'une pit lane
+
+
 class Trackday(models.Model):
     """Journée(s) circuit : chaque véhicule engagé est une location (vente, facture, vendeur)."""
 
@@ -1375,7 +1378,7 @@ class Trackday(models.Model):
     date_fin = models.DateField(_("Date de fin"), null=True, blank=True, help_text=_("Vide : une seule journée."))
     organisateur = models.CharField(_("Organisateur"), max_length=120, blank=True)
     nombre_box = models.PositiveSmallIntegerField(
-        _("Nombre de box disponibles"), default=10, validators=[MaxValueValidator(100)],
+        _("Nombre de box disponibles"), default=10, validators=[MaxValueValidator(MAX_BOX)],
         help_text=_("Les box des locations du Trackday sont numérotés de 1 à ce nombre."),
     )
     places_vehicules = models.PositiveSmallIntegerField(
@@ -1519,13 +1522,22 @@ class Trackday(models.Model):
         }
 
 
+class UsageBox(models.TextChoices):
+    EQUIPE = "EQUIPE", _("Équipe / team")
+    CATERING = "CATERING", _("Catering")
+    SECURITE = "SECURITE", _("Sécurité / secours")
+    ORGANISATION = "ORGANISATION", _("Organisation")
+    AUTRE = "AUTRE", _("Autre")
+
+
 class BoxPitLane(models.Model):
-    """Occupant d'un box de la pit lane d'un Trackday (société, team) : autres équipes ou nos propres box."""
+    """Occupant d'un box de la pit lane d'un Trackday : équipe, catering, sécurité, organisation (avec l'entreprise)."""
     trackday = models.ForeignKey(Trackday, on_delete=models.CASCADE, related_name="boxes_pit_lane")
     pit_lane = models.PositiveSmallIntegerField(_("Pit Lane"), choices=PitLane.choices, default=PitLane.PIT_LANE_1)
     numero = models.PositiveSmallIntegerField(_("Numéro du box"),
-                                              validators=[MinValueValidator(1), MaxValueValidator(100)])
-    societe = models.CharField(_("Société"), max_length=120, blank=True)
+                                              validators=[MinValueValidator(1), MaxValueValidator(MAX_BOX)])
+    usage = models.CharField(_("Utilisation du box"), max_length=12, choices=UsageBox.choices, default=UsageBox.EQUIPE)
+    societe = models.CharField(_("Entreprise"), max_length=120, blank=True)
     team = models.CharField(_("Team"), max_length=120, blank=True)
     remarque = models.CharField(_("Remarque"), max_length=120, blank=True)
     modifie_le = models.DateTimeField(auto_now=True)
@@ -1538,7 +1550,11 @@ class BoxPitLane(models.Model):
                                                name="box_pit_lane_unique")]
 
     def __str__(self):
-        return f"{self.trackday} – {self.numero} : {self.team or self.societe}"
+        return f"{self.trackday} – {self.numero} : {self.team or self.societe or self.get_usage_display()}"
+
+    @property
+    def icone(self):
+        return {"CATERING": "🍽", "SECURITE": "🚑", "ORGANISATION": "📋", "AUTRE": "•"}.get(self.usage, "")
 
 
 class CategorieCoutTrackday(models.TextChoices):
