@@ -138,6 +138,8 @@ SHARED_APPS = (
 
     'adresse',
     'societe',
+    # Licences du logiciel web : tarif, facturation Stripe, rappels (schéma public : webhook sans tenant)
+    'licence',
 
     # Monitoring serveur (trafic par tenant, mesures du serveur) – schéma public
     'monitoring',
@@ -503,6 +505,8 @@ MIDDLEWARE = [
     "utilisateurs.middleware.TOTPRequiredMiddleware",
     # Modules désactivés pour le tenant (Societe.modules) : URL refusées
     "dBSolutionV3.middleware.modules_tenant.ModulesTenantMiddleware",
+    # Licence non payée après le délai de grâce : lecture seule (licence/middleware.py)
+    "licence.middleware.LicenceLectureSeuleMiddleware",
     # Comptes particuliers : application uniquement (pas d'accès aux pages web)
     "particulier.middleware.ParticulierWebMiddleware",
     # Codes OEM / EAN des lignes de pièces des interventions → pièces utilisées (stock)
@@ -535,6 +539,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'core.context_processors.pays_tenant',
                 'core.context_processors.modules_tenant',
+                'licence.context_processors.licence_tenant',
                 'notifications.context_processors.notifications',
             ],
         },
@@ -707,3 +712,15 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
 }
+
+
+# ------------------------------------------------------------------------------
+# LICENCES DU LOGICIEL WEB (facturation Stripe) – voir licence/
+# ------------------------------------------------------------------------------
+# Clé secrète Stripe (sk_test_… / sk_live_…) et secret du webhook (whsec_…) ; vides : paiement en ligne désactivé.
+# Webhook à déclarer chez Stripe : <SITE_URL>/api/stripe/webhook/ (événements checkout.session.completed,
+# invoice.paid, invoice.payment_failed, invoice.finalized, customer.subscription.created / updated / deleted).
+STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY", default="")
+STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET", default="")
+# Pays du vendeur (TVA des licences : taux normal de ce pays, autoliquidation UE, hors champ hors UE)
+LICENCE_PAYS_VENDEUR = env("LICENCE_PAYS_VENDEUR", default="BE")

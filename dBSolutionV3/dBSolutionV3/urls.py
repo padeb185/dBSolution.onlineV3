@@ -10,6 +10,7 @@ from voiture.voiture_exemplaire.views import voiture_exemplaire_detail
 from utilisateurs.views import connexion_globale_view
 from utilisateurs.views_connexion import verifier_identifiants
 from utilisateurs import views_mot_de_passe as mdp
+from licence.views import webhook as licence_webhook
 
 
 # Handler 404 personnalisé
@@ -42,6 +43,8 @@ handler500 = custom_500
 
 urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
+    # Webhook Stripe (licences du logiciel) : hors préfixe de langue, sans tenant
+    path("api/stripe/webhook/", licence_webhook, name="stripe_webhook"),
     # API de l'application particuliers (Flutter) – jeton, sans session ni préfixe de langue
     path("api/v1/", include(("particulier.api.urls", "api_particulier"), namespace="api_particulier")),
 ]
@@ -70,6 +73,7 @@ urlpatterns += i18n_patterns(
     # Monitoring serveur (superadministrateurs)
     path("monitoring/", include(("monitoring.urls", "monitoring"), namespace="monitoring")),
     path("notifications/", include(("notifications.urls", "notifications"), namespace="notifications")),
+    path("licence/", include(("licence.urls", "licence"), namespace="licence")),
 
     path(
         "utilisateurs/",
