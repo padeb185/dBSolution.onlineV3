@@ -52,7 +52,7 @@
 
 
     <!-- Formulaire -->
-    <form method="post" class="space-y-4">
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
         {% csrf_token %}
 
         <h2 class="text-lg font-semibold mb-2">{% trans "Assurance" %}</h2>
@@ -62,6 +62,11 @@
                 {{ field|add_class:"input" }}
                 {% if field.name == "voiture_exemplaire" %}
                     {% include "maintenance/partials/apercu_vehicule_select.html" with field=field %}
+                {% endif %}
+                {% if field.name == "document_pdf" %}
+                    {% include "assurance_police/_lecture_document.html" with champ="document_pdf" type_doc="police" %}
+                {% elif field.name == "carte_verte" %}
+                    {% include "assurance_police/_lecture_document.html" with champ="carte_verte" type_doc="carte_verte" %}
                 {% endif %}
                 {% if field.errors %}
                     <p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>

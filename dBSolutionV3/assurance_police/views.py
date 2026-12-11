@@ -95,7 +95,7 @@ class AssurancePoliceListView(ListView):
 def ajouter_assurance_all(request):
     tenant = request.user.societe  # si tu utilises tenant
     if request.method == "POST":
-        form_assurance_police = AssurancePoliceForm(request.POST)
+        form_assurance_police = AssurancePoliceForm(request.POST, request.FILES)
         if form_assurance_police.is_valid():
             assurance_police = form_assurance_police.save(commit=False)
 
@@ -280,3 +280,74 @@ def document_pdf_view(request, pk):
     reponse["Content-Security-Policy"] = "default-src 'none'; sandbox"
     reponse["Cache-Control"] = "private, no-store"
     return reponse
+
+
+@never_cache
+@login_required
+def carte_verte_view(request, pk):
+    """Carte verte d'une police : servie uniquement aux utilisateurs connectés de la société."""
+    from django.http import FileResponse, Http404
+    from .lecture import type_media
+
+    police = get_object_or_404(AssurancePolice, pk=pk)
+    if not police.carte_verte:
+        raise Http404
+    try:
+        fichier = police.carte_verte.open("rb")
+        debut = fichier.read(16)
+        fichier.seek(0)
+    except (FileNotFoundError, OSError):
+        raise Http404
+    media = type_media(debut) or "application/octet-stream"
+    ext = {"application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}.get(media, "bin")
+    nom = f"carte_verte_{police.numero_contrat or police.pk}.{ext}".replace(" ", "_").replace('"', "")
+    reponse = FileResponse(fichier, content_type=media, as_attachment=False, filename=nom)
+    reponse["X-Content-Type-Options"] = "nosniff"
+    reponse["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; sandbox"
+    reponse["Cache-Control"] = "private, no-store"
+    return reponse
+
+
+@login_required
+def lire_document(request):
+    """
+    Lecture d'une police ou d'une carte verte (PDF ou photo) : renvoie les valeurs à mettre dans le
+    formulaire (rien n'est enregistré). Voir assurance_police/lecture.py.
+    """
+    from django.http import JsonResponse
+    from . import lecture
+    if request.method != "POST":
+        return JsonResponse({"error": _("Méthode non autorisée.")}, status=405)
+    fichier = request.FILES.get("fichier")
+    if not fichier:
+        return JsonResponse({"error": _("Aucun fichier reçu.")}, status=400)
+    if not lecture.disponible():
+        return JsonResponse({"error": _("La lecture automatique n'est pas configurée (clé de l'API Claude "
+                                        "manquante). Remplissez le formulaire à la main.")}, status=503)
+    if fichier.size > lecture.TAILLE_MAX:
+        return JsonResponse({"error": _("Le fichier dépasse la taille maximale de 10 Mo.")}, status=400)
+    type_doc = "carte_verte" if request.POST.get("type") == "carte_verte" else "police"
+    try:
+        res = lecture.lire(fichier.read(), type_doc)
+    except lecture.LectureImpossible as e:
+        messages_erreur = {
+            "format": _("Formats acceptés : PDF, JPEG, PNG ou WebP."),
+            "taille": _("Le fichier dépasse la taille maximale de 10 Mo."),
+        }
+        return JsonResponse({"error": messages_erreur.get(str(e), _("Le document n'a pas pu être lu. "
+                                                                     "Réessayez ou remplissez à la main."))},
+                            status=400 if str(e) in messages_erreur else 502)
+    corresp = lecture.correspondances(res, getattr(request.user, "societe", None))
+    champs = {k: res[k] for k in ("numero_contrat", "date_debut", "date_fin", "prime_annuelle", "prime_mensuelle",
+                                  "franchise", "franchise_detail", "type_couverture", "bonus_malus",
+                                  "frequence_paiement", "mode_paiement", "carte_verte_numero", "carte_verte_debut",
+                                  "carte_verte_fin") if res.get(k)}
+    if type_doc == "carte_verte":
+        champs = {k: v for k, v in champs.items() if k.startswith("carte_verte") or k == "numero_contrat"}
+    champs.update({k: v for k, v in corresp.items() if v})
+    resume = res.get("texte", "")
+    if res.get("compagnie") and not corresp.get("assurance"):
+        resume = (_("Assureur « %(nom)s » absent de vos assureurs : ajoutez-le ou choisissez-le dans la liste.")
+                  % {"nom": res["compagnie"]})
+    return JsonResponse({"champs": champs, "resume": resume, "brut": res})
+

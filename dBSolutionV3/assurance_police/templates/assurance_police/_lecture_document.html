@@ -1,0 +1,61 @@
+{% load i18n %}
+{# Bouton « Lire le document » sous un champ fichier (police ou carte verte) : remplit le formulaire. #}
+{# Paramètres : champ (nom du champ fichier), type_doc ("police" ou "carte_verte") #}
+<div class="mt-2 flex flex-wrap items-center gap-3" data-lecture-doc="{{ champ }}" data-type="{{ type_doc }}">
+    <button type="button" class="px-3 py-2 rounded bg-indigo-700 text-white hover:bg-indigo-500 text-sm lecture-doc-btn">
+        {% if type_doc == "carte_verte" %}{% trans "Lire la carte verte et remplir" %}{% else %}{% trans "Lire le PDF et remplir le formulaire" %}{% endif %}
+    </button>
+    <span class="text-sm text-gray-600 lecture-doc-etat"></span>
+</div>
+{% if not lecture_script_inclus %}
+<script>
+(function () {
+    if (window.__lectureDocument) return;
+    window.__lectureDocument = true;
+    const URL = "{% url 'assurance_police:lire_document' %}";
+    const T = {
+        choisir: "{{ _('Choisissez d’abord le fichier (PDF ou photo).')|escapejs }}",
+        lecture: "{{ _('Lecture du document…')|escapejs }}",
+        rempli: "{{ _('Champs remplis : %(n)s. Vérifiez les valeurs avant d’enregistrer.')|escapejs }}",
+        rien: "{{ _('Aucune information reconnue dans ce document.')|escapejs }}",
+        erreur: "{{ _('Lecture impossible.')|escapejs }}",
+    };
+    function cookie(nom) {
+        const m = document.cookie.match(new RegExp("(?:^|; )" + nom + "=([^;]*)"));
+        return m ? decodeURIComponent(m[1]) : "";
+    }
+    function remplir(nom, valeur) {
+        const el = document.getElementById("id_" + nom);
+        if (!el || valeur === "" || valeur === null || valeur === undefined) return false;
+        if (el.tagName === "SELECT" && !Array.from(el.options).some(o => o.value === String(valeur))) return false;
+        el.value = valeur;
+        el.dispatchEvent(new Event("change", {bubbles: true}));
+        el.style.backgroundColor = "#eef2ff";
+        return true;
+    }
+    document.addEventListener("click", function (ev) {
+        const btn = ev.target.closest(".lecture-doc-btn");
+        if (!btn) return;
+        const bloc = btn.closest("[data-lecture-doc]");
+        const etat = bloc.querySelector(".lecture-doc-etat");
+        const input = document.getElementById("id_" + bloc.dataset.lectureDoc);
+        if (!input || !input.files || !input.files.length) { etat.textContent = T.choisir; return; }
+        const donnees = new FormData();
+        donnees.append("fichier", input.files[0]);
+        donnees.append("type", bloc.dataset.type);
+        btn.disabled = true; etat.textContent = T.lecture;
+        fetch(URL, {method: "POST", body: donnees, credentials: "same-origin",
+                    headers: {"X-CSRFToken": cookie("csrftoken"), "X-Requested-With": "XMLHttpRequest"}})
+            .then(r => r.json().then(d => ({ok: r.ok, d: d})))
+            .then(function (rep) {
+                if (!rep.ok) { etat.textContent = rep.d.error || T.erreur; return; }
+                let n = 0;
+                Object.entries(rep.d.champs || {}).forEach(([nom, v]) => { if (remplir(nom, v)) n++; });
+                etat.textContent = n ? T.rempli.replace("%(n)s", n) + (rep.d.resume ? " — " + rep.d.resume : "") : T.rien;
+            })
+            .catch(() => { etat.textContent = T.erreur; })
+            .finally(() => { btn.disabled = false; });
+    });
+})();
+</script>
+{% endif %}

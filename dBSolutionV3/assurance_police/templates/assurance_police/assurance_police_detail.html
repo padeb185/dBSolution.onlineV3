@@ -60,6 +60,27 @@
                 <strong>{% trans "Prime annuelle" %} :</strong>
                 {{ assurance_police.prime_annuelle }}
             </p>
+            {% if assurance_police.franchise is not None or assurance_police.franchise_detail %}
+            <p>
+                <strong>{% trans "Franchise" %} :</strong>
+                {% if assurance_police.franchise is not None %}{{ assurance_police.franchise }} €{% endif %}
+                {% if assurance_police.franchise_detail %}<span class="text-gray-600">({{ assurance_police.franchise_detail }})</span>{% endif %}
+            </p>
+            {% endif %}
+            {% if assurance_police.carte_verte or assurance_police.carte_verte_fin or assurance_police.carte_verte_numero %}
+            <p>
+                <strong>{% trans "Carte verte" %} :</strong>
+                {% if assurance_police.carte_verte_numero %}{{ assurance_police.carte_verte_numero }}{% endif %}
+                {% if assurance_police.carte_verte_debut or assurance_police.carte_verte_fin %}
+                    — {{ assurance_police.carte_verte_debut|date:"SHORT_DATE_FORMAT" }} → {{ assurance_police.carte_verte_fin|date:"SHORT_DATE_FORMAT" }}
+                {% endif %}
+                {% if assurance_police.carte_verte_expiree %}<span class="text-red-700 font-semibold">{% trans "expirée" %}</span>
+                {% elif assurance_police.carte_verte_expire_bientot %}<span class="text-orange-700 font-semibold">{% trans "expire bientôt" %}</span>{% endif %}
+                {% if assurance_police.carte_verte %}
+                    · <a href="{% url 'assurance_police:carte_verte' assurance_police.pk %}" target="_blank" rel="noopener" class="text-blue-700 underline">{% trans "Voir la carte verte" %}</a>
+                {% endif %}
+            </p>
+            {% endif %}
         </div>
 
         <!-- Peppol -->

@@ -94078,6 +94078,83 @@ msgstr ""
 "X axis: hole 1 = furthest forward position; Y axis: hole 1 = lowest "
 "position. The number of holes on the mount lets “3 / 7” be shown."
 
+msgid "Détail des franchises"
+msgstr "Deductible details"
+
+msgid ""
+"Ex. 10 % des dégâts, minimum 250 €, maximum 1 250 € ; franchise vol, bris de"
+" vitre…"
+msgstr ""
+"E.g. 10% of the damage, minimum €250, maximum €1,250; theft, glass breakage "
+"deductible…"
+
+msgid "Carte verte (PDF ou photo)"
+msgstr "Green card (PDF or photo)"
+
+msgid "Numéro de la carte verte"
+msgstr "Green card number"
+
+msgid "Carte verte valable du"
+msgstr "Green card valid from"
+
+msgid "Carte verte valable jusqu'au"
+msgstr "Green card valid until"
+
+msgid "Formats acceptés : PDF, JPEG, PNG ou WebP."
+msgstr "Accepted formats: PDF, JPEG, PNG or WebP."
+
+msgid "Aucun fichier reçu."
+msgstr "No file received."
+
+msgid ""
+"La lecture automatique n'est pas configurée (clé de l'API Claude manquante)."
+" Remplissez le formulaire à la main."
+msgstr ""
+"Automatic reading is not configured (Claude API key missing). Fill in the "
+"form manually."
+
+msgid "Le document n'a pas pu être lu. Réessayez ou remplissez à la main."
+msgstr "The document could not be read. Try again or fill in manually."
+
+#, python-format
+msgid ""
+"Assureur « %(nom)s » absent de vos assureurs : ajoutez-le ou choisissez-le "
+"dans la liste."
+msgstr ""
+"Insurer “%(nom)s” is not among your insurers: add it or choose it from the "
+"list."
+
+msgid "Lire la carte verte et remplir"
+msgstr "Read the green card and fill in"
+
+msgid "Lire le PDF et remplir le formulaire"
+msgstr "Read the PDF and fill in the form"
+
+msgid "Choisissez d’abord le fichier (PDF ou photo)."
+msgstr "First choose the file (PDF or photo)."
+
+msgid "Lecture du document…"
+msgstr "Reading the document…"
+
+#, python-format
+msgid "Champs remplis : %(n)s. Vérifiez les valeurs avant d’enregistrer."
+msgstr "Fields filled: %(n)s. Check the values before saving."
+
+msgid "Aucune information reconnue dans ce document."
+msgstr "No information recognised in this document."
+
+msgid "Lecture impossible."
+msgstr "Reading failed."
+
+msgid "Carte verte"
+msgstr "Green card"
+
+msgid "expire bientôt"
+msgstr "expires soon"
+
+msgid "Voir la carte verte"
+msgstr "View green card"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

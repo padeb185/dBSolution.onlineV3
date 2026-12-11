@@ -94447,6 +94447,84 @@ msgstr ""
 "Eje X: agujero 1 = posición más adelantada; eje Y: agujero 1 = posición más "
 "baja. El número de agujeros del soporte permite mostrar «3 / 7»."
 
+msgid "Détail des franchises"
+msgstr "Detalle de las franquicias"
+
+msgid ""
+"Ex. 10 % des dégâts, minimum 250 €, maximum 1 250 € ; franchise vol, bris de"
+" vitre…"
+msgstr ""
+"P. ej. 10 % de los daños, mínimo 250 €, máximo 1 250 €; franquicia robo, "
+"rotura de lunas…"
+
+msgid "Carte verte (PDF ou photo)"
+msgstr "Carta verde (PDF o foto)"
+
+msgid "Numéro de la carte verte"
+msgstr "Número de la carta verde"
+
+msgid "Carte verte valable du"
+msgstr "Carta verde válida desde"
+
+msgid "Carte verte valable jusqu'au"
+msgstr "Carta verde válida hasta"
+
+msgid "Formats acceptés : PDF, JPEG, PNG ou WebP."
+msgstr "Formatos aceptados: PDF, JPEG, PNG o WebP."
+
+msgid "Aucun fichier reçu."
+msgstr "No se ha recibido ningún archivo."
+
+msgid ""
+"La lecture automatique n'est pas configurée (clé de l'API Claude manquante)."
+" Remplissez le formulaire à la main."
+msgstr ""
+"La lectura automática no está configurada (falta la clave de la API de "
+"Claude). Rellene el formulario a mano."
+
+msgid "Le document n'a pas pu être lu. Réessayez ou remplissez à la main."
+msgstr ""
+"No se ha podido leer el documento. Vuelva a intentarlo o rellénelo a mano."
+
+#, python-format
+msgid ""
+"Assureur « %(nom)s » absent de vos assureurs : ajoutez-le ou choisissez-le "
+"dans la liste."
+msgstr ""
+"La aseguradora «%(nom)s» no figura entre sus aseguradoras: añádala o elíjala"
+" en la lista."
+
+msgid "Lire la carte verte et remplir"
+msgstr "Leer la carta verde y rellenar"
+
+msgid "Lire le PDF et remplir le formulaire"
+msgstr "Leer el PDF y rellenar el formulario"
+
+msgid "Choisissez d’abord le fichier (PDF ou photo)."
+msgstr "Elija primero el archivo (PDF o foto)."
+
+msgid "Lecture du document…"
+msgstr "Leyendo el documento…"
+
+#, python-format
+msgid "Champs remplis : %(n)s. Vérifiez les valeurs avant d’enregistrer."
+msgstr "Campos rellenados: %(n)s. Compruebe los valores antes de guardar."
+
+msgid "Aucune information reconnue dans ce document."
+msgstr "No se ha reconocido ninguna información en este documento."
+
+msgid "Lecture impossible."
+msgstr "Lectura imposible."
+
+msgid "Carte verte"
+msgstr "Carta verde"
+
+msgid "expire bientôt"
+msgstr "caduca pronto"
+
+msgid "Voir la carte verte"
+msgstr "Ver la carta verde"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

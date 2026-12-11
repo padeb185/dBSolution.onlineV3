@@ -111,6 +111,12 @@ class AssurancePoliceForm(forms.ModelForm):
                 'class': 'border rounded px-4 py-2 w-full',
                 'rows': 5,
             }),
+            'carte_verte': forms.FileInput(attrs={
+                'class': 'border rounded px-4 py-2 w-full bg-white',
+                'accept': 'application/pdf,image/jpeg,image/png,image/webp',
+            }),
+            'carte_verte_debut': forms.DateInput(attrs={'type': 'date'}, format="%Y-%m-%d"),
+            'carte_verte_fin': forms.DateInput(attrs={'type': 'date'}, format="%Y-%m-%d"),
         }
 
     TAILLE_MAX_PDF = 10 * 1024 * 1024  # 10 Mo
@@ -141,6 +147,21 @@ class AssurancePoliceForm(forms.ModelForm):
         fichier.seek(0)
         if debut != b"%PDF-":
             raise forms.ValidationError(_t("Le fichier n'est pas un PDF valide."))
+        return fichier
+
+    def clean_carte_verte(self):
+        """PDF ou photo (JPEG, PNG, WebP) de 10 Mo maximum, reconnus à leur contenu."""
+        from django.utils.translation import gettext as _t
+        from .lecture import type_media
+        fichier = self.cleaned_data.get("carte_verte")
+        if not fichier or not hasattr(fichier, "read") or getattr(fichier, "_committed", False):
+            return fichier
+        if getattr(fichier, "size", 0) > self.TAILLE_MAX_PDF:
+            raise forms.ValidationError(_t("Le fichier dépasse la taille maximale de 10 Mo."))
+        debut = fichier.read(16)
+        fichier.seek(0)
+        if not type_media(debut):
+            raise forms.ValidationError(_t("Formats acceptés : PDF, JPEG, PNG ou WebP."))
         return fichier
 
     def clean(self):

@@ -7,7 +7,7 @@ from .views import (
     dashboard_assurances, delete_assurance_police_view, document_pdf_view,
 )
 
-from . import views_sinistre
+from . import views, views_sinistre
 
 app_name = 'assurance_police'
 
@@ -29,6 +29,8 @@ urlpatterns = [
 
     path("<uuid:pk>/supprimer/", delete_assurance_police_view, name="delete_assurance_police"),
     path("<uuid:pk>/document.pdf", document_pdf_view, name="document_pdf"),
+    path("<uuid:pk>/carte-verte/", views.carte_verte_view, name="carte_verte"),
+    path("lire-document/", views.lire_document, name="lire_document"),
 
     # Sinistres
     path("sinistres/", views_sinistre.sinistre_liste, name="sinistre_liste"),

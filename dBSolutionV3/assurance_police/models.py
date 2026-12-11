@@ -18,6 +18,17 @@ def chemin_document_police(instance, filename):
     schema = getattr(connection, "schema_name", "") or "public"
     return f"prive/assurances/polices/{schema}/{uuid.uuid4().hex}.pdf"
 
+def chemin_carte_verte(instance, filename):
+    """Carte verte : même rangement privé que le PDF de la police (servie par une vue protégée)."""
+    import os
+    import uuid
+    from django.db import connection
+    schema = getattr(connection, "schema_name", "") or "public"
+    ext = os.path.splitext(filename or "")[1].lower()
+    ext = ext if ext in (".pdf", ".jpg", ".jpeg", ".png", ".webp") else ".pdf"
+    return f"prive/assurances/cartes_vertes/{schema}/{uuid.uuid4().hex}{ext}"
+
+
 class AssurancePolice(models.Model):
     FREQUENCE_CHOICES = [
         ('mensuel', _('Mensuel')),
@@ -90,6 +101,10 @@ class AssurancePolice(models.Model):
         null=True, blank=True
     )
 
+    franchise_detail = models.CharField(
+        _("Détail des franchises"), max_length=255, blank=True, default="",
+        help_text=_("Ex. 10 % des dégâts, minimum 250 €, maximum 1 250 € ; franchise vol, bris de vitre…"))
+
     type_couverture = models.CharField(
         max_length=20,
         choices=TYPE_COUVERTURE_CHOICES,
@@ -126,6 +141,13 @@ class AssurancePolice(models.Model):
         blank=True
     )
 
+    # Carte verte (certificat international d'assurance)
+    carte_verte = models.FileField(_("Carte verte (PDF ou photo)"), upload_to=chemin_carte_verte, null=True,
+                                   blank=True)
+    carte_verte_numero = models.CharField(_("Numéro de la carte verte"), max_length=60, blank=True, default="")
+    carte_verte_debut = models.DateField(_("Carte verte valable du"), null=True, blank=True)
+    carte_verte_fin = models.DateField(_("Carte verte valable jusqu'au"), null=True, blank=True)
+
     actif = models.BooleanField(default=True)
 
     remarques = models.TextField(null=True, blank=True)
@@ -153,6 +175,17 @@ class AssurancePolice(models.Model):
         if not self.date_fin:
             return False
         return timezone.now().date() <= self.date_fin <= timezone.now().date() + timezone.timedelta(days=30)
+
+    @property
+    def carte_verte_expiree(self):
+        return bool(self.carte_verte_fin and self.carte_verte_fin < timezone.now().date())
+
+    @property
+    def carte_verte_expire_bientot(self):
+        if not self.carte_verte_fin:
+            return False
+        aujourd_hui = timezone.now().date()
+        return aujourd_hui <= self.carte_verte_fin <= aujourd_hui + timezone.timedelta(days=30)
 
     @staticmethod
     def cout_total_annuel():

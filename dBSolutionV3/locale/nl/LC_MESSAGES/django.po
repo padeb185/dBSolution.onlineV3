@@ -94494,6 +94494,84 @@ msgstr ""
 "X-as: gat 1 = meest naar voren; Y-as: gat 1 = laagste positie. Met het "
 "aantal gaten van de steun wordt „3 / 7” getoond."
 
+msgid "Détail des franchises"
+msgstr "Details van de vrijstellingen"
+
+msgid ""
+"Ex. 10 % des dégâts, minimum 250 €, maximum 1 250 € ; franchise vol, bris de"
+" vitre…"
+msgstr ""
+"Bv. 10 % van de schade, minimum 250 €, maximum 1 250 €; vrijstelling "
+"diefstal, glasbreuk…"
+
+msgid "Carte verte (PDF ou photo)"
+msgstr "Groene kaart (pdf of foto)"
+
+msgid "Numéro de la carte verte"
+msgstr "Nummer van de groene kaart"
+
+msgid "Carte verte valable du"
+msgstr "Groene kaart geldig van"
+
+msgid "Carte verte valable jusqu'au"
+msgstr "Groene kaart geldig tot"
+
+msgid "Formats acceptés : PDF, JPEG, PNG ou WebP."
+msgstr "Aanvaarde formaten: pdf, JPEG, PNG of WebP."
+
+msgid "Aucun fichier reçu."
+msgstr "Geen bestand ontvangen."
+
+msgid ""
+"La lecture automatique n'est pas configurée (clé de l'API Claude manquante)."
+" Remplissez le formulaire à la main."
+msgstr ""
+"Automatisch lezen is niet ingesteld (Claude-API-sleutel ontbreekt). Vul het "
+"formulier handmatig in."
+
+msgid "Le document n'a pas pu être lu. Réessayez ou remplissez à la main."
+msgstr ""
+"Het document kon niet worden gelezen. Probeer opnieuw of vul handmatig in."
+
+#, python-format
+msgid ""
+"Assureur « %(nom)s » absent de vos assureurs : ajoutez-le ou choisissez-le "
+"dans la liste."
+msgstr ""
+"Verzekeraar „%(nom)s” staat niet bij uw verzekeraars: voeg hem toe of kies "
+"hem in de lijst."
+
+msgid "Lire la carte verte et remplir"
+msgstr "Groene kaart lezen en invullen"
+
+msgid "Lire le PDF et remplir le formulaire"
+msgstr "Pdf lezen en het formulier invullen"
+
+msgid "Choisissez d’abord le fichier (PDF ou photo)."
+msgstr "Kies eerst het bestand (pdf of foto)."
+
+msgid "Lecture du document…"
+msgstr "Document wordt gelezen…"
+
+#, python-format
+msgid "Champs remplis : %(n)s. Vérifiez les valeurs avant d’enregistrer."
+msgstr "Ingevulde velden: %(n)s. Controleer de waarden vóór het opslaan."
+
+msgid "Aucune information reconnue dans ce document."
+msgstr "Geen informatie herkend in dit document."
+
+msgid "Lecture impossible."
+msgstr "Lezen onmogelijk."
+
+msgid "Carte verte"
+msgstr "Groene kaart"
+
+msgid "expire bientôt"
+msgstr "verloopt binnenkort"
+
+msgid "Voir la carte verte"
+msgstr "Groene kaart bekijken"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

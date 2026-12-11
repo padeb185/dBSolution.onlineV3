@@ -94511,6 +94511,85 @@ msgstr ""
 "Άξονας X: οπή 1 = η πιο μπροστινή θέση· άξονας Y: οπή 1 = η χαμηλότερη θέση."
 " Ο αριθμός οπών της βάσης επιτρέπει την εμφάνιση «3 / 7»."
 
+msgid "Détail des franchises"
+msgstr "Λεπτομέρειες απαλλαγών"
+
+msgid ""
+"Ex. 10 % des dégâts, minimum 250 €, maximum 1 250 € ; franchise vol, bris de"
+" vitre…"
+msgstr ""
+"Π.χ. 10 % της ζημιάς, ελάχιστο 250 €, μέγιστο 1 250 €· απαλλαγή κλοπής, "
+"θραύσης κρυστάλλων…"
+
+msgid "Carte verte (PDF ou photo)"
+msgstr "Πράσινη κάρτα (PDF ή φωτογραφία)"
+
+msgid "Numéro de la carte verte"
+msgstr "Αριθμός πράσινης κάρτας"
+
+msgid "Carte verte valable du"
+msgstr "Πράσινη κάρτα ισχύει από"
+
+msgid "Carte verte valable jusqu'au"
+msgstr "Πράσινη κάρτα ισχύει έως"
+
+msgid "Formats acceptés : PDF, JPEG, PNG ou WebP."
+msgstr "Αποδεκτές μορφές: PDF, JPEG, PNG ή WebP."
+
+msgid "Aucun fichier reçu."
+msgstr "Δεν ελήφθη αρχείο."
+
+msgid ""
+"La lecture automatique n'est pas configurée (clé de l'API Claude manquante)."
+" Remplissez le formulaire à la main."
+msgstr ""
+"Η αυτόματη ανάγνωση δεν έχει ρυθμιστεί (λείπει το κλειδί API του Claude). "
+"Συμπληρώστε τη φόρμα χειροκίνητα."
+
+msgid "Le document n'a pas pu être lu. Réessayez ou remplissez à la main."
+msgstr ""
+"Το έγγραφο δεν ήταν δυνατό να διαβαστεί. Δοκιμάστε ξανά ή συμπληρώστε "
+"χειροκίνητα."
+
+#, python-format
+msgid ""
+"Assureur « %(nom)s » absent de vos assureurs : ajoutez-le ou choisissez-le "
+"dans la liste."
+msgstr ""
+"Ο ασφαλιστής «%(nom)s» δεν υπάρχει στους ασφαλιστές σας: προσθέστε τον ή "
+"επιλέξτε τον από τη λίστα."
+
+msgid "Lire la carte verte et remplir"
+msgstr "Ανάγνωση πράσινης κάρτας και συμπλήρωση"
+
+msgid "Lire le PDF et remplir le formulaire"
+msgstr "Ανάγνωση του PDF και συμπλήρωση της φόρμας"
+
+msgid "Choisissez d’abord le fichier (PDF ou photo)."
+msgstr "Επιλέξτε πρώτα το αρχείο (PDF ή φωτογραφία)."
+
+msgid "Lecture du document…"
+msgstr "Ανάγνωση του εγγράφου…"
+
+#, python-format
+msgid "Champs remplis : %(n)s. Vérifiez les valeurs avant d’enregistrer."
+msgstr "Συμπληρωμένα πεδία: %(n)s. Ελέγξτε τις τιμές πριν από την αποθήκευση."
+
+msgid "Aucune information reconnue dans ce document."
+msgstr "Δεν αναγνωρίστηκαν πληροφορίες σε αυτό το έγγραφο."
+
+msgid "Lecture impossible."
+msgstr "Αδύνατη η ανάγνωση."
+
+msgid "Carte verte"
+msgstr "Πράσινη κάρτα"
+
+msgid "expire bientôt"
+msgstr "λήγει σύντομα"
+
+msgid "Voir la carte verte"
+msgstr "Προβολή πράσινης κάρτας"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
