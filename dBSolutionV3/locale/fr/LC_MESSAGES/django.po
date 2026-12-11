@@ -90594,6 +90594,15 @@ msgstr "Tout le catalogue"
 msgid "Filtré sur le véhicule :"
 msgstr "Filtré sur le véhicule :"
 
+#: voiture/voiture_pneus/models.py
+msgid "Vide pour un pneu ancien sans série (ex. 125 R 15, 5.60-15)."
+msgstr "Vide pour un pneu ancien sans série (ex. 125 R 15, 5.60-15)."
+
+#: voiture/voiture_pneus/views.py
+#, python-format
+msgid "Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !"
+msgstr "Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !"
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

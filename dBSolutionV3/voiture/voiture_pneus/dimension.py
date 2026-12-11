@@ -1,0 +1,29 @@
+# -*- coding: utf-8 -*-
+"""
+Écriture d'une dimension de pneu, y compris les tailles anciennes (véhicules ancêtres) :
+
+    225/45 R17       moderne (largeur / série R jante en pouces) ; « ZR17 » si demandé (indice ZR)
+    125 R 15         radial sans série (hauteur vide), jante en pouces
+    125 R 400        radial sans série sur jante métrique (jante en mm : 2CV, DS, Traction…)
+    190/65 R390      TRX (série et jante en mm)
+    5.60-15          diagonal : hauteur vide et aucun indice (tables de charge), ou marquage « DIAGONAL »
+"""
+
+
+def est_diagonal(hauteur="", charge=None, vitesse=None, marquages=""):
+    if "DIAGONAL" in str(marquages or "").upper().replace(",", " ").split():
+        return True
+    # pneu ancien sans série et sans aucun indice : diagonal
+    return (not str(hauteur or "").strip() and charge is not None and vitesse is not None
+            and not str(charge).strip() and not str(vitesse).strip())
+
+
+def dimension(largeur, hauteur, jante, vitesse=None, charge=None, marquages="", zr=None):
+    l, h, j = (str(x or "").strip() for x in (largeur, hauteur, jante))
+    if zr is None:
+        zr = str(vitesse or "").strip().startswith("ZR")
+    if est_diagonal(h, charge, vitesse, marquages):
+        return f"{l}-{j}" if not h else f"{l}/{h}-{j}"
+    if not h:
+        return f"{l} R {j}"
+    return f"{l}/{h} {'ZR' if zr else 'R'}{j}"

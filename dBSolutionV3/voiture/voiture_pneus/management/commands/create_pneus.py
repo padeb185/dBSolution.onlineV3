@@ -117,7 +117,8 @@ class Command(BaseCommand):
             donnees = [d for d in donnees
                        if any(d["nom_type"].casefold() == g or d["nom_type"].casefold().startswith(g + " ")
                               for g in filtre)]       # « P Zero (PZ4) » inclut « P Zero (PZ4) Run Flat »
-        invalides = [d for d in donnees if d["indice_charge"] not in CHARGES or d["indice_vitesse"] not in VITESSES]
+        # indices vides admis : pneus diagonaux anciens (tables de charge, pas d'indice)
+        invalides = [d for d in donnees if d["indice_charge"] not in CHARGES | {""} or d["indice_vitesse"] not in VITESSES | {""}]
         donnees = [d for d in donnees if d not in invalides]
         if invalides:
             self.stdout.write(self.style.WARNING(

@@ -174,7 +174,8 @@ class VoiturePneus(models.Model):
 
 
     pneus_largeur = models.CharField(max_length=15, default="175", verbose_name=_("Largeur du pneu"))
-    pneus_hauteur = models.CharField(max_length=15, default="65", verbose_name=_("Hauteur du pneu"))
+    pneus_hauteur = models.CharField(max_length=15, default="65", blank=True, verbose_name=_("Hauteur du pneu"),
+                                     help_text=_("Vide pour un pneu ancien sans série (ex. 125 R 15, 5.60-15)."))
     pneus_jante = models.CharField(max_length=15,  default="15", verbose_name=_("Diamètre de la jante en pouces"))
 
 
@@ -197,12 +198,14 @@ class VoiturePneus(models.Model):
         max_length=10,
         choices=IndiceVitesse.choices,
         default=IndiceVitesse.T,
+        blank=True,
         verbose_name=_("Indice de vitesse")
     )
     indice_charge = models.CharField(
         max_length=10,
         choices=IndiceCharge.choices,
         default=IndiceCharge.H91,
+        blank=True,
         verbose_name=_("Indice de charge")
     )
 
@@ -257,7 +260,9 @@ class VoiturePneus(models.Model):
 
     @property
     def taille(self):
-        return f"{self.pneus_largeur}/{self.pneus_hauteur} R{self.pneus_jante}"
+        from .dimension import dimension
+        return dimension(self.pneus_largeur, self.pneus_hauteur, self.pneus_jante, self.indice_vitesse,
+                         self.indice_charge, zr=False)
 
     def __str__(self):
         return f"{self.get_manufacturier_display()} {self.taille} - {self.get_type_pneus_display()}"

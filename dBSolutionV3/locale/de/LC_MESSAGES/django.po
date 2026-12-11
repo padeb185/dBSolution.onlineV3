@@ -93925,6 +93925,18 @@ msgstr "Gesamter Katalog"
 msgid "Filtré sur le véhicule :"
 msgstr "Nach Fahrzeug gefiltert:"
 
+#: voiture/voiture_pneus/models.py
+msgid "Vide pour un pneu ancien sans série (ex. 125 R 15, 5.60-15)."
+msgstr ""
+"Leer lassen bei einem alten Reifen ohne Querschnittsverhältnis (z. B. 125 R "
+"15, 5.60-15)."
+
+#: voiture/voiture_pneus/views.py
+#, python-format
+msgid "Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !"
+msgstr ""
+"Der Reifen '%(manufacturier)s %(taille)s' wurde erfolgreich hinzugefügt!"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

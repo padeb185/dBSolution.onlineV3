@@ -43,14 +43,15 @@ class VoiturePneusForm(forms.ModelForm):
             # -------------------------
             # DIMENSIONS
             # -------------------------
-            "pneus_largeur": forms.NumberInput(attrs={
+            # texte : tailles anciennes « 5.60 » (diagonal en pouces), hauteur vide pour « 125 R 15 »
+            "pneus_largeur": forms.TextInput(attrs={
                 "class": "border rounded px-4 py-2 w-full",
-                "placeholder": "Ex: 205"
+                "placeholder": "Ex: 205 / 5.60"
             }),
 
-            "pneus_hauteur": forms.NumberInput(attrs={
+            "pneus_hauteur": forms.TextInput(attrs={
                 "class": "border rounded px-4 py-2 w-full",
-                "placeholder": "Ex: 55"
+                "placeholder": "Ex: 55 (vide : 125 R 15)"
             }),
 
             "pneus_jante": forms.NumberInput(attrs={
@@ -131,6 +132,11 @@ class VoiturePneusForm(forms.ModelForm):
             # « V (149 mph / 240 km/h) »
             self.fields["indice_vitesse"].choices = [(c, libelle_vitesse(c, mph=True))
                                                      for c, _l in VoiturePneus.IndiceVitesse.choices]
+        # pneus anciens : hauteur vide (sans série) et indices vides (diagonal) admis
+        self.fields["pneus_hauteur"].required = False
+        for nom in ("indice_vitesse", "indice_charge"):
+            self.fields[nom].required = False
+            self.fields[nom].choices = [("", "—")] + list(self.fields[nom].choices)
 
     def clean(self):
         cleaned = super().clean()
@@ -144,7 +150,7 @@ class VoiturePneusForm(forms.ModelForm):
                 else:
                     cleaned["pneus_largeur"], cleaned["pneus_hauteur"], cleaned["pneus_jante"] = \
                         d["largeur"], d["hauteur"], d["jante"]
-            for nom in ("pneus_largeur", "pneus_hauteur", "pneus_jante"):
+            for nom in ("pneus_largeur", "pneus_jante"):
                 if not cleaned.get(nom):
                     self.add_error(nom, _("Ce champ est obligatoire (ou remplissez la dimension US)."))
         # Prix modifié à la main : origine « saisi »

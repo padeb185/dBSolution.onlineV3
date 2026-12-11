@@ -1031,6 +1031,9 @@ def prix_indicatif(manufacturier, gamme, largeur, hauteur, jante):
         return {"prix": p.quantize(Decimal("1")), "mode": "releve", "source": SOURCE}
     if not (l.isdigit() and j.isdigit()):
         return None
+    if not 10 <= int(j) <= 30:
+        # jante métrique en mm (125 R 400, TRX 390…) : pas d'estimation à partir des diamètres en pouces
+        return None
     cat = categorie(marque)
     meme_dimension = _DIMENSIONS.get((cat, l, h, j))
     base = _MEDIANES.get((cat, j))

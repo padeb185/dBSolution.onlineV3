@@ -93881,6 +93881,15 @@ msgstr "Ολόκληρος ο κατάλογος"
 msgid "Filtré sur le véhicule :"
 msgstr "Φιλτραρισμένο στο όχημα:"
 
+#: voiture/voiture_pneus/models.py
+msgid "Vide pour un pneu ancien sans série (ex. 125 R 15, 5.60-15)."
+msgstr "Αφήστε κενό για παλιό ελαστικό χωρίς σειρά (π.χ. 125 R 15, 5.60-15)."
+
+#: voiture/voiture_pneus/views.py
+#, python-format
+msgid "Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !"
+msgstr "Το ελαστικό '%(manufacturier)s %(taille)s' προστέθηκε με επιτυχία!"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

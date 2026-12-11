@@ -17,8 +17,9 @@ from django.utils.safestring import mark_safe
 
 
 def taille_pneu(pneu):
-    vitesse = (pneu.indice_vitesse or "").strip()
-    return f"{pneu.pneus_largeur}/{pneu.pneus_hauteur} {'ZR' if vitesse.startswith('ZR') else 'R'}{pneu.pneus_jante}"
+    from .dimension import dimension
+    return dimension(pneu.pneus_largeur, pneu.pneus_hauteur, pneu.pneus_jante, pneu.indice_vitesse or "",
+                     pneu.indice_charge or "")
 
 
 def libelle_pneu(pneu):

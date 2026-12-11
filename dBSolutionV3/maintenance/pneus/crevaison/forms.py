@@ -17,7 +17,9 @@ def dimension_pneu(pneu):
         return ""
     vitesse = (pneu.indice_vitesse or "").strip()
     zr = vitesse.startswith("ZR")
-    taille = f"{pneu.pneus_largeur}/{pneu.pneus_hauteur} {'ZR' if zr else 'R'}{pneu.pneus_jante}"
+    from voiture.voiture_pneus.dimension import dimension
+    taille = dimension(pneu.pneus_largeur, pneu.pneus_hauteur, pneu.pneus_jante, vitesse,
+                       pneu.indice_charge or "", zr=zr)
     indices = f"{pneu.indice_charge or ''}{vitesse.replace('ZR', '').strip()}"
     return f"{taille} {indices}".strip()
 

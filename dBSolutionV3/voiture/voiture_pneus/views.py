@@ -113,7 +113,7 @@ def ajouter_pneus_simple(request):
 
             messages.success(
                 request,
-                _("Le pneu '%(manufacturier)s %(pneus_largeur)s/%(pneus_hauteur)s R%(pneus_jante)s' a été ajouté avec succès !") % {"manufacturier": pneu.get_manufacturier_display(), "pneus_largeur": pneu.pneus_largeur, "pneus_hauteur": pneu.pneus_hauteur, "pneus_jante": pneu.pneus_jante},
+                _("Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !") % {"manufacturier": pneu.get_manufacturier_display(), "taille": pneu.taille},
             )
             return redirect(
                 f"{reverse('voiture_pneus:list')}?saved=1"
@@ -255,7 +255,7 @@ def delete_pneus_view(request, pneus_id):
         pneus_pk = pneus.pk
         pneus_str = (
             f"{pneus.get_manufacturier_display()} {pneus.nom_type or ''} "
-            f"{pneus.pneus_largeur}/{pneus.pneus_hauteur} R{pneus.pneus_jante}"
+            f"{pneus.taille}"
         ).strip()
         exemplaires_str = ", ".join(str(e) for e in exemplaires_lies)
         exemplaire_retour_id = exemplaire.id if exemplaire else None
