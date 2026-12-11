@@ -74,6 +74,15 @@
     {% endfor %}
     </div>
 
+    <!-- Aileron arrière -->
+    {% if obj.aileron_renseigne %}
+    <div class="grid grid-cols-3 gap-2 mt-4 text-sm">
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Aileron arrière – trou axe X" %}</span><strong>{{ obj.aileron_x_affiche }}</strong></div>
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Aileron arrière – trou axe Y" %}</span><strong>{{ obj.aileron_y_affiche }}</strong></div>
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Inclinaison de l'aileron arrière (°)" %}</span><strong>{% if obj.aileron_inclinaison is not None %}{{ obj.aileron_inclinaison }}°{% else %}—{% endif %}</strong></div>
+    </div>
+    {% endif %}
+
     <!-- Étapes de réglage / pesée -->
     {% if obj.etapes_liste %}
     <h3 class="text-lg font-semibold mt-6 mb-2">{% trans "Étapes de réglage et pesées" %}</h3>

@@ -94403,6 +94403,50 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Precio no válido para: %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Alerón trasero"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Alerón trasero – agujero eje X"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Alerón trasero – agujero eje Y"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Posición delante / detrás: número del agujero, 1 = el más adelantado."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Altura: número del agujero, 1 = el más bajo."
+
+msgid "Nombre de trous axe X"
+msgstr "Número de agujeros eje X"
+
+msgid "Nombre de trous axe Y"
+msgstr "Número de agujeros eje Y"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Número de posiciones disponibles en este soporte."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Inclinación del alerón trasero (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Ángulo de ataque del plano: más ángulo = más carga aerodinámica y más "
+"resistencia."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "El agujero %(trou)s supera el número de agujeros (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"Eje X: agujero 1 = posición más adelantada; eje Y: agujero 1 = posición más "
+"baja. El número de agujeros del soporte permite mostrar «3 / 7»."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

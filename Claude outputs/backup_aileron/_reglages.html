@@ -1,0 +1,173 @@
+{% load i18n widget_tweaks static %}
+{# Fiche de réglage course : partagée par la création et la modification #}
+
+<!-- ================= PILOTE ================= -->
+{% trans "Pilote et conditions de pesée" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="pilote.png" titre=titre %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.poids_pilote %}
+    {% include "geometrie_course/partials/champ.html" with field=form.carburant_litres %}
+    {% include "geometrie_course/partials/champ.html" with field=form.ingenieur %}
+    <div class="pt-7">{% include "geometrie_course/partials/champ.html" with field=form.pesee_avec_pilote %}</div>
+</div>
+
+<!-- ================= BALANCE ================= -->
+{% trans "Balance : pesée de chaque roue" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="balance-pesee.png" titre=titre %}
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_pesee unite=_("Poids en kg") %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.cross_diagonale %}
+    {% include "geometrie_course/partials/champ.html" with field=form.cross_cible %}
+</div>
+<div class="grid grid-cols-1 gap-3 mb-2">
+    {% for etat, titre_etat in form.etats_pesee %}
+    {% with "pesee-"|add:etat as id_bloc %}{% include "geometrie_course/partials/_kpi_pesee.html" with titre_bloc=titre_etat %}{% endwith %}
+    {% endfor %}
+</div>
+<p class="text-xs text-gray-500 mb-2">{% trans "Réglage de précharge estimé à partir des raideurs de ressort et des rapports de levier (section Ressorts), barres anti-roulis déconnectées : à confirmer par une nouvelle pesée." %}</p>
+
+<!-- ================= HAUTEUR DE CAISSE ================= -->
+{% trans "Hauteur de caisse" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="hauteur-caisse.png" titre=titre %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.moyen_mesure_hauteur %}
+    {% include "geometrie_course/partials/champ.html" with field=form.point_mesure_hauteur %}
+</div>
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_hauteur unite=_("Hauteurs en mm") %}
+
+<!-- ================= CARROSSAGE ================= -->
+{% trans "Carrossage" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="carrossage.png" titre=titre %}
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_carrossage unite=_("Angles en degrés (négatif = roue inclinée vers l'intérieur en haut)") %}
+
+<!-- ================= CHASSE ================= -->
+{% trans "Chasse" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="chasse.png" titre=titre %}
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_chasse unite=_("Angles en degrés") %}
+
+<!-- ================= PINCEMENT ================= -->
+{% trans "Pincement / ouverture" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="pincement.png" titre=titre %}
+{% include "geometrie_course/partials/champ.html" with field=form.unite_pincement %}
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_pincement unite=_("Valeur positive = pincement, valeur négative = ouverture") %}
+
+<!-- ================= AMORTISSEURS ================= -->
+{% trans "Réglages ingénieur : amortisseurs" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="susp_amortisseur.png" titre=titre %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.amortisseur_marque %}
+    {% include "geometrie_course/partials/champ.html" with field=form.amortisseur_modele %}
+    {% include "geometrie_course/partials/champ.html" with field=form.reference_clics %}
+</div>
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_amortisseurs unite=_("Nombre de clics") %}
+
+<!-- ================= RESSORTS ================= -->
+{% trans "Réglages ingénieur : ressorts" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="susp_ressort.png" titre=titre %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    {% for essieu in form.essieux %}
+    <div class="rounded-lg border border-blue-200 bg-blue-50/50 p-3">
+        <p class="font-bold text-blue-800 mb-2">{{ essieu.titre }}</p>
+        {% for field in essieu.ressort %}{% include "geometrie_course/partials/champ.html" %}{% endfor %}
+        <p class="flex items-center gap-2 font-semibold text-gray-700 mt-3 mb-2 border-t pt-2">
+            <img src="{% static 'icons/susp_ressort_rappel.png' %}" alt="" class="w-8 h-8">{% trans "Ressort de rappel" %}
+        </p>
+        {% for field in essieu.rappel %}{% include "geometrie_course/partials/champ.html" %}{% endfor %}
+        {% include "geometrie_course/partials/champ.html" with field=essieu.barre %}
+        {% include "geometrie_course/partials/champ.html" with field=essieu.levier %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ================= PNEUS ================= -->
+{% trans "Pressions des pneus à froid" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="pneus.png" titre=titre %}
+{% include "geometrie_course/partials/_coins.html" with grille=form.grille_pression %}
+
+<!-- ================= REMARQUES ================= -->
+{% trans "Remarques de l'ingénieur" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="geometrie-course.png" titre=titre %}
+{% include "geometrie_course/partials/champ.html" with field=form.remarques %}
+
+{% if etapes %}{% include "geometrie_course/partials/_etapes.html" %}{% endif %}
+
+<script>
+/* Pesée : total, répartitions, cross, écart à la cible et précharge estimée (même calcul que models.calcul_pesee) */
+window.GeoCourse = (function () {
+    var COINS = ["avg", "avd", "arg", "ard"];
+    var DIAG = {AVG_ARD: [["avg", "ard"], ["avd", "arg"]], AVD_ARG: [["avd", "arg"], ["avg", "ard"]]};
+    var T = {
+        monter: "{% trans "Monter la précharge de %(coins)s" as t_monter %}{{ t_monter|escapejs }}",
+        descendre: "{% trans "ou baisser celle de %(coins)s" as t_descendre %}{{ t_descendre|escapejs }}",
+        av: "{% trans "AV" as t_av %}{{ t_av|escapejs }}", ar: "{% trans "AR" as t_ar %}{{ t_ar|escapejs }}",
+        ou: "{% trans "ou" as t_ou %}{{ t_ou|escapejs }}",
+        cible: "{% trans "Cross à la cible." as t_cible %}{{ t_cible|escapejs }}",
+        ajouter: "{% trans "Charger la diagonale %(d)s de %(kg)s kg." as t_ajouter %}{{ t_ajouter|escapejs }}",
+        sansRaideur: "{% trans "Indiquez les raideurs des ressorts AV et AR pour estimer le réglage de précharge." as t_sansRaideur %}{{ t_sansRaideur|escapejs }}",
+        parCoin: "{% trans "d’environ %(av)s mm sur un coin AV ou %(ar)s mm sur un coin AR (au ressort), ou la moitié sur chacun des deux coins de la diagonale." as t_parCoin %}{{ t_parCoin|escapejs }}"
+    };
+    function nombre(el) { if (!el) return NaN; var v = String(el.value).replace(",", "."); return v === "" ? NaN : Number(v); }
+    function id(x) { return document.getElementById(x); }
+    function f(x, d) { return x.toLocaleString(undefined, {minimumFractionDigits: d, maximumFractionDigits: d}); }
+    function options() {
+        return {
+            diag: (id("id_cross_diagonale") || {}).value || "AVG_ARD",
+            cible: nombre(id("id_cross_cible")),
+            kAv: nombre(id("id_ressort_raideur_av")), kAr: nombre(id("id_ressort_raideur_ar")),
+            mrAv: nombre(id("id_rapport_levier_av")), mrAr: nombre(id("id_rapport_levier_ar")),
+            pilote: nombre(id("id_poids_pilote"))
+        };
+    }
+    function afficher(bloc, v, avecPilote, pilote) {
+        if (!bloc) return;
+        function set(k, t) { var e = bloc.querySelector('[data-r="' + k + '"]'); if (e) e.textContent = t; }
+        var o = options();
+        var ok = COINS.every(function (c) { return !isNaN(v[c]); });
+        var total = ok ? v.avg + v.avd + v.arg + v.ard : 0;
+        if (!ok || total <= 0) { ["total", "av", "g", "cross", "sp", "ecart", "reglage", "diag"].forEach(function (k) { set(k, k === "reglage" || k === "diag" ? "" : "—"); }); return; }
+        var p = function (x) { return f(x * 100 / total, 1) + " %"; };
+        var d = DIAG[o.diag] || DIAG.AVG_ARD, cKg = v[d[0][0]] + v[d[0][1]];
+        var cross = Math.round(cKg * 1000 / total) / 10;
+        set("total", f(total, 1) + " kg");
+        set("av", p(v.avg + v.avd) + " / " + p(v.arg + v.ard));
+        set("g", p(v.avg + v.arg) + " / " + p(v.avd + v.ard));
+        set("diag", "(" + d[0].join(" + ").toUpperCase() + ")");
+        set("cross", f(cross, 1) + " % · " + f(cKg, 1) + " kg");
+        pilote = isNaN(pilote) ? o.pilote : pilote;
+        set("sp", (avecPilote && !isNaN(pilote)) ? f(total - pilote, 1) + " kg" : "—");
+        if (isNaN(o.cible)) { set("ecart", "—"); set("reglage", ""); return; }
+        var ecart = cKg * 100 / total - o.cible, transfert = Math.round((o.cible * total / 100 - cKg) * 10) / 10;
+        set("ecart", (ecart > 0 ? "+" : "") + f(ecart, 1) + " pt · " + f(Math.abs(transfert), 1) + " kg");
+        if (Math.abs(ecart) < 0.15) { set("reglage", T.cible); return; }
+        var charger = transfert > 0 ? d[0] : d[1], alleger = transfert > 0 ? d[1] : d[0];
+        var texte = T.ajouter.replace("%(d)s", charger.join(" + ").toUpperCase()).replace("%(kg)s", f(Math.abs(transfert), 1));
+        if (isNaN(o.kAv) || isNaN(o.kAr) || o.kAv <= 0 || o.kAr <= 0) { set("reglage", texte + " " + T.sansRaideur); return; }
+        var mrAv = isNaN(o.mrAv) ? 1 : o.mrAv, mrAr = isNaN(o.mrAr) ? 1 : o.mrAr;
+        var kRoueAv = o.kAv * mrAv * mrAv, kRoueAr = o.kAr * mrAr * mrAr;
+        var K = 1 / (2 / kRoueAv + 2 / kRoueAr), force = Math.abs(transfert) * 9.80665 / 2, delta = force / K;
+        var maj = function (l) { return l.map(function (c) { return c.toUpperCase(); }).join(" " + T.ou + " "); };
+        set("reglage", texte + " " + T.monter.replace("%(coins)s", maj(charger)) + " "
+            + T.descendre.replace("%(coins)s", maj(alleger)) + " "
+            + T.parCoin.replace("%(av)s", f(delta * mrAv, 1)).replace("%(ar)s", f(delta * mrAr, 1)));
+    }
+    function majFiche() {
+        ["avant", "apres"].forEach(function (etat) {
+            var v = {}; COINS.forEach(function (c) { v[c] = nombre(id("id_poids_" + etat + "_" + c)); });
+            var avec = id("id_pesee_avec_pilote");
+            afficher(id("pesee-" + etat), v, avec && avec.checked, NaN);
+        });
+        document.querySelectorAll(".etape-pesee").forEach(majEtape);
+    }
+    function majEtape(carte) {
+        var v = {}; COINS.forEach(function (c) { v[c] = nombre(carte.querySelector('[data-poids="' + c + '"]')); });
+        var avec = carte.querySelector("[data-avec-pilote]");
+        afficher(carte.querySelector(".bloc-pesee"), v, avec && avec.checked, nombre(carte.querySelector("[data-pilote]")));
+    }
+    document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("form")) majFiche(); });
+    document.addEventListener("change", function (e) { if (e.target.closest && e.target.closest("form")) majFiche(); });
+    document.addEventListener("DOMContentLoaded", majFiche);
+    majFiche();
+    return {maj: majFiche};
+})();
+</script>

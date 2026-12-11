@@ -94467,6 +94467,50 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Μη έγκυρη τιμή για: %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Πίσω αεροτομή"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Πίσω αεροτομή – οπή άξονα X"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Πίσω αεροτομή – οπή άξονα Y"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Θέση εμπρός / πίσω: αριθμός οπής, 1 = η πιο μπροστινή."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Ύψος: αριθμός οπής, 1 = η χαμηλότερη."
+
+msgid "Nombre de trous axe X"
+msgstr "Αριθμός οπών άξονα X"
+
+msgid "Nombre de trous axe Y"
+msgstr "Αριθμός οπών άξονα Y"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Αριθμός διαθέσιμων θέσεων σε αυτή τη βάση."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Κλίση πίσω αεροτομής (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Γωνία προσβολής της πτέρυγας: μεγαλύτερη γωνία = περισσότερη κάθετη δύναμη "
+"και περισσότερη αντίσταση."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "Η οπή %(trou)s υπερβαίνει τον αριθμό οπών (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"Άξονας X: οπή 1 = η πιο μπροστινή θέση· άξονας Y: οπή 1 = η χαμηλότερη θέση."
+" Ο αριθμός οπών της βάσης επιτρέπει την εμφάνιση «3 / 7»."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

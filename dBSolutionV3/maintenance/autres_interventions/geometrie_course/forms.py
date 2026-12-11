@@ -60,6 +60,8 @@ class GeometrieCourseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
                 champ.widget.attrs.setdefault("inputmode", "decimal")
             elif isinstance(champ, forms.IntegerField) and nom.endswith(tuple(f"_clics_{c}" for c, _l in COINS)):
                 champ.widget.attrs.update({"min": 0, "inputmode": "numeric"})
+            elif nom.startswith("aileron_trou"):
+                champ.widget.attrs.update({"min": 1, "max": 99, "inputmode": "numeric"})
         if "remarques" in self.fields:
             self.fields["remarques"].widget = forms.Textarea(attrs={"rows": 4})
 

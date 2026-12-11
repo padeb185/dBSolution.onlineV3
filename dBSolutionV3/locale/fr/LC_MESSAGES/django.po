@@ -91180,6 +91180,49 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Prix invalide pour : %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Aileron arrière"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Aileron arrière – trou axe X"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Aileron arrière – trou axe Y"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Hauteur : numéro du trou, 1 = le plus bas."
+
+msgid "Nombre de trous axe X"
+msgstr "Nombre de trous axe X"
+
+msgid "Nombre de trous axe Y"
+msgstr "Nombre de trous axe Y"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Nombre de positions disponibles sur ce support."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Inclinaison de l'aileron arrière (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

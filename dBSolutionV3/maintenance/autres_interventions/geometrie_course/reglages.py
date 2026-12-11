@@ -43,6 +43,8 @@ SECTIONS = [
     (_("Pressions à froid (bar)"), [f"pression_froid_{c}" for c in COINS_4]),
     (_("Cross et rapports de levier"),
         ["cross_diagonale", "cross_cible", "rapport_levier_av", "rapport_levier_ar"]),
+    (_("Aileron arrière"), ["aileron_trou_x", "aileron_trous_x", "aileron_trou_y", "aileron_trous_y",
+                            "aileron_inclinaison"]),
     (_("Remarques"), ["remarques"]),
 ]
 

@@ -94385,6 +94385,50 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Prezzo non valido per: %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Alettone posteriore"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Alettone posteriore – foro asse X"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Alettone posteriore – foro asse Y"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Posizione avanti / indietro: numero del foro, 1 = il più avanzato."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Altezza: numero del foro, 1 = il più basso."
+
+msgid "Nombre de trous axe X"
+msgstr "Numero di fori asse X"
+
+msgid "Nombre de trous axe Y"
+msgstr "Numero di fori asse Y"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Numero di posizioni disponibili su questo supporto."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Inclinazione dell'alettone posteriore (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Angolo di incidenza del profilo: più angolo = più carico aerodinamico e più "
+"resistenza."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "Il foro %(trou)s supera il numero di fori (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"Asse X: foro 1 = posizione più avanzata; asse Y: foro 1 = posizione più "
+"bassa. Il numero di fori del supporto permette di mostrare «3 / 7»."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

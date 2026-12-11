@@ -94515,6 +94515,50 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Ungültiger Preis für: %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Heckflügel"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Heckflügel – Loch X-Achse"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Heckflügel – Loch Y-Achse"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Position vorne / hinten: Lochnummer, 1 = am weitesten vorne."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Höhe: Lochnummer, 1 = am niedrigsten."
+
+msgid "Nombre de trous axe X"
+msgstr "Anzahl Löcher X-Achse"
+
+msgid "Nombre de trous axe Y"
+msgstr "Anzahl Löcher Y-Achse"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Anzahl verfügbarer Positionen an dieser Halterung."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Anstellwinkel Heckflügel (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Anstellwinkel des Profils: mehr Winkel = mehr Abtrieb und mehr "
+"Luftwiderstand."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "Loch %(trou)s übersteigt die Anzahl der Löcher (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"X-Achse: Loch 1 = vorderste Position; Y-Achse: Loch 1 = niedrigste Position."
+" Mit der Lochanzahl der Halterung wird „3 / 7“ angezeigt."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

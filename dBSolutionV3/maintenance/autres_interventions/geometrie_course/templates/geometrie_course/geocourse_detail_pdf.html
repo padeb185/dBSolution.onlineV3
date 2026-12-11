@@ -311,6 +311,13 @@
     </tbody>
 </table>
 
+{% if geo.aileron_renseigne %}
+<h2>{% trans "Aileron arrière" %}</h2>
+<p style="margin:0 0 4px 0;"><span class="label">{% trans "Aileron arrière – trou axe X" %} :</span> {{ geo.aileron_x_affiche }}
+    · <span class="label">{% trans "Aileron arrière – trou axe Y" %} :</span> {{ geo.aileron_y_affiche }}
+    · <span class="label">{% trans "Inclinaison de l'aileron arrière (°)" %} :</span> {% if geo.aileron_inclinaison is not None %}{{ geo.aileron_inclinaison }}°{% else %}-{% endif %}</p>
+{% endif %}
+
 {% if geo.remarques %}
 <h2>{% trans "Remarques de l'ingénieur" %}</h2>
 <div class="remarques">{{ geo.remarques }}</div>

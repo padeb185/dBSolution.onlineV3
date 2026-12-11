@@ -94035,6 +94035,49 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Invalid price for: %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Rear wing"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Rear wing – X-axis hole"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Rear wing – Y-axis hole"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Fore / aft position: hole number, 1 = furthest forward."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Height: hole number, 1 = lowest."
+
+msgid "Nombre de trous axe X"
+msgstr "Number of X-axis holes"
+
+msgid "Nombre de trous axe Y"
+msgstr "Number of Y-axis holes"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Number of positions available on this mount."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Rear wing angle (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Angle of attack of the plane: more angle = more downforce and more drag."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "Hole %(trou)s exceeds the number of holes (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"X axis: hole 1 = furthest forward position; Y axis: hole 1 = lowest "
+"position. The number of holes on the mount lets “3 / 7” be shown."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

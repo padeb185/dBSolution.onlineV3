@@ -2,6 +2,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from django.db import models
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils.translation import gettext_lazy as _
 from maintenance.autres_interventions.moteur.admission.models import TAUX_HORAIRE_CHOICES
 from core.pays import pays_tenant_defaut
@@ -357,6 +358,27 @@ class GeometrieCourse(TechnicienMixin, models.Model):
                                             help_text=_("Débattement du ressort / débattement de la roue ; "
                                                         "1 si le ressort agit directement sur la roue."))
 
+    # --- Aileron arrière (course) : trous de fixation et inclinaison ---
+    aileron_trou_x = models.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(99)],
+        verbose_name=_("Aileron arrière – trou axe X"),
+        help_text=_("Position avant / arrière : numéro du trou, 1 = le plus en avant."))
+    aileron_trous_x = models.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(99)],
+        verbose_name=_("Nombre de trous axe X"), help_text=_("Nombre de positions disponibles sur ce support."))
+    aileron_trou_y = models.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(99)],
+        verbose_name=_("Aileron arrière – trou axe Y"),
+        help_text=_("Hauteur : numéro du trou, 1 = le plus bas."))
+    aileron_trous_y = models.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(99)],
+        verbose_name=_("Nombre de trous axe Y"), help_text=_("Nombre de positions disponibles sur ce support."))
+    aileron_inclinaison = models.DecimalField(
+        max_digits=4, decimal_places=1, null=True, blank=True,
+        validators=[MinValueValidator(Decimal("-20")), MaxValueValidator(Decimal("45"))],
+        verbose_name=_("Inclinaison de l'aileron arrière (°)"),
+        help_text=_("Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."))
+
     remarques = models.TextField(blank=True, verbose_name=_("Remarques de l'ingénieur"))
 
     TAG_CHOICES = [
@@ -427,8 +449,35 @@ class GeometrieCourse(TechnicienMixin, models.Model):
         self.tech_role_technicien = user.role
         self.tech_societe = user.societe
 
+    @property
+    def aileron_renseigne(self):
+        return any(v is not None for v in (self.aileron_trou_x, self.aileron_trou_y, self.aileron_inclinaison))
+
+    @staticmethod
+    def _trou(trou, total):
+        if trou is None:
+            return "—"
+        return f"{trou} / {total}" if total else str(trou)
+
+    @property
+    def aileron_x_affiche(self):
+        """« 3 / 7 » (trou / nombre de trous), « 3 » sans nombre de trous, « — » vide."""
+        return self._trou(self.aileron_trou_x, self.aileron_trous_x)
+
+    @property
+    def aileron_y_affiche(self):
+        return self._trou(self.aileron_trou_y, self.aileron_trous_y)
+
     def clean(self):
         super().clean()
+        erreurs = {}
+        for axe in ("x", "y"):
+            trou, total = getattr(self, f"aileron_trou_{axe}"), getattr(self, f"aileron_trous_{axe}")
+            if trou and total and trou > total:
+                erreurs[f"aileron_trou_{axe}"] = _("Le trou %(trou)s dépasse le nombre de trous (%(total)s).") % {
+                    "trou": trou, "total": total}
+        if erreurs:
+            raise ValidationError(erreurs)
         if self.voiture_exemplaire_id and self.kilometrage_geometrie is not None:
             # Création : on compare au véhicule.
             # Modification : au kilométrage figé avant ce contrôle.

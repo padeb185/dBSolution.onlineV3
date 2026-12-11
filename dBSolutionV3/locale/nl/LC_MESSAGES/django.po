@@ -94450,6 +94450,50 @@ msgstr ""
 msgid "Prix invalide pour : %(formules)s."
 msgstr "Ongeldige prijs voor: %(formules)s."
 
+msgid "Aileron arrière"
+msgstr "Achtervleugel"
+
+msgid "Aileron arrière – trou axe X"
+msgstr "Achtervleugel – gat X-as"
+
+msgid "Aileron arrière – trou axe Y"
+msgstr "Achtervleugel – gat Y-as"
+
+msgid "Position avant / arrière : numéro du trou, 1 = le plus en avant."
+msgstr "Positie voor / achter: nummer van het gat, 1 = het meest naar voren."
+
+msgid "Hauteur : numéro du trou, 1 = le plus bas."
+msgstr "Hoogte: nummer van het gat, 1 = het laagste."
+
+msgid "Nombre de trous axe X"
+msgstr "Aantal gaten X-as"
+
+msgid "Nombre de trous axe Y"
+msgstr "Aantal gaten Y-as"
+
+msgid "Nombre de positions disponibles sur ce support."
+msgstr "Aantal beschikbare posities op deze steun."
+
+msgid "Inclinaison de l'aileron arrière (°)"
+msgstr "Hellingshoek achtervleugel (°)"
+
+msgid ""
+"Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."
+msgstr ""
+"Invalshoek van het profiel: meer hoek = meer neerwaartse druk en meer "
+"luchtweerstand."
+
+#, python-format
+msgid "Le trou %(trou)s dépasse le nombre de trous (%(total)s)."
+msgstr "Gat %(trou)s overschrijdt het aantal gaten (%(total)s)."
+
+msgid ""
+"Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la "
+"plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »."
+msgstr ""
+"X-as: gat 1 = meest naar voren; Y-as: gat 1 = laagste positie. Met het "
+"aantal gaten van de steun wordt „3 / 7” getoond."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

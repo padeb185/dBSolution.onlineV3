@@ -85,6 +85,18 @@
 {% include "geometrie_course/partials/titre_section.html" with icone="pneus.png" titre=titre %}
 {% include "geometrie_course/partials/_coins.html" with grille=form.grille_pression %}
 
+<!-- ================= AILERON ARRIÈRE ================= -->
+{% trans "Aileron arrière" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="geometrie-course.png" titre=titre %}
+<div class="grid grid-cols-2 md:grid-cols-5 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.aileron_trou_x %}
+    {% include "geometrie_course/partials/champ.html" with field=form.aileron_trous_x %}
+    {% include "geometrie_course/partials/champ.html" with field=form.aileron_trou_y %}
+    {% include "geometrie_course/partials/champ.html" with field=form.aileron_trous_y %}
+    {% include "geometrie_course/partials/champ.html" with field=form.aileron_inclinaison %}
+</div>
+<p class="text-xs text-gray-500 mb-2">{% trans "Axe X : trou 1 = position la plus en avant ; axe Y : trou 1 = position la plus basse. Le nombre de trous du support permet d'afficher « 3 / 7 »." %}</p>
+
 <!-- ================= REMARQUES ================= -->
 {% trans "Remarques de l'ingénieur" as titre %}
 {% include "geometrie_course/partials/titre_section.html" with icone="geometrie-course.png" titre=titre %}
