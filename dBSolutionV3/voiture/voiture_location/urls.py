@@ -18,6 +18,7 @@ urlpatterns = [
     path("trackdays/statistiques/", vt.trackday_statistiques, name="trackday_statistiques"),
     path("trackdays/<uuid:pk>/", vt.trackday_detail, name="trackday_detail"),
     path("trackdays/<uuid:pk>/affichage/", vt.trackday_affichage, name="trackday_affichage"),
+    path("trackdays/<uuid:pk>/pit-lane/", vt.trackday_pit_lane, name="trackday_pit_lane"),
     path("trackdays/<uuid:pk>/modifier/", vt.trackday_modifier, name="trackday_modifier"),
     path("trackdays/<uuid:pk>/supprimer/", vt.trackday_supprimer, name="trackday_supprimer"),
     path("interdictions/", views.interdictions_liste, name="interdictions_liste"),

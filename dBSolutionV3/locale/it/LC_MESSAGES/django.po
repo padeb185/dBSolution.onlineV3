@@ -94506,6 +94506,91 @@ msgstr "scade presto"
 msgid "Voir la carte verte"
 msgstr "Vedi la carta verde"
 
+msgid "Box 1 en haut → dernier box en bas"
+msgstr "Box 1 in alto → ultimo box in basso"
+
+msgid "Dernier box en haut → box 1 en bas"
+msgstr "Ultimo box in alto → box 1 in basso"
+
+msgid "Sens horaire"
+msgstr "Senso orario"
+
+msgid "Sens anti-horaire"
+msgstr "Senso antiorario"
+
+msgid "Numérotation des box"
+msgstr "Numerazione dei box"
+
+msgid "Sens du circuit"
+msgstr "Senso del circuito"
+
+msgid ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+msgstr ""
+"Pianta: box a sinistra della pista. Senso orario: le auto scendono il "
+"rettilineo dei box (box alla loro destra); senso antiorario: lo risalgono."
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Box de la pit lane"
+msgstr "Box della pit lane"
+
+msgid "Box inconnu."
+msgstr "Box sconosciuto."
+
+#, python-format
+msgid "Box %(n)s libéré."
+msgstr "Box %(n)s liberato."
+
+#, python-format
+msgid "Box %(n)s enregistré."
+msgstr "Box %(n)s salvato."
+
+msgid "Appliquer"
+msgstr "Applica"
+
+msgid "Écran / impression"
+msgstr "Schermo / stampa"
+
+msgid "Retour au Trackday"
+msgstr "Torna al Trackday"
+
+msgid ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+msgstr ""
+"Nessun box disponibile per questo Trackday: indicate il numero di box in "
+"«Modifica»."
+
+msgid "Pit lane / pit walk"
+msgstr "Pit lane / pit walk"
+
+msgid "Mur des stands"
+msgstr "Muretto box"
+
+msgid "Entrée des stands"
+msgstr "Ingresso box"
+
+msgid "Sortie des stands"
+msgstr "Uscita box"
+
+msgid "Libérer"
+msgstr "Libera"
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Box a sinistra della pista, separati da essa dalla corsia box (pit walk) e "
+"dal muretto box. Frecce: senso di marcia. Blu: box occupato; arancione: più "
+"veicoli nello stesso box. I veicoli dei nostri noleggi compaiono secondo i "
+"box assegnati in ogni noleggio."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -94155,6 +94155,90 @@ msgstr "expires soon"
 msgid "Voir la carte verte"
 msgstr "View green card"
 
+msgid "Box 1 en haut → dernier box en bas"
+msgstr "Box 1 at the top → last box at the bottom"
+
+msgid "Dernier box en haut → box 1 en bas"
+msgstr "Last box at the top → box 1 at the bottom"
+
+msgid "Sens horaire"
+msgstr "Clockwise"
+
+msgid "Sens anti-horaire"
+msgstr "Anticlockwise"
+
+msgid "Numérotation des box"
+msgstr "Box numbering"
+
+msgid "Sens du circuit"
+msgstr "Circuit direction"
+
+msgid ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+msgstr ""
+"Plan: boxes to the left of the track. Clockwise: cars go down the pit "
+"straight (boxes on their right); anticlockwise: they go up."
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Box de la pit lane"
+msgstr "Pit lane box"
+
+msgid "Box inconnu."
+msgstr "Unknown box."
+
+#, python-format
+msgid "Box %(n)s libéré."
+msgstr "Box %(n)s freed."
+
+#, python-format
+msgid "Box %(n)s enregistré."
+msgstr "Box %(n)s saved."
+
+msgid "Appliquer"
+msgstr "Apply"
+
+msgid "Écran / impression"
+msgstr "Screen / print"
+
+msgid "Retour au Trackday"
+msgstr "Back to the Trackday"
+
+msgid ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+msgstr ""
+"No box available for this Trackday: enter the number of boxes in “Edit”."
+
+msgid "Pit lane / pit walk"
+msgstr "Pit lane / pit walk"
+
+msgid "Mur des stands"
+msgstr "Pit wall"
+
+msgid "Entrée des stands"
+msgstr "Pit entry"
+
+msgid "Sortie des stands"
+msgstr "Pit exit"
+
+msgid "Libérer"
+msgstr "Free"
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Boxes to the left of the track, separated from it by the pit lane (pit walk)"
+" and the pit wall. Arrows: direction of travel. Blue: occupied box; orange: "
+"several vehicles in the same box. Vehicles from our rentals appear according"
+" to the boxes assigned in each rental."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

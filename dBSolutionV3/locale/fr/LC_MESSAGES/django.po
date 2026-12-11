@@ -10652,7 +10652,7 @@ msgstr ""
 #: voiture/voiture_exemplaire/models.py:15
 #: voiture/voiture_location/models.py:979
 msgid "Société"
-msgstr ""
+msgstr "Société"
 
 #: agenda/models.py:88 agenda/templates/agenda/agenda_detail.html:150
 #: agenda/templates/agenda/delete_agenda.html:117 compta/models.py:1125
@@ -91302,6 +91302,92 @@ msgstr "expire bientôt"
 
 msgid "Voir la carte verte"
 msgstr "Voir la carte verte"
+
+msgid "Box 1 en haut → dernier box en bas"
+msgstr "Box 1 en haut → dernier box en bas"
+
+msgid "Dernier box en haut → box 1 en bas"
+msgstr "Dernier box en haut → box 1 en bas"
+
+msgid "Sens horaire"
+msgstr "Sens horaire"
+
+msgid "Sens anti-horaire"
+msgstr "Sens anti-horaire"
+
+msgid "Numérotation des box"
+msgstr "Numérotation des box"
+
+msgid "Sens du circuit"
+msgstr "Sens du circuit"
+
+msgid ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+msgstr ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Box de la pit lane"
+msgstr "Box de la pit lane"
+
+msgid "Box inconnu."
+msgstr "Box inconnu."
+
+#, python-format
+msgid "Box %(n)s libéré."
+msgstr "Box %(n)s libéré."
+
+#, python-format
+msgid "Box %(n)s enregistré."
+msgstr "Box %(n)s enregistré."
+
+msgid "Appliquer"
+msgstr "Appliquer"
+
+msgid "Écran / impression"
+msgstr "Écran / impression"
+
+msgid "Retour au Trackday"
+msgstr "Retour au Trackday"
+
+msgid ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+msgstr ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+
+msgid "Pit lane / pit walk"
+msgstr "Pit lane / pit walk"
+
+msgid "Mur des stands"
+msgstr "Mur des stands"
+
+msgid "Entrée des stands"
+msgstr "Entrée des stands"
+
+msgid "Sortie des stands"
+msgstr "Sortie des stands"
+
+msgid "Libérer"
+msgstr "Libérer"
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
 
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"

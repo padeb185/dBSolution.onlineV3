@@ -94638,6 +94638,92 @@ msgstr "läuft bald ab"
 msgid "Voir la carte verte"
 msgstr "Grüne Karte ansehen"
 
+msgid "Box 1 en haut → dernier box en bas"
+msgstr "Box 1 oben → letzte Box unten"
+
+msgid "Dernier box en haut → box 1 en bas"
+msgstr "Letzte Box oben → Box 1 unten"
+
+msgid "Sens horaire"
+msgstr "Im Uhrzeigersinn"
+
+msgid "Sens anti-horaire"
+msgstr "Gegen den Uhrzeigersinn"
+
+msgid "Numérotation des box"
+msgstr "Nummerierung der Boxen"
+
+msgid "Sens du circuit"
+msgstr "Fahrtrichtung der Strecke"
+
+msgid ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+msgstr ""
+"Plan: Boxen links der Strecke. Im Uhrzeigersinn: Die Autos fahren die "
+"Boxengerade abwärts (Boxen rechts von ihnen); gegen den Uhrzeigersinn: "
+"aufwärts."
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Box de la pit lane"
+msgstr "Box der Boxengasse"
+
+msgid "Box inconnu."
+msgstr "Unbekannte Box."
+
+#, python-format
+msgid "Box %(n)s libéré."
+msgstr "Box %(n)s freigegeben."
+
+#, python-format
+msgid "Box %(n)s enregistré."
+msgstr "Box %(n)s gespeichert."
+
+msgid "Appliquer"
+msgstr "Anwenden"
+
+msgid "Écran / impression"
+msgstr "Bildschirm / Druck"
+
+msgid "Retour au Trackday"
+msgstr "Zurück zum Trackday"
+
+msgid ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+msgstr ""
+"Keine Box für diesen Trackday verfügbar: Geben Sie die Anzahl der Boxen "
+"unter „Ändern“ an."
+
+msgid "Pit lane / pit walk"
+msgstr "Boxengasse / Pitwalk"
+
+msgid "Mur des stands"
+msgstr "Boxenmauer"
+
+msgid "Entrée des stands"
+msgstr "Boxeneinfahrt"
+
+msgid "Sortie des stands"
+msgstr "Boxenausfahrt"
+
+msgid "Libérer"
+msgstr "Freigeben"
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Boxen links der Strecke, von ihr durch die Boxengasse (Pitwalk) und die "
+"Boxenmauer getrennt. Pfeile: Fahrtrichtung. Blau: belegte Box; orange: "
+"mehrere Fahrzeuge in derselben Box. Die Fahrzeuge unserer Vermietungen "
+"erscheinen gemäß den in jeder Vermietung zugewiesenen Boxen."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

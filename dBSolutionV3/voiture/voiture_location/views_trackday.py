@@ -189,6 +189,58 @@ def trackday_affichage(request, pk):
     return render(request, "voiture_location/trackday/affichage.html", {"trackday": trackday, "lignes": lignes})
 
 
+# ------------------------------------------------------------------ pit lane
+@never_cache
+@login_required
+def trackday_pit_lane(request, pk):
+    """
+    Plan de la pit lane : box en colonne (numérotés de haut en bas ou de bas en haut), voie des stands
+    (pit walk), mur des stands et piste, flèches selon le sens du circuit. Chaque box : société, team.
+    """
+    from .models import BoxPitLane, NumerotationPitLane, PitLane, SensCircuit
+    if not _autorise(request.user):
+        return _refus(request)
+    trackday = get_object_or_404(_trackdays(request), pk=pk)
+    if request.method == "POST":
+        action = request.POST.get("action")
+        if action == "reglages":
+            num, sens = request.POST.get("pit_numerotation"), request.POST.get("sens_circuit")
+            if num in NumerotationPitLane.values:
+                trackday.pit_numerotation = num
+            if sens in SensCircuit.values:
+                trackday.sens_circuit = sens
+            trackday.save(update_fields=["pit_numerotation", "sens_circuit", "updated_at"])
+            return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
+        try:
+            numero = int(request.POST.get("numero") or 0)
+            lane = int(request.POST.get("pit_lane") or PitLane.PIT_LANE_1)
+        except ValueError:
+            numero, lane = 0, 0
+        if not (1 <= numero <= (trackday.nombre_box or 0)) or lane not in PitLane.values:
+            messages.error(request, _("Box inconnu."))
+            return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
+        if action == "liberer":
+            BoxPitLane.objects.filter(trackday=trackday, pit_lane=lane, numero=numero).delete()
+            messages.success(request, _("Box %(n)s libéré.") % {"n": numero})
+        else:
+            societe = (request.POST.get("societe") or "").strip()[:120]
+            team = (request.POST.get("team") or "").strip()[:120]
+            remarque = (request.POST.get("remarque") or "").strip()[:120]
+            if societe or team or remarque:
+                BoxPitLane.objects.update_or_create(trackday=trackday, pit_lane=lane, numero=numero, defaults={
+                    "societe": societe, "team": team, "remarque": remarque})
+                messages.success(request, _("Box %(n)s enregistré.") % {"n": numero})
+            else:
+                BoxPitLane.objects.filter(trackday=trackday, pit_lane=lane, numero=numero).delete()
+        return redirect(f"{request.path}#box-{lane}-{numero}")
+    return render(request, "voiture_location/trackday/pit_lane.html", {
+        "trackday": trackday, "lanes": trackday.pit_lane_plan(),
+        "descendent": trackday.voitures_descendent,
+        "numerotations": NumerotationPitLane.choices, "sens": SensCircuit.choices,
+        "ecran": request.GET.get("ecran") == "1",
+    })
+
+
 # ------------------------------------------------------------------ statistiques
 @never_cache
 @login_required

@@ -94572,6 +94572,91 @@ msgstr "verloopt binnenkort"
 msgid "Voir la carte verte"
 msgstr "Groene kaart bekijken"
 
+msgid "Box 1 en haut → dernier box en bas"
+msgstr "Box 1 bovenaan → laatste box onderaan"
+
+msgid "Dernier box en haut → box 1 en bas"
+msgstr "Laatste box bovenaan → box 1 onderaan"
+
+msgid "Sens horaire"
+msgstr "Wijzerzin"
+
+msgid "Sens anti-horaire"
+msgstr "Tegenwijzerzin"
+
+msgid "Numérotation des box"
+msgstr "Nummering van de boxen"
+
+msgid "Sens du circuit"
+msgstr "Rijrichting van het circuit"
+
+msgid ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+msgstr ""
+"Plan: boxen links van de baan. Wijzerzin: de wagens rijden de pitstraat naar"
+" beneden (boxen aan hun rechterkant); tegenwijzerzin: ze rijden naar boven."
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Box de la pit lane"
+msgstr "Box van de pitlane"
+
+msgid "Box inconnu."
+msgstr "Onbekende box."
+
+#, python-format
+msgid "Box %(n)s libéré."
+msgstr "Box %(n)s vrijgemaakt."
+
+#, python-format
+msgid "Box %(n)s enregistré."
+msgstr "Box %(n)s opgeslagen."
+
+msgid "Appliquer"
+msgstr "Toepassen"
+
+msgid "Écran / impression"
+msgstr "Scherm / afdrukken"
+
+msgid "Retour au Trackday"
+msgstr "Terug naar de Trackday"
+
+msgid ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+msgstr ""
+"Geen box beschikbaar voor deze Trackday: geef het aantal boxen op in "
+"„Wijzigen”."
+
+msgid "Pit lane / pit walk"
+msgstr "Pitlane / pitwalk"
+
+msgid "Mur des stands"
+msgstr "Pitmuur"
+
+msgid "Entrée des stands"
+msgstr "Pitingang"
+
+msgid "Sortie des stands"
+msgstr "Pituitgang"
+
+msgid "Libérer"
+msgstr "Vrijmaken"
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Boxen links van de baan, ervan gescheiden door de pitstraat (pitwalk) en de "
+"pitmuur. Pijlen: rijrichting. Blauw: bezette box; oranje: meerdere "
+"voertuigen in dezelfde box. De voertuigen van onze verhuringen verschijnen "
+"volgens de boxen die in elke verhuring zijn toegewezen."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

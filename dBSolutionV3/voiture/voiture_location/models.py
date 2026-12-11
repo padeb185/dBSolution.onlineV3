@@ -1324,6 +1324,16 @@ class InterdictionLocation(models.Model):
 # =====================================================================
 # TRACKDAY : événement circuit regroupant plusieurs locations
 # =====================================================================
+class NumerotationPitLane(models.TextChoices):
+    HAUT_BAS = "haut_bas", _("Box 1 en haut → dernier box en bas")
+    BAS_HAUT = "bas_haut", _("Dernier box en haut → box 1 en bas")
+
+
+class SensCircuit(models.TextChoices):
+    HORAIRE = "horaire", _("Sens horaire")
+    ANTI_HORAIRE = "anti_horaire", _("Sens anti-horaire")
+
+
 class Trackday(models.Model):
     """Journée(s) circuit : chaque véhicule engagé est une location (vente, facture, vendeur)."""
 
@@ -1343,6 +1353,14 @@ class Trackday(models.Model):
         _("Places véhicules"), null=True, blank=True, validators=[MaxValueValidator(200)],
         help_text=_("Facultatif : nombre maximum de véhicules engagés."),
     )
+    # Plan de la pit lane : box en colonne, voie des stands, mur des stands, piste
+    pit_numerotation = models.CharField(
+        _("Numérotation des box"), max_length=10, choices=NumerotationPitLane.choices,
+        default=NumerotationPitLane.HAUT_BAS)
+    sens_circuit = models.CharField(
+        _("Sens du circuit"), max_length=12, choices=SensCircuit.choices, default=SensCircuit.HORAIRE,
+        help_text=_("Plan : box à gauche de la piste. Sens horaire : les voitures descendent la ligne des stands "
+                    "(box à leur droite) ; sens anti-horaire : elles la remontent."))
     remarques = models.TextField(_("Remarques"), blank=True)
     cree_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                  related_name="trackdays_crees", editable=False)
@@ -1416,6 +1434,30 @@ class Trackday(models.Model):
             for pl in lanes
         ]
 
+    # ---------------- Plan de la pit lane ----------------
+    @property
+    def voitures_descendent(self):
+        """Sens horaire (box à droite des voitures, plan avec box à gauche) : la voie est parcourue vers le bas."""
+        return self.sens_circuit != SensCircuit.ANTI_HORAIRE
+
+    def pit_lane_plan(self):
+        """
+        Pit lanes à dessiner : [{"pit_lane", "code", "lignes": [{"numero", "occupant", "locations"}]}],
+        lignes dans l'ordre d'affichage (haut → bas) selon la numérotation choisie.
+        """
+        occ = self.boxes_occupes()
+        manuels = {(b.pit_lane, b.numero): b for b in self.boxes_pit_lane.all()}
+        codes = sorted({pl for pl, _n in occ} | {pl for pl, _n in manuels} | {PitLane.PIT_LANE_1})
+        numeros = list(range(1, (self.nombre_box or 0) + 1))
+        if self.pit_numerotation == NumerotationPitLane.BAS_HAUT:
+            numeros.reverse()
+        return [
+            {"pit_lane": PitLane(pl).label, "code": int(pl),
+             "lignes": [{"numero": n, "occupant": manuels.get((pl, n)), "locations": occ.get((pl, n), [])}
+                        for n in numeros]}
+            for pl in codes
+        ]
+
     @property
     def numeros_pris(self):
         return sorted(l.numero_course for l in self.locations_liste() if l.numero_course)
@@ -1446,6 +1488,28 @@ class Trackday(models.Model):
             "tours": sum((l.nombre_tours or 0 for l in locs), 0),
             "km": sum((l.kilometrage or 0 for l in locs), 0),
         }
+
+
+class BoxPitLane(models.Model):
+    """Occupant d'un box de la pit lane d'un Trackday (société, team) : autres équipes ou nos propres box."""
+    trackday = models.ForeignKey(Trackday, on_delete=models.CASCADE, related_name="boxes_pit_lane")
+    pit_lane = models.PositiveSmallIntegerField(_("Pit Lane"), choices=PitLane.choices, default=PitLane.PIT_LANE_1)
+    numero = models.PositiveSmallIntegerField(_("Numéro du box"),
+                                              validators=[MinValueValidator(1), MaxValueValidator(100)])
+    societe = models.CharField(_("Société"), max_length=120, blank=True)
+    team = models.CharField(_("Team"), max_length=120, blank=True)
+    remarque = models.CharField(_("Remarque"), max_length=120, blank=True)
+    modifie_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Box de la pit lane")
+        verbose_name_plural = _("Box de la pit lane")
+        ordering = ["trackday", "pit_lane", "numero"]
+        constraints = [models.UniqueConstraint(fields=["trackday", "pit_lane", "numero"],
+                                               name="box_pit_lane_unique")]
+
+    def __str__(self):
+        return f"{self.trackday} – {self.numero} : {self.team or self.societe}"
 
 
 class CategorieCoutTrackday(models.TextChoices):

@@ -94590,6 +94590,91 @@ msgstr "λήγει σύντομα"
 msgid "Voir la carte verte"
 msgstr "Προβολή πράσινης κάρτας"
 
+msgid "Box 1 en haut → dernier box en bas"
+msgstr "Box 1 πάνω → τελευταίο box κάτω"
+
+msgid "Dernier box en haut → box 1 en bas"
+msgstr "Τελευταίο box πάνω → box 1 κάτω"
+
+msgid "Sens horaire"
+msgstr "Δεξιόστροφα"
+
+msgid "Sens anti-horaire"
+msgstr "Αριστερόστροφα"
+
+msgid "Numérotation des box"
+msgstr "Αρίθμηση των box"
+
+msgid "Sens du circuit"
+msgstr "Φορά της πίστας"
+
+msgid ""
+"Plan : box à gauche de la piste. Sens horaire : les voitures descendent la "
+"ligne des stands (box à leur droite) ; sens anti-horaire : elles la "
+"remontent."
+msgstr ""
+"Σχέδιο: box αριστερά της πίστας. Δεξιόστροφα: τα αυτοκίνητα κατεβαίνουν την "
+"ευθεία των pits (box στα δεξιά τους)· αριστερόστροφα: την ανεβαίνουν."
+
+msgid "Team"
+msgstr "Ομάδα"
+
+msgid "Box de la pit lane"
+msgstr "Box της pit lane"
+
+msgid "Box inconnu."
+msgstr "Άγνωστο box."
+
+#, python-format
+msgid "Box %(n)s libéré."
+msgstr "Το box %(n)s ελευθερώθηκε."
+
+#, python-format
+msgid "Box %(n)s enregistré."
+msgstr "Το box %(n)s αποθηκεύτηκε."
+
+msgid "Appliquer"
+msgstr "Εφαρμογή"
+
+msgid "Écran / impression"
+msgstr "Οθόνη / εκτύπωση"
+
+msgid "Retour au Trackday"
+msgstr "Επιστροφή στο Trackday"
+
+msgid ""
+"Aucun box disponible pour ce Trackday : indiquez le nombre de box dans « "
+"Modifier »."
+msgstr ""
+"Δεν υπάρχει διαθέσιμο box για αυτό το Trackday: δηλώστε τον αριθμό των box "
+"στην «Επεξεργασία»."
+
+msgid "Pit lane / pit walk"
+msgstr "Pit lane / pit walk"
+
+msgid "Mur des stands"
+msgstr "Τοίχος των pits"
+
+msgid "Entrée des stands"
+msgstr "Είσοδος pits"
+
+msgid "Sortie des stands"
+msgstr "Έξοδος pits"
+
+msgid "Libérer"
+msgstr "Απελευθέρωση"
+
+msgid ""
+"Box à gauche de la piste, séparés de la piste par la voie des stands (pit "
+"walk) et le mur des stands. Flèches : sens de circulation. Bleu : box occupé"
+" ; orange : plusieurs véhicules dans le même box. Les véhicules de nos "
+"locations apparaissent d'après les box attribués dans chaque location."
+msgstr ""
+"Box αριστερά της πίστας, χωρισμένα από αυτήν με τη λωρίδα των pits (pit "
+"walk) και τον τοίχο των pits. Βέλη: φορά κίνησης. Μπλε: κατειλημμένο box· "
+"πορτοκαλί: πολλά οχήματα στο ίδιο box. Τα οχήματα των ενοικιάσεών μας "
+"εμφανίζονται σύμφωνα με τα box που έχουν ανατεθεί σε κάθε ενοικίαση."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
