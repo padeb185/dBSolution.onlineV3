@@ -11,7 +11,7 @@ from utilisateurs.models import UserLog
 from .forms import VoitureFreinsTambourForm
 from .models import VoitureFreinsTambour
 
-ROLES_SUPPRESSION = ("direction", "chef_mecanicien")
+ROLES_SUPPRESSION = ("direction", "chef_atelier")
 
 
 def _tambours(request):

@@ -59,7 +59,7 @@ class RenovationMachoiresListView(ListView):
             "mecanicien",
             "apprenti", "apprentis",
             "magasinier",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "direction",
         ]
 
@@ -95,7 +95,7 @@ def renovation_machoires_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction"
     ]
 
@@ -247,7 +247,7 @@ def renovation_machoires_form_view(request, exemplaire_id):
                             # 🔧 rôle
                             if role == "mecanicien":
                                 maintenance.mecanicien = request.user
-                            elif role == "chef_mecanicien":
+                            elif role in ("chef_mecanicien", "chef_atelier"):
                                 maintenance.chef_mecanicien = request.user
                             elif role == "apprenti":
                                 maintenance.apprentis.add(request.user)
@@ -922,7 +922,7 @@ def delete_renovation_machoires_view(request, renovation_machoires_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

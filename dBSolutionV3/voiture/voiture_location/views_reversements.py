@@ -15,7 +15,7 @@ from django.views.decorators.http import require_POST
 from .models import Location, ReversementLocation, StatutReversement
 from .reversements import generer_reversements
 
-ROLES_REVERSEMENT = ("direction", "comptable", "chef_mecanicien")
+ROLES_REVERSEMENT = ("direction", "comptable", "chef_mecanicien", "chef_atelier")
 ACTION_REVERSEMENT = gettext_noop("Reversement location")
 
 

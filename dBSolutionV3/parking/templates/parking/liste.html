@@ -38,7 +38,7 @@
                         <a href="{% url 'parking:editer' p.pk %}" class="pk-bouton gris">{% trans "Éditer le plan" %}</a>
                         <a href="{% url 'parking:modifier' p.pk %}" class="pk-bouton gris">{% trans "Paramètres" %}</a>
                     {% endif %}
-                    {% if request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.is_superuser %}
+                    {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
                         <a href="{% url 'parking:supprimer' p.pk %}" class="pk-bouton rouge">{% trans "Supprimer" %}</a>
                     {% endif %}
                 </div>

@@ -63,7 +63,7 @@ class CourroieAccessoiresListView(ListView):
             "mecanicien",
             "apprenti", "apprentis",
             "magasinier",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "direction",
         ]
 
@@ -90,7 +90,7 @@ def courroie_access_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction",
     ]
 
@@ -237,7 +237,7 @@ def courroie_access_form_view(request, exemplaire_id):
                     if role == "mecanicien":
                         maintenance.mecanicien = request.user
 
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
 
                     elif role == "apprenti":
@@ -690,7 +690,7 @@ def delete_cour_access_view(request, courroie_accessoires_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

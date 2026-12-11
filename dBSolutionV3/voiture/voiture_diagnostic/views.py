@@ -14,7 +14,7 @@ from .models import Diagnostic, DiagnosticCode
 
 # Mêmes autorisations que les maintenances (ex. checkup piste)
 ROLES_LECTURE_ECRITURE = ["mecanicien", "apprenti", "apprentis", "magasinier", "chef_mecanicien", "chef_atelier", "direction"]
-ROLES_SUPPRESSION = ["direction", "chef_mecanicien"]
+ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 
 
 def _autorise(user, roles):
@@ -151,7 +151,7 @@ def diagnostic_detail(request, diagnostic_id):
         "diagnostic": diagnostic,
         "exemplaire": diagnostic.voiture_exemplaire,
         "peut_supprimer": _autorise(request.user, ROLES_SUPPRESSION),
-        "peut_facturer": _autorise(request.user, ["direction", "chef_mecanicien", "comptable"]),
+        "peut_facturer": _autorise(request.user, ["direction", "chef_mecanicien", "chef_atelier", "comptable"]),
     })
 
 

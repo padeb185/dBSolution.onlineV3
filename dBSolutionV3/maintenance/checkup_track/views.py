@@ -60,7 +60,7 @@ class CheckupTrackListView(ListView):
         context["is_checkup_allowed"] = self.request.user.role in [
             "direction",
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "magasinier",
         ]
 
@@ -96,7 +96,7 @@ def track_check_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction",
     ]
 
@@ -315,7 +315,7 @@ def track_check_form_view(request, exemplaire_id):
                     if role == "mecanicien":
                         maintenance.mecanicien = request.user
 
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
 
                     elif role == "apprenti":
@@ -803,7 +803,7 @@ def delete_checkup_track_view(request, checkup_track_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

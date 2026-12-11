@@ -10,7 +10,7 @@ from client_pilotage.models import ClientPilotage
 from societe_cliente.models import SocieteCliente
 
 # Rôles des vendeurs (statistiques et objectifs de ventes)
-ROLES_VENDEUR = ("vendeur", "direction", "chef_mecanicien")
+ROLES_VENDEUR = ("vendeur", "direction", "chef_atelier")
 
 # Utilisateurs pouvant être choisis comme instructeur (rôles instructeur + option de la direction / des vendeurs)
 from utilisateurs.models import ROLES_INSTRUCTEUR, q_instructeurs  # noqa: E402

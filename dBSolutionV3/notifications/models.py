@@ -69,7 +69,7 @@ ROLES_PAR_DEFAUT = {
     "paiement": ["comptable"],
     "achat": ["comptable"],
     # Nouvelle location : la direction et l'atelier (préparation du véhicule, checkup piste)
-    "location": ["direction", "chef_atelier", "chef_mecanicien"],
+    "location": ["direction", "chef_atelier", ],
     "autre": ["direction"],
 }
 TYPES_PARAMETRABLES = ["maintenance", "location", "vente", "paiement", "achat"]

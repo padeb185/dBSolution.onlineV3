@@ -59,7 +59,7 @@ class MontageTurboListView(ListView):
             "mecanicien",
             "apprenti", "apprentis",
             "magasinier",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "direction",
         ]
 
@@ -95,7 +95,7 @@ def montage_turbo_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction"
     ]
 
@@ -247,7 +247,7 @@ def montage_turbo_form_view(request, exemplaire_id):
                             # 🔧 rôle
                             if role == "mecanicien":
                                 maintenance.mecanicien = request.user
-                            elif role == "chef_mecanicien":
+                            elif role in ("chef_mecanicien", "chef_atelier"):
                                 maintenance.chef_mecanicien = request.user
                             elif role == "apprenti":
                                 maintenance.apprentis.add(request.user)
@@ -1033,7 +1033,7 @@ def delete_montage_turbo_view(request, montage_turbo_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

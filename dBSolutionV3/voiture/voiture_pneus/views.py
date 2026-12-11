@@ -193,7 +193,7 @@ def delete_pneus_view(request, pneus_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if role not in roles_autorises and not request.user.is_superuser:

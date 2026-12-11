@@ -227,7 +227,7 @@ def delete_frein_ar_view(request, frein_ar_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if role not in roles_autorises and not request.user.is_superuser:

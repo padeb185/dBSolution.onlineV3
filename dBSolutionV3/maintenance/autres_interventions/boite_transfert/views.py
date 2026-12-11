@@ -28,13 +28,13 @@ ROLES_AUTORISES = [
     "mecanicien",
     "apprenti", "apprentis",
     "magasinier",
-    "chef_mecanicien",
+    "chef_mecanicien", "chef_atelier",
     "direction",
 ]
 
 ROLES_SUPPRESSION = [
     "direction",
-    "chef_mecanicien",
+    "chef_atelier",
 ]
 
 
@@ -161,7 +161,7 @@ def transfert_check_view(request, exemplaire_id):
 
                     if role == "mecanicien":
                         maintenance.mecanicien = request.user
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
                     elif role == "apprenti":
                         maintenance.apprentis = request.user

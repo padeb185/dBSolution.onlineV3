@@ -15,7 +15,7 @@ from voiture.voiture_exemplaire.models import VoitureExemplaire
 from .forms import VoitureJanteForm
 from .models import VoitureJante
 
-ROLES_SUPPRESSION = ["direction", "chef_mecanicien"]
+ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 
 
 def _jantes_du_tenant(request):

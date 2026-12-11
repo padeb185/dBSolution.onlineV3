@@ -23,7 +23,7 @@ def q_intervention_tenant(user, prefix="voiture_exemplaire__"):
 # ------------------------------------------------------------
 # Suppressions : réservées à la direction, au chef mécanicien et au super admin
 # ------------------------------------------------------------
-ROLES_SUPPRESSION = ("direction", "chef_mecanicien")
+ROLES_SUPPRESSION = ("direction", "chef_atelier")
 
 
 def peut_supprimer(user):

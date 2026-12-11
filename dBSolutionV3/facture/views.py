@@ -39,9 +39,9 @@ from .services import (
 # Qui peut facturer (+ super admin)
 logger = logging.getLogger(__name__)
 
-ROLES_FACTURATION = ["direction", "chef_mecanicien", "comptable"]
+ROLES_FACTURATION = ["direction", "chef_mecanicien", "chef_atelier", "comptable"]
 # Qui peut supprimer un brouillon (+ super admin)
-ROLES_SUPPRESSION = ["direction", "chef_mecanicien"]
+ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 # Qui peut paramétrer Peppol (+ super admin)
 ROLES_PARAMETRES = ["direction"]
 

@@ -81,7 +81,7 @@
             </a>
         </div>
 
-         {% if request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.is_superuser %}
+         {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
         <div class="mt-auto w-full">
             <a href="{% url 'proprietaire:delete_proprietaire' proprietaire.id %}"
                class="block w-full text-center px-4 py-2 rounded font-semibold"

@@ -151,7 +151,7 @@ def dashboard_moteur_view(request, exemplaire_id):
         "is_checkup_allowed": request.user.role in [
             "direction",
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "magasinier",
         ],
         "types_maintenance": TYPES_MAINTENANCE,

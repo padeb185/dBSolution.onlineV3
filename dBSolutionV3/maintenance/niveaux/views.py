@@ -59,7 +59,7 @@ class NiveauxListView(ListView):
         context["is_checkup_allowed"] = self.request.user.role in [
             "direction",
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "magasinier",
         ]
 
@@ -92,7 +92,7 @@ def niveau_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction"
     ]
 
@@ -258,7 +258,7 @@ def niveau_form_view(request, exemplaire_id):
                     if role == "mecanicien":
                         maintenance.mecanicien = request.user
 
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
 
                     elif role == "apprenti":
@@ -658,7 +658,7 @@ def delete_niveau_view(request, niveau_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

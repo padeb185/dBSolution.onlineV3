@@ -84,7 +84,7 @@ class RemplacementBoiteListView(ListView):
             "mecanicien",
             "apprenti", "apprentis",
             "magasinier",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "direction",
         ]
 
@@ -118,7 +118,7 @@ def remplacement_boite_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction",
     ]
 
@@ -219,7 +219,7 @@ def remplacement_boite_form_view(request, exemplaire_id):
 
                     if role == "mecanicien":
                         maintenance.mecanicien = request.user
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
                     elif role == "apprenti":
                         maintenance.apprentis = request.user
@@ -683,7 +683,7 @@ def delete_remplacement_boite_view(request, remplacement_boite_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if role not in roles_autorises and not request.user.is_superuser:

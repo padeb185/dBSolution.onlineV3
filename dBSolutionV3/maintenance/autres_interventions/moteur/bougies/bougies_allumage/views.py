@@ -59,7 +59,7 @@ class BougiesAllumageListView(ListView):
             "mecanicien",
             "apprenti", "apprentis",
             "magasinier",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "direction",
         ]
 
@@ -95,7 +95,7 @@ def bougies_allumage_form_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction"
     ]
 
@@ -247,7 +247,7 @@ def bougies_allumage_form_view(request, exemplaire_id):
                             # 🔧 rôle
                             if role == "mecanicien":
                                 maintenance.mecanicien = request.user
-                            elif role == "chef_mecanicien":
+                            elif role in ("chef_mecanicien", "chef_atelier"):
                                 maintenance.chef_mecanicien = request.user
                             elif role == "apprenti":
                                 maintenance.apprentis.add(request.user)
@@ -813,7 +813,7 @@ def delete_bougies_allumage_view(request, bougies_allumage_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

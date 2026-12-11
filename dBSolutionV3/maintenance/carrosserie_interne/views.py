@@ -66,7 +66,7 @@ class CarrosserieInterneListView(LoginRequiredMixin, ListView):
         context["is_checkup_allowed"] = self.request.user.role in [
             "direction",
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "magasinier",
         ]
 
@@ -104,7 +104,7 @@ def carrosserie_interne_create_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction",
     ]
 
@@ -383,7 +383,7 @@ def carrosserie_interne_create_view(request, exemplaire_id):
                             request.user
                         )
 
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
 
                         maintenance.chef_mecanicien = (
                             request.user
@@ -1856,7 +1856,7 @@ def delete_carrosserie_interne_view(request, carrosserie_interne_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

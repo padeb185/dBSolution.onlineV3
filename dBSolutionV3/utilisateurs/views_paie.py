@@ -18,7 +18,7 @@ from .forms import PaieUtilisateurForm
 from .models import PaieUtilisateur, Utilisateur, UserLog
 
 # Rôles autorisés à consulter / gérer les paies
-ROLES_PAIE = {"direction", "comptable", "chef_mecanicien"}
+ROLES_PAIE = {"direction", "comptable", "chef_atelier"}
 
 MOIS_NOMS = [
     "", "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",

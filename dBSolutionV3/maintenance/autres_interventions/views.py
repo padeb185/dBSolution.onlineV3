@@ -581,7 +581,7 @@ def maintenance_liste_view(request):
             "maintenances": maintenances,
             "is_mecanicien": request.user.role in [
                 "mecanicien",
-                "chef_mecanicien",
+                "chef_mecanicien", "chef_atelier",
                 "direction",
                 "magasinier",
             ],

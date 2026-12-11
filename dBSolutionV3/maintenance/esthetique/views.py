@@ -33,7 +33,7 @@ def dashboard_esthetique_view(request, exemplaire_id):
         "is_checkup_allowed": request.user.role in [
             "direction",
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "magasinier",
             "apprenti", "apprentis",
         ],

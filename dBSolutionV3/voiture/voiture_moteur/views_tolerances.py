@@ -11,7 +11,7 @@ from .forms_tolerances import ToleranceMoteurForm
 from .models import MoteurVoiture, ToleranceMoteur
 from .tolerances import CHAMPS_CHAMBRE, CHAMPS_TOLERANCES, GROUPES, fusionner, references
 
-ROLES_SUPPRESSION = ("direction", "chef_mecanicien")
+ROLES_SUPPRESSION = ("direction", "chef_atelier")
 
 
 def _peut_supprimer(user):

@@ -19,7 +19,7 @@ from .models import (LETTRES, PAYS_DEFAUT, STYLES_PLAQUE, OccupationBox, Parking
 
 # Consultation et placement des véhicules : atelier (+ vendeur) ; plan et paramètres : direction / chef mécanicien
 ROLES_PARKING = tuple(ROLES_ATELIER) + ("vendeur",)
-ROLES_EDITION = ("direction", "chef_mecanicien")
+ROLES_EDITION = ("direction", "chef_mecanicien", "chef_atelier")
 
 ACTION_PLAN = gettext_noop("Modification du plan du parking")
 ACTION_BOX = gettext_noop("Parking : box")

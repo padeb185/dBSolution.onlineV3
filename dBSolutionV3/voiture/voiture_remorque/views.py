@@ -9,7 +9,7 @@ from .forms import RemorqueForm
 from .models import Remorque, TypeRemorque
 
 ROLES_REMORQUES = ("chef_mecanicien", "chef_atelier", "direction", "mecanicien", "magasinier")
-ROLES_GESTION = ("chef_mecanicien", "direction")
+ROLES_GESTION = ("chef_mecanicien", "chef_atelier", "direction")
 
 
 def _log(request, action):

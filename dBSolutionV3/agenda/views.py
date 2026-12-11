@@ -23,7 +23,7 @@ ROLES_AGENDA = ["mecanicien", "apprenti", "apprentis", "magasinier", "chef_mecan
 # Qui peut planifier (ajouter, modifier, supprimer)
 ROLES_PLANIFICATION = ["chef_mecanicien", "chef_atelier", "direction", "magasinier"]
 # Qui peut supprimer (+ super admin via _peut)
-ROLES_SUPPRESSION = ["chef_mecanicien", "direction"]
+ROLES_SUPPRESSION = ["chef_atelier", "direction"]
 
 
 def _peut(user, roles):

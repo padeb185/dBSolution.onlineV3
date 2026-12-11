@@ -14,9 +14,9 @@ from .options_circuit import donnees_formulaire
 from .forms import LocationBoxFormSet, LocationForm, LocationOptionFormSet, LocationVehiculeSupForm
 from .models import Location, ObjectifVente, Trackday
 
-ROLES_AUTORISES = ["vendeur", "direction", "chef_mecanicien", "chef_atelier"]
+ROLES_AUTORISES = ["vendeur", "direction", "chef_atelier"]
 # Suppression : direction, chef mécanicien (+ super admin)
-ROLES_SUPPRESSION = ["direction", "chef_mecanicien"]
+ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 
 ACTION_CREATION_LOCATION = gettext_noop("Nouvelle location")
 ACTION_MODIFICATION_LOCATION = gettext_noop("Modification de la location")

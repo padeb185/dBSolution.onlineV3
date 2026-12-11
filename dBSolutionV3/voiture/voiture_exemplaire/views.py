@@ -880,7 +880,7 @@ def supprimer_exemplaire_all(request, exemplaire_id):
     # ==========================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

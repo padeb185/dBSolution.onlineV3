@@ -349,7 +349,7 @@ def choisir_type_maintenance(request, exemplaire_id):
             "is_checkup_allowed": request.user.role in [
                 "direction",
                 "mecanicien",
-                "chef_mecanicien",
+                "chef_mecanicien", "chef_atelier",
                 "magasinier",
             ],
 
@@ -417,7 +417,7 @@ def maintenance_tenant_view(request, exemplaire_id):
         )
 
         # 🔴 AUTORISATION CORRIGÉE
-        if request.user.role not in ["mecanicien", "chef_mecanicien", "apprenti"]:
+        if request.user.role not in ["mecanicien", "chef_mecanicien", "chef_atelier", "apprenti"]:
             messages.error(request, "Vous n'êtes pas autorisé à effectuer un check-up.")
             return redirect("maintenance:choisir_type", exemplaire.id)
 
@@ -441,7 +441,7 @@ def maintenance_tenant_view(request, exemplaire_id):
                     if request.user.role == "mecanicien":
                         maintenance.mecanicien = request.user
 
-                    elif request.user.role == "chef_mecanicien":
+                    elif request.user.role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
 
                     maintenance.save()
@@ -512,7 +512,7 @@ def maintenance_liste_view(request):
         "maintenances": maintenances,
         "is_mecanicien": request.user.role in [
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "direction",
             "magasinier",
         ],

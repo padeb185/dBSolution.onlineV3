@@ -49,7 +49,7 @@
 
     <div class="flex flex-col md:flex-row gap-3 mb-4">
         <a href="{% url 'voiture_freins_tambours:modifier_tambour' tambour_id=tambour.id %}" class="flex-1 bg-blue-700 text-white px-4 py-3 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Modifier les tambours" %}</a>
-        {% if request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.is_superuser %}
+        {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
         <a href="{% url 'voiture_freins_tambours:supprimer_tambour' tambour_id=tambour.id %}" class="flex-1 bg-red-700 text-white px-4 py-3 rounded hover:bg-red-400 font-semibold text-center">{% trans "Supprimer les tambours" %}</a>
         {% endif %}
     </div>

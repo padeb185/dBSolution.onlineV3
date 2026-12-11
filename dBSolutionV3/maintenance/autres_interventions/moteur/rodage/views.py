@@ -63,7 +63,7 @@ class RodageListView(ListView):
         context["is_checkup_allowed"] = self.request.user.role in [
             "direction",
             "mecanicien",
-            "chef_mecanicien",
+            "chef_mecanicien", "chef_atelier",
             "magasinier",
         ]
 
@@ -96,7 +96,7 @@ def rodage_check_view(request, exemplaire_id):
         "mecanicien",
         "apprenti", "apprentis",
         "magasinier",
-        "chef_mecanicien",
+        "chef_mecanicien", "chef_atelier",
         "direction"
     ]
 
@@ -258,7 +258,7 @@ def rodage_check_view(request, exemplaire_id):
                             # 🔧 rôle
                             if role == "mecanicien":
                                 maintenance.mecanicien = request.user
-                            elif role == "chef_mecanicien":
+                            elif role in ("chef_mecanicien", "chef_atelier"):
                                 maintenance.chef_mecanicien = request.user
                             elif role == "apprenti":
                                 maintenance.apprentis.add(request.user)
@@ -682,7 +682,7 @@ def delete_rodage_view(request, rodage_id):
     # ==================================================
     roles_autorises = [
         "direction",
-        "chef_mecanicien",
+        "chef_atelier",
     ]
 
     if (

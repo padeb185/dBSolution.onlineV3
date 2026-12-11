@@ -27,7 +27,7 @@ from .forms import CasseBoiteForm, EssaiRapportFormSet, PieceCasseeFormSet
 from .models import PISTES_DIAGNOSTIC, CasseBoite
 
 ROLES_AUTORISES = ["mecanicien", "apprenti", "apprentis", "magasinier", "chef_mecanicien", "chef_atelier", "direction"]
-ROLES_SUPPRESSION = ["direction", "chef_mecanicien"]
+ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 
 
 def _exemplaires_tenant(user):
@@ -162,7 +162,7 @@ def casse_form_view(request, exemplaire_id):
                     )
                     if role == "mecanicien":
                         maintenance.mecanicien = request.user
-                    elif role == "chef_mecanicien":
+                    elif role in ("chef_mecanicien", "chef_atelier"):
                         maintenance.chef_mecanicien = request.user
                     elif role == "apprenti":
                         maintenance.apprentis.add(request.user)

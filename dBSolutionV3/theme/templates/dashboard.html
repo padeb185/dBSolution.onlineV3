@@ -205,7 +205,7 @@
 <!-- SECTION MÉCANICIEN -->
 <!-- ================================================== -->
 
-{% if request.user.role == "mecanicien" or request.user.role == "chef_mecanicien" or request.user.role == "direction" or request.user.role == "magasinier" %}
+{% if request.user.role == "mecanicien" or request.user.role == "chef_mecanicien" or request.user.role == "chef_atelier" or request.user.role == "direction" or request.user.role == "magasinier" %}
 
 <div class="mt-8 bg-white shadow-md rounded-lg p-6 overflow-x-auto flex items-center gap-4">
     <img src="{% static 'icons/mecanicien.png' %}"
@@ -410,7 +410,7 @@
 <!-- SECTION CHEF MÉCANICIEN -->
 <!-- ================================================== -->
 
-{% if request.user.role == "chef_mecanicien" or request.user.role == "direction" %}
+{% if request.user.role == "chef_mecanicien" or request.user.role == "chef_atelier" or request.user.role == "direction" %}
 
 <div class="mt-8 bg-white shadow-md rounded-lg p-6 overflow-x-auto flex items-center gap-4">
     <img src="{% static 'icons/chef-mecanicien.png' %}"
@@ -664,7 +664,7 @@
 <!-- SECTION MAGASINIER -->
 <!-- ================================================== -->
 
-{% if request.user.role == "chef_mecanicien" or request.user.role == "direction" or request.user.role == "magasinier" %}
+{% if request.user.role == "chef_mecanicien" or request.user.role == "chef_atelier" or request.user.role == "direction" or request.user.role == "magasinier" %}
 
 <div class="mt-8 bg-white shadow-md rounded-lg p-6 overflow-x-auto flex items-center gap-4">
     <img src="{% static 'icons/magasinier.png' %}"
@@ -782,7 +782,7 @@
 <!-- SECTION VENDEUR -->
 <!-- ================================================== -->
 
-{% if request.user.role == "chef_mecanicien" or request.user.role == "direction" or request.user.role == "vendeur" %}
+{% if request.user.role == "chef_atelier" or request.user.role == "direction" or request.user.role == "vendeur" %}
 
 <div class="mt-8 bg-white shadow-md rounded-lg p-6 overflow-x-auto flex items-center gap-4">
     <img src="{% static 'icons/vendeur.png' %}"
@@ -1111,7 +1111,7 @@
              class="w-[60px] h-[60px] mr-[10px]">
     </a>
 
-     {% if request.user.is_superuser or request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.role == "comptable" %}
+     {% if request.user.is_superuser or request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.role == "chef_atelier" or request.user.role == "comptable" %}
     {% if modules.facturation %}
     <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/facture/"
        class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
