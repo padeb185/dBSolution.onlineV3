@@ -11,12 +11,12 @@
         <h1 class="text-2xl font-bold flex items-center gap-4">
             {% with image_name=embrayage.fabricant|slugify %}
                 <img src="{% static 'embrayage/'|add:image_name|add:'.png' %}"
-                     alt="{{ embrayage.fabricant }}"
+                     alt="{{ embrayage.get_fabricant_display }}"
                      class="w-20 h-20"
                      onerror="this.onerror=null; this.src='{% static 'icons/disque-dembrayage.png' %}';">
             {% endwith %}
             <span>{% trans "Modifier l'embrayage:" %}</span>
-            <span class="text-black-700">{{ embrayage.fabricant }}</span>
+            <span class="text-black-700">{{ embrayage.get_fabricant_display }}</span>
         </h1>
     </div>
 

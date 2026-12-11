@@ -17,7 +17,7 @@ def _nombre(v):
 
 def _moteur(m):
     morceaux = [m.motoriste, f"{m.cylindree_l:g} L" if m.cylindree_l else "", m.code_moteur,
-                m.get_carburant_display(), f"{m.puissance_ch} ch" if m.puissance_ch else ""]
+                m.get_carburant_display(), _("%(ch)s ch") % {"ch": m.puissance_ch} if m.puissance_ch else ""]
     return " ".join(str(x) for x in morceaux if x)
 
 

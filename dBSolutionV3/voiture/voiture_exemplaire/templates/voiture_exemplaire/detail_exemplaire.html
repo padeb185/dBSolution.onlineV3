@@ -159,9 +159,9 @@
                 {% for embrayage in exemplaire.embrayages.all %}
                 <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
                     <div>
-                        <span class="font-medium">{{ embrayage.fabricant }}</span>
-                        <span>{{ embrayage.type_embrayage }}</span>
-                        <span class="text-gray-500">{{ embrayage.volant_moteur }}</span>
+                        <span class="font-medium">{{ embrayage.get_fabricant_display }}</span>
+                        <span>{{ embrayage.get_type_embrayage_display }}</span>
+                        <span class="text-gray-500">{{ embrayage.get_volant_moteur_display }}</span>
                     </div>
                     {% include "voiture_exemplaire/_actions_composant.html" with type="embrayage" obj=embrayage %}
                 </li>

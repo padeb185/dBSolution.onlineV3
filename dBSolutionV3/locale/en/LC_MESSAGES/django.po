@@ -93470,6 +93470,12 @@ msgstr ""
 msgid "Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !"
 msgstr "The tyre '%(manufacturier)s %(taille)s' was added successfully!"
 
+#: voiture/voiture_exemplaire/catalogue.py:21
+#: voiture/voiture_exemplaire/compatibilite.py:139
+#, python-format
+msgid "%(ch)s ch"
+msgstr "%(ch)s hp"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

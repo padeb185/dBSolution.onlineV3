@@ -93890,6 +93890,12 @@ msgstr "Αφήστε κενό για παλιό ελαστικό χωρίς σε
 msgid "Le pneu '%(manufacturier)s %(taille)s' a été ajouté avec succès !"
 msgstr "Το ελαστικό '%(manufacturier)s %(taille)s' προστέθηκε με επιτυχία!"
 
+#: voiture/voiture_exemplaire/catalogue.py:21
+#: voiture/voiture_exemplaire/compatibilite.py:139
+#, python-format
+msgid "%(ch)s ch"
+msgstr "%(ch)s ίπποι"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

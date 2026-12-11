@@ -16,6 +16,14 @@ Sources consultées en décembre 2026 :
 - Michelin Classic : « Classic Tyres 2021-2022 Collection Databook » (Michelin) pour les dimensions et indices
   (CODE « MC », sans véhicule : le catalogue ne donne pas d'application) ; montes d'origine Citroën, Porsche, De Tomaso
   et Maserati d'après le spécialiste Longstone Tyres et Design911 (CODE « ORI »).
+- Porsche 356 (pré-A 5.00/5.25-16 ; 356 A / B / C et Speedster 1600 en 5.60-15 diagonal, Firestone, Metzeler,
+  Continental ou Dunlop selon les voitures, option radiale Pirelli Cinturato CA67 165 HR 15 ; 356 A Carrera 1956 en
+  Continental Record 5.90-15) : Longstone Tyres (page Porsche 356). Marque non précisée : manufacturier « Autre ».
+- Porsche 550 Spyder : Dunlop diagonaux 5.00/5.25-16 (ressource « All things Original 550 Spyder », citée par
+  Speedster Owners) ; gamme d'époque non nommée.
+- VW Coccinelle 1200 / 1300 / 1500 et Karmann Ghia : 5.60-15 diagonal ; option radiale 155 SR 15 à partir de 1971
+  (Vintage Tyres), Michelin X 155 TR 15 monté en usine sur certaines voitures (Longstone Tyres). Super Beetle
+  175/70 R 15 Cinturato CN36 : voir la ligne Pirelli Collezione.
 Les données anciennes sont indicatives : à vérifier sur la plaque ou la notice du véhicule.
 
 Format : "<véhicules> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
@@ -39,6 +47,13 @@ Citroën DS Pallas (1973-1975) | MICHELIN | XVS-P | 185 R 15 93 H | ete | ORI
 Citroën GS | MICHELIN | XZX | 145 R 15 78 S | ete | ORI
 Citroën SM | MICHELIN | XWX | 205/70 R 15 90 W | ete | ORI
 Porsche 911 (1968-) ; Porsche 924 ; De Tomaso Pantera (avant) ; Maserati Merak (avant) | MICHELIN | XWX | 185/70 R 15 89 V | ete | ORI
+Porsche 550 Spyder | DUNLOP | Diagonal (époque) | 5.00/5.25-16 | ete | ORI
+Porsche 356 (pré-A, 1948-1955) ; Porsche 356 Speedster 1500 (pré-A) | AUTRE | Diagonal (époque) | 5.00-16 | ete | ORI
+Porsche 356 (pré-A, 1948-1955) | AUTRE | Diagonal (époque) | 5.25-16 | ete | ORI
+Porsche 356 A (1956-1959) ; Porsche 356 B (1959-1963) ; Porsche 356 C (1964-1965) ; Porsche 356 Speedster 1600 (1956-1958) ; VW Coccinelle 1200 / 1300 / 1500 ; VW Karmann Ghia | AUTRE | Diagonal (époque) | 5.60-15 | ete | ORI
+Porsche 356 A Carrera (1956) | CONTINENTAL | Record | 5.90-15 | ete | ORI
+Porsche 356 A (option radiale) ; Porsche 356 B (option radiale) ; Porsche 356 C (option radiale) ; Porsche 356 Speedster 1600 (option radiale) | PIRELLI | Cinturato CA67 | 165 R 15 86 H | ete | ORI
+VW Coccinelle (option radiale à partir de 1971 ; Michelin X monté en usine sur certaines) | MICHELIN | X | 155 R 15 82 T | ete | ORI
 
 Alfa Romeo 1900 ; Alfa Romeo 2000 ; Alfa Romeo 2600 ; Aston Martin DB2 ; Citroën Traction Avant ; Ferrari 250 GT ; Lancia Aurelia ; Lancia Flaminia | PIRELLI | Cinturato CA67 | 165 R 400 87 H | ete | PC
 Alfa Romeo 2600 SZ | PIRELLI | Cinturato CA67 | 175 R 400 89 H | ete | PC

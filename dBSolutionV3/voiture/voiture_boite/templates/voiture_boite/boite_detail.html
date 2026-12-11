@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static widget_tweaks moteur_tags %}
 
-{% block title %}{{ boite.nom_du_type }} - {{ boite.type_de_boite }}{% endblock %}
+{% block title %}{{ boite.nom_du_type }} - {{ boite.get_type_de_boite_display }}{% endblock %}
 
 
 {% block content %}

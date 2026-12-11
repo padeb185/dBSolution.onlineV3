@@ -7,6 +7,8 @@ Le référentiel relie moteurs, boîtes et embrayages aux variantes (VoitureMode
 moteur (lien précis), plus la boîte indiquée sur la fiche du moteur ; sans information précise, toutes les
 boîtes de la variante restent proposées. Même principe pour les embrayages, limités en plus à la boîte.
 """
+from django.utils.translation import gettext as _
+
 from ..voiture_boite.choix import _cle_generation, boites_compatibles, est_manuelle
 
 
@@ -136,7 +138,7 @@ def embrayages_choix(modele):
 def libelle_moteur(m):
     return " ".join(str(x) for x in (m.motoriste, f"{m.cylindree_l:g} L" if m.cylindree_l else "", m.code_moteur,
                                       m.get_carburant_display() if m.carburant else "",
-                                      f"{m.puissance_ch} ch" if m.puissance_ch else "") if x)
+                                      _("%(ch)s ch") % {"ch": m.puissance_ch} if m.puissance_ch else "") if x)
 
 
 def libelle_embrayage(e):
