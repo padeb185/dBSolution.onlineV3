@@ -2,6 +2,7 @@
 // pas ce fichier à la main. Le français est la langue source (pas de table).
 const traductions = <String, Map<String, String>>{
   'nl': {
+    'Découvrir': 'Ontdekken',
     'Gratuit': 'Gratis',
     'Votre formule {formule} permet {n} véhicule(s) actif(s). Choisissez une formule supérieure, ou archivez un véhicule vendu.': 'Uw formule {formule} staat {n} actief/actieve voertuig(en) toe. Kies een hogere formule of archiveer een verkocht voertuig.',
     'Annuel': 'Jaarlijks',
@@ -1258,6 +1259,7 @@ const traductions = <String, Map<String, String>>{
     'Valeurs observées': 'Waargenomen waarden',
   },
   'en': {
+    'Découvrir': 'Discover',
     'Gratuit': 'Free',
     'Votre formule {formule} permet {n} véhicule(s) actif(s). Choisissez une formule supérieure, ou archivez un véhicule vendu.': 'Your {formule} plan allows {n} active vehicle(s). Choose a higher plan or archive a sold vehicle.',
     'Annuel': 'Annual',
@@ -2514,6 +2516,7 @@ const traductions = <String, Map<String, String>>{
     'Valeurs observées': 'Observed values',
   },
   'de': {
+    'Découvrir': 'Entdecken',
     'Gratuit': 'Kostenlos',
     'Votre formule {formule} permet {n} véhicule(s) actif(s). Choisissez une formule supérieure, ou archivez un véhicule vendu.': 'Ihr Tarif {formule} erlaubt {n} aktive(s) Fahrzeug(e). Wählen Sie einen höheren Tarif oder archivieren Sie ein verkauftes Fahrzeug.',
     'Annuel': 'Jährlich',
@@ -3770,6 +3773,7 @@ const traductions = <String, Map<String, String>>{
     'Valeurs observées': 'Beobachtete Werte',
   },
   'es': {
+    'Découvrir': 'Descubrir',
     'Gratuit': 'Gratis',
     'Votre formule {formule} permet {n} véhicule(s) actif(s). Choisissez une formule supérieure, ou archivez un véhicule vendu.': 'Su plan {formule} permite {n} vehículo(s) activo(s). Elija un plan superior o archive un vehículo vendido.',
     'Annuel': 'Anual',
@@ -5026,6 +5030,7 @@ const traductions = <String, Map<String, String>>{
     'Valeurs observées': 'Valores observados',
   },
   'it': {
+    'Découvrir': 'Scopri',
     'Gratuit': 'Gratuito',
     'Votre formule {formule} permet {n} véhicule(s) actif(s). Choisissez une formule supérieure, ou archivez un véhicule vendu.': 'Il piano {formule} consente {n} veicolo/i attivo/i. Scegli un piano superiore o archivia un veicolo venduto.',
     'Annuel': 'Annuale',
@@ -6282,6 +6287,7 @@ const traductions = <String, Map<String, String>>{
     'Valeurs observées': 'Valori osservati',
   },
   'el': {
+    'Découvrir': 'Ανακαλύψτε',
     'Gratuit': 'Δωρεάν',
     'Votre formule {formule} permet {n} véhicule(s) actif(s). Choisissez une formule supérieure, ou archivez un véhicule vendu.': 'Το πρόγραμμα {formule} επιτρέπει {n} ενεργό(ά) όχημα(τα). Επιλέξτε ανώτερο πρόγραμμα ή αρχειοθετήστε ένα όχημα που πουλήθηκε.',
     'Annuel': 'Ετήσιο',

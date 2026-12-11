@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Tarifs des formules" %}{% endblock %}
+{% block content %}
+{% include "particulier/admin/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:56rem">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+        <div>
+            <h1 class="text-2xl font-bold">{% trans "Tarifs des formules" %}</h1>
+            <p class="text-gray-600">{% trans "Prix affichés dans l'application CarsCosts (TVA comprise)" %}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'particulier_admin:tableau' %}" class="pa-btn pa-btn-clair">{% trans "Comptes" %}</a>
+            <a href="{% url 'particulier_admin:abonnements' %}" class="pa-btn pa-btn-clair">{% trans "Abonnements et notifications" %}</a>
+        </div>
+    </div>
+    {% include "partials/messages.html" %}
+
+    <div class="border border-amber-300 bg-amber-50 text-amber-900 rounded-lg px-4 py-3 mb-4 text-sm">
+        {% trans "Le montant facturé est celui configuré dans App Store Connect et la Google Play Console. Après une modification ici, reportez le même prix dans les deux stores (sur l'appareil, l'application affiche le prix du store dans la devise de l'utilisateur ; ces prix servent quand le store n'est pas disponible)." %}
+    </div>
+
+    <form method="post" class="bg-white rounded-lg shadow p-4">
+        {% csrf_token %}
+        <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-600 border-b">
+                <th class="py-2">{% trans "Formule" %}</th><th class="py-2">{% trans "Véhicules" %}</th>
+                <th class="py-2">{% trans "Prix par mois" %}</th><th class="py-2">{% trans "Prix par an" %}</th>
+            </tr></thead>
+            <tbody>
+            <tr class="border-b text-gray-500"><td class="py-2">{% trans "Gratuit" %}</td><td class="py-2">1</td><td class="py-2">0</td><td class="py-2">0</td></tr>
+            {% for l in lignes %}
+            <tr class="border-b">
+                <td class="py-2 font-semibold">{{ l.libelle }}</td>
+                <td class="py-2">{% blocktrans with n=l.limite %}jusqu'à {{ n }}{% endblocktrans %}</td>
+                <td class="py-2"><input type="text" inputmode="decimal" name="{{ l.code }}_mensuel" value="{{ l.mensuel }}" class="border rounded p-1 w-28" required></td>
+                <td class="py-2"><input type="text" inputmode="decimal" name="{{ l.code }}_annuel" value="{{ l.annuel }}" class="border rounded p-1 w-28" required></td>
+            </tr>
+            {% endfor %}
+            <tr class="text-gray-600"><td class="py-2" colspan="4">{{ au_dela.texte }}</td></tr>
+            </tbody>
+        </table>
+        <div class="flex flex-wrap items-end gap-4 mt-4">
+            <label class="text-sm">{% trans "Devise" %}<br>
+                <input type="text" name="devise" value="{{ devise }}" maxlength="3" class="border rounded p-1 w-20"></label>
+            <button type="submit" class="pa-btn pa-btn-bleu">{% trans "Enregistrer" %}</button>
+        </div>
+    </form>
+
+    <h2 class="text-lg font-semibold mt-6 mb-2">{% trans "Identifiants des produits dans les stores" %}</h2>
+    <table class="w-full text-sm bg-white rounded-lg shadow">
+        {% for produit, formule in produits.items %}
+        <tr class="border-b"><td class="py-1 px-3 font-mono">{{ produit }}</td><td class="py-1 px-3">{{ formule }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

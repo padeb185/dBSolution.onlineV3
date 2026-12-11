@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../achats/abonnement.dart';
 import '../l10n/langue.dart';
@@ -86,6 +87,7 @@ class _FormulesEcranState extends State<FormulesEcran> {
                   ),
                 ),
               for (final f in ab.formules) _carte(ab, f),
+              if (ab.auDela != null) _auDela(ab.auDela!),
               const SizedBox(height: 12),
               if (Abonnement.plateformeStore && ab.storeDisponible)
                 OutlinedButton.icon(
@@ -151,12 +153,34 @@ class _FormulesEcranState extends State<FormulesEcran> {
     );
   }
 
+  /// Plus de 10 véhicules : logiciel web dBSolution.
+  Widget _auDela(Map<String, dynamic> a) {
+    final url = Uri.tryParse(a['url'] as String? ?? '');
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(children: [
+          const CircleAvatar(backgroundColor: Color(0xFF1D4ED8), foregroundColor: Colors.white, child: Icon(Icons.business)),
+          const SizedBox(width: 12),
+          Expanded(child: Text(a['texte'] as String? ?? '')),
+          if (url != null)
+            TextButton(
+              onPressed: () => launchUrl(url, mode: LaunchMode.externalApplication),
+              child: Text(t('Découvrir')),
+            ),
+        ]),
+      ),
+    );
+  }
+
   Widget _carte(Abonnement ab, Map<String, dynamic> f) {
     final code = f['code'] as String;
     // Même formule mais autre période (mensuel ↔ annuel) : proposée comme un changement
     final actuelle = code == ab.formule && (ab.periode == null || (ab.periode == 'annuel') == _annuel);
     final produits = Abonnement.produitsDe(f, annuel: _annuel);
     final produit = ab.produitDe(f, annuel: _annuel);
+    // Prix du store (celui qui est facturé, dans la devise de l'utilisateur), sinon prix réglé sur le serveur
+    final prix = produit?.price ?? Abonnement.prixServeur(f, annuel: _annuel);
     final couleur = _couleurs[code] ?? Colors.blueGrey;
     return Card(
       shape: RoundedRectangleBorder(
@@ -172,8 +196,8 @@ class _FormulesEcranState extends State<FormulesEcran> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(Abonnement.libelleFormule(code), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               Text(f['limite'] == 1 ? t('1 véhicule') : t('Jusqu\'à {n} véhicules', {'n': f['limite']})),
-              if (produit != null)
-                Text(_annuel ? t('{prix} / an', {'prix': produit.price}) : t('{prix} / mois', {'prix': produit.price}),
+              if (prix != null)
+                Text(_annuel ? t('{prix} / an', {'prix': prix}) : t('{prix} / mois', {'prix': prix}),
                     style: TextStyle(color: couleur, fontWeight: FontWeight.w600)),
             ]),
           ),

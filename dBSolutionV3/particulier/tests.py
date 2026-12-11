@@ -293,3 +293,25 @@ class CarteTests(SimpleTestCase):
         self.assertIn('nwr["amenity"="fuel"](around:5000,50.85,4.35);', q)
         self.assertIn('nwr["shop"="tyres"]', q)
         self.assertNotIn("charging_station", q)
+
+
+class TarifsFormulesTests(SimpleTestCase):
+    """Prix affichés des formules : valeurs par défaut, remplacées par celles de l'administration."""
+
+    def test_defaut_et_surcharge(self):
+        from decimal import Decimal
+        from unittest import mock
+        from types import SimpleNamespace
+        from . import abonnements
+        from .models import Formule
+        with mock.patch("particulier.models.TarifFormule.objects") as objets:
+            objets.all.return_value = []
+            t = abonnements.tarifs()
+            self.assertEqual((t[Formule.BRONZE]["mensuel"], t[Formule.BRONZE]["annuel"]), (Decimal("0.99"), Decimal("7.99")))
+            self.assertEqual((t[Formule.SILVER]["mensuel"], t[Formule.SILVER]["annuel"]), (Decimal("2.99"), Decimal("14.99")))
+            self.assertEqual((t[Formule.GOLD]["mensuel"], t[Formule.GOLD]["annuel"]), (Decimal("3.99"), Decimal("21.99")))
+            self.assertEqual(t[Formule.GRATUIT]["mensuel"], Decimal("0"))
+            objets.all.return_value = [SimpleNamespace(formule=Formule.GOLD, prix_mensuel=Decimal("4.49"),
+                                                       prix_annuel=Decimal("24.99"), devise="EUR")]
+            self.assertEqual(abonnements.tarifs()[Formule.GOLD]["annuel"], Decimal("24.99"))
+        self.assertEqual(abonnements.au_dela()["limite"], 10)

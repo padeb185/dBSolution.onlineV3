@@ -34,6 +34,7 @@ import json
 import logging
 import time
 from datetime import datetime, timedelta, timezone as dt_timezone
+from decimal import Decimal
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
@@ -57,6 +58,36 @@ PRODUITS_DEFAUT = {
     "carscosts_gold_annuel": Formule.GOLD,
 }
 MOTS_ANNUELS = ("annuel", "annual", "yearly", "annee", "year")
+
+# Prix affichés par défaut (TVAC, EUR), modifiables dans l'administration (modèle TarifFormule).
+# Le montant facturé est celui des stores : App Store Connect et Google Play Console doivent suivre.
+TARIFS_DEFAUT = {
+    Formule.BRONZE: (Decimal("0.99"), Decimal("7.99")),
+    Formule.SILVER: (Decimal("2.99"), Decimal("14.99")),
+    Formule.GOLD: (Decimal("3.99"), Decimal("21.99")),
+}
+DEVISE_DEFAUT = "EUR"
+
+
+def tarifs():
+    """{formule: {"mensuel": Decimal, "annuel": Decimal, "devise": "EUR"}} (gratuit : 0)."""
+    from .models import TarifFormule
+    res = {f: {"mensuel": m, "annuel": a, "devise": DEVISE_DEFAUT} for f, (m, a) in TARIFS_DEFAUT.items()}
+    try:
+        for t in TarifFormule.objects.all():
+            res[t.formule] = {"mensuel": t.prix_mensuel, "annuel": t.prix_annuel, "devise": t.devise}
+    except Exception:
+        log.exception("Tarifs des formules illisibles : prix par défaut")
+    res[Formule.GRATUIT] = {"mensuel": Decimal("0"), "annuel": Decimal("0"), "devise": DEVISE_DEFAUT}
+    return res
+
+
+def au_dela():
+    """Au-delà de la formule la plus grande (10 véhicules) : logiciel web dBSolution."""
+    return {"limite": LIMITES[ORDRE[-1]],
+            "texte": _("Plus de %(n)s véhicules ? Passez au logiciel web CarsCosts (dBSolution) : véhicules "
+                       "illimités, utilisateurs, ateliers et facturation.") % {"n": LIMITES[ORDRE[-1]]},
+            "url": getattr(settings, "SITE_URL", "https://carscosts.com")}
 
 
 class AchatRefuse(Exception):
@@ -160,6 +191,7 @@ def etat(user):
     lecture_seule = vehicules_lecture_seule(user, formule) if actifs > limite else []
     statut = ab.statut_paiement if ab and ab.formule != Formule.GRATUIT else StatutPaiement.OK
     payant = bool(ab and ab.source in (SourceAbonnement.APPLE, SourceAbonnement.GOOGLE, SourceAbonnement.TEST))
+    prix = tarifs()
 
     def iso(d):
         return d.isoformat() if d else None
@@ -186,8 +218,11 @@ def etat(user):
         "alerte": alerte(ab, formule, limite, lecture_seule),
         "formules": [{"code": f.value, "libelle": f.label, "limite": LIMITES[f], "produits": par_formule.get(f, []),
                       "produits_mensuels": par_periode.get((f, PeriodeFacturation.MENSUEL), []),
-                      "produits_annuels": par_periode.get((f, PeriodeFacturation.ANNUEL), [])}
+                      "produits_annuels": par_periode.get((f, PeriodeFacturation.ANNUEL), []),
+                      "prix_mensuel": str(prix[f]["mensuel"]), "prix_annuel": str(prix[f]["annuel"]),
+                      "devise": prix[f]["devise"]}
                      for f in ORDRE],
+        "au_dela": au_dela(),
         "mode_achats": mode_achats(),
     }
 

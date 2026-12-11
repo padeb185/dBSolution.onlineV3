@@ -379,3 +379,40 @@ def abonnements_lancer(request):
     n = tache_quotidienne(origine=_("manuel (%s)") % request.user.email)
     messages.success(request, _("Rappels traités : %d notification(s) envoyée(s).") % n)
     return redirect("particulier_admin:abonnements")
+
+
+@admin_particuliers
+def tarifs(request):
+    """Prix affichés des formules Bronze / Silver / Gold (mensuel et annuel)."""
+    from decimal import Decimal, InvalidOperation
+    from .models import TarifFormule
+    actuels = abonnements.tarifs()
+    formules = [f for f in abonnements.ORDRE if f != Formule.GRATUIT]
+    erreurs = []
+    if request.method == "POST":
+        devise = (request.POST.get("devise") or "EUR").strip().upper()[:3] or "EUR"
+        valeurs = {}
+        for f in formules:
+            try:
+                m = Decimal((request.POST.get(f"{f}_mensuel") or "").replace(",", ".").strip())
+                a = Decimal((request.POST.get(f"{f}_annuel") or "").replace(",", ".").strip())
+                if m < 0 or a < 0:
+                    raise InvalidOperation
+                valeurs[f] = (m.quantize(Decimal("0.01")), a.quantize(Decimal("0.01")))
+            except (InvalidOperation, ValueError):
+                erreurs.append(Formule(f).label)
+        if not erreurs:
+            for f, (m, a) in valeurs.items():
+                TarifFormule.objects.update_or_create(formule=f, defaults={"prix_mensuel": m, "prix_annuel": a,
+                                                                           "devise": devise})
+            messages.success(request, _("Tarifs enregistrés. Reportez les mêmes prix dans App Store Connect et "
+                                        "la Google Play Console : c'est le prix des stores qui est facturé."))
+            return redirect("particulier_admin:tarifs")
+        messages.error(request, _("Prix invalide pour : %(formules)s.") % {"formules": ", ".join(erreurs)})
+    lignes = [{"code": f, "libelle": Formule(f).label, "limite": abonnements.LIMITES[f],
+               "mensuel": request.POST.get(f"{f}_mensuel", actuels[f]["mensuel"]),
+               "annuel": request.POST.get(f"{f}_annuel", actuels[f]["annuel"])} for f in formules]
+    return render(request, "particulier/admin/tarifs.html", {
+        "lignes": lignes, "devise": actuels[formules[0]]["devise"], "au_dela": abonnements.au_dela(),
+        "produits": abonnements.produits()})
+

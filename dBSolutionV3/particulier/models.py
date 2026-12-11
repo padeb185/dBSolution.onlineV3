@@ -1257,3 +1257,25 @@ class RevenuVTC(models.Model):
     @property
     def net_effectif(self):
         return Decimal(self.net) if self.net is not None else self.net_calcule
+
+
+class TarifFormule(models.Model):
+    """
+    Prix affichés des formules de l'application (modifiables dans « Particuliers – administration › Tarifs »).
+    Le montant réellement facturé est celui configuré dans App Store Connect et la Google Play Console :
+    garder les deux identiques. Sans ligne : prix par défaut (abonnements.TARIFS_DEFAUT).
+    """
+    formule = models.CharField(_("Formule"), max_length=10, choices=Formule.choices, unique=True)
+    prix_mensuel = models.DecimalField(_("Prix par mois (TVAC)"), max_digits=8, decimal_places=2)
+    prix_annuel = models.DecimalField(_("Prix par an (TVAC)"), max_digits=8, decimal_places=2)
+    devise = models.CharField(_("Devise"), max_length=3, default="EUR")
+    modifie_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Tarif de formule")
+        verbose_name_plural = _("Tarifs des formules")
+        ordering = ("prix_mensuel",)
+
+    def __str__(self):
+        return f"{self.get_formule_display()} : {self.prix_mensuel} / {self.prix_annuel} {self.devise}"
+

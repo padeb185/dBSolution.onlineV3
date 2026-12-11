@@ -93816,6 +93816,575 @@ msgstr ""
 msgid "%(ch)s ch"
 msgstr "%(ch)s CV"
 
+#: licence:0
+msgid "Le tarif des licences n'est pas encore défini."
+msgstr "Il listino delle licenze non è ancora definito."
+
+#: licence:0
+msgid "Aucun paiement n'a encore été enregistré."
+msgstr "Nessun pagamento è stato ancora registrato."
+
+#: licence:0
+msgid "Mensuelle"
+msgstr "Mensile"
+
+#: licence:0
+msgid "Annuelle"
+msgstr "Annuale"
+
+#: licence:0
+msgid "À jour"
+msgstr "In regola"
+
+#: licence:0
+msgid "Paiement refusé"
+msgstr "Pagamento rifiutato"
+
+#: licence:0
+msgid "Prix de base par mois (HT)"
+msgstr "Prezzo base al mese (IVA esclusa)"
+
+#: licence:0
+msgid "Prix par utilisateur et par mois (HT)"
+msgstr "Prezzo per utente al mese (IVA esclusa)"
+
+#: licence:0
+msgid "Prix par module et par mois (HT)"
+msgstr "Prezzo per modulo al mese (IVA esclusa)"
+
+#: licence:0
+msgid "Prix appliqué aux modules sans prix particulier."
+msgstr "Prezzo applicato ai moduli senza prezzo specifico."
+
+#: licence:0
+msgid "Prix particuliers des modules"
+msgstr "Prezzi specifici dei moduli"
+
+#: licence:0
+msgid "Code du module → prix mensuel HT, ex. {\"comptabilite\": 15, \"paie\": 20}."
+msgstr ""
+"Codice del modulo → prezzo mensile IVA esclusa, es. {\"comptabilite\": 15, "
+"\"paie\": 20}."
+
+#: licence:0
+msgid "Remise annuelle (%)"
+msgstr "Sconto annuale (%)"
+
+#: licence:0
+msgid "Licence annuelle = 12 mois moins cette remise."
+msgstr "Licenza annuale = 12 mesi meno questo sconto."
+
+#: licence:0
+msgid "Délai de grâce (jours)"
+msgstr "Periodo di tolleranza (giorni)"
+
+#: licence:0
+msgid ""
+"Après la date de fin non payée : jours d'accès normal avant le passage en "
+"lecture seule."
+msgstr ""
+"Dopo una data di fine non pagata: giorni di accesso normale prima del "
+"passaggio in sola lettura."
+
+#: licence:0
+msgid "Tarif des licences"
+msgstr "Listino licenze"
+
+#: licence:0
+msgid "Tarifs des licences"
+msgstr "Listini licenze"
+
+#: licence:0
+#, python-format
+msgid "Tarif des licences (%(devise)s)"
+msgstr "Listino licenze (%(devise)s)"
+
+#: licence:0
+msgid "Facturation active"
+msgstr "Fatturazione attiva"
+
+#: licence:0
+msgid ""
+"Décoché : la société n'est ni facturée ni limitée (tenants internes, "
+"partenaires…)."
+msgstr ""
+"Non selezionato: la società non è né fatturata né limitata (tenant interni, "
+"partner…)."
+
+#: licence:0
+msgid "Périodicité"
+msgstr "Periodicità"
+
+#: licence:0
+msgid "Payée jusqu'au"
+msgstr "Pagata fino al"
+
+#: licence:0
+msgid "Vide : date « payé jusqu'au » de la société."
+msgstr "Vuoto: data «pagato fino al» della società."
+
+#: licence:0
+msgid "Prélèvement automatique actif"
+msgstr "Addebito automatico attivo"
+
+#: licence:0
+msgid "E-mail de facturation"
+msgstr "E-mail di fatturazione"
+
+#: licence:0
+msgid "Vide : e-mail des utilisateurs Direction."
+msgstr "Vuoto: e-mail degli utenti Direzione."
+
+#: licence:0
+msgid "Client Stripe"
+msgstr "Cliente Stripe"
+
+#: licence:0
+msgid "Abonnement Stripe"
+msgstr "Abbonamento Stripe"
+
+#: licence:0
+msgid "En lecture seule depuis"
+msgstr "In sola lettura dal"
+
+#: licence:0
+msgid "Licence"
+msgstr "Licenza"
+
+#: licence:0
+msgid "Licences"
+msgstr "Licenze"
+
+#: licence:0
+msgid "Début de période"
+msgstr "Inizio periodo"
+
+#: licence:0
+msgid "Fin de période"
+msgstr "Fine periodo"
+
+#: licence:0
+msgid "Montant TTC"
+msgstr "Importo IVA inclusa"
+
+#: licence:0
+msgid "Facture en ligne"
+msgstr "Fattura online"
+
+#: licence:0
+msgid "Facture de licence"
+msgstr "Fattura di licenza"
+
+#: licence:0
+msgid "Factures de licence"
+msgstr "Fatture di licenza"
+
+#: licence:0
+msgid "Bonjour,"
+msgstr "Buongiorno,"
+
+#: licence:0
+msgid "Page Licence de votre compte :"
+msgstr "Pagina Licenza del vostro account:"
+
+#: licence:0
+#, python-format
+msgid ""
+"Le paiement de la licence CarsCosts de %(societe)s n'a pas abouti. Stripe va"
+" réessayer automatiquement ; vous pouvez aussi mettre à jour votre moyen de "
+"paiement depuis la page Licence."
+msgstr ""
+"Il pagamento della licenza CarsCosts di %(societe)s non è andato a buon "
+"fine. Stripe riproverà automaticamente; potete anche aggiornare il metodo di"
+" pagamento dalla pagina Licenza."
+
+#: licence:0
+#, python-format
+msgid "Facture : %(lien)s"
+msgstr "Fattura: %(lien)s"
+
+#: licence:0
+msgid "Paiement de la licence refusé"
+msgstr "Pagamento della licenza rifiutato"
+
+#: licence:0
+#, python-format
+msgid "Renouvellement de votre licence le %(date)s"
+msgstr "Rinnovo della vostra licenza il %(date)s"
+
+#: licence:0
+#, python-format
+msgid ""
+"La licence CarsCosts de %(societe)s sera renouvelée le %(date)s. Le montant "
+"de %(montant)s HT sera prélevé automatiquement avec le moyen de paiement "
+"enregistré."
+msgstr ""
+"La licenza CarsCosts di %(societe)s sarà rinnovata il %(date)s. L'importo di"
+" %(montant)s IVA esclusa sarà addebitato automaticamente sul metodo di "
+"pagamento registrato."
+
+#: licence:0
+#, python-format
+msgid "Fin de votre période d'essai le %(date)s"
+msgstr "Fine del vostro periodo di prova il %(date)s"
+
+#: licence:0
+#, python-format
+msgid ""
+"La période d'essai de CarsCosts pour %(societe)s se termine le %(date)s. "
+"Choisissez une licence mensuelle ou annuelle sur la page Licence pour "
+"continuer sans interruption."
+msgstr ""
+"Il periodo di prova di CarsCosts per %(societe)s termina il %(date)s. "
+"Scegliete una licenza mensile o annuale nella pagina Licenza per continuare "
+"senza interruzioni."
+
+#: licence:0
+#, python-format
+msgid "Votre licence se termine le %(date)s"
+msgstr "La vostra licenza termina il %(date)s"
+
+#: licence:0
+#, python-format
+msgid ""
+"La licence CarsCosts de %(societe)s se termine le %(date)s et aucun "
+"prélèvement automatique n'est actif. Renouvelez-la sur la page Licence "
+"(carte ou prélèvement SEPA)."
+msgstr ""
+"La licenza CarsCosts di %(societe)s termina il %(date)s e nessun addebito "
+"automatico è attivo. Rinnovatela nella pagina Licenza (carta o addebito "
+"diretto SEPA)."
+
+#: licence:0
+#, python-format
+msgid "Licence expirée : régularisez avant le %(date)s"
+msgstr "Licenza scaduta: regolarizzate entro il %(date)s"
+
+#: licence:0
+#, python-format
+msgid ""
+"La licence CarsCosts de %(societe)s est arrivée à échéance le %(fin)s sans "
+"paiement. L'accès reste normal jusqu'au %(grace)s ; ensuite, les données ne "
+"pourront plus être que consultées (rien n'est supprimé)."
+msgstr ""
+"La licenza CarsCosts di %(societe)s è scaduta il %(fin)s senza pagamento. "
+"L'accesso resta normale fino al %(grace)s; dopo, i dati potranno solo essere"
+" consultati (nulla viene cancellato)."
+
+#: licence:0
+msgid "Votre compte CarsCosts est en lecture seule"
+msgstr "Il vostro account CarsCosts è in sola lettura"
+
+#: licence:0
+#, python-format
+msgid ""
+"Faute de paiement, le compte CarsCosts de %(societe)s est passé en lecture "
+"seule : les données restent consultables mais ne peuvent plus être "
+"modifiées. Tout redevient modifiable dès le paiement de la licence."
+msgstr ""
+"Per mancato pagamento, l'account CarsCosts di %(societe)s è passato in sola "
+"lettura: i dati restano consultabili ma non possono più essere modificati. "
+"Tutto torna modificabile appena la licenza è pagata."
+
+#: licence:0
+msgid "Licences du logiciel"
+msgstr "Licenze del software"
+
+#: licence:0
+msgid "Prix mensuel HT"
+msgstr "Prezzo mensile IVA esclusa"
+
+#: licence:0
+msgid "Activer la facturation"
+msgstr "Attiva la fatturazione"
+
+#: licence:0
+msgid "Désactiver la facturation (aucune limite)"
+msgstr "Disattiva la fatturazione (nessun limite)"
+
+#: licence:0
+msgid ""
+"Votre compte est en lecture seule : la licence n'est pas payée. Les données "
+"restent consultables ; renouvelez la licence pour les modifier."
+msgstr ""
+"Il vostro account è in sola lettura: la licenza non è pagata. I dati restano"
+" consultabili; rinnovate la licenza per modificarli."
+
+#: licence:0
+msgid "Compte en lecture seule (licence non payée)."
+msgstr "Account in sola lettura (licenza non pagata)."
+
+#: licence:0
+msgid "Licence de base"
+msgstr "Licenza base"
+
+#: licence:0
+#, python-format
+msgid "Module « %(module)s »"
+msgstr "Modulo «%(module)s»"
+
+#: licence:0
+msgid "Autoliquidation – article 196 de la directive 2006/112/CE"
+msgstr "Inversione contabile – articolo 196 della direttiva 2006/112/CE"
+
+#: licence:0
+msgid ""
+"Prestation hors champ de la TVA belge (client établi hors de l'Union "
+"européenne)"
+msgstr ""
+"Prestazione fuori campo IVA belga (cliente stabilito fuori dall'Unione "
+"europea)"
+
+#: licence:0
+msgid "Page réservée à la direction."
+msgstr "Pagina riservata alla direzione."
+
+#: licence:0
+msgid "Choisissez une licence mensuelle ou annuelle."
+msgstr "Scegliete una licenza mensile o annuale."
+
+#: licence:0
+msgid ""
+"Un prélèvement automatique est déjà actif. Utilisez « Gérer le paiement » "
+"pour changer de moyen de paiement ou résilier."
+msgstr ""
+"Un addebito automatico è già attivo. Usate «Gestisci il pagamento» per "
+"cambiare metodo di pagamento o disdire."
+
+#: licence:0
+#, python-format
+msgid "Le paiement en ligne n'est pas disponible pour le moment (%(erreur)s)."
+msgstr "Il pagamento online non è al momento disponibile (%(erreur)s)."
+
+#: licence:0
+msgid ""
+"Merci ! Le paiement est enregistré ; la licence est mise à jour dès sa "
+"confirmation par Stripe (quelques secondes, quelques jours pour un premier "
+"prélèvement SEPA)."
+msgstr ""
+"Grazie! Il pagamento è registrato; la licenza viene aggiornata appena Stripe"
+" lo conferma (pochi secondi, alcuni giorni per un primo addebito SEPA)."
+
+#: licence:0
+msgid ""
+"L'abonnement a été mis à jour ; la différence est calculée au prorata sur la"
+" prochaine facture."
+msgstr ""
+"L'abbonamento è stato aggiornato; la differenza è calcolata pro rata sulla "
+"prossima fattura."
+
+#: licence:0
+msgid "Aucun abonnement actif à mettre à jour."
+msgstr "Nessun abbonamento attivo da aggiornare."
+
+#: licence:0
+msgid "Licence sans facturation (accès complet)."
+msgstr "Licenza senza fatturazione (accesso completo)."
+
+#: licence:0
+msgid ""
+"Compte en lecture seule : les données restent consultables mais ne peuvent "
+"plus être modifiées."
+msgstr ""
+"Account in sola lettura: i dati restano consultabili ma non possono più "
+"essere modificati."
+
+#: licence:0
+msgid "Aucune licence payée pour le moment."
+msgstr "Nessuna licenza pagata per il momento."
+
+#: licence:0
+msgid ""
+"Le dernier paiement a été refusé. Mettez à jour votre moyen de paiement."
+msgstr ""
+"L'ultimo pagamento è stato rifiutato. Aggiornate il metodo di pagamento."
+
+#: licence:0
+msgid "Pas de prélèvement automatique."
+msgstr "Nessun addebito automatico."
+
+#: licence:0
+msgid "Votre licence"
+msgstr "La vostra licenza"
+
+#: licence:0
+msgid "Prix unitaire / mois"
+msgstr "Prezzo unitario / mese"
+
+#: licence:0
+msgid "Total / mois"
+msgstr "Totale / mese"
+
+#: licence:0
+msgid ""
+"Utilisateurs : nombre maximum d'utilisateurs de votre société. Prix hors "
+"TVA."
+msgstr ""
+"Utenti: numero massimo di utenti della vostra società. Prezzi IVA esclusa."
+
+#: licence:0
+msgid "HT / mois"
+msgstr "IVA escl. / mese"
+
+#: licence:0
+msgid "HT / an"
+msgstr "IVA escl. / anno"
+
+#: licence:0
+msgid "Le paiement en ligne n'est pas encore configuré. Contactez CarsCosts."
+msgstr "Il pagamento online non è ancora configurato. Contattate CarsCosts."
+
+#: licence:0
+msgid ""
+"Le prélèvement automatique est actif : la licence se renouvelle seule à "
+"chaque échéance."
+msgstr ""
+"L'addebito automatico è attivo: la licenza si rinnova da sola a ogni "
+"scadenza."
+
+#: licence:0
+msgid "Payer et activer le prélèvement automatique (carte ou SEPA)"
+msgstr "Paga e attiva l'addebito automatico (carta o SEPA)"
+
+#: licence:0
+msgid "Gérer le paiement, les factures, la résiliation"
+msgstr "Gestisci pagamento, fatture, disdetta"
+
+#: licence:0
+msgid "Mettre l'abonnement à jour (utilisateurs, modules)"
+msgstr "Aggiorna l'abbonamento (utenti, moduli)"
+
+#: licence:0
+msgid "Aucune facture pour le moment."
+msgstr "Nessuna fattura per il momento."
+
+#: licence:0
+msgid "Après un changement du nombre d’utilisateurs ou des modules"
+msgstr "Dopo una modifica del numero di utenti o dei moduli"
+
+#: licence:0
+#, python-format
+msgid "Licence de %(nom)s"
+msgstr "Licenza di %(nom)s"
+
+#: licence:0
+#, python-format
+msgid "Période d'essai jusqu'au %(date)s."
+msgstr "Periodo di prova fino al %(date)s."
+
+#: licence:0
+#, python-format
+msgid "Licence payée jusqu'au %(date)s."
+msgstr "Licenza pagata fino al %(date)s."
+
+#: licence:0
+#, python-format
+msgid "Licence expirée : accès normal jusqu'au %(date)s, puis lecture seule."
+msgstr "Licenza scaduta: accesso normale fino al %(date)s, poi sola lettura."
+
+#: licence:0
+#, python-format
+msgid "Prélèvement automatique actif (%(periode)s)."
+msgstr "Addebito automatico attivo (%(periode)s)."
+
+#: licence:0
+#, python-format
+msgid "TVA %(taux)s %% en plus."
+msgstr "IVA %(taux)s%% in aggiunta."
+
+#: licence:0
+msgid ""
+"Compte en lecture seule : la licence n'est pas payée. Les données restent "
+"consultables."
+msgstr ""
+"Account in sola lettura: la licenza non è pagata. I dati restano "
+"consultabili."
+
+#: licence:0
+msgid "Le dernier paiement de la licence a été refusé."
+msgstr "L'ultimo pagamento della licenza è stato rifiutato."
+
+#: licence:0
+msgid "Voir la licence"
+msgstr "Vedi la licenza"
+
+#: licence:0
+#, python-format
+msgid ""
+"Licence expirée : régularisez avant le %(date)s pour éviter le passage en "
+"lecture seule."
+msgstr ""
+"Licenza scaduta: regolarizzate entro il %(date)s per evitare la sola "
+"lettura."
+
+#: licence:0
+#, python-format
+msgid "Votre licence se termine le %(date)s."
+msgstr "La vostra licenza termina il %(date)s."
+
+#: licence:0
+msgid "Prix, paiement et factures du logiciel"
+msgstr "Prezzo, pagamento e fatture del software"
+
+msgid "Tarifs des formules"
+msgstr "Tariffe delle formule"
+
+msgid "Prix affichés dans l'application CarsCosts (TVA comprise)"
+msgstr "Prezzi mostrati nell'app CarsCosts (IVA inclusa)"
+
+msgid ""
+"Le montant facturé est celui configuré dans App Store Connect et la Google "
+"Play Console. Après une modification ici, reportez le même prix dans les "
+"deux stores (sur l'appareil, l'application affiche le prix du store dans la "
+"devise de l'utilisateur ; ces prix servent quand le store n'est pas "
+"disponible)."
+msgstr ""
+"L'importo addebitato è quello configurato in App Store Connect e nella "
+"Google Play Console. Dopo una modifica qui, riportate lo stesso prezzo nei "
+"due store (sul dispositivo l'app mostra il prezzo dello store nella valuta "
+"dell'utente; questi prezzi servono quando lo store non è disponibile)."
+
+msgid "Prix par mois"
+msgstr "Prezzo al mese"
+
+msgid "Prix par an"
+msgstr "Prezzo all'anno"
+
+msgid "Identifiants des produits dans les stores"
+msgstr "Identificativi dei prodotti negli store"
+
+#, python-format
+msgid "jusqu'à %(n)s"
+msgstr "fino a %(n)s"
+
+msgid "Prix par mois (TVAC)"
+msgstr "Prezzo al mese (IVA inclusa)"
+
+msgid "Prix par an (TVAC)"
+msgstr "Prezzo all'anno (IVA inclusa)"
+
+msgid "Tarif de formule"
+msgstr "Tariffa della formula"
+
+#, python-format
+msgid ""
+"Plus de %(n)s véhicules ? Passez au logiciel web CarsCosts (dBSolution) : "
+"véhicules illimités, utilisateurs, ateliers et facturation."
+msgstr ""
+"Più di %(n)s veicoli? Passate al software web CarsCosts (dBSolution): "
+"veicoli illimitati, utenti, officine e fatturazione."
+
+msgid ""
+"Tarifs enregistrés. Reportez les mêmes prix dans App Store Connect et la "
+"Google Play Console : c'est le prix des stores qui est facturé."
+msgstr ""
+"Tariffe salvate. Riportate gli stessi prezzi in App Store Connect e nella "
+"Google Play Console: viene addebitato il prezzo dello store."
+
+#, python-format
+msgid "Prix invalide pour : %(formules)s."
+msgstr "Prezzo non valido per: %(formules)s."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

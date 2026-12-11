@@ -5,7 +5,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from .comptes import activer
-from .models import AbonnementParticulier, AppareilNotification, DommageLocationParticulier, RevenuVTC, JournalAbonnement, CompteParticulier, Financement, Depense, Document, Entretien, LocationParticulier, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
+from .models import TarifFormule, AbonnementParticulier, AppareilNotification, DommageLocationParticulier, RevenuVTC, JournalAbonnement, CompteParticulier, Financement, Depense, Document, Entretien, LocationParticulier, MaintenanceParticulier, Plein, TrainPneus, VenteParticulier, ProfilFiscal, Rappel, ReleveKilometrique, Vehicule
 
 
 def lien_fichier(modele, champ):
@@ -280,3 +280,10 @@ class RevenuVTCAdmin(admin.ModelAdmin):
     list_display = ("vehicule", "plateforme", "date_debut", "date_fin", "courses", "brut", "commission", "net", "source")
     list_filter = ("plateforme", "source")
     search_fields = ("vehicule__immatriculation", "reference")
+
+
+@admin.register(TarifFormule)
+class TarifFormuleAdmin(AccesAdminParticuliers, admin.ModelAdmin):
+    """Prix affichés des formules (le prix facturé est celui des stores)."""
+    list_display = ("formule", "prix_mensuel", "prix_annuel", "devise", "modifie_le")
+

@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:intl/intl.dart';
 
 import '../api/api_client.dart';
 import '../l10n/langue.dart';
@@ -53,6 +54,19 @@ class Abonnement extends ChangeNotifier {
   bool get modeTest => etat?['mode_achats'] == 'test';
   List<Map<String, dynamic>> get formules =>
       [for (final f in (etat?['formules'] as List? ?? [])) Map<String, dynamic>.from(f as Map)];
+
+  /// Au-delà de la plus grande formule (10 véhicules) : logiciel web dBSolution {limite, texte, url}.
+  Map<String, dynamic>? get auDela {
+    final a = etat?['au_dela'];
+    return a is Map ? Map<String, dynamic>.from(a) : null;
+  }
+
+  /// Prix d'une formule réglé sur le serveur (affiché quand le store ne donne pas le sien), ex. « 0,99 € ».
+  static String? prixServeur(Map<String, dynamic> formule, {bool annuel = false}) {
+    final v = double.tryParse('${formule[annuel ? 'prix_annuel' : 'prix_mensuel'] ?? ''}');
+    if (v == null || v <= 0) return null;
+    return NumberFormat.simpleCurrency(locale: localeIntl, name: formule['devise'] as String? ?? 'EUR').format(v);
+  }
 
   // ------------------------------------------------------------------ facturation
   /// 'mensuel', 'annuel' ou null (formule gratuite ou attribuée par l'administration).
