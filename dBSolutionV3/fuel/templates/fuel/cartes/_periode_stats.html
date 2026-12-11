@@ -1,0 +1,67 @@
+{% load i18n %}
+{# Choix de la période (mois / année / dates) et statistiques. Paramètres : periode, stats, extra (champs cachés : [(nom, valeur)]) #}
+<form method="get" class="bg-white shadow-md rounded-lg p-4 mb-4 flex flex-wrap items-end gap-4">
+    {% for nom, valeur in extra %}{% if valeur %}<input type="hidden" name="{{ nom }}" value="{{ valeur }}">{% endif %}{% endfor %}
+    <div>
+        <span class="block text-sm font-semibold mb-1">{% trans "Période" %}</span>
+        <div class="inline-flex rounded border overflow-hidden">
+            {% for code, libelle in modes %}
+            <label class="px-3 py-2 cursor-pointer {% if periode.mode == code %}bg-blue-700 text-white{% else %}bg-white hover:bg-blue-50{% endif %}">
+                <input type="radio" name="periode" value="{{ code }}" class="hidden" {% if periode.mode == code %}checked{% endif %} onchange="this.form.submit()">{{ libelle }}
+            </label>
+            {% endfor %}
+        </div>
+    </div>
+    {% if periode.mode == "mois" %}
+    <label class="text-sm font-semibold">{% trans "Mois" %}<br>
+        <input type="month" name="mois" value="{{ periode.mois }}" class="border rounded px-3 py-2" onchange="this.form.submit()"></label>
+    {% elif periode.mode == "annee" %}
+    <label class="text-sm font-semibold">{% trans "Année" %}<br>
+        <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            {% for a in periode.annees %}<option value="{{ a }}" {% if a == periode.annee %}selected{% endif %}>{{ a }}</option>{% endfor %}
+        </select></label>
+    {% else %}
+    <label class="text-sm font-semibold">{% trans "Du" %}<br><input type="date" name="debut" value="{{ periode.debut|date:'Y-m-d' }}" class="border rounded px-3 py-2"></label>
+    <label class="text-sm font-semibold">{% trans "Au" %}<br><input type="date" name="fin" value="{{ periode.fin|date:'Y-m-d' }}" class="border rounded px-3 py-2"></label>
+    {% endif %}
+    <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Afficher" %}</button>
+</form>
+
+<div class="bg-white shadow-md rounded-lg p-5 mb-6">
+    <h2 class="text-lg font-semibold mb-3">{% blocktrans with p=periode.libelle %}Statistiques – {{ p }}{% endblocktrans %}</h2>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4 text-sm">
+        <div class="rounded bg-gray-50 p-3"><span class="block text-gray-500">{% trans "Dépenses TVAC" %}</span><strong class="text-xl">{{ stats.ttc|floatformat:"2g" }} €</strong>
+            {% if stats.variation is not None %}<span class="block text-xs {% if stats.variation > 0 %}text-red-700{% else %}text-green-700{% endif %}">{% if stats.variation > 0 %}+{% endif %}{{ stats.variation }} % {% trans "vs période précédente" %}</span>{% endif %}</div>
+        <div class="rounded bg-gray-50 p-3"><span class="block text-gray-500">{% trans "Transactions" %}</span><strong class="text-xl">{{ stats.nb }}</strong></div>
+        <div class="rounded bg-gray-50 p-3"><span class="block text-gray-500">{% trans "Moyenne par transaction" %}</span><strong class="text-xl">{{ stats.moyenne|floatformat:"2g" }} €</strong></div>
+        <div class="rounded bg-gray-50 p-3"><span class="block text-gray-500">{% trans "Moyenne par jour" %}</span><strong class="text-xl">{{ stats.par_jour|floatformat:"2g" }} €</strong></div>
+        <div class="rounded bg-gray-50 p-3"><span class="block text-gray-500">{% trans "Quantités et prix moyen" %}</span>
+            {% for q in stats.quantites %}<span class="block"><strong>{{ q.quantite|floatformat:"-2g" }} {{ q.unite }}</strong>{% if q.prix_moyen %} · {{ q.prix_moyen|floatformat:"3g" }} €/{{ q.unite }}{% endif %}</span>{% empty %}—{% endfor %}</div>
+    </div>
+
+    {% if stats.mois %}
+    <h3 class="font-semibold mb-2">{% trans "Par mois" %}</h3>
+    <div class="mb-4" style="display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 10px;align-items:center;font-size:.85rem">
+        {% for m in stats.mois %}
+        <span class="text-gray-600 whitespace-nowrap">{{ m.libelle }}</span>
+        <div style="background:#eff6ff;border-radius:4px;height:16px"><div style="background:#2563eb;border-radius:4px;height:16px;width:{{ m.pct }}%"></div></div>
+        <span class="text-right tabular-nums whitespace-nowrap">{{ m.ttc|floatformat:"2g" }} €</span>
+        <span class="text-right text-gray-500 whitespace-nowrap">{{ m.nb }} ×</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-sm">
+        {% for titre, liste in blocs %}
+        <div>
+            <h3 class="font-semibold mb-2">{{ titre }}</h3>
+            {% for e in liste %}
+            <div class="mb-1">
+                <div class="flex justify-between gap-2"><span class="truncate">{{ e.libelle }}</span><span class="whitespace-nowrap tabular-nums">{{ e.ttc|floatformat:"2g" }} € <span class="text-gray-400">({{ e.pct|floatformat:"0" }} %)</span></span></div>
+                <div style="background:#f1f5f9;border-radius:3px;height:6px"><div style="background:#16a34a;border-radius:3px;height:6px;width:{{ e.pct|floatformat:'0' }}%"></div></div>
+            </div>
+            {% empty %}<p class="text-gray-500">—</p>{% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>

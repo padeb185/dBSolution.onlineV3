@@ -4,6 +4,7 @@
 {% block title %}{% trans "Modifier la paie" %}{% endblock %}
 
 {% block content %}
+{% include "utilisateurs/paie/_nav_paie.html" with actif="" %}
 <br>
 <br>
 
@@ -55,4 +56,5 @@
     </form>
 </div>
 <br>
+{% include "utilisateurs/paie/_retour_paie.html" %}
 {% endblock %}

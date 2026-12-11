@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Contrat de fourniture et CGV" %}{% endblock %}
+{% block content %}
+<br>
+<div class="p-6 max-w-6xl mx-auto">
+    <h1 class="text-2xl font-bold mb-2">{% trans "Contrat de fourniture et conditions générales de vente" %}</h1>
+    <p class="text-sm text-gray-600 mb-4">{% trans "Contrat type entre la plateforme et les sociétés clientes (licence du logiciel). La version en vigueur doit être acceptée par la direction de chaque société avant son prochain paiement ; chaque acceptation est conservée (texte, empreinte, utilisateur, date, adresse IP)." %}</p>
+    {% include "partials/messages.html" %}
+
+    <div class="bg-yellow-50 border border-yellow-300 rounded p-3 text-sm mb-6">
+        ⚠ {% trans "Modèle de départ rédigé pour des clients professionnels en droit belge : faites-le relire par un avocat avant la mise en vigueur, et complétez les données du fournisseur." %}
+    </div>
+
+    <div class="flex flex-wrap gap-3 mb-6">
+        <a href="{% url 'licence:contrat_admin_nouveau' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">
+            + {% if contrats %}{% trans "Nouvelle version (copie de la version en vigueur)" %}{% else %}{% trans "Créer le contrat à partir du modèle" %}{% endif %}
+        </a>
+        {% if contrats %}<a href="{% url 'licence:contrat_admin_nouveau' %}?vierge=1" class="bg-gray-200 px-5 py-3 rounded hover:bg-gray-300 font-semibold">{% trans "Repartir du modèle d'origine" %}</a>{% endif %}
+        <a href="{% url 'admin_dashboard' %}" class="bg-gray-300 px-5 py-3 rounded hover:bg-gray-400 font-semibold">← {% trans "Tableau de bord admin" %}</a>
+    </div>
+
+    <div class="bg-white shadow rounded-lg p-4 mb-6 overflow-x-auto">
+        <h2 class="font-semibold mb-3">{% trans "Versions" %}</h2>
+        {% if contrats %}
+        <table class="min-w-full text-sm border">
+            <thead class="bg-gray-100"><tr>
+                <th class="border px-2 py-1 text-left">{% trans "Version" %}</th>
+                <th class="border px-2 py-1 text-left">{% trans "Titre" %}</th>
+                <th class="border px-2 py-1">{% trans "En vigueur depuis" %}</th>
+                <th class="border px-2 py-1">{% trans "Statut" %}</th>
+                <th class="border px-2 py-1 text-right">{% trans "Acceptations" %}</th>
+                <th class="border px-2 py-1"></th>
+            </tr></thead>
+            <tbody>
+            {% for c in contrats %}
+            <tr class="{% if c.en_vigueur_flag %}bg-green-50{% endif %}">
+                <td class="border px-2 py-1 font-semibold">v{{ c.version }}</td>
+                <td class="border px-2 py-1">{{ c.titre }}</td>
+                <td class="border px-2 py-1 text-center">{{ c.date_vigueur|date:"d/m/Y" }}</td>
+                <td class="border px-2 py-1 text-center">{% if c.en_vigueur_flag %}<span class="text-green-700 font-semibold">{% trans "En vigueur" %}</span>{% elif c.modifiable %}{% trans "Brouillon" %}{% else %}{% trans "Archivée" %}{% endif %}</td>
+                <td class="border px-2 py-1 text-right">{{ c.acceptations.count }}</td>
+                <td class="border px-2 py-1 text-center whitespace-nowrap">
+                    <a href="{% url 'licence:contrat_admin_voir' c.pk %}" class="text-blue-700 underline">{% trans "Voir" %}</a>
+                    {% if c.modifiable %} · <a href="{% url 'licence:contrat_admin_modifier' c.pk %}" class="text-blue-700 underline">{% trans "Modifier" %}</a>{% endif %}
+                    · <a href="{% url 'licence:contrat_admin_pdf' c.pk %}" target="_blank" class="text-purple-700 underline">PDF</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-gray-500">{% trans "Aucun contrat pour le moment." %}</p>
+        {% endif %}
+    </div>
+
+    {% if en_vigueur %}
+    <div class="bg-white shadow rounded-lg p-4 overflow-x-auto">
+        <h2 class="font-semibold mb-1">{% blocktrans with v=en_vigueur.version %}Acceptation de la version {{ v }} par les sociétés{% endblocktrans %}</h2>
+        <p class="text-sm text-gray-600 mb-3">{{ nb_acceptees }} / {{ nb_societes }}</p>
+        <table class="min-w-full text-sm border">
+            <thead class="bg-gray-100"><tr>
+                <th class="border px-2 py-1 text-left">{% trans "Société" %}</th>
+                <th class="border px-2 py-1">{% trans "Acceptée le" %}</th>
+                <th class="border px-2 py-1 text-left">{% trans "Par" %}</th>
+                <th class="border px-2 py-1">{% trans "Adresse IP" %}</th>
+                <th class="border px-2 py-1"></th>
+            </tr></thead>
+            <tbody>
+            {% for l in lignes %}
+            <tr class="{% if not l.acceptation %}bg-orange-50{% endif %}">
+                <td class="border px-2 py-1">{{ l.societe.nom }}</td>
+                {% if l.acceptation %}
+                <td class="border px-2 py-1 text-center">{{ l.acceptation.date|date:"d/m/Y H:i" }}</td>
+                <td class="border px-2 py-1">{{ l.acceptation.utilisateur_nom }}{% if l.acceptation.utilisateur_email %} <span class="text-gray-500">({{ l.acceptation.utilisateur_email }})</span>{% endif %}</td>
+                <td class="border px-2 py-1 text-center">{{ l.acceptation.adresse_ip|default:"—" }}</td>
+                <td class="border px-2 py-1 text-center"><a href="{% url 'licence:contrat_admin_acceptation_pdf' l.acceptation.pk %}" target="_blank" class="text-purple-700 underline">{% trans "Copie signée (PDF)" %}</a></td>
+                {% else %}
+                <td class="border px-2 py-1 text-center text-orange-700" colspan="3">{% trans "Pas encore acceptée" %}</td>
+                <td class="border px-2 py-1 text-center"><a href="{% url 'licence:contrat_admin_voir' en_vigueur.pk %}?societe={{ l.societe.pk }}" class="text-blue-700 underline">{% trans "Aperçu pour cette société" %}</a></td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

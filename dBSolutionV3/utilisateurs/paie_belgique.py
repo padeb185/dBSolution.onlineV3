@@ -642,6 +642,8 @@ COMPTES = {
     "456000": gettext_noop("Pécules de vacances"),
     "459000": gettext_noop("Autres dettes sociales – caisse d'assurances sociales (dirigeant)"),
     "550000": gettext_noop("Banque – compte courant"),
+    "416000": gettext_noop("Créances diverses – aides à l'emploi à recevoir (Forem)"),
+    "740000": gettext_noop("Subsides d'exploitation et montants compensatoires"),
 }
 
 
@@ -655,7 +657,7 @@ def repartition_vacances_ouvrier(cotisations_vacances):
 def ecritures_paie(statut, brut, cotisations_patronales=ZERO, cotisation_co2=ZERO,
                    cotisations_vacances=ZERO, onss=ZERO, csss=ZERO, precompte=ZERO,
                    net_salaire=ZERO, double_pecule=None, date_paiement=None, treizieme_mois=None,
-                   bonus_dirigeant=None, cotisations_independant=ZERO):
+                   bonus_dirigeant=None, cotisations_independant=ZERO, aides_emploi=ZERO):
     """
     Écriture de salaire (journal des opérations diverses) + paiement.
     Retourne une liste de lignes {compte, libelle, debit, credit, type}.
@@ -718,6 +720,10 @@ def ecritures_paie(statut, brut, cotisations_patronales=ZERO, cotisation_co2=ZER
         ligne("454000", _("Retenue ONSS prime de fin d'année"), credit=treizieme_mois.get("onss"), type_="prime")
         ligne("453000", _("Précompte prime de fin d'année"), credit=treizieme_mois.get("precompte"), type_="prime")
         ligne("455000", _("Prime de fin d'année nette à payer"), credit=treizieme_mois.get("net"), type_="prime")
+
+    # ---- Aides à l'emploi à recevoir (Job Plus, anciennes aides wallonnes) : subside d'exploitation
+    ligne("416000", _("Aides à l'emploi à recevoir (Job Plus / Forem)"), debit=aides_emploi, type_="aide")
+    ligne("740000", _("Aides à l'emploi (subside d'exploitation)"), credit=aides_emploi, type_="aide")
 
     # ---- Paiement du net
     if date_paiement:

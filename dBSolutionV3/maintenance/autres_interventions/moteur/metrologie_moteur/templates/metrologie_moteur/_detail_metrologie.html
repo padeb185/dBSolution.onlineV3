@@ -147,6 +147,7 @@
 {% with paliers=m.manetons.all %}{% if paliers %}
 <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
     <h2 class="text-lg font-semibold mb-4">{% trans "Vilebrequin – manetons et coussinets de bielle" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    {% include "metrologie_moteur/_aide_sections.html" %}
     {% include "metrologie_moteur/_detail_paliers.html" with maneton=True %}
 </div>
 {% endif %}{% endwith %}

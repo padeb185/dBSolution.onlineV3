@@ -112,3 +112,45 @@ class PrixPersonnaliseTests(SimpleTestCase):
         self.assertEqual((d["mensuel"], d["annuel"], d["montant"]), (Decimal("50.00"), Decimal("540.00"), Decimal("540.00")))
         self.assertTrue(d["personnalise"])
         self.assertEqual(len(d["lignes"]), 1)
+
+
+class ContratFournitureTests(SimpleTestCase):
+    """Contrat type (CGV) : variables, mise en forme sûre, empreinte, modèle complet."""
+
+    def _contrat(self):
+        from datetime import date
+        from .contrat_texte import TEXTE_DEFAUT
+        from .models import ContratFourniture
+        return ContratFourniture(version="1.0", date_vigueur=date(2027, 1, 1), contenu=TEXTE_DEFAUT,
+                                 fournisseur_nom="dBSolution", fournisseur_forme="SRL", tribunal="Liège")
+
+    def test_variables_remplacees(self):
+        from unittest import mock
+        from . import contrat as C
+        from .models import TarifLicence
+        with mock.patch.object(TarifLicence, "courant", classmethod(lambda cls: TarifLicence(jours_grace=14))):
+            texte = C.texte_final(self._contrat())
+        self.assertNotIn("{{", texte)
+        self.assertIn("dBSolution SRL", texte)
+        self.assertIn("tribunaux de l'entreprise de Liège", texte)
+        self.assertIn("pendant 14 jours", texte)
+        self.assertIn("…………", texte)              # client et BCE non renseignés
+
+    def test_mise_en_forme_sure(self):
+        from . import contrat as C
+        h = C.en_html("# Titre\n\n## Article 1\nTexte **gras** <script>x</script>\n- un\n- deux")
+        self.assertIn("<h1>Titre</h1>", h)
+        self.assertIn("<strong>gras</strong>", h)
+        self.assertIn("&lt;script&gt;", h)
+        self.assertIn("<li>deux</li>", h)
+
+    def test_clauses_essentielles(self):
+        from .contrat_texte import TEXTE_DEFAUT
+        for mot in ("faute grave", "loi du 2 août 2002", "article 28 du RGPD", "droit belge", "lecture seule",
+                    "résilier le Contrat sans frais", "douze mois"):
+            self.assertIn(mot, TEXTE_DEFAUT)
+
+    def test_empreinte(self):
+        from . import contrat as C
+        self.assertEqual(len(C.empreinte("abc")), 64)
+        self.assertNotEqual(C.empreinte("abc"), C.empreinte("abd"))

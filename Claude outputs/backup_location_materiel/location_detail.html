@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Détail de la location" %}{% endblock %}
+
+{% block content %}
+<div class="p-6 w-full">
+
+    <h1 class="text-2xl font-bold mb-6 flex flex-col md:flex-row md:items-center gap-3">
+        <div class="flex items-center gap-3">
+            <img src="{% static 'icons/location.png' %}" alt="{% trans 'Location' %}" class="w-16 h-16">
+            <div class="flex items-center gap-2">
+                {% trans "Détail de la location" %}
+                {% if exemplaire %}
+                    {% static 'images/marques/' as marques_path %}
+                    <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                         alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
+                         class="w-20 h-20 object-contain" onerror="this.style.display='none';">
+                    <span class="font-semibold">
+                        {{ exemplaire.voiture_modele.nom_modele }}
+                        {% if exemplaire.voiture_modele.nom_variante %}{{ exemplaire.voiture_modele.nom_variante }}{% endif %}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+    </h1>
+
+    {% include "voiture_location/_messages.html" %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+        <!-- Véhicule et client -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2 flex items-center gap-3">
+                <img src="{% static 'icons/location_vehicule_client.png' %}" alt="" class="w-10 h-10">
+                {% trans "Véhicule et client" %}
+            </h2>
+            {% if exemplaire %}
+            <div>
+                <strong>{% trans "Immatriculation" %} :</strong>
+                <div class="mt-2">{% include "maintenance/partials/plaque.html" %}</div>
+            </div>
+            <p><strong>{% trans "Véhicule" %} :</strong>
+                {{ exemplaire.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }}
+                {% if exemplaire.voiture_modele.nom_variante %}{{ exemplaire.voiture_modele.nom_variante }}{% endif %}
+            </p>
+            {% endif %}
+            <p><strong>{% trans "Client" %} :</strong> {{ location.locataire|default:"—" }}</p>
+            {% if location.deuxieme_pilote %}<p><strong>{% trans "Deuxième pilote" %} :</strong> {{ location.deuxieme_pilote }}</p>{% endif %}
+            <p><strong>{% trans "Vendeur" %} :</strong> {% if location.vendeur %}{{ location.vendeur.prenom }} {{ location.vendeur.nom }}{% else %}{% trans "Non attribué" %}{% endif %}</p>
+        </div>
+
+        <!-- Circuit ou route -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2 flex items-center gap-3">
+                <img src="{% static 'icons/location_circuit_route.png' %}" alt="" class="w-10 h-10">
+                {% trans "Circuit ou route" %}
+            </h2>
+            <p><strong>{% trans "Type de location" %} :</strong>
+                {% if location.type_location == "circuit" %}
+                    <span class="px-2 py-1 rounded bg-red-100 text-red-800 text-xs font-semibold">{{ location.get_type_location_display }}</span>
+                {% else %}
+                    <span class="px-2 py-1 rounded bg-blue-100 text-blue-800 text-xs font-semibold">{{ location.get_type_location_display }}</span>
+                {% endif %}
+            </p>
+            {% if location.trackday %}
+                <p><strong>{% trans "Trackday" %} :</strong>
+                    <a href="{% url 'voiture_location:trackday_detail' location.trackday.pk %}" class="text-blue-700 underline">{{ location.trackday }}</a>
+                    {% if location.numero_course %} · {% trans "N°" %} <strong>{{ location.numero_course }}</strong>{% endif %}
+                </p>
+            {% endif %}
+            {% if location.type_location == "circuit" %}
+                <p><strong>{% trans "Circuit" %} :</strong> {{ location.get_circuit_display|default:"—" }}</p>
+                {% if location.longueur_circuit_km %}
+                    <p><strong>{% trans "Longueur du circuit" %} :</strong> {{ location.longueur_circuit_km|floatformat:"-3g" }} km</p>
+                {% endif %}
+                <p><strong>{% trans "Nombre de tours" %} :</strong> {{ location.nombre_tours|default:"—" }}</p>
+            {% else %}
+                <p><strong>{% trans "Route / itinéraire" %} :</strong> {{ location.route|default:"—" }}</p>
+            {% endif %}
+            <p><strong>{% trans "Kilométrage" %} :</strong> {% if location.kilometrage is not None %}{{ location.kilometrage|milliers }} km{% else %}—{% endif %}</p>
+            {% if location.prix_km_supplementaire is not None %}<p><strong>{% trans "Prix par kilomètre supplémentaire TVAC" %} :</strong> {{ location.prix_km_supplementaire|floatformat:"2g" }} €</p>{% endif %}
+        </div>
+
+        <!-- Période et prix -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2 flex items-center gap-3">
+                <img src="{% static 'icons/location_periode_prix.png' %}" alt="" class="w-10 h-10">
+                {% trans "Période, kilométrage et prix" %}
+            </h2>
+            <p><strong>{% trans "Date de début" %} :</strong> {{ location.date_debut|date:"d/m/Y" }}</p>
+            <p><strong>{% trans "Date de fin" %} :</strong> {{ location.date_fin|date:"d/m/Y"|default:"—" }}</p>
+            <p><strong>{% trans "Créneau horaire" %} :</strong> {% if location.heure_debut or location.heure_fin %}{{ location.heure_debut|time:"H:i"|default:"00:00" }} – {{ location.heure_fin|time:"H:i"|default:"24:00" }}{% else %}{% trans "Journée entière" %}{% endif %}</p>
+            {% if location.instructeur_id and not location.boxes_liste and not location.options_liste or location.options_liste and not location.boxes_liste %}
+            <p><strong>{% trans "Véhicule (TVAC)" %} :</strong> {{ location.prix_vehicule_tvac|floatformat:"2g" }} €</p>
+            {% endif %}
+            {% with boxes=location.boxes_liste %}{% if boxes %}
+            <p><strong>{% trans "Véhicule (TVAC)" %} :</strong> {{ location.prix_vehicule_tvac|floatformat:"2g" }} €</p>
+            <div>
+                <p class="font-semibold mb-1">{% trans "Box en pit lane" %} :</p>
+                <table class="w-full text-sm border border-gray-200">
+                    <thead><tr class="bg-gray-100">
+                        <th class="border px-2 py-1 text-left">{% trans "Box" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Quantité" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Prix unitaire TVAC" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Total TVAC" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for b in boxes %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ b.libelle }}</td>
+                            <td class="border px-2 py-1 text-right">{{ b.quantite }}</td>
+                            <td class="border px-2 py-1 text-right">{{ b.prix_unitaire|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ b.total_tvac|floatformat:"2g" }} €</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="font-semibold bg-gray-50"><td class="border px-2 py-1" colspan="3">{% trans "Total box TVAC" %}</td><td class="border px-2 py-1 text-right">{{ location.total_boxes_tvac|floatformat:"2g" }} €</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}{% endwith %}
+            {% with options=location.options_liste %}{% if options %}
+            <div>
+                <p class="font-semibold mb-1">{% trans "Options matériel" %} :</p>
+                <table class="w-full text-sm border border-gray-200">
+                    <thead><tr class="bg-gray-100">
+                        <th class="border px-2 py-1 text-left">{% trans "Option" %}</th>
+                        <th class="border px-2 py-1 text-left">{% trans "N° de l'appareil" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Quantité" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Prix unitaire TVAC" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Total TVAC" %}</th>
+                        <th class="border px-2 py-1 text-center">{% trans "Rendu" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for o in options %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ o.libelle }}{% if o.remarque %}<br><span class="text-xs text-gray-500">{{ o.remarque }}</span>{% endif %}</td>
+                            <td class="border px-2 py-1">{{ o.numero_appareil|default:"—" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ o.quantite }}</td>
+                            <td class="border px-2 py-1 text-right">{{ o.prix_unitaire|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ o.total_tvac|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-center">{% if o.rendu %}<span class="text-green-700">✔</span>{% else %}<span class="text-orange-700">{% trans "à récupérer" %}</span>{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="font-semibold bg-gray-50"><td class="border px-2 py-1" colspan="4">{% trans "Total options TVAC" %}</td><td class="border px-2 py-1 text-right">{{ location.total_options_tvac|floatformat:"2g" }} €</td><td class="border"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}{% endwith %}
+            {% if location.deuxieme_pilote %}
+            <div class="bg-gray-50 border rounded p-3">
+                <p class="font-semibold mb-1">{% trans "Deuxième pilote" %} :</p>
+                <p>{{ location.deuxieme_pilote_nom }} = <strong>{{ location.total_deuxieme_pilote_tvac|floatformat:"2g" }} €</strong> {% trans "TVAC" %}</p>
+            </div>
+            {% endif %}
+            {% if location.carburant_inclus %}
+            <div class="bg-gray-50 border rounded p-3">
+                <p class="font-semibold mb-1">⛽ {% trans "Carburant inclus" %}</p>
+                <p>{% if location.total_carburant_tvac %}{% trans "Forfait" %} = <strong>{{ location.total_carburant_tvac|floatformat:"2g" }} €</strong> {% trans "TVAC" %}
+                   {% else %}{% trans "Compris dans le prix de la location" %}{% endif %}</p>
+            </div>
+            {% endif %}
+            {% if location.km_supplementaires %}
+            <div class="bg-orange-50 border border-orange-300 rounded p-3">
+                <p class="font-semibold mb-1">{% trans "Kilomètres supplémentaires" %} :</p>
+                <p>{{ location.km_supplementaires|milliers }} km × {{ location.prix_km_supplementaire|default:0|floatformat:"2g" }} € {% trans "TVAC" %}
+                   = <strong>{{ location.total_km_supplementaires_tvac|floatformat:"2g" }} €</strong>
+                   {% if not location.facturer_km_supplementaires %}<span class="text-gray-500">({% trans "non facturés" %})</span>{% endif %}</p>
+                {% for f in location.factures_complementaires %}
+                <p class="text-sm mt-1">{% trans "Facture complémentaire" %} :
+                    <a href="{% url 'facture:detail' f.pk %}" class="text-blue-700 hover:underline">{{ f.numero|default:_("brouillon") }}</a>
+                    – {{ f.total|floatformat:"2g" }} € {% trans "TVAC" %}
+                    ({% if f.statut == "EMISE" %}{% trans "émise" %}{% else %}{% trans "brouillon" %}{% endif %})</p>
+                {% endfor %}
+                {% with fp=location.facture %}{% if fp and fp.statut == "EMISE" and location.total_km_supplementaires_tvac %}
+                <form method="post" action="{% url 'voiture_location:location_facturer_km_supplementaires' location.pk %}" class="mt-2">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-orange-600 hover:bg-orange-500 text-white px-3 py-2 rounded text-sm font-semibold">
+                        {% trans "Facturer les kilomètres supplémentaires (facture complémentaire)" %}
+                    </button>
+                </form>
+                {% endif %}{% endwith %}
+            </div>
+            {% endif %}
+            {% if location.instructeur_id %}
+            <div class="bg-gray-50 border rounded p-3">
+                <p class="font-semibold mb-1">{% trans "Instructeur" %} :</p>
+                <p>{{ location.instructeur.prenom }} {{ location.instructeur.nom }}</p>
+                <p>{{ location.instructeur_heures|floatformat:"-2g" }} h × {{ location.instructeur_prix_heure|floatformat:"2g" }} € {% trans "TVAC" %}
+                   = <strong>{{ location.total_instructeur_tvac|floatformat:"2g" }} €</strong></p>
+            </div>
+            {% endif %}
+            <p><strong>{% trans "Prix HTVA" %} :</strong> {{ location.prix_htva|floatformat:"2g" }} €</p>
+            <p><strong>{% trans "TVA" %} ({{ location.taux_tva|floatformat:"-2g" }} %) :</strong> {{ location.montant_tva|floatformat:"2g" }} €</p>
+            {% if location.remise_pourcent %}
+            <p><strong>{% trans "Prix TVAC avant remise" %} :</strong> {{ location.prix_avant_remise|floatformat:"2g" }} € — {% trans "remise" %} {{ location.remise_pourcent|floatformat:"-2g" }} %</p>
+            {% endif %}
+            <p class="text-lg"><strong>{% trans "Prix TVAC" %} :</strong> {{ location.prix_tvac|floatformat:"2g" }} €</p>
+            {% if location.prix_par_km %}
+                <p><strong>{% trans "Prix par km (TVAC)" %} :</strong> {{ location.prix_par_km|floatformat:"2g" }} €</p>
+            {% endif %}
+        </div>
+
+        <!-- Facture -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2 flex items-center gap-3">
+                {% include "facture/_icone.html" with classe="w-10 h-10" %}
+                {% trans "Facture" %}
+            </h2>
+            {% with loc=location %}
+                <div>{% include "voiture_location/_facture_location.html" %}</div>
+                <p><strong>{% trans "Paiement" %} :</strong> {% include "voiture_location/_paiement_location.html" %}</p>
+                <p><strong>{% trans "Montant payé" %} :</strong> {{ location.montant_paye|floatformat:"2g" }} € — <strong>{% trans "Reste à payer" %} :</strong> {{ location.reste_a_payer|floatformat:"2g" }} €</p>
+            {% endwith %}
+        </div>
+
+        <!-- Caution et dommages -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-2">
+            <h2 class="text-lg font-semibold mb-2">🛡️ {% trans "Caution et dommages" %}</h2>
+            {% include "voiture_location/_caution_resume.html" %}
+            <a href="{% url 'voiture_location:location_caution' location_id=location.id %}"
+               class="mt-2 inline-block bg-amber-600 hover:bg-amber-500 text-white px-3 py-2 rounded text-sm font-semibold text-center">
+                {% trans "Gérer la caution et les dommages" %}
+            </a>
+        </div>
+
+        <!-- Boutons -->
+        <div class="w-full">
+            <a href="{% url 'voiture_location:location_modifier' location_id=location.id %}"
+               class="block w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold text-center">
+                {% trans "Modifier" %}
+            </a>
+        </div>
+        <div class="w-full">
+            <a href="{% url 'voiture_location:location_pdf' location_id=location.id %}" target="_blank"
+               class="block w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold text-center">
+                {% trans "Télécharger le PDF" %}
+            </a>
+        </div>
+    </div>
+
+    {% include "voiture_location/_ventilation.html" %}
+
+    <!-- Remarques -->
+    {% if location.remarques %}
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4">{% trans "Remarques" %}</h2>
+        {{ location.remarques|linebreaks }}
+    </div>
+    {% endif %}
+
+    <!-- Supprimer : direction, chef mécanicien et super admin uniquement -->
+    {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
+    <div class="w-full mb-6">
+        <a href="{% url 'voiture_location:location_supprimer' location_id=location.id %}"
+           class="block w-full bg-red-700 text-white px-4 py-2 rounded hover:bg-red-400 font-semibold text-center">
+            {% trans "Supprimer" %}
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- Métadonnées -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4">{% trans "Métadonnées" %}</h2>
+        <p><strong>{% trans "Créé le" %} :</strong> {{ location.created_at|date:"d/m/Y H:i"|default:"-" }}</p>
+        <p><strong>{% trans "Mis à jour le" %} :</strong> {{ location.updated_at|date:"d/m/Y H:i"|default:"-" }}</p>
+    </div>
+
+    <!-- Retour -->
+    <a href="{% url 'voiture_location:location_liste' %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour à la liste des locations" %}
+    </a>
+</div>
+{% endblock %}

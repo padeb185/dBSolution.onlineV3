@@ -406,3 +406,40 @@ def mes_statistiques_mecanicien(request):
         messages.error(request, _("Accès refusé"))
         return redirect("utilisateurs:dashboard")
     return _stats_mecaniciens(request, request.user, False)
+
+
+# ==================================================================
+# MODE MULTI-MÉCANICIENS (bloc ajouté aux formulaires d'intervention)
+# ==================================================================
+ORDRE_ROLES_ATELIER = ("chef_atelier", "chef_mecanicien", "mecanicien", "carrossier", "apprentis", "magasinier", "direction")
+
+
+@never_cache
+@login_required
+def multi_mecaniciens_json(request):
+    """Mécaniciens de la société + intervenants déjà enregistrés pour la page en cours (paramètre « chemin »)."""
+    from django.http import JsonResponse
+    from utilisateurs.models import Utilisateur
+    from .models import RoleIntervenant
+    from .multi import fiche_depuis_chemin
+
+    user = request.user
+    societe_id = getattr(user, "societe_id", None)
+    qs = (Utilisateur.objects.filter(societe_id=societe_id, is_active=True)
+          .exclude(is_superuser=True).exclude(role="particulier"))
+    def rang(u):
+        return (ORDRE_ROLES_ATELIER.index(u.role) if u.role in ORDRE_ROLES_ATELIER else 99, u.nom or "", u.prenom or "")
+    mecaniciens = [{"id": str(u.pk), "nom": f"{u.prenom} {u.nom}".strip() or str(u), "role": u.get_role_display()}
+                   for u in sorted(qs, key=rang)]
+    intervenants = []
+    chemin = request.GET.get("chemin") or ""
+    mo = fiche_depuis_chemin(chemin, societe_id) if chemin else None
+    if mo is not None:
+        intervenants = [{"utilisateur": str(i.utilisateur_id or ""), "minutes": i.temps_minutes, "role": i.role}
+                        for i in mo.liste_intervenants]
+    return JsonResponse({
+        "mecaniciens": mecaniciens,
+        "intervenants": intervenants,
+        "moi": str(user.pk),
+        "roles": [{"code": c, "libelle": str(l)} for c, l in RoleIntervenant.choices],
+    })

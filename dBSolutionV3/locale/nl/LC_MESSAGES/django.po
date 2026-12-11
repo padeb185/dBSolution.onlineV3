@@ -94791,6 +94791,806 @@ msgstr ""
 "Tarief, prijs per bedrijf, betaaldatums, ontvangen betalingen, facturen en "
 "herinneringen."
 
+msgid "vs période précédente"
+msgstr "t.o.v. vorige periode"
+
+msgid "Moyenne par transaction"
+msgstr "Gemiddelde per transactie"
+
+msgid "Moyenne par jour"
+msgstr "Gemiddelde per dag"
+
+msgid "Quantités et prix moyen"
+msgstr "Hoeveelheden en gemiddelde prijs"
+
+#, python-format
+msgid "Statistiques – %(p)s"
+msgstr "Statistieken – %(p)s"
+
+msgid "Données de mes cartes"
+msgstr "Gegevens van mijn kaarten"
+
+msgid "Transactions de la période"
+msgstr "Transacties van de periode"
+
+msgid "Aucune transaction sur la période."
+msgstr "Geen transactie in de periode."
+
+msgid "50 dernières transactions affichées."
+msgstr "Laatste 50 transacties getoond."
+
+msgid "Station non renseignée"
+msgstr "Station niet opgegeven"
+
+msgid "Sans carte"
+msgstr "Zonder kaart"
+
+msgid "Dates"
+msgstr "Data"
+
+msgid "Par carte"
+msgstr "Per kaart"
+
+msgid "Par station"
+msgstr "Per station"
+
+msgid "Matériel prêté (caméra, radio, chrono…)"
+msgstr "Uitgeleend materiaal (camera, radio, chrono…)"
+
+msgid "Matériel prêté"
+msgstr "Uitgeleend materiaal"
+
+msgid "Dommage créé au retour du matériel prêté (endommagé ou manquant)."
+msgstr ""
+"Schade aangemaakt bij de terugkeer van uitgeleend materiaal (beschadigd of "
+"ontbrekend)."
+
+msgid "Rendu en bon état"
+msgstr "In goede staat teruggebracht"
+
+msgid "Rendu endommagé"
+msgstr "Beschadigd teruggebracht"
+
+msgid "Non rendu / manquant"
+msgstr "Niet teruggebracht / ontbrekend"
+
+msgid "État au retour"
+msgstr "Staat bij terugkeer"
+
+msgid "Récupéré le"
+msgstr "Opgehaald op"
+
+msgid "Récupéré par"
+msgstr "Opgehaald door"
+
+msgid "Valeur de remplacement TVAC (€)"
+msgstr "Vervangingswaarde incl. btw (€)"
+
+msgid ""
+"Montant facturé au client si le matériel n'est pas rendu (par appareil)."
+msgstr ""
+"Bedrag dat aan de klant wordt gefactureerd als het materiaal niet wordt "
+"teruggebracht (per toestel)."
+
+msgid ""
+"Montant facturé au client si le matériel n’est pas rendu (par appareil)."
+msgstr ""
+"Bedrag dat aan de klant wordt gefactureerd als het materiaal niet wordt "
+"teruggebracht (per toestel)."
+
+msgid "Retour du matériel prêté"
+msgstr "Terugkeer van uitgeleend materiaal"
+
+msgid "État inconnu."
+msgstr "Onbekende staat."
+
+#, python-format
+msgid "Matériel manquant : %(m)s"
+msgstr "Ontbrekend materiaal: %(m)s"
+
+#, python-format
+msgid "Matériel endommagé : %(m)s"
+msgstr "Beschadigd materiaal: %(m)s"
+
+#, python-format
+msgid "Retour du matériel « %(m)s » enregistré."
+msgstr "Terugkeer van „%(m)s” geregistreerd."
+
+#, python-format
+msgid "%(n)s matériel(s) récupéré(s) en bon état."
+msgstr "%(n)s stuk(s) materiaal in goede staat opgehaald."
+
+#, python-format
+msgid "Matériel prêté pas encore récupéré : %(liste)s."
+msgstr "Uitgeleend materiaal nog niet opgehaald: %(liste)s."
+
+msgid "Récupération du matériel prêté"
+msgstr "Ophalen van uitgeleend materiaal"
+
+msgid "Tout récupéré en bon état"
+msgstr "Alles in goede staat opgehaald"
+
+msgid "Matériel"
+msgstr "Materiaal"
+
+msgid "— pas encore récupéré"
+msgstr "— nog niet opgehaald"
+
+msgid "Montant €"
+msgstr "Bedrag €"
+
+msgid ""
+"Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement."
+msgstr "Beschadigd: herstellingskost. Ontbrekend: leeg = vervangingswaarde."
+
+#, python-format
+msgid "Valeur de remplacement : %(v)s € par appareil"
+msgstr "Vervangingswaarde: € %(v)s per toestel"
+
+msgid ""
+"Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté"
+" » est ajouté aux réparations ci-dessous, retenu sur la caution et "
+"facturable au client."
+msgstr ""
+"Beschadigd of ontbrekend materiaal met een bedrag: een schade „Uitgeleend "
+"materiaal” wordt toegevoegd aan de herstellingen hieronder, ingehouden op de"
+" waarborg en factureerbaar aan de klant."
+
+msgid ""
+"Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)"
+msgstr ""
+"Minstens 4 maanden ingeschreven bij de Forem (< 25 jaar of 57+, max. diploma"
+" hoger secundair)"
+
+msgid "Inscrit au Forem depuis au moins 12 mois"
+msgstr "Minstens 12 maanden ingeschreven bij de Forem"
+
+msgid "Inscrit au Forem depuis au moins 24 mois"
+msgstr "Minstens 24 maanden ingeschreven bij de Forem"
+
+msgid "Aptitude réduite au travail"
+msgstr "Verminderde arbeidsgeschiktheid"
+
+msgid "Sans diplôme / CEB"
+msgstr "Geen diploma / getuigschrift basisonderwijs"
+
+msgid "Max. CESI (secondaire inférieur)"
+msgstr "Max. lager secundair (CESI)"
+
+msgid "Max. CESS (secondaire supérieur)"
+msgstr "Max. hoger secundair (CESS)"
+
+msgid "Enseignement supérieur"
+msgstr "Hoger onderwijs"
+
+msgid "Impulsion -25 ans"
+msgstr "Impulsion -25 jaar"
+
+msgid "Impulsion 12 mois +"
+msgstr "Impulsion 12 maanden +"
+
+msgid "SESAM"
+msgstr "SESAM"
+
+msgid "Tremplin 24 mois +"
+msgstr "Tremplin 24 maanden +"
+
+msgid "APE"
+msgstr "APE"
+
+msgid "Autre aide régionale"
+msgstr "Andere gewestelijke steun"
+
+msgid "Réduction groupe-cible – saisie manuelle (montant mensuel)"
+msgstr "Doelgroepvermindering – manuele invoer (maandbedrag)"
+
+msgid ""
+"Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs "
+"âgés). Un montant saisi remplace le calcul."
+msgstr ""
+"Op 0 laten voor de automatische berekening (eerste aanwervingen, oudere "
+"werknemers). Een ingevoerd bedrag vervangt de berekening."
+
+msgid "Date d'entrée en service"
+msgstr "Datum van indiensttreding"
+
+msgid ""
+"Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre "
+"date n'est saisie."
+msgstr ""
+"Begin van de tewerkstellingssteun (eerste aanwervingen, Job Plus) als geen "
+"andere datum is ingevoerd."
+
+msgid "Premiers engagements : rang du travailleur (1 à 5, 0 = non)"
+msgstr "Eerste aanwervingen: rang van de werknemer (1 tot 5, 0 = neen)"
+
+msgid ""
+"Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de "
+"durée ; 2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le "
+"01/07/2026)."
+msgstr ""
+"Federale RSZ-vermindering: 1e werknemer € 2.000/kwartaal zonder tijdslimiet;"
+" 2e tot 5e: € 1.000/kwartaal gedurende 12 kwartalen (sinds 01/07/2026)."
+
+msgid "Premiers engagements : début du droit"
+msgstr "Eerste aanwervingen: begin van het recht"
+
+msgid ""
+"Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"
+msgstr ""
+"Vermindering oudere werknemers (Impulsion 57+) geactiveerd vóór 01/07/2026"
+
+msgid ""
+"Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par "
+"trimestre, salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029."
+" Date de naissance requise."
+msgstr ""
+"Wallonië: € 400 (57 jaar), € 1.000 (58–64 jaar), € 1.500 (65+) per kwartaal,"
+" kwartaalloon < € 13.500, uiterlijk tot 31/12/2029. Geboortedatum vereist."
+
+msgid "Incitant Job Plus : porte d'entrée"
+msgstr "Job Plus-incentive: toegangspoort"
+
+msgid ""
+"Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200"
+" € si moins de 20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur "
+"domicilié en Wallonie."
+msgstr ""
+"Wallonië, aanwervingen sinds 01/07/2026: € 1.000/maand voltijds (+ € 200 bij"
+" minder dan 20 VTE), 12 tot 36 maanden, minstens halftijds. Werknemer "
+"gedomicilieerd in Wallonië."
+
+msgid "Diplôme du travailleur"
+msgstr "Diploma van de werknemer"
+
+msgid "Incitant Job Plus : début de l'aide"
+msgstr "Job Plus-incentive: begin van de steun"
+
+msgid "Entreprise de moins de 20 ETP (majoration Job Plus)"
+msgstr "Onderneming met minder dan 20 VTE (verhoging Job Plus)"
+
+msgid "Ancienne aide wallonne en cours"
+msgstr "Lopende vroegere Waalse steun"
+
+msgid ""
+"Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : au "
+"plus tard jusqu'au 31/12/2029."
+msgstr ""
+"Steun geactiveerd vóór 01/07/2026 (Impulsion, SESAM, Tremplin, APE…): "
+"uiterlijk tot 31/12/2029."
+
+msgid "Ancienne aide : montant mensuel"
+msgstr "Vroegere steun: maandbedrag"
+
+msgid "Montant de la décision du Forem (allocation de travail ou subside)."
+msgstr "Bedrag uit de beslissing van de Forem (werkuitkering of subsidie)."
+
+msgid "Ancienne aide : date de fin"
+msgstr "Vroegere steun: einddatum"
+
+msgid "Réduction groupe-cible appliquée (mensuelle)"
+msgstr "Toegepaste doelgroepvermindering (maandelijks)"
+
+msgid "Incitant Job Plus du mois (prime Forem)"
+msgstr "Job Plus-incentive van de maand (Forem-premie)"
+
+msgid "Aides à recevoir (Job Plus + anciennes aides)"
+msgstr "Te ontvangen steun (Job Plus + vroegere steun)"
+
+msgid "Coût employeur net après aides"
+msgstr "Netto werkgeverskost na steun"
+
+msgid "Job Plus : indiquez la date d'entrée en service ou le début de l'aide."
+msgstr ""
+"Job Plus: vul de datum van indiensttreding of het begin van de steun in."
+
+msgid ""
+"Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit."
+msgstr "Job Plus: enkel aanwervingen vanaf 01/07/2026 geven recht."
+
+msgid ""
+"Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte "
+"d'entrée (date de naissance et diplôme requis)."
+msgstr ""
+"Job Plus: leeftijds- of diplomavoorwaarden niet vervuld voor deze "
+"toegangspoort (geboortedatum en diploma vereist)."
+
+msgid "Job Plus : le travailleur doit être occupé au moins à mi-temps."
+msgstr "Job Plus: de werknemer moet minstens halftijds tewerkgesteld zijn."
+
+#, python-format
+msgid "Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois)."
+msgstr "Job Plus: deze maand valt buiten de steunperiode (%(d)s maanden)."
+
+#, python-format
+msgid "Job Plus : fin de l'aide le %(fin)s."
+msgstr "Job Plus: einde van de steun op %(fin)s."
+
+msgid "Travailleurs âgés : la date de naissance du travailleur est requise."
+msgstr "Oudere werknemers: de geboortedatum van de werknemer is vereist."
+
+msgid ""
+"Premiers engagements : indiquez la date d'entrée en service ou le début du "
+"droit."
+msgstr ""
+"Eerste aanwervingen: vul de datum van indiensttreding of het begin van het "
+"recht in."
+
+msgid "Les anciennes aides wallonnes ont pris fin le 31/12/2029."
+msgstr "De vroegere Waalse steunmaatregelen zijn op 31/12/2029 beëindigd."
+
+msgid "saisie manuelle"
+msgstr "manuele invoer"
+
+#, python-format
+msgid "Premiers engagements – travailleur n° %(n)s"
+msgstr "Eerste aanwervingen – werknemer nr. %(n)s"
+
+#, python-format
+msgid "Travailleurs âgés (Wallonie) – %(age)s ans"
+msgstr "Oudere werknemers (Wallonië) – %(age)s jaar"
+
+msgid "Aides à l'emploi (ONSS et Wallonie)"
+msgstr "Tewerkstellingssteun (RSZ en Wallonië)"
+
+msgid "Réduction groupe-cible"
+msgstr "Doelgroepvermindering"
+
+msgid "Créances diverses – aides à l'emploi à recevoir (Forem)"
+msgstr "Diverse vorderingen – te ontvangen tewerkstellingssteun (Forem)"
+
+msgid "Subsides d'exploitation et montants compensatoires"
+msgstr "Exploitatiesubsidies en compenserende bedragen"
+
+msgid "Aides à l'emploi à recevoir (Job Plus / Forem)"
+msgstr "Te ontvangen tewerkstellingssteun (Job Plus / Forem)"
+
+msgid "Aides à l'emploi (subside d'exploitation)"
+msgstr "Tewerkstellingssteun (exploitatiesubsidie)"
+
+msgid "Cotisation spéciale (CSSS)"
+msgstr "Bijzondere bijdrage (BBSZ)"
+
+msgid "après aides"
+msgstr "na steun"
+
+msgid "Aides à l'emploi à recevoir"
+msgstr "Te ontvangen tewerkstellingssteun"
+
+msgid "Navigation des paies"
+msgstr "Navigatie lonen"
+
+msgid "Panneau des paies"
+msgstr "Loonpaneel"
+
+msgid "Type de paiement"
+msgstr "Type betaling"
+
+msgid "Payer le pécule de sortie"
+msgstr "Vertrekvakantiegeld betalen"
+
+msgid ""
+"Autre paiement : encodez les montants vous-même (pas de proposition "
+"automatique)."
+msgstr "Andere betaling: vul de bedragen zelf in (geen automatisch voorstel)."
+
+msgid ""
+"Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. "
+"Manetons et tourillons : voir le schéma des sections 1 et 2."
+msgstr ""
+"Cilinderbussen: as A = in de as van de krukas, as B = loodrecht. Krukpennen "
+"en hoofdlagertappen: zie het schema van secties 1 en 2."
+
+msgid ""
+"Plan de mesure côté distribution (avant), à environ ¼ de la largeur de la "
+"portée"
+msgstr ""
+"Meetvlak aan de distributiezijde (voorkant), op ongeveer ¼ van de tapbreedte"
+
+msgid ""
+"Plan de mesure côté volant (arrière), à environ ¼ de la largeur de la portée"
+msgstr ""
+"Meetvlak aan de vliegwielzijde (achterkant), op ongeveer ¼ van de tapbreedte"
+
+msgid "côté distribution"
+msgstr "distributiezijde"
+
+msgid "côté volant"
+msgstr "vliegwielzijde"
+
+msgid "Sections 1 et 2, axes A et B d’un maneton ou d’un tourillon"
+msgstr "Secties 1 en 2, assen A en B van een krukpen of hoofdlagertap"
+
+msgid "trou de graissage"
+msgstr "smeergat"
+
+msgid "vue en bout"
+msgstr "vooraanzicht"
+
+msgid "Section 1 / section 2"
+msgstr "Sectie 1 / sectie 2"
+
+msgid ""
+"deux plans de mesure sur la longueur de la portée, à environ ¼ de la largeur"
+" depuis chaque bord, en dehors des congés de raccordement et du trou de "
+"graissage. Section 1 côté distribution (avant du moteur), section 2 côté "
+"volant."
+msgstr ""
+"twee meetvlakken over de lengte van de tap, op ongeveer ¼ van de breedte "
+"vanaf elke rand, buiten de afrondingen en het smeergat. Sectie 1 aan de "
+"distributiezijde (voorkant motor), sectie 2 aan de vliegwielzijde."
+
+msgid "Axe A / axe B"
+msgstr "As A / as B"
+
+msgid ""
+"dans chaque section, deux diamètres à 90° : A dans le plan du bras de "
+"manivelle (maneton au point mort haut), B perpendiculaire."
+msgstr ""
+"in elke sectie twee diameters op 90°: A in het vlak van de krukarm (krukpen "
+"in het bovenste dode punt), B loodrecht."
+
+msgid "écart entre A et B dans une même section (le plus grand des deux)."
+msgstr "verschil tussen A en B in dezelfde sectie (de grootste van beide)."
+
+msgid ""
+"écart entre la section 1 et la section 2 sur un même axe (le plus grand des "
+"deux)."
+msgstr ""
+"verschil tussen sectie 1 en sectie 2 op dezelfde as (de grootste van beide)."
+
+msgid ""
+"# titre, ## article, - liste, **gras**. Variables : {{client_nom}}, "
+"{{fournisseur_nom}}… (liste sous le texte)."
+msgstr ""
+"# titel, ## artikel, - lijst, **vet**. Variabelen: {{client_nom}}, "
+"{{fournisseur_nom}}… (lijst onder de tekst)."
+
+#, python-format
+msgid "Acceptation de la version %(v)s par les sociétés"
+msgstr "Aanvaarding van versie %(v)s door de ondernemingen"
+
+msgid "Acceptation du contrat"
+msgstr "Aanvaarding van het contract"
+
+msgid "Acceptation électronique"
+msgstr "Elektronische aanvaarding"
+
+msgid "Acceptations"
+msgstr "Aanvaardingen"
+
+msgid "Acceptations de cette version"
+msgstr "Aanvaardingen van deze versie"
+
+msgid "Acceptations du contrat"
+msgstr "Aanvaardingen van het contract"
+
+msgid "Accepter le contrat"
+msgstr "Het contract aanvaarden"
+
+msgid "Accepté par"
+msgstr "Aanvaard door"
+
+msgid "Acceptée le"
+msgstr "Aanvaard op"
+
+msgid "Aperçu pour cette société"
+msgstr "Voorbeeld voor deze onderneming"
+
+msgid "Aperçu pour la société"
+msgstr "Voorbeeld voor de onderneming"
+
+msgid "Archivée"
+msgstr "Gearchiveerd"
+
+msgid "Aucun contrat n'est publié pour le moment."
+msgstr "Er is nog geen contract gepubliceerd."
+
+msgid "Aucun contrat pour le moment."
+msgstr "Nog geen contract."
+
+msgid ""
+"Cette version a déjà été acceptée par des clients : créez une nouvelle "
+"version pour modifier le texte."
+msgstr ""
+"Deze versie werd al door klanten aanvaard: maak een nieuwe versie om de "
+"tekst te wijzigen."
+
+msgid "Cochez la case pour accepter le contrat."
+msgstr "Vink het vakje aan om het contract te aanvaarden."
+
+msgid "Consulter"
+msgstr "Bekijken"
+
+msgid "Contrat de fourniture (CGV)"
+msgstr "Leveringscontract (AV)"
+
+msgid ""
+"Contrat de fourniture de la solution logicielle et conditions générales de "
+"vente"
+msgstr ""
+"Contract voor de levering van de softwareoplossing en algemene "
+"verkoopvoorwaarden"
+
+msgid "Contrat de fourniture et CGV"
+msgstr "Leveringscontract en AV"
+
+msgid "Contrat de fourniture et conditions générales de vente"
+msgstr "Leveringscontract en algemene verkoopvoorwaarden"
+
+msgid "Contrat enregistré."
+msgstr "Contract opgeslagen."
+
+msgid "Contrat et conditions générales de vente"
+msgstr "Contract en algemene verkoopvoorwaarden"
+
+#, python-format
+msgid ""
+"Contrat et conditions générales de vente (version %(v)s) acceptés le "
+"%(date)s."
+msgstr ""
+"Contract en algemene verkoopvoorwaarden (versie %(v)s) aanvaard op %(date)s."
+
+msgid ""
+"Contrat type entre la plateforme et les sociétés clientes (licence du "
+"logiciel). La version en vigueur doit être acceptée par la direction de "
+"chaque société avant son prochain paiement ; chaque acceptation est "
+"conservée (texte, empreinte, utilisateur, date, adresse IP)."
+msgstr ""
+"Standaardcontract tussen het platform en de klantondernemingen "
+"(softwarelicentie). De geldende versie moet door de directie van elke "
+"onderneming vóór de volgende betaling worden aanvaard; elke aanvaarding "
+"wordt bewaard (tekst, vingerafdruk, gebruiker, datum, IP-adres)."
+
+msgid ""
+"Contrat type et conditions générales de vente du logiciel : versions, "
+"données du fournisseur, acceptations des sociétés."
+msgstr ""
+"Standaardcontract en algemene verkoopvoorwaarden van de software: versies, "
+"gegevens van de leverancier, aanvaardingen door de ondernemingen."
+
+msgid "Contrats de fourniture (CGV)"
+msgstr "Leveringscontracten (AV)"
+
+msgid "Copie signée (PDF)"
+msgstr "Ondertekende kopie (PDF)"
+
+msgid "Créer le contrat à partir du modèle"
+msgstr "Contract aanmaken op basis van het model"
+
+msgid "Date d'acceptation"
+msgstr "Datum van aanvaarding"
+
+msgid "Date d'entrée en vigueur"
+msgstr "Datum van inwerkingtreding"
+
+msgid "Date du document"
+msgstr "Datum van het document"
+
+msgid "Document non encore accepté"
+msgstr "Document nog niet aanvaard"
+
+msgid "Délai d'export des données après la fin (jours)"
+msgstr "Termijn voor gegevensexport na afloop (dagen)"
+
+msgid "Délai de grâce après l'échéance (jours)"
+msgstr "Respijttermijn na de vervaldag (dagen)"
+
+msgid "Délai de restitution des données (jours)"
+msgstr "Termijn voor teruggave van gegevens (dagen)"
+
+msgid "Délais"
+msgstr "Termijnen"
+
+msgid "Dénomination du client"
+msgstr "Naam van de klant"
+
+msgid "Dénomination du fournisseur"
+msgstr "Naam van de leverancier"
+
+msgid "E-mail de contact"
+msgstr "Contact-e-mail"
+
+msgid "Empreinte SHA-256"
+msgstr "SHA-256-vingerafdruk"
+
+msgid "Empreinte SHA-256 du texte"
+msgstr "SHA-256-vingerafdruk van de tekst"
+
+msgid "En vigueur"
+msgstr "Van kracht"
+
+msgid "En vigueur depuis"
+msgstr "Van kracht sinds"
+
+msgid "Ex. Liège, division Liège."
+msgstr "Bv. Luik, afdeling Luik."
+
+msgid "Ex. SRL, SA."
+msgstr "Bv. BV, NV."
+
+msgid "Forme juridique"
+msgstr "Rechtsvorm"
+
+msgid "Forme juridique du fournisseur"
+msgstr "Rechtsvorm van de leverancier"
+
+msgid "Impossible de supprimer une version en vigueur ou déjà acceptée."
+msgstr "Een geldende of reeds aanvaarde versie kan niet worden verwijderd."
+
+#, python-format
+msgid ""
+"J'ai lu le contrat et les conditions générales de vente, et je les accepte "
+"au nom de %(nom)s, que je suis habilité(e) à représenter."
+msgstr ""
+"Ik heb het contract en de algemene verkoopvoorwaarden gelezen en aanvaard ze"
+" namens %(nom)s, die ik gemachtigd ben te vertegenwoordigen."
+
+#, python-format
+msgid ""
+"La version %(v)s est en vigueur : les sociétés devront l'accepter avant leur"
+" prochain paiement."
+msgstr ""
+"Versie %(v)s is van kracht: de ondernemingen moeten ze vóór hun volgende "
+"betaling aanvaarden."
+
+msgid ""
+"Le contrat et les conditions générales de vente doivent être acceptés avant "
+"le paiement."
+msgstr ""
+"Het contract en de algemene verkoopvoorwaarden moeten vóór de betaling "
+"worden aanvaard."
+
+msgid "Le délai de grâce avant la lecture seule vient du tarif des licences."
+msgstr "De respijttermijn vóór alleen-lezen komt uit het licentietarief."
+
+msgid "Lire et accepter"
+msgstr "Lezen en aanvaarden"
+
+msgid "Merci : le contrat est accepté. Une copie est disponible en PDF."
+msgstr "Bedankt: het contract is aanvaard. Een kopie is beschikbaar als pdf."
+
+msgid ""
+"Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter "
+"avant leur prochain paiement."
+msgstr ""
+"Deze versie in werking stellen? Alle ondernemingen moeten ze vóór hun "
+"volgende betaling aanvaarden."
+
+msgid "Mettre en vigueur"
+msgstr "In werking stellen"
+
+#, python-format
+msgid "Modifier la version %(v)s"
+msgstr "Versie %(v)s wijzigen"
+
+msgid ""
+"Modèle de départ rédigé pour des clients professionnels en droit belge : "
+"faites-le relire par un avocat avant la mise en vigueur, et complétez les "
+"données du fournisseur."
+msgstr ""
+"Basismodel opgesteld voor zakelijke klanten naar Belgisch recht: laat het "
+"nalezen door een advocaat vóór de inwerkingtreding en vul de gegevens van de"
+" leverancier aan."
+
+msgid "Nouvelle version (copie de la version en vigueur)"
+msgstr "Nieuwe versie (kopie van de geldende versie)"
+
+msgid "Nouvelle version du contrat"
+msgstr "Nieuwe contractversie"
+
+msgid "Numéro d'entreprise (BCE)"
+msgstr "Ondernemingsnummer (KBO)"
+
+msgid "Numéro d'entreprise (BCE) du fournisseur"
+msgstr "Ondernemingsnummer (KBO) van de leverancier"
+
+msgid "Numéro de TVA du client"
+msgstr "Btw-nummer van de klant"
+
+msgid "Numéro de TVA du fournisseur"
+msgstr "Btw-nummer van de leverancier"
+
+msgid "Par"
+msgstr "Door"
+
+msgid "Pas encore acceptée"
+msgstr "Nog niet aanvaard"
+
+msgid "Préavis de modification (jours)"
+msgstr "Opzegtermijn voor wijzigingen (dagen)"
+
+msgid "Repartir du modèle d'origine"
+msgstr "Opnieuw beginnen van het oorspronkelijke model"
+
+msgid "Représentant du client"
+msgstr "Vertegenwoordiger van de klant"
+
+msgid "Seul un membre de la direction peut accepter le contrat."
+msgstr "Alleen een lid van de directie kan het contract aanvaarden."
+
+msgid "Seule la direction peut accepter le contrat."
+msgstr "Alleen de directie kan het contract aanvaarden."
+
+msgid "Site internet du fournisseur"
+msgstr "Website van de leverancier"
+
+msgid "Siège du client"
+msgstr "Zetel van de klant"
+
+msgid "Siège du fournisseur"
+msgstr "Zetel van de leverancier"
+
+msgid "Supprimer cette version ?"
+msgstr "Deze versie verwijderen?"
+
+msgid "Tableau de bord admin"
+msgstr "Beheerdashboard"
+
+msgid "Texte accepté"
+msgstr "Aanvaarde tekst"
+
+msgid "Texte du contrat"
+msgstr "Tekst van het contract"
+
+msgid "Toutes les versions"
+msgstr "Alle versies"
+
+msgid "Tribunal compétent"
+msgstr "Bevoegde rechtbank"
+
+msgid "Tribunal compétent (arrondissement)"
+msgstr "Bevoegde rechtbank (arrondissement)"
+
+msgid "Télécharger la copie (PDF)"
+msgstr "Kopie downloaden (PDF)"
+
+msgid "Variables disponibles"
+msgstr "Beschikbare variabelen"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "Version PDF"
+msgstr "Pdf-versie"
+
+msgid "Version du contrat"
+msgstr "Contractversie"
+
+msgid "Version en vigueur"
+msgstr "Geldende versie"
+
+msgid "Version supprimée."
+msgstr "Versie verwijderd."
+
+#, python-format
+msgid "Version %(v)s acceptée le %(date)s par %(nom)s."
+msgstr "Versie %(v)s aanvaard op %(date)s door %(nom)s."
+
+msgid "Versions"
+msgstr "Versies"
+
+msgid ""
+"Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour "
+"payer ou renouveler la licence."
+msgstr ""
+"Gelieve het contract te lezen en te aanvaarden. Aanvaarding is nodig om de "
+"licentie te betalen of te verlengen."
+
+msgid ""
+"Veuillez d'abord accepter le contrat et les conditions générales de vente."
+msgstr ""
+"Gelieve eerst het contract en de algemene verkoopvoorwaarden te aanvaarden."
+
+msgid "modèle (sans client)"
+msgstr "model (zonder klant)"
+
+msgid "À compléter avant la mise en vigueur"
+msgstr "In te vullen vóór de inwerkingtreding"
+
+msgid "Adresse e-mail du fournisseur"
+msgstr "E-mailadres van de leverancier"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

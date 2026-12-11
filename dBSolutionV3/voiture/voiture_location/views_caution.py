@@ -17,6 +17,7 @@ from django.utils.translation import gettext as _, gettext_noop
 from django.views.decorators.cache import never_cache
 
 from .forms import CautionClotureForm, CautionReceptionForm, DommageLocationForm
+from .models import EtatRetourMateriel
 from .views import _autorise, _log, _peut_facturer, _queryset
 
 ACTION_CAUTION_RECUE = gettext_noop("Caution reçue")
@@ -24,6 +25,57 @@ ACTION_CAUTION_CLOTUREE = gettext_noop("Caution clôturée")
 ACTION_CAUTION_ROUVERTE = gettext_noop("Caution rouverte")
 ACTION_DOMMAGE = gettext_noop("Dommage de location")
 ACTION_FACTURE_DOMMAGES = gettext_noop("Facture des dommages de location")
+ACTION_MATERIEL = gettext_noop("Retour du matériel prêté")
+
+
+def _montant(valeur):
+    v = (valeur or "").replace(",", ".").replace(" ", "").strip()
+    if not v:
+        return None
+    try:
+        d = Decimal(v)
+    except Exception:
+        raise ValueError(_("Montant invalide."))
+    if d < 0:
+        raise ValueError(_("Montant invalide."))
+    return d.quantize(Decimal("0.01"))
+
+
+def enregistrer_retour_materiel(location, option, etat, utilisateur, remarque=None, montant=None):
+    """
+    Retour d'un matériel prêté : bon état, endommagé (montant de la réparation) ou manquant (valeur de
+    remplacement × quantité par défaut). Un montant crée ou met à jour un dommage « Matériel prêté », repris
+    dans la retenue sur la caution et la facture des dommages ; bon état ou retour annulé le supprime.
+    """
+    from .models import DommageLocation
+    if etat not in EtatRetourMateriel.values and etat != "":
+        raise ValueError(_("État inconnu."))
+    option.etat_retour = etat
+    option.rendu = etat in (EtatRetourMateriel.OK, EtatRetourMateriel.ENDOMMAGE)
+    option.date_retour = timezone.now() if etat else None
+    option.recupere_par = utilisateur if etat else None
+    if remarque is not None:
+        option.remarque = remarque[:255]
+    option.save(update_fields=["etat_retour", "rendu", "date_retour", "recupere_par", "remarque"])
+
+    if etat == EtatRetourMateriel.MANQUANT and montant is None and option.valeur_remplacement:
+        montant = (option.valeur_remplacement * (option.quantite or 1)).quantize(Decimal("0.01"))
+    existant = DommageLocation.objects.filter(location=location, option=option).first()
+    if etat in (EtatRetourMateriel.ENDOMMAGE, EtatRetourMateriel.MANQUANT) and montant:
+        description = (_("Matériel manquant : %(m)s") if etat == EtatRetourMateriel.MANQUANT
+                       else _("Matériel endommagé : %(m)s")) % {
+            "m": option.libelle + (f" (n° {option.numero_appareil})" if option.numero_appareil else "")}
+        dommage = existant or DommageLocation(location=location, option=option)
+        dommage.date_constat = timezone.localdate()
+        dommage.categorie = DommageLocation.Categorie.MATERIEL
+        dommage.description = description[:255]
+        dommage.montant_pieces = montant
+        dommage.montant_main_oeuvre = Decimal("0")
+        dommage.save()
+        return dommage
+    if existant:
+        existant.delete()
+    return None
 
 
 def _retour(location):
@@ -77,6 +129,22 @@ def location_caution(request, location_id):
                     _log(request.user, ACTION_DOMMAGE, location)
                     messages.success(request, _("Dommage ajouté : %(montant)s € TVAC.") % {"montant": f"{dommage.total_tvac:.2f}"})
 
+                elif action == "materiel":
+                    option = get_object_or_404(location.options, pk=request.POST.get("option_id"))
+                    enregistrer_retour_materiel(location, option, request.POST.get("etat_retour") or "", request.user,
+                                                (request.POST.get("remarque") or "").strip(),
+                                                _montant(request.POST.get("montant")))
+                    _log(request.user, ACTION_MATERIEL, location)
+                    messages.success(request, _("Retour du matériel « %(m)s » enregistré.") % {"m": option.libelle})
+
+                elif action == "materiel_tout_ok":
+                    n = 0
+                    for option in location.materiel_a_recuperer:
+                        enregistrer_retour_materiel(location, option, EtatRetourMateriel.OK, request.user)
+                        n += 1
+                    _log(request.user, ACTION_MATERIEL, location)
+                    messages.success(request, _("%(n)s matériel(s) récupéré(s) en bon état.") % {"n": n})
+
                 elif action == "supprimer_dommage":
                     dommage = get_object_or_404(location.dommages, pk=request.POST.get("dommage_id"))
                     dommage.delete()
@@ -89,6 +157,9 @@ def location_caution(request, location_id):
                     if not form_cloture.is_valid():
                         raise ValueError(_erreurs(form_cloture))
                     location = form_cloture.save()
+                    if location.materiel_a_recuperer:
+                        messages.warning(request, _("Matériel prêté pas encore récupéré : %(liste)s.") % {
+                            "liste": ", ".join(o.libelle for o in location.materiel_a_recuperer)})
                     non_imputee = synchroniser_retenue_caution(location)
                     _log(request.user, ACTION_CAUTION_CLOTUREE, location)
                     if location.caution_restituee:
@@ -150,6 +221,7 @@ def location_caution(request, location_id):
         "form_cloture": form_cloture,
         "form_dommage": form_dommage,
         "peut_facturer": _peut_facturer(request.user),
+        "etats_retour": EtatRetourMateriel.choices,
         "factures_dommages": location.factures_dommages,
         "paiements_caution": [p for f in location.factures_dommages for p in f.paiements.all() if p.mode == "CAUTION"],
     })

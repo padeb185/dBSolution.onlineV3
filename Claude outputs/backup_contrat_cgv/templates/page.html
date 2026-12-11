@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Licence" %}{% endblock %}
+{% block content %}
+<br>
+<div class="bg-white p-6 pb-12 max-w-4xl mx-auto rounded-lg shadow-md">
+    <div class="flex items-center gap-4 mb-6">
+        <img src="{% static 'icons/location_paiement.png' %}" alt="" style="width:60px;height:60px">
+        <h1 class="text-2xl font-bold">{% blocktrans with nom=societe.nom %}Licence de {{ nom }}{% endblocktrans %}</h1>
+    </div>
+
+    {% for message in messages %}
+    <div class="mb-3 px-4 py-2 rounded {% if message.tags == 'success' %}bg-green-100 text-green-800 border border-green-300{% elif message.tags == 'info' %}bg-blue-50 text-blue-800 border border-blue-200{% else %}bg-red-100 text-red-800 border border-red-300{% endif %}">{{ message }}</div>
+    {% endfor %}
+
+    <!-- État -->
+    <div class="border rounded-md p-4 mb-6
+        {% if etat.code == 'lecture_seule' %}bg-red-50 border-red-300{% elif etat.code == 'grace' or etat.paiement_refuse %}bg-orange-50 border-orange-300{% elif etat.code == 'libre' %}bg-gray-50{% else %}bg-green-50 border-green-300{% endif %}">
+        <p class="font-semibold">
+            {% if etat.code == "libre" %}{% trans "Licence sans facturation (accès complet)." %}
+            {% elif etat.code == "essai" %}{% blocktrans with date=etat.date_fin|date:"SHORT_DATE_FORMAT" %}Période d'essai jusqu'au {{ date }}.{% endblocktrans %}
+            {% elif etat.code == "active" %}{% blocktrans with date=etat.date_fin|date:"SHORT_DATE_FORMAT" %}Licence payée jusqu'au {{ date }}.{% endblocktrans %}
+            {% elif etat.code == "grace" %}{% blocktrans with date=etat.fin_grace|date:"SHORT_DATE_FORMAT" %}Licence expirée : accès normal jusqu'au {{ date }}, puis lecture seule.{% endblocktrans %}
+            {% elif etat.code == "lecture_seule" %}{% trans "Compte en lecture seule : les données restent consultables mais ne peuvent plus être modifiées." %}
+            {% else %}{% trans "Aucune licence payée pour le moment." %}{% endif %}
+        </p>
+        {% if etat.paiement_refuse %}<p class="text-orange-800 mt-1">{% trans "Le dernier paiement a été refusé. Mettez à jour votre moyen de paiement." %}</p>{% endif %}
+        {% if licence and licence.facturation_active %}
+        <p class="text-sm text-gray-700 mt-1">
+            {% if etat.renouvellement_auto %}{% blocktrans with periode=licence.get_periode_display|lower %}Prélèvement automatique actif ({{ periode }}).{% endblocktrans %}
+            {% else %}{% trans "Pas de prélèvement automatique." %}{% endif %}
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- Prix -->
+    <h2 class="text-lg font-semibold mb-2">{% trans "Votre licence" %}</h2>
+    <table class="w-full text-sm mb-2">
+        <thead><tr class="text-left text-gray-600 border-b">
+            <th class="py-1">{% trans "Élément" %}</th><th class="py-1 text-right">{% trans "Quantité" %}</th>
+            <th class="py-1 text-right">{% trans "Prix unitaire / mois" %}</th><th class="py-1 text-right">{% trans "Total / mois" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for code, libelle, qte, pu, total in mensuel.lignes %}
+            <tr class="border-b"><td class="py-1">{{ libelle }}</td><td class="py-1 text-right">{{ qte }}</td>
+                <td class="py-1 text-right">{{ pu|floatformat:"2g" }} {{ mensuel.devise }}</td>
+                <td class="py-1 text-right">{{ total|floatformat:"2g" }} {{ mensuel.devise }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="text-xs text-gray-500 mb-4">
+        {% trans "Utilisateurs : nombre maximum d'utilisateurs de votre société. Prix hors TVA." %}
+        {% if taux_tva %}{% blocktrans with taux=taux_tva|floatformat:"-2" %}TVA {{ taux }} % en plus.{% endblocktrans %}{% endif %}
+        {% if mention_tva %}{{ mention_tva }}{% endif %}
+    </p>
+
+    {% if peut_payer %}
+    <form method="post" action="{% url 'licence:payer' %}" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        {% csrf_token %}
+        <label class="border rounded-md p-4 cursor-pointer flex gap-3 items-start {% if licence.periode != 'annuelle' %}border-blue-500{% endif %}">
+            <input type="radio" name="periode" value="mensuelle" {% if not licence or licence.periode != "annuelle" %}checked{% endif %} class="mt-1">
+            <span><span class="font-semibold">{% trans "Mensuelle" %}</span><br>
+                <span class="text-xl">{{ mensuel.mensuel|floatformat:"2g" }} {{ mensuel.devise }}</span> <span class="text-gray-600">{% trans "HT / mois" %}</span></span>
+        </label>
+        <label class="border rounded-md p-4 cursor-pointer flex gap-3 items-start">
+            <input type="radio" name="periode" value="annuelle" {% if licence.periode == "annuelle" %}checked{% endif %} class="mt-1">
+            <span><span class="font-semibold">{% trans "Annuelle" %}</span>
+                {% if annuel.remise_annuelle %}<span class="text-green-700 text-sm">(−{{ annuel.remise_annuelle|floatformat:"-2" }} %)</span>{% endif %}<br>
+                <span class="text-xl">{{ annuel.annuel|floatformat:"2g" }} {{ annuel.devise }}</span> <span class="text-gray-600">{% trans "HT / an" %}</span></span>
+        </label>
+        <div class="md:col-span-2">
+            {% if not stripe_configure %}
+                <p class="text-sm text-orange-700">{% trans "Le paiement en ligne n'est pas encore configuré. Contactez CarsCosts." %}</p>
+            {% elif licence and licence.renouvellement_auto %}
+                <p class="text-sm text-gray-700">{% trans "Le prélèvement automatique est actif : la licence se renouvelle seule à chaque échéance." %}</p>
+            {% else %}
+                <button type="submit" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-500">
+                    {% trans "Payer et activer le prélèvement automatique (carte ou SEPA)" %}</button>
+            {% endif %}
+        </div>
+    </form>
+
+    {% if licence and licence.stripe_client %}
+    <div class="flex flex-wrap gap-3 mb-8">
+        <form method="post" action="{% url 'licence:gerer' %}">{% csrf_token %}
+            <button class="px-4 py-2 border rounded hover:bg-gray-50">{% trans "Gérer le paiement, les factures, la résiliation" %}</button>
+        </form>
+        {% if licence.stripe_abonnement %}
+        <form method="post" action="{% url 'licence:mettre_a_jour' %}">{% csrf_token %}
+            <button class="px-4 py-2 border rounded hover:bg-gray-50" title="{% trans 'Après un changement du nombre d’utilisateurs ou des modules' %}">{% trans "Mettre l'abonnement à jour (utilisateurs, modules)" %}</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% endif %}
+
+    <!-- Factures -->
+    <h2 class="text-lg font-semibold mb-2">{% trans "Factures" %}</h2>
+    {% if factures %}
+    <table class="w-full text-sm">
+        <thead><tr class="text-left text-gray-600 border-b">
+            <th class="py-1">{% trans "Numéro" %}</th><th class="py-1">{% trans "Date" %}</th><th class="py-1">{% trans "Période" %}</th>
+            <th class="py-1 text-right">{% trans "Montant TTC" %}</th><th class="py-1">{% trans "Statut" %}</th><th></th>
+        </tr></thead>
+        <tbody>
+        {% for f in factures %}
+        <tr class="border-b">
+            <td class="py-1">{{ f.numero }}</td><td class="py-1">{{ f.date|date:"SHORT_DATE_FORMAT" }}</td>
+            <td class="py-1">{% if f.periode_debut %}{{ f.periode_debut|date:"SHORT_DATE_FORMAT" }} – {{ f.periode_fin|date:"SHORT_DATE_FORMAT" }}{% endif %}</td>
+            <td class="py-1 text-right">{{ f.montant_ttc|floatformat:"2g" }} {{ f.devise }}</td>
+            <td class="py-1">{% if f.statut == "paid" %}{% trans "Payée" %}{% elif f.statut == "open" %}{% trans "À payer" %}{% elif f.statut == "void" %}{% trans "Annulée" %}{% else %}{{ f.statut }}{% endif %}</td>
+            <td class="py-1 text-right">{% if f.lien_pdf %}<a class="text-blue-700 hover:underline" href="{{ f.lien_pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                {% if f.lien and f.statut == "open" %} · <a class="text-blue-700 hover:underline" href="{{ f.lien }}" target="_blank" rel="noopener">{% trans "Payer" %}</a>{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-sm text-gray-600">{% trans "Aucune facture pour le moment." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

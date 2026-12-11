@@ -14,7 +14,8 @@ from django.views.decorators.http import require_POST
 
 from . import services, stripe_api
 from .etat import etat_societe
-from .models import PeriodeLicence, TarifLicence
+from .contrat import acceptation_societe
+from .models import ContratFourniture, PeriodeLicence, TarifLicence
 from .prix import prix_societe, regime_tva
 
 log = logging.getLogger(__name__)
@@ -51,6 +52,8 @@ def page_licence(request):
         "factures": licence.factures.all()[:24] if licence else [],
         "stripe_configure": stripe_api.configure(),
         "peut_payer": request.user.is_superuser or request.user.role == "direction",
+        "contrat": ContratFourniture.en_vigueur(),
+        "contrat_accepte": acceptation_societe(societe),
     }
     return render(request, "licence/page.html", contexte)
 
@@ -68,6 +71,10 @@ def payer(request):
     societe = _direction(request)
     if societe is None:
         return HttpResponseForbidden(_("Page réservée à la direction."))
+    from .contrat import doit_accepter
+    if doit_accepter(societe):
+        messages.warning(request, _("Veuillez d'abord accepter le contrat et les conditions générales de vente."))
+        return redirect(reverse("licence:contrat") + "?suite=licence:page")
     periode = request.POST.get("periode")
     if periode not in PeriodeLicence.values:
         messages.error(request, _("Choisissez une licence mensuelle ou annuelle."))

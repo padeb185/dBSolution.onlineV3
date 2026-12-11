@@ -94856,6 +94856,808 @@ msgstr ""
 "Tarif, Preis pro Firma, Zahlungsdaten, erhaltene Zahlungen, Rechnungen und "
 "Erinnerungen."
 
+msgid "vs période précédente"
+msgstr "ggü. Vorperiode"
+
+msgid "Moyenne par transaction"
+msgstr "Durchschnitt pro Transaktion"
+
+msgid "Moyenne par jour"
+msgstr "Durchschnitt pro Tag"
+
+msgid "Quantités et prix moyen"
+msgstr "Mengen und Durchschnittspreis"
+
+#, python-format
+msgid "Statistiques – %(p)s"
+msgstr "Statistiken – %(p)s"
+
+msgid "Données de mes cartes"
+msgstr "Daten meiner Karten"
+
+msgid "Transactions de la période"
+msgstr "Transaktionen des Zeitraums"
+
+msgid "Aucune transaction sur la période."
+msgstr "Keine Transaktion im Zeitraum."
+
+msgid "50 dernières transactions affichées."
+msgstr "Die letzten 50 Transaktionen werden angezeigt."
+
+msgid "Station non renseignée"
+msgstr "Tankstelle nicht angegeben"
+
+msgid "Sans carte"
+msgstr "Ohne Karte"
+
+msgid "Dates"
+msgstr "Daten"
+
+msgid "Par carte"
+msgstr "Nach Karte"
+
+msgid "Par station"
+msgstr "Nach Tankstelle"
+
+msgid "Matériel prêté (caméra, radio, chrono…)"
+msgstr "Verliehenes Material (Kamera, Funk, Zeitmessung…)"
+
+msgid "Matériel prêté"
+msgstr "Verliehenes Material"
+
+msgid "Dommage créé au retour du matériel prêté (endommagé ou manquant)."
+msgstr ""
+"Beim Rückgabe des verliehenen Materials erfasster Schaden (beschädigt oder "
+"fehlend)."
+
+msgid "Rendu en bon état"
+msgstr "In gutem Zustand zurückgegeben"
+
+msgid "Rendu endommagé"
+msgstr "Beschädigt zurückgegeben"
+
+msgid "Non rendu / manquant"
+msgstr "Nicht zurückgegeben / fehlend"
+
+msgid "État au retour"
+msgstr "Zustand bei Rückgabe"
+
+msgid "Récupéré le"
+msgstr "Zurückgenommen am"
+
+msgid "Récupéré par"
+msgstr "Zurückgenommen von"
+
+msgid "Valeur de remplacement TVAC (€)"
+msgstr "Wiederbeschaffungswert inkl. MwSt. (€)"
+
+msgid ""
+"Montant facturé au client si le matériel n'est pas rendu (par appareil)."
+msgstr ""
+"Betrag, der dem Kunden berechnet wird, wenn das Material nicht zurückgegeben"
+" wird (pro Gerät)."
+
+msgid ""
+"Montant facturé au client si le matériel n’est pas rendu (par appareil)."
+msgstr ""
+"Betrag, der dem Kunden berechnet wird, wenn das Material nicht zurückgegeben"
+" wird (pro Gerät)."
+
+msgid "Retour du matériel prêté"
+msgstr "Rückgabe des verliehenen Materials"
+
+msgid "État inconnu."
+msgstr "Unbekannter Zustand."
+
+#, python-format
+msgid "Matériel manquant : %(m)s"
+msgstr "Fehlendes Material: %(m)s"
+
+#, python-format
+msgid "Matériel endommagé : %(m)s"
+msgstr "Beschädigtes Material: %(m)s"
+
+#, python-format
+msgid "Retour du matériel « %(m)s » enregistré."
+msgstr "Rückgabe von „%(m)s“ erfasst."
+
+#, python-format
+msgid "%(n)s matériel(s) récupéré(s) en bon état."
+msgstr "%(n)s Gerät(e) in gutem Zustand zurückgenommen."
+
+#, python-format
+msgid "Matériel prêté pas encore récupéré : %(liste)s."
+msgstr "Verliehenes Material noch nicht zurückgenommen: %(liste)s."
+
+msgid "Récupération du matériel prêté"
+msgstr "Rücknahme des verliehenen Materials"
+
+msgid "Tout récupéré en bon état"
+msgstr "Alles in gutem Zustand zurückgenommen"
+
+msgid "Matériel"
+msgstr "Material"
+
+msgid "— pas encore récupéré"
+msgstr "— noch nicht zurückgenommen"
+
+msgid "Montant €"
+msgstr "Betrag €"
+
+msgid ""
+"Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement."
+msgstr "Beschädigt: Reparaturkosten. Fehlend: leer = Wiederbeschaffungswert."
+
+#, python-format
+msgid "Valeur de remplacement : %(v)s € par appareil"
+msgstr "Wiederbeschaffungswert: %(v)s € pro Gerät"
+
+msgid ""
+"Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté"
+" » est ajouté aux réparations ci-dessous, retenu sur la caution et "
+"facturable au client."
+msgstr ""
+"Beschädigtes oder fehlendes Material mit Betrag: Ein Schaden „Verliehenes "
+"Material“ wird den Reparaturen unten hinzugefügt, von der Kaution "
+"einbehalten und dem Kunden berechenbar."
+
+msgid ""
+"Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)"
+msgstr ""
+"Seit mindestens 4 Monaten beim Forem gemeldet (unter 25 oder ab 57, max. "
+"Abitur)"
+
+msgid "Inscrit au Forem depuis au moins 12 mois"
+msgstr "Seit mindestens 12 Monaten beim Forem gemeldet"
+
+msgid "Inscrit au Forem depuis au moins 24 mois"
+msgstr "Seit mindestens 24 Monaten beim Forem gemeldet"
+
+msgid "Aptitude réduite au travail"
+msgstr "Verminderte Arbeitsfähigkeit"
+
+msgid "Sans diplôme / CEB"
+msgstr "Ohne Abschluss / Grundschulabschluss"
+
+msgid "Max. CESI (secondaire inférieur)"
+msgstr "Max. Sekundarstufe I (CESI)"
+
+msgid "Max. CESS (secondaire supérieur)"
+msgstr "Max. Sekundarstufe II (CESS)"
+
+msgid "Enseignement supérieur"
+msgstr "Hochschulbildung"
+
+msgid "Impulsion -25 ans"
+msgstr "Impulsion unter 25"
+
+msgid "Impulsion 12 mois +"
+msgstr "Impulsion 12 Monate +"
+
+msgid "SESAM"
+msgstr "SESAM"
+
+msgid "Tremplin 24 mois +"
+msgstr "Tremplin 24 Monate +"
+
+msgid "APE"
+msgstr "APE"
+
+msgid "Autre aide régionale"
+msgstr "Andere regionale Beihilfe"
+
+msgid "Réduction groupe-cible – saisie manuelle (montant mensuel)"
+msgstr "Zielgruppenermäßigung – manuelle Eingabe (Monatsbetrag)"
+
+msgid ""
+"Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs "
+"âgés). Un montant saisi remplace le calcul."
+msgstr ""
+"Für die automatische Berechnung auf 0 lassen (Ersteinstellungen, ältere "
+"Arbeitnehmer). Ein eingegebener Betrag ersetzt die Berechnung."
+
+msgid "Date d'entrée en service"
+msgstr "Eintrittsdatum"
+
+msgid ""
+"Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre "
+"date n'est saisie."
+msgstr ""
+"Beginn der Beschäftigungsbeihilfen (Ersteinstellungen, Job Plus), wenn kein "
+"anderes Datum eingegeben ist."
+
+msgid "Premiers engagements : rang du travailleur (1 à 5, 0 = non)"
+msgstr "Ersteinstellungen: Rang des Arbeitnehmers (1 bis 5, 0 = nein)"
+
+msgid ""
+"Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de "
+"durée ; 2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le "
+"01/07/2026)."
+msgstr ""
+"Föderale LSS-Ermäßigung: 1. Arbeitnehmer 2.000 €/Quartal unbefristet; 2. bis"
+" 5.: 1.000 €/Quartal während 12 Quartalen (seit 01/07/2026)."
+
+msgid "Premiers engagements : début du droit"
+msgstr "Ersteinstellungen: Beginn des Anspruchs"
+
+msgid ""
+"Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"
+msgstr ""
+"Ermäßigung ältere Arbeitnehmer (Impulsion 57+) vor dem 01/07/2026 aktiviert"
+
+msgid ""
+"Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par "
+"trimestre, salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029."
+" Date de naissance requise."
+msgstr ""
+"Wallonien: 400 € (57 Jahre), 1.000 € (58–64 Jahre), 1.500 € (ab 65) pro "
+"Quartal, Quartalslohn < 13.500 €, spätestens bis 31/12/2029. Geburtsdatum "
+"erforderlich."
+
+msgid "Incitant Job Plus : porte d'entrée"
+msgstr "Job-Plus-Anreiz: Zugangsweg"
+
+msgid ""
+"Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200"
+" € si moins de 20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur "
+"domicilié en Wallonie."
+msgstr ""
+"Wallonien, Einstellungen seit 01/07/2026: 1.000 €/Monat Vollzeit (+ 200 € "
+"bei weniger als 20 VZÄ), 12 bis 36 Monate, mindestens Halbzeit. Arbeitnehmer"
+" mit Wohnsitz in Wallonien."
+
+msgid "Diplôme du travailleur"
+msgstr "Abschluss des Arbeitnehmers"
+
+msgid "Incitant Job Plus : début de l'aide"
+msgstr "Job-Plus-Anreiz: Beginn der Beihilfe"
+
+msgid "Entreprise de moins de 20 ETP (majoration Job Plus)"
+msgstr "Unternehmen mit weniger als 20 VZÄ (Job-Plus-Zuschlag)"
+
+msgid "Ancienne aide wallonne en cours"
+msgstr "Laufende frühere wallonische Beihilfe"
+
+msgid ""
+"Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : au "
+"plus tard jusqu'au 31/12/2029."
+msgstr ""
+"Vor dem 01/07/2026 aktivierte Beihilfen (Impulsion, SESAM, Tremplin, APE…): "
+"spätestens bis 31/12/2029."
+
+msgid "Ancienne aide : montant mensuel"
+msgstr "Frühere Beihilfe: Monatsbetrag"
+
+msgid "Montant de la décision du Forem (allocation de travail ou subside)."
+msgstr "Betrag laut Forem-Entscheidung (Arbeitszulage oder Zuschuss)."
+
+msgid "Ancienne aide : date de fin"
+msgstr "Frühere Beihilfe: Enddatum"
+
+msgid "Réduction groupe-cible appliquée (mensuelle)"
+msgstr "Angewandte Zielgruppenermäßigung (monatlich)"
+
+msgid "Incitant Job Plus du mois (prime Forem)"
+msgstr "Job-Plus-Anreiz des Monats (Forem-Prämie)"
+
+msgid "Aides à recevoir (Job Plus + anciennes aides)"
+msgstr "Zu erhaltende Beihilfen (Job Plus + frühere Beihilfen)"
+
+msgid "Coût employeur net après aides"
+msgstr "Nettoarbeitgeberkosten nach Beihilfen"
+
+msgid "Job Plus : indiquez la date d'entrée en service ou le début de l'aide."
+msgstr "Job Plus: Eintrittsdatum oder Beginn der Beihilfe angeben."
+
+msgid ""
+"Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit."
+msgstr "Job Plus: nur Einstellungen ab dem 01/07/2026 sind berechtigt."
+
+msgid ""
+"Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte "
+"d'entrée (date de naissance et diplôme requis)."
+msgstr ""
+"Job Plus: Alters- oder Abschlussbedingungen für diesen Zugangsweg nicht "
+"erfüllt (Geburtsdatum und Abschluss erforderlich)."
+
+msgid "Job Plus : le travailleur doit être occupé au moins à mi-temps."
+msgstr ""
+"Job Plus: der Arbeitnehmer muss mindestens halbzeitig beschäftigt sein."
+
+#, python-format
+msgid "Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois)."
+msgstr ""
+"Job Plus: dieser Monat liegt außerhalb des Beihilfezeitraums (%(d)s Monate)."
+
+#, python-format
+msgid "Job Plus : fin de l'aide le %(fin)s."
+msgstr "Job Plus: Ende der Beihilfe am %(fin)s."
+
+msgid "Travailleurs âgés : la date de naissance du travailleur est requise."
+msgstr ""
+"Ältere Arbeitnehmer: das Geburtsdatum des Arbeitnehmers ist erforderlich."
+
+msgid ""
+"Premiers engagements : indiquez la date d'entrée en service ou le début du "
+"droit."
+msgstr "Ersteinstellungen: Eintrittsdatum oder Beginn des Anspruchs angeben."
+
+msgid "Les anciennes aides wallonnes ont pris fin le 31/12/2029."
+msgstr "Die früheren wallonischen Beihilfen endeten am 31/12/2029."
+
+msgid "saisie manuelle"
+msgstr "manuelle Eingabe"
+
+#, python-format
+msgid "Premiers engagements – travailleur n° %(n)s"
+msgstr "Ersteinstellungen – Arbeitnehmer Nr. %(n)s"
+
+#, python-format
+msgid "Travailleurs âgés (Wallonie) – %(age)s ans"
+msgstr "Ältere Arbeitnehmer (Wallonien) – %(age)s Jahre"
+
+msgid "Aides à l'emploi (ONSS et Wallonie)"
+msgstr "Beschäftigungsbeihilfen (LSS und Wallonien)"
+
+msgid "Réduction groupe-cible"
+msgstr "Zielgruppenermäßigung"
+
+msgid "Créances diverses – aides à l'emploi à recevoir (Forem)"
+msgstr "Sonstige Forderungen – zu erhaltende Beschäftigungsbeihilfen (Forem)"
+
+msgid "Subsides d'exploitation et montants compensatoires"
+msgstr "Betriebszuschüsse und Ausgleichsbeträge"
+
+msgid "Aides à l'emploi à recevoir (Job Plus / Forem)"
+msgstr "Zu erhaltende Beschäftigungsbeihilfen (Job Plus / Forem)"
+
+msgid "Aides à l'emploi (subside d'exploitation)"
+msgstr "Beschäftigungsbeihilfen (Betriebszuschuss)"
+
+msgid "Cotisation spéciale (CSSS)"
+msgstr "Sonderbeitrag (BSSV)"
+
+msgid "après aides"
+msgstr "nach Beihilfen"
+
+msgid "Aides à l'emploi à recevoir"
+msgstr "Zu erhaltende Beschäftigungsbeihilfen"
+
+msgid "Navigation des paies"
+msgstr "Navigation Lohnabrechnung"
+
+msgid "Panneau des paies"
+msgstr "Lohnübersicht"
+
+msgid "Type de paiement"
+msgstr "Zahlungsart"
+
+msgid "Payer le pécule de sortie"
+msgstr "Austrittsurlaubsgeld zahlen"
+
+msgid ""
+"Autre paiement : encodez les montants vous-même (pas de proposition "
+"automatique)."
+msgstr ""
+"Sonstige Zahlung: Beträge selbst eingeben (kein automatischer Vorschlag)."
+
+msgid ""
+"Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. "
+"Manetons et tourillons : voir le schéma des sections 1 et 2."
+msgstr ""
+"Zylinderlaufbuchsen: Achse A = in Richtung der Kurbelwelle, Achse B = "
+"senkrecht. Hubzapfen und Hauptlagerzapfen: siehe Schema der Messebenen 1 und"
+" 2."
+
+msgid ""
+"Plan de mesure côté distribution (avant), à environ ¼ de la largeur de la "
+"portée"
+msgstr "Messebene auf der Steuerseite (vorne), bei etwa ¼ der Zapfenbreite"
+
+msgid ""
+"Plan de mesure côté volant (arrière), à environ ¼ de la largeur de la portée"
+msgstr ""
+"Messebene auf der Schwungradseite (hinten), bei etwa ¼ der Zapfenbreite"
+
+msgid "côté distribution"
+msgstr "Steuerseite"
+
+msgid "côté volant"
+msgstr "Schwungradseite"
+
+msgid "Sections 1 et 2, axes A et B d’un maneton ou d’un tourillon"
+msgstr "Messebenen 1 und 2, Achsen A und B eines Hub- oder Hauptlagerzapfens"
+
+msgid "trou de graissage"
+msgstr "Ölbohrung"
+
+msgid "vue en bout"
+msgstr "Stirnansicht"
+
+msgid "Section 1 / section 2"
+msgstr "Messebene 1 / Messebene 2"
+
+msgid ""
+"deux plans de mesure sur la longueur de la portée, à environ ¼ de la largeur"
+" depuis chaque bord, en dehors des congés de raccordement et du trou de "
+"graissage. Section 1 côté distribution (avant du moteur), section 2 côté "
+"volant."
+msgstr ""
+"zwei Messebenen über die Zapfenlänge, bei etwa ¼ der Breite von jedem Rand, "
+"außerhalb der Übergangsradien und der Ölbohrung. Messebene 1 auf der "
+"Steuerseite (Motorvorderseite), Messebene 2 auf der Schwungradseite."
+
+msgid "Axe A / axe B"
+msgstr "Achse A / Achse B"
+
+msgid ""
+"dans chaque section, deux diamètres à 90° : A dans le plan du bras de "
+"manivelle (maneton au point mort haut), B perpendiculaire."
+msgstr ""
+"in jeder Messebene zwei Durchmesser im 90°-Winkel: A in der Ebene der "
+"Kurbelwange (Hubzapfen im oberen Totpunkt), B senkrecht dazu."
+
+msgid "écart entre A et B dans une même section (le plus grand des deux)."
+msgstr ""
+"Differenz zwischen A und B in derselben Messebene (der größere der beiden "
+"Werte)."
+
+msgid ""
+"écart entre la section 1 et la section 2 sur un même axe (le plus grand des "
+"deux)."
+msgstr ""
+"Differenz zwischen Messebene 1 und 2 auf derselben Achse (der größere der "
+"beiden Werte)."
+
+msgid ""
+"# titre, ## article, - liste, **gras**. Variables : {{client_nom}}, "
+"{{fournisseur_nom}}… (liste sous le texte)."
+msgstr ""
+"# Titel, ## Artikel, - Liste, **fett**. Variablen: {{client_nom}}, "
+"{{fournisseur_nom}}… (Liste unter dem Text)."
+
+#, python-format
+msgid "Acceptation de la version %(v)s par les sociétés"
+msgstr "Annahme der Version %(v)s durch die Unternehmen"
+
+msgid "Acceptation du contrat"
+msgstr "Vertragsannahme"
+
+msgid "Acceptation électronique"
+msgstr "Elektronische Annahme"
+
+msgid "Acceptations"
+msgstr "Annahmen"
+
+msgid "Acceptations de cette version"
+msgstr "Annahmen dieser Version"
+
+msgid "Acceptations du contrat"
+msgstr "Vertragsannahmen"
+
+msgid "Accepter le contrat"
+msgstr "Vertrag annehmen"
+
+msgid "Accepté par"
+msgstr "Angenommen von"
+
+msgid "Acceptée le"
+msgstr "Angenommen am"
+
+msgid "Aperçu pour cette société"
+msgstr "Vorschau für dieses Unternehmen"
+
+msgid "Aperçu pour la société"
+msgstr "Vorschau für das Unternehmen"
+
+msgid "Archivée"
+msgstr "Archiviert"
+
+msgid "Aucun contrat n'est publié pour le moment."
+msgstr "Noch kein Vertrag veröffentlicht."
+
+msgid "Aucun contrat pour le moment."
+msgstr "Noch kein Vertrag."
+
+msgid ""
+"Cette version a déjà été acceptée par des clients : créez une nouvelle "
+"version pour modifier le texte."
+msgstr ""
+"Diese Version wurde bereits von Kunden angenommen: erstellen Sie eine neue "
+"Version, um den Text zu ändern."
+
+msgid "Cochez la case pour accepter le contrat."
+msgstr "Kreuzen Sie das Kästchen an, um den Vertrag anzunehmen."
+
+msgid "Consulter"
+msgstr "Ansehen"
+
+msgid "Contrat de fourniture (CGV)"
+msgstr "Liefervertrag (AGB)"
+
+msgid ""
+"Contrat de fourniture de la solution logicielle et conditions générales de "
+"vente"
+msgstr ""
+"Vertrag über die Bereitstellung der Softwarelösung und Allgemeine "
+"Verkaufsbedingungen"
+
+msgid "Contrat de fourniture et CGV"
+msgstr "Liefervertrag und AGB"
+
+msgid "Contrat de fourniture et conditions générales de vente"
+msgstr "Liefervertrag und Allgemeine Verkaufsbedingungen"
+
+msgid "Contrat enregistré."
+msgstr "Vertrag gespeichert."
+
+msgid "Contrat et conditions générales de vente"
+msgstr "Vertrag und Allgemeine Verkaufsbedingungen"
+
+#, python-format
+msgid ""
+"Contrat et conditions générales de vente (version %(v)s) acceptés le "
+"%(date)s."
+msgstr "Vertrag und AGB (Version %(v)s) angenommen am %(date)s."
+
+msgid ""
+"Contrat type entre la plateforme et les sociétés clientes (licence du "
+"logiciel). La version en vigueur doit être acceptée par la direction de "
+"chaque société avant son prochain paiement ; chaque acceptation est "
+"conservée (texte, empreinte, utilisateur, date, adresse IP)."
+msgstr ""
+"Mustervertrag zwischen der Plattform und den Kundenunternehmen "
+"(Softwarelizenz). Die geltende Version muss vor der nächsten Zahlung von der"
+" Geschäftsleitung jedes Unternehmens angenommen werden; jede Annahme wird "
+"gespeichert (Text, Prüfsumme, Benutzer, Datum, IP-Adresse)."
+
+msgid ""
+"Contrat type et conditions générales de vente du logiciel : versions, "
+"données du fournisseur, acceptations des sociétés."
+msgstr ""
+"Mustervertrag und AGB der Software: Versionen, Anbieterdaten, Annahmen der "
+"Unternehmen."
+
+msgid "Contrats de fourniture (CGV)"
+msgstr "Lieferverträge (AGB)"
+
+msgid "Copie signée (PDF)"
+msgstr "Unterzeichnete Kopie (PDF)"
+
+msgid "Créer le contrat à partir du modèle"
+msgstr "Vertrag aus der Vorlage erstellen"
+
+msgid "Date d'acceptation"
+msgstr "Annahmedatum"
+
+msgid "Date d'entrée en vigueur"
+msgstr "Datum des Inkrafttretens"
+
+msgid "Date du document"
+msgstr "Datum des Dokuments"
+
+msgid "Document non encore accepté"
+msgstr "Dokument noch nicht angenommen"
+
+msgid "Délai d'export des données après la fin (jours)"
+msgstr "Frist für den Datenexport nach Vertragsende (Tage)"
+
+msgid "Délai de grâce après l'échéance (jours)"
+msgstr "Kulanzfrist nach Fälligkeit (Tage)"
+
+msgid "Délai de restitution des données (jours)"
+msgstr "Frist für die Datenrückgabe (Tage)"
+
+msgid "Délais"
+msgstr "Fristen"
+
+msgid "Dénomination du client"
+msgstr "Name des Kunden"
+
+msgid "Dénomination du fournisseur"
+msgstr "Name des Anbieters"
+
+msgid "E-mail de contact"
+msgstr "Kontakt-E-Mail"
+
+msgid "Empreinte SHA-256"
+msgstr "SHA-256-Prüfsumme"
+
+msgid "Empreinte SHA-256 du texte"
+msgstr "SHA-256-Prüfsumme des Textes"
+
+msgid "En vigueur"
+msgstr "In Kraft"
+
+msgid "En vigueur depuis"
+msgstr "In Kraft seit"
+
+msgid "Ex. Liège, division Liège."
+msgstr "Z. B. Lüttich, Abteilung Lüttich."
+
+msgid "Ex. SRL, SA."
+msgstr "Z. B. SRL, SA."
+
+msgid "Forme juridique"
+msgstr "Rechtsform"
+
+msgid "Forme juridique du fournisseur"
+msgstr "Rechtsform des Anbieters"
+
+msgid "Impossible de supprimer une version en vigueur ou déjà acceptée."
+msgstr ""
+"Eine geltende oder bereits angenommene Version kann nicht gelöscht werden."
+
+#, python-format
+msgid ""
+"J'ai lu le contrat et les conditions générales de vente, et je les accepte "
+"au nom de %(nom)s, que je suis habilité(e) à représenter."
+msgstr ""
+"Ich habe den Vertrag und die AGB gelesen und nehme sie im Namen von %(nom)s "
+"an, zu dessen Vertretung ich befugt bin."
+
+#, python-format
+msgid ""
+"La version %(v)s est en vigueur : les sociétés devront l'accepter avant leur"
+" prochain paiement."
+msgstr ""
+"Version %(v)s ist in Kraft: die Unternehmen müssen sie vor ihrer nächsten "
+"Zahlung annehmen."
+
+msgid ""
+"Le contrat et les conditions générales de vente doivent être acceptés avant "
+"le paiement."
+msgstr "Vertrag und AGB müssen vor der Zahlung angenommen werden."
+
+msgid "Le délai de grâce avant la lecture seule vient du tarif des licences."
+msgstr "Die Kulanzfrist vor dem Nur-Lese-Modus stammt aus dem Lizenztarif."
+
+msgid "Lire et accepter"
+msgstr "Lesen und annehmen"
+
+msgid "Merci : le contrat est accepté. Une copie est disponible en PDF."
+msgstr ""
+"Danke: der Vertrag ist angenommen. Eine Kopie steht als PDF zur Verfügung."
+
+msgid ""
+"Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter "
+"avant leur prochain paiement."
+msgstr ""
+"Diese Version in Kraft setzen? Alle Unternehmen müssen sie vor ihrer "
+"nächsten Zahlung annehmen."
+
+msgid "Mettre en vigueur"
+msgstr "In Kraft setzen"
+
+#, python-format
+msgid "Modifier la version %(v)s"
+msgstr "Version %(v)s bearbeiten"
+
+msgid ""
+"Modèle de départ rédigé pour des clients professionnels en droit belge : "
+"faites-le relire par un avocat avant la mise en vigueur, et complétez les "
+"données du fournisseur."
+msgstr ""
+"Ausgangsvorlage für Geschäftskunden nach belgischem Recht: vor dem "
+"Inkraftsetzen von einem Anwalt prüfen lassen und die Anbieterdaten ergänzen."
+
+msgid "Nouvelle version (copie de la version en vigueur)"
+msgstr "Neue Version (Kopie der geltenden Version)"
+
+msgid "Nouvelle version du contrat"
+msgstr "Neue Vertragsversion"
+
+msgid "Numéro d'entreprise (BCE)"
+msgstr "Unternehmensnummer (ZDU)"
+
+msgid "Numéro d'entreprise (BCE) du fournisseur"
+msgstr "Unternehmensnummer (ZDU) des Anbieters"
+
+msgid "Numéro de TVA du client"
+msgstr "USt-IdNr. des Kunden"
+
+msgid "Numéro de TVA du fournisseur"
+msgstr "USt-IdNr. des Anbieters"
+
+msgid "Par"
+msgstr "Von"
+
+msgid "Pas encore acceptée"
+msgstr "Noch nicht angenommen"
+
+msgid "Préavis de modification (jours)"
+msgstr "Ankündigungsfrist für Änderungen (Tage)"
+
+msgid "Repartir du modèle d'origine"
+msgstr "Von der Originalvorlage neu beginnen"
+
+msgid "Représentant du client"
+msgstr "Vertreter des Kunden"
+
+msgid "Seul un membre de la direction peut accepter le contrat."
+msgstr "Nur ein Mitglied der Geschäftsleitung kann den Vertrag annehmen."
+
+msgid "Seule la direction peut accepter le contrat."
+msgstr "Nur die Geschäftsleitung kann den Vertrag annehmen."
+
+msgid "Site internet du fournisseur"
+msgstr "Website des Anbieters"
+
+msgid "Siège du client"
+msgstr "Sitz des Kunden"
+
+msgid "Siège du fournisseur"
+msgstr "Sitz des Anbieters"
+
+msgid "Supprimer cette version ?"
+msgstr "Diese Version löschen?"
+
+msgid "Tableau de bord admin"
+msgstr "Admin-Dashboard"
+
+msgid "Texte accepté"
+msgstr "Angenommener Text"
+
+msgid "Texte du contrat"
+msgstr "Vertragstext"
+
+msgid "Toutes les versions"
+msgstr "Alle Versionen"
+
+msgid "Tribunal compétent"
+msgstr "Zuständiges Gericht"
+
+msgid "Tribunal compétent (arrondissement)"
+msgstr "Zuständiges Gericht (Bezirk)"
+
+msgid "Télécharger la copie (PDF)"
+msgstr "Kopie herunterladen (PDF)"
+
+msgid "Variables disponibles"
+msgstr "Verfügbare Variablen"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Version PDF"
+msgstr "PDF-Version"
+
+msgid "Version du contrat"
+msgstr "Vertragsversion"
+
+msgid "Version en vigueur"
+msgstr "Geltende Version"
+
+msgid "Version supprimée."
+msgstr "Version gelöscht."
+
+#, python-format
+msgid "Version %(v)s acceptée le %(date)s par %(nom)s."
+msgstr "Version %(v)s angenommen am %(date)s von %(nom)s."
+
+msgid "Versions"
+msgstr "Versionen"
+
+msgid ""
+"Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour "
+"payer ou renouveler la licence."
+msgstr ""
+"Bitte lesen und akzeptieren Sie den Vertrag. Die Annahme ist erforderlich, "
+"um die Lizenz zu bezahlen oder zu verlängern."
+
+msgid ""
+"Veuillez d'abord accepter le contrat et les conditions générales de vente."
+msgstr "Bitte nehmen Sie zuerst den Vertrag und die AGB an."
+
+msgid "modèle (sans client)"
+msgstr "Vorlage (ohne Kunde)"
+
+msgid "À compléter avant la mise en vigueur"
+msgstr "Vor dem Inkraftsetzen zu ergänzen"
+
+msgid "Adresse e-mail du fournisseur"
+msgstr "E-Mail-Adresse des Anbieters"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

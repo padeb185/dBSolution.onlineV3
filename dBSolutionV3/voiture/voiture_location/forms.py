@@ -427,13 +427,15 @@ from .models import LocationOption  # noqa: E402
 class LocationOptionForm(forms.ModelForm):
     class Meta:
         model = LocationOption
-        fields = ["type_option", "modele", "numero_appareil", "quantite", "prix_unitaire", "rendu", "remarque"]
+        fields = ["type_option", "modele", "numero_appareil", "quantite", "prix_unitaire", "valeur_remplacement",
+                  "rendu", "remarque"]
         widgets = {
             "type_option": forms.Select(attrs={"class": _C_BOX}),
             "modele": forms.TextInput(attrs={"class": _C_BOX, "autocomplete": "off"}),
             "numero_appareil": forms.TextInput(attrs={"class": _C_BOX}),
             "quantite": forms.NumberInput(attrs={"class": _C_BOX, "min": "1"}),
             "prix_unitaire": forms.NumberInput(attrs={"class": _C_BOX, "min": "0", "step": "0.01"}),
+            "valeur_remplacement": forms.NumberInput(attrs={"class": _C_BOX, "min": "0", "step": "0.01"}),
             "rendu": forms.CheckboxInput(attrs={"class": "form-checkbox h-5 w-5 text-green-600"}),
             "remarque": forms.TextInput(attrs={"class": _C_BOX}),
         }

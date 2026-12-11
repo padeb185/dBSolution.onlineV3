@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="mt-6 mb-10 print:hidden">
+    <a href="{% url 'utilisateurs:paie_panneau' %}{% if annee %}?annee={{ annee }}{% endif %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        ← {% trans "Retour au panneau des paies" %}
+    </a>
+</div>

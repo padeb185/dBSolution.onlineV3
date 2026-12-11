@@ -1,6 +1,6 @@
 {% load i18n %}<table class="mesures">
     <thead>
-        <tr><th rowspan="2">{% trans "N°" %}</th>{% if maneton %}<th rowspan="2">{% trans "Cyl." %}</th>{% endif %}<th colspan="2">{% trans "Section 1" %}</th><th colspan="2">{% trans "Section 2" %}</th><th rowspan="2">{% trans "Ovalisation" %}</th><th rowspan="2">{% trans "Conicité" %}</th><th colspan="2">{% trans "Coussinets Ø" %}</th><th rowspan="2">{% trans "Jeu" %}</th><th rowspan="2">{% trans "Remarque" %}</th></tr>
+        <tr><th rowspan="2">{% trans "N°" %}</th>{% if maneton %}<th rowspan="2">{% trans "Cyl." %}</th>{% endif %}<th colspan="2">{% trans "Section 1" %}<br><small>{% trans "côté distribution" %}</small></th><th colspan="2">{% trans "Section 2" %}<br><small>{% trans "côté volant" %}</small></th><th rowspan="2">{% trans "Ovalisation" %}</th><th rowspan="2">{% trans "Conicité" %}</th><th colspan="2">{% trans "Coussinets Ø" %}</th><th rowspan="2">{% trans "Jeu" %}</th><th rowspan="2">{% trans "Remarque" %}</th></tr>
         <tr><th>A</th><th>B</th><th>A</th><th>B</th><th>A</th><th>B</th></tr>
     </thead>
     <tbody>{% for t in paliers %}

@@ -24,3 +24,35 @@ class PitLaneTests(SimpleTestCase):
         self.assertEqual(lignes[3]["locations"], ["loc"])
         self.assertFalse(t.voitures_descendent)
         self.assertTrue(self._trackday(sens_circuit="horaire").voitures_descendent)
+
+
+class RetourMaterielTests(SimpleTestCase):
+    """Récupération du matériel prêté : manquant / endommagé → dommage retenu sur la caution."""
+
+    def _appel(self, etat, montant=None):
+        from decimal import Decimal
+        from unittest import mock
+        from . import views_caution as v
+        from .models import DommageLocation, Location, LocationOption
+        loc = Location()
+        opt = LocationOption(location=loc, type_option="camera", quantite=2, valeur_remplacement=Decimal("150"))
+        with mock.patch.object(LocationOption, "save", lambda self, **k: None), \
+                mock.patch.object(DommageLocation, "save", lambda self, **k: None), \
+                mock.patch.object(DommageLocation.objects, "filter", return_value=mock.Mock(first=lambda: None)):
+            return opt, v.enregistrer_retour_materiel(loc, opt, etat, None, montant=montant)
+
+    def test_manquant_valeur_remplacement(self):
+        from decimal import Decimal
+        opt, d = self._appel("MANQUANT")
+        self.assertFalse(opt.rendu)
+        self.assertEqual(d.montant_pieces, Decimal("300.00"))
+        self.assertEqual(d.categorie, "MATERIEL")
+
+    def test_endommage_et_ok(self):
+        from decimal import Decimal
+        opt, d = self._appel("ENDOMMAGE", Decimal("40"))
+        self.assertTrue(opt.rendu)
+        self.assertEqual(d.total_tvac, Decimal("40.00"))
+        opt, d = self._appel("OK")
+        self.assertIsNone(d)
+        self.assertTrue(opt.rendu)

@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load i18n static widget_tweaks %}
+
+{% block title %}{% trans "Caution et dommages" %}{% endblock %}
+
+{% block content %}
+<div class="p-6 w-full max-w-5xl mx-auto">
+    <h1 class="text-2xl font-bold mb-2">🛡️ {% trans "Caution et dommages" %}</h1>
+    <p class="mb-4 text-gray-700">
+        <a href="{% url 'voiture_location:location_detail' location_id=location.id %}" class="text-blue-700 hover:underline">{{ location }}</a>
+        – {{ location.nom_locataire }}
+    </p>
+
+    {% include "voiture_location/_messages.html" %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- 1. Réception de la caution -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-3">1. {% trans "Paiement de la caution" %}</h2>
+            {% include "voiture_location/_caution_resume.html" %}
+            {% if not location.caution_date_cloture %}
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reception">
+                {% include "voiture_location/_champ.html" with field=form_reception.caution_montant %}
+                {% include "voiture_location/_champ.html" with field=form_reception.caution_mode %}
+                {% include "voiture_location/_champ.html" with field=form_reception.caution_date %}
+                <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">
+                    {% trans "Enregistrer la caution" %}
+                </button>
+            </form>
+            {% endif %}
+            <p class="text-xs text-gray-500 mt-3">{% trans "Comptabilité : débit caisse (espèces) ou banque / crédit 488000 Cautionnements reçus. La caution n'est pas un chiffre d'affaires et n'est pas soumise à la TVA." %}</p>
+        </div>
+
+        <!-- 2. Dommages constatés -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-3">2. {% trans "Dommages constatés au retour" %}</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="dommage">
+                {% include "voiture_location/_champ.html" with field=form_dommage.date_constat %}
+                {% include "voiture_location/_champ.html" with field=form_dommage.categorie %}
+                {% include "voiture_location/_champ.html" with field=form_dommage.description %}
+                <div class="grid grid-cols-2 gap-3">
+                    {% include "voiture_location/_champ.html" with field=form_dommage.montant_pieces %}
+                    {% include "voiture_location/_champ.html" with field=form_dommage.montant_main_oeuvre %}
+                </div>
+                {% include "voiture_location/_champ.html" with field=form_dommage.reference_devis %}
+                {% include "voiture_location/_champ.html" with field=form_dommage.photo %}
+                <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">
+                    {% trans "Ajouter le dommage" %}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Montant des réparations -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Montant des réparations" %}</h2>
+        {% if location.dommages_liste %}
+        <div class="overflow-x-auto">
+        <table class="min-w-full text-sm border">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="border px-2 py-1 text-left">{% trans "Date" %}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Catégorie" %}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Description" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Pièces TVAC" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Main-d'œuvre TVAC" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Total TVAC" %}</th>
+                    <th class="border px-2 py-1"></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for d in location.dommages_liste %}
+                <tr>
+                    <td class="border px-2 py-1">{{ d.date_constat|date:"d/m/Y" }}</td>
+                    <td class="border px-2 py-1">{{ d.get_categorie_display }}</td>
+                    <td class="border px-2 py-1">{{ d.description }}
+                        {% if d.reference_devis %}<span class="text-gray-500">– {{ d.reference_devis }}</span>{% endif %}
+                        {% if d.photo %}<a href="{{ d.photo.url }}" target="_blank" class="text-blue-700 hover:underline">📷</a>{% endif %}</td>
+                    <td class="border px-2 py-1 text-right">{{ d.montant_pieces|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ d.montant_main_oeuvre|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right font-semibold">{{ d.total_tvac|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-center">
+                        <form method="post" onsubmit="return confirm('{% trans "Supprimer ce dommage ?" %}');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="supprimer_dommage">
+                            <input type="hidden" name="dommage_id" value="{{ d.pk }}">
+                            <button type="submit" class="text-red-700 hover:underline">{% trans "Supprimer" %}</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot class="bg-gray-50 font-semibold">
+                <tr>
+                    <td colspan="5" class="border px-2 py-1 text-right">{% trans "Total des réparations" %}</td>
+                    <td class="border px-2 py-1 text-right">{{ location.total_dommages_tvac|floatformat:"2g" }} €</td>
+                    <td class="border"></td>
+                </tr>
+                {% if location.a_caution %}
+                <tr>
+                    <td colspan="5" class="border px-2 py-1 text-right">{% trans "Couvert par la caution (retenue proposée)" %}</td>
+                    <td class="border px-2 py-1 text-right">{{ location.retenue_proposee|floatformat:"2g" }} €</td>
+                    <td class="border"></td>
+                </tr>
+                {% endif %}
+            </tfoot>
+        </table>
+        </div>
+
+        {% if peut_facturer %}
+        <form method="post" class="mt-4 flex flex-wrap items-center gap-4">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="facturer">
+            <input type="hidden" name="tva_present" value="1">
+            <label class="inline-flex items-center gap-2 text-sm">
+                <input type="checkbox" name="dommages_soumis_tva" value="1" {% if location.dommages_soumis_tva %}checked{% endif %} class="h-5 w-5">
+                {% trans "Réparations soumises à la TVA" %} ({{ location.taux_tva|floatformat:"-2g" }} %)
+            </label>
+            <button type="submit" class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded font-semibold">
+                {% trans "Facturer les réparations au client" %}
+            </button>
+        </form>
+        <p class="text-xs text-gray-500 mt-2">{% trans "Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %) : à valider par votre comptable selon le contrat de location." %}</p>
+        {% endif %}
+        {% else %}
+        <p class="text-gray-500">{% trans "Aucun dommage constaté." %}</p>
+        {% endif %}
+
+        {% if factures_dommages %}
+        <h3 class="font-semibold mt-4 mb-1">{% trans "Factures de dommages" %}</h3>
+        <ul class="list-disc ml-6 text-sm">
+        {% for f in factures_dommages %}
+            <li><a href="{% if f.statut == 'EMISE' %}{% url 'facture:detail' f.pk %}{% else %}{% url 'facture:modifier' f.pk %}{% endif %}" class="text-blue-700 hover:underline">{{ f.numero|default:_("brouillon") }}</a>
+                – {{ f.total|floatformat:"2g" }} € {% trans "TVAC" %} – {{ f.get_statut_paiement_display }}</li>
+        {% endfor %}
+        </ul>
+        {% for p in paiements_caution %}
+        <p class="text-sm text-gray-700 mt-1">{% trans "Retenue imputée" %} : {{ p.montant|floatformat:"2g" }} € ({{ p.facture.numero }}, {{ p.date|date:"d/m/Y" }})</p>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- 3. Restitution ou encaissement -->
+    {% if location.a_caution and location.caution_date %}
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-3">3. {% trans "Restitution ou encaissement de la caution" %}</h2>
+        {% if location.caution_date_cloture %}
+            {% include "voiture_location/_caution_resume.html" %}
+            {% if location.caution_motif %}<p class="text-sm mt-1"><strong>{% trans "Motif" %} :</strong> {{ location.caution_motif }}</p>{% endif %}
+            <form method="post" class="mt-3" onsubmit="return confirm('{% trans "Rouvrir la caution ? La restitution et la retenue seront annulées." %}');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="rouvrir">
+                <button type="submit" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded font-semibold">{% trans "Rouvrir la caution" %}</button>
+            </form>
+        {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="cloturer">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    {% include "voiture_location/_champ.html" with field=form_cloture.caution_retenue %}
+                    <p class="text-sm text-gray-600 -mt-2 mb-3">{% trans "0 : caution intégralement restituée. Montant de la caution : caution intégralement encaissée." %}</p>
+                    {% include "voiture_location/_champ.html" with field=form_cloture.caution_motif %}
+                </div>
+                <div>
+                    {% include "voiture_location/_champ.html" with field=form_cloture.caution_date_cloture %}
+                    {% include "voiture_location/_champ.html" with field=form_cloture.caution_mode_restitution %}
+                    <div class="mb-4">
+                        <label class="inline-flex items-center gap-2">
+                            {{ form_cloture.dommages_soumis_tva|add_class:"h-5 w-5" }}
+                            <span class="font-semibold">{{ form_cloture.dommages_soumis_tva.label }}</span>
+                        </label>
+                        <p class="text-gray-500 text-sm mt-1">{{ form_cloture.dommages_soumis_tva.help_text }}</p>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold">
+                {% trans "Clôturer la caution" %}
+            </button>
+        </form>
+        {% endif %}
+        <p class="text-xs text-gray-500 mt-3">{% trans "Comptabilité : restitution = débit 488000 / crédit caisse ou banque ; retenue = paiement de la facture de dommages (débit 488000 / crédit 400000 Clients)." %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

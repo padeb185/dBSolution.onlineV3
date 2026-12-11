@@ -1,0 +1,325 @@
+{% extends "base.html" %}
+{% load i18n static format_numbers %}
+
+{% block title %}{% trans "Comptabilité des salaires" %}{% endblock %}
+
+{% block content %}
+{% include "core/_avertissement_pays.html" with module="paie" %}
+<br>
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+    <h1 class="text-2xl font-bold flex items-center">
+        <img src="{% static 'icons/paie.png' %}" alt=""
+             style="width:60px; height:60px; margin-right:10px;">
+        {% trans "Comptabilité des salaires" %}
+    </h1>
+
+    <form method="get" class="flex flex-wrap items-center gap-2">
+        <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            {% for a in annees %}
+                <option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>
+            {% endfor %}
+        </select>
+        <select name="mois" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Toute l'année" %}</option>
+            {% for num, nom in mois_choix %}
+                <option value="{{ num }}" {% if num == mois %}selected{% endif %}>{{ nom }}</option>
+            {% endfor %}
+        </select>
+        <a href="{% url 'utilisateurs:paie_comptabilite_csv' %}?annee={{ annee }}{% if mois %}&mois={{ mois }}{% endif %}"
+           class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">
+            {% trans "Exporter le journal (CSV)" %}
+        </a>
+    </form>
+</div>
+
+{% include "partials/messages.html" %}
+
+<!-- Dettes à régler -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <div class="bg-white shadow-md rounded-lg p-5 border-l-4 border-green-600">
+        <p class="text-gray-500 text-sm">{% trans "Salaires nets à payer (455)" %}</p>
+        <p class="text-2xl font-bold text-green-700">{{ total_a_payer|floatformat:"2g" }} {{ devise }}</p>
+        <p class="text-gray-500 text-xs">{% trans "Déjà payé" %} : {{ total_paye|floatformat:"2g" }} {{ devise }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-5 border-l-4 border-red-600">
+        <p class="text-gray-500 text-sm">{% blocktrans with titre=regles.impot.0 %}{{ titre }} – à verser{% endblocktrans %}</p>
+        <p class="text-2xl font-bold text-red-700">{{ total_precompte|floatformat:"2g" }} {{ devise }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-5 border-l-4 border-blue-600">
+        <p class="text-gray-500 text-sm">{% blocktrans with titre=regles.social.0 %}{{ titre }} – à verser{% endblocktrans %}</p>
+        <p class="text-2xl font-bold text-blue-700">{{ total_onss|floatformat:"2g" }} {{ devise }}</p>
+    </div>
+</div>
+
+<!-- Nets à payer -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Salaires nets à payer" %}</h2>
+    {% if non_payees %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-3 py-2 text-left">{% trans "Travailleur" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Période" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "IBAN" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Net à payer" %}</th>
+                    <th class="border px-3 py-2 text-center">{% trans "Paiement" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for paie in non_payees %}
+                <tr>
+                    <td class="border px-3 py-2">
+                        <a href="{% url 'utilisateurs:paie_detail' paie.pk %}" class="text-blue-700 hover:underline">
+                            {{ paie.utilisateur.prenom }} {{ paie.utilisateur.nom }}
+                        </a>
+                    </td>
+                    <td class="border px-3 py-2">{{ paie.mois|stringformat:"02d" }}/{{ paie.annee }}</td>
+                    <td class="border px-3 py-2"><span class="font-mono">{{ paie.utilisateur.iban_masque|default:"—" }}</span></td>
+                    <td class="border px-3 py-2 text-right font-semibold">{{ paie.net_a_payer|floatformat:"2g" }} {{ devise }}</td>
+                    <td class="border px-3 py-2 text-center">
+                        <form method="post" action="{% url 'utilisateurs:paie_payer' paie.pk %}" class="flex gap-2 justify-center">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <input type="date" name="date_paiement" value="{{ aujourdhui|date:'Y-m-d' }}" class="border rounded px-2 py-1">
+                            <button type="submit" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+                                {% trans "Payé" %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-green-700">{% trans "Tous les salaires nets de la période sont payés." %}</p>
+    {% endif %}
+</div>
+
+{% if conges_non_payes %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Congés / pécules à payer" %}</h2>
+    <div class="overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-3 py-2 text-left">{% trans "Travailleur" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Type" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "IBAN" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Net à payer" %}</th>
+                    <th class="border px-3 py-2 text-center">{% trans "Paiement" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for pc in conges_non_payes %}
+                <tr>
+                    <td class="border px-3 py-2"><a href="{% url 'utilisateurs:paiement_conges_modifier' pc.pk %}" class="text-blue-700 hover:underline">{{ pc.nom_travailleur }}</a></td>
+                    <td class="border px-3 py-2">{{ pc.get_type_display }} {{ pc.annee }}</td>
+                    <td class="border px-3 py-2"><span class="font-mono">{{ pc.utilisateur.iban_masque|default:"—" }}</span></td>
+                    <td class="border px-3 py-2 text-right font-semibold">{{ pc.net|floatformat:"2g" }} {{ devise }}</td>
+                    <td class="border px-3 py-2 text-center">
+                        <form method="post" action="{% url 'utilisateurs:paiement_conges_payer' pc.pk %}" class="flex gap-2 justify-center">
+                            {% csrf_token %}
+                            <input type="date" name="date_paiement" value="{{ aujourdhui|date:'Y-m-d' }}" class="border rounded px-2 py-1">
+                            <button type="submit" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">{% trans "Payé" %}</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <!-- Précompte -->
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-1">{{ regles.impot.0 }}</h2>
+        <p class="text-gray-500 text-sm mb-4">{{ regles.impot.1 }}</p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-3 py-2 text-left">{% trans "Période" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Échéance" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Montant" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in precompte %}
+                <tr class="{% if p.echeance < aujourdhui %}text-gray-400{% endif %}">
+                    <td class="border px-3 py-2">{{ p.periode }}</td>
+                    <td class="border px-3 py-2">{{ p.echeance|date:"d/m/Y" }}</td>
+                    <td class="border px-3 py-2 text-right">{{ p.montant|floatformat:"2g" }} {{ devise }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="border px-3 py-2 text-gray-500">{% trans "Aucune paie." %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ONSS -->
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-1">{{ regles.social.0 }}</h2>
+        <p class="text-gray-500 text-sm mb-4">{{ regles.social.1 }}</p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-3 py-2 text-left">{% trans "Période" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Échéance" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Montant" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in onss %}
+                <tr class="{% if o.echeance < aujourdhui %}text-gray-400{% endif %}">
+                    <td class="border px-3 py-2">{{ o.periode }}</td>
+                    <td class="border px-3 py-2">{{ o.echeance|date:"d/m/Y" }}</td>
+                    <td class="border px-3 py-2 text-right">{{ o.montant|floatformat:"2g" }} {{ devise }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="border px-3 py-2 text-gray-500">{% trans "Aucune paie." %}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Congés payés : qui paie quoi (Belgique) -->
+{% if pays_paie == "BE" %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-2">{% trans "Congés payés : coût employeur et paiements" %}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-700">
+        <div>
+            <h3 class="font-semibold mb-1">{% trans "Employés" %}</h3>
+            <p>{% trans "L'employeur paie lui-même les pécules au travailleur : le simple pécule est compris dans le salaire du mois de congé, le double pécule (92 %) est payé en mai / juin (dans la paie ou via « Payer des congés »). Aucun organisme à payer. Chaque mois, une provision (625000 / 456000) est constituée puis reprise au paiement du double pécule." %}</p>
+        </div>
+        <div>
+            <h3 class="font-semibold mb-1">{% trans "Ouvriers" %}</h3>
+            <p>{% trans "L'employeur ne paie pas les pécules au travailleur : il verse une cotisation de 15,84 % du brut à 108 %. La part trimestrielle (5,57 %) est payée avec l'ONSS du trimestre (454000). La part annuelle (10,27 %) est réclamée par l'ONSS (ou la caisse de vacances sectorielle) en avril de l'année suivante (454100). La caisse paie ensuite le pécule au travailleur." %}</p>
+        </div>
+    </div>
+
+    {% if vacances_annuelles %}
+    <h3 class="font-semibold mt-4 mb-2">{% trans "Cotisation annuelle vacances ouvriers à payer (10,27 %)" %}</h3>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Année des salaires" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Échéance (avis de l'ONSS / caisse)" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Montant estimé" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for v in vacances_annuelles %}
+            <tr>
+                <td class="border px-3 py-2">{{ v.periode }}</td>
+                <td class="border px-3 py-2">{{ v.echeance|date:"d/m/Y" }}</td>
+                <td class="border px-3 py-2 text-right">{{ v.montant|floatformat:"2g" }} {{ devise }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <p class="text-xs text-gray-500 mt-2">{% trans "Au paiement, enregistrez un versement de type « Cotisation annuelle vacances ouvriers » dans Comptabilité › Salaires : il apure le compte 454100 et sort de la banque." %}</p>
+    {% endif %}
+    {% url 'compta:salaires_compta' as url_versements %}
+    {% if url_versements %}
+    <a href="{{ url_versements }}?annee={{ annee }}" class="inline-block mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer un versement (ONSS, précompte, vacances)" %}</a>
+    {% endif %}
+</div>
+{% else %}
+{% url 'compta:salaires_compta' as url_versements %}
+{% if url_versements %}
+<div class="mb-8">
+    <a href="{{ url_versements }}?annee={{ annee }}" class="inline-block bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer un versement (impôt retenu, cotisations)" %}</a>
+</div>
+{% endif %}
+{% endif %}
+
+<!-- Balance par compte -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-4">{% blocktrans with plan=plan_nom %}Balance des comptes ({{ plan }}){% endblocktrans %}</h2>
+    <div class="overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-3 py-2 text-left">{% trans "Compte" %}</th>
+                    <th class="border px-3 py-2 text-left">{% trans "Intitulé" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Débit" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Crédit" %}</th>
+                    <th class="border px-3 py-2 text-right">{% trans "Solde" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in balance %}
+                <tr>
+                    <td class="border px-3 py-2 font-mono">{{ b.compte }}</td>
+                    <td class="border px-3 py-2">{{ b.intitule }}</td>
+                    <td class="border px-3 py-2 text-right">{% if b.debit %}{{ b.debit|floatformat:"2g" }}{% endif %}</td>
+                    <td class="border px-3 py-2 text-right">{% if b.credit %}{{ b.credit|floatformat:"2g" }}{% endif %}</td>
+                    <td class="border px-3 py-2 text-right font-semibold">{{ b.solde|floatformat:"2g" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="border px-3 py-2 text-gray-500">{% trans "Aucune écriture pour cette période." %}</td></tr>
+                {% endfor %}
+            </tbody>
+            {% if balance %}
+            <tfoot>
+                <tr class="bg-blue-50 font-bold">
+                    <td class="border px-3 py-2" colspan="2">{% trans "Total" %}</td>
+                    <td class="border px-3 py-2 text-right">{{ total_debit|floatformat:"2g" }}</td>
+                    <td class="border px-3 py-2 text-right">{{ total_credit|floatformat:"2g" }}</td>
+                    <td class="border px-3 py-2"></td>
+                </tr>
+            </tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+<!-- Journal détaillé -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-8">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Journal des salaires" %}</h2>
+    {% for entree in journal %}
+        <h3 class="font-semibold mt-4 mb-2">
+            <a href="{% url 'utilisateurs:paie_detail' entree.paie.pk %}" class="text-blue-700 hover:underline">
+                PAIE-{{ entree.paie.annee }}{{ entree.paie.mois|stringformat:"02d" }}-{{ entree.paie.pk }}
+            </a>
+            · {{ entree.paie.utilisateur.prenom }} {{ entree.paie.utilisateur.nom }}
+            {% if entree.paie.est_paye %}
+                <span class="ml-2 px-2 py-0.5 rounded bg-green-100 text-green-800 text-xs">{% trans "payé le" %} {{ entree.paie.date_paiement|date:"d/m/Y" }}</span>
+            {% else %}
+                <span class="ml-2 px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-xs">{% trans "net à payer" %}</span>
+            {% endif %}
+        </h3>
+        {% include "utilisateurs/paie/_ecritures.html" with lignes=entree.lignes %}
+    {% empty %}
+        <p class="text-gray-500">{% trans "Aucune paie pour cette période." %}</p>
+    {% endfor %}
+    {% for entree in journal_conges %}
+        <h3 class="font-semibold mt-4 mb-2">
+            <a href="{% url 'utilisateurs:paiement_conges_modifier' entree.paiement.pk %}" class="text-blue-700 hover:underline">{{ entree.paiement.piece }}</a>
+            · {{ entree.paiement.get_type_display }} · {{ entree.paiement.nom_travailleur }}
+            {% if entree.paiement.est_paye %}
+                <span class="ml-2 px-2 py-0.5 rounded bg-green-100 text-green-800 text-xs">{% trans "payé le" %} {{ entree.paiement.date_paiement|date:"d/m/Y" }}</span>
+            {% else %}
+                <span class="ml-2 px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-xs">{% trans "net à payer" %}</span>
+            {% endif %}
+        </h3>
+        {% include "utilisateurs/paie/_ecritures.html" with lignes=entree.lignes %}
+    {% endfor %}
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-10">
+    <a href="{% url 'utilisateurs:paie_panneau' %}"
+       class="block w-full bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">
+        {% trans "Panneau de contrôle des paies" %}
+    </a>
+    <a href="{% url 'utilisateurs:dashboard' %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour au tableau de bord" %}
+    </a>
+</div>
+{% endblock %}

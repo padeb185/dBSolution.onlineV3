@@ -67,3 +67,23 @@ class FactureLicenceAdmin(admin.ModelAdmin):
     list_filter = ("statut",)
     search_fields = ("numero", "licence__societe__nom")
     readonly_fields = [f.name for f in FactureLicence._meta.fields]
+
+
+from .models import AcceptationContrat, ContratFourniture  # noqa: E402
+
+
+@admin.register(ContratFourniture)
+class ContratFournitureAdmin(admin.ModelAdmin):
+    list_display = ("version", "titre", "date_vigueur", "en_vigueur_flag", "modifie_le")
+
+
+@admin.register(AcceptationContrat)
+class AcceptationContratAdmin(admin.ModelAdmin):
+    list_display = ("societe", "contrat", "date", "utilisateur_nom", "adresse_ip")
+    readonly_fields = [f.name for f in AcceptationContrat._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

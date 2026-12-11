@@ -132,10 +132,10 @@ def initial_carte(request, vehicules, initial):
     """
     carte_id = request.GET.get("carte")
     if not carte_id or not str(carte_id).isdigit():
-        return initial
+        return completer_vehicule(vehicules, initial)
     carte = CarteCarburant.objects.filter(pk=carte_id, societe=request.user.societe, actif=True).first()
     if carte is None:
-        return initial
+        return completer_vehicule(vehicules, initial)
     initial = dict(initial, carte=carte.pk)
     vehicule = None
     if carte.voiture_exemplaire_id:
@@ -147,4 +147,33 @@ def initial_carte(request, vehicules, initial):
             vehicule = None
     if vehicule is not None:
         initial.update(voiture_exemplaire=vehicule.pk, immatriculation=vehicule.immatriculation)
-    return initial
+    return completer_vehicule(vehicules, initial)
+
+
+def completer_vehicule(vehicules, initial):
+    """
+    Véhicule déjà choisi (carte, page du véhicule) : marque, modèle, réservoir / batterie et kilométrage actuel
+    pré-remplis comme après un choix dans la liste (les formulaires ne les remplissent sinon qu'en modification).
+    Les noms des champs couvrent les trois formulaires (carburant, recharge, AdBlue) ; les autres sont ignorés.
+    """
+    pk = initial.get("voiture_exemplaire")
+    if not pk:
+        return initial
+    try:
+        v = vehicules.select_related("voiture_modele", "voiture_modele__voiture_marque").filter(pk=pk).first()
+    except Exception:
+        v = None
+    if v is None:
+        return initial
+    modele = getattr(v, "voiture_modele", None)
+    marque = getattr(modele, "voiture_marque", None) if modele else None
+    km = v.kilometres_chassis or 0
+    valeurs = {
+        "immatriculation": v.immatriculation or "",
+        "voiture_marque": getattr(marque, "nom_marque", "") or "",
+        "voiture_modele": getattr(modele, "nom_modele", "") or "",
+        "taille_reservoir_display": getattr(modele, "taille_reservoir", None) or 0,
+        "capacite_batterie_display": getattr(modele, "capacite_batterie", None) or 0,
+        "kilometres_chassis": km,   # kilométrage avant le plein ; le nouveau reste à saisir
+    }
+    return {**valeurs, **{k: val for k, val in initial.items() if val not in (None, "")}}

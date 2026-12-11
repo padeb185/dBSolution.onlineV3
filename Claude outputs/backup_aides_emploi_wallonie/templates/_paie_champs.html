@@ -1,0 +1,135 @@
+{% load i18n widget_tweaks %}
+{# Sections et champs d'une paie – utilisé par paie_form, modifier_paie et paie_detail #}
+
+<h2 class="text-xl font-semibold mb-4 mt-4 border-b pb-1">{% trans "Période" %}</h2>
+
+<div class="grid grid-cols-2 gap-4">
+    <div class="mb-4">
+        <label class="block font-semibold mb-1">{{ form.mois.label }}</label>
+        {{ form.mois|add_class:"input" }}
+        {% if form.mois.errors %}<p class="text-red-600 text-sm mt-1">{{ form.mois.errors|striptags }}</p>{% endif %}
+    </div>
+    <div class="mb-4">
+        <label class="block font-semibold mb-1">{{ form.annee.label }}</label>
+        {{ form.annee|add_class:"input" }}
+        {% if form.annee.errors %}<p class="text-red-600 text-sm mt-1">{{ form.annee.errors|striptags }}</p>{% endif %}
+    </div>
+</div>
+
+{% for titre, champs in form.sections %}
+    <section class="paie-section">
+    <h2 class="text-xl font-semibold mb-4 mt-8 border-b pb-1">{{ titre }}</h2>
+
+    {% if forloop.last %}
+        <p class="text-sm text-gray-500 mb-4">
+            {% trans "Calcul automatique selon les barèmes belges 2026 (estimation, à vérifier avec votre secrétariat social)." %}
+        </p>
+        <div class="bg-blue-50 border border-blue-200 rounded p-4 mb-4">
+    {% endif %}
+
+    {% for field in champs %}
+        <div class="mb-4" id="bloc_{{ field.name }}">
+            {% if field.field.widget.input_type == "checkbox" %}
+                <label class="inline-flex items-center gap-2">
+                    {{ field|add_class:"form-checkbox h-5 w-5 text-green-600" }}
+                    <span class="font-semibold text-gray-700">{{ field.label }}</span>
+                </label>
+            {% else %}
+                <label class="block font-semibold mb-1">{{ field.label }}</label>
+                {% if field.field.disabled %}
+                    {{ field|add_class:"input bg-gray-100" }}
+                {% else %}
+                    {{ field|add_class:"input" }}
+                {% endif %}
+            {% endif %}
+
+            {% if field.help_text and not lecture_seule %}
+                <p class="text-gray-500 text-sm mt-1">{{ field.help_text }}</p>
+            {% endif %}
+
+            {% if field.errors %}
+                <p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    {% if forloop.last %}
+        </div>
+    {% endif %}
+    </section>
+{% endfor %}
+
+<style>
+.input {
+    width: 100% !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+}
+</style>
+
+<script>
+// Affiche uniquement les champs utiles selon la CP, le statut et la voiture de société
+document.addEventListener("DOMContentLoaded", function () {
+    const cp = document.getElementById("id_commission_paritaire");
+    const voiture = document.getElementById("id_voiture_societe");
+    const statut = document.getElementById("id_statut_travailleur");
+    // Pays de la paie (nationalité de la société) : BE, DE, FR, GB, US…
+    const paysPaie = "{{ form.pays|default:'BE'|escapejs }}";
+    // France, Royaume-Uni, États-Unis : le dirigeant est salarié (cotisations et congés comme les autres)
+    const dirigeantSalarie = ["FR", "GB", "US"].includes(paysPaie);
+
+    const afficher = (noms, visible) => noms.forEach(nom => {
+        const bloc = document.getElementById("bloc_" + nom);
+        if (bloc) bloc.style.display = visible ? "" : "none";
+    });
+
+    function maj() {
+        const valeurCp = cp ? cp.value : "";
+        afficher(["categorie_cp"], valeurCp === "CP112");
+        afficher(["classe_cp200", "annees_experience", "anciennete_un_an"], valeurCp === "CP200");
+        afficher([
+            "voiture_valeur_catalogue", "voiture_co2", "voiture_carburant",
+            "voiture_date_immatriculation", "voiture_commandee_apres_07_2023",
+            "voiture_contribution_personnelle", "gb_taux_bik_voiture"
+        ], voiture && voiture.checked);
+        afficher(["double_pecule_ce_mois", "conges_simple_pecule"], !statut || statut.value === "employe");
+        afficher(["conges_pecule_ouvrier_annuel"], !!statut && statut.value === "ouvrier");
+        const treizieme = document.getElementById("id_treizieme_mois_ce_mois");
+        afficher(["treizieme_mois_mois_prestes", "treizieme_mois_reference", "treizieme_mois_brut", "treizieme_mois_net"],
+                 !treizieme || treizieme.checked);
+
+        // Dirigeant d'entreprise : rémunération annuelle + bonus sur CA, pas d'ONSS / CP / congés / 13e mois
+        const dirigeant = !!statut && statut.value === "dirigeant";
+        if (dirigeant && dirigeantSalarie) {
+            afficher(["salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste", "heures_supplementaires",
+                      "majoration_heures_sup", "montant_heures_sup"], false);
+        }
+        afficher(["dirigeant_remuneration_annuelle", "dirigeant_bonus_taux_ca", "dirigeant_chiffre_affaires",
+                  "dirigeant_bonus_ce_mois", "dirigeant_cotisations_prises_en_charge",
+                  "dirigeant_cotisations_sociales", "dirigeant_bonus_brut", "dirigeant_bonus_net"], dirigeant);
+        if (dirigeant && !dirigeantSalarie) {
+            afficher(["commission_paritaire", "categorie_cp", "classe_cp200", "annees_experience", "anciennete_un_an",
+                      "regime_travail", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
+                      "heures_supplementaires", "majoration_heures_sup", "taux_charges_patronales",
+                      "reduction_groupe_cible", "conges_jours_droit", "conges_jours_pris", "conges_payes",
+                      "double_pecule_ce_mois", "treizieme_mois_ce_mois", "treizieme_mois_mois_prestes",
+                      "treizieme_mois_reference", "montant_heures_sup", "salaire_brut_majore", "taux_onss",
+                      "bonus_emploi", "montant_onss", "csss", "double_pecule_brut", "double_pecule_net",
+                      "treizieme_mois_brut", "treizieme_mois_net", "conges_jours_solde", "conges_simple_pecule",
+                      "conges_pecule_ouvrier_annuel", "cotisations_patronales", "reduction_structurelle",
+                      "cotisations_vacances"], false);
+        }
+        // Sections sans champ visible : masquées
+        document.querySelectorAll(".paie-section").forEach(sec => {
+            const blocs = sec.querySelectorAll('[id^="bloc_"]');
+            const visible = Array.from(blocs).some(b => b.style.display !== "none");
+            sec.style.display = blocs.length && !visible ? "none" : "";
+        });
+    }
+
+    [cp, voiture, statut, document.getElementById("id_treizieme_mois_ce_mois")].forEach(el => el && el.addEventListener("change", maj));
+    maj();
+});
+</script>

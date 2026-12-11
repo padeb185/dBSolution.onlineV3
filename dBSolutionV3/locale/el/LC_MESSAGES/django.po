@@ -94809,6 +94809,810 @@ msgstr ""
 "Τιμοκατάλογος, τιμή ανά εταιρεία, ημερομηνίες πληρωμής, ληφθείσες πληρωμές, "
 "τιμολόγια και υπενθυμίσεις."
 
+msgid "vs période précédente"
+msgstr "σε σχέση με την προηγούμενη περίοδο"
+
+msgid "Moyenne par transaction"
+msgstr "Μέσος όρος ανά συναλλαγή"
+
+msgid "Moyenne par jour"
+msgstr "Μέσος όρος ανά ημέρα"
+
+msgid "Quantités et prix moyen"
+msgstr "Ποσότητες και μέση τιμή"
+
+#, python-format
+msgid "Statistiques – %(p)s"
+msgstr "Στατιστικά – %(p)s"
+
+msgid "Données de mes cartes"
+msgstr "Δεδομένα των καρτών μου"
+
+msgid "Transactions de la période"
+msgstr "Συναλλαγές της περιόδου"
+
+msgid "Aucune transaction sur la période."
+msgstr "Καμία συναλλαγή στην περίοδο."
+
+msgid "50 dernières transactions affichées."
+msgstr "Εμφανίζονται οι τελευταίες 50 συναλλαγές."
+
+msgid "Station non renseignée"
+msgstr "Μη καθορισμένος σταθμός"
+
+msgid "Sans carte"
+msgstr "Χωρίς κάρτα"
+
+msgid "Dates"
+msgstr "Ημερομηνίες"
+
+msgid "Par carte"
+msgstr "Ανά κάρτα"
+
+msgid "Par station"
+msgstr "Ανά σταθμό"
+
+msgid "Matériel prêté (caméra, radio, chrono…)"
+msgstr "Δανεισμένος εξοπλισμός (κάμερα, ασύρματος, χρονόμετρο…)"
+
+msgid "Matériel prêté"
+msgstr "Δανεισμένος εξοπλισμός"
+
+msgid "Dommage créé au retour du matériel prêté (endommagé ou manquant)."
+msgstr ""
+"Ζημία που καταγράφηκε κατά την επιστροφή του δανεισμένου εξοπλισμού "
+"(κατεστραμμένος ή ελλείπων)."
+
+msgid "Rendu en bon état"
+msgstr "Επιστράφηκε σε καλή κατάσταση"
+
+msgid "Rendu endommagé"
+msgstr "Επιστράφηκε κατεστραμμένος"
+
+msgid "Non rendu / manquant"
+msgstr "Δεν επιστράφηκε / λείπει"
+
+msgid "État au retour"
+msgstr "Κατάσταση κατά την επιστροφή"
+
+msgid "Récupéré le"
+msgstr "Παραλήφθηκε στις"
+
+msgid "Récupéré par"
+msgstr "Παραλήφθηκε από"
+
+msgid "Valeur de remplacement TVAC (€)"
+msgstr "Αξία αντικατάστασης με ΦΠΑ (€)"
+
+msgid ""
+"Montant facturé au client si le matériel n'est pas rendu (par appareil)."
+msgstr ""
+"Ποσό που χρεώνεται στον πελάτη αν ο εξοπλισμός δεν επιστραφεί (ανά συσκευή)."
+
+msgid ""
+"Montant facturé au client si le matériel n’est pas rendu (par appareil)."
+msgstr ""
+"Ποσό που χρεώνεται στον πελάτη αν ο εξοπλισμός δεν επιστραφεί (ανά συσκευή)."
+
+msgid "Retour du matériel prêté"
+msgstr "Επιστροφή δανεισμένου εξοπλισμού"
+
+msgid "État inconnu."
+msgstr "Άγνωστη κατάσταση."
+
+#, python-format
+msgid "Matériel manquant : %(m)s"
+msgstr "Ελλείπων εξοπλισμός: %(m)s"
+
+#, python-format
+msgid "Matériel endommagé : %(m)s"
+msgstr "Κατεστραμμένος εξοπλισμός: %(m)s"
+
+#, python-format
+msgid "Retour du matériel « %(m)s » enregistré."
+msgstr "Η επιστροφή του «%(m)s» καταχωρήθηκε."
+
+#, python-format
+msgid "%(n)s matériel(s) récupéré(s) en bon état."
+msgstr "%(n)s αντικείμενο(α) παραλήφθηκαν σε καλή κατάσταση."
+
+#, python-format
+msgid "Matériel prêté pas encore récupéré : %(liste)s."
+msgstr "Δανεισμένος εξοπλισμός που δεν έχει παραληφθεί ακόμη: %(liste)s."
+
+msgid "Récupération du matériel prêté"
+msgstr "Παραλαβή δανεισμένου εξοπλισμού"
+
+msgid "Tout récupéré en bon état"
+msgstr "Όλα παραλήφθηκαν σε καλή κατάσταση"
+
+msgid "Matériel"
+msgstr "Εξοπλισμός"
+
+msgid "— pas encore récupéré"
+msgstr "— δεν έχει παραληφθεί"
+
+msgid "Montant €"
+msgstr "Ποσό €"
+
+msgid ""
+"Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement."
+msgstr ""
+"Κατεστραμμένος: κόστος επισκευής. Ελλείπων: κενό = αξία αντικατάστασης."
+
+#, python-format
+msgid "Valeur de remplacement : %(v)s € par appareil"
+msgstr "Αξία αντικατάστασης: %(v)s € ανά συσκευή"
+
+msgid ""
+"Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté"
+" » est ajouté aux réparations ci-dessous, retenu sur la caution et "
+"facturable au client."
+msgstr ""
+"Κατεστραμμένος ή ελλείπων εξοπλισμός με ποσό: μια ζημία «Δανεισμένος "
+"εξοπλισμός» προστίθεται στις επισκευές παρακάτω, παρακρατείται από την "
+"εγγύηση και χρεώνεται στον πελάτη."
+
+msgid ""
+"Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)"
+msgstr ""
+"Εγγεγραμμένος στο Forem τουλάχιστον 4 μήνες (< 25 ή 57+, έως απολυτήριο "
+"λυκείου)"
+
+msgid "Inscrit au Forem depuis au moins 12 mois"
+msgstr "Εγγεγραμμένος στο Forem τουλάχιστον 12 μήνες"
+
+msgid "Inscrit au Forem depuis au moins 24 mois"
+msgstr "Εγγεγραμμένος στο Forem τουλάχιστον 24 μήνες"
+
+msgid "Aptitude réduite au travail"
+msgstr "Μειωμένη ικανότητα εργασίας"
+
+msgid "Sans diplôme / CEB"
+msgstr "Χωρίς πτυχίο / απολυτήριο δημοτικού"
+
+msgid "Max. CESI (secondaire inférieur)"
+msgstr "Έως γυμνάσιο (CESI)"
+
+msgid "Max. CESS (secondaire supérieur)"
+msgstr "Έως λύκειο (CESS)"
+
+msgid "Enseignement supérieur"
+msgstr "Ανώτατη εκπαίδευση"
+
+msgid "Impulsion -25 ans"
+msgstr "Impulsion κάτω των 25"
+
+msgid "Impulsion 12 mois +"
+msgstr "Impulsion 12 μήνες +"
+
+msgid "SESAM"
+msgstr "SESAM"
+
+msgid "Tremplin 24 mois +"
+msgstr "Tremplin 24 μήνες +"
+
+msgid "APE"
+msgstr "APE"
+
+msgid "Autre aide régionale"
+msgstr "Άλλη περιφερειακή ενίσχυση"
+
+msgid "Réduction groupe-cible – saisie manuelle (montant mensuel)"
+msgstr "Μείωση ομάδας-στόχου – χειροκίνητη καταχώριση (μηνιαίο ποσό)"
+
+msgid ""
+"Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs "
+"âgés). Un montant saisi remplace le calcul."
+msgstr ""
+"Αφήστε 0 για αυτόματο υπολογισμό (πρώτες προσλήψεις, ηλικιωμένοι "
+"εργαζόμενοι). Ένα ποσό που καταχωρίζεται αντικαθιστά τον υπολογισμό."
+
+msgid "Date d'entrée en service"
+msgstr "Ημερομηνία πρόσληψης"
+
+msgid ""
+"Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre "
+"date n'est saisie."
+msgstr ""
+"Έναρξη των ενισχύσεων απασχόλησης (πρώτες προσλήψεις, Job Plus) αν δεν έχει "
+"καταχωριστεί άλλη ημερομηνία."
+
+msgid "Premiers engagements : rang du travailleur (1 à 5, 0 = non)"
+msgstr "Πρώτες προσλήψεις: σειρά εργαζομένου (1 έως 5, 0 = όχι)"
+
+msgid ""
+"Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de "
+"durée ; 2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le "
+"01/07/2026)."
+msgstr ""
+"Ομοσπονδιακή μείωση ONSS: 1ος εργαζόμενος 2.000 €/τρίμηνο χωρίς χρονικό "
+"όριο· 2ος έως 5ος: 1.000 €/τρίμηνο για 12 τρίμηνα (από 01/07/2026)."
+
+msgid "Premiers engagements : début du droit"
+msgstr "Πρώτες προσλήψεις: έναρξη δικαιώματος"
+
+msgid ""
+"Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"
+msgstr ""
+"Μείωση για ηλικιωμένους εργαζόμενους (Impulsion 57+) ενεργοποιημένη πριν από"
+" 01/07/2026"
+
+msgid ""
+"Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par "
+"trimestre, salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029."
+" Date de naissance requise."
+msgstr ""
+"Βαλλονία: 400 € (57 ετών), 1.000 € (58–64), 1.500 € (65+) ανά τρίμηνο, "
+"τριμηνιαίος μισθός < 13.500 €, το αργότερο έως 31/12/2029. Απαιτείται "
+"ημερομηνία γέννησης."
+
+msgid "Incitant Job Plus : porte d'entrée"
+msgstr "Κίνητρο Job Plus: οδός πρόσβασης"
+
+msgid ""
+"Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200"
+" € si moins de 20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur "
+"domicilié en Wallonie."
+msgstr ""
+"Βαλλονία, προσλήψεις από 01/07/2026: 1.000 €/μήνα πλήρης απασχόληση (+ 200 €"
+" αν λιγότεροι από 20 ΙΠΑ), 12 έως 36 μήνες, τουλάχιστον μερική 50 %. "
+"Εργαζόμενος με κατοικία στη Βαλλονία."
+
+msgid "Diplôme du travailleur"
+msgstr "Πτυχίο του εργαζομένου"
+
+msgid "Incitant Job Plus : début de l'aide"
+msgstr "Κίνητρο Job Plus: έναρξη της ενίσχυσης"
+
+msgid "Entreprise de moins de 20 ETP (majoration Job Plus)"
+msgstr "Επιχείρηση με λιγότερους από 20 ΙΠΑ (προσαύξηση Job Plus)"
+
+msgid "Ancienne aide wallonne en cours"
+msgstr "Τρέχουσα παλαιά βαλλονική ενίσχυση"
+
+msgid ""
+"Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : au "
+"plus tard jusqu'au 31/12/2029."
+msgstr ""
+"Ενισχύσεις ενεργοποιημένες πριν από 01/07/2026 (Impulsion, SESAM, Tremplin, "
+"APE…): το αργότερο έως 31/12/2029."
+
+msgid "Ancienne aide : montant mensuel"
+msgstr "Παλαιά ενίσχυση: μηνιαίο ποσό"
+
+msgid "Montant de la décision du Forem (allocation de travail ou subside)."
+msgstr "Ποσό της απόφασης του Forem (επίδομα εργασίας ή επιδότηση)."
+
+msgid "Ancienne aide : date de fin"
+msgstr "Παλαιά ενίσχυση: ημερομηνία λήξης"
+
+msgid "Réduction groupe-cible appliquée (mensuelle)"
+msgstr "Εφαρμοζόμενη μείωση ομάδας-στόχου (μηνιαία)"
+
+msgid "Incitant Job Plus du mois (prime Forem)"
+msgstr "Κίνητρο Job Plus του μήνα (επιδότηση Forem)"
+
+msgid "Aides à recevoir (Job Plus + anciennes aides)"
+msgstr "Ενισχύσεις προς είσπραξη (Job Plus + παλαιές ενισχύσεις)"
+
+msgid "Coût employeur net après aides"
+msgstr "Καθαρό κόστος εργοδότη μετά τις ενισχύσεις"
+
+msgid "Job Plus : indiquez la date d'entrée en service ou le début de l'aide."
+msgstr ""
+"Job Plus: συμπληρώστε την ημερομηνία πρόσληψης ή έναρξης της ενίσχυσης."
+
+msgid ""
+"Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit."
+msgstr "Job Plus: δικαίωμα δίνουν μόνο οι προσλήψεις από 01/07/2026."
+
+msgid ""
+"Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte "
+"d'entrée (date de naissance et diplôme requis)."
+msgstr ""
+"Job Plus: δεν πληρούνται οι προϋποθέσεις ηλικίας ή πτυχίου για αυτή την οδό "
+"πρόσβασης (απαιτούνται ημερομηνία γέννησης και πτυχίο)."
+
+msgid "Job Plus : le travailleur doit être occupé au moins à mi-temps."
+msgstr ""
+"Job Plus: ο εργαζόμενος πρέπει να απασχολείται τουλάχιστον με μισό ωράριο."
+
+#, python-format
+msgid "Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois)."
+msgstr ""
+"Job Plus: ο μήνας αυτός είναι εκτός της περιόδου ενίσχυσης (%(d)s μήνες)."
+
+#, python-format
+msgid "Job Plus : fin de l'aide le %(fin)s."
+msgstr "Job Plus: λήξη της ενίσχυσης στις %(fin)s."
+
+msgid "Travailleurs âgés : la date de naissance du travailleur est requise."
+msgstr ""
+"Ηλικιωμένοι εργαζόμενοι: απαιτείται η ημερομηνία γέννησης του εργαζομένου."
+
+msgid ""
+"Premiers engagements : indiquez la date d'entrée en service ou le début du "
+"droit."
+msgstr ""
+"Πρώτες προσλήψεις: συμπληρώστε την ημερομηνία πρόσληψης ή έναρξης του "
+"δικαιώματος."
+
+msgid "Les anciennes aides wallonnes ont pris fin le 31/12/2029."
+msgstr "Οι παλαιές βαλλονικές ενισχύσεις έληξαν στις 31/12/2029."
+
+msgid "saisie manuelle"
+msgstr "χειροκίνητη καταχώριση"
+
+#, python-format
+msgid "Premiers engagements – travailleur n° %(n)s"
+msgstr "Πρώτες προσλήψεις – εργαζόμενος αρ. %(n)s"
+
+#, python-format
+msgid "Travailleurs âgés (Wallonie) – %(age)s ans"
+msgstr "Ηλικιωμένοι εργαζόμενοι (Βαλλονία) – %(age)s ετών"
+
+msgid "Aides à l'emploi (ONSS et Wallonie)"
+msgstr "Ενισχύσεις απασχόλησης (ONSS και Βαλλονία)"
+
+msgid "Réduction groupe-cible"
+msgstr "Μείωση ομάδας-στόχου"
+
+msgid "Créances diverses – aides à l'emploi à recevoir (Forem)"
+msgstr "Λοιπές απαιτήσεις – ενισχύσεις απασχόλησης προς είσπραξη (Forem)"
+
+msgid "Subsides d'exploitation et montants compensatoires"
+msgstr "Επιδοτήσεις εκμετάλλευσης και αντισταθμιστικά ποσά"
+
+msgid "Aides à l'emploi à recevoir (Job Plus / Forem)"
+msgstr "Ενισχύσεις απασχόλησης προς είσπραξη (Job Plus / Forem)"
+
+msgid "Aides à l'emploi (subside d'exploitation)"
+msgstr "Ενισχύσεις απασχόλησης (επιδότηση εκμετάλλευσης)"
+
+msgid "Cotisation spéciale (CSSS)"
+msgstr "Ειδική εισφορά (CSSS)"
+
+msgid "après aides"
+msgstr "μετά τις ενισχύσεις"
+
+msgid "Aides à l'emploi à recevoir"
+msgstr "Ενισχύσεις απασχόλησης προς είσπραξη"
+
+msgid "Navigation des paies"
+msgstr "Πλοήγηση μισθοδοσίας"
+
+msgid "Panneau des paies"
+msgstr "Πίνακας μισθοδοσίας"
+
+msgid "Type de paiement"
+msgstr "Τύπος πληρωμής"
+
+msgid "Payer le pécule de sortie"
+msgstr "Πληρωμή επιδόματος αδείας αποχώρησης"
+
+msgid ""
+"Autre paiement : encodez les montants vous-même (pas de proposition "
+"automatique)."
+msgstr "Άλλη πληρωμή: καταχωρίστε τα ποσά μόνοι σας (χωρίς αυτόματη πρόταση)."
+
+msgid ""
+"Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. "
+"Manetons et tourillons : voir le schéma des sections 1 et 2."
+msgstr ""
+"Χιτώνια: άξονας A = κατά τον άξονα του στροφαλοφόρου, άξονας B = κάθετος. "
+"Κομβία και κύριοι στροφείς: δείτε το σχήμα των τομών 1 και 2."
+
+msgid ""
+"Plan de mesure côté distribution (avant), à environ ¼ de la largeur de la "
+"portée"
+msgstr ""
+"Επίπεδο μέτρησης από την πλευρά του χρονισμού (εμπρός), περίπου στο ¼ του "
+"πλάτους"
+
+msgid ""
+"Plan de mesure côté volant (arrière), à environ ¼ de la largeur de la portée"
+msgstr ""
+"Επίπεδο μέτρησης από την πλευρά του σφονδύλου (πίσω), περίπου στο ¼ του "
+"πλάτους"
+
+msgid "côté distribution"
+msgstr "πλευρά χρονισμού"
+
+msgid "côté volant"
+msgstr "πλευρά σφονδύλου"
+
+msgid "Sections 1 et 2, axes A et B d’un maneton ou d’un tourillon"
+msgstr "Τομές 1 και 2, άξονες A και B κομβίου ή κύριου στροφέα"
+
+msgid "trou de graissage"
+msgstr "οπή λίπανσης"
+
+msgid "vue en bout"
+msgstr "μετωπική όψη"
+
+msgid "Section 1 / section 2"
+msgstr "Τομή 1 / τομή 2"
+
+msgid ""
+"deux plans de mesure sur la longueur de la portée, à environ ¼ de la largeur"
+" depuis chaque bord, en dehors des congés de raccordement et du trou de "
+"graissage. Section 1 côté distribution (avant du moteur), section 2 côté "
+"volant."
+msgstr ""
+"δύο επίπεδα μέτρησης κατά μήκος του στροφέα, περίπου στο ¼ του πλάτους από "
+"κάθε άκρο, εκτός ακτίνων συναρμογής και οπής λίπανσης. Τομή 1 από την πλευρά"
+" χρονισμού (εμπρός), τομή 2 από την πλευρά του σφονδύλου."
+
+msgid "Axe A / axe B"
+msgstr "Άξονας A / άξονας B"
+
+msgid ""
+"dans chaque section, deux diamètres à 90° : A dans le plan du bras de "
+"manivelle (maneton au point mort haut), B perpendiculaire."
+msgstr ""
+"σε κάθε τομή, δύο διάμετροι στις 90°: A στο επίπεδο του βραχίονα (κομβίο στο"
+" άνω νεκρό σημείο), B κάθετη."
+
+msgid "écart entre A et B dans une même section (le plus grand des deux)."
+msgstr "διαφορά A και B στην ίδια τομή (η μεγαλύτερη από τις δύο)."
+
+msgid ""
+"écart entre la section 1 et la section 2 sur un même axe (le plus grand des "
+"deux)."
+msgstr ""
+"διαφορά τομής 1 και τομής 2 στον ίδιο άξονα (η μεγαλύτερη από τις δύο)."
+
+msgid ""
+"# titre, ## article, - liste, **gras**. Variables : {{client_nom}}, "
+"{{fournisseur_nom}}… (liste sous le texte)."
+msgstr ""
+"# τίτλος, ## άρθρο, - λίστα, **έντονα**. Μεταβλητές: {{client_nom}}, "
+"{{fournisseur_nom}}… (λίστα κάτω από το κείμενο)."
+
+#, python-format
+msgid "Acceptation de la version %(v)s par les sociétés"
+msgstr "Αποδοχή της έκδοσης %(v)s από τις εταιρείες"
+
+msgid "Acceptation du contrat"
+msgstr "Αποδοχή της σύμβασης"
+
+msgid "Acceptation électronique"
+msgstr "Ηλεκτρονική αποδοχή"
+
+msgid "Acceptations"
+msgstr "Αποδοχές"
+
+msgid "Acceptations de cette version"
+msgstr "Αποδοχές αυτής της έκδοσης"
+
+msgid "Acceptations du contrat"
+msgstr "Αποδοχές της σύμβασης"
+
+msgid "Accepter le contrat"
+msgstr "Αποδοχή της σύμβασης"
+
+msgid "Accepté par"
+msgstr "Αποδέχτηκε"
+
+msgid "Acceptée le"
+msgstr "Αποδεκτή στις"
+
+msgid "Aperçu pour cette société"
+msgstr "Προεπισκόπηση για αυτή την εταιρεία"
+
+msgid "Aperçu pour la société"
+msgstr "Προεπισκόπηση για την εταιρεία"
+
+msgid "Archivée"
+msgstr "Αρχειοθετημένη"
+
+msgid "Aucun contrat n'est publié pour le moment."
+msgstr "Δεν έχει δημοσιευθεί σύμβαση ακόμη."
+
+msgid "Aucun contrat pour le moment."
+msgstr "Καμία σύμβαση ακόμη."
+
+msgid ""
+"Cette version a déjà été acceptée par des clients : créez une nouvelle "
+"version pour modifier le texte."
+msgstr ""
+"Η έκδοση αυτή έχει ήδη γίνει αποδεκτή από πελάτες: δημιουργήστε νέα έκδοση "
+"για να αλλάξετε το κείμενο."
+
+msgid "Cochez la case pour accepter le contrat."
+msgstr "Επιλέξτε το πλαίσιο για να αποδεχτείτε τη σύμβαση."
+
+msgid "Consulter"
+msgstr "Προβολή"
+
+msgid "Contrat de fourniture (CGV)"
+msgstr "Σύμβαση προμήθειας (ΓΟΠ)"
+
+msgid ""
+"Contrat de fourniture de la solution logicielle et conditions générales de "
+"vente"
+msgstr "Σύμβαση προμήθειας λογισμικού και γενικοί όροι πώλησης"
+
+msgid "Contrat de fourniture et CGV"
+msgstr "Σύμβαση προμήθειας και ΓΟΠ"
+
+msgid "Contrat de fourniture et conditions générales de vente"
+msgstr "Σύμβαση προμήθειας και γενικοί όροι πώλησης"
+
+msgid "Contrat enregistré."
+msgstr "Η σύμβαση αποθηκεύτηκε."
+
+msgid "Contrat et conditions générales de vente"
+msgstr "Σύμβαση και γενικοί όροι πώλησης"
+
+#, python-format
+msgid ""
+"Contrat et conditions générales de vente (version %(v)s) acceptés le "
+"%(date)s."
+msgstr "Σύμβαση και γενικοί όροι (έκδοση %(v)s) αποδεκτοί στις %(date)s."
+
+msgid ""
+"Contrat type entre la plateforme et les sociétés clientes (licence du "
+"logiciel). La version en vigueur doit être acceptée par la direction de "
+"chaque société avant son prochain paiement ; chaque acceptation est "
+"conservée (texte, empreinte, utilisateur, date, adresse IP)."
+msgstr ""
+"Τυποποιημένη σύμβαση μεταξύ της πλατφόρμας και των εταιρειών-πελατών (άδεια "
+"λογισμικού). Η ισχύουσα έκδοση πρέπει να γίνει αποδεκτή από τη διοίκηση κάθε"
+" εταιρείας πριν από την επόμενη πληρωμή· κάθε αποδοχή διατηρείται (κείμενο, "
+"αποτύπωμα, χρήστης, ημερομηνία, διεύθυνση IP)."
+
+msgid ""
+"Contrat type et conditions générales de vente du logiciel : versions, "
+"données du fournisseur, acceptations des sociétés."
+msgstr ""
+"Τυποποιημένη σύμβαση και γενικοί όροι πώλησης λογισμικού: εκδόσεις, στοιχεία"
+" προμηθευτή, αποδοχές εταιρειών."
+
+msgid "Contrats de fourniture (CGV)"
+msgstr "Συμβάσεις προμήθειας (ΓΟΠ)"
+
+msgid "Copie signée (PDF)"
+msgstr "Υπογεγραμμένο αντίγραφο (PDF)"
+
+msgid "Créer le contrat à partir du modèle"
+msgstr "Δημιουργία σύμβασης από το πρότυπο"
+
+msgid "Date d'acceptation"
+msgstr "Ημερομηνία αποδοχής"
+
+msgid "Date d'entrée en vigueur"
+msgstr "Ημερομηνία έναρξης ισχύος"
+
+msgid "Date du document"
+msgstr "Ημερομηνία εγγράφου"
+
+msgid "Document non encore accepté"
+msgstr "Έγγραφο που δεν έχει γίνει ακόμη αποδεκτό"
+
+msgid "Délai d'export des données après la fin (jours)"
+msgstr "Προθεσμία εξαγωγής δεδομένων μετά τη λήξη (ημέρες)"
+
+msgid "Délai de grâce après l'échéance (jours)"
+msgstr "Περίοδος χάριτος μετά τη λήξη (ημέρες)"
+
+msgid "Délai de restitution des données (jours)"
+msgstr "Προθεσμία επιστροφής δεδομένων (ημέρες)"
+
+msgid "Délais"
+msgstr "Προθεσμίες"
+
+msgid "Dénomination du client"
+msgstr "Επωνυμία πελάτη"
+
+msgid "Dénomination du fournisseur"
+msgstr "Επωνυμία προμηθευτή"
+
+msgid "E-mail de contact"
+msgstr "E-mail επικοινωνίας"
+
+msgid "Empreinte SHA-256"
+msgstr "Αποτύπωμα SHA-256"
+
+msgid "Empreinte SHA-256 du texte"
+msgstr "Αποτύπωμα SHA-256 του κειμένου"
+
+msgid "En vigueur"
+msgstr "Σε ισχύ"
+
+msgid "En vigueur depuis"
+msgstr "Σε ισχύ από"
+
+msgid "Ex. Liège, division Liège."
+msgstr "Π.χ. Λιέγη, τμήμα Λιέγης."
+
+msgid "Ex. SRL, SA."
+msgstr "Π.χ. SRL, SA."
+
+msgid "Forme juridique"
+msgstr "Νομική μορφή"
+
+msgid "Forme juridique du fournisseur"
+msgstr "Νομική μορφή προμηθευτή"
+
+msgid "Impossible de supprimer une version en vigueur ou déjà acceptée."
+msgstr "Δεν είναι δυνατή η διαγραφή έκδοσης σε ισχύ ή ήδη αποδεκτής."
+
+#, python-format
+msgid ""
+"J'ai lu le contrat et les conditions générales de vente, et je les accepte "
+"au nom de %(nom)s, que je suis habilité(e) à représenter."
+msgstr ""
+"Διάβασα τη σύμβαση και τους γενικούς όρους πώλησης και τους αποδέχομαι για "
+"λογαριασμό της %(nom)s, την οποία είμαι εξουσιοδοτημένος/η να εκπροσωπώ."
+
+#, python-format
+msgid ""
+"La version %(v)s est en vigueur : les sociétés devront l'accepter avant leur"
+" prochain paiement."
+msgstr ""
+"Η έκδοση %(v)s είναι σε ισχύ: οι εταιρείες θα πρέπει να την αποδεχτούν πριν "
+"από την επόμενη πληρωμή."
+
+msgid ""
+"Le contrat et les conditions générales de vente doivent être acceptés avant "
+"le paiement."
+msgstr ""
+"Η σύμβαση και οι γενικοί όροι πώλησης πρέπει να γίνουν αποδεκτοί πριν από "
+"την πληρωμή."
+
+msgid "Le délai de grâce avant la lecture seule vient du tarif des licences."
+msgstr ""
+"Η περίοδος χάριτος πριν από τη λειτουργία μόνο ανάγνωσης προέρχεται από την "
+"τιμολόγηση αδειών."
+
+msgid "Lire et accepter"
+msgstr "Ανάγνωση και αποδοχή"
+
+msgid "Merci : le contrat est accepté. Une copie est disponible en PDF."
+msgstr "Ευχαριστούμε: η σύμβαση έγινε αποδεκτή. Αντίγραφο διαθέσιμο σε PDF."
+
+msgid ""
+"Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter "
+"avant leur prochain paiement."
+msgstr ""
+"Θέση σε ισχύ αυτής της έκδοσης; Όλες οι εταιρείες θα πρέπει να την "
+"αποδεχτούν πριν από την επόμενη πληρωμή."
+
+msgid "Mettre en vigueur"
+msgstr "Θέση σε ισχύ"
+
+#, python-format
+msgid "Modifier la version %(v)s"
+msgstr "Επεξεργασία έκδοσης %(v)s"
+
+msgid ""
+"Modèle de départ rédigé pour des clients professionnels en droit belge : "
+"faites-le relire par un avocat avant la mise en vigueur, et complétez les "
+"données du fournisseur."
+msgstr ""
+"Αρχικό πρότυπο για επαγγελματίες πελάτες βάσει βελγικού δικαίου: ζητήστε "
+"έλεγχο από δικηγόρο πριν από τη θέση σε ισχύ και συμπληρώστε τα στοιχεία του"
+" προμηθευτή."
+
+msgid "Nouvelle version (copie de la version en vigueur)"
+msgstr "Νέα έκδοση (αντίγραφο της ισχύουσας)"
+
+msgid "Nouvelle version du contrat"
+msgstr "Νέα έκδοση σύμβασης"
+
+msgid "Numéro d'entreprise (BCE)"
+msgstr "Αριθμός επιχείρησης (BCE)"
+
+msgid "Numéro d'entreprise (BCE) du fournisseur"
+msgstr "Αριθμός επιχείρησης (BCE) προμηθευτή"
+
+msgid "Numéro de TVA du client"
+msgstr "ΑΦΜ πελάτη"
+
+msgid "Numéro de TVA du fournisseur"
+msgstr "ΑΦΜ προμηθευτή"
+
+msgid "Par"
+msgstr "Από"
+
+msgid "Pas encore acceptée"
+msgstr "Δεν έχει γίνει ακόμη αποδεκτή"
+
+msgid "Préavis de modification (jours)"
+msgstr "Προειδοποίηση τροποποίησης (ημέρες)"
+
+msgid "Repartir du modèle d'origine"
+msgstr "Επανεκκίνηση από το αρχικό πρότυπο"
+
+msgid "Représentant du client"
+msgstr "Εκπρόσωπος πελάτη"
+
+msgid "Seul un membre de la direction peut accepter le contrat."
+msgstr "Μόνο μέλος της διοίκησης μπορεί να αποδεχτεί τη σύμβαση."
+
+msgid "Seule la direction peut accepter le contrat."
+msgstr "Μόνο η διοίκηση μπορεί να αποδεχτεί τη σύμβαση."
+
+msgid "Site internet du fournisseur"
+msgstr "Ιστότοπος προμηθευτή"
+
+msgid "Siège du client"
+msgstr "Έδρα πελάτη"
+
+msgid "Siège du fournisseur"
+msgstr "Έδρα προμηθευτή"
+
+msgid "Supprimer cette version ?"
+msgstr "Διαγραφή αυτής της έκδοσης;"
+
+msgid "Tableau de bord admin"
+msgstr "Πίνακας διαχείρισης"
+
+msgid "Texte accepté"
+msgstr "Αποδεκτό κείμενο"
+
+msgid "Texte du contrat"
+msgstr "Κείμενο σύμβασης"
+
+msgid "Toutes les versions"
+msgstr "Όλες οι εκδόσεις"
+
+msgid "Tribunal compétent"
+msgstr "Αρμόδιο δικαστήριο"
+
+msgid "Tribunal compétent (arrondissement)"
+msgstr "Αρμόδιο δικαστήριο (περιφέρεια)"
+
+msgid "Télécharger la copie (PDF)"
+msgstr "Λήψη αντιγράφου (PDF)"
+
+msgid "Variables disponibles"
+msgstr "Διαθέσιμες μεταβλητές"
+
+msgid "Version"
+msgstr "Έκδοση"
+
+msgid "Version PDF"
+msgstr "Έκδοση PDF"
+
+msgid "Version du contrat"
+msgstr "Έκδοση σύμβασης"
+
+msgid "Version en vigueur"
+msgstr "Ισχύουσα έκδοση"
+
+msgid "Version supprimée."
+msgstr "Η έκδοση διαγράφηκε."
+
+#, python-format
+msgid "Version %(v)s acceptée le %(date)s par %(nom)s."
+msgstr "Η έκδοση %(v)s έγινε αποδεκτή στις %(date)s από %(nom)s."
+
+msgid "Versions"
+msgstr "Εκδόσεις"
+
+msgid ""
+"Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour "
+"payer ou renouveler la licence."
+msgstr ""
+"Διαβάστε και αποδεχτείτε τη σύμβαση. Η αποδοχή απαιτείται για την πληρωμή ή "
+"ανανέωση της άδειας."
+
+msgid ""
+"Veuillez d'abord accepter le contrat et les conditions générales de vente."
+msgstr "Αποδεχτείτε πρώτα τη σύμβαση και τους γενικούς όρους πώλησης."
+
+msgid "modèle (sans client)"
+msgstr "πρότυπο (χωρίς πελάτη)"
+
+msgid "À compléter avant la mise en vigueur"
+msgstr "Προς συμπλήρωση πριν από τη θέση σε ισχύ"
+
+msgid "Adresse e-mail du fournisseur"
+msgstr "Διεύθυνση e-mail προμηθευτή"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

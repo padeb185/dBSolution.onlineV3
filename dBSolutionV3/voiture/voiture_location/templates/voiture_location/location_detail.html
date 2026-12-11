@@ -139,7 +139,7 @@
                             <td class="border px-2 py-1 text-right">{{ o.quantite }}</td>
                             <td class="border px-2 py-1 text-right">{{ o.prix_unitaire|floatformat:"2g" }} €</td>
                             <td class="border px-2 py-1 text-right">{{ o.total_tvac|floatformat:"2g" }} €</td>
-                            <td class="border px-2 py-1 text-center">{% if o.rendu %}<span class="text-green-700">✔</span>{% else %}<span class="text-orange-700">{% trans "à récupérer" %}</span>{% endif %}</td>
+                            <td class="border px-2 py-1 text-center">{% if o.etat_retour == "OK" %}<span class="text-green-700">✔</span>{% elif o.etat_retour %}<span class="text-red-700">{{ o.get_etat_retour_display }}</span>{% elif o.rendu %}<span class="text-green-700">✔</span>{% else %}<a href="{% url 'voiture_location:location_caution' location_id=location.id %}#materiel" class="text-orange-700 underline">{% trans "à récupérer" %}</a>{% endif %}</td>
                         </tr>
                     {% endfor %}
                     <tr class="font-semibold bg-gray-50"><td class="border px-2 py-1" colspan="4">{% trans "Total options TVAC" %}</td><td class="border px-2 py-1 text-right">{{ location.total_options_tvac|floatformat:"2g" }} €</td><td class="border"></td></tr>

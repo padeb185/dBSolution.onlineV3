@@ -289,6 +289,10 @@ class PaieUtilisateurForm(forms.ModelForm):
         "cotisation_co2",
         "salaire_brut_mensuel_employeur",
         "salaire_total",
+        "reduction_groupe_cible_appliquee",
+        "aide_job_plus",
+        "aides_emploi_total",
+        "cout_net_apres_aides",
     ]
 
     # Champs recopiés depuis la dernière paie du travailleur (nouvelle paie)
@@ -299,6 +303,7 @@ class PaieUtilisateurForm(forms.ModelForm):
         "nombre_enfants_handicapes", "beneficiaire_handicape", "conjoint_handicape",
         "salaire_brut_heure", "salaire_brut_mensuel", "taux_charges_patronales",
         "reduction_groupe_cible", "atn_autres", "voiture_societe",
+        "date_entree_service", "premiers_engagements_rang", "premiers_engagements_debut", "aide_ages_active", "job_plus_porte", "job_plus_diplome", "job_plus_debut", "entreprise_moins_20_etp", "aide_transitoire_type", "aide_transitoire_montant", "aide_transitoire_fin",
         "voiture_valeur_catalogue", "voiture_co2", "voiture_carburant",
         "voiture_date_immatriculation", "voiture_commandee_apres_07_2023",
         "voiture_contribution_personnelle", "conges_jours_droit",
@@ -350,6 +355,8 @@ class PaieUtilisateurForm(forms.ModelForm):
         "double_pecule_net", "treizieme_mois_brut", "treizieme_mois_net", "conges_simple_pecule",
         "conges_pecule_ouvrier_annuel", "dirigeant_cotisations_sociales", "dirigeant_bonus_brut",
         "dirigeant_bonus_net", "reduction_structurelle", "cotisations_vacances", "cotisation_co2",
+        "date_entree_service", "premiers_engagements_rang", "premiers_engagements_debut", "aide_ages_active", "job_plus_porte", "job_plus_diplome", "job_plus_debut", "entreprise_moins_20_etp", "aide_transitoire_type", "aide_transitoire_montant", "aide_transitoire_fin",
+        "reduction_groupe_cible_appliquee", "aide_job_plus", "aides_emploi_total", "cout_net_apres_aides",
     ]
 
     SECTIONS_ALLEMAGNE = [
@@ -543,7 +550,12 @@ class PaieUtilisateurForm(forms.ModelForm):
         (_("Prestations et salaire"), [
             "cout_employeur_cible", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
             "salaire_brut_mensuel", "heures_supplementaires", "majoration_heures_sup",
-            "taux_charges_patronales", "reduction_groupe_cible",
+            "taux_charges_patronales",
+        ]),
+        (_("Aides à l'emploi (ONSS et Wallonie)"), [
+            "date_entree_service", "premiers_engagements_rang", "premiers_engagements_debut", "aide_ages_active",
+            "job_plus_porte", "job_plus_diplome", "job_plus_debut", "entreprise_moins_20_etp",
+            "aide_transitoire_type", "aide_transitoire_montant", "aide_transitoire_fin", "reduction_groupe_cible",
         ]),
         (_("Congés payés et pécule de vacances"), [
             "conges_jours_droit", "conges_jours_pris", "conges_payes", "double_pecule_ce_mois",
@@ -571,6 +583,10 @@ class PaieUtilisateurForm(forms.ModelForm):
         ]
         widgets = {
             "voiture_date_immatriculation": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "date_entree_service": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "premiers_engagements_debut": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "job_plus_debut": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "aide_transitoire_fin": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }
 
     def __init__(self, *args, **kwargs):

@@ -1,6 +1,15 @@
-<div>
-    <label for="{{ f.id_for_label }}" class="block font-semibold mb-1">{{ f.label }}{% if f.field.required %} <span class="text-red-600">*</span>{% endif %}</label>
-    {{ f }}
-    {% if f.help_text %}<p class="text-gray-500 text-xs mt-1">{{ f.help_text }}</p>{% endif %}
+{% load widget_tweaks %}
+{# Champ de formulaire au style des formulaires de paie (libellé, saisie, aide, erreur) #}
+<div class="mb-4" id="bloc_{{ f.name }}">
+    {% if f.field.widget.input_type == "checkbox" %}
+        <label class="inline-flex items-center gap-2">
+            {{ f|add_class:"form-checkbox h-5 w-5 text-green-600" }}
+            <span class="font-semibold text-gray-700">{{ f.label }}</span>
+        </label>
+    {% else %}
+        <label for="{{ f.id_for_label }}" class="block font-semibold mb-1">{{ f.label }}{% if f.field.required %} <span class="text-red-600">*</span>{% endif %}</label>
+        {% if f.errors %}{{ f|add_class:"input input-erreur" }}{% else %}{{ f|add_class:"input" }}{% endif %}
+    {% endif %}
+    {% if f.help_text %}<p class="text-gray-500 text-sm mt-1">{{ f.help_text }}</p>{% endif %}
     {% if f.errors %}<p class="text-red-600 text-sm mt-1">{{ f.errors|striptags }}</p>{% endif %}
 </div>

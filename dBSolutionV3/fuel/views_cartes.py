@@ -159,7 +159,33 @@ def mes_cartes(request):
         c.reste_mois = (c.plafond_mensuel - c.total_mois) if c.plafond_mensuel else None
         c.reste_jour = (c.plafond_journalier - c.total_jour) if c.plafond_journalier else None
         c.dernieres = sorted(les_ops, key=lambda o: o["date"], reverse=True)[:3]
-    return render(request, "fuel/cartes/mes_cartes.html", {"cartes": cartes, "gestion": _autorise(request.user)})
+    # Données des cartes de l'utilisateur sur le mois / l'année / la période choisis
+    from .stats_cartes import periode_demandee, statistiques
+    periode = periode_demandee(request.GET)
+    ids = {c.pk for c in cartes}
+    ops_p = _ops_cartes(request.user.societe, periode["debut"], periode["fin"], ids) if ids else []
+    ops_a = _ops_cartes(request.user.societe, *periode["precedente"], ids) if ids else []
+    stats = statistiques(ops_p, periode, ops_a)
+    return render(request, "fuel/cartes/mes_cartes.html", {
+        "cartes": cartes, "gestion": _autorise(request.user), "periode": periode, "stats": stats,
+        "modes": MODES_PERIODE(), "extra": [], "blocs": _blocs(stats),
+        "operations_periode": sorted(ops_p, key=lambda o: o["date"], reverse=True)[:50],
+    })
+
+
+def MODES_PERIODE():
+    return [("mois", _("Mois")), ("annee", _("Année")), ("libre", _("Dates"))]
+
+
+def _blocs(stats):
+    return [(_("Par énergie"), stats["energies"]), (_("Par carte"), stats["cartes"]),
+            (_("Par véhicule"), stats["vehicules"]), (_("Par station"), stats["stations"])]
+
+
+def _ops_cartes(societe, debut, fin, ids):
+    """Opérations faites avec les cartes `ids` entre deux dates."""
+    from . import totaux_energie as te
+    return [o for o in te.operations_entre(societe, debut, fin) if o.get("carte") and o["carte"].pk in ids]
 
 
 @never_cache
@@ -310,16 +336,22 @@ def _csv_rapport(r):
 def cartes_rapport(request):
     if not _autorise(request.user):
         return _refus(request)
-    aujourdhui = timezone.localdate()
-    debut = _date_param(request.GET.get("debut"), aujourdhui.replace(day=1))
-    fin = _date_param(request.GET.get("fin"), aujourdhui)
-    if fin < debut:
-        debut, fin = fin, debut
+    from .stats_cartes import periode_demandee, statistiques
+    periode = periode_demandee(request.GET)
+    debut, fin = periode["debut"], periode["fin"]
     type_carte = request.GET.get("type") if request.GET.get("type") in CarteCarburant.Type.values else ""
     r = rapport_cartes(request.user.societe, debut, fin, request.GET.get("carte") or None, type_carte or None)
-    contexte = {**r, "type_carte": type_carte, "carte_id": request.GET.get("carte") or "",
+    ids = {c.pk for c in r["cartes"]}
+    stats = statistiques(r["operations"], periode, _ops_cartes(request.user.societe, *periode["precedente"], ids))
+    carte_id = request.GET.get("carte") or ""
+    contexte = {**r, "type_carte": type_carte, "carte_id": carte_id,
                 "toutes_cartes": _cartes(request), "types": CarteCarburant.Type.choices,
-                "societe": request.user.societe, "date_export": timezone.now()}
+                "societe": request.user.societe, "date_export": timezone.now(),
+                "periode": periode, "stats": stats, "modes": MODES_PERIODE(), "blocs": _blocs(stats),
+                "extra": [("carte", carte_id), ("type", type_carte)],
+                "params_periode": [(k, v) for k, v in (("periode", periode["mode"]), ("mois", periode["mois"]),
+                                                       ("annee", periode["annee"]),
+                                                       ("debut", debut.isoformat()), ("fin", fin.isoformat()))]}
     export = request.GET.get("export")
     if export == "csv":
         return _csv_rapport(r)

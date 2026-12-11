@@ -1,0 +1,348 @@
+{% load i18n static format_numbers %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #111;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 6px;
+            color: #1e3a8a;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            color: #1e40af;
+            border-bottom: 1px solid #93c5fd;
+        }
+        .box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tag-vert {
+            background: #16a34a;
+        }
+
+        .tag-jaune {
+            background: #ca8a04;
+        }
+
+        .tag-rouge {
+            background: #dc2626;
+        }
+
+
+        .etat-vert {
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-rouge {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-bleu {
+            color: #1e40af;
+            background: #dbeafe;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-gris {
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .tag {
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        }
+
+        .tag-vert {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .tag-jaune {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .tag-rouge {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+       th,
+        td {
+            border: 1px solid #d1d5db;
+            padding: 6px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .total {
+            font-weight: bold;
+            background: #f8fafc;
+        }
+         .societe-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        .societe-informations {
+            display: table-cell;
+            width: 75%;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .societe-informations div {
+            margin-bottom: 6px;
+        }
+
+        .societe-nom {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .societe-logo {
+            display: table-cell;
+            width: 25%;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .societe-logo img {
+            max-width: 200px;
+            max-height: 200px;
+        }
+         .footer {
+            margin-top: 25px;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+
+{% if maindoeuvre.utilisateur %}
+    <div class="societe-header">
+
+        <div class="societe-informations">
+            <div class="societe-nom">
+                {{ maindoeuvre.utilisateur.nom }}
+            </div>
+
+            {% if maindoeuvre.utilisateur.adresse %}
+                <div>
+                    {{ maindoeuvre.utilisateur.adresse.rue }}
+                    {{ maindoeuvre.utilisateur.adresse.numero }}
+                    {% if maindoeuvre.utilisateur.adresse.boite %}
+                        / {{ maindoeuvre.utilisateur.adresse.boite }}
+                    {% endif %}
+                </div>
+
+                <div>
+                    {{ maindoeuvre.utilisateur.adresse.code_postal }}
+                    {{ maindoeuvre.utilisateur.adresse.ville }}
+                </div>
+            {% endif %}
+
+            {% if maindoeuvre.utilisateur.adresse.pays %}
+                <div>{{ maindoeuvre.utilisateur.adresse.pays }}
+                    {{ maindoeuvre.utilisateur.adresse.code_pays  }}
+                </div>
+            {% endif %}
+
+            {% if maindoeuvre.utilisateur.numero_tva %}
+                <div>
+                    <strong>{% trans "Numéro de TVA" %} :</strong>
+                    {{ maindoeuvre.utilisateur.numero_tva|format_tva }}
+                </div>
+            {% endif %}
+             {% if maindoeuvre.utilisateur.iban %}
+                <div>
+                    <strong>{% trans "Numéro de compte" %} :</strong>
+                    {{ maindoeuvre.utilisateur.iban|format_iban }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="societe-logo">
+            <img
+                src="{% static 'societe/' %}{{ maindoeuvre.utilisateur.societe.nom }}.png"
+                alt="{{ maindoeuvre.utilisateur.nom }}"
+            >
+        </div>
+
+    </div>
+{% endif %}
+
+
+
+<h1>{% trans "Détail de la main d'oeuvre" %}</h1>
+
+<!-- ================= INFOS GÉNÉRALES ================= -->
+
+<div class="box">
+
+    <div class="grid">
+
+        <div>
+            <span class="label">{% trans "Date" %} :</span>
+            {{ maindoeuvre.date|date:"d/m/Y H:i" }}
+        </div>
+
+        <div>
+            <span class="label">{% trans "Technicien" %} :</span>
+            {{ maindoeuvre.utilisateur }}
+        </div>
+
+        <div>
+            <span class="label">{% trans "Société" %} :</span>
+            {{ maindoeuvre.societe }}
+        </div>
+
+        <div>
+            <span class="label">{% trans "Véhicule" %} :</span>
+            {{ maindoeuvre.voiture_exemplaire|default:"-" }}
+        </div>
+
+        <div>
+            <span class="label">{% trans "Immatriculation" %} :</span>
+            {{ maindoeuvre.voiture_exemplaire.immatriculation|default:"-" }}
+        </div>
+
+        <div>
+            <span class="label">{% trans "Kilométrage de l'intervention" %} :</span>
+            {% if maindoeuvre.kilometres_chassis %}{{ maindoeuvre.kilometres_chassis|milliers }} km{% else %}-{% endif %}
+        </div>
+
+        {% if intervention_libelle %}
+        <div>
+            <span class="label">{% trans "Intervention" %} :</span>
+            {{ intervention_libelle }}
+        </div>
+        {% endif %}
+
+
+    </div>
+
+</div>
+
+<!-- ================= ETAT DES PIÈCES ================= -->
+
+
+<!-- ================= MAIN D'OEUVRE ================= -->
+
+<h2>{% trans "Main d'oeuvre" %}</h2>
+
+<div class="box">
+
+    <div class="grid">
+
+        <p>
+                <strong>{% trans "Date de l'intervention" %} :</strong>
+                {{ maindoeuvre.date|date:"d/m/Y" }}
+            </p>
+
+            <p>
+                <strong>{% trans "Temps" %} :</strong>
+                {{ maindoeuvre.temps_display }}
+            </p>
+
+            <p>
+                <strong>{% trans "Coût interne" %} :</strong>
+                {{ maindoeuvre.cout_interne_display }}
+            </p>
+
+
+
+    </div>
+
+</div>
+
+<!-- ================= PIÈCES À REMPLACER ================= -->
+
+<!-- ================= REMARQUES ================= -->
+
+<h2>{% trans "Remarques" %}</h2>
+
+<div class="box">
+
+    {{ maindoeuvre.remarques|default:"-" }}
+
+</div>
+
+</body>
+</html>

@@ -498,6 +498,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     # Utilisateur courant (émetteur des notifications internes)
     "notifications.middleware.UtilisateurCourantMiddleware",
+    # Mode multi-mécaniciens : lignes « multi_mec-* » des formulaires d'intervention (maindoeuvre/multi.py)
+    "maindoeuvre.multi.MultiMecaniciensMiddleware",
 
     # Ces middlewares nécessitent request.user et messages.
     "dBSolutionV3.middleware.tenant_required.TenantRequiredMiddleware",

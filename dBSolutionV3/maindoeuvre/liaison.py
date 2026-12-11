@@ -89,6 +89,9 @@ def _apres_sauvegarde_intervention(sender, instance, **kwargs):
         return
     try:
         synchroniser(instance.main_oeuvre, instance)
+        # Mode multi-mécaniciens (si la fiche n'a pas été réenregistrée pendant la requête)
+        from .multi import appliquer_attente
+        appliquer_attente(instance.main_oeuvre)
     except Exception:
         # ne jamais bloquer l'enregistrement d'une intervention
         pass

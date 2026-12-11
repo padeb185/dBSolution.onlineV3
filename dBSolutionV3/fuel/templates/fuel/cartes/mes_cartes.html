@@ -37,6 +37,25 @@
     {% endfor %}
     </div>
 
+    {% if cartes %}
+    <h2 class="text-xl font-bold mt-8 mb-3">{% trans "Données de mes cartes" %}</h2>
+    {% include "fuel/cartes/_periode_stats.html" %}
+    <div class="bg-white shadow-md rounded-lg p-4 overflow-x-auto">
+        <h3 class="font-semibold mb-2">{% trans "Transactions de la période" %}</h3>
+        <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-600 border-b"><th class="py-1">{% trans "Date" %}</th><th class="py-1">{% trans "Carte" %}</th><th class="py-1">{% trans "Énergie" %}</th><th class="py-1">{% trans "Véhicule" %}</th><th class="py-1">{% trans "Station" %}</th><th class="py-1 text-right">{% trans "Quantité" %}</th><th class="py-1 text-right">{% trans "TVAC" %}</th></tr></thead>
+            <tbody>
+            {% for o in operations_periode %}
+            <tr class="border-b"><td class="py-1 whitespace-nowrap">{{ o.date|date:"d/m/Y" }}</td><td class="py-1">{{ o.carte.nom }}</td><td class="py-1">{{ o.categorie_label }}</td><td class="py-1 whitespace-nowrap">{{ o.immatriculation }}</td><td class="py-1">{{ o.station|default:"—" }}</td><td class="py-1 text-right whitespace-nowrap">{{ o.quantite|floatformat:"-2g" }} {{ o.unite }}</td><td class="py-1 text-right whitespace-nowrap">{{ o.ttc|floatformat:"2g" }} €</td></tr>
+            {% empty %}
+            <tr><td colspan="7" class="py-3 text-gray-500">{% trans "Aucune transaction sur la période." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if operations_periode|length == 50 %}<p class="text-xs text-gray-500 mt-2">{% trans "50 dernières transactions affichées." %}</p>{% endif %}
+    </div>
+    {% endif %}
+
     {% if gestion %}
     <a href="{% url 'fuel:cartes_liste' %}" class="block w-full bg-gray-200 hover:bg-gray-300 px-5 py-3 rounded font-semibold text-center mt-6">{% trans "Gestion des cartes" %}</a>
     {% endif %}

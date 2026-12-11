@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Contrat et conditions générales de vente" %}{% endblock %}
+{% block content %}
+{% include "licence/contrat/_style_contrat.html" %}
+<br>
+<div class="p-6 max-w-4xl mx-auto">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <h1 class="text-2xl font-bold">{% trans "Contrat et conditions générales de vente" %}</h1>
+        <a href="{% url 'licence:page' %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold">← {% trans "Licence" %}</a>
+    </div>
+    {% include "partials/messages.html" %}
+    {% if not contrat %}
+        <p class="text-gray-500">{% trans "Aucun contrat n'est publié pour le moment." %}</p>
+    {% else %}
+        {% if acceptation %}
+        <div class="bg-green-50 border border-green-300 rounded p-3 mb-4 text-sm">
+            ✔ {% blocktrans with v=contrat.version date=acceptation.date|date:"d/m/Y H:i" nom=acceptation.utilisateur_nom %}Version {{ v }} acceptée le {{ date }} par {{ nom }}.{% endblocktrans %}
+            <a href="{% url 'licence:contrat_pdf' %}" target="_blank" class="text-purple-700 underline ml-2">{% trans "Télécharger la copie (PDF)" %}</a>
+        </div>
+        {% else %}
+        <div class="bg-yellow-50 border border-yellow-300 rounded p-3 mb-4 text-sm">{% trans "Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour payer ou renouveler la licence." %}</div>
+        {% endif %}
+
+        <article class="bg-white shadow rounded-lg p-8 texte-contrat">{{ corps }}</article>
+
+        {% if not acceptation %}
+            {% if peut_accepter %}
+            <form method="post" class="bg-white shadow rounded-lg p-6 mt-6">
+                {% csrf_token %}
+                <input type="hidden" name="suite" value="{{ suite }}">
+                <label class="flex items-start gap-3">
+                    <input type="checkbox" name="accepte" value="1" required class="h-5 w-5 mt-1">
+                    <span>{% blocktrans with nom=societe.nom %}J'ai lu le contrat et les conditions générales de vente, et je les accepte au nom de {{ nom }}, que je suis habilité(e) à représenter.{% endblocktrans %}</span>
+                </label>
+                <button type="submit" class="w-full mt-4 bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold">{% trans "Accepter le contrat" %}</button>
+            </form>
+            {% else %}
+            <p class="mt-4 text-sm text-gray-600">{% trans "Seul un membre de la direction peut accepter le contrat." %}</p>
+            {% endif %}
+        {% endif %}
+        <a href="{% url 'licence:contrat_pdf' %}" target="_blank" class="block text-center mt-4 text-purple-700 underline">{% trans "Version PDF" %}</a>
+    {% endif %}
+</div>
+{% endblock %}

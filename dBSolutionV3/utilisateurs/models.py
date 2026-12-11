@@ -552,6 +552,29 @@ class SituationFamiliale(models.TextChoices):
     MARIE_UN_REVENU = "marie_un_revenu", _("Marié / cohabitant légal – conjoint sans revenus")
 
 
+class PorteJobPlus(models.TextChoices):
+    QUATRE = "4", _("Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)")
+    DOUZE = "12", _("Inscrit au Forem depuis au moins 12 mois")
+    VINGT_QUATRE = "24", _("Inscrit au Forem depuis au moins 24 mois")
+    APTITUDE = "aptitude", _("Aptitude réduite au travail")
+
+
+class DiplomeTravailleur(models.TextChoices):
+    AUCUN = "aucun", _("Sans diplôme / CEB")
+    CESI = "cesi", _("Max. CESI (secondaire inférieur)")
+    CESS = "cess", _("Max. CESS (secondaire supérieur)")
+    SUPERIEUR = "superieur", _("Enseignement supérieur")
+
+
+class AideTransitoire(models.TextChoices):
+    IMPULSION_25 = "impulsion_25", _("Impulsion -25 ans")
+    IMPULSION_12 = "impulsion_12", _("Impulsion 12 mois +")
+    SESAM = "sesam", _("SESAM")
+    TREMPLIN = "tremplin", _("Tremplin 24 mois +")
+    APE = "ape", _("APE")
+    AUTRE = "autre", _("Autre aide régionale")
+
+
 class PaieUtilisateur(models.Model):
     utilisateur = models.ForeignKey(
         Utilisateur,
@@ -822,8 +845,79 @@ class PaieUtilisateur(models.Model):
 
     reduction_groupe_cible = models.DecimalField(
         max_digits=10, decimal_places=2, default=0,
-        verbose_name=_("Réduction groupe-cible (montant mensuel)"),
-        help_text=_("Ex. premiers engagements, travailleurs âgés… selon votre région / ONSS."),
+        verbose_name=_("Réduction groupe-cible – saisie manuelle (montant mensuel)"),
+        help_text=_("Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs âgés). "
+                    "Un montant saisi remplace le calcul."),
+    )
+
+    # -------------------------
+    # AIDES À L'EMPLOI (fédéral + Wallonie)
+    # -------------------------
+    date_entree_service = models.DateField(
+        blank=True, null=True, verbose_name=_("Date d'entrée en service"),
+        help_text=_("Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre date n'est saisie."),
+    )
+    premiers_engagements_rang = models.PositiveSmallIntegerField(
+        default=0, validators=[MaxValueValidator(5)],
+        verbose_name=_("Premiers engagements : rang du travailleur (1 à 5, 0 = non)"),
+        help_text=_("Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de durée ; "
+                    "2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le 01/07/2026)."),
+    )
+    premiers_engagements_debut = models.DateField(
+        blank=True, null=True, verbose_name=_("Premiers engagements : début du droit"),
+    )
+    aide_ages_active = models.BooleanField(
+        default=False, verbose_name=_("Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"),
+        help_text=_("Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par trimestre, "
+                    "salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029. Date de naissance requise."),
+    )
+    job_plus_porte = models.CharField(
+        max_length=10, choices=PorteJobPlus.choices, blank=True, default="",
+        verbose_name=_("Incitant Job Plus : porte d'entrée"),
+        help_text=_("Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200 € si moins de "
+                    "20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur domicilié en Wallonie."),
+    )
+    job_plus_diplome = models.CharField(
+        max_length=10, choices=DiplomeTravailleur.choices, blank=True, default="",
+        verbose_name=_("Diplôme du travailleur"),
+    )
+    job_plus_debut = models.DateField(
+        blank=True, null=True, verbose_name=_("Incitant Job Plus : début de l'aide"),
+    )
+    entreprise_moins_20_etp = models.BooleanField(
+        default=False, verbose_name=_("Entreprise de moins de 20 ETP (majoration Job Plus)"),
+    )
+    aide_transitoire_type = models.CharField(
+        max_length=15, choices=AideTransitoire.choices, blank=True, default="",
+        verbose_name=_("Ancienne aide wallonne en cours"),
+        help_text=_("Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : "
+                    "au plus tard jusqu'au 31/12/2029."),
+    )
+    aide_transitoire_montant = models.DecimalField(
+        max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)],
+        verbose_name=_("Ancienne aide : montant mensuel"),
+        help_text=_("Montant de la décision du Forem (allocation de travail ou subside)."),
+    )
+    aide_transitoire_fin = models.DateField(
+        blank=True, null=True, verbose_name=_("Ancienne aide : date de fin"),
+    )
+    # Résultats
+    reduction_groupe_cible_appliquee = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True,
+        verbose_name=_("Réduction groupe-cible appliquée (mensuelle)"),
+    )
+    reduction_groupe_cible_source = models.CharField(max_length=20, blank=True, default="", editable=False)
+    aide_job_plus = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True,
+        verbose_name=_("Incitant Job Plus du mois (prime Forem)"),
+    )
+    aides_emploi_total = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True,
+        verbose_name=_("Aides à recevoir (Job Plus + anciennes aides)"),
+    )
+    cout_net_apres_aides = models.DecimalField(
+        max_digits=12, decimal_places=2, blank=True, null=True,
+        verbose_name=_("Coût employeur net après aides"),
     )
 
     # -------------------------
@@ -1344,7 +1438,8 @@ class PaieUtilisateur(models.Model):
                 cotisations_prises_en_charge=self.dirigeant_cotisations_prises_en_charge,
             )
 
-        return calculer_paie(
+        aides = self._aides_emploi(date_paie)
+        r = calculer_paie(
             self.salaire_brut_mensuel,
             statut=self.statut_travailleur,
             taux_patronal=self.taux_charges_patronales,
@@ -1362,11 +1457,104 @@ class PaieUtilisateur(models.Model):
             voiture=voiture,
             date_paie=date_paie,
             double_pecule=self.double_pecule_ce_mois,
-            reduction_groupe_cible=self.reduction_groupe_cible,
+            reduction_groupe_cible=aides["reduction_groupe_cible"],
             treizieme_mois=self.parametres_treizieme_mois(),
             conges_jours_pris=self.conges_jours_pris,
             conges_jours_droit=self.conges_jours_droit,
         )
+        r["aides"] = aides
+        return r
+
+    def _aides_emploi(self, date_paie):
+        """Aides à l'emploi du mois (premiers engagements, travailleurs âgés, Job Plus, anciennes aides wallonnes)."""
+        from decimal import Decimal
+        from .aides_emploi_belgique import calculer_aides
+        z = Decimal("0")
+        fraction = (Decimal(self.regime_travail or 100) / 100) or Decimal("1")
+        brut = Decimal(self.salaire_brut_mensuel or 0)
+        if self.heures_supplementaires and self.salaire_brut_heure:
+            brut += (Decimal(self.heures_supplementaires) * Decimal(self.salaire_brut_heure)
+                     * (1 + Decimal(self.majoration_heures_sup or 50) / 100))
+        if self.statut_travailleur == "ouvrier":
+            brut *= Decimal("1.08")
+        naissance = getattr(self.utilisateur, "date_naissance", None) if self.utilisateur_id else None
+        entree = self.date_entree_service
+        return calculer_aides(
+            date_paie, fraction=fraction, brut_mensuel_onss=brut, naissance=naissance,
+            pe_rang=self.premiers_engagements_rang, pe_debut=self.premiers_engagements_debut or entree,
+            ages_active=self.aide_ages_active,
+            job_plus_porte=self.job_plus_porte, job_plus_debut=self.job_plus_debut or entree,
+            diplome=self.job_plus_diplome, moins_20_etp=self.entreprise_moins_20_etp,
+            transitoire_montant=self.aide_transitoire_montant if self.aide_transitoire_type else z,
+            transitoire_fin=self.aide_transitoire_fin,
+            reduction_manuelle=self.reduction_groupe_cible,
+        )
+
+    def _enregistrer_aides(self, r):
+        """Résultats des aides à l'emploi (Belgique, travailleur salarié)."""
+        from decimal import Decimal
+        aides = (r or {}).get("aides")
+        if not aides:
+            self.reduction_groupe_cible_appliquee = self.aide_job_plus = self.aides_emploi_total = None
+            self.reduction_groupe_cible_source = ""
+            self.cout_net_apres_aides = self.salaire_total
+            return
+        self.reduction_groupe_cible_appliquee = r.get("reduction_groupe_cible") or Decimal("0")
+        self.reduction_groupe_cible_source = aides["source_rgc"] if self.reduction_groupe_cible_appliquee else ""
+        self.aide_job_plus = aides["job_plus"] or None
+        self.aides_emploi_total = aides["total_aides"] or None
+        self.cout_net_apres_aides = ((self.salaire_total or Decimal("0")) - aides["total_aides"]).quantize(Decimal("0.01"))
+
+    @property
+    def aides_emploi_alertes(self):
+        """Messages sur les aides à l'emploi (conditions non remplies, fin proche…)."""
+        from datetime import date
+        from .aides_emploi_belgique import FIN_TRANSITOIRE, job_plus
+        alertes = []
+        if self.pays_paie != "BE" or self.statut_travailleur == "dirigeant":
+            return alertes
+        try:
+            date_paie = date(int(self.annee), int(self.mois), 1)
+        except (TypeError, ValueError):
+            return alertes
+        naissance = getattr(self.utilisateur, "date_naissance", None) if self.utilisateur_id else None
+        if self.job_plus_porte:
+            debut = self.job_plus_debut or self.date_entree_service
+            if not debut:
+                alertes.append(_("Job Plus : indiquez la date d'entrée en service ou le début de l'aide."))
+            else:
+                fraction = (Decimal(self.regime_travail or 100) / 100) or Decimal("1")
+                info = job_plus(self.job_plus_porte, debut, date_paie, naissance, self.job_plus_diplome,
+                                self.entreprise_moins_20_etp, fraction)
+                if info:
+                    alertes += {
+                        "avant_reforme": [_("Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit.")],
+                        "conditions": [_("Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte d'entrée "
+                                         "(date de naissance et diplôme requis).")],
+                        "mi_temps": [_("Job Plus : le travailleur doit être occupé au moins à mi-temps.")],
+                        "hors_periode": [_("Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois).")
+                                         % {"d": info["duree"]}],
+                    }.get(info["alerte"], [])
+                    if info["mensuel"] and info["mois_restants"] <= 2:
+                        alertes.append(_("Job Plus : fin de l'aide le %(fin)s.") % {"fin": info["fin"].strftime("%d/%m/%Y")})
+        if self.aide_ages_active and not naissance:
+            alertes.append(_("Travailleurs âgés : la date de naissance du travailleur est requise."))
+        if (self.premiers_engagements_rang and not (self.premiers_engagements_debut or self.date_entree_service)):
+            alertes.append(_("Premiers engagements : indiquez la date d'entrée en service ou le début du droit."))
+        if self.aide_transitoire_type and date_paie > FIN_TRANSITOIRE:
+            alertes.append(_("Les anciennes aides wallonnes ont pris fin le 31/12/2029."))
+        return alertes
+
+    @property
+    def reduction_groupe_cible_libelle(self):
+        src = self.reduction_groupe_cible_source or ""
+        if src == "manuelle":
+            return _("saisie manuelle")
+        if src.startswith("pe"):
+            return _("Premiers engagements – travailleur n° %(n)s") % {"n": src[2:]}
+        if src.startswith("ages"):
+            return _("Travailleurs âgés (Wallonie) – %(age)s ans") % {"age": src[4:]}
+        return ""
 
     def parametres_treizieme_mois(self):
         """{"reference", "mois"} si la prime de fin d'année est payée ce mois, sinon None."""
@@ -1479,6 +1667,7 @@ class PaieUtilisateur(models.Model):
         self.salaire_total = (
             r["brut_employeur"] + (self.conges_payes or Decimal("0"))
         ).quantize(Decimal("0.01"))
+        self._enregistrer_aides(r)
         return r
 
     # Salaire horaire minimum légal par pays (le taux horaire saisi ne peut pas être inférieur)
@@ -1967,6 +2156,7 @@ class PaieUtilisateur(models.Model):
             } if self.dirigeant_bonus_brut else None,
             cotisations_independant=(self.dirigeant_cotisations_sociales or z)
             if self.statut_travailleur == "dirigeant" and self.dirigeant_cotisations_prises_en_charge else z,
+            aides_emploi=self.aides_emploi_total or z,
         )
 
     def ecritures_comptables_nationales(self, avec_paiement=True):

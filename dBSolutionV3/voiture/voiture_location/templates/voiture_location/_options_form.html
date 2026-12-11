@@ -30,6 +30,7 @@
         <div><label class="{{ C }}">{% trans "Quantité" %}</label>{{ f.quantite }}{% for e in f.quantite.errors %}<p class="text-red-600 text-xs">{{ e }}</p>{% endfor %}</div>
         <div><label class="{{ C }}">{% trans "Prix unitaire TVAC (€)" %}</label>{{ f.prix_unitaire }}{% for e in f.prix_unitaire.errors %}<p class="text-red-600 text-xs">{{ e }}</p>{% endfor %}</div>
         <div class="sm:col-span-2"><label class="{{ C }}">{% trans "N° de l'appareil" %}</label>{{ f.numero_appareil }}</div>
+        <div><label class="{{ C }}" title="{% trans 'Montant facturé au client si le matériel n’est pas rendu (par appareil).' %}">{% trans "Valeur de remplacement TVAC (€)" %}</label>{{ f.valeur_remplacement }}</div>
         <div class="sm:col-span-2"><label class="{{ C }}">{% trans "Remarque" %}</label>{{ f.remarque }}</div>
         <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 text-sm">{{ f.rendu }} {% trans "Matériel rendu" %}</label></div>
     </div>
@@ -51,6 +52,7 @@
         <div><label class="{{ C }}">{% trans "Quantité" %}</label>{{ options_fs.empty_form.quantite }}</div>
         <div><label class="{{ C }}">{% trans "Prix unitaire TVAC (€)" %}</label>{{ options_fs.empty_form.prix_unitaire }}</div>
         <div class="sm:col-span-2"><label class="{{ C }}">{% trans "N° de l'appareil" %}</label>{{ options_fs.empty_form.numero_appareil }}</div>
+        <div><label class="{{ C }}" title="{% trans 'Montant facturé au client si le matériel n’est pas rendu (par appareil).' %}">{% trans "Valeur de remplacement TVAC (€)" %}</label>{{ options_fs.empty_form.valeur_remplacement }}</div>
         <div class="sm:col-span-2"><label class="{{ C }}">{% trans "Remarque" %}</label>{{ options_fs.empty_form.remarque }}</div>
         <div class="flex items-end pb-2"><label class="inline-flex items-center gap-2 text-sm">{{ options_fs.empty_form.rendu }} {% trans "Matériel rendu" %}</label></div>
     </div>

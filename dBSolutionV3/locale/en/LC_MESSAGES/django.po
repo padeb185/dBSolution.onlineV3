@@ -94368,6 +94368,803 @@ msgstr ""
 "Pricing, price per company, payment dates, payments received, invoices and "
 "reminders."
 
+msgid "vs période précédente"
+msgstr "vs previous period"
+
+msgid "Moyenne par transaction"
+msgstr "Average per transaction"
+
+msgid "Moyenne par jour"
+msgstr "Average per day"
+
+msgid "Quantités et prix moyen"
+msgstr "Quantities and average price"
+
+#, python-format
+msgid "Statistiques – %(p)s"
+msgstr "Statistics – %(p)s"
+
+msgid "Données de mes cartes"
+msgstr "My cards data"
+
+msgid "Transactions de la période"
+msgstr "Transactions in the period"
+
+msgid "Aucune transaction sur la période."
+msgstr "No transaction in the period."
+
+msgid "50 dernières transactions affichées."
+msgstr "Last 50 transactions shown."
+
+msgid "Station non renseignée"
+msgstr "Station not specified"
+
+msgid "Sans carte"
+msgstr "Without card"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Par carte"
+msgstr "By card"
+
+msgid "Par station"
+msgstr "By station"
+
+msgid "Matériel prêté (caméra, radio, chrono…)"
+msgstr "Loaned equipment (camera, radio, timer…)"
+
+msgid "Matériel prêté"
+msgstr "Loaned equipment"
+
+msgid "Dommage créé au retour du matériel prêté (endommagé ou manquant)."
+msgstr ""
+"Damage created when the loaned equipment was returned (damaged or missing)."
+
+msgid "Rendu en bon état"
+msgstr "Returned in good condition"
+
+msgid "Rendu endommagé"
+msgstr "Returned damaged"
+
+msgid "Non rendu / manquant"
+msgstr "Not returned / missing"
+
+msgid "État au retour"
+msgstr "Condition on return"
+
+msgid "Récupéré le"
+msgstr "Collected on"
+
+msgid "Récupéré par"
+msgstr "Collected by"
+
+msgid "Valeur de remplacement TVAC (€)"
+msgstr "Replacement value incl. VAT (€)"
+
+msgid ""
+"Montant facturé au client si le matériel n'est pas rendu (par appareil)."
+msgstr ""
+"Amount charged to the customer if the equipment is not returned (per "
+"device)."
+
+msgid ""
+"Montant facturé au client si le matériel n’est pas rendu (par appareil)."
+msgstr ""
+"Amount charged to the customer if the equipment is not returned (per "
+"device)."
+
+msgid "Retour du matériel prêté"
+msgstr "Return of loaned equipment"
+
+msgid "État inconnu."
+msgstr "Unknown condition."
+
+#, python-format
+msgid "Matériel manquant : %(m)s"
+msgstr "Missing equipment: %(m)s"
+
+#, python-format
+msgid "Matériel endommagé : %(m)s"
+msgstr "Damaged equipment: %(m)s"
+
+#, python-format
+msgid "Retour du matériel « %(m)s » enregistré."
+msgstr "Return of “%(m)s” recorded."
+
+#, python-format
+msgid "%(n)s matériel(s) récupéré(s) en bon état."
+msgstr "%(n)s item(s) collected in good condition."
+
+#, python-format
+msgid "Matériel prêté pas encore récupéré : %(liste)s."
+msgstr "Loaned equipment not yet collected: %(liste)s."
+
+msgid "Récupération du matériel prêté"
+msgstr "Collection of loaned equipment"
+
+msgid "Tout récupéré en bon état"
+msgstr "All collected in good condition"
+
+msgid "Matériel"
+msgstr "Equipment"
+
+msgid "— pas encore récupéré"
+msgstr "— not yet collected"
+
+msgid "Montant €"
+msgstr "Amount €"
+
+msgid ""
+"Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement."
+msgstr "Damaged: repair cost. Missing: empty = replacement value."
+
+#, python-format
+msgid "Valeur de remplacement : %(v)s € par appareil"
+msgstr "Replacement value: €%(v)s per device"
+
+msgid ""
+"Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté"
+" » est ajouté aux réparations ci-dessous, retenu sur la caution et "
+"facturable au client."
+msgstr ""
+"Damaged or missing equipment with an amount: a “Loaned equipment” damage is "
+"added to the repairs below, deducted from the deposit and chargeable to the "
+"customer."
+
+msgid ""
+"Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)"
+msgstr ""
+"Registered with Forem for at least 4 months (under 25 or 57+, max. upper "
+"secondary)"
+
+msgid "Inscrit au Forem depuis au moins 12 mois"
+msgstr "Registered with Forem for at least 12 months"
+
+msgid "Inscrit au Forem depuis au moins 24 mois"
+msgstr "Registered with Forem for at least 24 months"
+
+msgid "Aptitude réduite au travail"
+msgstr "Reduced work capacity"
+
+msgid "Sans diplôme / CEB"
+msgstr "No diploma / primary certificate"
+
+msgid "Max. CESI (secondaire inférieur)"
+msgstr "Max. lower secondary (CESI)"
+
+msgid "Max. CESS (secondaire supérieur)"
+msgstr "Max. upper secondary (CESS)"
+
+msgid "Enseignement supérieur"
+msgstr "Higher education"
+
+msgid "Impulsion -25 ans"
+msgstr "Impulsion under 25"
+
+msgid "Impulsion 12 mois +"
+msgstr "Impulsion 12 months+"
+
+msgid "SESAM"
+msgstr "SESAM"
+
+msgid "Tremplin 24 mois +"
+msgstr "Tremplin 24 months+"
+
+msgid "APE"
+msgstr "APE"
+
+msgid "Autre aide régionale"
+msgstr "Other regional aid"
+
+msgid "Réduction groupe-cible – saisie manuelle (montant mensuel)"
+msgstr "Target-group reduction – manual entry (monthly amount)"
+
+msgid ""
+"Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs "
+"âgés). Un montant saisi remplace le calcul."
+msgstr ""
+"Leave at 0 for automatic calculation (first hires, older workers). An "
+"entered amount replaces the calculation."
+
+msgid "Date d'entrée en service"
+msgstr "Start date of employment"
+
+msgid ""
+"Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre "
+"date n'est saisie."
+msgstr ""
+"Start of the employment aids (first hires, Job Plus) if no other date is "
+"entered."
+
+msgid "Premiers engagements : rang du travailleur (1 à 5, 0 = non)"
+msgstr "First hires: worker's rank (1 to 5, 0 = no)"
+
+msgid ""
+"Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de "
+"durée ; 2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le "
+"01/07/2026)."
+msgstr ""
+"Federal NSSO reduction: 1st worker €2,000/quarter with no time limit; 2nd to"
+" 5th: €1,000/quarter for 12 quarters (since 01/07/2026)."
+
+msgid "Premiers engagements : début du droit"
+msgstr "First hires: start of entitlement"
+
+msgid ""
+"Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"
+msgstr "Older workers reduction (Impulsion 57+) activated before 01/07/2026"
+
+msgid ""
+"Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par "
+"trimestre, salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029."
+" Date de naissance requise."
+msgstr ""
+"Wallonia: €400 (age 57), €1,000 (58–64), €1,500 (65+) per quarter, quarterly"
+" salary < €13,500, until 31/12/2029 at the latest. Date of birth required."
+
+msgid "Incitant Job Plus : porte d'entrée"
+msgstr "Job Plus incentive: entry route"
+
+msgid ""
+"Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200"
+" € si moins de 20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur "
+"domicilié en Wallonie."
+msgstr ""
+"Wallonia, hires since 01/07/2026: €1,000/month full-time (+ €200 if fewer "
+"than 20 FTE), 12 to 36 months, at least half-time. Worker resident in "
+"Wallonia."
+
+msgid "Diplôme du travailleur"
+msgstr "Worker's diploma"
+
+msgid "Incitant Job Plus : début de l'aide"
+msgstr "Job Plus incentive: start of the aid"
+
+msgid "Entreprise de moins de 20 ETP (majoration Job Plus)"
+msgstr "Company with fewer than 20 FTE (Job Plus supplement)"
+
+msgid "Ancienne aide wallonne en cours"
+msgstr "Ongoing former Walloon aid"
+
+msgid ""
+"Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : au "
+"plus tard jusqu'au 31/12/2029."
+msgstr ""
+"Aids activated before 01/07/2026 (Impulsion, SESAM, Tremplin, APE…): until "
+"31/12/2029 at the latest."
+
+msgid "Ancienne aide : montant mensuel"
+msgstr "Former aid: monthly amount"
+
+msgid "Montant de la décision du Forem (allocation de travail ou subside)."
+msgstr "Amount from the Forem decision (work allowance or subsidy)."
+
+msgid "Ancienne aide : date de fin"
+msgstr "Former aid: end date"
+
+msgid "Réduction groupe-cible appliquée (mensuelle)"
+msgstr "Target-group reduction applied (monthly)"
+
+msgid "Incitant Job Plus du mois (prime Forem)"
+msgstr "Job Plus incentive for the month (Forem premium)"
+
+msgid "Aides à recevoir (Job Plus + anciennes aides)"
+msgstr "Aids receivable (Job Plus + former aids)"
+
+msgid "Coût employeur net après aides"
+msgstr "Net employer cost after aids"
+
+msgid "Job Plus : indiquez la date d'entrée en service ou le début de l'aide."
+msgstr "Job Plus: enter the start date of employment or of the aid."
+
+msgid ""
+"Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit."
+msgstr "Job Plus: only hires from 01/07/2026 are eligible."
+
+msgid ""
+"Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte "
+"d'entrée (date de naissance et diplôme requis)."
+msgstr ""
+"Job Plus: age or diploma conditions not met for this entry route (date of "
+"birth and diploma required)."
+
+msgid "Job Plus : le travailleur doit être occupé au moins à mi-temps."
+msgstr "Job Plus: the worker must be employed at least half-time."
+
+#, python-format
+msgid "Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois)."
+msgstr "Job Plus: this month is outside the aid period (%(d)s months)."
+
+#, python-format
+msgid "Job Plus : fin de l'aide le %(fin)s."
+msgstr "Job Plus: aid ends on %(fin)s."
+
+msgid "Travailleurs âgés : la date de naissance du travailleur est requise."
+msgstr "Older workers: the worker's date of birth is required."
+
+msgid ""
+"Premiers engagements : indiquez la date d'entrée en service ou le début du "
+"droit."
+msgstr ""
+"First hires: enter the start date of employment or of the entitlement."
+
+msgid "Les anciennes aides wallonnes ont pris fin le 31/12/2029."
+msgstr "The former Walloon aids ended on 31/12/2029."
+
+msgid "saisie manuelle"
+msgstr "manual entry"
+
+#, python-format
+msgid "Premiers engagements – travailleur n° %(n)s"
+msgstr "First hires – worker no. %(n)s"
+
+#, python-format
+msgid "Travailleurs âgés (Wallonie) – %(age)s ans"
+msgstr "Older workers (Wallonia) – age %(age)s"
+
+msgid "Aides à l'emploi (ONSS et Wallonie)"
+msgstr "Employment aids (NSSO and Wallonia)"
+
+msgid "Réduction groupe-cible"
+msgstr "Target-group reduction"
+
+msgid "Créances diverses – aides à l'emploi à recevoir (Forem)"
+msgstr "Other receivables – employment aids receivable (Forem)"
+
+msgid "Subsides d'exploitation et montants compensatoires"
+msgstr "Operating subsidies and compensatory amounts"
+
+msgid "Aides à l'emploi à recevoir (Job Plus / Forem)"
+msgstr "Employment aids receivable (Job Plus / Forem)"
+
+msgid "Aides à l'emploi (subside d'exploitation)"
+msgstr "Employment aids (operating subsidy)"
+
+msgid "Cotisation spéciale (CSSS)"
+msgstr "Special contribution (CSSS)"
+
+msgid "après aides"
+msgstr "after aids"
+
+msgid "Aides à l'emploi à recevoir"
+msgstr "Employment aids receivable"
+
+msgid "Navigation des paies"
+msgstr "Payroll navigation"
+
+msgid "Panneau des paies"
+msgstr "Payroll panel"
+
+msgid "Type de paiement"
+msgstr "Payment type"
+
+msgid "Payer le pécule de sortie"
+msgstr "Pay the leaving holiday pay"
+
+msgid ""
+"Autre paiement : encodez les montants vous-même (pas de proposition "
+"automatique)."
+msgstr "Other payment: enter the amounts yourself (no automatic proposal)."
+
+msgid ""
+"Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. "
+"Manetons et tourillons : voir le schéma des sections 1 et 2."
+msgstr ""
+"Cylinder liners: axis A = along the crankshaft axis, axis B = perpendicular."
+" Crankpins and main journals: see the diagram of sections 1 and 2."
+
+msgid ""
+"Plan de mesure côté distribution (avant), à environ ¼ de la largeur de la "
+"portée"
+msgstr ""
+"Measuring plane on the timing side (front), about ¼ of the journal width in"
+
+msgid ""
+"Plan de mesure côté volant (arrière), à environ ¼ de la largeur de la portée"
+msgstr ""
+"Measuring plane on the flywheel side (rear), about ¼ of the journal width in"
+
+msgid "côté distribution"
+msgstr "timing side"
+
+msgid "côté volant"
+msgstr "flywheel side"
+
+msgid "Sections 1 et 2, axes A et B d’un maneton ou d’un tourillon"
+msgstr "Sections 1 and 2, axes A and B of a crankpin or main journal"
+
+msgid "trou de graissage"
+msgstr "oil hole"
+
+msgid "vue en bout"
+msgstr "end view"
+
+msgid "Section 1 / section 2"
+msgstr "Section 1 / section 2"
+
+msgid ""
+"deux plans de mesure sur la longueur de la portée, à environ ¼ de la largeur"
+" depuis chaque bord, en dehors des congés de raccordement et du trou de "
+"graissage. Section 1 côté distribution (avant du moteur), section 2 côté "
+"volant."
+msgstr ""
+"two measuring planes along the journal, about ¼ of the width in from each "
+"edge, away from the fillet radii and the oil hole. Section 1 on the timing "
+"side (front of the engine), section 2 on the flywheel side."
+
+msgid "Axe A / axe B"
+msgstr "Axis A / axis B"
+
+msgid ""
+"dans chaque section, deux diamètres à 90° : A dans le plan du bras de "
+"manivelle (maneton au point mort haut), B perpendiculaire."
+msgstr ""
+"in each section, two diameters at 90°: A in the plane of the crank throw "
+"(crankpin at top dead centre), B perpendicular."
+
+msgid "écart entre A et B dans une même section (le plus grand des deux)."
+msgstr ""
+"difference between A and B in the same section (the larger of the two)."
+
+msgid ""
+"écart entre la section 1 et la section 2 sur un même axe (le plus grand des "
+"deux)."
+msgstr ""
+"difference between section 1 and section 2 on the same axis (the larger of "
+"the two)."
+
+msgid ""
+"# titre, ## article, - liste, **gras**. Variables : {{client_nom}}, "
+"{{fournisseur_nom}}… (liste sous le texte)."
+msgstr ""
+"# title, ## article, - list, **bold**. Variables: {{client_nom}}, "
+"{{fournisseur_nom}}… (list below the text)."
+
+#, python-format
+msgid "Acceptation de la version %(v)s par les sociétés"
+msgstr "Acceptance of version %(v)s by the companies"
+
+msgid "Acceptation du contrat"
+msgstr "Contract acceptance"
+
+msgid "Acceptation électronique"
+msgstr "Electronic acceptance"
+
+msgid "Acceptations"
+msgstr "Acceptances"
+
+msgid "Acceptations de cette version"
+msgstr "Acceptances of this version"
+
+msgid "Acceptations du contrat"
+msgstr "Contract acceptances"
+
+msgid "Accepter le contrat"
+msgstr "Accept the contract"
+
+msgid "Accepté par"
+msgstr "Accepted by"
+
+msgid "Acceptée le"
+msgstr "Accepted on"
+
+msgid "Aperçu pour cette société"
+msgstr "Preview for this company"
+
+msgid "Aperçu pour la société"
+msgstr "Preview for the company"
+
+msgid "Archivée"
+msgstr "Archived"
+
+msgid "Aucun contrat n'est publié pour le moment."
+msgstr "No contract has been published yet."
+
+msgid "Aucun contrat pour le moment."
+msgstr "No contract yet."
+
+msgid ""
+"Cette version a déjà été acceptée par des clients : créez une nouvelle "
+"version pour modifier le texte."
+msgstr ""
+"This version has already been accepted by customers: create a new version to"
+" change the text."
+
+msgid "Cochez la case pour accepter le contrat."
+msgstr "Tick the box to accept the contract."
+
+msgid "Consulter"
+msgstr "View"
+
+msgid "Contrat de fourniture (CGV)"
+msgstr "Supply contract (T&Cs)"
+
+msgid ""
+"Contrat de fourniture de la solution logicielle et conditions générales de "
+"vente"
+msgstr ""
+"Software solution supply contract and general terms and conditions of sale"
+
+msgid "Contrat de fourniture et CGV"
+msgstr "Supply contract and T&Cs"
+
+msgid "Contrat de fourniture et conditions générales de vente"
+msgstr "Supply contract and general terms and conditions of sale"
+
+msgid "Contrat enregistré."
+msgstr "Contract saved."
+
+msgid "Contrat et conditions générales de vente"
+msgstr "Contract and general terms and conditions of sale"
+
+#, python-format
+msgid ""
+"Contrat et conditions générales de vente (version %(v)s) acceptés le "
+"%(date)s."
+msgstr ""
+"Contract and general terms and conditions (version %(v)s) accepted on "
+"%(date)s."
+
+msgid ""
+"Contrat type entre la plateforme et les sociétés clientes (licence du "
+"logiciel). La version en vigueur doit être acceptée par la direction de "
+"chaque société avant son prochain paiement ; chaque acceptation est "
+"conservée (texte, empreinte, utilisateur, date, adresse IP)."
+msgstr ""
+"Standard contract between the platform and customer companies (software "
+"licence). The version in force must be accepted by the management of each "
+"company before its next payment; each acceptance is kept (text, fingerprint,"
+" user, date, IP address)."
+
+msgid ""
+"Contrat type et conditions générales de vente du logiciel : versions, "
+"données du fournisseur, acceptations des sociétés."
+msgstr ""
+"Standard contract and general terms of sale for the software: versions, "
+"supplier details, company acceptances."
+
+msgid "Contrats de fourniture (CGV)"
+msgstr "Supply contracts (T&Cs)"
+
+msgid "Copie signée (PDF)"
+msgstr "Signed copy (PDF)"
+
+msgid "Créer le contrat à partir du modèle"
+msgstr "Create the contract from the template"
+
+msgid "Date d'acceptation"
+msgstr "Acceptance date"
+
+msgid "Date d'entrée en vigueur"
+msgstr "Effective date"
+
+msgid "Date du document"
+msgstr "Document date"
+
+msgid "Document non encore accepté"
+msgstr "Document not yet accepted"
+
+msgid "Délai d'export des données après la fin (jours)"
+msgstr "Data export period after termination (days)"
+
+msgid "Délai de grâce après l'échéance (jours)"
+msgstr "Grace period after the due date (days)"
+
+msgid "Délai de restitution des données (jours)"
+msgstr "Data return period (days)"
+
+msgid "Délais"
+msgstr "Time limits"
+
+msgid "Dénomination du client"
+msgstr "Customer name"
+
+msgid "Dénomination du fournisseur"
+msgstr "Supplier name"
+
+msgid "E-mail de contact"
+msgstr "Contact e-mail"
+
+msgid "Empreinte SHA-256"
+msgstr "SHA-256 fingerprint"
+
+msgid "Empreinte SHA-256 du texte"
+msgstr "SHA-256 fingerprint of the text"
+
+msgid "En vigueur"
+msgstr "In force"
+
+msgid "En vigueur depuis"
+msgstr "In force since"
+
+msgid "Ex. Liège, division Liège."
+msgstr "E.g. Liège, Liège division."
+
+msgid "Ex. SRL, SA."
+msgstr "E.g. SRL, SA."
+
+msgid "Forme juridique"
+msgstr "Legal form"
+
+msgid "Forme juridique du fournisseur"
+msgstr "Supplier's legal form"
+
+msgid "Impossible de supprimer une version en vigueur ou déjà acceptée."
+msgstr "A version that is in force or already accepted cannot be deleted."
+
+#, python-format
+msgid ""
+"J'ai lu le contrat et les conditions générales de vente, et je les accepte "
+"au nom de %(nom)s, que je suis habilité(e) à représenter."
+msgstr ""
+"I have read the contract and the general terms and conditions of sale, and I"
+" accept them on behalf of %(nom)s, which I am authorised to represent."
+
+#, python-format
+msgid ""
+"La version %(v)s est en vigueur : les sociétés devront l'accepter avant leur"
+" prochain paiement."
+msgstr ""
+"Version %(v)s is now in force: companies will have to accept it before their"
+" next payment."
+
+msgid ""
+"Le contrat et les conditions générales de vente doivent être acceptés avant "
+"le paiement."
+msgstr ""
+"The contract and general terms of sale must be accepted before payment."
+
+msgid "Le délai de grâce avant la lecture seule vient du tarif des licences."
+msgstr ""
+"The grace period before read-only mode comes from the licence pricing."
+
+msgid "Lire et accepter"
+msgstr "Read and accept"
+
+msgid "Merci : le contrat est accepté. Une copie est disponible en PDF."
+msgstr "Thank you: the contract is accepted. A copy is available as a PDF."
+
+msgid ""
+"Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter "
+"avant leur prochain paiement."
+msgstr ""
+"Put this version into force? All companies will have to accept it before "
+"their next payment."
+
+msgid "Mettre en vigueur"
+msgstr "Put into force"
+
+#, python-format
+msgid "Modifier la version %(v)s"
+msgstr "Edit version %(v)s"
+
+msgid ""
+"Modèle de départ rédigé pour des clients professionnels en droit belge : "
+"faites-le relire par un avocat avant la mise en vigueur, et complétez les "
+"données du fournisseur."
+msgstr ""
+"Starting template drafted for business customers under Belgian law: have it "
+"reviewed by a lawyer before putting it into force, and complete the supplier"
+" details."
+
+msgid "Nouvelle version (copie de la version en vigueur)"
+msgstr "New version (copy of the version in force)"
+
+msgid "Nouvelle version du contrat"
+msgstr "New contract version"
+
+msgid "Numéro d'entreprise (BCE)"
+msgstr "Company number (CBE)"
+
+msgid "Numéro d'entreprise (BCE) du fournisseur"
+msgstr "Supplier's company number (CBE)"
+
+msgid "Numéro de TVA du client"
+msgstr "Customer's VAT number"
+
+msgid "Numéro de TVA du fournisseur"
+msgstr "Supplier's VAT number"
+
+msgid "Par"
+msgstr "By"
+
+msgid "Pas encore acceptée"
+msgstr "Not yet accepted"
+
+msgid "Préavis de modification (jours)"
+msgstr "Notice period for changes (days)"
+
+msgid "Repartir du modèle d'origine"
+msgstr "Start again from the original template"
+
+msgid "Représentant du client"
+msgstr "Customer's representative"
+
+msgid "Seul un membre de la direction peut accepter le contrat."
+msgstr "Only a member of management can accept the contract."
+
+msgid "Seule la direction peut accepter le contrat."
+msgstr "Only management can accept the contract."
+
+msgid "Site internet du fournisseur"
+msgstr "Supplier's website"
+
+msgid "Siège du client"
+msgstr "Customer's registered office"
+
+msgid "Siège du fournisseur"
+msgstr "Supplier's registered office"
+
+msgid "Supprimer cette version ?"
+msgstr "Delete this version?"
+
+msgid "Tableau de bord admin"
+msgstr "Admin dashboard"
+
+msgid "Texte accepté"
+msgstr "Accepted text"
+
+msgid "Texte du contrat"
+msgstr "Contract text"
+
+msgid "Toutes les versions"
+msgstr "All versions"
+
+msgid "Tribunal compétent"
+msgstr "Competent court"
+
+msgid "Tribunal compétent (arrondissement)"
+msgstr "Competent court (district)"
+
+msgid "Télécharger la copie (PDF)"
+msgstr "Download the copy (PDF)"
+
+msgid "Variables disponibles"
+msgstr "Available variables"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Version PDF"
+msgstr "PDF version"
+
+msgid "Version du contrat"
+msgstr "Contract version"
+
+msgid "Version en vigueur"
+msgstr "Version in force"
+
+msgid "Version supprimée."
+msgstr "Version deleted."
+
+#, python-format
+msgid "Version %(v)s acceptée le %(date)s par %(nom)s."
+msgstr "Version %(v)s accepted on %(date)s by %(nom)s."
+
+msgid "Versions"
+msgstr "Versions"
+
+msgid ""
+"Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour "
+"payer ou renouveler la licence."
+msgstr ""
+"Please read and accept the contract. Acceptance is required to pay for or "
+"renew the licence."
+
+msgid ""
+"Veuillez d'abord accepter le contrat et les conditions générales de vente."
+msgstr "Please first accept the contract and the general terms of sale."
+
+msgid "modèle (sans client)"
+msgstr "template (no customer)"
+
+msgid "À compléter avant la mise en vigueur"
+msgstr "To be completed before putting into force"
+
+msgid "Adresse e-mail du fournisseur"
+msgstr "Supplier's e-mail address"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

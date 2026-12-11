@@ -34,7 +34,17 @@ TOTAUX = {
     "net": Sum("salaire_net_mois"),
     "cotisations": Sum("cotisations_patronales"),
     "cout": Sum("salaire_brut_mensuel_employeur"),
+    "aides": Sum("aides_emploi_total"),
 }
+
+
+def _totaux_liste(paies):
+    """Totaux de la liste des paies (+ coût employeur après aides à l'emploi)."""
+    from decimal import Decimal
+    totaux = paies.aggregate(**TOTAUX)
+    if totaux.get("aides"):
+        totaux["cout_net"] = (totaux.get("cout") or Decimal("0")) - totaux["aides"]
+    return totaux
 
 
 def _acces_paie(user):
@@ -166,7 +176,7 @@ def paie_list(request):
 
     return render(request, "utilisateurs/paie/paie_list.html", {
         "paies": paies,
-        "totaux": paies.aggregate(**TOTAUX),
+        "totaux": _totaux_liste(paies),
         "annee": annee,
         "travailleur": None,
     })
@@ -188,7 +198,7 @@ def paie_list_travailleur(request, utilisateur_id):
 
     return render(request, "utilisateurs/paie/paie_list.html", {
         "paies": paies,
-        "totaux": paies.aggregate(**TOTAUX),
+        "totaux": _totaux_liste(paies),
         "annee": annee,
         "travailleur": travailleur,
     })

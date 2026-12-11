@@ -4,6 +4,7 @@
 {% block title %}{% trans "Liste des paies" %}{% endblock %}
 
 {% block content %}
+{% include "utilisateurs/paie/_nav_paie.html" with actif="liste" %}
 {% include "core/_avertissement_pays.html" with module="paie" %}
 <br>
 <h1 class="text-2xl font-bold mb-6 flex items-center">
@@ -31,7 +32,7 @@
 </div>
 
 <!-- Totaux -->
-<div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-{% if totaux.aides %}8{% elif totaux.csss %}7{% else %}6{% endif %} gap-4 mb-6">
     <div class="bg-white shadow-md rounded-lg p-4">
         <p class="text-gray-500 text-sm">{% trans "Nombre de paies" %}</p>
         <p class="text-xl font-bold">{{ totaux.nb|default:0 }}</p>
@@ -41,17 +42,38 @@
         <p class="text-xl font-bold">{{ totaux.brut|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
     </div>
     <div class="bg-white shadow-md rounded-lg p-4">
-        <p class="text-gray-500 text-sm">{% trans "Total net" %}</p>
-        <p class="text-xl font-bold text-green-700">{{ totaux.net|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
+        <p class="text-gray-500 text-sm">{{ regles_paie_tenant.libelle_cotisations }}</p>
+        <p class="text-xl font-bold text-orange-700">{{ totaux.onss|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
     </div>
     <div class="bg-white shadow-md rounded-lg p-4">
         <p class="text-gray-500 text-sm">{{ regles_paie_tenant.libelle_impot }}</p>
         <p class="text-xl font-bold text-red-700">{{ totaux.precompte|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
     </div>
+    {% if totaux.csss %}
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <p class="text-gray-500 text-sm" title="{% trans 'Cotisation spéciale de sécurité sociale' %}">{% trans "Cotisation spéciale (CSSS)" %}</p>
+        <p class="text-xl font-bold text-red-700">{{ totaux.csss|floatformat:"2g" }} {{ devise_tenant }}</p>
+    </div>
+    {% endif %}
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <p class="text-gray-500 text-sm">{% trans "Total net" %}</p>
+        <p class="text-xl font-bold text-green-700">{{ totaux.net|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <p class="text-gray-500 text-sm">{{ regles_paie_tenant.libelle_cotisations_patronales|default:_("Cotisations patronales") }}</p>
+        <p class="text-xl font-bold text-orange-700">{{ totaux.cotisations|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
+    </div>
     <div class="bg-white shadow-md rounded-lg p-4">
         <p class="text-gray-500 text-sm">{% trans "Coût employeur" %}</p>
         <p class="text-xl font-bold text-blue-700">{{ totaux.cout|default:0|floatformat:"2g" }} {{ devise_tenant }}</p>
+        {% if totaux.aides %}<p class="text-xs text-gray-500">{% trans "après aides" %} : {{ totaux.cout_net|floatformat:"2g" }} {{ devise_tenant }}</p>{% endif %}
     </div>
+    {% if totaux.aides %}
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <p class="text-gray-500 text-sm">{% trans "Aides à l'emploi à recevoir" %}</p>
+        <p class="text-xl font-bold text-green-700">{{ totaux.aides|floatformat:"2g" }} {{ devise_tenant }}</p>
+    </div>
+    {% endif %}
 </div>
 
 <div class="bg-white shadow-md rounded-lg p-4 mb-4">
@@ -84,6 +106,7 @@
             <th class="border px-4 py-2 text-right">{{ regles_paie_tenant.libelle_cotisations }}</th>
             <th class="border px-4 py-2 text-right">{{ regles_paie_tenant.libelle_impot }}</th>
             <th class="border px-4 py-2 text-right">{% trans "Net" %}</th>
+            <th class="border px-4 py-2 text-right">{{ regles_paie_tenant.libelle_cotisations_patronales|default:_("Cotisations patronales") }}</th>
             <th class="border px-4 py-2 text-right">{% trans "Coût employeur" %}</th>
             <th class="border px-4 py-2 text-center">{% trans "Info" %}</th>
         </tr>
@@ -99,6 +122,7 @@
             <td class="border px-4 py-2 text-right">{{ paie.montant_onss|default:0|floatformat:"2g" }} {{ devise_tenant }}</td>
             <td class="border px-4 py-2 text-right">{{ paie.montant_precompte|default:0|floatformat:"2g" }} {{ devise_tenant }}</td>
             <td class="border px-4 py-2 text-right font-semibold text-green-700">{{ paie.salaire_net_mois|default:0|floatformat:"2g" }} {{ devise_tenant }}</td>
+            <td class="border px-4 py-2 text-right">{{ paie.cotisations_patronales|default:0|floatformat:"2g" }} {{ devise_tenant }}</td>
             <td class="border px-4 py-2 text-right">{{ paie.salaire_brut_mensuel_employeur|default:0|floatformat:"2g" }} {{ devise_tenant }}</td>
             <td class="border px-4 py-2 text-center">
                 <a href="{% url 'utilisateurs:paie_detail' paie.pk %}"
@@ -151,4 +175,5 @@ $(document).ready(function () {
     $('#search-cp').on('keyup', function () { table.column(3).search(this.value).draw(); });
 });
 </script>
+{% include "utilisateurs/paie/_retour_paie.html" %}
 {% endblock %}

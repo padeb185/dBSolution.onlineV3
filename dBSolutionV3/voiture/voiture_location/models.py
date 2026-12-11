@@ -551,6 +551,11 @@ class Location(models.Model):
         return list(self.options.all()) if self.pk else []
 
     @property
+    def materiel_a_recuperer(self):
+        """Matériel prêté dont le retour n'est pas encore contrôlé."""
+        return [o for o in self.options_liste if not o.etat_retour]
+
+    @property
     def total_options_tvac(self):
         return sum((o.total_tvac for o in self.options_liste), Decimal("0.00")).quantize(DEUX_DECIMALES)
 
@@ -1078,6 +1083,7 @@ class DommageLocation(models.Model):
         INTERIEUR = "INTERIEUR", _("Intérieur")
         VITRAGE = "VITRAGE", _("Vitrage / éclairage")
         IMMOBILISATION = "IMMOBILISATION", _("Immobilisation du véhicule")
+        MATERIEL = "MATERIEL", _("Matériel prêté (caméra, radio, chrono…)")
         AUTRE = "AUTRE", _("Autre")
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -1092,6 +1098,9 @@ class DommageLocation(models.Model):
                                               default=Decimal("0"), validators=[MinValueValidator(Decimal("0"))])
     reference_devis = models.CharField(_("Devis / facture de réparation"), max_length=100, blank=True)
     photo = models.ImageField(_("Photo"), upload_to="locations/dommages/%Y/%m/", null=True, blank=True)
+    option = models.ForeignKey("LocationOption", on_delete=models.SET_NULL, null=True, blank=True,
+                               related_name="dommages", verbose_name=_("Matériel prêté"),
+                               help_text=_("Dommage créé au retour du matériel prêté (endommagé ou manquant)."))
     created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
 
     class Meta:
@@ -1149,6 +1158,12 @@ class LocationBox(models.Model):
         return prix_htva_depuis_tvac(self.prix_unitaire, self.location.taux_tva)
 
 
+class EtatRetourMateriel(models.TextChoices):
+    OK = "OK", _("Rendu en bon état")
+    ENDOMMAGE = "ENDOMMAGE", _("Rendu endommagé")
+    MANQUANT = "MANQUANT", _("Non rendu / manquant")
+
+
 class LocationOption(models.Model):
     """Option matériel louée avec la location (caméra, Video VBOX, boîtier chrono, casque radio…). Prix TVAC."""
     location = models.ForeignKey(Location, on_delete=models.CASCADE, related_name="options",
@@ -1165,6 +1180,16 @@ class LocationOption(models.Model):
                                         verbose_name=_("Prix unitaire TVAC (€)"))
     rendu = models.BooleanField(default=False, verbose_name=_("Matériel rendu"))
     remarque = models.CharField(max_length=255, blank=True, default="", verbose_name=_("Remarque"))
+    # Récupération du matériel au retour du client
+    etat_retour = models.CharField(max_length=10, choices=EtatRetourMateriel.choices, blank=True, default="",
+                                   verbose_name=_("État au retour"))
+    date_retour = models.DateTimeField(null=True, blank=True, verbose_name=_("Récupéré le"))
+    recupere_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                     related_name="+", verbose_name=_("Récupéré par"))
+    valeur_remplacement = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True, validators=[MinValueValidator(Decimal("0"))],
+        verbose_name=_("Valeur de remplacement TVAC (€)"),
+        help_text=_("Montant facturé au client si le matériel n'est pas rendu (par appareil)."))
 
     class Meta:
         verbose_name = _("Option matériel")
@@ -1188,6 +1213,10 @@ class LocationOption(models.Model):
     @property
     def prix_unitaire_htva(self):
         return prix_htva_depuis_tvac(self.prix_unitaire, self.location.taux_tva)
+
+    @property
+    def a_recuperer(self):
+        return not self.etat_retour
 
 
 class ObjectifVente(models.Model):

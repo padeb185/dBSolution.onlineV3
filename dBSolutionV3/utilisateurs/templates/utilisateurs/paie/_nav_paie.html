@@ -1,0 +1,15 @@
+{% load i18n %}
+{# Barre de navigation du module paies : retour au panneau + accès rapides. Paramètre : actif #}
+<nav class="flex flex-wrap items-center gap-2 mb-4 mt-2 print:hidden" aria-label="{% trans 'Navigation des paies' %}">
+    <a href="{% url 'utilisateurs:paie_panneau' %}{% if annee %}?annee={{ annee }}{% endif %}"
+       class="inline-flex items-center gap-1 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold">
+        ← {% trans "Panneau des paies" %}
+    </a>
+    {% with c="px-3 py-2 rounded font-semibold border" %}
+    <a href="{% url 'utilisateurs:paie_list' %}" class="{{ c }} {% if actif == 'liste' %}bg-blue-100 border-blue-400 text-blue-800{% else %}bg-white border-gray-300 text-gray-700 hover:bg-gray-100{% endif %}">{% trans "Toutes les paies" %}</a>
+    <a href="{% url 'utilisateurs:conges_liste' %}{% if annee %}?annee={{ annee }}{% endif %}" class="{{ c }} {% if actif == 'conges' %}bg-blue-100 border-blue-400 text-blue-800{% else %}bg-white border-gray-300 text-gray-700 hover:bg-gray-100{% endif %}">{% trans "Congés payés" %}</a>
+    <a href="{% url 'utilisateurs:paie_comptabilite' %}{% if annee %}?annee={{ annee }}{% endif %}" class="{{ c }} {% if actif == 'compta' %}bg-blue-100 border-blue-400 text-blue-800{% else %}bg-white border-gray-300 text-gray-700 hover:bg-gray-100{% endif %}">{% trans "Comptabilité des salaires" %}</a>
+    <a href="{% url 'utilisateurs:cout_main_oeuvre' %}{% if annee %}?annee={{ annee }}{% endif %}" class="{{ c }} {% if actif == 'cout' %}bg-blue-100 border-blue-400 text-blue-800{% else %}bg-white border-gray-300 text-gray-700 hover:bg-gray-100{% endif %}">{% trans "Coût de la main-d'œuvre" %}</a>
+    <a href="{% url 'utilisateurs:creer_paie_utilisateur' %}" class="{{ c }} {% if actif == 'creer' %}bg-green-100 border-green-500 text-green-800{% else %}bg-white border-green-600 text-green-700 hover:bg-green-50{% endif %}">+ {% trans "Ajouter une paie" %}</a>
+    {% endwith %}
+</nav>

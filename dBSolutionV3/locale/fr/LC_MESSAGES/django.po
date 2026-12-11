@@ -12040,7 +12040,7 @@ msgstr ""
 #: piece/templates/piece/stock/pieces_maintenance.html:14
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html:457
 msgid "Retour"
-msgstr ""
+msgstr "Retour"
 
 #: agenda/templates/agenda/agenda_location_controle.html:41
 #: voiture/voiture_location/templates/voiture_location/location_detail.html:140
@@ -13152,7 +13152,7 @@ msgstr ""
 #: assurance_police/templates/assurance_police/delete_assurance_police.html:49
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/financement_form.html:73
 msgid "Contrat"
-msgstr ""
+msgstr "Contrat"
 
 #: assurance_police/templates/assurance_police/delete_assurance_police.html:51
 msgid "N° de contrat"
@@ -15582,7 +15582,7 @@ msgstr ""
 #: voiture/voiture_location/templates/voiture_location/location_list.html:99
 #: voiture/voiture_vente/models.py:35
 msgid "Brouillon"
-msgstr ""
+msgstr "Brouillon"
 
 #: compta/models.py:500
 msgid "Émise – à payer"
@@ -18206,7 +18206,7 @@ msgstr "Encaissements des factures (caisse / banque)"
 #: utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html:4
 #: utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html:13
 msgid "Comptabilité des salaires"
-msgstr ""
+msgstr "Comptabilité des salaires"
 
 #: compta/templates/compta/tableau_de_bord.html:161
 msgid "Instructeurs indépendants – factures et autofacturation"
@@ -23962,7 +23962,7 @@ msgstr ""
 #: utilisateurs/forms.py:519
 #: utilisateurs/templates/utilisateurs/mon_compte.html:76
 msgid "E-mail"
-msgstr ""
+msgstr "E-mail"
 
 #: garage_officiel/models.py:71
 msgid "Groupe automobile"
@@ -65736,7 +65736,7 @@ msgstr ""
 
 #: piece/piece_habitacle/models.py:29
 msgid "Siège"
-msgstr ""
+msgstr "Siège"
 
 #: piece/piece_habitacle/models.py:38
 msgid "Volant"
@@ -67915,7 +67915,7 @@ msgstr ""
 #: utilisateurs/forms_tenants.py:25
 #: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html:36
 msgid "Site internet"
-msgstr ""
+msgstr "Site internet"
 
 #: societe_cliente/models.py:73
 msgid "Peppol id"
@@ -69416,7 +69416,7 @@ msgstr ""
 #: utilisateurs/templates/utilisateurs/paie/conges_travailleur.html:11
 #: utilisateurs/templates/utilisateurs/paie/paie_detail.html:49
 msgid "Congés payés"
-msgstr ""
+msgstr "Congés payés"
 
 #: utilisateurs/models.py:583
 msgid "Salaire total"
@@ -69778,7 +69778,7 @@ msgstr ""
 
 #: utilisateurs/models.py:912
 msgid "Cotisations patronales"
-msgstr ""
+msgstr "Cotisations patronales"
 
 #: utilisateurs/models.py:916
 msgid "Montant heures supplémentaires"
@@ -69795,7 +69795,7 @@ msgstr ""
 #: utilisateurs/models.py:928 utilisateurs/models.py:1439
 #: utilisateurs/paie_belgique.py:689
 msgid "Cotisation spéciale de sécurité sociale"
-msgstr ""
+msgstr "Cotisation spéciale de sécurité sociale"
 
 #: utilisateurs/models.py:932
 msgid "Double pécule brut"
@@ -71464,7 +71464,7 @@ msgstr "Paies du travailleur"
 #: utilisateurs/templates/utilisateurs/paie/cout_main_oeuvre.html:11
 #: utilisateurs/templates/utilisateurs/paie/paie_panneau.html:48
 msgid "Coût de la main-d'œuvre"
-msgstr ""
+msgstr "Coût de la main-d'œuvre"
 
 #: utilisateurs/templates/utilisateurs/paie/cout_main_oeuvre.html:34
 msgid ""
@@ -71561,7 +71561,7 @@ msgstr ""
 
 #: utilisateurs/templates/utilisateurs/paie/cout_main_oeuvre.html:157
 msgid "Retour au panneau des paies"
-msgstr ""
+msgstr "Retour au panneau des paies"
 
 #: utilisateurs/templates/utilisateurs/paie/delete_paie.html:9
 msgid "Supprimer la paie"
@@ -71776,11 +71776,11 @@ msgstr ""
 #: utilisateurs/templates/utilisateurs/paie/paie_list.html:15
 #: utilisateurs/templates/utilisateurs/paie/paie_panneau.html:40
 msgid "Toutes les paies"
-msgstr ""
+msgstr "Toutes les paies"
 
 #: utilisateurs/templates/utilisateurs/paie/paie_list.html:25
 msgid "Ajouter une paie"
-msgstr ""
+msgstr "Ajouter une paie"
 
 #: utilisateurs/templates/utilisateurs/paie/paie_list.html:36
 msgid "Nombre de paies"
@@ -91520,6 +91520,812 @@ msgid ""
 msgstr ""
 "Tarif, prix par société, dates de paiement, paiements reçus, factures et "
 "rappels."
+
+msgid "vs période précédente"
+msgstr "vs période précédente"
+
+msgid "Moyenne par transaction"
+msgstr "Moyenne par transaction"
+
+msgid "Moyenne par jour"
+msgstr "Moyenne par jour"
+
+msgid "Quantités et prix moyen"
+msgstr "Quantités et prix moyen"
+
+#, python-format
+msgid "Statistiques – %(p)s"
+msgstr "Statistiques – %(p)s"
+
+msgid "Données de mes cartes"
+msgstr "Données de mes cartes"
+
+msgid "Transactions de la période"
+msgstr "Transactions de la période"
+
+msgid "Aucune transaction sur la période."
+msgstr "Aucune transaction sur la période."
+
+msgid "50 dernières transactions affichées."
+msgstr "50 dernières transactions affichées."
+
+msgid "Station non renseignée"
+msgstr "Station non renseignée"
+
+msgid "Sans carte"
+msgstr "Sans carte"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Par carte"
+msgstr "Par carte"
+
+msgid "Par station"
+msgstr "Par station"
+
+msgid "Matériel prêté (caméra, radio, chrono…)"
+msgstr "Matériel prêté (caméra, radio, chrono…)"
+
+msgid "Matériel prêté"
+msgstr "Matériel prêté"
+
+msgid "Dommage créé au retour du matériel prêté (endommagé ou manquant)."
+msgstr "Dommage créé au retour du matériel prêté (endommagé ou manquant)."
+
+msgid "Rendu en bon état"
+msgstr "Rendu en bon état"
+
+msgid "Rendu endommagé"
+msgstr "Rendu endommagé"
+
+msgid "Non rendu / manquant"
+msgstr "Non rendu / manquant"
+
+msgid "État au retour"
+msgstr "État au retour"
+
+msgid "Récupéré le"
+msgstr "Récupéré le"
+
+msgid "Récupéré par"
+msgstr "Récupéré par"
+
+msgid "Valeur de remplacement TVAC (€)"
+msgstr "Valeur de remplacement TVAC (€)"
+
+msgid ""
+"Montant facturé au client si le matériel n'est pas rendu (par appareil)."
+msgstr ""
+"Montant facturé au client si le matériel n'est pas rendu (par appareil)."
+
+msgid ""
+"Montant facturé au client si le matériel n’est pas rendu (par appareil)."
+msgstr ""
+"Montant facturé au client si le matériel n’est pas rendu (par appareil)."
+
+msgid "Retour du matériel prêté"
+msgstr "Retour du matériel prêté"
+
+msgid "État inconnu."
+msgstr "État inconnu."
+
+#, python-format
+msgid "Matériel manquant : %(m)s"
+msgstr "Matériel manquant : %(m)s"
+
+#, python-format
+msgid "Matériel endommagé : %(m)s"
+msgstr "Matériel endommagé : %(m)s"
+
+#, python-format
+msgid "Retour du matériel « %(m)s » enregistré."
+msgstr "Retour du matériel « %(m)s » enregistré."
+
+#, python-format
+msgid "%(n)s matériel(s) récupéré(s) en bon état."
+msgstr "%(n)s matériel(s) récupéré(s) en bon état."
+
+#, python-format
+msgid "Matériel prêté pas encore récupéré : %(liste)s."
+msgstr "Matériel prêté pas encore récupéré : %(liste)s."
+
+msgid "Récupération du matériel prêté"
+msgstr "Récupération du matériel prêté"
+
+msgid "Tout récupéré en bon état"
+msgstr "Tout récupéré en bon état"
+
+msgid "Matériel"
+msgstr "Matériel"
+
+msgid "— pas encore récupéré"
+msgstr "— pas encore récupéré"
+
+msgid "Montant €"
+msgstr "Montant €"
+
+msgid ""
+"Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement."
+msgstr ""
+"Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement."
+
+#, python-format
+msgid "Valeur de remplacement : %(v)s € par appareil"
+msgstr "Valeur de remplacement : %(v)s € par appareil"
+
+msgid ""
+"Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté"
+" » est ajouté aux réparations ci-dessous, retenu sur la caution et "
+"facturable au client."
+msgstr ""
+"Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté"
+" » est ajouté aux réparations ci-dessous, retenu sur la caution et "
+"facturable au client."
+
+msgid ""
+"Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)"
+msgstr ""
+"Inscrit au Forem depuis au moins 4 mois (< 25 ans ou 57 ans et +, max. CESS)"
+
+msgid "Inscrit au Forem depuis au moins 12 mois"
+msgstr "Inscrit au Forem depuis au moins 12 mois"
+
+msgid "Inscrit au Forem depuis au moins 24 mois"
+msgstr "Inscrit au Forem depuis au moins 24 mois"
+
+msgid "Aptitude réduite au travail"
+msgstr "Aptitude réduite au travail"
+
+msgid "Sans diplôme / CEB"
+msgstr "Sans diplôme / CEB"
+
+msgid "Max. CESI (secondaire inférieur)"
+msgstr "Max. CESI (secondaire inférieur)"
+
+msgid "Max. CESS (secondaire supérieur)"
+msgstr "Max. CESS (secondaire supérieur)"
+
+msgid "Enseignement supérieur"
+msgstr "Enseignement supérieur"
+
+msgid "Impulsion -25 ans"
+msgstr "Impulsion -25 ans"
+
+msgid "Impulsion 12 mois +"
+msgstr "Impulsion 12 mois +"
+
+msgid "SESAM"
+msgstr "SESAM"
+
+msgid "Tremplin 24 mois +"
+msgstr "Tremplin 24 mois +"
+
+msgid "APE"
+msgstr "APE"
+
+msgid "Autre aide régionale"
+msgstr "Autre aide régionale"
+
+msgid "Réduction groupe-cible – saisie manuelle (montant mensuel)"
+msgstr "Réduction groupe-cible – saisie manuelle (montant mensuel)"
+
+msgid ""
+"Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs "
+"âgés). Un montant saisi remplace le calcul."
+msgstr ""
+"Laisser à 0 pour le calcul automatique (premiers engagements, travailleurs "
+"âgés). Un montant saisi remplace le calcul."
+
+msgid "Date d'entrée en service"
+msgstr "Date d'entrée en service"
+
+msgid ""
+"Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre "
+"date n'est saisie."
+msgstr ""
+"Début des aides à l'emploi (premiers engagements, Job Plus) si aucune autre "
+"date n'est saisie."
+
+msgid "Premiers engagements : rang du travailleur (1 à 5, 0 = non)"
+msgstr "Premiers engagements : rang du travailleur (1 à 5, 0 = non)"
+
+msgid ""
+"Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de "
+"durée ; 2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le "
+"01/07/2026)."
+msgstr ""
+"Réduction ONSS fédérale : 1er travailleur 2.000 €/trimestre sans limite de "
+"durée ; 2e à 5e : 1.000 €/trimestre pendant 12 trimestres (depuis le "
+"01/07/2026)."
+
+msgid "Premiers engagements : début du droit"
+msgstr "Premiers engagements : début du droit"
+
+msgid ""
+"Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"
+msgstr ""
+"Réduction travailleurs âgés (Impulsion 57+) activée avant le 01/07/2026"
+
+msgid ""
+"Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par "
+"trimestre, salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029."
+" Date de naissance requise."
+msgstr ""
+"Wallonie : 400 € (57 ans), 1.000 € (58–64 ans), 1.500 € (65 ans et +) par "
+"trimestre, salaire trimestriel < 13.500 €, au plus tard jusqu'au 31/12/2029."
+" Date de naissance requise."
+
+msgid "Incitant Job Plus : porte d'entrée"
+msgstr "Incitant Job Plus : porte d'entrée"
+
+msgid ""
+"Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200"
+" € si moins de 20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur "
+"domicilié en Wallonie."
+msgstr ""
+"Wallonie, engagements depuis le 01/07/2026 : 1.000 €/mois temps plein (+ 200"
+" € si moins de 20 ETP), 12 à 36 mois, minimum mi-temps. Travailleur "
+"domicilié en Wallonie."
+
+msgid "Diplôme du travailleur"
+msgstr "Diplôme du travailleur"
+
+msgid "Incitant Job Plus : début de l'aide"
+msgstr "Incitant Job Plus : début de l'aide"
+
+msgid "Entreprise de moins de 20 ETP (majoration Job Plus)"
+msgstr "Entreprise de moins de 20 ETP (majoration Job Plus)"
+
+msgid "Ancienne aide wallonne en cours"
+msgstr "Ancienne aide wallonne en cours"
+
+msgid ""
+"Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : au "
+"plus tard jusqu'au 31/12/2029."
+msgstr ""
+"Aides activées avant le 01/07/2026 (Impulsion, SESAM, Tremplin, APE…) : au "
+"plus tard jusqu'au 31/12/2029."
+
+msgid "Ancienne aide : montant mensuel"
+msgstr "Ancienne aide : montant mensuel"
+
+msgid "Montant de la décision du Forem (allocation de travail ou subside)."
+msgstr "Montant de la décision du Forem (allocation de travail ou subside)."
+
+msgid "Ancienne aide : date de fin"
+msgstr "Ancienne aide : date de fin"
+
+msgid "Réduction groupe-cible appliquée (mensuelle)"
+msgstr "Réduction groupe-cible appliquée (mensuelle)"
+
+msgid "Incitant Job Plus du mois (prime Forem)"
+msgstr "Incitant Job Plus du mois (prime Forem)"
+
+msgid "Aides à recevoir (Job Plus + anciennes aides)"
+msgstr "Aides à recevoir (Job Plus + anciennes aides)"
+
+msgid "Coût employeur net après aides"
+msgstr "Coût employeur net après aides"
+
+msgid "Job Plus : indiquez la date d'entrée en service ou le début de l'aide."
+msgstr ""
+"Job Plus : indiquez la date d'entrée en service ou le début de l'aide."
+
+msgid ""
+"Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit."
+msgstr ""
+"Job Plus : seuls les engagements à partir du 01/07/2026 y donnent droit."
+
+msgid ""
+"Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte "
+"d'entrée (date de naissance et diplôme requis)."
+msgstr ""
+"Job Plus : conditions d'âge ou de diplôme non remplies pour cette porte "
+"d'entrée (date de naissance et diplôme requis)."
+
+msgid "Job Plus : le travailleur doit être occupé au moins à mi-temps."
+msgstr "Job Plus : le travailleur doit être occupé au moins à mi-temps."
+
+#, python-format
+msgid "Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois)."
+msgstr ""
+"Job Plus : ce mois est en dehors de la période de l'aide (%(d)s mois)."
+
+#, python-format
+msgid "Job Plus : fin de l'aide le %(fin)s."
+msgstr "Job Plus : fin de l'aide le %(fin)s."
+
+msgid "Travailleurs âgés : la date de naissance du travailleur est requise."
+msgstr "Travailleurs âgés : la date de naissance du travailleur est requise."
+
+msgid ""
+"Premiers engagements : indiquez la date d'entrée en service ou le début du "
+"droit."
+msgstr ""
+"Premiers engagements : indiquez la date d'entrée en service ou le début du "
+"droit."
+
+msgid "Les anciennes aides wallonnes ont pris fin le 31/12/2029."
+msgstr "Les anciennes aides wallonnes ont pris fin le 31/12/2029."
+
+msgid "saisie manuelle"
+msgstr "saisie manuelle"
+
+#, python-format
+msgid "Premiers engagements – travailleur n° %(n)s"
+msgstr "Premiers engagements – travailleur n° %(n)s"
+
+#, python-format
+msgid "Travailleurs âgés (Wallonie) – %(age)s ans"
+msgstr "Travailleurs âgés (Wallonie) – %(age)s ans"
+
+msgid "Aides à l'emploi (ONSS et Wallonie)"
+msgstr "Aides à l'emploi (ONSS et Wallonie)"
+
+msgid "Réduction groupe-cible"
+msgstr "Réduction groupe-cible"
+
+msgid "Créances diverses – aides à l'emploi à recevoir (Forem)"
+msgstr "Créances diverses – aides à l'emploi à recevoir (Forem)"
+
+msgid "Subsides d'exploitation et montants compensatoires"
+msgstr "Subsides d'exploitation et montants compensatoires"
+
+msgid "Aides à l'emploi à recevoir (Job Plus / Forem)"
+msgstr "Aides à l'emploi à recevoir (Job Plus / Forem)"
+
+msgid "Aides à l'emploi (subside d'exploitation)"
+msgstr "Aides à l'emploi (subside d'exploitation)"
+
+msgid "Cotisation spéciale (CSSS)"
+msgstr "Cotisation spéciale (CSSS)"
+
+msgid "après aides"
+msgstr "après aides"
+
+msgid "Aides à l'emploi à recevoir"
+msgstr "Aides à l'emploi à recevoir"
+
+msgid "Navigation des paies"
+msgstr "Navigation des paies"
+
+msgid "Panneau des paies"
+msgstr "Panneau des paies"
+
+msgid "Type de paiement"
+msgstr "Type de paiement"
+
+msgid "Payer le pécule de sortie"
+msgstr "Payer le pécule de sortie"
+
+msgid ""
+"Autre paiement : encodez les montants vous-même (pas de proposition "
+"automatique)."
+msgstr ""
+"Autre paiement : encodez les montants vous-même (pas de proposition "
+"automatique)."
+
+msgid ""
+"Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. "
+"Manetons et tourillons : voir le schéma des sections 1 et 2."
+msgstr ""
+"Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. "
+"Manetons et tourillons : voir le schéma des sections 1 et 2."
+
+msgid ""
+"Plan de mesure côté distribution (avant), à environ ¼ de la largeur de la "
+"portée"
+msgstr ""
+"Plan de mesure côté distribution (avant), à environ ¼ de la largeur de la "
+"portée"
+
+msgid ""
+"Plan de mesure côté volant (arrière), à environ ¼ de la largeur de la portée"
+msgstr ""
+"Plan de mesure côté volant (arrière), à environ ¼ de la largeur de la portée"
+
+msgid "côté distribution"
+msgstr "côté distribution"
+
+msgid "côté volant"
+msgstr "côté volant"
+
+msgid "Sections 1 et 2, axes A et B d’un maneton ou d’un tourillon"
+msgstr "Sections 1 et 2, axes A et B d’un maneton ou d’un tourillon"
+
+msgid "trou de graissage"
+msgstr "trou de graissage"
+
+msgid "vue en bout"
+msgstr "vue en bout"
+
+msgid "Section 1 / section 2"
+msgstr "Section 1 / section 2"
+
+msgid ""
+"deux plans de mesure sur la longueur de la portée, à environ ¼ de la largeur"
+" depuis chaque bord, en dehors des congés de raccordement et du trou de "
+"graissage. Section 1 côté distribution (avant du moteur), section 2 côté "
+"volant."
+msgstr ""
+"deux plans de mesure sur la longueur de la portée, à environ ¼ de la largeur"
+" depuis chaque bord, en dehors des congés de raccordement et du trou de "
+"graissage. Section 1 côté distribution (avant du moteur), section 2 côté "
+"volant."
+
+msgid "Axe A / axe B"
+msgstr "Axe A / axe B"
+
+msgid ""
+"dans chaque section, deux diamètres à 90° : A dans le plan du bras de "
+"manivelle (maneton au point mort haut), B perpendiculaire."
+msgstr ""
+"dans chaque section, deux diamètres à 90° : A dans le plan du bras de "
+"manivelle (maneton au point mort haut), B perpendiculaire."
+
+msgid "écart entre A et B dans une même section (le plus grand des deux)."
+msgstr "écart entre A et B dans une même section (le plus grand des deux)."
+
+msgid ""
+"écart entre la section 1 et la section 2 sur un même axe (le plus grand des "
+"deux)."
+msgstr ""
+"écart entre la section 1 et la section 2 sur un même axe (le plus grand des "
+"deux)."
+
+msgid ""
+"# titre, ## article, - liste, **gras**. Variables : {{client_nom}}, "
+"{{fournisseur_nom}}… (liste sous le texte)."
+msgstr ""
+"# titre, ## article, - liste, **gras**. Variables : {{client_nom}}, "
+"{{fournisseur_nom}}… (liste sous le texte)."
+
+#, python-format
+msgid "Acceptation de la version %(v)s par les sociétés"
+msgstr "Acceptation de la version %(v)s par les sociétés"
+
+msgid "Acceptation du contrat"
+msgstr "Acceptation du contrat"
+
+msgid "Acceptation électronique"
+msgstr "Acceptation électronique"
+
+msgid "Acceptations"
+msgstr "Acceptations"
+
+msgid "Acceptations de cette version"
+msgstr "Acceptations de cette version"
+
+msgid "Acceptations du contrat"
+msgstr "Acceptations du contrat"
+
+msgid "Accepter le contrat"
+msgstr "Accepter le contrat"
+
+msgid "Accepté par"
+msgstr "Accepté par"
+
+msgid "Acceptée le"
+msgstr "Acceptée le"
+
+msgid "Aperçu pour cette société"
+msgstr "Aperçu pour cette société"
+
+msgid "Aperçu pour la société"
+msgstr "Aperçu pour la société"
+
+msgid "Archivée"
+msgstr "Archivée"
+
+msgid "Aucun contrat n'est publié pour le moment."
+msgstr "Aucun contrat n'est publié pour le moment."
+
+msgid "Aucun contrat pour le moment."
+msgstr "Aucun contrat pour le moment."
+
+msgid ""
+"Cette version a déjà été acceptée par des clients : créez une nouvelle "
+"version pour modifier le texte."
+msgstr ""
+"Cette version a déjà été acceptée par des clients : créez une nouvelle "
+"version pour modifier le texte."
+
+msgid "Cochez la case pour accepter le contrat."
+msgstr "Cochez la case pour accepter le contrat."
+
+msgid "Consulter"
+msgstr "Consulter"
+
+msgid "Contrat de fourniture (CGV)"
+msgstr "Contrat de fourniture (CGV)"
+
+msgid ""
+"Contrat de fourniture de la solution logicielle et conditions générales de "
+"vente"
+msgstr ""
+"Contrat de fourniture de la solution logicielle et conditions générales de "
+"vente"
+
+msgid "Contrat de fourniture et CGV"
+msgstr "Contrat de fourniture et CGV"
+
+msgid "Contrat de fourniture et conditions générales de vente"
+msgstr "Contrat de fourniture et conditions générales de vente"
+
+msgid "Contrat enregistré."
+msgstr "Contrat enregistré."
+
+msgid "Contrat et conditions générales de vente"
+msgstr "Contrat et conditions générales de vente"
+
+#, python-format
+msgid ""
+"Contrat et conditions générales de vente (version %(v)s) acceptés le "
+"%(date)s."
+msgstr ""
+"Contrat et conditions générales de vente (version %(v)s) acceptés le "
+"%(date)s."
+
+msgid ""
+"Contrat type entre la plateforme et les sociétés clientes (licence du "
+"logiciel). La version en vigueur doit être acceptée par la direction de "
+"chaque société avant son prochain paiement ; chaque acceptation est "
+"conservée (texte, empreinte, utilisateur, date, adresse IP)."
+msgstr ""
+"Contrat type entre la plateforme et les sociétés clientes (licence du "
+"logiciel). La version en vigueur doit être acceptée par la direction de "
+"chaque société avant son prochain paiement ; chaque acceptation est "
+"conservée (texte, empreinte, utilisateur, date, adresse IP)."
+
+msgid ""
+"Contrat type et conditions générales de vente du logiciel : versions, "
+"données du fournisseur, acceptations des sociétés."
+msgstr ""
+"Contrat type et conditions générales de vente du logiciel : versions, "
+"données du fournisseur, acceptations des sociétés."
+
+msgid "Contrats de fourniture (CGV)"
+msgstr "Contrats de fourniture (CGV)"
+
+msgid "Copie signée (PDF)"
+msgstr "Copie signée (PDF)"
+
+msgid "Créer le contrat à partir du modèle"
+msgstr "Créer le contrat à partir du modèle"
+
+msgid "Date d'acceptation"
+msgstr "Date d'acceptation"
+
+msgid "Date d'entrée en vigueur"
+msgstr "Date d'entrée en vigueur"
+
+msgid "Date du document"
+msgstr "Date du document"
+
+msgid "Document non encore accepté"
+msgstr "Document non encore accepté"
+
+msgid "Délai d'export des données après la fin (jours)"
+msgstr "Délai d'export des données après la fin (jours)"
+
+msgid "Délai de grâce après l'échéance (jours)"
+msgstr "Délai de grâce après l'échéance (jours)"
+
+msgid "Délai de restitution des données (jours)"
+msgstr "Délai de restitution des données (jours)"
+
+msgid "Délais"
+msgstr "Délais"
+
+msgid "Dénomination du client"
+msgstr "Dénomination du client"
+
+msgid "Dénomination du fournisseur"
+msgstr "Dénomination du fournisseur"
+
+msgid "E-mail de contact"
+msgstr "E-mail de contact"
+
+msgid "Empreinte SHA-256"
+msgstr "Empreinte SHA-256"
+
+msgid "Empreinte SHA-256 du texte"
+msgstr "Empreinte SHA-256 du texte"
+
+msgid "En vigueur"
+msgstr "En vigueur"
+
+msgid "En vigueur depuis"
+msgstr "En vigueur depuis"
+
+msgid "Ex. Liège, division Liège."
+msgstr "Ex. Liège, division Liège."
+
+msgid "Ex. SRL, SA."
+msgstr "Ex. SRL, SA."
+
+msgid "Forme juridique"
+msgstr "Forme juridique"
+
+msgid "Forme juridique du fournisseur"
+msgstr "Forme juridique du fournisseur"
+
+msgid "Impossible de supprimer une version en vigueur ou déjà acceptée."
+msgstr "Impossible de supprimer une version en vigueur ou déjà acceptée."
+
+#, python-format
+msgid ""
+"J'ai lu le contrat et les conditions générales de vente, et je les accepte "
+"au nom de %(nom)s, que je suis habilité(e) à représenter."
+msgstr ""
+"J'ai lu le contrat et les conditions générales de vente, et je les accepte "
+"au nom de %(nom)s, que je suis habilité(e) à représenter."
+
+#, python-format
+msgid ""
+"La version %(v)s est en vigueur : les sociétés devront l'accepter avant leur"
+" prochain paiement."
+msgstr ""
+"La version %(v)s est en vigueur : les sociétés devront l'accepter avant leur"
+" prochain paiement."
+
+msgid ""
+"Le contrat et les conditions générales de vente doivent être acceptés avant "
+"le paiement."
+msgstr ""
+"Le contrat et les conditions générales de vente doivent être acceptés avant "
+"le paiement."
+
+msgid "Le délai de grâce avant la lecture seule vient du tarif des licences."
+msgstr "Le délai de grâce avant la lecture seule vient du tarif des licences."
+
+msgid "Lire et accepter"
+msgstr "Lire et accepter"
+
+msgid "Merci : le contrat est accepté. Une copie est disponible en PDF."
+msgstr "Merci : le contrat est accepté. Une copie est disponible en PDF."
+
+msgid ""
+"Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter "
+"avant leur prochain paiement."
+msgstr ""
+"Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter "
+"avant leur prochain paiement."
+
+msgid "Mettre en vigueur"
+msgstr "Mettre en vigueur"
+
+#, python-format
+msgid "Modifier la version %(v)s"
+msgstr "Modifier la version %(v)s"
+
+msgid ""
+"Modèle de départ rédigé pour des clients professionnels en droit belge : "
+"faites-le relire par un avocat avant la mise en vigueur, et complétez les "
+"données du fournisseur."
+msgstr ""
+"Modèle de départ rédigé pour des clients professionnels en droit belge : "
+"faites-le relire par un avocat avant la mise en vigueur, et complétez les "
+"données du fournisseur."
+
+msgid "Nouvelle version (copie de la version en vigueur)"
+msgstr "Nouvelle version (copie de la version en vigueur)"
+
+msgid "Nouvelle version du contrat"
+msgstr "Nouvelle version du contrat"
+
+msgid "Numéro d'entreprise (BCE)"
+msgstr "Numéro d'entreprise (BCE)"
+
+msgid "Numéro d'entreprise (BCE) du fournisseur"
+msgstr "Numéro d'entreprise (BCE) du fournisseur"
+
+msgid "Numéro de TVA du client"
+msgstr "Numéro de TVA du client"
+
+msgid "Numéro de TVA du fournisseur"
+msgstr "Numéro de TVA du fournisseur"
+
+msgid "Par"
+msgstr "Par"
+
+msgid "Pas encore acceptée"
+msgstr "Pas encore acceptée"
+
+msgid "Préavis de modification (jours)"
+msgstr "Préavis de modification (jours)"
+
+msgid "Repartir du modèle d'origine"
+msgstr "Repartir du modèle d'origine"
+
+msgid "Représentant du client"
+msgstr "Représentant du client"
+
+msgid "Seul un membre de la direction peut accepter le contrat."
+msgstr "Seul un membre de la direction peut accepter le contrat."
+
+msgid "Seule la direction peut accepter le contrat."
+msgstr "Seule la direction peut accepter le contrat."
+
+msgid "Site internet du fournisseur"
+msgstr "Site internet du fournisseur"
+
+msgid "Siège du client"
+msgstr "Siège du client"
+
+msgid "Siège du fournisseur"
+msgstr "Siège du fournisseur"
+
+msgid "Supprimer cette version ?"
+msgstr "Supprimer cette version ?"
+
+msgid "Tableau de bord admin"
+msgstr "Tableau de bord admin"
+
+msgid "Texte accepté"
+msgstr "Texte accepté"
+
+msgid "Texte du contrat"
+msgstr "Texte du contrat"
+
+msgid "Toutes les versions"
+msgstr "Toutes les versions"
+
+msgid "Tribunal compétent"
+msgstr "Tribunal compétent"
+
+msgid "Tribunal compétent (arrondissement)"
+msgstr "Tribunal compétent (arrondissement)"
+
+msgid "Télécharger la copie (PDF)"
+msgstr "Télécharger la copie (PDF)"
+
+msgid "Variables disponibles"
+msgstr "Variables disponibles"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Version PDF"
+msgstr "Version PDF"
+
+msgid "Version du contrat"
+msgstr "Version du contrat"
+
+msgid "Version en vigueur"
+msgstr "Version en vigueur"
+
+msgid "Version supprimée."
+msgstr "Version supprimée."
+
+#, python-format
+msgid "Version %(v)s acceptée le %(date)s par %(nom)s."
+msgstr "Version %(v)s acceptée le %(date)s par %(nom)s."
+
+msgid "Versions"
+msgstr "Versions"
+
+msgid ""
+"Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour "
+"payer ou renouveler la licence."
+msgstr ""
+"Veuillez lire et accepter le contrat. Son acceptation est nécessaire pour "
+"payer ou renouveler la licence."
+
+msgid ""
+"Veuillez d'abord accepter le contrat et les conditions générales de vente."
+msgstr ""
+"Veuillez d'abord accepter le contrat et les conditions générales de vente."
+
+msgid "modèle (sans client)"
+msgstr "modèle (sans client)"
+
+msgid "À compléter avant la mise en vigueur"
+msgstr "À compléter avant la mise en vigueur"
+
+msgid "Adresse e-mail du fournisseur"
+msgstr "Adresse e-mail du fournisseur"
 
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"

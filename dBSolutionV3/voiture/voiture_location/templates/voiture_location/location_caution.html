@@ -55,6 +55,62 @@
         </div>
     </div>
 
+    <!-- Matériel prêté : récupération au retour -->
+    {% with options=location.options_liste %}{% if options %}
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6" id="materiel">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+            <h2 class="text-lg font-semibold">{% trans "Récupération du matériel prêté" %}</h2>
+            {% if location.materiel_a_recuperer %}
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="materiel_tout_ok">
+                <button class="bg-green-700 hover:bg-green-500 text-white px-4 py-2 rounded font-semibold">{% trans "Tout récupéré en bon état" %}</button></form>
+            {% endif %}
+        </div>
+        <div class="overflow-x-auto">
+        <table class="min-w-full text-sm border">
+            <thead class="bg-gray-100"><tr>
+                <th class="border px-2 py-1 text-left">{% trans "Matériel" %}</th>
+                <th class="border px-2 py-1 text-left">{% trans "N° de l'appareil" %}</th>
+                <th class="border px-2 py-1 text-right">{% trans "Quantité" %}</th>
+                <th class="border px-2 py-1 text-left">{% trans "Retour" %}</th>
+                <th class="border px-2 py-1 text-left" style="min-width:330px">{% trans "Contrôle au retour" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for o in options %}
+            <tr class="{% if not o.etat_retour %}bg-orange-50{% elif o.etat_retour == 'OK' %}bg-green-50{% else %}bg-red-50{% endif %}">
+                <td class="border px-2 py-1 font-semibold">{{ o.libelle }}</td>
+                <td class="border px-2 py-1">{{ o.numero_appareil|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right">{{ o.quantite }}</td>
+                <td class="border px-2 py-1">
+                    {% if o.etat_retour %}<strong>{{ o.get_etat_retour_display }}</strong>
+                        <div class="text-xs text-gray-500">{{ o.date_retour|date:"d/m/Y H:i" }}{% if o.recupere_par %} · {{ o.recupere_par.prenom }} {{ o.recupere_par.nom }}{% endif %}</div>
+                        {% for d in o.dommages.all %}<div class="text-xs text-red-700">{% trans "Facturé" %} : {{ d.total_tvac|floatformat:"2g" }} €</div>{% endfor %}
+                    {% else %}<span class="text-orange-700 font-semibold">{% trans "à récupérer" %}</span>{% endif %}
+                    {% if o.remarque %}<div class="text-xs text-gray-600">{{ o.remarque }}</div>{% endif %}
+                </td>
+                <td class="border px-2 py-1">
+                    <form method="post" class="flex flex-wrap items-center gap-2">
+                        {% csrf_token %}<input type="hidden" name="action" value="materiel"><input type="hidden" name="option_id" value="{{ o.pk }}">
+                        <select name="etat_retour" class="border rounded px-2 py-1">
+                            <option value="">{% trans "— pas encore récupéré" %}</option>
+                            {% for v, l in etats_retour %}<option value="{{ v }}" {% if v == o.etat_retour %}selected{% endif %}>{{ l }}</option>{% endfor %}
+                        </select>
+                        <input name="montant" inputmode="decimal" class="border rounded px-2 py-1 w-28" placeholder="{% trans 'Montant €' %}"
+                               title="{% trans 'Endommagé : coût de la réparation. Manquant : vide = valeur de remplacement.' %}"
+                               value="{% for d in o.dommages.all %}{{ d.total_tvac|stringformat:'s' }}{% endfor %}">
+                        <input name="remarque" class="border rounded px-2 py-1 flex-1 min-w-[120px]" placeholder="{% trans 'Remarque' %}" value="{{ o.remarque }}">
+                        <button class="bg-blue-700 hover:bg-blue-500 text-white px-3 py-1 rounded font-semibold">{% trans "Enregistrer" %}</button>
+                    </form>
+                    {% if o.valeur_remplacement %}<div class="text-xs text-gray-500 mt-1">{% blocktrans with v=o.valeur_remplacement|floatformat:"2g" %}Valeur de remplacement : {{ v }} € par appareil{% endblocktrans %}</div>{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">{% trans "Matériel endommagé ou manquant avec un montant : un dommage « Matériel prêté » est ajouté aux réparations ci-dessous, retenu sur la caution et facturable au client." %}</p>
+    </div>
+    {% endif %}{% endwith %}
+
     <!-- Montant des réparations -->
     <div class="bg-white shadow-md rounded-lg p-6 mb-6">
         <h2 class="text-lg font-semibold mb-3">{% trans "Montant des réparations" %}</h2>

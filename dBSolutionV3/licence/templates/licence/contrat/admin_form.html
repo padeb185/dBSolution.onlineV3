@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n widget_tweaks %}
+{% block title %}{% trans "Contrat de fourniture et CGV" %}{% endblock %}
+{% block content %}
+<br>
+<div class="p-6 max-w-5xl mx-auto">
+    <h1 class="text-2xl font-bold mb-4">{% if contrat %}{% blocktrans with v=contrat.version %}Modifier la version {{ v }}{% endblocktrans %}{% else %}{% trans "Nouvelle version du contrat" %}{% endif %}</h1>
+    {% include "partials/messages.html" %}
+    <form method="post" class="bg-white shadow rounded-lg p-6" id="form-contrat">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-3 rounded mb-4">{{ form.non_field_errors }}</div>{% endif %}
+
+        <h2 class="text-xl font-semibold mb-4 border-b pb-1">{% trans "Version" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-4">
+            {% with f=form.version %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.date_vigueur %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.titre %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+        </div>
+
+        <h2 class="text-xl font-semibold mb-4 mt-6 border-b pb-1">{% trans "Fournisseur" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+            {% with f=form.fournisseur_nom %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.fournisseur_forme %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.fournisseur_bce %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.fournisseur_tva %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.fournisseur_adresse %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.fournisseur_email %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.fournisseur_site %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.tribunal %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+        </div>
+
+        <h2 class="text-xl font-semibold mb-4 mt-6 border-b pb-1">{% trans "Délais" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-4">
+            {% with f=form.delai_paiement_jours %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.preavis_modification_jours %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            {% with f=form.restitution_donnees_jours %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+        </div>
+        <p class="text-xs text-gray-500 mb-4">{% trans "Le délai de grâce avant la lecture seule vient du tarif des licences." %}</p>
+
+        <h2 class="text-xl font-semibold mb-4 mt-6 border-b pb-1">{% trans "Texte du contrat" %}</h2>
+        {% with f=form.contenu %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+        <details class="text-sm bg-gray-50 border rounded p-3 mb-4">
+            <summary class="cursor-pointer font-semibold">{% trans "Variables disponibles" %}</summary>
+            <table class="mt-2 text-sm">
+                {% for cle, libelle in variables.items %}<tr><td class="font-mono pr-4">{% templatetag openvariable %}{{ cle }}{% templatetag closevariable %}</td><td>{% trans libelle %}</td></tr>{% endfor %}
+            </table>
+        </details>
+        {% with f=form.remarques %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% if contrat %}{% url 'licence:contrat_admin_voir' contrat.pk %}{% else %}{% url 'licence:contrat_admin' %}{% endif %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+<style>
+#form-contrat .input { width:100% !important; border:1px solid #ccc !important; border-radius:6px !important; padding:8px !important; box-sizing:border-box !important; background:#fff; }
+#form-contrat .input-erreur { border-color:#dc2626 !important; }
+</style>
+{% endblock %}

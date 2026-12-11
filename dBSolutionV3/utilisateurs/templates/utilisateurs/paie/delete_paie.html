@@ -2,6 +2,7 @@
 {% load i18n static %}
 
 {% block content %}
+{% include "utilisateurs/paie/_nav_paie.html" with actif="" %}
 
 <div class="max-w-2xl mx-auto mt-10 mb-10 p-6 bg-white rounded shadow">
 
@@ -60,4 +61,5 @@
 
 </div>
 
+{% include "utilisateurs/paie/_retour_paie.html" %}
 {% endblock %}

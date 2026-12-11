@@ -32,8 +32,9 @@ def r2(x):
 
 
 def cout_paie(paie):
-    """Coût total employeur d'une paie."""
-    return Decimal(paie.salaire_total or paie.salaire_brut_mensuel_employeur or 0)
+    """Coût total employeur d'une paie, diminué des aides à l'emploi à recevoir (Job Plus, anciennes aides)."""
+    cout = Decimal(paie.salaire_total or paie.salaire_brut_mensuel_employeur or 0)
+    return cout - Decimal(getattr(paie, "aides_emploi_total", None) or 0)
 
 
 def heures_paie(paie):

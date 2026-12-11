@@ -29,9 +29,7 @@ class PaiementCongesForm(forms.ModelForm):
             CompteTresorerie.objects.filter(societe=societe, actif=True) if societe is not None
             else CompteTresorerie.objects.none())
         self.fields["compte_paiement"].empty_label = _("Compte bancaire par défaut")
-        for nom, f in self.fields.items():
-            if not isinstance(f.widget, (forms.CheckboxInput,)):
-                f.widget.attrs.setdefault("class", "input w-full")
+        # Style des champs : gabarit utilisateurs/paie/_champ_simple.html (classe « input »)
 
     def clean(self):
         c = super().clean()

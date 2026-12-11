@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<br>
+<div class="p-6">
+    <h1 class="text-3xl font-bold mb-6">{% trans "Tableau de bord Administrateur" %}</h1>
+
+    <!-- Cartes principales Admin -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+
+        <!-- Total utilisateurs : liste des utilisateurs du tenant -->
+        {% if tenant %}<a href="{% url 'utilisateurs:tenant_detail' tenant.pk %}#utilisateurs" title="{% trans 'Liste des utilisateurs du tenant' %}"{% else %}<div{% endif %}
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Total utilisateurs" %}</h2>
+                {% if tenant %}
+                <p class="text-gray-600 font-bold text-2xl">{{ tenant_utilisateurs }} <span class="text-base font-semibold {% if tenant_actifs >= max_utilisateurs %}text-red-600{% else %}text-gray-500{% endif %}">/ {{ max_utilisateurs }} max</span></p>
+                <p class="text-xs text-gray-500">{{ tenant.nom }} · {% blocktrans with n=tenant_actifs %}{{ n }} actifs{% endblocktrans %} · {% trans "toute la plateforme" %} : {{ total_utilisateurs }}</p>
+                {% else %}
+                <p class="text-gray-600 font-bold text-2xl">{{ total_utilisateurs }}</p>
+                {% endif %}
+            </div>
+            <img src="{% static 'icons/admin_utilisateurs_total.png' %}" alt="Total utilisateurs" style="width:60px; height:60px; margin-right:10px;">
+        {% if tenant %}</a>{% else %}</div>{% endif %}
+
+        <!-- Utilisateurs actifs : liste des utilisateurs connectés (monitoring du tenant) -->
+        {% if tenant %}<a href="{% url 'monitoring:tenant' tenant.pk %}#utilisateurs" title="{% trans 'Utilisateurs connectés et dernière activité' %}"{% else %}<div{% endif %}
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Utilisateurs actifs" %}</h2>
+                {% if tenant and tenant_connectes is not None %}
+                <p class="text-gray-600 font-bold text-2xl">{{ tenant_connectes }} <span class="text-base font-semibold text-gray-500">/ {{ tenant_utilisateurs }}</span></p>
+                <p class="text-xs text-gray-500">{% trans "connectés / utilisateurs du tenant" %} · <span class="text-green-700 font-semibold">{% blocktrans with n=tenant_en_ligne %}{{ n }} en ligne{% endblocktrans %}</span></p>
+                {% else %}
+                <p class="text-gray-600 font-bold text-2xl">{{ utilisateurs_actifs }}</p>
+                {% endif %}
+            </div>
+            <img src="{% static 'icons/admin_utilisateurs_actifs.png' %}" alt="Utilisateurs actifs" style="width:60px; height:60px; margin-right:10px;">
+        {% if tenant %}</a>{% else %}</div>{% endif %}
+
+        <!-- Administrateurs du tenant : liste filtrée sur la fiche du tenant -->
+        {% if tenant %}<a href="{% url 'utilisateurs:tenant_detail' tenant.pk %}?filtre=administrateurs#utilisateurs" title="{% trans 'Liste des administrateurs du tenant' %}"{% else %}<div{% endif %}
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Administrateurs" %}</h2>
+                {% if tenant %}
+                <p class="text-gray-600 font-bold text-2xl">{{ tenant_admins }}</p>
+                <p class="text-xs text-gray-500">{% trans "administrateurs actifs du tenant" %} · {% trans "toute la plateforme" %} : {{ total_admins }}</p>
+                {% else %}
+                <p class="text-gray-600 font-bold text-2xl">{{ total_admins }}</p>
+                {% endif %}
+            </div>
+            <img src="{% static 'icons/admin_administrateurs.png' %}" alt="Administrateurs" style="width:60px; height:60px; margin-right:10px;">
+        {% if tenant %}</a>{% else %}</div>{% endif %}
+
+    </div>
+
+    <!-- Cartes fonctionnelles -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <a href="{% url 'utilisateurs:tenants_liste' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Tenants" %} ({{ total_tenants }})</h2>
+                <p>{% trans "Voir les sociétés clientes, créer un tenant et ses utilisateurs." %}</p>
+            </div>
+            <img src="{% static 'icons/admin_tenants.png' %}" alt="{% trans 'Tenants' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+        <a href="{% url 'licence:admin_liste' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Facturation des licences" %}</h2>
+                <p>{% trans "Tarif, prix par société, dates de paiement, paiements reçus, factures et rappels." %}</p>
+            </div>
+            <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Facturation des licences' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+        <a href="{% url 'monitoring:tableau' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Monitoring serveur" %}</h2>
+                <p>{% trans "CPU, mémoire, disque, utilisateurs connectés et trafic – global et par tenant." %}</p>
+            </div>
+            <img src="{% static 'icons/admin_monitoring.png' %}" alt="{% trans 'Monitoring serveur' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+        <a href="{% url 'utilisateurs:tenant_creer' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Créer un tenant" %}</h2>
+                <p>{% trans "Nouvelle société : schéma, adresse, abonnement et premier utilisateur." %}</p>
+            </div>
+            <img src="{% static 'icons/admin_tenant_creer.png' %}" alt="{% trans 'Créer un tenant' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+        <a href="{% url 'utilisateurs:tenant_admin_choisir' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Ajouter un administrateur de tenant" %}</h2>
+                <p>{% trans "Choisir un tenant et créer son administrateur (Direction + droits d'administration)." %}</p>
+            </div>
+            <img src="{% static 'icons/admin_tenant_administrateur.png' %}" alt="{% trans 'Ajouter un administrateur de tenant' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+        <a href="{% url 'utilisateurs:creer_utilisateur' %}"
+            class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+
+                <h2 class="text-lg font-semibold mb-2">{% trans "Créer un utilisateur" %}</h2>
+                <p>{% trans "Ajouter un nouvel employé ou administrateur." %}</p>
+            </div>
+                <img src="{% static 'icons/utilisateur-ajouter.svg' %}" alt="{% trans 'Créer un utilisateur' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+
+        <a href="{% url 'utilisateurs:liste_utilisateurs' %}"
+                   class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+                    <!-- Texte à gauche -->
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Gérer les utilisateurs" %}</h2>
+                <p>{% trans "Voir, modifier ou désactiver les comptes." %}</p>
+
+            </div>
+
+            <!-- Icône à droite -->
+            <img src="{% static 'icons/admin_utilisateurs_gerer.png' %}" alt="{% trans 'Gérer les utilisateurs' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+
+       <a href="/tenant/{{ request.tenant.schema_name }}/{{ LANGUAGE_CODE }}/admin/"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">
+                    {% trans "Admin Django" %}
+                </h2>
+
+                <p>
+                    {% trans "Accéder à l’interface technique Django." %}
+                </p>
+            </div>
+
+            <img src="{% static 'icons/admin_django.png' %}"
+                 alt="{% trans 'Admin Django' %}"
+                 style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
+    </div>
+</div>
+{% endblock %}

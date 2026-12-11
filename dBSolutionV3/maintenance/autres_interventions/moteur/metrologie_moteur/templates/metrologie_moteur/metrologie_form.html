@@ -69,7 +69,7 @@
         {{ tourillons_fs.management_form }}
 
         <p class="bg-blue-50 border border-blue-200 rounded p-3 text-sm">
-            {% trans "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur." %}
+            {% trans "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Manetons et tourillons : voir le schéma des sections 1 et 2. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur." %}
         </p>
 
         <!-- KILOMÉTRAGE -->
@@ -167,6 +167,7 @@
 
         <!-- MANETONS -->
         <h2 class="section-titre">{% trans "Vilebrequin – manetons et coussinets de bielle" %}</h2>
+        {% include "metrologie_moteur/_aide_sections.html" %}
         <p class="text-sm text-gray-600">{% trans "Coussinets : diamètre intérieur mesuré coussinets montés, chapeau serré au couple. Jeu = Ø coussinets − Ø maneton (ou tourillon)." %}</p>
         <div class="overflow-x-auto">
             <table class="border-collapse border border-gray-200 text-sm" id="table-maneton">

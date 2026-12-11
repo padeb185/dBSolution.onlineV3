@@ -432,6 +432,7 @@
 
 {% with paliers=metrologie.manetons.all %}{% if paliers %}
 <h2>{% trans "Vilebrequin – manetons et coussinets de bielle" %}</h2>
+{% include "metrologie_moteur/_aide_sections.html" with pdf=True %}
 {% include "metrologie_moteur/_paliers_pdf.html" with maneton=True %}
 {% endif %}{% endwith %}
 

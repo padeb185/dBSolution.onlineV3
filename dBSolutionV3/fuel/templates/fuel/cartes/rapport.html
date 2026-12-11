@@ -15,9 +15,10 @@
         </div>
     </div>
 
-    <form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
-        <div><label class="block text-sm font-semibold mb-1">{% trans "Du" %}</label><input type="date" name="debut" value="{{ debut|date:'Y-m-d' }}" class="border rounded px-3 py-2 w-full"></div>
-        <div><label class="block text-sm font-semibold mb-1">{% trans "Au" %}</label><input type="date" name="fin" value="{{ fin|date:'Y-m-d' }}" class="border rounded px-3 py-2 w-full"></div>
+    {% include "fuel/cartes/_periode_stats.html" %}
+
+    <form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        {% for k, v in params_periode %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
         <div><label class="block text-sm font-semibold mb-1">{% trans "Carte" %}</label>
             <select name="carte" class="border rounded px-3 py-2 w-full"><option value="">{% trans "Toutes les cartes" %}</option>{% for c in toutes_cartes %}<option value="{{ c.pk }}" {% if c.pk|stringformat:"s" == carte_id %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
         <div><label class="block text-sm font-semibold mb-1">{% trans "Type" %}</label>

@@ -10,10 +10,10 @@
     <p class="text-lg mb-6">{{ carte.nom }}{% if carte.numero_fin %} <span class="font-mono text-gray-500">•••• {{ carte.numero_fin }}</span>{% endif %} <span class="text-gray-500 text-sm">({{ carte.get_type_carte_display }})</span></p>
     {% include "partials/messages.html" %}
 
-    <form method="post" class="bg-white shadow-md rounded-xl p-5 flex flex-col gap-5">
+    <form method="post" class="bg-white shadow-md rounded-xl p-5 flex flex-col" style="gap:28px">
         {% csrf_token %}
         <div>
-            <p class="font-semibold mb-2">{% trans "Type de dépense" %}</p>
+            <p class="font-semibold mb-3">{% trans "Type de dépense" %}</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {% for code, libelle in familles %}
                 <label class="flex items-center gap-2 border rounded-lg p-3 cursor-pointer hover:bg-blue-50">
@@ -24,21 +24,22 @@
             {% endfor %}
             </div>
         </div>
-        <div>
-            <p class="font-semibold mb-2">{% trans "Véhicule" %}</p>
+        <div style="border-top:1px solid #e5e7eb;padding-top:24px">
+            <p class="font-semibold mb-3">{% trans "Véhicule" %}</p>
             {% if carte.voiture_exemplaire %}
                 {% include "maintenance/partials/plaque.html" with exemplaire=carte.voiture_exemplaire %}
                 <p class="text-xs text-gray-500">{% trans "Carte attribuée à ce véhicule." %}</p>
             {% else %}
-                <select name="exemplaire" class="border rounded px-3 py-2 w-full" required>
+                <select name="exemplaire" id="id_exemplaire" class="border rounded px-3 py-2 w-full" required>
                     <option value="">—</option>
                     {% for v in vehicules %}<option value="{{ v.pk }}">{{ v.immatriculation }} – {{ v.voiture_marque }} {{ v.voiture_modele.nom_modele }}</option>{% endfor %}
                 </select>
+                {% include "maintenance/partials/apercu_vehicule_select.html" with auto_id="id_exemplaire" queryset=vehicules %}
             {% endif %}
         </div>
-        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-5 py-4 rounded-lg font-semibold text-lg">{% trans "Continuer la saisie" %}</button>
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-5 py-4 rounded-lg font-semibold text-lg" style="margin-top:8px">{% trans "Continuer la saisie" %}</button>
         <p class="text-xs text-gray-500">{% trans "Le formulaire du plein, de la recharge ou de l'AdBlue s'ouvre avec la carte et le véhicule déjà remplis : il reste à indiquer la quantité, le montant et le kilométrage (ou à lire le ticket)." %}</p>
     </form>
-    <a href="{% url 'fuel:mes_cartes' %}" class="block w-full bg-gray-200 hover:bg-gray-300 px-5 py-3 rounded font-semibold text-center mt-4">{% trans "Retour à mes cartes" %}</a>
+    <a href="{% url 'fuel:mes_cartes' %}" class="block w-full bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold text-center" style="margin-top:24px">{% trans "Retour à mes cartes" %}</a>
 </div>
 {% endblock %}

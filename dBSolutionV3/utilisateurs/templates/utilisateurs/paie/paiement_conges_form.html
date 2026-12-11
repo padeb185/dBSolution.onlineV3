@@ -4,11 +4,12 @@
 {% block title %}{% trans "Payer des congés" %}{% endblock %}
 
 {% block content %}
+{% include "utilisateurs/paie/_nav_paie.html" with actif="conges" %}
 <br>
 <div class="max-w-3xl mx-auto p-6 bg-white rounded shadow">
     <h1 class="text-2xl font-bold mb-2 flex items-center gap-4">
         <img src="{% static 'icons/paie.png' %}" alt="" class="w-16 h-16">
-        <span>{% if paiement %}{% trans "Paiement de congés" %}{% else %}{% trans "Payer des congés" %}{% endif %}
+        <span>{% if paiement %}{% trans "Paiement de congés" %}{% elif form.type.value == "SIMPLE_PECULE" %}{% trans "Payer des jours de congé" %}{% elif form.type.value == "PECULE_SORTIE" %}{% trans "Payer le pécule de sortie" %}{% elif form.type.value == "AUTRE" %}{% trans "Autre paiement de vacances" %}{% elif form.type.value == "DOUBLE_PECULE" %}{% trans "Payer le double pécule" %}{% else %}{% trans "Payer des congés" %}{% endif %}
             – {{ travailleur.prenom }} {{ travailleur.nom }}</span>
     </h1>
 
@@ -27,46 +28,62 @@
         <p class="text-sm text-gray-600 mb-4">{% blocktrans with base=proposition.base|floatformat:"2g" %}Proposition : 15,34 % du brut de l'année ({{ base }} €) – 7,67 % simple + 7,67 % double ; ONSS 13,07 % (double pécule sur 85 %) ; précompte au taux des allocations exceptionnelles. À vérifier avec votre secrétariat social (pécule anticipé de l'année suivante non compris).{% endblocktrans %}</p>
     {% endif %}
 
-    <form method="post" class="space-y-4">
+    <form method="post" id="form-paiement-conges">
         {% csrf_token %}
-        {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-3 rounded">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+        {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-3 rounded mb-4">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <h2 class="text-xl font-semibold mb-4 mt-4 border-b pb-1">{% trans "Type de paiement" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
             {% with f=form.type %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
             {% with f=form.annee %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
             {% with f=form.date %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             {% with f=form.jours %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
-            <div class="md:col-span-2 flex items-end">
-                <button type="submit" name="calculer" value="1" formnovalidate
-                        class="w-full bg-green-700 text-white px-5 py-3 rounded hover:bg-green-500 font-semibold">
-                    {% trans "Calculer les montants" %}
-                </button>
+        </div>
+        <button type="submit" name="calculer" value="1" formnovalidate id="btn-calculer"
+                class="w-full bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold text-center mb-2">
+            {% trans "Calculer les montants" %}
+        </button>
+        <p id="aide-autre" class="text-sm text-gray-500 mb-2" style="display:none">{% trans "Autre paiement : encodez les montants vous-même (pas de proposition automatique)." %}</p>
+
+        <h2 class="text-xl font-semibold mb-4 mt-8 border-b pb-1">{% trans "Montants" %}</h2>
+        <div class="bg-blue-50 border border-blue-200 rounded p-4 mb-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                {% with f=form.brut %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+                {% with f=form.onss %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+                {% with f=form.precompte %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+                {% with f=form.cotisations_patronales %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
+            </div>
+            <div class="flex justify-between items-center border-t border-blue-200 pt-3 mt-1">
+                <span class="font-semibold">{% trans "Net à payer" %}</span>
+                <span class="text-xl font-bold text-green-700"><span id="net-calcule">—</span> €</span>
             </div>
         </div>
 
-        <h2 class="text-lg font-semibold border-b pb-1 mt-4">{% trans "Montants" %}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {% with f=form.brut %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
-            {% with f=form.onss %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
-            {% with f=form.precompte %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
-            {% with f=form.cotisations_patronales %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
-        </div>
-        <p class="text-lg font-semibold">{% trans "Net à payer" %} : <span id="net-calcule">—</span> €</p>
-
-        <h2 class="text-lg font-semibold border-b pb-1 mt-4">{% trans "Paiement" %}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <h2 class="text-xl font-semibold mb-4 mt-8 border-b pb-1">{% trans "Paiement" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
             {% with f=form.date_paiement %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
             {% with f=form.compte_paiement %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
         </div>
         {% with f=form.remarques %}{% include "utilisateurs/paie/_champ_simple.html" %}{% endwith %}
 
         <div class="flex gap-3 mt-6">
-            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer et comptabiliser" %}</button>
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Enregistrer et comptabiliser" %}</button>
             <a href="{% url 'utilisateurs:conges_travailleur' travailleur.pk %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
         </div>
     </form>
+
+<style>
+#form-paiement-conges .input {
+    width: 100% !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+    background: #fff;
+}
+#form-paiement-conges .input-erreur { border-color: #dc2626 !important; }
+#form-paiement-conges textarea.input { min-height: 80px; }
+</style>
 
     {% if paiement %}
     <h2 class="text-lg font-semibold border-b pb-1 mt-8 mb-2">{% trans "Écritures comptables" %}</h2>
@@ -88,7 +105,21 @@
     }
     ["id_brut", "id_onss", "id_precompte"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("input", maj); });
     maj();
+    // Champs utiles selon le type : jours (congés payés, sortie, autre), calcul automatique (sauf « autre »)
+    const type = document.getElementById("id_type");
+    function selonType() {
+        const t = type ? type.value : "";
+        const jours = document.getElementById("bloc_jours");
+        if (jours) jours.style.display = (t === "DOUBLE_PECULE") ? "none" : "";
+        const btn = document.getElementById("btn-calculer");
+        if (btn) btn.style.display = (t === "AUTRE") ? "none" : "";
+        const aide = document.getElementById("aide-autre");
+        if (aide) aide.style.display = (t === "AUTRE") ? "" : "none";
+    }
+    if (type) type.addEventListener("change", selonType);
+    selonType();
 })();
 </script>
 <br>
+{% include "utilisateurs/paie/_retour_paie.html" %}
 {% endblock %}

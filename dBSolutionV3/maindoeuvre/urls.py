@@ -31,5 +31,6 @@ urlpatterns = [
     ),
 
     path("<uuid:pk>/supprimer/", delete_main_oeuvre_view, name="delete_main_oeuvre"),
+    path("multi-mecaniciens.json", views.multi_mecaniciens_json, name="multi_mecaniciens"),
 
 ]
