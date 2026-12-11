@@ -209,7 +209,48 @@ def importer(vehicule, contenu, plateforme, colonnes=None):
 
 
 # ------------------------------------------------------------------ Rentabilité
-def rentabilite(vehicule, annee=None, aujourdhui=None):
+def _nombre(v, minimum, maximum):
+    """Paramètre numérique optionnel borné (None si absent ou invalide)."""
+    try:
+        x = float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+    return x if minimum <= x <= maximum else None
+
+
+def seuil_vtc(rapport, amortissement, periodes, tot, annee, aujourdhui, jours_semaine=None, semaines_an=None,
+              km_jour=None):
+    """Seuil de rentabilité (core/seuil_rentabilite.py) à partir des coûts de l'année et des revenus réels."""
+    from core.seuil_rentabilite import annualiser, seuil
+    totaux = {k: Decimal(v) for k, v in rapport["couts"]["totaux"].items()}
+    variables = sum((totaux.get(k, ZERO) for k in ("energie", "electricite", "entretiens")), ZERO)
+    fixes = sum((v for k, v in totaux.items() if k not in ("energie", "electricite", "entretiens")), ZERO)
+    debut = date(annee, 1, 1)
+    fin = min(date(annee, 12, 31), aujourdhui) if annee == aujourdhui.year else date(annee, 12, 31)
+    jours_ecoules = (fin - debut).days + 1
+    jours_annee = 366 if calendar.isleap(annee) else 365
+    km = Decimal(rapport["kilometres"]["total"] or 0)
+    jt = periodes["jour"]["jours_travailles"]
+    st = periodes["semaine"]["semaines_travaillees"]
+    # Hypothèses observées : jours par semaine et km par jour travaillé
+    if jours_semaine is None and jt and st:
+        jours_semaine = round(min(jt / st, 7), 1)
+    if km_jour is None and jt and km:
+        km_jour = int(km / jt)
+    net_annee = Decimal(periodes["annee"]["net"])
+    reel = {"jour": periodes["jour"]["net_moyen"], "semaine": periodes["semaine"]["net_moyen"],
+            "mois": periodes["mois"]["net_moyen"],
+            "annee": annualiser(net_annee, jours_ecoules, jours_annee) if net_annee else None}
+    commission = (tot["commission"] * 100 / tot["brut"]) if tot["brut"] else None
+    return seuil(annualiser(fixes, jours_ecoules, jours_annee) + Decimal(amortissement),
+                 (variables / km) if km else ZERO, jours_semaine, semaines_an, km_jour,
+                 commission.quantize(Decimal("0.1")) if commission is not None else None,
+                 (tot["net"] / tot["courses"]) if tot["courses"] else None,
+                 (tot["net"] / tot["heures"]) if tot["heures"] else None,
+                 {k: v for k, v in reel.items() if v is not None})
+
+
+def rentabilite(vehicule, annee=None, aujourdhui=None, jours_semaine=None, semaines_an=None, km_jour=None):
     from . import calculs, deductibilite
     from .models import PlateformeVTC
     aujourdhui = aujourdhui or date.today()
@@ -258,6 +299,8 @@ def rentabilite(vehicule, annee=None, aujourdhui=None):
     periodes = net_par_periode(revenus, annee, couts_mois, amortissement, aujourdhui)
     return {
         "periodes": periodes,
+        "seuil": seuil_vtc(rapport, amortissement, periodes, tot, annee, aujourdhui,
+                           _nombre(jours_semaine, 1, 7), _nombre(semaines_an, 1, 52), _nombre(km_jour, 1, 2000)),
         "energie": energie(vehicule, ded),
         "annee": annee,
         "revenus": {**{c: s(tot[c]) for c in ("brut", "commission", "pourboires", "bonus", "net")},

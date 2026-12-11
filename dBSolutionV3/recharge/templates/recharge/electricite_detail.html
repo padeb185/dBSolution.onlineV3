@@ -58,6 +58,10 @@
                 {{ electricite.get_niveau_restant_display }}
             </p>
             {% endif %}
+            <p>
+                <strong>{% trans "Recharge à 100 %" %} :</strong>
+                {% if electricite.recharge_complete %}{% trans "Oui" %}{% else %}{% trans "Non" %}{% endif %}
+            </p>
 
              <p>
                 <strong>{% trans "Prix de la recharge" %} :</strong>

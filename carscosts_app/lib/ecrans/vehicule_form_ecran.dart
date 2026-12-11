@@ -593,6 +593,24 @@ class _VehiculeFormEcranState extends State<VehiculeFormEcran> {
             _texte('kilometrage_achat', t('Kilométrage à l\'achat'),
                 clavier: TextInputType.number, suffixe: _unites.symboleDistance),
             _texte('valeur_estimee', t('Valeur de revente estimée'), clavier: nombres, suffixe: '€'),
+            // Estimation automatique (serveur) : décote selon l'âge, l'énergie, le kilométrage et la marque
+            if (widget.vehicule?['valeur_estimee_auto'] is Map)
+              Builder(builder: (context) {
+                final e = (widget.vehicule!['valeur_estimee_auto'] as Map).cast<String, dynamic>();
+                return Card(
+                  color: Colors.green.shade50,
+                  child: ListTile(
+                    leading: const Icon(Icons.trending_down),
+                    title: Text(t('Estimation automatique : {valeur}', {'valeur': euros(e['valeur'])})),
+                    subtitle: Text(t('Décote {d} % · coefficient de marque {c} · vide : estimation utilisée',
+                        {'d': e['decote_pct'].toString(), 'c': e['coefficient'].toString()})),
+                    trailing: TextButton(
+                      onPressed: () => setState(() => _c['valeur_estimee']!.text = texteMontant(e['valeur'])),
+                      child: Text(t('Utiliser')),
+                    ),
+                  ),
+                );
+              }),
             const Divider(height: 24),
             if (_photo != null)
               ClipRRect(borderRadius: BorderRadius.circular(8), child: Image.file(File(_photo!), height: 160, fit: BoxFit.cover))

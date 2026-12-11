@@ -362,7 +362,15 @@ def rentabilite(ex):
     frais_vente = r2(vente.frais_vente_htva) if vente else ZERO
     utilisation = r2(total_energie + mt["total"] + an["total"])
     cout_total = r2(acquisition["total"] + utilisation + frais_vente)
-    valeur_revente = r2(vente.prix_htva) if vente else r2(ex.valeur_revente)
+    # Valeur de revente : prix de vente réel, sinon valeur encodée, sinon estimation automatique (décote)
+    revente_auto = None
+    if vente:
+        valeur_revente = r2(vente.prix_htva)
+    elif ex.valeur_revente:
+        valeur_revente = r2(ex.valeur_revente)
+    else:
+        revente_auto = ex.estimation_revente()
+        valeur_revente = r2(revente_auto["valeur"]) if revente_auto else ZERO
     cout_net = r2(cout_total - valeur_revente)
     resultat = r2(loc["htva"] - cout_net)
 
@@ -380,6 +388,7 @@ def rentabilite(ex):
         "utilisation": utilisation,
         "cout_total": cout_total,
         "valeur_revente": valeur_revente,
+        "revente_auto": revente_auto,
         "vente": ({"objet": vente, "numero": vente.numero, "date": vente.date_vente, "prix_htva": r2(vente.prix_htva),
                    "frais": frais_vente, "km": vente.kilometrage_vente} if vente else None),
         "frais_vente": frais_vente,
@@ -399,3 +408,34 @@ def rentabilite(ex):
             "net": par_km(resultat),
         },
     }
+
+
+# ------------------------------------------------------------------
+# Seuil de rentabilité (VTC / taxi, location) : revenus HTVA à réaliser par jour, semaine, mois, an
+# ------------------------------------------------------------------
+def seuil(ex, r, jours_semaine=None, semaines_an=None, km_jour=None, aujourdhui=None):
+    """
+    Coûts fixes par an = (coûts annuels + acquisition − valeur de revente) / années de détention ;
+    coût variable au km = (énergie + maintenances) / km parcourus. Revenus réels : locations (HTVA).
+    Hypothèses par défaut : jours / semaines (core/seuil_rentabilite.py), km par jour = km parcourus par an
+    ramenés aux jours travaillés.
+    """
+    from core.seuil_rentabilite import JOURS_SEMAINE, SEMAINES_AN, seuil as calcul
+    aujourdhui = aujourdhui or timezone.localdate()
+    fin = r["vente"]["date"] if r.get("vente") else aujourdhui
+    annees = max((fin - date_depart(ex)).days / 365.25, 1 / 12)
+    a = Decimal(str(annees))
+    fixes_an = (r["couts_annuels"]["total"] + r["acquisition"]["total"] + r.get("frais_vente", ZERO)
+                - r["valeur_revente"]) / a
+    km = r["km"] or 0
+    cout_km = (r["total_energie"] + r["maintenances"]["total"]) / Decimal(km) if km else ZERO
+    jours_an = (jours_semaine or JOURS_SEMAINE) * (semaines_an or SEMAINES_AN)
+    if km_jour is None and km:
+        km_jour = int(km / annees / jours_an)
+    revenus_an = r["locations"]["htva"] / a if r["locations"]["htva"] else None
+    reel = ({"annee": revenus_an, "mois": revenus_an / 12, "jour": revenus_an / Decimal(str(jours_an)),
+             "semaine": revenus_an / Decimal(str(jours_an)) * Decimal(str(jours_semaine or JOURS_SEMAINE))}
+            if revenus_an else None)
+    res = calcul(max(fixes_an, ZERO), cout_km, jours_semaine, semaines_an, km_jour, reel=reel)
+    res["annees_detention"] = round(annees, 1)
+    return res

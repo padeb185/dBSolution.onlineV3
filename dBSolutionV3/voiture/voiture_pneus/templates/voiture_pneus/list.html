@@ -112,7 +112,7 @@
             <td class="border px-4 py-2">{{ pneu.pneus_jante }}{% if imperial_tenant %}<br><span class="text-xs text-gray-500" title="{% trans 'Dimension US' %}">{{ pneu|taille_us }}</span>{% endif %}</td>
             <td class="border px-4 py-2">{{ pneu.get_indice_vitesse_display }}{% if mph_tenant and pneu.indice_vitesse|vitesse_mph %}<br><span class="text-xs text-gray-500">{% if "ZR" in pneu.indice_vitesse %}&gt;{% endif %}{{ pneu.indice_vitesse|vitesse_mph }} mph</span>{% endif %}</td>
             <td class="border px-4 py-2">{{ pneu.get_indice_charge_display }}{% if imperial_tenant and pneu.indice_charge|charge_lbs %}<br><span class="text-xs text-gray-500">{{ pneu.indice_charge|charge_lbs }} lb</span>{% endif %}</td>
-            <td class="border px-4 py-2">{{ pneu.numero_oem }}</td>
+            <td class="border px-4 py-2">{% if pneu.numero_oem and pneu.numero_oem|lower != "none" %}{{ pneu.numero_oem }}{% else %}–{% endif %}</td>
             <td class="border px-4 py-2 text-right" data-order="{{ pneu.prix_indicatif|default:0|stringformat:'s' }}">{% if pneu.prix_indicatif is not None %}{{ pneu.prix_indicatif|floatformat:"0" }} €{% endif %}</td>
             <td class="border px-4 py-2 text-center">
                 <a href="{% url 'voiture_pneus:pneus_detail' pneu.id %}"

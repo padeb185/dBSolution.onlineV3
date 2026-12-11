@@ -87,32 +87,7 @@
         {% csrf_token %}
         <input type="hidden" name="monte" value="{{ monte }}">
 
-        <label for="pneu_id" class="block mb-2 font-semibold">
-            {% if emplacement == 'avant' %}
-                {% trans "Pneus avant" %}
-            {% else %}
-                {% trans "Pneus arrière" %}
-            {% endif %}
-        </label>
-
-        <select name="pneu_id" id="pneu_id" required
-                class="border rounded p-2 w-full mb-6">
-            <option value="">{% trans "Sélectionner les pneus" %}</option>
-
-            {% for pneu in pneus %}
-                <option value="{{ pneu.id }}"
-                        {% if pneu_actuel and pneu.id == pneu_actuel.id %}selected{% endif %}>
-                    {{ pneu.get_manufacturier_display }}
-                    {{ pneu.get_type_pneus_display }} {{ pneu.nom_type|default:"" }}
-                    {{ pneu.taille }}
-                    {{ pneu.indice_charge }}{{ pneu.indice_vitesse }}
-                    {% if pneu.emplacement == 'avant_arriere' %}({% trans "Av. et Ar." %}){% endif %}
-                    {{ pneu.numero_oem|default:"" }}
-                </option>
-            {% empty %}
-                <option value="" disabled>{% trans "Aucun pneu disponible pour cet emplacement" %}</option>
-            {% endfor %}
-        </select>
+        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="pneu_id" type=type_catalogue titre_compatibles=_("Même dimension que les pneus actuels") selection=pneu_actuel.id %}
 
         <!-- BOUTON -->
         <button type="submit"

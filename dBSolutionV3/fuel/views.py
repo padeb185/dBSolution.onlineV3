@@ -26,6 +26,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Avg, Count, Max, Min, Sum, Q
 from django.db.models.functions import ExtractYear, TruncMonth
 from django.views.generic import TemplateView
+from core.plein_a_plein import troncons
 from .models import Fuel
 
 
@@ -930,6 +931,8 @@ class FuelStatView(LoginRequiredMixin, TemplateView):
             .distinct()
         )
 
+        methodes_conso = defaultdict(int)   # véhicules calculés plein à plein / plein par plein
+
         for vehicule_id in vehicule_ids:
             fuels_vehicule = (
                 fuels
@@ -942,56 +945,37 @@ class FuelStatView(LoginRequiredMixin, TemplateView):
                 )
             )
 
-            ancien_km = None
+            # Consommation de plein complet à plein complet (pleins partiels additionnés au tronçon) ;
+            # sans deux pleins complets, chaque plein couvre la distance depuis le précédent (core.plein_a_plein).
+            troncons_vehicule, methode = troncons(Fuel.releves_consommation(fuels_vehicule))
+            if methode:
+                methodes_conso[methode] += 1
 
-            for fuel in fuels_vehicule:
-                if fuel.kilometrage_fuel is None:
-                    continue
+            for troncon in troncons_vehicule:
+                litres = troncon["quantite"]
+                km_parcourus = troncon["km"]
+                total_litres_consommation += litres
+                total_km += km_parcourus
 
-                km_actuel = Decimal(
-                    str(fuel.kilometrage_fuel)
-                )
+                date_fin = troncon["date"]
+                if date_fin:
+                    mois = date_fin.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+                    annee = date_fin.year
 
-                litres = Decimal(
-                    str(fuel.litres or 0)
-                )
+                    stats_mois[mois]["litres"] += litres
+                    stats_mois[mois]["km"] += km_parcourus
 
-                if ancien_km is not None:
-                    km_parcourus = (
-                        km_actuel - ancien_km
-                    )
+                    stats_an[annee]["litres"] += litres
+                    stats_an[annee]["km"] += km_parcourus
 
-                    if km_parcourus > 0:
-                        total_litres_consommation += litres
-                        total_km += km_parcourus
+                    date_locale = timezone.localtime(date_fin) if timezone.is_aware(date_fin) else date_fin
+                    for cle, cible in (((date_locale.year, date_locale.month), stats_graph_mois),
+                                       (date_locale.year, stats_graph_an)):
+                        cible[cle]["litres"] += litres
+                        cible[cle]["km"] += km_parcourus
+                        cible[cle]["cout"] += troncon["cout"]
 
-                        if fuel.date:
-                            mois = fuel.date.replace(
-                                day=1,
-                                hour=0,
-                                minute=0,
-                                second=0,
-                                microsecond=0,
-                            )
-
-                            annee = fuel.date.year
-
-                            stats_mois[mois]["litres"] += litres
-                            stats_mois[mois]["km"] += km_parcourus
-
-                            stats_an[annee]["litres"] += litres
-                            stats_an[annee]["km"] += km_parcourus
-
-                            date_locale = timezone.localtime(fuel.date) if timezone.is_aware(fuel.date) else fuel.date
-                            cout = Decimal(str(fuel.prix_refuelling or 0))
-                            for cle, cible in (((date_locale.year, date_locale.month), stats_graph_mois),
-                                               (date_locale.year, stats_graph_an)):
-                                cible[cle]["litres"] += litres
-                                cible[cle]["km"] += km_parcourus
-                                cible[cle]["cout"] += cout
-
-                ancien_km = km_actuel
-
+        context["methodes_conso"] = dict(methodes_conso)
         context["conso_moyenne"] = (
             total_litres_consommation
             * Decimal("100")
@@ -1120,25 +1104,12 @@ class FuelExemplaireStatView(LoginRequiredMixin, TemplateView):
         # ==========================================================
         # CONSOMMATION GLOBALE
         # ==========================================================
-        total_litres_consommation = Decimal("0.0")
-        total_km = Decimal("0.0")
-        kilometrage_precedent = None
-
-        for fuel in fuels:
-            kilometrage = fuel.kilometrage_fuel
-            litres = fuel.litres or Decimal("0.0")
-
-            if kilometrage is None:
-                continue
-
-            if kilometrage_precedent is not None:
-                difference_km = kilometrage - kilometrage_precedent
-
-                if difference_km > 0:
-                    total_litres_consommation += litres
-                    total_km += difference_km
-
-            kilometrage_precedent = kilometrage
+        # Consommation de plein complet à plein complet (core.plein_a_plein)
+        troncons_vehicule, methode_conso = troncons(Fuel.releves_consommation(fuels))
+        total_litres_consommation = sum((t["quantite"] for t in troncons_vehicule), Decimal("0.0"))
+        total_km = sum((t["km"] for t in troncons_vehicule), Decimal("0.0"))
+        context["methode_conso"] = methode_conso
+        context["pleins_complets"] = sum(1 for f in fuels if f.plein_complet)
 
         kilometrages = fuels.aggregate(
             minimum=Min("kilometrage_fuel"),

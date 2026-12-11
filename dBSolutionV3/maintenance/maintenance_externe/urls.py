@@ -9,6 +9,7 @@ urlpatterns = [
     path("ajouter/", views.maintenance_externe_ajouter, name="maintenance_externe_ajouter"),
     path("<uuid:maintenance_id>/modifier/", views.maintenance_externe_modifier, name="maintenance_externe_modifier"),
     path("<uuid:maintenance_id>/supprimer/", views.maintenance_externe_supprimer, name="maintenance_externe_supprimer"),
+    path("<uuid:maintenance_id>/facture/", views.maintenance_externe_document, name="maintenance_externe_document"),
 
     # Statistiques : prix moyen d'entretien, garage officiel / garage indépendant
     path("stats-prix-entretien/", views.stats_prix_entretien_view, name="stats_prix_entretien"),

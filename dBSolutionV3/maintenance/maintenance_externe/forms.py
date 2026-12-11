@@ -14,6 +14,7 @@ class MaintenanceExterneForm(forms.ModelForm):
         fields = (
             "voiture_exemplaire", "garage", "type_maintenance", "date_facture", "numero_facture",
             "kilometrage", "pays", "taux_tva", "pieces_htva", "main_oeuvre_htva", "description",
+            "historique", "facture_fichier",
         )
         widgets = {
             "date_facture": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
@@ -22,7 +23,13 @@ class MaintenanceExterneForm(forms.ModelForm):
             "pieces_htva": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
             "main_oeuvre_htva": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
             "description": forms.Textarea(attrs={"rows": 3}),
+            "facture_fichier": forms.ClearableFileInput(attrs={"accept": "application/pdf,image/jpeg,image/png"}),
         }
+
+    TAILLE_MAX_FICHIER = 10 * 1024 * 1024  # 10 Mo
+    # Signature des formats acceptés (contenu réel du fichier, pas seulement l'extension)
+    SIGNATURES = {".pdf": (b"%PDF-",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",),
+                  ".png": (b"\x89PNG\r\n\x1a\n",)}
 
     def __init__(self, *args, **kwargs):
         self.user = kwargs.pop("user", None)
@@ -41,7 +48,9 @@ class MaintenanceExterneForm(forms.ModelForm):
         self.fields["voiture_exemplaire"].queryset = vehicules
         self.fields["garage"].queryset = garages
         self.fields["taux_tva"].required = False
-        self.fields["kilometrage"].required = True
+        # Obligatoire, sauf pour une facture ancienne dont le kilométrage n'est pas connu (contrôlé dans clean)
+        self.fields["kilometrage"].required = False
+        self.fields["kilometrage"].etoile = True   # astérisque affiché (masqué pour une facture ancienne)
         self.fields["kilometrage"].help_text = _(
             "Kilométrage au compteur lors de l'intervention (ne peut pas être inférieur au dernier kilométrage connu)."
         )
@@ -77,17 +86,43 @@ class MaintenanceExterneForm(forms.ModelForm):
             for valeur, _libelle in self.fields["type_maintenance"].choices if valeur
         }
 
-    CHAMPS_COMPTEURS = ("voiture_exemplaire", "type_maintenance", "kilometrage", "date_facture")
+    CHAMPS_COMPTEURS = ("voiture_exemplaire", "type_maintenance", "kilometrage", "date_facture", "historique")
 
     def compteurs_modifies(self):
         return not self.instance.pk or any(c in self.changed_data for c in self.CHAMPS_COMPTEURS)
 
+    def clean_facture_fichier(self):
+        import os
+        from django.utils.translation import gettext as _t
+        fichier = self.cleaned_data.get("facture_fichier")
+        if not fichier or not hasattr(fichier, "read") or getattr(fichier, "_committed", False):
+            return fichier  # aucun nouveau fichier envoyé (ou case « Effacer »)
+        extension = os.path.splitext(getattr(fichier, "name", "") or "")[1].lower()
+        if extension not in self.SIGNATURES:
+            raise forms.ValidationError(_t("Seuls les fichiers PDF, JPG ou PNG sont acceptés."))
+        if getattr(fichier, "size", 0) > self.TAILLE_MAX_FICHIER:
+            raise forms.ValidationError(_t("Le fichier dépasse la taille maximale de 10 Mo."))
+        debut = fichier.read(8)
+        fichier.seek(0)
+        if not debut.startswith(self.SIGNATURES[extension]):
+            raise forms.ValidationError(_t("Le contenu du fichier ne correspond pas à son format."))
+        return fichier
+
     def clean(self):
+        from django.utils import timezone
         cleaned = super().clean()
         vehicule = cleaned.get("voiture_exemplaire")
         km = cleaned.get("kilometrage")
+        historique = cleaned.get("historique")
+        date_facture = cleaned.get("date_facture")
+        if km is None and not historique and "kilometrage" not in self.errors:
+            self.add_error("kilometrage", _("Ce champ est obligatoire."))
+        if historique and date_facture and date_facture > timezone.localdate():
+            self.add_error("date_facture", _("Une facture ancienne ne peut pas être datée dans le futur."))
         if vehicule is None or km is None or not self.compteurs_modifies():
             return cleaned
+        if historique:
+            return cleaned   # facture ancienne : kilométrage inférieur au compteur accepté
 
         # Kilométrage minimum : celui du véhicule avant cette intervention
         instance = self.instance

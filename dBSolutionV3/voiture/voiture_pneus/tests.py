@@ -167,3 +167,219 @@ class PneuCascadeMaintenanceTests(_SimpleTestCase):
         self.assertEqual((opt["attrs"]["data-fabricant"], opt["attrs"]["data-taille"]), ("MICHELIN", "225/45 ZR17"))
         html = w.render("pneu_train_av_nouveau", None, {"id": "id_pneu_train_av_nouveau"})
         self.assertIn('id_" + p + "_filtre_nom', html)
+
+
+class PneusBMWTests(_SimpleTestCase):
+    """Liste officielle BMW (bmw.co.uk, pneus étoilés) : analyse et intégration au référentiel."""
+
+    def test_analyse(self):
+        from .data.bmw import analyser_bmw
+        d = analyser_bmw("HL 255/35 R 21 101 Y XL RSC")
+        self.assertEqual((d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"], d["indice_charge"],
+                          d["indice_vitesse"]), ("255", "35", "21", "101", "Y"))
+        self.assertEqual(d["marquages"], "* HL XL")
+        self.assertTrue(d["_runflat"])
+        self.assertIn("ZR", analyser_bmw("245/35 ZR 19 93 Y XL HP")["marquages"].split())
+
+    def test_pneus(self):
+        from .data import tous_les_pneus
+        from .data.bmw import pneus_bmw
+        pneus = pneus_bmw()
+        self.assertGreater(len(pneus), 300)
+        for p in pneus:
+            self.assertTrue(p["vehicules"].startswith("BMW "), p["vehicules"])
+            self.assertEqual(p["homologation"], "* (BMW)")
+        self.assertTrue(any("(arrière)" in p["vehicules"] for p in pneus))
+        self.assertTrue(any(p["nom_type"].endswith("Run Flat") for p in pneus))
+        # BMW M et BMW i
+        self.assertTrue(any("BMW M3 Berline" in p["vehicules"] for p in pneus))
+        self.assertTrue(any("BMW iX5" in p["vehicules"] for p in pneus))
+        self.assertTrue(any(p["nom_type"] == "Monte d'origine BMW (UHP)" for p in pneus))
+        self.assertTrue(any(p["nom_type"] == "Monte d'origine BMW" and p["manufacturier"] == "GOODYEAR"
+                            and (p["pneus_largeur"], p["pneus_jante"]) == ("205", "17") for p in tous_les_pneus()))
+
+
+class PneusAbarthTests(_SimpleTestCase):
+    """Monte d'origine Abarth sourcée (fiche Stellantis 600e, OE 500e, 595 Momento) : format et intégration."""
+
+    def test_pneus(self):
+        from .data import tous_les_pneus
+        from .data.abarth import analyser_abarth, pneus_abarth
+        from .models import VoiturePneus
+        d = analyser_abarth("205/40 ZR 17 84 W XL")
+        self.assertEqual((d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"], d["indice_charge"],
+                          d["indice_vitesse"], d["marquages"]), ("205", "40", "17", "84", "W", "XL ZR"))
+        pneus = pneus_abarth()
+        self.assertEqual(len(pneus), 3)
+        fabricants = dict(VoiturePneus._meta.get_field("manufacturier").choices)
+        charges = dict(VoiturePneus._meta.get_field("indice_charge").choices)
+        vitesses = dict(VoiturePneus._meta.get_field("indice_vitesse").choices)
+        for p in pneus:
+            self.assertIn(p["manufacturier"], fabricants)
+            self.assertIn(p["indice_charge"], charges)
+            self.assertIn(p["indice_vitesse"], vitesses)
+            self.assertTrue(p["vehicules"].startswith("Abarth "))
+        pse = next(p for p in pneus if p["nom_type"] == "Pilot Sport EV")
+        self.assertIn("Abarth 600e Turismo", pse["vehicules"])
+        self.assertTrue(any(p["nom_type"] == "Potenza Sport" and p["manufacturier"] == "BRIDGESTONE"
+                            and p.get("vehicules", "").startswith("Abarth 500e") for p in tous_les_pneus()))
+
+    def test_homologation(self):
+        from .conseil import homologue_pour
+        self.assertTrue(homologue_pour("Monte d'origine (Abarth)", "Abarth"))
+        self.assertFalse(homologue_pour("Monte d'origine (Abarth)", "Fiat"))
+
+
+class PneusPeugeotTests(_SimpleTestCase):
+    """Monte d'origine Peugeot sourcée (communiqué Michelin 3008 / E-3008, 508 PSE) et code PE."""
+
+    def test_pneus(self):
+        from .data.peugeot import pneus_peugeot
+        from .models import VoiturePneus
+        pneus = pneus_peugeot()
+        self.assertEqual(len(pneus), 8)
+        fabricants = dict(VoiturePneus._meta.get_field("manufacturier").choices)
+        self.assertTrue(all(p["manufacturier"] in fabricants for p in pneus))
+        charges = dict(VoiturePneus._meta.get_field("indice_charge").choices)
+        vitesses = dict(VoiturePneus._meta.get_field("indice_vitesse").choices)
+        for p in pneus:
+            self.assertIn(p["indice_charge"], charges)
+            self.assertIn(p["indice_vitesse"], vitesses)
+            self.assertTrue(p["vehicules"].startswith("Peugeot "))
+        self.assertEqual(sum(p["type_pneus"] == "4saisons" for p in pneus), 2)
+
+    def test_homologation(self):
+        from .conseil import homologue_pour
+        self.assertTrue(homologue_pour("Monte d'origine (Peugeot)", "Peugeot"))
+        self.assertTrue(homologue_pour("PE (Peugeot)", "PEUGEOT"))
+        self.assertFalse(homologue_pour("Monte d'origine (Peugeot)", "Citroën"))
+
+
+class PneusRenaultTests(_SimpleTestCase):
+    """Monte d'origine Renault / Renault Sport sourcée et marquage R."""
+
+    def test_pneus(self):
+        from .data.renault import pneus_renault
+        from .models import VoiturePneus
+        pneus = pneus_renault()
+        self.assertEqual(len(pneus), 10)
+        champs = {c: dict(VoiturePneus._meta.get_field(c).choices)
+                  for c in ("manufacturier", "indice_charge", "indice_vitesse")}
+        for p in pneus:
+            for c, choix in champs.items():
+                self.assertIn(p[c], choix, (c, p))
+            self.assertTrue(p["vehicules"].startswith("Renault "))
+        s001 = next(p for p in pneus if p["nom_type"] == "Potenza S001")
+        self.assertIn("Mégane R.S. Trophy (2018)", s001["vehicules"])
+        r5 = next(p for p in pneus if p["nom_type"] == "EcoContact 6 Q")
+        self.assertEqual(r5["homologation"], "R (Renault)")
+
+    def test_homologation(self):
+        from .conseil import homologue_pour
+        self.assertTrue(homologue_pour("R (Renault)", "Renault"))
+        self.assertTrue(homologue_pour("Monte d'origine (Renault)", "RENAULT"))
+        self.assertFalse(homologue_pour("R (Renault)", "Dacia"))
+
+
+class PneusMiniAnciensTests(_SimpleTestCase):
+    """Listes officielles MINI des générations précédentes (F54, F55, F56, F57, F60)."""
+
+    def test_pneus(self):
+        from .data.mini import pneus_mini
+        from .models import VoiturePneus
+        pneus = pneus_mini()
+        fabricants = dict(VoiturePneus._meta.get_field("manufacturier").choices)
+        for p in pneus:
+            self.assertIn(p["manufacturier"], fabricants, p)
+        modeles = " ; ".join(p["vehicules"] for p in pneus)
+        for m in ("F56, 2014-2024", "F55, 2014-2024", "F57, 2016-2024", "F54, 2015-2024", "F60, 2017-2024"):
+            self.assertIn(m, modeles)
+        # Runflat indiqué seulement dans la colonne STD/RSC (liste F54)
+        self.assertTrue(any(p["nom_type"].endswith("Run Flat") and "F54" in p["vehicules"]
+                            and (p["pneus_largeur"], p["pneus_jante"]) == ("225", "17") for p in pneus))
+        self.assertTrue(any(p["manufacturier"] == "NOKIAN" for p in pneus))
+
+
+class PneusMercedesTests(_SimpleTestCase):
+    """Monte d'origine Mercedes-Benz / AMG / EQ (communiqués Continental, Michelin) et sous-marques."""
+
+    def test_pneus(self):
+        from .data.mercedes import pneus_mercedes
+        from .models import VoiturePneus
+        pneus = pneus_mercedes()
+        self.assertEqual(len(pneus), 47)
+        champs = {c: dict(VoiturePneus._meta.get_field(c).choices)
+                  for c in ("manufacturier", "indice_charge", "indice_vitesse", "type_pneus")}
+        for p in pneus:
+            for c, choix in champs.items():
+                self.assertIn(p[c], choix, (c, p))
+        hl = [p for p in pneus if "HL" in p["marquages"].split()]
+        self.assertEqual(len(hl), 3)
+        self.assertTrue(any(p["homologation"] == "MO1A (AMG, Mercedes-Benz)" for p in pneus))
+
+    def test_sous_marques(self):
+        from .conseil import homologue_pour
+        for marque in ("Mercedes-Benz", "Mercedes-AMG", "Mercedes-Maybach", "Maybach", "Mercedes-EQ"):
+            self.assertTrue(homologue_pour("MO (Mercedes-Benz)", marque), marque)
+            self.assertTrue(homologue_pour("Monte d'origine (Mercedes-Benz)", marque), marque)
+        self.assertFalse(homologue_pour("MO (Mercedes-Benz)", "BMW"))
+
+
+class PneusCupraBydTests(_SimpleTestCase):
+    """Monte d'origine Cupra (marquage +) et BYD (communiqués Goodyear, Continental)."""
+
+    def test_pneus(self):
+        from .conseil import homologue_pour
+        from .data.byd import pneus_byd
+        from .data.cupra import pneus_cupra
+        from .models import VoiturePneus
+        champs = {c: dict(VoiturePneus._meta.get_field(c).choices)
+                  for c in ("manufacturier", "indice_charge", "indice_vitesse")}
+        cupra, byd = pneus_cupra(), pneus_byd()
+        self.assertEqual((len(cupra), len(byd)), (4, 3))
+        for p in cupra + byd:
+            for c, choix in champs.items():
+                self.assertIn(p[c], choix, (c, p))
+        born = [p for p in cupra if p["vehicules"] == "Cupra Born"]
+        self.assertTrue(all(homologue_pour(p["homologation"], "Cupra") for p in born))
+        self.assertTrue(all(homologue_pour(p["homologation"], "BYD") for p in byd))
+        self.assertFalse(homologue_pour(byd[0]["homologation"], "Tesla"))
+
+
+class PneusTeslaTests(_SimpleTestCase):
+    """Liste officielle Tesla (tesla.com/de_LU/tyrelabelling)."""
+
+    def test_pneus(self):
+        from .conseil import homologue_pour
+        from .data.tesla import pneus_tesla
+        from .models import VoiturePneus
+        pneus = pneus_tesla()
+        champs = {c: dict(VoiturePneus._meta.get_field(c).choices)
+                  for c in ("manufacturier", "indice_charge", "indice_vitesse")}
+        for p in pneus:
+            for c, choix in champs.items():
+                self.assertIn(p[c], choix, (c, p))
+            self.assertTrue(homologue_pour(p["homologation"], "Tesla"))
+        modeles = " ; ".join(p["vehicules"] for p in pneus)
+        for m in ("Model S", "Model X", "Model 3", "Model Y"):
+            self.assertIn("Tesla " + m, modeles)
+        self.assertGreater(len(pneus), 45)
+
+
+class PneusToyotaTests(_SimpleTestCase):
+    """Monte d'origine Toyota / Toyota GR sourcée (communiqués, catalogue Michelin)."""
+
+    def test_pneus(self):
+        from .conseil import homologue_pour
+        from .data.toyota import pneus_toyota
+        from .models import VoiturePneus
+        pneus = pneus_toyota()
+        self.assertEqual(len(pneus), 9)
+        champs = {c: dict(VoiturePneus._meta.get_field(c).choices)
+                  for c in ("manufacturier", "indice_charge", "indice_vitesse")}
+        for p in pneus:
+            for c, choix in champs.items():
+                self.assertIn(p[c], choix, (c, p))
+            self.assertTrue(homologue_pour(p["homologation"], "Toyota"))
+        self.assertTrue(homologue_pour("TOY (Toyota)", "TOYOTA"))
+        self.assertFalse(homologue_pour("TOY (Toyota)", "Lexus"))

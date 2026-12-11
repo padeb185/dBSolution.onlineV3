@@ -66,19 +66,7 @@
         <input type="hidden" name="monte" value="{{ monte }}">
 
         <div>
-            <label for="pneu_id" class="block mb-2 font-semibold">{% trans "Nouveaux pneus" %}</label>
-            <select name="pneu_id" id="pneu_id" required class="border rounded p-2 w-full">
-                <option value="">{% trans "Sélectionner les pneus" %}</option>
-                {% for pneu in pneus %}
-                    <option value="{{ pneu.id }}">
-                        {{ pneu.get_manufacturier_display }} {{ pneu.get_type_pneus_display }} {{ pneu.nom_type|default:"" }}
-                        {{ pneu.taille }} {% indices_pneu pneu %}
-                        {% if pneu.emplacement == 'avant_arriere' %}({% trans "Av. et Ar." %}){% endif %}
-                    </option>
-                {% empty %}
-                    <option value="" disabled>{% trans "Aucun pneu disponible pour cet emplacement" %}</option>
-                {% endfor %}
-            </select>
+            {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="pneu_id" type=type_catalogue titre_compatibles=_("Même dimension que les pneus actuels") %}
         </div>
 
         <div class="grid grid-cols-2 gap-4">

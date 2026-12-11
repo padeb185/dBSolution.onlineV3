@@ -78,7 +78,9 @@ def _facture_fournisseur(L, obj, jour, piece, compte, libelle, nom_fournisseur):
 def ecritures_maintenances_externes(societe, debut=None, fin=None):
     from maintenance.maintenance_externe.models import MaintenanceExterne
     L = []
-    for m in MaintenanceExterne.objects.filter(societe=societe).select_related("garage", "voiture_exemplaire"):
+    # Les factures anciennes (historique du véhicule) ne génèrent pas d'écritures
+    for m in MaintenanceExterne.objects.filter(societe=societe, historique=False).select_related(
+            "garage", "voiture_exemplaire"):
         piece = m.numero_facture or f"MEXT-{str(m.pk)[:8]}"
         lib = _facture_fournisseur(L, m, m.date_facture, piece, COMPTE_MAINTENANCE_EXTERNE, m.libelle_facture,
                                    getattr(m.garage, "nom", ""))

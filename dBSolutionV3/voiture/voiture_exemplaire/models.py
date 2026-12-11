@@ -19,6 +19,7 @@ class TypeUtilisation(models.TextChoices):
     LOCATION = "location", _("Location")
     INTERNE = "interne", _("Interne")
     UTILITAIRE = "utilitaire", _("Véhicule utilitaire (société)")
+    VTC = "vtc", _("VTC / taxi")
 
 class NomPays(models.TextChoices):
     # Les valeurs doivent correspondre exactement à celles testées dans
@@ -715,6 +716,24 @@ class VoitureExemplaire(models.Model):
         if km_moteur > seuil:
             return {"depasse": km_moteur - seuil, "seuil": seuil, "premier": True}
         return None
+
+    def estimation_revente(self, aujourdhui=None):
+        """Valeur de revente estimée automatiquement (âge, énergie, kilométrage, coefficient de la marque) :
+        dict de core/decote.estimer, None sans prix d'achat ni date."""
+        from core.decote import estimer
+        moteur = self.voiture_moteur
+        energie = ""
+        if moteur is not None:
+            if moteur_electrique(moteur):
+                energie = "electrique"
+            elif (moteur.type_moteur or "").startswith("HYB"):
+                energie = "hybride"
+            else:
+                energie = moteur.carburant
+        modele = self.voiture_modele
+        marque = getattr(getattr(modele, "voiture_marque", None), "nom_marque", "") if modele else ""
+        return estimer(self.prix_achat, marque, energie, self.date_mise_en_circulation, self.date_achat,
+                       self.kilometres_chassis, self.kilometrage_achat, aujourdhui=aujourdhui)
 
     def update_kilometres(self):
         km_chassis = self.kilometres_chassis or 0

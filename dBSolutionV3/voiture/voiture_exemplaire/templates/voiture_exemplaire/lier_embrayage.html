@@ -47,22 +47,7 @@
     </p>
     <form method="post">
         {% csrf_token %}
-        <label for="embrayage_id" class="block mb-2 font-semibold">{% trans "Choisir un embrayage" %}</label>
-        <select name="embrayage_id" id="embrayage_id" required class="border rounded p-2 w-full mb-4">
-            <option value="">{% trans "Sélectionner un embrayage" %}</option>
-            {% if compatibles %}
-            <optgroup label="{% trans "Compatibles avec" %} {{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }}">
-            {% for embrayage in compatibles %}
-                <option value="{{ embrayage.id }}"{% if compatibles|length == 1 %} selected{% endif %}>{{ embrayage.fabricant }}  {{ embrayage.type_embrayage }}  {{ embrayage.volant_moteur }}</option>
-            {% endfor %}
-            </optgroup>
-            {% endif %}
-            <optgroup label="{% if compatibles %}{% trans "Autres (tout le catalogue)" %}{% else %}{% trans "Catalogue" %}{% endif %}">
-            {% for embrayage in embrayages %}
-                <option value="{{ embrayage.id }}">{{ embrayage.fabricant }}  {{ embrayage.type_embrayage }}  {{ embrayage.volant_moteur }}</option>
-            {% endfor %}
-            </optgroup>
-        </select>
+        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="embrayage_id" type="embrayage" titre_compatibles=_("Compatibles avec le modèle du véhicule") %}
         <button
             type="submit"
             class="w-full mt-[50px] px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">

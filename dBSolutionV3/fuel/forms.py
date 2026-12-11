@@ -91,6 +91,7 @@ class FuelForm(forms.ModelForm):
             "date",
             "litres",
             "niveau_restant",
+            "plein_complet",
             "prix_refuelling",
             "nom_station",
             "pays",
@@ -198,6 +199,7 @@ class FuelForm(forms.ModelForm):
 
             "litres",
             "niveau_restant",
+            "plein_complet",
             "prix_refuelling",
 
             "nom_station",

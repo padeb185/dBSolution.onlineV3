@@ -35,11 +35,20 @@ class VehiculeChampMixin:
 class VehiculeSerializer(FichierMixin, serializers.ModelSerializer):
     fichiers = {"photo": "api_particulier:vehicule-photo"}
     kilometrage_actuel = serializers.IntegerField(read_only=True)
+    # Estimation automatique de la valeur de revente (core/decote.py) : valeur, décote, coefficient de marque…
+    valeur_estimee_auto = serializers.SerializerMethodField()
 
     class Meta:
         model = Vehicule
         exclude = ["proprietaire"]
         read_only_fields = ["id", "created_at", "updated_at"]
+
+    def get_valeur_estimee_auto(self, obj):
+        e = obj.estimation_revente()
+        if not e:
+            return None
+        return {**e, "valeur": str(e["valeur"]), "decote_pct": str(e["decote_pct"]),
+                "correction_km_pct": str(e["correction_km_pct"])}
 
     def validate_pays_immatriculation(self, v):
         return valider_pays(v)

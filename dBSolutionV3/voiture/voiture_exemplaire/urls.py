@@ -31,6 +31,7 @@ urlpatterns = [
     path('exemplaires/ajouter/', views.ajouter_exemplaire, name='ajouter_exemplaire'),
     path('exemplaires/referentiel-modeles/', views.referentiel_modeles, name='referentiel_modeles'),
 
+    path('exemplaire/<uuid:exemplaire_id>/catalogue/<str:type_composant>/', views.catalogue_composants, name='catalogue_composants'),
     path('exemplaire/<uuid:exemplaire_id>/lier-boite/',lier_boite_exemplaire,name='lier_boite_exemplaire'),
 
     path('exemplaire/<uuid:exemplaire_id>/lier-moteur/',lier_moteur_exemplaire,name='lier_moteur_exemplaire'),

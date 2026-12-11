@@ -194,6 +194,10 @@ class Fuel(models.Model):
         _("Carburant restant"), max_length=12, choices=NiveauReservoir.choices, blank=True,
         help_text=_("Niveau dans le réservoir avant le plein."),
     )
+    plein_complet = models.BooleanField(
+        _("Plein complet (réservoir rempli)"), default=True,
+        help_text=_("Décochez pour un plein partiel : la consommation est alors calculée de plein complet à plein complet."),
+    )
 
     prix_refuelling = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_("Prix du plein (€)"))
 
@@ -427,50 +431,30 @@ class Fuel(models.Model):
 
 
     @classmethod
+    def releves_consommation(cls, qs):
+        """Pleins au format de core.plein_a_plein (ordre chronologique)."""
+        return [{"km": f.kilometrage_fuel, "quantite": f.litres, "complet": f.plein_complet,
+                 "cout": f.prix_refuelling, "date": f.date}
+                for f in qs.order_by("date", "kilometrage_fuel")]
+
+    @classmethod
+    def _consommation(cls, qs):
+        from core.plein_a_plein import consommation
+        conso, _methode = consommation(cls.releves_consommation(qs))
+        return conso.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) if conso else Decimal('0.0')
+
+    @classmethod
     def consommation_moyenne_all(cls, exemplaire):
-        qs = cls.objects.filter(voiture_exemplaire=exemplaire).order_by('date')
-        if qs.count() < 2:
-            return Decimal('0.0')
-
-        total_distance = qs.last().kilometrage_fuel - qs.first().kilometrage_fuel
-        total_litres = sum(f.litres for f in list(qs)[:-1])
-
-        if total_distance == 0:
-            return Decimal('0.0')
-
-        consommation = (Decimal(total_litres) / Decimal(total_distance)) * 100
-        return consommation.quantize(Decimal('0.01'))
-
-
+        """L/100 km de plein complet à plein complet (sinon de plein à plein)."""
+        return cls._consommation(cls.objects.filter(voiture_exemplaire=exemplaire))
 
     @classmethod
     def consommation_moyenne_mois(cls, vehicule, year, month):
-        qs = cls.objects.filter(voiture_exemplaire=vehicule, date__year=year, date__month=month).order_by('date')
-        if qs.count() < 2:
-            return Decimal('0.0')  # pas assez de données
-
-        total_distance = qs.last().kilometrage_fuel - qs.first().kilometrage_fuel
-        total_litres = sum(f.litres for f in list(qs)[:-1])  # on ignore le dernier plein
-        if total_distance == 0:
-            return Decimal('0.0')
-
-        consommation = (Decimal(total_litres) / Decimal(total_distance)) * 100
-        return consommation.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-
+        return cls._consommation(cls.objects.filter(voiture_exemplaire=vehicule, date__year=year, date__month=month))
 
     @classmethod
     def consommation_moyenne_an(cls, vehicule, year):
-        qs = cls.objects.filter(voiture_exemplaire=vehicule, date__year=year).order_by('date')
-        if qs.count() < 2:
-            return Decimal('0.0')  # pas assez de données
-
-        total_distance = qs.last().kilometrage_fuel - qs.first().kilometrage_fuel
-        total_litres = sum(f.litres for f in list(qs)[:-1])  # on ignore le dernier plein
-        if total_distance == 0:
-            return Decimal('0.0')
-
-        consommation = (Decimal(total_litres) / Decimal(total_distance)) * 100
-        return consommation.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        return cls._consommation(cls.objects.filter(voiture_exemplaire=vehicule, date__year=year))
 
 # ======================================================================
 # CARTES CARBURANT / RECHARGE (TotalEnergies, Shell, DKV, Q8, Ionity…)

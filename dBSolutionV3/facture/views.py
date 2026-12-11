@@ -1222,7 +1222,8 @@ def factures_a_payer_view(request):
         "achat": AchatMds.objects.filter(societe=societe).select_related("fournisseur"),
         "outillage": Outillage.objects.filter(societe=societe).select_related("fournisseur"),
         # Factures des garages officiels (maintenances externes) : le garage tient lieu de fournisseur
-        "externe": MaintenanceExterne.objects.filter(societe=societe).select_related(
+        # (les factures anciennes saisies pour l'historique du véhicule ne sont pas à payer)
+        "externe": MaintenanceExterne.objects.filter(societe=societe, historique=False).select_related(
             "garage", "voiture_exemplaire"),
         # Carrosserie externe : uniquement les factures reçues (pas les devis)
         "carrosserie": CarrosserieExterne.objects.filter(societe=societe, facture_date__isnull=False).select_related(

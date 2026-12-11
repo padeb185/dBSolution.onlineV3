@@ -92016,6 +92016,1574 @@ msgstr "I dati non salvati vanno persi cambiando tipo."
 msgid "Apprentissage des embrayages"
 msgstr "Apprendimento delle frizioni"
 
+msgid "Estimation automatique"
+msgstr "Stima automatica"
+
+#, python-format
+msgid "décote %(d)s %%"
+msgstr "svalutazione %(d)s %%"
+
+#, python-format
+msgid "Âge %(age)s ans · coefficient de marque %(coef)s"
+msgstr "Età %(age)s anni · coefficiente del marchio %(coef)s"
+
+msgid "marque hors étude : coefficient moyen"
+msgstr "marchio non presente nello studio: coefficiente medio"
+
+#, python-format
+msgid "correction kilométrique %(c)s %% (référence %(ref)s km/an)"
+msgstr "correzione chilometrica %(c)s %% (riferimento %(ref)s km/anno)"
+
+msgid ""
+"Indicatif : courbes de décote par âge, énergie et marque (étude La Centrale "
+"2025). L'état, les options et la finition ne sont pas pris en compte. Valeur"
+" laissée à 0 : l'estimation est utilisée automatiquement dans la "
+"rentabilité."
+msgstr ""
+"Indicativo: curve di svalutazione per età, alimentazione e marchio (studio "
+"La Centrale 2025). Stato, optional e allestimento non sono considerati. "
+"Valore lasciato a 0: la stima è usata automaticamente nella redditività."
+
+msgid "Utiliser l'estimation"
+msgstr "Usa la stima"
+
+msgid ""
+"Estimation automatique indisponible : indiquez le prix d'achat et la date de"
+" mise en circulation (ou d'achat)."
+msgstr ""
+"Stima automatica non disponibile: indicate il prezzo d'acquisto e la data di"
+" prima immatricolazione (o d'acquisto)."
+
+#, python-format
+msgid "Valeur de revente (estimation automatique, décote %(d)s %%)"
+msgstr "Valore di rivendita (stima automatica, svalutazione %(d)s %%)"
+
+msgid "Hybride"
+msgstr "Ibrida"
+
+msgid "Hybride rechargeable"
+msgstr "Ibrida plug-in"
+
+msgid "GNC"
+msgstr "Metano"
+
+msgid "Version / finition"
+msgstr "Versione / allestimento"
+
+msgid "Pays d'immatriculation"
+msgstr "Paese di immatricolazione"
+
+msgid "Distances"
+msgstr "Distanze"
+
+msgid "Volumes de carburant"
+msgstr "Volumi di carburante"
+
+msgid "Véhicule (particulier)"
+msgstr "Veicolo (privato)"
+
+msgid "Véhicules (particuliers)"
+msgstr "Veicoli (privati)"
+
+msgid "Relevé kilométrique"
+msgstr "Rilevazione chilometrica"
+
+msgid "Relevés kilométriques"
+msgstr "Rilevazioni chilometriche"
+
+msgid "Essence SP95 (E5)"
+msgstr "Benzina SP95 (E5)"
+
+msgid "Essence SP95-E10"
+msgstr "Benzina SP95-E10"
+
+msgid "Essence SP98 (Super Plus)"
+msgstr "Benzina SP98 (Super Plus)"
+
+msgid "Essence 102 (Ultimate 102)"
+msgstr "Benzina 102 (Ultimate 102)"
+
+msgid "Diesel (B7)"
+msgstr "Gasolio (B7)"
+
+msgid "Diesel premium (Diesel+)"
+msgstr "Gasolio premium (Diesel+)"
+
+msgid "HVO (diesel renouvelable, XTL)"
+msgstr "HVO (diesel rinnovabile, XTL)"
+
+msgid "Éthanol E85 (superéthanol)"
+msgstr "Etanolo E85 (superetanolo)"
+
+msgid "GPL (LPG)"
+msgstr "GPL"
+
+msgid "GNC (CNG)"
+msgstr "Metano (CNG)"
+
+msgid "¾"
+msgstr "¾"
+
+msgid "½"
+msgstr "½"
+
+msgid "¼"
+msgstr "¼"
+
+msgid "Au minimum"
+msgstr "Minimo"
+
+msgid "Domicile"
+msgstr "Casa"
+
+msgid "Travail"
+msgstr "Lavoro"
+
+msgid "Borne publique (AC)"
+msgstr "Colonnina pubblica (AC)"
+
+msgid "Borne rapide (DC)"
+msgstr "Ricarica rapida (DC)"
+
+msgid "Quantité (litres, kWh ou kg)"
+msgstr "Quantità (litri, kWh o kg)"
+
+msgid "Montant payé TVAC"
+msgstr "Importo pagato IVA inclusa"
+
+msgid "Lieu de recharge"
+msgstr "Luogo di ricarica"
+
+msgid "Plein complet"
+msgstr "Pieno"
+
+msgid "Photo du ticket"
+msgstr "Foto dello scontrino"
+
+msgid "Révision / entretien périodique"
+msgstr "Tagliando / manutenzione periodica"
+
+msgid "Entretiens"
+msgstr "Manutenzioni"
+
+msgid "Numéro (police, certificat…)"
+msgstr "Numero (polizza, certificato…)"
+
+msgid "Montant (prime, redevance…)"
+msgstr "Importo (premio, canone…)"
+
+msgid "Répéter tous les (mois)"
+msgstr "Ripeti ogni (mesi)"
+
+msgid "Répéter tous les (km)"
+msgstr "Ripeti ogni (km)"
+
+msgid "Taxe de circulation / vignette"
+msgstr "Tassa di circolazione / vignetta"
+
+msgid "Parking / péage"
+msgstr "Parcheggio / pedaggio"
+
+msgid "Lavage"
+msgstr "Lavaggio"
+
+msgid "Accessoires / équipements"
+msgstr "Accessori / equipaggiamenti"
+
+msgid "Amende"
+msgstr "Multa"
+
+msgid "Crédit / leasing"
+msgstr "Finanziamento / leasing"
+
+msgid "Dépense"
+msgstr "Spesa"
+
+msgid "Dépenses"
+msgstr "Spese"
+
+msgid "Compte particulier"
+msgstr "Account privato"
+
+msgid "Comptes particuliers"
+msgstr "Account privati"
+
+msgid "Administration"
+msgstr "Amministrazione"
+
+msgid "App Store"
+msgstr "App Store"
+
+msgid "Google Play"
+msgstr "Google Play"
+
+msgid "Achat de test (développement)"
+msgstr "Acquisto di prova (sviluppo)"
+
+msgid "Paiement à jour"
+msgstr "Pagamento in regola"
+
+msgid "Paiement refusé – délai de grâce"
+msgstr "Pagamento rifiutato – periodo di tolleranza"
+
+msgid "Paiement refusé – accès limité"
+msgstr "Pagamento rifiutato – accesso limitato"
+
+msgid "Formule"
+msgstr "Piano"
+
+msgid "Fin de validité"
+msgstr "Valido fino al"
+
+msgid "Produit (store)"
+msgstr "Prodotto (store)"
+
+msgid "Référence store"
+msgstr "Riferimento store"
+
+msgid "Renouvellement automatique"
+msgstr "Rinnovo automatico"
+
+msgid "Période de facturation"
+msgstr "Periodo di fatturazione"
+
+msgid "Début de l'abonnement"
+msgstr "Inizio dell'abbonamento"
+
+msgid "Dernière facturation"
+msgstr "Ultima fatturazione"
+
+msgid "Statut du paiement"
+msgstr "Stato del pagamento"
+
+msgid "Fin du délai de grâce"
+msgstr "Fine del periodo di tolleranza"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Abonnements"
+msgstr "Abbonamenti"
+
+msgid "Canaux"
+msgstr "Canali"
+
+msgid "Notification d'abonnement"
+msgstr "Notifica di abbonamento"
+
+msgid "Notifications d'abonnement"
+msgstr "Notifiche di abbonamento"
+
+msgid "Notification d'un store"
+msgstr "Notifica di uno store"
+
+msgid "Achat dans l'application"
+msgstr "Acquisto in-app"
+
+msgid "Notification envoyée"
+msgstr "Notifica inviata"
+
+msgid "Push"
+msgstr "Push"
+
+msgid "Tâche planifiée"
+msgstr "Attività pianificata"
+
+msgid "Réussi"
+msgstr "Riuscito"
+
+msgid "Journal d'abonnement"
+msgstr "Registro abbonamento"
+
+msgid "Journal des abonnements"
+msgstr "Registro degli abbonamenti"
+
+msgid "Jeton FCM"
+msgstr "Token FCM"
+
+msgid "Appareil (notifications)"
+msgstr "Dispositivo (notifiche)"
+
+msgid "Appareils (notifications)"
+msgstr "Dispositivi (notifiche)"
+
+msgid "Miles"
+msgstr "Miglia"
+
+msgid "Gallons US"
+msgstr "Galloni US"
+
+msgid "Gallons impériaux (UK)"
+msgstr "Galloni imperiali (UK)"
+
+msgid "Métrique (kg, mm, bar)"
+msgstr "Metrico (kg, mm, bar)"
+
+msgid "Impérial (lb, pouces, psi)"
+msgstr "Imperiale (lb, pollici, psi)"
+
+msgid "Pays d'immatriculation par défaut"
+msgstr "Paese di immatricolazione predefinito"
+
+msgid "Pneus : système de mesure"
+msgstr "Pneumatici: sistema di misura"
+
+msgid "Préférences"
+msgstr "Preferenze"
+
+msgid "Comptant"
+msgstr "Contanti"
+
+msgid "Prêt (crédit auto)"
+msgstr "Prestito (finanziamento auto)"
+
+msgid "Leasing avec option d'achat (LOA)"
+msgstr "Leasing con opzione d'acquisto"
+
+msgid "Renting / location longue durée (LLD)"
+msgstr "Noleggio a lungo termine"
+
+msgid "Durée (mois)"
+msgstr "Durata (mesi)"
+
+msgid "Apport"
+msgstr "Anticipo"
+
+msgid "Montant emprunté"
+msgstr "Importo finanziato"
+
+msgid "Taux annuel (TAEG, %)"
+msgstr "Tasso annuo (TAEG, %)"
+
+msgid "Premier loyer majoré / acompte"
+msgstr "Primo canone maggiorato / acconto"
+
+msgid "Option d'achat (valeur résiduelle)"
+msgstr "Opzione d'acquisto (valore residuo)"
+
+msgid "Kilométrage autorisé par an"
+msgstr "Chilometraggio consentito all'anno"
+
+msgid "Services inclus (entretien, assurance, pneus…)"
+msgstr "Servizi inclusi (manutenzione, assicurazione, pneumatici…)"
+
+msgid "Types d'achat"
+msgstr "Tipi di acquisto"
+
+msgid "Particulier (usage privé)"
+msgstr "Privato (uso personale)"
+
+msgid "Indépendant / profession libérale"
+msgstr "Autonomo / libero professionista"
+
+msgid "Société (voiture de société)"
+msgstr "Società (auto aziendale)"
+
+msgid "Usage professionnel (%)"
+msgstr "Uso professionale (%)"
+
+msgid "Émissions CO2 (g/km, WLTP)"
+msgstr "Emissioni di CO2 (g/km, WLTP)"
+
+msgid "Date de commande / signature du contrat"
+msgstr "Data dell'ordine / firma del contratto"
+
+msgid "Amortissement (années)"
+msgstr "Ammortamento (anni)"
+
+msgid "TVA déductible imposée (%)"
+msgstr "IVA detraibile imposta (%)"
+
+msgid "Frais déductibles imposés (%)"
+msgstr "Spese deducibili imposte (%)"
+
+msgid "Profil fiscal"
+msgstr "Profilo fiscale"
+
+msgid "Profils fiscaux"
+msgstr "Profili fiscali"
+
+msgid "Marque des pneus"
+msgstr "Marca degli pneumatici"
+
+msgid "Jante (pouces)"
+msgstr "Cerchio (pollici)"
+
+msgid "Kilométrage au montage"
+msgstr "Chilometraggio al montaggio"
+
+msgid "Kilométrage au remplacement"
+msgstr "Chilometraggio alla sostituzione"
+
+msgid "Nom du vendeur"
+msgstr "Nome del venditore"
+
+msgid "Adresse du vendeur"
+msgstr "Indirizzo del venditore"
+
+msgid "N° de TVA du vendeur"
+msgstr "Partita IVA del venditore"
+
+msgid "Frais de vente TVAC"
+msgstr "Spese di vendita IVA inclusa"
+
+msgid "Nécessaire pour calculer la consommation."
+msgstr "Necessario per calcolare il consumo."
+
+msgid "Vide : sans limite de durée (attribution par l'administration)."
+msgstr "Vuoto: senza limite di durata (assegnato dall'amministrazione)."
+
+msgid "originalTransactionId (Apple) ou purchaseToken (Google)."
+msgstr "originalTransactionId (Apple) o purchaseToken (Google)."
+
+msgid "Production ou Sandbox (achats de test des stores)."
+msgstr "Production o Sandbox (acquisti di prova degli store)."
+
+msgid "Premier achat (date de facturation initiale)."
+msgstr "Primo acquisto (data di fatturazione iniziale)."
+
+msgid "Paiement refusé : la formule reste active jusqu'à cette date."
+msgstr "Pagamento rifiutato: il piano resta attivo fino a questa data."
+
+#, python-format
+msgid "Monter la précharge de %%(coins)s"
+msgstr "Aumentare il precarico di %%(coins)s"
+
+#, python-format
+msgid "ou baisser celle de %%(coins)s"
+msgstr "o ridurre quello di %%(coins)s"
+
+#, python-format
+msgid "Charger la diagonale %%(d)s de %%(kg)s kg."
+msgstr "Caricare la diagonale %%(d)s di %%(kg)s kg."
+
+#, python-format
+msgid ""
+"d’environ %%(av)s mm sur un coin AV ou %%(ar)s mm sur un coin AR (au "
+"ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr ""
+"di circa %%(av)s mm su un angolo anteriore o %%(ar)s mm su un angolo "
+"posteriore (alla molla), oppure metà su ciascuno dei due angoli della "
+"diagonale."
+
+#, python-format
+msgid ""
+"Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %%)"
+" : à valider par votre comptable selon le contrat de location."
+msgstr ""
+"Per impostazione predefinita, il risarcimento danni è fatturato fuori campo "
+"IVA (0 %%): da confermare dal commercialista secondo il contratto di "
+"noleggio."
+
+msgid "61 (257 kg)"
+msgstr "61 (257 kg)"
+
+msgid "63 (272 kg)"
+msgstr "63 (272 kg)"
+
+msgid "65 (290 kg)"
+msgstr "65 (290 kg)"
+
+msgid "67 (307 kg)"
+msgstr "67 (307 kg)"
+
+msgid "69 (325 kg)"
+msgstr "69 (325 kg)"
+
+msgid "71 (345 kg)"
+msgstr "71 (345 kg)"
+
+msgid "72 (355 kg)"
+msgstr "72 (355 kg)"
+
+msgid "74 (375 kg)"
+msgstr "74 (375 kg)"
+
+msgid "76 (400 kg)"
+msgstr "76 (400 kg)"
+
+msgid "Pneus et géométrie"
+msgstr "Pneumatici e geometria"
+
+msgid "Mécanique (moteur, transmission)"
+msgstr "Meccanica (motore, trasmissione)"
+
+msgid "Carrosserie et vitrage"
+msgstr "Carrozzeria e cristalli"
+
+msgid "Nettoyage et esthétique"
+msgstr "Pulizia ed estetica"
+
+msgid "Taxes, vignettes et contrôle technique"
+msgstr "Tasse, vignette e revisione"
+
+msgid "Autres frais annuels"
+msgstr "Altri costi annuali"
+
+msgid "Coût au kilomètre de la flotte"
+msgstr "Costo al chilometro della flotta"
+
+msgid "Recherche"
+msgstr "Ricerca"
+
+msgid "Immatriculation, marque, modèle"
+msgstr "Targa, marca, modello"
+
+msgid "Coût complet (avec la perte de valeur du véhicule)"
+msgstr "Costo completo (con la perdita di valore del veicolo)"
+
+msgid "Coût d'utilisation seul"
+msgstr "Solo costo d'uso"
+
+msgid "Coût total HTVA"
+msgstr "Costo totale IVA esclusa"
+
+msgid "Poste principal"
+msgstr "Voce principale"
+
+msgid ""
+"Coût de la flotte : somme des coûts de tous les véhicules ÷ somme des "
+"kilomètres parcourus. Montants HTVA. Véhicules sans aucun coût non repris."
+msgstr ""
+"Costo della flotta: somma dei costi di tutti i veicoli ÷ somma dei "
+"chilometri percorsi. Importi IVA esclusa. I veicoli senza alcun costo non "
+"sono inclusi."
+
+msgid "Coût au kilomètre"
+msgstr "Costo al chilometro"
+
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de "
+"vente). Perte de valeur : prix d'achat, taxe et frais d'achat, loyers et "
+"intérêts de financement, frais de vente, moins la valeur de revente."
+msgstr ""
+"Importi IVA esclusa (IVA recuperata dalla società). Chilometri percorsi "
+"dall'acquisto (chilometraggio del telaio − chilometraggio all'acquisto, o "
+"alla vendita). Perdita di valore: prezzo d'acquisto, tassa e spese "
+"d'acquisto, canoni e interessi del finanziamento, spese di vendita, meno il "
+"valore di rivendita."
+
+msgid "Répartition des coûts"
+msgstr "Ripartizione dei costi"
+
+msgid "Coût par poste"
+msgstr "Costo per voce"
+
+msgid "Ouvrir"
+msgstr "Apri"
+
+msgid "Désactiver (déconnecte l'application)"
+msgstr "Disattiva (disconnette l'app)"
+
+msgid "Réactiver"
+msgstr "Riattiva"
+
+msgid "Formule en cours"
+msgstr "Piano attuale"
+
+#, python-format
+msgid "Le module « %(module)s » n'est pas activé pour votre société."
+msgstr "Il modulo «%(module)s» non è attivato per la vostra società."
+
+msgid ""
+"Locations de véhicules (circuit / route), ventes, statistiques et objectifs "
+"des vendeurs, pilotes."
+msgstr ""
+"Noleggio di veicoli (circuito / strada), vendite, statistiche e obiettivi "
+"dei venditori, piloti."
+
+msgid "Organisation des trackdays : inscriptions, affichage, statistiques."
+msgstr ""
+"Organizzazione dei trackday: iscrizioni, visualizzazione, statistiche."
+
+msgid "Propriétaires multiples"
+msgstr "Proprietari multipli"
+
+msgid "Parts de propriété des véhicules et reversements aux propriétaires."
+msgstr "Quote di proprietà dei veicoli e pagamenti ai proprietari."
+
+msgid "Clients particuliers, clients atelier et sociétés clientes."
+msgstr "Clienti privati, clienti dell'officina e società clienti."
+
+msgid ""
+"Factures, notes de crédit, encaissements, TVA, Peppol, conditions générales."
+msgstr "Fatture, note di credito, incassi, IVA, Peppol, condizioni generali."
+
+msgid "Caisse, banque, journaux, immobilisations, bilan."
+msgstr "Cassa, banca, registri, immobilizzazioni, bilancio."
+
+msgid "Fiches de paie mensuelles du personnel."
+msgstr "Buste paga mensili del personale."
+
+msgid "Taux horaires et temps de main d'œuvre de l'atelier."
+msgstr "Tariffe orarie e tempi di manodopera dell'officina."
+
+msgid "Catalogue, stock, inventaire et sorties de pièces et fluides."
+msgstr "Catalogo, magazzino, inventario e prelievi di ricambi e fluidi."
+
+msgid "Fournisseurs et achats"
+msgstr "Fornitori e acquisti"
+
+msgid "Fournisseurs, factures d'achat, statistiques fournisseurs."
+msgstr "Fornitori, fatture d'acquisto, statistiche dei fornitori."
+
+msgid "Inventaire et achats d'outillage."
+msgstr "Inventario e acquisti di attrezzatura."
+
+msgid "Carburant et énergie"
+msgstr "Carburante ed energia"
+
+msgid "Pleins de carburant, AdBlue et recharges électriques."
+msgstr "Rifornimenti, AdBlue e ricariche elettriche."
+
+msgid "Suivi des composants"
+msgstr "Monitoraggio dei componenti"
+
+msgid "Moteurs, boîtes de vitesses, embrayages, freins, pneus et jantes."
+msgstr "Motori, cambi, frizioni, freni, pneumatici e cerchi."
+
+msgid "Codes défaut relevés sur les véhicules."
+msgstr "Codici di errore letti sui veicoli."
+
+msgid "Carrosseries et carrossiers."
+msgstr "Carrozzerie e carrozzieri."
+
+msgid "Garages officiels et maintenances réalisées à l'extérieur."
+msgstr "Officine autorizzate e manutenzioni eseguite all'esterno."
+
+msgid "Emplacements et occupation du parking."
+msgstr "Posti e occupazione del parcheggio."
+
+msgid "Remorques et leur suivi."
+msgstr "Rimorchi e relativo monitoraggio."
+
+msgid "Assureurs et polices d'assurance des véhicules."
+msgstr "Assicuratori e polizze assicurative dei veicoli."
+
+msgid "Finances des véhicules"
+msgstr "Finanze dei veicoli"
+
+msgid "Prix d'achat, financement, coûts annuels et rentabilité des véhicules."
+msgstr ""
+"Prezzo d'acquisto, finanziamento, costi annuali e redditività dei veicoli."
+
+msgid "Facture de vente, cession et bilan des véhicules d'occasion."
+msgstr "Fattura di vendita, cessione e bilancio dei veicoli usati."
+
+msgid "Complet (tous les modules)"
+msgstr "Completo (tutti i moduli)"
+
+msgid "Garage (atelier)"
+msgstr "Officina"
+
+msgid "Flotte d'entreprise"
+msgstr "Flotta aziendale"
+
+msgid "Particulier (plus de cinq véhicules)"
+msgstr "Privato (più di cinque veicoli)"
+
+msgid "— Personnalisé —"
+msgstr "— Personalizzato —"
+
+msgid "Chargement de la liste"
+msgstr "Caricamento dell'elenco"
+
+msgid "Visiteur (empreinte)"
+msgstr "Visitatore (impronta)"
+
+msgid "Mesure d'audience acceptée"
+msgstr "Misurazione dell'audience accettata"
+
+msgid "Utilisateur connecté"
+msgstr "Utente connesso"
+
+msgid "Première page"
+msgstr "Prima pagina"
+
+msgid "Dernière page"
+msgstr "Ultima pagina"
+
+msgid "Visite (jour)"
+msgstr "Visita (giorno)"
+
+msgid "Visites (jour)"
+msgstr "Visite (giorno)"
+
+msgid "utilisés"
+msgstr "usati"
+
+msgid "disponibles sur"
+msgstr "disponibili su"
+
+msgid "libres sur"
+msgstr "liberi su"
+
+#, python-format
+msgid "%(u)s utilisés · %(l)s disponibles sur %(t)s"
+msgstr "%(u)s usati · %(l)s disponibili su %(t)s"
+
+#, python-format
+msgid "%(u)s utilisés · %(l)s libres sur %(t)s"
+msgstr "%(u)s usati · %(l)s liberi su %(t)s"
+
+msgid "Utilisé"
+msgstr "Usato"
+
+msgid "Utilisée"
+msgstr "Usata"
+
+msgid "Disponible"
+msgstr "Disponibile"
+
+msgid "Libre"
+msgstr "Libero"
+
+msgid "Particuliers (application mobile)"
+msgstr "Privati (app mobile)"
+
+msgid "votre store"
+msgstr "il vostro store"
+
+#, python-format
+msgid "Formule %(f)s attribuée par l'administration%(fin)s."
+msgstr "Piano %(f)s assegnato dall'amministrazione%(fin)s."
+
+#, python-format
+msgid "Preuve d'achat %(p)s validée : %(f)s, jusqu'au %(fin)s."
+msgstr "Prova d'acquisto %(p)s convalidata: %(f)s, fino al %(fin)s."
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s a été refusé. Mettez à jour votre moyen "
+"de paiement dans %(store)s avant le %(date)s pour conserver toutes les "
+"fonctions."
+msgstr ""
+"Il pagamento del vostro piano %(f)s è stato rifiutato. Aggiornate il metodo "
+"di pagamento in %(store)s prima del %(date)s per mantenere tutte le "
+"funzioni."
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s n'a pas abouti : elle est suspendue."
+msgstr ""
+"Il pagamento del vostro piano %(f)s non è andato a buon fine: è sospeso."
+
+#, python-format
+msgid "Votre formule %(f)s est arrivée à échéance."
+msgstr "Il vostro piano %(f)s è scaduto."
+
+#, python-format
+msgid "Votre formule %(f)s se termine le %(date)s et ne sera pas renouvelée."
+msgstr "Il vostro piano %(f)s termina il %(date)s e non sarà rinnovato."
+
+#, python-format
+msgid "Ignorée : %s"
+msgstr "Ignorata: %s"
+
+#, python-format
+msgid ""
+"Les véhicules au-delà de %(n)d sont en lecture seule jusqu'au "
+"renouvellement."
+msgstr "I veicoli oltre %(n)d sono in sola lettura fino al rinnovo."
+
+msgid "de test"
+msgstr "di prova"
+
+msgid "Aucun compte lié à cet abonnement."
+msgstr "Nessun account collegato a questo abbonamento."
+
+msgid "Notification sans abonnement."
+msgstr "Notifica senza abbonamento."
+
+#, python-format
+msgid "%(f)s · paiement : %(s)s · fin : %(fin)s"
+msgstr "%(f)s · pagamento: %(s)s · fine: %(fin)s"
+
+#, python-format
+msgid "jusqu'au %s"
+msgstr "fino al %s"
+
+msgid "Monitoring – particuliers"
+msgstr "Monitoraggio – privati"
+
+msgid "Monitoring du serveur"
+msgstr "Monitoraggio del server"
+
+msgid "Serveur et trafic de l'application des particuliers"
+msgstr "Server e traffico dell'app per i privati"
+
+msgid "Abonnements et notifications"
+msgstr "Abbonamenti e notifiche"
+
+msgid "Monitoring de tous les tenants"
+msgstr "Monitoraggio di tutti i tenant"
+
+msgid "Application des particuliers"
+msgstr "App per i privati"
+
+msgid "Trafic de l'application"
+msgstr "Traffico dell'app"
+
+msgid ""
+"Les requêtes de l'application (API /api/v1/) sont comptées dans le tenant "
+"des particuliers. Les 4xx comprennent les jetons expirés et les formulaires "
+"refusés."
+msgstr ""
+"Le richieste dell'app (API /api/v1/) sono conteggiate nel tenant dei "
+"privati. I 4xx comprendono token scaduti e moduli rifiutati."
+
+msgid "Requêtes et erreurs de l'application"
+msgstr "Richieste ed errori dell'app"
+
+msgid "Temps de réponse moyen de l'application (ms)"
+msgstr "Tempo di risposta medio dell'app (ms)"
+
+msgid "inscrit le"
+msgstr "registrato il"
+
+msgid "dernière connexion"
+msgstr "ultimo accesso"
+
+msgid "Tous les comptes"
+msgstr "Tutti gli account"
+
+#, python-format
+msgid "%(a)s véhicule(s) actif(s) sur %(l)s"
+msgstr "%(a)s veicolo/i attivo/i su %(l)s"
+
+msgid "échue le"
+msgstr "scaduto il"
+
+msgid "valable jusqu'au"
+msgstr "valido fino al"
+
+msgid "sans date de fin"
+msgstr "senza data di fine"
+
+msgid "renouvellement automatique"
+msgstr "rinnovo automatico"
+
+msgid "début"
+msgstr "inizio"
+
+msgid "dernière facturation"
+msgstr "ultima fatturazione"
+
+msgid "délai de grâce jusqu'au"
+msgstr "periodo di tolleranza fino al"
+
+#, python-format
+msgid "%(n)s véhicule en lecture seule"
+msgid_plural "%(n)s véhicules en lecture seule"
+msgstr[0] "%(n)s veicolo in sola lettura"
+msgstr[1] "%(n)s veicoli in sola lettura"
+
+msgid "véhicule(s)"
+msgstr "veicolo/i"
+
+msgid "Valable jusqu'au (vide : sans fin)"
+msgstr "Valido fino al (vuoto: senza fine)"
+
+msgid "Offert, geste commercial, test…"
+msgstr "Offerto, gesto commerciale, prova…"
+
+msgid "Attribuer"
+msgstr "Assegna"
+
+msgid "Historique (abonnement, notifications, e-mails)"
+msgstr "Cronologia (abbonamento, notifiche, e-mail)"
+
+#, python-format
+msgid "Appareils enregistrés pour les notifications push : %(n)s"
+msgstr "Dispositivi registrati per le notifiche push: %(n)s"
+
+msgid "Tout le journal"
+msgstr "Tutto il registro"
+
+msgid ""
+"Serveur en mode test : l'application accepte aussi les achats de test (sans "
+"App Store / Google Play)."
+msgstr ""
+"Server in modalità di prova: l'app accetta anche acquisti di prova (senza "
+"App Store / Google Play)."
+
+msgid ""
+"En production, les formules s'achètent dans l'application (App Store / "
+"Google Play). Une attribution ici remplace l'achat en cours dans CarsCosts "
+"mais n'annule pas l'abonnement chez Apple ou Google."
+msgstr ""
+"In produzione, i piani si acquistano nell'app (App Store / Google Play). "
+"Un'assegnazione qui sostituisce l'acquisto in corso in CarsCosts ma non "
+"annulla l'abbonamento presso Apple o Google."
+
+msgid "vendu"
+msgstr "venduto"
+
+msgid "Aucun véhicule."
+msgstr "Nessun veicolo."
+
+#, python-format
+msgid "%(n)s autre(s) dépense(s) encodée(s)."
+msgstr "%(n)s altra/e spesa/e registrata/e."
+
+msgid "Derniers documents"
+msgstr "Ultimi documenti"
+
+msgid "Aucun document."
+msgstr "Nessun documento."
+
+msgid "Derniers pleins"
+msgstr "Ultimi rifornimenti"
+
+msgid "Ticket"
+msgstr "Scontrino"
+
+msgid "Aucun plein."
+msgstr "Nessun rifornimento."
+
+msgid "Actions sur le compte"
+msgstr "Azioni sull'account"
+
+msgid "Désactiver le compte"
+msgstr "Disattiva l'account"
+
+msgid ""
+"L'utilisateur est déconnecté et ne peut plus se connecter ; ses données sont"
+" conservées."
+msgstr ""
+"L'utente viene disconnesso e non può più accedere; i suoi dati sono "
+"conservati."
+
+msgid "Réactiver le compte"
+msgstr "Riattiva l'account"
+
+msgid "Supprimer définitivement ce compte et toutes ses données ?"
+msgstr "Eliminare definitivamente questo account e tutti i suoi dati?"
+
+msgid "Recopiez l'email pour confirmer"
+msgstr "Riscrivete l'e-mail per confermare"
+
+msgid "Supprimer le compte et ses données"
+msgstr "Elimina l'account e i suoi dati"
+
+msgid "Abonnements et notifications – particuliers"
+msgstr "Abbonamenti e notifiche – privati"
+
+msgid ""
+"Formules, paiements, notifications des stores, e-mails et push de "
+"l'application des particuliers"
+msgstr ""
+"Piani, pagamenti, notifiche degli store, e-mail e push dell'app per i "
+"privati"
+
+#, python-format
+msgid ""
+"Les rappels quotidiens n'ont pas tourné depuis le %(d)s : vérifiez la "
+"crontab du serveur (commande notifier_abonnements)."
+msgstr ""
+"I promemoria giornalieri non sono stati eseguiti dal %(d)s: controllate la "
+"crontab del server (comando notifier_abonnements)."
+
+msgid ""
+"Les rappels quotidiens n'ont encore jamais tourné : ajoutez la commande "
+"notifier_abonnements à la crontab du serveur."
+msgstr ""
+"I promemoria giornalieri non sono mai stati eseguiti: aggiungete il comando "
+"notifier_abonnements alla crontab del server."
+
+msgid "Abonnements payants actifs"
+msgstr "Abbonamenti a pagamento attivi"
+
+msgid "Renouvellements (7 jours)"
+msgstr "Rinnovi (7 giorni)"
+
+msgid "Notifications envoyées (30 jours)"
+msgstr "Notifiche inviate (30 giorni)"
+
+msgid "E-mails envoyés (30 jours)"
+msgstr "E-mail inviate (30 giorni)"
+
+#, python-format
+msgid "%(n)s en erreur"
+msgstr "%(n)s con errore"
+
+msgid "Appareils (push)"
+msgstr "Dispositivi (push)"
+
+msgid "Derniers rappels quotidiens"
+msgstr "Ultimi promemoria giornalieri"
+
+msgid "Envoyer un e-mail de test à"
+msgstr "Invia un'e-mail di prova a"
+
+msgid "Lancer les rappels maintenant"
+msgstr "Esegui ora i promemoria"
+
+msgid ""
+"Les rappels ne sont envoyés qu'une fois par échéance : les relancer ne crée "
+"pas de doublon."
+msgstr ""
+"I promemoria vengono inviati una sola volta per scadenza: rieseguirli non "
+"crea duplicati."
+
+msgid "Paiements refusés"
+msgstr "Pagamenti rifiutati"
+
+msgid "Fin du délai"
+msgstr "Fine del termine"
+
+msgid "Aucun paiement refusé."
+msgstr "Nessun pagamento rifiutato."
+
+msgid "Renouvellements (30 jours)"
+msgstr "Rinnovi (30 giorni)"
+
+msgid "Aucun renouvellement prévu."
+msgstr "Nessun rinnovo previsto."
+
+msgid "Réglages"
+msgstr "Impostazioni"
+
+msgid "(fichier .env du serveur – les secrets ne sont jamais affichés)"
+msgstr "(file .env del server – i segreti non vengono mai mostrati)"
+
+msgid "Journal des actions"
+msgstr "Registro delle azioni"
+
+msgid "E-mail, type, message…"
+msgstr "E-mail, tipo, messaggio…"
+
+msgid "Erreurs seulement"
+msgstr "Solo errori"
+
+msgid "Compte / destinataire"
+msgstr "Account / destinatario"
+
+msgid "Aucune action enregistrée."
+msgstr "Nessuna azione registrata."
+
+#, python-format
+msgid "Page %(n)s / %(t)s"
+msgstr "Pagina %(n)s / %(t)s"
+
+msgid ""
+"Conservé un an. E-mails des comptes particuliers : abonnement, mot de passe "
+"oublié (mot_de_passe_oublie), alertes de sécurité après un changement de mot"
+" de passe (email_alerte_changement) et e-mails de test."
+msgstr ""
+"Conservato un anno. E-mail degli account privati: abbonamento, password "
+"dimenticata (mot_de_passe_oublie), avvisi di sicurezza dopo un cambio "
+"password (email_alerte_changement) ed e-mail di prova."
+
+msgid "Particuliers"
+msgstr "Privati"
+
+msgid "Particuliers – administration"
+msgstr "Privati – amministrazione"
+
+msgid "Comptes de l'application CarsCosts (iPhone, Android, Mac, Windows)"
+msgstr "Account dell'app CarsCosts (iPhone, Android, Mac, Windows)"
+
+msgid "actifs"
+msgstr "attivi"
+
+msgid "Nouveaux (30 jours)"
+msgstr "Nuovi (30 giorni)"
+
+msgid "en 30 jours"
+msgstr "in 30 giorni"
+
+msgid "Rappels actifs"
+msgstr "Promemoria attivi"
+
+msgid "Email, nom, prénom…"
+msgstr "E-mail, cognome, nome…"
+
+msgid "Actifs"
+msgstr "Attivi"
+
+msgid "Désactivés"
+msgstr "Disattivati"
+
+msgid "Inscrit le"
+msgstr "Registrato il"
+
+msgid "Aucun compte."
+msgstr "Nessun account."
+
+#, python-format
+msgid "Page %(n)s sur %(total)s"
+msgstr "Pagina %(n)s di %(total)s"
+
+#, python-format
+msgid "%(n)d notification(s) envoyée(s)."
+msgstr "%(n)d notifica/e inviata/e."
+
+#, python-format
+msgid "CarsCosts : paiement de votre formule %(f)s refusé"
+msgstr "CarsCosts: pagamento del vostro piano %(f)s rifiutato"
+
+#, python-format
+msgid ""
+"Le paiement du renouvellement de votre formule %(f)s a été refusé. %(store)s"
+" va réessayer automatiquement. Mettez à jour votre moyen de paiement dans "
+"%(store)s avant le %(grace)s : après cette date, vos véhicules au-delà de "
+"%(n)d passeront en lecture seule."
+msgstr ""
+"Il pagamento del rinnovo del vostro piano %(f)s è stato rifiutato. %(store)s"
+" riproverà automaticamente. Aggiornate il metodo di pagamento in %(store)s "
+"prima del %(grace)s: dopo tale data, i vostri veicoli oltre %(n)d passeranno"
+" in sola lettura."
+
+#, python-format
+msgid "CarsCosts : votre formule %(f)s sera suspendue le %(grace)s"
+msgstr "CarsCosts: il vostro piano %(f)s sarà sospeso il %(grace)s"
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s n'a toujours pas abouti. Sans paiement "
+"d'ici le %(grace)s, vos véhicules au-delà de %(n)d passeront en lecture "
+"seule. Mettez à jour votre moyen de paiement dans %(store)s."
+msgstr ""
+"Il pagamento del vostro piano %(f)s non è ancora andato a buon fine. Senza "
+"pagamento entro il %(grace)s, i vostri veicoli oltre %(n)d passeranno in "
+"sola lettura. Aggiornate il metodo di pagamento in %(store)s."
+
+#, python-format
+msgid "CarsCosts : formule %(f)s suspendue"
+msgstr "CarsCosts: piano %(f)s sospeso"
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s n'a pas abouti : elle est suspendue. Vos "
+"données sont conservées, mais les véhicules au-delà de %(n)d sont en lecture"
+" seule. Tout redevient modifiable dès que le paiement est accepté par "
+"%(store)s."
+msgstr ""
+"Il pagamento del vostro piano %(f)s non è andato a buon fine: è sospeso. I "
+"vostri dati sono conservati, ma i veicoli oltre %(n)d sono in sola lettura. "
+"Tutto torna modificabile appena il pagamento viene accettato da %(store)s."
+
+#, python-format
+msgid "CarsCosts : votre formule %(f)s est terminée"
+msgstr "CarsCosts: il vostro piano %(f)s è terminato"
+
+#, python-format
+msgid ""
+"Votre formule %(f)s est arrivée à échéance. Vos données sont conservées, "
+"mais les véhicules au-delà de %(n)d sont en lecture seule. Vous pouvez "
+"reprendre une formule à tout moment dans l'application."
+msgstr ""
+"Il vostro piano %(f)s è scaduto. I vostri dati sono conservati, ma i veicoli"
+" oltre %(n)d sono in sola lettura. Potete sottoscrivere di nuovo un piano in"
+" qualsiasi momento nell'app."
+
+#, python-format
+msgid "CarsCosts : paiement reçu, formule %(f)s active"
+msgstr "CarsCosts: pagamento ricevuto, piano %(f)s attivo"
+
+#, python-format
+msgid ""
+"Merci ! Le paiement de votre formule %(f)s a été accepté. Toutes les "
+"fonctions sont de nouveau disponibles. Prochain renouvellement : %(fin)s."
+msgstr ""
+"Grazie! Il pagamento del vostro piano %(f)s è stato accettato. Tutte le "
+"funzioni sono di nuovo disponibili. Prossimo rinnovo: %(fin)s."
+
+#, python-format
+msgid "CarsCosts : renouvellement de votre formule %(f)s le %(fin)s"
+msgstr "CarsCosts: rinnovo del vostro piano %(f)s il %(fin)s"
+
+#, python-format
+msgid ""
+"Votre formule %(f)s (annuelle) sera renouvelée automatiquement le %(fin)s "
+"par %(store)s. Pour la modifier ou la résilier, ouvrez la gestion des "
+"abonnements de %(store)s."
+msgstr ""
+"Il vostro piano %(f)s (annuale) sarà rinnovato automaticamente il %(fin)s da"
+" %(store)s. Per modificarlo o disdirlo, aprite la gestione degli abbonamenti"
+" di %(store)s."
+
+#, python-format
+msgid "CarsCosts : votre formule %(f)s se termine le %(fin)s"
+msgstr "CarsCosts: il vostro piano %(f)s termina il %(fin)s"
+
+#, python-format
+msgid ""
+"Votre formule %(f)s se termine le %(fin)s et ne sera pas renouvelée. Après "
+"cette date, les véhicules au-delà de %(n)d passeront en lecture seule. Vous "
+"pouvez réactiver le renouvellement dans l'application."
+msgstr ""
+"Il vostro piano %(f)s termina il %(fin)s e non sarà rinnovato. Dopo tale "
+"data, i veicoli oltre %(n)d passeranno in sola lettura. Potete riattivare il"
+" rinnovo nell'app."
+
+msgid "L'équipe CarsCosts"
+msgstr "Il team CarsCosts"
+
+msgid ""
+"Les comptes particuliers s'utilisent dans l'application CarsCosts (iPhone, "
+"Android, Mac, Windows)."
+msgstr ""
+"Gli account privati si usano nell'app CarsCosts (iPhone, Android, Mac, "
+"Windows)."
+
+msgid "CarsCosts : e-mail de test"
+msgstr "CarsCosts: e-mail di prova"
+
+msgid "Formule inconnue."
+msgstr "Piano sconosciuto."
+
+#, python-format
+msgid "Formule %(f)s attribuée."
+msgstr "Piano %(f)s assegnato."
+
+msgid "Compte réactivé."
+msgstr "Account riattivato."
+
+msgid "Compte désactivé : l'utilisateur est déconnecté de l'application."
+msgstr "Account disattivato: l'utente è disconnesso dall'app."
+
+msgid "Recopiez l'adresse email du compte pour confirmer la suppression."
+msgstr ""
+"Riscrivete l'indirizzo e-mail dell'account per confermare l'eliminazione."
+
+#, python-format
+msgid "Le compte %(email)s et toutes ses données ont été supprimés."
+msgstr "L'account %(email)s e tutti i suoi dati sono stati eliminati."
+
+msgid "Achats intégrés"
+msgstr "Acquisti in-app"
+
+msgid "App Store (Apple)"
+msgstr "App Store (Apple)"
+
+msgid "Notifications push (Firebase)"
+msgstr "Notifiche push (Firebase)"
+
+msgid "Aucune adresse e-mail."
+msgstr "Nessun indirizzo e-mail."
+
+#, python-format
+msgid "Rappels traités : %d notification(s) envoyée(s)."
+msgstr "Promemoria elaborati: %d notifica/e inviata/e."
+
+#, python-format
+msgid "Cet e-mail de test confirme que l'envoi fonctionne (%(backend)s)."
+msgstr "Questa e-mail di prova conferma che l'invio funziona (%(backend)s)."
+
+#, python-format
+msgid "E-mail de test envoyé à %s."
+msgstr "E-mail di prova inviata a %s."
+
+#, python-format
+msgid "manuel (%s)"
+msgstr "manuale (%s)"
+
+msgid "Date de fin invalide."
+msgstr "Data di fine non valida."
+
+msgid ""
+"« store » en production : seules les preuves vérifiées par Apple / Google "
+"sont acceptées."
+msgstr ""
+"«store» in produzione: sono accettate solo le prove verificate da Apple / "
+"Google."
+
+msgid "Achats Sandbox acceptés"
+msgstr "Acquisti Sandbox accettati"
+
+msgid "Bundle ID"
+msgstr "Bundle ID"
+
+msgid "Certificat Apple Root CA G3"
+msgstr "Certificato Apple Root CA G3"
+
+msgid "Nécessaire pour vérifier les achats et notifications."
+msgstr "Necessario per verificare acquisti e notifiche."
+
+msgid "URL des notifications (V2)"
+msgstr "URL delle notifiche (V2)"
+
+msgid "À saisir dans App Store Connect → App → Informations sur l'app."
+msgstr "Da inserire in App Store Connect → App → Informazioni sull'app."
+
+msgid "Package"
+msgstr "Package"
+
+msgid "Compte de service (JSON)"
+msgstr "Account di servizio (JSON)"
+
+msgid "Jeton des notifications (RTDN)"
+msgstr "Token delle notifiche (RTDN)"
+
+msgid "URL des notifications (Pub/Sub push)"
+msgstr "URL delle notifiche (Pub/Sub push)"
+
+msgid "Abonnement push du sujet Pub/Sub, avec le jeton GOOGLE_RTDN_JETON."
+msgstr ""
+"Abbonamento push dell'argomento Pub/Sub, con il token GOOGLE_RTDN_JETON."
+
+msgid "Serveur SMTP"
+msgstr "Server SMTP"
+
+msgid "Mot de passe / clé"
+msgstr "Password / chiave"
+
+msgid "Expéditeur"
+msgstr "Mittente"
+
+msgid "Vide : pas de notifications push."
+msgstr "Vuoto: nessuna notifica push."
+
+msgid "Projet"
+msgstr "Progetto"
+
+#, python-format
+msgid "Échec de l'envoi : %s"
+msgstr "Invio non riuscito: %s"
+
+msgid "oui"
+msgstr "sì"
+
+msgid "non"
+msgstr "no"
+
+msgid "non défini"
+msgstr "non definito"
+
+msgid "défini"
+msgstr "definito"
+
+msgid "TLS"
+msgstr "TLS"
+
+msgid "lu dans la clé JSON"
+msgstr "letto nella chiave JSON"
+
+msgid "console (pas d'envoi)"
+msgstr "console (nessun invio)"
+
+#, python-format
+msgid "moyenne du modèle (%(n)s)"
+msgstr "media del modello (%(n)s)"
+
+#, python-format
+msgid "moyenne de la marque (%(n)s)"
+msgstr "media del marchio (%(n)s)"
+
+msgid "montant imposé"
+msgstr "importo imposto"
+
+#, python-format
+msgid "gamme × %(c)s"
+msgstr "gamma × %(c)s"
+
+msgid "Seuil de rentabilité (VTC / taxi, location)"
+msgstr "Soglia di redditività (NCC / taxi, noleggio)"
+
+#, python-format
+msgid ""
+"Revenus HTVA à réaliser pour couvrir tous les coûts du véhicule : %(fixes)s "
+"€ de coûts fixes par an (coûts annuels, achat ou financement moins la "
+"revente, sur %(ans)s an(s) de détention) + %(km)s € par km (énergie et "
+"maintenances)."
+msgstr ""
+"Ricavi IVA esclusa necessari per coprire tutti i costi del veicolo: "
+"%(fixes)s € di costi fissi all'anno (costi annuali, acquisto o finanziamento"
+" meno la rivendita, su %(ans)s anno/i di possesso) + %(km)s € al km (energia"
+" e manutenzione)."
+
+msgid "Jours travaillés par semaine"
+msgstr "Giorni lavorati a settimana"
+
+msgid "Semaines travaillées par an"
+msgstr "Settimane lavorate all'anno"
+
+msgid "Kilomètres par jour travaillé"
+msgstr "Chilometri per giorno lavorato"
+
+msgid "Revenus nécessaires HTVA"
+msgstr "Ricavi necessari IVA esclusa"
+
+msgid "Revenus réels moyens (locations)"
+msgstr "Ricavi reali medi (noleggi)"
+
+msgid ""
+"Par jour travaillé = seuil annuel ÷ jours travaillés par an ; par mois = "
+"seuil annuel ÷ 12. Kilomètres par jour par défaut : kilomètres parcourus par"
+" an ramenés aux jours travaillés."
+msgstr ""
+"Per giorno lavorato = soglia annua ÷ giorni lavorati all'anno; al mese = "
+"soglia annua ÷ 12. Chilometri al giorno predefiniti: chilometri percorsi "
+"all'anno divisi per i giorni lavorati."
+
+msgid "Par jour travaillé"
+msgstr "Per giorno lavorato"
+
+msgid "Par semaine"
+msgstr "Per settimana"
+
+msgid "Par an"
+msgstr "Per anno"
+
+msgid "Facture du garage (PDF ou photo)"
+msgstr "Fattura dell'officina (PDF o foto)"
+
+msgid "Facture ancienne (historique)"
+msgstr "Fattura vecchia (storico)"
+
+msgid ""
+"Facture antérieure à l'utilisation de CarsCosts : pas de contrôle du "
+"kilométrage, les compteurs du véhicule ne reculent jamais ; elle compte dans"
+" l'historique et les coûts du véhicule, mais pas dans les factures à payer, "
+"la TVA ni la comptabilité."
+msgstr ""
+"Fattura precedente all'uso di CarsCosts: nessun controllo del "
+"chilometraggio, i contatori del veicolo non tornano mai indietro; conta "
+"nello storico e nei costi del veicolo, ma non nelle fatture da pagare, "
+"nell'IVA né nella contabilità."
+
+msgid "Une facture ancienne ne peut pas être datée dans le futur."
+msgstr "Una fattura vecchia non può avere una data futura."
+
+msgid ""
+"Facture ancienne : le kilométrage peut être inférieur au compteur actuel ou "
+"laissé vide s'il n'est pas connu."
+msgstr ""
+"Fattura vecchia: il chilometraggio può essere inferiore al contatore attuale"
+" o lasciato vuoto se non è noto."
+
+msgid "Voir la facture enregistrée"
+msgstr "Vedi la fattura registrata"
+
+msgid "Supprimer la facture enregistrée"
+msgstr "Elimina la fattura registrata"
+
+msgid "PDF, JPG ou PNG, 10 Mo maximum."
+msgstr "PDF, JPG o PNG, massimo 10 MB."
+
+msgid "Ajouter une facture ancienne"
+msgstr "Aggiungi una fattura vecchia"
+
+msgid "Factures :"
+msgstr "Fatture:"
+
+msgid "Courantes"
+msgstr "Correnti"
+
+msgid "Anciennes (historique)"
+msgstr "Vecchie (storico)"
+
+msgid "Seuls les fichiers PDF, JPG ou PNG sont acceptés."
+msgstr "Sono accettati solo file PDF, JPG o PNG."
+
+msgid "Le contenu du fichier ne correspond pas à son format."
+msgstr "Il contenuto del file non corrisponde al suo formato."
+
+msgid ""
+"Facture ancienne : seuls les compteurs que ce kilométrage fait avancer "
+"seront mis à jour (sans kilométrage, aucun compteur ne change)."
+msgstr ""
+"Fattura vecchia: saranno aggiornati solo i contatori che questo "
+"chilometraggio fa avanzare (senza chilometraggio, nessun contatore cambia)."
+
+msgid "Plein complet (réservoir rempli)"
+msgstr "Pieno completo (serbatoio pieno)"
+
+msgid ""
+"Décochez pour un plein partiel : la consommation est alors calculée de plein"
+" complet à plein complet."
+msgstr ""
+"Deseleziona per un rifornimento parziale: il consumo viene allora calcolato "
+"da pieno a pieno."
+
+msgid "De plein à plein (moins de deux pleins complets)"
+msgstr "Da rifornimento a rifornimento (meno di due pieni completi)"
+
+msgid "Non (plein partiel)"
+msgstr "No (rifornimento parziale)"
+
+msgid "Recharge à 100 %"
+msgstr "Ricarica al 100 %"
+
+msgid "Recharge à 100 %%"
+msgstr "Ricarica al 100 %%"
+
+msgid ""
+"Batterie chargée à 100 % : la consommation est alors calculée de recharge à "
+"100 % en recharge à 100 %."
+msgstr ""
+"Batteria caricata al 100 %: il consumo viene allora calcolato da ricarica al"
+" 100 % a ricarica al 100 %."
+
+msgid "Plein complet à plein complet (%(n)s plein complet)"
+msgid_plural "Plein complet à plein complet (%(n)s pleins complets)"
+msgstr[0] "Da pieno a pieno (%(n)s pieno completo)"
+msgstr[1] "Da pieno a pieno (%(n)s pieni completi)"
+
+msgid "Plein complet à plein complet (%(n)s véhicule)"
+msgid_plural "Plein complet à plein complet (%(n)s véhicules)"
+msgstr[0] "Da pieno a pieno (%(n)s veicolo)"
+msgstr[1] "Da pieno a pieno (%(n)s veicoli)"
+
+msgid "Recharge à 100 %% en recharge à 100 %% (%(n)s véhicule)"
+msgid_plural "Recharge à 100 %% en recharge à 100 %% (%(n)s véhicules)"
+msgstr[0] "Da ricarica al 100 %% a ricarica al 100 %% (%(n)s veicolo)"
+msgstr[1] "Da ricarica al 100 %% a ricarica al 100 %% (%(n)s veicoli)"
+
+msgid "Recharge à 100 %% en recharge à 100 %% (%(n)s recharge à 100 %%)"
+msgid_plural ""
+"Recharge à 100 %% en recharge à 100 %% (%(n)s recharges à 100 %%)"
+msgstr[0] ""
+"Da ricarica al 100 %% a ricarica al 100 %% (%(n)s ricarica al 100 %%)"
+msgstr[1] ""
+"Da ricarica al 100 %% a ricarica al 100 %% (%(n)s ricariche al 100 %%)"
+
+msgid "Chercher un autre composant dans le catalogue"
+msgstr "Cerca un altro componente nel catalogo"
+
+msgid "Chercher dans le catalogue"
+msgstr "Cerca nel catalogo"
+
+msgid ""
+"Choisissez critère par critère ; les composants s'affichent dès que la "
+"sélection est assez précise."
+msgstr ""
+"Scegli criterio per criterio; i componenti compaiono non appena la selezione"
+" è abbastanza precisa."
+
+msgid "Non renseigné"
+msgstr "Non specificato"
+
+msgid "(Av. et Ar.)"
+msgstr "(Ant. e post.)"
+
+msgid "Choisir…"
+msgstr "Scegli…"
+
+msgid "composant(s)"
+msgstr "componente/i"
+
+msgid "Précisez la sélection pour afficher les composants."
+msgstr "Precisa la selezione per visualizzare i componenti."
+
+msgid "Aucun composant ne correspond."
+msgstr "Nessun componente corrispondente."
+
+msgid "Impossible de charger le catalogue."
+msgstr "Impossibile caricare il catalogo."
+
+msgid "Chargement…"
+msgstr "Caricamento…"
+
+msgid "Compatibles avec le modèle du véhicule"
+msgstr "Compatibili con il modello del veicolo"
+
+msgid "Même dimension que les pneus actuels"
+msgstr "Stessa misura degli pneumatici attuali"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

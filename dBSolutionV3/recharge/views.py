@@ -1,4 +1,5 @@
 from django.core.exceptions import ValidationError
+from core.plein_a_plein import troncons
 from django.db import transaction
 
 from django.http import JsonResponse
@@ -586,8 +587,18 @@ class ElectriciteStatView(TemplateView):
             )
         )
 
+        vehicules_100 = 0   # véhicules calculés de recharge à 100 % en recharge à 100 %
         for voiture in voitures:
             voiture_id = voiture["voiture_exemplaire_id"]
+
+            # Au moins deux recharges à 100 % : consommation de 100 % à 100 % (core.plein_a_plein)
+            troncons_100, _methode = troncons(
+                Electricite.releves_consommation(electricites.filter(voiture_exemplaire_id=voiture_id)), repli=False)
+            if troncons_100:
+                total_kw_consommation += sum((t["quantite"] for t in troncons_100), Decimal("0.0"))
+                total_km_global += sum((t["km"] for t in troncons_100), Decimal("0.0"))
+                vehicules_100 += 1
+                continue
 
             km_min = Decimal(str(voiture["km_min"] or 0))
             km_max = Decimal(str(voiture["km_max"] or 0))
@@ -661,6 +672,7 @@ class ElectriciteStatView(TemplateView):
         }
 
         context["conso_moyenne"] = conso_moyenne_global
+        context["vehicules_100"] = vehicules_100
 
         # ==========================================================
         # TVA PAR PAYS
@@ -1163,6 +1175,14 @@ class ElectriciteExemplaireStatView(
             if km_total > 0
             else Decimal("0.0")
         )
+
+        # Au moins deux recharges à 100 % : consommation de 100 % à 100 % (core.plein_a_plein)
+        troncons_100, methode_conso = troncons(Electricite.releves_consommation(recharges), repli=False)
+        if troncons_100:
+            km_100 = sum((t["km"] for t in troncons_100), Decimal("0.0"))
+            conso_moyenne = sum((t["quantite"] for t in troncons_100), Decimal("0.0")) * Decimal("100") / km_100
+        context["methode_conso"] = methode_conso
+        context["recharges_100"] = sum(1 for r in recharges if r.recharge_complete)
 
         cout_km = (
             total_cout / km_total

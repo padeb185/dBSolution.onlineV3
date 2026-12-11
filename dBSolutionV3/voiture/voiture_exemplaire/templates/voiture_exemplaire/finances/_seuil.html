@@ -1,0 +1,38 @@
+{% load i18n %}
+{# Seuil de rentabilité : revenus HTVA à réaliser par jour travaillé, semaine, mois et an (rentabilite.seuil) #}
+{% with h=seuil.hypotheses p=seuil.periodes %}
+<details id="seuil-rentabilite" class="rounded p-4 mb-6 text-sm" style="background:#f5f3ff;border:1px solid #c4b5fd"
+         {% if exemplaire.type_utilisation == "vtc" or exemplaire.type_utilisation == "location" or request.GET.jours_semaine %}open{% endif %}>
+    <summary class="text-lg font-semibold cursor-pointer">🏁 {% trans "Seuil de rentabilité (VTC / taxi, location)" %}</summary>
+    <p class="mt-2 text-gray-700">
+        {% blocktrans with fixes=h.couts_fixes_an|floatformat:"2g" km=h.cout_km|floatformat:"3g" ans=seuil.annees_detention %}Revenus HTVA à réaliser pour couvrir tous les coûts du véhicule : {{ fixes }} € de coûts fixes par an (coûts annuels, achat ou financement moins la revente, sur {{ ans }} an(s) de détention) + {{ km }} € par km (énergie et maintenances).{% endblocktrans %}
+    </p>
+    <form method="get" action="#seuil-rentabilite" class="flex flex-wrap gap-3 items-end my-3">
+        <label class="flex flex-col font-semibold">{% trans "Jours travaillés par semaine" %}
+            <input type="number" name="jours_semaine" step="0.5" min="1" max="7" value="{{ h.jours_semaine|stringformat:'g' }}" class="border rounded px-2 py-1 w-28"></label>
+        <label class="flex flex-col font-semibold">{% trans "Semaines travaillées par an" %}
+            <input type="number" name="semaines_an" step="1" min="1" max="52" value="{{ h.semaines_an|stringformat:'g' }}" class="border rounded px-2 py-1 w-28"></label>
+        <label class="flex flex-col font-semibold">{% trans "Kilomètres par jour travaillé" %}
+            <input type="number" name="km_jour" step="1" min="1" max="2000" value="{{ h.km_jour }}" class="border rounded px-2 py-1 w-28"></label>
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Recalculer" %}</button>
+    </form>
+    <table class="table-auto border-collapse bg-white w-full">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-3 py-1 text-left">{% trans "Période" %}</th>
+                <th class="border px-3 py-1 text-right">{% trans "Revenus nécessaires HTVA" %}</th>
+                <th class="border px-3 py-1 text-right">{% trans "Kilomètres" %}</th>
+                <th class="border px-3 py-1 text-right">{% trans "Revenus réels moyens (locations)" %}</th>
+                <th class="border px-3 py-1 text-right">{% trans "Écart" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% include "voiture_exemplaire/finances/_seuil_ligne.html" with l=p.jour libelle=_("Par jour travaillé") %}
+            {% include "voiture_exemplaire/finances/_seuil_ligne.html" with l=p.semaine libelle=_("Par semaine") %}
+            {% include "voiture_exemplaire/finances/_seuil_ligne.html" with l=p.mois libelle=_("Par mois") %}
+            {% include "voiture_exemplaire/finances/_seuil_ligne.html" with l=p.annee libelle=_("Par an") %}
+        </tbody>
+    </table>
+    <p class="text-xs text-gray-500 mt-2">{% trans "Par jour travaillé = seuil annuel ÷ jours travaillés par an ; par mois = seuil annuel ÷ 12. Kilomètres par jour par défaut : kilomètres parcourus par an ramenés aux jours travaillés." %}</p>
+</details>
+{% endwith %}

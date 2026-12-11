@@ -34,6 +34,11 @@ def _queryset(request):
     )
 
 
+def _compteurs_a_appliquer(maintenance):
+    """Une facture ancienne sans kilométrage connu ne touche pas aux compteurs du véhicule."""
+    return not (maintenance.historique and maintenance.kilometrage is None)
+
+
 def _contexte_form(form, maintenance):
     return {
         "form": form,
@@ -51,6 +56,11 @@ def maintenance_externe_liste(request):
     if not _autorise(request.user):
         return _refus(request)
     maintenances = _queryset(request)
+    filtre = request.GET.get("historique") or ""
+    if filtre == "oui":
+        maintenances = maintenances.filter(historique=True)
+    elif filtre == "non":
+        maintenances = maintenances.filter(historique=False)
     totaux = maintenances.aggregate(
         htva=Sum("total_htva"), tva=Sum("total_tva"), tvac=Sum("total_tvac"),
         pieces=Sum("pieces_htva"), mo=Sum("main_oeuvre_htva"),
@@ -59,7 +69,36 @@ def maintenance_externe_liste(request):
     return render(request, "maintenance_externe/maintenance_externe_list.html", {
         "maintenances": maintenances,
         "totaux": totaux,
+        "filtre_historique": filtre,
     })
+
+
+@never_cache
+@login_required
+def maintenance_externe_document(request, maintenance_id):
+    """Scan de la facture du garage : servi uniquement aux utilisateurs autorisés de la société."""
+    import os
+    from django.http import FileResponse, Http404
+    if not _autorise(request.user):
+        raise Http404
+    maintenance = get_object_or_404(_queryset(request), id=maintenance_id)
+    fichier = maintenance.facture_fichier
+    if not fichier:
+        raise Http404
+    try:
+        flux = fichier.open("rb")
+    except (FileNotFoundError, OSError):
+        raise Http404
+    extension = os.path.splitext(fichier.name)[1].lower()
+    types = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
+    numero = maintenance.numero_facture or str(maintenance.pk)[:8]
+    nom = f"facture_{numero}{extension}".replace(" ", "_").replace('"', "")
+    reponse = FileResponse(flux, content_type=types.get(extension, "application/octet-stream"),
+                           as_attachment=False, filename=nom)
+    reponse["X-Content-Type-Options"] = "nosniff"
+    reponse["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; sandbox"
+    reponse["Cache-Control"] = "private, no-store"
+    return reponse
 
 
 @never_cache
@@ -70,13 +109,16 @@ def maintenance_externe_ajouter(request):
     initial = {}
     if request.GET.get("voiture_exemplaire"):
         initial["voiture_exemplaire"] = request.GET["voiture_exemplaire"]
-    form = MaintenanceExterneForm(request.POST or None, user=request.user, initial=initial)
+    if request.GET.get("historique"):
+        initial["historique"] = True
+    form = MaintenanceExterneForm(request.POST or None, request.FILES or None, user=request.user, initial=initial)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             maintenance = form.save(commit=False)
             if maintenance.societe_id is None:
                 maintenance.societe = request.user.societe
-            maintenance.appliquer_compteurs()
+            if _compteurs_a_appliquer(maintenance):
+                maintenance.appliquer_compteurs()
             maintenance.save()
         messages.success(request, _("Maintenance externe enregistrée : %(total)s € TVAC.") % {
             "total": maintenance.total_tvac})
@@ -90,18 +132,23 @@ def maintenance_externe_modifier(request, maintenance_id):
     if not _autorise(request.user):
         return _refus(request)
     maintenance = get_object_or_404(_queryset(request), id=maintenance_id)
-    form = MaintenanceExterneForm(request.POST or None, instance=maintenance, user=request.user)
+    form = MaintenanceExterneForm(request.POST or None, request.FILES or None, instance=maintenance, user=request.user)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             recalcul = form.compteurs_modifies()
+            ancien_fichier = None
+            if "facture_fichier" in form.changed_data and maintenance.facture_fichier:
+                ancien_fichier = MaintenanceExterne.objects.get(pk=maintenance.pk).facture_fichier
             if recalcul:
                 # Annule l'effet de l'ancienne version (valeurs relues en base)
                 ancienne = MaintenanceExterne.objects.select_for_update().get(pk=maintenance.pk)
                 ancienne.annuler_compteurs()
             maintenance = form.save(commit=False)
-            if recalcul:
+            if recalcul and _compteurs_a_appliquer(maintenance):
                 maintenance.appliquer_compteurs()
             maintenance.save()
+            if ancien_fichier and ancien_fichier.name != (maintenance.facture_fichier.name or ""):
+                transaction.on_commit(lambda: ancien_fichier.storage.delete(ancien_fichier.name))
         messages.success(request, _("Maintenance externe mise à jour."))
         return redirect("maintenance_externe:maintenance_externe_liste")
     return render(request, "maintenance_externe/maintenance_externe_form.html", _contexte_form(form, maintenance))
@@ -116,7 +163,10 @@ def maintenance_externe_supprimer(request, maintenance_id):
     if request.method == "POST":
         with transaction.atomic():
             maintenance.annuler_compteurs()
+            fichier = maintenance.facture_fichier
             maintenance.delete()
+            if fichier:
+                transaction.on_commit(lambda: fichier.storage.delete(fichier.name))
         messages.success(request, _("Maintenance externe supprimée."))
         return redirect("maintenance_externe:maintenance_externe_liste")
     return render(request, "maintenance_externe/maintenance_externe_confirm_delete.html", {"maintenance": maintenance})

@@ -451,8 +451,9 @@ class CalculTVA:
 
     def _maintenances_externes_qs(self):
         from maintenance.maintenance_externe.models import MaintenanceExterne
+        # Les factures anciennes (historique du véhicule) ne sont pas reprises dans la TVA
         return MaintenanceExterne.objects.filter(
-            self._filtre_societe(), date_facture__range=(self.debut, self.fin)
+            self._filtre_societe(), date_facture__range=(self.debut, self.fin), historique=False
         )
 
     def _somme_maintenances_externes(self, qs, cle):

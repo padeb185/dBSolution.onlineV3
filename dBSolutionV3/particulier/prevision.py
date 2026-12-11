@@ -122,17 +122,55 @@ def reglages(vehicule):
     return res
 
 
+# Confidentialité : une moyenne d'autres utilisateurs n'est utilisée qu'avec au moins 3 véhicules différents
+MIN_VEHICULES_REFERENCE = 3
+
+
+def references(vehicule):
+    """{poste: {"modele": (moyenne TVAC, n), "marque": (moyenne TVAC, n)}} des petits et gros entretiens
+    payés par les autres utilisateurs pour la même marque / le même modèle (moyennes anonymes, au moins
+    MIN_VEHICULES_REFERENCE véhicules différents)."""
+    from .models import Entretien, MaintenanceParticulier
+    marque = (vehicule.marque or "").strip()
+    if not marque:
+        return {}
+    modele = (vehicule.modele or "").strip()
+    res = {}
+    for code, gros in (("petit_entretien", False), ("gros_entretien", True)):
+        res[code] = {}
+        niveaux = [("marque", {"vehicule__marque__iexact": marque})]
+        if modele:
+            niveaux.insert(0, ("modele", {"vehicule__marque__iexact": marque, "vehicule__modele__iexact": modele}))
+        for niveau, filtre in niveaux:
+            total, nombre, vehicules = Decimal(0), 0, set()
+            for qs, champ in (
+                    (Entretien.objects.filter(type__in=TYPES_PETIT_ENTRETIEN), "montant"),
+                    (MaintenanceParticulier.objects.filter(type_maintenance__in=TYPES_PETITE_MAINTENANCE),
+                     "total_tvac")):
+                lignes = (qs.filter(gros_entretien=gros, **{f"{champ}__gt": 0}, **filtre)
+                          .exclude(vehicule=vehicule).values_list("vehicule_id", champ))
+                for vid, montant in lignes:
+                    total += Decimal(montant)
+                    nombre += 1
+                    vehicules.add(vid)
+            if nombre and len(vehicules) >= MIN_VEHICULES_REFERENCE:
+                res[code][niveau] = (total / nombre, nombre)
+    return res
+
+
 def postes(vehicule):
     evts = evenements(vehicule)
     regl = reglages(vehicule)
     orig = origine(vehicule)
+    refs = references(vehicule)
     res = []
     for code in CODES:
         r = regl[code]
         res.append(pe.poste(
             code, r["intervalle_km"] or 0, r["intervalle_mois"] or 0, historique=evts[code], origine=orig,
             libelle=_g(pe.POSTES[code][0]), actif=r["actif"],
-            remises=evts["gros_entretien"] if code == "petit_entretien" else None))
+            remises=evts["gros_entretien"] if code == "petit_entretien" else None,
+            marque=vehicule.marque, references=refs.get(code)))
     return res, regl
 
 

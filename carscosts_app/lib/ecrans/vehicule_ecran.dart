@@ -334,7 +334,11 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                   ListTile(
                     dense: true,
                     title: Text(t('Valeur de revente estimée')),
-                    subtitle: s['valeur_revente'] == null ? Text(t('À renseigner dans la fiche du véhicule')) : null,
+                    subtitle: s['valeur_revente'] == null
+                        ? Text(t('À renseigner dans la fiche du véhicule'))
+                        : s['valeur_revente_auto'] == true
+                            ? Text(t('Estimation automatique (âge, kilométrage, marque)'))
+                            : null,
                     trailing: Text(s['valeur_revente'] == null ? '—' : '− ${euros(s['valeur_revente'])}'),
                   ),
                   ListTile(

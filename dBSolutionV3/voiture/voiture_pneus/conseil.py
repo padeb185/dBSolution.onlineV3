@@ -1,6 +1,6 @@
 """
 Pneus conseillés pour un véhicule : pneus du référentiel (data/) de la dimension demandée, ceux homologués
-par la marque du véhicule en premier (* BMW / Mini, MO Mercedes, AO Audi, N0 Porsche, VOL Volvo, T0 Tesla…),
+par la marque du véhicule en premier (* BMW / Mini, MO Mercedes, AO Audi, N0 Porsche, VOL Volvo, T0 Tesla, PE Peugeot, R Renault…),
 avec le prix approximatif (data/prix.py : relevé ou estimation).
 
 Utilisé par dBSolution (ajout d'un pneu) et l'API CarsCosts (trains de pneus).
@@ -19,11 +19,11 @@ CODES_HOMOLOGATION = {
     "MOE": ["mercedes"], "MO-S": ["mercedes"], "MO-V": ["mercedes"], "NB0": ["porsche"], "NF0": ["porsche"], "NG0": ["porsche"], "NA6": ["porsche"], "AO": ["audi"], "AO1": ["audi"], "AOE": ["audi"], "RO1": ["audi"],
     "R0": ["audi"], "R02": ["audi"], "RE0": ["audi"], "VOL": ["volvo"], "T0": ["tesla"], "T1": ["tesla"],
     "T2": ["tesla"], "J": ["jaguar"], "LR": ["landrover"], "AR": ["alfaromeo"], "MGT": ["maserati"],
-    "MC": ["mclaren"], "LTS": ["lotus"], "HN": ["hyundai"], "FP": ["ford"], "A11": ["alpine"],
+    "MC": ["mclaren"], "PE": ["peugeot"], "R": ["renault"], "TOY": ["toyota"], "LTS": ["lotus"], "HN": ["hyundai"], "FP": ["ford"], "A11": ["alpine"],
     "POLESTAR": ["polestar"], "+": ["seat", "skoda", "volkswagen", "cupra"], "TPC": ["gm"],
 }
 ALIAS = {"mercedesbenz": "mercedes", "mercedesamg": "mercedes", "amg": "mercedes", "smart": "mercedes",
-         "vw": "volkswagen", "rangerover": "landrover", "alfa": "alfaromeo", "generalmotors": "gm",
+         "mercedesmaybach": "mercedes", "maybach": "mercedes", "mercedeseq": "mercedes", "vw": "volkswagen", "rangerover": "landrover", "alfa": "alfaromeo", "generalmotors": "gm",
          "chevrolet": "gm", "cadillac": "gm", "buick": "gm", "gmc": "gm", "cupra": "seat", "dsautomobiles": "ds"}
 
 

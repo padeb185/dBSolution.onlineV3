@@ -192,6 +192,8 @@
         {% for field in form %}
             {% if field.name == "niveau_restant" %}
                 {% include "fuel/partials/choix_niveau.html" %}
+            {% elif field.name == "plein_complet" or field.name == "recharge_complete" %}
+                {% include "fuel/partials/case_plein_complet.html" %}
             {% else %}
             <div class="mb-4">
                 <label class="block font-semibold mb-1">{{ field.label }}</label>

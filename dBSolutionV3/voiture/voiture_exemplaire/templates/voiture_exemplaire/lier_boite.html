@@ -48,22 +48,7 @@
     </p>
     <form method="post">
         {% csrf_token %}
-        <label for="boite_id" class="block mb-2 font-semibold">{% trans "Choisir une boîte" %}</label>
-        <select name="boite_id" id="boite_id" required class="border rounded p-2 w-full mb-4">
-            <option value="">{% trans "Sélectionner une boîte" %}</option>
-            {% if compatibles %}
-            <optgroup label="{% trans "Compatibles avec" %} {{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }}">
-            {% for boite in compatibles %}
-                <option value="{{ boite.id }}"{% if compatibles|length == 1 %} selected{% endif %}>{{ boite.fabricant }}  {{ boite.type_de_boite }}  {{ boite.nom_du_type }}</option>
-            {% endfor %}
-            </optgroup>
-            {% endif %}
-            <optgroup label="{% if compatibles %}{% trans "Autres (tout le catalogue)" %}{% else %}{% trans "Catalogue" %}{% endif %}">
-            {% for boite in boites %}
-                <option value="{{ boite.id }}">{{ boite.fabricant }}  {{ boite.type_de_boite }}  {{ boite.nom_du_type }}</option>
-            {% endfor %}
-            </optgroup>
-        </select>
+        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="boite_id" type="boite" titre_compatibles=_("Compatibles avec le modèle du véhicule") %}
         <button
             type="submit"
             class="w-full mt-[50px] px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">

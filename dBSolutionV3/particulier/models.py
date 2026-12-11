@@ -116,6 +116,14 @@ class Vehicule(models.Model):
                 valeurs.append(km)
         return max(valeurs)
 
+    def estimation_revente(self, km_actuel=None, aujourdhui=None):
+        """Valeur de revente estimée automatiquement (âge, énergie, kilométrage, coefficient de la marque) :
+        dict de core/decote.estimer, None sans prix d'achat ni date."""
+        from core.decote import estimer
+        return estimer(self.prix_achat, self.marque, self.energie, self.date_mise_en_circulation, self.date_achat,
+                       self.kilometrage_actuel if km_actuel is None else km_actuel, self.kilometrage_achat,
+                       annee_modele=self.annee, aujourdhui=aujourdhui)
+
     @property
     def kilometrage_depart(self):
         """Kilométrage de départ des calculs au km : celui de l'achat, sinon le plus bas kilométrage saisi."""

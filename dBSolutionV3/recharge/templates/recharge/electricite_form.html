@@ -165,6 +165,8 @@
             {% if field.name == "niveau_restant" %}
 
                 {% include "fuel/partials/choix_niveau.html" %}
+            {% elif field.name == "plein_complet" or field.name == "recharge_complete" %}
+                {% include "fuel/partials/case_plein_complet.html" %}
 
             {% elif field.name == "immatriculation" %}
 

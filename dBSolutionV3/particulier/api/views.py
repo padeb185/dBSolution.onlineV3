@@ -1344,4 +1344,7 @@ class RevenuVTCViewSet(ProprietaireViewSet):
         from .. import vtc
         vehicule = get_object_or_404(Vehicule, pk=request.query_params.get("vehicule"), proprietaire=request.user)
         annee = request.query_params.get("annee")
-        return Response(vtc.rentabilite(vehicule, int(annee) if annee and annee.isdigit() else None))
+        q = request.query_params
+        return Response(vtc.rentabilite(vehicule, int(annee) if annee and annee.isdigit() else None,
+                                        jours_semaine=q.get("jours_semaine"), semaines_an=q.get("semaines_an"),
+                                        km_jour=q.get("km_jour")))

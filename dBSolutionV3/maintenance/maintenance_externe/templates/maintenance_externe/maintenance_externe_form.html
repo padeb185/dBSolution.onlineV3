@@ -41,8 +41,18 @@
         </div>
     {% endif %}
 
-    <form method="POST" id="me-form" class="form-2col space-y-4">
+    <form method="POST" id="me-form" class="form-2col space-y-4" enctype="multipart/form-data">
         {% csrf_token %}
+
+        <!-- Facture ancienne (historique du véhicule) -->
+        <div class="mb-4" id="bloc-historique" style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:12px 14px;">
+            <label for="{{ form.historique.id_for_label }}" style="display:flex; align-items:center; gap:10px; font-weight:600; cursor:pointer;">
+                {{ form.historique }}
+                <span>{{ form.historique.label }}</span>
+            </label>
+            <p class="text-sm mt-1" style="color:#92400e;">{{ form.historique.help_text }}</p>
+            {% if form.historique.errors %}<p class="text-red-600 text-sm mt-1">{{ form.historique.errors|striptags }}</p>{% endif %}
+        </div>
 
         <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
             <img src="{% static 'icons/mecanique.png' %}" alt="" class="w-20 h-20">
@@ -57,6 +67,9 @@
         {% include "maintenance_externe/_champ.html" with field=form.date_facture %}
         {% include "maintenance_externe/_champ.html" with field=form.numero_facture %}
         {% include "maintenance_externe/_champ.html" with field=form.kilometrage %}
+        <p id="aide-km-historique" class="text-sm -mt-2" style="display:none; color:#92400e;">
+            {% trans "Facture ancienne : le kilométrage peut être inférieur au compteur actuel ou laissé vide s'il n'est pas connu." %}
+        </p>
 
         <!-- Variation du kilométrage -->
         <div class="mb-4">
@@ -105,6 +118,22 @@
         <p class="text-xs text-gray-500">{% trans "Les montants sont recalculés par le serveur à l'enregistrement." %}</p>
 
         {% include "maintenance_externe/_champ.html" with field=form.description %}
+
+        <div class="mb-4" id="bloc-facture_fichier">
+            <label for="{{ form.facture_fichier.id_for_label }}" class="block font-semibold mb-1">{{ form.facture_fichier.label }}</label>
+            {% if maintenance and maintenance.facture_fichier %}
+            <p class="text-sm mb-2">
+                <a href="{% url 'maintenance_externe:maintenance_externe_document' maintenance_id=maintenance.id %}" target="_blank" rel="noopener" class="text-blue-700 hover:underline">{% trans "Voir la facture enregistrée" %}</a>
+            </p>
+            <label class="text-sm flex items-center gap-2 mb-2">
+                <input type="checkbox" name="{{ form.facture_fichier.html_name }}-clear" id="{{ form.facture_fichier.html_name }}-clear_id">
+                {% trans "Supprimer la facture enregistrée" %}
+            </label>
+            {% endif %}
+            <input type="file" name="{{ form.facture_fichier.html_name }}" id="{{ form.facture_fichier.id_for_label }}" accept="application/pdf,image/jpeg,image/png" class="input{% if form.facture_fichier.errors %} input-error{% endif %}">
+            <p class="text-gray-500 text-sm mt-1">{% trans "PDF, JPG ou PNG, 10 Mo maximum." %}</p>
+            {% if form.facture_fichier.errors %}<p class="text-red-600 text-sm mt-1">{{ form.facture_fichier.errors|striptags }}</p>{% endif %}
+        </div>
 
         {{ garages_infos|json_script:"garages-infos" }}
         {{ vehicules_infos|json_script:"vehicules-infos" }}
@@ -175,10 +204,22 @@
         const g = garages[garage.value];
         if (g && pays && g.pays && pays.value !== g.pays) { pays.value = g.pays; majTaux(); }
     });
+    // Facture ancienne : pas de kilométrage proposé, champ facultatif, pas de confirmation > 2 000 km
+    const historique = $("id_historique");
+    const estHistorique = () => !!(historique && historique.checked);
+    function majHistorique() {
+        const h = estHistorique();
+        $("aide-km-historique").style.display = h ? "" : "none";
+        const etoile = document.querySelector('label[for="id_kilometrage"] .text-red-600');
+        if (etoile) etoile.style.display = h ? "none" : "";
+        if (km) km.required = !h;
+    }
+    if (historique) historique.addEventListener("change", function () { majHistorique(); majEffet(); });
+
     // Véhicule -> kilométrage proposé
     if (vehicule) vehicule.addEventListener("change", function () {
         const v = vehicules[vehicule.value];
-        if (v && km && !km.value) km.value = v.km;
+        if (v && km && !km.value && !estHistorique()) km.value = v.km;
     });
     if (pays) pays.addEventListener("change", majTaux);
     [taux, pieces, mo].forEach((el) => el && el.addEventListener("input", calculer));
@@ -199,6 +240,7 @@
         embrayage: "{{ _('Embrayage : le compteur embrayage repartira à 0 km.')|escapejs }}",
         entretien: "{{ _('Entretien : ce kilométrage deviendra le kilométrage du dernier entretien.')|escapejs }}",
         aucun: "{{ _('Le kilométrage châssis du véhicule sera mis à jour.')|escapejs }}",
+        historique: "{{ _('Facture ancienne : seuls les compteurs que ce kilométrage fait avancer seront mis à jour (sans kilométrage, aucun compteur ne change).')|escapejs }}",
     };
 
     function kmReference() {
@@ -234,21 +276,21 @@
         const bloc = $("effet-type");
         const effet = typeSel ? effets[typeSel.value] : null;
         if (!typeSel || !typeSel.value) { bloc.style.display = "none"; return; }
-        bloc.textContent = MESSAGES[effet || "aucun"];
+        bloc.textContent = estHistorique() ? MESSAGES.historique : MESSAGES[effet || "aucun"];
         bloc.style.display = "";
     }
 
     if (vehicule) vehicule.addEventListener("change", function () { majCompteurs(); variation(); });
     if (km) km.addEventListener("input", variation);
     if (typeSel) typeSel.addEventListener("change", majEffet);
-    majCompteurs(); variation(); majEffet();
+    majCompteurs(); variation(); majHistorique(); majEffet();
 
     // Confirmation si la variation dépasse 2 000 km
     const form = $("me-form"), popup = $("kilometrage-popup");
     let confirme = false;
     form.addEventListener("submit", function (e) {
         const d = variation();
-        if (!confirme && d !== null && d > 2000) {
+        if (!confirme && !estHistorique() && d !== null && d > 2000) {
             e.preventDefault();
             $("popup-variation").textContent = d.toLocaleString("{{ LANGUAGE_CODE|default:'fr' }}");
             popup.style.display = "flex";

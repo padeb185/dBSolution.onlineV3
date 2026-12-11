@@ -65,6 +65,8 @@ class _VtcEcranState extends State<VtcEcran> {
   late Future<List<dynamic>> _donnees;
   int _annee = DateTime.now().year;
   String _periode = 'semaine';
+  // Hypothèses du seuil de rentabilité (vide : valeurs observées, sinon par défaut côté serveur)
+  final Map<String, String> _hyp = {};
 
   String get _id => '${widget.vehicule['id']}';
   Unites get _u => Unites.de(widget.vehicule);
@@ -78,7 +80,7 @@ class _VtcEcranState extends State<VtcEcran> {
   void _charger() {
     final api = context.read<ApiClient>();
     _donnees = Future.wait([
-      api.get('revenus-vtc/rentabilite/', params: {'vehicule': _id, 'annee': '$_annee'}),
+      api.get('revenus-vtc/rentabilite/', params: {'vehicule': _id, 'annee': '$_annee', ..._hyp}),
       api.get('revenus-vtc/', params: {'vehicule': _id, 'annee': '$_annee'}),
     ]);
   }
@@ -141,6 +143,7 @@ class _VtcEcranState extends State<VtcEcran> {
                 ),
               ]),
               _bilan(r),
+              _seuil(r),
               _periodes(r),
               _graphique(r),
               _plateformes(r),
@@ -366,6 +369,118 @@ class _VtcEcranState extends State<VtcEcran> {
   }
 
   /// Net, coûts et bénéfice par jour, semaine, mois et année.
+  /// Seuil de rentabilité : revenus nets à réaliser par jour travaillé, semaine, mois et année.
+  Widget _seuil(Map<String, dynamic> r) {
+    final s = (r['seuil'] as Map?)?.cast<String, dynamic>();
+    if (s == null) return const SizedBox.shrink();
+    final h = (s['hypotheses'] as Map).cast<String, dynamic>();
+    final p = (s['periodes'] as Map).cast<String, dynamic>();
+    final libelles = {'jour': t('Par jour travaillé'), 'semaine': t('Par semaine'), 'mois': t('Par mois'), 'annee': t('Par an')};
+    String n(dynamic v) => nombre(v, decimales: 1);
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const Icon(Icons.flag),
+            const SizedBox(width: 8),
+            Expanded(child: Text(t('Seuil de rentabilité'), style: Theme.of(context).textTheme.titleMedium)),
+            TextButton.icon(onPressed: () => _modifierHypotheses(h), icon: const Icon(Icons.tune), label: Text(t('Hypothèses'))),
+          ]),
+          Text(
+            t('Revenus nets à réaliser pour couvrir tous les coûts : {fixes} de coûts fixes par an + {km} par km · {j} jours par semaine, {s} semaines par an, {kmj} par jour', {
+              'fixes': euros(h['couts_fixes_an']),
+              'km': euros(h['cout_km']),
+              'j': n(h['jours_semaine']),
+              's': n(h['semaines_an']),
+              'kmj': km(h['km_jour'], _u),
+            }),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 8),
+          for (final cle in const ['jour', 'semaine', 'mois', 'annee'])
+            Builder(builder: (context) {
+              final l = (p[cle] as Map).cast<String, dynamic>();
+              final details = [
+                if (l['brut'] != null) t('brut {montant}', {'montant': euros(l['brut'])}),
+                if (l['courses'] != null) t('{n} courses', {'n': n(l['courses'])}),
+                if (l['heures'] != null) t('{n} h en ligne', {'n': n(l['heures'])}),
+                km(l['km'], _u),
+              ];
+              final couvert = l['couvert'];
+              return ListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  couvert == null ? Icons.remove : (couvert == true ? Icons.check_circle : Icons.warning),
+                  color: couvert == null ? Colors.grey : (couvert == true ? Colors.green.shade700 : Colors.orange.shade800),
+                ),
+                title: Text(libelles[cle]!),
+                subtitle: Text([
+                  details.join(' · '),
+                  if (l['reel'] != null)
+                    t('réel moyen {reel} ({ecart})', {
+                      'reel': euros(l['reel']),
+                      'ecart': '${(enDouble(l['ecart']) ?? 0) >= 0 ? '+' : ''}${euros(l['ecart'])}',
+                    }),
+                ].join('\n')),
+                trailing: Text(euros(l['net']), style: const TextStyle(fontWeight: FontWeight.bold)),
+              );
+            }),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _modifierHypotheses(Map<String, dynamic> h) async {
+    final c = {
+      'jours_semaine': TextEditingController(text: _hyp['jours_semaine'] ?? '${h['jours_semaine']}'),
+      'semaines_an': TextEditingController(text: _hyp['semaines_an'] ?? '${h['semaines_an']}'),
+      'km_jour': TextEditingController(text: _hyp['km_jour'] ?? '${h['km_jour']}'),
+    };
+    final libelles = {
+      'jours_semaine': t('Jours travaillés par semaine'),
+      'semaines_an': t('Semaines travaillées par an'),
+      'km_jour': t('Kilomètres par jour travaillé'),
+    };
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('Hypothèses du seuil')),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (final e in c.entries)
+            TextField(
+              controller: e.value,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: libelles[e.key]),
+            ),
+        ]),
+        actions: [
+          TextButton(
+              onPressed: () {
+                _hyp.clear();
+                Navigator.pop(ctx, true);
+              },
+              child: Text(t('Valeurs observées'))),
+          FilledButton(
+              onPressed: () {
+                for (final e in c.entries) {
+                  final v = e.value.text.trim().replaceAll(',', '.');
+                  if (v.isNotEmpty) _hyp[e.key] = v;
+                }
+                Navigator.pop(ctx, true);
+              },
+              child: Text(t('Recalculer'))),
+        ],
+      ),
+    );
+    for (final x in c.values) {
+      x.dispose();
+    }
+    if (ok == true && mounted) setState(_charger);
+  }
+
   Widget _periodes(Map<String, dynamic> r) {
     final p = (r['periodes'] as Map?)?.cast<String, dynamic>();
     if (p == null) return const SizedBox.shrink();

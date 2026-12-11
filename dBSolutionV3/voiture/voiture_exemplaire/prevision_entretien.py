@@ -13,7 +13,9 @@ Interventions reconnues :
   • courroie        : intervention « Courroie de distribution » (pièces + main-d'œuvre).
 
 Montants HTVA : pièces + main-d'œuvre de l'intervention (freins : part de l'essieu au prorata des pièces) ou
-total HTVA de la facture externe ; sans historique : prix indicatif TVAC ramené HTVA au taux du pays.
+total HTVA de la facture externe. Sans historique sur le véhicule (petit et gros entretien) : moyenne payée
+pour le même modèle dans l'atelier, puis pour la même marque, sinon prix indicatif TVAC × coefficient de la
+gamme de la marque, ramené HTVA au taux du pays (core/plan_entretien.py).
 """
 from datetime import date
 from decimal import Decimal
@@ -126,6 +128,39 @@ def evenements(ex):
     return res
 
 
+REFERENCES_MAX = 60                     # interventions les plus récentes prises en compte par groupe
+
+
+def _societe(ex):
+    return ex.client.societe if ex.client_id and ex.client else ex.societe
+
+
+def references(ex):
+    """{poste: {"modele": (moyenne HTVA, n), "marque": (moyenne HTVA, n)}} des petits et gros entretiens
+    faits par l'atelier sur les autres véhicules du même modèle / de la même marque."""
+    from maintenance.entretien.models import Entretien, TypeEntretien
+    modele = ex.voiture_modele
+    if modele is None:
+        return {}
+    societe = _societe(ex)
+    base = (Entretien.objects.exclude(voiture_exemplaire=ex)
+            .filter(Q(voiture_exemplaire__client__societe=societe)
+                    | Q(voiture_exemplaire__client__isnull=True, voiture_exemplaire__societe=societe))
+            .select_related("main_oeuvre").order_by("-id"))
+    types = {"petit_entretien": [TypeEntretien.PETIT],
+             "gros_entretien": [TypeEntretien.GRAND, TypeEntretien.COMPLET]}
+    res = {}
+    for code, liste in types.items():
+        res[code] = {}
+        for niveau, filtre in (("modele", Q(voiture_exemplaire__voiture_modele=modele)),
+                               ("marque", Q(voiture_exemplaire__voiture_modele__voiture_marque=modele.voiture_marque))):
+            montants = [m for m in (_montant(e) for e in base.filter(filtre, type_entretien__in=liste)[:REFERENCES_MAX])
+                        if m > 0]
+            if montants:
+                res[code][niveau] = (sum(montants) / len(montants), len(montants))
+    return res
+
+
 def points_km(ex):
     from maintenance.models import Maintenance
     return list(Maintenance.objects.filter(voiture_exemplaire=ex, kilometres_chassis__isnull=False)
@@ -173,11 +208,15 @@ def postes(ex, evts=None):
         km["courroie"], mois["courroie"] = c
     orig = origine(ex)
     coef = 1 + Decimal(taux_tva_defaut()) / 100
+    modele = ex.voiture_modele
+    marque = getattr(getattr(modele, "voiture_marque", None), "nom_marque", "") if modele else ""
+    refs = references(ex)
     res = []
     for code in codes:
         p = pe.poste(code, km[code] or 0, mois.get(code) or 0, historique=evts[code], origine=orig,
                      libelle=_g(pe.POSTES[code][0]),
-                     remises=evts["gros_entretien"] if code == "petit_entretien" else None)
+                     remises=evts["gros_entretien"] if code == "petit_entretien" else None,
+                     marque=marque, references=refs.get(code))
         if p["source_cout"] == "indicatif":                   # prix indicatif TVAC → HTVA
             p["cout"] = pe.arrondi(p["prix_indicatif"] / coef)
         p["prix_indicatif_htva"] = pe.arrondi(p["prix_indicatif"] / coef)

@@ -92100,6 +92100,1574 @@ msgstr "Τα μη αποθηκευμένα δεδομένα χάνονται μ�
 msgid "Apprentissage des embrayages"
 msgstr "Εκμάθηση συμπλεκτών"
 
+msgid "Estimation automatique"
+msgstr "Αυτόματη εκτίμηση"
+
+#, python-format
+msgid "décote %(d)s %%"
+msgstr "απομείωση %(d)s %%"
+
+#, python-format
+msgid "Âge %(age)s ans · coefficient de marque %(coef)s"
+msgstr "Ηλικία %(age)s έτη · συντελεστής μάρκας %(coef)s"
+
+msgid "marque hors étude : coefficient moyen"
+msgstr "μάρκα εκτός μελέτης: μέσος συντελεστής"
+
+#, python-format
+msgid "correction kilométrique %(c)s %% (référence %(ref)s km/an)"
+msgstr "διόρθωση χιλιομέτρων %(c)s %% (αναφορά %(ref)s km/έτος)"
+
+msgid ""
+"Indicatif : courbes de décote par âge, énergie et marque (étude La Centrale "
+"2025). L'état, les options et la finition ne sont pas pris en compte. Valeur"
+" laissée à 0 : l'estimation est utilisée automatiquement dans la "
+"rentabilité."
+msgstr ""
+"Ενδεικτικό: καμπύλες απομείωσης ανά ηλικία, ενέργεια και μάρκα (μελέτη La "
+"Centrale 2025). Η κατάσταση, ο εξοπλισμός και η έκδοση δεν λαμβάνονται "
+"υπόψη. Τιμή 0: η εκτίμηση χρησιμοποιείται αυτόματα στην αποδοτικότητα."
+
+msgid "Utiliser l'estimation"
+msgstr "Χρήση της εκτίμησης"
+
+msgid ""
+"Estimation automatique indisponible : indiquez le prix d'achat et la date de"
+" mise en circulation (ou d'achat)."
+msgstr ""
+"Η αυτόματη εκτίμηση δεν είναι διαθέσιμη: συμπληρώστε την τιμή αγοράς και την"
+" ημερομηνία πρώτης ταξινόμησης (ή αγοράς)."
+
+#, python-format
+msgid "Valeur de revente (estimation automatique, décote %(d)s %%)"
+msgstr "Αξία μεταπώλησης (αυτόματη εκτίμηση, απομείωση %(d)s %%)"
+
+msgid "Hybride"
+msgstr "Υβριδικό"
+
+msgid "Hybride rechargeable"
+msgstr "Plug-in υβριδικό"
+
+msgid "GNC"
+msgstr "CNG"
+
+msgid "Version / finition"
+msgstr "Έκδοση / εξοπλισμός"
+
+msgid "Pays d'immatriculation"
+msgstr "Χώρα ταξινόμησης"
+
+msgid "Distances"
+msgstr "Αποστάσεις"
+
+msgid "Volumes de carburant"
+msgstr "Όγκοι καυσίμου"
+
+msgid "Véhicule (particulier)"
+msgstr "Όχημα (ιδιώτη)"
+
+msgid "Véhicules (particuliers)"
+msgstr "Οχήματα (ιδιωτών)"
+
+msgid "Relevé kilométrique"
+msgstr "Καταγραφή χιλιομέτρων"
+
+msgid "Relevés kilométriques"
+msgstr "Καταγραφές χιλιομέτρων"
+
+msgid "Essence SP95 (E5)"
+msgstr "Βενζίνη SP95 (E5)"
+
+msgid "Essence SP95-E10"
+msgstr "Βενζίνη SP95-E10"
+
+msgid "Essence SP98 (Super Plus)"
+msgstr "Βενζίνη SP98 (Super Plus)"
+
+msgid "Essence 102 (Ultimate 102)"
+msgstr "Βενζίνη 102 (Ultimate 102)"
+
+msgid "Diesel (B7)"
+msgstr "Πετρέλαιο (B7)"
+
+msgid "Diesel premium (Diesel+)"
+msgstr "Πετρέλαιο premium (Diesel+)"
+
+msgid "HVO (diesel renouvelable, XTL)"
+msgstr "HVO (ανανεώσιμο ντίζελ, XTL)"
+
+msgid "Éthanol E85 (superéthanol)"
+msgstr "Αιθανόλη E85"
+
+msgid "GPL (LPG)"
+msgstr "Υγραέριο (LPG)"
+
+msgid "GNC (CNG)"
+msgstr "Φυσικό αέριο (CNG)"
+
+msgid "¾"
+msgstr "¾"
+
+msgid "½"
+msgstr "½"
+
+msgid "¼"
+msgstr "¼"
+
+msgid "Au minimum"
+msgstr "Τουλάχιστον"
+
+msgid "Domicile"
+msgstr "Σπίτι"
+
+msgid "Travail"
+msgstr "Εργασία"
+
+msgid "Borne publique (AC)"
+msgstr "Δημόσιος φορτιστής (AC)"
+
+msgid "Borne rapide (DC)"
+msgstr "Ταχυφορτιστής (DC)"
+
+msgid "Quantité (litres, kWh ou kg)"
+msgstr "Ποσότητα (λίτρα, kWh ή kg)"
+
+msgid "Montant payé TVAC"
+msgstr "Ποσό πληρωμής με ΦΠΑ"
+
+msgid "Lieu de recharge"
+msgstr "Τόπος φόρτισης"
+
+msgid "Plein complet"
+msgstr "Γεμάτο ρεζερβουάρ"
+
+msgid "Photo du ticket"
+msgstr "Φωτογραφία απόδειξης"
+
+msgid "Révision / entretien périodique"
+msgstr "Σέρβις / περιοδική συντήρηση"
+
+msgid "Entretiens"
+msgstr "Συντηρήσεις"
+
+msgid "Numéro (police, certificat…)"
+msgstr "Αριθμός (συμβόλαιο, πιστοποιητικό…)"
+
+msgid "Montant (prime, redevance…)"
+msgstr "Ποσό (ασφάλιστρο, τέλος…)"
+
+msgid "Répéter tous les (mois)"
+msgstr "Επανάληψη κάθε (μήνες)"
+
+msgid "Répéter tous les (km)"
+msgstr "Επανάληψη κάθε (km)"
+
+msgid "Taxe de circulation / vignette"
+msgstr "Τέλη κυκλοφορίας / βινιέτα"
+
+msgid "Parking / péage"
+msgstr "Στάθμευση / διόδια"
+
+msgid "Lavage"
+msgstr "Πλύσιμο"
+
+msgid "Accessoires / équipements"
+msgstr "Αξεσουάρ / εξοπλισμός"
+
+msgid "Amende"
+msgstr "Πρόστιμο"
+
+msgid "Crédit / leasing"
+msgstr "Δάνειο / leasing"
+
+msgid "Dépense"
+msgstr "Δαπάνη"
+
+msgid "Dépenses"
+msgstr "Δαπάνες"
+
+msgid "Compte particulier"
+msgstr "Λογαριασμός ιδιώτη"
+
+msgid "Comptes particuliers"
+msgstr "Λογαριασμοί ιδιωτών"
+
+msgid "Administration"
+msgstr "Διαχείριση"
+
+msgid "App Store"
+msgstr "App Store"
+
+msgid "Google Play"
+msgstr "Google Play"
+
+msgid "Achat de test (développement)"
+msgstr "Δοκιμαστική αγορά (ανάπτυξη)"
+
+msgid "Paiement à jour"
+msgstr "Πληρωμή ενημερωμένη"
+
+msgid "Paiement refusé – délai de grâce"
+msgstr "Απόρριψη πληρωμής – περίοδος χάριτος"
+
+msgid "Paiement refusé – accès limité"
+msgstr "Απόρριψη πληρωμής – περιορισμένη πρόσβαση"
+
+msgid "Formule"
+msgstr "Πρόγραμμα"
+
+msgid "Fin de validité"
+msgstr "Ισχύει έως"
+
+msgid "Produit (store)"
+msgstr "Προϊόν (store)"
+
+msgid "Référence store"
+msgstr "Αναφορά store"
+
+msgid "Renouvellement automatique"
+msgstr "Αυτόματη ανανέωση"
+
+msgid "Période de facturation"
+msgstr "Περίοδος χρέωσης"
+
+msgid "Début de l'abonnement"
+msgstr "Έναρξη συνδρομής"
+
+msgid "Dernière facturation"
+msgstr "Τελευταία χρέωση"
+
+msgid "Statut du paiement"
+msgstr "Κατάσταση πληρωμής"
+
+msgid "Fin du délai de grâce"
+msgstr "Λήξη περιόδου χάριτος"
+
+msgid "Note"
+msgstr "Σημείωση"
+
+msgid "Abonnements"
+msgstr "Συνδρομές"
+
+msgid "Canaux"
+msgstr "Κανάλια"
+
+msgid "Notification d'abonnement"
+msgstr "Ειδοποίηση συνδρομής"
+
+msgid "Notifications d'abonnement"
+msgstr "Ειδοποιήσεις συνδρομής"
+
+msgid "Notification d'un store"
+msgstr "Ειδοποίηση από store"
+
+msgid "Achat dans l'application"
+msgstr "Αγορά εντός εφαρμογής"
+
+msgid "Notification envoyée"
+msgstr "Η ειδοποίηση στάλθηκε"
+
+msgid "Push"
+msgstr "Push"
+
+msgid "Tâche planifiée"
+msgstr "Προγραμματισμένη εργασία"
+
+msgid "Réussi"
+msgstr "Επιτυχής"
+
+msgid "Journal d'abonnement"
+msgstr "Αρχείο συνδρομής"
+
+msgid "Journal des abonnements"
+msgstr "Αρχείο συνδρομών"
+
+msgid "Jeton FCM"
+msgstr "Token FCM"
+
+msgid "Appareil (notifications)"
+msgstr "Συσκευή (ειδοποιήσεις)"
+
+msgid "Appareils (notifications)"
+msgstr "Συσκευές (ειδοποιήσεις)"
+
+msgid "Miles"
+msgstr "Μίλια"
+
+msgid "Gallons US"
+msgstr "Γαλόνια ΗΠΑ"
+
+msgid "Gallons impériaux (UK)"
+msgstr "Αυτοκρατορικά γαλόνια (ΗΒ)"
+
+msgid "Métrique (kg, mm, bar)"
+msgstr "Μετρικό (kg, mm, bar)"
+
+msgid "Impérial (lb, pouces, psi)"
+msgstr "Αυτοκρατορικό (lb, ίντσες, psi)"
+
+msgid "Pays d'immatriculation par défaut"
+msgstr "Προεπιλεγμένη χώρα ταξινόμησης"
+
+msgid "Pneus : système de mesure"
+msgstr "Ελαστικά: σύστημα μέτρησης"
+
+msgid "Préférences"
+msgstr "Προτιμήσεις"
+
+msgid "Comptant"
+msgstr "Τοις μετρητοίς"
+
+msgid "Prêt (crédit auto)"
+msgstr "Δάνειο (δάνειο αυτοκινήτου)"
+
+msgid "Leasing avec option d'achat (LOA)"
+msgstr "Leasing με δικαίωμα αγοράς"
+
+msgid "Renting / location longue durée (LLD)"
+msgstr "Renting / μακροχρόνια μίσθωση"
+
+msgid "Durée (mois)"
+msgstr "Διάρκεια (μήνες)"
+
+msgid "Apport"
+msgstr "Προκαταβολή"
+
+msgid "Montant emprunté"
+msgstr "Ποσό δανείου"
+
+msgid "Taux annuel (TAEG, %)"
+msgstr "Ετήσιο επιτόκιο (ΣΕΠΕ, %)"
+
+msgid "Premier loyer majoré / acompte"
+msgstr "Αυξημένο πρώτο μίσθωμα / προκαταβολή"
+
+msgid "Option d'achat (valeur résiduelle)"
+msgstr "Δικαίωμα αγοράς (υπολειμματική αξία)"
+
+msgid "Kilométrage autorisé par an"
+msgstr "Επιτρεπόμενα χιλιόμετρα ανά έτος"
+
+msgid "Services inclus (entretien, assurance, pneus…)"
+msgstr "Περιλαμβανόμενες υπηρεσίες (συντήρηση, ασφάλιση, ελαστικά…)"
+
+msgid "Types d'achat"
+msgstr "Τύποι αγοράς"
+
+msgid "Particulier (usage privé)"
+msgstr "Ιδιώτης (ιδιωτική χρήση)"
+
+msgid "Indépendant / profession libérale"
+msgstr "Ελεύθερος επαγγελματίας"
+
+msgid "Société (voiture de société)"
+msgstr "Εταιρεία (εταιρικό αυτοκίνητο)"
+
+msgid "Usage professionnel (%)"
+msgstr "Επαγγελματική χρήση (%)"
+
+msgid "Émissions CO2 (g/km, WLTP)"
+msgstr "Εκπομπές CO2 (g/km, WLTP)"
+
+msgid "Date de commande / signature du contrat"
+msgstr "Ημερομηνία παραγγελίας / υπογραφής σύμβασης"
+
+msgid "Amortissement (années)"
+msgstr "Απόσβεση (έτη)"
+
+msgid "TVA déductible imposée (%)"
+msgstr "Επιβαλλόμενος εκπιπτόμενος ΦΠΑ (%)"
+
+msgid "Frais déductibles imposés (%)"
+msgstr "Επιβαλλόμενα εκπιπτόμενα έξοδα (%)"
+
+msgid "Profil fiscal"
+msgstr "Φορολογικό προφίλ"
+
+msgid "Profils fiscaux"
+msgstr "Φορολογικά προφίλ"
+
+msgid "Marque des pneus"
+msgstr "Μάρκα ελαστικών"
+
+msgid "Jante (pouces)"
+msgstr "Ζάντα (ίντσες)"
+
+msgid "Kilométrage au montage"
+msgstr "Χιλιόμετρα κατά την τοποθέτηση"
+
+msgid "Kilométrage au remplacement"
+msgstr "Χιλιόμετρα κατά την αντικατάσταση"
+
+msgid "Nom du vendeur"
+msgstr "Όνομα πωλητή"
+
+msgid "Adresse du vendeur"
+msgstr "Διεύθυνση πωλητή"
+
+msgid "N° de TVA du vendeur"
+msgstr "ΑΦΜ πωλητή"
+
+msgid "Frais de vente TVAC"
+msgstr "Έξοδα πώλησης με ΦΠΑ"
+
+msgid "Nécessaire pour calculer la consommation."
+msgstr "Απαραίτητο για τον υπολογισμό της κατανάλωσης."
+
+msgid "Vide : sans limite de durée (attribution par l'administration)."
+msgstr "Κενό: χωρίς χρονικό όριο (απόδοση από τη διαχείριση)."
+
+msgid "originalTransactionId (Apple) ou purchaseToken (Google)."
+msgstr "originalTransactionId (Apple) ή purchaseToken (Google)."
+
+msgid "Production ou Sandbox (achats de test des stores)."
+msgstr "Production ή Sandbox (δοκιμαστικές αγορές των stores)."
+
+msgid "Premier achat (date de facturation initiale)."
+msgstr "Πρώτη αγορά (αρχική ημερομηνία χρέωσης)."
+
+msgid "Paiement refusé : la formule reste active jusqu'à cette date."
+msgstr ""
+"Απόρριψη πληρωμής: το πρόγραμμα παραμένει ενεργό έως αυτή την ημερομηνία."
+
+#, python-format
+msgid "Monter la précharge de %%(coins)s"
+msgstr "Αυξήστε την προφόρτιση του %%(coins)s"
+
+#, python-format
+msgid "ou baisser celle de %%(coins)s"
+msgstr "ή μειώστε την στο %%(coins)s"
+
+#, python-format
+msgid "Charger la diagonale %%(d)s de %%(kg)s kg."
+msgstr "Φορτώστε τη διαγώνιο %%(d)s με %%(kg)s kg."
+
+#, python-format
+msgid ""
+"d’environ %%(av)s mm sur un coin AV ou %%(ar)s mm sur un coin AR (au "
+"ressort), ou la moitié sur chacun des deux coins de la diagonale."
+msgstr ""
+"κατά περίπου %%(av)s mm σε μπροστινή γωνία ή %%(ar)s mm σε πίσω γωνία (στο "
+"ελατήριο), ή το μισό σε καθεμία από τις δύο γωνίες της διαγωνίου."
+
+#, python-format
+msgid ""
+"Par défaut, l'indemnité de dommages est facturée hors champ de la TVA (0 %%)"
+" : à valider par votre comptable selon le contrat de location."
+msgstr ""
+"Από προεπιλογή, η αποζημίωση ζημιών τιμολογείται εκτός πεδίου ΦΠΑ (0 %%): "
+"προς επιβεβαίωση από τον λογιστή σας σύμφωνα με τη σύμβαση ενοικίασης."
+
+msgid "61 (257 kg)"
+msgstr "61 (257 kg)"
+
+msgid "63 (272 kg)"
+msgstr "63 (272 kg)"
+
+msgid "65 (290 kg)"
+msgstr "65 (290 kg)"
+
+msgid "67 (307 kg)"
+msgstr "67 (307 kg)"
+
+msgid "69 (325 kg)"
+msgstr "69 (325 kg)"
+
+msgid "71 (345 kg)"
+msgstr "71 (345 kg)"
+
+msgid "72 (355 kg)"
+msgstr "72 (355 kg)"
+
+msgid "74 (375 kg)"
+msgstr "74 (375 kg)"
+
+msgid "76 (400 kg)"
+msgstr "76 (400 kg)"
+
+msgid "Pneus et géométrie"
+msgstr "Ελαστικά και γεωμετρία"
+
+msgid "Mécanique (moteur, transmission)"
+msgstr "Μηχανικά (κινητήρας, μετάδοση)"
+
+msgid "Carrosserie et vitrage"
+msgstr "Αμάξωμα και τζάμια"
+
+msgid "Nettoyage et esthétique"
+msgstr "Καθαρισμός και αισθητική"
+
+msgid "Taxes, vignettes et contrôle technique"
+msgstr "Φόροι, βινιέτες και τεχνικός έλεγχος"
+
+msgid "Autres frais annuels"
+msgstr "Λοιπά ετήσια έξοδα"
+
+msgid "Coût au kilomètre de la flotte"
+msgstr "Κόστος ανά χιλιόμετρο του στόλου"
+
+msgid "Recherche"
+msgstr "Αναζήτηση"
+
+msgid "Immatriculation, marque, modèle"
+msgstr "Αριθμός κυκλοφορίας, μάρκα, μοντέλο"
+
+msgid "Coût complet (avec la perte de valeur du véhicule)"
+msgstr "Πλήρες κόστος (με την απώλεια αξίας του οχήματος)"
+
+msgid "Coût d'utilisation seul"
+msgstr "Μόνο κόστος χρήσης"
+
+msgid "Coût total HTVA"
+msgstr "Συνολικό κόστος χωρίς ΦΠΑ"
+
+msgid "Poste principal"
+msgstr "Κύρια κατηγορία"
+
+msgid ""
+"Coût de la flotte : somme des coûts de tous les véhicules ÷ somme des "
+"kilomètres parcourus. Montants HTVA. Véhicules sans aucun coût non repris."
+msgstr ""
+"Κόστος στόλου: άθροισμα του κόστους όλων των οχημάτων ÷ άθροισμα των "
+"χιλιομέτρων. Ποσά χωρίς ΦΠΑ. Τα οχήματα χωρίς κόστος δεν περιλαμβάνονται."
+
+msgid "Coût au kilomètre"
+msgstr "Κόστος ανά χιλιόμετρο"
+
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de "
+"vente). Perte de valeur : prix d'achat, taxe et frais d'achat, loyers et "
+"intérêts de financement, frais de vente, moins la valeur de revente."
+msgstr ""
+"Ποσά χωρίς ΦΠΑ (ΦΠΑ που ανακτά η εταιρεία). Χιλιόμετρα από την αγορά "
+"(χιλιόμετρα πλαισίου − χιλιόμετρα αγοράς ή πώλησης). Απώλεια αξίας: τιμή "
+"αγοράς, φόρος και έξοδα αγοράς, μισθώματα και τόκοι χρηματοδότησης, έξοδα "
+"πώλησης, μείον την αξία μεταπώλησης."
+
+msgid "Répartition des coûts"
+msgstr "Κατανομή του κόστους"
+
+msgid "Coût par poste"
+msgstr "Κόστος ανά κατηγορία"
+
+msgid "Ouvrir"
+msgstr "Άνοιγμα"
+
+msgid "Désactiver (déconnecte l'application)"
+msgstr "Απενεργοποίηση (αποσυνδέει την εφαρμογή)"
+
+msgid "Réactiver"
+msgstr "Επανενεργοποίηση"
+
+msgid "Formule en cours"
+msgstr "Τρέχον πρόγραμμα"
+
+#, python-format
+msgid "Le module « %(module)s » n'est pas activé pour votre société."
+msgstr "Η ενότητα «%(module)s» δεν είναι ενεργοποιημένη για την εταιρεία σας."
+
+msgid ""
+"Locations de véhicules (circuit / route), ventes, statistiques et objectifs "
+"des vendeurs, pilotes."
+msgstr ""
+"Ενοικιάσεις οχημάτων (πίστα / δρόμος), πωλήσεις, στατιστικά και στόχοι "
+"πωλητών, οδηγοί."
+
+msgid "Organisation des trackdays : inscriptions, affichage, statistiques."
+msgstr "Οργάνωση trackday: εγγραφές, προβολή, στατιστικά."
+
+msgid "Propriétaires multiples"
+msgstr "Πολλαπλοί ιδιοκτήτες"
+
+msgid "Parts de propriété des véhicules et reversements aux propriétaires."
+msgstr "Μερίδια ιδιοκτησίας οχημάτων και αποδόσεις στους ιδιοκτήτες."
+
+msgid "Clients particuliers, clients atelier et sociétés clientes."
+msgstr "Ιδιώτες πελάτες, πελάτες συνεργείου και εταιρείες πελάτες."
+
+msgid ""
+"Factures, notes de crédit, encaissements, TVA, Peppol, conditions générales."
+msgstr "Τιμολόγια, πιστωτικά, εισπράξεις, ΦΠΑ, Peppol, γενικοί όροι."
+
+msgid "Caisse, banque, journaux, immobilisations, bilan."
+msgstr "Ταμείο, τράπεζα, ημερολόγια, πάγια, ισολογισμός."
+
+msgid "Fiches de paie mensuelles du personnel."
+msgstr "Μηνιαίες μισθοδοσίες του προσωπικού."
+
+msgid "Taux horaires et temps de main d'œuvre de l'atelier."
+msgstr "Ωριαίες χρεώσεις και χρόνοι εργασίας του συνεργείου."
+
+msgid "Catalogue, stock, inventaire et sorties de pièces et fluides."
+msgstr "Κατάλογος, απόθεμα, απογραφή και εξαγωγές ανταλλακτικών και υγρών."
+
+msgid "Fournisseurs et achats"
+msgstr "Προμηθευτές και αγορές"
+
+msgid "Fournisseurs, factures d'achat, statistiques fournisseurs."
+msgstr "Προμηθευτές, τιμολόγια αγοράς, στατιστικά προμηθευτών."
+
+msgid "Inventaire et achats d'outillage."
+msgstr "Απογραφή και αγορές εργαλείων."
+
+msgid "Carburant et énergie"
+msgstr "Καύσιμα και ενέργεια"
+
+msgid "Pleins de carburant, AdBlue et recharges électriques."
+msgstr "Ανεφοδιασμοί, AdBlue και ηλεκτρικές φορτίσεις."
+
+msgid "Suivi des composants"
+msgstr "Παρακολούθηση εξαρτημάτων"
+
+msgid "Moteurs, boîtes de vitesses, embrayages, freins, pneus et jantes."
+msgstr "Κινητήρες, κιβώτια, συμπλέκτες, φρένα, ελαστικά και ζάντες."
+
+msgid "Codes défaut relevés sur les véhicules."
+msgstr "Κωδικοί σφαλμάτων που διαβάστηκαν στα οχήματα."
+
+msgid "Carrosseries et carrossiers."
+msgstr "Αμαξώματα και φανοποιεία."
+
+msgid "Garages officiels et maintenances réalisées à l'extérieur."
+msgstr "Επίσημα συνεργεία και συντηρήσεις που έγιναν εξωτερικά."
+
+msgid "Emplacements et occupation du parking."
+msgstr "Θέσεις και πληρότητα του χώρου στάθμευσης."
+
+msgid "Remorques et leur suivi."
+msgstr "Ρυμουλκούμενα και η παρακολούθησή τους."
+
+msgid "Assureurs et polices d'assurance des véhicules."
+msgstr "Ασφαλιστές και ασφαλιστήρια συμβόλαια των οχημάτων."
+
+msgid "Finances des véhicules"
+msgstr "Οικονομικά των οχημάτων"
+
+msgid "Prix d'achat, financement, coûts annuels et rentabilité des véhicules."
+msgstr ""
+"Τιμή αγοράς, χρηματοδότηση, ετήσιο κόστος και αποδοτικότητα των οχημάτων."
+
+msgid "Facture de vente, cession et bilan des véhicules d'occasion."
+msgstr ""
+"Τιμολόγιο πώλησης, μεταβίβαση και απολογισμός μεταχειρισμένων οχημάτων."
+
+msgid "Complet (tous les modules)"
+msgstr "Πλήρες (όλες οι ενότητες)"
+
+msgid "Garage (atelier)"
+msgstr "Συνεργείο"
+
+msgid "Flotte d'entreprise"
+msgstr "Εταιρικός στόλος"
+
+msgid "Particulier (plus de cinq véhicules)"
+msgstr "Ιδιώτης (πάνω από πέντε οχήματα)"
+
+msgid "— Personnalisé —"
+msgstr "— Προσαρμοσμένο —"
+
+msgid "Chargement de la liste"
+msgstr "Φόρτωση της λίστας"
+
+msgid "Visiteur (empreinte)"
+msgstr "Επισκέπτης (αποτύπωμα)"
+
+msgid "Mesure d'audience acceptée"
+msgstr "Μέτρηση επισκεψιμότητας αποδεκτή"
+
+msgid "Utilisateur connecté"
+msgstr "Συνδεδεμένος χρήστης"
+
+msgid "Première page"
+msgstr "Πρώτη σελίδα"
+
+msgid "Dernière page"
+msgstr "Τελευταία σελίδα"
+
+msgid "Visite (jour)"
+msgstr "Επίσκεψη (ημέρα)"
+
+msgid "Visites (jour)"
+msgstr "Επισκέψεις (ημέρα)"
+
+msgid "utilisés"
+msgstr "χρησιμοποιούνται"
+
+msgid "disponibles sur"
+msgstr "διαθέσιμα από"
+
+msgid "libres sur"
+msgstr "ελεύθερα από"
+
+#, python-format
+msgid "%(u)s utilisés · %(l)s disponibles sur %(t)s"
+msgstr "%(u)s χρησιμοποιούνται · %(l)s διαθέσιμα από %(t)s"
+
+#, python-format
+msgid "%(u)s utilisés · %(l)s libres sur %(t)s"
+msgstr "%(u)s χρησιμοποιούνται · %(l)s ελεύθερα από %(t)s"
+
+msgid "Utilisé"
+msgstr "Χρησιμοποιείται"
+
+msgid "Utilisée"
+msgstr "Χρησιμοποιείται"
+
+msgid "Disponible"
+msgstr "Διαθέσιμο"
+
+msgid "Libre"
+msgstr "Ελεύθερο"
+
+msgid "Particuliers (application mobile)"
+msgstr "Ιδιώτες (εφαρμογή κινητού)"
+
+msgid "votre store"
+msgstr "το store σας"
+
+#, python-format
+msgid "Formule %(f)s attribuée par l'administration%(fin)s."
+msgstr "Πρόγραμμα %(f)s που απέδωσε η διαχείριση%(fin)s."
+
+#, python-format
+msgid "Preuve d'achat %(p)s validée : %(f)s, jusqu'au %(fin)s."
+msgstr "Απόδειξη αγοράς %(p)s επικυρώθηκε: %(f)s, έως %(fin)s."
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s a été refusé. Mettez à jour votre moyen "
+"de paiement dans %(store)s avant le %(date)s pour conserver toutes les "
+"fonctions."
+msgstr ""
+"Η πληρωμή του προγράμματός σας %(f)s απορρίφθηκε. Ενημερώστε τον τρόπο "
+"πληρωμής στο %(store)s πριν από τις %(date)s για να διατηρήσετε όλες τις "
+"λειτουργίες."
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s n'a pas abouti : elle est suspendue."
+msgstr ""
+"Η πληρωμή του προγράμματός σας %(f)s δεν ολοκληρώθηκε: έχει ανασταλεί."
+
+#, python-format
+msgid "Votre formule %(f)s est arrivée à échéance."
+msgstr "Το πρόγραμμά σας %(f)s έληξε."
+
+#, python-format
+msgid "Votre formule %(f)s se termine le %(date)s et ne sera pas renouvelée."
+msgstr "Το πρόγραμμά σας %(f)s λήγει στις %(date)s και δεν θα ανανεωθεί."
+
+#, python-format
+msgid "Ignorée : %s"
+msgstr "Αγνοήθηκε: %s"
+
+#, python-format
+msgid ""
+"Les véhicules au-delà de %(n)d sont en lecture seule jusqu'au "
+"renouvellement."
+msgstr ""
+"Τα οχήματα πέραν των %(n)d είναι μόνο για ανάγνωση μέχρι την ανανέωση."
+
+msgid "de test"
+msgstr "δοκιμαστική"
+
+msgid "Aucun compte lié à cet abonnement."
+msgstr "Κανένας λογαριασμός συνδεδεμένος με αυτή τη συνδρομή."
+
+msgid "Notification sans abonnement."
+msgstr "Ειδοποίηση χωρίς συνδρομή."
+
+#, python-format
+msgid "%(f)s · paiement : %(s)s · fin : %(fin)s"
+msgstr "%(f)s · πληρωμή: %(s)s · λήξη: %(fin)s"
+
+#, python-format
+msgid "jusqu'au %s"
+msgstr "έως %s"
+
+msgid "Monitoring – particuliers"
+msgstr "Παρακολούθηση – ιδιώτες"
+
+msgid "Monitoring du serveur"
+msgstr "Παρακολούθηση του διακομιστή"
+
+msgid "Serveur et trafic de l'application des particuliers"
+msgstr "Διακομιστής και κίνηση της εφαρμογής ιδιωτών"
+
+msgid "Abonnements et notifications"
+msgstr "Συνδρομές και ειδοποιήσεις"
+
+msgid "Monitoring de tous les tenants"
+msgstr "Παρακολούθηση όλων των tenants"
+
+msgid "Application des particuliers"
+msgstr "Εφαρμογή ιδιωτών"
+
+msgid "Trafic de l'application"
+msgstr "Κίνηση της εφαρμογής"
+
+msgid ""
+"Les requêtes de l'application (API /api/v1/) sont comptées dans le tenant "
+"des particuliers. Les 4xx comprennent les jetons expirés et les formulaires "
+"refusés."
+msgstr ""
+"Τα αιτήματα της εφαρμογής (API /api/v1/) μετρώνται στον tenant των ιδιωτών. "
+"Τα 4xx περιλαμβάνουν ληγμένα tokens και απορριφθείσες φόρμες."
+
+msgid "Requêtes et erreurs de l'application"
+msgstr "Αιτήματα και σφάλματα της εφαρμογής"
+
+msgid "Temps de réponse moyen de l'application (ms)"
+msgstr "Μέσος χρόνος απόκρισης της εφαρμογής (ms)"
+
+msgid "inscrit le"
+msgstr "εγγραφή στις"
+
+msgid "dernière connexion"
+msgstr "τελευταία σύνδεση"
+
+msgid "Tous les comptes"
+msgstr "Όλοι οι λογαριασμοί"
+
+#, python-format
+msgid "%(a)s véhicule(s) actif(s) sur %(l)s"
+msgstr "%(a)s ενεργό(ά) όχημα(τα) από %(l)s"
+
+msgid "échue le"
+msgstr "έληξε στις"
+
+msgid "valable jusqu'au"
+msgstr "ισχύει έως"
+
+msgid "sans date de fin"
+msgstr "χωρίς ημερομηνία λήξης"
+
+msgid "renouvellement automatique"
+msgstr "αυτόματη ανανέωση"
+
+msgid "début"
+msgstr "έναρξη"
+
+msgid "dernière facturation"
+msgstr "τελευταία χρέωση"
+
+msgid "délai de grâce jusqu'au"
+msgstr "περίοδος χάριτος έως"
+
+#, python-format
+msgid "%(n)s véhicule en lecture seule"
+msgid_plural "%(n)s véhicules en lecture seule"
+msgstr[0] "%(n)s όχημα μόνο για ανάγνωση"
+msgstr[1] "%(n)s οχήματα μόνο για ανάγνωση"
+
+msgid "véhicule(s)"
+msgstr "όχημα(τα)"
+
+msgid "Valable jusqu'au (vide : sans fin)"
+msgstr "Ισχύει έως (κενό: χωρίς λήξη)"
+
+msgid "Offert, geste commercial, test…"
+msgstr "Δώρο, εμπορική χειρονομία, δοκιμή…"
+
+msgid "Attribuer"
+msgstr "Απόδοση"
+
+msgid "Historique (abonnement, notifications, e-mails)"
+msgstr "Ιστορικό (συνδρομή, ειδοποιήσεις, e-mail)"
+
+#, python-format
+msgid "Appareils enregistrés pour les notifications push : %(n)s"
+msgstr "Συσκευές καταχωρισμένες για ειδοποιήσεις push: %(n)s"
+
+msgid "Tout le journal"
+msgstr "Όλο το αρχείο"
+
+msgid ""
+"Serveur en mode test : l'application accepte aussi les achats de test (sans "
+"App Store / Google Play)."
+msgstr ""
+"Διακομιστής σε λειτουργία δοκιμής: η εφαρμογή δέχεται και δοκιμαστικές "
+"αγορές (χωρίς App Store / Google Play)."
+
+msgid ""
+"En production, les formules s'achètent dans l'application (App Store / "
+"Google Play). Une attribution ici remplace l'achat en cours dans CarsCosts "
+"mais n'annule pas l'abonnement chez Apple ou Google."
+msgstr ""
+"Σε παραγωγή, τα προγράμματα αγοράζονται στην εφαρμογή (App Store / Google "
+"Play). Μια απόδοση εδώ αντικαθιστά την τρέχουσα αγορά στο CarsCosts αλλά δεν"
+" ακυρώνει τη συνδρομή στην Apple ή στη Google."
+
+msgid "vendu"
+msgstr "πωλήθηκε"
+
+msgid "Aucun véhicule."
+msgstr "Κανένα όχημα."
+
+#, python-format
+msgid "%(n)s autre(s) dépense(s) encodée(s)."
+msgstr "%(n)s άλλη(ες) δαπάνη(ες) καταχωρίστηκε(αν)."
+
+msgid "Derniers documents"
+msgstr "Τελευταία έγγραφα"
+
+msgid "Aucun document."
+msgstr "Κανένα έγγραφο."
+
+msgid "Derniers pleins"
+msgstr "Τελευταίοι ανεφοδιασμοί"
+
+msgid "Ticket"
+msgstr "Απόδειξη"
+
+msgid "Aucun plein."
+msgstr "Κανένας ανεφοδιασμός."
+
+msgid "Actions sur le compte"
+msgstr "Ενέργειες στον λογαριασμό"
+
+msgid "Désactiver le compte"
+msgstr "Απενεργοποίηση λογαριασμού"
+
+msgid ""
+"L'utilisateur est déconnecté et ne peut plus se connecter ; ses données sont"
+" conservées."
+msgstr ""
+"Ο χρήστης αποσυνδέεται και δεν μπορεί πλέον να συνδεθεί· τα δεδομένα του "
+"διατηρούνται."
+
+msgid "Réactiver le compte"
+msgstr "Επανενεργοποίηση λογαριασμού"
+
+msgid "Supprimer définitivement ce compte et toutes ses données ?"
+msgstr "Οριστική διαγραφή αυτού του λογαριασμού και όλων των δεδομένων του;"
+
+msgid "Recopiez l'email pour confirmer"
+msgstr "Πληκτρολογήστε ξανά το e-mail για επιβεβαίωση"
+
+msgid "Supprimer le compte et ses données"
+msgstr "Διαγραφή του λογαριασμού και των δεδομένων του"
+
+msgid "Abonnements et notifications – particuliers"
+msgstr "Συνδρομές και ειδοποιήσεις – ιδιώτες"
+
+msgid ""
+"Formules, paiements, notifications des stores, e-mails et push de "
+"l'application des particuliers"
+msgstr ""
+"Προγράμματα, πληρωμές, ειδοποιήσεις των stores, e-mail και push της "
+"εφαρμογής ιδιωτών"
+
+#, python-format
+msgid ""
+"Les rappels quotidiens n'ont pas tourné depuis le %(d)s : vérifiez la "
+"crontab du serveur (commande notifier_abonnements)."
+msgstr ""
+"Οι καθημερινές υπενθυμίσεις δεν έχουν εκτελεστεί από τις %(d)s: ελέγξτε το "
+"crontab του διακομιστή (εντολή notifier_abonnements)."
+
+msgid ""
+"Les rappels quotidiens n'ont encore jamais tourné : ajoutez la commande "
+"notifier_abonnements à la crontab du serveur."
+msgstr ""
+"Οι καθημερινές υπενθυμίσεις δεν έχουν εκτελεστεί ποτέ: προσθέστε την εντολή "
+"notifier_abonnements στο crontab του διακομιστή."
+
+msgid "Abonnements payants actifs"
+msgstr "Ενεργές επί πληρωμή συνδρομές"
+
+msgid "Renouvellements (7 jours)"
+msgstr "Ανανεώσεις (7 ημέρες)"
+
+msgid "Notifications envoyées (30 jours)"
+msgstr "Ειδοποιήσεις που στάλθηκαν (30 ημέρες)"
+
+msgid "E-mails envoyés (30 jours)"
+msgstr "E-mail που στάλθηκαν (30 ημέρες)"
+
+#, python-format
+msgid "%(n)s en erreur"
+msgstr "%(n)s με σφάλμα"
+
+msgid "Appareils (push)"
+msgstr "Συσκευές (push)"
+
+msgid "Derniers rappels quotidiens"
+msgstr "Τελευταίες καθημερινές υπενθυμίσεις"
+
+msgid "Envoyer un e-mail de test à"
+msgstr "Αποστολή δοκιμαστικού e-mail σε"
+
+msgid "Lancer les rappels maintenant"
+msgstr "Εκτέλεση των υπενθυμίσεων τώρα"
+
+msgid ""
+"Les rappels ne sont envoyés qu'une fois par échéance : les relancer ne crée "
+"pas de doublon."
+msgstr ""
+"Οι υπενθυμίσεις αποστέλλονται μόνο μία φορά ανά λήξη: η επανεκτέλεση δεν "
+"δημιουργεί διπλότυπα."
+
+msgid "Paiements refusés"
+msgstr "Απορριφθείσες πληρωμές"
+
+msgid "Fin du délai"
+msgstr "Λήξη προθεσμίας"
+
+msgid "Aucun paiement refusé."
+msgstr "Καμία απορριφθείσα πληρωμή."
+
+msgid "Renouvellements (30 jours)"
+msgstr "Ανανεώσεις (30 ημέρες)"
+
+msgid "Aucun renouvellement prévu."
+msgstr "Καμία προγραμματισμένη ανανέωση."
+
+msgid "Réglages"
+msgstr "Ρυθμίσεις"
+
+msgid "(fichier .env du serveur – les secrets ne sont jamais affichés)"
+msgstr "(αρχείο .env του διακομιστή – τα μυστικά δεν εμφανίζονται ποτέ)"
+
+msgid "Journal des actions"
+msgstr "Αρχείο ενεργειών"
+
+msgid "E-mail, type, message…"
+msgstr "E-mail, τύπος, μήνυμα…"
+
+msgid "Erreurs seulement"
+msgstr "Μόνο σφάλματα"
+
+msgid "Compte / destinataire"
+msgstr "Λογαριασμός / παραλήπτης"
+
+msgid "Aucune action enregistrée."
+msgstr "Καμία καταγεγραμμένη ενέργεια."
+
+#, python-format
+msgid "Page %(n)s / %(t)s"
+msgstr "Σελίδα %(n)s / %(t)s"
+
+msgid ""
+"Conservé un an. E-mails des comptes particuliers : abonnement, mot de passe "
+"oublié (mot_de_passe_oublie), alertes de sécurité après un changement de mot"
+" de passe (email_alerte_changement) et e-mails de test."
+msgstr ""
+"Διατηρείται ένα έτος. E-mail των λογαριασμών ιδιωτών: συνδρομή, ξεχασμένος "
+"κωδικός (mot_de_passe_oublie), ειδοποιήσεις ασφαλείας μετά από αλλαγή "
+"κωδικού (email_alerte_changement) και δοκιμαστικά e-mail."
+
+msgid "Particuliers"
+msgstr "Ιδιώτες"
+
+msgid "Particuliers – administration"
+msgstr "Ιδιώτες – διαχείριση"
+
+msgid "Comptes de l'application CarsCosts (iPhone, Android, Mac, Windows)"
+msgstr "Λογαριασμοί της εφαρμογής CarsCosts (iPhone, Android, Mac, Windows)"
+
+msgid "actifs"
+msgstr "ενεργοί"
+
+msgid "Nouveaux (30 jours)"
+msgstr "Νέοι (30 ημέρες)"
+
+msgid "en 30 jours"
+msgstr "σε 30 ημέρες"
+
+msgid "Rappels actifs"
+msgstr "Ενεργές υπενθυμίσεις"
+
+msgid "Email, nom, prénom…"
+msgstr "E-mail, επώνυμο, όνομα…"
+
+msgid "Actifs"
+msgstr "Ενεργοί"
+
+msgid "Désactivés"
+msgstr "Απενεργοποιημένοι"
+
+msgid "Inscrit le"
+msgstr "Εγγραφή στις"
+
+msgid "Aucun compte."
+msgstr "Κανένας λογαριασμός."
+
+#, python-format
+msgid "Page %(n)s sur %(total)s"
+msgstr "Σελίδα %(n)s από %(total)s"
+
+#, python-format
+msgid "%(n)d notification(s) envoyée(s)."
+msgstr "%(n)d ειδοποίηση(εις) στάλθηκε(αν)."
+
+#, python-format
+msgid "CarsCosts : paiement de votre formule %(f)s refusé"
+msgstr "CarsCosts: η πληρωμή του προγράμματός σας %(f)s απορρίφθηκε"
+
+#, python-format
+msgid ""
+"Le paiement du renouvellement de votre formule %(f)s a été refusé. %(store)s"
+" va réessayer automatiquement. Mettez à jour votre moyen de paiement dans "
+"%(store)s avant le %(grace)s : après cette date, vos véhicules au-delà de "
+"%(n)d passeront en lecture seule."
+msgstr ""
+"Η πληρωμή της ανανέωσης του προγράμματός σας %(f)s απορρίφθηκε. Το %(store)s"
+" θα ξαναδοκιμάσει αυτόματα. Ενημερώστε τον τρόπο πληρωμής στο %(store)s πριν"
+" από τις %(grace)s: μετά από αυτή την ημερομηνία, τα οχήματά σας πέραν των "
+"%(n)d θα γίνουν μόνο για ανάγνωση."
+
+#, python-format
+msgid "CarsCosts : votre formule %(f)s sera suspendue le %(grace)s"
+msgstr "CarsCosts: το πρόγραμμά σας %(f)s θα ανασταλεί στις %(grace)s"
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s n'a toujours pas abouti. Sans paiement "
+"d'ici le %(grace)s, vos véhicules au-delà de %(n)d passeront en lecture "
+"seule. Mettez à jour votre moyen de paiement dans %(store)s."
+msgstr ""
+"Η πληρωμή του προγράμματός σας %(f)s δεν έχει ακόμη ολοκληρωθεί. Χωρίς "
+"πληρωμή έως τις %(grace)s, τα οχήματά σας πέραν των %(n)d θα γίνουν μόνο για"
+" ανάγνωση. Ενημερώστε τον τρόπο πληρωμής στο %(store)s."
+
+#, python-format
+msgid "CarsCosts : formule %(f)s suspendue"
+msgstr "CarsCosts: το πρόγραμμα %(f)s ανεστάλη"
+
+#, python-format
+msgid ""
+"Le paiement de votre formule %(f)s n'a pas abouti : elle est suspendue. Vos "
+"données sont conservées, mais les véhicules au-delà de %(n)d sont en lecture"
+" seule. Tout redevient modifiable dès que le paiement est accepté par "
+"%(store)s."
+msgstr ""
+"Η πληρωμή του προγράμματός σας %(f)s δεν ολοκληρώθηκε: έχει ανασταλεί. Τα "
+"δεδομένα σας διατηρούνται, αλλά τα οχήματα πέραν των %(n)d είναι μόνο για "
+"ανάγνωση. Όλα γίνονται ξανά επεξεργάσιμα μόλις το %(store)s αποδεχθεί την "
+"πληρωμή."
+
+#, python-format
+msgid "CarsCosts : votre formule %(f)s est terminée"
+msgstr "CarsCosts: το πρόγραμμά σας %(f)s έληξε"
+
+#, python-format
+msgid ""
+"Votre formule %(f)s est arrivée à échéance. Vos données sont conservées, "
+"mais les véhicules au-delà de %(n)d sont en lecture seule. Vous pouvez "
+"reprendre une formule à tout moment dans l'application."
+msgstr ""
+"Το πρόγραμμά σας %(f)s έληξε. Τα δεδομένα σας διατηρούνται, αλλά τα οχήματα "
+"πέραν των %(n)d είναι μόνο για ανάγνωση. Μπορείτε να επιλέξετε ξανά "
+"πρόγραμμα οποιαδήποτε στιγμή στην εφαρμογή."
+
+#, python-format
+msgid "CarsCosts : paiement reçu, formule %(f)s active"
+msgstr "CarsCosts: η πληρωμή ελήφθη, το πρόγραμμα %(f)s είναι ενεργό"
+
+#, python-format
+msgid ""
+"Merci ! Le paiement de votre formule %(f)s a été accepté. Toutes les "
+"fonctions sont de nouveau disponibles. Prochain renouvellement : %(fin)s."
+msgstr ""
+"Ευχαριστούμε! Η πληρωμή του προγράμματός σας %(f)s έγινε αποδεκτή. Όλες οι "
+"λειτουργίες είναι ξανά διαθέσιμες. Επόμενη ανανέωση: %(fin)s."
+
+#, python-format
+msgid "CarsCosts : renouvellement de votre formule %(f)s le %(fin)s"
+msgstr "CarsCosts: ανανέωση του προγράμματός σας %(f)s στις %(fin)s"
+
+#, python-format
+msgid ""
+"Votre formule %(f)s (annuelle) sera renouvelée automatiquement le %(fin)s "
+"par %(store)s. Pour la modifier ou la résilier, ouvrez la gestion des "
+"abonnements de %(store)s."
+msgstr ""
+"Το πρόγραμμά σας %(f)s (ετήσιο) θα ανανεωθεί αυτόματα στις %(fin)s από το "
+"%(store)s. Για να το αλλάξετε ή να το ακυρώσετε, ανοίξτε τη διαχείριση "
+"συνδρομών του %(store)s."
+
+#, python-format
+msgid "CarsCosts : votre formule %(f)s se termine le %(fin)s"
+msgstr "CarsCosts: το πρόγραμμά σας %(f)s λήγει στις %(fin)s"
+
+#, python-format
+msgid ""
+"Votre formule %(f)s se termine le %(fin)s et ne sera pas renouvelée. Après "
+"cette date, les véhicules au-delà de %(n)d passeront en lecture seule. Vous "
+"pouvez réactiver le renouvellement dans l'application."
+msgstr ""
+"Το πρόγραμμά σας %(f)s λήγει στις %(fin)s και δεν θα ανανεωθεί. Μετά από "
+"αυτή την ημερομηνία, τα οχήματα πέραν των %(n)d θα γίνουν μόνο για ανάγνωση."
+" Μπορείτε να ενεργοποιήσετε ξανά την ανανέωση στην εφαρμογή."
+
+msgid "L'équipe CarsCosts"
+msgstr "Η ομάδα του CarsCosts"
+
+msgid ""
+"Les comptes particuliers s'utilisent dans l'application CarsCosts (iPhone, "
+"Android, Mac, Windows)."
+msgstr ""
+"Οι λογαριασμοί ιδιωτών χρησιμοποιούνται στην εφαρμογή CarsCosts (iPhone, "
+"Android, Mac, Windows)."
+
+msgid "CarsCosts : e-mail de test"
+msgstr "CarsCosts: δοκιμαστικό e-mail"
+
+msgid "Formule inconnue."
+msgstr "Άγνωστο πρόγραμμα."
+
+#, python-format
+msgid "Formule %(f)s attribuée."
+msgstr "Το πρόγραμμα %(f)s αποδόθηκε."
+
+msgid "Compte réactivé."
+msgstr "Ο λογαριασμός επανενεργοποιήθηκε."
+
+msgid "Compte désactivé : l'utilisateur est déconnecté de l'application."
+msgstr ""
+"Ο λογαριασμός απενεργοποιήθηκε: ο χρήστης αποσυνδέθηκε από την εφαρμογή."
+
+msgid "Recopiez l'adresse email du compte pour confirmer la suppression."
+msgstr ""
+"Πληκτρολογήστε ξανά τη διεύθυνση e-mail του λογαριασμού για να επιβεβαιώσετε"
+" τη διαγραφή."
+
+#, python-format
+msgid "Le compte %(email)s et toutes ses données ont été supprimés."
+msgstr "Ο λογαριασμός %(email)s και όλα τα δεδομένα του διαγράφηκαν."
+
+msgid "Achats intégrés"
+msgstr "Αγορές εντός εφαρμογής"
+
+msgid "App Store (Apple)"
+msgstr "App Store (Apple)"
+
+msgid "Notifications push (Firebase)"
+msgstr "Ειδοποιήσεις push (Firebase)"
+
+msgid "Aucune adresse e-mail."
+msgstr "Καμία διεύθυνση e-mail."
+
+#, python-format
+msgid "Rappels traités : %d notification(s) envoyée(s)."
+msgstr "Υπενθυμίσεις επεξεργάστηκαν: %d ειδοποίηση(εις) στάλθηκε(αν)."
+
+#, python-format
+msgid "Cet e-mail de test confirme que l'envoi fonctionne (%(backend)s)."
+msgstr ""
+"Αυτό το δοκιμαστικό e-mail επιβεβαιώνει ότι η αποστολή λειτουργεί "
+"(%(backend)s)."
+
+#, python-format
+msgid "E-mail de test envoyé à %s."
+msgstr "Δοκιμαστικό e-mail στάλθηκε σε %s."
+
+#, python-format
+msgid "manuel (%s)"
+msgstr "χειροκίνητα (%s)"
+
+msgid "Date de fin invalide."
+msgstr "Μη έγκυρη ημερομηνία λήξης."
+
+msgid ""
+"« store » en production : seules les preuves vérifiées par Apple / Google "
+"sont acceptées."
+msgstr ""
+"«store» σε παραγωγή: γίνονται δεκτές μόνο αποδείξεις επαληθευμένες από την "
+"Apple / Google."
+
+msgid "Achats Sandbox acceptés"
+msgstr "Αγορές Sandbox αποδεκτές"
+
+msgid "Bundle ID"
+msgstr "Bundle ID"
+
+msgid "Certificat Apple Root CA G3"
+msgstr "Πιστοποιητικό Apple Root CA G3"
+
+msgid "Nécessaire pour vérifier les achats et notifications."
+msgstr "Απαραίτητο για την επαλήθευση αγορών και ειδοποιήσεων."
+
+msgid "URL des notifications (V2)"
+msgstr "URL ειδοποιήσεων (V2)"
+
+msgid "À saisir dans App Store Connect → App → Informations sur l'app."
+msgstr "Συμπληρώνεται στο App Store Connect → App → Πληροφορίες εφαρμογής."
+
+msgid "Package"
+msgstr "Package"
+
+msgid "Compte de service (JSON)"
+msgstr "Λογαριασμός υπηρεσίας (JSON)"
+
+msgid "Jeton des notifications (RTDN)"
+msgstr "Token ειδοποιήσεων (RTDN)"
+
+msgid "URL des notifications (Pub/Sub push)"
+msgstr "URL ειδοποιήσεων (Pub/Sub push)"
+
+msgid "Abonnement push du sujet Pub/Sub, avec le jeton GOOGLE_RTDN_JETON."
+msgstr "Συνδρομή push του θέματος Pub/Sub, με το token GOOGLE_RTDN_JETON."
+
+msgid "Serveur SMTP"
+msgstr "Διακομιστής SMTP"
+
+msgid "Mot de passe / clé"
+msgstr "Κωδικός / κλειδί"
+
+msgid "Expéditeur"
+msgstr "Αποστολέας"
+
+msgid "Vide : pas de notifications push."
+msgstr "Κενό: χωρίς ειδοποιήσεις push."
+
+msgid "Projet"
+msgstr "Έργο"
+
+#, python-format
+msgid "Échec de l'envoi : %s"
+msgstr "Αποτυχία αποστολής: %s"
+
+msgid "oui"
+msgstr "ναι"
+
+msgid "non"
+msgstr "όχι"
+
+msgid "non défini"
+msgstr "δεν ορίστηκε"
+
+msgid "défini"
+msgstr "ορίστηκε"
+
+msgid "TLS"
+msgstr "TLS"
+
+msgid "lu dans la clé JSON"
+msgstr "διαβάστηκε από το κλειδί JSON"
+
+msgid "console (pas d'envoi)"
+msgstr "κονσόλα (χωρίς αποστολή)"
+
+#, python-format
+msgid "moyenne du modèle (%(n)s)"
+msgstr "μέσος όρος μοντέλου (%(n)s)"
+
+#, python-format
+msgid "moyenne de la marque (%(n)s)"
+msgstr "μέσος όρος μάρκας (%(n)s)"
+
+msgid "montant imposé"
+msgstr "καθορισμένο ποσό"
+
+#, python-format
+msgid "gamme × %(c)s"
+msgstr "κατηγορία × %(c)s"
+
+msgid "Seuil de rentabilité (VTC / taxi, location)"
+msgstr "Νεκρό σημείο (VTC / ταξί, ενοικίαση)"
+
+#, python-format
+msgid ""
+"Revenus HTVA à réaliser pour couvrir tous les coûts du véhicule : %(fixes)s "
+"€ de coûts fixes par an (coûts annuels, achat ou financement moins la "
+"revente, sur %(ans)s an(s) de détention) + %(km)s € par km (énergie et "
+"maintenances)."
+msgstr ""
+"Έσοδα χωρίς ΦΠΑ για την κάλυψη όλων των εξόδων του οχήματος: %(fixes)s € "
+"σταθερά έξοδα ανά έτος (ετήσια έξοδα, αγορά ή χρηματοδότηση μείον τη "
+"μεταπώληση, σε %(ans)s έτη κατοχής) + %(km)s € ανά km (ενέργεια και "
+"συντήρηση)."
+
+msgid "Jours travaillés par semaine"
+msgstr "Εργάσιμες ημέρες ανά εβδομάδα"
+
+msgid "Semaines travaillées par an"
+msgstr "Εργάσιμες εβδομάδες ανά έτος"
+
+msgid "Kilomètres par jour travaillé"
+msgstr "Χιλιόμετρα ανά εργάσιμη ημέρα"
+
+msgid "Revenus nécessaires HTVA"
+msgstr "Απαιτούμενα έσοδα χωρίς ΦΠΑ"
+
+msgid "Revenus réels moyens (locations)"
+msgstr "Πραγματικά μέσα έσοδα (ενοικιάσεις)"
+
+msgid ""
+"Par jour travaillé = seuil annuel ÷ jours travaillés par an ; par mois = "
+"seuil annuel ÷ 12. Kilomètres par jour par défaut : kilomètres parcourus par"
+" an ramenés aux jours travaillés."
+msgstr ""
+"Ανά εργάσιμη ημέρα = ετήσιο όριο ÷ εργάσιμες ημέρες ανά έτος· ανά μήνα = "
+"ετήσιο όριο ÷ 12. Προεπιλεγμένα χιλιόμετρα ανά ημέρα: χιλιόμετρα ανά έτος "
+"διαιρεμένα με τις εργάσιμες ημέρες."
+
+msgid "Par jour travaillé"
+msgstr "Ανά εργάσιμη ημέρα"
+
+msgid "Par semaine"
+msgstr "Ανά εβδομάδα"
+
+msgid "Par an"
+msgstr "Ανά έτος"
+
+msgid "Facture du garage (PDF ou photo)"
+msgstr "Τιμολόγιο συνεργείου (PDF ή φωτογραφία)"
+
+msgid "Facture ancienne (historique)"
+msgstr "Παλαιό τιμολόγιο (ιστορικό)"
+
+msgid ""
+"Facture antérieure à l'utilisation de CarsCosts : pas de contrôle du "
+"kilométrage, les compteurs du véhicule ne reculent jamais ; elle compte dans"
+" l'historique et les coûts du véhicule, mais pas dans les factures à payer, "
+"la TVA ni la comptabilité."
+msgstr ""
+"Τιμολόγιο πριν από τη χρήση του CarsCosts: χωρίς έλεγχο χιλιομέτρων, οι "
+"μετρητές του οχήματος δεν μειώνονται ποτέ· μετράει στο ιστορικό και στο "
+"κόστος του οχήματος, αλλά όχι στα πληρωτέα τιμολόγια, στον ΦΠΑ ή στη "
+"λογιστική."
+
+msgid "Une facture ancienne ne peut pas être datée dans le futur."
+msgstr "Ένα παλαιό τιμολόγιο δεν μπορεί να έχει μελλοντική ημερομηνία."
+
+msgid ""
+"Facture ancienne : le kilométrage peut être inférieur au compteur actuel ou "
+"laissé vide s'il n'est pas connu."
+msgstr ""
+"Παλαιό τιμολόγιο: τα χιλιόμετρα μπορεί να είναι λιγότερα από τον τρέχοντα "
+"μετρητή ή να μείνουν κενά αν δεν είναι γνωστά."
+
+msgid "Voir la facture enregistrée"
+msgstr "Προβολή αποθηκευμένου τιμολογίου"
+
+msgid "Supprimer la facture enregistrée"
+msgstr "Διαγραφή αποθηκευμένου τιμολογίου"
+
+msgid "PDF, JPG ou PNG, 10 Mo maximum."
+msgstr "PDF, JPG ή PNG, έως 10 MB."
+
+msgid "Ajouter une facture ancienne"
+msgstr "Προσθήκη παλαιού τιμολογίου"
+
+msgid "Factures :"
+msgstr "Τιμολόγια:"
+
+msgid "Courantes"
+msgstr "Τρέχοντα"
+
+msgid "Anciennes (historique)"
+msgstr "Παλαιά (ιστορικό)"
+
+msgid "Seuls les fichiers PDF, JPG ou PNG sont acceptés."
+msgstr "Γίνονται δεκτά μόνο αρχεία PDF, JPG ή PNG."
+
+msgid "Le contenu du fichier ne correspond pas à son format."
+msgstr "Το περιεχόμενο του αρχείου δεν αντιστοιχεί στη μορφή του."
+
+msgid ""
+"Facture ancienne : seuls les compteurs que ce kilométrage fait avancer "
+"seront mis à jour (sans kilométrage, aucun compteur ne change)."
+msgstr ""
+"Παλαιό τιμολόγιο: θα ενημερωθούν μόνο οι μετρητές που αυξάνει αυτό το "
+"χιλιομετρικό (χωρίς χιλιόμετρα, κανένας μετρητής δεν αλλάζει)."
+
+msgid "Plein complet (réservoir rempli)"
+msgstr "Πλήρης ανεφοδιασμός (γεμάτο ρεζερβουάρ)"
+
+msgid ""
+"Décochez pour un plein partiel : la consommation est alors calculée de plein"
+" complet à plein complet."
+msgstr ""
+"Αποεπιλέξτε για μερικό ανεφοδιασμό: η κατανάλωση υπολογίζεται τότε από "
+"γέμισμα σε γέμισμα."
+
+msgid "De plein à plein (moins de deux pleins complets)"
+msgstr "Από ανεφοδιασμό σε ανεφοδιασμό (λιγότερα από δύο πλήρη γεμίσματα)"
+
+msgid "Non (plein partiel)"
+msgstr "Όχι (μερικός ανεφοδιασμός)"
+
+msgid "Recharge à 100 %"
+msgstr "Φόρτιση στο 100 %"
+
+msgid "Recharge à 100 %%"
+msgstr "Φόρτιση στο 100 %%"
+
+msgid ""
+"Batterie chargée à 100 % : la consommation est alors calculée de recharge à "
+"100 % en recharge à 100 %."
+msgstr ""
+"Μπαταρία φορτισμένη στο 100 %: η κατανάλωση υπολογίζεται τότε από φόρτιση "
+"100 % σε φόρτιση 100 %."
+
+msgid "Plein complet à plein complet (%(n)s plein complet)"
+msgid_plural "Plein complet à plein complet (%(n)s pleins complets)"
+msgstr[0] "Από γέμισμα σε γέμισμα (%(n)s πλήρες γέμισμα)"
+msgstr[1] "Από γέμισμα σε γέμισμα (%(n)s πλήρη γεμίσματα)"
+
+msgid "Plein complet à plein complet (%(n)s véhicule)"
+msgid_plural "Plein complet à plein complet (%(n)s véhicules)"
+msgstr[0] "Από γέμισμα σε γέμισμα (%(n)s όχημα)"
+msgstr[1] "Από γέμισμα σε γέμισμα (%(n)s οχήματα)"
+
+msgid "Recharge à 100 %% en recharge à 100 %% (%(n)s véhicule)"
+msgid_plural "Recharge à 100 %% en recharge à 100 %% (%(n)s véhicules)"
+msgstr[0] "Από φόρτιση 100 %% σε φόρτιση 100 %% (%(n)s όχημα)"
+msgstr[1] "Από φόρτιση 100 %% σε φόρτιση 100 %% (%(n)s οχήματα)"
+
+msgid "Recharge à 100 %% en recharge à 100 %% (%(n)s recharge à 100 %%)"
+msgid_plural ""
+"Recharge à 100 %% en recharge à 100 %% (%(n)s recharges à 100 %%)"
+msgstr[0] "Από φόρτιση 100 %% σε φόρτιση 100 %% (%(n)s φόρτιση στο 100 %%)"
+msgstr[1] "Από φόρτιση 100 %% σε φόρτιση 100 %% (%(n)s φορτίσεις στο 100 %%)"
+
+msgid "Chercher un autre composant dans le catalogue"
+msgstr "Αναζήτηση άλλου εξαρτήματος στον κατάλογο"
+
+msgid "Chercher dans le catalogue"
+msgstr "Αναζήτηση στον κατάλογο"
+
+msgid ""
+"Choisissez critère par critère ; les composants s'affichent dès que la "
+"sélection est assez précise."
+msgstr ""
+"Επιλέξτε κριτήριο προς κριτήριο· τα εξαρτήματα εμφανίζονται μόλις η επιλογή "
+"γίνει αρκετά ακριβής."
+
+msgid "Non renseigné"
+msgstr "Δεν έχει οριστεί"
+
+msgid "(Av. et Ar.)"
+msgstr "(Εμπρός και πίσω)"
+
+msgid "Choisir…"
+msgstr "Επιλογή…"
+
+msgid "composant(s)"
+msgstr "εξάρτημα/τα"
+
+msgid "Précisez la sélection pour afficher les composants."
+msgstr "Περιορίστε την επιλογή για να εμφανιστούν τα εξαρτήματα."
+
+msgid "Aucun composant ne correspond."
+msgstr "Κανένα εξάρτημα δεν ταιριάζει."
+
+msgid "Impossible de charger le catalogue."
+msgstr "Αδυναμία φόρτωσης του καταλόγου."
+
+msgid "Chargement…"
+msgstr "Φόρτωση…"
+
+msgid "Compatibles avec le modèle du véhicule"
+msgstr "Συμβατά με το μοντέλο του οχήματος"
+
+msgid "Même dimension que les pneus actuels"
+msgstr "Ίδια διάσταση με τα τρέχοντα ελαστικά"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

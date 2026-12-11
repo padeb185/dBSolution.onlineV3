@@ -200,6 +200,7 @@
         <div class="text-lg font-bold">
             {{ conso_moyenne|floatformat:"2g" }}
         </div>
+        {% if vehicules_100 %}<div class="text-xs text-green-800 mt-1">{% blocktrans count n=vehicules_100 %}Recharge à 100 % en recharge à 100 % ({{ n }} véhicule){% plural %}Recharge à 100 % en recharge à 100 % ({{ n }} véhicules){% endblocktrans %}</div>{% endif %}
     </div>
 
     <!-- Par mois -->

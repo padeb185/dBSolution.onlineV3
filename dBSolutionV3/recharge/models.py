@@ -148,6 +148,10 @@ class Electricite(models.Model):
         _("Batterie restante"), max_length=12, choices=NiveauReservoir.choices, blank=True,
         help_text=_("Niveau de la batterie avant la recharge."),
     )
+    recharge_complete = models.BooleanField(
+        _("Recharge à 100 %"), default=False,
+        help_text=_("Batterie chargée à 100 % : la consommation est alors calculée de recharge à 100 % en recharge à 100 %."),
+    )
     prix_recharge = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_("Prix de la recharge (€)"))
     prix_watt = models.DecimalField(max_digits=6, decimal_places=4, verbose_name=_("Prix au kilo Watt (€)"))
     date_recharge = models.DateField(default=timezone.now, verbose_name=_("Date de la recharge"), null=True, blank=True)
@@ -234,6 +238,13 @@ class Electricite(models.Model):
         null=True,
         blank=True
     )
+
+    @classmethod
+    def releves_consommation(cls, qs):
+        """Recharges au format de core.plein_a_plein (ordre chronologique) : complète = recharge à 100 %."""
+        return [{"km": e.kilometrage_electricite, "quantite": e.kW, "complet": e.recharge_complete,
+                 "cout": e.prix_recharge, "date": e.date_recharge or e.date}
+                for e in qs.order_by("date", "kilometrage_electricite")]
 
     class Meta:
         verbose_name = _("Electricite")

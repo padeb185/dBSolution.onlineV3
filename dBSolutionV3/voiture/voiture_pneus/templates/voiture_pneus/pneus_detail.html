@@ -61,7 +61,7 @@
             </p>
               <p>
                 <strong>{% trans "N° OEM" %} :</strong>
-                {{ pneus.numero_oem }}
+                {% if pneus.numero_oem and pneus.numero_oem|lower != "none" %}{{ pneus.numero_oem }}{% else %}–{% endif %}
             </p>
             {% if pneus.homologation %}
             <p>

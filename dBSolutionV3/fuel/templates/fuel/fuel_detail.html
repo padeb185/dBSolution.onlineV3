@@ -56,6 +56,10 @@
                 {{ fuel.get_niveau_restant_display }}
             </p>
             {% endif %}
+            <p>
+                <strong>{% trans "Plein complet (réservoir rempli)" %} :</strong>
+                {% if fuel.plein_complet %}{% trans "Oui" %}{% else %}{% trans "Non (plein partiel)" %}{% endif %}
+            </p>
              <p>
                 <strong>{% trans "Montant TVAC" %} :</strong>
                 {{ fuel.prix_refuelling }}

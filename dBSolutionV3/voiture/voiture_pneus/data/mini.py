@@ -13,6 +13,10 @@ reprise comme marquage.
 M+S : pneu toutes saisons ou hiver (la liste MINI ne précise pas) → enregistré en 4 saisons, gamme
 « Monte d'origine MINI M+S » (distincte de la version été de même dimension et mêmes indices).
 HL : High Load (charge renforcée) ; P / HP : variantes du manufacturier, reprises telles qu'affichées.
+Générations précédentes (F54 Clubman, F55 5 portes, F56 3 portes, F57 Cabrio, F60 Countryman) : listes officielles
+MINI « TYRE INFORMATION » au format PDF (mini.it / mini.co.uk, Footer/tyrelabel/F5x_Tyrelist.pdf ; F60 : mini.com.gr),
+même présentation (jante, dimension, STD / RSC, manufacturier). Non trouvées : MINI Electric (F56 BEV) et Countryman
+Plug-in Hybrid (F60 PHEV), ni les générations R50 à R61.
 Format d'une ligne : "<jante> | <dimension et indices tels qu'affichés> | <STD / RSC> | <manufacturier>"
 """
 import re
@@ -104,6 +108,86 @@ _COUNTRYMAN_19_21 = """
 """
 
 # Modèle MINI → pneus de sa page mini.be
+# --- Générations précédentes (listes officielles MINI au format PDF « TYRE INFORMATION », consultées en décembre 2026)
+# MINI 3 portes (F56) et Cabrio (F57) : listes identiques, sauf le 205/45 R 17 88 Y XL Pirelli (absent de la F55)
+_F55_F56_F57 = """
+15" | 175/65 R 15 88 H XL | STD | Hankook
+15" | 175/65 R 15 88 H XL | STD | Michelin
+16" | 195/55 R 16 87 W | STD | Hankook
+16" | 195/55 R 16 87 W | STD | Michelin
+16" | 195/55 R 16 87 W RSC | RSC | Hankook
+16" | 195/55 R 16 87 W RSC | RSC | Pirelli
+16" | 195/55 R 16 87 H M+S RSC | RSC | Pirelli
+17" | 205/45 R 17 88 W XL | STD | Goodyear
+17" | 205/45 R 17 88 W XL | STD | Hankook
+17" | 205/45 R 17 88 W XL | STD | Pirelli
+17" | 205/45 R 17 88 W XL RSC | RSC | Goodyear
+17" | 205/45 R 17 88 W XL RSC | RSC | Hankook
+17" | 205/45 R 17 88 W XL RSC | RSC | Pirelli
+18" | 205/40 R 18 86 W XL RSC | RSC | Goodyear
+18" | 205/40 R 18 86 W XL RSC | RSC | Pirelli
+"""
+_F56_F57_Y = """
+17" | 205/45 R 17 88 Y XL | STD | Pirelli
+"""
+# MINI Clubman (F54)
+_F54 = """
+16" | 195/60 R 16 89 H M+S | STD | Nokian
+16" | 195/60 R 16 89 H M+S | STD | Pirelli
+16" | 205/55 R 16 91 W | STD | Bridgestone
+16" | 205/55 R 16 91 W | STD | Continental
+16" | 205/55 R 16 91 W | STD | Michelin
+16" | 205/55 R 16 91 W | RSC | Bridgestone
+16" | 205/55 R 16 91 W | RSC | Continental
+16" | 205/55 R 16 91 W | RSC | Hankook
+17" | 195/55 R 17 92 H XL M+S | STD | Pirelli
+17" | 225/45 R 17 94 Y XL | STD | Bridgestone
+17" | 225/45 R 17 94 Y XL | STD | Goodyear
+17" | 225/45 R 17 94 Y XL | STD | Michelin
+17" | 225/45 R 17 94 Y XL | STD | Pirelli
+17" | 225/45 R 17 94 Y XL | RSC | Bridgestone
+17" | 225/45 R 17 94 Y XL | RSC | Hankook
+18" | 225/40 R 18 92 Y XL | STD | Bridgestone
+18" | 225/40 R 18 92 Y XL | STD | Continental
+18" | 225/40 R 18 92 Y XL | STD | Goodyear
+18" | 225/40 R 18 92 Y XL HP | STD | Michelin
+18" | 225/40 R 18 92 Y XL HP | STD | Pirelli
+18" | 225/40 R 18 92 Y XL | RSC | Bridgestone
+18" | 225/40 R 18 92 Y XL | RSC | Continental
+19" | 235/35 R 19 91 Y XL | STD | Bridgestone
+19" | 235/35 R 19 91 Y XL | STD | Continental
+19" | 235/35 R 19 91 Y XL | STD | Pirelli
+"""
+# MINI Countryman (F60)
+_F60 = """
+16" | 205/65 R 16 95 W | STD | Bridgestone
+17" | 205/60 R 17 93 H M+S | STD | Bridgestone
+17" | 205/60 R 17 93 H M+S | STD | Pirelli
+17" | 225/55 R 17 97 W | STD | Bridgestone
+17" | 225/55 R 17 97 W | STD | Continental
+17" | 225/55 R 17 97 W | STD | Goodyear
+17" | 225/55 R 17 97 W | STD | Pirelli
+17" | 225/55 R 17 97 W RSC | RSC | Bridgestone
+17" | 225/55 R 17 97 W RSC | RSC | Continental
+17" | 225/55 R 17 97 W RSC | RSC | Michelin
+17" | 225/55 R 17 97 W RSC | RSC | Pirelli
+18" | 225/50 R 18 99 W XL | STD | Bridgestone
+18" | 225/50 R 18 99 W XL | STD | Continental
+18" | 225/50 R 18 99 W XL | STD | Michelin
+18" | 225/50 R 18 99 W XL | STD | Pirelli
+18" | 225/50 R 18 95 W RSC | RSC | Bridgestone
+18" | 225/50 R 18 95 W RSC | RSC | Continental
+18" | 225/50 R 18 95 W RSC | RSC | Hankook
+18" | 225/50 R 18 95 W RSC | RSC | Pirelli
+18" | 225/50 R 18 99 W XL RSC | RSC | Bridgestone
+19" | 225/45 R 19 96 W XL | STD | Goodyear
+19" | 225/45 R 19 96 W XL | STD | Michelin
+19" | 225/45 R 19 96 Y XL | STD | Pirelli
+19" | 225/45 R 19 96 W XL RSC | RSC | Continental
+19" | 225/45 R 19 96 W XL RSC | RSC | Goodyear
+19" | 225/45 R 19 96 W XL RSC | RSC | Pirelli
+"""
+
 MODELES = {
     "MINI Cooper (F66)": _COOPER_16 + _COOPER_17_18,
     "MINI Cooper 5 portes (F65)": _COOPER_16 + _COOPER_17_18,
@@ -133,6 +217,12 @@ MODELES = {
 18" | 225/45 R 18 95 V XL M+S | STD | Goodyear
 """ + _ACEMAN_19,
     "MINI John Cooper Works Aceman 100 % électrique (J05)": _ACEMAN_19,
+    # Générations précédentes
+    "MINI 3 portes (F56, 2014-2024)": _F55_F56_F57 + _F56_F57_Y,
+    "MINI 5 portes (F55, 2014-2024)": _F55_F56_F57,
+    "MINI Cabrio (F57, 2016-2024)": _F55_F56_F57 + _F56_F57_Y,
+    "MINI Clubman (F54, 2015-2024)": _F54,
+    "MINI Countryman (F60, 2017-2024)": _F60,
 }
 
 RE_PNEU = re.compile(r"^(HL\s+)?(\d{3})/(\d{2})\s*R\s*(\d{2})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
@@ -165,7 +255,9 @@ def pneus_mini():
             champs = [c.strip() for c in ligne.split("|")]
             if len(champs) != 4:
                 continue
-            _jante, dimension, _std_rsc, fabricant = champs
+            _jante, dimension, std_rsc, fabricant = champs
+            if std_rsc == "RSC" and "RSC" not in dimension.split():
+                dimension += " RSC"   # listes PDF : runflat indiqué seulement dans la colonne STD/RSC
             d = analyser_mini(dimension)
             if not d:
                 continue

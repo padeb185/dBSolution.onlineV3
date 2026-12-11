@@ -29,22 +29,7 @@
 
     <form method="post">
         {% csrf_token %}
-        <label for="frein_ar_id" class="block mb-2 font-semibold">{% trans "Choisir le système de freinage arrière" %}</label>
-        <select name="frein_ar_id" id="frein_ar_id" required class="border rounded p-2 w-full mb-4">
-            <option value="">{% trans "Sélectionner un système de freinage arrière" %}</option>
-            {% if compatibles %}
-            <optgroup label="{% trans "Équipent ce modèle" %} : {{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele }}">
-            {% for frein in compatibles %}
-                <option value="{{ frein.id }}"{% if compatibles|length == 1 %} selected{% endif %}>{{ frein.libelle }}</option>
-            {% endfor %}
-            </optgroup>
-            {% endif %}
-            <optgroup label="{% if compatibles %}{% trans "Autres (tout le catalogue)" %}{% else %}{% trans "Catalogue" %}{% endif %}">
-            {% for frein in freins_ar %}
-                <option value="{{ frein.id }}">{{ frein.libelle }}{% with r=frein.resume_modeles %}{% if r %} — {{ r }}{% endif %}{% endwith %}</option>
-            {% endfor %}
-            </optgroup>
-        </select>
+        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="frein_ar_id" type="frein_ar" titre_compatibles=_("Équipent ce modèle") %}
         <p class="text-gray-500 text-sm mb-4">{% trans "Le modèle du véhicule est ajouté aux modèles équipés du système choisi." %}</p>
         <button
             type="submit"

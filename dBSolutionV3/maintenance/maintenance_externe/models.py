@@ -17,6 +17,20 @@ def arrondi(valeur):
     return Decimal(valeur or 0).quantize(DEUX, rounding=ROUND_HALF_UP)
 
 
+def chemin_facture_maintenance(instance, filename):
+    """
+    Scan de la facture du garage : nom imprévisible, rangé par société ; jamais servi directement,
+    il passe par la vue protégée « maintenance_externe:maintenance_externe_document ».
+    """
+    import os
+    from django.db import connection
+    schema = getattr(connection, "schema_name", "") or "public"
+    extension = os.path.splitext(filename or "")[1].lower()
+    if extension not in (".pdf", ".jpg", ".jpeg", ".png"):
+        extension = ".pdf"
+    return f"prive/maintenance_externe/{schema}/{uuid.uuid4().hex}{extension}"
+
+
 class MaintenanceExterne(models.Model):
     """
     Maintenance réalisée par un garage officiel (atelier de la marque) :
@@ -90,6 +104,21 @@ class MaintenanceExterne(models.Model):
 
     description = models.TextField(_("Description des travaux"), blank=True)
 
+    # Scan de la facture du garage (PDF, JPG ou PNG)
+    facture_fichier = models.FileField(
+        _("Facture du garage (PDF ou photo)"), upload_to=chemin_facture_maintenance, null=True, blank=True,
+    )
+
+    # Facture ancienne : antérieure à l'utilisation de CarsCosts (historique du véhicule)
+    historique = models.BooleanField(
+        _("Facture ancienne (historique)"), default=False,
+        help_text=_(
+            "Facture antérieure à l'utilisation de CarsCosts : pas de contrôle du kilométrage, les compteurs "
+            "du véhicule ne reculent jamais ; elle compte dans l'historique et les coûts du véhicule, mais pas "
+            "dans les factures à payer, la TVA ni la comptabilité."
+        ),
+    )
+
     # Paiement de la facture du garage (page « Factures à payer »)
     date_paiement = models.DateField(_("Date de paiement"), null=True, blank=True)
 
@@ -118,6 +147,11 @@ class MaintenanceExterne(models.Model):
 
     def __str__(self):
         return f"{self.voiture_exemplaire} – {self.get_type_maintenance_display()} – {self.garage}"
+
+    @property
+    def facture_est_image(self):
+        nom = (getattr(self.facture_fichier, "name", "") or "").lower()
+        return nom.endswith((".jpg", ".jpeg", ".png"))
 
     # -------------------------------------------------------------
     # Interface commune avec les factures d'achat (Factures à payer)
@@ -223,27 +257,33 @@ class MaintenanceExterne(models.Model):
         self.km_remplacement_embrayage_avant = v.kilometres_remplacement_embrayage or 0
         self.variation_kilometres = max(0, km - self.km_chassis_avant)
 
-        # Le kilométrage ne recule jamais
-        v.kilometres_rollback = self.km_chassis_avant
-        v.kilometres_moteur_rollback = self.km_moteur_avant
-        v.kilometres_boite_rollback = self.km_boite_avant
-        v.kilometres_embrayage_rollback = self.km_embrayage_avant
+        # Le kilométrage ne recule jamais. Une facture ancienne (kilométrage inférieur au compteur)
+        # ne modifie que les compteurs qu'elle fait avancer (ex. premier entretien connu du véhicule).
+        if km >= self.km_chassis_avant:
+            v.kilometres_rollback = self.km_chassis_avant
+            v.kilometres_moteur_rollback = self.km_moteur_avant
+            v.kilometres_boite_rollback = self.km_boite_avant
+            v.kilometres_embrayage_rollback = self.km_embrayage_avant
         v.kilometres_chassis = max(km, self.km_chassis_avant)
         if not v.date_derniere_intervention or self.date_facture >= v.date_derniere_intervention:
             v.date_derniere_intervention = self.date_facture
 
         effet = self.effet_type(self.type_maintenance)
         if effet == "moteur":
-            v.kilometres_remplacement_moteur = km          # moteur neuf → 0 km
+            if km >= self.km_remplacement_moteur_avant:
+                v.kilometres_remplacement_moteur = km      # moteur neuf → 0 km
             v.nombre_remplacements_moteurs = (v.nombre_remplacements_moteurs or 0) + 1
         elif effet == "boite":
-            v.kilometres_remplacement_boite = km           # boîte neuve → 0 km
+            if km >= self.km_remplacement_boite_avant:
+                v.kilometres_remplacement_boite = km       # boîte neuve → 0 km
             v.nombre_remplacements_boites = (v.nombre_remplacements_boites or 0) + 1
         elif effet == "embrayage":
-            v.kilometres_remplacement_embrayage = km       # embrayage neuf → 0 km
+            if km >= self.km_remplacement_embrayage_avant:
+                v.kilometres_remplacement_embrayage = km   # embrayage neuf → 0 km
         elif effet == "entretien":
-            v.kilometres_entretien_rollback = self.km_dernier_entretien_avant
-            v.kilometres_dernier_entretien = km
+            if km >= self.km_dernier_entretien_avant:
+                v.kilometres_entretien_rollback = self.km_dernier_entretien_avant
+                v.kilometres_dernier_entretien = km
 
         v.update_kilometres()
         v.save(update_fields=self.CHAMPS_VEHICULE)

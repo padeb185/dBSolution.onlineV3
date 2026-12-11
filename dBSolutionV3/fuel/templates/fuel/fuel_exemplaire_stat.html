@@ -180,6 +180,7 @@
     <div class="bg-green-100 p-2 rounded w-48">
         <div class="text-xs text-gray-500">{% trans "Globale (L/100 km)" %}</div>
         <div class="text-lg font-bold">{{ conso_moyenne|floatformat:"2g" }}</div>
+        <div class="text-xs text-green-800 mt-1">{% if methode_conso == "plein_a_plein" %}{% blocktrans count n=pleins_complets %}Plein complet à plein complet ({{ n }} plein complet){% plural %}Plein complet à plein complet ({{ n }} pleins complets){% endblocktrans %}{% elif methode_conso %}{% trans "De plein à plein (moins de deux pleins complets)" %}{% endif %}</div>
     </div>
 
     <!-- Par mois -->

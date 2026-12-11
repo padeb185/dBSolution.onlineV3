@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load i18n widget_tweaks static %}
+
+{% block content %}
+<br><br>
+<div class="max-w-xl mx-auto p-6 bg-white rounded shadow">
+
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold">
+            <div class="flex items-center gap-4">
+                <img src="{% static 'icons/entretien.png' %}" alt="" style="width:60px; height:60px;">
+                <span>{% if maintenance %}{% trans "Modifier la maintenance externe" %}{% else %}{% trans "Nouvelle maintenance externe" %}{% endif %}</span>
+            </div>
+            {% if maintenance %}
+            {% with exemplaire=maintenance.voiture_exemplaire %}
+            <div class="flex items-center justify-center gap-4 mt-3">
+                {% static 'images/marques/' as marques_path %}
+                <img src="{{ marques_path }}{{ exemplaire.voiture_marque.nom_marque|lower }}.png" alt="" class="w-20 h-20 object-contain" onerror="this.style.display='none';">
+                <span class="font-semibold">{{ exemplaire.voiture_modele.nom_modele }} {{ exemplaire.voiture_modele.nom_variante|default:"" }}</span>
+            </div>
+            {% endwith %}
+            {% endif %}
+        </h1>
+    </div>
+
+    {% if maintenance %}
+    <div class="mb-4 flex justify-center">
+        {% include "maintenance/partials/plaque.html" with exemplaire=maintenance.voiture_exemplaire %}
+    </div>
+    {% endif %}
+
+    {% include "maintenance_externe/_messages.html" %}
+
+    {% if form.errors %}
+        <div class="mb-4 bg-red-100 text-red-800 border border-red-300 p-3 rounded">
+            <strong>{% trans "Erreurs :" %}</strong>
+            <ul class="list-disc ml-5 mt-2">
+                {% for field in form %}{% for error in field.errors %}<li>{{ field.label }} : {{ error }}</li>{% endfor %}{% endfor %}
+                {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="POST" id="me-form" class="form-2col space-y-4">
+        {% csrf_token %}
+
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/mecanique.png' %}" alt="" class="w-20 h-20">
+            {% trans "Véhicule et garage" %}
+        </h2>
+        {% include "maintenance_externe/_champ.html" with field=form.voiture_exemplaire apercu_vehicule=True %}
+        {% include "maintenance_externe/_champ.html" with field=form.garage %}
+        <p class="text-sm -mt-2">
+            <a href="{% url 'garage_officiel:garage_ajouter' %}?next={{ request.path|urlencode }}" class="text-blue-700 hover:underline">+ {% trans "Ajouter un garage officiel" %}</a>
+        </p>
+        {% include "maintenance_externe/_champ.html" with field=form.type_maintenance %}
+        {% include "maintenance_externe/_champ.html" with field=form.date_facture %}
+        {% include "maintenance_externe/_champ.html" with field=form.numero_facture %}
+        {% include "maintenance_externe/_champ.html" with field=form.kilometrage %}
+
+        <!-- Variation du kilométrage -->
+        <div class="mb-4">
+            <label class="block font-semibold mb-1">{% trans "Variation du kilométrage" %}</label>
+            <input type="text" id="km-variation" class="input bg-gray-100" readonly value="">
+        </div>
+
+        <!-- Compteurs actuels du véhicule -->
+        <div id="compteurs-vehicule" class="mb-4 bg-gray-50 border border-gray-200 rounded p-4 text-sm" style="display:none;">
+            <p class="font-semibold mb-2">{% trans "Compteurs actuels du véhicule" %}</p>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1">
+                <span class="text-gray-600">{% trans "Châssis" %}</span><span id="c-km" class="font-medium text-right"></span>
+                <span class="text-gray-600">{% trans "Moteur" %}</span><span id="c-moteur" class="font-medium text-right"></span>
+                <span class="text-gray-600">{% trans "Boîte de vitesse" %}</span><span id="c-boite" class="font-medium text-right"></span>
+                <span class="text-gray-600">{% trans "Embrayage" %}</span><span id="c-embrayage" class="font-medium text-right"></span>
+                <span class="text-gray-600">{% trans "Dernier entretien" %}</span><span id="c-entretien" class="font-medium text-right"></span>
+                <span class="text-gray-600">{% trans "Nombre de moteurs remplacés" %}</span><span id="c-nb-moteurs" class="font-medium text-right"></span>
+                <span class="text-gray-600">{% trans "Nombre de boîtes remplacées" %}</span><span id="c-nb-boites" class="font-medium text-right"></span>
+            </div>
+        </div>
+
+        <!-- Effet de l'intervention sur les compteurs -->
+        <div id="effet-type" class="mb-4 bg-blue-50 border border-blue-200 text-blue-900 rounded p-3 text-sm" style="display:none;"></div>
+
+        <br>
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/achatmds.png' %}" alt="" class="w-20 h-20">
+            {% trans "Montants et TVA" %}
+        </h2>
+        {% include "maintenance_externe/_champ.html" with field=form.pays %}
+        {% include "maintenance_externe/_champ.html" with field=form.taux_tva %}
+        {% include "maintenance_externe/_champ.html" with field=form.pieces_htva %}
+        {% include "maintenance_externe/_champ.html" with field=form.main_oeuvre_htva %}
+
+        <!-- Récapitulatif calculé -->
+        <table class="w-full text-sm border border-gray-200 rounded">
+            <thead class="bg-gray-100">
+                <tr><th class="px-3 py-2 text-left"></th><th class="px-3 py-2 text-right">{% trans "HTVA" %}</th><th class="px-3 py-2 text-right">{% trans "TVA" %}</th><th class="px-3 py-2 text-right">{% trans "TVAC" %}</th></tr>
+            </thead>
+            <tbody>
+                <tr class="border-t"><td class="px-3 py-2">{% trans "Pièces" %}</td><td class="px-3 py-2 text-right" id="r-p-ht">0.00 €</td><td class="px-3 py-2 text-right" id="r-p-tva">0.00 €</td><td class="px-3 py-2 text-right" id="r-p-ttc">0.00 €</td></tr>
+                <tr class="border-t"><td class="px-3 py-2">{% trans "Main-d'œuvre" %}</td><td class="px-3 py-2 text-right" id="r-m-ht">0.00 €</td><td class="px-3 py-2 text-right" id="r-m-tva">0.00 €</td><td class="px-3 py-2 text-right" id="r-m-ttc">0.00 €</td></tr>
+                <tr class="border-t font-bold bg-blue-50"><td class="px-3 py-2">{% trans "Total" %}</td><td class="px-3 py-2 text-right" id="r-t-ht">0.00 €</td><td class="px-3 py-2 text-right" id="r-t-tva">0.00 €</td><td class="px-3 py-2 text-right" id="r-t-ttc">0.00 €</td></tr>
+            </tbody>
+        </table>
+        <p class="text-xs text-gray-500">{% trans "Les montants sont recalculés par le serveur à l'enregistrement." %}</p>
+
+        {% include "maintenance_externe/_champ.html" with field=form.description %}
+
+        {{ garages_infos|json_script:"garages-infos" }}
+        {{ vehicules_infos|json_script:"vehicules-infos" }}
+        {{ taux_pays|json_script:"taux-pays" }}
+        {{ effets_types|json_script:"effets-types" }}
+
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Enregistrer" %}</button>
+            <a href="{% url 'maintenance_externe:maintenance_externe_liste' %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+
+<div class="max-w-xl mx-auto mt-4">
+    <a href="{% url 'maintenance_externe:maintenance_externe_liste' %}" class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour à la liste des maintenances externes" %}
+    </a>
+</div>
+<br><br>
+
+<style>
+.input { width: 100% !important; border: 1px solid #ccc !important; border-radius: 6px !important; padding: 8px !important; box-sizing: border-box !important; }
+.input-error { border-color: #dc2626 !important; }
+</style>
+
+<div id="kilometrage-popup" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.45); align-items:center; justify-content:center; padding:20px;">
+    <div style="width:100%; max-width:520px; background:#fee2e2; border:1px solid #fca5a5; border-radius:10px; padding:24px; box-shadow:0 12px 30px rgba(0,0,0,.2);">
+        <h3 style="font-size:1.25rem; font-weight:700; color:#374151; margin-bottom:16px;">{% trans "Confirmer le kilométrage" %}</h3>
+        <p style="color:#4b5563; margin-bottom:12px;">
+            {% trans "La variation du kilométrage est de" %}
+            <strong style="color:#991b1b;"><span id="popup-variation">0</span> km</strong>.
+        </p>
+        <p style="color:#4b5563;">{% trans "Cette variation est supérieure à 2 000 km. Voulez-vous vraiment enregistrer ce kilométrage ?" %}</p>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:22px;">
+            <button type="button" id="popup-annuler" style="background:#d1d5db; color:#374151; border-radius:6px; padding:9px 18px; font-weight:600;">{% trans "Annuler" %}</button>
+            <button type="button" id="popup-confirmer" style="background:#991b1b; color:white; border-radius:6px; padding:9px 18px; font-weight:600;">{% trans "Confirmer" %}</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    const lire = (id) => JSON.parse(document.getElementById(id).textContent);
+    const garages = lire("garages-infos"), vehicules = lire("vehicules-infos"), tauxPays = lire("taux-pays");
+    const $ = (id) => document.getElementById(id);
+    const vehicule = $("id_voiture_exemplaire"), garage = $("id_garage"), pays = $("id_pays"),
+          taux = $("id_taux_tva"), pieces = $("id_pieces_htva"), mo = $("id_main_oeuvre_htva"), km = $("id_kilometrage");
+    const nombre = (el) => parseFloat(((el && el.value) || "").replace(",", ".")) || 0;
+    const euro = (v) => (Math.round(v * 100) / 100).toFixed(2) + " €";
+
+    function calculer() {
+        const t = nombre(taux) / 100;
+        const p = nombre(pieces), m = nombre(mo);
+        const tp = Math.round(p * t * 100) / 100, tm = Math.round(m * t * 100) / 100;
+        $("r-p-ht").textContent = euro(p); $("r-p-tva").textContent = euro(tp); $("r-p-ttc").textContent = euro(p + tp);
+        $("r-m-ht").textContent = euro(m); $("r-m-tva").textContent = euro(tm); $("r-m-ttc").textContent = euro(m + tm);
+        $("r-t-ht").textContent = euro(p + m); $("r-t-tva").textContent = euro(tp + tm); $("r-t-ttc").textContent = euro(p + m + tp + tm);
+    }
+
+    // Pays -> taux de TVA du pays
+    function majTaux() {
+        if (pays && taux && tauxPays[pays.value] !== undefined) taux.value = tauxPays[pays.value];
+        calculer();
+    }
+
+    // Garage -> pays du garage
+    if (garage) garage.addEventListener("change", function () {
+        const g = garages[garage.value];
+        if (g && pays && g.pays && pays.value !== g.pays) { pays.value = g.pays; majTaux(); }
+    });
+    // Véhicule -> kilométrage proposé
+    if (vehicule) vehicule.addEventListener("change", function () {
+        const v = vehicules[vehicule.value];
+        if (v && km && !km.value) km.value = v.km;
+    });
+    if (pays) pays.addEventListener("change", majTaux);
+    [taux, pieces, mo].forEach((el) => el && el.addEventListener("input", calculer));
+
+    if (taux && !taux.value) majTaux(); else calculer();
+
+    // ------------------------------------------------------------
+    // Kilométrage : compteurs, variation, effet du type, contrôle > 2000 km
+    // ------------------------------------------------------------
+    const effets = lire("effets-types");
+    const typeSel = $("id_type_maintenance");
+    const variationEl = $("km-variation");
+    const fmt = (n) => Number(n || 0).toLocaleString("{{ LANGUAGE_CODE|default:'fr' }}") + " km";
+    const kmInitialVehicule = {% if maintenance and maintenance.compteurs_appliques and maintenance.km_chassis_avant is not None %}{{ maintenance.km_chassis_avant }}{% else %}null{% endif %};
+    const MESSAGES = {
+        moteur: "{{ _('Remplacement du moteur : le compteur moteur repartira à 0 km et le nombre de moteurs remplacés augmentera de 1.')|escapejs }}",
+        boite: "{{ _('Remplacement de la boîte : le compteur boîte repartira à 0 km et le nombre de boîtes remplacées augmentera de 1.')|escapejs }}",
+        embrayage: "{{ _('Embrayage : le compteur embrayage repartira à 0 km.')|escapejs }}",
+        entretien: "{{ _('Entretien : ce kilométrage deviendra le kilométrage du dernier entretien.')|escapejs }}",
+        aucun: "{{ _('Le kilométrage châssis du véhicule sera mis à jour.')|escapejs }}",
+    };
+
+    function kmReference() {
+        const v = vehicules[vehicule && vehicule.value];
+        if (!v) return null;
+        // En modification, la référence est le kilométrage d'avant cette intervention
+        return (kmInitialVehicule !== null && {{ maintenance|yesno:"true,false" }}) ? kmInitialVehicule : v.km;
+    }
+
+    function majCompteurs() {
+        const v = vehicules[vehicule && vehicule.value];
+        const bloc = $("compteurs-vehicule");
+        if (!v) { bloc.style.display = "none"; return; }
+        bloc.style.display = "";
+        $("c-km").textContent = fmt(v.km);
+        $("c-moteur").textContent = fmt(v.km_moteur);
+        $("c-boite").textContent = fmt(v.km_boite);
+        $("c-embrayage").textContent = fmt(v.km_embrayage);
+        $("c-entretien").textContent = fmt(v.km_entretien);
+        $("c-nb-moteurs").textContent = v.nb_moteurs;
+        $("c-nb-boites").textContent = v.nb_boites;
+    }
+
+    function variation() {
+        const ref = kmReference();
+        if (ref === null || !km || km.value.trim() === "") { variationEl.value = ""; return null; }
+        const d = Number(km.value) - ref;
+        variationEl.value = isNaN(d) ? "" : d;
+        return isNaN(d) ? null : d;
+    }
+
+    function majEffet() {
+        const bloc = $("effet-type");
+        const effet = typeSel ? effets[typeSel.value] : null;
+        if (!typeSel || !typeSel.value) { bloc.style.display = "none"; return; }
+        bloc.textContent = MESSAGES[effet || "aucun"];
+        bloc.style.display = "";
+    }
+
+    if (vehicule) vehicule.addEventListener("change", function () { majCompteurs(); variation(); });
+    if (km) km.addEventListener("input", variation);
+    if (typeSel) typeSel.addEventListener("change", majEffet);
+    majCompteurs(); variation(); majEffet();
+
+    // Confirmation si la variation dépasse 2 000 km
+    const form = $("me-form"), popup = $("kilometrage-popup");
+    let confirme = false;
+    form.addEventListener("submit", function (e) {
+        const d = variation();
+        if (!confirme && d !== null && d > 2000) {
+            e.preventDefault();
+            $("popup-variation").textContent = d.toLocaleString("{{ LANGUAGE_CODE|default:'fr' }}");
+            popup.style.display = "flex";
+        }
+    });
+    $("popup-annuler").addEventListener("click", function () { popup.style.display = "none"; km.focus(); });
+    $("popup-confirmer").addEventListener("click", function () {
+        confirme = true; popup.style.display = "none"; form.requestSubmit();
+    });
+})();
+</script>
+{% endblock %}

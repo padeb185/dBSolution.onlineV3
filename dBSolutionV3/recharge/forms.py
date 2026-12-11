@@ -78,6 +78,7 @@ class ElectriciteForm(forms.ModelForm):
             "type_carburant",
             "kW",
             "niveau_restant",
+            "recharge_complete",
             "prix_recharge",
             "nom_station",
             "pays",
@@ -142,6 +143,7 @@ class ElectriciteForm(forms.ModelForm):
 
             "kW",
             "niveau_restant",
+            "recharge_complete",
             "prix_recharge",
             "nom_station",
 

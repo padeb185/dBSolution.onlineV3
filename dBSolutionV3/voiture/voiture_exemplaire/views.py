@@ -119,6 +119,24 @@ def _choix_composants(exemplaire, modele_cls, relation_modele, ordre):
     return compatibles, autres
 
 
+def _avec_libelles(objets, type_composant):
+    """Composants proposés en cartes : ajoute libelle_choix (même libellé que la recherche du catalogue)."""
+    from .catalogue import configuration
+    cfg = configuration(type_composant)
+    liste = list(objets)
+    for o in liste:
+        o.libelle_choix = cfg["libelle"](o)
+    return liste
+
+
+def _pneus_meme_dimension(pneus, pneu):
+    """Pneus de même dimension que les pneus actuels (proposés en premier)."""
+    if pneu is None:
+        return []
+    return pneus.filter(pneus_largeur=pneu.pneus_largeur, pneus_hauteur=pneu.pneus_hauteur,
+                        pneus_jante=pneu.pneus_jante).order_by("manufacturier", "nom_type")[:30]
+
+
 def lier_composants_uniques(exemplaire, boite=None):
     """
     À la création d'un véhicule : lie automatiquement le moteur, la boîte, l'embrayage et les
@@ -197,7 +215,7 @@ def lier_boite_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_boite.html", {
         "exemplaire": exemplaire,
         "boites": boites,
-        "compatibles": compatibles,
+        "compatibles": _avec_libelles(compatibles, "boite"),
         "title": _("Lier une boîte de vitesse à un véhicule"),
     })
 
@@ -262,6 +280,8 @@ def _lier_pneus(request, exemplaire_id, emplacement, url_name, titre):
             "montes": TrainPneus.Monte.choices,
             "train": train,
             "pneu_actuel": pneu_actuel,
+            "compatibles": _avec_libelles(_pneus_meme_dimension(pneus, pneu_actuel), f"pneus_{emplacement}"),
+            "type_catalogue": f"pneus_{emplacement}",
         },
     )
 
@@ -352,6 +372,9 @@ def remplacer_train_pneus(request, exemplaire_id, position):
             "montes": TrainPneus.Monte.choices,
             "train": train,
             "pneus": pneus,
+            "compatibles": _avec_libelles(_pneus_meme_dimension(pneus, train.voiture_pneus if train else None),
+                                          f"pneus_{position}"),
+            "type_catalogue": f"pneus_{position}",
             "km_actuel": km_actuel,
             "aujourdhui": timezone.localdate(),
         },
@@ -422,7 +445,7 @@ def lier_moteur_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_moteur.html", {
         "exemplaire": exemplaire,
         "moteurs": moteurs,
-        "compatibles": compatibles,
+        "compatibles": _avec_libelles(compatibles, "moteur"),
         "title": _("Lier un moteur à un véhicule"),
     })
 
@@ -453,7 +476,7 @@ def lier_embrayage_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_embrayage.html", {
         "exemplaire": exemplaire,
         "embrayages": embrayages,
-        "compatibles": compatibles,
+        "compatibles": _avec_libelles(compatibles, "embrayage"),
         "title": _("Lier un embrayage à un véhicule"),
     })
 
@@ -496,7 +519,7 @@ def lier_freins(request, exemplaire_id):
     if not isinstance(r, dict):
         return r
     return render(request, "voiture_exemplaire/lier_frein.html", {
-        **r, "freins": r["autres"],
+        **r, "freins": r["autres"], "compatibles": _avec_libelles(r["compatibles"], "frein"),
         "title": _("Lier un système de freinage avant à un véhicule"),
     })
 
@@ -509,7 +532,7 @@ def lier_frein_ar(request, exemplaire_id):
     if not isinstance(r, dict):
         return r
     return render(request, "voiture_exemplaire/lier_frein_ar.html", {
-        **r, "freins_ar": r["autres"],
+        **r, "freins_ar": r["autres"], "compatibles": _avec_libelles(r["compatibles"], "frein_ar"),
         "title": _("Lier un système de freinage arrière à un véhicule"),
     })
 
@@ -639,7 +662,10 @@ def temoin_entretien(request, exemplaire_id):
     """Entretien au témoin : signaler le témoin d'entretien allumé (date du jour ou saisie) ou l'éteindre."""
     from datetime import date as _date
     from django.utils import timezone
-    exemplaire = get_object_or_404(VoitureExemplaire, id=exemplaire_id)
+    societe = request.user.societe
+    vehicules = VoitureExemplaire.objects.all() if request.user.is_superuser else VoitureExemplaire.objects.filter(
+        Q(client__societe=societe) | Q(client__isnull=True, societe=societe))
+    exemplaire = get_object_or_404(vehicules, id=exemplaire_id)
     if request.POST.get("action") == "eteindre":
         exemplaire.temoin_entretien_le = None
         messages.success(request, _("Témoin d'entretien éteint."))
@@ -1021,6 +1047,18 @@ def finances_detail(request, exemplaire_id):
     from django.utils import timezone as _tz
 
     rent = rentabilite(exemplaire)
+    # Seuil de rentabilité (VTC / taxi, location) : hypothèses modifiables par l'URL
+    from .rentabilite import seuil as seuil_rentabilite
+
+    def _param(nom, mini, maxi):
+        try:
+            v = float((request.GET.get(nom) or "").replace(",", "."))
+        except ValueError:
+            return None
+        return v if mini <= v <= maxi else None
+
+    seuil = seuil_rentabilite(exemplaire, rent, _param("jours_semaine", 1, 7), _param("semaines_an", 1, 52),
+                              _param("km_jour", 1, 2000))
     # Camemberts 3D (mêmes chiffres que le calcul de rentabilité ci-dessus)
     from .rapport import graphiques_vehicule
     graphiques_json = graphiques_vehicule(exemplaire, rent)
@@ -1035,6 +1073,7 @@ def finances_detail(request, exemplaire_id):
     amortissement = amortissement_vehicule(exemplaire)
 
     return render(request, "voiture_exemplaire/finances/detail.html", {
+        "seuil": seuil,
         "vente_active": vente_active,
         "amortissement": amortissement,
         "amortissement_graphique": amortissement.get("graphique"),
@@ -1100,6 +1139,7 @@ def finances_modifier(request, exemplaire_id):
         "exemplaire": exemplaire,
         "police": police,
         "manquants": _finance_manquants(exemplaire),
+        "estimation_revente": exemplaire.estimation_revente(),
     })
 
 
@@ -1497,3 +1537,22 @@ def rappels_entretien_flotte_view(request):
     return render(request, "voiture_exemplaire/finances/rappels_entretien_flotte.html", {
         "rappels": rappels, "lignes": lignes, "q": q, "statut": statut, "horizons": HORIZONS_PREVISION,
     })
+
+
+
+@login_required
+def catalogue_composants(request, exemplaire_id, type_composant):
+    """Recherche en cascade dans le catalogue (JSON) pour les formulaires de liaison."""
+    from .catalogue import configuration, queryset_base, cascade
+    exemplaire = _exemplaire_autorise(request, exemplaire_id)
+    cfg = configuration(type_composant)
+    if exemplaire is None or cfg is None:
+        return JsonResponse({"error": _("Accès refusé")}, status=403 if exemplaire is None else 404)
+    valeurs = []
+    for i in range(len(cfg["niveaux"])):
+        v = request.GET.get(f"n{i}")
+        if v is None or v == "":
+            break
+        valeurs.append(v)
+    qs = queryset_base(request, exemplaire, type_composant, cfg)
+    return JsonResponse(cascade(qs, cfg, valeurs))

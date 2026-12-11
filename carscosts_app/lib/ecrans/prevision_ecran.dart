@@ -346,7 +346,7 @@ class _PrevisionEcranState extends State<PrevisionEcran> {
           const SizedBox(height: 4),
           Text(t('Coût estimé : {montant} ({source})', {
             'montant': euros(p['cout']),
-            'source': p['source_cout'] == 'historique' ? t('dernier montant payé') : t('prix indicatif'),
+            'source': _sourceCout(p),
           })),
           if (perte > 0)
             Text(
@@ -669,5 +669,27 @@ class _RappelsEntretienEcranState extends State<RappelsEntretienEcran> {
         ),
       ),
     );
+  }
+}
+
+
+/// Origine du coût estimé d'un poste : dernier montant, moyenne du modèle / de la marque (autres
+/// utilisateurs, anonyme), ou prix indicatif ajusté à la gamme de la marque.
+String _sourceCout(Map p) {
+  final refs = (p['references'] as Map?) ?? const {};
+  switch (p['source_cout']) {
+    case 'historique':
+      return t('dernier montant payé');
+    case 'modele':
+      return t('moyenne du modèle, {n} entretiens', {'n': '${(refs['modele'] as Map?)?['nombre'] ?? ''}'});
+    case 'marque':
+      return t('moyenne de la marque, {n} entretiens', {'n': '${(refs['marque'] as Map?)?['nombre'] ?? ''}'});
+    case 'impose':
+      return t('montant imposé');
+    default:
+      final c = p['coefficient_gamme']?.toString();
+      return c == null || p['gamme'] == 'moyenne' || p['gamme'] == null
+          ? t('prix indicatif')
+          : t('prix indicatif, gamme × {c}', {'c': c});
   }
 }

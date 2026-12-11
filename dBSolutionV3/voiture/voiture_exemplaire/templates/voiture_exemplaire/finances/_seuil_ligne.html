@@ -1,0 +1,8 @@
+{% load i18n %}
+<tr>
+    <td class="border px-3 py-1">{{ libelle }}</td>
+    <td class="border px-3 py-1 text-right font-semibold">{{ l.net|floatformat:"2g" }} €</td>
+    <td class="border px-3 py-1 text-right">{{ l.km }} km</td>
+    <td class="border px-3 py-1 text-right">{% if l.reel is not None %}{{ l.reel|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+    <td class="border px-3 py-1 text-right {% if l.couvert %}text-green-700{% elif l.couvert is False %}text-red-700{% endif %}">{% if l.ecart is not None %}{% if l.couvert %}+{% endif %}{{ l.ecart|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+</tr>

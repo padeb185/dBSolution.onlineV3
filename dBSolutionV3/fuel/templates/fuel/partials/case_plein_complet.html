@@ -1,0 +1,9 @@
+{% comment %}Case « Plein complet » / « Recharge à 100 % » : sert au calcul de consommation de plein complet à plein complet.{% endcomment %}
+<div class="mb-4" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:10px 12px;">
+    <label for="{{ field.id_for_label }}" style="display:flex; align-items:center; gap:10px; font-weight:600; cursor:pointer;">
+        <input type="checkbox" name="{{ field.html_name }}" id="{{ field.id_for_label }}" {% if field.value %}checked{% endif %} style="width:18px; height:18px;">
+        <span>{{ field.label }}</span>
+    </label>
+    {% if field.help_text %}<p class="text-sm mt-1" style="color:#166534;">{{ field.help_text }}</p>{% endif %}
+    {% if field.errors %}<p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>{% endif %}
+</div>

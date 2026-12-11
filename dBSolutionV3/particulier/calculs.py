@@ -305,16 +305,23 @@ def synthese(vehicule, aujourdhui=None):
     usage = r2(sum((p["montant"] for c, p in postes.items() if c not in ("achat", "interets", "loyers")), ZERO))
     total = r2(sum((p["montant"] for p in postes.values()), ZERO))
     # Leasing / renting sans option levée : le véhicule n'est pas à vous, pas de valeur de revente
-    revente = (r2(D(vehicule.valeur_estimee))
-               if vehicule.valeur_estimee is not None and proprietaire else None)
+    km_actuel = vehicule.kilometrage_actuel
+    # Valeur de revente : valeur saisie, sinon estimation automatique (décote : âge, énergie, km, marque)
+    revente_auto = None
+    if not proprietaire:
+        revente = None
+    elif vehicule.valeur_estimee is not None:
+        revente = r2(D(vehicule.valeur_estimee))
+    else:
+        revente_auto = vehicule.estimation_revente(km_actuel=km_actuel, aujourdhui=aujourdhui)
+        revente = r2(revente_auto["valeur"]) if revente_auto else None
     net = r2(total - (revente or ZERO))
 
-    km_actuel = vehicule.kilometrage_actuel
     # Kilomètres parcourus depuis l'achat (sans kilométrage d'achat : depuis le premier kilométrage saisi)
     depart = vehicule.kilometrage_depart
     km = max(km_actuel - depart, 0) if depart is not None else 0
-    depreciation = (r2(D(vehicule.prix_achat) - D(vehicule.valeur_estimee or 0))
-                    if vehicule.prix_achat is not None and vehicule.valeur_estimee is not None else None)
+    depreciation = (r2(D(vehicule.prix_achat) - revente)
+                    if vehicule.prix_achat is not None and revente is not None else None)
     debut = vehicule.date_achat or (fin["date_debut"] if fin else None)
     mois = mois_detention(debut, aujourdhui)
 
@@ -339,6 +346,7 @@ def synthese(vehicule, aujourdhui=None):
         "depreciation": depreciation,
         "cout_total": total,
         "valeur_revente": revente,
+        "valeur_revente_auto": revente_auto is not None,
         "cout_net": net,
         "kilometrage_actuel": km_actuel,
         "km_parcourus": km,

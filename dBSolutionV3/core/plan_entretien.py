@@ -10,12 +10,21 @@ Postes suivis (règle du « premier des deux » : kilométrage ou durée) :
   • freins arrière   : disques + plaquettes arrière — 80 000 km ;
   • courroie         : distribution (facultatif, fourni par l'appelant).
 
-Coût estimé d'une opération : le dernier montant payé pour ce poste sur le véhicule, sinon le prix
-indicatif ci-dessous (TVAC, garage indépendant, Europe 2025-2026) :
-  • petit entretien 150 € (vidange + filtre : 90 à 200 €) ;
-  • gros entretien 400 € (grande révision : 300 à 500 €) ;
-  • disques + plaquettes avant 250 €, arrière 200 € (120 à 300 € par essieu) ;
-  • courroie de distribution 600 €.
+Coût estimé d'une opération, dans cet ordre :
+  1. le dernier montant payé pour ce poste sur le véhicule ;
+  2. la moyenne payée pour le même modèle (autres véhicules : au moins 2 interventions) ;
+  3. la moyenne payée pour la même marque (au moins 3 interventions) ;
+  4. le prix indicatif ci-dessous × le coefficient de la gamme de la marque.
+Prix indicatifs TVAC d'un véhicule moyen toutes marques (Europe 2025-2026) :
+  • petit entretien 350 € : révision constructeur avec vidange et filtres (prix moyen d'une révision
+    générale en France en 2025 : 352 €, baromètre idGarages) ;
+  • gros entretien 650 € : révision complète (filtres à air, habitacle, carburant, bougies, liquide de
+    frein…) ;
+  • disques + plaquettes avant 250 €, arrière 200 € ; courroie de distribution 600 €.
+Coefficients de gamme (repères de marché : révision standard ≈ 312 € chez Renault / Citroën et ≈ 530 € chez
+BMW / Audi, rapport BMW / Renault de 1,5 à 2,5 selon l'opération ; Dacia ≈ 20 % sous Renault) :
+économique 0,7 · généraliste 0,9 · premium 1,5 · sport 2,5 · exception 4. Les gammes sport et exception
+sont des estimations, remplacées par l'historique dès les premières interventions.
 
 Fait avant l'échéance : la part de durée de vie non utilisée est la plus grande des deux parts
 consommées (km ou temps) retirée de 1 ; la perte vaut le coût × cette part. L'échéance suivante repart
@@ -43,14 +52,47 @@ FUSION_JOURS = 60                    # petit entretien inclus dans un gros entre
 
 # code : (libellé fr, couleur, km par défaut, mois par défaut, prix indicatif TVAC)
 POSTES = OrderedDict([
-    ("petit_entretien", (_("Petit entretien"), "#2563eb", 15000, 12, Decimal("150"))),
-    ("gros_entretien", (_("Gros entretien"), "#7c3aed", 30000, 24, Decimal("400"))),
+    ("petit_entretien", (_("Petit entretien"), "#2563eb", 15000, 12, Decimal("350"))),
+    ("gros_entretien", (_("Gros entretien"), "#7c3aed", 30000, 24, Decimal("650"))),
     ("freins_avant", (_("Disques et plaquettes avant"), "#dc2626", 60000, None, Decimal("250"))),
     ("freins_arriere", (_("Disques et plaquettes arrière"), "#f97316", 80000, None, Decimal("200"))),
     ("courroie", (_("Courroie de distribution"), "#0891b2", 120000, 72, Decimal("600"))),
     # Pneus sans train encodé : un jeu complet (4 pneus) tous les 40 000 km
     ("pneus", (_("Pneus"), "#16a34a", 40000, None, Decimal("500"))),
 ])
+
+
+# Gammes de marques : coefficient appliqué aux prix indicatifs (entretien, freins, courroie)
+GAMMES = OrderedDict([
+    ("economique", (Decimal("0.7"), ("dacia", "lada", "ssangyong", "kgm", "mg", "byd", "chery", "omoda",
+                                     "jaecoo", "leapmotor", "dr", "mahindra", "tata", "great wall", "haval"))),
+    ("generaliste", (Decimal("0.9"), ("renault", "peugeot", "citroen", "citroën", "opel", "vauxhall", "fiat",
+                                      "ford", "volkswagen", "vw", "seat", "skoda", "škoda", "toyota", "hyundai",
+                                      "kia", "nissan", "mazda", "honda", "suzuki", "mitsubishi", "subaru", "smart",
+                                      "chevrolet", "dodge", "jeep", "ram", "lancia", "isuzu", "daihatsu",
+                                      "abarth", "cupra", "ds", "ds automobiles", "chrysler", "buick", "gmc",
+                                      "polestar", "xpeng", "nio", "lynk & co"))),
+    ("premium", (Decimal("1.5"), ("bmw", "mercedes", "mercedes-benz", "audi", "volvo", "lexus", "mini",
+                                  "jaguar", "land rover", "range rover", "alfa romeo", "infiniti", "genesis",
+                                  "tesla", "cadillac", "lincoln", "acura", "lotus", "alpine", "bmw alpina"))),
+    ("sport", (Decimal("2.5"), ("porsche", "maserati", "bmw m", "mercedes-amg", "audi rs", "audi sport",
+                                "aston martin"))),
+    ("exception", (Decimal("4"), ("ferrari", "lamborghini", "mclaren", "bentley", "rolls-royce", "bugatti",
+                                  "pagani", "koenigsegg", "rimac", "maybach"))),
+])
+MIN_REFERENCES = {"modele": 2, "marque": 3}
+
+
+def gamme_marque(marque):
+    """(code de gamme, coefficient) ; ("moyenne", 1) si la marque n'est pas classée."""
+    nom = " ".join((marque or "").casefold().split())
+    for code, (coef, marques) in GAMMES.items():
+        if nom in marques:
+            return code, coef
+    for code, (coef, marques) in GAMMES.items():        # « Mercedes-Benz Vans », « Land Rover Defender »…
+        if any(nom.startswith(m + " ") for m in marques):
+            return code, coef
+    return "moyenne", Decimal("1")
 
 
 def arrondi(v):
@@ -90,7 +132,7 @@ def km_par_jour(points, aujourdhui=None, km_an_defaut=KM_AN_DEFAUT):
 
 # ------------------------------------------------------------------ Poste
 def poste(code, intervalle_km=None, intervalle_mois=None, cout=None, dernier=None, origine=None,
-          historique=None, libelle=None, actif=True, remises=None):
+          historique=None, libelle=None, actif=True, remises=None, marque=None, references=None):
     """
     Description d'un poste suivi.
       dernier    : {"date", "km", "montant"} de la dernière intervention (ou None) ;
@@ -98,9 +140,15 @@ def poste(code, intervalle_km=None, intervalle_mois=None, cout=None, dernier=Non
       historique : [{"date", "km", "montant"}] de toutes les interventions (calcul « fait avant ») ;
       cout       : coût imposé ; sinon dernier montant connu, sinon prix indicatif ;
       remises    : [{"date", "km"}] interventions d'un autre poste qui remettent celui-ci à zéro
-                   (un gros entretien comprend le petit entretien).
+                   (un gros entretien comprend le petit entretien) ;
+      marque     : marque du véhicule (coefficient de gamme du prix indicatif) ;
+      references : {"modele": (moyenne, nombre), "marque": (moyenne, nombre)} payés pour ce poste sur
+                   d'autres véhicules du même modèle / de la même marque.
     """
     lib, couleur, km_def, mois_def, prix = POSTES[code]
+    gamme, coef_gamme = gamme_marque(marque) if code != "pneus" else ("moyenne", Decimal("1"))
+    prix = arrondi(prix * coef_gamme)
+    references = references or {}
     historique = sorted(historique or ([dernier] if dernier else []),
                         key=lambda e: (e["date"] or date.min, e.get("km") or 0))
     dernier = dernier or (historique[-1] if historique else None)
@@ -113,11 +161,18 @@ def poste(code, intervalle_km=None, intervalle_mois=None, cout=None, dernier=Non
         cout_retenu, source = arrondi(montants[-1]), "historique"
     else:
         cout_retenu, source = prix, "indicatif"
+        for niveau in ("modele", "marque"):
+            moyenne, nombre = references.get(niveau) or (None, 0)
+            if moyenne and nombre >= MIN_REFERENCES[niveau]:
+                cout_retenu, source = arrondi(moyenne), niveau
+                break
     return {
         "code": code, "libelle": libelle or lib, "couleur": couleur, "actif": actif,
         "intervalle_km": intervalle_km if intervalle_km is not None else km_def,
         "intervalle_mois": intervalle_mois if intervalle_mois is not None else mois_def,
         "cout": cout_retenu, "source_cout": source, "prix_indicatif": prix,
+        "gamme": gamme, "coefficient_gamme": coef_gamme,
+        "references": {k: {"moyenne": arrondi(v[0]), "nombre": v[1]} for k, v in references.items() if v and v[0]},
         "dernier": dernier, "origine": origine, "historique": historique, "remises": remises,
     }
 
@@ -314,6 +369,7 @@ def plan_complet(postes, km_actuel, points_km=(), aujourdhui=None, horizon_mois=
         detail.append({
             **{k: p[k] for k in ("code", "libelle", "couleur", "intervalle_km", "intervalle_mois", "cout",
                                  "source_cout", "prix_indicatif", "dernier", "origine")},
+            **{k: p.get(k) for k in ("gamme", "coefficient_gamme", "references")},
             "prochaine": prochaine(p, km_actuel, kmj, aujourdhui),
             "historique": historique_anticipations(p),
             "si_maintenant": simulation(p, aujourdhui, km_actuel) if base(p) else None,

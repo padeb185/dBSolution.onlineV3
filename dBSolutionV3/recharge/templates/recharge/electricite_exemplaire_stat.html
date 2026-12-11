@@ -231,6 +231,7 @@
     <div class="bg-green-100 p-2 rounded w-48">
         <div class="text-xs text-gray-500">{% trans "Globale (kWh/100 km)" %}</div>
         <div class="text-lg font-bold">{{ global.conso_moyenne|floatformat:"2g" }}</div>
+        {% if methode_conso %}<div class="text-xs text-green-800 mt-1">{% blocktrans count n=recharges_100 %}Recharge à 100 % en recharge à 100 % ({{ n }} recharge à 100 %){% plural %}Recharge à 100 % en recharge à 100 % ({{ n }} recharges à 100 %){% endblocktrans %}</div>{% endif %}
     </div>
 
 
