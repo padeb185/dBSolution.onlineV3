@@ -93854,6 +93854,33 @@ msgstr "Πολλοί πιθανοί συμπλέκτες: επιλέξτε το�
 msgid "lié automatiquement"
 msgstr "συνδέθηκε αυτόματα"
 
+msgid "Repris du véhicule"
+msgstr "Από το όχημα"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Πιθανοί κινητήρες για %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Πιθανά κιβώτια για αυτό το μοντέλο (χωρίς συνδεδεμένο κινητήρα)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr "Πιθανοί συμπλέκτες για αυτό το μοντέλο (χωρίς κιβώτιο ή κινητήρα)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Πιθανά κιβώτια με τον κινητήρα %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Πιθανοί συμπλέκτες με %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Ολόκληρος ο κατάλογος"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Φιλτραρισμένο στο όχημα:"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

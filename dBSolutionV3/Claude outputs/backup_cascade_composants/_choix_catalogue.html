@@ -1,0 +1,102 @@
+{% load i18n %}
+{% comment %}
+Choix d'un composant à lier, sans liste déroulante de tout le catalogue :
+1) composants compatibles avec le modèle du véhicule (cartes à cocher) ;
+2) recherche dans le catalogue niveau par niveau (ex. moteur : fabricant → cylindrée → puissance).
+Paramètres : champ (nom du champ POST), type (clé du catalogue), compatibles, titre_compatibles, selection (pk coché d'office), libelle_compatible (filtre de libellé optionnel).
+{% endcomment %}
+<style>.choix-carte:hover{background:#eff6ff}.choix-carte:has(input:checked){border-color:#2563eb;background:#eff6ff}.cascade-niveaux{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}</style>
+<div id="choix-{{ type }}" class="mb-4" data-url="{% url 'voiture_exemplaire:catalogue_composants' exemplaire_id=exemplaire.id type_composant=type %}" data-champ="{{ champ }}">
+    {% if compatibles %}
+    <fieldset class="mb-5">
+        <legend class="font-semibold mb-2">{{ titre_compatibles }}</legend>
+        <div class="space-y-2">
+            {% for c in compatibles %}
+            <label class="choix-carte flex items-start gap-3 border rounded-md p-3 cursor-pointer">
+                <input type="radio" name="{{ champ }}" value="{{ c.id }}" required class="mt-1"
+                       {% if selection and c.id == selection %}checked{% elif not selection and compatibles|length == 1 %}checked{% endif %}>
+                <span>{{ c.libelle_choix }}</span>
+            </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+    {% endif %}
+
+    <details class="border rounded-md p-3"{% if not compatibles %} open{% endif %}>
+        <summary class="font-semibold cursor-pointer">
+            {% if compatibles %}{% trans "Chercher un autre composant dans le catalogue" %}{% else %}{% trans "Chercher dans le catalogue" %}{% endif %}
+        </summary>
+        <p class="text-xs text-gray-500 mt-2 mb-3">{% trans "Choisissez critère par critère ; les composants s'affichent dès que la sélection est assez précise." %}</p>
+        <div class="cascade-niveaux"></div>
+        <p class="cascade-info text-sm text-gray-600 mt-3"></p>
+        <div class="cascade-items space-y-2 mt-3"></div>
+    </details>
+</div>
+<script>
+(function () {
+    const racine = document.getElementById("choix-{{ type|escapejs }}");
+    if (!racine) return;
+    const url = racine.dataset.url, champ = racine.dataset.champ;
+    const zoneNiveaux = racine.querySelector(".cascade-niveaux");
+    const info = racine.querySelector(".cascade-info");
+    const zoneItems = racine.querySelector(".cascade-items");
+    const T = {
+        choisir: "{{ _('Choisir…')|escapejs }}",
+        composants: "{{ _('composant(s)')|escapejs }}",
+        preciser: "{{ _('Précisez la sélection pour afficher les composants.')|escapejs }}",
+        aucun: "{{ _('Aucun composant ne correspond.')|escapejs }}",
+        erreur: "{{ _('Impossible de charger le catalogue.')|escapejs }}",
+        charge: "{{ _('Chargement…')|escapejs }}",
+    };
+    let choix = [];
+
+    function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+
+    function afficherItems(items) {
+        zoneItems.innerHTML = "";
+        if (items === null) { info.textContent += " " + T.preciser; return; }
+        if (!items.length) { info.textContent = T.aucun; return; }
+        items.forEach(function (it) {
+            const lab = el("label", "choix-carte flex items-start gap-3 border rounded-md p-3 cursor-pointer");
+            const r = document.createElement("input");
+            r.type = "radio"; r.name = champ; r.value = it.id; r.required = true; r.className = "mt-1";
+            const txt = el("span");
+            txt.appendChild(el("span", "font-medium", it.l));
+            if (it.m) { txt.appendChild(document.createElement("br")); txt.appendChild(el("span", "text-xs text-gray-500", it.m)); }
+            lab.appendChild(r); lab.appendChild(txt); zoneItems.appendChild(lab);
+        });
+    }
+
+    function charger() {
+        const params = new URLSearchParams();
+        choix.forEach(function (v, i) { params.set("n" + i, v); });
+        info.textContent = T.charge;
+        fetch(url + "?" + params.toString(), {headers: {"X-Requested-With": "XMLHttpRequest"}, credentials: "same-origin"})
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (d) {
+                // retirer les listes des niveaux suivants puis ajouter celle du niveau courant
+                Array.from(zoneNiveaux.children).slice(d.niveau).forEach(function (n) { n.remove(); });
+                if (d.options.length) {
+                    const bloc = el("div");
+                    const lab = el("label", "block text-sm font-semibold mb-1", d.libelle);
+                    const sel = el("select", "border rounded p-2 w-full");
+                    sel.appendChild(new Option(T.choisir, ""));
+                    d.options.forEach(function (o) { sel.appendChild(new Option(o.l + " (" + o.n + ")", o.v)); });
+                    if (d.options.length === 1 && d.items === null) sel.value = d.options[0].v;
+                    const niveau = d.niveau;
+                    sel.addEventListener("change", function () {
+                        choix = choix.slice(0, niveau);
+                        if (sel.value) choix.push(sel.value);
+                        charger();
+                    });
+                    bloc.appendChild(lab); bloc.appendChild(sel); zoneNiveaux.appendChild(bloc);
+                    if (sel.value) { choix = choix.slice(0, niveau); choix.push(sel.value); return charger(); }
+                }
+                info.textContent = d.total + " " + T.composants + ".";
+                afficherItems(d.items);
+            })
+            .catch(function () { info.textContent = T.erreur; });
+    }
+    charger();
+})();
+</script>

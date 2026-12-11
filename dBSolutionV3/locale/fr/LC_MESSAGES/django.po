@@ -90567,6 +90567,33 @@ msgstr "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
 msgid "lié automatiquement"
 msgstr "lié automatiquement"
 
+msgid "Repris du véhicule"
+msgstr "Repris du véhicule"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Moteurs possibles pour %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Boîtes possibles pour ce modèle (aucun moteur lié)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Boîtes possibles avec le moteur %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Embrayages possibles avec %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Tout le catalogue"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Filtré sur le véhicule :"
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

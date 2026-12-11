@@ -98,13 +98,59 @@ def configuration(type_composant):
     return configs.get(type_composant)
 
 
-def queryset_base(request, exemplaire, type_composant, cfg):
+def queryset_base(request, exemplaire, type_composant, cfg, tout=False):
     """Catalogue cherchable : sans les composants déjà liés (pneus : ceux de la société pour cet essieu)."""
     if type_composant.startswith("pneus_"):
         from .views import _pneus_compatibles
         return _pneus_compatibles(request, type_composant.split("_", 1)[1])
     deja = getattr(exemplaire, cfg["relation"]).values_list("pk", flat=True)
-    return cfg["modele"].objects.exclude(pk__in=list(deja))
+    qs = cfg["modele"].objects.exclude(pk__in=list(deja))
+    if not tout:
+        qs, _libelle = filtre_vehicule(exemplaire, type_composant, qs)
+    return qs
+
+
+def filtre_vehicule(exemplaire, type_composant, qs):
+    """
+    Restreint la recherche au véhicule : moteur → constructeur et modèle ; boîte → constructeur, modèle et moteur ;
+    embrayage → constructeur, modèle, moteur et boîte. Un critère qui ne donne aucun résultat est abandonné
+    (du plus précis au plus large). Retourne (queryset, [critères appliqués]).
+    """
+    modele = exemplaire.voiture_modele
+    if type_composant not in ("moteur", "boite", "embrayage") or modele is None:
+        return qs, []
+    from django.db.models import Q
+    marque_id, nom = modele.voiture_marque_id, (modele.nom_modele or "").strip()
+    base = {"voitures_modeles__voiture_marque_id": marque_id, "voitures_modeles__nom_modele__iexact": nom}
+    criteres = [str(modele.voiture_marque), nom]
+    moteurs = list(exemplaire.moteurs.all()) if type_composant in ("boite", "embrayage") else []
+    boites = list(exemplaire.boites.all()) if type_composant == "embrayage" else []
+
+    essais = []
+    if type_composant == "moteur":
+        essais.append((Q(**base), criteres))
+    elif type_composant == "boite":
+        if moteurs:
+            q = Q(**base, voitures_modeles__moteurs__in=moteurs) | Q(pk__in=[m.boite_id for m in moteurs if m.boite_id])
+            essais.append((q, criteres + [", ".join(m.code_moteur or str(m) for m in moteurs)]))
+        essais.append((Q(**base), criteres))
+    else:
+        libelle_m = ", ".join(m.code_moteur or str(m) for m in moteurs)
+        libelle_b = ", ".join(" ".join(x for x in (b.fabricant, b.nom_du_type) if x) or str(b) for b in boites)
+        if moteurs and boites:
+            essais.append((Q(**base, voitures_modeles__moteurs__in=moteurs) & Q(boites__in=boites),
+                           criteres + [libelle_m, libelle_b]))
+        if boites:
+            essais.append((Q(**base) & Q(boites__in=boites), criteres + [libelle_b]))
+            essais.append((Q(boites__in=boites), [libelle_b]))
+        if moteurs:
+            essais.append((Q(**base, voitures_modeles__moteurs__in=moteurs), criteres + [libelle_m]))
+        essais.append((Q(**base), criteres))
+    for q, libelle in essais:
+        filtre = qs.filter(q).distinct()
+        if filtre.exists():
+            return qs.filter(pk__in=filtre.values("pk")), [x for x in libelle if x]
+    return qs.none(), criteres
 
 
 def _libelle_valeur(modele, champ, valeur):

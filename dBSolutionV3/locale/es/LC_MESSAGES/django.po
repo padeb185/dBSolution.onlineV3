@@ -93790,6 +93790,33 @@ msgstr "Varios embragues posibles: elija el embrague a continuación."
 msgid "lié automatiquement"
 msgstr "vinculado automáticamente"
 
+msgid "Repris du véhicule"
+msgstr "Tomado del vehículo"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Motores posibles para %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Cajas posibles para este modelo (ningún motor vinculado)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr "Embragues posibles para este modelo (ni caja ni motor vinculados)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Cajas posibles con el motor %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Embragues posibles con %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Todo el catálogo"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Filtrado por el vehículo:"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

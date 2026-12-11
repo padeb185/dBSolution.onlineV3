@@ -41,13 +41,14 @@
     </div>
     {% endif %}{% endwith %}
 
+    {% include "voiture_exemplaire/partials/_etapes_liaison.html" %}
     <p class="text-sm text-gray-600 mb-4">
         {% if compatibles %}{% blocktrans count n=compatibles|length %}{{ n }} composant compatible avec ce modèle (référentiel) est proposé en premier.{% plural %}{{ n }} composants compatibles avec ce modèle (référentiel) sont proposés en premier.{% endblocktrans %}
         {% else %}{% trans "Aucun composant du référentiel n'est associé à ce modèle : choisissez dans le catalogue complet." %}{% endif %}
     </p>
     <form method="post">
         {% csrf_token %}
-        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="moteur_id" type="moteur" titre_compatibles=_("Compatibles avec le modèle du véhicule") %}
+        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="moteur_id" type="moteur" titre_compatibles=titre_compatibles %}
         <button
             type="submit"
             class="w-full mt-[50px] px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">

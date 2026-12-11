@@ -93897,6 +93897,34 @@ msgstr "Mehrere mögliche Kupplungen: Wählen Sie unten die Kupplung."
 msgid "lié automatiquement"
 msgstr "automatisch verknüpft"
 
+msgid "Repris du véhicule"
+msgstr "Vom Fahrzeug übernommen"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Mögliche Motoren für %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Mögliche Getriebe für dieses Modell (kein Motor verknüpft)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr ""
+"Mögliche Kupplungen für dieses Modell (weder Getriebe noch Motor verknüpft)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Mögliche Getriebe mit Motor %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Mögliche Kupplungen mit %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Gesamter Katalog"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Nach Fahrzeug gefiltert:"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

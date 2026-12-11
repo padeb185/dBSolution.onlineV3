@@ -93771,6 +93771,33 @@ msgstr "Più frizioni possibili: scegli la frizione qui sotto."
 msgid "lié automatiquement"
 msgstr "collegato automaticamente"
 
+msgid "Repris du véhicule"
+msgstr "Ripreso dal veicolo"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Motori possibili per %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Cambi possibili per questo modello (nessun motore collegato)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr "Frizioni possibili per questo modello (né cambio né motore collegati)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Cambi possibili con il motore %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Frizioni possibili con %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Tutto il catalogo"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Filtrato sul veicolo:"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

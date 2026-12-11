@@ -93838,6 +93838,35 @@ msgstr "Meerdere mogelijke koppelingen: kies hieronder de koppeling."
 msgid "lié automatiquement"
 msgstr "automatisch gekoppeld"
 
+msgid "Repris du véhicule"
+msgstr "Overgenomen van het voertuig"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Mogelijke motoren voor %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Mogelijke versnellingsbakken voor dit model (geen motor gekoppeld)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr ""
+"Mogelijke koppelingen voor dit model (geen versnellingsbak of motor "
+"gekoppeld)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Mogelijke versnellingsbakken met motor %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Mogelijke koppelingen met %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Volledige catalogus"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Gefilterd op het voertuig:"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

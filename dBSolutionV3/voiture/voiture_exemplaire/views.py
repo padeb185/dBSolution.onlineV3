@@ -144,6 +144,57 @@ def _avec_libelles(objets, type_composant):
     return liste
 
 
+def _moteurs_du_modele(exemplaire, compatibles):
+    from .compatibilite import moteurs_compatibles
+    if not exemplaire.voiture_modele_id:
+        return compatibles
+    deja = set(exemplaire.moteurs.values_list("pk", flat=True))
+    return [m for m in moteurs_compatibles(exemplaire.voiture_modele) if m.pk not in deja] or compatibles
+
+
+def _contexte_liaison(exemplaire, etape):
+    """
+    Étapes de liaison moteur → boîte → embrayage : ce qui est repris du véhicule (marque, modèle, moteur, boîte)
+    et le titre des composants proposés.
+    """
+    from .compatibilite import libelle_embrayage, libelle_moteur
+    from ..voiture_boite.choix import libelle_boite
+    modele = exemplaire.voiture_modele
+    moteurs = [libelle_moteur(m) for m in exemplaire.moteurs.all()]
+    boites = [libelle_boite(b) for b in exemplaire.boites.all()]
+    embrayages = [libelle_embrayage(e) for e in exemplaire.embrayages.all()]
+    nom_modele = " ".join(x for x in (getattr(modele, "nom_modele", ""), getattr(modele, "generation", ""),
+                                      getattr(modele, "nom_variante", "")) if x)
+    if etape == "moteur":
+        titre = _("Moteurs possibles pour %(modele)s") % {"modele": f"{exemplaire.voiture_marque} {nom_modele}".strip()}
+    elif etape == "boite":
+        titre = (_("Boîtes possibles avec le moteur %(moteur)s") % {"moteur": ", ".join(moteurs)} if moteurs
+                 else _("Boîtes possibles pour ce modèle (aucun moteur lié)"))
+    else:
+        if boites or moteurs:
+            titre = _("Embrayages possibles avec %(composants)s") % {
+                "composants": " · ".join(x for x in (", ".join(boites), ", ".join(moteurs)) if x)}
+        else:
+            titre = _("Embrayages possibles pour ce modèle (ni boîte ni moteur liés)")
+    etapes = [("moteur", _("Moteur"), "voiture_exemplaire:lier_moteur_exemplaire"),
+              ("boite", _("Boîte"), "voiture_exemplaire:lier_boite_exemplaire"),
+              ("embrayage", _("Embrayage"), "voiture_exemplaire:lier_embrayage_exemplaire")]
+    return {"etape": etape, "etapes_liaison": etapes, "titre_compatibles": titre, "repris": {
+        "marque": str(exemplaire.voiture_marque or ""), "modele": nom_modele,
+        "moteurs": moteurs, "boites": boites, "embrayages": embrayages}}
+
+
+def _etape_suivante(exemplaire, etape):
+    """Après un moteur : la boîte ; après une boîte : l'embrayage (s'il y en a un possible) ; puis la fiche."""
+    from .compatibilite import embrayages_pour
+    if etape == "moteur" and not exemplaire.boites.exists():
+        return redirect("voiture_exemplaire:lier_boite_exemplaire", exemplaire_id=exemplaire.id)
+    if etape in ("moteur", "boite") and not exemplaire.embrayages.exists() and exemplaire.voiture_modele_id \
+            and embrayages_pour(exemplaire.voiture_modele, list(exemplaire.boites.all()), list(exemplaire.moteurs.all())):
+        return redirect("voiture_exemplaire:lier_embrayage_exemplaire", exemplaire_id=exemplaire.id)
+    return redirect("voiture_exemplaire:voiture_exemplaire_detail", exemplaire_id=exemplaire.id)
+
+
 def _boites_avec_moteur(exemplaire, compatibles):
     from .compatibilite import boites_pour
     moteurs = list(exemplaire.moteurs.all())
@@ -247,7 +298,7 @@ def lier_boite_exemplaire(request, exemplaire_id):
             messages.success(request, _("La boîte de vitesse a été liée au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation})
 
 
-            return redirect("voiture_exemplaire:lier_boite_exemplaire", exemplaire_id=exemplaire.id)
+            return _etape_suivante(exemplaire, "boite")
         else:
             messages.error(request, _("Veuillez sélectionner une boîte à lier."))
 
@@ -256,6 +307,7 @@ def lier_boite_exemplaire(request, exemplaire_id):
         "boites": boites,
         # boîtes possibles avec le moteur du véhicule (sinon toutes celles du modèle)
         "compatibles": _avec_libelles(_boites_avec_moteur(exemplaire, compatibles), "boite"),
+        **_contexte_liaison(exemplaire, "boite"),
         "title": _("Lier une boîte de vitesse à un véhicule"),
     })
 
@@ -478,14 +530,16 @@ def lier_moteur_exemplaire(request, exemplaire_id):
             messages.success(request, _("Le moteur a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation})
 
 
-            return redirect("voiture_exemplaire:lier_moteur_exemplaire", exemplaire_id=exemplaire.id)
+            return _etape_suivante(exemplaire, "moteur")
         else:
             messages.error(request, _("Veuillez sélectionner un moteur à lier."))
 
     return render(request, "voiture_exemplaire/lier_moteur.html", {
         "exemplaire": exemplaire,
         "moteurs": moteurs,
-        "compatibles": _avec_libelles(compatibles, "moteur"),
+        # moteurs possibles pour la marque et le modèle du véhicule (variante, sinon sa génération)
+        "compatibles": _avec_libelles(_moteurs_du_modele(exemplaire, compatibles), "moteur"),
+        **_contexte_liaison(exemplaire, "moteur"),
         "title": _("Lier un moteur à un véhicule"),
     })
 
@@ -509,7 +563,7 @@ def lier_embrayage_exemplaire(request, exemplaire_id):
             messages.success(request, _("L'embrayage a été lié au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.") % {"voiture_marque": exemplaire.voiture_marque, "immatriculation": exemplaire.immatriculation})
 
 
-            return redirect("voiture_exemplaire:lier_embrayage_exemplaire", exemplaire_id=exemplaire.id)
+            return _etape_suivante(exemplaire, "embrayage")
         else:
             messages.error(request, _("Veuillez sélectionner un embrayage à lier."))
 
@@ -518,6 +572,7 @@ def lier_embrayage_exemplaire(request, exemplaire_id):
         "embrayages": embrayages,
         # embrayages possibles avec la boîte et le moteur du véhicule
         "compatibles": _avec_libelles(_embrayages_avec_boite(exemplaire, compatibles), "embrayage"),
+        **_contexte_liaison(exemplaire, "embrayage"),
         "title": _("Lier un embrayage à un véhicule"),
     })
 
@@ -1601,5 +1656,17 @@ def catalogue_composants(request, exemplaire_id, type_composant):
         if v is None or v == "":
             break
         valeurs.append(v)
-    qs = queryset_base(request, exemplaire, type_composant, cfg)
-    return JsonResponse(cascade(qs, cfg, valeurs))
+    tout = request.GET.get("tout") == "1"
+    qs = queryset_base(request, exemplaire, type_composant, cfg, tout=tout)
+    res = cascade(qs, cfg, valeurs)
+    res["filtre"] = [] if tout else _libelle_filtre(exemplaire, type_composant, cfg)
+    return JsonResponse(res)
+
+
+def _libelle_filtre(exemplaire, type_composant, cfg):
+    """Critères appliqués à la recherche (constructeur, modèle, moteur, boîte) pour l'afficher."""
+    from .catalogue import filtre_vehicule
+    if type_composant.startswith("pneus_"):
+        return []
+    deja = getattr(exemplaire, cfg["relation"]).values_list("pk", flat=True)
+    return filtre_vehicule(exemplaire, type_composant, cfg["modele"].objects.exclude(pk__in=list(deja)))[1]

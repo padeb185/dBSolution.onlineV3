@@ -26,7 +26,13 @@ Paramètres : champ (nom du champ POST), type (clé du catalogue), compatibles, 
         <summary class="font-semibold cursor-pointer">
             {% if compatibles %}{% trans "Chercher un autre composant dans le catalogue" %}{% else %}{% trans "Chercher dans le catalogue" %}{% endif %}
         </summary>
-        <p class="text-xs text-gray-500 mt-2 mb-3">{% trans "Choisissez critère par critère ; les composants s'affichent dès que la sélection est assez précise." %}</p>
+        <p class="text-xs text-gray-500 mt-2 mb-1">{% trans "Choisissez critère par critère ; les composants s'affichent dès que la sélection est assez précise." %}</p>
+        <div class="cascade-filtre text-xs mb-3 hidden" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="cascade-filtre-texte text-blue-800"></span>
+            <label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer">
+                <input type="checkbox" class="cascade-tout"> {% trans "Tout le catalogue" %}
+            </label>
+        </div>
         <div class="cascade-niveaux"></div>
         <p class="cascade-info text-sm text-gray-600 mt-3"></p>
         <div class="cascade-items space-y-2 mt-3"></div>
@@ -47,7 +53,10 @@ Paramètres : champ (nom du champ POST), type (clé du catalogue), compatibles, 
         aucun: "{{ _('Aucun composant ne correspond.')|escapejs }}",
         erreur: "{{ _('Impossible de charger le catalogue.')|escapejs }}",
         charge: "{{ _('Chargement…')|escapejs }}",
+        filtre: "{{ _('Filtré sur le véhicule :')|escapejs }}",
     };
+    const zoneFiltre = racine.querySelector(".cascade-filtre");
+    const caseTout = racine.querySelector(".cascade-tout");
     let choix = [];
 
     function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
@@ -70,10 +79,17 @@ Paramètres : champ (nom du champ POST), type (clé du catalogue), compatibles, 
     function charger() {
         const params = new URLSearchParams();
         choix.forEach(function (v, i) { params.set("n" + i, v); });
+        if (caseTout && caseTout.checked) { params.set("tout", "1"); }
         info.textContent = T.charge;
         fetch(url + "?" + params.toString(), {headers: {"X-Requested-With": "XMLHttpRequest"}, credentials: "same-origin"})
             .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
             .then(function (d) {
+                // critères repris du véhicule (constructeur, modèle, moteur, boîte) ; décocher = tout le catalogue
+                if (zoneFiltre && (d.filtre && d.filtre.length || (caseTout && caseTout.checked))) {
+                    zoneFiltre.classList.remove("hidden");
+                    racine.querySelector(".cascade-filtre-texte").textContent =
+                        (caseTout && caseTout.checked) ? "" : T.filtre + " " + d.filtre.join(" › ");
+                }
                 // retirer les listes des niveaux suivants puis ajouter celle du niveau courant
                 Array.from(zoneNiveaux.children).slice(d.niveau).forEach(function (n) { n.remove(); });
                 if (d.options.length) {
@@ -96,6 +112,12 @@ Paramètres : champ (nom du champ POST), type (clé du catalogue), compatibles, 
                 afficherItems(d.items);
             })
             .catch(function () { info.textContent = T.erreur; });
+    }
+    if (caseTout) {
+        caseTout.addEventListener("change", function () {
+            choix = []; zoneNiveaux.innerHTML = ""; zoneItems.innerHTML = "";
+            charger();
+        });
     }
     charger();
 })();

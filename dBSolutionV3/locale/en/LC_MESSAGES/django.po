@@ -93433,6 +93433,33 @@ msgstr "Several possible clutches: choose the clutch below."
 msgid "lié automatiquement"
 msgstr "linked automatically"
 
+msgid "Repris du véhicule"
+msgstr "Taken from the vehicle"
+
+#, python-format
+msgid "Moteurs possibles pour %(modele)s"
+msgstr "Possible engines for %(modele)s"
+
+msgid "Boîtes possibles pour ce modèle (aucun moteur lié)"
+msgstr "Possible gearboxes for this model (no engine linked)"
+
+msgid "Embrayages possibles pour ce modèle (ni boîte ni moteur liés)"
+msgstr "Possible clutches for this model (no gearbox or engine linked)"
+
+#, python-format
+msgid "Boîtes possibles avec le moteur %(moteur)s"
+msgstr "Possible gearboxes with engine %(moteur)s"
+
+#, python-format
+msgid "Embrayages possibles avec %(composants)s"
+msgstr "Possible clutches with %(composants)s"
+
+msgid "Tout le catalogue"
+msgstr "Whole catalogue"
+
+msgid "Filtré sur le véhicule :"
+msgstr "Filtered on the vehicle:"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
