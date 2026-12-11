@@ -8,6 +8,8 @@ from django.db.models import Count
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
 
+from .autoscout import liens_autoscout
+
 
 def _mm_aaaa(mois, annee):
     if not annee:
@@ -28,9 +30,8 @@ def production(debut_mois, debut_annee, fin_mois, fin_annee):
 
 
 def lien_autoscout(marque, modele=""):
-    """Recherche AutoScout24 de la marque / du modèle (consultation, ouverte dans un nouvel onglet)."""
-    url = f"https://www.autoscout24.be/fr/lst/{slugify(marque)}"
-    return f"{url}/{slugify(modele)}" if modele else url
+    """Recherche AutoScout24 de la marque / du modèle sur le site du pays du tenant (premier lien)."""
+    return liens_autoscout(marque, modele)[0]["url"]
 
 
 def arborescence(marque, modeles):
@@ -41,7 +42,8 @@ def arborescence(marque, modeles):
         mod = arbre.setdefault(m.nom_modele.strip().lower(), {
             "nom": m.nom_modele, "ancre": f"modele-{slugify(m.nom_modele) or m.pk}", "phases": OrderedDict(),
             "nb_vehicules": 0, "nb_variantes": 0, "reference": m,
-            "autoscout": lien_autoscout(marque.nom_marque, m.nom_modele)})
+            "autoscout": lien_autoscout(marque.nom_marque, m.nom_modele),
+            "autoscouts": liens_autoscout(marque.nom_marque, m.nom_modele)})
         cle = ((m.generation or "").strip(), (m.phase or "").strip())
         ph = mod["phases"].setdefault(cle, {
             "generation": cle[0], "phase": cle[1], "variantes": [], "nb_vehicules": 0, "reference": m,

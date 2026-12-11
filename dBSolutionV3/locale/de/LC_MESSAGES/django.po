@@ -93829,6 +93829,17 @@ msgid_plural "%(n)s fiches de main-d'œuvre"
 msgstr[0] "%(n)s Arbeitszeitblatt"
 msgstr[1] "%(n)s Arbeitszeitblätter"
 
+msgid "AutoScout24 Europe"
+msgstr "AutoScout24 Europa"
+
+msgid "Annonces de ce modèle"
+msgstr "Anzeigen für dieses Modell"
+
+msgid ""
+"Recherche limitée aux années de production du modèle (première "
+"immatriculation)."
+msgstr "Suche auf die Baujahre des Modells begrenzt (Erstzulassung)."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -91,6 +91,19 @@
         </div>
     </div>
 
+    <!-- Annonces AutoScout24 (pays du tenant, Europe pour un pays européen) -->
+    {% if autoscouts %}
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Annonces de ce modèle" %}</h2>
+        <div class="flex flex-wrap gap-2">
+            {% for l in autoscouts %}
+            <a href="{{ l.url }}" target="_blank" rel="noopener" class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded font-semibold">{{ l.libelle }} ↗</a>
+            {% endfor %}
+        </div>
+        {% if voiture_modele.annee_debut %}<p class="text-xs text-gray-500 mt-2">{% trans "Recherche limitée aux années de production du modèle (première immatriculation)." %}</p>{% endif %}
+    </div>
+    {% endif %}
+
     <div  class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <a href="{% url 'voiture_modele:modifier_voiture_modele' voiture_modele.id %}" class="block w-full">
             <button type="button"

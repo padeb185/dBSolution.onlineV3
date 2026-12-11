@@ -200,7 +200,14 @@
         <tr>
             <td class="border px-3 py-2 text-center">{{ m.date_intervention|date:"d/m/Y" }}</td>
             <td class="border px-3 py-2">{{ m.get_type_maintenance_display|default:"—" }}</td>
-            <td class="border px-3 py-2">{% if m.voiture_exemplaire %}{{ m.voiture_exemplaire.voiture_marque }} {{ m.voiture_exemplaire.voiture_modele }} · {{ m.immatriculation }}{% else %}{{ m.immatriculation }}{% endif %}</td>
+            <td class="border px-3 py-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    {% if m.voiture_exemplaire %}<span>{{ m.voiture_exemplaire.voiture_marque }} {{ m.voiture_exemplaire.voiture_modele }}</span>{% endif %}
+                    {% if m.immatriculation or m.voiture_exemplaire.immatriculation %}
+                    {% include "maintenance/partials/plaque.html" with exemplaire=m.voiture_exemplaire immat_plaque=m.immatriculation taille="petite" %}
+                    {% endif %}
+                </div>
+            </td>
             <td class="border px-3 py-2 text-center"><a class="text-blue-700 hover:underline" href="{% url 'maintenance:maintenance_detail' maintenance_id=m.id %}">{% trans "Voir" %}</a></td>
         </tr>
         {% endfor %}

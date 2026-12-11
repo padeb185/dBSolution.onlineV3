@@ -93701,6 +93701,19 @@ msgid_plural "%(n)s fiches de main-d'œuvre"
 msgstr[0] "%(n)s scheda di manodopera"
 msgstr[1] "%(n)s schede di manodopera"
 
+msgid "AutoScout24 Europe"
+msgstr "AutoScout24 Europa"
+
+msgid "Annonces de ce modèle"
+msgstr "Annunci di questo modello"
+
+msgid ""
+"Recherche limitée aux années de production du modèle (première "
+"immatriculation)."
+msgstr ""
+"Ricerca limitata agli anni di produzione del modello (prima "
+"immatricolazione)."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

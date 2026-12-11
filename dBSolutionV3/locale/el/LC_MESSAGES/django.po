@@ -93784,6 +93784,18 @@ msgid_plural "%(n)s fiches de main-d'œuvre"
 msgstr[0] "%(n)s δελτίο εργασίας"
 msgstr[1] "%(n)s δελτία εργασίας"
 
+msgid "AutoScout24 Europe"
+msgstr "AutoScout24 Ευρώπη"
+
+msgid "Annonces de ce modèle"
+msgstr "Αγγελίες για αυτό το μοντέλο"
+
+msgid ""
+"Recherche limitée aux années de production du modèle (première "
+"immatriculation)."
+msgstr ""
+"Αναζήτηση περιορισμένη στα έτη παραγωγής του μοντέλου (πρώτη ταξινόμηση)."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -33,6 +33,12 @@ class VoitureModeleListView(LoginRequiredMixin, ListView):
 
 
 
+def _liens_autoscout_modele(m):
+    from .autoscout import liens_autoscout
+    fin = m.annee_fin or None
+    return liens_autoscout(str(m.voiture_marque.nom_marque), m.nom_modele, annee_debut=m.annee_debut, annee_fin=fin)
+
+
 @login_required
 def voiture_modele_detail(request, voiture_modele_id):
     voiture_modele = get_object_or_404(VoitureModele, id=voiture_modele_id)
@@ -43,7 +49,8 @@ def voiture_modele_detail(request, voiture_modele_id):
         "voiture_modele/voiture_modele_detail.html",
         {
             "voiture_modele": voiture_modele,
-
+            # Annonces AutoScout24 du modèle, limitées à ses années de production
+            "autoscouts": _liens_autoscout_modele(voiture_modele),
         },
     )
 

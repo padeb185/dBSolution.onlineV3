@@ -90497,6 +90497,19 @@ msgid_plural "%(n)s fiches de main-d'œuvre"
 msgstr[0] "%(n)s fiche de main-d'œuvre"
 msgstr[1] "%(n)s fiches de main-d'œuvre"
 
+msgid "AutoScout24 Europe"
+msgstr "AutoScout24 Europe"
+
+msgid "Annonces de ce modèle"
+msgstr "Annonces de ce modèle"
+
+msgid ""
+"Recherche limitée aux années de production du modèle (première "
+"immatriculation)."
+msgstr ""
+"Recherche limitée aux années de production du modèle (première "
+"immatriculation)."
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 
