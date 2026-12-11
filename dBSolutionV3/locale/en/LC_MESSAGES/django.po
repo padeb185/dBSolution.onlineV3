@@ -93377,6 +93377,12 @@ msgid ""
 "immatriculation)."
 msgstr "Search limited to the model's production years (first registration)."
 
+msgid "Première utilisation : téléchargement du module de lecture… {p} %%"
+msgstr "First use: downloading the reading module… {p} %%"
+
+msgid "Lecture du texte… {p} %%"
+msgstr "Reading the text… {p} %%"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -2,11 +2,11 @@
 {% comment %}
 Bloc « photo du ticket / de la pompe » : type = "fuel" ou "recharge".
 {% endcomment %}
-{% trans "Lu :" as t_lu %}{% trans "Vérifiez les valeurs avant d'enregistrer." as t_verifier %}{% trans "Lecture de la photo…" as t_lecture %}{% trans "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…" as t_locale %}{% trans "Lecture impossible : réessayez avec une photo plus nette." as t_erreur %}{% trans "Aucune valeur reconnue sur la photo." as t_rien %}
+{% trans "Lu :" as t_lu %}{% trans "Vérifiez les valeurs avant d'enregistrer." as t_verifier %}{% trans "Lecture de la photo…" as t_lecture %}{% trans "Lecture de la photo dans le navigateur (la première fois, le chargement peut prendre quelques secondes)…" as t_locale %}{% trans "Lecture impossible : réessayez avec une photo plus nette." as t_erreur %}{% trans "Aucune valeur reconnue sur la photo." as t_rien %}{% trans "Première utilisation : téléchargement du module de lecture… {p} %" as t_telechargement %}{% trans "Lecture du texte… {p} %" as t_lecture_texte %}
 <div class="lecture-ticket" style="grid-column:1/-1;border:2px dashed #93c5fd;background:#eff6ff;border-radius:8px;padding:12px 14px;margin-bottom:8px"
      data-url="{% url 'fuel:lire_ticket' %}" data-type="{{ type }}"
      data-champs='{% if type == "recharge" %}{"quantite": "id_kW", "prix_total": "id_prix_recharge", "date": "id_date_recharge", "station": "id_nom_station"}{% else %}{"quantite": "id_litres", "prix_total": "id_prix_refuelling", "date": "id_date", "carburant": "id_type_carburant", "station": "id_nom_station"}{% endif %}'
-     data-textes='{"lu": "{{ t_lu|escapejs }}", "verifier": "{{ t_verifier|escapejs }}", "lecture": "{{ t_lecture|escapejs }}", "lecture_locale": "{{ t_locale|escapejs }}", "erreur": "{{ t_erreur|escapejs }}", "rien": "{{ t_rien|escapejs }}"}'>
+     data-textes='{"lu": "{{ t_lu|escapejs }}", "verifier": "{{ t_verifier|escapejs }}", "lecture": "{{ t_lecture|escapejs }}", "lecture_locale": "{{ t_locale|escapejs }}", "erreur": "{{ t_erreur|escapejs }}", "rien": "{{ t_rien|escapejs }}", "telechargement": "{{ t_telechargement|escapejs }}", "lecture_texte": "{{ t_lecture_texte|escapejs }}"}'>
     <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:#1d4ed8">
         <img src="{% static 'icons/pompe-a-essence.png' %}" alt="" style="width:32px;height:32px">
         {% if type == "recharge" %}{% trans "Photo du ticket ou de l'écran de la borne de recharge" %}{% else %}{% trans "Photo du ticket ou de l'afficheur de la pompe" %}{% endif %}
@@ -14,4 +14,4 @@ Bloc « photo du ticket / de la pompe » : type = "fuel" ou "recharge".
     </label>
     <p class="lecture-etat" style="font-size:13px;margin-top:6px;color:#374151">{% trans "Les valeurs lues (quantité, prix, date, station) remplissent le formulaire ; vous pouvez les corriger." %}</p>
 </div>
-<script src="{% static 'js/lecture_ticket.js' %}?v=1"></script>
+<script src="{% static 'js/lecture_ticket.js' %}?v=2"></script>

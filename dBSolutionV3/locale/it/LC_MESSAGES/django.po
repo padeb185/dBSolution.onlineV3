@@ -93714,6 +93714,12 @@ msgstr ""
 "Ricerca limitata agli anni di produzione del modello (prima "
 "immatricolazione)."
 
+msgid "Première utilisation : téléchargement du module de lecture… {p} %%"
+msgstr "Primo utilizzo: download del modulo di lettura… {p} %%"
+
+msgid "Lecture du texte… {p} %%"
+msgstr "Lettura del testo… {p} %%"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -90510,6 +90510,12 @@ msgstr ""
 "Recherche limitée aux années de production du modèle (première "
 "immatriculation)."
 
+msgid "Première utilisation : téléchargement du module de lecture… {p} %%"
+msgstr "Première utilisation : téléchargement du module de lecture… {p} %%"
+
+msgid "Lecture du texte… {p} %%"
+msgstr "Lecture du texte… {p} %%"
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

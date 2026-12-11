@@ -93796,6 +93796,12 @@ msgid ""
 msgstr ""
 "Αναζήτηση περιορισμένη στα έτη παραγωγής του μοντέλου (πρώτη ταξινόμηση)."
 
+msgid "Première utilisation : téléchargement du module de lecture… {p} %%"
+msgstr "Πρώτη χρήση: λήψη της μονάδας ανάγνωσης… {p} %%"
+
+msgid "Lecture du texte… {p} %%"
+msgstr "Ανάγνωση κειμένου… {p} %%"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

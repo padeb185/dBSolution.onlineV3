@@ -93840,6 +93840,12 @@ msgid ""
 "immatriculation)."
 msgstr "Suche auf die Baujahre des Modells begrenzt (Erstzulassung)."
 
+msgid "Première utilisation : téléchargement du module de lecture… {p} %%"
+msgstr "Erste Nutzung: Lesemodul wird heruntergeladen… {p} %%"
+
+msgid "Lecture du texte… {p} %%"
+msgstr "Text wird gelesen… {p} %%"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

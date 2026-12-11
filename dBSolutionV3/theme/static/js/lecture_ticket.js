@@ -6,7 +6,9 @@
 (function () {
     "use strict";
     var TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    var LANGUES = {fr: "fra+eng", nl: "nld+eng", de: "deu+eng", it: "ita+eng", es: "spa+eng", el: "ell+eng", en: "eng"};
+    // Une seule langue (deux fois moins à télécharger et lecture plus rapide) ; grec + anglais pour les lettres latines
+    var LANGUES = {fr: "fra", nl: "nld", de: "deu", it: "ita", es: "spa", el: "ell+eng", en: "eng"};
+    var travailleur = null;   // moteur Tesseract gardé en mémoire : la 2e photo est lue sans rechargement
 
     function chargerTesseract() {
         return new Promise(function (ok, ko) {
@@ -17,15 +19,31 @@
         });
     }
 
-    // Photo réduite (1600 px max, JPEG) : envoi rapide et sous la limite de l'API
-    function reduire(fichier) {
+    // Moteur de lecture préparé une seule fois (téléchargement mis en cache par le navigateur)
+    function preparerTravailleur(langue, progression) {
+        if (!travailleur) {
+            travailleur = chargerTesseract().then(function (Tesseract) {
+                return Tesseract.createWorker(LANGUES[langue] || "eng", 1, {
+                    logger: function (m) { if (progression.actif) { progression.actif(m); } }
+                });
+            });
+            travailleur.catch(function () { travailleur = null; });
+        }
+        return travailleur;
+    }
+
+    // Photo réduite (1600 px max, JPEG) : envoi rapide et sous la limite de l'API ;
+    // niveaux de gris pour la lecture dans le navigateur (plus rapide et plus net)
+    function reduire(fichier, gris) {
         return new Promise(function (ok) {
             var img = new Image();
             img.onload = function () {
                 var r = Math.min(1, 1600 / Math.max(img.width, img.height));
                 var c = document.createElement("canvas");
                 c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-                c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+                var ctx = c.getContext("2d");
+                if (gris) { ctx.filter = "grayscale(1) contrast(1.4)"; }
+                ctx.drawImage(img, 0, 0, c.width, c.height);
                 c.toBlob(function (b) { ok(b || fichier); }, "image/jpeg", 0.88);
                 URL.revokeObjectURL(img.src);
             };
@@ -62,6 +80,19 @@
         var langue = (document.documentElement.lang || "fr").slice(0, 2);
         var nf = function (v, d) { return Number(v).toLocaleString(langue, {minimumFractionDigits: d, maximumFractionDigits: d}); };
         function message(txt, couleur) { etat.textContent = txt; etat.style.color = couleur || "#374151"; }
+        var progression = {actif: null};
+        var infoServeur = null;
+        function info() {
+            if (!infoServeur) {
+                infoServeur = fetch(bloc.dataset.url, {credentials: "same-origin"}).then(function (r) { return r.json(); });
+                infoServeur.catch(function () { infoServeur = null; });
+            }
+            return infoServeur;
+        }
+        // Dès que l'utilisateur touche le bouton photo : le moteur se télécharge pendant qu'il prend la photo
+        bloc.querySelector("label").addEventListener("pointerdown", function () {
+            info().then(function (i) { if (!i.claude) { preparerTravailleur(langue, progression); } }).catch(function () {});
+        }, {once: true});
 
         function envoyer(donnees) {
             donnees.append("type", bloc.dataset.type);
@@ -88,7 +119,7 @@
             var fichier = input.files && input.files[0];
             if (!fichier) { return; }
             message(T.lecture);
-            fetch(bloc.dataset.url, {credentials: "same-origin"}).then(function (r) { return r.json(); })
+            info()
                 .then(function (info) {
                     if (info.claude) {
                         return reduire(fichier).then(function (img) {
@@ -97,12 +128,19 @@
                         });
                     }
                     message(T.lecture_locale);
-                    return chargerTesseract().then(function (Tesseract) {
-                        return Tesseract.recognize(fichier, LANGUES[langue] || "eng");
-                    }).then(function (r) {
+                    progression.actif = function (m) {
+                        var p = Math.round((m.progress || 0) * 100);
+                        if (m.status === "recognizing text") { message((T.lecture_texte || T.lecture).replace("{p}", p)); }
+                        else if (/load|download/i.test(m.status || "") && p > 0 && p < 100) {
+                            message((T.telechargement || T.lecture_locale).replace("{p}", p));
+                        }
+                    };
+                    return Promise.all([preparerTravailleur(langue, progression), reduire(fichier, true)])
+                        .then(function (res) { return res[0].recognize(res[1]); })
+                        .then(function (r) {
                         var d = new FormData(); d.append("texte", (r && r.data && r.data.text) || "");
                         return envoyer(d);
-                    });
+                        });
                 })
                 .then(appliquer)
                 .catch(function () { message(T.erreur, "#b91c1c"); })

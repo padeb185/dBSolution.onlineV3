@@ -93781,6 +93781,12 @@ msgstr ""
 "Zoekopdracht beperkt tot de productiejaren van het model (eerste "
 "inschrijving)."
 
+msgid "Première utilisation : téléchargement du module de lecture… {p} %%"
+msgstr "Eerste gebruik: leesmodule downloaden… {p} %%"
+
+msgid "Lecture du texte… {p} %%"
+msgstr "Tekst lezen… {p} %%"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
