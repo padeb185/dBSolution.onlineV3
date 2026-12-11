@@ -109,18 +109,22 @@ def rapport_cout_main_oeuvre(societe, annee, mois=None, trimestre=None):
         l["heures_estimees"] = l["heures_estimees"] or estime
 
     # Heures imputées sur les interventions (fiches main-d'œuvre) de la période
-    mo = (
+    # (mode multi-mécaniciens : chaque intervenant reçoit son temps et sa part du facturable)
+    from django.db.models import Q
+    from maindoeuvre.statistiques import parts_main_oeuvre
+    ids = list(lignes)
+    fiches = (
         MainDoeuvre.objects
-        .filter(utilisateur_id__in=list(lignes), date__year=annee, date__month__in=liste_mois)
-        .values("utilisateur_id", "temps_minutes", "taux_horaire")
+        .filter(Q(utilisateur_id__in=ids) | Q(intervenants__utilisateur_id__in=ids),
+                date__year=annee, date__month__in=liste_mois)
+        .distinct().prefetch_related("intervenants__utilisateur")
     )
-    for m in mo:
-        l = lignes.get(m["utilisateur_id"])
+    for part in parts_main_oeuvre(fiches):
+        l = lignes.get(part.utilisateur_id)
         if not l:
             continue
-        h = Decimal(m["temps_minutes"] or 0) / Decimal("60")
-        l["heures_imputees"] += h
-        l["facturable"] += h * Decimal(m["taux_horaire"] or 0)
+        l["heures_imputees"] += Decimal(part.temps_minutes or 0) / Decimal("60")
+        l["facturable"] += part.cout_total
 
     def finaliser(l):
         l["cout"] = r2(l["cout"])

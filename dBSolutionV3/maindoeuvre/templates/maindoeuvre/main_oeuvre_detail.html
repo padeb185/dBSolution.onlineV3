@@ -63,7 +63,7 @@
             </p>
 
             <p>
-                <strong>{% trans "Technicien" %} :</strong>
+                <strong>{% if maindoeuvre.multi_mecaniciens %}{% trans "Fiche créée par" %}{% else %}{% trans "Technicien" %}{% endif %} :</strong>
                 {{ maindoeuvre.utilisateur }}
             </p>
         </div>
@@ -88,6 +88,36 @@
                 <strong>{% trans "Coût interne" %} :</strong>
                 {{ maindoeuvre.cout_interne_display }}
             </p>
+
+            {% if maindoeuvre.multi_mecaniciens %}
+            <h3 class="font-semibold mt-4 mb-2">{% trans "Mécaniciens (mode multi-mécaniciens)" %}</h3>
+            <table class="min-w-full text-sm border">
+                <thead class="bg-gray-100"><tr>
+                    <th class="border px-2 py-1 text-left">{% trans "Mécanicien" %}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Rôle" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Temps" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Coût interne" %}</th>
+                </tr></thead>
+                <tbody>
+                {% for i in maindoeuvre.liste_intervenants %}
+                <tr>
+                    <td class="border px-2 py-1">{{ i.nom }}</td>
+                    <td class="border px-2 py-1">{{ i.get_role_display }}</td>
+                    <td class="border px-2 py-1 text-right">{{ i.temps_display }}</td>
+                    <td class="border px-2 py-1 text-right">{{ i.cout_interne|floatformat:"2g" }} €</td>
+                </tr>
+                {% endfor %}
+                <tr class="font-semibold bg-gray-50">
+                    <td class="border px-2 py-1" colspan="2">{% trans "Total" %}</td>
+                    <td class="border px-2 py-1 text-right">{{ maindoeuvre.temps_travaille_display }}</td>
+                    <td class="border px-2 py-1 text-right">{{ maindoeuvre.cout_interne|floatformat:"2g" }} €</td>
+                </tr>
+                </tbody>
+            </table>
+            {% if maindoeuvre.temps_travaille_minutes != maindoeuvre.temps_minutes %}
+            <p class="text-sm text-orange-700 mt-1">{% blocktrans with f=maindoeuvre.temps_display t=maindoeuvre.temps_travaille_display %}Temps facturé ({{ f }}) différent du temps cumulé des mécaniciens ({{ t }}).{% endblocktrans %}</p>
+            {% endif %}
+            {% endif %}
 
             <p>
                 <strong>{% trans "Remarques" %} :</strong>

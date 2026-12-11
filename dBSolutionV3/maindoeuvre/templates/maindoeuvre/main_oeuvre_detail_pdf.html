@@ -326,6 +326,13 @@
                 {{ maindoeuvre.cout_interne_display }}
             </p>
 
+            {% if maindoeuvre.multi_mecaniciens %}
+            <p>
+                <strong>{% trans "Mécaniciens" %} :</strong>
+                {% for i in maindoeuvre.liste_intervenants %}{{ i.nom }} – {{ i.get_role_display|lower }} – {{ i.temps_display }}{% if not forloop.last %} ; {% endif %}{% endfor %}
+            </p>
+            {% endif %}
+
 
 
     </div>

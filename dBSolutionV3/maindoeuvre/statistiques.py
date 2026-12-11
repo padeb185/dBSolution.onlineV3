@@ -60,6 +60,24 @@ def _q_technicien(uid):
     return q
 
 
+def parts_main_oeuvre(mains, utilisateur_id=None):
+    """
+    Mode multi-mécaniciens : chaque fiche est répartie entre ses intervenants (temps, facturé au prorata,
+    coût de revient de chacun). Sans intervenant : la fiche entière revient à son technicien.
+    """
+    from types import SimpleNamespace
+    res = []
+    for mo in mains:
+        for p in mo.parts():
+            if utilisateur_id is not None and str(p["utilisateur_id"]) != str(utilisateur_id):
+                continue
+            res.append(SimpleNamespace(
+                temps_minutes=p["minutes"], cout_total=p["facture"],
+                cout_interne=p["cout"] if p["cout"] is not None else mo.cout_interne,
+                voiture_exemplaire_id=mo.voiture_exemplaire_id, utilisateur_id=p["utilisateur_id"], date=mo.date))
+    return res
+
+
 def _techniciens(m):
     return {getattr(m, c) for c in CHAMPS_TECHNICIEN if getattr(m, c)}
 
@@ -99,10 +117,14 @@ def statistiques(societe, per, utilisateur=None, avec_couts=False):
         mo_qs = mo_qs.filter(date__date__range=(per["debut"], per["fin"]))
     if utilisateur is not None:
         maint_qs = maint_qs.filter(_q_technicien(utilisateur.pk))
-        mo_qs = mo_qs.filter(utilisateur=utilisateur)
+        mo_qs = mo_qs.filter(Q(utilisateur=utilisateur, intervenants__isnull=True)
+                             | Q(intervenants__utilisateur=utilisateur)).distinct()
     maintenances = list(maint_qs.distinct().select_related(
         "voiture_exemplaire", "voiture_exemplaire__voiture_marque", "voiture_exemplaire__voiture_modele"))
-    mains = list(mo_qs.select_related("utilisateur", "voiture_exemplaire"))
+    mains = list(mo_qs.select_related("utilisateur", "voiture_exemplaire").prefetch_related("intervenants__utilisateur"))
+    if utilisateur is not None:
+        # Mode multi-mécaniciens : seule la part du mécanicien
+        mains = parts_main_oeuvre(mains, utilisateur.pk)
 
     res = {"totaux": _cumul(maintenances, mains, avec_couts)}
 
@@ -129,8 +151,12 @@ def statistiques(societe, per, utilisateur=None, avec_couts=False):
                                               date__year=per["annee"])
         if utilisateur is not None:
             maint_annee = maint_annee.filter(_q_technicien(utilisateur.pk))
-            mo_annee = mo_annee.filter(utilisateur=utilisateur)
-        maint_serie, mo_serie = list(maint_annee.distinct()), list(mo_annee)
+            mo_annee = mo_annee.filter(Q(utilisateur=utilisateur, intervenants__isnull=True)
+                                       | Q(intervenants__utilisateur=utilisateur)).distinct()
+        maint_serie = list(maint_annee.distinct())
+        mo_serie = list(mo_annee.prefetch_related("intervenants__utilisateur"))
+        if utilisateur is not None:
+            mo_serie = parts_main_oeuvre(mo_serie, utilisateur.pk)
     else:
         maint_serie, mo_serie = maintenances, mains
     for m in maint_serie:
@@ -152,9 +178,9 @@ def statistiques(societe, per, utilisateur=None, avec_couts=False):
         for m in maintenances:
             for uid in _techniciens(m):
                 par.setdefault(uid, {"maint": [], "mo": []})["maint"].append(m)
-        for mo in mains:
-            if mo.utilisateur_id:
-                par.setdefault(mo.utilisateur_id, {"maint": [], "mo": []})["mo"].append(mo)
+        for part in parts_main_oeuvre(mains):
+            if part.utilisateur_id:
+                par.setdefault(part.utilisateur_id, {"maint": [], "mo": []})["mo"].append(part)
         users = {u.pk: u for u in Utilisateur.objects.filter(pk__in=list(par))}
         total_h = res["totaux"]["heures"]
         lignes = []

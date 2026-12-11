@@ -136,7 +136,10 @@ class MainDoeuvre(models.Model):
         if not self.pk:
             return []
         if not hasattr(self, "_intervenants_cache"):
-            self._intervenants_cache = list(self.intervenants.select_related("utilisateur").all())
+            if "intervenants" in getattr(self, "_prefetched_objects_cache", {}):
+                self._intervenants_cache = list(self.intervenants.all())
+            else:
+                self._intervenants_cache = list(self.intervenants.select_related("utilisateur").all())
             for i in self._intervenants_cache:
                 i.main_oeuvre = self
         return self._intervenants_cache
