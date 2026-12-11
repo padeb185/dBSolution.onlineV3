@@ -233,6 +233,14 @@
         <div class="text-lg font-bold">{{ global.conso_moyenne|floatformat:"2g" }}</div>
         {% if methode_conso %}<div class="text-xs text-green-800 mt-1">{% blocktrans count n=recharges_100 %}Recharge à 100 % en recharge à 100 % ({{ n }} recharge à 100 %){% plural %}Recharge à 100 % en recharge à 100 % ({{ n }} recharges à 100 %){% endblocktrans %}</div>{% endif %}
     </div>
+    <!-- Depuis l'achat -->
+    {% if conso_achat %}
+    <div class="bg-blue-100 p-2 rounded w-56">
+        <div class="text-xs text-gray-500">{% trans "Moyenne estimée depuis l'achat" %} (kWh/100 km)</div>
+        <div class="text-lg font-bold">{{ conso_achat.conso|floatformat:"2g" }}</div>
+        <div class="text-xs text-blue-800 mt-1">{% blocktrans with q=conso_achat.quantite|floatformat:"0g" km=conso_achat.km|floatformat:"0g" %}{{ q }} kWh sur {{ km }} km{% endblocktrans %}{% if conso_achat.depuis %} · {% trans "depuis le" %} {{ conso_achat.depuis|date:"d/m/Y" }}{% endif %}</div>
+    </div>
+    {% endif %}
 
 
         <!-- Par mois -->

@@ -93604,6 +93604,124 @@ msgstr "Compatibles con el modelo del vehículo"
 msgid "Même dimension que les pneus actuels"
 msgstr "Misma medida que los neumáticos actuales"
 
+msgid "Moyenne estimée depuis l'achat"
+msgstr "Media estimada desde la compra"
+
+#, python-format
+msgid "%(q)s L sur %(km)s km"
+msgstr "%(q)s L en %(km)s km"
+
+#, python-format
+msgid "%(q)s kWh sur %(km)s km"
+msgstr "%(q)s kWh en %(km)s km"
+
+msgid "depuis le"
+msgstr "desde el"
+
+msgid "Moyennes estimées depuis l'achat"
+msgstr "Medias estimadas desde la compra"
+
+#, python-format
+msgid "Sur %(km)s km parcourus depuis l'achat."
+msgstr "En %(km)s km recorridos desde la compra."
+
+msgid "Consommation"
+msgstr "Consumo"
+
+msgid "Consommation électrique"
+msgstr "Consumo eléctrico"
+
+msgid "Total entretien et réparations"
+msgstr "Total mantenimiento y reparaciones"
+
+msgid ""
+"Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres "
+"parcourus depuis l'achat."
+msgstr ""
+"Importes sin IVA. Estimación: total gastado desde la compra ÷ kilómetros "
+"recorridos desde la compra."
+
+msgid "Coût au km détaillé"
+msgstr "Coste por km detallado"
+
+msgid "Statistiques des mécaniciens"
+msgstr "Estadísticas de los mecánicos"
+
+msgid "Statistiques du mécanicien"
+msgstr "Estadísticas del mecánico"
+
+msgid "Tous les mécaniciens"
+msgstr "Todos los mecánicos"
+
+msgid "Tout"
+msgstr "Todo"
+
+msgid "Main-d'œuvre facturée"
+msgstr "Mano de obra facturada"
+
+msgid "Taux horaire moyen"
+msgstr "Tarifa horaria media"
+
+msgid "Temps moyen par intervention"
+msgstr "Tiempo medio por intervención"
+
+msgid "Coût de revient"
+msgstr "Coste de producción"
+
+msgid "Heures et interventions par mois"
+msgstr "Horas e intervenciones por mes"
+
+msgid "Par mécanicien"
+msgstr "Por mecánico"
+
+msgid "Part des heures"
+msgstr "Parte de las horas"
+
+msgid "Taux moyen"
+msgstr "Tarifa media"
+
+msgid "Aucune intervention ni main-d'œuvre sur la période."
+msgstr "Ninguna intervención ni mano de obra en el periodo."
+
+msgid "Types d'intervention les plus fréquents"
+msgstr "Tipos de intervención más frecuentes"
+
+msgid "Aucune intervention sur la période."
+msgstr "Ninguna intervención en el periodo."
+
+msgid "Dernières interventions"
+msgstr "Últimas intervenciones"
+
+msgid ""
+"Interventions : maintenances où la personne figure comme mécanicien, chef "
+"mécanicien, apprenti ou technicien. Heures et montants : fiches de "
+"main-d'œuvre."
+msgstr ""
+"Intervenciones: mantenimientos en los que la persona figura como mecánico, "
+"jefe de mecánicos, aprendiz o técnico. Horas e importes: fichas de mano de "
+"obra."
+
+msgid ""
+"Coût de revient : salaire total employeur / heures prestées (paie du mois)."
+msgstr ""
+"Coste de producción: coste total del empleador ÷ horas trabajadas (nómina "
+"del mes)."
+
+msgid "Mes interventions et mes heures"
+msgstr "Mis intervenciones y mis horas"
+
+msgid "Statistiques mécaniciens"
+msgstr "Estadísticas mecánicos"
+
+msgid "Tous les mécaniciens et détail par mécanicien"
+msgstr "Todos los mecánicos y detalle por mecánico"
+
+#, python-format
+msgid "%(n)s fiche de main-d'œuvre"
+msgid_plural "%(n)s fiches de main-d'œuvre"
+msgstr[0] "%(n)s ficha de mano de obra"
+msgstr[1] "%(n)s fichas de mano de obra"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

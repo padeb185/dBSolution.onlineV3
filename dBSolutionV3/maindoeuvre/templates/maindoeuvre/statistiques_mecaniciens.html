@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if voit_tout and not mecanicien %}{% trans "Statistiques des mécaniciens" %}{% elif voit_tout %}{% trans "Statistiques du mécanicien" %}{% else %}{% trans "Mes statistiques" %}{% endif %}{% endblock %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6 flex items-center">
+    <img src="{% if voit_tout %}{% static 'icons/stats.png' %}{% else %}{% static 'icons/mes_statistiques.png' %}{% endif %}" alt="{% trans 'Statistiques' %}"
+         style="width:60px; height:60px; margin-right:10px;">
+    {% if voit_tout and not mecanicien %}{% trans "Statistiques des mécaniciens" %}{% elif voit_tout %}{% trans "Statistiques du mécanicien" %}{% else %}{% trans "Mes statistiques" %}{% endif %}
+</h1>
+{% if mecanicien %}
+<p class="mb-4 text-gray-700">
+    {% trans "Mécanicien" %} : <span class="font-semibold">{{ mecanicien.prenom }} {{ mecanicien.nom }}</span>
+    <span class="text-sm text-gray-500">({{ mecanicien.get_role_display }})</span>
+    {% if voit_tout %} · <a class="text-blue-700 hover:underline" href="{% url 'maindoeuvre:statistiques_mecaniciens' %}?{{ params_periode }}">{% trans "Tous les mécaniciens" %}</a>{% endif %}
+</p>
+{% endif %}
+
+<!-- Période -->
+<form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div>
+            <label class="font-semibold" for="periode">{% trans "Période" %}</label>
+            <select name="periode" id="periode" class="border rounded px-3 py-2 w-full" onchange="this.form.submit()">
+                <option value="mois" {% if type_periode == "mois" %}selected{% endif %}>{% trans "Mois" %}</option>
+                <option value="trimestre" {% if type_periode == "trimestre" %}selected{% endif %}>{% trans "Trimestre" %}</option>
+                <option value="annee" {% if type_periode == "annee" %}selected{% endif %}>{% trans "Année" %}</option>
+                <option value="tout" {% if type_periode == "tout" %}selected{% endif %}>{% trans "Tout" %}</option>
+            </select>
+        </div>
+        {% if type_periode != "tout" %}
+        <div>
+            <label class="font-semibold" for="annee">{% trans "Année" %}</label>
+            <select name="annee" id="annee" class="border rounded px-3 py-2 w-full">
+                {% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        {% if type_periode == "mois" %}
+        <div>
+            <label class="font-semibold" for="numero">{% trans "Mois" %}</label>
+            <select name="numero" id="numero" class="border rounded px-3 py-2 w-full">
+                {% for m in mois %}<option value="{{ m }}" {% if m == numero %}selected{% endif %}>{{ m }}</option>{% endfor %}
+            </select>
+        </div>
+        {% elif type_periode == "trimestre" %}
+        <div>
+            <label class="font-semibold" for="numero">{% trans "Trimestre" %}</label>
+            <select name="numero" id="numero" class="border rounded px-3 py-2 w-full">
+                {% for t in trimestres %}<option value="{{ t }}" {% if t == numero %}selected{% endif %}>T{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        {% endif %}
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Afficher" %}</button>
+    </div>
+    {% if debut %}<p class="text-sm text-gray-500 mt-2">{% trans "Du" %} {{ debut|date:"d/m/Y" }} {% trans "au" %} {{ fin|date:"d/m/Y" }}</p>{% endif %}
+</form>
+
+<!-- Résumé -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Interventions" %}</h2>
+        <p class="text-2xl font-bold">{{ totaux.nb_interventions }}</p>
+        <p class="text-xs text-gray-500">{% blocktrans count n=totaux.nb_vehicules %}{{ n }} véhicule{% plural %}{{ n }} véhicules{% endblocktrans %}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Heures prestées" %}</h2>
+        <p class="text-2xl font-bold">{{ totaux.temps_display }}</p>
+        <p class="text-xs text-gray-500">{% blocktrans count n=totaux.nb_fiches %}{{ n }} fiche de main-d'œuvre{% plural %}{{ n }} fiches de main-d'œuvre{% endblocktrans %}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Main-d'œuvre facturée" %}</h2>
+        <p class="text-2xl font-bold text-green-800">{{ totaux.facture|floatformat:"2g" }} €</p>
+        <p class="text-xs text-gray-500">{% trans "HTVA" %}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Taux horaire moyen" %}</h2>
+        <p class="text-2xl font-bold">{% if totaux.taux_moyen %}{{ totaux.taux_moyen|floatformat:"2g" }} €/h{% else %}—{% endif %}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Temps moyen par intervention" %}</h2>
+        <p class="text-2xl font-bold">{% if totaux.heures_par_intervention %}{{ totaux.heures_par_intervention|floatformat:"2g" }} h{% else %}—{% endif %}</p>
+    </div>
+    {% if avec_couts %}
+    <div class="bg-white shadow-md rounded-lg p-4">
+        <h2 class="text-sm font-semibold text-gray-600 mb-1">{% trans "Marge main-d'œuvre" %}</h2>
+        <p class="text-2xl font-bold {% if totaux.marge < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ totaux.marge|floatformat:"2g" }} €</p>
+        <p class="text-xs text-gray-500">{% trans "Coût de revient" %} {{ totaux.cout|floatformat:"2g" }} €{% if totaux.marge_pct is not None %} · {{ totaux.marge_pct|floatformat:"1g" }} %{% endif %}</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Graphique mensuel -->
+<div class="bg-white shadow-md rounded-lg p-4 mb-6">
+    <h2 class="text-lg font-semibold mb-2">{% trans "Heures et interventions par mois" %}</h2>
+    <div style="height:280px"><canvas id="graph-mois"></canvas></div>
+</div>
+
+{% if voit_tout and not mecanicien %}
+<!-- Par mécanicien -->
+<div class="bg-white shadow-md rounded-lg p-4 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-3">{% trans "Par mécanicien" %}</h2>
+    {% if par_mecanicien %}
+    <table class="min-w-full text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-3 py-2 text-left">{% trans "Mécanicien" %}</th>
+            <th class="border px-3 py-2">{% trans "Interventions" %}</th>
+            <th class="border px-3 py-2">{% trans "Véhicules" %}</th>
+            <th class="border px-3 py-2">{% trans "Heures" %}</th>
+            <th class="border px-3 py-2">{% trans "Part des heures" %}</th>
+            <th class="border px-3 py-2">{% trans "Facturé" %}</th>
+            <th class="border px-3 py-2">{% trans "Taux moyen" %}</th>
+            {% if avec_couts %}<th class="border px-3 py-2">{% trans "Coût de revient" %}</th><th class="border px-3 py-2">{% trans "Marge" %}</th>{% endif %}
+            <th class="border px-3 py-2"></th>
+        </tr></thead>
+        <tbody>
+        {% for l in par_mecanicien %}
+        <tr>
+            <td class="border px-3 py-2">{{ l.nom }}<br><span class="text-xs text-gray-500">{{ l.role }}</span></td>
+            <td class="border px-3 py-2 text-center">{{ l.nb_interventions }}</td>
+            <td class="border px-3 py-2 text-center">{{ l.nb_vehicules }}</td>
+            <td class="border px-3 py-2 text-center">{{ l.temps_display }}</td>
+            <td class="border px-3 py-2 text-center">{% if l.part_heures is not None %}{{ l.part_heures|floatformat:"1g" }} %{% else %}—{% endif %}</td>
+            <td class="border px-3 py-2 text-right">{{ l.facture|floatformat:"2g" }} €</td>
+            <td class="border px-3 py-2 text-right">{% if l.taux_moyen %}{{ l.taux_moyen|floatformat:"2g" }} €/h{% else %}—{% endif %}</td>
+            {% if avec_couts %}
+            <td class="border px-3 py-2 text-right">{{ l.cout|floatformat:"2g" }} €</td>
+            <td class="border px-3 py-2 text-right {% if l.marge < 0 %}text-red-700{% endif %}">{{ l.marge|floatformat:"2g" }} €</td>
+            {% endif %}
+            <td class="border px-3 py-2 text-center">
+                <a href="{% url 'maindoeuvre:statistiques_mecanicien' utilisateur_id=l.utilisateur.pk %}?{{ params_periode }}"
+                   class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Détail" %}</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-gray-500">{% trans "Aucune intervention ni main-d'œuvre sur la période." %}</p>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <!-- Types d'intervention -->
+    <div class="bg-white shadow-md rounded-lg p-4 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Types d'intervention les plus fréquents" %}</h2>
+        {% if par_type %}
+        <table class="min-w-full text-sm">
+            <tbody>
+            {% for t in par_type %}
+            <tr><td class="border px-3 py-2">{{ t.libelle }}</td>
+                <td class="border px-3 py-2 text-center">{{ t.nb }}</td>
+                <td class="border px-3 py-2 text-center text-gray-600">{{ t.part|floatformat:"1g" }} %</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="text-gray-500">{% trans "Aucune intervention sur la période." %}</p>{% endif %}
+    </div>
+
+    <!-- Par mois -->
+    <div class="bg-white shadow-md rounded-lg p-4 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Par mois" %}</h2>
+        <table class="min-w-full text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2">{% trans "Mois" %}</th>
+                <th class="border px-3 py-2">{% trans "Interventions" %}</th>
+                <th class="border px-3 py-2">{% trans "Heures" %}</th>
+                <th class="border px-3 py-2">{% trans "Facturé" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for m in par_mois %}
+            <tr class="{% if m.dans_periode %}bg-blue-50{% endif %}">
+                <td class="border px-3 py-2 text-center">{{ m.libelle }}</td>
+                <td class="border px-3 py-2 text-center">{{ m.nb }}</td>
+                <td class="border px-3 py-2 text-center">{{ m.heures|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right">{{ m.facture|floatformat:"2g" }} €</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if mecanicien and dernieres %}
+<!-- Dernières interventions -->
+<div class="bg-white shadow-md rounded-lg p-4 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-3">{% trans "Dernières interventions" %}</h2>
+    <table class="min-w-full text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-3 py-2">{% trans "Date" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Intervention" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+            <th class="border px-3 py-2"></th>
+        </tr></thead>
+        <tbody>
+        {% for m in dernieres %}
+        <tr>
+            <td class="border px-3 py-2 text-center">{{ m.date_intervention|date:"d/m/Y" }}</td>
+            <td class="border px-3 py-2">{{ m.get_type_maintenance_display|default:"—" }}</td>
+            <td class="border px-3 py-2">{% if m.voiture_exemplaire %}{{ m.voiture_exemplaire.voiture_marque }} {{ m.voiture_exemplaire.voiture_modele }} · {{ m.immatriculation }}{% else %}{{ m.immatriculation }}{% endif %}</td>
+            <td class="border px-3 py-2 text-center"><a class="text-blue-700 hover:underline" href="{% url 'maintenance:maintenance_detail' maintenance_id=m.id %}">{% trans "Voir" %}</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<p class="text-xs text-gray-500 mb-8">
+    {% trans "Interventions : maintenances où la personne figure comme mécanicien, chef mécanicien, apprenti ou technicien. Heures et montants : fiches de main-d'œuvre." %}
+    {% if avec_couts %}{% trans "Coût de revient : salaire total employeur / heures prestées (paie du mois)." %}{% endif %}
+</p>
+
+{{ graphiques|json_script:"donnees-graphiques" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    if (typeof Chart === "undefined") return;
+    const d = JSON.parse(document.getElementById("donnees-graphiques").textContent);
+    new Chart(document.getElementById("graph-mois"), {
+        data: {
+            labels: d.labels,
+            datasets: [
+                {type: "bar", label: "{{ _('Heures')|escapejs }}", data: d.heures, yAxisID: "h",
+                 backgroundColor: d.periode.map(function (p) { return p ? "rgba(37,99,235,.75)" : "rgba(37,99,235,.3)"; })},
+                {type: "line", label: "{{ _('Interventions')|escapejs }}", data: d.nb, yAxisID: "nb",
+                 borderColor: "#16a34a", backgroundColor: "#16a34a", tension: .3, pointRadius: 3}
+            ]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: {h: {beginAtZero: true, position: "left"},
+                     nb: {beginAtZero: true, position: "right", grid: {drawOnChartArea: false}, ticks: {precision: 0}}}
+        }
+    });
+})();
+</script>
+{% endblock %}

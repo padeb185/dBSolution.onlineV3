@@ -241,6 +241,22 @@
              class="w-[60px] h-[60px]">
     </a>
 
+    <!-- Mes statistiques d'atelier (interventions, heures, main-d'œuvre) -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/maindoeuvre/mes-statistiques/"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">
+                {% trans "Mes statistiques" %}
+            </h2>
+            <p class="text-gray-600 text-sm">
+                {% trans "Mes interventions et mes heures" %}
+            </p>
+        </div>
+        <img src="{% static 'icons/mes_statistiques.png' %}"
+             alt="{% trans 'Mes statistiques' %}"
+             class="w-[60px] h-[60px]">
+    </a>
+
     {% if modules.parking %}
     <!-- Parking -->
     <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/parking/"
@@ -1012,6 +1028,22 @@
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+
+    <!-- Statistiques des mécaniciens : tous + détail par mécanicien -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/maindoeuvre/statistiques/"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">
+                {% trans "Statistiques mécaniciens" %}
+            </h2>
+            <p class="text-gray-600 text-sm">
+                {% trans "Tous les mécaniciens et détail par mécanicien" %}
+            </p>
+        </div>
+        <img src="{% static 'icons/stats.png' %}"
+             alt="{% trans 'Statistiques mécaniciens' %}"
+             class="w-[60px] h-[60px]">
+    </a>
 
     {% if modules.assurances %}
     <!-- Assurances -->

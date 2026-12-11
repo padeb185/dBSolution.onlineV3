@@ -91,8 +91,23 @@ def voiture_exemplaire_detail(request, exemplaire_id):
             "marque": marque,
             "trains_pneus": trains_pneus,
             "a_seconde_monte": any(p["autres_actifs"] or (p["train_monte"] and p["train_monte"].monte == "seconde") for p in trains_pneus),
+            **_depuis_achat(request, exemplaire),
         },
     )
+
+
+def _depuis_achat(request, exemplaire):
+    """Bloc « Depuis l'achat » de la fiche : consommation estimée et, pour les rôles finance, coûts d'entretien."""
+    from core.conso_achat import conso_depuis_achat
+    res = {"conso_achat": conso_depuis_achat(exemplaire, "carburant"),
+           "conso_achat_elec": conso_depuis_achat(exemplaire, "electricite"),
+           "couts_achat": None}
+    if _finance_autorise(request.user):
+        from .cout_km import couts_depuis_achat
+        res["couts_achat"] = couts_depuis_achat(exemplaire)
+    sources = [res["couts_achat"], res["conso_achat"], res["conso_achat_elec"]]
+    res["km_achat"] = next((x["km"] for x in sources if x and x.get("km")), None)
+    return res
 
 # ------------------------------------------------------------------
 # Liaison moteur / boîte / embrayage : composants compatibles d'abord

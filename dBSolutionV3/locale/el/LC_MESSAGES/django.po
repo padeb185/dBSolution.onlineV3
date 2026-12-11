@@ -93668,6 +93668,122 @@ msgstr "Συμβατά με το μοντέλο του οχήματος"
 msgid "Même dimension que les pneus actuels"
 msgstr "Ίδια διάσταση με τα τρέχοντα ελαστικά"
 
+msgid "Moyenne estimée depuis l'achat"
+msgstr "Εκτιμώμενος μέσος όρος από την αγορά"
+
+#, python-format
+msgid "%(q)s L sur %(km)s km"
+msgstr "%(q)s L σε %(km)s km"
+
+#, python-format
+msgid "%(q)s kWh sur %(km)s km"
+msgstr "%(q)s kWh σε %(km)s km"
+
+msgid "depuis le"
+msgstr "από"
+
+msgid "Moyennes estimées depuis l'achat"
+msgstr "Εκτιμώμενοι μέσοι όροι από την αγορά"
+
+#, python-format
+msgid "Sur %(km)s km parcourus depuis l'achat."
+msgstr "Σε %(km)s km από την αγορά."
+
+msgid "Consommation"
+msgstr "Κατανάλωση"
+
+msgid "Consommation électrique"
+msgstr "Κατανάλωση ρεύματος"
+
+msgid "Total entretien et réparations"
+msgstr "Σύνολο συντήρησης και επισκευών"
+
+msgid ""
+"Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres "
+"parcourus depuis l'achat."
+msgstr ""
+"Ποσά χωρίς ΦΠΑ. Εκτίμηση: σύνολο δαπανών από την αγορά ÷ χιλιόμετρα από την "
+"αγορά."
+
+msgid "Coût au km détaillé"
+msgstr "Αναλυτικό κόστος ανά km"
+
+msgid "Statistiques des mécaniciens"
+msgstr "Στατιστικά μηχανικών"
+
+msgid "Statistiques du mécanicien"
+msgstr "Στατιστικά μηχανικού"
+
+msgid "Tous les mécaniciens"
+msgstr "Όλοι οι μηχανικοί"
+
+msgid "Tout"
+msgstr "Όλα"
+
+msgid "Main-d'œuvre facturée"
+msgstr "Τιμολογημένη εργασία"
+
+msgid "Taux horaire moyen"
+msgstr "Μέση ωριαία χρέωση"
+
+msgid "Temps moyen par intervention"
+msgstr "Μέσος χρόνος ανά εργασία"
+
+msgid "Coût de revient"
+msgstr "Κόστος"
+
+msgid "Heures et interventions par mois"
+msgstr "Ώρες και εργασίες ανά μήνα"
+
+msgid "Par mécanicien"
+msgstr "Ανά μηχανικό"
+
+msgid "Part des heures"
+msgstr "Μερίδιο ωρών"
+
+msgid "Taux moyen"
+msgstr "Μέση χρέωση"
+
+msgid "Aucune intervention ni main-d'œuvre sur la période."
+msgstr "Καμία εργασία στην περίοδο."
+
+msgid "Types d'intervention les plus fréquents"
+msgstr "Συχνότεροι τύποι εργασιών"
+
+msgid "Aucune intervention sur la période."
+msgstr "Καμία εργασία στην περίοδο."
+
+msgid "Dernières interventions"
+msgstr "Τελευταίες εργασίες"
+
+msgid ""
+"Interventions : maintenances où la personne figure comme mécanicien, chef "
+"mécanicien, apprenti ou technicien. Heures et montants : fiches de "
+"main-d'œuvre."
+msgstr ""
+"Εργασίες: συντηρήσεις όπου το άτομο εμφανίζεται ως μηχανικός, επικεφαλής "
+"μηχανικός, μαθητευόμενος ή τεχνικός. Ώρες και ποσά: δελτία εργασίας."
+
+msgid ""
+"Coût de revient : salaire total employeur / heures prestées (paie du mois)."
+msgstr ""
+"Κόστος: συνολικό κόστος εργοδότη ÷ ώρες εργασίας (μισθοδοσία του μήνα)."
+
+msgid "Mes interventions et mes heures"
+msgstr "Οι εργασίες και οι ώρες μου"
+
+msgid "Statistiques mécaniciens"
+msgstr "Στατιστικά μηχανικών"
+
+msgid "Tous les mécaniciens et détail par mécanicien"
+msgstr "Όλοι οι μηχανικοί και ανάλυση ανά μηχανικό"
+
+#, python-format
+msgid "%(n)s fiche de main-d'œuvre"
+msgid_plural "%(n)s fiches de main-d'œuvre"
+msgstr[0] "%(n)s δελτίο εργασίας"
+msgstr[1] "%(n)s δελτία εργασίας"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

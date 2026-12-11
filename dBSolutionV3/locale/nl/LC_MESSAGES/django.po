@@ -93651,6 +93651,123 @@ msgstr "Compatibel met het voertuigmodel"
 msgid "Même dimension que les pneus actuels"
 msgstr "Zelfde maat als de huidige banden"
 
+msgid "Moyenne estimée depuis l'achat"
+msgstr "Geschat gemiddelde sinds aankoop"
+
+#, python-format
+msgid "%(q)s L sur %(km)s km"
+msgstr "%(q)s L over %(km)s km"
+
+#, python-format
+msgid "%(q)s kWh sur %(km)s km"
+msgstr "%(q)s kWh over %(km)s km"
+
+msgid "depuis le"
+msgstr "sinds"
+
+msgid "Moyennes estimées depuis l'achat"
+msgstr "Geschatte gemiddelden sinds aankoop"
+
+#, python-format
+msgid "Sur %(km)s km parcourus depuis l'achat."
+msgstr "Over %(km)s km gereden sinds aankoop."
+
+msgid "Consommation"
+msgstr "Verbruik"
+
+msgid "Consommation électrique"
+msgstr "Elektrisch verbruik"
+
+msgid "Total entretien et réparations"
+msgstr "Totaal onderhoud en reparaties"
+
+msgid ""
+"Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres "
+"parcourus depuis l'achat."
+msgstr ""
+"Bedragen excl. btw. Schatting: totaal uitgegeven sinds aankoop ÷ kilometers "
+"gereden sinds aankoop."
+
+msgid "Coût au km détaillé"
+msgstr "Gedetailleerde kosten per km"
+
+msgid "Statistiques des mécaniciens"
+msgstr "Statistieken van de monteurs"
+
+msgid "Statistiques du mécanicien"
+msgstr "Statistieken van de monteur"
+
+msgid "Tous les mécaniciens"
+msgstr "Alle monteurs"
+
+msgid "Tout"
+msgstr "Alles"
+
+msgid "Main-d'œuvre facturée"
+msgstr "Gefactureerde arbeid"
+
+msgid "Taux horaire moyen"
+msgstr "Gemiddeld uurtarief"
+
+msgid "Temps moyen par intervention"
+msgstr "Gemiddelde tijd per ingreep"
+
+msgid "Coût de revient"
+msgstr "Kostprijs"
+
+msgid "Heures et interventions par mois"
+msgstr "Uren en ingrepen per maand"
+
+msgid "Par mécanicien"
+msgstr "Per monteur"
+
+msgid "Part des heures"
+msgstr "Aandeel van de uren"
+
+msgid "Taux moyen"
+msgstr "Gemiddeld tarief"
+
+msgid "Aucune intervention ni main-d'œuvre sur la période."
+msgstr "Geen ingrepen of arbeid in deze periode."
+
+msgid "Types d'intervention les plus fréquents"
+msgstr "Meest voorkomende soorten ingrepen"
+
+msgid "Aucune intervention sur la période."
+msgstr "Geen ingrepen in deze periode."
+
+msgid "Dernières interventions"
+msgstr "Laatste ingrepen"
+
+msgid ""
+"Interventions : maintenances où la personne figure comme mécanicien, chef "
+"mécanicien, apprenti ou technicien. Heures et montants : fiches de "
+"main-d'œuvre."
+msgstr ""
+"Ingrepen: onderhoudsbeurten waarin de persoon als monteur, chef-monteur, "
+"leerling of technicus vermeld staat. Uren en bedragen: arbeidsfiches."
+
+msgid ""
+"Coût de revient : salaire total employeur / heures prestées (paie du mois)."
+msgstr ""
+"Kostprijs: totale werkgeverskost ÷ gepresteerde uren (loonstrook van de "
+"maand)."
+
+msgid "Mes interventions et mes heures"
+msgstr "Mijn ingrepen en uren"
+
+msgid "Statistiques mécaniciens"
+msgstr "Statistieken monteurs"
+
+msgid "Tous les mécaniciens et détail par mécanicien"
+msgstr "Alle monteurs en detail per monteur"
+
+#, python-format
+msgid "%(n)s fiche de main-d'œuvre"
+msgid_plural "%(n)s fiches de main-d'œuvre"
+msgstr[0] "%(n)s arbeidsfiche"
+msgstr[1] "%(n)s arbeidsfiches"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

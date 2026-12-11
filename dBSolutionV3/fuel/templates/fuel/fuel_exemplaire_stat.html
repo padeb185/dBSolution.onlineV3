@@ -182,6 +182,14 @@
         <div class="text-lg font-bold">{{ conso_moyenne|floatformat:"2g" }}</div>
         <div class="text-xs text-green-800 mt-1">{% if methode_conso == "plein_a_plein" %}{% blocktrans count n=pleins_complets %}Plein complet à plein complet ({{ n }} plein complet){% plural %}Plein complet à plein complet ({{ n }} pleins complets){% endblocktrans %}{% elif methode_conso %}{% trans "De plein à plein (moins de deux pleins complets)" %}{% endif %}</div>
     </div>
+    <!-- Depuis l'achat -->
+    {% if conso_achat %}
+    <div class="bg-blue-100 p-2 rounded w-56">
+        <div class="text-xs text-gray-500">{% trans "Moyenne estimée depuis l'achat" %} (L/100 km)</div>
+        <div class="text-lg font-bold">{{ conso_achat.conso|floatformat:"2g" }}</div>
+        <div class="text-xs text-blue-800 mt-1">{% blocktrans with q=conso_achat.quantite|floatformat:"0g" km=conso_achat.km|floatformat:"0g" %}{{ q }} L sur {{ km }} km{% endblocktrans %}{% if conso_achat.depuis %} · {% trans "depuis le" %} {{ conso_achat.depuis|date:"d/m/Y" }}{% endif %}</div>
+    </div>
+    {% endif %}
 
     <!-- Par mois -->
     {% for mois, conso in conso_moyenne_mois.items %}

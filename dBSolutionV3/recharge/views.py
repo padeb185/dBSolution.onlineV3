@@ -1182,6 +1182,8 @@ class ElectriciteExemplaireStatView(
             km_100 = sum((t["km"] for t in troncons_100), Decimal("0.0"))
             conso_moyenne = sum((t["quantite"] for t in troncons_100), Decimal("0.0")) * Decimal("100") / km_100
         context["methode_conso"] = methode_conso
+        from core.conso_achat import conso_depuis_achat
+        context["conso_achat"] = conso_depuis_achat(exemplaire, "electricite")
         context["recharges_100"] = sum(1 for r in recharges if r.recharge_complete)
 
         cout_km = (

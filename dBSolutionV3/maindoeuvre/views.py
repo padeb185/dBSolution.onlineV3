@@ -345,3 +345,64 @@ def delete_main_oeuvre_view(request, pk):
             "objets_bloquants": objets_bloquants,
         },
     )
+
+# ------------------------------------------------------------------
+# Statistiques des mécaniciens
+# ------------------------------------------------------------------
+ROLES_STATS_MECANICIENS = ("direction",)
+ROLES_MES_STATS = ("mecanicien", "apprentis", "apprenti", "chef_mecanicien", "chef_atelier", "magasinier",
+                   "carrossier", "direction")
+
+
+def _stats_mecaniciens(request, utilisateur, voit_tout):
+    from django_tenants.utils import tenant_context
+    from django.shortcuts import render
+    from . import statistiques as S
+    tenant = request.user.societe
+    per = S.periode(request)
+    avec_couts = request.user.is_superuser or getattr(request.user, "role", None) in ROLES_STATS_MECANICIENS
+    with tenant_context(tenant):
+        stats = S.statistiques(tenant, per, utilisateur=utilisateur, avec_couts=avec_couts)
+    return render(request, "maindoeuvre/statistiques_mecaniciens.html", {
+        **per, **stats, "graphiques": S.graphiques(stats), "voit_tout": voit_tout,
+        "mecanicien": utilisateur, "avec_couts": avec_couts,
+        "params_periode": request.GET.urlencode(),
+    })
+
+
+@never_cache
+@login_required
+def statistiques_mecaniciens(request):
+    """Direction : tous les mécaniciens (tableau par mécanicien, graphique mensuel)."""
+    from django.contrib import messages
+    from django.shortcuts import redirect
+    if not (request.user.is_superuser or getattr(request.user, "role", None) in ROLES_STATS_MECANICIENS):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    return _stats_mecaniciens(request, None, True)
+
+
+@never_cache
+@login_required
+def statistiques_mecanicien(request, utilisateur_id):
+    """Direction : détail d'un mécanicien."""
+    from django.contrib import messages
+    from django.shortcuts import redirect, get_object_or_404
+    from utilisateurs.models import Utilisateur
+    if not (request.user.is_superuser or getattr(request.user, "role", None) in ROLES_STATS_MECANICIENS):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    qs = Utilisateur.objects.all() if request.user.is_superuser else Utilisateur.objects.filter(societe=request.user.societe)
+    return _stats_mecaniciens(request, get_object_or_404(qs, pk=utilisateur_id), True)
+
+
+@never_cache
+@login_required
+def mes_statistiques_mecanicien(request):
+    """Mécanicien (et rôles d'atelier) : ses propres statistiques, sans coût de revient."""
+    from django.contrib import messages
+    from django.shortcuts import redirect
+    if not (request.user.is_superuser or getattr(request.user, "role", None) in ROLES_MES_STATS):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    return _stats_mecaniciens(request, request.user, False)

@@ -492,7 +492,11 @@ class VehiculeViewSet(SchemaParticuliersMixin, viewsets.ModelViewSet):
 
     @action(detail=True)
     def synthese(self, request, pk=None):
-        return Response(calculs.synthese(self.get_object()))
+        vehicule = self.get_object()
+        s = calculs.synthese(vehicule)
+        # Coûts moyens estimés depuis l'achat : entretien, pneus, freins, réparations, carrosserie
+        s["depuis_achat"] = calculs.couts_depuis_achat(vehicule, s)
+        return Response(s)
 
     @action(detail=True, url_path="cout-km")
     def cout_km(self, request, pk=None):

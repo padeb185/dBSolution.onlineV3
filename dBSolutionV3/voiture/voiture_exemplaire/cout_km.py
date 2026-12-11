@@ -127,3 +127,26 @@ def cout_km_flotte(exemplaires, avec_achat=True):
                           "postes": {l["code"]: l for l in t["lignes"]}})
     vehicules.sort(key=lambda v: (v["par_km"] is None, -(v["par_km"] or 0)))
     return {**tableau(cumul, km_total), "vehicules": vehicules}
+
+
+# Postes d'entretien suivis « depuis l'achat » (fiche du véhicule)
+POSTES_DEPUIS_ACHAT = ("entretien", "pneus", "freins", "mecanique", "carrosserie", "esthetique", "autres_interventions")
+
+
+def couts_depuis_achat(ex):
+    """
+    Coûts moyens estimés depuis l'achat (HTVA) des postes d'entretien : total, €/km et €/100 km
+    sur les kilomètres parcourus depuis l'achat. None si le calcul est impossible.
+    """
+    from .rentabilite import rentabilite
+    try:
+        r = rentabilite(ex)
+    except Exception:
+        return None
+    montants = postes_vehicule(r, avec_achat=False)
+    choisis = OrderedDict((k, montants[k]) for k in POSTES_DEPUIS_ACHAT if montants.get(k))
+    if not choisis:
+        return {"km": r["km"], "lignes": [], "total": None}
+    t = tableau(choisis, r["km"])
+    total = {"montant": t["total"], "par_km": t["par_km"], "par_100km": t["par_100km"]}
+    return {"km": r["km"], "lignes": t["lignes"], "total": total}

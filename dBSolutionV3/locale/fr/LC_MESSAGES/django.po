@@ -90380,6 +90380,123 @@ msgstr "Compatibles avec le modèle du véhicule"
 msgid "Même dimension que les pneus actuels"
 msgstr "Même dimension que les pneus actuels"
 
+msgid "Moyenne estimée depuis l'achat"
+msgstr "Moyenne estimée depuis l'achat"
+
+#, python-format
+msgid "%(q)s L sur %(km)s km"
+msgstr "%(q)s L sur %(km)s km"
+
+#, python-format
+msgid "%(q)s kWh sur %(km)s km"
+msgstr "%(q)s kWh sur %(km)s km"
+
+msgid "depuis le"
+msgstr "depuis le"
+
+msgid "Moyennes estimées depuis l'achat"
+msgstr "Moyennes estimées depuis l'achat"
+
+#, python-format
+msgid "Sur %(km)s km parcourus depuis l'achat."
+msgstr "Sur %(km)s km parcourus depuis l'achat."
+
+msgid "Consommation"
+msgstr "Consommation"
+
+msgid "Consommation électrique"
+msgstr "Consommation électrique"
+
+msgid "Total entretien et réparations"
+msgstr "Total entretien et réparations"
+
+msgid ""
+"Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres "
+"parcourus depuis l'achat."
+msgstr ""
+"Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres "
+"parcourus depuis l'achat."
+
+msgid "Coût au km détaillé"
+msgstr "Coût au km détaillé"
+
+msgid "Statistiques des mécaniciens"
+msgstr "Statistiques des mécaniciens"
+
+msgid "Statistiques du mécanicien"
+msgstr "Statistiques du mécanicien"
+
+msgid "Tous les mécaniciens"
+msgstr "Tous les mécaniciens"
+
+msgid "Tout"
+msgstr "Tout"
+
+msgid "Main-d'œuvre facturée"
+msgstr "Main-d'œuvre facturée"
+
+msgid "Taux horaire moyen"
+msgstr "Taux horaire moyen"
+
+msgid "Temps moyen par intervention"
+msgstr "Temps moyen par intervention"
+
+msgid "Coût de revient"
+msgstr "Coût de revient"
+
+msgid "Heures et interventions par mois"
+msgstr "Heures et interventions par mois"
+
+msgid "Par mécanicien"
+msgstr "Par mécanicien"
+
+msgid "Part des heures"
+msgstr "Part des heures"
+
+msgid "Taux moyen"
+msgstr "Taux moyen"
+
+msgid "Aucune intervention ni main-d'œuvre sur la période."
+msgstr "Aucune intervention ni main-d'œuvre sur la période."
+
+msgid "Types d'intervention les plus fréquents"
+msgstr "Types d'intervention les plus fréquents"
+
+msgid "Aucune intervention sur la période."
+msgstr "Aucune intervention sur la période."
+
+msgid "Dernières interventions"
+msgstr "Dernières interventions"
+
+msgid ""
+"Interventions : maintenances où la personne figure comme mécanicien, chef "
+"mécanicien, apprenti ou technicien. Heures et montants : fiches de "
+"main-d'œuvre."
+msgstr ""
+"Interventions : maintenances où la personne figure comme mécanicien, chef "
+"mécanicien, apprenti ou technicien. Heures et montants : fiches de "
+"main-d'œuvre."
+
+msgid ""
+"Coût de revient : salaire total employeur / heures prestées (paie du mois)."
+msgstr ""
+"Coût de revient : salaire total employeur / heures prestées (paie du mois)."
+
+msgid "Mes interventions et mes heures"
+msgstr "Mes interventions et mes heures"
+
+msgid "Statistiques mécaniciens"
+msgstr "Statistiques mécaniciens"
+
+msgid "Tous les mécaniciens et détail par mécanicien"
+msgstr "Tous les mécaniciens et détail par mécanicien"
+
+#, python-format
+msgid "%(n)s fiche de main-d'œuvre"
+msgid_plural "%(n)s fiches de main-d'œuvre"
+msgstr[0] "%(n)s fiche de main-d'œuvre"
+msgstr[1] "%(n)s fiches de main-d'œuvre"
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

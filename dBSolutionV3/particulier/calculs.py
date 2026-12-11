@@ -75,6 +75,24 @@ def consommation(vehicule, unite=None):
     }
 
 
+def consommation_depuis_achat(vehicule, unite=None, km_actuel=None):
+    """
+    Consommation moyenne estimée depuis l'achat : quantités ajoutées depuis l'achat (une famille de
+    carburant) ÷ kilomètres parcourus depuis l'achat × 100. Sans kilométrage d'achat : depuis le premier
+    kilométrage saisi. None si incalculable.
+    """
+    from core.conso_achat import estimer
+    unite = unite or famille_principale(vehicule)
+    depart = vehicule.kilometrage_depart
+    if depart is None:
+        return None
+    km_actuel = vehicule.kilometrage_actuel if km_actuel is None else km_actuel
+    q = sum((D(p.quantite) for p in vehicule.pleins.all()
+             if famille_carburant(p.carburant) == unite and (not vehicule.date_achat or p.date >= vehicule.date_achat)),
+            ZERO)
+    return estimer(q, km_actuel - depart, vehicule.date_achat)
+
+
 # ------------------------------------------------------------------
 # Rappels
 # ------------------------------------------------------------------
@@ -260,6 +278,18 @@ def financement(vehicule, aujourdhui=None):
     return res
 
 
+def _conso_achat(vehicule, unite, km_actuel):
+    ca = consommation_depuis_achat(vehicule, unite, km_actuel)
+    res = {"consommation_achat": ca["conso"] if ca else None,
+           "consommation_achat_quantite": ca["quantite"] if ca else None,
+           "consommation_achat_km": ca["km"] if ca else None,
+           "consommation_achat_electrique": None}
+    if vehicule.energie == "phev":
+        ce = consommation_depuis_achat(vehicule, "kWh", km_actuel)
+        res["consommation_achat_electrique"] = ce["conso"] if ce else None
+    return res
+
+
 def synthese(vehicule, aujourdhui=None):
     from .models import CategorieDepense, VenteParticulier
     aujourdhui = aujourdhui or date.today()
@@ -358,6 +388,8 @@ def synthese(vehicule, aujourdhui=None):
         "consommation_moyenne": conso["moyenne"],
         "consommation_derniere": conso["derniere"],
         "consommation_unite": conso["unite"],
+        # Moyenne estimée depuis l'achat : total ajouté ÷ km parcourus depuis l'achat
+        **_conso_achat(vehicule, conso["unite"], km_actuel),
         # Hybride rechargeable : consommation électrique à part
         "consommation_electrique": (consommation(vehicule, "kWh")["moyenne"]
                                     if vehicule.energie == "phev" else None),
@@ -691,10 +723,11 @@ _DEPENSE_POSTE = {"taxe": "taxes", "assurance": "assurance", "parking": "parking
                   "financement": "financement"}
 
 
-def postes_cout_km(vehicule, avec_achat=True, aujourdhui=None):
-    """{poste: montant TVAC} et km parcourus. Pleins payés avec une carte de l'employeur exclus."""
+def postes_cout_km(vehicule, avec_achat=True, aujourdhui=None, s=None):
+    """{poste: montant TVAC} et km parcourus. Pleins payés avec une carte de l'employeur exclus.
+    s : synthèse déjà calculée (évite de la recalculer)."""
     from .models import VenteParticulier, famille_maintenance
-    s = synthese(vehicule, aujourdhui)
+    s = s or synthese(vehicule, aujourdhui)
     aujourdhui = aujourdhui or date.today()
     vente = VenteParticulier.objects.filter(vehicule=vehicule, statut="vendue").first()
     if vente:
@@ -721,6 +754,27 @@ def postes_cout_km(vehicule, avec_achat=True, aujourdhui=None):
         perte = postes.get("achat", ZERO) + postes.get("frais_vente", ZERO) - (s["valeur_revente"] or ZERO)
         m["perte_valeur"] = max(perte, ZERO)
     return OrderedDict((k, r2(v)) for k, v in m.items()), s["km_parcourus"]
+
+
+# Postes d'entretien du véhicule suivis « depuis l'achat » (écran du véhicule)
+POSTES_DEPUIS_ACHAT = ("entretien", "pneus", "freins", "reparations", "carrosserie")
+
+
+def couts_depuis_achat(vehicule, s=None, aujourdhui=None):
+    """
+    Coûts moyens estimés depuis l'achat (TVAC) des postes d'entretien : total, €/km et €/100 km
+    sur les kilomètres parcourus depuis l'achat (ou depuis le premier kilométrage saisi).
+    """
+    montants, km = postes_cout_km(vehicule, avec_achat=False, aujourdhui=aujourdhui, s=s)
+    libelles = dict(POSTES_COUT_KM)
+    def ligne(code, libelle, montant):
+        return {"code": code, "libelle": str(libelle), "montant": r2(montant),
+                "par_km": (montant / km).quantize(D("0.001")) if km else None,
+                "par_100km": r2(montant / km * 100) if km else None}
+    lignes = [ligne(c, libelles[c], montants[c]) for c in POSTES_DEPUIS_ACHAT if montants.get(c)]
+    total = sum((montants.get(c, ZERO) for c in POSTES_DEPUIS_ACHAT), ZERO)
+    return {"km": km, "postes": lignes,
+            "total": ligne("total", _("Total entretien et réparations"), total) if total else None}
 
 
 def tableau_cout_km(montants, km):

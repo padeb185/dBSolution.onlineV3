@@ -58,6 +58,7 @@
             <p><strong>{% trans "Rodage effectué à" %}:</strong> {% if exemplaire.km_rodage_effectue is not None %}{{ exemplaire.km_rodage_effectue|milliers }} km{% else %}—{% endif %}
                · <strong>{% trans "Prochain entretien à" %}:</strong> {% if exemplaire.entretien_au_temoin %}{% trans "allumage du témoin" %}{% elif exemplaire.prochain_entretien_km %}{{ exemplaire.prochain_entretien_km|milliers }} km{% else %}—{% endif %}</p>
             {% include "voiture_exemplaire/partials/alertes_km.html" with ex=exemplaire %}
+            {% include "voiture_exemplaire/partials/depuis_achat.html" %}
             {% if exemplaire.entretien_au_temoin %}
             <!-- Entretien au témoin (voiture électrique) : signaler l'allumage du témoin d'entretien / l'éteindre -->
             <form method="post" action="{% url 'voiture_exemplaire:temoin_entretien' exemplaire.id %}"

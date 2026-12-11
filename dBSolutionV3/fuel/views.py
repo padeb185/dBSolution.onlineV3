@@ -1161,6 +1161,8 @@ class FuelExemplaireStatView(LoginRequiredMixin, TemplateView):
         }
 
         context["conso_moyenne"] = conso_moyenne
+        from core.conso_achat import conso_depuis_achat
+        context["conso_achat"] = conso_depuis_achat(exemplaire, "carburant")
 
         # ==========================================================
         # TVA PAR PAYS

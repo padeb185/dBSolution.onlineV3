@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6">
+     <img src="{% static 'icons/pompe-a-essence.png' %}"
+             style="width:75px; margin-right:5px;"
+             alt="{% trans 'Carburant' %}">
+    {% trans "Statistiques carburant par véhicule" %}
+
+</h1>
+
+{% if exemplaire %}
+<!-- 🚗 Info sur l'exemplaire -->
+<div class="bg-gray-100 p-4 rounded mb-6 flex items-center gap-4">
+    <div class="text-lg font-bold">
+        {{ exemplaire.voiture_modele.voiture_marque.nom_marque }}
+        {{ exemplaire.voiture_modele.nom_modele }}
+        {{ exemplaire.voiture_modele.nom_variante }}
+    </div>
+    <div>
+        {% with pays=exemplaire.pays imm=exemplaire.immatriculation %}
+            {% if imm %}{% include "maintenance/partials/plaque.html" with pays_plaque=pays immat_plaque=imm %}{% endif %}
+        {% endwith %}
+    </div>
+</div>
+{% endif %}
+
+
+
+<!-- 📊 Statistiques globales -->
+<div class="flex flex-wrap justify-start gap-4 mb-8 text-center">
+    <div class="bg-gray-100 p-2 rounded w-32">
+        <div class="text-xs text-gray-500">{% trans "Pleins" %}</div>
+        <div class="text-lg font-bold">{{ global.total_pleins }}</div>
+    </div>
+
+    <div class="bg-gray-100 p-2 rounded w-32">
+        <div class="text-xs text-gray-500">{% trans "Litres totaux" %}</div>
+        <div class="text-lg font-bold">{{ global.total_litres|floatformat:"2g" }}</div>
+    </div>
+
+    <div class="bg-gray-100 p-2 rounded w-32">
+        <div class="text-xs text-gray-500">{% trans "Coût total" %}</div>
+        <div class="text-lg font-bold">{{ global.total_cout|floatformat:"2g" }} €</div>
+    </div>
+
+    <div class="bg-gray-100 p-2 rounded w-32">
+        <div class="text-xs text-gray-500">{% trans "Prix moyen / L" %}</div>
+        <div class="text-lg font-bold">{{ global.prix_moyen_litre|floatformat:"3g" }} €</div>
+    </div>
+
+        <!-- TVA par pays -->
+    {% for pays in totaux_par_pays_affichage %}
+        <div class="bg-red-100 p-2 rounded w-28">
+            <div class="text-xs text-gray-500">
+                {{ pays.nom }}
+            </div>
+
+            <div class="text-lg font-bold">
+                {{ pays.tva|floatformat:"2g" }} €
+            </div>
+        </div>
+    {% empty %}
+        <div class="text-sm text-gray-500">
+            {% trans "Aucun montant de TVA enregistré." %}
+        </div>
+    {% endfor %}
+
+
+    <!-- Total global TVA -->
+    <div class="bg-blue-100 p-2 rounded w-32">
+        <div class="text-xs text-gray-500">{% trans "TVA totale globale" %}</div>
+        <div class="text-lg font-bold text-blue-800">{{ total_global|floatformat:"2g" }} €</div>
+    </div>
+
+
+</div>
+
+<!-- 📈 Graphiques -->
+<h2 class="text-xl font-semibold mb-3">{% trans "Graphiques" %}</h2>
+<div class="flex flex-wrap gap-2 mb-4" id="onglets-graph">
+    <button type="button" data-vue="mois" class="onglet px-4 py-2 rounded font-semibold bg-blue-700 text-white">{% trans "Par mois" %}</button>
+    <button type="button" data-vue="annees" class="onglet px-4 py-2 rounded font-semibold bg-gray-200 hover:bg-gray-300">{% trans "Par année" %}</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+    <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Consommation moyenne (L/100 km)" %}</h3><div style="height:280px"><canvas id="graph-conso"></canvas></div></div>
+    <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Coût au kilomètre (€/km)" %}</h3><div style="height:280px"><canvas id="graph-cout-km"></canvas></div></div>
+    <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Coût total (€)" %}</h3><div style="height:280px"><canvas id="graph-cout"></canvas></div></div>
+    <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Litres et nombre de pleins" %}</h3><div style="height:280px"><canvas id="graph-litres"></canvas></div></div>
+</div>
+
+<!-- Camemberts 3D : litres et coût par mois (année choisie) -->
+<div class="flex flex-wrap items-center gap-3 mb-3">
+    <h2 class="text-xl font-semibold">{% trans "Répartition par mois" %}</h2>
+    <label for="camembert-annee" class="text-sm text-gray-600">{% trans "Année" %}</label>
+    <select id="camembert-annee" class="border rounded px-3 py-1"></select>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+    <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Litres par mois" %}</h3>
+        <div id="camembert-litres"></div></div>
+    <div class="bg-white shadow rounded p-4"><h3 class="font-semibold mb-2">{% trans "Coût par mois (€)" %}</h3>
+        <div id="camembert-cout"></div></div>
+</div>
+<!-- 📅 Par mois -->
+<h2 class="text-xl font-semibold mb-3">{% trans "Par mois" %}</h2>
+
+<table class="min-w-full table-auto border-collapse border border-gray-200 bg-white mb-8">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border px-4 py-2">{% trans "Mois" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Pleins" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Litres" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Coût total" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Coût/Km" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "L/100 km" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in par_mois %}
+        <tr>
+            <td class="border px-4 py-2">{{ m.mois|date:"F Y" }}</td>
+            <td class="border px-4 py-2 text-center">{{ m.nb_pleins }}</td>
+            <td class="border px-4 py-2 text-center">{{ m.total_litres|floatformat:"2g" }}</td>
+            <td class="border px-4 py-2 text-center">{{ m.total_cout|floatformat:"2g" }} €</td>
+            <td class="border px-4 py-2 text-center">{{ m.cout_km|floatformat:"2g" }} €</td>
+            <td class="border px-4 py-2 text-center">
+                {% if m.conso_moyenne %}{{ m.conso_moyenne|floatformat:"2g" }}{% if m.base_mois_precedent %} <span class="text-blue-700" title="{% trans 'Un seul plein ce mois : calcul depuis le dernier plein du mois précédent' %}">*</span>{% endif %}{% else %}—{% endif %}
+            </td>
+
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="border px-4 py-4 text-center">{% trans "Aucune donnée" %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p class="text-sm text-gray-600 -mt-6 mb-8"><span class="text-blue-700">*</span> {% trans "Un seul plein ce mois : calcul depuis le dernier plein du mois précédent." %}</p>
+
+<!-- 📅 Par année -->
+<h2 class="text-xl font-semibold mt-8 mb-3">{% trans "Par année" %}</h2>
+
+<table class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="border px-4 py-2">{% trans "Année" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Pleins" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Litres" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Coût total" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Coût/Km" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "L/100 km" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in par_an %}
+        <tr>
+            <td class="border px-4 py-2">{{ a.an|date:"Y" }}</td>
+            <td class="border px-4 py-2 text-center">{{ a.nb_pleins }}</td>
+            <td class="border px-4 py-2 text-center">{{ a.total_litres|floatformat:"2g" }}</td>
+            <td class="border px-4 py-2 text-center">{{ a.total_cout|floatformat:"2g" }} €</td>
+            <td class="border px-4 py-2 text-center">{{ a.cout_km|floatformat:"2g" }} €</td>
+            <td class="border px-4 py-2 text-center">{% if a.conso_moyenne %}{{ a.conso_moyenne|floatformat:"2g" }}{% else %}—{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="border px-4 py-4 text-center">{% trans "Aucune donnée" %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<h2 class="text-xl font-semibold mt-8 mb-3">{% trans "Consommation moyenne" %}</h2>
+
+<div class="flex flex-wrap justify-start gap-4 mb-8 text-center">
+    <!-- Globale -->
+    <div class="bg-green-100 p-2 rounded w-48">
+        <div class="text-xs text-gray-500">{% trans "Globale (L/100 km)" %}</div>
+        <div class="text-lg font-bold">{{ conso_moyenne|floatformat:"2g" }}</div>
+        <div class="text-xs text-green-800 mt-1">{% if methode_conso == "plein_a_plein" %}{% blocktrans count n=pleins_complets %}Plein complet à plein complet ({{ n }} plein complet){% plural %}Plein complet à plein complet ({{ n }} pleins complets){% endblocktrans %}{% elif methode_conso %}{% trans "De plein à plein (moins de deux pleins complets)" %}{% endif %}</div>
+    </div>
+
+    <!-- Par mois -->
+    {% for mois, conso in conso_moyenne_mois.items %}
+        <div class="bg-green-50 p-2 rounded w-48">
+            <div class="text-xs text-gray-500">{% trans "Mois" %} {{ mois|date:"F Y" }}</div>
+            <div class="text-lg font-bold">{{ conso|floatformat:"2g" }}</div>
+        </div>
+    {% endfor %}
+
+    <!-- Par année -->
+    {% for an, conso in conso_moyenne_an.items %}
+        <div class="bg-green-200 p-2 rounded w-48">
+            <div class="text-xs text-gray-500">{% trans "Année" %} {{ an }}</div>
+            <div class="text-lg font-bold">{{ conso|floatformat:"2g" }}</div>
+        </div>
+    {% endfor %}
+</div>
+<br>
+
+{{ graphiques|json_script:"donnees-graphiques" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    if (typeof Chart === "undefined") { return; }
+    const D = JSON.parse(document.getElementById("donnees-graphiques").textContent);
+    const T = {
+        conso: "{% trans 'L/100 km' %}", coutKm: "{% trans '€/km' %}", cout: "{% trans 'Coût total' %}",
+        litres: "{% trans 'Litres' %}", pleins: "{% trans 'Pleins' %}"
+    };
+    const nf = (v, d) => v == null ? "—" : Number(v).toLocaleString(document.documentElement.lang || "fr", {minimumFractionDigits: d, maximumFractionDigits: d});
+    const base = (d, suffixe) => ({
+        responsive: true, maintainAspectRatio: false, spanGaps: true,
+        plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => " " + nf(c.parsed.y, d) + suffixe}}},
+        scales: {y: {beginAtZero: true}}
+    });
+    const graphs = {};
+    function dessiner(vue) {
+        const v = D[vue];
+        Object.values(graphs).forEach(g => g.destroy());
+        graphs.conso = new Chart(document.getElementById("graph-conso"), {
+            type: "line", data: {labels: v.labels, datasets: [{label: T.conso, data: v.conso, borderColor: "#16a34a", backgroundColor: "rgba(22,163,74,.15)", fill: true, tension: .3, pointRadius: 4}]},
+            options: base(2, " L/100 km")
+        });
+        graphs.coutKm = new Chart(document.getElementById("graph-cout-km"), {
+            type: "line", data: {labels: v.labels, datasets: [{label: T.coutKm, data: v.cout_km, borderColor: "#7c3aed", backgroundColor: "rgba(124,58,237,.15)", fill: true, tension: .3, pointRadius: 4}]},
+            options: base(3, " €/km")
+        });
+        graphs.cout = new Chart(document.getElementById("graph-cout"), {
+            type: "bar", data: {labels: v.labels, datasets: [{label: T.cout, data: v.cout, backgroundColor: "#2563eb", borderRadius: 4}]},
+            options: base(2, " €")
+        });
+        const optLitres = base(2, "");
+        optLitres.plugins.legend = {display: true};
+        optLitres.plugins.tooltip = {};
+        optLitres.scales = {y: {beginAtZero: true, position: "left"}, y2: {beginAtZero: true, position: "right", grid: {drawOnChartArea: false}, ticks: {precision: 0}}};
+        graphs.litres = new Chart(document.getElementById("graph-litres"), {
+            data: {labels: v.labels, datasets: [
+                {type: "bar", label: T.litres, data: v.litres, backgroundColor: "#f59e0b", borderRadius: 4, yAxisID: "y"},
+                {type: "line", label: T.pleins, data: v.pleins, borderColor: "#dc2626", backgroundColor: "#dc2626", tension: .3, yAxisID: "y2"}
+            ]},
+            options: optLitres
+        });
+    }
+    document.querySelectorAll("#onglets-graph .onglet").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll("#onglets-graph .onglet").forEach(x => x.className = "onglet px-4 py-2 rounded font-semibold bg-gray-200 hover:bg-gray-300");
+        b.className = "onglet px-4 py-2 rounded font-semibold bg-blue-700 text-white";
+        dessiner(b.dataset.vue);
+    }));
+    dessiner("mois");
+})();
+</script>
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script>
+(function () {
+    if (!window.Camembert3D || !Camembert3D.dessiner) { return; }
+    const D = JSON.parse(document.getElementById("donnees-graphiques").textContent).mois;
+    const MOIS = ["{% trans 'Janvier' %}", "{% trans 'Février' %}", "{% trans 'Mars' %}", "{% trans 'Avril' %}", "{% trans 'Mai' %}", "{% trans 'Juin' %}",
+                  "{% trans 'Juillet' %}", "{% trans 'Août' %}", "{% trans 'Septembre' %}", "{% trans 'Octobre' %}", "{% trans 'Novembre' %}", "{% trans 'Décembre' %}"];
+    const vide = "{% trans 'Aucune donnée' %}";
+    const annees = [...new Set(D.labels.map(l => l.split("/")[1]))].sort().reverse();
+    const sel = document.getElementById("camembert-annee");
+    annees.forEach(a => sel.appendChild(new Option(a, a)));
+    const parts = (lab, val) => lab.map((l, i) => ({label: l, valeur: Number(val[i]) || 0}));
+    function maj() {
+        const lab = [], l = [], c = [];
+        D.labels.forEach((x, i) => {
+            const [m, a] = x.split("/");
+            if (a !== sel.value) { return; }
+            lab.push(MOIS[parseInt(m, 10) - 1]); l.push(D.litres[i]); c.push(D.cout[i]);
+        });
+        // ordre chronologique janvier → décembre
+        const ordre = lab.map((x, i) => i).sort((i, j) => MOIS.indexOf(lab[i]) - MOIS.indexOf(lab[j]));
+        Camembert3D.dessiner(document.getElementById("camembert-litres"), parts(ordre.map(i => lab[i]), ordre.map(i => l[i])), {nombre: true, unite: "L", vide: vide});
+        Camembert3D.dessiner(document.getElementById("camembert-cout"), parts(ordre.map(i => lab[i]), ordre.map(i => c[i])), {vide: vide});
+    }
+    sel.addEventListener("change", maj);
+    maj();
+})();
+</script>
+{% endblock %}

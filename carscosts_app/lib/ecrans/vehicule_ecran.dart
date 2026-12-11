@@ -318,9 +318,49 @@ class _VehiculeEcranState extends State<VehiculeEcran> {
                       : conso(s['consommation_moyenne'], '${s['consommation_unite'] ?? 'L'}')),
                   if (s['consommation_electrique'] != null)
                     _kpi(t('Consommation électrique'), conso(s['consommation_electrique'], 'kWh')),
+                  // Moyenne estimée depuis l'achat : total ajouté ÷ km parcourus depuis l'achat
+                  if (s['consommation_achat'] != null)
+                    _kpi(t('Conso. depuis l\'achat'), conso(s['consommation_achat'], '${s['consommation_unite'] ?? 'L'}')),
+                  if (s['consommation_achat_electrique'] != null)
+                    _kpi(t('Conso. électrique depuis l\'achat'), conso(s['consommation_achat_electrique'], 'kWh')),
                   _kpi(t('Valeur de revente'), euros(s['valeur_revente'])),
                 ],
               ),
+              // Coûts moyens estimés depuis l'achat : entretien, pneus, freins, réparations, carrosserie
+              if (s['depuis_achat'] is Map && ((s['depuis_achat'] as Map)['postes'] as List? ?? const []).isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(t('Entretien depuis l\'achat (estimation)'), style: Theme.of(context).textTheme.titleMedium),
+                Card(
+                  child: Column(children: [
+                    for (final p in ((s['depuis_achat'] as Map)['postes'] as List).cast<Map>())
+                      ListTile(
+                        dense: true,
+                        title: Text('${p['libelle']}'),
+                        subtitle: Text(euros(p['montant'])),
+                        trailing: Text(p['par_100km'] == null
+                            ? '—'
+                            : '${nombre(u.coutParDistance(enDouble(p['par_100km']) ?? 0), decimales: 2)} €/100 ${u.symboleDistance}'),
+                      ),
+                    if ((s['depuis_achat'] as Map)['total'] is Map && ((s['depuis_achat'] as Map)['postes'] as List).length > 1)
+                      ListTile(
+                        title: Text(t('Total entretien et réparations'), style: const TextStyle(fontWeight: FontWeight.bold)),
+                        subtitle: Text(euros(((s['depuis_achat'] as Map)['total'] as Map)['montant'])),
+                        trailing: Text(
+                            ((s['depuis_achat'] as Map)['total'] as Map)['par_100km'] == null
+                                ? '—'
+                                : '${nombre(u.coutParDistance(enDouble(((s['depuis_achat'] as Map)['total'] as Map)['par_100km']) ?? 0), decimales: 2)} €/100 ${u.symboleDistance}',
+                            style: const TextStyle(fontWeight: FontWeight.bold)),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                      child: Text(
+                          t('Total payé depuis l\'achat ÷ {km} parcourus depuis l\'achat.',
+                              {'km': km((s['depuis_achat'] as Map)['km'], u)}),
+                          style: Theme.of(context).textTheme.bodySmall),
+                    ),
+                  ]),
+                ),
+              ],
               const SizedBox(height: 16),
               Text(t('Répartition des coûts'), style: Theme.of(context).textTheme.titleMedium),
               Card(

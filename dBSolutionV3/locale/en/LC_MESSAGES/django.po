@@ -93250,6 +93250,122 @@ msgstr "Compatible with the vehicle model"
 msgid "Même dimension que les pneus actuels"
 msgstr "Same size as the current tyres"
 
+msgid "Moyenne estimée depuis l'achat"
+msgstr "Estimated average since purchase"
+
+#, python-format
+msgid "%(q)s L sur %(km)s km"
+msgstr "%(q)s L over %(km)s km"
+
+#, python-format
+msgid "%(q)s kWh sur %(km)s km"
+msgstr "%(q)s kWh over %(km)s km"
+
+msgid "depuis le"
+msgstr "since"
+
+msgid "Moyennes estimées depuis l'achat"
+msgstr "Estimated averages since purchase"
+
+#, python-format
+msgid "Sur %(km)s km parcourus depuis l'achat."
+msgstr "Over %(km)s km driven since purchase."
+
+msgid "Consommation"
+msgstr "Consumption"
+
+msgid "Consommation électrique"
+msgstr "Electricity consumption"
+
+msgid "Total entretien et réparations"
+msgstr "Total maintenance and repairs"
+
+msgid ""
+"Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres "
+"parcourus depuis l'achat."
+msgstr ""
+"Amounts excl. VAT. Estimate: total spent since purchase ÷ kilometres driven "
+"since purchase."
+
+msgid "Coût au km détaillé"
+msgstr "Detailed cost per km"
+
+msgid "Statistiques des mécaniciens"
+msgstr "Mechanics statistics"
+
+msgid "Statistiques du mécanicien"
+msgstr "Mechanic statistics"
+
+msgid "Tous les mécaniciens"
+msgstr "All mechanics"
+
+msgid "Tout"
+msgstr "All"
+
+msgid "Main-d'œuvre facturée"
+msgstr "Labour invoiced"
+
+msgid "Taux horaire moyen"
+msgstr "Average hourly rate"
+
+msgid "Temps moyen par intervention"
+msgstr "Average time per job"
+
+msgid "Coût de revient"
+msgstr "Cost price"
+
+msgid "Heures et interventions par mois"
+msgstr "Hours and jobs per month"
+
+msgid "Par mécanicien"
+msgstr "By mechanic"
+
+msgid "Part des heures"
+msgstr "Share of hours"
+
+msgid "Taux moyen"
+msgstr "Average rate"
+
+msgid "Aucune intervention ni main-d'œuvre sur la période."
+msgstr "No jobs or labour in this period."
+
+msgid "Types d'intervention les plus fréquents"
+msgstr "Most frequent job types"
+
+msgid "Aucune intervention sur la période."
+msgstr "No jobs in this period."
+
+msgid "Dernières interventions"
+msgstr "Latest jobs"
+
+msgid ""
+"Interventions : maintenances où la personne figure comme mécanicien, chef "
+"mécanicien, apprenti ou technicien. Heures et montants : fiches de "
+"main-d'œuvre."
+msgstr ""
+"Jobs: maintenance records where the person is listed as mechanic, head "
+"mechanic, apprentice or technician. Hours and amounts: labour records."
+
+msgid ""
+"Coût de revient : salaire total employeur / heures prestées (paie du mois)."
+msgstr ""
+"Cost price: total employer cost ÷ hours worked (payslip of the month)."
+
+msgid "Mes interventions et mes heures"
+msgstr "My jobs and hours"
+
+msgid "Statistiques mécaniciens"
+msgstr "Mechanics statistics"
+
+msgid "Tous les mécaniciens et détail par mécanicien"
+msgstr "All mechanics and detail per mechanic"
+
+#, python-format
+msgid "%(n)s fiche de main-d'œuvre"
+msgid_plural "%(n)s fiches de main-d'œuvre"
+msgstr[0] "%(n)s labour record"
+msgstr[1] "%(n)s labour records"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
