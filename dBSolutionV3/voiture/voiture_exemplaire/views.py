@@ -144,6 +144,27 @@ def _avec_libelles(objets, type_composant):
     return liste
 
 
+def _boites_avec_moteur(exemplaire, compatibles):
+    from .compatibilite import boites_pour
+    moteurs = list(exemplaire.moteurs.all())
+    if not exemplaire.voiture_modele_id or not moteurs:
+        return compatibles
+    deja = set(exemplaire.boites.values_list("pk", flat=True))
+    filtrees = [b for b in boites_pour(exemplaire.voiture_modele, moteurs) if b.pk not in deja]
+    return filtrees or compatibles
+
+
+def _embrayages_avec_boite(exemplaire, compatibles):
+    from .compatibilite import embrayages_pour
+    if not exemplaire.voiture_modele_id:
+        return compatibles
+    boites, moteurs = list(exemplaire.boites.all()), list(exemplaire.moteurs.all())
+    if not boites and not moteurs:
+        return compatibles
+    deja = set(exemplaire.embrayages.values_list("pk", flat=True))
+    return [e for e in embrayages_pour(exemplaire.voiture_modele, boites, moteurs) if e.pk not in deja]
+
+
 def _pneus_meme_dimension(pneus, pneu):
     """Pneus de même dimension que les pneus actuels (proposés en premier)."""
     if pneu is None:
@@ -152,7 +173,7 @@ def _pneus_meme_dimension(pneus, pneu):
                         pneus_jante=pneu.pneus_jante).order_by("manufacturier", "nom_type")[:30]
 
 
-def lier_composants_uniques(exemplaire, boite=None):
+def lier_composants_uniques(exemplaire, boite=None, moteur=None, embrayage=None):
     """
     À la création d'un véhicule : lie automatiquement le moteur, la boîte, l'embrayage et les
     freins avant / arrière quand le modèle n'en a qu'un seul de compatible. Retourne la liste des composants liés.
@@ -173,29 +194,32 @@ def lier_composants_uniques(exemplaire, boite=None):
         composant.voitures_exemplaires.add(exemplaire)
         lies.append(composant)
 
-    # Moteur
-    moteurs = MoteurVoiture.objects.filter(voitures_modeles=modele_id).distinct()
-    if moteurs.count() == 1 and not exemplaire.moteurs.exists():
-        lier(moteurs.first())
+    from .compatibilite import boites_pour, embrayages_pour
+    # Moteur : celui choisi, sinon le seul de la variante
+    if moteur is None:
+        moteurs = MoteurVoiture.objects.filter(voitures_modeles=modele_id).distinct()
+        if moteurs.count() == 1:
+            moteur = moteurs.first()
+    if moteur is not None and not exemplaire.moteurs.filter(pk=moteur.pk).exists():
+        lier(moteur)
 
-    # Boîte : celle choisie, sinon la seule compatible
+    # Boîte : celle choisie, sinon la seule possible avec ce moteur
     if boite is None:
-        from ..voiture_boite.choix import boites_compatibles
-        boites = boites_compatibles(exemplaire.voiture_modele)
+        boites = boites_pour(exemplaire.voiture_modele, [moteur] if moteur else None)
         if len(boites) == 1:
             boite = boites[0]
     if boite is not None and not exemplaire.boites.filter(pk=boite.pk).exists():
         lier(boite)
 
-    # Embrayage : d'après la boîte quand le référentiel les relie
+    # Embrayage : celui choisi, sinon le seul possible avec cette boîte et ce moteur
     if not exemplaire.embrayages.exists():
-        embrayages = _Embrayage.objects.filter(voitures_modeles=modele_id).distinct()
-        if boite is not None and boite.embrayages.exists():
-            embrayages = embrayages.filter(boites=boite)
-        elif boite is not None and boite.type_de_boite != TypeBoite.MANUELLE:
-            embrayages = _Embrayage.objects.none()      # automatique sans embrayage à entretenir
-        if embrayages.count() == 1:
-            lier(embrayages.first())
+        if embrayage is None:
+            possibles = embrayages_pour(exemplaire.voiture_modele, [boite] if boite else None,
+                                        [moteur] if moteur else None)
+            if len(possibles) == 1:
+                embrayage = possibles[0]
+        if embrayage is not None:
+            lier(embrayage)
 
     # Freins
     for cls, rel in ((VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar"), (_Tambour, "freins_tambours")):
@@ -230,7 +254,8 @@ def lier_boite_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_boite.html", {
         "exemplaire": exemplaire,
         "boites": boites,
-        "compatibles": _avec_libelles(compatibles, "boite"),
+        # boîtes possibles avec le moteur du véhicule (sinon toutes celles du modèle)
+        "compatibles": _avec_libelles(_boites_avec_moteur(exemplaire, compatibles), "boite"),
         "title": _("Lier une boîte de vitesse à un véhicule"),
     })
 
@@ -491,7 +516,8 @@ def lier_embrayage_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/lier_embrayage.html", {
         "exemplaire": exemplaire,
         "embrayages": embrayages,
-        "compatibles": _avec_libelles(compatibles, "embrayage"),
+        # embrayages possibles avec la boîte et le moteur du véhicule
+        "compatibles": _avec_libelles(_embrayages_avec_boite(exemplaire, compatibles), "embrayage"),
         "title": _("Lier un embrayage à un véhicule"),
     })
 
@@ -719,7 +745,9 @@ def _creer_exemplaire(request, form, modele):
 
     # Moteur / boîte / embrayage : boîte choisie (manuelle ou automatique) ou seule compatible ;
     # les autres composants sont liés d'office si le modèle n'en a qu'un de compatible
-    for composant in lier_composants_uniques(instance, boite=getattr(form, "boite_choisie", None)):
+    for composant in lier_composants_uniques(instance, boite=getattr(form, "boite_choisie", None),
+                                             moteur=getattr(form, "moteur_choisi", None),
+                                             embrayage=getattr(form, "embrayage_choisi", None)):
         messages.info(request, _("Lié automatiquement : %(composant)s") % {"composant": composant})
     # Intervalle d'entretien : celui du moteur lié (si l'utilisateur n'a rien changé à la proposition)
     moteurs = list(instance.moteurs.all()[:2])
@@ -811,12 +839,15 @@ def referentiel_modeles(request):
         return JsonResponse({"modeles": []})
     try:
         qs = (VoitureModele.objects.filter(voiture_marque_id=marque)
-              .prefetch_related("moteurs", "boites").order_by("nom_modele", "annee_debut", "generation", "phase", "nom_variante"))
+              .prefetch_related("moteurs", "boites__embrayages", "embrayages__boites").order_by("nom_modele", "annee_debut", "generation", "phase", "nom_variante"))
         modeles = list(qs)
     except (ValueError, ValidationError):
         return JsonResponse({"modeles": []})
     # Boîtes par variante (sinon celles de la génération, puis du modèle) : choix si plusieurs
     boites = boites_par_variante(modeles)
+    # Moteurs de chaque variante, boîtes possibles par moteur, embrayages (boîtes / moteurs compatibles)
+    from .compatibilite import compatibilites_json
+    compat = compatibilites_json(modeles, boites)
     resultat = []
     for m in modeles:
         moteurs = list(m.moteurs.all())
@@ -839,6 +870,7 @@ def referentiel_modeles(request):
             "intervalle_entretien": intervalles.most_common(1)[0][0] if intervalles else None,
             # Boîtes compatibles (manuelle d'abord) : choix si plusieurs, liaison d'office si une seule
             "boites": boites_json(boites[m.pk]),
+            **compat.get(m.pk, {}),
         })
     return JsonResponse({"modeles": resultat})
 

@@ -90535,6 +90535,38 @@ msgstr ""
 "Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
 "formulaire ; vous pouvez les corriger."
 
+msgid ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+msgstr ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+
+msgid ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+msgstr ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+
+msgid "Ce moteur ne correspond pas au modèle choisi."
+msgstr "Ce moteur ne correspond pas au modèle choisi."
+
+msgid "Cette boîte n'existe pas avec le moteur choisi."
+msgstr "Cette boîte n'existe pas avec le moteur choisi."
+
+msgid "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+msgstr "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+
+msgid "Plusieurs moteurs : choisissez le moteur ci-dessous."
+msgstr "Plusieurs moteurs : choisissez le moteur ci-dessous."
+
+msgid "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+msgstr "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+
+msgid "lié automatiquement"
+msgstr "lié automatiquement"
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

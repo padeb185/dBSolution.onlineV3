@@ -93821,6 +93821,39 @@ msgstr ""
 "Οι τιμές που διαβάστηκαν (ποσότητα, τιμή, ημερομηνία, σταθμός, χώρα) "
 "συμπληρώνουν τη φόρμα· μπορείτε να τις διορθώσετε."
 
+msgid ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+msgstr ""
+"Πολλοί κινητήρες για αυτή την έκδοση: επιλέξτε τον κινητήρα του οχήματος (τα"
+" κιβώτια και οι συμπλέκτες που προτείνονται εξαρτώνται από αυτόν)."
+
+msgid ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+msgstr ""
+"Πιθανοί συμπλέκτες με αυτό το κιβώτιο και τον κινητήρα: επιλέξτε αυτόν του "
+"οχήματος."
+
+msgid "Ce moteur ne correspond pas au modèle choisi."
+msgstr "Αυτός ο κινητήρας δεν αντιστοιχεί στο επιλεγμένο μοντέλο."
+
+msgid "Cette boîte n'existe pas avec le moteur choisi."
+msgstr "Αυτό το κιβώτιο δεν υπάρχει με τον επιλεγμένο κινητήρα."
+
+msgid "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+msgstr ""
+"Αυτός ο συμπλέκτης δεν αντιστοιχεί στο επιλεγμένο κιβώτιο και κινητήρα."
+
+msgid "Plusieurs moteurs : choisissez le moteur ci-dessous."
+msgstr "Πολλοί κινητήρες: επιλέξτε τον κινητήρα παρακάτω."
+
+msgid "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+msgstr "Πολλοί πιθανοί συμπλέκτες: επιλέξτε τον συμπλέκτη παρακάτω."
+
+msgid "lié automatiquement"
+msgstr "συνδέθηκε αυτόματα"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

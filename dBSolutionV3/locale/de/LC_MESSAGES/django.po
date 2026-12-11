@@ -93865,6 +93865,38 @@ msgstr ""
 "Die gelesenen Werte (Menge, Preis, Datum, Tankstelle, Land) füllen das "
 "Formular aus; Sie können sie korrigieren."
 
+msgid ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+msgstr ""
+"Mehrere Motoren für diese Variante: Wählen Sie den Motor des Fahrzeugs (die "
+"vorgeschlagenen Getriebe und Kupplungen hängen davon ab)."
+
+msgid ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+msgstr ""
+"Mögliche Kupplungen mit diesem Getriebe und Motor: Wählen Sie die des "
+"Fahrzeugs."
+
+msgid "Ce moteur ne correspond pas au modèle choisi."
+msgstr "Dieser Motor passt nicht zum gewählten Modell."
+
+msgid "Cette boîte n'existe pas avec le moteur choisi."
+msgstr "Dieses Getriebe gibt es nicht mit dem gewählten Motor."
+
+msgid "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+msgstr "Diese Kupplung passt nicht zum gewählten Getriebe und Motor."
+
+msgid "Plusieurs moteurs : choisissez le moteur ci-dessous."
+msgstr "Mehrere Motoren: Wählen Sie unten den Motor."
+
+msgid "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+msgstr "Mehrere mögliche Kupplungen: Wählen Sie unten die Kupplung."
+
+msgid "lié automatiquement"
+msgstr "automatisch verknüpft"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -93402,6 +93402,37 @@ msgstr ""
 "The values read (quantity, price, date, station, country) fill in the form; "
 "you can correct them."
 
+msgid ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+msgstr ""
+"Several engines for this variant: choose the vehicle's engine (the gearboxes"
+" and clutches offered depend on it)."
+
+msgid ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+msgstr ""
+"Possible clutches with this gearbox and engine: choose the vehicle's clutch."
+
+msgid "Ce moteur ne correspond pas au modèle choisi."
+msgstr "This engine does not match the chosen model."
+
+msgid "Cette boîte n'existe pas avec le moteur choisi."
+msgstr "This gearbox does not exist with the chosen engine."
+
+msgid "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+msgstr "This clutch does not match the chosen gearbox and engine."
+
+msgid "Plusieurs moteurs : choisissez le moteur ci-dessous."
+msgstr "Several engines: choose the engine below."
+
+msgid "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+msgstr "Several possible clutches: choose the clutch below."
+
+msgid "lié automatiquement"
+msgstr "linked automatically"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

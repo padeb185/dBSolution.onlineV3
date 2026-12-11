@@ -50,6 +50,15 @@
                 <label for="c-variante" class="block font-semibold mb-1">{% trans "Variante" %} <span class="text-red-600">*</span></label>
                 <select id="c-variante" class="input" disabled></select>
             </div>
+            {% if form.moteur_vehicule %}
+            <!-- Moteur : affiché si la variante a plusieurs moteurs (rempli par le script) -->
+            <div class="mb-2 mt-4{% if not form.moteur_vehicule.errors %} hidden{% endif %}" id="champ-moteur_vehicule">
+                <label for="{{ form.moteur_vehicule.id_for_label }}" class="block font-semibold mb-1">{{ form.moteur_vehicule.label }} <span class="text-red-600">*</span></label>
+                {% if form.moteur_vehicule.errors %}{% render_field form.moteur_vehicule class+="input input-error" %}{% else %}{% render_field form.moteur_vehicule class+="input" %}{% endif %}
+                <p class="text-xs text-gray-500 mt-1">{{ form.moteur_vehicule.help_text }}</p>
+                {% if form.moteur_vehicule.errors %}<p class="text-red-600 text-sm">{{ form.moteur_vehicule.errors|striptags }}</p>{% endif %}
+            </div>
+            {% endif %}
             {% if form.boite_vitesse %}
             <!-- Boîte de vitesses : affichée seulement si plusieurs boîtes existent pour la variante choisie (rempli par le script) -->
             <div class="mb-2 mt-4{% if not form.boite_vitesse.errors %} hidden{% endif %}" id="champ-boite_vitesse">
@@ -57,6 +66,15 @@
                 {% if form.boite_vitesse.errors %}{% render_field form.boite_vitesse class+="input input-error" %}{% else %}{% render_field form.boite_vitesse class+="input" %}{% endif %}
                 <p class="text-xs text-gray-500 mt-1">{{ form.boite_vitesse.help_text }}</p>
                 {% if form.boite_vitesse.errors %}<p class="text-red-600 text-sm">{{ form.boite_vitesse.errors|striptags }}</p>{% endif %}
+            </div>
+            {% endif %}
+            {% if form.embrayage_vehicule %}
+            <!-- Embrayage : affiché si plusieurs embrayages possibles avec la boîte et le moteur -->
+            <div class="mb-2 mt-4{% if not form.embrayage_vehicule.errors %} hidden{% endif %}" id="champ-embrayage_vehicule">
+                <label for="{{ form.embrayage_vehicule.id_for_label }}" class="block font-semibold mb-1">{{ form.embrayage_vehicule.label }} <span class="text-red-600">*</span></label>
+                {% if form.embrayage_vehicule.errors %}{% render_field form.embrayage_vehicule class+="input input-error" %}{% else %}{% render_field form.embrayage_vehicule class+="input" %}{% endif %}
+                <p class="text-xs text-gray-500 mt-1">{{ form.embrayage_vehicule.help_text }}</p>
+                {% if form.embrayage_vehicule.errors %}<p class="text-red-600 text-sm">{{ form.embrayage_vehicule.errors|striptags }}</p>{% endif %}
             </div>
             {% endif %}
             {{ form.voiture_modele }}
@@ -85,7 +103,7 @@
                 {% if field.errors %}<div class="text-red-600 text-sm mt-1">{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
             </div>
             {% else %}
-                {% if field.name != "voiture_marque" and field.name != "voiture_modele" and field.name != "boite_vitesse" %}
+                {% if field.name != "voiture_marque" and field.name != "voiture_modele" and field.name != "boite_vitesse" and field.name != "moteur_vehicule" and field.name != "embrayage_vehicule" %}
                 <div class="mb-4" id="champ-{{ field.name }}">
                     <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
                         {{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}
@@ -133,7 +151,12 @@ document.addEventListener("DOMContentLoaded", function () {
         boite: "{% trans "Boîte" as t_boite %}{{ t_boite|escapejs }}",
         boiteAuto: "{% trans "liée automatiquement" as t_boiteAuto %}{{ t_boiteAuto|escapejs }}",
         boitesDeux: "{% trans "Existe en boîte manuelle et automatique : choisissez la boîte ci-dessous." as t_boitesDeux %}{{ t_boitesDeux|escapejs }}",
-        boitesPlusieurs: "{% trans "Plusieurs boîtes possibles : choisissez la boîte ci-dessous." as t_boitesPlusieurs %}{{ t_boitesPlusieurs|escapejs }}"
+        boitesPlusieurs: "{% trans "Plusieurs boîtes possibles : choisissez la boîte ci-dessous." as t_boitesPlusieurs %}{{ t_boitesPlusieurs|escapejs }}",
+        moteur: "{% trans "Moteur" as t_moteur %}{{ t_moteur|escapejs }}",
+        moteursPlusieurs: "{% trans "Plusieurs moteurs : choisissez le moteur ci-dessous." as t_moteursPlusieurs %}{{ t_moteursPlusieurs|escapejs }}",
+        embrayage: "{% trans "Embrayage" as t_embrayage %}{{ t_embrayage|escapejs }}",
+        embrayagesPlusieurs: "{% trans "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous." as t_embrayagesPlusieurs %}{{ t_embrayagesPlusieurs|escapejs }}",
+        auto: "{% trans "lié automatiquement" as t_auto %}{{ t_auto|escapejs }}"
     };
     const marque = document.getElementById("id_voiture_marque");
     const cache = document.getElementById("id_voiture_modele");
@@ -146,6 +169,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const sBoite = document.getElementById("id_boite_vitesse");
     const blocBoite = document.getElementById("champ-boite_vitesse");
     let boiteInitiale = sBoite ? sBoite.value : "";   // choix renvoyé avec le formulaire en erreur
+    const sMoteur = document.getElementById("id_moteur_vehicule");
+    const blocMoteur = document.getElementById("champ-moteur_vehicule");
+    const sEmb = document.getElementById("id_embrayage_vehicule");
+    const blocEmb = document.getElementById("champ-embrayage_vehicule");
+    let moteurInitial = sMoteur ? sMoteur.value : "", embInitial = sEmb ? sEmb.value : "";
+    let varianteCourante = null;
     if (!marque || !cache) return;
     let modeles = [];
     let dernierIntervalle = null;
@@ -172,7 +201,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // Boîte de vitesses : choix si plusieurs boîtes (manuelle et automatique), sinon la seule boîte est liée d'office
     function majBoites(r) {
         if (!sBoite) return "";
-        const liste = r ? (r.boites || []) : [];
+        let liste = r ? (r.boites || []) : [];
+        // boîtes possibles avec le moteur choisi (liens précis du référentiel), sinon toutes celles de la variante
+        const m = sMoteur ? sMoteur.value : "";
+        const permises = (r && m && r.liens_boites) ? (r.liens_boites[m] || []) : [];
+        if (permises.length) {
+            const filtrees = liste.filter(b => permises.includes(b.id));
+            if (filtrees.length) liste = filtrees;
+        }
         const garder = boiteInitiale || sBoite.value;
         if (r) boiteInitiale = "";   // gardé tant que la variante n'est pas restaurée
         sBoite.innerHTML = "";
@@ -199,18 +235,71 @@ document.addEventListener("DOMContentLoaded", function () {
         sBoite.value = liste.length === 1 ? liste[0].id : "";
         return liste.length === 1 ? T.boite + " : " + echapper(liste[0].libelle) + " (" + T.boiteAuto + ")" : "";
     }
+    // Liste déroulante générique : visible et obligatoire s'il y a plusieurs choix, sinon le seul est pris d'office
+    function majListe(select, bloc, liste, garder, libelle, plusieurs) {
+        if (!select) return "";
+        select.innerHTML = "";
+        select.add(new Option(T.choisir, ""));
+        liste.forEach(o => select.add(new Option(o.libelle, o.id)));
+        if (liste.length > 1) {
+            bloc.classList.remove("hidden");
+            select.required = true;
+            if (liste.some(o => o.id === garder)) select.value = garder;
+            return plusieurs;
+        }
+        bloc.classList.add("hidden");
+        select.required = false;
+        select.value = liste.length === 1 ? liste[0].id : "";
+        return liste.length === 1 ? libelle + " : " + echapper(liste[0].libelle) + " (" + T.auto + ")" : "";
+    }
+    function majMoteurs(r) {
+        const garder = moteurInitial || (sMoteur ? sMoteur.value : "");
+        if (r) moteurInitial = "";
+        return majListe(sMoteur, blocMoteur, r ? (r.moteurs || []) : [], garder, T.moteur, T.moteursPlusieurs);
+    }
+    // Embrayages possibles avec la boîte (ceux de la variante reliés à la boîte, sinon ceux de la boîte) et le moteur
+    function majEmbrayages(r) {
+        if (!sEmb) return "";
+        let liste = r ? (r.embrayages || []) : [];
+        const b = sBoite ? sBoite.value : "", m = sMoteur ? sMoteur.value : "";
+        if (b) {
+            const deLaBoite = liste.filter(e => e.boites.includes(b));
+            const boite = r && (r.boites || []).find(x => x.id === b);
+            if (!deLaBoite.length && boite && !boite.manuelle) liste = [];   // automatique sans embrayage
+            else liste = deLaBoite.filter(e => e.variante).length ? deLaBoite.filter(e => e.variante)
+                       : (deLaBoite.length ? deLaBoite : liste.filter(e => e.variante));
+        } else {
+            liste = liste.filter(e => e.variante);
+        }
+        if (m && liste.length > 1) {
+            const avecMoteur = liste.filter(e => e.moteurs.includes(m));
+            if (avecMoteur.length) liste = avecMoteur;
+        }
+        const garder = embInitial || sEmb.value;
+        if (r) embInitial = "";
+        return majListe(sEmb, blocEmb, liste, garder, T.embrayage, T.embrayagesPlusieurs);
+    }
+    function majComposants() {
+        const r = varianteCourante;
+        const lignes = [majBoites(r), majEmbrayages(r)].filter(Boolean);
+        const zone = document.getElementById("c-composants");
+        if (zone) zone.innerHTML = lignes.join("<br>");
+    }
     function choisirVariante(id) {
         cache.value = id || "";
         const r = modeles.find(x => x.id === id);
+        varianteCourante = r || null;
+        const ligneMoteur = majMoteurs(r);
         const ligneBoite = majBoites(r);
+        const ligneEmb = majEmbrayages(r);
         if (!r) { resume.classList.add("hidden"); return; }
         const lignes = [
             "<b>" + echapper([marque.options[marque.selectedIndex].text, r.modele, r.generation, r.variante].filter(Boolean).join(" ")) + "</b>",
             periode(r) ? T.annees + " : " + echapper(periode(r)) : "",
             [r.portes ? T.portes + " : " + echapper(r.portes) : "", r.places ? T.places + " : " + r.places : ""].filter(Boolean).join(" · "),
             [r.reservoir ? T.reservoir + " : " + r.reservoir + " L" : "", r.batterie ? T.batterie + " : " + r.batterie + " kWh" : ""].filter(Boolean).join(" · "),
-            r.moteurs.length ? T.moteurs + " : " + echapper(r.moteurs.join(", ")) : "",
-            ligneBoite
+            ligneMoteur,
+            "<span id=\"c-composants\">" + [ligneBoite, ligneEmb].filter(Boolean).join("<br>") + "</span>"
         ].filter(Boolean);
         resume.innerHTML = lignes.join("<br>");
         resume.classList.remove("hidden");
@@ -281,6 +370,8 @@ document.addEventListener("DOMContentLoaded", function () {
     sModele.addEventListener("change", majGenerations);
     sGen.addEventListener("change", majVariantes);
     sVar.addEventListener("change", () => choisirVariante(sVar.value));
+    if (sMoteur) sMoteur.addEventListener("change", majComposants);
+    if (sBoite) sBoite.addEventListener("change", majComposants);
     charger();
 });
 </script>

@@ -93806,6 +93806,38 @@ msgstr ""
 "De gelezen waarden (hoeveelheid, prijs, datum, station, land) vullen het "
 "formulier in; u kunt ze corrigeren."
 
+msgid ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+msgstr ""
+"Meerdere motoren voor deze variant: kies de motor van het voertuig (de "
+"voorgestelde versnellingsbakken en koppelingen hangen ervan af)."
+
+msgid ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+msgstr ""
+"Mogelijke koppelingen met deze versnellingsbak en motor: kies die van het "
+"voertuig."
+
+msgid "Ce moteur ne correspond pas au modèle choisi."
+msgstr "Deze motor past niet bij het gekozen model."
+
+msgid "Cette boîte n'existe pas avec le moteur choisi."
+msgstr "Deze versnellingsbak bestaat niet met de gekozen motor."
+
+msgid "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+msgstr "Deze koppeling past niet bij de gekozen versnellingsbak en motor."
+
+msgid "Plusieurs moteurs : choisissez le moteur ci-dessous."
+msgstr "Meerdere motoren: kies hieronder de motor."
+
+msgid "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+msgstr "Meerdere mogelijke koppelingen: kies hieronder de koppeling."
+
+msgid "lié automatiquement"
+msgstr "automatisch gekoppeld"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

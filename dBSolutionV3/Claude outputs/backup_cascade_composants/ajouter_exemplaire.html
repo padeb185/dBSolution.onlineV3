@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto p-6 bg-white rounded shadow mt-10 mb-16">
+
+    <h1 class="text-2xl font-bold mb-2 text-center flex items-center justify-center gap-3">
+        <img src="{% static 'icons/voiture_liste.png' %}" alt="" class="w-12 h-12">
+        {% trans "Ajouter un véhicule" %}
+    </h1>
+    <p class="text-center text-gray-600 mb-6">{% trans "Choisissez la marque, le modèle, la génération et la variante, puis complétez les données du véhicule." %}</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="mb-3 px-4 py-2 rounded {% if message.tags == 'success' %}bg-green-100 text-green-800 border border-green-300{% else %}bg-red-100 text-red-800 border border-red-300{% endif %}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if form.errors %}
+        <div class="mb-4 bg-red-100 text-red-800 border border-red-300 p-3 rounded">
+            <strong>{% trans "Erreurs :" %}</strong>
+            <ul class="list-disc ml-5 mt-2">
+                {% for field in form %}{% for error in field.errors %}<li>{{ field.label }} : {{ error }}</li>{% endfor %}{% endfor %}
+                {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- 1. Choix du véhicule dans le référentiel -->
+        <fieldset class="border rounded-lg p-4 mb-6 bg-gray-50">
+            <legend class="px-2 font-semibold text-lg">1. {% trans "Véhicule" %}</legend>
+
+            <div class="mb-4" id="champ-voiture_marque">
+                <label for="{{ form.voiture_marque.id_for_label }}" class="block font-semibold mb-1">{% trans "Marque" %} <span class="text-red-600">*</span></label>
+                {% render_field form.voiture_marque class+="input" %}
+            </div>
+            <div class="mb-4">
+                <label for="c-modele" class="block font-semibold mb-1">{% trans "Modèle" %} <span class="text-red-600">*</span></label>
+                <select id="c-modele" class="input" disabled></select>
+            </div>
+            <div class="mb-4">
+                <label for="c-generation" class="block font-semibold mb-1">{% trans "Génération" %} <span class="text-red-600">*</span></label>
+                <select id="c-generation" class="input" disabled></select>
+            </div>
+            <div class="mb-2">
+                <label for="c-variante" class="block font-semibold mb-1">{% trans "Variante" %} <span class="text-red-600">*</span></label>
+                <select id="c-variante" class="input" disabled></select>
+            </div>
+            {% if form.boite_vitesse %}
+            <!-- Boîte de vitesses : affichée seulement si plusieurs boîtes existent pour la variante choisie (rempli par le script) -->
+            <div class="mb-2 mt-4{% if not form.boite_vitesse.errors %} hidden{% endif %}" id="champ-boite_vitesse">
+                <label for="{{ form.boite_vitesse.id_for_label }}" class="block font-semibold mb-1">{{ form.boite_vitesse.label }} <span class="text-red-600">*</span></label>
+                {% if form.boite_vitesse.errors %}{% render_field form.boite_vitesse class+="input input-error" %}{% else %}{% render_field form.boite_vitesse class+="input" %}{% endif %}
+                <p class="text-xs text-gray-500 mt-1">{{ form.boite_vitesse.help_text }}</p>
+                {% if form.boite_vitesse.errors %}<p class="text-red-600 text-sm">{{ form.boite_vitesse.errors|striptags }}</p>{% endif %}
+            </div>
+            {% endif %}
+            {{ form.voiture_modele }}
+            {% if form.voiture_modele.errors %}<p class="text-red-600 text-sm">{{ form.voiture_modele.errors|striptags }}</p>{% endif %}
+
+            <div id="c-resume" class="hidden mt-3 p-3 bg-white border border-blue-200 rounded text-sm"></div>
+
+            <p id="c-chargement" class="hidden text-sm text-gray-500 mt-2">{% trans "Chargement des modèles…" %}</p>
+            <p class="text-xs text-gray-500 mt-3">
+                {% trans "Le modèle ou la variante n'existe pas encore ?" %}
+                <a href="{% url 'voiture_modele:ajouter_modele' %}" class="text-blue-700 underline">{% trans "Créer le modèle" %}</a>
+            </p>
+        </fieldset>
+
+        <!-- 2. Données du véhicule -->
+        <fieldset class="border rounded-lg p-4 mb-6" id="bloc-donnees">
+            <legend class="px-2 font-semibold text-lg">2. {% trans "Données du véhicule" %}</legend>
+            {% for field in form %}
+            {% if field.name == "plaque_personnalisee" %}
+            <div class="mb-4 -mt-2" id="champ-plaque_personnalisee">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    {{ field }}
+                    <span class="font-semibold">{{ field.label }}</span>
+                </label>
+                <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
+                {% if field.errors %}<div class="text-red-600 text-sm mt-1">{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+            </div>
+            {% else %}
+                {% if field.name != "voiture_marque" and field.name != "voiture_modele" and field.name != "boite_vitesse" %}
+                <div class="mb-4" id="champ-{{ field.name }}">
+                    <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
+                        {{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}
+                    </label>
+                    {% if field.errors %}{% render_field field class+="input input-error" %}{% else %}{% render_field field class+="input" %}{% endif %}
+                    {% if field.name == "immatriculation" %}<p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p><p id="apercu-immatriculation" class="text-sm text-green-700 font-semibold mt-1 hidden"></p>{% endif %}
+                    {% if field.help_text %}<p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>{% endif %}
+                    {% if field.errors %}<div class="text-red-600 text-sm mt-1">{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+                </div>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+        </fieldset>
+
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold text-center">
+                {% trans "Enregistrer" %}
+            </button>
+            <a href="{% url 'voiture_exemplaire:liste_exemplaires_all' %}" class="flex-1 bg-gray-300 text-black px-5 py-3 rounded hover:bg-gray-400 font-semibold text-center">
+                {% trans "Annuler" %}
+            </a>
+        </div>
+    </form>
+</div>
+
+{% include "voiture_exemplaire/partials/_form_exemplaire_scripts.html" %}
+
+<script>
+/* Choix en cascade : marque → modèle → génération → variante (référentiel des modèles de la marque) */
+document.addEventListener("DOMContentLoaded", function () {
+    const URL_REF = "{% url 'voiture_exemplaire:referentiel_modeles' %}";
+    const T = {
+        choisir: "{% trans "— Choisir —" as t_choisir %}{{ t_choisir|escapejs }}",
+        sansGen: "{% trans "Génération non précisée" as t_sansGen %}{{ t_sansGen|escapejs }}",
+        phase: "{% trans "phase" as t_phase %}{{ t_phase|escapejs }}",
+        base: "{% trans "Version de base" as t_base %}{{ t_base|escapejs }}",
+        aucun: "{% trans "Aucun modèle pour cette marque : créez-le d’abord." as t_aucun %}{{ t_aucun|escapejs }}",
+        annees: "{% trans "Production" as t_annees %}{{ t_annees|escapejs }}",
+        portes: "{% trans "Portes" as t_portes %}{{ t_portes|escapejs }}",
+        places: "{% trans "Places" as t_places %}{{ t_places|escapejs }}",
+        reservoir: "{% trans "Réservoir" as t_reservoir %}{{ t_reservoir|escapejs }}",
+        batterie: "{% trans "Batterie" as t_batterie %}{{ t_batterie|escapejs }}",
+        moteurs: "{% trans "Moteurs" as t_moteurs %}{{ t_moteurs|escapejs }}",
+        aujourdhui: "{% trans "aujourd’hui" as t_aujourdhui %}{{ t_aujourdhui|escapejs }}",
+        boite: "{% trans "Boîte" as t_boite %}{{ t_boite|escapejs }}",
+        boiteAuto: "{% trans "liée automatiquement" as t_boiteAuto %}{{ t_boiteAuto|escapejs }}",
+        boitesDeux: "{% trans "Existe en boîte manuelle et automatique : choisissez la boîte ci-dessous." as t_boitesDeux %}{{ t_boitesDeux|escapejs }}",
+        boitesPlusieurs: "{% trans "Plusieurs boîtes possibles : choisissez la boîte ci-dessous." as t_boitesPlusieurs %}{{ t_boitesPlusieurs|escapejs }}"
+    };
+    const marque = document.getElementById("id_voiture_marque");
+    const cache = document.getElementById("id_voiture_modele");
+    const sModele = document.getElementById("c-modele");
+    const sGen = document.getElementById("c-generation");
+    const sVar = document.getElementById("c-variante");
+    const resume = document.getElementById("c-resume");
+    const chargement = document.getElementById("c-chargement");
+    const km = document.getElementById("id_kilometres_entretien");
+    const sBoite = document.getElementById("id_boite_vitesse");
+    const blocBoite = document.getElementById("champ-boite_vitesse");
+    let boiteInitiale = sBoite ? sBoite.value : "";   // choix renvoyé avec le formulaire en erreur
+    if (!marque || !cache) return;
+    let modeles = [];
+    let dernierIntervalle = null;
+    let aRestaurer = cache.value;   // modèle déjà choisi (?modele= ou formulaire renvoyé avec erreurs)
+
+    const echapper = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    const date = (a, m) => a ? (m ? String(m).padStart(2, "0") + "/" + a : String(a)) : "";
+    function periode(r) {
+        const d = date(r.annee_debut, r.mois_debut), f = date(r.annee_fin, r.mois_fin);
+        return d ? d + " – " + (f || T.aujourdhui) : "";
+    }
+    const cleGen = r => r.generation + "|" + r.phase;
+
+    function remplir(select, options) {
+        select.innerHTML = "";
+        select.add(new Option(T.choisir, ""));
+        options.forEach(o => select.add(new Option(o.label, o.value)));
+        select.disabled = !options.length;
+        if (options.length === 1) { select.value = options[0].value; }
+    }
+    function vider(...selects) {
+        selects.forEach(s => { s.innerHTML = ""; s.disabled = true; });
+    }
+    // Boîte de vitesses : choix si plusieurs boîtes (manuelle et automatique), sinon la seule boîte est liée d'office
+    function majBoites(r) {
+        if (!sBoite) return "";
+        const liste = r ? (r.boites || []) : [];
+        const garder = boiteInitiale || sBoite.value;
+        if (r) boiteInitiale = "";   // gardé tant que la variante n'est pas restaurée
+        sBoite.innerHTML = "";
+        sBoite.add(new Option(T.choisir, ""));
+        const groupes = new Map();
+        liste.forEach(b => {
+            if (!groupes.has(b.groupe)) {
+                const g = document.createElement("optgroup");
+                g.label = b.groupe;
+                groupes.set(b.groupe, g);
+                sBoite.appendChild(g);
+            }
+            groupes.get(b.groupe).appendChild(new Option(b.libelle, b.id));
+        });
+        if (liste.length > 1) {
+            blocBoite.classList.remove("hidden");
+            sBoite.required = true;
+            if (liste.some(b => b.id === garder)) sBoite.value = garder;
+            const mixte = liste.some(b => b.manuelle) && liste.some(b => !b.manuelle);
+            return mixte ? T.boitesDeux : T.boitesPlusieurs;
+        }
+        blocBoite.classList.add("hidden");
+        sBoite.required = false;
+        sBoite.value = liste.length === 1 ? liste[0].id : "";
+        return liste.length === 1 ? T.boite + " : " + echapper(liste[0].libelle) + " (" + T.boiteAuto + ")" : "";
+    }
+    function choisirVariante(id) {
+        cache.value = id || "";
+        const r = modeles.find(x => x.id === id);
+        const ligneBoite = majBoites(r);
+        if (!r) { resume.classList.add("hidden"); return; }
+        const lignes = [
+            "<b>" + echapper([marque.options[marque.selectedIndex].text, r.modele, r.generation, r.variante].filter(Boolean).join(" ")) + "</b>",
+            periode(r) ? T.annees + " : " + echapper(periode(r)) : "",
+            [r.portes ? T.portes + " : " + echapper(r.portes) : "", r.places ? T.places + " : " + r.places : ""].filter(Boolean).join(" · "),
+            [r.reservoir ? T.reservoir + " : " + r.reservoir + " L" : "", r.batterie ? T.batterie + " : " + r.batterie + " kWh" : ""].filter(Boolean).join(" · "),
+            r.moteurs.length ? T.moteurs + " : " + echapper(r.moteurs.join(", ")) : "",
+            ligneBoite
+        ].filter(Boolean);
+        resume.innerHTML = lignes.join("<br>");
+        resume.classList.remove("hidden");
+        // Intervalle d'entretien proposé d'après les moteurs (si le champ est vide ou garde la proposition précédente)
+        if (km && r.intervalle_entretien && (!km.value || String(km.value) === String(dernierIntervalle))) {
+            km.value = r.intervalle_entretien;
+            dernierIntervalle = r.intervalle_entretien;
+        }
+    }
+    function majVariantes() {
+        const liste = modeles.filter(r => r.modele === sModele.value && cleGen(r) === sGen.value);
+        remplir(sVar, liste.map(r => ({value: r.id, label: (r.variante || T.base) + (periode(r) ? " (" + periode(r) + ")" : "")})));
+        choisirVariante(sVar.value);
+    }
+    function majGenerations() {
+        vider(sVar);
+        choisirVariante("");
+        const groupes = new Map();
+        modeles.filter(r => r.modele === sModele.value).forEach(r => {
+            const g = groupes.get(cleGen(r)) || {r: r, debut: r.annee_debut, fin: r.annee_fin, enCours: !r.annee_fin};
+            if (r.annee_debut && (!g.debut || r.annee_debut < g.debut)) g.debut = r.annee_debut;
+            if (!r.annee_fin) g.enCours = true; else if (!g.fin || r.annee_fin > g.fin) g.fin = r.annee_fin;
+            groupes.set(cleGen(r), g);
+        });
+        const options = [...groupes.entries()].map(([cle, g]) => {
+            let label = g.r.generation || T.sansGen;
+            if (g.r.phase) label += " · " + T.phase + " " + g.r.phase;
+            if (g.debut) label += " (" + g.debut + " – " + (g.enCours ? T.aujourdhui : g.fin) + ")";
+            return {value: cle, label: label, debut: g.debut || 0};
+        }).sort((a, b) => a.debut - b.debut);
+        remplir(sGen, options);
+        if (sGen.value) majVariantes();
+    }
+    function majModeles() {
+        vider(sGen, sVar);
+        choisirVariante("");
+        const noms = [...new Set(modeles.map(r => r.modele))].sort((a, b) => a.localeCompare(b));
+        remplir(sModele, noms.map(n => ({value: n, label: n})));
+        if (!noms.length) { resume.textContent = T.aucun; resume.classList.remove("hidden"); }
+        if (sModele.value) majGenerations();
+    }
+    function restaurer() {
+        const r = modeles.find(x => x.id === aRestaurer);
+        aRestaurer = "";
+        if (!r) return;
+        sModele.value = r.modele; majGenerations();
+        sGen.value = cleGen(r); majVariantes();
+        sVar.value = r.id; choisirVariante(r.id);
+    }
+    async function charger() {
+        modeles = [];
+        vider(sModele, sGen, sVar);
+        if (!aRestaurer) choisirVariante("");
+        resume.classList.add("hidden");
+        if (!marque.value) return;
+        chargement.classList.remove("hidden");
+        try {
+            const rep = await fetch(URL_REF + "?marque=" + encodeURIComponent(marque.value), {credentials: "same-origin"});
+            modeles = (await rep.json()).modeles || [];
+        } catch (e) { modeles = []; }
+        chargement.classList.add("hidden");
+        majModeles();
+        if (aRestaurer) restaurer();
+    }
+    if (km) km.addEventListener("input", () => { dernierIntervalle = null; });
+    if (km && km.value) dernierIntervalle = km.value;   // proposition initiale du serveur
+    marque.addEventListener("change", () => { aRestaurer = ""; cache.value = ""; charger(); });
+    sModele.addEventListener("change", majGenerations);
+    sGen.addEventListener("change", majVariantes);
+    sVar.addEventListener("change", () => choisirVariante(sVar.value));
+    charger();
+});
+</script>
+{% endblock %}

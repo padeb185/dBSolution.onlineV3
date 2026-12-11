@@ -93739,6 +93739,38 @@ msgstr ""
 "I valori letti (quantità, prezzo, data, stazione, paese) compilano il "
 "modulo; puoi correggerli."
 
+msgid ""
+"Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les "
+"boîtes et embrayages proposés en dépendent)."
+msgstr ""
+"Più motori per questa variante: scegli quello del veicolo (i cambi e le "
+"frizioni proposti dipendono da esso)."
+
+msgid ""
+"Embrayages possibles avec cette boîte et ce moteur : choisissez celui du "
+"véhicule."
+msgstr ""
+"Frizioni possibili con questo cambio e questo motore: scegli quella del "
+"veicolo."
+
+msgid "Ce moteur ne correspond pas au modèle choisi."
+msgstr "Questo motore non corrisponde al modello scelto."
+
+msgid "Cette boîte n'existe pas avec le moteur choisi."
+msgstr "Questo cambio non esiste con il motore scelto."
+
+msgid "Cet embrayage ne correspond pas à la boîte et au moteur choisis."
+msgstr "Questa frizione non corrisponde al cambio e al motore scelti."
+
+msgid "Plusieurs moteurs : choisissez le moteur ci-dessous."
+msgstr "Più motori: scegli il motore qui sotto."
+
+msgid "Plusieurs embrayages possibles : choisissez l’embrayage ci-dessous."
+msgstr "Più frizioni possibili: scegli la frizione qui sotto."
+
+msgid "lié automatiquement"
+msgstr "collegato automaticamente"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -84,7 +84,7 @@
                     <p id="aide-immatriculation" class="text-xs text-gray-500 mt-1"></p>
                     <p id="apercu-immatriculation" class="text-sm text-green-700 font-semibold mt-1 hidden"></p>
                 {% endif %}
-                {% if field.help_text and field.name == "comte_us" or field.help_text and field.name == "region_plaque" or field.help_text and field.name == "boite_vitesse" %}
+                {% if field.help_text and field.name == "comte_us" or field.help_text and field.name == "region_plaque" or field.help_text and field.name == "boite_vitesse" or field.help_text and field.name == "moteur_vehicule" or field.help_text and field.name == "embrayage_vehicule" %}
                     <p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>
                 {% endif %}
 

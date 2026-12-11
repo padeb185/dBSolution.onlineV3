@@ -125,6 +125,8 @@ class VoitureExemplaireForm(forms.ModelForm):
         self.modele_impose = kwargs.pop("modele", None)
         super().__init__(*args, **kwargs)
         self.boite_choisie = None
+        self.moteur_choisi = None
+        self.embrayage_choisi = None
 
         self.fields["date_mise_en_circulation"].widget.format = "%Y-%m-%d"
         self.fields["date_achat"].required = False
@@ -153,6 +155,9 @@ class VoitureExemplaireForm(forms.ModelForm):
         # propose les deux ; une seule boîte compatible (ex. seulement automatique) → liée d'office.
         if self.instance._state.adding:      # (pk UUID déjà renseigné avant l'enregistrement)
             self._ajouter_champ_boite()
+            # Moteur (avant la boîte) et embrayage (après) : boîtes possibles avec ce moteur,
+            # embrayages possibles avec cette boîte et ce moteur
+            self._ajouter_champs_moteur_embrayage()
 
         # Plaques USA : État puis comté (liste filtrée par l'État, rechargée côté navigateur)
         if "comte_us" in self.fields:
@@ -227,6 +232,79 @@ class VoitureExemplaireForm(forms.ModelForm):
         position = next((i + 1 for i, (nom, _f) in enumerate(champs) if nom == "voiture_modele"), 0)
         champs.insert(position, ("boite_vitesse", champ))
         self.fields = type(self.fields)(champs)
+
+    def _modele_objet(self):
+        from ..voiture_modele.models import VoitureModele
+        modele = self._modele_pour_boites()
+        if modele is None or isinstance(modele, VoitureModele):
+            return modele
+        try:
+            return VoitureModele.objects.filter(pk=modele).first()
+        except (ValueError, TypeError, forms.ValidationError):
+            return None
+
+    def _inserer_champ(self, nom, champ, apres):
+        champs = list(self.fields.items())
+        position = next((i + 1 for i, (n, _f) in enumerate(champs) if n == apres), len(champs))
+        champs.insert(position, (nom, champ))
+        self.fields = type(self.fields)(champs)
+
+    def _ajouter_champs_moteur_embrayage(self):
+        from .compatibilite import embrayages_choix, libelle_embrayage, libelle_moteur, moteurs_compatibles
+        modele = self._modele_objet()
+        moteurs = moteurs_compatibles(modele) if modele else []
+        champ_m = forms.ChoiceField(
+            label=_("Moteur"), required=False,
+            choices=[("", _("— Choisir —"))] + [(str(m.pk), libelle_moteur(m)) for m in moteurs],
+            help_text=_("Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les boîtes et embrayages proposés en dépendent)."),
+        )
+        if not self.cascade and len(moteurs) <= 1:
+            champ_m.widget = forms.HiddenInput()
+            champ_m.help_text = ""
+        self._inserer_champ("moteur_vehicule", champ_m, "voiture_modele")
+        # la boîte suit le moteur
+        if "boite_vitesse" in self.fields:
+            champ_b = self.fields.pop("boite_vitesse")
+            self._inserer_champ("boite_vitesse", champ_b, "moteur_vehicule")
+        embrayages = embrayages_choix(modele) if modele else []
+        champ_e = forms.ChoiceField(
+            label=_("Embrayage"), required=False,
+            choices=[("", _("— Choisir —"))] + [(str(e.pk), libelle_embrayage(e)) for e in embrayages],
+            help_text=_("Embrayages possibles avec cette boîte et ce moteur : choisissez celui du véhicule."),
+        )
+        if not self.cascade and len(embrayages) <= 1:
+            champ_e.widget = forms.HiddenInput()
+            champ_e.help_text = ""
+        self._inserer_champ("embrayage_vehicule", champ_e, "boite_vitesse" if "boite_vitesse" in self.fields else "moteur_vehicule")
+
+    def _valider_moteur_embrayage(self, cleaned_data):
+        """Moteur parmi ceux de la variante ; boîte possible avec ce moteur ; embrayage possible avec boîte et moteur."""
+        if "moteur_vehicule" not in self.fields:
+            return
+        from .compatibilite import boites_pour, embrayages_pour, moteurs_compatibles
+        modele = self.modele_impose or cleaned_data.get("voiture_modele")
+        if not modele:
+            return
+        moteurs = moteurs_compatibles(modele)
+        valeur = cleaned_data.get("moteur_vehicule") or ""
+        if valeur:
+            self.moteur_choisi = next((m for m in moteurs if str(m.pk) == str(valeur)), None)
+            if self.moteur_choisi is None:
+                self.add_error("moteur_vehicule", _("Ce moteur ne correspond pas au modèle choisi."))
+                return
+        elif len(moteurs) == 1:
+            self.moteur_choisi = moteurs[0]
+        if self.moteur_choisi and self.boite_choisie:
+            if self.boite_choisie.pk not in {b.pk for b in boites_pour(modele, [self.moteur_choisi])}:
+                self.add_error("boite_vitesse", _("Cette boîte n'existe pas avec le moteur choisi."))
+                return
+        valeur = cleaned_data.get("embrayage_vehicule") or ""
+        if valeur:
+            possibles = embrayages_pour(modele, [self.boite_choisie] if self.boite_choisie else None,
+                                        [self.moteur_choisi] if self.moteur_choisi else None)
+            self.embrayage_choisi = next((e for e in possibles if str(e.pk) == str(valeur)), None)
+            if self.embrayage_choisi is None:
+                self.add_error("embrayage_vehicule", _("Cet embrayage ne correspond pas à la boîte et au moteur choisis."))
 
     def _valider_boite(self, cleaned_data):
         """Boîte obligatoire quand le modèle en propose plusieurs ; elle doit appartenir au modèle."""
@@ -330,6 +408,7 @@ class VoitureExemplaireForm(forms.ModelForm):
 
         valider_kilometrage_achat(self, cleaned_data)
         self._valider_boite(cleaned_data)
+        self._valider_moteur_embrayage(cleaned_data)
         self._valider_immatriculation(cleaned_data)
         self._valider_plaque_usa(cleaned_data)
         self._valider_region_plaque(cleaned_data)
