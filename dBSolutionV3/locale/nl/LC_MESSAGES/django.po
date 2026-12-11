@@ -95591,6 +95591,50 @@ msgstr "In te vullen vóór de inwerkingtreding"
 msgid "Adresse e-mail du fournisseur"
 msgstr "E-mailadres van de leverancier"
 
+msgid "Plusieurs mécaniciens sur cette intervention"
+msgstr "Meerdere mecaniciens op deze interventie"
+
+msgid ""
+"Temps passé par chaque mécanicien : le temps total facturé est la somme ; le"
+" coût de revient utilise le taux de chacun."
+msgstr ""
+"Tijd per mecanicien: de totale gefactureerde tijd is de som; de kostprijs "
+"gebruikt ieders tarief."
+
+msgid "Ajouter un mécanicien"
+msgstr "Mecanicien toevoegen"
+
+msgid "Temps total"
+msgstr "Totale tijd"
+
+msgid "Mécanicien principal"
+msgstr "Hoofdmecanicien"
+
+msgid "Aide / second mécanicien"
+msgstr "Helper / tweede mecanicien"
+
+msgid "Contrôle (chef mécanicien)"
+msgstr "Controle (chef-mecanicien)"
+
+msgid "Intervenant"
+msgstr "Uitvoerder"
+
+msgid "Intervenants"
+msgstr "Uitvoerders"
+
+msgid "Fiche créée par"
+msgstr "Fiche aangemaakt door"
+
+msgid "Mécaniciens (mode multi-mécaniciens)"
+msgstr "Mecaniciens (modus meerdere mecaniciens)"
+
+#, python-format
+msgid ""
+"Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
+msgstr ""
+"Gefactureerde tijd (%(f)s) verschilt van de samengetelde tijd van de "
+"mecaniciens (%(t)s)."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

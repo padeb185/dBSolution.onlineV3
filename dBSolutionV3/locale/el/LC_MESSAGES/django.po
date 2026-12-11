@@ -95613,6 +95613,50 @@ msgstr "Προς συμπλήρωση πριν από τη θέση σε ισχ�
 msgid "Adresse e-mail du fournisseur"
 msgstr "Διεύθυνση e-mail προμηθευτή"
 
+msgid "Plusieurs mécaniciens sur cette intervention"
+msgstr "Πολλοί μηχανικοί σε αυτή την εργασία"
+
+msgid ""
+"Temps passé par chaque mécanicien : le temps total facturé est la somme ; le"
+" coût de revient utilise le taux de chacun."
+msgstr ""
+"Χρόνος κάθε μηχανικού: ο συνολικός χρεωμένος χρόνος είναι το άθροισμα· το "
+"κόστος χρησιμοποιεί τη χρέωση του καθενός."
+
+msgid "Ajouter un mécanicien"
+msgstr "Προσθήκη μηχανικού"
+
+msgid "Temps total"
+msgstr "Συνολικός χρόνος"
+
+msgid "Mécanicien principal"
+msgstr "Κύριος μηχανικός"
+
+msgid "Aide / second mécanicien"
+msgstr "Βοηθός / δεύτερος μηχανικός"
+
+msgid "Contrôle (chef mécanicien)"
+msgstr "Έλεγχος (αρχιμηχανικός)"
+
+msgid "Intervenant"
+msgstr "Συμμετέχων"
+
+msgid "Intervenants"
+msgstr "Συμμετέχοντες"
+
+msgid "Fiche créée par"
+msgstr "Δημιουργήθηκε από"
+
+msgid "Mécaniciens (mode multi-mécaniciens)"
+msgstr "Μηχανικοί (λειτουργία πολλών μηχανικών)"
+
+#, python-format
+msgid ""
+"Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
+msgstr ""
+"Ο χρεωμένος χρόνος (%(f)s) διαφέρει από τον συνολικό χρόνο των μηχανικών "
+"(%(t)s)."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

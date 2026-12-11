@@ -639,6 +639,25 @@
 </script>
 <script src="{% static 'js/mot_de_passe.js' %}?v=1"></script>
 {% endif %}
+{% if user.is_authenticated %}{% url 'maindoeuvre:multi_mecaniciens' as url_multi_mec %}{% if url_multi_mec %}
+<script>
+    window.MULTI_MEC = {
+        url: "{{ url_multi_mec|escapejs }}",
+        textes: {
+            titre: "{% trans 'Plusieurs mécaniciens sur cette intervention' as t %}{{ t|escapejs }}",
+            aide: "{% trans 'Temps passé par chaque mécanicien : le temps total facturé est la somme ; le coût de revient utilise le taux de chacun.' as t %}{{ t|escapejs }}",
+            mecanicien: "{% trans 'Mécanicien' as t %}{{ t|escapejs }}",
+            role: "{% trans 'Rôle' as t %}{{ t|escapejs }}",
+            heures: "{% trans 'Heures' as t %}{{ t|escapejs }}",
+            minutes: "{% trans 'Minutes' as t %}{{ t|escapejs }}",
+            ajouter: "{% trans 'Ajouter un mécanicien' as t %}{{ t|escapejs }}",
+            retirer: "{% trans 'Retirer' as t %}{{ t|escapejs }}",
+            total: "{% trans 'Temps total' as t %}{{ t|escapejs }}"
+        }
+    };
+</script>
+<script src="{% static 'js/multi_mecaniciens.js' %}?v=1"></script>
+{% endif %}{% endif %}
 {% include "partials/cookies_banniere.html" %}
 </body>
 </html>

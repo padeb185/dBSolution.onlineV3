@@ -16006,7 +16006,7 @@ msgstr ""
 #: maintenance/systeme_freinage/tambours/templates/tambours/tambours_form.html:266
 #: voiture/voiture_diagnostic/forms.py:12
 msgid "Heures"
-msgstr ""
+msgstr "Heures"
 
 #: compta/models.py:631
 #: compta/templates/compta/instructeurs/facture_detail.html:36
@@ -19104,7 +19104,7 @@ msgstr ""
 #: voiture/voiture_diagnostic/templates/voiture_diagnostic/diagnostic_list.html:9
 #: voiture/voiture_diagnostic/views.py:180
 msgid "Diagnostic"
-msgstr ""
+msgstr "Diagnostic"
 
 #: facture/models.py:784 piece/models.py:458
 msgid "Pièce utilisée"
@@ -24148,7 +24148,7 @@ msgstr ""
 
 #: maindoeuvre/forms.py:43
 msgid "Temps (minutes)"
-msgstr ""
+msgstr "Temps (minutes)"
 
 #: maindoeuvre/forms.py:44
 #: maindoeuvre/templates/maindoeuvre/delete_main_oeuvre.html:70
@@ -24289,7 +24289,7 @@ msgstr ""
 #: utilisateurs/models.py:84 utilisateurs/views.py:398
 #: utilisateurs/views_mon_compte.py:96
 msgid "Mécanicien"
-msgstr ""
+msgstr "Mécanicien"
 
 #: maindoeuvre/templates/maindoeuvre/delete_main_oeuvre.html:79
 #: maintenance/autres_interventions/climatisation/models.py:90
@@ -24959,7 +24959,7 @@ msgstr ""
 #: maintenance/systeme_freinage/renovation_machoires/templates/renovation_machoires/renovation_machoires_detail_pdf.html:531
 #: maintenance/systeme_freinage/tambours/templates/tambours/tambours_detail_pdf.html:547
 msgid "Main d'œuvre"
-msgstr ""
+msgstr "Main d'œuvre"
 
 #: maindoeuvre/templates/maindoeuvre/main_oeuvre_detail.html:78
 #: maindoeuvre/templates/maindoeuvre/main_oeuvre_detail_pdf.html:315
@@ -28814,7 +28814,7 @@ msgstr ""
 #: maintenance/systeme_freinage/tambours/templates/tambours/tambours_form.html:281
 #: voiture/voiture_diagnostic/forms.py:13
 msgid "Minutes"
-msgstr ""
+msgstr "Minutes"
 
 #: maintenance/autres_interventions/abs/templates/abs/abs_form.html:327
 #: maintenance/autres_interventions/abs/templates/abs/modifier_abs.html:324
@@ -31540,7 +31540,7 @@ msgstr ""
 #: voiture/voiture_location/templates/voiture_location/trackday/form.html:42
 #: voiture/voiture_location/templates/voiture_location/trackday/form.html:53
 msgid "Retirer"
-msgstr ""
+msgstr "Retirer"
 
 #: maintenance/autres_interventions/accident/templates/accident/accident_detail_pdf.html:370
 #: maintenance/autres_interventions/accident/templates/accident/accident_form.html:98
@@ -33495,7 +33495,7 @@ msgstr "Rapport de contrôle arbre de transmission"
 #: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html:77
 #: utilisateurs/views_paie.py:659
 msgid "Rôle"
-msgstr ""
+msgstr "Rôle"
 
 #: maintenance/autres_interventions/arbre_transmission/templates/arbre_transmission/arbre_detail_pdf.html:176
 #: maintenance/autres_interventions/boite_transfert/templates/boite_transfert/transfert_detail_pdf.html:176
@@ -59510,7 +59510,7 @@ msgstr ""
 #: utilisateurs/models.py:83 utilisateurs/views.py:397
 #: utilisateurs/views_mon_compte.py:98
 msgid "Apprenti"
-msgstr ""
+msgstr "Apprenti"
 
 #: maintenance/jeux_pieces/models.py:49 maintenance/models.py:161
 #: maintenance/templates/maintenance/detail.html:44 maintenance/views.py:545
@@ -68727,7 +68727,7 @@ msgstr ""
 
 #: utilisateurs/cout_main_oeuvre.py:24
 msgid "Mécaniciens"
-msgstr ""
+msgstr "Mécaniciens"
 
 #: utilisateurs/cout_main_oeuvre.py:25
 msgid "Apprentis"
@@ -92326,6 +92326,49 @@ msgstr "À compléter avant la mise en vigueur"
 
 msgid "Adresse e-mail du fournisseur"
 msgstr "Adresse e-mail du fournisseur"
+
+msgid "Plusieurs mécaniciens sur cette intervention"
+msgstr "Plusieurs mécaniciens sur cette intervention"
+
+msgid ""
+"Temps passé par chaque mécanicien : le temps total facturé est la somme ; le"
+" coût de revient utilise le taux de chacun."
+msgstr ""
+"Temps passé par chaque mécanicien : le temps total facturé est la somme ; le"
+" coût de revient utilise le taux de chacun."
+
+msgid "Ajouter un mécanicien"
+msgstr "Ajouter un mécanicien"
+
+msgid "Temps total"
+msgstr "Temps total"
+
+msgid "Mécanicien principal"
+msgstr "Mécanicien principal"
+
+msgid "Aide / second mécanicien"
+msgstr "Aide / second mécanicien"
+
+msgid "Contrôle (chef mécanicien)"
+msgstr "Contrôle (chef mécanicien)"
+
+msgid "Intervenant"
+msgstr "Intervenant"
+
+msgid "Intervenants"
+msgstr "Intervenants"
+
+msgid "Fiche créée par"
+msgstr "Fiche créée par"
+
+msgid "Mécaniciens (mode multi-mécaniciens)"
+msgstr "Mécaniciens (mode multi-mécaniciens)"
+
+#, python-format
+msgid ""
+"Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
+msgstr ""
+"Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
 
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"

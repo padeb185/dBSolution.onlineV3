@@ -95658,6 +95658,49 @@ msgstr "Vor dem Inkraftsetzen zu ergänzen"
 msgid "Adresse e-mail du fournisseur"
 msgstr "E-Mail-Adresse des Anbieters"
 
+msgid "Plusieurs mécaniciens sur cette intervention"
+msgstr "Mehrere Mechaniker bei diesem Eingriff"
+
+msgid ""
+"Temps passé par chaque mécanicien : le temps total facturé est la somme ; le"
+" coût de revient utilise le taux de chacun."
+msgstr ""
+"Zeit je Mechaniker: die berechnete Gesamtzeit ist die Summe; die "
+"Selbstkosten verwenden den Satz jedes Einzelnen."
+
+msgid "Ajouter un mécanicien"
+msgstr "Mechaniker hinzufügen"
+
+msgid "Temps total"
+msgstr "Gesamtzeit"
+
+msgid "Mécanicien principal"
+msgstr "Hauptmechaniker"
+
+msgid "Aide / second mécanicien"
+msgstr "Helfer / zweiter Mechaniker"
+
+msgid "Contrôle (chef mécanicien)"
+msgstr "Kontrolle (Werkmeister)"
+
+msgid "Intervenant"
+msgstr "Beteiligter"
+
+msgid "Intervenants"
+msgstr "Beteiligte"
+
+msgid "Fiche créée par"
+msgstr "Eintrag erstellt von"
+
+msgid "Mécaniciens (mode multi-mécaniciens)"
+msgstr "Mechaniker (Mehrmechaniker-Modus)"
+
+#, python-format
+msgid ""
+"Temps facturé (%(f)s) différent du temps cumulé des mécaniciens (%(t)s)."
+msgstr ""
+"Berechnete Zeit (%(f)s) weicht von der Gesamtzeit der Mechaniker (%(t)s) ab."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
