@@ -93383,6 +93383,25 @@ msgstr "First use: downloading the reading module… {p} %%"
 msgid "Lecture du texte… {p} %%"
 msgstr "Reading the text… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue on the receipt:"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "Record the AdBlue from the receipt"
+
+msgid "Autres articles non comptés :"
+msgstr "Other items not counted:"
+
+msgid "Total du ticket :"
+msgstr "Receipt total:"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"The values read (quantity, price, date, station, country) fill in the form; "
+"you can correct them."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

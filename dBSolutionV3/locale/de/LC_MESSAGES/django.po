@@ -93846,6 +93846,25 @@ msgstr "Erste Nutzung: Lesemodul wird heruntergeladen… {p} %%"
 msgid "Lecture du texte… {p} %%"
 msgstr "Text wird gelesen… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue auf dem Beleg:"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "AdBlue vom Beleg erfassen"
+
+msgid "Autres articles non comptés :"
+msgstr "Andere Artikel nicht gezählt:"
+
+msgid "Total du ticket :"
+msgstr "Belegsumme:"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"Die gelesenen Werte (Menge, Preis, Datum, Tankstelle, Land) füllen das "
+"Formular aus; Sie können sie korrigieren."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

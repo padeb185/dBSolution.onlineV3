@@ -95,6 +95,36 @@ class AdBlueListView(ListView):
 
 
 
+def _initial_depuis_ticket(request, vehicules, initial):
+    """
+    AdBlue lu sur un ticket de carburant (lien « Enregistrer l'AdBlue du ticket ») :
+    ?ticket=1&exemplaire=<uuid>&litres=10&prix=8.99&pays=BE&date=AAAA-MM-JJ pré-remplit le formulaire.
+    """
+    g = request.GET
+    if not g.get("ticket"):
+        return initial
+    initial = dict(initial)
+    ex = g.get("exemplaire")
+    if ex and not initial.get("voiture_exemplaire"):
+        try:
+            vehicule = vehicules.filter(pk=ex).first()
+        except Exception:
+            vehicule = None
+        if vehicule:
+            initial.update(voiture_exemplaire=vehicule.pk, immatriculation=vehicule.immatriculation)
+    for cle, champ in (("litres", "litres"), ("prix", "prix_adblue")):
+        try:
+            initial[champ] = Decimal(str(g.get(cle)).replace(",", "."))
+        except Exception:
+            pass
+    if g.get("pays") and len(g["pays"]) == 2:
+        initial["pays"] = g["pays"].upper()
+    if g.get("date"):
+        initial["date"] = g["date"][:10]
+    initial["conditionnement"] = "POMPE"
+    return initial
+
+
 @login_required
 def ajouter_adblue_all(request, exemplaire_id=None):
 
@@ -275,6 +305,7 @@ def ajouter_adblue_all(request, exemplaire_id=None):
 
         from fuel.cartes import initial_carte
         initial = initial_carte(request, vehicules_societe, initial)
+        initial = _initial_depuis_ticket(request, vehicules_societe, initial)
         form = AdBlueForm(initial=initial)
 
     return render(request, "adblue/adblue_form.html", {

@@ -93787,6 +93787,25 @@ msgstr "Eerste gebruik: leesmodule downloaden… {p} %%"
 msgid "Lecture du texte… {p} %%"
 msgstr "Tekst lezen… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue op het ticket:"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "AdBlue van het ticket registreren"
+
+msgid "Autres articles non comptés :"
+msgstr "Andere artikelen niet meegerekend:"
+
+msgid "Total du ticket :"
+msgstr "Totaal van het ticket:"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"De gelezen waarden (hoeveelheid, prijs, datum, station, land) vullen het "
+"formulier in; u kunt ze corrigeren."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

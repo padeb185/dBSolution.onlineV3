@@ -93741,6 +93741,25 @@ msgstr "Primer uso: descargando el módulo de lectura… {p} %%"
 msgid "Lecture du texte… {p} %%"
 msgstr "Leyendo el texto… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue en el tique:"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "Registrar el AdBlue del tique"
+
+msgid "Autres articles non comptés :"
+msgstr "Otros artículos no contados:"
+
+msgid "Total du ticket :"
+msgstr "Total del tique:"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"Los valores leídos (cantidad, precio, fecha, estación, país) rellenan el "
+"formulario; puede corregirlos."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

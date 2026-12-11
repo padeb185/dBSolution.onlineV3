@@ -90516,6 +90516,25 @@ msgstr "Première utilisation : téléchargement du module de lecture… {p} %%"
 msgid "Lecture du texte… {p} %%"
 msgstr "Lecture du texte… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue sur le ticket :"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "Enregistrer l'AdBlue du ticket"
+
+msgid "Autres articles non comptés :"
+msgstr "Autres articles non comptés :"
+
+msgid "Total du ticket :"
+msgstr "Total du ticket :"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"
 

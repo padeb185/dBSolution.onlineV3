@@ -1,7 +1,7 @@
 """
 En-têtes de sécurité ajoutés à toutes les réponses HTML :
 - Content-Security-Policy : n'autorise que le site lui-même et les CDN réellement utilisés
-  (jQuery, DataTables, SweetAlert2). Bloque les scripts / styles / cadres venant d'ailleurs,
+  (jQuery, DataTables, SweetAlert2, Chart.js, Tesseract.js pour la lecture des tickets). Bloque les scripts / styles / cadres venant d'ailleurs,
   les plugins (object), la modification de <base>, l'envoi de formulaires vers un autre site
   et l'affichage du site dans un cadre externe.
   Le JavaScript et les styles écrits dans les pages (inline) restent autorisés ('unsafe-inline')
@@ -19,11 +19,13 @@ CDN = "https://cdn.jsdelivr.net https://cdn.datatables.net https://code.jquery.c
 def _politique():
     directives = [
         "default-src 'self'",
-        f"script-src 'self' 'unsafe-inline' {CDN}",
+        # 'wasm-unsafe-eval' : WebAssembly de la lecture des tickets (Tesseract.js), sans autoriser eval()
+        f"script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' {CDN}",
         f"style-src 'self' 'unsafe-inline' {CDN}",
         f"img-src 'self' data: blob: {CDN}",
         f"font-src 'self' data: {CDN}",
-        "connect-src 'self'",
+        # cdn.jsdelivr.net : moteur et dictionnaires de lecture des tickets (Tesseract.js) téléchargés par fetch
+        "connect-src 'self' https://cdn.jsdelivr.net",
         "frame-src 'self'",
         "media-src 'self'",
         "worker-src 'self' blob:",

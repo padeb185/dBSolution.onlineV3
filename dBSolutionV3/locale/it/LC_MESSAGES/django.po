@@ -93720,6 +93720,25 @@ msgstr "Primo utilizzo: download del modulo di lettura… {p} %%"
 msgid "Lecture du texte… {p} %%"
 msgstr "Lettura del testo… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue sullo scontrino:"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "Registra l'AdBlue dello scontrino"
+
+msgid "Autres articles non comptés :"
+msgstr "Altri articoli non conteggiati:"
+
+msgid "Total du ticket :"
+msgstr "Totale dello scontrino:"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"I valori letti (quantità, prezzo, data, stazione, paese) compilano il "
+"modulo; puoi correggerli."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

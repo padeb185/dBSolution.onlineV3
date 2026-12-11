@@ -93802,6 +93802,25 @@ msgstr "Πρώτη χρήση: λήψη της μονάδας ανάγνωσης
 msgid "Lecture du texte… {p} %%"
 msgstr "Ανάγνωση κειμένου… {p} %%"
 
+msgid "AdBlue sur le ticket :"
+msgstr "AdBlue στην απόδειξη:"
+
+msgid "Enregistrer l'AdBlue du ticket"
+msgstr "Καταχώριση του AdBlue της απόδειξης"
+
+msgid "Autres articles non comptés :"
+msgstr "Άλλα είδη που δεν υπολογίζονται:"
+
+msgid "Total du ticket :"
+msgstr "Σύνολο απόδειξης:"
+
+msgid ""
+"Les valeurs lues (quantité, prix, date, station, pays) remplissent le "
+"formulaire ; vous pouvez les corriger."
+msgstr ""
+"Οι τιμές που διαβάστηκαν (ποσότητα, τιμή, ημερομηνία, σταθμός, χώρα) "
+"συμπληρώνουν τη φόρμα· μπορείτε να τις διορθώσετε."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
