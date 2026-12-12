@@ -2744,6 +2744,19 @@ COTES = {
     ("Lagonda", "LAGONDA-V12-4.5-180ch"): (75.0, 84.5),  # V12, 4 480 cm³
     # Hotchkiss 620 (décembre 2026)
     ("Hotchkiss", "HOTCHKISS-L6-3.0-100ch"): (80.0, 100.0),  # 620, 3 016 cm³
+    ("Alvis", "ALVIS-L4-1.5-50ch"): (68.0, 103.0),  # 12/50, 1 496 cm³
+    ("Alvis", "ALVIS-L6-2.5-87ch"): (73.0, 100.0),  # Speed 20 SA/SB, 2 511 cm³
+    ("Alvis", "ALVIS-L6-3.6-106ch"): (83.0, 110.0),  # 3½ Litre / Speed 25, 3 571 cm³
+    ("Alvis", "ALVIS-L6-4.4-137ch"): (92.0, 110.0),  # 4.3 Litre, 4 387 cm³
+    ("Meadows", "MEADOWS-L6-4.5-110ch"): (88.5, 120.65),  # Invicta S-Type
+    ("Humber", "HUMBER-L6-4.1-100ch"): (85.0, 120.0),  # Super Snipe, 4 086 cm³
+    ("Hudson", "HUDSON-L8-4.2-124ch"): (76.2, 114.3),  # Railton Eight 1937-1939
+    ("Fiat", "FIAT-501-L4-1.5-23ch"): (65.0, 110.0),  # 501, 1 460 cm³
+    ("Fiat", "FIAT-501-L4-1.5-27ch"): (65.0, 110.0),  # 501 S
+    ("Fiat", "FIAT-501-L4-1.5-30ch"): (65.0, 110.0),  # 501 SS
+    ("Fiat", "FIAT-108-L4-1.0-20ch"): (65.0, 75.0),  # 508 Balilla, 995 cm³
+    ("Fiat", "FIAT-108C-L4-1.1-32ch"): (68.0, 75.0),  # 508 C, 1 089 cm³
+    ("Lancia", "LANCIA-DILAMBDA-V8-4.0-100ch"): (79.37, 100.0),  # Dilambda, 3 958 cm³
 }
 
 

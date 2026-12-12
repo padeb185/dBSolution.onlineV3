@@ -1,0 +1,155 @@
+# -*- coding: utf-8 -*-
+"""
+Référentiel pneus – complément décembre 2026 (5) : 4 saisons et été encore partiels
+(Hankook Kinergy 4S2 / 4S2 X, Kumho Solus 4S HA32, Michelin CrossClimate 2 SUV, Michelin Primacy 4+).
+
+Format identique à michelin.py. Source : pages « modèle » du catalogue Allopneus, consultées le
+12 décembre 2026. Listes PARTIELLES (≈30 dimensions affichées par page). La mention « Renforcé »
+du site (doublon de XL) n'est pas reprise ; M+S / 3PMSF ajoutés aux gammes 4 saisons.
+"""
+from .michelin import construire
+from .allopneus_4 import _marques_hiver
+
+MARQUES = {
+    "HANKOOK": {
+        "Kinergy 4S2 H750": ("4saisons", """
+135/70R15 70T
+155/60R15 74T
+155/65R14 75T
+165/60R14 75H
+165/60R15 77H
+165/65R14 79T
+165/65R15 81T
+165/70R14 85T XL
+175/55R15 77T
+175/65R14 82T
+175/65R14 86H XL
+175/65R15 84H
+175/65R17 87H
+175/70R14 88T XL
+175/80R14 88T
+185/50R16 81H
+185/55R14 80H
+185/55R15 86H XL
+185/55R16 87V XL
+185/60R14 82H
+185/60R15 88H XL
+185/65R14 86H
+185/65R15 88H
+185/65R15 92T XL
+185/70R14 88T
+195/45R16 84V XL
+195/50R15 82V
+195/50R16 88V XL
+195/55R15 85V
+195/55R15 85V RG
+"""),
+        "Kinergy 4S2 X H750A": ("4saisons", """
+205/65R17 100Y XL
+215/50R18 92W
+215/55R18 99V XL
+215/65R17 103V XL
+215/70R16 100H
+225/55R19 103W XL
+225/65R17 106H XL
+235/45R20 100W XL RG
+235/50R19 103W XL
+235/50R20 104Y XL RG
+235/55R18 104V XL
+235/55R19 101T EV
+235/55R19 105W XL
+235/60R16 104V XL
+235/60R17 106H XL
+235/60R18 107W XL
+235/65R17 108V XL
+245/45R20 103V XL
+255/40R20 101Y XL RG
+255/40R21 102Y XL RG
+255/45R20 105W XL
+255/50R19 103T EV
+255/50R19 107W XL
+255/50R20 109Y XL RG
+255/55R18 109V XL
+255/55R19 111W XL
+255/55R20 110Y XL
+255/60R18 112V XL
+255/65R17 110V
+265/40R21 105Y XL RG
+"""),
+    },
+    "KUMHO": {
+        "Solus 4S HA32": ("4saisons", """
+145/65R15 72T
+145/80R13 75T
+155/65R14 75T
+155/80R13 79T
+155/70R13 75T
+165/60R14 75H
+165/60R15 77H
+165/65R14 79T
+165/65R15 81T
+165/70R14 85T XL
+175/55R15 77T
+175/60R16 82H
+175/65R14 82T
+175/65R14 86H XL
+175/65R15 84H
+175/70R14 88T XL
+185/55R15 86H XL
+185/55R16 87V
+185/55R16 87V XL
+185/60R14 82H
+185/60R15 88H XL
+185/65R14 86H
+185/65R15 88H
+185/65R15 92V XL
+195/45R16 84V XL
+195/50R15 82V
+195/50R16 88V XL
+195/55R15 89V XL
+195/55R16 91V XL
+195/55R20 95H XL
+"""),
+    },
+    "MICHELIN": {
+        "CrossClimate 2 SUV": ("4saisons", """
+225/55R19 99V
+235/45R20 100H XL
+235/50R19 103H VOL (Volvo) XL
+235/50R20 104W XL
+235/55R19 101V
+235/55R19 105V XL RG
+245/65R17 111H XL
+255/40R20 101H VOL (Volvo) XL
+255/45R19 104H VOL (Volvo) XL
+255/45R20 105W MGT (Maserati) XL
+265/65R17 116H XL
+285/45R21 113W XL
+"""),
+        "Primacy 4+": ("ete", """
+185/55R16 87V XL RG
+195/50R16 88V XL
+195/65R16 92V
+205/55R16 91V
+205/55R16 94V XL
+215/70R16 100H
+225/50R16 92W
+225/55R16 99W XL
+225/55R16 99Y XL
+225/60R16 102W XL
+235/55R17 103Y XL
+235/60R17 102V
+245/45R20 103W XL RG
+255/50R18 106Y XL
+"""),
+    },
+}
+
+
+def pneus_allopneus_6():
+    res = []
+    for manufacturier, gammes in MARQUES.items():
+        res += construire(manufacturier, {
+            g: (t, "\n".join(_marques_hiver(l, t) for l in txt.splitlines())) for g, (t, txt) in gammes.items()
+        })
+    return res

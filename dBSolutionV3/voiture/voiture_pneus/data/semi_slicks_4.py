@@ -1,0 +1,101 @@
+# -*- coding: utf-8 -*-
+"""
+Référentiel pneus – semi-slicks / pneus de compétition homologués route (4) :
+Toyo Proxes R888 (ancienne génération), Goodyear Eagle F1 SuperCar 3R, Continental ContiForceContact
+(tiresize.com, consulté le 12 décembre 2026). Format identique à michelin.py, type « semi_slick ».
+« ZR » ramené à « R » ; « SL » non repris ; 3 tailles ContiForceContact notées « Z » (code non géré) écartées ; Toyo 305/35ZR18 sans indice écarté.
+"""
+from .michelin import construire
+
+MARQUES = {
+    "TOYO": {"Proxes R888": ("semi_slick", """
+185/60R13 80V
+205/60R13 86V
+225/45R13 84V
+205/55R14 85V
+225/50R14 89V
+195/50R15 82V
+205/50R15 86W
+225/45R15 87W
+225/50R15 91W
+235/50R15 94W
+195/50R16 84W
+205/55R16 90W
+225/45R16 89W
+225/50R16 92W
+245/45R16 94W
+255/50R16 99W
+205/40R17 84W XL
+215/45R17 91W XL
+225/45R17 94W XL
+235/40R17 90W
+235/45R17 93W
+245/40R17 91W
+255/40R17 94W
+275/40R17 98W
+315/35R17 102W
+225/40R18 92Y XL
+235/40R18 91Y
+245/40R18 93Y
+255/35R18 94Y XL
+265/35R18 93Y
+275/35R18 99Y XL
+275/40R18 99W
+285/30R18 97Y XL
+295/30R18 98Y XL
+315/30R18 98Y
+335/30R18 102Y
+235/35R19 87Y
+245/35R19 89Y
+265/30R19 93Y XL
+265/35R19 94Y
+295/30R19 100Y XL
+305/30R19 102Y XL
+325/30R19 101Y
+345/30R19 105Y
+285/35R20 100Y
+315/30R20 101Y
+""")},
+    "GOODYEAR": {"Eagle F1 SuperCar 3R": ("semi_slick", """
+205/50R15 86Y
+205/45R17 88Y XL
+225/45R17 91Y
+245/40R17 91Y
+235/40R18 95Y XL
+245/40R18 97Y XL
+265/35R18 97Y XL
+265/40R18 101Y XL
+275/35R18 95Y
+285/30R18 93Y
+235/35R19 91Y XL
+245/35R19 93Y XL
+265/35R19 98Y XL
+265/40R19 98Y
+285/35R19 103Y XL
+305/30R19 98Y
+325/30R19 101Y
+255/40R20 97Y
+285/30R20 95Y
+285/35R20 104Y XL
+285/35R20 100Y
+305/30R20 103Y XL
+""")},
+    "CONTINENTAL": {"ContiForceContact": ("semi_slick", """
+225/40R18 92Y XL
+235/40R18 95Y XL
+245/35R19 93Y XL
+305/30R19 102Y XL
+325/30R19 105Y XL
+245/35R20 91Y
+255/35R20 97Y XL
+295/30R20 101Y XL
+305/30R20 103Y XL
+""")},
+}
+
+
+def pneus_semi_slicks_4():
+    res = []
+    for manufacturier, gammes in MARQUES.items():
+        res += construire(manufacturier, gammes)
+    return res

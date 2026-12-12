@@ -1,0 +1,129 @@
+# -*- coding: utf-8 -*-
+"""
+Référentiel pneus – complément décembre 2026 (13) : pneus hiver
+(Nexen Winguard Sport 2 et Winguard Sport 2 SUV, Kumho WinterCraft WP52+, Bridgestone Blizzak LM005 DriveGuard).
+
+Format identique à michelin.py. Source : pages « modèle » du catalogue Allopneus, consultées le
+12 décembre 2026. Listes PARTIELLES. « Renforcé » (doublon de XL) non repris ; DriveGuard écrit
+RUNFLAT (R/F) pour être classé en Run Flat ; M+S / 3PMSF ajoutés.
+"""
+from .michelin import construire
+from .allopneus_4 import _marques_hiver
+
+MARQUES = {
+    "NEXEN": {
+        "Winguard Sport 2": ("hiver", """
+195/50R16 88H XL
+195/65R15 91H
+205/40R17 84V XL
+205/45R16 87H XL
+205/45R17 88V XL
+205/50R17 93V XL
+205/55R16 91H
+205/55R17 95V XL
+205/65R16 95H
+215/40R17 87V XL
+215/40R18 89V XL
+215/45R16 90V XL
+215/45R17 91V XL
+215/45R18 93W XL
+215/50R17 95V XL
+215/55R16 97H XL
+215/55R16 97V XL
+215/55R17 98V XL
+215/55R18 99V XL
+225/40R18 92V XL
+225/40R19 93V XL
+225/45R17 94H XL
+225/45R17 94V XL
+225/45R19 96V XL
+225/50R17 98V XL
+225/50R18 99H XL
+225/55R17 101V XL
+225/55R17 97H
+225/60R16 102V XL
+235/35R19 91W XL
+"""),
+        "Winguard Sport 2 SUV": ("hiver", """
+215/60R17 96H
+215/65R16 98H
+215/65R16 98T
+215/65R17 103H XL
+225/55R18 102V XL
+225/60R17 103H XL
+225/60R17 103V XL
+225/60R18 104V XL
+225/65R17 102H
+225/65R17 102T
+235/50R18 101V XL
+235/55R18 104H XL
+235/60R17 106H XL
+235/60R18 103H XL
+235/60R18 107H XL
+235/65R17 108H XL
+235/65R17 108V XL
+235/75R15 109T XL
+245/60R18 105H
+245/65R17 107H
+255/45R20 105V XL
+255/50R19 107V XL
+255/55R18 109H XL
+255/55R18 109V XL
+255/60R17 106H
+255/60R18 112H XL
+255/65R16 109T
+255/70R15 108T
+265/65R17 112H
+"""),
+    },
+    "KUMHO": {
+        "WinterCraft WP52+": ("hiver", """
+155/65R14 75T
+155/70R13 75T
+155/80R13 79T
+165/60R14 79T XL
+165/65R14 79T
+165/65R15 81T
+165/70R14 81T
+175/65R14 82T
+175/65R15 84T
+175/70R13 82T
+175/70R14 84T
+185/50R16 81H
+185/55R15 82T
+185/55R15 86H XL
+185/55R16 83H
+185/60R14 82T
+185/60R15 84T
+185/60R15 88T XL
+185/60R16 86H
+185/65R14 86T
+185/65R15 88H
+185/65R15 88T
+185/70R14 88T
+195/45R16 84H XL
+195/50R15 82H
+195/50R16 88H XL
+195/55R15 85H
+195/55R16 87H
+195/55R16 91H XL
+195/60R15 88T
+"""),
+    },
+    "BRIDGESTONE": {
+        "Blizzak LM005": ("hiver", """
+195/55R16 91H XL RUNFLAT (R/F)
+215/55R16 97H XL RUNFLAT (R/F)
+225/40R18 92V XL RUNFLAT (R/F)
+"""),
+    },
+}
+
+
+def pneus_allopneus_14():
+    res = []
+    for manufacturier, gammes in MARQUES.items():
+        res += construire(manufacturier, {
+            g: (t, "\n".join(_marques_hiver(l, t) for l in txt.splitlines())) for g, (t, txt) in gammes.items()
+        })
+    return res
