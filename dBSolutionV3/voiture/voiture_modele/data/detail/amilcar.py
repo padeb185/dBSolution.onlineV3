@@ -12,6 +12,7 @@ FAMILLES = {
     "AMILCAR-1.2": f("ATM", E_, 1.2, "NC", 4, 3600, 2200, "SAE30", 3.0, 3000),
     "AMILCAR-2.0": f("ATM", E_, 2.0, "NC", 4, 4000, 2500, "SAE30", 4.5, 3000),
     "AMILCAR-2.5": f("ATM", E_, 2.5, "NC", 4, 4000, 2500, "SAE30", 4.5, 3000),
+    "AMILCAR-1.0": f("ATM", E_, 1.0, "NC", 4, 3000, 2000, "SAE30", 2.5, 3000),
 }
 mg = SaisieMoteurs(FAMILLES, "Amilcar", lambda fam: "Amilcar")
 L = []
@@ -27,6 +28,11 @@ mg(L, "Pégase", "Pégase", "1", "1934-01", "1937-12", [("2.0 55", "AMILCAR-2.0"
    portes=2, places=4, reservoir=55, remarques="Coupé et cabriolet ; " + IND)
 mg(L, "Compound", "Compound", "1", "1938-01", "1939-12", [("1.2 34", "AMILCAR-1.2", 70)], portes=4, places=4, reservoir=40,
    remarques="Traction avant, châssis en alliage léger (période Hotchkiss) ; " + IND)
+
+mg(L, "C4", "C4", "1", "1922-10", "1929-12", [("1.0 22", "AMILCAR-1.0", 50)], portes=2, places=3, reservoir=30,
+   remarques="Voiturette familiale, 4 cylindres 1 004 cm³ (58 × 95) à soupapes latérales, 4 950 ex. ; freins avant en 1928 ; " + "modèle ancien : dates, puissance et couple indicatifs, à vérifier")
+mg(L, "CS", "CS", "1", "1922-10", "1925-12", [("1.0 24", "AMILCAR-1.0", 52)], portes=0, places=2, reservoir=25,
+   remarques="Cyclecar sport (moteur 1 004 cm³ de la C4) ; " + "modèle ancien : dates, puissance et couple indicatifs, à vérifier")
 
 MOT = Motorisations("Amilcar", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

@@ -42,3 +42,8 @@ Alfa Romeo;ALFA-20HP-4.2-49ch / -67ch;4,2 L;Le 20-30 HP reprend le 4 084 cm³ du
 Mercedes-Benz;M180;2,0 L, 6 cyl, 109 ch;Le M180 fait 2 195 cm³ (80 × 72,8);Vérifier le moteur réellement visé
 Tata;Zest-1.2;1,2 L, 4 cyl;Le Revotron 1.2 est un 3 cylindres (77 × 85,8, 1 199 cm³);Passer à 3 cylindres puis cotes 77 × 85,8
 Lancia;LANCIA-V4-1.4-48ch;1,4 L;Aprilia 72 × 82 = 1 335 cm³ (annoncé 1 352), écart > tolérance;À vérifier
+Toyota;TOY-3V-4.0-180ch;4,0 L V8 180 ch;Le 3V fait 2 981 cm³ (78 × 78) ; 4,0 L / 180 ch correspond au 5V (3 995 cm³) : code ou cylindrée à corriger;À vérifier
+Hindustan Motors;BMC A Series 1.5;1,5 L 60 ch;Le moteur 1 489 cm³ de l’Ambassador est un BMC série B, pas A : renommer le code (cotes ajoutées sous le code actuel);À vérifier
+De Tomaso;BMW-M62-4.0-283ch;4,0 L V8;Il n’existe pas de M62 4,0 L : le 4,0 L BMW est le M60B40 (89 × 80) ; renommer le code;À vérifier
+Hispano-Suiza;HS J12;9,0 L V12;Le J12 fait 9 425 cm³ (100 × 100) : cylindrée de fiche à corriger (9,4);À vérifier
+Hindustan Motors;BMC A Series 1.6;1,6 L 62 ch;Le 1 622 cm³ est un BMC série B (76,2 × 88,9), pas A : renommer le code (cotes ajoutées sous le code actuel);À vérifier

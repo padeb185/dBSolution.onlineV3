@@ -11,6 +11,7 @@ FAMILLES = {
     "SALMSON-S4-1.7": f("ATM", "ESS", 1.7, "CHAINE", 4, 4000, 2500, "SAE30", 4.0, 3000),
     "SALMSON-2.2": f("ATM", "ESS", 2.2, "CHAINE", 4, 4000, 2500, "SAE30", 5.0, 3000),
     "SALMSON-2.3": f("ATM", "ESS", 2.3, "CHAINE", 4, 5000, 3000, "SAE30", 5.0, 3000),
+    "SALMSON-2.3-S4E": f("ATM", "ESS", 2.3, "CHAINE", 4, 3500, 2600, "SAE30", 5.0, 3000),
 }
 mg = SaisieMoteurs(FAMILLES, "Salmson")
 L = []
@@ -21,6 +22,9 @@ mg(L, "S4", "S4", "1", "1929-01", "1934-12", [("1.3 32", "SALMSON-S4-1.3", 75)],
 mg(L, "S4-61", "S4", "2", "1938-01", "1952-12", [("1.7 50", "SALMSON-S4-1.7", 105)], portes=4, places=4, reservoir=45, remarques="Berline et cabriolet ; " + IND)
 mg(L, "G72", "Randonnée", "1", "1950-01", "1952-12", [("2.2 70", "SALMSON-2.2", 145)], portes=4, places=4, reservoir=50, remarques="Randonnée ; " + IND)
 mg(L, "2300 S", "2300 S", "1", "1953-01", "1957-12", [("2.3 105", "SALMSON-2.3", 170)], portes=2, places=4, reservoir=55, remarques="Coupé, dernière Salmson ; " + IND)
+
+mg(L, "S4E", "S4E", "1", "1937-10", "1951-12", [("2.3 70", "SALMSON-2.3-S4E", 150)], portes=4, places=5, reservoir=60,
+   remarques="13 CV, quatre cylindres double arbre 2 312 cm³ (84 × 105), boîte Cotal ; interrompue 1942-1946 ; " + "modèle ancien : dates, puissance et couple indicatifs, à vérifier")
 
 MOT = Motorisations("Salmson", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

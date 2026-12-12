@@ -2261,6 +2261,489 @@ COTES = {
     ("Volkswagen", "VW-1.7-OMNI-70ch"): (79.5, 86.4),
     ("Volkswagen", "VW-B4-1.1-40ch"): (75.0, 64.0),  # boxer 1100, 1 131 cm³
     ("Volkswagen", "BOXER-1.0-24ch"): (70.0, 64.0),  # boxer 985 cm³
+    # Coventry Climax / TVR / DeSoto / Chrysler / Glas / Lincoln (décembre 2026)
+    ("Coventry Climax", "CLIMAX-1.1-34ch"): (63.0, 90.0),  # OC, 1 122 cm³
+    ("Coventry Climax", "CLIMAX-FWA-1.1-75ch"): (72.4, 66.7),  # FWA, 1 098 cm³
+    ("Coventry Climax", "CLIMAX-1.1-84ch"): (72.4, 66.7),
+    ("Coventry Climax", "CLIMAX-FWE-1.2-76ch"): (76.2, 66.7),  # FWE, 1 216 cm³
+    ("Coventry Climax", "CLIMAX-FWE-1.2-84ch"): (76.2, 66.7),
+    ("Coventry Climax", "CLIMAX-FPF-2.5-240ch"): (94.0, 89.9),  # FPF 2.5, 2 495 cm³
+    ("Coventry Climax", "F1-CLIMAX-FPF-2.5-180ch"): (94.0, 89.9),
+    ("Coventry Climax", "F1-CLIMAX-FPF-2.5-240ch"): (94.0, 89.9),
+    ("Coventry Climax", "F1-CLIMAX-FPF-1.5-141ch"): (81.2, 71.1),  # FPF 1.5, 1 475 cm³
+    ("Coventry Climax", "F1-CLIMAX-FPF-1.5-151ch"): (81.2, 71.1),
+    ("TVR", "AJP8-4.2-365ch"): (88.0, 86.0),  # Speed Eight 4.2, 4 185 cm³
+    ("TVR", "AJP8-4.5-426ch"): (91.0, 86.0),  # Speed Eight 4.5, 4 475 cm³
+    ("TVR", "TVR-Sagaris-4.0"): (96.0, 92.0),  # Speed Six 4.0, 3 996 cm³
+    ("TVR", "TVR-Tuscan-4.0"): (96.0, 92.0),
+    ("TVR", "TVR-SPEED6-4.0-COURSE-500ch"): (96.0, 92.0),
+    ("TVR", "TVR-350i"): (88.9, 71.12),  # Rover V8 3.5, 3 528 cm³
+    ("TVR", "TVR-Chimaera-4.0"): (94.0, 71.12),  # Rover V8 4.0, 3 946 cm³
+    ("TVR", "TVR-Griffith-4.0"): (94.0, 71.12),
+    ("TVR", "TVR-V8-4.3-284ch"): (94.0, 77.0),  # Rover V8 4.3 TVR Power, 4 280 cm³
+    ("DeSoto", "FIREDOME-4.5-162ch"): (92.08, 84.94),  # FireDome 276
+    ("DeSoto", "HEMI-4.8-188ch"): (94.49, 84.94),  # FireDome 291
+    ("DeSoto", "HEMI-4.8-203ch"): (94.49, 84.94),
+    ("DeSoto", "HEMI-5.4-259ch"): (94.49, 96.52),  # FireDome 330
+    ("Chrysler", "FIREPOWER-5.8-284ch"): (100.0, 92.08),  # FirePower 354
+    ("Chrysler", "CHRYSLER-LA-5.6-285ch"): (102.6, 84.1),  # LA 340
+    ("Chrysler", "SLANT6-3.2-127ch"): (86.36, 92.46),  # Slant-6 198, 3,40 × 3,64 in
+    ("Chrysler", "POLY-5.2-233ch"): (99.31, 84.07),  # A 318 Poly, 3,91 × 3,31 in
+    ("Glas", "GLAS-V8-2.6-140ch"): (75.0, 73.0),  # Glas V8 2600, 2 580 cm³
+    ("Glas", "GLAS-V8-3.0-160ch"): (78.0, 78.0),  # Glas 3000 V8, 2 982 cm³
+    ("Lincoln", "LINCOLN-Y-5.2-162ch"): (96.52, 88.9),  # Y-block 317
+    ("Lincoln", "LINCOLN-Y-5.2-208ch"): (96.52, 88.9),
+    ("Lincoln", "LINCOLN-Y-6.0-289ch"): (101.6, 92.87),  # Y-block 368
+    ("Lincoln", "LINCOLN-Y-6.0-304ch"): (101.6, 92.87),
+    ("Lincoln", "LINCOLN-V12-4.4-112ch"): (69.85, 95.25),  # Zephyr V12 267
+    ("Lincoln", "LINCOLN-V12-4.8-132ch"): (73.03, 95.25),  # Zephyr V12 292
+    # Holden / Delahaye / Willys / Delage (décembre 2026)
+    ("Holden", "HOLDEN-RED-2.4-101ch"): (82.55, 76.2),  # Red 149, 3,25 × 3,00 in
+    ("Holden", "Red I6"): (82.55, 76.2),
+    ("Holden", "HOLDEN-RED-2.6-116ch"): (85.73, 76.2),  # Red 161, 3,375 × 3,00 in
+    ("Holden", "HOLDEN-RED-2.9-116ch"): (90.5, 76.2),  # Red 179, 3,563 × 3,00 in
+    ("Holden", "HOLDEN-RED-2.9-142ch"): (90.5, 76.2),
+    ("Holden", "HOLDEN-GREY-2.3-76ch"): (77.8, 79.4),  # Grey 138, 3,062 × 3,125 in
+    ("Holden", "253 V8"): (92.08, 77.77),  # Holden V8 253, 3,625 × 3,062 in
+    ("Delahaye", "DELAHAYE-L6-3.6-95ch"): (84.0, 107.0),  # 135 M / MS, 3 557 cm³
+    ("Delahaye", "DELAHAYE-L6-3.6-115ch"): (84.0, 107.0),
+    ("Delahaye", "DELAHAYE-L6-3.6-130ch"): (84.0, 107.0),
+    ("Delahaye", "DELAHAYE-L6-3.6-152ch"): (84.0, 107.0),
+    ("Delahaye", "DELAHAYE-L6-3.6-CS-160ch"): (84.0, 107.0),
+    ("Delahaye", "DELAHAYE-L6-3.2-95ch"): (80.0, 107.0),  # 135 3.2, 3 227 cm³
+    ("Willys", "GO-DEVIL-2.2-61ch"): (79.4, 111.1),  # Go Devil / Hurricane 134, 3,125 × 4,375 in
+    ("Willys", "GO-DEVIL-2.2-64ch"): (79.4, 111.1),
+    ("Willys", "HURRICANE-F-2.2-76ch"): (79.4, 111.1),
+    ("Willys", "WILLYS-L4-2.2-49ch"): (79.4, 111.1),
+    ("Willys", "WILLYS-L4-2.2-69ch"): (79.4, 111.1),
+    ("Willys", "WILLYS-L6-2.6-76ch"): (79.4, 88.9),  # Lightning / BF-161, 3,125 × 3,5 in
+    ("Willys", "WILLYS-F6-2.6-91ch"): (79.4, 88.9),
+    ("Delage", "DELAGE-L8-4.1-105ch"): (77.0, 109.0),  # D8, 4 061 cm³
+    ("Delage", "DELAGE-L8-4.1-120ch"): (77.0, 109.0),
+    ("Delage", "DELAGE-L8-1.5C-170ch"): (55.8, 76.0),  # 15 S8, 1 488 cm³
+    ("Delage", "DELAGE-V12-2.0-120ch"): (51.3, 80.0),  # 2LCV, 1 984 cm³
+    ("Delage", "DELAGE-V12-2.0-190ch"): (51.3, 80.0),
+    # Volvo / Lada / Moskvitch / Skoda / Wartburg (décembre 2026)
+    ("Volvo", "B4184S-115ch"): (83.0, 82.4),  # B4184S, 1 783 cm³
+    ("Volvo", "B4184S11-125ch"): (83.0, 82.4),
+    ("Volvo", "B8444-BT-659ch"): (94.0, 79.5),  # B8444S 4.4 (base biturbo), 4 414 cm³
+    ("Volvo", "VOLVO-B18-RALLYE-110ch"): (84.14, 80.0),  # B18, 1 778 cm³
+    ("Facel Vega", "VOLVO-B18-1.8-108ch"): (84.14, 80.0),  # Volvo B18 (Facellia F2), 1 778 cm³
+    ("Lada", "VAZ-1.5-72ch"): (76.0, 80.0),  # VAZ-2103, 1 452 cm³
+    ("Lada", "VAZ-1.5-75ch"): (76.0, 80.0),
+    ("Lada", "VAZ-1.7-80ch"): (82.0, 80.0),  # VAZ-21213, 1 690 cm³
+    ("Lada", "VAZ-1.7-83ch"): (82.0, 80.0),
+    ("Lada", "LADA-Vesta-1.6"): (82.0, 75.6),  # VAZ-21129, 1 596 cm³
+    ("Moskvitch", "M408-1.4"): (76.0, 75.0),  # MZMA-408, 1 357 cm³
+    ("Moskvitch", "MZMA-1.4-45ch"): (76.0, 75.0),
+    ("Moskvitch", "MZMA-1.4-50ch"): (76.0, 75.0),
+    ("Skoda", "Skoda-105-1.2"): (72.0, 72.0),  # 742.12, 1 174 cm³
+    ("Skoda", "SKODA-1.3-130RS-140ch"): (75.5, 72.0),  # 130 RS, 1 289 cm³
+    ("Skoda", "R-SKODA-1.3-130ch"): (75.5, 72.0),
+    ("Wartburg", "311-1.0"): (73.5, 78.0),  # 311/353 deux-temps, 991 cm³
+    # AMC / Cadillac (décembre 2026)
+    ("AMC", "AMC-2.5-83ch"): (98.43, 80.96),  # AMC 150, 3,875 × 3,1875 in
+    ("AMC", "AMC-2.5-113ch"): (98.43, 80.96),
+    ("AMC", "AMC-2.5-122ch"): (98.43, 80.96),
+    ("AMC", "AMC-4.0-193ch"): (98.4, 86.7),  # AMC 242, 3,875 × 3,414 in
+    ("AMC", "AMC-5.4V8-274ch"): (101.6, 82.55),  # AMC 327, 4,00 × 3,25 in
+    ("AMC", "AMC-V8-5.4-259ch"): (101.6, 82.55),
+    ("Jeep", "AMC-5.4V8-254ch"): (101.6, 82.55),  # AMC 327, 4,00 × 3,25 in
+    ("Cadillac", "CAD-V8-5.4-1950-160ch"): (96.84, 92.08),  # 331, 3,8125 × 3,625 in
+    ("Cadillac", "CADILLAC-V8-5.4-162ch"): (96.84, 92.08),
+    ("Cadillac", "CADILLAC-V8-5.4-213ch"): (96.84, 92.08),
+    # Mercury / Buick / Lancia rallye / Suzuki / Alpine / Daihatsu (décembre 2026)
+    ("Mercury", "2.3-L4-Turbo"): (96.01, 79.4),  # Ford Lima 2.3, 3,780 × 3,126 in
+    ("Mercury", "3.0-V6"): (89.0, 80.0),  # Ford Vulcan 3.0, 3,504 × 3,150 in
+    ("Mercury", "Mariner-V6-3.0"): (89.0, 79.5),  # Duratec 30, 3,504 × 3,130 in
+    ("Mercury", "Sable-ST-3.0"): (89.0, 79.5),
+    ("Mercury", "4.6-V8"): (90.2, 90.0),  # Modular 4.6
+    ("Mercury", "Cougar-V8-225"): (90.2, 90.0),
+    ("Mercury", "5.4-V8"): (90.2, 105.8),  # Modular 5.4
+    ("Mercury", "4.9-V8"): (101.6, 76.2),  # Ford 302, 4,00 × 3,00 in
+    ("Mercury", "5.0-V8"): (101.6, 76.2),
+    ("Buick", "DAUNTLESS-3.7-162ch"): (95.25, 86.36),  # Buick 225 V6, 3,75 × 3,40 in
+    ("Buick", "BUICK-V6-4.1-127ch"): (100.7, 86.36),  # Buick 252 V6, 3,965 × 3,40 in
+    ("Abarth", "R-LANCIA-037-2.0C-265ch"): (84.0, 90.0),  # Lancia 037, 1 995 cm³
+    ("Abarth", "R-LANCIA-S4-1.8TC-480ch"): (88.5, 71.5),  # Delta S4, 1 759 cm³
+    ("Suzuki", "F8A-0.8-40ch"): (62.0, 66.0),  # F8A, 797 cm³
+    ("Suzuki", "F8A-0.8-41ch"): (62.0, 66.0),
+    ("Suzuki", "J18-1.8-120ch"): (84.0, 83.0),  # J18, 1 840 cm³
+    ("Suzuki", "SUZUKI-M16-1.6-S1600-210ch"): (78.0, 83.0),  # M16A, 1 586 cm³
+    ("Suzuki", "R-SUZUKI-M16-S1600-210ch"): (78.0, 83.0),
+    ("Alpine", "Sierra-1.0-51ch"): (65.0, 72.0),  # Sierra / Cléon-Fonte 956 cm³
+    ("Alpine", "Sierra-1.0-70ch"): (65.0, 72.0),
+    ("Alpine", "Sierra-1.1-66ch"): (70.0, 72.0),  # Sierra 1 108 cm³
+    ("Alpine", "Sierra-1.1-95ch"): (70.0, 72.0),
+    ("Alpine", "A110_1.1"): (70.0, 72.0),
+    ("Alpine", "Ventoux-0.85-37ch"): (58.0, 80.0),  # Ventoux 845 cm³
+    ("Alpine", "ALP-M5P-1.8T-COURSE-270ch"): (79.7, 90.1),  # M5P 1.8 TCe (A110)
+    ("Alpine", "ALP-M5P-1.8T-COURSE-300ch"): (79.7, 90.1),
+    ("Alpine", "ALP-M5P-1.8T-COURSE-345ch"): (79.7, 90.1),
+    ("Daihatsu", "ED-0.85-42ch"): (66.6, 81.0),  # ED-10/20, 847 cm³
+    ("Daihatsu", "ED-CS_0.8"): (66.6, 81.0),
+    ("Daihatsu", "JB-0.66T-68ch"): (61.0, 56.4),  # JB, 659 cm³
+    ("Daihatsu", "DL-2.8TD-101ch"): (92.0, 104.0),  # DL, 2 765 cm³
+    # Peugeot (Poissy) / Renault / Fiat Twin Cam (décembre 2026)
+    ("Peugeot", "POISSY-1.1-55ch"): (74.0, 65.0),  # Simca Poissy 1 118 cm³
+    ("Peugeot", "POISSY-1.3-64ch"): (76.7, 70.0),  # Simca Poissy 1 294 cm³
+    ("Renault", "F1-RENAULT-EF-1.5T-520ch"): (86.0, 42.8),  # EF1 turbo, 1 492 cm³
+    ("Renault", "F1-RENAULT-EF-1.5T-525ch"): (86.0, 42.8),
+    ("Renault", "RENAULT-V6-3.5-TROPHY-360ch"): (95.5, 81.4),  # Nissan VQ35 (Mégane Trophy V6)
+    ("Renault", "RENAULT-1.3-66-57ch"): (73.0, 77.0),  # Cléon-Fonte 1 289 cm³
+    ("Fiat", "R-FIAT-1.8-124-180ch"): (84.0, 79.2),  # Twin Cam 1 756 cm³
+    ("Fiat", "R-FIAT-2.0-131-230ch"): (84.0, 90.0),  # Twin Cam 1 995 cm³
+    # Packard / Hudson / Nash / Studebaker (décembre 2026)
+    ("Packard", "PACKARD-L8-4.6-122ch"): (82.55, 107.95),  # L8 282, 3,25 × 4,25 in
+    ("Packard", "PACKARD-L8-4.6-127ch"): (82.55, 107.95),
+    ("Packard", "PACKARD-L8-5.4-157ch"): (88.9, 107.95),  # L8 327, 3,5 × 4,25 in
+    ("Packard", "PACKARD-L8-5.4-183ch"): (88.9, 107.95),
+    ("Packard", "PACKARD-L8-5.8-167ch"): (88.9, 117.48),  # L8 356, 3,5 × 4,625 in
+    ("Packard", "PACKARD-L8-5.9-215ch"): (90.49, 114.3),  # L8 359 (1954), 3 9/16 × 4,5 in
+    ("Packard", "PACKARD-L8-6.3-107ch"): (88.9, 127.0),  # L8 384, 3,5 × 5 in
+    ("Packard", "PACKARD-L8-6.3-122ch"): (88.9, 127.0),
+    ("Packard", "PACKARD-L8-6.3-132ch"): (88.9, 127.0),
+    ("Packard", "PACKARD-V8-5.2-211ch"): (96.84, 88.9),  # V8 320, 3,8125 × 3,5 in
+    ("Packard", "PACKARD-V8-5.8-264ch"): (101.6, 88.9),  # V8 352, 4,0 × 3,5 in
+    ("Packard", "PACKARD-V8-5.8-279ch"): (101.6, 88.9),
+    ("Packard", "PACKARD-V8-6.1-294ch"): (104.78, 88.9),  # V8 374, 4,125 × 3,5 in
+    ("Packard", "PACKARD-V8-6.1-314ch"): (104.78, 88.9),
+    ("Hudson", "HUDSON-L6-3.8-129ch"): (90.49, 98.43),  # L6 232, 3 9/16 × 3 7/8 in
+    ("Hudson", "HUDSON-L6-3.8-142ch"): (90.49, 98.43),
+    ("Hudson", "HUDSON-L6-4.3-123ch"): (90.49, 111.13),  # L6 262, 3 9/16 × 4 3/8 in
+    ("Hudson", "HUDSON-L8-4.2-102ch"): (76.2, 114.3),  # L8 254, 3,0 × 4,5 in
+    ("Hudson", "HUDSON-L8-4.2-130ch"): (76.2, 114.3),
+    ("Hudson", "HUDSON-L8-4.2-96ch"): (76.2, 114.3),
+    ("Nash", "NASH-L6-2.8-76ch"): (79.38, 95.25),  # L6 172,6, 3 1/8 × 3 3/4 in
+    ("Nash", "NASH-L6-2.8-83ch"): (79.38, 95.25),
+    ("Nash", "NASH-L6-3.0-83ch"): (79.38, 101.6),  # L6 184, 3 1/8 × 4 in
+    ("Nash", "NASH-L6-3.0-86ch"): (79.38, 101.6),
+    ("Nash", "NASH-L6-3.2-91ch"): (79.38, 107.95),  # L6 195,6, 3 1/8 × 4 1/4 in
+    ("Nash", "NASH-L6-3.2-101ch"): (79.38, 107.95),
+    ("Studebaker", "STUDE-V8-4.3-142ch"): (90.49, 82.55),  # V8 259, 3 9/16 × 3 1/4 in
+    ("Studebaker", "STUDE-V8-4.3-182ch"): (90.49, 82.55),
+    # Triumph / Toyota / Mitsubishi (décembre 2026)
+    ("Triumph", "TRIUMPH-TR-2.0-90ch"): (83.0, 92.0),  # Standard wet-liner 1 991 cm³ (TR2/TR3)
+    ("Triumph", "TRIUMPH-TR-2.0-95ch"): (83.0, 92.0),
+    ("Triumph", "TRIUMPH-TR-2.0-100ch"): (83.0, 92.0),
+    ("Triumph", "TRIUMPH-TR-2.1-105ch"): (86.0, 92.0),  # Standard wet-liner 2 138 cm³ (TR4)
+    ("Triumph", "TRIUMPH-V8-3.0-147ch"): (86.0, 64.5),  # V8 Stag 2 997 cm³
+    ("Toyota", "TOY-2K-1.0-47ch"): (72.0, 61.0),  # 2K 993 cm³
+    ("Mitsubishi", "MITSU-4G63T-RALLYE-290ch"): (85.0, 88.0),  # 4G63 1 997 cm³
+    ("Mitsubishi", "MITSU-4G63T-RALLYE-300ch"): (85.0, 88.0),
+    ("Mitsubishi", "R-MITSU-4G63T-280ch"): (85.0, 88.0),
+    ("Mitsubishi", "NE19-0.5-21ch"): (70.0, 64.0),  # NE19A 493 cm³
+    # NSU / Glas / DKW / Chevrolet Vega / Ford Essex V4 et Lima (décembre 2026)
+    ("NSU", "NSU-2CYL-0.6-20ch"): (75.0, 66.0),  # Prinz bicylindre 583 cm³
+    ("NSU", "NSU-2CYL-0.6-23ch"): (75.0, 66.0),
+    ("NSU", "NSU-2CYL-0.6-30ch"): (76.0, 66.0),  # Prinz 4 bicylindre 598 cm³
+    ("NSU", "NSU-2CYL-0.6-36ch"): (76.0, 66.0),
+    ("NSU", "NSU-4CYL-1.0-43ch"): (69.0, 66.6),  # Prinz 1000 / TTS 996 cm³
+    ("NSU", "NSU-4CYL-1.0-70ch"): (69.0, 66.6),
+    ("NSU", "NSU-4CYL-1.1-53ch"): (72.0, 66.6),  # Typ 110 / 1000 TT 1 085 cm³
+    ("NSU", "NSU-4CYL-1.1-55ch"): (72.0, 66.6),
+    ("NSU", "NSU-4CYL-1.2-55ch"): (75.0, 66.6),  # 1200 / TT 1 177 cm³
+    ("NSU", "NSU-4CYL-1.2-65ch"): (75.0, 66.6),
+    ("Glas", "GLAS-1.0-42ch"): (72.0, 61.0),  # 1004 992 cm³
+    ("Glas", "GLAS-1.0-64ch"): (72.0, 61.0),
+    ("Glas", "GLAS-1.3-75ch"): (75.0, 73.0),  # 1304 1 290 cm³
+    ("Glas", "GLAS-1.3-85ch"): (75.0, 73.0),
+    ("Glas", "GLAS-2T-0.25-14ch"): (53.0, 56.0),  # Goggomobil 247 cm³
+    ("Glas", "GLAS-2T-0.3-15ch"): (58.0, 56.0),  # Goggomobil 296 cm³
+    ("Glas", "GLAS-2T-0.4-20ch"): (67.0, 56.0),  # Goggomobil 395 cm³
+    ("Glas", "GLAS-ISAR-0.6-20ch"): (72.0, 72.0),  # Isar T 600, 584 cm³
+    ("Glas", "GLAS-ISAR-0.7-30ch"): (78.0, 72.0),  # Isar T 700, 688 cm³
+    ("DKW", "DKW-2T-1.2-60ch"): (81.0, 76.0),  # F102 1 175 cm³
+    ("DKW", "DKW-2T-0.75-34ch"): (68.0, 68.0),  # Junior 741 cm³
+    ("Chevrolet", "CHV-VEGA-2.3-79ch"): (88.9, 92.1),  # Vega 2300, 3,501 × 3,625 in
+    ("Chevrolet", "CHV-VEGA-2.3-91ch"): (88.9, 92.1),
+    ("Ford", "ESSEX-V4-1.7-65ch"): (93.66, 60.35),  # Essex V4 1.7
+    ("Ford", "FORD-LIMA-2.5-121ch"): (96.01, 86.39),  # Lima 2.5 OHC, 3,780 × 3,401 in
+    # Citroën anciennes / Mercedes diesel / Honda / BMW 700 / Lancia Aurelia (décembre 2026)
+    ("Citroën", "CIT-C-0.86-11ch"): (55.0, 90.0),  # Type C 5 HP, 856 cm³
+    ("Citroën", "CIT-C4-1.6-30ch"): (72.0, 100.0),  # C4, 1 628 cm³
+    ("Citroën", "CIT-C6-L6-2.4-45ch"): (72.0, 100.0),  # C6, 2 442 cm³
+    ("Mercedes-Benz", "MB-OM-5.7D-100ch"): (97.0, 128.0),  # OM352, 5 675 cm³
+    ("Mercedes-Benz", "MB-OM-5.7D-84ch"): (97.0, 128.0),
+    ("Mercedes-Benz", "MB-OM352A-5.7TD-130ch"): (97.0, 128.0),
+    ("Mercedes-Benz", "MB-OM470-10.7D-394ch"): (125.0, 145.0),  # OM470, 10 677 cm³
+    ("Mercedes-Benz", "MB-OM457-12.0D-428ch"): (128.0, 155.0),  # OM457, 11 967 cm³
+    ("Honda", "HONDA-S-0.6-57ch"): (54.5, 65.0),  # S600, 606 cm³
+    ("Honda", "B18-132ch"): (81.0, 89.0),  # B18B, 1 834 cm³
+    ("Honda", "B18-144ch"): (81.0, 89.0),
+    ("BMW", "BMW-2C-0.7-30ch"): (78.0, 73.0),  # BMW 700 flat-twin, 697 cm³
+    ("BMW", "BMW-2C-0.7-40ch"): (78.0, 73.0),
+    ("Lancia", "AURELIA-V6-2.0-56ch"): (72.0, 81.5),  # Aurelia V6 1 991 cm³
+    # Cummins / ZIL / GAZ (décembre 2026)
+    ("Cummins", "CUMMINS-6BT-5.9-205ch"): (102.0, 120.0),  # B-series 5.9, 5 883 cm³
+    ("ZIL", "ZIL-130-V8-6.0-150ch"): (100.0, 95.0),  # ZIL-130, 6 L
+    ("ZIL", "ZIL-V8-6.0-200ch"): (100.0, 95.0),
+    ("GAZ", "GAZ-51-L6-3.5-70ch"): (82.0, 110.0),  # GAZ-51/53F 6 cyl., 3,48 L
+    ("GAZ", "GAZ-13-V8-5.5-195ch"): (100.0, 88.0),  # GAZ-13 V8, S/D 0,88, 5 526 cm³
+    ("GAZ", "GAZ-14-V8-5.5-220ch"): (100.0, 88.0),
+    # Hindustan / Isuzu (décembre 2026)
+    ("Hindustan Motors", "BMC A Series 1.5"): (73.025, 88.9),  # BMC série B 1 489 cm³ (code fiche « A Series » erroné)
+    ("Hindustan Motors", "BMC-B-1.5D-37ch"): (73.025, 88.9),
+    ("Hindustan Motors", "GM‑Opel 1.9 CIH"): (93.0, 69.8),  # Opel CIH 1 897 cm³
+    ("Hindustan Motors", "GM‑Opel 2.0 CIH"): (95.0, 69.8),  # Opel CIH 1 979 cm³
+    ("Hindustan Motors", "Isuzu C190"): (86.0, 84.0),  # Isuzu C190 1 951 cm³
+    ("Isuzu", "G150-68ch"): (79.0, 75.0),  # G150 1 471 cm³
+    # Vauxhall / Horch (décembre 2026)
+    ("Vauxhall", "VX-OHV-1.1-45ch"): (74.3, 60.96),  # Viva HA 1 057 cm³
+    ("Vauxhall", "VX-OHV-1.2-48ch"): (77.7, 60.96),  # Viva HB/HC 1 159 cm³
+    ("Vauxhall", "VX-OHV-1.2-50ch"): (77.7, 60.96),
+    ("Vauxhall", "VX-OHV-1.2-53ch"): (77.7, 60.96),
+    ("Vauxhall", "VX-OHV-1.2-61ch"): (77.7, 60.96),
+    ("Vauxhall", "VX-OHV-1.2-70ch"): (77.7, 60.96),
+    ("Vauxhall", "VX-OHV-1.3-54ch"): (81.0, 60.96),  # Viva HC 1 256 cm³
+    ("Vauxhall", "VX-OHV-1.3-59ch"): (81.0, 60.96),
+    ("Vauxhall", "VX-SL-1.8-78ch"): (85.73, 76.2),  # Slant-4 1 759 cm³
+    ("Vauxhall", "VX-SL-2.3-16V-137ch"): (97.54, 76.2),  # Slant-4 2 279 cm³
+    ("Horch", "HORCH-V8-3.0-62ch"): (75.0, 85.0),  # 830 V8 3 004 cm³
+    ("Horch", "HORCH-V8-3.5-75ch"): (78.0, 92.0),  # 830 BL V8 3 517 cm³
+    ("Horch", "HORCH-V8-3.5-80ch"): (78.0, 92.0),
+    ("Horch", "HORCH-V8-3.8-90ch"): (78.0, 100.0),  # 830 BL / 930 V V8 3 823 cm³
+    ("Horch", "HORCH-L8-4.9-100ch"): (87.0, 104.0),  # 850/853 L8 4 944 cm³
+    ("Horch", "HORCH-L8-4.9-120ch"): (87.0, 104.0),
+    # Hispano-Suiza / Lycoming (Duesenberg J) / De Tomaso / Oldsmobile (décembre 2026)
+    ("Hispano-Suiza", "HS H6"): (100.0, 140.0),  # H6 6 597 cm³
+    ("Hispano-Suiza", "HS-L6-6.6-135ch"): (100.0, 140.0),
+    ("Hispano-Suiza", "HS-L6-8.0-160ch"): (110.0, 140.0),  # H6B/H6C 7 983 cm³
+    ("Hispano-Suiza", "HS-V12-9.4-220ch"): (100.0, 100.0),  # J12 9,4 L
+    ("Lycoming", "LYCOMING-J-6.9-269ch"): (95.25, 120.65),  # Duesenberg J 420, 3,75 × 4,75 in
+    ("Lycoming", "LYCOMING-J-6.9SC-324ch"): (95.25, 120.65),
+    ("Lycoming", "LYCOMING-J-6.9SC-406ch"): (95.25, 120.65),
+    ("De Tomaso", "Ford_4.6_V8_305"): (90.2, 90.0),  # Ford Modular 4.6
+    ("De Tomaso", "Ford_V8_320"): (90.2, 90.0),
+    ("De Tomaso", "FORD-MOD-4.6-309ch"): (90.2, 90.0),
+    ("De Tomaso", "Ford_5.0_V8_Supercharged_700"): (92.2, 92.7),  # Ford Coyote 5.0
+    ("De Tomaso", "FORD-COYOTE-5.0SC-710ch"): (92.2, 92.7),
+    ("De Tomaso", "FORD-289-4.7-310ch"): (101.6, 72.9),  # Ford 289, 4,00 × 2,87 in
+    ("De Tomaso", "BMW_V8_286"): (89.0, 80.0),  # BMW M60B40 3 982 cm³ (pas de M62 4.0)
+    ("De Tomaso", "BMW-M62-4.0-283ch"): (89.0, 80.0),
+    ("Oldsmobile", "OLDS-400-6.6-355ch"): (101.6, 100.97),  # 400 « early » 1965-67, 4,00 × 3,975 in
+    # Ford France Aquilon / Chevrolet 235 et 305 (décembre 2026)
+    ("Ford", "AQUILON-V8-2.35-80ch"): (66.04, 85.72),  # Aquilon V8 2 351 cm³
+    ("Ford", "AQUILON-V8-2.35-84ch"): (66.04, 85.72),
+    ("Chevrolet", "CHV-I6-3.8-122ch"): (90.49, 100.01),  # Stovebolt 235, 3 9/16 × 3 15/16 in
+    ("Chevrolet", "V8_5.0L_OHV"): (94.9, 88.4),  # Small-block 305, 3,736 × 3,48 in
+    # Lot 100 n°1 : moteurs partagés / poids lourds / anciens (décembre 2026)
+    ("Iran Khodro", "TU3JP4"): (75.0, 77.0),  # PSA TU3 1 360 cm³
+    ("Iran Khodro", "TU5JP4"): (78.5, 82.0),  # PSA TU5 1 587 cm³
+    ("Iran Khodro", "TU5JP4CNG"): (78.5, 82.0),
+    ("Iran Khodro", "IKCO-EF7TC-1.7T-150ch"): (78.56, 85.0),  # IKCO EF7 1 648 cm³
+    ("Iran Khodro", "EFP-TC"): (78.56, 85.0),
+    ("Citroën Sport", "TU24"): (75.0, 73.0),  # PSA TU24 1 294 cm³
+    ("Hummer", "LLV 5.3 V8"): (96.0, 92.0),  # Vortec 5300 (4800 + 9 mm de course)
+    ("Hummer", "Vortec 6000"): (101.6, 92.0),  # Vortec 6000 6,0 L
+    ("Hummer", "V8 6.2 Diesel"): (101.1, 96.5),  # GM 6.2 diesel, 3,98 × 3,80 in
+    ("Hummer", "V8 6.5TD Diesel"): (103.1, 97.0),  # GM 6.5 TD, 4,06 × 3,82 in
+    ("AM General", "DDA-6.2D-152ch"): (101.1, 96.5),  # GM 6.2 diesel
+    ("AM General", "DURAMAX-LLY-6.6-304ch"): (103.1, 99.1),  # Duramax 6.6, 4,06 × 3,90 in
+    ("AM General", "GM-L05-5.7-193ch"): (101.6, 88.4),  # Chevrolet 350, 4,00 × 3,48 in
+    ("Holden", "LS V8"): (101.6, 92.0),  # GM LS 6,0 L
+    ("Callaway", "CALLAWAY-L98-5.7TT-350ch"): (101.6, 88.4),  # Chevrolet 350 L98
+    ("Callaway", "CALLAWAY-L98-5.7TT-409ch"): (101.6, 88.4),
+    ("Callaway", "CALLAWAY-LS3-6.2SC-625ch"): (103.25, 92.0),  # GM LS3 6,2 L
+    ("Hennessey", "HPE-LS7-7.0TT-1261ch"): (104.78, 101.6),  # GM LS7 7,0 L, 4,125 × 4,00 in
+    ("Hennessey", "HPE-LS7-7.0TT-1471ch"): (104.78, 101.6),
+    ("Cummins", "CUMMINS-ISX-15.0-456ch"): (137.0, 169.0),  # ISX15 14,9 L
+    ("Cummins", "CUMMINS-ISX-15.0-507ch"): (137.0, 169.0),
+    ("Detroit", "DETROIT-DD13-456ch"): (132.0, 156.0),  # DD13 12,8 L
+    ("Detroit", "DETROIT-DD15-512ch"): (139.0, 163.0),  # DD15 14,8 L
+    ("Detroit", "DETROIT-S60-12.7-436ch"): (130.0, 160.0),  # Series 60 12,7 L
+    ("Detroit", "DETROIT-S60-14.0-477ch"): (133.0, 168.0),  # Series 60 14,0 L
+    ("Detroit", "DETROIT-S60-14.0-522ch"): (133.0, 168.0),
+    ("Detroit Diesel", "DETROIT-8V92-12.1-451ch"): (122.9, 127.0),  # 8V92, 4,84 × 5,00 in
+    ("Iveco", "IVECO-CURSOR8-290ch"): (115.0, 125.0),  # Cursor 8, 7 790 cm³
+    ("Iveco", "IVECO-CURSOR8-GNV-209ch"): (115.0, 125.0),
+    ("Iveco", "IVECO-CURSOR8-GNV-272ch"): (115.0, 125.0),
+    ("Jaguar_R", "AJ-V8 4.2R"): (86.0, 90.3),  # AJ-V8 4,2 L
+    ("Jaguar_R", "AJ-V8 5.0R"): (92.5, 93.0),  # AJ133 5,0 L
+    ("Jaguar_R", "SVR 5.0"): (92.5, 93.0),
+    ("Kia GT", "G4FJ-GT"): (75.6, 89.0),  # Gamma 1.6 T-GDi
+    ("Kia GT", "G4KH-GT"): (86.0, 86.0),  # Theta II 2.0 T-GDi
+    ("Genesis", "I4 2.5 T-GDi"): (88.5, 101.5),  # Smartstream G2.5 T-GDi
+    ("BMC", "BMC-C-2.9-109ch"): (83.36, 88.9),  # BMC C 2 912 cm³
+    ("BMC", "BMC-C-2.9-122ch"): (83.36, 88.9),
+    ("BMC", "MG-BMC-C-2.9-145ch"): (83.36, 88.9),
+    ("BMC", "BMC-E-1.5-69ch"): (76.2, 81.3),  # BMC E 1 485 cm³
+    ("Austin", "BMC-E-1.5-69ch"): (76.2, 81.3),  # BMC E 1 485 cm³
+    ("Austin", "AUSTIN-A40-1.2-43ch"): (65.5, 89.0),  # A40 1 200 cm³
+    ("British Leyland", "BL-O-2.0-101ch"): (84.46, 88.9),  # BL O-series 2,0 L
+    ("Hindustan Motors", "BMC A Series 1.6"): (76.2, 88.9),  # BMC série B 1 622 cm³
+    ("Lamborghini", "LAMBO-V8-2.5-220ch"): (86.0, 53.0),  # Urraco P250 2 463 cm³
+    ("Lamborghini", "LAMBO-V8-3.0-265ch"): (86.0, 64.5),  # Urraco P300 2 996 cm³
+    ("Lamborghini", "LAMBO-V8-3.5-255ch"): (86.0, 75.0),  # Jalpa 3 485 cm³
+    ("DeSoto", "HEMI-5.6-299ch"): (96.01, 96.52),  # FireDome 341, 3,78 × 3,80 in
+    ("DeSoto", "HEMI-5.6-325ch"): (96.01, 96.52),
+    ("Dodge SRT", "8.4_L_V10_SRT10"): (103.0, 100.6),  # Viper V10 8 382 cm³
+    ("Gurgel", "VW Air‑Cooled 1.3"): (77.0, 69.0),  # VW boxer 1 285 cm³
+    ("Gurgel", "VW Air‑Cooled 1.6"): (85.5, 69.0),  # VW boxer 1 584 cm³
+    ("Gurgel", "VW Air‑Cooled 1.6 High HP"): (85.5, 69.0),
+    ("Peugeot", "PEU-203-42ch"): (75.0, 73.0),  # 203 1 290 cm³
+    ("Peugeot", "PEU-203-45ch"): (75.0, 73.0),
+    ("Peugeot", "PEU-201-1.1-23ch"): (63.0, 90.0),  # 201 1 122 cm³
+    ("Peugeot", "PEU-201-1.3-28ch"): (68.0, 90.0),  # 201 1 307 cm³
+    ("Citroën", "CIT-A-1.3-18ch"): (65.0, 100.0),  # Type A 1 327 cm³
+    ("Citroën", "I4_1.3L"): (65.0, 100.0),
+    ("Citroën", "CIT-B-1.45-20ch"): (68.0, 100.0),  # Type B 1 452 cm³
+    ("Citroën", "CIT-B-1.45-22ch"): (68.0, 100.0),
+    ("Fiat", "FIAT-1.1-55ch"): (80.0, 55.5),  # 128 SOHC 1 116 cm³
+    ("Fiat", "F128-1.5-75ch"): (86.4, 63.9),  # 128 SOHC 1 498 cm³
+    ("Lancia", "Lancia-Delta-1.6"): (84.0, 71.5),  # Fiat Twin Cam 1 585 cm³
+    ("Buick", "BUICK-V6-3.3-162ch"): (93.98, 80.26),  # Buick 3300, 3,7 × 3,16 in
+    ("Buick", "V6_3.6L"): (94.0, 85.6),  # GM High Feature LFX 3 564 cm³
+    ("GMC", "LGX / 3.6 V6"): (95.0, 85.8),  # GM LGX 3 647 cm³
+    ("General Motors", "GM-2.0T-264ch"): (86.0, 86.0),  # GM Ecotec LTG 2.0T
+    ("Chevrolet", "CHV-GT4-6.2-455ch"): (103.25, 92.0),  # GM 6,2 L (LS3/LT1), 4,065 × 3,622 in
+    ("Chevrolet", "CHV-GS-6.2-558ch"): (103.25, 92.0),
+    ("Daewoo", "F8D_0.8"): (68.5, 72.0),  # Suzuki F8C/F8D 796 cm³
+    ("Daewoo", "S-TEC_I_0.8"): (68.5, 72.0),
+    ("Isuzu", "ISUZU-1.7TD-60ch"): (79.0, 86.0),  # Isuzu 4EE 1 686 cm³
+    ("Isuzu", "ISUZU-1.7TD-68ch"): (79.0, 86.0),
+    ("Isuzu", "ISUZU-1.7TD-82ch"): (79.0, 86.0),
+    ("Chrysler", "FLATHEAD6-3.3-71ch"): (79.38, 111.13),  # Plymouth 201, 3,125 × 4,375 in
+    ("Chrysler", "FLATHEAD6-3.6-96ch"): (82.55, 111.13),  # Flathead 218, 3,25 × 4,375 in
+    ("Chrysler", "FLATHEAD6-3.8-98ch"): (82.55, 117.48),  # Flathead 230, 3,25 × 4,625 in
+    ("Chrysler", "FLATHEAD6-3.8-119ch"): (82.55, 117.48),
+    ("Lada", "VAZ-1.4-16V-89ch"): (76.5, 75.6),  # VAZ-11194 1 390 cm³
+    ("Lada", "VAZ-1.8-16V-122ch"): (82.0, 84.0),  # VAZ-21179 1 774 cm³
+    ("Lada", "Vesta-Sport-1.8"): (82.0, 84.0),
+    ("Mercedes-Benz", "MB-OM460-12.8D-400ch"): (128.0, 166.0),  # OM460 12 816 cm³
+    ("Mahindra", "XUV500-2.2-TDI"): (85.0, 96.0),  # mHawk 2 179 cm³
+    ("Mahindra", "Scorpio-2.6-TDI"): (94.0, 94.0),  # NEF 2 609 cm³
+    ("Tata", "TATA-483-2.0D-63ch"): (83.0, 90.0),  # Tata 483 1 948 cm³
+    ("Tata", "TATA-483-2.0D-68ch"): (83.0, 90.0),
+    ("Tata", "TATA-483-2.0TD-90ch"): (83.0, 90.0),
+    ("Holden", "308 V8"): (101.6, 77.8),  # Holden 308
+    ("Holden", "HOLDEN-RED-3.0-147ch"): (92.1, 76.2),  # Red 186, 3,625 × 3,00 in
+    ("Holden", "HOLDEN-RED-3.0-162ch"): (92.1, 76.2),
+    # Lot 100 n°2 : Ram / Subaru / Saturn / RS / PSA / ZMZ-UMZ / Simca-Talbot / diesels / poids lourds (décembre 2026)
+    ("Ram", "Cummins-5.9-Diesel"): (102.0, 120.0),  # Cummins B 5.9
+    ("Ram", "Magnum-318"): (99.3, 84.1),  # LA/Magnum 318, 3,91 × 3,31 in
+    ("Ram", "Magnum-360"): (101.6, 90.9),  # LA/Magnum 360, 4,00 × 3,58 in
+    ("Ram", "eTorque-5.7HEMI"): (99.5, 90.9),  # Hemi 5.7
+    ("Ram", "eTorque-3.6V6"): (96.0, 83.0),  # Pentastar 3.6
+    ("Subaru-STI", "EJ20-Turbo"): (92.0, 75.0),  # EJ20
+    ("Subaru-STI", "EJ25-Turbo"): (99.5, 79.0),  # EJ25
+    ("Subaru-STI", "FA20-STI"): (86.0, 86.0),  # FA20
+    ("Subaru", "EF-1.2-67ch"): (78.0, 83.0),  # EF12 1 189 cm³
+    ("Saturn", "SATURN-1.9-86ch"): (82.0, 90.0),  # Saturn 1.9, 1 901 cm³
+    ("Saturn", "SATURN-1.9-101ch"): (82.0, 90.0),
+    ("Saturn", "SATURN-1.9-DOHC-126ch"): (82.0, 90.0),
+    ("Saturn", "LSJ-2.0SC-208ch"): (86.0, 86.0),  # GM Ecotec 2.0
+    ("Renault RS", "Clio-RS-2.0"): (82.7, 93.0),  # Renault F4R 1 998 cm³
+    ("Renault RS", "Megane-RS-2.0T"): (82.7, 93.0),
+    ("Renault RS", "Megane-RS-2.0T-E-Tech"): (82.7, 93.0),
+    ("Renault RS", "M5P-1.8T"): (79.7, 90.1),  # M5P 1.8 TCe
+    ("Renault RS", "M5P-1.8T-Cup"): (79.7, 90.1),
+    ("Renault RS", "M5P-1.8T-E-Tech"): (79.7, 90.1),
+    ("PSA", "ES9-3.0-210ch"): (87.0, 82.6),  # PSA ES9 2 946 cm³
+    ("PSA", "ES9-3.0BT-310ch"): (87.0, 82.6),
+    ("PSA", "PSA-EW10-2.0-136ch"): (85.0, 88.0),  # PSA EW10 1 997 cm³
+    ("Venturi", "Venturi-260"): (91.0, 73.0),  # PRV 2 849 cm³
+    ("Porsche", "M64/50"): (97.0, 74.4),  # 911 Turbo 3.3 (M30.69 / M64/50)
+    ("Porsche", "PORSCHE-911-3.2-953-230ch"): (95.0, 74.4),  # 911 Carrera 3.2
+    ("GAZ", "GAZ24"): (92.0, 92.0),  # ZMZ-24D / 402
+    ("GAZ", "GAZ2410"): (92.0, 92.0),
+    ("GAZ", "ZMZ406"): (92.0, 86.0),  # ZMZ-406 2 286 cm³
+    ("GAZ", "ZMZ4062"): (95.5, 86.0),  # ZMZ-405 2 464 cm³
+    ("UAZ", "UAZ-452-2.4"): (92.0, 92.0),  # UMZ-414/451 2 445 cm³
+    ("UAZ", "UAZ-469-2.5"): (92.0, 92.0),
+    ("UAZ", "UAZ-Patriot-2.7"): (95.5, 94.0),  # ZMZ-409 2 693 cm³
+    ("UMZ", "UMZ-2.4-70ch"): (92.0, 92.0),  # UMZ 2 445 cm³
+    ("UMZ", "UMZ-2.4-75ch"): (92.0, 92.0),
+    ("UMZ", "UMZ-2.9-104ch"): (100.0, 92.0),  # UMZ-421 2 890 cm³
+    ("Rezvani", "REZVANI-L86-6.2SC-710ch"): (103.25, 92.0),  # GM 6.2 Gen V, 4,065 × 3,622 in
+    ("Rezvani", "REZVANI-L86-6.2SC-811ch"): (103.25, 92.0),
+    ("Rezvani", "REZVANI-LT2-6.2TT-1014ch"): (103.25, 92.0),
+    ("Lotus", "LOTUS-C36GET-3.6-382ch"): (95.0, 85.0),  # Opel C36GET 3 615 cm³
+    ("Talbot", "Talbot-1100"): (74.0, 65.0),  # Simca Poissy 1 118 cm³
+    ("Talbot", "Talbot-1500"): (76.7, 78.0),  # Simca Poissy 1 442 cm³
+    ("Talbot", "Talbot-Solara-1.6"): (80.6, 78.0),  # Simca Poissy 1 592 cm³
+    ("Talbot", "Talbot-Samba-1.0"): (70.0, 62.0),  # PSA X 954 cm³
+    ("Simca", "SIMCA-1.6-65ch"): (80.6, 78.0),  # Poissy 1 592 cm³
+    ("Simca", "SIMCA-1.3-84ch"): (76.7, 70.0),  # Poissy 1 294 cm³
+    ("Morgan", "Ford-3.0-V6"): (89.0, 79.5),  # Ford Duratec 30
+    ("Morgan", "Ford-2.0-GDi"): (87.5, 83.1),  # Ford Duratec 2.0, 3,445 × 3,272 in
+    ("Nissan Nismo", "SR20DET-Nismo"): (86.0, 86.0),  # SR20
+    ("Suzuki", "D13A"): (69.6, 82.0),  # Fiat/GM 1.3 SDE 1 248 cm³
+    ("Iveco", "SOFIM-2.8-128ch"): (94.4, 100.0),  # Sofim 8140.x3 2 800 cm³
+    ("Iveco", "IVECO-2.8D-103ch"): (94.4, 100.0),
+    ("Cadillac", "FIAT-1.9TID-150ch"): (82.0, 90.4),  # Fiat JTD 1.9 1 910 cm³
+    ("Cadillac", "FIAT-1.9TID-180ch"): (82.0, 90.4),
+    ("Fiat", "D-1.7-37ch"): (82.6, 79.2),  # Fiat 1.7 D 1 697 cm³
+    ("Fiat", "D-1.7-55ch"): (82.6, 79.2),
+    ("Fiat", "D-1.7-58ch"): (82.6, 79.2),
+    ("Fiat", "D-1.7-60ch"): (82.6, 79.2),
+    ("Fiat", "TD-1.7-70ch"): (82.6, 79.2),
+    ("Fiat", "FIAT-1.7D-60ch"): (82.6, 79.2),
+    ("Peugeot", "XD2S-2.3-80ch"): (94.0, 83.0),  # Indenor XD2S 2 304 cm³
+    ("Dacia", "DACIA-1.3-54ch"): (73.0, 77.0),  # Renault 810 1 289 cm³
+    ("Dacia", "DACIA-1.3-56ch"): (73.0, 77.0),
+    ("Opel", "OPEL-1.6D-54ch"): (80.0, 79.5),  # GM 16D 1 598 cm³
+    ("Opel", "OPEL-1.7D-57ch"): (82.5, 79.5),  # GM/Isuzu 17D 1 700 cm³
+    ("Opel", "OPEL-1.7D-60ch"): (82.5, 79.5),
+    ("Mack", "MACK-MP7-10.8-360ch"): (123.0, 152.0),  # Mack MP7 10,8 L
+    ("Mack", "MACK-MP8-12.8-512ch"): (131.0, 158.0),  # Mack MP8 12,8 L
+    ("SAIPA", "SAIPA-B3-1.3-63ch"): (71.0, 83.6),  # Mazda/Kia B3 1 323 cm³
+    ("SAIPA", "SAIPA-132"): (71.0, 83.6),
+    ("Rootes", "IMP-0.9-55ch"): (68.0, 60.37),  # Hillman Imp 875 cm³
+    ("Volvo", "VOLVO-B21T-GA-300ch"): (92.0, 80.0),  # Volvo B21 2 127 cm³
+    ("Innocenti", "1100cc Inline-4"): (64.58, 83.72),  # BMC A 1 098 cm³
+    # Lorraine-Dietrich 1919-1935 (décembre 2026)
+    ("Lorraine-Dietrich", "LD-L6-3.4-60ch"): (75.0, 130.0),  # 15 CV 3 446 cm³ (A1-6, B2-6, B3-6)
+    ("Lorraine-Dietrich", "LD-L6-3.4-75ch"): (75.0, 130.0),
+    ("Lorraine-Dietrich", "LD-L4-2.3-50ch"): (75.0, 130.0),  # A4 12 CV 2 297 cm³
+    ("Lorraine-Dietrich", "LD-L6-6.1-75ch"): (90.0, 160.0),  # D2-6 30 CV 6 107 cm³
+    ("Lorraine-Dietrich", "LD-L6-4.1-90ch"): (85.0, 120.0),  # 20 CV 4 086 cm³ (La Vie automobile 1932)
+    # Bugatti d'avant-guerre complémentaires (décembre 2026, Bugatti Revue / Bugatti Trust / Wikipedia)
+    ("Bugatti", "Bugatti-2.0-I8-75ch"): (60.0, 88.0),  # Types 30 et 38, 1 991 cm³
+    ("Bugatti", "Bugatti-2.0-I8C-95ch"): (60.0, 88.0),  # Type 38A
+    ("Bugatti", "Bugatti-1.5-L4-60ch"): (69.0, 100.0),  # Types 37 et 40, 1 496 cm³
+    ("Bugatti", "Bugatti-1.5-L4C-90ch"): (69.0, 100.0),  # Type 37A
+    ("Bugatti", "Bugatti-1.6-L4-70ch"): (72.0, 100.0),  # Type 40A, 1 627 cm³
+    ("Bugatti", "Bugatti-2.3-I8C-120ch"): (60.0, 100.0),  # Type 43, 2 262 cm³
+    ("Bugatti", "Bugatti-2.3-I8C-130ch"): (60.0, 100.0),  # Type 55
+    ("Bugatti", "Bugatti-3.0-I8-100ch"): (69.0, 100.0),  # Type 44, 2 991 cm³
+    ("Bugatti", "Bugatti-5.4-I8-140ch"): (81.0, 130.0),  # Type 46, 5 359 cm³
+    ("Bugatti", "Bugatti-5.4-I8C-160ch"): (81.0, 130.0),  # Type 46S
+    ("Bugatti", "Bugatti-3.3-I8-110ch"): (72.0, 100.0),  # Type 49, 3 257 cm³
+    ("Bugatti", "Bugatti-5.0-I8C-225ch"): (86.0, 107.0),  # Type 50, 4 972 cm³
+    # Delage / Delahaye d'avant-guerre complémentaires (décembre 2026)
+    ("Delage", "DELAGE-L6-4.5-72ch"): (80.0, 150.0),  # CO, 4 524 cm³
+    ("Delage", "DELAGE-L6-2.5-45ch"): (70.0, 109.0),  # DR-70, 2 516 cm³
+    ("Delahaye", "DELAHAYE-L4-2.2-45ch"): (80.0, 107.0),  # Type 134, 2 150 cm³
+    ("Delahaye", "DELAHAYE-L6-3.2-90ch"): (80.0, 107.0),  # Type 138, 3 227 cm³
+    ("Delahaye", "DELAHAYE-L6-3.2-113ch"): (80.0, 107.0),  # 138 Coupe des Alpes
+    # Voisin / Hispano-Suiza / Salmson / Amilcar complémentaires (décembre 2026)
+    ("Voisin", "VOISIN-KNIGHT-L6-4.5-105ch"): (86.0, 130.0),  # C12, 4 530 cm³
+    ("Hispano-Suiza", "HS-L6-3.7-85ch"): (85.0, 110.0),  # T49, 3 746 cm³
+    ("Salmson", "SALMSON-2.3-S4E-70ch"): (84.0, 105.0),  # S4E, 2 312 cm³
+    ("Amilcar", "AMILCAR-1.0-22ch"): (58.0, 95.0),  # C4, 1 004 cm³
+    ("Amilcar", "AMILCAR-1.0-24ch"): (58.0, 95.0),  # CS
+    # Marques anciennes ajoutées (décembre 2026)
+    ("Isotta Fraschini", "ISOTTA-L8-7.4-120ch"): (95.0, 130.0),  # Tipo 8A, 7 372 cm³
+    ("Isotta Fraschini", "ISOTTA-L8-7.4-150ch"): (95.0, 130.0),
+    ("Austin", "AUSTIN-L4-3.6-45ch"): (95.0, 127.0),  # Twenty, 3 610 cm³
+    ("Austin", "AUSTIN-L4-1.7-20ch"): (72.0, 102.0),  # Twelve, 1 661 cm³
+    ("Austin", "AUSTIN-L4-1.9-27ch"): (72.0, 114.5),  # Twelve, 1 861 cm³
+    ("Austin", "AUSTIN-L4-0.75-10ch"): (56.0, 76.0),  # Seven, 747 cm³
+    ("Austin", "AUSTIN-L4-0.75-17ch"): (56.0, 76.0),
+    ("Austin", "AUSTIN-L4-1.1-21ch"): (63.5, 89.0),  # Ten, 1 125 cm³
+    ("Morris", "MORRIS-L4-1.8-28ch"): (75.0, 102.0),  # Oxford 14/28, 1 802 cm³
+    ("Riley", "RILEY-L4-1.1-28ch"): (60.3, 95.2),  # Nine, 1 087 cm³
+    ("Riley", "RILEY-L4-1.5-55ch"): (69.0, 100.0),  # RMA / RME, 1 496 cm³
+    ("Riley", "RILEY-L4-2.4-90ch"): (80.5, 120.0),  # Big Four 2 443 cm³
+    ("Riley", "RILEY-L4-2.4-100ch"): (80.5, 120.0),
+    ("Riley", "RILEY-L4-2.4-110ch"): (80.5, 120.0),
+    ("Lagonda", "LAGONDA-L4-2.0-60ch"): (72.0, 120.0),  # 14/60, 1 954 cm³
+    ("Meadows", "MEADOWS-L6-4.5-115ch"): (88.5, 120.65),  # M45, 4 453 cm³
+    ("Meadows", "MEADOWS-L6-4.5-120ch"): (88.5, 120.65),
+    ("Lagonda", "LAGONDA-V12-4.5-180ch"): (75.0, 84.5),  # V12, 4 480 cm³
+    # Hotchkiss 620 (décembre 2026)
+    ("Hotchkiss", "HOTCHKISS-L6-3.0-100ch"): (80.0, 100.0),  # 620, 3 016 cm³
 }
 
 

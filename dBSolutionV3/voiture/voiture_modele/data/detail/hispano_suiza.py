@@ -13,6 +13,7 @@ FAMILLES = {
     "HS-V12-9.4": f("ATM", E_, 9.4, "NC", 12, 3000, 1700, "SAE30", 16.0, 3000, a="V"),
     "HS-L6-5.2": f("ATM", E_, 5.2, "NC", 6, 3400, 1800, "SAE30", 9.0, 3000),
     "HS-EV": electrique(),
+    "HS-L6-3.7": f("ATM", E_, 3.7, "NC", 6, 3000, 1600, "SAE30", 8.0, 3000),
 }
 mg = SaisieMoteurs(FAMILLES, "Hispano-Suiza")
 L = []
@@ -30,6 +31,9 @@ mg(L, "Carmen Boulogne", "Carmen", "B", "2022-01", None, [("Électrique 1114", "
    remarques="Version allégée à quatre moteurs, 5 exemplaires")
 mg(L, "Carmen Sagrera", "Carmen", "S", "2024-06", None, [("Électrique 1115", "HS-EV", 1160)], portes=2, places=2, reservoir=0, batterie=103,
    remarques="Quatre moteurs de 205 kW, batterie de 103 kWh de deuxième génération ; 120e anniversaire de la marque")
+
+mg(L, "T49", "T49", "1", "1924-01", "1930-12", [("3.7 L6 85", "HS-L6-3.7", 220)], portes=4, places=5, reservoir=80,
+   remarques="Fabrication espagnole (Barcelone), version réduite de l'H6 : 3 746 cm³ (85 × 110), culasse en fonte ; 6 ex. français (I6) ; " + "modèle ancien : dates, puissance et couple indicatifs, à vérifier")
 
 MOT = Motorisations("Hispano-Suiza", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

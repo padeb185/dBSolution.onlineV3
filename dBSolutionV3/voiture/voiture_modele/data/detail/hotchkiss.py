@@ -33,6 +33,9 @@ mg(L, "Grégoire", "Grégoire", "1", "1951-01", "1954-12", [("2.2 Flat-4 75", "G
 mg(L, "M201", "M201", "1", "1955-01", "1966-12", [("Go Devil 2.2 61", "GO-DEVIL-2.2", 142)], portes=0, places=4, reservoir=57,
    remarques="Jeep Willys MB sous licence pour l'armée française ; " + IND)
 
+mg(L, "620", "AM 80 S / 620", "1", "1933-01", "1935-12", [("3.0 L6 100", "HOTCHKISS-L6-3.0", 210)], portes=4, places=5, reservoir=75,
+   remarques="20 CV, six cylindres 3 016 cm³ (80 × 100), mécanique des dernières AM 80 avec moteur agrandi ; boîte synchronisée en 1935 ; " + IND)
+
 MOT = Motorisations("Hotchkiss", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)
 

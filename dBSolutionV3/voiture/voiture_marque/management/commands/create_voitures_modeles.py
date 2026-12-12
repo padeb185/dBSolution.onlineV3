@@ -1,19 +1,19 @@
 from django.core.management.base import BaseCommand
-from django_tenants.utils import tenant_context
+from django_tenants.utils import get_public_schema_name, tenant_context
 from societe.models import Societe
 from voiture.voiture_marque.models import VoitureMarque
-from voiture.voiture_modele.models import VoitureModele
+from voiture.voiture_modele.models import NombrePortes, VoitureModele
 
 
 class Command(BaseCommand):
-    help = "Ajoute des modèles automobiles pour chaque marque pour le tenant 'db-solution'"
+    help = ("Ancien script : ajoute quelques modèles de base pour chaque marque, sur tous les tenants (hors public). "
+            "Le référentiel complet se charge avec populate_voitures --all.")
 
     def handle(self, *args, **options):
-        try:
-            tenant = Societe.objects.get(schema_name='dbsolution')
-        except Societe.DoesNotExist:
-            self.stdout.write(self.style.ERROR("Tenant 'db-solution' introuvable !"))
-            return
+        for tenant in Societe.objects.exclude(schema_name=get_public_schema_name()):
+            self._tenant(tenant)
+
+    def _tenant(self, tenant):
 
         # Marques avec modèles (exemple de quelques modèles par marque)
         marques_modeles = {
@@ -52,7 +52,7 @@ class Command(BaseCommand):
                     _, created = VoitureModele.objects.get_or_create(
                         nom_modele=modele_nom,
                         voiture_marque=marque_obj,
-                        nombre_portes=VoitureModele.NombrePortes.CINQ,  # valeur par défaut 5 portes
+                        nombre_portes=NombrePortes.CINQ,  # valeur par défaut 5 portes
                         nbre_places=5,                                   # valeur par défaut
                         taille_reservoir=50.0,                           # valeur par défaut en litres
                     )

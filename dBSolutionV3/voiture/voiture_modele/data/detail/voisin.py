@@ -9,6 +9,7 @@ FAMILLES = {
     "VOISIN-KNIGHT-L6-2.3": f("ATM", "ESS", 2.3, "NC", 6, 3200, 1800, "SAE40", 5.0, 3000),
     "VOISIN-KNIGHT-L6-3.0": f("ATM", "ESS", 3.0, "NC", 6, 3500, 2000, "SAE40", 6.0, 3000),
     "BISCOOTER-2T-0.2": f("ATM", "ESS", 0.2, "AUCUNE", 1, 4000, 3000, "CHOISIR", 0.0, 2000),
+    "VOISIN-KNIGHT-L6-4.5": f("ATM", "ESS", 4.5, "NC", 6, 3000, 1800, "SAE40", 7.0, 3000),
 }
 mg = SaisieMoteurs(FAMILLES, "Voisin")
 L = []
@@ -21,6 +22,11 @@ mg(L, "C25 Aérodyne", "C25", "1", "1934-01", "1935-12", [("3.0 L6 103", "VOISIN
 mg(L, "C28", "C28", "1", "1935-01", "1937-12", [("3.0 L6 103", "VOISIN-KNIGHT-L6-3.0", 200)], portes=4, places=4, reservoir=75, remarques=IND)
 mg(L, "Biscooter", "Biscooter", "1", "1953-01", "1958-12", [("2T 0.2 9", "BISCOOTER-2T-0.2", 14)], portes=0, places=2, reservoir=10,
    remarques="Microvoiture produite en Espagne par Autonacional (prototype français de 1950) ; " + IND)
+
+mg(L, "C12", "C12", "1", "1926-01", "1933-12", [("4.5 L6 105", "VOISIN-KNIGHT-L6-4.5", 260)], portes=4, places=5, reservoir=90,
+   remarques="Berline de luxe, six cylindres sans soupapes 4 530 cm³ (86 × 130), 60 ex. ; " + "modèle ancien : dates, puissance et couple indicatifs, à vérifier")
+mg(L, "C23", "C23", "1", "1931-01", "1936-12", [("3.0 L6 80", "VOISIN-KNIGHT-L6-3.0", 180)], portes=4, places=5, reservoir=75,
+   remarques="17 CV, six cylindres sans soupapes 3 litres, 355 ex. ; " + "modèle ancien : dates, puissance et couple indicatifs, à vérifier")
 
 MOT = Motorisations("Voisin", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

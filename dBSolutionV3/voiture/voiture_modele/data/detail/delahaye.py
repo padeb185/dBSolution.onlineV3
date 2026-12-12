@@ -13,6 +13,7 @@ FAMILLES = {
     "DELAHAYE-V12-4.5": f("ATM", E_, 4.5, "NC", 12, 5000, 3000, "SAE30", 10.0, 2000, a="V"),
     "DELAHAYE-L6-4.5": f("ATM", E_, 4.5, "NC", 6, 3800, 2400, "SAE30", 7.0, 3000),
     "DELAHAYE-2.0": f("ATM", E_, 2.0, "NC", 4, 3800, 2200, "SAE30", 4.5, 3000),
+    "DELAHAYE-L4-2.2": f("ATM", E_, 2.2, "NC", 4, 3500, 2000, "SAE30", 5.0, 3000),
 }
 mg = SaisieMoteurs(FAMILLES, "Delahaye", lambda fam: "Delahaye")
 L = []
@@ -32,6 +33,12 @@ mg(L, "Type 175", "175", "1", "1948-01", "1951-12", [("4.5 L6 140", "DELAHAYE-L6
 mg(L, "Type 235", "235", "1", "1951-01", "1954-12", [("3.6 L6 152", "DELAHAYE-L6-3.6", 270)], portes=2, places=4, reservoir=90, remarques="Coupé et cabriolet ; " + IND)
 mg(L, "VLR", "VLR", "1", "1951-01", "1955-12", [("2.0 63", "DELAHAYE-2.0", 125)], portes=0, places=4, reservoir=60,
    remarques="Véhicule léger de reconnaissance 4x4 (armée française) ; " + IND)
+
+mg(L, "Type 134", "134", "1", "1933-01", "1946-12", [("2.2 L4 45", "DELAHAYE-L4-2.2", 130)], portes=4, places=5, reservoir=60,
+   remarques="12 CV Superluxe, 4 cylindres 2 150 cm³ (80 × 107) à soupapes en tête dérivé des poids lourds ; 134N dès 1936 ; boîte Cotal en option ; " + IND)
+mg(L, "Type 138", "138", "1", "1933-01", "1935-12",
+   [("3.2 L6 90", "DELAHAYE-L6-3.2", 200), ("Sport 3.2 L6 95", "DELAHAYE-L6-3.2", 210), ("Coupe des Alpes 3.2 L6 113", "DELAHAYE-L6-3.2", 230)],
+   portes=4, places=5, reservoir=80, remarques="18 CV, 6 cylindres 3 227 cm³ (80 × 107), records de Montlhéry 1934 ; précurseur de la 135 ; " + IND)
 
 MOT = Motorisations("Delahaye", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)

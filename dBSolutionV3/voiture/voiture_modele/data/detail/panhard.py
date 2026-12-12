@@ -16,6 +16,7 @@ FAMILLES = {
     "PANHARD-B2-0.85": f("ATM", "ESS", 0.85, "NC", 2, 5000, 3500, "20W40", 2.0, 3000, a="PLAT"),
     "PANHARD-B2-0.7-COURSE": f("ATM", "ESS", 0.7, "NC", 2, 6500, 5000, "20W50", 2.0, 1000, a="PLAT"),
     "PANHARD-B2-0.85C": f("TURBO", "ESS", 0.85, "NC", 2, 6500, 5000, "20W50", 2.0, 1000, a="PLAT"),
+    "PANHARD-KNIGHT-L6-2.5": f("ATM", "ESS", 2.5, "NC", 6, 3400, 1800, "SAE40", 5.5, 3000),
 }
 mg = SaisieMoteurs(FAMILLES, "Panhard", lambda fam: "Daimler" if fam.startswith("DAIMLER") else "Panhard")
 L = []
@@ -46,6 +47,9 @@ mg(L, "CD Le Mans", "CD", "C", "1962-01", "1962-12", [("0.7 Flat-twin 64", "PANH
    remarques="Ex-Panhard Racing : indice énergétique au Mans 1962 ; voiture de course, non homologuée route ; données indicatives")
 mg(L, "LM64", "LM64", "1", "1964-01", "1964-12", [("0.85 Flat-twin Compresseur 75", "PANHARD-B2-0.85C", 85)], portes=0, places=2, reservoir=80,
    remarques="Ex-Panhard Racing : prototype CD LM64 du Mans ; voiture de course, non homologuée route ; données indicatives")
+
+mg(L, "6 CS", "6 CS Spécial", "X69", "1930-01", "1933-12", [("2.5 L6 Knight 75", "PANHARD-KNIGHT-L6-2.5", 170)], portes=4, places=5, reservoir=60,
+   remarques="Type X69, six cylindres sans soupapes 2 516 cm³, 1 310 ex. ; " + IND)
 
 MOT = Motorisations("Panhard", FAMILLES, mg.table, mg.eres, prefixes=())
 MOT.lier(L)
