@@ -95751,6 +95751,125 @@ msgstr ""
 "Voertuigen van onze verhuringen verschijnen volgens de boxen toegewezen in "
 "elke verhuring."
 
+msgid "Quantité d'essence pour le réglage (L)"
+msgstr "Hoeveelheid benzine voor de afstelling (L)"
+
+msgid "Carburant à bord pendant les pesées et le réglage."
+msgstr "Brandstof aan boord tijdens de wegingen en de afstelling."
+
+msgid "Lest (kg)"
+msgstr "Ballast (kg)"
+
+msgid "Position du lest"
+msgstr "Positie van de ballast"
+
+msgid "Position du lest – précision"
+msgstr "Positie van de ballast – details"
+
+msgid "Ex. 30 cm en avant de l'axe arrière, fixé au plancher."
+msgstr "Bv. 30 cm vóór de achteras, vastgemaakt aan de vloer."
+
+msgid "Emplacement passager"
+msgstr "Passagiersplaats"
+
+msgid "Plancher avant gauche"
+msgstr "Vloer linksvoor"
+
+msgid "Plancher avant droit"
+msgstr "Vloer rechtsvoor"
+
+msgid "Plancher arrière gauche"
+msgstr "Vloer linksachter"
+
+msgid "Plancher arrière droit"
+msgstr "Vloer rechtsachter"
+
+msgid "Centre / tunnel"
+msgstr "Midden / tunnel"
+
+msgid "Configuration du réglage"
+msgstr "Configuratie van de afstelling"
+
+msgid "Configuration du réglage : essence, lest et aileron"
+msgstr "Configuratie van de afstelling: benzine, ballast en vleugel"
+
+msgid "Essence pour le réglage"
+msgstr "Benzine voor de afstelling"
+
+msgid "Lest et position"
+msgstr "Ballast en positie"
+
+msgid "Aileron : trous X / Y"
+msgstr "Vleugel: gaten X / Y"
+
+msgid "Verticale (box en colonne)"
+msgstr "Verticaal (boxen in een kolom)"
+
+msgid "Horizontale (box en ligne)"
+msgstr "Horizontaal (boxen op een rij)"
+
+msgid "Orientation de la pit lane"
+msgstr "Oriëntatie van de pitstraat"
+
+msgid ""
+"Verticale : box en colonne à gauche de la piste ; horizontale : box en ligne"
+" au-dessus de la piste."
+msgstr ""
+"Verticaal: boxen in een kolom links van de baan; horizontaal: boxen op een "
+"rij boven de baan."
+
+msgid "Orientation"
+msgstr "Oriëntatie"
+
+msgid "Box 1 à gauche → dernier box à droite"
+msgstr "Box 1 links → laatste box rechts"
+
+msgid "Dernier box à gauche → box 1 à droite"
+msgstr "Laatste box links → box 1 rechts"
+
+msgid "Mur"
+msgstr "Muur"
+
+msgid ""
+"Plan horizontal : box en ligne au-dessus de la piste, numérotés de gauche à "
+"droite (ou de droite à gauche)."
+msgstr ""
+"Horizontaal plan: boxen op een rij boven de baan, genummerd van links naar "
+"rechts (of omgekeerd)."
+
+msgid "Location des véhicules"
+msgstr "Verhuur van de voertuigen"
+
+msgid "Matériel (caméra, chrono, radio…)"
+msgstr "Materiaal (camera, chrono, radio…)"
+
+msgid "Recettes HTVA par type"
+msgstr "Ontvangsten excl. btw per type"
+
+msgid "Coûts HTVA par catégorie"
+msgstr "Kosten excl. btw per categorie"
+
+msgid "Ventes HTVA par circuit"
+msgstr "Verkoop excl. btw per circuit"
+
+msgid "Coûts et marge"
+msgstr "Kosten en marge"
+
+msgid "Les coûts dépassent les ventes : pas de marge sur la période."
+msgstr "De kosten overschrijden de verkoop: geen marge over de periode."
+
+msgid "Différentes recettes"
+msgstr "Verschillende ontvangsten"
+
+msgid "Différents coûts"
+msgstr "Verschillende kosten"
+
+msgid "Recette"
+msgstr "Ontvangst"
+
+msgid "Aucune donnée sur la période."
+msgstr "Geen gegevens voor de periode."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

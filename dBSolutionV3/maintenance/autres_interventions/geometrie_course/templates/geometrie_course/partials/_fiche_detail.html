@@ -5,11 +5,21 @@
         <img src="{% static 'icons/geometrie-course.png' %}" alt="" class="w-10 h-10">{% trans "Fiche de réglage" %}
     </h2>
 
+    <!-- Configuration du réglage (essence, lest, aileron) -->
+    {% if obj.configuration_renseignee %}
+    <h3 class="text-lg font-semibold mb-2">{% trans "Configuration du réglage" %}</h3>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-4 text-sm">
+        <div class="rounded bg-blue-50 p-2"><span class="block text-xs text-gray-500">{% trans "Essence pour le réglage" %}</span><strong>{% if obj.carburant_litres is not None %}{{ obj.carburant_litres }} L{% else %}—{% endif %}</strong></div>
+        <div class="rounded bg-blue-50 p-2 col-span-2"><span class="block text-xs text-gray-500">{% trans "Lest et position" %}</span><strong>{{ obj.lest_affiche|default:"—" }}</strong></div>
+        <div class="rounded bg-blue-50 p-2"><span class="block text-xs text-gray-500">{% trans "Aileron : trous X / Y" %}</span><strong>{{ obj.aileron_x_affiche|default:"—" }} · {{ obj.aileron_y_affiche|default:"—" }}</strong></div>
+        <div class="rounded bg-blue-50 p-2"><span class="block text-xs text-gray-500">{% trans "Inclinaison de l'aileron arrière (°)" %}</span><strong>{% if obj.aileron_inclinaison is not None %}{{ obj.aileron_inclinaison }}°{% else %}—{% endif %}</strong></div>
+    </div>
+    {% endif %}
+
     <!-- Pilote / pesée -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4 text-sm">
         <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Poids du pilote" %}</span><strong>{{ obj.poids_pilote|default_if_none:"—" }}{% if obj.poids_pilote %} kg{% endif %}</strong></div>
         <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Pesée avec pilote" %}</span><strong>{{ obj.pesee_avec_pilote|yesno:_("Oui,Non") }}</strong></div>
-        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Carburant à bord" %}</span><strong>{{ obj.carburant_litres|default_if_none:"—" }}{% if obj.carburant_litres %} L{% endif %}</strong></div>
         <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Ingénieur / préparateur" %}</span><strong>{{ obj.ingenieur|default:"—" }}</strong></div>
     </div>
 
@@ -73,15 +83,6 @@
         </div>
     {% endfor %}
     </div>
-
-    <!-- Aileron arrière -->
-    {% if obj.aileron_renseigne %}
-    <div class="grid grid-cols-3 gap-2 mt-4 text-sm">
-        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Aileron arrière – trou axe X" %}</span><strong>{{ obj.aileron_x_affiche }}</strong></div>
-        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Aileron arrière – trou axe Y" %}</span><strong>{{ obj.aileron_y_affiche }}</strong></div>
-        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Inclinaison de l'aileron arrière (°)" %}</span><strong>{% if obj.aileron_inclinaison is not None %}{{ obj.aileron_inclinaison }}°{% else %}—{% endif %}</strong></div>
-    </div>
-    {% endif %}
 
     <!-- Étapes de réglage / pesée -->
     {% if obj.etapes_liste %}

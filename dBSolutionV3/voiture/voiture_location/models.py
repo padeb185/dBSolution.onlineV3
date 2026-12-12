@@ -1,3 +1,4 @@
+from collections import OrderedDict
 import uuid
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -1358,12 +1359,29 @@ class NumerotationPitLane(models.TextChoices):
     BAS_HAUT = "bas_haut", _("Dernier box en haut → box 1 en bas")
 
 
+class OrientationPitLane(models.TextChoices):
+    VERTICALE = "verticale", _("Verticale (box en colonne)")
+    HORIZONTALE = "horizontale", _("Horizontale (box en ligne)")
+
+
 class SensCircuit(models.TextChoices):
     HORAIRE = "horaire", _("Sens horaire")
     ANTI_HORAIRE = "anti_horaire", _("Sens anti-horaire")
 
 
 MAX_BOX = 200   # nombre maximal de box d'une pit lane
+
+
+# Types de recettes d'un Trackday (statistiques) : clé → libellé
+TYPES_RECETTE_TRACKDAY = OrderedDict([
+    ("vehicule", _("Location des véhicules")),
+    ("box", _("Box")),
+    ("materiel", _("Matériel (caméra, chrono, radio…)")),
+    ("instructeur", _("Instructeur")),
+    ("deuxieme_pilote", _("Deuxième pilote")),
+    ("carburant", _("Carburant")),
+    ("km_supplementaires", _("Kilomètres supplémentaires")),
+])
 
 
 class Trackday(models.Model):
@@ -1389,6 +1407,10 @@ class Trackday(models.Model):
     pit_numerotation = models.CharField(
         _("Numérotation des box"), max_length=10, choices=NumerotationPitLane.choices,
         default=NumerotationPitLane.HAUT_BAS)
+    pit_orientation = models.CharField(
+        _("Orientation de la pit lane"), max_length=12, choices=OrientationPitLane.choices,
+        default=OrientationPitLane.VERTICALE,
+        help_text=_("Verticale : box en colonne à gauche de la piste ; horizontale : box en ligne au-dessus de la piste."))
     sens_circuit = models.CharField(
         _("Sens du circuit"), max_length=12, choices=SensCircuit.choices, default=SensCircuit.HORAIRE,
         help_text=_("Plan : box à gauche de la piste. Sens horaire : les voitures descendent la ligne des stands "
@@ -1493,6 +1515,29 @@ class Trackday(models.Model):
     @property
     def numeros_pris(self):
         return sorted(l.numero_course for l in self.locations_liste() if l.numero_course)
+
+    def recettes_detail(self):
+        """Recettes HTVA par type : véhicule, box, matériel, instructeur, 2e pilote, carburant, km supplémentaires."""
+        zero = Decimal("0.00")
+        r = OrderedDict((k, zero) for k in TYPES_RECETTE_TRACKDAY)
+        for l in self.locations_liste():
+            taux = l.taux_tva
+            r["vehicule"] += l.prix_vehicule_htva
+            r["box"] += prix_htva_depuis_tvac(l.total_boxes_tvac, taux)
+            r["materiel"] += prix_htva_depuis_tvac(l.total_options_tvac, taux)
+            r["instructeur"] += l.total_instructeur_htva
+            r["deuxieme_pilote"] += l.total_deuxieme_pilote_htva
+            r["carburant"] += l.total_carburant_htva
+            r["km_supplementaires"] += l.total_km_supplementaires_htva
+        return r
+
+    def couts_detail(self):
+        """Coûts HTVA par catégorie (location du circuit, box, assurance, personnel…)."""
+        zero = Decimal("0.00")
+        r = OrderedDict()
+        for c in self.couts.all():
+            r[c.categorie] = r.get(c.categorie, zero) + (c.montant_htva or zero)
+        return r
 
     def rentabilite(self):
         zero = Decimal("0.00")

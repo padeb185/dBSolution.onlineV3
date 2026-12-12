@@ -214,12 +214,20 @@
 
 <!-- ================= PILOTE / PESÉE ================= -->
 
+{% if geo.configuration_renseignee %}
+<h2>{% trans "Configuration du réglage" %}</h2>
+<p style="margin:0 0 4px 0;"><span class="label">{% trans "Essence pour le réglage" %} :</span> {% if geo.carburant_litres is not None %}{{ geo.carburant_litres }} L{% else %}-{% endif %}
+    · <span class="label">{% trans "Lest et position" %} :</span> {{ geo.lest_affiche|default:"-" }}</p>
+<p style="margin:0 0 4px 0;"><span class="label">{% trans "Aileron arrière – trou axe X" %} :</span> {{ geo.aileron_x_affiche|default:"-" }}
+    · <span class="label">{% trans "Aileron arrière – trou axe Y" %} :</span> {{ geo.aileron_y_affiche|default:"-" }}
+    · <span class="label">{% trans "Inclinaison de l'aileron arrière (°)" %} :</span> {% if geo.aileron_inclinaison is not None %}{{ geo.aileron_inclinaison }}°{% else %}-{% endif %}</p>
+{% endif %}
+
 <h2>{% trans "Pilote et pesée" %}</h2>
 <div class="box">
     <div class="grid">
         <div><span class="label">{% trans "Poids du pilote équipé" %} :</span> {% if geo.poids_pilote %}{{ geo.poids_pilote }} kg{% else %}-{% endif %}</div>
         <div><span class="label">{% trans "Pesée avec pilote" %} :</span> {{ geo.pesee_avec_pilote|yesno:_("Oui,Non") }}</div>
-        <div><span class="label">{% trans "Carburant à bord" %} :</span> {% if geo.carburant_litres %}{{ geo.carburant_litres }} L{% else %}-{% endif %}</div>
         <div><span class="label">{% trans "Ingénieur / préparateur" %} :</span> {{ geo.ingenieur|default:"-" }}</div>
     </div>
 </div>
@@ -310,13 +318,6 @@
     {% endfor %}
     </tbody>
 </table>
-
-{% if geo.aileron_renseigne %}
-<h2>{% trans "Aileron arrière" %}</h2>
-<p style="margin:0 0 4px 0;"><span class="label">{% trans "Aileron arrière – trou axe X" %} :</span> {{ geo.aileron_x_affiche }}
-    · <span class="label">{% trans "Aileron arrière – trou axe Y" %} :</span> {{ geo.aileron_y_affiche }}
-    · <span class="label">{% trans "Inclinaison de l'aileron arrière (°)" %} :</span> {% if geo.aileron_inclinaison is not None %}{{ geo.aileron_inclinaison }}°{% else %}-{% endif %}</p>
-{% endif %}
 
 {% if geo.remarques %}
 <h2>{% trans "Remarques de l'ingénieur" %}</h2>

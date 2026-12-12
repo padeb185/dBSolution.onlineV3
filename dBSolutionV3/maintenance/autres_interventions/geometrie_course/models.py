@@ -125,6 +125,17 @@ def calcul_pesee(v, avec_pilote=False, poids_pilote=None, cross_cible=None, diag
     return res
 
 
+class PositionLest(models.TextChoices):
+    PASSAGER = "PASSAGER", _("Emplacement passager")
+    PLANCHER_AVG = "PLANCHER_AVG", _("Plancher avant gauche")
+    PLANCHER_AVD = "PLANCHER_AVD", _("Plancher avant droit")
+    PLANCHER_ARG = "PLANCHER_ARG", _("Plancher arrière gauche")
+    PLANCHER_ARD = "PLANCHER_ARD", _("Plancher arrière droit")
+    CENTRE = "CENTRE", _("Centre / tunnel")
+    COFFRE = "COFFRE", _("Coffre / arrière")
+    AUTRE = "AUTRE", _("Autre")
+
+
 class GeometrieCourse(TechnicienMixin, models.Model):
     pays = models.CharField(
         max_length=5,
@@ -214,7 +225,16 @@ class GeometrieCourse(TechnicienMixin, models.Model):
                                        verbose_name=_("Poids du pilote équipé (kg)"))
     pesee_avec_pilote = models.BooleanField(default=True, verbose_name=_("Pesée avec pilote (ou lest équivalent)"))
     carburant_litres = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
-                                           verbose_name=_("Carburant à bord (L)"))
+                                           verbose_name=_("Quantité d'essence pour le réglage (L)"),
+                                           help_text=_("Carburant à bord pendant les pesées et le réglage."))
+    # --- Lest ---
+    lest_kg = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                  validators=[MinValueValidator(Decimal("0"))], verbose_name=_("Lest (kg)"))
+    lest_position = models.CharField(max_length=20, blank=True, default="", choices=PositionLest.choices,
+                                     verbose_name=_("Position du lest"))
+    lest_position_detail = models.CharField(max_length=120, blank=True, default="",
+                                            verbose_name=_("Position du lest – précision"),
+                                            help_text=_("Ex. 30 cm en avant de l'axe arrière, fixé au plancher."))
     ingenieur = models.CharField(max_length=120, blank=True, verbose_name=_("Ingénieur / préparateur"))
 
     # --- Balance : pesée de chaque roue (kg) ---
@@ -448,6 +468,23 @@ class GeometrieCourse(TechnicienMixin, models.Model):
         self.tech_nom_technicien = f"{user.prenom} {user.nom}"
         self.tech_role_technicien = user.role
         self.tech_societe = user.societe
+
+    @property
+    def configuration_renseignee(self):
+        """Configuration du réglage (essence, lest, aileron) renseignée."""
+        return (self.carburant_litres is not None or self.lest_kg is not None or bool(self.lest_position)
+                or self.aileron_renseigne)
+
+    @property
+    def lest_affiche(self):
+        morceaux = []
+        if self.lest_kg is not None:
+            morceaux.append(f"{self.lest_kg} kg")
+        if self.lest_position:
+            morceaux.append(str(self.get_lest_position_display()))
+        if self.lest_position_detail:
+            morceaux.append(self.lest_position_detail)
+        return " – ".join(morceaux)
 
     @property
     def aileron_renseigne(self):

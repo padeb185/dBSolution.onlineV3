@@ -105,7 +105,7 @@
                 {% endif %}
                 {% endwith %}
             </td>
-            <td class="border px-4 py-2">{{ pneu.get_type_pneus_display }}</td>
+            <td class="border px-4 py-2 whitespace-nowrap">{{ pneu.get_type_pneus_display }}</td>
             <td class="border px-4 py-2">{{ pneu.nom_type }}{% if pneu.homologation %}<br><span class="text-xs font-semibold text-green-800" title="{% trans 'Homologation constructeur' %}">✔ {{ pneu.homologation }}</span>{% endif %}</td>
             <td class="border px-4 py-2">{{ pneu.pneus_largeur }}</td>
             <td class="border px-4 py-2">{{ pneu.pneus_hauteur }}</td>

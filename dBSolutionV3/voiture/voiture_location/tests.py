@@ -56,3 +56,24 @@ class RetourMaterielTests(SimpleTestCase):
         opt, d = self._appel("OK")
         self.assertIsNone(d)
         self.assertTrue(opt.rendu)
+
+
+class RecettesTrackdayTests(SimpleTestCase):
+    """Statistiques Trackday : recettes par type (camembert 3D)."""
+
+    def test_recettes_detail(self):
+        from decimal import Decimal
+        from types import SimpleNamespace
+        from unittest import mock
+        from .models import Trackday
+        loc = SimpleNamespace(taux_tva=Decimal("21"), prix_vehicule_htva=Decimal("1000.00"),
+                              total_boxes_tvac=Decimal("121.00"), total_options_tvac=Decimal("60.50"),
+                              total_instructeur_htva=Decimal("200.00"), total_deuxieme_pilote_htva=Decimal("0"),
+                              total_carburant_htva=Decimal("50.00"), total_km_supplementaires_htva=Decimal("0"))
+        with mock.patch.object(Trackday, "locations_liste", lambda self: [loc, loc]):
+            r = Trackday().recettes_detail()
+        self.assertEqual(r["vehicule"], Decimal("2000.00"))
+        self.assertEqual(r["box"], Decimal("200.00"))
+        self.assertEqual(r["materiel"], Decimal("100.00"))
+        self.assertEqual(r["carburant"], Decimal("100.00"))
+        self.assertEqual(list(r)[0], "vehicule")

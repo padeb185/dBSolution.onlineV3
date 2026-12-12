@@ -33,3 +33,23 @@ class ReglagesIngenieurTests(SimpleTestCase):
         url = reverse("geometrie_course:reglages_ingenieur",
                       kwargs={"exemplaire_id": "12345678-1234-5678-1234-567812345678"})
         self.assertIn("reglages-ingenieur", url)
+
+
+class ConfigurationReglageTests(SimpleTestCase):
+    """Essence, lest et aileron : en premier dans la fiche et dans la comparaison des réglages."""
+
+    def test_section_en_premier(self):
+        from .reglages import SECTIONS
+        titre, champs = SECTIONS[0]
+        self.assertEqual(champs[:4], ["carburant_litres", "lest_kg", "lest_position", "lest_position_detail"])
+        self.assertIn("aileron_inclinaison", champs)
+        tous = [c for _t, cs in SECTIONS for c in cs]
+        self.assertEqual(len(tous), len(set(tous)))          # aucun champ en double
+
+    def test_lest_affiche(self):
+        from decimal import Decimal
+        from .models import GeometrieCourse
+        g = GeometrieCourse(lest_kg=Decimal("25.0"), lest_position="PASSAGER", lest_position_detail="fixé au plancher")
+        self.assertEqual(g.lest_affiche, "25.0 kg – Emplacement passager – fixé au plancher")
+        self.assertTrue(g.configuration_renseignee)
+        self.assertFalse(GeometrieCourse().configuration_renseignee)

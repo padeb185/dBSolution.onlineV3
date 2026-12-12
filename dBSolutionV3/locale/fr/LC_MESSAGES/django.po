@@ -318,7 +318,7 @@ msgstr ""
 #: piece/templates/piece/stock/facture_achat_detail.html:45
 #: piece/templates/piece/stock/facture_achat_form.html:72
 msgid "Montant HTVA"
-msgstr ""
+msgstr "Montant HTVA"
 
 #: achat_mds/models.py:51 outillage/models.py:100
 msgid "Montant HTVA du transport"
@@ -14395,7 +14395,7 @@ msgstr ""
 #: voiture/voiture_location/templates/voiture_location/location_detail.html:159
 #: voiture/voiture_location/templates/voiture_location/location_form.html:426
 msgid "Instructeur"
-msgstr ""
+msgstr "Instructeur"
 
 #: client_pilotage/templates/client_pilotage/_historique_locations.html:55
 #: outillage/templates/outillage/outillage_detail.html:61
@@ -14420,7 +14420,7 @@ msgstr ""
 #: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html:296
 #: voiture/voiture_location/templates/voiture_location/location_form.html:434
 msgid "Deuxième pilote"
-msgstr ""
+msgstr "Deuxième pilote"
 
 #: client_pilotage/templates/client_pilotage/_historique_locations.html:73
 #: compta/templates/compta/bilan/references_liste.html:37
@@ -16254,7 +16254,7 @@ msgstr ""
 #: utilisateurs/templates/utilisateurs/paie/paie_pdf.html:86
 #: voiture/voiture_location/models.py:1244
 msgid "Catégorie"
-msgstr ""
+msgstr "Catégorie"
 
 #: compta/models.py:761
 msgid "Ex. : pont élévateur, camionnette, bâtiment atelier…"
@@ -22495,7 +22495,7 @@ msgstr ""
 #: voiture/voiture_moteur/templates/voiture_moteur/list.html:54
 #: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:53
 msgid "Carburant"
-msgstr ""
+msgstr "Carburant"
 
 #: facture/tva.py:37 fuel/totaux_energie.py:55
 #: recharge/templates/recharge/electricite_stat.html:11
@@ -40078,7 +40078,7 @@ msgstr ""
 
 #: maintenance/autres_interventions/fusibles/models.py:754
 msgid "Coffre / arrière"
-msgstr ""
+msgstr "Coffre / arrière"
 
 #: maintenance/autres_interventions/fusibles/models.py:755
 msgid "Sur la batterie (pôle +)"
@@ -92484,6 +92484,125 @@ msgstr ""
 " ; jaune : plusieurs véhicules dans le même box ; orange : catering ; rouge "
 ": sécurité ; violet : organisation. Les véhicules de nos locations "
 "apparaissent d'après les box attribués dans chaque location."
+
+msgid "Quantité d'essence pour le réglage (L)"
+msgstr "Quantité d'essence pour le réglage (L)"
+
+msgid "Carburant à bord pendant les pesées et le réglage."
+msgstr "Carburant à bord pendant les pesées et le réglage."
+
+msgid "Lest (kg)"
+msgstr "Lest (kg)"
+
+msgid "Position du lest"
+msgstr "Position du lest"
+
+msgid "Position du lest – précision"
+msgstr "Position du lest – précision"
+
+msgid "Ex. 30 cm en avant de l'axe arrière, fixé au plancher."
+msgstr "Ex. 30 cm en avant de l'axe arrière, fixé au plancher."
+
+msgid "Emplacement passager"
+msgstr "Emplacement passager"
+
+msgid "Plancher avant gauche"
+msgstr "Plancher avant gauche"
+
+msgid "Plancher avant droit"
+msgstr "Plancher avant droit"
+
+msgid "Plancher arrière gauche"
+msgstr "Plancher arrière gauche"
+
+msgid "Plancher arrière droit"
+msgstr "Plancher arrière droit"
+
+msgid "Centre / tunnel"
+msgstr "Centre / tunnel"
+
+msgid "Configuration du réglage"
+msgstr "Configuration du réglage"
+
+msgid "Configuration du réglage : essence, lest et aileron"
+msgstr "Configuration du réglage : essence, lest et aileron"
+
+msgid "Essence pour le réglage"
+msgstr "Essence pour le réglage"
+
+msgid "Lest et position"
+msgstr "Lest et position"
+
+msgid "Aileron : trous X / Y"
+msgstr "Aileron : trous X / Y"
+
+msgid "Verticale (box en colonne)"
+msgstr "Verticale (box en colonne)"
+
+msgid "Horizontale (box en ligne)"
+msgstr "Horizontale (box en ligne)"
+
+msgid "Orientation de la pit lane"
+msgstr "Orientation de la pit lane"
+
+msgid ""
+"Verticale : box en colonne à gauche de la piste ; horizontale : box en ligne"
+" au-dessus de la piste."
+msgstr ""
+"Verticale : box en colonne à gauche de la piste ; horizontale : box en ligne"
+" au-dessus de la piste."
+
+msgid "Orientation"
+msgstr "Orientation"
+
+msgid "Box 1 à gauche → dernier box à droite"
+msgstr "Box 1 à gauche → dernier box à droite"
+
+msgid "Dernier box à gauche → box 1 à droite"
+msgstr "Dernier box à gauche → box 1 à droite"
+
+msgid "Mur"
+msgstr "Mur"
+
+msgid ""
+"Plan horizontal : box en ligne au-dessus de la piste, numérotés de gauche à "
+"droite (ou de droite à gauche)."
+msgstr ""
+"Plan horizontal : box en ligne au-dessus de la piste, numérotés de gauche à "
+"droite (ou de droite à gauche)."
+
+msgid "Location des véhicules"
+msgstr "Location des véhicules"
+
+msgid "Matériel (caméra, chrono, radio…)"
+msgstr "Matériel (caméra, chrono, radio…)"
+
+msgid "Recettes HTVA par type"
+msgstr "Recettes HTVA par type"
+
+msgid "Coûts HTVA par catégorie"
+msgstr "Coûts HTVA par catégorie"
+
+msgid "Ventes HTVA par circuit"
+msgstr "Ventes HTVA par circuit"
+
+msgid "Coûts et marge"
+msgstr "Coûts et marge"
+
+msgid "Les coûts dépassent les ventes : pas de marge sur la période."
+msgstr "Les coûts dépassent les ventes : pas de marge sur la période."
+
+msgid "Différentes recettes"
+msgstr "Différentes recettes"
+
+msgid "Différents coûts"
+msgstr "Différents coûts"
+
+msgid "Recette"
+msgstr "Recette"
+
+msgid "Aucune donnée sur la période."
+msgstr "Aucune donnée sur la période."
 
 #~ msgid "Client (nom, société)"
 #~ msgstr "Client (nom, société)"

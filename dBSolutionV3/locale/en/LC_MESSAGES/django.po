@@ -95320,6 +95320,125 @@ msgstr ""
 "organisation. Vehicles from our rentals appear according to the boxes "
 "assigned in each rental."
 
+msgid "Quantité d'essence pour le réglage (L)"
+msgstr "Fuel quantity for the setup (L)"
+
+msgid "Carburant à bord pendant les pesées et le réglage."
+msgstr "Fuel on board during weighing and setup."
+
+msgid "Lest (kg)"
+msgstr "Ballast (kg)"
+
+msgid "Position du lest"
+msgstr "Ballast position"
+
+msgid "Position du lest – précision"
+msgstr "Ballast position – details"
+
+msgid "Ex. 30 cm en avant de l'axe arrière, fixé au plancher."
+msgstr "E.g. 30 cm ahead of the rear axle, fixed to the floor."
+
+msgid "Emplacement passager"
+msgstr "Passenger position"
+
+msgid "Plancher avant gauche"
+msgstr "Front left floor"
+
+msgid "Plancher avant droit"
+msgstr "Front right floor"
+
+msgid "Plancher arrière gauche"
+msgstr "Rear left floor"
+
+msgid "Plancher arrière droit"
+msgstr "Rear right floor"
+
+msgid "Centre / tunnel"
+msgstr "Centre / tunnel"
+
+msgid "Configuration du réglage"
+msgstr "Setup configuration"
+
+msgid "Configuration du réglage : essence, lest et aileron"
+msgstr "Setup configuration: fuel, ballast and wing"
+
+msgid "Essence pour le réglage"
+msgstr "Fuel for the setup"
+
+msgid "Lest et position"
+msgstr "Ballast and position"
+
+msgid "Aileron : trous X / Y"
+msgstr "Wing: holes X / Y"
+
+msgid "Verticale (box en colonne)"
+msgstr "Vertical (boxes in a column)"
+
+msgid "Horizontale (box en ligne)"
+msgstr "Horizontal (boxes in a row)"
+
+msgid "Orientation de la pit lane"
+msgstr "Pit lane orientation"
+
+msgid ""
+"Verticale : box en colonne à gauche de la piste ; horizontale : box en ligne"
+" au-dessus de la piste."
+msgstr ""
+"Vertical: boxes in a column to the left of the track; horizontal: boxes in a"
+" row above the track."
+
+msgid "Orientation"
+msgstr "Orientation"
+
+msgid "Box 1 à gauche → dernier box à droite"
+msgstr "Box 1 on the left → last box on the right"
+
+msgid "Dernier box à gauche → box 1 à droite"
+msgstr "Last box on the left → box 1 on the right"
+
+msgid "Mur"
+msgstr "Wall"
+
+msgid ""
+"Plan horizontal : box en ligne au-dessus de la piste, numérotés de gauche à "
+"droite (ou de droite à gauche)."
+msgstr ""
+"Horizontal plan: boxes in a row above the track, numbered left to right (or "
+"right to left)."
+
+msgid "Location des véhicules"
+msgstr "Vehicle rental"
+
+msgid "Matériel (caméra, chrono, radio…)"
+msgstr "Equipment (camera, timer, radio…)"
+
+msgid "Recettes HTVA par type"
+msgstr "Revenue excl. VAT by type"
+
+msgid "Coûts HTVA par catégorie"
+msgstr "Costs excl. VAT by category"
+
+msgid "Ventes HTVA par circuit"
+msgstr "Sales excl. VAT by circuit"
+
+msgid "Coûts et marge"
+msgstr "Costs and margin"
+
+msgid "Les coûts dépassent les ventes : pas de marge sur la période."
+msgstr "Costs exceed sales: no margin over the period."
+
+msgid "Différentes recettes"
+msgstr "Revenue breakdown"
+
+msgid "Différents coûts"
+msgstr "Cost breakdown"
+
+msgid "Recette"
+msgstr "Revenue"
+
+msgid "Aucune donnée sur la période."
+msgstr "No data for the period."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

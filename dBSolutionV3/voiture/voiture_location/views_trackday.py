@@ -212,7 +212,7 @@ def trackday_pit_lane(request, pk):
     Plan de la pit lane : box en colonne (numérotés de haut en bas ou de bas en haut), voie des stands
     (pit walk), mur des stands et piste, flèches selon le sens du circuit. Chaque box : société, team.
     """
-    from .models import MAX_BOX, BoxPitLane, NumerotationPitLane, PitLane, SensCircuit, UsageBox
+    from .models import MAX_BOX, BoxPitLane, NumerotationPitLane, OrientationPitLane, PitLane, SensCircuit, UsageBox
     if not _autorise(request.user):
         return _refus(request)
     trackday = get_object_or_404(_trackdays(request), pk=pk)
@@ -220,11 +220,14 @@ def trackday_pit_lane(request, pk):
         action = request.POST.get("action")
         if action == "reglages":
             num, sens = request.POST.get("pit_numerotation"), request.POST.get("sens_circuit")
+            orientation = request.POST.get("pit_orientation")
             if num in NumerotationPitLane.values:
                 trackday.pit_numerotation = num
             if sens in SensCircuit.values:
                 trackday.sens_circuit = sens
-            trackday.save(update_fields=["pit_numerotation", "sens_circuit", "updated_at"])
+            if orientation in OrientationPitLane.values:
+                trackday.pit_orientation = orientation
+            trackday.save(update_fields=["pit_numerotation", "sens_circuit", "pit_orientation", "updated_at"])
             return redirect("voiture_location:trackday_pit_lane", pk=trackday.pk)
         if action == "nombre_box":
             from .models import LocationBox, MAX_BOX
@@ -280,6 +283,8 @@ def trackday_pit_lane(request, pk):
         "trackday": trackday, "lanes": trackday.pit_lane_plan(),
         "descendent": trackday.voitures_descendent,
         "numerotations": NumerotationPitLane.choices, "sens": SensCircuit.choices,
+        "orientations": OrientationPitLane.choices,
+        "horizontale": trackday.pit_orientation == "horizontale",
         "usages": UsageBox.choices, "resume_usages": _resume_usages(trackday),
         "max_box": MAX_BOX,
         "ecran": request.GET.get("ecran") == "1",
@@ -328,7 +333,30 @@ def trackday_statistiques(request):
     for m in mois.values():
         m["largeur"] = int(m["ventes_htva"] * 100 / max_mois) if max_mois else 0
 
+    # Recettes par type et coûts par catégorie (camemberts 3D)
+    from .models import CategorieCoutTrackday, TYPES_RECETTE_TRACKDAY
+    recettes = OrderedDict((k, ZERO) for k in TYPES_RECETTE_TRACKDAY)
+    couts = OrderedDict()
+    for l in lignes:
+        for k, v in l["t"].recettes_detail().items():
+            recettes[k] += v
+        for k, v in l["t"].couts_detail().items():
+            couts[k] = couts.get(k, ZERO) + v
+    libelles_couts = dict(CategorieCoutTrackday.choices)
+    recettes_liste = [{"label": str(TYPES_RECETTE_TRACKDAY[k]), "valeur": v} for k, v in recettes.items() if v]
+    couts_liste = sorted(({"label": str(libelles_couts.get(k, k)), "valeur": v} for k, v in couts.items() if v),
+                         key=lambda x: x["valeur"], reverse=True)
+    graphiques = {
+        "recettes": [{"label": x["label"], "valeur": float(x["valeur"])} for x in recettes_liste],
+        "couts": [{"label": x["label"], "valeur": float(x["valeur"])} for x in couts_liste],
+        "circuits": [{"label": c["circuit"], "valeur": float(c["ventes_htva"])} for c in par_circuit if c["ventes_htva"]],
+        "resultat": ([{"label": str(_("Coûts")), "valeur": float(totaux["couts_htva"]), "couleur": "#ef4444"},
+                      {"label": str(_("Marge")), "valeur": float(totaux["marge"]), "couleur": "#16a34a"}]
+                     if totaux["marge"] > 0 else []),
+    }
+
     return render(request, "voiture_location/trackday/statistiques.html", {
+        "recettes_liste": recettes_liste, "couts_liste": couts_liste, "graphiques": graphiques,
         "annee": annee, "annees": range(timezone.localdate().year - 5, timezone.localdate().year + 2),
         "lignes": sorted(lignes, key=lambda l: l["t"].date_debut), "totaux": totaux,
         "par_circuit": par_circuit, "par_mois": list(mois.values()),

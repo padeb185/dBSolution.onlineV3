@@ -1,0 +1,14 @@
+{% load i18n %}
+{# Résultats de pesée calculés en direct (JS : data-r) — titre facultatif #}
+<div class="rounded-lg border border-gray-200 bg-white p-3 bloc-pesee" {% if id_bloc %}id="{{ id_bloc }}"{% endif %}>
+    {% if titre_bloc %}<p class="font-semibold mb-2">{{ titre_bloc }}</p>{% endif %}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-sm">
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Total" %}</span><span data-r="total" class="font-bold tabular-nums">—</span></div>
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Avant / arrière" %}</span><span data-r="av" class="font-bold tabular-nums">—</span></div>
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Gauche / droite" %}</span><span data-r="g" class="font-bold tabular-nums">—</span></div>
+        <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Sans pilote" %}</span><span data-r="sp" class="font-bold tabular-nums">—</span></div>
+        <div class="rounded bg-orange-50 border border-orange-200 p-2 col-span-2"><span class="block text-xs text-orange-700">{% trans "Cross" %} <span data-r="diag"></span></span><span data-r="cross" class="font-bold text-orange-700 tabular-nums">—</span></div>
+        <div class="rounded bg-orange-50 border border-orange-200 p-2 col-span-2"><span class="block text-xs text-orange-700">{% trans "Écart à la cible / à transférer" %}</span><span data-r="ecart" class="font-bold text-orange-700 tabular-nums">—</span></div>
+    </div>
+    <p data-r="reglage" class="text-sm text-gray-700 mt-2"></p>
+</div>

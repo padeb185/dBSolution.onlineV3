@@ -95771,6 +95771,125 @@ msgstr ""
 "ίδιο box· πορτοκαλί: catering· κόκκινο: ασφάλεια· μωβ: οργάνωση. Τα οχήματα "
 "των μισθώσεών μας εμφανίζονται βάσει των box κάθε μίσθωσης."
 
+msgid "Quantité d'essence pour le réglage (L)"
+msgstr "Ποσότητα καυσίμου για τη ρύθμιση (L)"
+
+msgid "Carburant à bord pendant les pesées et le réglage."
+msgstr "Καύσιμο στο όχημα κατά τις ζυγίσεις και τη ρύθμιση."
+
+msgid "Lest (kg)"
+msgstr "Έρμα (kg)"
+
+msgid "Position du lest"
+msgstr "Θέση έρματος"
+
+msgid "Position du lest – précision"
+msgstr "Θέση έρματος – λεπτομέρειες"
+
+msgid "Ex. 30 cm en avant de l'axe arrière, fixé au plancher."
+msgstr "Π.χ. 30 cm μπροστά από τον πίσω άξονα, στερεωμένο στο δάπεδο."
+
+msgid "Emplacement passager"
+msgstr "Θέση συνοδηγού"
+
+msgid "Plancher avant gauche"
+msgstr "Δάπεδο εμπρός αριστερά"
+
+msgid "Plancher avant droit"
+msgstr "Δάπεδο εμπρός δεξιά"
+
+msgid "Plancher arrière gauche"
+msgstr "Δάπεδο πίσω αριστερά"
+
+msgid "Plancher arrière droit"
+msgstr "Δάπεδο πίσω δεξιά"
+
+msgid "Centre / tunnel"
+msgstr "Κέντρο / τούνελ"
+
+msgid "Configuration du réglage"
+msgstr "Διαμόρφωση ρύθμισης"
+
+msgid "Configuration du réglage : essence, lest et aileron"
+msgstr "Διαμόρφωση ρύθμισης: καύσιμο, έρμα και αεροτομή"
+
+msgid "Essence pour le réglage"
+msgstr "Καύσιμο για τη ρύθμιση"
+
+msgid "Lest et position"
+msgstr "Έρμα και θέση"
+
+msgid "Aileron : trous X / Y"
+msgstr "Αεροτομή: οπές X / Y"
+
+msgid "Verticale (box en colonne)"
+msgstr "Κάθετη (box σε στήλη)"
+
+msgid "Horizontale (box en ligne)"
+msgstr "Οριζόντια (box σε σειρά)"
+
+msgid "Orientation de la pit lane"
+msgstr "Προσανατολισμός pit lane"
+
+msgid ""
+"Verticale : box en colonne à gauche de la piste ; horizontale : box en ligne"
+" au-dessus de la piste."
+msgstr ""
+"Κάθετη: box σε στήλη αριστερά της πίστας· οριζόντια: box σε σειρά πάνω από "
+"την πίστα."
+
+msgid "Orientation"
+msgstr "Προσανατολισμός"
+
+msgid "Box 1 à gauche → dernier box à droite"
+msgstr "Box 1 αριστερά → τελευταίο box δεξιά"
+
+msgid "Dernier box à gauche → box 1 à droite"
+msgstr "Τελευταίο box αριστερά → box 1 δεξιά"
+
+msgid "Mur"
+msgstr "Τοίχος"
+
+msgid ""
+"Plan horizontal : box en ligne au-dessus de la piste, numérotés de gauche à "
+"droite (ou de droite à gauche)."
+msgstr ""
+"Οριζόντιο σχέδιο: box σε σειρά πάνω από την πίστα, αριθμημένα από αριστερά "
+"προς δεξιά (ή αντίστροφα)."
+
+msgid "Location des véhicules"
+msgstr "Μίσθωση οχημάτων"
+
+msgid "Matériel (caméra, chrono, radio…)"
+msgstr "Εξοπλισμός (κάμερα, χρονόμετρο, ασύρματος…)"
+
+msgid "Recettes HTVA par type"
+msgstr "Έσοδα χωρίς ΦΠΑ ανά τύπο"
+
+msgid "Coûts HTVA par catégorie"
+msgstr "Κόστη χωρίς ΦΠΑ ανά κατηγορία"
+
+msgid "Ventes HTVA par circuit"
+msgstr "Πωλήσεις χωρίς ΦΠΑ ανά πίστα"
+
+msgid "Coûts et marge"
+msgstr "Κόστη και περιθώριο"
+
+msgid "Les coûts dépassent les ventes : pas de marge sur la période."
+msgstr "Τα κόστη υπερβαίνουν τις πωλήσεις: κανένα περιθώριο για την περίοδο."
+
+msgid "Différentes recettes"
+msgstr "Ανάλυση εσόδων"
+
+msgid "Différents coûts"
+msgstr "Ανάλυση κόστους"
+
+msgid "Recette"
+msgstr "Έσοδο"
+
+msgid "Aucune donnée sur la période."
+msgstr "Δεν υπάρχουν δεδομένα για την περίοδο."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

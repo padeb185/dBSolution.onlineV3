@@ -15,9 +15,12 @@ COINS_AV = ("avg", "avd")
 
 # (titre de section, liste de champs du modèle)
 SECTIONS = [
+    (_("Configuration du réglage"), [
+        "carburant_litres", "lest_kg", "lest_position", "lest_position_detail",
+        "aileron_trou_x", "aileron_trous_x", "aileron_trou_y", "aileron_trous_y", "aileron_inclinaison",
+    ]),
     (_("Pilote et conditions"), [
-        "kilometrage_geometrie", "ingenieur", "poids_pilote",
-        "pesee_avec_pilote", "carburant_litres",
+        "kilometrage_geometrie", "ingenieur", "poids_pilote", "pesee_avec_pilote",
     ]),
     (_("Hauteur de caisse cible (mm)"),
         ["moyen_mesure_hauteur", "point_mesure_hauteur"]
@@ -43,8 +46,6 @@ SECTIONS = [
     (_("Pressions à froid (bar)"), [f"pression_froid_{c}" for c in COINS_4]),
     (_("Cross et rapports de levier"),
         ["cross_diagonale", "cross_cible", "rapport_levier_av", "rapport_levier_ar"]),
-    (_("Aileron arrière"), ["aileron_trou_x", "aileron_trous_x", "aileron_trou_y", "aileron_trous_y",
-                            "aileron_inclinaison"]),
     (_("Remarques"), ["remarques"]),
 ]
 

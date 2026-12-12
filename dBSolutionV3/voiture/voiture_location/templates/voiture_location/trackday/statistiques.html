@@ -33,6 +33,56 @@
         </div>
     </div>
 
+    <!-- Camemberts 3D : recettes, coûts, circuits, résultat -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="td-carte">
+            <h2 class="td-titre">{% trans "Recettes HTVA par type" %}</h2>
+            <div id="camembert-recettes"></div>
+        </div>
+        <div class="td-carte">
+            <h2 class="td-titre">{% trans "Coûts HTVA par catégorie" %}</h2>
+            <div id="camembert-couts"></div>
+        </div>
+        <div class="td-carte">
+            <h2 class="td-titre">{% trans "Ventes HTVA par circuit" %}</h2>
+            <div id="camembert-circuits"></div>
+        </div>
+        <div class="td-carte">
+            <h2 class="td-titre">{% trans "Coûts et marge" %}</h2>
+            <div id="camembert-resultat"></div>
+            {% if totaux.marge <= 0 and totaux.ventes_htva %}<p class="text-sm td-negatif mt-2">{% trans "Les coûts dépassent les ventes : pas de marge sur la période." %}</p>{% endif %}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="td-carte overflow-x-auto">
+            <h2 class="td-titre">{% trans "Différentes recettes" %}</h2>
+            <table class="td-table">
+                <thead><tr><th>{% trans "Recette" %}</th><th class="text-right">{% trans "Montant HTVA" %}</th><th class="text-right">%</th></tr></thead>
+                <tbody>
+                {% for r in recettes_liste %}
+                    <tr><td>{{ r.label }}</td><td class="text-right whitespace-nowrap">{{ r.valeur|floatformat:"2g" }} €</td>
+                        <td class="text-right">{% if totaux.ventes_htva %}{% widthratio r.valeur totaux.ventes_htva 100 %} %{% endif %}</td></tr>
+                {% empty %}<tr><td colspan="3" class="text-gray-500">-</td></tr>{% endfor %}
+                </tbody>
+                <tfoot><tr class="font-semibold"><td>{% trans "Total" %}</td><td class="text-right whitespace-nowrap">{{ totaux.ventes_htva|floatformat:"2g" }} €</td><td></td></tr></tfoot>
+            </table>
+        </div>
+        <div class="td-carte overflow-x-auto">
+            <h2 class="td-titre">{% trans "Différents coûts" %}</h2>
+            <table class="td-table">
+                <thead><tr><th>{% trans "Catégorie" %}</th><th class="text-right">{% trans "Montant HTVA" %}</th><th class="text-right">%</th></tr></thead>
+                <tbody>
+                {% for c in couts_liste %}
+                    <tr><td>{{ c.label }}</td><td class="text-right whitespace-nowrap">{{ c.valeur|floatformat:"2g" }} €</td>
+                        <td class="text-right">{% if totaux.couts_htva %}{% widthratio c.valeur totaux.couts_htva 100 %} %{% endif %}</td></tr>
+                {% empty %}<tr><td colspan="3" class="text-gray-500">-</td></tr>{% endfor %}
+                </tbody>
+                <tfoot><tr class="font-semibold"><td>{% trans "Total" %}</td><td class="text-right whitespace-nowrap">{{ totaux.couts_htva|floatformat:"2g" }} €</td><td></td></tr></tfoot>
+            </table>
+        </div>
+    </div>
+
     <div class="td-carte mb-6 overflow-x-auto">
         <h2 class="td-titre">{% trans "Rentabilité par Trackday" %}</h2>
         <table class="td-table">
@@ -90,4 +140,18 @@
         </div>
     </div>
 </div>
+{{ graphiques|json_script:"graphiques-trackday" }}
+<script src="{% static 'js/camembert3d.js' %}?v=3"></script>
+<script>
+(function () {
+    if (!window.Camembert3D || !Camembert3D.dessiner) { return; }
+    const G = JSON.parse(document.getElementById("graphiques-trackday").textContent);
+    const vide = "{% trans 'Aucune donnée sur la période.' as t %}{{ t|escapejs }}";
+    Camembert3D.dessiner(document.getElementById("camembert-recettes"), G.recettes, {vide: vide});
+    Camembert3D.dessiner(document.getElementById("camembert-couts"), G.couts,
+        {vide: vide, couleurs: ["#ef4444", "#f59e0b", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b", "#2563eb", "#10b981", "#a16207", "#0f766e"]});
+    Camembert3D.dessiner(document.getElementById("camembert-circuits"), G.circuits, {vide: vide});
+    Camembert3D.dessiner(document.getElementById("camembert-resultat"), G.resultat, {vide: vide});
+})();
+</script>
 {% endblock %}

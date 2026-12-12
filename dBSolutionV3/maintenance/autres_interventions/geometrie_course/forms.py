@@ -62,6 +62,8 @@ class GeometrieCourseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
                 champ.widget.attrs.update({"min": 0, "inputmode": "numeric"})
             elif nom.startswith("aileron_trou"):
                 champ.widget.attrs.update({"min": 1, "max": 99, "inputmode": "numeric"})
+        if "lest_kg" in self.fields:
+            self.fields["lest_kg"].widget.attrs["min"] = 0
         if "remarques" in self.fields:
             self.fields["remarques"].widget = forms.Textarea(attrs={"rows": 4})
 

@@ -507,7 +507,7 @@ class TrackdayForm(forms.ModelForm):
     class Meta:
         model = Trackday
         fields = ["nom", "circuit", "date_debut", "date_fin", "organisateur", "nombre_box", "places_vehicules",
-                  "pit_numerotation", "sens_circuit", "remarques"]
+                  "pit_orientation", "pit_numerotation", "sens_circuit", "remarques"]
         widgets = {
             "nom": forms.TextInput(attrs={"class": _C_TD}),
             "circuit": forms.Select(attrs={"class": _C_TD}),
@@ -516,6 +516,7 @@ class TrackdayForm(forms.ModelForm):
             "organisateur": forms.TextInput(attrs={"class": _C_TD}),
             "nombre_box": forms.NumberInput(attrs={"class": _C_TD, "min": "0", "max": "200"}),
             "places_vehicules": forms.NumberInput(attrs={"class": _C_TD, "min": "1", "max": "200"}),
+            "pit_orientation": forms.Select(attrs={"class": _C_TD}),
             "pit_numerotation": forms.Select(attrs={"class": _C_TD}),
             "sens_circuit": forms.Select(attrs={"class": _C_TD}),
             "remarques": forms.Textarea(attrs={"class": _C_TD, "rows": 3}),

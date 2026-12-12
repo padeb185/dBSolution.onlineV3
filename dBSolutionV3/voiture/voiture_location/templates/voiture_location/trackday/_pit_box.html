@@ -1,0 +1,33 @@
+{% load i18n %}{# Box de la pit lane (plan vertical ou horizontal) : l, lane, usages, ecran #}
+<div class="pl-box {% if l.locations|length > 1 %}pl-double{% elif l.occupant and l.occupant.usage != 'EQUIPE' %}pl-{{ l.occupant.usage }}{% elif l.occupant or l.locations %}pl-pris{% endif %}" id="box-{{ lane.code }}-{{ l.numero }}">
+    <div class="pl-num">{{ l.numero }}</div>
+    <div class="pl-occupant">
+        {% if l.occupant %}
+            {% if l.occupant.usage != "EQUIPE" %}<div><span class="pl-usage {{ l.occupant.usage }}">{{ l.occupant.icone }} {{ l.occupant.get_usage_display }}</span></div>{% endif %}
+            {% if l.occupant.team %}<div class="pl-team">{{ l.occupant.team }}</div>{% endif %}
+            {% if l.occupant.societe %}<div class="pl-soc">{{ l.occupant.societe }}</div>{% endif %}
+            {% if l.occupant.remarque %}<div class="text-gray-500">{{ l.occupant.remarque }}</div>{% endif %}
+        {% endif %}
+        {% for loc in l.locations %}<div class="pl-loc">{% if loc.numero_course %}#{{ loc.numero_course }} {% endif %}{{ loc.nom_locataire|default:"—" }} · {{ loc.voiture_exemplaire.voiture_modele.nom_modele }}</div>{% endfor %}
+        {% if not l.occupant and not l.locations %}<div class="text-gray-400">{% trans "libre" %}</div>{% endif %}
+        {% if not ecran %}
+        <details class="pl-edit">
+            <summary>{% if l.occupant %}{% trans "Modifier" %}{% else %}{% trans "Attribuer" %}{% endif %}</summary>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="numero" value="{{ l.numero }}"><input type="hidden" name="pit_lane" value="{{ lane.code }}">
+                <select name="usage" class="pl-usage-choix">
+                    {% for v, lib in usages %}<option value="{{ v }}" {% if l.occupant and v == l.occupant.usage %}selected{% endif %}>{{ lib }}</option>{% endfor %}
+                </select>
+                <input name="team" maxlength="120" placeholder="{% trans 'Team' %}" value="{{ l.occupant.team|default:'' }}" class="pl-champ-team">
+                <input name="societe" maxlength="120" placeholder="{% trans "Nom de l'entreprise" %}" value="{{ l.occupant.societe|default:'' }}">
+                <input name="remarque" maxlength="120" placeholder="{% trans 'Remarque' %}" value="{{ l.occupant.remarque|default:'' }}">
+                <div class="flex gap-2">
+                    <button class="td-btn" style="padding:4px 10px;font-size:12px" name="action" value="enregistrer">{% trans "Enregistrer" %}</button>
+                    {% if l.occupant %}<button class="td-btn td-btn-rouge" style="padding:4px 10px;font-size:12px" name="action" value="liberer">{% trans "Libérer" %}</button>{% endif %}
+                </div>
+            </form>
+        </details>
+        {% endif %}
+    </div>
+</div>
