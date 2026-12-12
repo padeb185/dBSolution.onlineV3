@@ -262,6 +262,10 @@ def _bva(annee, marque):
     if annee < 2014:
         return 8 if (marque in BMW or marque.startswith("Audi") or marque in {"Jaguar", "Land Rover",
                                                                                "Range Rover"}) else 6
+    # 8 rapports dès 2014 pour le haut de gamme et les marques FCA / US ; les généralistes restent
+    # majoritairement en 6 rapports jusqu'en 2019
+    if annee < 2020 and not (marque in BMW or marque.startswith("Audi") or marque in BVA8_PRECOCE or marque in US):
+        return 6
     return 8
 
 
@@ -336,6 +340,11 @@ def _regles(marque, d, eng):
             return ["DSG 6 rapports (DQ400E)"]
         if marque in HYUNDAI:
             return ["BVA 6 rapports"]
+        # Volvo CMA (XC40 / C40) : hybrides rechargeables T4 / T5 Recharge et B3 à double embrayage 7 rapports
+        # (manuel Volvo « XC40 Recharge plug-in hybrid », Auto Express XC40 B3)
+        if marque == "Volvo" and re.search(r"\bCMA\b", modele) and annee >= 2019 \
+                and re.search(r"recharge|twin engine|plug-in|\bB3\b", texte, re.I):
+            return ["DCT 7 rapports"]
         return [f"BVA {_bva(annee, marque)} rapports"]
 
     res = []
@@ -409,6 +418,8 @@ def _regles(marque, d, eng):
             if re.search(r"touareg|amarok|kodiaq|tiguan allspace|arteon", modele, re.I) and \
                     re.search(r"touareg", modele, re.I):
                 res.append("Tiptronic 6 rapports" if annee < 2010 else "Tiptronic 8 rapports")
+            elif ch < 85 and not types & {"TURBO"}:
+                pass   # petits moteurs atmosphériques (MPI 60-75 ch) : pas de DSG
             elif ch <= 160 and annee >= 2008:
                 res.append("DSG 7 rapports (DQ200)")
             else:
@@ -418,7 +429,8 @@ def _regles(marque, d, eng):
         return res
 
     if marque in BMW:
-        res = [] if (ch >= 500 and annee >= 2015) else [f"BVM {_bvm(annee, ch, True)} rapports"]
+        res = [] if (ch >= 500 and annee >= 2015 or RE_BMW_AUTO_SEULE.search(modele)) else [
+            f"BVM {_bvm(annee, ch, True)} rapports"]
         m_sport = marque == "BMW M" or re.search(r"\bM[2-8]\b", modele)
         if m_sport and 2000 <= annee < 2008:
             res.append("SMG 6 rapports")
@@ -431,9 +443,13 @@ def _regles(marque, d, eng):
 
     if marque in MERCEDES:
         res = []
-        if annee < 2010 and ch < 400 or re.search(r"\bA ?[0-9]|\bB ?[0-9]|classe [AB]\b|\bCLA\b|\bGLA\b", texte):
+        compacte = re.search(r"classe [AB]\b|\bCLA\b|\bGLA\b", modele, re.I) or (
+            ch < 220 and re.search(r"classe c\b.*\b(W204|W205|S204|S205|C204|C205)\b|classe e\b.*\b(W212|S212)\b|"
+                                   r"\bSLK\b.*\bR172\b", modele, re.I) and annee < 2019)
+        if (annee < 2010 and ch < (400 if annee < 2000 else 300) and not RE_MB_AUTO_SEULE.search(modele)) \
+                or compacte:
             res.append(f"BVM {_bvm(annee, ch)} rapports")
-        if re.search(r"\bA ?\d|\bB ?\d|classe [AB]\b|\bCLA\b|\bGLA\b|\bGLB\b", texte) and annee >= 2012:
+        if re.search(r"classe [AB]\b|\bCLA\b|\bGLA\b|\bGLB\b", modele, re.I) and annee >= 2012:
             res.append("7G-DCT 7 rapports" if annee < 2019 else "8G-DCT 8 rapports")
         elif annee >= 1960:
             n = _bva(annee, marque)
@@ -460,7 +476,8 @@ def _regles(marque, d, eng):
         if marque == "Alpine" and annee >= 2017:
             return ["DCT 7 rapports"]
         if annee >= 2010 and marque != "Dacia" or annee >= 2017:
-            res.append("EDC 6 rapports" if annee < 2016 else "EDC 7 rapports")
+            if ch >= 90:   # pas d'EDC sur les SCe / dCi de moins de 90 ch
+                res.append("EDC 6 rapports" if annee < 2016 else "EDC 7 rapports")
         elif annee >= 1975 and marque == "Renault":
             res.append("BVA 4 rapports" if annee >= 1990 else "BVA 3 rapports")
         return res
@@ -489,15 +506,19 @@ def _regles(marque, d, eng):
     if marque in TOYOTA or marque in HONDA or marque in {"Nissan", "Subaru", "Subaru STI", "Mitsubishi",
                                                          "Mitsubishi Evo", "Suzuki", "Mazda", "Mazda Speed"}:
         res = [f"BVM {_bvm(annee, ch)} rapports"]
-        if annee >= 2000 and ch < 200 and marque not in {"Mazda", "Mazda Speed"}:
+        diesel = bool(eng) and all(e.get("carburant") == "DSL" for e in eng)
+        # pas de CVT sur les diesels, les tout-terrain / pick-up à châssis séparé et les sportives
+        sans_cvt = diesel or RE_JAPON_TT.search(modele) or RE_JAPON_SPORT.search(modele)
+        if annee >= 2000 and ch < 200 and marque not in {"Mazda", "Mazda Speed"} and not sans_cvt:
             res.append("CVT")
-        elif annee >= 1965:
+        elif annee >= 1965 and not (marque in HONDA and diesel):   # diesels Honda i-CTDi / i-DTEC : manuelle
             res.append(f"BVA {_bva(annee, marque)} rapports")
         return res
 
     if marque in HYUNDAI:
         res = [f"BVM {_bvm(annee, ch)} rapports"]
-        res.append("DCT 7 rapports" if annee >= 2015 and ch < 250 else f"BVA {_bva(annee, marque)} rapports")
+        turbo = "TURBO" in types
+        res.append("DCT 7 rapports" if annee >= 2015 and ch < 250 and turbo else f"BVA {_bva(annee, marque)} rapports")
         return res
 
     if marque == "Volvo":
@@ -506,6 +527,12 @@ def _regles(marque, d, eng):
             res.append(f"Geartronic {_bva(annee, marque)} rapports" if annee >= 1998
                        else f"BVA {_bva(annee, marque)} rapports")
         return res
+
+    # Land Rover / Range Rover récents : automatique seule (sauf Defender « Puma » et diesels Freelander 2 /
+    # Evoque / Discovery Sport, qui gardent la règle générale)
+    if marque in {"Land Rover", "Range Rover"} and annee >= 2009 and (
+            RE_LR_AUTO.search(texte) or ch >= 240 or not any(e.get("carburant") == "DSL" for e in eng)):
+        return [f"BVA {_bva(annee, marque)} rapports"]
 
     # 6) Règles générales
     if marque in AUTO_SEULE and annee >= 1965:
@@ -528,6 +555,23 @@ def _regles(marque, d, eng):
     if annee >= 1960 and (ch >= 130 or annee >= 2008):
         res.append("DCT 7 rapports" if annee >= 2010 and ch >= 450 else f"BVA {_bva(annee, marque)} rapports")
     return res or ["BVM 5 rapports"]
+
+
+# grands modèles vendus uniquement en automatique
+BVA8_PRECOCE = {"Jaguar", "Jaguar R", "Land Rover", "Range Rover", "Volvo", "Lexus", "Lexus F", "Maserati",
+                "Porsche", "Bentley", "Rolls-Royce", "Alfa Romeo", "Genesis", "Infiniti", "Cadillac",
+                "Cadillac V-Series", "Chrysler", "Dodge", "Jeep", "Ram", "Lancia", "Fiat", "Aston Martin"}
+RE_BMW_AUTO_SEULE = re.compile(r"\bX5\b.*\b(E70|F15|G05|G65)\b|\bX6\b|\bX7\b|\bX4\b|\bX3\b.*\b(G01|G45)\b|"
+                               r"s[ée]rie 7.*\b(E65|E66|F01|F02|G11|G12|G70)\b|s[ée]rie 8.*\bG1[456]\b|"
+                               r"s[ée]rie 6.*\bG32\b|s[ée]rie 5.*\bG60\b|\bi8\b", re.I)
+RE_MB_AUTO_SEULE = re.compile(r"classe s\b.*\b(W220|W221|W222|W223)\b|\bCL\b|\bCLS\b|classe gl|\bGLS\b|"
+                              r"classe m\b.*\b(W164|W166)\b|classe r\b|\bSL\b.*\b(R230|R231)\b|"
+                              r"classe g\b.*\bW463\b", re.I)
+RE_JAPON_TT = re.compile(r"hilux|land cruiser|4runner|fj cruiser|tacoma|tundra|sequoia|hiace|pajero|\bl200\b|"
+                         r"triton|navara|patrol|terrano|x-terra|jimny|samurai|\bd-max\b", re.I)
+RE_JAPON_SPORT = re.compile(r"gt86|\bgr86\b|supra|\bmr2\b|celica|s2000|\bnsx\b|\b[34]70z\b|\b350z\b|gt-r|\bbrz\b|"
+                            r"\brx-?[78]\b|mx-5|lancer evo|\bsti\b|type[ -]r", re.I)
+RE_LR_AUTO = re.compile(r"\b(L663|L462|L494|L405|L460|L461|L322|L320|L319|L560|L551)\b|velar", re.I)
 
 
 GM_HYDRAMATIC = {"Oldsmobile": 1940, "Cadillac": 1941, "Cadillac V-Series": 1941, "Pontiac": 1948, "GMC": 1950,
