@@ -383,6 +383,9 @@ GAMMES = {
 }
 
 RE_LIGNE = re.compile(r"^(\d{3})/(\d{2})\s*Z?R\s*(\d{2})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
+RE_MOTORSPORT = re.compile(r"^(\d{3})/(\d{3})\s*(?:R|-)\s*(\d{2})\b\s*(.*)$")  # 300/680R18 ou 300/680-18 (Pirelli)
+RE_SANS_INDICE = re.compile(r"^(\d{3})/(\d{2})\s*(Z?)R\s*(\d{2})\s*$")  # pneu de compétition DOT sans indice publié
+RE_MOTORSPORT_CM = re.compile(r"^(\d{2})/(\d{2})\s*-\s*(\d{2})\b\s*(.*)$")  # Michelin 30/65-18 : en cm
 RE_ZR = re.compile(r"\s\((\d{2,3})\s*([WY])\)|\s(\d{2,3})\s*\(([WY])\)")
 RE_OE = re.compile(r"(?<!\S)(\*|\+|[A-Z][A-Z0-9*\-]{0,7})\s*\(([^)]+)\)")
 NORMALISATION = (("RUNFLAT (R/F)", "R-F"), ("Runflat (R/F)", "R-F"), ("Runflat (ZP)", "ZP"), ("Seal Inside", "S-I"),
@@ -402,7 +405,29 @@ def analyser(ligne):
         ligne = ligne[:m_zr.start()] + f" {m_zr.group(1) or m_zr.group(3)}{m_zr.group(2) or m_zr.group(4)} " + ligne[m_zr.end():]
     m = RE_LIGNE.match(ligne)
     if not m:
-        return None
+        # taille routière SANS indice (pneus de compétition DOT dont le fabricant ne publie pas d'indice) :
+        # la ligne doit ne contenir que la taille ; indices laissés vides.
+        m = RE_SANS_INDICE.match(ligne)
+        if m:
+            largeur, serie, zr, jante = m.groups()
+            return {"pneus_largeur": largeur, "pneus_hauteur": serie, "pneus_jante": jante,
+                    "indice_charge": "", "indice_vitesse": "", "numero_oem": "", "homologation": "",
+                    "marquages": "ZR" if zr else ""}
+        # taille motorsport (pneus pluie / slicks de course) : « 300/680R18 » = largeur / diamètre extérieur (mm)
+        # / jante, sans indice de charge ni de vitesse ; le diamètre est rangé dans pneus_hauteur.
+        m = RE_MOTORSPORT.match(ligne)
+        if m:
+            largeur, diametre, jante, reste = m.groups()
+        else:
+            # notation Michelin motorsport « 30/65-18 » : largeur et diamètre en cm → convertis en mm (300/650R18)
+            m = RE_MOTORSPORT_CM.match(ligne)
+            if not m:
+                return None
+            largeur, diametre, jante, reste = m.groups()
+            largeur, diametre = str(int(largeur) * 10), str(int(diametre) * 10)
+        return {"pneus_largeur": largeur, "pneus_hauteur": diametre, "pneus_jante": jante,
+                "indice_charge": "", "indice_vitesse": "", "numero_oem": "", "homologation": "",
+                "marquages": " ".join(reste.split())}
     largeur, serie, jante, charge, vitesse, reste = m.groups()
     if m_zr:
         vitesse = f"ZR {vitesse}"

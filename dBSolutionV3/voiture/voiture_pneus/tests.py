@@ -383,3 +383,29 @@ class PneusToyotaTests(_SimpleTestCase):
             self.assertTrue(homologue_pour(p["homologation"], "Toyota"))
         self.assertTrue(homologue_pour("TOY (Toyota)", "TOYOTA"))
         self.assertFalse(homologue_pour("TOY (Toyota)", "Lexus"))
+
+
+class TailleMotorsportTests(_SimpleTestCase):
+    """Pneus pluie de course : « 300/680R18 » = largeur / diamètre extérieur (mm) / jante, sans indices."""
+
+    def test_analyse(self):
+        from voiture.voiture_pneus.data.michelin import analyser
+        d = analyser("300/680R18")
+        self.assertEqual((d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"], d["indice_charge"],
+                          d["indice_vitesse"]), ("300", "680", "18", "", ""))
+        self.assertEqual(analyser("225/45R17 94Y")["pneus_hauteur"], "45")
+        self.assertEqual(analyser("285/645-18")["pneus_hauteur"], "645")  # notation Pirelli
+        d = analyser("225/45ZR17")  # pneu de compétition sans indice publié
+        self.assertEqual((d["pneus_hauteur"], d["indice_charge"], d["indice_vitesse"]), ("45", "", ""))
+        d = analyser("30/65-18")  # notation Michelin en cm
+        self.assertEqual((d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"]), ("300", "650", "18"))
+
+    def test_diametre_us(self):
+        from voiture.voiture_pneus.imperial import dimension_us
+        self.assertEqual(dimension_us("300", "680", "18")["diametre_po"], 26.8)
+
+    def test_referentiel_pluie(self):
+        from voiture.voiture_pneus.data.pluie import pneus_pluie
+        pneus = pneus_pluie()
+        self.assertTrue(pneus)
+        self.assertTrue(all(p["type_pneus"] == "pluie" and int(p["pneus_hauteur"]) >= 500 for p in pneus))

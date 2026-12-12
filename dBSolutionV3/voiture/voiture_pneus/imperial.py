@@ -185,7 +185,8 @@ def dimension_us(largeur, hauteur, jante, lt=False):
     if not (l > 0 and h > 0 and j > 0):
         return None
     largeur_po = l / MM_PAR_POUCE
-    diametre_po = j + 2 * l * h / 100 / MM_PAR_POUCE
+    # hauteur ≥ 100 : taille motorsport (300/680R18), la « hauteur » est le diamètre extérieur en mm
+    diametre_po = h / MM_PAR_POUCE if h >= 100 else j + 2 * l * h / 100 / MM_PAR_POUCE
     circonference = diametre_po * Decimal("3.14159265")
     return {
         "p_metrique": f"{'LT' if lt else 'P'}{_txt(l)}/{_txt(h)}R{_txt(j)}",

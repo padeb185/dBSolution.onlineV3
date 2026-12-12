@@ -6,6 +6,7 @@
     125 R 15         radial sans série (hauteur vide), jante en pouces
     125 R 400        radial sans série sur jante métrique (jante en mm : 2CV, DS, Traction…)
     190/65 R390      TRX (série et jante en mm)
+    300/680 R18      motorsport (pneus pluie de course) : largeur / diamètre extérieur en mm, jante en pouces
     5.60-15          diagonal : hauteur vide et aucun indice (tables de charge), ou marquage « DIAGONAL »
 """
 

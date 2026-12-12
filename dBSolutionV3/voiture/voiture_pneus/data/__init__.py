@@ -56,12 +56,16 @@ def tous_les_pneus():
     from .semi_slicks_3 import pneus_semi_slicks_3
     from .semi_slicks_4 import pneus_semi_slicks_4
     from .semi_slicks_5 import pneus_semi_slicks_5
+    from .semi_slicks_6 import pneus_semi_slicks_6
+    from .semi_slicks_7 import pneus_semi_slicks_7
+    from .pluie import pneus_pluie
+    from .slicks import pneus_slicks
     zr = pneus_zr()
     # une taille documentée « (Y) » (> 300 km/h) fait passer les « Y » identiques des autres sources en « ZR Y »
     cles_zr = {(d["manufacturier"], d["nom_type"].casefold(), d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"],
                 d["indice_charge"]) for d in zr}
     vus, res = {}, []
-    for d in (zr + pneus_porsche() + pneus_porsche_pirelli() + pneus_ferrari() + pneus_lamborghini_bentley() + pneus_vag() + pneus_mini() + pneus_bmw() + pneus_abarth() + pneus_peugeot() + pneus_renault() + pneus_mercedes() + pneus_cupra() + pneus_byd() + pneus_tesla() + pneus_toyota() + pneus_chrysler() + pneus_cadillac() + pneus_ford() + pneus_chevrolet() + pneus_ancetres() + pneus_dodge() + pneus_gmc() + pneus_honda() + pneus_aston_martin() + pneus_marques_diverses() + pneus_allopneus_2() + pneus_allopneus_3() + pneus_allopneus_4() + pneus_allopneus_5() + pneus_allopneus_6() + pneus_allopneus_7() + pneus_allopneus_8() + pneus_allopneus_9() + pneus_allopneus_10() + pneus_allopneus_11() + pneus_allopneus_12() + pneus_allopneus_13() + pneus_allopneus_14() + pneus_allopneus_15() + pneus_semi_slicks() + pneus_semi_slicks_2() + pneus_semi_slicks_3() + pneus_semi_slicks_4() + pneus_semi_slicks_5() + pneus_michelin() + pneus_pirelli() + pneus_europeens() + pneus_us() + pneus_autres()
+    for d in (zr + pneus_porsche() + pneus_porsche_pirelli() + pneus_ferrari() + pneus_lamborghini_bentley() + pneus_vag() + pneus_mini() + pneus_bmw() + pneus_abarth() + pneus_peugeot() + pneus_renault() + pneus_mercedes() + pneus_cupra() + pneus_byd() + pneus_tesla() + pneus_toyota() + pneus_chrysler() + pneus_cadillac() + pneus_ford() + pneus_chevrolet() + pneus_ancetres() + pneus_dodge() + pneus_gmc() + pneus_honda() + pneus_aston_martin() + pneus_marques_diverses() + pneus_allopneus_2() + pneus_allopneus_3() + pneus_allopneus_4() + pneus_allopneus_5() + pneus_allopneus_6() + pneus_allopneus_7() + pneus_allopneus_8() + pneus_allopneus_9() + pneus_allopneus_10() + pneus_allopneus_11() + pneus_allopneus_12() + pneus_allopneus_13() + pneus_allopneus_14() + pneus_allopneus_15() + pneus_semi_slicks() + pneus_semi_slicks_2() + pneus_semi_slicks_3() + pneus_semi_slicks_4() + pneus_semi_slicks_5() + pneus_semi_slicks_6() + pneus_semi_slicks_7() + pneus_pluie() + pneus_slicks() + pneus_michelin() + pneus_pirelli() + pneus_europeens() + pneus_us() + pneus_autres()
               + pneus_releves() + pneus_prix()):
         if d["indice_vitesse"] == "Y" and (d["manufacturier"], d["nom_type"].casefold(), d["pneus_largeur"],
                                            d["pneus_hauteur"], d["pneus_jante"], d["indice_charge"]) in cles_zr:
