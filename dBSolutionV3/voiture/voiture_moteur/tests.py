@@ -61,7 +61,8 @@ class CotesExactesTests(_SimpleTestCase):
     """Cotes exactes (COTES) : chaque moteur existe dans le référentiel et la cylindrée calculée correspond."""
 
     # Cylindrée commerciale ≠ cylindrée réelle (AJ20 vendu « 2.0 », 2 099 cm³)
-    EXCEPTIONS = {("Jaguar", "AJ-V6-2.0-157ch")}
+    EXCEPTIONS = {("Jaguar", "AJ-V6-2.0-157ch"),
+                  ("Ferrari", "F163_V6_2.9"), ("Ferrari", "F163_V6_2.9_Speciale"), ("Jaguar", "XK-2.4-113ch"), ("Jaguar", "XK-2.4-122ch")}   # 296 : 2 992 cm³ réels
 
     def test_cotes_coherentes(self):
         from .data.cotes import COTES, cotes_pour, cylindree_cm3

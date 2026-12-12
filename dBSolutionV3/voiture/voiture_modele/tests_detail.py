@@ -15,7 +15,8 @@ class DetailReferentielTests(SimpleTestCase):
                     self.assertLessEqual(len(d["variante"]), 100)
                     self.assertIn(d["portes"], (0, 2, 3, 4, 5))
                     self.assertGreaterEqual(d["reservoir"], 0)
-                    self.assertTrue(1900 < d["annee_debut"] < 2100)
+                    # même borne que la contrainte annee_debut_valide du modèle (premières automobiles dès 1886)
+                    self.assertTrue(1860 <= d["annee_debut"] < 2100)
                     for cle in ("mois_debut", "mois_fin"):
                         if cle in d:
                             self.assertTrue(1 <= d[cle] <= 12)

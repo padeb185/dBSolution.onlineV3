@@ -1,0 +1,44 @@
+﻿Motoriste;Code;Fiche actuelle;Problème;Correction proposée
+Porsche;M64/50;3.3 L, 6 cyl, 320 ch;"Le M64/50 est le 3.6 Turbo du 964 ; une 3.3 L de 320 ch correspond au M30/69 (97 × 74,4 mm, 3 299 cm³)";Renommer en M30/69 ou passer à 3.6 L / 360 ch
+Porsche;M97/20;3.2 L, 6 cyl, 280 ch;Code et cylindrée à confirmer (famille M96/M97 : plusieurs cotes);Préciser le modèle (Boxster S, Cayman S, 997…)
+Mercedes-Benz;M264;1.3 L, 4 cyl, 163 ch;"Le M264 est un 1.5 / 2.0 ; un 1.3 de 163 ch n'est pas un M264";Corriger le code ou la cylindrée
+Alfa Romeo;Tonale_Hybrid;1.3 L, 4 cyl, 160 ch;Le Tonale Hybrid 160 utilise le FireFly 1.5 (71,2 × 92,2 mm);Passer la cylindrée à 1.5 L
+Opel;Y26SE-2.6V6-195ch;2.6 L, 6 cyl, 195 ch;Le Y26SE développe 170 à 180 ch;Vérifier la puissance ou le code
+Renault;RENAULT-F3R-2.0-145ch;2.0 L, 4 cyl, 145 ch;Le F3R de série développe 109 à 114 ch;Vérifier le code moteur (F7R ?)
+Renault;FR-F3R-2.0-160ch;2.0 L, 4 cyl, 160 ch;Idem : puissance hors plage du F3R de série;Vérifier le code moteur
+Daihatsu;2NR-VE_1.3;1.3 L, 4 cyl, 94 ch;"Le 2NR-VE fait 1 496 cm³ ; le 1.3 de la famille est le 1NR-VE (1 329 cm³)";Renommer en 1NR-VE
+Audi;V6-3.3TDI-225ch;3.3 L, 8 cyl, 225 ch;"C'est le V8 3.3 TDI AKF (A8 D2) ; le code dit V6";Renommer (ex. V8-3.3TDI-225ch) — cotes déjà saisies
+Bentley;V8_6.0L;6.0 L, 8 cyl, 500 ch;"Le 6.0 Bentley est un W12 ; un V8 6.0 de 500 ch n'existe pas chez Bentley";Corriger en W12 6.0 ou préciser
+Hummer;LL8 3.5 I5;3.5 L, 5 cyl, 220 ch;"LL8 est le code GM du 4.2 six-cylindres en ligne ; le 3.5 cinq-cylindres a un autre code";Corriger le code RPO
+Hummer;LLV 5.3 V8;5.3 L, 8 cyl, 300 ch;Code RPO à vérifier;Préciser le code GM
+Hummer;LM4 4.3 V6;4.3 L, 6 cyl, 242 ch;Code RPO à vérifier;Préciser le code GM
+Cadillac;GM-V6-3.2-223ch;3.2 L, 6 cyl, 223 ch;Code générique : LA3 (CTS) ou autre V6 3.2 GM ?;Préciser le code
+Honda;B18-132ch;1.8 L, 4 cyl, 132 ch;Variante B18 non précisée (B18A/B/C ont des courses différentes);Préciser B18A/B18B/B18C
+Honda;B18-144ch;1.8 L, 4 cyl, 144 ch;Idem;Préciser la variante
+Honda;LEA / LFAE;2.0 L, 4 cyl, 212-215 ch (HYB_E);Codes à vérifier par rapport à la cylindrée;Préciser le moteur
+Oldsmobile;OLDS-400-6.6-355ch;6.6 L, 8 cyl, 355 ch;Deux Olds 400 aux cotes différentes (1965-67 et 1968-69);Préciser l'année
+Fiat;FIAT-TC-1.6-98ch;1.6 L, 4 cyl, 98 ch;Trois Twin Cam 1.6 (1 585, 1 592 et 1 608 cm³);Préciser la cylindrée exacte
+Lancia;Lancia-Kappa-2.0;2.0 L, 4 cyl, 140 ch;Nombre de cylindres à vérifier (Kappa 2.0 essence);Vérifier
+Nissan;KR15DDT / KR20DDET;—;Pas une erreur : moteurs VC-Turbo à course variable;Laisser sans cotes fixes
+Porsche;PORSCHE-GT4-4.0-425ch;4.0 L, 425 ch;Le 718 Cayman GT4 Clubsport de 425 ch est un 3.8 L (102 × 77,5 mm, fiche Porsche);Passer à 3.8 L → cotes 102 × 77,5
+Porsche;PORSCHE-GT4-4.0-385ch;4.0 L, 385 ch;"Le Cayman GT4 Clubsport 981 (385 ch) est un 3.8 L ; aucun GT4 4.0 de 385 ch";Passer à 3.8 L
+Porsche;PORSCHE-935-3.0TT-845ch;3.0 L, 845 ch;Les 845 ch sont ceux du 935/78 « Moby Dick », 3.2 L selon Porsche;Passer à 3.2 L
+Porsche;PORSCHE-935-3.0TT-680ch / 935-2.65TT-620ch;3.0 / 2.65 L;"Le 935 d'usine est un 2.85 L (92,8 × 70,4) ; versions 3.0 / 2.65 non identifiées";Préciser la version (année, équipe)
+Porsche;PORSCHE-930-3.0T-COURSE-590ch;3.0 L turbo, 590 ch;"590 ch = 935/76 (2.85 L, 92 × 70,4) ; un 3.0 turbo course de 590 ch n'est pas identifié";Vérifier cylindrée
+Porsche;PORSCHE-GT3-CUP-4.0-360ch / -450ch;4.0 L, 360 / 450 ch;"Les Cup 4.0 font 485-520 ch ; 360 ch = Cup 996 3.6, 450 ch = Cup 997 3.8";Corriger la cylindrée selon la génération
+Porsche;PORSCHE-GT3R-4.2-500ch;4.2 L, 500 ch;"Le GT3 R 991.2 (≈ 500-550 ch) est un 4.0 L ; le 4.2 L est le GT3 R 992 (565 ch)";Passer à 4.0 L → 102 × 81,5
+Porsche;PORSCHE-911-3.2-953-230ch;3.2 L, 230 ch;953 Paris-Dakar : cotes non trouvées dans une source fiable;Fournir la fiche
+Porsche;PORSCHE-MA2-3.8TT-700ch;3.8 L biturbo, 700 ch;Code MA2 non identifié (GT2 RS 991 ?);Préciser le modèle
+Porsche;F1-PORSCHE-V12-3.5-650ch / F1-PORSCHE-360-1.5C-385ch;F1 1991 / Cisitalia 360;Pas de source fiable trouvée pour les cotes;Laisser vide
+Porsche;LOHNER-HYB-14ch;5.5 L, 2 cyl;Lohner-Porsche 1900 (moteur De Dion) : pas de cotes fiables;Laisser vide
+Lamborghini;V10_Temerario;4.0 L, 8 cyl, 920 ch;Le Temerario a un V8 (L411), pas un V10 : le code est trompeur;Renommer en V8_Temerario (cotes déjà saisies)
+Koenigsegg;Regera / KAE / K10 / K16 / 4.7 / One:1;5.0 et 4.7 L;"Cotes publiées par Koenigsegg seulement pour Agera / Jesko ; autres codes non identifiés";Préciser les modèles
+Aston Martin;Lagonda-2.6 / 2.9, DB4GT, DB7 3.2SC;—;Pas encore de source vérifiée;Lot suivant
+Bugatti;T101_3.0;3,0 L, 8 cyl;Le Type 101 reprend le moteur du Type 57 : 3 257 cm³ (72 × 100);Passer la cylindrée à 3,3 L puis cotes 72 × 100
+Jaguar;XK-2.4-113ch / XK-2.4-122ch;2,4 L;Cylindrée réelle 2 483 cm³ (83 × 76,5), nom commercial 2.4;Cotes ajoutées, exception de test (comme F163)
+Koenigsegg;K16 / KAE-1 / KAE-2 / 4.7TT / 5.0TT-1385/1625/2300;divers;Codes ambigus : impossible de rattacher à un modèle précis (CCX 4.8, Agera 91,7 mm ou Jesko 92 mm);Préciser le modèle de chaque code
+Alfa Romeo;AR-RL-L6-3.0-56ch;3,0 L;RL Normale = 2 916 cm³ (75 × 110), écart > tolérance;Passer à 2,9 L puis cotes 75 × 110
+Alfa Romeo;ALFA-20HP-4.2-49ch / -67ch;4,2 L;Le 20-30 HP reprend le 4 084 cm³ du 24 HP (100 × 130);Vérifier la cylindrée (4,1 L ?)
+Mercedes-Benz;M180;2,0 L, 6 cyl, 109 ch;Le M180 fait 2 195 cm³ (80 × 72,8);Vérifier le moteur réellement visé
+Tata;Zest-1.2;1,2 L, 4 cyl;Le Revotron 1.2 est un 3 cylindres (77 × 85,8, 1 199 cm³);Passer à 3 cylindres puis cotes 77 × 85,8
+Lancia;LANCIA-V4-1.4-48ch;1,4 L;Aprilia 72 × 82 = 1 335 cm³ (annoncé 1 352), écart > tolérance;À vérifier

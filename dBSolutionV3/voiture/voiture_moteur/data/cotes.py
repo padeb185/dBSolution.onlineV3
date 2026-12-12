@@ -42,6 +42,7 @@ MOPAR = {"chrysler", "dodge", "dodge srt", "jeep", "ram"}
 FERRARI = {"ferrari"}
 MASERATI = {"maserati"}
 LAMBO = {"lamborghini"}
+MCLAREN = {"mclaren"}
 
 
 class _ToutesMarques(frozenset):
@@ -354,6 +355,19 @@ R = [
     (PORSCHE, r"^9A2", "ESS", 6, 102.0, 76.4, "9A2 3.8 Turbo"),
     (PORSCHE, r"^9A2", "ESS", 4, 91.0, 76.4, "9A2 718 2.0"),
     (PORSCHE, r"^9A2", "ESS", 4, 102.0, 76.4, "9A2 718 2.5"),
+    # Lot décembre 2026 – sources : fiches techniques Porsche (newsroom / configurateur), Wikipédia
+    (PORSCHE, r"^9A1", "ESS", 6, 97.0, 81.5, "9A1 3.6 (997.2 Carrera)"),                 # 3 614 cm³
+    (PORSCHE, r"^9A[23]", "ESS", 6, 97.0, 81.0, "9A3 3.6 T-Hybrid (992.2 GTS / Turbo S)"),  # 3 591 cm³
+    (PORSCHE, r"^9A3", "ESS", 6, 91.0, 76.4, "9A2 3.0 biturbo (992.2 Carrera)"),          # 2 981 cm³
+    (PORSCHE, r"^V6-3\.6-\d", "ESS", 6, 89.0, 96.4, "V6 3.6 atmosphérique (Cayenne)"),   # 3 598 cm³
+    (PORSCHE, r"^V6-3\.6TT", "ESS", 6, 96.0, 83.0, "V6 3.6 biturbo (Macan Turbo)"),       # 3 604 cm³
+    (PORSCHE, r"^V8-PHEV", "ESS", 8, 86.0, 86.0, "V8 4.0 biturbo hybride (Cayenne / Panamera Turbo E-Hybrid)"),
+    (PORSCHE, r"^PANAMERA-EH", "ESS", 6, 84.5, 86.0, "EA839 2.9 V6 biturbo (Panamera E-Hybrid)"),
+    (MCLAREN, r"M838T|^V8-P1$", "ESS", 8, 93.0, 69.9, "M838T / M838TQ 3.8"),               # 3 799 cm³
+    (MCLAREN, r"M840T|^V8-SENNA$", "ESS", 8, 93.0, 73.5, "M840T 4.0"),                      # 3 994 cm³
+    (ASTON, r"^V8-4\.0-TWINTURBO$", "ESS", 8, 83.0, 92.0, "Mercedes-AMG M177 4.0 V8"),    # 3 982 cm³
+    (RENAULT, r"^A110-1\.8", "ESS", 4, 79.7, 90.1, "M5P 1.8 TCe (Alpine A110)"),          # 1 798 cm³
+    (FIAT, r"FIREFLY", "ESS", 4, 71.2, 92.2, "FireFly T4 1.5"),                              # 1 469 cm³
 
     # --- GM (Chevrolet, Cadillac, GMC, Buick, Pontiac, Holden) ---
     (GM_US, r"^LS1|^LS6", "ESS", 8, 99.0, 92.0, "LS1 / LS6 5.7"),
@@ -1913,6 +1927,340 @@ COTES = {
     ("Citroën", "I4_1.9L_D"): (83.0, 88.0),                   # XUD9, 1 905 cm³
     ("Honda", "B18-172ch"): (81.0, 87.2),                     # B18C, 1 797 cm³
     ("Honda", "B18-197ch"): (81.0, 87.2),                     # B18C Type R
+    # Ferrari Tipo F163 (296 GTB / Speciale, F80) : 2 992 cm³ (fiches Ferrari), le référentiel indique « 2.9 »
+    ("Ferrari", "F163_V6_2.9"): (88.0, 82.0),
+    ("Ferrari", "F163_V6_2.9_Speciale"): (88.0, 82.0),
+    ("Ferrari", "F80_HYB_V6_3.0"): (88.0, 82.0),
+    # Lot 2 (décembre 2026) – fiches constructeur / Wikipédia / fiches techniques concordantes
+    ("Mercedes-Benz", "OM639-1.5CDI-68ch"): (83.0, 92.0),       # OM639 Smart Forfour, 1 493 cm³
+    ("Mercedes-Benz", "OM639-1.5CDI-95ch"): (83.0, 92.0),
+    ("Mercedes-Benz", "OM660-0.8CDI-41ch"): (65.5, 79.0),       # OM660 Smart Fortwo, 799 cm³
+    ("Mercedes-Benz", "OM660-0.8CDI-45ch"): (65.5, 79.0),
+    ("Mercedes-Benz", "OM660-0.8CDI-54ch"): (65.5, 79.0),
+    ("Ford", "FORD-DURATEC-3.0-V6-197ch"): (89.0, 79.5),        # Duratec 30, 2 967 cm³
+    ("Ford", "FORD-DURATORQ-3.2-200ch"): (89.9, 100.76),        # Duratorq 3.2 TDCi (Puma) 5 cyl., 3 198 cm³ (manuel atelier Ford)
+    ("Honda", "N22B"): (85.0, 96.9),                            # i-DTEC 2.2, 2 199 cm³
+    ("Peugeot", "TU2J2-100ch"): (75.0, 73.2),                   # 106 Rallye, 1 294 cm³
+    ("Audi", "V6-3.3TDI-225ch"): (78.3, 86.4),                  # V8 3.3 TDI AKF (A8 D2), 3 328 cm³
+    ("Nissan", "V4Y-240ch"): (95.5, 81.4),                      # V4Y = VQ35DE, 3 498 cm³
+    ("Nissan", "V4Y-245ch"): (95.5, 81.4),
+    ("Opel", "Y26SE-2.6V6-180ch"): (83.2, 79.6),                # Y26SE (GM 54° V6), 2 597 cm³
+    # Lot 3 (décembre 2026)
+    ("Chevrolet", "L8T-6.6-406ch"): (103.25, 98.0),             # GM Gen V L8T, 6 564 cm³ (GM / Chevrolet Performance)
+    ("Chevrolet", "L8T-6.6-407ch"): (103.25, 98.0),
+    ("Chevrolet", "GM-3.2-V6-230ch"): (89.0, 85.6),             # V6 3.2 Z32SE / LU1 (Captiva, Antara), 3 195 cm³
+    ("Chevrolet", "GM-V6-3.2-227ch"): (89.0, 85.6),
+    ("Lancia", "Lancia-Delta-1.4-Turbo"): (72.0, 84.0),         # 1.4 T-Jet 120 (198A), 1 368 cm³
+    ("Fiat", "FIAT-TC-2.0-122ch"): (84.0, 90.0),                # Twin Cam 2.0, 1 995 cm³
+    ("Lancia", "AURELIA-V6-2.5-118ch"): (78.0, 85.5),           # Aurelia 2500, 2 451 cm³
+    ("Lancia", "FLAMINIA-V6-2.5-102ch"): (80.0, 81.5),          # Flaminia 2.5, 2 458 cm³
+    ("Lancia", "FLAMINIA-V6-2.8-129ch"): (85.0, 81.5),          # Flaminia 2.8, 2 775 cm³
+    ("Vauxhall", "VX-SL-2.3-110ch"): (97.54, 76.2),             # Slant-4 2.3, 2 279 cm³
+    ("Vauxhall", "VX-SL-2.3-112ch"): (97.54, 76.2),
+    ("Vauxhall", "VX-SL-2.3-133ch"): (97.54, 76.2),
+    # Lot 4 (décembre 2026)
+    ("Cadillac", "BLACKWING-4.2TT-507ch"): (86.0, 90.2),        # LTA Blackwing, 4 192 cm³
+    ("Isuzu", "P9X-180ch"): (87.5, 82.0),                       # DMAX V6 3.0 diesel (P9X / Y30DT / Z30DT), 2 958 cm³
+    ("Isuzu", "ISUZU-V6-3.0D-176ch"): (87.5, 82.0),
+    ("Lexus", "2.5-L4-Hybrid"): (87.5, 103.4),                  # A25A-FXS, 2 487 cm³ (Toyota)
+    ("Subaru", "EA-82"): (92.0, 67.0),                          # EA82 1.8, 1 781 cm³
+    ("Oldsmobile", "OLDS-403-6.6-187ch"): (110.5, 86.0),        # 403 (4,351 × 3,385 in), 1977-79
+    ("Oldsmobile", "OLDS-425-7.0-314ch"): (104.78, 100.97),     # 425 (4,125 × 3,975 in), 1965-67
+    ("Oldsmobile", "OLDS-425-7.0-365ch"): (104.78, 100.97),
+    ("Oldsmobile", "OLDS-425-7.0-380ch"): (104.78, 100.97),
+    ("Oldsmobile", "OLDS-425-7.0-390ch"): (104.78, 100.97),
+    ("Daihatsu", "2NR-VE_1.5"): (72.5, 90.6),                   # 2NR-VE, 1 496 cm³
+    ("Suzuki", "N32-3.2V6-233ch"): (89.0, 85.6),                # N32A, 3 195 cm³
+    # Lot 5 (décembre 2026) – marques « sport » séparées (Audi RS, Honda Type R, Ford GT)
+    ("Audi RS", "RS4_B5_2.7T"): (81.0, 86.4),                   # 2.7 biturbo ASJ/AZR, 2 671 cm³
+    ("Audi RS", "RS4_B8_4.2V8"): (84.5, 92.8),                  # 4.2 FSI CFSA, 4 163 cm³ (Audi MediaCenter)
+    ("Audi RS", "RS6_C5_4.2V8"): (84.5, 93.0),                  # 4.2 biturbo BCY, 4 172 cm³
+    ("Audi RS", "RS6_C7_4.0V8T"): (84.5, 89.0),                 # 4.0 TFSI EA824, 3 993 cm³ (Audi MediaCenter)
+    ("Audi RS", "RS7_C8_4.0V8T"): (86.0, 86.0),                 # 4.0 TFSI EA825, 3 996 cm³ (Audi)
+    ("Audi RS", "RS Q8_4.0V8T"): (86.0, 86.0),
+    ("Honda Type R", "B16B"): (81.0, 77.4),                     # Civic Type R EK9, 1 595 cm³
+    ("Honda Type R", "B18C5"): (81.0, 87.2),                    # Integra Type R, 1 797 cm³
+    ("Honda Type R", "K20A2"): (86.0, 86.0),                    # 1 998 cm³
+    ("Honda Type R", "K20Z4"): (86.0, 86.0),
+    ("Honda Type R", "K20C1"): (86.0, 85.9),                    # 2.0 VTEC Turbo, 1 996 cm³
+    ("Honda Type R", "K20C1-320ch"): (86.0, 85.9),
+    ("Honda Type R", "K20C1-330ch"): (86.0, 85.9),
+    ("Ford GT", "3.5_EcoBoost_V6_BiTurbo"): (92.51, 86.7),      # 3 497 cm³ (fiche Ford GT 2017)
+    ("Ford GT", "3.5_EcoBoost_V6_BiTurbo_656"): (92.51, 86.7),
+    ("Ford GT", "Supercharged_V8_5.4"): (90.2, 105.8),          # Modular 5.4 compresseur, 5 409 cm³
+    ("Ford GT", "Supercharged_V8_5.4_557"): (90.2, 105.8),
+    # Lot 6 (décembre 2026)
+    ("BMW M", "XM_Label_Red"): (89.0, 88.3),                    # S68 4.4 V8, 4 395 cm³
+    ("BMW M", "M88-3.5-277ch"): (93.4, 84.0),                   # M88 (M1), 3 453 cm³
+    ("BMW M", "M88-3.5-286ch"): (93.4, 84.0),                   # M88/3 (M5 E28, M635CSi)
+    ("BMW M", "S70-5.6-380ch"): (86.0, 80.0),                   # S70B56 (850CSi), 5 576 cm³
+    ("Genesis", "3.3 T-GDi V6"): (92.0, 83.8),                  # Lambda II G6DP, 3 342 cm³ (manuel Kia)
+    ("Genesis", "G6DP / 3.3 T-GDi V6"): (92.0, 83.8),
+    ("Genesis", "2.0 T-GDi I4"): (86.0, 86.0),                  # Theta II 2.0 T-GDi, 1 998 cm³ (manuel Kia)
+    ("Genesis", "2.0 T-GDi I4 252"): (86.0, 86.0),
+    ("Genesis", "2.2 e-VGT I4"): (85.4, 96.0),                  # R 2.2 diesel, 2 199 cm³ (manuel Kia)
+    ("GMC", "LM2 / 3.0 Duramax"): (84.0, 90.0),                 # Duramax I6 3.0, 2 993 cm³ (GM Powered Solutions)
+    ("GMC", "LWN / 2.8 I4 Diesel"): (94.0, 100.0),              # Duramax I4 2.8, 2 776 cm³ (GM Powered Solutions)
+    ("Iran Khodro", "EF7-NA"): (78.6, 85.0),                    # EF7 1 645 cm³ (manuel IKCO Samand)
+    ("Iran Khodro", "EF7-TC"): (78.6, 85.0),
+    ("Iran Khodro", "IKCO-EF7-1.7-113ch"): (78.6, 85.0),
+    ("Iran Khodro", "XU7JP4"): (83.0, 81.4),                    # PSA XU7 1 761 cm³ (manuel IKCO Samand)
+    # Lot Porsche compétition / historique (décembre 2026) – fiches Porsche (newsroom, museum), Wikipédia
+    ("Porsche", "PORSCHE-901-2.0-COURSE-220ch"): (80.0, 66.0),       # Type 901 / 906, 1 991 cm³
+    ("Porsche", "PORSCHE-911-2.8-RSR-308ch"): (92.0, 70.4),          # Carrera RSR 2.8 (911/72), 2 806 cm³
+    ("Porsche", "PORSCHE-911-3.0-RSR-330ch"): (95.0, 70.4),          # Carrera RSR 3.0 (911/75)
+    ("Porsche", "PORSCHE-911-3.0-SCRS-255ch"): (95.0, 70.4),         # 911 SC/RS 954 (930/18), 2 994 cm³
+    ("Porsche", "PORSCHE-935-2.1T-520ch"): (83.0, 66.0),             # flat-6 2.1 turbo (911/76 – 911/78), 2 142 cm³
+    ("Porsche", "PORSCHE-959-2.85TT-400ch"): (95.0, 67.0),           # 959/50, 2 849 cm³
+    ("Porsche", "PORSCHE-959-2.85TT-640ch"): (95.0, 67.0),
+    ("Porsche", "PORSCHE-GT1-3.2TT-544ch"): (95.0, 74.4),            # 911 GT1 (M96/80), 3 164 cm³
+    ("Porsche", "PORSCHE-GT1-3.2TT-600ch"): (95.0, 74.4),
+    ("Porsche", "PORSCHE-GT3-CUP-4.0-485ch"): (102.0, 81.5),         # 911 GT3 Cup 991.2, 3 996 cm³
+    ("Porsche", "PORSCHE-GT3-CUP-4.0-510ch"): (102.0, 81.5),         # 911 GT3 Cup 992, 3 996 cm³ (fiche Porsche)
+    ("Porsche", "PORSCHE-GT3R-4.2-565ch"): (104.5, 81.5),            # 911 GT3 R 992, 4 194 cm³
+    ("Porsche", "PORSCHE-RSR-4.2-515ch"): (104.5, 81.5),             # 911 RSR 2019, 4 194 cm³
+    ("Porsche", "PORSCHE-GT3-CUP-3.6-360ch"): (100.0, 76.4),         # GT3 Cup 996, 3 598 cm³
+    ("Porsche", "PORSCHE-GT3-CUP-3.8-450ch"): (102.7, 76.4),         # GT3 Cup 997.2, 3 797 cm³ (vilebrequin 3.6, alésage 102,7)
+    ("Porsche", "PORSCHE-GT3R-4.0-500ch"): (102.0, 81.5),            # GT3 R 991.2, 4 000 cm³ (fiche Porsche)
+    ("Porsche", "PORSCHE-GT4-3.8-385ch"): (102.0, 77.5),             # Cayman GT4 Clubsport, 3 800 cm³
+    ("Porsche", "PORSCHE-GT4-3.8-425ch"): (102.0, 77.5),             # 718 Cayman GT4 Clubsport (fiche Porsche)
+    ("Porsche", "PORSCHE-MR6-3.4-503ch"): (95.0, 59.9),              # RS Spyder MR6 V8, 3 397 cm³
+    ("Porsche", "PORSCHE-963-4.6TT-HYB-680ch"): (96.0, 81.0),        # 9RD V8, 4 593 cm³ (newsroom Porsche)
+    ("Porsche", "PORSCHE-919-2.0T-HYB-900ch"): (92.0, 75.0),         # 9R9 V4, 1 994 cm³
+    ("Porsche", "PORSCHE-753-1.5-180ch"): (66.0, 54.6),              # Type 753 flat-8 (804 F1), 1 494 cm³
+    ("TAG Porsche", "TAG-P01-1.5T-850ch"): (82.0, 47.3),             # TTE-P01 V6 F1, 1 499 cm³
+    # Ferrari (décembre 2026)
+    ("Ferrari", "F169M_V8_3.9"): (86.5, 82.0),                       # Amalfi, F154 3 855 cm³ (fiche concession Ferrari)
+    ("Ferrari", "V12-1.5-118ch"): (55.0, 52.5),                      # 125 S, Colombo V12 1 496,77 cm³
+    # Lot supercars / prestige (décembre 2026)
+    ("McLaren", "V6_Artura"): (84.0, 90.0),                          # M630 120° V6, 2 993 cm³
+    ("McLaren", "M630-3.0-HYB-680ch"): (84.0, 90.0),
+    ("McLaren", "M630-3.0-HYB-700ch"): (84.0, 90.0),
+    ("McLaren", "MCLAREN-M630-3.0-GT-500ch"): (84.0, 90.0),
+    ("Lamborghini", "V12_Murcielago"): (87.0, 86.8),                 # V12 6.2, 6 192 cm³
+    ("Lamborghini", "V12_5.2_Countach"): (85.5, 75.0),               # Countach Quattrovalvole, 5 167 cm³
+    ("Lamborghini", "V12_Bizzarrini"): (77.0, 62.0),                 # V12 3.5 (350 GT), 3 465 cm³
+    ("Lamborghini", "V10_Temerario"): (90.0, 78.5),                  # V8 L411 (nom de fiche « V10 » erroné), 3 995 cm³
+    ("Lamborghini", "LAMBO-V8-4.0TT-HYB-920ch"): (90.0, 78.5),       # Temerario
+    ("Lotus", "Elise-1.8-Supercharged"): (82.0, 85.0),               # Toyota 2ZZ-GE, 1 796 cm³
+    ("Lotus", "Exige-1.8-Supercharged"): (82.0, 85.0),
+    ("Lotus", "Evora-3.5-V6"): (94.0, 83.0),                         # Toyota 2GR-FE, 3 456 cm³
+    ("Lotus", "Evora-3.5-V6-Sport"): (94.0, 83.0),
+    ("Lotus", "Exige-3.5-V6-R"): (94.0, 83.0),
+    ("Lotus", "Emira-3.5-V6"): (94.0, 83.0),
+    ("Bentley", "Bentley-4.4-110ch"): (100.0, 140.0),                # 4½ Litre, 4 398 cm³
+    ("Bentley", "Bentley-4.4-Blower-240ch"): (100.0, 140.0),
+    ("Bentley", "BENTLEY-4.4C-COURSE-240ch"): (100.0, 140.0),
+    ("Bentley", "Bentley-6.6-147ch"): (100.0, 140.0),                # 6½ Litre / Speed Six, 6 597 cm³
+    ("Bentley", "Bentley-6.6-180ch"): (100.0, 140.0),
+    ("Bentley", "BENTLEY-6.6-COURSE-200ch"): (100.0, 140.0),
+    ("Bentley", "Bentley-8.0-220ch"): (110.0, 140.0),                # 8 Litre, 7 983 cm³
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-960ch"): (91.7, 95.25),      # Agera (fiche Koenigsegg), 5 032 cm³
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-1140ch"): (91.7, 95.25),     # Agera R
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-1176ch"): (92.0, 95.25),     # Agera RS, 5 065 cm³
+    ("Koenigsegg", "Jesko-1"): (92.0, 95.25),                        # Jesko (fiche Koenigsegg)
+    ("Koenigsegg", "Jesko-GT"): (92.0, 95.25),
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-1600ch"): (92.0, 95.25),
+    # Aston Martin / Rolls-Royce (décembre 2026)
+    ("Aston Martin", "AM-V12-7.3-760ch"): (94.0, 87.8),              # One-77 (V12 Cosworth), 7 312 cm³
+    ("Aston Martin", "DB7-3.2SC-335ch"): (91.0, 83.0),               # AJ6 3.2 compresseur, 3 239 cm³
+    ("Aston Martin", "AM-L6-3.7-DB4GT-314ch"): (92.0, 92.0),         # Marek 3.7, 3 670 cm³
+    ("Aston Martin", "Lagonda-2.6-105ch"): (78.0, 90.0),             # Lagonda LB6 2.6 (W.O. Bentley), 2 580 cm³
+    ("Aston Martin", "Lagonda-2.6-125ch"): (78.0, 90.0),
+    ("Aston Martin", "Lagonda-2.9-140ch"): (83.0, 90.0),             # LB6 2.9, 2 922 cm³
+    ("Aston Martin", "Lagonda-2.9-162ch"): (83.0, 90.0),
+    ("Aston Martin", "AM-L6-2.9-COURSE-225ch"): (83.0, 90.0),        # DB3 2.9
+    ("Rolls-Royce", "RR-L6-3.1-54ch"): (76.2, 114.3),                # Twenty (3 × 4½ in), 3 127 cm³
+    ("Rolls-Royce", "RR-L6-3.7-67ch"): (82.55, 114.3),               # 20/25 (3¼ × 4½ in), 3 669 cm³
+    ("Rolls-Royce", "RR-L6-4.3-101ch"): (88.9, 114.3),               # 25/30 / Wraith (3½ × 4½ in), 4 257 cm³
+    ("Rolls-Royce", "RR-L6-7.0-49ch"): (114.3, 114.3),               # Silver Ghost, 7 036 cm³
+    ("Rolls-Royce", "RR-L6-7.7-101ch"): (107.95, 139.7),             # Phantom I / II (4¼ × 5½ in), 7 668 cm³
+    ("Rolls-Royce", "RR-L6-7.7-122ch"): (107.95, 139.7),
+    ("Rolls-Royce", "RR-V12-7.3-167ch"): (82.55, 114.3),             # Phantom III V12, 7 338 cm³
+    ("Rolls-Royce", "RR-FB60-3.9-177ch"): (95.25, 91.44),            # FB60 (Princess 4-Litre R), 3 909 cm³
+    # Maserati classiques et course (décembre 2026)
+    ("Maserati", "MASERATI-I6-1.5-66ch"): (66.0, 72.5),             # A6 1500, 1 488 cm³
+    ("Maserati", "MASERATI-I6-2.0-101ch"): (72.0, 80.0),            # A6G 2000, 1 954 cm³
+    ("Maserati", "MASERATI-I6-2.0-152ch"): (76.5, 72.0),            # A6G/54, 1 986 cm³
+    ("Maserati", "MAS-L6-2.0-170ch"): (76.5, 72.0),                 # A6GCS/53
+    ("Maserati", "MASERATI-I6-4.0-258ch"): (88.0, 110.0),           # Sebring / Mistral 4000, 4 014 cm³
+    ("Maserati", "MAS-L6-2.5-270ch"): (84.0, 75.0),                 # 250F, 2 493 cm³
+    ("Maserati", "MAS-L6-3.0-260ch"): (84.0, 90.0),                 # 300S, 2 992 cm³
+    ("Maserati", "MAS-L4-2.9-250ch"): (100.0, 92.0),                # Tipo 61 Birdcage, 2 890 cm³
+    ("Maserati", "MAS-V8-4.5-400ch"): (93.8, 81.0),                 # 450S, 4 477 cm³
+    ("Maserati", "MAS-L4-1.5C-260ch"): (78.0, 78.0),                # 4CL / 4CLT, 1 491 cm³
+    ("Maserati", "MAS-L8-1.5C-120ch"): (60.0, 66.0),                # Tipo 26, 1 493 cm³
+    ("Maserati", "MAS-L8-3.0C-365ch"): (69.0, 100.0),               # 8CTF, 2 991 cm³
+    ("Maserati", "F1-MASERATI-8CM-3.0C-280ch"): (69.0, 100.0),      # 8C 3000, 2 991 cm³
+    ("Maserati", "F1-MASERATI-V8RI-4.8C-320ch"): (84.0, 108.0),     # V8RI, 4 788 cm³
+    ("Maserati", "F1-MASERATI-V12-2.5-315ch"): (68.7, 56.0),        # 250F T2 V12, 2 491 cm³
+    # Bugatti classiques
+    ("Bugatti", "Bugatti-1.5-16V-40ch"): (69.0, 100.0),             # Type 13 Brescia, 1 496 cm³
+    ("Bugatti", "Bugatti-2.0-I8-90ch"): (60.0, 88.0),               # Type 35, 1 991 cm³
+    ("Bugatti", "Bugatti-2.3-I8C-140ch"): (60.0, 100.0),            # Type 35B / 35T, 2 262 cm³
+    ("Bugatti", "Bugatti-2.3-I8C-180ch"): (60.0, 100.0),            # Type 51-1, 2 262 cm³
+    # Jaguar
+    ("Jaguar", "AJ-V8-3.5-262ch"): (86.0, 76.5),                    # AJ-V8 3.5, 3 555 cm³
+    ("Jaguar", "XK-2.4-113ch"): (83.0, 76.5),                       # XK 2.4, 2 483 cm³
+    ("Jaguar", "XK-2.4-122ch"): (83.0, 76.5),
+    ("Jaguar", "JAG-XK-3.4-COURSE-200ch"): (83.0, 106.0),           # XK 3.4, 3 442 cm³
+    ("Jaguar", "JAG-XK-3.4-COURSE-250ch"): (83.0, 106.0),
+    ("Jaguar", "JAG-XK-3.8-COURSE-300ch"): (87.0, 106.0),           # XK 3.8, 3 781 cm³
+    ("Jaguar", "JAG-XK-3.8-COURSE-320ch"): (87.0, 106.0),
+    ("Jaguar", "JAG-V12-5.0-XJ13-500ch"): (87.0, 70.0),             # XJ13, 4 991 cm³
+    ("Jaguar", "JAG-V12-5.3-TWR-400ch"): (90.0, 70.0),              # V12 5.3, 5 343 cm³
+    ("Jaguar", "JAG-V12-7.0-COURSE-730ch"): (94.0, 84.0),           # XJR-9/12, 6 995 cm³
+    ("Jaguar", "JAG-V12-7.0-COURSE-750ch"): (94.0, 84.0),
+    ("Jaguar", "JRV6-3.5TT-550ch"): (94.0, 84.0),                   # JRV-6 (XJ220), 3 498 cm³
+    ("Jaguar", "JAG-V6-3.5TT-XJ220C-600ch"): (94.0, 84.0),
+    # Koenigsegg
+    ("Koenigsegg", "K10"): (90.2, 92.0),                            # CC8S 4.7 compresseur, 4 700 cm³
+    ("Koenigsegg", "KOENIGSEGG-V8-4.7S-655ch"): (90.2, 92.0),
+    ("Koenigsegg", "KOENIGSEGG-V8-4.7S-806ch"): (90.2, 92.0),       # CCR
+    ("Koenigsegg", "Regera-1"): (92.0, 95.25),                      # Regera, 5 065 cm³
+    ("Koenigsegg", "Regera-RS"): (92.0, 95.25),
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-HYB-1500ch"): (92.0, 95.25),
+    # Alfa Romeo / Mercedes-Benz anciens et course (décembre 2026)
+    ("Alfa Romeo", "ALFA-12HP-2.4-22ch"): (80.0, 120.0),  # ALFA 12/15 HP, 2 413 cm³
+    ("Alfa Romeo", "ALFA-12HP-2.4-25ch"): (80.0, 120.0),
+    ("Alfa Romeo", "ALFA-24HP-4.1-42ch"): (100.0, 130.0),  # ALFA 24 HP, 4 084 cm³
+    ("Alfa Romeo", "ALFA-40HP-6.1-70ch"): (110.0, 160.0),  # ALFA 40-60 HP, 6 082 cm³
+    ("Alfa Romeo", "AR-RL-L6-3.0-71ch"): (76.0, 110.0),  # RL Sport / Super Sport, 2 994 cm³
+    ("Alfa Romeo", "AR-RL-L6-3.0-83ch"): (76.0, 110.0),
+    ("Alfa Romeo", "AR-RM-2.0-40ch"): (75.0, 110.0),  # RM Normale, 1 944 cm³
+    ("Alfa Romeo", "AR-6C-1.5-44ch"): (62.0, 82.0),  # 6C 1500, 1 487 cm³
+    ("Alfa Romeo", "AR-6C-1.5-54ch"): (62.0, 82.0),
+    ("Alfa Romeo", "AR-6C-1.5C-76ch"): (62.0, 82.0),
+    ("Alfa Romeo", "AR-6C-1.75-46ch"): (65.0, 88.0),  # 6C 1750, 1 752 cm³
+    ("Alfa Romeo", "AR-6C-1.75-55ch"): (65.0, 88.0),
+    ("Alfa Romeo", "AR-6C-1.75C-85ch"): (65.0, 88.0),
+    ("Alfa Romeo", "AR-6C-1.75C-102ch"): (65.0, 88.0),
+    ("Alfa Romeo", "AR-6C-2.3-70ch"): (70.0, 100.0),  # 6C 2300, 2 309 cm³
+    ("Alfa Romeo", "AR-6C-2.3-95ch"): (70.0, 100.0),
+    ("Alfa Romeo", "AR-6C-2.5-87ch"): (72.0, 100.0),  # 6C 2500, 2 443 cm³
+    ("Alfa Romeo", "AR-6C-2.5-95ch"): (72.0, 100.0),
+    ("Alfa Romeo", "AR-6C-2.5-110ch"): (72.0, 100.0),
+    ("Alfa Romeo", "AR-8C-2.3C-142ch"): (65.0, 88.0),  # 8C 2300, 2 336 cm³
+    ("Alfa Romeo", "AR-8C-2.3C-165ch"): (65.0, 88.0),
+    ("Alfa Romeo", "AR-8C-2.3C-COURSE-165ch"): (65.0, 88.0),
+    ("Alfa Romeo", "AR-8C-2.9C-180ch"): (68.0, 100.0),  # 8C 2900, 2 905 cm³
+    ("Alfa Romeo", "AR-P2-L8-2.0C-155ch"): (61.0, 85.0),  # P2, 1 987 cm³
+    ("Alfa Romeo", "AR-P3-L8-2.65C-215ch"): (65.0, 100.0),  # P3 Tipo B, 2 654 cm³
+    ("Alfa Romeo", "AR-158-L8-1.5C-195ch"): (58.0, 70.0),  # 158/159 Alfetta, 1 479 cm³
+    ("Alfa Romeo", "AR-158-L8-1.5C-425ch"): (58.0, 70.0),
+    ("Alfa Romeo", "AR-33-V8-2.0-270ch"): (78.0, 52.2),  # Tipo 33 V8 2.0, 1 995 cm³
+    ("Alfa Romeo", "AR-33-V8-3.0-400ch"): (86.0, 64.4),  # Tipo 33/3 V8 3.0, 2 993 cm³
+    ("Alfa Romeo", "AR-115-B12-3.0-500ch"): (77.0, 53.6),  # flat-12 33TT12 / F1, 2 995 cm³
+    ("Mercedes-Benz", "MB-M180-L6-2.2-80ch"): (80.0, 72.8),  # M180, 2 195 cm³
+    ("Mercedes-Benz", "MB-M136-1.7-38ch"): (73.5, 100.0),  # M136 / OM636, 1 697 cm³
+    ("Mercedes-Benz", "MB-OM636-1.7D-25ch"): (73.5, 100.0),
+    ("Mercedes-Benz", "M136-1.8-52ch"): (75.0, 100.0),  # M136 1.8, 1 767 cm³
+    ("Mercedes-Benz", "MB-M186-L6-3.0-115ch"): (85.0, 88.0),  # M186 / M194, 2 996 cm³
+    ("Mercedes-Benz", "MB-M186-L6-3.0-160ch"): (85.0, 88.0),
+    ("Mercedes-Benz", "MB-M194-L6-3.0-175ch"): (85.0, 88.0),
+    ("Mercedes-Benz", "MB-M196-L8-2.5-290ch"): (76.0, 68.8),  # M196 R (W196), 2 497 cm³
+    ("Mercedes-Benz", "MB-M196S-L8-3.0-310ch"): (78.0, 78.0),  # M196 S (300 SLR), 2 982 cm³
+    ("Mercedes-Benz", "MB-M25-L8-3.4C-354ch"): (78.0, 88.0),  # M25 (W25), 3 364 cm³
+    ("Mercedes-Benz", "MB-M125-L8-5.7C-646ch"): (94.0, 102.0),  # M125 (W125), 5 663 cm³
+    ("Mercedes-Benz", "MB-M154-V12-3.0C-483ch"): (67.0, 70.0),  # M154 (W154), 2 962 cm³
+    ("Mercedes-Benz", "MB-M24-L8-5.4C-180ch"): (88.0, 111.0),  # M24 (540 K), 5 401 cm³
+    ("Mercedes-Benz", "MB-M06-L6-7.1C-225ch"): (100.0, 150.0),  # M06 (SSK), 7 069 cm³
+    ("Mercedes-Benz", "MB-M07-L8-7.7C-200ch"): (95.0, 135.0),  # M07 (770), 7 655 cm³
+    ("Mercedes-Benz", "MB-M119-5.0TT-C9-720ch"): (96.5, 85.0),  # M119 HL (Sauber C9), 4 973 cm³
+    ("Mercedes-Benz", "MB-M102-2.5-DTM-373ch"): (97.3, 82.8),  # M102 2.5-16 Evolution, 2 463 cm³
+    # Ford / Cosworth / Peugeot / Renault (décembre 2026)
+    ("Ford", "FORD-T-2.9-20ch"): (95.25, 101.6),  # Model T, 3¾ × 4 in, 2 896 cm³
+    ("Ford", "FORD-A-3.3-41ch"): (98.43, 107.95),  # Model A, 3⅞ × 4¼ in, 200,5 ci (3 285 cm³)
+    ("Ford", "FORD-A-3.3-51ch"): (98.43, 107.95),
+    ("Ford", "FORD-V8-2.2-60ch"): (66.04, 81.28),  # Flathead V8-60, 2,6 × 3,2 in, 136 ci
+    ("Ford", "FORD-FLATHEAD-2.2-61ch"): (66.04, 81.28),
+    ("Ford", "FORD-V8-3.6-90ch"): (77.79, 95.25),  # Flathead 221 ci
+    ("Ford", "FORD-Y-3.9-132ch"): (88.9, 78.74),  # Y-block 239, 3,50 × 3,10 in
+    ("Ford", "FORD-Y-4.2-163ch"): (92.08, 78.74),  # Y-block 256, 3,625 × 3,10 in
+    ("Ford", "FORD-MEL-6.7-350ch"): (106.7, 94.0),  # MEL 410
+    ("Ford", "FORD-428-7.0-340ch"): (104.9, 101.2),  # FE 428
+    ("Cosworth", "COSWORTH-DFL-3.9-540ch"): (90.0, 77.7),  # DFL 3.9, 3 955 cm³
+    ("Cosworth", "COSWORTH-DFX-2.65T-720ch"): (85.67, 57.3),  # DFX, 2 643 cm³
+    ("Peugeot", "XV8-45ch"): (70.0, 62.0),  # X XV, 954 cm³
+    ("Peugeot", "XV8-46ch"): (70.0, 62.0),
+    ("Peugeot", "XY-62ch"): (75.0, 77.0),  # X XY, 1 360 cm³
+    ("Peugeot", "XY-72ch"): (75.0, 77.0),
+    ("Peugeot", "XY-80ch"): (75.0, 77.0),
+    ("Peugeot", "XY-90ch"): (75.0, 77.0),
+    ("Renault", "RENAULT-1.1-GORDINI-70ch"): (70.0, 72.0),  # R8 Gordini 1100 (type 804), 1 108 cm³
+    ("Renault", "RENAULT-1.1-GORDINI-95ch"): (70.0, 72.0),
+    ("Renault", "RENAULT-GORDINI-1.3-103ch"): (74.5, 72.0),  # R8 Gordini 1300 (type 812), 1 255 cm³
+    ("Renault", "FR-R8G-1.3-110ch"): (74.5, 72.0),
+    # Honda / BMW / Audi / Opel (décembre 2026)
+    ("Honda", "F18-115ch"): (85.0, 81.5),  # F18A/F18B, 1 849 cm³
+    ("Honda", "F18-136ch"): (85.0, 81.5),
+    ("Honda", "HONDA-F18-115ch"): (85.0, 81.5),
+    ("Honda", "HONDA-E07A-0.66-64ch"): (66.0, 64.0),  # E07A, 656 cm³
+    ("Honda", "NSX-HYB-3.5-581ch"): (91.0, 89.5),  # JNC1 (NSX II), 3 493 cm³
+    ("Honda", "NSX-HYB-3.5-608ch"): (91.0, 89.5),
+    ("Honda", "HONDA-S-0.8-70ch"): (60.0, 70.0),  # S800, 791 cm³
+    ("BMW", "BMW-L6-1.2-30ch"): (56.0, 80.0),  # M78 303, 1 182 cm³
+    ("BMW", "BMW-L6-1.5-34ch"): (58.0, 94.0),  # M78 315, 1 490 cm³
+    ("BMW", "BMW-L6-1.5-40ch"): (58.0, 94.0),
+    ("BMW", "BMW-L6-1.9-45ch"): (65.0, 96.0),  # M78 319, 1 911 cm³
+    ("BMW", "BMW-L6-1.9-55ch"): (65.0, 96.0),
+    ("BMW", "BMW-M78-2.0-45ch"): (66.0, 96.0),  # M78 326, 1 971 cm³
+    ("BMW", "BMW-M78-2.0-50ch"): (66.0, 96.0),
+    ("BMW", "BMW-M78-2.0-55ch"): (66.0, 96.0),
+    ("BMW", "S14-2.5-300ch"): (95.0, 87.0),  # S14B25, 2 467 cm³
+    ("BMW", "S14-2.5-370ch"): (95.0, 87.0),
+    ("Audi", "AUDI-F103-1.5-55ch"): (80.0, 74.4),  # M118 1.5 (Audi 60), 1 496 cm³
+    ("Audi", "AUDI-F103-1.7-72ch"): (80.0, 84.4),  # M118 1.7, 1 697 cm³
+    ("Audi", "AUDI-F103-1.7-75ch"): (80.0, 84.4),
+    ("Audi", "AUDI-F103-1.7-80ch"): (80.0, 84.4),
+    ("Audi", "AUDI-F103-1.8-80ch"): (81.5, 84.4),  # M118 1.8 (Super 90), 1 761 cm³
+    ("Audi", "AUDI-F103-1.8-90ch"): (81.5, 84.4),
+    ("Audi", "AUDI-F103-1.8-100ch"): (81.5, 84.4),
+    ("Opel", "R-OPEL-C20XE-2.0-230ch"): (86.0, 86.0),  # C20XE, 1 998 cm³
+    ("Opel", "R-OPEL-C20XE-2.0-260ch"): (86.0, 86.0),
+    # Citroën / Lancia / Toyota / Chevrolet (décembre 2026)
+    ("Citroën", "CITROEN-L4-1.9-46ch"): (78.0, 100.0),  # Traction 11, 1 911 cm³
+    ("Citroën", "CITROEN-L4-1.6-35ch"): (72.0, 100.0),  # Traction 7C, 1 628 cm³
+    ("Citroën", "I4_1.6L"): (72.0, 100.0),
+    ("Lancia", "LANCIA-V4-1.6-HF-160ch"): (82.0, 75.0),  # Fulvia 1.6 HF, 1 584 cm³
+    ("Lancia", "LANCIA-V4-1.1-58ch"): (72.0, 67.0),  # Fulvia 1.1, 1 091 cm³
+    ("Lancia", "LANCIA-V4-0.9-29ch"): (65.0, 68.0),  # Ardea, 903 cm³
+    ("Lancia", "LANCIA-V4-1.2-35ch"): (69.85, 78.0),  # Augusta, 1 196 cm³
+    ("Lancia", "LANCIA-V4-2.1-50ch"): (75.0, 120.0),  # Lambda 2.1, 2 119 cm³
+    ("Lancia", "LANCIA-V6-3.3-D24-265ch"): (88.0, 90.0),  # D24, 3 284 cm³
+    ("Lancia", "LANCIA-V8-2.5-D50-260ch"): (73.6, 73.1),  # D50, 2 488 cm³
+    ("Lancia", "F1-LANCIA-V8-2.5-275ch"): (76.0, 68.5),  # D50 évolution 275 ch, 2 486 cm³
+    ("Toyota", "TOY-3M-2.0-150ch"): (75.0, 75.0),  # M / 3M (2000GT), 1 988 cm³
+    ("Toyota", "TOY-M-2.0-105ch"): (75.0, 75.0),
+    ("Chevrolet", "CHV-DZ302-5.0-450ch"): (101.6, 76.2),  # 302 DZ, 4,00 × 3,00 in
+    ("Chevrolet", "I6_3.8L_OHV"): (98.43, 82.55),  # 230 L6, 3,875 × 3,25 in
+    # Simca / Nissan / Volkswagen / Tata (décembre 2026)
+    ("Simca", "POISSY-1.2-80ch"): (74.0, 70.0),  # Poissy 1 204 cm³
+    ("Simca", "POISSY-1.2-85ch"): (74.0, 70.0),
+    ("Simca", "1200-1.2"): (74.0, 70.0),
+    ("Simca", "POISSY-1.4-83ch"): (76.7, 78.0),  # Poissy 1 442 cm³
+    ("Simca", "POISSY-1.4-85ch"): (76.7, 78.0),
+    ("Simca", "SIMCA-1.4-80ch"): (76.7, 78.0),
+    ("Simca", "SIMCA-1.4-90ch"): (76.7, 78.0),
+    ("Simca", "Simca-1.6"): (80.6, 78.0),  # Poissy 1 592 cm³
+    ("Simca", "SIMCA-1.6-88ch"): (80.6, 78.0),
+    ("Simca", "SIMCA-1.6-90ch"): (80.6, 78.0),
+    ("Simca", "SIMCA-1.6-92ch"): (80.6, 78.0),
+    ("Simca", "SIMCA-TYPE-1.3-54ch"): (74.0, 75.0),  # Flash / Rush 1 290 cm³
+    ("Simca", "SIMCA-TYPE-1.3-57ch"): (74.0, 75.0),
+    ("Simca", "SIMCA-TYPE-1.3-62ch"): (74.0, 75.0),
+    ("Simca", "SIMCA-TYPE-1.3-70ch"): (74.0, 75.0),
+    ("Simca", "1301-1.3"): (74.0, 75.0),
+    ("Simca", "SIMCA-TYPE-1.5-69ch"): (75.2, 83.0),  # Type 342, 1 475 cm³
+    ("Simca", "SIMCA-TYPE-1.5-81ch"): (75.2, 83.0),
+    ("Simca", "1501-1.5"): (75.2, 83.0),
+    ("Nissan", "FJ24-2.3-240ch"): (92.0, 88.0),  # FJ24 (240RS), 2 340 cm³
+    ("Nissan", "R-NISSAN-SR20-KIT-260ch"): (86.0, 86.0),  # SR20, 1 998 cm³
+    ("Volkswagen", "EA827-1.7-75ch"): (79.5, 86.4),  # EA827 1.7, 1 715 cm³
+    ("Volkswagen", "VW-1.7-71ch"): (79.5, 86.4),
+    ("Volkswagen", "VW-1.7-OMNI-70ch"): (79.5, 86.4),
+    ("Volkswagen", "VW-B4-1.1-40ch"): (75.0, 64.0),  # boxer 1100, 1 131 cm³
+    ("Volkswagen", "BOXER-1.0-24ch"): (70.0, 64.0),  # boxer 985 cm³
 }
 
 
