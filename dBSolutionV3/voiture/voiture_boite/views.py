@@ -20,9 +20,11 @@ from utils.securite import peut_supprimer, refuser_suppression
 
 @login_required
 def liste_boite_view(request):
+    from django.db.models import Count
     boites = (
         VoitureBoite.objects
-        .all()
+        .annotate(nb_modeles=Count("voitures_modeles", distinct=True),
+                  nb_moteurs=Count("voitures_moteurs", distinct=True))
         .order_by("fabricant", "nom_du_type")
     )
 
@@ -95,6 +97,11 @@ def boite_detail_view(request, boite_id):
             "boite": boite,
             "interventions": interventions_de_la_boite(boite),
             "vehicule_actuel": getattr(boite, "voitures", None) if hasattr(boite, "voitures") else None,
+            "modeles_lies": boite.voitures_modeles.select_related("voiture_marque")
+                .order_by("voiture_marque__nom_marque", "nom_modele", "annee_debut", "generation", "phase", "nom_variante"),
+            # moteurs associés + moteurs dont c'est la boîte principale (champ « boîte » du moteur)
+            "moteurs_lies": (boite.voitures_moteurs.all() | boite.moteurs.all()).distinct()
+                .order_by("motoriste", "code_moteur", "puissance_ch"),
         },
     )
 

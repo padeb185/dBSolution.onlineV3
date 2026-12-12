@@ -91,6 +91,12 @@
         </div>
     </div>
 
+    <!-- Liens référentiel : moteurs et boîtes de vitesses de ce modèle -->
+    {% trans "Moteurs" as titre_moteurs %}
+    {% include "voiture_boite/partials/liens_moteurs.html" with moteurs=moteurs_lies titre=titre_moteurs %}
+    {% trans "Boîtes de vitesses" as titre_boites %}
+    {% include "voiture_boite/partials/liens_boites.html" with boites=boites_liees titre=titre_boites %}
+
     <!-- Annonces AutoScout24 (pays du tenant, Europe pour un pays européen) -->
     {% if autoscouts %}
     <div class="bg-white shadow-md rounded-lg p-6 mb-6">

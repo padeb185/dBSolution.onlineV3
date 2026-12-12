@@ -34,7 +34,19 @@ def moteur_detail_view(request, moteur_id):
         'tolerance_moteur': tolerance_moteur,
         'interventions': interventions_du_moteur(moteur),
         'vehicule_actuel': getattr(moteur, "voitures", None) if hasattr(moteur, "voitures") else None,
+        'boites_liees': _boites_du_moteur(moteur),
+        'modeles_lies': moteur.voitures_modeles.select_related("voiture_marque")
+            .order_by("voiture_marque__nom_marque", "nom_modele", "annee_debut", "generation", "phase", "nom_variante"),
     })
+
+
+def _boites_du_moteur(moteur):
+    """Boîtes associées au moteur (référentiel) + sa boîte principale (champ « boîte »)."""
+    from voiture.voiture_boite.models import VoitureBoite
+    qs = VoitureBoite.objects.filter(voitures_moteurs=moteur)
+    if moteur.boite_id:
+        qs = qs | VoitureBoite.objects.filter(pk=moteur.boite_id)
+    return qs.distinct().order_by("fabricant", "nom_du_type")
 
 
 

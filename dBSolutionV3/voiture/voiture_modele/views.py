@@ -51,6 +51,8 @@ def voiture_modele_detail(request, voiture_modele_id):
             "voiture_modele": voiture_modele,
             # Annonces AutoScout24 du modèle, limitées à ses années de production
             "autoscouts": _liens_autoscout_modele(voiture_modele),
+            "moteurs_lies": voiture_modele.moteurs.order_by("motoriste", "code_moteur", "puissance_ch"),
+            "boites_liees": voiture_modele.boites.order_by("fabricant", "nom_du_type"),
         },
     )
 

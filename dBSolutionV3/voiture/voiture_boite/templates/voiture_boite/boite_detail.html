@@ -122,6 +122,12 @@
    </div>
 
 
+    <!-- Liens référentiel : modèles et moteurs avec lesquels cette boîte est montée -->
+    {% trans "Modèles équipés de cette boîte" as titre_modeles %}
+    {% include "voiture_boite/partials/liens_modeles.html" with modeles=modeles_lies titre=titre_modeles %}
+    {% trans "Moteurs associés à cette boîte" as titre_moteurs %}
+    {% include "voiture_boite/partials/liens_moteurs.html" with moteurs=moteurs_lies titre=titre_moteurs %}
+
     <!-- Historique des interventions (suit la boîte, même après un remplacement) -->
     <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
         <h2 class="text-lg font-semibold mb-4">{% trans "Historique des interventions" %}</h2>

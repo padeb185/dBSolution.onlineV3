@@ -23,6 +23,7 @@ from functools import lru_cache
 
 from voiture.voiture_modele.data.modeles import MODELES
 from voiture.voiture_moteur.data.moteurs import MOTEURS
+from voiture.voiture_boite.data.references import REFERENCES, raffiner
 
 # ---------------------------------------------------------------------------
 # Familles de marques
@@ -606,28 +607,66 @@ def _anciens(marque, d, annee, texte, modele, ch, types):
     return None
 
 
+def _boites_detaillees(marque, d):
+    """[((fabricant, nom) final, nom générique d'origine), ...] pour une ligne de MODELES (sans clé « boites »)."""
+    idx = _index_moteurs()
+    eng = [idx[k] for m, c in d.get("moteurs", []) if (k := (m.casefold(), c.casefold())) in idx]
+    annee = d.get("annee_debut") or (d.get("annee_fin") - 4 if d.get("annee_fin") else 2010)
+    vus, res = set(), []
+    for nom in _regles(marque, d, eng):
+        cible = raffiner(marque, d, eng, nom, annee) or (marque, nom)   # référence réelle si documentée
+        if cible not in vus:
+            vus.add(cible)
+            res.append((cible, nom))
+    return res
+
+
 def boites_de(marque, d):
     """[(fabricant, nom_du_type), ...] pour une ligne de MODELES."""
     if d.get("boites"):
         return [tuple(x) for x in d["boites"]]
+    return [cible for cible, _ in _boites_detaillees(marque, d)]
+
+
+def boites_generiques_de(marque, d):
+    """Boîtes génériques (avant remplacement par les références réelles) d'une ligne de MODELES."""
+    if d.get("boites"):
+        return []
     idx = _index_moteurs()
     eng = [idx[k] for m, c in d.get("moteurs", []) if (k := (m.casefold(), c.casefold())) in idx]
-    vus, res = set(), []
-    for nom in _regles(marque, d, eng):
-        if nom not in vus:
-            vus.add(nom)
-            res.append((marque, nom))
-    return res
+    return [(marque, nom) for nom in dict.fromkeys(_regles(marque, d, eng))]
+
+
+@lru_cache(maxsize=1)
+def noms_referentiel():
+    """{(fabricant, nom) en minuscules} de toutes les boîtes produites par le référentiel (génériques d'origine
+    + références réelles + catalogue saisi) : seuls les liens vers CES boîtes sont recalculés par populate_voitures."""
+    from voiture.voiture_boite.data.boites import BOITES
+    noms = {(f.casefold(), b["nom_du_type"].casefold()) for f, L in BOITES.items() for b in L}
+    for marque, L in MODELES.items():
+        for d in L:
+            for f, n in boites_generiques_de(marque, d) + boites_de(marque, d):
+                noms.add((f.casefold(), n.casefold()))
+    return frozenset(noms)
 
 
 def _construire():
     cat = {}
     for marque, L in MODELES.items():
         for d in L:
-            for fab, nom in boites_de(marque, d):
-                if (fab, nom) in NOMS_CONNUS or d.get("boites"):
+            if d.get("boites"):
+                continue
+            for (fab, nom), generique in _boites_detaillees(marque, d):
+                if (fab, nom) in NOMS_CONNUS:
                     continue
-                cat.setdefault(fab, {}).setdefault(nom, {"nom_du_type": nom, **specs(fab, nom)})
+                if (fab, nom) in REFERENCES:   # référence réelle : base = boîte générique remplacée, complétée
+                    ref = REFERENCES[(fab, nom)]
+                    rem = ref["remarques"] + ("" if "quantite_huile_l" in ref else
+                                              " ; quantité d'huile et intervalle indicatifs")
+                    cat.setdefault(fab, {}).setdefault(nom, {**specs(marque, generique), **ref, "remarques": rem,
+                                                             "nom_du_type": nom})
+                else:
+                    cat.setdefault(fab, {}).setdefault(nom, {"nom_du_type": nom, **specs(fab, nom)})
     return {f: sorted(v.values(), key=lambda b: b["nom_du_type"].casefold()) for f, v in sorted(cat.items())}
 
 

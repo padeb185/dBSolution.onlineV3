@@ -34,6 +34,15 @@ class VoitureBoite(models.Model):
         blank=True
     )
 
+    # Moteurs avec lesquels cette boîte est montée (déduit des modèles du référentiel :
+    # commande lier_boites_moteurs, appelée aussi par populate_voitures ; modifiable à la main)
+    voitures_moteurs = models.ManyToManyField(
+        "voiture_moteur.MoteurVoiture",
+        related_name="boites_compatibles",
+        blank=True,
+        verbose_name=_("Moteurs associés"),
+    )
+
     # Informations générales
     fabricant = models.CharField(max_length=30, null=True, blank=True)
     nom_du_type = models.CharField(max_length=100, help_text="PDK, DSG ?", null=True, blank=True)

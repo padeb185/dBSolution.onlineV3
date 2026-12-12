@@ -14,7 +14,8 @@ Exemples :
 
 Les moteurs doivent exister dans le tenant (create_moteur) pour être liés ;
 sinon ils sont signalés et le modèle est créé sans lien.
-Idem pour les boîtes de vitesses (create_boite_vitesse, données voiture_boite/data/boites_auto.py)
+Idem pour les boîtes de vitesses (create_boite_vitesse, données voiture_boite/data/boites_auto.py) ;
+les boîtes sont ensuite associées aux moteurs des mêmes modèles (voiture_boite/liens.py)
 et les embrayages (create_embrayage, données voiture_embrayage/data/embrayages_auto.py).
 """
 from django.core.exceptions import ValidationError
@@ -109,6 +110,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] marques +{stats['marques']} | modèles +{stats['crees']} "
                 f"/ maj {stats['maj']} | liens moteurs +{stats['liens']} | liens boîtes +{stats['liens_boites']} "
+                f"(-{stats['liens_boites_retires']} obsolètes) | liens boîtes↔moteurs +{stats['liens_boites_moteurs']} "
                 f"| liens embrayages +{stats['liens_embrayages']} "
                 f"| erreurs {stats['erreurs']}"
             ))
@@ -131,7 +133,7 @@ class Command(BaseCommand):
 
     def _peupler(self, tenant, marques, modeles, lier_moteurs, lier_boites=True, lier_embrayages=True):
         st = {"marques": 0, "crees": 0, "maj": 0, "liens": 0, "erreurs": 0, "moteurs_absents": set(),
-              "liens_boites": 0, "boites_absentes": set(), "liens_embrayages": 0, "embrayages_absents": set()}
+              "liens_boites": 0, "liens_boites_retires": 0, "liens_boites_moteurs": 0, "boites_absentes": set(), "liens_embrayages": 0, "embrayages_absents": set()}
         boites = self._index_boites() if lier_boites else None
         embs = self._index_embrayages() if lier_embrayages else None
 
@@ -166,6 +168,18 @@ class Command(BaseCommand):
             Lien.objects.bulk_create(
                 [Lien(voitureboite_id=b, voituremodele_id=m) for b, m in boites["nouveaux"]],
                 batch_size=2000, ignore_conflicts=True)
+        if boites is not None and boites["obsoletes"]:
+            Lien = VoitureBoite.voitures_modeles.through
+            par_boite = {}
+            for b, m in boites["obsoletes"]:
+                par_boite.setdefault(b, []).append(m)
+            for b, mods in par_boite.items():
+                Lien.objects.filter(voitureboite_id=b, voituremodele_id__in=mods).delete()
+            st["liens_boites_retires"] = len(boites["obsoletes"])
+        if boites is not None:
+            # boîte ↔ moteur, d'après les modèles (moteurs et boîtes de chaque ligne)
+            from voiture.voiture_boite.liens import lier_boites_moteurs
+            st["liens_boites_moteurs"] = lier_boites_moteurs()
         if embs is not None and embs["nouveaux"]:
             Lien = VoitureEmbrayage.voitures_modeles.through
             Lien.objects.bulk_create(
@@ -198,28 +212,43 @@ class Command(BaseCommand):
 
     @staticmethod
     def _index_boites():
-        """Boîtes « catalogue » (non liées à un exemplaire) du tenant + liens modèle → boîte existants."""
-        index = {}
+        """Boîtes « catalogue » (non liées à un exemplaire) du tenant + liens modèle → boîte existants.
+        « referentiel » : boîtes produites par le référentiel (génériques et références réelles), dont les liens
+        devenus obsolètes sont retirés (ex. « BVA 8 rapports » remplacée par « ZF 8HP »)."""
+        from voiture.voiture_boite.data.boites_auto import noms_referentiel
+        noms = noms_referentiel()
+        index, referentiel = {}, set()
         for b in (VoitureBoite.objects.filter(voitures_exemplaires__isnull=True)
                   .order_by("-date_creation").only("pk", "fabricant", "nom_du_type")):
-            index[((b.fabricant or "").casefold(), (b.nom_du_type or "").casefold())] = b.pk  # le plus ancien gagne
+            cle = ((b.fabricant or "").casefold(), (b.nom_du_type or "").casefold())
+            index[cle] = b.pk  # le plus ancien gagne
+            if cle in noms:
+                referentiel.add(b.pk)
         Lien = VoitureBoite.voitures_modeles.through
         existants = set(Lien.objects.values_list("voitureboite_id", "voituremodele_id"))
-        return {"index": index, "existants": existants, "nouveaux": []}
+        return {"index": index, "existants": existants, "nouveaux": [], "referentiel": referentiel,
+                "obsoletes": []}
 
     @staticmethod
     def _lier_boites(boites, nom_marque, d, obj, st):
         if obj is None:
             return
+        voulues = set()
         for fabricant, nom in boites_de(nom_marque, d):
             pk = boites["index"].get((fabricant.casefold(), nom.casefold()))
             if pk is None:
                 st["boites_absentes"].add(f"{fabricant} {nom}")
                 continue
+            voulues.add(pk)
             if (pk, obj.pk) not in boites["existants"]:
                 boites["existants"].add((pk, obj.pk))
                 boites["nouveaux"].append((pk, obj.pk))
                 st["liens_boites"] += 1
+        if voulues:   # retire les boîtes du référentiel qui ne correspondent plus à cette ligne
+            for pk in boites["referentiel"] - voulues:
+                if (pk, obj.pk) in boites["existants"]:
+                    boites["existants"].discard((pk, obj.pk))
+                    boites["obsoletes"].append((pk, obj.pk))
 
     def _modele(self, tenant, marque, d, st, lier_moteurs):
         qs = VoitureModele.objects.filter(voiture_marque=marque, nom_modele__iexact=d["modele"])
