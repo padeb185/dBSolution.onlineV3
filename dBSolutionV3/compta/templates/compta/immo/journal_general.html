@@ -5,7 +5,7 @@
 <div class="p-6">
 {% trans "Journal général (débit / crédit)" as titre %}
 {% include "compta/immo/_nav.html" %}
-{% if plan %}<div class="mb-4 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">{% blocktrans with plan=plan.nom conseil=plan.conseil %}Comptabilisation selon le pays de la société : comptes présentés dans le plan {{ plan }}. L'export CSV indique aussi le compte interne (PCMN). Correspondance à valider par votre {{ conseil }}.{% endblocktrans %}{% if plan.code == "PCG" %} {% trans "L'export FEC (Fichier des Écritures Comptables) est à contrôler par l'expert-comptable avant toute remise à l'administration." %}{% endif %}</div>{% endif %}
+{% if plan %}<div class="mb-4 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-900">{% blocktrans with plan=plan.nom conseil=plan.conseil %}Comptabilisation selon le pays de la société : comptes présentés dans le plan {{ plan }}. L'export CSV indique aussi le compte interne (PCMN). Correspondance à valider par votre {{ conseil }}.{% endblocktrans %}{% if plan.code == "PCG" %} {% trans "L'export FEC (Fichier des Écritures Comptables) est à contrôler par l'expert-comptable avant toute remise à l'administration." %}{% endif %}{% if plan.code == "GBS_NL" %} {% trans "L'export XAF (XML Auditfile Financieel 3.2) porte sur toute l'année : à contrôler par le boekhouder ou l'accountant avant toute remise à la Belastingdienst." %}{% endif %}</div>{% endif %}
 
 <form method="get" class="bg-white shadow rounded p-4 mb-4">
     <div class="flex flex-wrap items-end gap-3 mb-3">
@@ -18,6 +18,7 @@
         <button class="bg-blue-700 text-white px-4 py-2 rounded font-semibold">{% trans "Afficher" %}</button>
         <a href="?{{ query }}&export=csv" class="bg-green-700 text-white px-4 py-2 rounded font-semibold">{% trans "Exporter (CSV)" %}</a>
         {% if plan.code == "PCG" %}<a href="?{{ query }}&export=fec" class="bg-gray-700 text-white px-4 py-2 rounded font-semibold" title="{% trans 'Fichier des Écritures Comptables (art. A47 A-1 du LPF), comptes PCG' %}">{% trans "Export FEC" %}</a>{% endif %}
+        {% if plan.code == "GBS_NL" %}<a href="?{{ query }}&export=xaf" class="bg-gray-700 text-white px-4 py-2 rounded font-semibold" title="{% trans 'XML Auditfile Financieel 3.2 de toute l’année (grootboekschema NL)' %}">{% trans "Export XAF" %}</a>{% endif %}
     </div>
     <div class="flex flex-wrap gap-4 text-sm">
         {% for code, label in sources.items %}

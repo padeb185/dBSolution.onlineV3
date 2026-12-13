@@ -1055,68 +1055,7 @@
     </h2>
 </div>
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-
-    {% if modules.energie %}
-    <!-- Cartes carburant / recharge : gestion, données par mois / par an et statistiques -->
-    <a href="{% url 'fuel:cartes_liste' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Cartes carburant / recharge" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Fournisseurs, paiement instantané ou relevés, comptabilité" %}</p>
-        </div>
-        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
-
-    {% if modules.energie %}
-    <!-- Utiliser une carte carburant / recharge (conducteurs) -->
-    <a href="{% url 'fuel:mes_cartes' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Mes cartes carburant / recharge" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Utiliser une carte : plein, recharge ou AdBlue" %}</p>
-        </div>
-        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Mes cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
-    </a>{% endif %}
-
-    {% if modules.vtc %}
-    <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
-    <a href="{% url 'vtc:accueil' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Espace VTC" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité" %}</p>
-        </div>
-        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
-
-    <!-- Licence du logiciel : prix, paiement (Stripe), factures -->
-    <a href="{% url 'licence:page' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Licence" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Prix, paiement et factures du logiciel" %}</p>
-        </div>
-        <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Licence' %}" class="w-[60px] h-[60px]">
-    </a>
-
-    <!-- Statistiques des mécaniciens : tous + détail par mécanicien -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/maindoeuvre/statistiques/"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">
-                {% trans "Statistiques mécaniciens" %}
-            </h2>
-            <p class="text-gray-600 text-sm">
-                {% trans "Tous les mécaniciens et détail par mécanicien" %}
-            </p>
-        </div>
-        <img src="{% static 'icons/stats.png' %}"
-             alt="{% trans 'Statistiques mécaniciens' %}"
-             class="w-[60px] h-[60px]">
-    </a>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8" data-tri-alpha>
 
     {% if modules.assurances %}
     <!-- Assurances -->
@@ -1132,6 +1071,18 @@
         <img src="{% static 'icons/assurance-voiture.png' %}"
              alt="{% trans 'Assurance' %}"
              class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+    {% if modules.energie %}
+    <!-- Cartes carburant / recharge : gestion, données par mois / par an et statistiques -->
+    <a href="{% url 'fuel:cartes_liste' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Cartes carburant / recharge" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Fournisseurs, paiement instantané ou relevés, comptabilité" %}</p>
+        </div>
+        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
     </a>
     {% endif %}
 
@@ -1184,6 +1135,18 @@
              class="w-[60px] h-[60px] mr-[10px]">
     </a>
 
+    {% if modules.vtc %}
+    <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
+    <a href="{% url 'vtc:accueil' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Espace VTC" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité" %}</p>
+        </div>
+        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
      {% if request.user.is_superuser or request.user.role == "direction" or request.user.role == "chef_mecanicien" or request.user.role == "chef_atelier" or request.user.role == "comptable" %}
     {% if modules.facturation %}
     <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/facture/"
@@ -1219,6 +1182,16 @@
         {% include "voiture_exemplaire/finances/_icone.html" with classe="w-[60px] h-[60px]" %}
     </a>
     {% endif %}
+
+    <!-- Licence du logiciel : prix, paiement (Stripe), factures -->
+    <a href="{% url 'licence:page' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Licence" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Prix, paiement et factures du logiciel" %}</p>
+        </div>
+        <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Licence' %}" class="w-[60px] h-[60px]">
+    </a>
 
     <!-- Liste utilisateurs -->
     <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/admin/utilisateurs/"
@@ -1258,6 +1231,17 @@
              class="w-[60px] h-[60px]">
     </a>
     {% endif %}
+
+    {% if modules.energie %}
+    <!-- Utiliser une carte carburant / recharge (conducteurs) -->
+    <a href="{% url 'fuel:mes_cartes' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Mes cartes carburant / recharge" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Utiliser une carte : plein, recharge ou AdBlue" %}</p>
+        </div>
+        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Mes cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
+    </a>{% endif %}
 
     {% if modules.paie %}
     <!-- Paies mensuelles -->
@@ -1341,6 +1325,22 @@
         <img src="{% static 'icons/reversements_proprietaires.png' %}" alt="{% trans 'Reversements aux propriétaires' %}" class="w-[60px] h-[60px]">
     </a>
     {% endif %}
+
+    <!-- Statistiques des mécaniciens : tous + détail par mécanicien -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/maindoeuvre/statistiques/"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">
+                {% trans "Statistiques mécaniciens" %}
+            </h2>
+            <p class="text-gray-600 text-sm">
+                {% trans "Tous les mécaniciens et détail par mécanicien" %}
+            </p>
+        </div>
+        <img src="{% static 'icons/stats.png' %}"
+             alt="{% trans 'Statistiques mécaniciens' %}"
+             class="w-[60px] h-[60px]">
+    </a>
 
 </div>
 
@@ -1445,4 +1445,13 @@
 
 {% endif %}
 
+<script>
+// Cartes Direction : ordre alphabétique selon la langue affichée (le gabarit est déjà trié en français)
+document.querySelectorAll("[data-tri-alpha]").forEach(function (grille) {
+    var tri = new Intl.Collator(document.documentElement.lang || "{{ LANGUAGE_CODE }}", {sensitivity: "base"});
+    var titre = function (el) { var h = el.querySelector("h2"); return h ? h.textContent.trim() : ""; };
+    Array.from(grille.children).sort(function (a, b) { return tri.compare(titre(a), titre(b)); })
+        .forEach(function (el) { grille.appendChild(el); });
+});
+</script>
 {% endblock %}

@@ -80,8 +80,11 @@ REGLES = {
                        "catalogue par mois selon le CO2.")]},
     "MT": {"mode": "forfait", "tva": _uniforme(0), "impot": "prorata", "notes": []},
     "NL": {"mode": "prorata", "tva": _uniforme(100), "impot": "prorata",
-           "notes": [_("Pays-Bas : TVA récupérable puis corrigée pour l'usage privé (forfait de 2,7 % du prix catalogue) ; "
-                       "avantage en nature (bijtelling) de 22 %, réduit pour les électriques.")]},
+           "notes": [_("Pays-Bas : TVA récupérable puis corrigée pour l'usage privé dans la dernière déclaration de l'année "
+                       "(rubriek 1d : forfait de 2,7 % du prix catalogue btw et bpm compris, 1,5 % à partir de la 5e année "
+                       "suivant la mise en service) ; avantage en nature (bijtelling) de 22 % du prix catalogue, électrique "
+                       "18 % jusqu'à 30 000 € pour une 1re immatriculation en 2026 (20 % en 2027), figé 60 mois ; pas de "
+                       "bijtelling à 500 km privés par an au plus.")]},
     "PL": {"mode": "forfait", "tva": _uniforme(50), "impot": "prorata",
            "notes": [_("Usage exclusivement professionnel : TVA récupérable à 100 %.")]},
     "PT": {"mode": "forfait", "tva": _t(0, 0, 0, 0, 50, 50, 50, 100), "tva_ve": _t(100, 100, 0, 0, 50, 50, 50, 100),

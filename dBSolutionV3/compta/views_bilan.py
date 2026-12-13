@@ -44,6 +44,7 @@ def _contexte_bilan(request, annee):
     pays = pays_societe(societe)
     impots = None
     impots_uk = None
+    impots_pays_bas = autos_pays_bas = None
     if pays == "DE":
         # Jahresabschluss allemand : Bilanz § 266 HGB, GuV § 275 al. 2 (ou § 276 pour le schéma abrégé)
         from .bilan_hgb import detail_resultat_hgb, presentation_hgb
@@ -57,6 +58,16 @@ def _contexte_bilan(request, annee):
         detail = detail_resultat_gb(n, n1, pays)
         norme = "UKGAAP"
         impots_uk = impots_gb(n)
+    elif pays == "NL":
+        # Pays-Bas : jaarrekening titel 9 boek 2 BW (W&V categoriaal), vennootschapsbelasting estimée,
+        # voitures de société (bijtelling, btw privégebruik)
+        from .auto_nl import voitures_societe
+        from .bilan_nl import detail_resultat_nl, impots_nl as calcul_impots_nl, presentation_nl
+        actif, passif, resultats = presentation_nl(n, n1, schema)
+        detail = detail_resultat_nl(n, n1, pays)
+        norme = "NLGAAP"
+        impots_pays_bas = calcul_impots_nl(n)
+        autos_pays_bas = voitures_societe(societe, annee)
     elif pays == "US":
         # US GAAP : Balance Sheet classé et Income Statement multi-step, impôts fédéral + État estimés
         from core.pays import etat_societe
@@ -71,6 +82,7 @@ def _contexte_bilan(request, annee):
         norme = "BNB"
     return {
         "norme": norme, "pays": pays, "impots_us": impots, "impots_gb": impots_uk,
+        "impots_nl": impots_pays_bas, "autos_nl": autos_pays_bas,
         "schema": schema, "schemas": BilanReference.Schema.choices,
         "schema_libelle": BilanReference.Schema(schema).label,
         "reference": n.get("reference"), "source": n.get("source"),

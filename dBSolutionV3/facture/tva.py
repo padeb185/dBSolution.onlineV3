@@ -593,6 +593,17 @@ class CalculTVA:
 
         cases = (modele or {}).get("cases", {})
 
+        # Pays-Bas : btw privégebruik des voitures de société (forfait 2,7 % / 1,5 % de la catalogusprijs),
+        # déclarée une fois par an dans la dernière aangifte de l'année, rubriek 1d (compta.auto_nl)
+        if pays == "NL" and self.fin and self.fin.month == 12 and self.fin.day == 31:
+            from compta.auto_nl import btw_privegebruik_total
+            prive = arrondi(btw_privegebruik_total(self.societe, self.fin.year))
+            if prive:
+                lignes.append({"grille": "1d", "libelle": _("Privégebruik (auto's van de zaak, forfait)"),
+                               "montant": prive})
+                due += prive
+                solde += prive
+
         def ajouter(cle, libelle_generique, montant):
             case = cases.get(cle)
             if modele and cle in cases and case is None:

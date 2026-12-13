@@ -331,6 +331,16 @@ def journal_general(request):
         response["Content-Disposition"] = f'attachment; filename="{nom_fichier(request.user.societe, cloture)}"'
         return response
 
+    if request.GET.get("export") == "xaf" and plan and plan["code"] == "GBS_NL":
+        # XML Auditfile Financieel 3.2 : exercice complet (année civile), toutes sources
+        from .xaf import contenu as contenu_xaf, nom_fichier as nom_xaf
+        E_annee = E if (not mois and not compte and len(choisies) == len(SOURCES)) else convertir_ecritures(
+            ecritures_societe(request.user.societe, date(annee, 1, 1), date(annee, 12, 31), list(SOURCES.keys())), pays)
+        response = HttpResponse(contenu_xaf(request.user.societe, E_annee, annee),
+                                content_type="application/xml; charset=utf-8")
+        response["Content-Disposition"] = f'attachment; filename="{nom_xaf(request.user.societe, annee)}"'
+        return response
+
     if request.GET.get("export") == "csv":
         nom = f"journal_general_{annee}{'-%02d' % mois if mois else ''}.csv"
         response = HttpResponse(content_type="text/csv; charset=utf-8")

@@ -1,0 +1,66 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "VENNOOTSCHAPSBELASTING – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Besloten vennootschap (bv) ou naamloze vennootschap (nv), exercice de 12 mois. Une eenmanszaak ou une vof ne paie pas la vennootschapsbelasting : le bénéfice est soumis à l'impôt sur le revenu des associés." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / barème" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">Resultaat voor belastingen</td><td></td><td class="n">{{ impots_nl.voor_belastingen|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Vennootschapsbelasting – première tranche" %}</td>
+                <td>{% blocktrans with t=impots_nl.taux_bas|floatformat:"-1" s=impots_nl.seuil|floatformat:"0g" %}{{ t }} % jusqu'à {{ s }} €{% endblocktrans %}</td>
+                <td class="n">{{ impots_nl.vpb_bas|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Vennootschapsbelasting – seconde tranche" %}</td>
+                <td>{% blocktrans with t=impots_nl.taux_haut|floatformat:"-1" s=impots_nl.seuil|floatformat:"0g" %}{{ t }} % au-delà de {{ s }} €{% endblocktrans %}</td>
+                <td class="n">{{ impots_nl.vpb_haut|floatformat:"2g" }}</td></tr>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_nl.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_nl.vpb|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Vennootschapsbelasting comptabilisée (grootboek 9500)" %}</td><td></td><td class="n">{{ impots_nl.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <p class="p-3 text-xs text-gray-500">{% trans "Taux 2026 appliqués à l'année civile, sans aftrekposten (kleinschaligheidsinvesteringsaftrek…), verliesverrekening ni innovatiebox. Source : Belastingdienst, « Veranderingen vennootschapsbelasting 2026 »." %}</p>
+</div>
+
+{% if autos_nl.lignes %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "AUTO'S VAN DE ZAAK – BIJTELLING ET BTW PRIVÉGEBRUIK" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Voitures de société des fiches de paie de l'exercice (valeur catalogue btw et bpm compris, date de 1re immatriculation, eigen bijdrage), au prorata des mois." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Travailleur" %}</th>
+            <th class="text-left">{% trans "Voiture" %}</th>
+            <th class="n">{% trans "Mois" %}</th>
+            <th class="text-left">{% trans "Bijtelling (taux)" %}</th>
+            <th class="n">{% trans "Bijtelling brute" %}</th>
+            <th class="n">{% trans "Eigen bijdrage" %}</th>
+            <th class="n">{% trans "Bijtelling nette" %}</th>
+            <th class="n">{% trans "Btw privégebruik (1d)" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for l in autos_nl.lignes %}
+            <tr class="niv-1">
+                <td class="lib">{{ l.travailleur }}</td>
+                <td>{{ l.carburant }} · {{ l.catalogusprijs|floatformat:"0g" }} €{% if l.det %} · DET {{ l.det|date:"m/Y" }}{% endif %}</td>
+                <td class="n">{{ l.mois }}</td>
+                <td>{% for taux, cap in l.regles %}{{ taux|floatformat:"-1" }} %{% if cap %} {% blocktrans with c=cap|floatformat:"0g" %}jusqu'à {{ c }} €, 22 % au-delà{% endblocktrans %}{% endif %}{% if not forloop.last %} / {% endif %}{% endfor %}
+                    {% if l.incomplet %}<span class="text-red-700">{% trans "à compléter (valeur catalogue ou date de 1re immatriculation)" %}</span>{% endif %}</td>
+                <td class="n">{{ l.bijtelling_bruto|floatformat:"2g" }}</td>
+                <td class="n">{{ l.eigen_bijdrage|floatformat:"2g" }}</td>
+                <td class="n">{{ l.bijtelling|floatformat:"2g" }}</td>
+                <td class="n">{{ l.btw_privegebruik|floatformat:"2g" }} <span class="text-gray-500">({{ l.taux_btw|floatformat:"-1" }} %)</span></td>
+            </tr>
+        {% endfor %}
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total" %}</td><td></td><td></td><td></td><td></td><td></td>
+                <td class="n">{{ autos_nl.total_bijtelling|floatformat:"2g" }}</td><td class="n">{{ autos_nl.total_btw|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <div class="p-3 text-xs text-gray-500 space-y-1">
+        <p>{% trans "Bijtelling : 22 % de la valeur catalogue ; voiture entièrement électrique : taux réduit jusqu'au plafond selon l'année de 1re immatriculation (2026 : 18 % jusqu'à 30 000 €, 2027 : 20 %, à partir de 2028 : 22 %), figé 60 mois. Pas de bijtelling si le travailleur prouve 500 km privés au plus par an. Source : Belastingdienst." %}</p>
+        <p>{% trans "Btw privégebruik : forfait de 2,7 % de la valeur catalogue par an (1,5 % à partir de la 5e année suivant la mise en service), à déclarer dans la dernière aangifte omzetbelasting de l'année, rubriek 1d. La correction ne peut dépasser la btw déduite sur la voiture. Source : beleidsbesluit BLKB 2012/639M." %}</p>
+    </div>
+</div>
+{% endif %}
