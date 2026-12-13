@@ -825,11 +825,15 @@ def liste_utilisateurs(request):
 
     tenant = request.user.societe
 
-    utilisateurs = (
+    from .blocage import blocage_temporaire, refus_blocage
+    utilisateurs = list(
         Utilisateur.objects.filter(societe=tenant)
         .exclude(is_superuser=True)
         .order_by("nom")
     )
+    for u in utilisateurs:
+        u.blocage_temporaire = blocage_temporaire(u)
+        u.peut_bloquer = refus_blocage(request.user, u) is None
 
     return render(
         request,

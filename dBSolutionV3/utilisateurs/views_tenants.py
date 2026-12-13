@@ -162,6 +162,10 @@ def tenant_detail(request, pk):
     filtre = request.GET.get("filtre") if request.GET.get("filtre") == "administrateurs" else ""
     if filtre:
         utilisateurs = utilisateurs.filter(is_superuser=True)
+    from .blocage import blocage_temporaire
+    utilisateurs = list(utilisateurs)
+    for u in utilisateurs:
+        u.blocage_temporaire = blocage_temporaire(u)
     return render(request, "utilisateurs/tenants/tenant_detail.html", {
         "societe": societe,
         "utilisateurs": utilisateurs,

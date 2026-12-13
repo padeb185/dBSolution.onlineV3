@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}Liste des utilisateurs{% endblock %}
+
+{% block content %}
+<div class="p-6">
+    <h1 class="text-3xl font-bold mb-6 text-left">{% trans "Liste des utilisateurs" %}</h1>
+
+    {% if utilisateurs %}
+        <div class="overflow-x-auto bg-white p-4 rounded shadow">
+            <table id="utilisateursTable" class="min-w-full table-auto border border-gray-200 text-left">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="px-4 py-2 border text-left">{% trans "Nom" %}</th>
+                        <th class="px-4 py-2 border text-left">{% trans "Prénom" %}</th>
+                        <th class="px-4 py-2 border text-left">{% trans "Email" %}</th>
+                        <th class="px-4 py-2 border text-left">{% trans "Rôle" %}</th>
+                        <th class="px-4 py-2 border text-left">{% trans "Téléphone" %}</th>
+                        <th class="px-4 py-2 border text-left">{% trans "IBAN" %}</th>
+                        {% if request.user.role == "direction" or request.user.is_superuser %}<th class="px-4 py-2 border text-left">{% trans "Mot de passe" %}</th>{% endif %}
+                        <th class="px-4 py-2 border text-left">{% trans "Profil" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in utilisateurs %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-2 border text-left"><a href="{% url 'utilisateurs:utilisateur_profil' u.pk %}" class="text-blue-700 font-semibold hover:underline">{{ u.nom }}</a>{% if not u.is_active %} <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700 text-xs">{% trans "Inactif" %}</span>{% endif %}</td>
+                        <td class="px-4 py-2 border text-left"><a href="{% url 'utilisateurs:utilisateur_profil' u.pk %}" class="text-blue-700 hover:underline">{{ u.prenom }}</a></td>
+                        <td class="px-4 py-2 border text-left">{{ u.email }}</td>
+                        <td class="px-4 py-2 border text-left">{{ u.get_role_display }}{% if u.est_instructeur and u.role != "instructeur" and u.role != "instructeur externe" %} <span class="ml-1 text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">{% trans "Instructeur" %}</span>{% endif %}</td>
+                        <td class="px-4 py-2 border text-left">{{ u.telephone }}</td>
+                        <td class="px-4 py-2 border text-left whitespace-nowrap">
+                            {% if u.numero_compte_bancaire %}
+                                <span class="font-mono">{{ u.iban_masque }}</span>
+                                {% if not u.iban_valide %}<span class="ml-1 px-2 py-0.5 rounded bg-red-100 text-red-800 text-xs font-semibold">{% trans "IBAN invalide" %}</span>{% endif %}
+                            {% else %}<span class="text-gray-400">—</span>{% endif %}
+                            <a href="{% url 'utilisateurs:modifier_iban' u.pk %}" class="ml-2 text-blue-700 text-sm hover:underline">{% trans "Modifier" %}</a>
+                        </td>
+                        {% if request.user.role == "direction" or request.user.is_superuser %}
+                        <td class="px-4 py-2 border text-left whitespace-nowrap">
+                            <form method="post" action="{% url 'utilisateurs:envoyer_reinitialisation' u.pk %}"
+                                  onsubmit="return confirm('{% trans "Envoyer un lien de réinitialisation du mot de passe à cet utilisateur ?" as q %}{{ q|escapejs }}');">
+                                {% csrf_token %}
+                                <button type="submit" class="text-blue-700 text-sm hover:underline">{% trans "Envoyer un lien de réinitialisation" %}</button>
+                            </form>
+                            <span class="text-xs text-gray-500">{{ u.email_entreprise|default:u.email }}</span>
+                        </td>
+                        {% endif %}
+                        <td class="px-4 py-2 border text-left whitespace-nowrap">
+                            <a href="{% url 'utilisateurs:utilisateur_profil' u.pk %}" class="text-blue-700 text-sm hover:underline">{% trans "Voir" %}</a>
+                            <span class="text-gray-300">|</span>
+                            <a href="{% url 'utilisateurs:utilisateur_modifier' u.pk %}" class="text-blue-700 text-sm font-semibold hover:underline">✏️ {% trans "Modifier" %}</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="bg-white p-4 rounded shadow">{% trans "Aucun utilisateur trouvé." %}</p>
+    {% endif %}
+
+    <a href="{% url 'utilisateurs:creer_utilisateur' %}"
+       class="mt-4 bg-blue-600 text-white px-4 py-2 rounded w-full text-center"
+       style="display:flex;align-items:center;justify-content:center;gap:0.6rem;">
+       <img src="{% static 'icons/utilisateur-ajouter.svg' %}" alt="" style="width:32px;height:32px;background:#fff;border-radius:9999px;padding:2px;">
+       {% trans "Créer un nouvel utilisateur" %}
+    </a>
+</div>
+
+<!-- DataTables JS & CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function() {
+    $('#utilisateursTable').DataTable({
+        "language": {
+            "search": "{% trans 'Rechercher :' %}",
+            "lengthMenu": "{% trans 'Afficher _MENU_ entrées' %}",
+            "zeroRecords": "{% trans 'Aucun résultat trouvé' %}",
+            "info": "{% trans 'Affichage de _START_ à _END_ sur _TOTAL_ entrées' %}",
+            "infoEmpty": "{% trans 'Aucune entrée disponible' %}",
+            "infoFiltered": "{% trans '(filtré à partir de _MAX_ entrées totales)' %}"
+        },
+        "paging": true,
+        "ordering": true,
+        "order": [[0, "asc"]] // tri par nom par défaut
+    });
+});
+</script>
+{% endblock %}

@@ -8,9 +8,11 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
 
 from .forms import AdresseUtilisateurForm, UtilisateurProfilForm
 from .models import UserLog, Utilisateur
+from .blocage import blocage_temporaire, bloquer, debloquer, refus_blocage
 from .views_mon_compte import contexte_compte
 
 
@@ -45,6 +47,8 @@ def utilisateur_profil(request, pk):
     utilisateur = _utilisateur_gere(request, pk)
     contexte = contexte_compte(utilisateur)
     contexte["vue_direction"] = True
+    contexte["peut_bloquer"] = refus_blocage(request.user, utilisateur) is None
+    contexte["blocage_temporaire"] = blocage_temporaire(utilisateur)
     return render(request, "utilisateurs/mon_compte.html", contexte)
 
 
@@ -93,3 +97,34 @@ def utilisateur_modifier(request, pk):
         "form_adresse": form_adresse,
         "retour_tenant": retour_tenant,
     })
+
+
+@never_cache
+@login_required
+@require_POST
+def utilisateur_blocage(request, pk):
+    """Bloquer (action=bloquer, motif facultatif) ou débloquer (action=debloquer) un utilisateur."""
+    if not peut_gerer_utilisateurs(request.user):
+        return _refuser(request)
+    utilisateur = _utilisateur_gere(request, pk)
+    action = request.POST.get("action")
+    nom = f"{utilisateur.prenom} {utilisateur.nom}".strip() or utilisateur.email
+    if action == "bloquer":
+        erreur = bloquer(request.user, utilisateur, request.POST.get("motif", ""))
+        succes = _("%(nom)s est bloqué : connexion refusée et sessions fermées.") % {"nom": nom}
+    elif action == "debloquer":
+        erreur = debloquer(request.user, utilisateur)
+        succes = _("%(nom)s est débloqué.") % {"nom": nom}
+    else:
+        erreur, succes = _("Action inconnue."), ""
+    if erreur:
+        messages.error(request, erreur)
+    else:
+        messages.success(request, succes)
+
+    retour = request.POST.get("retour")
+    if retour == "tenant" and request.user.is_superuser and utilisateur.societe is not None:
+        return redirect("utilisateurs:tenant_detail", pk=utilisateur.societe.pk)
+    if retour == "liste":
+        return redirect("utilisateurs:liste_utilisateurs")
+    return redirect("utilisateurs:utilisateur_profil", pk=utilisateur.pk)

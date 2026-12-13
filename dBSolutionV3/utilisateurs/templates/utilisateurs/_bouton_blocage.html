@@ -1,0 +1,23 @@
+{% load i18n %}{# Bouton Bloquer / Débloquer. Variables : u (utilisateur), retour ("liste", "tenant" ou vide), temporaire (secondes), grand (bouton pleine largeur) #}
+{% trans "Bloquer cet utilisateur ? Il ne pourra plus se connecter et ses sessions en cours seront fermées." as q_bloquer %}
+{% trans "Motif (facultatif) :" as q_motif %}
+{% trans "Débloquer cet utilisateur ?" as q_debloquer %}
+<form method="post" action="{% url 'utilisateurs:utilisateur_blocage' u.pk %}" style="display:inline"
+      {% if u.bloque or temporaire %}onsubmit="return confirm('{{ q_debloquer|escapejs }}');"
+      {% else %}onsubmit="var m = prompt('{{ q_bloquer|escapejs }}\n\n{{ q_motif|escapejs }}', ''); if (m === null) return false; this.motif.value = m; return true;"{% endif %}>
+    {% csrf_token %}
+    <input type="hidden" name="retour" value="{{ retour|default:'' }}">
+    {% if u.bloque or temporaire %}
+        <input type="hidden" name="action" value="debloquer">
+        <button type="submit" class="{% if grand %}block w-full px-4 py-2 font-semibold mb-2{% else %}px-3 py-1 text-sm{% endif %} bg-green-600 hover:bg-green-700 text-white rounded"
+                title="{% if u.bloque %}{% trans 'Lever le blocage' %}{% else %}{% trans 'Lever le blocage temporaire (trop de tentatives de connexion)' %}{% endif %}">
+            🔓 {% trans "Débloquer" %}
+        </button>
+    {% else %}
+        <input type="hidden" name="action" value="bloquer">
+        <input type="hidden" name="motif" value="">
+        <button type="submit" class="{% if grand %}block w-full px-4 py-2 font-semibold mb-2{% else %}px-3 py-1 text-sm{% endif %} bg-orange-600 hover:bg-orange-700 text-white rounded">
+            🔒 {% trans "Bloquer" %}
+        </button>
+    {% endif %}
+</form>

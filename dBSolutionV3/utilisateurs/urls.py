@@ -83,6 +83,12 @@ urlpatterns = [
     ),
 
     path(
+        "admin/utilisateurs/<uuid:pk>/blocage/",
+        views_profil.utilisateur_blocage,
+        name="utilisateur_blocage",
+    ),
+
+    path(
         "admin/utilisateurs/<uuid:pk>/reinitialiser-mot-de-passe/",
         views_mot_de_passe.envoyer_lien_reinitialisation,
         name="envoyer_reinitialisation",

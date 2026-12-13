@@ -1,0 +1,2 @@
+{% load i18n %}{# Badge d'état. Variables : u, temporaire (secondes) #}
+{% if u.bloque %}<span class="px-2 py-0.5 rounded bg-red-100 text-red-800 text-xs font-semibold" title="{% if u.motif_blocage %}{{ u.motif_blocage }}{% endif %}{% if u.bloque_le %} – {{ u.bloque_le|date:'d/m/Y H:i' }}{% endif %}">🔒 {% trans "Bloqué" %}</span>{% elif temporaire %}<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-semibold" title="{% trans 'Trop de tentatives de connexion' %}">⏳ {% trans "Bloqué temporairement" %}</span>{% endif %}

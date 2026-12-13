@@ -94,6 +94,11 @@ def secondes_blocage(request, email=""):
     return max(restes)
 
 
+def secondes_blocage_compte(email):
+    """Secondes restantes du blocage temporaire d'un compte (trop de tentatives), 0 sinon."""
+    return _reste(_k("bloc_compte", email)) if email else 0
+
+
 def essais_totp_restants(email):
     return max(0, LIMITE_TOTP - (_cache().get(_k("totp", email)) or 0))
 

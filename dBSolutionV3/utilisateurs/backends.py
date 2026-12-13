@@ -6,6 +6,10 @@ from django_tenants.utils import get_public_schema_name, schema_context
 
 class PublicSchemaModelBackend(ModelBackend):
 
+    def user_can_authenticate(self, user):
+        """Compte désactivé ou bloqué (direction / administrateur) : ni connexion ni session."""
+        return super().user_can_authenticate(user) and not getattr(user, "bloque", False)
+
     def authenticate(
         self,
         request,

@@ -14,7 +14,7 @@
         <img src="{% static 'icons/equipe.png' %}" alt="" class="w-16 h-16">
         <div>
             <h1 class="text-2xl font-bold">{{ u.prenom }} {{ u.nom }}</h1>
-            <p class="text-gray-600">{{ role_display }} – {{ societe }}{% if not u.is_active %} – <span class="text-red-700 font-semibold">{% trans "Compte désactivé" %}</span>{% endif %}</p>
+            <p class="text-gray-600">{{ role_display }} – {{ societe }}{% if not u.is_active %} – <span class="text-red-700 font-semibold">{% trans "Compte désactivé" %}</span>{% endif %}{% if vue_direction %} {% include "utilisateurs/_badge_blocage.html" with u=u temporaire=blocage_temporaire %}{% endif %}</p>
         </div>
         {% if vue_direction %}
         <div class="ml-auto flex gap-2">
@@ -25,6 +25,16 @@
         </div>
         {% endif %}
     </div>
+
+    {% if vue_direction and u.bloque %}
+    <div class="mb-4 px-4 py-3 rounded border border-red-300 bg-red-50 text-red-800">
+        <strong>🔒 {% trans "Compte bloqué" %}</strong>
+        {% if u.bloque_le %} – {% blocktrans with date=u.bloque_le|date:"d/m/Y H:i" %}depuis le {{ date }}{% endblocktrans %}{% endif %}
+        {% if u.bloque_par %} – {% blocktrans with nom=u.bloque_par.prenom|add:" "|add:u.bloque_par.nom %}par {{ nom }}{% endblocktrans %}{% endif %}
+        {% if u.motif_blocage %}<div class="text-sm mt-1">{% trans "Motif :" %} {{ u.motif_blocage }}</div>{% endif %}
+        <div class="text-sm mt-1">{% trans "L'utilisateur ne peut plus se connecter. Son compte garde sa place dans la licence." %}</div>
+    </div>
+    {% endif %}
 
     {% if messages %}
         {% for message in messages %}
@@ -114,6 +124,7 @@
                 {% endif %}
             </p>
             {% if vue_direction %}
+            {% if peut_bloquer %}{% include "utilisateurs/_bouton_blocage.html" with u=u temporaire=blocage_temporaire grand=True %}{% endif %}
             <form method="post" action="{% url 'utilisateurs:envoyer_reinitialisation' u.pk %}"
                   onsubmit="return confirm('{% trans "Envoyer un lien de réinitialisation du mot de passe à cet utilisateur ?" as q %}{{ q|escapejs }}');">
                 {% csrf_token %}

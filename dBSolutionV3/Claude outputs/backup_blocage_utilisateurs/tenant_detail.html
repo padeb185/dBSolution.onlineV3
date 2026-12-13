@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load i18n static format_numbers %}
+
+{% block title %}{{ societe.nom }}{% endblock %}
+
+{% block content %}
+<br>
+<div class="max-w-5xl mx-auto">
+
+    <h1 class="text-2xl font-bold mb-2 flex items-center gap-4">
+        <img src="{% static 'icons/ingenieur-logiciel.png' %}" alt="" class="w-16 h-16">
+        <span>{{ societe.nom }}</span>
+    </h1>
+    <p class="text-gray-600 mb-6">
+        {% trans "Schéma" %} : <span class="font-mono">{{ societe.schema_name }}</span>
+        · <a href="/tenant/{{ societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/dashboard/" class="text-blue-700 hover:underline">/tenant/{{ societe.schema_name }}/</a>
+    </p>
+
+    {% include "partials/messages.html" %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-4">{% trans "Société" %}</h2>
+            <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <dt class="text-gray-600">{% trans "Directeur" %}</dt><dd>{{ societe.directeur }}</dd>
+                <dt class="text-gray-600">{% trans "Pays" %}</dt>
+                <dd>
+                    {{ societe.get_pays_display }} ({{ societe.pays }}){% if societe.etat %}, {{ societe.nom_etat }} ({{ societe.etat }}){% endif %} – {{ societe.nom_taxe }} {{ societe.taux_tva_normal }} %
+                    {% if societe.pays == "US" %}<span class="block text-xs text-gray-500">{% trans "Taux de l'État, hors taxes locales (comté, ville)." %}</span>{% endif %}
+                    {% with profil=societe.profil_pays %}{% if not profil.compta_native %}
+                    <span class="block text-xs text-amber-700">{% trans "Comptabilité et paie : modèle belge (PCMN, barèmes belges) – plan national non disponible." %}</span>
+                    {% endif %}{% endwith %}
+                </dd>
+                <dt class="text-gray-600">{% trans "Numéro de TVA" %}</dt><dd>{{ societe.numero_tva|format_tva }}</dd>
+                <dt class="text-gray-600">{% trans "Numéro de téléphone" %}</dt><dd>{{ societe.numero_tel|default:"—" }}</dd>
+                <dt class="text-gray-600">{% trans "IBAN" %}</dt><dd>{{ societe.iban|default:"—" }}</dd>
+                <dt class="text-gray-600">{% trans "Site internet" %}</dt><dd>{{ societe.site|default:"—" }}</dd>
+                <dt class="text-gray-600">{% trans "Adresse" %}</dt>
+                <dd>
+                    {% if societe.adresse %}
+                        {{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %}/{{ societe.adresse.boite }}{% endif %},
+                        {{ societe.adresse.code_postal }} {{ societe.adresse.ville }} ({{ societe.adresse.code_pays }})
+                    {% else %}—{% endif %}
+                </dd>
+            </dl>
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-4">{% trans "Tenant" %}</h2>
+            <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <dt class="text-gray-600">{% trans "Utilisateurs actifs / max" %}</dt>
+                <dd class="{% if not places_restantes %}text-red-700 font-semibold{% endif %}">{{ societe.nb_actifs }} / {{ societe.max_utilisateurs }}</dd>
+                <dt class="text-gray-600">{% trans "Période d'essai" %}</dt><dd>{{ societe.on_trial|yesno:_("Oui,Non") }}</dd>
+                <dt class="text-gray-600">{% trans "Modules" %}</dt>
+                <dd>{% if societe.modules is None %}{% trans "Tous les modules" %}{% else %}{{ modules_libelles|join:", "|default:_("Socle uniquement") }}{% endif %}</dd>
+                <dt class="text-gray-600">{% trans "Abonnement payé jusqu'au" %}</dt><dd>{{ societe.paid_until|date:"d/m/Y"|default:"—" }}</dd>
+                <dt class="text-gray-600">{% trans "Créé le" %}</dt><dd>{{ societe.created_on|date:"d/m/Y" }}</dd>
+                <dt class="text-gray-600">{% trans "Domaine(s)" %}</dt>
+                <dd class="font-mono">{% for d in domaines %}{{ d.domain }}{% if d.is_primary %} ★{% endif %}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Référentiel véhicules -->
+    {% if referentiel %}
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h2 class="text-lg font-semibold">{% trans "Référentiel véhicules" %}
+                {% if referentiel.en_cours %}<span class="ml-2 text-sm bg-yellow-100 text-yellow-800 px-2 py-1 rounded">{% trans "Chargement en cours…" %}</span>{% endif %}
+            </h2>
+            <form method="post" action="{% url 'utilisateurs:tenant_referentiel' societe.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold"
+                        {% if referentiel.en_cours %}disabled style="opacity:.5;cursor:not-allowed"{% endif %}>
+                    {% if referentiel.comptes and referentiel.comptes.modeles %}{% trans "Mettre à jour le référentiel" %}{% else %}{% trans "Charger le référentiel" %}{% endif %}
+                </button>
+            </form>
+        </div>
+        {% if referentiel.comptes %}
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4 text-center">
+            <div class="border rounded p-3"><p class="text-2xl font-bold">{{ referentiel.comptes.marques }}</p><p class="text-sm text-gray-600">{% trans "Marques" %}</p></div>
+            <div class="border rounded p-3"><p class="text-2xl font-bold">{{ referentiel.comptes.modeles }}</p><p class="text-sm text-gray-600">{% trans "Modèles" %}</p></div>
+            <div class="border rounded p-3"><p class="text-2xl font-bold">{{ referentiel.comptes.moteurs }}</p><p class="text-sm text-gray-600">{% trans "Moteurs" %}</p></div>
+            <div class="border rounded p-3"><p class="text-2xl font-bold">{{ referentiel.comptes.boites }}</p><p class="text-sm text-gray-600">{% trans "Boîtes de vitesses" %}</p></div>
+        </div>
+        {% endif %}
+        {% if referentiel.journal %}
+        <details {% if referentiel.en_cours %}open{% endif %}>
+            <summary class="cursor-pointer text-sm text-gray-700 font-semibold">{% trans "Journal du dernier chargement" %}</summary>
+            <pre class="mt-2 bg-gray-50 border rounded p-3 text-xs overflow-x-auto whitespace-pre-wrap">{% for l in referentiel.journal %}{{ l }}
+{% endfor %}</pre>
+        </details>
+        {% endif %}
+        {% if referentiel.en_cours %}<script>setTimeout(function () { location.reload(); }, 10000);</script>{% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Utilisateurs -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <div class="flex justify-between items-center mb-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <h2 id="utilisateurs" class="text-lg font-semibold scroll-mt-24">{% if filtre == "administrateurs" %}{% trans "Administrateurs" %}{% else %}{% trans "Utilisateurs" %}{% endif %}</h2>
+                <div class="flex text-sm rounded border overflow-hidden">
+                    <a href="{% url 'utilisateurs:tenant_detail' societe.pk %}#utilisateurs" class="px-3 py-1 {% if not filtre %}bg-blue-700 text-white{% else %}bg-white hover:bg-gray-100{% endif %}">{% trans "Tous" %}</a>
+                    <a href="{% url 'utilisateurs:tenant_detail' societe.pk %}?filtre=administrateurs#utilisateurs" class="px-3 py-1 border-l {% if filtre == 'administrateurs' %}bg-blue-700 text-white{% else %}bg-white hover:bg-gray-100{% endif %}">{% trans "Administrateurs" %}</a>
+                </div>
+            </div>
+            {% if places_restantes %}
+                <div class="flex flex-wrap gap-2">
+                    <a href="{% url 'utilisateurs:tenant_utilisateur_creer' societe.pk %}?admin=1"
+                       class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold">{% trans "+ Ajouter un administrateur" %}</a>
+                    <a href="{% url 'utilisateurs:tenant_utilisateur_creer' societe.pk %}"
+                       class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 font-semibold"
+                       style="display:inline-flex;align-items:center;gap:0.4rem;"><img src="{% static 'icons/utilisateur-ajouter.svg' %}" alt="" style="width:22px;height:22px;background:#fff;border-radius:9999px;padding:1px;">{% trans "+ Ajouter un utilisateur" %}</a>
+                </div>
+            {% else %}
+                <span class="text-sm text-red-700">{% trans "Limite d'utilisateurs atteinte" %}</span>
+            {% endif %}
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full table-auto border-collapse border border-gray-200">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-3 py-2 text-left">{% trans "Nom" %}</th>
+                        <th class="border px-3 py-2 text-left">{% trans "Email" %}</th>
+                        <th class="border px-3 py-2 text-left">{% trans "Rôle" %}</th>
+                        <th class="border px-3 py-2 text-left">{% trans "Statut" %}</th>
+                        <th class="border px-3 py-2 text-center">{% trans "Actions" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in utilisateurs %}
+                    <tr class="{% if not u.is_active %}text-gray-400{% endif %}">
+                        <td class="border px-3 py-2">{{ u.prenom }} {{ u.nom }}</td>
+                        <td class="border px-3 py-2">{{ u.email }}</td>
+                        <td class="border px-3 py-2">{{ u.get_role_display }}{% if u.is_superuser %} <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">{% trans "Administrateur" %}</span>{% endif %}</td>
+                        <td class="border px-3 py-2">{% if u.is_active %}{% trans "Actif" %}{% else %}{% trans "Désactivé" %}{% endif %}</td>
+                        <td class="border px-3 py-2 text-center">
+                          <div class="flex flex-wrap justify-center gap-2">
+                            <a href="{% url 'utilisateurs:utilisateur_modifier' u.pk %}?retour=tenant"
+                               class="bg-gray-600 hover:bg-gray-500 text-white px-3 py-1 rounded text-sm">{% trans "Modifier" %}</a>
+                            <form method="post" action="{% url 'utilisateurs:tenant_utilisateur_activer' societe.pk u.pk %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="{% if u.is_active %}bg-red-600 hover:bg-red-700{% else %}bg-green-600 hover:bg-green-700{% endif %} text-white px-3 py-1 rounded text-sm">
+                                    {% if u.is_active %}{% trans "Désactiver" %}{% else %}{% trans "Activer" %}{% endif %}
+                                </button>
+                            </form>
+                          </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="border px-3 py-2 text-gray-500">{% if filtre == "administrateurs" %}{% trans "Aucun administrateur pour ce tenant." %}{% else %}{% trans "Aucun utilisateur pour ce tenant." %}{% endif %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-10">
+        <a href="{% url 'monitoring:tenant' societe.pk %}"
+           class="block w-full bg-green-700 text-white px-4 py-3 rounded hover:bg-green-500 font-semibold text-center">
+            {% trans "Monitoring du tenant" %}
+        </a>
+        <a href="{% url 'utilisateurs:tenant_modifier' societe.pk %}"
+           class="block w-full bg-blue-700 text-white px-4 py-3 rounded hover:bg-blue-400 font-semibold text-center">
+            {% trans "Modifier le tenant" %}
+        </a>
+        <a href="{% url 'utilisateurs:tenants_liste' %}"
+           class="block w-full bg-gray-300 text-black px-4 py-3 rounded hover:bg-gray-400 font-semibold text-center">
+            {% trans "Retour à la liste des tenants" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

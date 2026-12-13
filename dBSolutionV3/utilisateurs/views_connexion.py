@@ -38,7 +38,7 @@ def verifier_identifiants(request):
     with schema_context(get_public_schema_name() or "public"):
         utilisateur = (
             Utilisateur.objects.filter(email__iexact=email).only(
-                "id", "email", "prenom", "email_entreprise", "password", "is_active", "totp_enabled", "totp_secret",
+                "id", "email", "prenom", "email_entreprise", "password", "is_active", "bloque", "totp_enabled", "totp_secret",
                 "societe_id"
             ).first()
         )
@@ -57,6 +57,9 @@ def verifier_identifiants(request):
 
     if not utilisateur.is_active:
         return JsonResponse({"ok": False, "totp": False, "message": _("Ce compte utilisateur est désactivé.")})
+    if utilisateur.bloque:
+        return JsonResponse({"ok": False, "totp": False, "message": _(
+            "Ce compte utilisateur est bloqué. Contactez la direction de votre société.")})
 
     sc.mot_de_passe_valide(email)
     totp = bool(utilisateur.totp_enabled and utilisateur.totp_secret)

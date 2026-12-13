@@ -133,11 +133,12 @@
                         <td class="border px-3 py-2">{{ u.prenom }} {{ u.nom }}</td>
                         <td class="border px-3 py-2">{{ u.email }}</td>
                         <td class="border px-3 py-2">{{ u.get_role_display }}{% if u.is_superuser %} <span class="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">{% trans "Administrateur" %}</span>{% endif %}</td>
-                        <td class="border px-3 py-2">{% if u.is_active %}{% trans "Actif" %}{% else %}{% trans "Désactivé" %}{% endif %}</td>
+                        <td class="border px-3 py-2">{% if u.is_active %}{% trans "Actif" %}{% else %}{% trans "Désactivé" %}{% endif %} {% include "utilisateurs/_badge_blocage.html" with u=u temporaire=u.blocage_temporaire %}{% if u.bloque and u.motif_blocage %}<div class="text-xs text-gray-500">{{ u.motif_blocage }}</div>{% endif %}</td>
                         <td class="border px-3 py-2 text-center">
                           <div class="flex flex-wrap justify-center gap-2">
                             <a href="{% url 'utilisateurs:utilisateur_modifier' u.pk %}?retour=tenant"
                                class="bg-gray-600 hover:bg-gray-500 text-white px-3 py-1 rounded text-sm">{% trans "Modifier" %}</a>
+                            {% if u.pk != request.user.pk %}{% include "utilisateurs/_bouton_blocage.html" with u=u retour="tenant" temporaire=u.blocage_temporaire %}{% endif %}
                             <form method="post" action="{% url 'utilisateurs:tenant_utilisateur_activer' societe.pk u.pk %}">
                                 {% csrf_token %}
                                 <button type="submit"

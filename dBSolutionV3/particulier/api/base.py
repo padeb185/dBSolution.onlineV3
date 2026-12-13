@@ -17,7 +17,8 @@ def schema_particuliers():
 
 
 def est_particulier(user):
-    return bool(user and user.is_authenticated and getattr(user, "role", None) == ROLE_PARTICULIER
+    return bool(user and user.is_authenticated and not getattr(user, "bloque", False)
+                and getattr(user, "role", None) == ROLE_PARTICULIER
                 and getattr(getattr(user, "societe", None), "schema_name", None) == schema_particuliers())
 
 

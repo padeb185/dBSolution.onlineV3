@@ -169,6 +169,14 @@ class Utilisateur(AbstractBaseUser, PermissionsMixin):
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=True)
 
+    # Blocage manuel par la direction ou un administrateur : connexion refusée et sessions en cours fermées.
+    # Contrairement à la désactivation, le compte garde sa place dans la licence du tenant.
+    bloque = models.BooleanField(default=False, verbose_name=_("Bloqué"))
+    bloque_le = models.DateTimeField(null=True, blank=True, editable=False, verbose_name=_("Bloqué le"))
+    bloque_par = models.ForeignKey("self", null=True, blank=True, editable=False, on_delete=models.SET_NULL,
+                                   related_name="+", verbose_name=_("Bloqué par"))
+    motif_blocage = models.CharField(max_length=255, blank=True, default="", verbose_name=_("Motif du blocage"))
+
     # TOTP
     totp_secret = models.CharField(max_length=50, blank=True, null=True, editable=False)
     totp_enabled = models.BooleanField(default=False)
