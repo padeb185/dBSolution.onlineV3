@@ -53,8 +53,11 @@
     <tbody>
     {% for jante in jantes %}
         <tr class="ligne-jante hover:bg-gray-50">
-            <td class="border px-4 py-2 font-semibold">{{ jante.get_fabricant_display }}</td>
-            <td class="border px-4 py-2">{{ jante.nom_modele|default:"-" }}</td>
+            <td class="border px-4 py-2">
+                <span class="font-semibold">{{ jante.marque_affichee }}</span>
+                {% if jante.marque_constructeur %}<span class="block text-xs text-gray-500">{{ jante.get_fabricant_display }}</span>{% endif %}
+            </td>
+            <td class="border px-4 py-2">{{ jante.modele_affiche|default:"-" }}</td>
             <td class="border px-4 py-2 whitespace-nowrap">{{ jante.dimension_av }}</td>
             <td class="border px-4 py-2 whitespace-nowrap">{{ jante.dimension_ar }}</td>
             <td class="border px-4 py-2 whitespace-nowrap">{{ jante.fixation|default:"-" }}</td>

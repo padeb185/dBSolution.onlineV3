@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Liste des jantes" %}{% endblock %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-6 flex items-center">
+    <img src="{% static 'icons/jante.png' %}" alt="{% trans 'Jantes' %}" class="w-16 h-16 mr-3">
+    {% trans "Liste des jantes" %}
+</h1>
+
+{% include "partials/messages.html" %}
+{% include "voiture_jantes/partials/styles.html" %}
+
+<div class="flex flex-wrap gap-2 mb-4">
+    <a href="{% url 'voiture_jantes:list' %}"
+       class="px-4 py-2 rounded font-semibold {% if vue == 'catalogue' %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Mon catalogue" %}</a>
+    <a href="{% url 'voiture_jantes:list' %}?vue=origine"
+       class="px-4 py-2 rounded font-semibold {% if vue == 'origine' %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Jantes d'origine (référentiel)" %}</a>
+    <a href="{% url 'voiture_jantes:ajouter_jante' %}"
+       class="px-4 py-2 rounded font-semibold bg-gray-200 hover:bg-gray-300">{% trans "Ajouter des jantes" %}</a>
+</div>
+
+<div class="bg-white shadow-md rounded-lg p-4 mb-4">
+    <form method="get" class="flex flex-wrap gap-3 items-center">
+        {% if vue == "origine" %}<input type="hidden" name="vue" value="origine">{% endif %}
+        <input id="recherche-jantes" type="text"
+               class="border rounded px-3 py-2 flex-1 min-w-[220px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+               placeholder="{% trans 'Rechercher (fabricant, modèle, 5x112, 57,1, 18, ET45, 205/55…)' %}">
+        <select name="matiere" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Toutes les matières" %}</option>
+            {% for f in familles %}<option value="{{ f }}" {% if f == famille %}selected{% endif %}>{{ f }}</option>{% endfor %}
+        </select>
+    </form>
+</div>
+
+<table id="jantes-table" class="min-w-full table-auto border-collapse border border-gray-200 bg-white">
+    <thead>
+        <tr class="bg-gray-100 text-left">
+            <th class="border px-4 py-2">{% trans "Fabricant" %}</th>
+            <th class="border px-4 py-2">{% trans "Modèle" %}</th>
+            <th class="border px-4 py-2">{% trans "Avant" %}</th>
+            <th class="border px-4 py-2">{% trans "Arrière" %}</th>
+            <th class="border px-4 py-2">{% trans "Fixation" %}</th>
+            <th class="border px-4 py-2">{% trans "Pneus d'origine" %}</th>
+            <th class="border px-4 py-2">{% trans "Matière" %}</th>
+            <th class="border px-4 py-2">{% trans "Type" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Modèles" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Véhicules" %}</th>
+            <th class="border px-4 py-2 text-center">{% trans "Info" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for jante in jantes %}
+        <tr class="ligne-jante hover:bg-gray-50">
+            <td class="border px-4 py-2 font-semibold">{{ jante.get_fabricant_display }}</td>
+            <td class="border px-4 py-2">{{ jante.nom_modele|default:"-" }}</td>
+            <td class="border px-4 py-2 whitespace-nowrap">{{ jante.dimension_av }}</td>
+            <td class="border px-4 py-2 whitespace-nowrap">{{ jante.dimension_ar }}</td>
+            <td class="border px-4 py-2 whitespace-nowrap">{{ jante.fixation|default:"-" }}</td>
+            <td class="border px-4 py-2 text-sm">{{ jante.pneu_av|default:"-" }}</td>
+            <td class="border px-4 py-2">{{ jante.get_matiere_display }}</td>
+            <td class="border px-4 py-2">
+                {% include "voiture_jantes/partials/badges.html" %}
+            </td>
+            <td class="border px-4 py-2 text-center">{{ jante.nb_modeles }}</td>
+            <td class="border px-4 py-2 text-center">{{ jante.nb_vehicules }}</td>
+            <td class="border px-4 py-2 text-center">
+                <a href="{% url 'voiture_jantes:jante_detail' jante.id %}"
+                   class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">{% trans "Info" %}</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="11" class="border px-4 py-6 text-center text-gray-500">{% trans "Aucune jante enregistrée." %}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const champ = document.getElementById("recherche-jantes");
+    if (!champ) return;
+    champ.addEventListener("input", function () {
+        const q = champ.value.trim().toLowerCase().replace(",", ".");
+        document.querySelectorAll(".ligne-jante").forEach(function (tr) {
+            const texte = tr.textContent.toLowerCase().replace(/,/g, ".");
+            tr.style.display = !q || texte.includes(q) ? "" : "none";
+        });
+    });
+});
+</script>
+{% endblock %}

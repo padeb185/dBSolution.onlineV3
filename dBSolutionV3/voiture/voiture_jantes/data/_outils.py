@@ -74,11 +74,17 @@ class G:
 
 
 RE_CH = re.compile(r"(\d{2,4})\s*$")
+# nombre isolé (pas une cylindrée « 1.6 », ni un modèle « e-208 », ni une capacité « 75 kWh » / « 94Ah »)
+RE_NOMBRE = re.compile(r"(?<![\d.,\-])(\d{2,4})(?![\d.,])(?!\s*(?:kWh|Ah))", re.I)
 
 
 def ch_variante(nom_variante):
+    """Puissance en ch : nombre final du nom ; sinon dernier nombre isolé (« 1.2 PureTech 130 EAT8 » → 130)."""
     m = RE_CH.search(nom_variante or "")
-    return int(m.group(1)) if m else None
+    if m:
+        return int(m.group(1))
+    nombres = RE_NOMBRE.findall(nom_variante or "")
+    return int(nombres[-1]) if nombres else None
 
 
 def taille_concerne(taille, nom_variante):

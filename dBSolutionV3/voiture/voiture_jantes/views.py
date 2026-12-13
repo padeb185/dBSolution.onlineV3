@@ -2,7 +2,7 @@ import uuid
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count, Q
+from django.db.models import Count, Min, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -16,7 +16,7 @@ from voiture.voiture_exemplaire.models import VoitureExemplaire
 from voiture.voiture_modele.models import VoitureModele
 
 from .forms import VoitureJanteForm
-from .models import FAMILLES_MATIERE, VoitureJante
+from .models import FAMILLES_MATIERE, FabricantJante, VoitureJante
 
 ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 
@@ -40,6 +40,26 @@ def _log(request, action, jante):
     UserLog.objects.create(utilisateur=request.user, action=f"{action} - {jante}")
 
 
+def affichage_marque(jante):
+    """Jante d'origine : marque de la voiture (annotation « marque_oem ») à la place du fabricant, et nom de modèle
+    sans cette marque en tête (« BMW Série 1 E87 » → « Série 1 E87 »)."""
+    marque = getattr(jante, "marque_oem", None) or ""
+    if jante.fabricant != FabricantJante.CONSTRUCTEUR_OEM:
+        marque = ""
+    modele = jante.nom_modele or ""
+    if marque and modele.casefold().startswith(marque.casefold() + " "):
+        modele = modele[len(marque) + 1:]
+    jante.marque_constructeur = marque
+    jante.marque_affichee = marque or jante.get_fabricant_display()
+    jante.modele_affiche = modele
+    return jante
+
+
+def cle_tri_jante(jante):
+    return (jante.marque_affichee.casefold(), jante.modele_affiche.casefold(),
+            jante.diametre_av or 0, jante.largeur_av or 0, jante.deport_av or 0)
+
+
 def libelle_modele(m):
     annees = f"{m.annee_debut or '?'}–{m.annee_fin or ''}"
     morceaux = [str(m.voiture_marque), m.nom_modele, m.generation or "", m.nom_variante or "", f"({annees})"]
@@ -61,10 +81,12 @@ def liste_jantes(request):
     jantes = _jantes_du_tenant(request).filter(referentiel=(vue == "origine")).annotate(
         nb_vehicules=Count("voitures_exemplaires", distinct=True),
         nb_modeles=Count("voitures_modeles", distinct=True),
+        marque_oem=Min("voitures_modeles__voiture_marque__nom_marque"),
     )
     famille = request.GET.get("matiere", "")
     if famille:
         jantes = jantes.filter(matiere__in=[k for k, v in FAMILLES_MATIERE.items() if str(v) == famille])
+    jantes = sorted((affichage_marque(j) for j in jantes), key=cle_tri_jante)
     return render(request, "voiture_jantes/list.html", {
         "jantes": jantes,
         "vue": vue,
