@@ -1,0 +1,28 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "IMPÔTS SUR LE RÉSULTAT – ESTIMATION (IRC, FONDS POUR L'EMPLOI, ICC)" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Société de capitaux (SA, SARL, SARL-S), exercice de 12 mois, établissement unique. Les entreprises individuelles et les sociétés de personnes ne paient pas l'IRC (abattement ICC de 40 000 €)." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / barème" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Résultat avant impôts sur le résultat" %}</td><td></td><td class="n">{{ impots_lu.avant_impots|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôt sur le revenu des collectivités (IRC)" %}</td>
+                <td>{% blocktrans with r=impots_lu.taux_reduit|floatformat:"0" b=impots_lu.seuil_bas|floatformat:"0g" f=impots_lu.forfait|floatformat:"0g" t=impots_lu.taux_tranche|floatformat:"0" h=impots_lu.seuil_haut|floatformat:"0g" n=impots_lu.taux_normal|floatformat:"0" %}{{ r }} % jusqu'à {{ b }} € ; {{ f }} € + {{ t }} % au-delà de {{ b }} € jusqu'à {{ h }} € ; {{ n }} % au-delà{% endblocktrans %}</td>
+                <td class="n">{{ impots_lu.irc|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Contribution au fonds pour l'emploi" %}</td>
+                <td>{% blocktrans with t=impots_lu.taux_fonds|floatformat:"0" %}{{ t }} % de l'IRC{% endblocktrans %}</td>
+                <td class="n">{{ impots_lu.fonds_emploi|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôt commercial communal (ICC)" %}</td>
+                <td>{% blocktrans with a=impots_lu.abattement|floatformat:"0g" c=impots_lu.taux_communal|floatformat:"0" t=impots_lu.taux_icc|floatformat:"2" %}(bénéfice − {{ a }} €) × 3 % × {{ c }} % = {{ t }} % (Luxembourg-Ville){% endblocktrans %}</td>
+                <td class="n">{{ impots_lu.icc|floatformat:"2g" }}</td></tr>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_lu.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_lu.total|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôts sur le résultat comptabilisés (poste 15)" %}</td><td></td><td class="n">{{ impots_lu.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <p class="p-3 text-xs text-gray-500">{% trans "Barèmes de l'année d'imposition 2026 appliqués au résultat comptable, sans ajustements fiscaux ni reports de pertes ; le taux communal de l'ICC dépend de la commune (225 % à Luxembourg-Ville, jusqu'à 350 % ailleurs). L'impôt sur la fortune (minimum) n'est pas calculé. Sources : Administration des contributions directes (tarif applicable aux collectivités, charge fiscale, calcul de l'impôt commercial)." %}</p>
+</div>

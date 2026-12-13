@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views, views_bilan as vb, views_immo as vim, views_instructeur as vi, views_import
+from . import views_independant as vind
 
 app_name = "compta"
 
@@ -29,6 +30,8 @@ urlpatterns = [
     path("salaires/versements/<uuid:pk>/supprimer/", vim.versement_supprimer, name="versement_supprimer"),
     path("journal/", vim.journal_general, name="journal_general"),
     path("bilan/", vb.bilan, name="bilan"),
+    path("independant/", vind.independant, name="independant"),
+    path("independant/pdf/", vind.independant_pdf, name="independant_pdf"),
     path("bilan/pdf/", vb.bilan_pdf, name="bilan_pdf"),
     path("creances-clients/", vb.creances_clients, name="creances_clients"),
     path("bilan/dernier/", vb.references_liste, name="references_liste"),

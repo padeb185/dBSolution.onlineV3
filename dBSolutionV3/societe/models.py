@@ -82,6 +82,21 @@ class Societe(TenantMixin):
         help_text=_("États-Unis uniquement : État d'établissement (sales tax, comptabilité)."),
     )
 
+    # Statut juridique : société (personne morale, comptabilité en partie double, bilan) ou indépendant
+    # (personne physique, Belgique : comptabilité simplifiée, art. III.85 CDE – compta/independant.py)
+    class Statut(models.TextChoices):
+        SOCIETE = "societe", _("Société (personne morale)")
+        INDEPENDANT = "independant", _("Indépendant (personne physique)")
+
+    statut = models.CharField(
+        _("Statut"),
+        max_length=12,
+        choices=Statut.choices,
+        default=Statut.SOCIETE,
+        help_text=_("Indépendant (personne physique, Belgique) : comptabilité simplifiée – journaux des achats, des "
+                    "ventes et financier, inventaire –, résultat de l'indépendant, cotisations sociales et IPP estimés."),
+    )
+
     # Modules activés (societe/modules.py) : vide (null) = tous les modules
     modules = models.JSONField(
         _("Modules activés"),
@@ -101,6 +116,13 @@ class Societe(TenantMixin):
             raise ValidationError({"etat": _("Choisissez l'État de la société (États-Unis).")})
         if self.pays != "US":
             self.etat = ""
+        if self.statut == self.Statut.INDEPENDANT and self.pays != "BE":
+            raise ValidationError({"statut": _("Le statut d'indépendant (comptabilité simplifiée) n'est disponible "
+                                               "que pour la Belgique.")})
+
+    @property
+    def est_independant(self):
+        return self.statut == self.Statut.INDEPENDANT
 
     def save(self, *args, **kwargs):
         if self.pays != "US":

@@ -701,6 +701,26 @@ FORMULAIRES_TVA = {
             "credit": ("5g", _("Totaal terug te vragen")),
         },
     },
+    # Luxembourg : déclaration TVA mensuelle / trimestrielle eCDF (TVA_DECM / TVA_DECT, formulaire AED) ;
+    # bases imposables 701 (17 %), 703 (14 %), 705 (8 %), 031 (3 % – appariement base / taxe déduit de l'ordre
+    # des cases du formulaire, à vérifier) ; TVA correspondante 702, 704, 706, 040.
+    "LU": {
+        "formulaire": _("Déclaration de TVA (eCDF – AED)"),
+        "total": ("012", _("Chiffre d'affaires global")),
+        "taux": {
+            17: ("701", _("Opérations imposables à 17 % – base (TVA : case 702)")),
+            14: ("703", _("Opérations imposables à 14 % – base (TVA : case 704)")),
+            8: ("705", _("Opérations imposables à 8 % – base (TVA : case 706)")),
+            3: ("031", _("Opérations imposables à 3 % – base (TVA : case 040, à vérifier)")),
+        },
+        "cases": {
+            "intra": ("423", _("Prestations de services à des assujettis d'autres États membres, non exonérées dans l'État du preneur")),
+            "due": ("103", _("Total de la taxe due")),
+            "deductible": ("104", _("Total de la taxe déductible")),
+            "a_payer": ("105", _("Excédent à payer")),
+            "credit": ("105", _("Excédent en faveur de l'assujetti")),
+        },
+    },
     "ES": {
         "formulaire": _("Modelo 303 (IVA)"),
         "taux": {

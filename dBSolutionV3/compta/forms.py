@@ -4,7 +4,7 @@ from django import forms
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from .models import COMPTES_CONTREPARTIE, CompteTresorerie, MouvementTresorerie
+from .models import COMPTES_CONTREPARTIE, CompteTresorerie, MouvementTresorerie, ParametresIndependant
 from .plans_comptables import code_plan, compte_interne, compte_national, plan_du_pays
 
 # Pays où la caisse et la banque suivent les règles GoBD (Kassenbuch / Bankbuch) :
@@ -98,7 +98,7 @@ class CompteTresorerieForm(_ComptesNationauxMixin, forms.ModelForm):
                 "Compte crédité par l'écriture d'ouverture (471000 compte d'attente, 101300 capital…).")
             self.fields["iban"].help_text = _("IBAN français : FR + 25 caractères (27 au total).")
         elif self.plan and self.plan.get("aide_tresorerie"):
-            # Italie, Grèce, Suisse, Pays-Bas : aide du plan national (plans_comptables.PLANS)
+            # Italie, Grèce, Suisse, Pays-Bas, Luxembourg : aide du plan national (plans_comptables.PLANS)
             self.fields["compte_pcmn"].help_text = self.plan["aide_tresorerie"]
         # GoBD : un compte qui contient des mouvements garde son ouverture et son numéro de compte
         self.ouverture_figee = bool(gobd(self.pays) and self.instance.pk and self.instance.mouvements.exists())
@@ -249,3 +249,49 @@ class VirementInterneForm(forms.Form):
 
 
 CHOIX_CONTREPARTIE = COMPTES_CONTREPARTIE
+
+
+class ParametresIndependantForm(forms.ModelForm):
+    """Paramètres de l'estimation sociale et fiscale de l'indépendant (une fiche par année de revenus)."""
+
+    class Meta:
+        model = ParametresIndependant
+        fields = ["debut_activite", "revenu_reference", "base_provisoire_volontaire", "cotisations_payees",
+                  "frais_gestion", "plci", "plci_sociale", "situation", "conjoint_revenus", "conjoints_66_ans",
+                  "enfants", "autres_revenus", "taux_communal", "va1", "va2", "va3", "va4", "va5"]
+        widgets = {"debut_activite": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
+
+    GROUPES = [
+        (_("Cotisations sociales"), ["debut_activite", "revenu_reference", "base_provisoire_volontaire",
+                                     "cotisations_payees", "frais_gestion", "plci", "plci_sociale"]),
+        (_("Situation familiale"), ["situation", "conjoint_revenus", "conjoints_66_ans", "enfants", "autres_revenus"]),
+        (_("Impôt"), ["taux_communal", "va1", "va2", "va3", "va4", "va5"]),
+    ]
+
+    def __init__(self, *args, annee=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if annee:
+            from .independant import dates_va
+            for i, d in enumerate(dates_va(annee), start=1):
+                if d:
+                    self.fields[f"va{i}"].label = f"{self.fields[f'va{i}'].label} ({d})"
+        for f in self.fields.values():
+            if isinstance(f.widget, (forms.NumberInput, forms.DateInput, forms.Select)):
+                f.widget.attrs.setdefault("class", "border rounded px-2 py-1 w-full")
+            if isinstance(f.widget, forms.NumberInput):
+                f.widget.attrs.setdefault("step", "0.01")
+
+    def groupes(self):
+        return [(titre, [self[n] for n in noms]) for titre, noms in self.GROUPES]
+
+    def clean_frais_gestion(self):
+        v = self.cleaned_data.get("frais_gestion")
+        if v is not None and not (Decimal("0") <= v <= Decimal("10")):
+            raise forms.ValidationError(_("Taux invalide."))
+        return v
+
+    def clean_taux_communal(self):
+        v = self.cleaned_data.get("taux_communal")
+        if v is not None and not (Decimal("0") <= v <= Decimal("15")):
+            raise forms.ValidationError(_("Taux invalide."))
+        return v

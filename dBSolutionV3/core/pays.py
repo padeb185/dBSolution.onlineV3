@@ -86,8 +86,9 @@ PROFILS = {
     },
 }
 
-# Italie, Grèce, Suisse, Pays-Bas : journal, balance, comptes de trésorerie et contreparties dans le plan national
-# (compta/plans_comptables.py) ; comptes annuels encore au schéma BNB, paie nationale non disponible.
+# Italie, Grèce, Suisse, Pays-Bas, Luxembourg : journal, balance, comptes de trésorerie et contreparties dans le plan
+# national (compta/plans_comptables.py) ; comptes annuels nationaux pour NL et LU (les autres : schéma BNB) ; paie
+# nationale non disponible.
 PROFILS.update({
     "IT": {
         "taxe_nom": _("IVA"),
@@ -120,10 +121,21 @@ PROFILS.update({
         "taxe_nom": _("Btw"),
         "plan_comptable": "GBS_NL",
         "plan_comptable_nom": _("Grootboekschema (4 chiffres, schéma décimal usuel)"),
-        "comptes_annuels": _("Schéma BNB (belge) – jaarrekening (Titel 9 Boek 2 BW) non disponible"),
+        "comptes_annuels": _("Jaarrekening (titel 9 boek 2 BW, W&V categoriaal), vennootschapsbelasting estimée, export XAF"),
         "compta_native": True,
         "paie_native": False,
-        "bilan_natif": False,
+        "bilan_natif": True,
+    },
+    # Luxembourg : PCN (RGD du 12 septembre 2019), déclaration TVA eCDF, bilan et compte de profits et pertes
+    # (loi modifiée du 19 décembre 2002), IRC + fonds pour l'emploi + ICC estimés, export FAIA 2.01.
+    "LU": {
+        "taxe_nom": _("TVA"),
+        "plan_comptable": "PCN",
+        "plan_comptable_nom": _("PCN – plan comptable normalisé luxembourgeois (RGD du 12 septembre 2019)"),
+        "comptes_annuels": _("Bilan et compte de profits et pertes (loi du 19 décembre 2002), IRC et ICC estimés, export FAIA"),
+        "compta_native": True,
+        "paie_native": False,
+        "bilan_natif": True,
     },
 })
 

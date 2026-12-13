@@ -85,6 +85,7 @@ def tenant_creer(request):
                 societe = Societe(
                     pays=d["code_pays"],
                     etat=d.get("etat") or "",
+                    statut=d.get("statut") or Societe.Statut.SOCIETE,
                     nom=d["nom"],
                     schema_name=d["schema_name"],
                     slug=d["slug"],

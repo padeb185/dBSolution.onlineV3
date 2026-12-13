@@ -326,6 +326,22 @@ def reglages_ingenieur_view(request, exemplaire_id):
     })
 
 
+def _derniere_pesee(geo):
+    """Dernière pesée disponible d'un réglage (après géométrie, sinon la plus récente)."""
+    if not geo:
+        return None
+    pesees = [p for _titre, p in geo.pesees_affichage if p]
+    return pesees[-1] if pesees else None
+
+
+def _nb_modifications(geos):
+    """Nombre de valeurs du dernier réglage qui diffèrent du réglage précédent."""
+    from .reglages import tableau_reglages
+    if len(geos) < 2:
+        return 0
+    return sum(1 for s in tableau_reglages(geos) for l in s["lignes"] if l["cellules"][-1]["change"])
+
+
 @login_required
 def reglages_ingenieur_pdf_view(request, exemplaire_id):
     """PDF « réglages ingénieur » : schéma du dernier réglage et comparaison de tous les réglages."""
@@ -344,6 +360,8 @@ def reglages_ingenieur_pdf_view(request, exemplaire_id):
         "numero_dernier": len(geos),
         "vue": vue_reglage(dernier) if dernier else None,
         "blocs": pages_reglages(geos),
+        "pesee_dernier": _derniere_pesee(dernier),
+        "nb_modifications": _nb_modifications(geos),
         "sous_titre": ngettext("%(n)s réglage enregistré", "%(n)s réglages enregistrés", len(geos)) % {"n": len(geos)},
         "societe": (dernier.tech_societe if dernier else None) or request.user.societe,
         "date_export": datetime.now(),
@@ -534,6 +552,8 @@ def geocourse_pdf_view(request, geo_id):
         id=geo_id,
     )
     rapport = geo.generer_rapport_remplacement()
+    from .reglages import vue_reglage
+    pesees = [(titre, p) for titre, p in geo.pesees_affichage if p]
 
     html_string = render_to_string(
         "geometrie_course/geocourse_detail_pdf.html",
@@ -541,7 +561,10 @@ def geocourse_pdf_view(request, geo_id):
             "geo": geo,
             "date_export": datetime.now(),
             "rapport": rapport,
-            "societe": tenant,
+            "societe": geo.tech_societe or tenant,
+            "vue": vue_reglage(geo),
+            "pesees": pesees,
+            "pesee_finale": pesees[-1][1] if pesees else None,
         },
         request=request,
     )

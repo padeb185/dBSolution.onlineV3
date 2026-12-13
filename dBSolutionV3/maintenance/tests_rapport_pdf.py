@@ -34,5 +34,5 @@ class RapportPdfTests(SimpleTestCase):
         for t in ("maintenance/pdf/_style.html", "maintenance/pdf/_entete.html", "maintenance/pdf/_signatures.html",
                   "maintenance/pdf/_vue_dessus.html", "maintenance/pdf/_graphique_cotes.html",
                   "geometrie/geometrie_detail_pdf.html", "metrologie_moteur/metrologie_detail_pdf.html",
-                  "geometrie_course/reglages_ingenieur_pdf.html"):
+                  "geometrie_course/reglages_ingenieur_pdf.html", "geometrie_course/geocourse_detail_pdf.html"):
             get_template(t)

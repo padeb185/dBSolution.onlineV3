@@ -341,6 +341,16 @@ def journal_general(request):
         response["Content-Disposition"] = f'attachment; filename="{nom_xaf(request.user.societe, annee)}"'
         return response
 
+    if request.GET.get("export") == "faia" and plan and plan["code"] == "PCN":
+        # FAIA 2.01 (Luxembourg) : exercice complet (année civile), toutes sources
+        from .faia import contenu as contenu_faia, nom_fichier as nom_faia
+        E_annee = E if (not mois and not compte and len(choisies) == len(SOURCES)) else convertir_ecritures(
+            ecritures_societe(request.user.societe, date(annee, 1, 1), date(annee, 12, 31), list(SOURCES.keys())), pays)
+        response = HttpResponse(contenu_faia(request.user.societe, E_annee, annee),
+                                content_type="application/xml; charset=utf-8")
+        response["Content-Disposition"] = f'attachment; filename="{nom_faia(request.user.societe, annee)}"'
+        return response
+
     if request.GET.get("export") == "csv":
         nom = f"journal_general_{annee}{'-%02d' % mois if mois else ''}.csv"
         response = HttpResponse(content_type="text/csv; charset=utf-8")

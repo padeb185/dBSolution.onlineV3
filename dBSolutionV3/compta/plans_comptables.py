@@ -14,12 +14,13 @@ converties dans le plan comptable national du pays de la société :
     GR → ΕΓΛΣ (Ελληνικό Γενικό Λογιστικό Σχέδιο, ΠΔ 1123/1980), comptes à points (38.03.00, 54.00.70…)
     CH → plan comptable suisse PME (Kontenrahmen KMU), comptes à 4 chiffres
     NL → grootboekschema décimal à 4 chiffres (1000 Kas, 1100 Bank, 1300 Debiteuren, 8000 Omzet)
+    LU → PCN (plan comptable normalisé, RGD du 12 septembre 2019 : 4011 Clients, 44111 Fournisseurs, 5131 Banques)
 
     from compta.plans_comptables import convertir_ecritures, plan_du_pays
     E = convertir_ecritures(E, "DE")   # e["compte"] devient le compte SKR03, e["compte_pcmn"] garde l'origine
 
 ⚠ Correspondance proposée pour les comptes utilisés par l'application : à valider par le Steuerberater (DE),
-  l'expert-comptable (FR, CH), le CPA (US), le commercialista (IT), le λογιστής (GR) ou le boekhouder (NL).
+  l'expert-comptable (FR, CH), le CPA (US), le commercialista (IT), le λογιστής (GR), le boekhouder (NL) ou l'expert-comptable (LU).
 """
 from django.utils.translation import gettext_lazy as _
 
@@ -852,6 +853,111 @@ GBS_NL_DEFAUT = [
 ]
 
 
+# Luxembourg : plan comptable normalisé (PCN), règlement grand-ducal du 12 septembre 2019, exercices ouverts
+# à partir du 1er janvier 2020 (numéros et intitulés : PCN publié par KPMG Luxembourg).
+# Les corrections de valeur (amortissements) des immobilisations sont portées sur le compte de l'immobilisation
+# (valeur nette) ; dettes envers établissements de crédit : 1941 (≤ 1 an) / 1942 (> 1 an).
+PCN = {
+    "100000": ("101", "Capital souscrit"),
+    "130000": ("131", "Réserve légale"),
+    "140000": ("1412", "Résultats reportés (affectés)"),
+    "170000": ("1942", "Dettes envers des établissements de crédit – plus d'un an"),
+    "172000": ("47262", "Dettes de leasing – plus d'un an"),
+    "173000": ("1942", "Dettes envers des établissements de crédit – plus d'un an"),
+    "200000": ("201", "Frais de constitution et de premier établissement"),
+    "210000": ("21213", "Licences informatiques"),
+    "220000": ("2211", "Terrains"),
+    "221000": ("2213", "Constructions"),
+    "221900": ("2213", "Constructions"),
+    "230000": ("2221", "Installations techniques"),
+    "230900": ("2221", "Installations techniques"),
+    "235500": ("2233", "Outillage"),
+    "240000": ("2235", "Matériel informatique"),
+    "240900": ("2235", "Matériel informatique"),
+    "241000": ("2232", "Véhicules de transport"),
+    "241900": ("2232", "Véhicules de transport"),
+    "252000": ("2232", "Véhicules de transport (location-financement)"),
+    "252900": ("2232", "Véhicules de transport (location-financement)"),
+    "260000": ("2234", "Mobilier"),
+    "260900": ("2234", "Mobilier"),
+    "280000": ("233", "Participations"),
+    "340000": ("361", "Stocks de marchandises"),
+    "400000": ("4011", "Clients"),
+    "404000": ("4014", "Clients – Factures à établir"),
+    "411000": ("421611", "TVA en amont"),
+    "416000": ("42188", "Autres créances diverses"),
+    "416100": ("42188", "Autres créances diverses"),
+    "430000": ("1941", "Dettes envers des établissements de crédit – un an au plus"),
+    "440000": ("44111", "Fournisseurs"),
+    "451000": ("461411", "TVA en aval"),
+    "453000": ("46124", "ACD – retenue d'impôt sur traitements et salaires"),
+    "454000": ("4621", "Centre commun de la sécurité sociale (CCSS)"),
+    "454100": ("4621", "Centre commun de la sécurité sociale (CCSS)"),
+    "455000": ("4714", "Dettes envers le personnel"),
+    "456000": ("4714", "Dettes envers le personnel"),
+    "459000": ("4628", "Autres organismes sociaux"),
+    "460000": ("4311", "Acomptes reçus sur commandes – un an au plus"),
+    "480000": ("4718", "Autres dettes diverses"),
+    "489000": ("4718", "Autres dettes diverses"),
+    "488000": ("4718", "Autres dettes diverses"),
+    "490000": ("481", "Charges à reporter"),
+    "492000": ("44112", "Fournisseurs – Factures non parvenues"),
+    "493000": ("482", "Produits à reporter"),
+    "499000": ("4718", "Autres dettes diverses"),
+    "550000": ("5131", "Banques et CCP : avoirs"),
+    "570000": ("516", "Caisse"),
+    "580000": ("517", "Virements internes"),
+    "600000": ("6061", "Achats de marchandises"),
+    "604000": ("6061", "Achats de marchandises"),
+    "604100": ("6061", "Achats de marchandises"),
+    "609400": ("60761", "Variation des stocks de marchandises"),
+    "610000": ("6188", "Autres charges externes diverses"),
+    "612700": ("6036", "Carburants"),
+    "612710": ("61845", "Électricité"),
+    "612720": ("6188", "Autres charges externes diverses"),
+    "612730": ("61223", "Entretien et réparations – matériel roulant"),
+    "612740": ("61223", "Entretien et réparations – matériel roulant"),
+    "612750": ("61412", "Assurances – matériel roulant"),
+    "612400": ("61123", "Locations et leasing opérationnel – matériel roulant"),
+    "613000": ("6134", "Honoraires"),
+    "618000": ("6211", "Salaires bruts"),
+    "620200": ("6211", "Salaires bruts"),
+    "620300": ("6211", "Salaires bruts"),
+    "621000": ("6232", "Autres charges sociales"),
+    "625000": ("6211", "Salaires bruts"),
+    "630200": ("6333", "Dotations aux corrections de valeur – autres installations, outillage, mobilier et matériel roulant"),
+    "640000": ("6488", "Autres charges d'exploitation diverses"),
+    "650000": ("65522", "Intérêts bancaires – opérations de financement"),
+    "663000": ("6442", "Moins-values de cession d'immobilisations corporelles"),
+    "670000": ("6711", "Impôt sur le revenu des collectivités – exercice courant"),
+    "700000": ("7033", "Prestations de services non visées ailleurs"),
+    "700100": ("7061", "Ventes de marchandises"),
+    "700200": ("7033", "Prestations de services non visées ailleurs"),
+    "700300": ("70322", "Revenus de location mobilière"),
+    "740000": ("7481", "Indemnités d'assurance"),
+    "750000": ("7552", "Intérêts bancaires et assimilés"),
+    "763000": ("7442", "Plus-values de cession d'immobilisations corporelles"),
+}
+
+PCN_DEFAUT = [
+    ("10", ("101", "Capital souscrit")), ("13", ("1381", "Autres réserves disponibles")),
+    ("14", ("1412", "Résultats reportés (affectés)")), ("16", ("1881", "Provisions d'exploitation")),
+    ("17", ("1942", "Dettes envers des établissements de crédit – plus d'un an")),
+    ("2", ("2238", "Autres installations")), ("3", ("361", "Stocks de marchandises")),
+    ("40", ("4011", "Clients")), ("41", ("42188", "Autres créances diverses")), ("44", ("44111", "Fournisseurs")),
+    ("45", ("4718", "Autres dettes diverses")), ("4", ("4718", "Autres dettes diverses")),
+    ("55", ("5131", "Banques et CCP : avoirs")), ("57", ("516", "Caisse")), ("5", ("517", "Virements internes")),
+    ("60", ("6061", "Achats de marchandises")), ("61", ("6188", "Autres charges externes diverses")),
+    ("62", ("6211", "Salaires bruts")),
+    ("63", ("6333", "Dotations aux corrections de valeur – autres installations, outillage, mobilier et matériel roulant")),
+    ("64", ("6488", "Autres charges d'exploitation diverses")),
+    ("65", ("65522", "Intérêts bancaires – opérations de financement")),
+    ("66", ("6488", "Autres charges d'exploitation diverses")),
+    ("67", ("6711", "Impôt sur le revenu des collectivités – exercice courant")),
+    ("70", ("7033", "Prestations de services non visées ailleurs")), ("7", ("7488", "Autres produits d'exploitation divers")),
+]
+
+
 PLANS = {
     "DE": {"code": "SKR03", "nom": _("SKR03 (DATEV Standardkontenrahmen 03)"), "comptes": SKR03, "defaut": SKR03_DEFAUT,
            "conseil": _("Steuerberater"), "plages": _("Kasse 1000–1099, Bank 1200–1299")},
@@ -889,6 +995,13 @@ PLANS = {
            "aide_tresorerie": _("Grootboekschema : 1000 pour la caisse (1001, 1002… pour d'autres caisses), "
                                 "1100 pour la banque (1101, 1102… pour d'autres comptes bancaires)."),
            "aide_contrepartie": _("Ex. : 1600 crediteuren, 1300 debiteuren, 4900 algemene kosten, 8000 omzet…")},
+    "LU": {"code": "PCN", "nom": _("PCN – plan comptable normalisé luxembourgeois (RGD du 12 septembre 2019)"),
+           "comptes": PCN, "defaut": PCN_DEFAUT, "conseil": _("expert-comptable ou fiduciaire"),
+           "plages": _("Banques 513100–513199, Caisse 51600–51699"),
+           "aide_tresorerie": _("PCN : 516 pour la caisse (51601, 51602… pour d'autres caisses), 5131 pour la banque "
+                                "(513101, 513102… pour d'autres comptes bancaires)."),
+           "aide_contrepartie": _("Ex. : 44111 fournisseurs, 4011 clients, 6188 autres charges externes, "
+                                  "7033 prestations de services, 7061 ventes de marchandises…")},
 }
 
 
@@ -912,6 +1025,7 @@ TRESORERIE = {
     "GR": {"55": ("38.03.", "Καταθέσεις όψεως", 8), "57": ("38.00.", "Ταμείο", 8)},
     "CH": {"55": ("102", "Banque", 4, 1), "57": ("100", "Caisse", 4, 1)},
     "NL": {"55": ("11", "Bank", 4), "57": ("10", "Kas", 4)},
+    "LU": {"55": ("5131", "Banques et CCP : avoirs", 6), "57": ("516", "Caisse", 5)},
 }
 
 # Compte national → PCMN interne quand plusieurs comptes PCMN partagent le même compte national
@@ -933,8 +1047,13 @@ UKGAAP_INVERSE_PREFERE = {
     "2109": "492000", "2102": "480000", "5000": "600000", "7300": "612700", "7301": "612730", "7000": "620200",
     "4000": "700000",
 }
+PCN_INVERSE_PREFERE = {
+    "1942": "173000", "2213": "221000", "2221": "230000", "2232": "241000", "2234": "260000", "2235": "240000",
+    "42188": "416000", "4621": "454000", "4714": "455000", "4718": "480000", "6061": "600000", "6188": "610000",
+    "61223": "612730", "6211": "620200", "7033": "700200",
+}
 INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE,
-                   "UKGAAP": UKGAAP_INVERSE_PREFERE}
+                   "UKGAAP": UKGAAP_INVERSE_PREFERE, "PCN": PCN_INVERSE_PREFERE}
 
 
 def _tresorerie_national(compte_pcmn, pays):
@@ -1048,6 +1167,6 @@ def comptes_proposes(comptes_pcmn, pays):
 
 def code_plan(pays):
     """'SKR03' (DE), 'PCG' (FR), 'UKGAAP' (GB), 'USGAAP' (US), 'PDC_IT' (IT), 'EGLS' (GR), 'KMU' (CH),
-    'GBS_NL' (NL) ou 'PCMN'."""
+    'GBS_NL' (NL), 'PCN' (LU) ou 'PCMN'."""
     plan = plan_du_pays(pays)
     return plan["code"] if plan else "PCMN"

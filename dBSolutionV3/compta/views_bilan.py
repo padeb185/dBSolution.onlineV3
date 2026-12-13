@@ -44,7 +44,7 @@ def _contexte_bilan(request, annee):
     pays = pays_societe(societe)
     impots = None
     impots_uk = None
-    impots_pays_bas = autos_pays_bas = None
+    impots_pays_bas = autos_pays_bas = impots_luxembourg = None
     if pays == "DE":
         # Jahresabschluss allemand : Bilanz § 266 HGB, GuV § 275 al. 2 (ou § 276 pour le schéma abrégé)
         from .bilan_hgb import detail_resultat_hgb, presentation_hgb
@@ -68,6 +68,14 @@ def _contexte_bilan(request, annee):
         norme = "NLGAAP"
         impots_pays_bas = calcul_impots_nl(n)
         autos_pays_bas = voitures_societe(societe, annee)
+    elif pays == "LU":
+        # Luxembourg : bilan et compte de profits et pertes (loi du 19 décembre 2002, PCN), IRC + fonds pour
+        # l'emploi + ICC estimés
+        from .bilan_lu import detail_resultat_lu, impots_lu as calcul_impots_lu, presentation_lu
+        actif, passif, resultats = presentation_lu(n, n1, schema)
+        detail = detail_resultat_lu(n, n1, pays)
+        norme = "LUX"
+        impots_luxembourg = calcul_impots_lu(n)
     elif pays == "US":
         # US GAAP : Balance Sheet classé et Income Statement multi-step, impôts fédéral + État estimés
         from core.pays import etat_societe
@@ -82,7 +90,7 @@ def _contexte_bilan(request, annee):
         norme = "BNB"
     return {
         "norme": norme, "pays": pays, "impots_us": impots, "impots_gb": impots_uk,
-        "impots_nl": impots_pays_bas, "autos_nl": autos_pays_bas,
+        "impots_nl": impots_pays_bas, "autos_nl": autos_pays_bas, "impots_lu": impots_luxembourg,
         "schema": schema, "schemas": BilanReference.Schema.choices,
         "schema_libelle": BilanReference.Schema(schema).label,
         "reference": n.get("reference"), "source": n.get("source"),
@@ -101,6 +109,9 @@ def _contexte_bilan(request, annee):
 def bilan(request):
     if not _autorise(request.user):
         return _refus(request)
+    if getattr(request.user.societe, "est_independant", False):
+        # Indépendant (personne physique) : comptabilité simplifiée, pas de comptes annuels au schéma BNB
+        return redirect("compta:independant")
     return render(request, "compta/bilan/bilan.html", _contexte_bilan(request, _annee(request)))
 
 

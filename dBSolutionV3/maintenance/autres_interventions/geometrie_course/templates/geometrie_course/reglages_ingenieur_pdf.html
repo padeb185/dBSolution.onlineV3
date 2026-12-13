@@ -20,6 +20,21 @@
 {% if not dernier %}
 <p>{% trans "Aucune géométrie course enregistrée pour ce véhicule." %}</p>
 {% else %}
+<!-- ===================== SYNTHÈSE ===================== -->
+<table class="kpis"><tr>
+    <td class="k-bleu"><span class="v">{{ geos|length }}</span><span class="l">{% trans "Réglages enregistrés" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ dernier.date|date:"d/m/Y" }}</span><span class="l">{% trans "Dernier réglage" %}</span></td>
+    {% with p=pesee_dernier %}
+    <td class="k-bleu"><span class="v">{% if p %}{{ p.total }} kg{% else %}—{% endif %}</span><span class="l">{% trans "Masse pesée" %}</span></td>
+    <td class="k-bleu"><span class="v">{% if p %}{{ p.pct_avant }} / {{ p.pct_arriere }} %{% else %}—{% endif %}</span><span class="l">{% trans "Avant / arrière" %}</span></td>
+    <td class="{% if not p or p.cible is None %}k-gris{% elif p.a_la_cible %}k-vert{% else %}k-ambre{% endif %}">
+        <span class="v">{% if p %}{{ p.cross }} %{% else %}—{% endif %}</span>
+        <span class="l">{% trans "Cross" %}{% if p and p.cible is not None %} ({% trans "cible" %} {{ p.cible }} %){% endif %}</span></td>
+    {% endwith %}
+    <td class="k-bleu"><span class="v">{{ nb_modifications }}</span><span class="l">{% trans "Valeurs modifiées au dernier réglage" %}</span></td>
+</tr></table>
+<p class="note">{% trans "Les cibles du dernier réglage sont reportées sur la vue de dessus ; le tableau de comparaison surligne chaque valeur modifiée par rapport au réglage précédent." %}</p>
+
 <table class="deux"><tr>
     <td style="width:62%">
         <h2>{% blocktrans with n=numero_dernier %}Réglage ingénieur {{ n }} (dernier) – cibles{% endblocktrans %}</h2>

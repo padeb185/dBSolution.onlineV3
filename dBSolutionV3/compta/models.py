@@ -1328,3 +1328,61 @@ class BilanReference(models.Model):
             return Decimal(str(self.montants.get(cle) or "0")).quantize(Decimal("0.01"))
         except Exception:
             return Decimal("0.00")
+
+
+class ParametresIndependant(models.Model):
+    """
+    Paramètres de l'estimation sociale et fiscale d'un indépendant (personne physique, Belgique), par année de revenus :
+    revenu de référence des cotisations provisoires (N-3), début d'activité, frais de gestion de la caisse, PLCI,
+    additionnels communaux, versements anticipés et situation familiale.
+    """
+
+    class Situation(models.TextChoices):
+        ISOLE = "isole", _("Isolé")
+        COUPLE = "couple", _("Marié ou cohabitant légal")
+
+    societe = models.ForeignKey("societe.Societe", on_delete=models.CASCADE, related_name="parametres_independant")
+    annee = models.PositiveSmallIntegerField(_("Année de revenus"))
+    debut_activite = models.DateField(_("Début de l'activité d'indépendant"), null=True, blank=True)
+    revenu_reference = models.DecimalField(
+        _("Revenu professionnel net imposable de l'année N-3"), max_digits=12, decimal_places=2, null=True, blank=True,
+        help_text=_("Montant non réévalué, tel que l'avertissement-extrait de rôle de l'année N-3 l'indique. "
+                    "Vide : bénéfice de l'année N-3 tiré de l'application."))
+    base_provisoire_volontaire = models.DecimalField(
+        _("Revenu estimé pour les cotisations provisoires (débutant)"), max_digits=12, decimal_places=2,
+        null=True, blank=True, help_text=_("Débutant : vide = revenu minimum légal."))
+    cotisations_payees = models.DecimalField(
+        _("Cotisations sociales réellement payées dans l'année (frais compris)"), max_digits=12, decimal_places=2,
+        null=True, blank=True, help_text=_("Vide : cotisations provisoires estimées. Comprend les régularisations "
+                                           "d'années antérieures payées dans l'année."))
+    frais_gestion = models.DecimalField(
+        _("Frais de gestion de la caisse d'assurances sociales (%)"), max_digits=4, decimal_places=2,
+        null=True, blank=True, help_text=_("Taux de votre caisse (de 3,05 % à 4,25 % selon la caisse)."))
+    plci = models.DecimalField(_("Prime PLCI payée"), max_digits=10, decimal_places=2, default=Decimal("0"))
+    plci_sociale = models.BooleanField(_("PLCI sociale (avec volet solidarité)"), default=False)
+    taux_communal = models.DecimalField(
+        _("Taxe additionnelle communale (%)"), max_digits=4, decimal_places=2, null=True, blank=True,
+        help_text=_("Taux de votre commune de domicile au 1er janvier de l'exercice d'imposition."))
+    va1 = models.DecimalField(_("Versement anticipé 1"), max_digits=10, decimal_places=2, default=Decimal("0"))
+    va2 = models.DecimalField(_("Versement anticipé 2"), max_digits=10, decimal_places=2, default=Decimal("0"))
+    va3 = models.DecimalField(_("Versement anticipé 3"), max_digits=10, decimal_places=2, default=Decimal("0"))
+    va4 = models.DecimalField(_("Versement anticipé 4"), max_digits=10, decimal_places=2, default=Decimal("0"))
+    va5 = models.DecimalField(_("Versement anticipé 5"), max_digits=10, decimal_places=2, default=Decimal("0"))
+    situation = models.CharField(_("Situation familiale"), max_length=6, choices=Situation.choices,
+                                 default=Situation.ISOLE)
+    conjoint_revenus = models.DecimalField(_("Revenus professionnels nets imposables du conjoint"), max_digits=12,
+                                           decimal_places=2, default=Decimal("0"))
+    conjoints_66_ans = models.BooleanField(_("Les deux conjoints ont 66 ans au 1er janvier de l'exercice"), default=False)
+    enfants = models.PositiveSmallIntegerField(_("Enfants à charge"), default=0)
+    autres_revenus = models.DecimalField(
+        _("Autres revenus professionnels nets imposables"), max_digits=12, decimal_places=2, default=Decimal("0"),
+        help_text=_("Par exemple une rémunération de salarié, nette imposable."))
+    updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Paramètres de l'indépendant")
+        verbose_name_plural = _("Paramètres de l'indépendant")
+        constraints = [models.UniqueConstraint(fields=["societe", "annee"], name="parametres_independant_unique")]
+
+    def __str__(self):
+        return f"{self.societe} – {self.annee}"

@@ -51,6 +51,13 @@ class ModulesTenantMixin:
         return {code: list(mods) for code, (_l, mods) in PROFILS.items()}
 
 
+def verifier_statut(form, cleaned, code_pays):
+    """Statut d'indépendant (comptabilité simplifiée belge) : Belgique uniquement."""
+    if cleaned.get("statut") == Societe.Statut.INDEPENDANT and code_pays != "BE":
+        form.add_error("statut", _("Le statut d'indépendant (comptabilité simplifiée) n'est disponible que pour "
+                                   "la Belgique."))
+
+
 def verifier_etat(form, cleaned, code_pays):
     """États-Unis : l'État est obligatoire ; ailleurs, il est vidé."""
     if code_pays == "US":
@@ -78,6 +85,11 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
     etat = forms.ChoiceField(
         label=_("État"), choices=[("", "---------")] + ETATS_US, required=False,
         help_text=_("États-Unis : État d'établissement (sales tax de l'État, comptabilité)."),
+    )
+    statut = forms.ChoiceField(
+        label=_("Statut"), choices=Societe.Statut.choices, initial=Societe.Statut.SOCIETE,
+        help_text=_("Société : comptabilité en partie double et bilan. Indépendant (personne physique, Belgique) : "
+                    "comptabilité simplifiée, résultat de l'indépendant, cotisations sociales et IPP estimés."),
     )
 
     # ---------------- Tenant
@@ -115,7 +127,7 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
     )
 
     SECTIONS = [
-        (_("Société"), ["nom", "directeur", "pays", "etat", "numero_tva", "numero_tel", "iban", "site"]),
+        (_("Société"), ["nom", "directeur", "statut", "pays", "etat", "numero_tva", "numero_tel", "iban", "site"]),
         (_("Tenant"), ["schema_name", "max_utilisateurs", "paid_until", "on_trial"]),
         (_("Adresse"), ["rue", "numero", "boite", "code_postal", "ville"]),
         (_("Premier utilisateur (direction) – facultatif"), ["admin_prenom", "admin_nom", "admin_email", "admin_password",
@@ -160,6 +172,7 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
         cleaned["code_pays"] = code_pays
         cleaned["pays_nom"] = str(dict(TVAConfig.PAYS_SOCIETE_CHOICES).get(code_pays, code_pays))
         verifier_etat(self, cleaned, code_pays)
+        verifier_statut(self, cleaned, code_pays)
 
         # Schéma : saisi ou généré depuis le nom
         schema = (cleaned.get("schema_name") or "").strip().lower()
@@ -203,7 +216,7 @@ class TenantCreationForm(ModulesTenantMixin, forms.Form):
 class TenantModificationForm(ModulesTenantMixin, forms.ModelForm):
     class Meta:
         model = Societe
-        fields = ["nom", "directeur", "pays", "etat", "numero_tva", "numero_tel", "iban", "site",
+        fields = ["nom", "directeur", "statut", "pays", "etat", "numero_tva", "numero_tel", "iban", "site",
                   "max_utilisateurs", "paid_until", "on_trial"]
         widgets = {"paid_until": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
         help_texts = {
@@ -221,7 +234,7 @@ class TenantModificationForm(ModulesTenantMixin, forms.ModelForm):
 
     def sections(self):
         return [
-            (_("Société"), [self[n] for n in ["nom", "directeur", "pays", "etat", "numero_tva", "numero_tel", "iban", "site"]]),
+            (_("Société"), [self[n] for n in ["nom", "directeur", "statut", "pays", "etat", "numero_tva", "numero_tel", "iban", "site"]]),
             (_("Tenant"), [self[n] for n in ["max_utilisateurs", "paid_until", "on_trial"]]),
         ]
 
@@ -232,4 +245,5 @@ class TenantModificationForm(ModulesTenantMixin, forms.ModelForm):
     def clean(self):
         cleaned = super().clean()
         verifier_etat(self, cleaned, cleaned.get("pays"))
+        verifier_statut(self, cleaned, cleaned.get("pays"))
         return cleaned
