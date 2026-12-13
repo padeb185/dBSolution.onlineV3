@@ -3056,6 +3056,144 @@ COTES = {
     # Lot 49 (décembre 2026) – 2e passe : Talbot-Lago 4 litres (90 × 104,5)
     ("Talbot-Lago", "LAGO-L6-4.0-115ch"): (90.0, 104.5),
     ("Talbot-Lago", "LAGO-L6-4.0-140ch"): (90.0, 104.5),
+    # Lot 50 (décembre 2026) – Mercedes OM 422 (V8) et OM 441 (V6), 128 × 142
+    ("Mercedes-Benz", "MB-OM422-14.6D-280ch"): (128.0, 142.0),
+    ("Mercedes-Benz", "MB-OM441-11.0D-360ch"): (128.0, 142.0),
+    # Lot 51 (décembre 2026) – Mercedes OM 934 (= Deutz TCD 5.1), 110 × 135
+    ("Mercedes-Benz", "MB-OM934-5.1D-231ch"): (110.0, 135.0),
+    # Lot 52 (décembre 2026) – VW K70 1800 (1 807 cm³), 87 × 76
+    ("Volkswagen", "K70-1.8-90ch"): (87.0, 76.0),
+    ("Volkswagen", "K70-1.8-100ch"): (87.0, 76.0),
+    # Lot 53 (décembre 2026) – Lincoln V8 « fork and blade » et 337 flathead
+    ("Lincoln", "LINCOLN-V8-5.9-82ch"): (86.0, 127.0),            # 357,8 ci, 3,4 × 5 in
+    ("Lincoln", "LINCOLN-V8-6.3-122ch"): (88.9, 127.0),           # 384,8 ci, 3,5 × 5 in
+    ("Lincoln", "LINCOLN-V8-5.5-154ch"): (88.9, 111.1),           # 336,7 ci, 3,5 × 4,375 in
+    # Lot 54 (décembre 2026) – Borgward Isabella 1 493 cm³, 75 × 84,5
+    ("Borgward", "BORGWARD-1.5-60ch"): (75.0, 84.5),
+    ("Borgward", "BORGWARD-1.5-75ch"): (75.0, 84.5),
+    # Lot 55 (décembre 2026) – SsangYong G16DF (e-XGi160), 76 × 88
+    ("SsangYong", "G16-1.6-128ch"): (76.0, 88.0),
+    # Lot 56 (décembre 2026) – Peugeot 505 Turbo N9TE (bloc Simca 2 155 cm³), 91,7 × 81,6
+    ("Peugeot", "N9TE-160ch"): (91.7, 81.6),
+    ("Peugeot", "N9TE-200ch"): (91.7, 81.6),
+    # Lot 57 (décembre 2026) – Lincoln Y-block 368 (4,00 × 3,66 in)
+    ("Ford", "LINCOLN-Y-6.0-294ch"): (101.6, 92.9),
+    # Lot 58 (décembre 2026) – GM 54° V6 LA3 3.2 (Cadillac CTS 2003), 87,5 × 88
+    ("Cadillac", "GM-V6-3.2-223ch"): (87.5, 88.0),
+    # Lot 59 (décembre 2026) – GM E-Turbo L3T 1.3T (1 341 cm³), 79 × 91,2
+    ("Buick", "GM-1.3T-157ch"): (79.0, 91.2),
+    # Lot 60 (décembre 2026) – Daewoo A13SMS (1 349 cm³) et B12S1 (1 150 cm³)
+    ("Daewoo", "A13SMS_1.3"): (76.5, 73.4),
+    ("Daewoo", "SOHC-1.2-72ch"): (68.5, 78.0),
+    # Lot 61 (décembre 2026) – GM SGE LE2 1.4 Turbo SIDI, 74 × 81,3
+    ("Opel", "SIDI-1.4T"): (74.0, 81.3),
+    # Lot 62 (décembre 2026) – FPT Tector 7 (N67) 6,7 L, 104 × 132
+    ("Iveco", "FPT-TECTOR7-286ch"): (104.0, 132.0),
+    # Lot 63 (décembre 2026) – Cummins ISF2.8 (GAZelle), 94 × 100
+    ("GAZ", "GAZ3302D"): (94.0, 100.0),
+    # Lot 64 (décembre 2026) – ZMZ-66 V8 4 254 cm³ (GAZ-66), 92 × 80
+    ("GAZ", "GAZ-66-V8-4.25-115ch"): (92.0, 80.0),
+    # Lot 65 (décembre 2026) – Ford Y-block 272 (3,62 × 3,30 in)
+    ("Mercury", "Y-Block-4.5"): (92.1, 83.8),
+    # Lot 66 (décembre 2026) – Pontiac straight-8 268,4 ci (3,375 × 3,75 in) – source forum, à confirmer
+    ("Pontiac", "PONT-I8-4.4-107ch"): (85.7, 95.25),
+    ("Pontiac", "PONT-I8-4.4-129ch"): (85.7, 95.25),
+    # Lot 67 (décembre 2026) – Rover IOE 2,6 L (2 625 cm³), 77,8 × 92,075
+    ("Rover", "ROVER-PE-2.6-125ch"): (77.8, 92.075),
+    ("Rover", "ROVER-PE-2.6-138ch"): (77.8, 92.075),
+    # Lot 68 (décembre 2026) – Isuzu G161 1,6 L (1 584 cm³), 82 × 75
+    ("Isuzu", "ISUZU-G161-1.6-68ch"): (82.0, 75.0),
+    # Lot 69 (décembre 2026) – Chrysler B 350 (1958), 4,0625 × 3,375 in
+    ("Chrysler", "B-V8-5.7-309ch"): (103.2, 85.7),
+    # Lot 70 (décembre 2026) – Hongqi CA4GC20TD 2.0T (1 989 cm³), 82,5 × 93
+    ("Hongqi", "CA4GC20TD"): (82.5, 93.0),
+    ("Hongqi", "CA4GC20TD-31"): (82.5, 93.0),
+    # Lot 71 (décembre 2026) – Geely JLC-4G15B (dérivé du JLC-4G15, 1 498 cm³), 77,8 × 78,8
+    ("Geely", "JLC-4G15B"): (77.8, 78.8),
+    # Lot 72 (décembre 2026) – DeSoto six 236,6 ci (3 7/16 × 4 1/4 in) et 250,6 ci (3 7/16 × 4 1/2 in)
+    ("DeSoto", "DS-I6-3.9-101ch"): (87.3, 108.0),
+    ("DeSoto", "DS-I6-3.9-110ch"): (87.3, 108.0),
+    ("DeSoto", "DS-I6-4.1-118ch"): (87.3, 114.3),
+    # Lot 73 (décembre 2026) – Nash six 234,8 ci (3 3/8 × 4 3/8 in)
+    ("Nash", "NASH-L6-3.8-91ch"): (85.7, 111.1),
+    ("Nash", "NASH-L6-3.8-114ch"): (85.7, 111.1),
+    ("Nash", "NASH-L6-3.8-117ch"): (85.7, 111.1),
+    ("Nash", "NASH-L6-3.8-127ch"): (85.7, 111.1),
+    # Lot 74 (décembre 2026) – Nash six 252,6 ci (3 1/2 × 4 3/8 in)
+    ("Nash", "NASH-L6-4.1-122ch"): (88.9, 111.1),
+    ("Nash", "NASH-L6-4.1-142ch"): (88.9, 111.1),
+    # Lot 75 (décembre 2026) – Graham six 217,8 ci (3 1/4 × 4 3/8 in), atmo et compresseur
+    ("Graham", "GRAHAM-L6-3.6-91ch"): (82.55, 111.1),
+    ("Graham", "GRAHAM-L6-3.6-94ch"): (82.55, 111.1),
+    ("Graham", "GRAHAM-L6-3.6SC-114ch"): (82.55, 111.1),
+    ("Graham", "GRAHAM-L6-3.6SC-118ch"): (82.55, 111.1),
+    ("Graham", "GRAHAM-L6-3.6SC-126ch"): (82.55, 111.1),
+    # Lot 76 (décembre 2026) – Studebaker Champion 169,6 ci (3 × 4 in)
+    ("Studebaker", "STUDE-L6-2.8-81ch"): (76.2, 101.6),
+    ("Studebaker", "STUDE-L6-2.8-86ch"): (76.2, 101.6),
+    ("Studebaker", "STUDE-L6-2.8-91ch"): (76.2, 101.6),
+    # Lot 77 (décembre 2026) – Studebaker Commander 226,2 ci (3 5/16 × 4 3/8 in)
+    ("Studebaker", "STUDE-L6-3.7-91ch"): (84.1, 111.1),
+    ("Studebaker", "STUDE-L6-3.7-95ch"): (84.1, 111.1),
+    # Lot 78 (décembre 2026) – PACCAR PX-9 8,9 L, 114 × 145
+    ("DAF", "PACCAR-PX9-8.9-355ch"): (114.0, 145.0),
+    # Lot 79 (décembre 2026) – Mack E9 V8 998 ci (5 3/8 × 5 1/2 in)
+    ("Mack", "MACK-E9-16.4-456ch"): (136.5, 139.7),
+    # Lot 80 (décembre 2026) – Tucker 48, Franklin O-335 (4,5 × 3,5 in)
+    ("Tucker", "TUCKER-B6-5.5-168ch"): (114.3, 88.9),
+    # Lot 81 (décembre 2026) – Ford 1,5 L « Dragon » 3 cyl. (Morgan Super 3), 84 × 90
+    ("Morgan", "Ford-1.5T-3W"): (84.0, 90.0),
+    # Lot 82 (décembre 2026) – Austin D-Series 3 995 cm³, 87,3 × 111,1
+    ("BMC", "AUSTIN-D-4.0-122ch"): (87.3, 111.1),
+    # Lot 83 (décembre 2026) – Coventry Climax FWMV 1,5 L V8, 63 × 60
+    ("Coventry Climax", "CLIMAX-FWMV-1.5-200ch"): (63.0, 60.0),
+    # Lot 84 (décembre 2026) – Mercedes OM612 2 950 cm³ (C30 CDI AMG), 88 × 97
+    ("Mercedes-AMG", "OM612-3.0-AMG-231ch"): (88.0, 97.0),
+    # Lot 85 (décembre 2026) – Pierce-Arrow V12 462 ci (3,5 × 4 in)
+    ("Pierce-Arrow", "PA-V12-7.6-152ch"): (88.9, 101.6),
+    ("Pierce-Arrow", "PA-V12-7.6-177ch"): (88.9, 101.6),
+    # Lot 86 (décembre 2026) – Pierce-Arrow straight-8 366 ci (3,5 × 4,75 in)
+    ("Pierce-Arrow", "PA-L8-6.0-127ch"): (88.9, 120.65),
+    # Lot 87 (décembre 2026) – Stutz straight-8 : 322 ci DV32 (3,375 × 4,5 in) et 287 ci (3,19 × 4,5 in)
+    ("Stutz", "STUTZ-DV32-5.3-158ch"): (85.7, 114.3),
+    ("Stutz", "STUTZ-L8-4.7-93ch"): (81.0, 114.3),
+    # Lot 88 (décembre 2026) – Marmon Sixteen 491 ci (3 1/8 × 4 in)
+    ("Marmon", "MARMON-V16-8.0-203ch"): (79.4, 101.6),
+    # Lot 89 (décembre 2026) – Venturi 300 Atlantique, PRV 2 975 cm³ turbo, 93 × 73
+    ("Venturi", "Venturi-300"): (93.0, 73.0),
+    # Lot 90 (décembre 2026) – Willys six 161 ci (3 1/8 × 3 1/2 in)
+    ("Willys", "WILLYS-L6-2.6-81ch"): (79.4, 88.9),
+    # Lot 91 (décembre 2026) – Rolls-Royce Phantom IV, B80 straight-8 5 675 cm³ (3,5 × 4,5 in)
+    ("Rolls-Royce", "RR-L8-5.7-166ch"): (88.9, 114.3),
+    # Lot 92 (décembre 2026) – Rolls-Royce Silver Ghost 7 036 cm³ (4,5 × 4,5 in)
+    ("Rolls-Royce", "RR-L6-7.0-81ch"): (114.3, 114.3),
+    # Lot 93 (décembre 2026) – Duesenberg Model A straight-8 260 ci, 73 × 127
+    ("Duesenberg", "DUESENBERG-L8-4.3-101ch"): (73.0, 127.0),
+    # Lot 94 (décembre 2026) – Delahaye 175 six 4 455 cm³, 94 × 107
+    ("Delahaye", "DELAHAYE-L6-4.5-140ch"): (94.0, 107.0),
+    # Lot 95 (décembre 2026) – Delahaye V12 145/165 4 496 cm³, 75 × 84,7
+    ("Delahaye", "DELAHAYE-V12-4.5-175ch"): (75.0, 84.7),
+    ("Delahaye", "DELAHAYE-V12-4.5-245ch"): (75.0, 84.7),
+    # Lot 96 (décembre 2026) – Horch 12 (600/670) V12 6 021 cm³, 80 × 100
+    ("Horch", "HORCH-V12-6.0-120ch"): (80.0, 100.0),
+    # Lot 97 (décembre 2026) – Hotchkiss six 3 015 cm³, 80 × 100
+    ("Hotchkiss", "HOTCHKISS-L6-3.0-70ch"): (80.0, 100.0),
+    # Lot 98 (décembre 2026) – Maybach DS8 Zeppelin V12 7 922 cm³, 92 × 100
+    ("Maybach", "MAYBACH-V12-8.0-200ch"): (92.0, 100.0),
+    ("Maybach", "Zeppelin-8.0-V12"): (92.0, 100.0),
+    # Lot 99 (décembre 2026) – Maybach DS7 V12 6 971 cm³, 86 × 100
+    ("Maybach", "MAYBACH-V12-7.0-150ch"): (86.0, 100.0),
+    # Lot 100 (décembre 2026) – Reo Royale straight-8 358 ci (≈ 3,4 × 5 in)
+    ("Reo", "REO-L8-5.9-127ch"): (86.0, 127.0),
+    # Lot 101 (décembre 2026) – Marquette 1930 six 212,8 ci, 79,4 × 117,5
+    ("Buick", "MARQUETTE-L6-3.5-68ch"): (79.4, 117.5),
+    # Lot 102 (décembre 2026) – Oakland V8 1930-32, 251 ci (3,4375 × 3,375 in)
+    ("Oakland", "OAKLAND-V8-4.1-86ch"): (87.3, 85.7),
+    # Lot 103 (décembre 2026) – Wanderer W25K six 1 963 cm³ à compresseur, 70 × 85
+    ("Wanderer", "WANDERER-L6-2.0C-85ch"): (70.0, 85.0),
+    # Lot 104 (décembre 2026) – VinFast Lux (BMW N20B20, 1 997 cm³), 84 × 90,1
+    ("VinFast", "VinFast-Lux-A2.0"): (84.0, 90.1),
+    ("VinFast", "VinFast-Lux-SUV-2.0"): (84.0, 90.1),
 }
 
 
