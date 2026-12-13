@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Réglages Stripe" %}{% endblock %}
+{% block content %}
+<br>
+<div class="p-6 max-w-4xl mx-auto">
+    <h1 class="text-2xl font-bold mb-4 flex items-center gap-3">
+        <img src="{% static 'icons/location_paiement.png' %}" alt="" style="width:60px;height:60px">
+        {% trans "Réglages Stripe" %}
+    </h1>
+    {% include "partials/messages.html" %}
+
+    <div class="rounded-lg p-4 mb-6 border {% if not etat.configure %}bg-orange-50 border-orange-300{% elif etat.mode == 'production' %}bg-green-50 border-green-300{% else %}bg-yellow-50 border-yellow-300{% endif %}">
+        <p class="font-semibold">
+            {% if not etat.configure %}{% trans "Stripe n'est pas configuré : le paiement en ligne est indisponible." %}
+            {% elif etat.mode == "production" %}{% trans "Mode production : les paiements sont réels." %}
+            {% else %}{% trans "Mode test : aucun paiement réel (cartes de test Stripe)." %}{% endif %}
+        </p>
+        {% if etat.source == "env" %}<p class="text-sm text-gray-700">{% trans "Clé utilisée : fichier .env du serveur (aucune clé saisie ici pour ce mode)." %}</p>
+        {% elif etat.source == "admin" %}<p class="text-sm text-gray-700">{% trans "Clé utilisée : saisie sur cette page (chiffrée en base)." %}</p>{% endif %}
+        {% if illisibles %}<p class="text-sm text-red-700 mt-1">{% trans "Certaines clés ne peuvent plus être déchiffrées (la SECRET_KEY du serveur a changé) : saisissez-les à nouveau." %}</p>{% endif %}
+        <form method="post" class="mt-3">{% csrf_token %}<input type="hidden" name="action" value="tester">
+            <button class="px-4 py-2 rounded border bg-white hover:bg-gray-50">{% trans "Tester la connexion à Stripe" %}</button>
+        </form>
+    </div>
+
+    <form method="post" class="bg-white shadow rounded-lg p-6 space-y-6" autocomplete="off">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="enregistrer">
+        <div>
+            <h2 class="font-semibold mb-2">{% trans "Mode" %}</h2>
+            <div class="flex flex-wrap gap-3">
+                {% for code, libelle in modes %}
+                <label class="border rounded px-4 py-2 flex items-center gap-2 cursor-pointer"><input type="radio" name="mode" value="{{ code }}" {% if r.mode == code %}checked{% endif %}> {{ libelle }}</label>
+                {% endfor %}
+            </div>
+            <p class="text-xs text-gray-500 mt-1">{% trans "Le mode choisit les clés utilisées. Les abonnements créés en test n'existent pas en production." %}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="border rounded p-4">
+                <h3 class="font-semibold mb-2">{% trans "Test" %}</h3>
+                <label class="block text-sm mb-1">{% trans "Clé secrète" %} <span class="text-gray-500">(sk_test_… / rk_test_…)</span></label>
+                <input type="password" name="cle_test" class="border rounded p-2 w-full font-mono" placeholder="{{ cles.cle_test|default:_('non renseignée') }}">
+                {% if cles.cle_test %}<label class="text-xs text-gray-600 flex items-center gap-1 mt-1"><input type="checkbox" name="effacer_cle_test"> {% trans "Effacer" %}</label>{% endif %}
+                <label class="block text-sm mt-3 mb-1">{% trans "Secret du webhook" %} <span class="text-gray-500">(whsec_…)</span></label>
+                <input type="password" name="webhook_test" class="border rounded p-2 w-full font-mono" placeholder="{{ cles.webhook_test|default:_('non renseigné') }}">
+                {% if cles.webhook_test %}<label class="text-xs text-gray-600 flex items-center gap-1 mt-1"><input type="checkbox" name="effacer_webhook_test"> {% trans "Effacer" %}</label>{% endif %}
+            </div>
+            <div class="border rounded p-4">
+                <h3 class="font-semibold mb-2">{% trans "Production" %}</h3>
+                <label class="block text-sm mb-1">{% trans "Clé secrète" %} <span class="text-gray-500">(sk_live_… / rk_live_…)</span></label>
+                <input type="password" name="cle_production" class="border rounded p-2 w-full font-mono" placeholder="{{ cles.cle_production|default:_('non renseignée') }}">
+                {% if cles.cle_production %}<label class="text-xs text-gray-600 flex items-center gap-1 mt-1"><input type="checkbox" name="effacer_cle_production"> {% trans "Effacer" %}</label>{% endif %}
+                <label class="block text-sm mt-3 mb-1">{% trans "Secret du webhook" %} <span class="text-gray-500">(whsec_…)</span></label>
+                <input type="password" name="webhook_production" class="border rounded p-2 w-full font-mono" placeholder="{{ cles.webhook_production|default:_('non renseigné') }}">
+                {% if cles.webhook_production %}<label class="text-xs text-gray-600 flex items-center gap-1 mt-1"><input type="checkbox" name="effacer_webhook_production"> {% trans "Effacer" %}</label>{% endif %}
+            </div>
+        </div>
+        <p class="text-xs text-gray-500">{% trans "Laissez un champ vide pour garder la valeur enregistrée. Les clés sont chiffrées en base et ne sont jamais réaffichées en entier. Sans clé saisie ici, celle du fichier .env est utilisée." %}
+            {% if env_cle %}<br>{% blocktrans with c=env_cle %}Fichier .env : clé {{ c }}{% endblocktrans %}{% if env_webhook %}, {% blocktrans with w=env_webhook %}webhook {{ w }}{% endblocktrans %}{% endif %}.{% endif %}</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <h2 class="font-semibold mb-2">{% trans "Moyens de paiement proposés" %}</h2>
+                <label class="flex items-center gap-2"><input type="checkbox" name="carte" {% if r.carte %}checked{% endif %}> {% trans "Carte bancaire" %}</label>
+                <label class="flex items-center gap-2"><input type="checkbox" name="sepa" {% if r.sepa %}checked{% endif %}> {% trans "Prélèvement SEPA" %}</label>
+                <p class="text-xs text-gray-500 mt-1">{% trans "Chaque moyen doit aussi être activé dans le tableau de bord Stripe." %}</p>
+            </div>
+            <label class="block">
+                <span class="font-semibold">{% trans "Pays du vendeur (TVA)" %}</span>
+                <input name="pays_vendeur" maxlength="2" value="{{ r.pays_vendeur }}" class="mt-1 border rounded p-2 w-24 uppercase">
+                <span class="block text-xs text-gray-500">{% trans "Pays d'établissement de CarsCosts : taux de TVA et autoliquidation." %}</span>
+            </label>
+        </div>
+
+        <div class="border-t pt-4">
+            <h2 class="font-semibold mb-2">{% trans "Webhook à créer dans Stripe" %}</h2>
+            <p class="text-sm">{% trans "Adresse du point de terminaison :" %} <code class="bg-gray-100 px-2 py-1 rounded select-all">{{ url_webhook }}</code></p>
+            <p class="text-sm mt-2">{% trans "Événements à envoyer :" %}</p>
+            <ul class="text-xs font-mono text-gray-700 list-disc ml-6">{% for e in evenements %}<li>{{ e }}</li>{% endfor %}</ul>
+            <p class="text-xs text-gray-500 mt-2">{% trans "Copiez ensuite le secret de signature (whsec_…) du point de terminaison dans le champ du mode correspondant." %}</p>
+        </div>
+
+        {% if r.pk %}<p class="text-xs text-gray-500">{% blocktrans with d=r.modifie_le|date:"d/m/Y H:i" p=r.modifie_par|default:"—" %}Modifié le {{ d }} par {{ p }}.{% endblocktrans %}</p>{% endif %}
+        <div class="flex gap-3">
+            <button class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% url 'licence:admin_liste' %}" class="px-5 py-3 rounded bg-gray-300 hover:bg-gray-400">{% trans "Retour" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

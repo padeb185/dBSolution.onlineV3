@@ -140,7 +140,8 @@ def mettre_a_jour(request):
 @csrf_exempt
 @require_POST
 def webhook(request):
-    secret = getattr(settings, "STRIPE_WEBHOOK_SECRET", "")
+    from .reglages import secret_webhook
+    secret = secret_webhook()
     if not stripe_api.verifier_signature(request.body, request.headers.get("Stripe-Signature", ""), secret):
         return HttpResponse(status=400)
     try:

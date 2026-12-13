@@ -96770,6 +96770,355 @@ msgstr "Cajas de cambios asociadas"
 msgid "Modèles équipés de ce moteur"
 msgstr "Modelos equipados con este motor"
 
+#: licence/configuration.py:35
+msgid "La modification de la licence en ligne n'est pas ouverte. Contactez CarsCosts."
+msgstr "La modificación en línea de la licencia no está abierta. Póngase en contacto con CarsCosts."
+
+#: licence/configuration.py:37
+msgid "Votre licence a un prix convenu avec CarsCosts : contactez-nous pour la modifier."
+msgstr "Su licencia tiene un precio acordado con CarsCosts: contáctenos para modificarla."
+
+#: licence/configuration.py:39
+msgid "Votre licence est gérée par CarsCosts : contactez-nous pour la modifier."
+msgstr "Su licencia está gestionada por CarsCosts: contáctenos para modificarla."
+
+#: licence/configuration.py:68
+msgid "Indiquez un nombre d'utilisateurs."
+msgstr "Indique un número de usuarios."
+
+#: licence/configuration.py:71
+#, python-format
+msgid "Au moins %(n)s utilisateur(s) : c'est le nombre de comptes actifs de votre société. Désactivez d'abord des comptes pour réduire le nombre d'utilisateurs."
+msgstr "Al menos %(n)s usuario(s): es el número de cuentas activas de su empresa. Desactive primero cuentas para reducir el número de usuarios."
+
+#: licence/configuration.py:74
+#, python-format
+msgid "Au-delà de %(n)s utilisateurs, contactez CarsCosts."
+msgstr "Más allá de %(n)s usuarios, póngase en contacto con CarsCosts."
+
+#: licence/models.py:46
+msgid "Modification par le client"
+msgstr "Modificación por el cliente"
+
+#: licence/models.py:47 licence/templates/licence/admin/tarif.html:22
+msgid "La direction peut choisir elle-même son nombre d'utilisateurs et ses modules, puis payer en ligne (au prorata si un abonnement est en cours)."
+msgstr "La dirección puede elegir ella misma su número de usuarios y sus módulos y pagar en línea (a prorrata si hay una suscripción en curso)."
+
+#: licence/models.py:50 licence/templates/licence/admin/tarif.html:23
+msgid "Utilisateurs maximum en libre-service"
+msgstr "Usuarios máximos en autoservicio"
+
+#: licence/models.py:51
+msgid "Au-delà, la société doit contacter CarsCosts."
+msgstr "Por encima, la empresa debe contactar con CarsCosts."
+
+#: licence/models.py:90 licence/templates/licence/admin/societe.html:25
+msgid "Modification en ligne bloquée"
+msgstr "Modificación en línea bloqueada"
+
+#: licence/models.py:91
+msgid "Coché : la direction ne peut pas changer elle-même ses utilisateurs et modules (tenants internes, partenaires, conditions particulières)."
+msgstr "Marcado: la dirección no puede cambiar ella misma sus usuarios y módulos (tenants internos, socios, condiciones particulares)."
+
+#: licence/models.py:94
+msgid "Configuration en attente de paiement"
+msgstr "Configuración pendiente de pago"
+
+#: licence/models.py:95
+msgid "Utilisateurs, modules et périodicité choisis par la direction, appliqués au paiement."
+msgstr "Usuarios, módulos y periodicidad elegidos por la dirección, aplicados al pago."
+
+#: licence/models.py:239 licence/templates/licence/admin/stripe.html:42
+msgid "Test"
+msgstr "Prueba"
+
+#: licence/models.py:251 licence/templates/licence/admin/stripe.html:71
+msgid "Pays du vendeur (TVA)"
+msgstr "País del vendedor (IVA)"
+
+#: licence/models.py:252 licence/templates/licence/admin/stripe.html:73
+msgid "Pays d'établissement de CarsCosts : taux de TVA et autoliquidation."
+msgstr "País de establecimiento de CarsCosts: tipo de IVA e inversión del sujeto pasivo."
+
+#: licence/models.py:254 licence/templates/licence/admin/stripe.html:67
+msgid "Prélèvement SEPA"
+msgstr "Domiciliación SEPA"
+
+#: licence/models.py:259 licence/models.py:260
+msgid "Réglages Stripe"
+msgstr "Ajustes de Stripe"
+
+#: licence/templates/licence/admin/liste.html:23
+msgid "non configuré"
+msgstr "no configurado"
+
+#: licence/templates/licence/admin/liste.html:36
+msgid "Comptes actifs / utilisateurs de la licence"
+msgstr "Cuentas activas / usuarios de la licencia"
+
+#: licence/templates/licence/admin/liste.html:53
+msgid "paiement en attente"
+msgstr "pago pendiente"
+
+#: licence/templates/licence/admin/liste.html:53
+msgid "en ligne bloqué"
+msgstr "en línea bloqueado"
+
+#: licence/templates/licence/admin/societe.html:25
+msgid "La direction ne peut pas changer elle-même ses utilisateurs et modules."
+msgstr "La dirección no puede cambiar ella misma sus usuarios y módulos."
+
+#: licence/templates/licence/admin/stripe.html:15
+msgid "Stripe n'est pas configuré : le paiement en ligne est indisponible."
+msgstr "Stripe no está configurado: el pago en línea no está disponible."
+
+#: licence/templates/licence/admin/stripe.html:16
+msgid "Mode production : les paiements sont réels."
+msgstr "Modo producción: los pagos son reales."
+
+#: licence/templates/licence/admin/stripe.html:17
+msgid "Mode test : aucun paiement réel (cartes de test Stripe)."
+msgstr "Modo prueba: ningún pago real (tarjetas de prueba de Stripe)."
+
+#: licence/templates/licence/admin/stripe.html:19
+msgid "Clé utilisée : fichier .env du serveur (aucune clé saisie ici pour ce mode)."
+msgstr "Clave usada: archivo .env del servidor (ninguna clave introducida aquí para este modo)."
+
+#: licence/templates/licence/admin/stripe.html:20
+msgid "Clé utilisée : saisie sur cette page (chiffrée en base)."
+msgstr "Clave usada: introducida en esta página (cifrada en la base de datos)."
+
+#: licence/templates/licence/admin/stripe.html:21
+msgid "Certaines clés ne peuvent plus être déchiffrées (la SECRET_KEY du serveur a changé) : saisissez-les à nouveau."
+msgstr "Algunas claves ya no se pueden descifrar (la SECRET_KEY del servidor ha cambiado): introdúzcalas de nuevo."
+
+#: licence/templates/licence/admin/stripe.html:23
+msgid "Tester la connexion à Stripe"
+msgstr "Probar la conexión con Stripe"
+
+#: licence/templates/licence/admin/stripe.html:37
+msgid "Le mode choisit les clés utilisées. Les abonnements créés en test n'existent pas en production."
+msgstr "El modo elige las claves usadas. Las suscripciones creadas en prueba no existen en producción."
+
+#: licence/templates/licence/admin/stripe.html:43 licence/templates/licence/admin/stripe.html:52
+msgid "Clé secrète"
+msgstr "Clave secreta"
+
+#: licence/templates/licence/admin/stripe.html:44 licence/templates/licence/admin/stripe.html:53
+msgid "non renseignée"
+msgstr "no indicada"
+
+#: licence/templates/licence/admin/stripe.html:45 licence/templates/licence/admin/stripe.html:48
+msgid "Effacer"
+msgstr "Borrar"
+
+#: licence/templates/licence/admin/stripe.html:46 licence/templates/licence/admin/stripe.html:55
+msgid "Secret du webhook"
+msgstr "Secreto del webhook"
+
+#: licence/templates/licence/admin/stripe.html:47 licence/templates/licence/admin/stripe.html:56
+msgid "non renseigné"
+msgstr "no indicado"
+
+#: licence/templates/licence/admin/stripe.html:60
+msgid "Laissez un champ vide pour garder la valeur enregistrée. Les clés sont chiffrées en base et ne sont jamais réaffichées en entier. Sans clé saisie ici, celle du fichier .env est utilisée."
+msgstr "Deje un campo vacío para conservar el valor guardado. Las claves se cifran en la base de datos y nunca se vuelven a mostrar completas. Sin clave introducida aquí, se usa la del archivo .env."
+
+#: licence/templates/licence/admin/stripe.html:61
+#, python-format
+msgid "Fichier .env : clé %(c)s"
+msgstr "Archivo .env: clave %(c)s"
+
+#: licence/templates/licence/admin/stripe.html:61
+#, python-format
+msgid "webhook %(w)s"
+msgstr "webhook %(w)s"
+
+#: licence/templates/licence/admin/stripe.html:65
+msgid "Moyens de paiement proposés"
+msgstr "Medios de pago ofrecidos"
+
+#: licence/templates/licence/admin/stripe.html:68
+msgid "Chaque moyen doit aussi être activé dans le tableau de bord Stripe."
+msgstr "Cada medio debe activarse también en el panel de Stripe."
+
+#: licence/templates/licence/admin/stripe.html:78
+msgid "Webhook à créer dans Stripe"
+msgstr "Webhook que hay que crear en Stripe"
+
+#: licence/templates/licence/admin/stripe.html:79
+msgid "Adresse du point de terminaison :"
+msgstr "Dirección del punto de conexión:"
+
+#: licence/templates/licence/admin/stripe.html:80
+msgid "Événements à envoyer :"
+msgstr "Eventos que se deben enviar:"
+
+#: licence/templates/licence/admin/stripe.html:82
+msgid "Copiez ensuite le secret de signature (whsec_…) du point de terminaison dans le champ du mode correspondant."
+msgstr "Copie después el secreto de firma (whsec_…) del punto de conexión en el campo del modo correspondiente."
+
+#: licence/templates/licence/admin/stripe.html:85
+#, python-format
+msgid "Modifié le %(d)s par %(p)s."
+msgstr "Modificado el %(d)s por %(p)s."
+
+#: licence/templates/licence/admin/tarif.html:19
+msgid "Libre-service des clients"
+msgstr "Autoservicio de los clientes"
+
+#: licence/templates/licence/admin/tarif.html:32
+msgid "Requiert :"
+msgstr "Requiere:"
+
+#: licence/templates/licence/configurer.html:3 licence/templates/licence/configurer.html:10
+msgid "Modifier ma licence"
+msgstr "Modificar mi licencia"
+
+#: licence/templates/licence/configurer.html:11
+msgid "Choisissez le nombre d'utilisateurs, les modules et la périodicité : le prix se calcule en direct."
+msgstr "Elija el número de usuarios, los módulos y la periodicidad: el precio se calcula al instante."
+
+#: licence/templates/licence/configurer.html:19
+msgid "Le simulateur reste disponible."
+msgstr "El simulador sigue disponible."
+
+#: licence/templates/licence/configurer.html:22
+#, python-format
+msgid "Un paiement est en attente de confirmation pour %(n)s utilisateurs et %(m)s modules : la licence sera mise à jour dès la confirmation par Stripe."
+msgstr "Un pago para %(n)s usuarios y %(m)s módulos está pendiente de confirmación: la licencia se actualizará en cuanto Stripe lo confirme."
+
+#: licence/templates/licence/configurer.html:42
+#, python-format
+msgid "Comptes actifs : %(a)s · licence actuelle : %(n)s utilisateurs."
+msgstr "Cuentas activas: %(a)s · licencia actual: %(n)s usuarios."
+
+#: licence/templates/licence/configurer.html:43
+msgid "Pour descendre sous le nombre de comptes actifs, désactivez d'abord des utilisateurs."
+msgstr "Para bajar del número de cuentas activas, desactive primero usuarios."
+
+#: licence/templates/licence/configurer.html:52
+msgid "Tout décocher"
+msgstr "Desmarcar todo"
+
+#: licence/templates/licence/configurer.html:55
+msgid "Le socle (véhicules, maintenances, agenda, utilisateurs) est compris dans la licence de base. Désactiver un module masque ses pages : ses données sont conservées."
+msgstr "La base (vehículos, mantenimientos, agenda, usuarios) está incluida en la licencia básica. Desactivar un módulo oculta sus páginas: sus datos se conservan."
+
+#: licence/templates/licence/configurer.html:85
+msgid "Votre prix"
+msgstr "Su precio"
+
+#: licence/templates/licence/configurer.html:88 licence/templates/licence/configurer.html:121
+msgid "Total HT / mois"
+msgstr "Total sin IVA / mes"
+
+#: licence/templates/licence/configurer.html:89
+msgid "Total HT / an"
+msgstr "Total sin IVA / año"
+
+#: licence/templates/licence/configurer.html:91
+#, python-format
+msgid "TVA %(taux)s %%"
+msgstr "IVA %(taux)s %%"
+
+#: licence/templates/licence/configurer.html:96
+msgid "Licence actuelle"
+msgstr "Licencia actual"
+
+#: licence/templates/licence/configurer.html:97
+msgid "Différence"
+msgstr "Diferencia"
+
+#: licence/templates/licence/configurer.html:100
+msgid "Abonnement en cours : la modification est immédiate et la différence est calculée au prorata sur la prochaine facture."
+msgstr "Suscripción en curso: el cambio es inmediato y la diferencia se calcula a prorrata en la próxima factura."
+
+#: licence/templates/licence/configurer.html:101
+msgid "Le paiement se fait en ligne (carte ou prélèvement SEPA) ; la licence est mise à jour dès la confirmation du paiement."
+msgstr "El pago se realiza en línea (tarjeta o domiciliación SEPA); la licencia se actualiza en cuanto se confirma el pago."
+
+#: licence/templates/licence/configurer.html:105
+msgid "Appliquer les modifications"
+msgstr "Aplicar los cambios"
+
+#: licence/templates/licence/configurer.html:105
+msgid "Payer en ligne"
+msgstr "Pagar en línea"
+
+#: licence/templates/licence/configurer.html:108
+msgid "Retour à la licence"
+msgstr "Volver a la licencia"
+
+#: licence/templates/licence/configurer.html:122
+msgid "À payer par an (HT)"
+msgstr "A pagar por año (sin IVA)"
+
+#: licence/templates/licence/configurer.html:123
+msgid "À payer par mois (HT)"
+msgstr "A pagar por mes (sin IVA)"
+
+#: licence/templates/licence/configurer.html:124
+msgid "inclus"
+msgstr "incluido"
+
+#: licence/templates/licence/configurer.html:125
+msgid "Requis par :"
+msgstr "Requerido por:"
+
+#: licence/templates/licence/configurer.html:126
+msgid "/ mois"
+msgstr "/ mes"
+
+#: licence/templates/licence/page.html:40
+msgid "Modifier ma licence : utilisateurs et modules"
+msgstr "Modificar mi licencia: usuarios y módulos"
+
+#: licence/templates/licence/page.html:40
+msgid "Simuler un prix"
+msgstr "Simular un precio"
+
+#: licence/views_admin.py:222
+#, python-format
+msgid "Connexion à Stripe réussie (mode %(mode)s) : compte « %(nom)s »."
+msgstr "Conexión con Stripe correcta (modo %(mode)s): cuenta «%(nom)s»."
+
+#: licence/views_admin.py:225
+#, python-format
+msgid "Connexion à Stripe impossible : %(erreur)s"
+msgstr "Imposible conectar con Stripe: %(erreur)s"
+
+#: licence/views_admin.py:239
+#, python-format
+msgid "« %(champ)s » doit commencer par %(prefixe)s."
+msgstr "«%(champ)s» debe empezar por %(prefixe)s."
+
+#: licence/views_admin.py:246
+msgid "Pays du vendeur : code à deux lettres (ex. BE)."
+msgstr "País del vendedor: código de dos letras (ej. BE)."
+
+#: licence/views_admin.py:250
+msgid "Choisissez au moins un moyen de paiement."
+msgstr "Elija al menos un medio de pago."
+
+#: licence/views_admin.py:262
+msgid "Réglages Stripe enregistrés."
+msgstr "Ajustes de Stripe guardados."
+
+#: licence/views_configuration.py:41
+msgid "Seule la direction peut modifier la licence."
+msgstr "Solo la dirección puede modificar la licencia."
+
+#: licence/views_configuration.py:57
+#, python-format
+msgid "%(n)s utilisateurs, %(m)s modules, %(p)s"
+msgstr "%(n)s usuarios, %(m)s módulos, %(p)s"
+
+#: licence/views_configuration.py:65
+#, python-format
+msgid "Licence mise à jour (%(resume)s). La différence est calculée au prorata sur la prochaine facture."
+msgstr "Licencia actualizada (%(resume)s). La diferencia se calcula a prorrata en la próxima factura."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

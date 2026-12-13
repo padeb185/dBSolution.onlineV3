@@ -87,7 +87,13 @@ def prix_societe(societe, tarif=None, periode=None):
 def regime_tva(pays_client, numero_tva="", pays_vendeur=None):
     """(taux en %, mention) selon le pays du client (voir l'en-tête du module)."""
     from core.pays import taux_tva_normal
-    vendeur = (pays_vendeur or getattr(settings, "LICENCE_PAYS_VENDEUR", "BE") or "BE").upper()
+    if not pays_vendeur:
+        from .reglages import pays_vendeur as _pays
+        try:
+            pays_vendeur = _pays()
+        except Exception:
+            pays_vendeur = getattr(settings, "LICENCE_PAYS_VENDEUR", "BE")
+    vendeur = (pays_vendeur or "BE").upper()
     client = (pays_client or "").upper()
     if client == "EL":
         client = "GR"

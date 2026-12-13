@@ -60,6 +60,11 @@ def facturation_liste(request):
     licences = {l.societe_id: l for l in LicenceSociete.objects.all()}
     dernieres = dict(FactureLicence.objects.filter(statut="paid").values("licence__societe_id")
                      .annotate(d=Max("date")).values_list("licence__societe_id", "d"))
+    from django.db.models import Count, Q
+    from utilisateurs.models import Utilisateur
+    from .prix import modules_factures
+    actifs = dict(Utilisateur.objects.filter(is_active=True, is_superuser=False).values("societe_id")
+                  .annotate(n=Count("id")).values_list("societe_id", "n"))
     lignes, mrr, a_relancer = [], Decimal("0"), 0
     filtre = request.GET.get("filtre") or ""
     for s in _societes():
@@ -72,7 +77,8 @@ def facturation_liste(request):
             mrr += p["annuel"] / 12 if lic.periode == PeriodeLicence.ANNUELLE else p["mensuel"]
             if et.a_payer:
                 a_relancer += 1
-        ligne = {"societe": s, "licence": lic, "etat": et, "prix": p, "derniere": dernieres.get(s.pk)}
+        ligne = {"societe": s, "licence": lic, "etat": et, "prix": p, "derniere": dernieres.get(s.pk),
+                 "actifs": actifs.get(s.pk, 0), "nb_modules": len(modules_factures(s))}
         if filtre == "facturees" and not (lic and lic.facturation_active):
             continue
         if filtre == "a_payer" and not (lic and lic.facturation_active and et.a_payer):
@@ -82,7 +88,13 @@ def facturation_liste(request):
         "lignes": lignes, "tarif": tarif, "mrr": mrr.quantize(Decimal("0.01")), "arr": (mrr * 12).quantize(Decimal("0.01")),
         "a_relancer": a_relancer, "filtre": filtre,
         "nb_facturees": sum(1 for l in licences.values() if l.facturation_active),
+        "stripe": _etat_stripe(),
     })
+
+
+def _etat_stripe():
+    from . import reglages
+    return {"configure": bool(reglages.cle_secrete()), "mode": reglages.mode(), "source": reglages.source()}
 
 
 @superadmin
@@ -100,6 +112,8 @@ def facturation_tarif(request):
                 raise ValueError(remise)
             tarif.remise_annuelle = remise
             tarif.jours_grace = max(int(request.POST.get("jours_grace") or 0), 0)
+            tarif.libre_service = request.POST.get("libre_service") == "on"
+            tarif.utilisateurs_max_libre_service = max(int(request.POST.get("utilisateurs_max_libre_service") or 0), 1)
             particuliers = {}
             for code in MODULES:
                 v = _decimal(request.POST.get(f"module_{code}"))
@@ -113,7 +127,9 @@ def facturation_tarif(request):
             messages.success(request, _("Tarif enregistré. Les abonnements Stripe en cours gardent leur prix tant "
                                         "qu'ils ne sont pas mis à jour (bouton « Mettre l'abonnement à jour »)."))
             return redirect("licence:admin_tarif")
-    modules = [{"code": c, "libelle": v[0], "prix": (tarif.prix_par_module or {}).get(c, "")} for c, v in MODULES.items()]
+    from societe.modules import DEPENDANCES
+    modules = [{"code": c, "libelle": v[0], "description": v[1], "prix": (tarif.prix_par_module or {}).get(c, ""),
+                "requiert": [MODULES[d][0] for d in DEPENDANCES.get(c, []) if d in MODULES]} for c, v in MODULES.items()]
     return render(request, "licence/admin/tarif.html", {"tarif": tarif, "modules": modules})
 
 
@@ -127,6 +143,7 @@ def facturation_societe(request, pk):
         try:
             if action == "licence":
                 licence.facturation_active = request.POST.get("facturation_active") == "on"
+                licence.libre_service_bloque = request.POST.get("libre_service_bloque") == "on"
                 periode = request.POST.get("periode")
                 if periode in PeriodeLicence.values:
                     licence.periode = periode
@@ -185,4 +202,75 @@ def facturation_societe(request, pk):
         "annuel": prix_societe(societe, periode=PeriodeLicence.ANNUELLE),
         "factures": licence.factures.all(), "rappels": licence.rappels.all()[:30],
         "periodes": PeriodeLicence.choices, "statuts": StatutPaiementLicence.choices,
+    })
+
+
+@superadmin
+def reglages_stripe(request):
+    """Clés Stripe (test / production, chiffrées en base), secret du webhook, pays du vendeur, moyens de paiement."""
+    from django.urls import reverse
+    from . import reglages, stripe_api
+    from .chiffrement import chiffrer, dechiffrer, masquer
+    from .models import ModeStripe, ReglagesStripe
+    r = ReglagesStripe.courant() or ReglagesStripe()
+    if request.method == "POST":
+        action = request.POST.get("action", "enregistrer")
+        if action == "tester":
+            try:
+                compte = stripe_api.appel("GET", "account")
+                nom = ((compte.get("settings") or {}).get("dashboard") or {}).get("display_name") or compte.get("id", "")
+                messages.success(request, _("Connexion à Stripe réussie (mode %(mode)s) : compte « %(nom)s ».") % {
+                    "mode": reglages.mode(), "nom": nom})
+            except stripe_api.ErreurStripe as e:
+                messages.error(request, _("Connexion à Stripe impossible : %(erreur)s") % {"erreur": e})
+            return redirect("licence:admin_stripe")
+        erreurs = []
+        mode = request.POST.get("mode")
+        if mode in ModeStripe.values:
+            r.mode = mode
+        champs = (("cle_test", "sk_test_", "rk_test_"), ("cle_production", "sk_live_", "rk_live_"),
+                  ("webhook_test", "whsec_", None), ("webhook_production", "whsec_", None))
+        for champ, prefixe, autre in champs:
+            valeur = (request.POST.get(champ) or "").strip()
+            if request.POST.get(f"effacer_{champ}") == "on":
+                setattr(r, champ, "")
+            elif valeur:
+                if not (valeur.startswith(prefixe) or (autre and valeur.startswith(autre))):
+                    erreurs.append(_("« %(champ)s » doit commencer par %(prefixe)s.") % {"champ": champ, "prefixe": prefixe})
+                else:
+                    setattr(r, champ, chiffrer(valeur))
+        pays = (request.POST.get("pays_vendeur") or "").strip().upper()
+        if len(pays) == 2 and pays.isalpha():
+            r.pays_vendeur = pays
+        else:
+            erreurs.append(_("Pays du vendeur : code à deux lettres (ex. BE)."))
+        r.carte = request.POST.get("carte") == "on"
+        r.sepa = request.POST.get("sepa") == "on"
+        if not (r.carte or r.sepa):
+            erreurs.append(_("Choisissez au moins un moyen de paiement."))
+        if erreurs:
+            for e in erreurs:
+                messages.error(request, e)
+        else:
+            r.modifie_par = getattr(request.user, "email", "") or ""
+            r.save()
+            try:
+                from utilisateurs.models import UserLog
+                UserLog.objects.create(utilisateur=request.user, action=f"Réglages Stripe modifiés (mode {r.mode})")
+            except Exception:
+                pass
+            messages.success(request, _("Réglages Stripe enregistrés."))
+        return redirect("licence:admin_stripe")
+    from django.conf import settings
+    cles = {c: masquer(dechiffrer(getattr(r, c))) for c in ("cle_test", "cle_production", "webhook_test", "webhook_production")}
+    illisibles = [c for c in cles if getattr(r, c) and not cles[c]]
+    return render(request, "licence/admin/stripe.html", {
+        "r": r, "cles": cles, "illisibles": illisibles, "modes": ModeStripe.choices,
+        "env_cle": masquer(getattr(settings, "STRIPE_SECRET_KEY", "")),
+        "env_webhook": masquer(getattr(settings, "STRIPE_WEBHOOK_SECRET", "")),
+        "etat": _etat_stripe(),
+        "url_webhook": request.build_absolute_uri(reverse("stripe_webhook")),
+        "evenements": ["checkout.session.completed", "invoice.paid", "invoice.payment_failed", "invoice.finalized",
+                       "invoice.updated", "invoice.voided", "customer.subscription.created",
+                       "customer.subscription.updated", "customer.subscription.deleted"],
     })

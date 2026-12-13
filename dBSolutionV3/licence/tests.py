@@ -154,3 +154,126 @@ class ContratFournitureTests(SimpleTestCase):
         from . import contrat as C
         self.assertEqual(len(C.empreinte("abc")), 64)
         self.assertNotEqual(C.empreinte("abc"), C.empreinte("abd"))
+
+
+# ------------------------------------------------------------------ libre-service et réglages Stripe
+from unittest import mock
+
+
+class ChiffrementTests(SimpleTestCase):
+    def test_aller_retour_et_alteration(self):
+        from .chiffrement import chiffrer, dechiffrer, masquer
+        j = chiffrer("sk_test_abcdef123456")
+        self.assertNotIn("abcdef", j)
+        self.assertEqual(dechiffrer(j), "sk_test_abcdef123456")
+        self.assertNotEqual(chiffrer("sk_test_abcdef123456"), j)          # nonce aléatoire
+        altere = j[:-4] + ("AAAA" if not j.endswith("AAAA") else "BBBB")
+        self.assertEqual(dechiffrer(altere), "")
+        self.assertEqual(dechiffrer(""), "")
+        self.assertEqual(masquer("sk_live_51HxyzAbCd"), "sk_live_…AbCd")
+
+    def test_autre_secret_key(self):
+        from .chiffrement import chiffrer, dechiffrer
+        j = chiffrer("whsec_123")
+        with override_settings(SECRET_KEY="une-autre-cle"):
+            self.assertEqual(dechiffrer(j), "")
+
+
+class ReglagesTests(SimpleTestCase):
+    @override_settings(STRIPE_SECRET_KEY="sk_test_env", STRIPE_WEBHOOK_SECRET="whsec_env", LICENCE_PAYS_VENDEUR="BE")
+    def test_repli_sur_env_puis_admin(self):
+        from . import reglages
+        from .chiffrement import chiffrer
+        with mock.patch("licence.models.ReglagesStripe.courant", return_value=None):
+            self.assertEqual(reglages.cle_secrete(), "sk_test_env")
+            self.assertEqual(reglages.source(), "env")
+            self.assertEqual(reglages.moyens_paiement(), ["card", "sepa_debit"])
+        r = SimpleNamespace(mode="production", cle_test=chiffrer("sk_test_admin"), cle_production=chiffrer("sk_live_admin"),
+                            webhook_test="", webhook_production=chiffrer("whsec_prod"), pays_vendeur="FR",
+                            carte=True, sepa=False)
+        with mock.patch("licence.models.ReglagesStripe.courant", return_value=r):
+            self.assertEqual(reglages.cle_secrete(), "sk_live_admin")
+            self.assertEqual(reglages.secret_webhook(), "whsec_prod")
+            self.assertEqual(reglages.pays_vendeur(), "FR")
+            self.assertEqual(reglages.moyens_paiement(), ["card"])
+            r.mode = "test"
+            self.assertEqual(reglages.cle_secrete(), "sk_test_admin")
+            self.assertEqual(reglages.secret_webhook(), "whsec_env")      # pas de secret test saisi : .env
+
+
+class LibreServiceTests(SimpleTestCase):
+    def test_dependances(self):
+        from .configuration import avec_dependances
+        self.assertEqual(set(avec_dependances(["paie"])), {"paie", "comptabilite"})
+        self.assertIn("finances_vehicules", avec_dependances(["revente"]))
+        self.assertEqual(avec_dependances(["inconnu"]), [])
+
+    def test_validation(self):
+        from .configuration import valider
+        t = tarif(utilisateurs_max_libre_service=20)
+        with mock.patch("licence.configuration.nb_utilisateurs_actifs", return_value=4):
+            conf, err = valider(None, {"utilisateurs": "5", "modules": ["paie"], "periode": "annuelle"}, t)
+            self.assertEqual(err, [])
+            self.assertEqual(conf["utilisateurs"], 5)
+            self.assertEqual(set(conf["modules"]), {"paie", "comptabilite"})
+            _c, err = valider(None, {"utilisateurs": "3", "modules": [], "periode": "mensuelle"}, t)
+            self.assertTrue(err)                                            # sous le nombre de comptes actifs
+            _c, err = valider(None, {"utilisateurs": "21", "modules": [], "periode": "mensuelle"}, t)
+            self.assertTrue(err)                                            # au-delà du maximum
+            _c, err = valider(None, {"utilisateurs": "5", "modules": [], "periode": "hebdo"}, t)
+            self.assertTrue(err)
+
+    def test_refus(self):
+        from .configuration import refus_libre_service
+        lic = SimpleNamespace(prix_mensuel_personnalise=None, libre_service_bloque=False)
+        with mock.patch("licence.stripe_api.configure", return_value=True):
+            self.assertIsNone(refus_libre_service(None, lic, tarif(libre_service=True)))
+            self.assertIsNone(refus_libre_service(None, None, tarif(libre_service=True)))
+            self.assertIsNotNone(refus_libre_service(None, lic, tarif(libre_service=False)))
+            lic.libre_service_bloque = True
+            self.assertIsNotNone(refus_libre_service(None, lic, tarif(libre_service=True)))
+            lic.libre_service_bloque, lic.prix_mensuel_personnalise = False, Decimal("99")
+            self.assertIsNotNone(refus_libre_service(None, lic, tarif(libre_service=True)))
+        with mock.patch("licence.stripe_api.configure", return_value=False):
+            self.assertIsNotNone(refus_libre_service(None, None, tarif(libre_service=True)))
+
+    def test_prix_simule(self):
+        from .configuration import prix
+        p = prix({"utilisateurs": 4, "modules": ["comptabilite", "paie"], "periode": "annuelle"}, tarif())
+        # 29 + 4 × 9,5 + 15 + 5 = 87 / mois ; annuel = 87 × 12 × 0,9
+        self.assertEqual(p["mensuel"], Decimal("87.00"))
+        self.assertEqual(p["montant"], Decimal("939.60"))
+
+    def test_commande_appliquee_au_paiement(self):
+        from .services import _appliquer_commande
+        lic = SimpleNamespace(commande_en_attente={"id": "abc", "utilisateurs": 6, "modules": ["stock"], "periode": "annuelle"},
+                              societe=SimpleNamespace(pk=1), periode="mensuelle")
+        with mock.patch("licence.configuration.appliquer_a_la_societe") as appliquer:
+            self.assertFalse(_appliquer_commande(lic, {"metadata": {"commande": "autre"}}))
+            appliquer.assert_not_called()
+            self.assertTrue(_appliquer_commande(lic, {"metadata": {"commande": "abc"}}))
+            appliquer.assert_called_once()
+        self.assertEqual(lic.periode, "annuelle")
+        self.assertIsNone(lic.commande_en_attente)
+
+    def test_abonnement_refuse_remet_la_societe(self):
+        from . import services, stripe_api
+        societe = SimpleNamespace(pk=1, max_utilisateurs=3, modules=["stock"])
+        lic = SimpleNamespace(societe=societe, periode="mensuelle", stripe_abonnement="sub_1")
+        with mock.patch("licence.configuration.appliquer_a_la_societe") as appliquer, \
+                mock.patch.object(services, "synchroniser_abonnement", side_effect=stripe_api.ErreurStripe("refus")), \
+                mock.patch("societe.models.Societe.objects") as objets:
+            with self.assertRaises(stripe_api.ErreurStripe):
+                services.modifier_abonnement(lic, {"utilisateurs": 8, "modules": ["stock", "paie"], "periode": "annuelle"})
+            appliquer.assert_called_once()
+            objets.filter.return_value.update.assert_called_once_with(max_utilisateurs=3, modules=["stock"])
+        self.assertEqual(lic.periode, "mensuelle")
+
+    def test_urls_et_gabarits(self):
+        from django.template.loader import get_template
+        from django.urls import reverse
+        self.assertTrue(reverse("licence:configurer").endswith("/configurer/"))
+        self.assertTrue(reverse("licence:admin_stripe").endswith("/admin/stripe/"))
+        for t in ("licence/configurer.html", "licence/admin/stripe.html", "licence/admin/tarif.html",
+                  "licence/admin/liste.html", "licence/page.html", "licence/admin/societe.html"):
+            get_template(t)

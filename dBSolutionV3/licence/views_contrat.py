@@ -203,7 +203,7 @@ def contrat_client(request):
             )
             messages.success(request, _("Merci : le contrat est accepté. Une copie est disponible en PDF."))
             suite = request.POST.get("suite")
-            return redirect(suite if suite in ("licence:page",) else "licence:contrat")
+            return redirect(suite if suite in ("licence:page", "licence:configurer") else "licence:contrat")
         return redirect("licence:contrat")
     texte = acceptation.texte if acceptation else (C.texte_final(contrat, societe) if contrat else "")
     return render(request, "licence/contrat/client.html", {

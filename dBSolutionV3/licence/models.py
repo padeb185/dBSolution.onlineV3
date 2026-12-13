@@ -42,6 +42,13 @@ class TarifLicence(models.Model):
     jours_grace = models.PositiveIntegerField(
         _("Délai de grâce (jours)"), default=14,
         help_text=_("Après la date de fin non payée : jours d'accès normal avant le passage en lecture seule."))
+    libre_service = models.BooleanField(
+        _("Modification par le client"), default=True,
+        help_text=_("La direction peut choisir elle-même son nombre d'utilisateurs et ses modules, "
+                    "puis payer en ligne (au prorata si un abonnement est en cours)."))
+    utilisateurs_max_libre_service = models.PositiveIntegerField(
+        _("Utilisateurs maximum en libre-service"), default=50,
+        help_text=_("Au-delà, la société doit contacter CarsCosts."))
     modifie_le = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -79,6 +86,13 @@ class LicenceSociete(models.Model):
     stripe_client = models.CharField(_("Client Stripe"), max_length=64, blank=True)
     stripe_abonnement = models.CharField(_("Abonnement Stripe"), max_length=64, blank=True)
     lecture_seule_depuis = models.DateField(_("En lecture seule depuis"), null=True, blank=True)
+    libre_service_bloque = models.BooleanField(
+        _("Modification en ligne bloquée"), default=False,
+        help_text=_("Coché : la direction ne peut pas changer elle-même ses utilisateurs et modules "
+                    "(tenants internes, partenaires, conditions particulières)."))
+    commande_en_attente = models.JSONField(
+        _("Configuration en attente de paiement"), null=True, blank=True, editable=False,
+        help_text=_("Utilisateurs, modules et périodicité choisis par la direction, appliqués au paiement."))
     cree_le = models.DateTimeField(auto_now_add=True)
     modifie_le = models.DateTimeField(auto_now=True)
 
@@ -219,3 +233,38 @@ class AcceptationContrat(models.Model):
 
     def __str__(self):
         return f"{self.societe} – v{self.contrat.version} – {self.date:%d/%m/%Y}"
+
+
+class ModeStripe(models.TextChoices):
+    TEST = "test", _("Test")
+    PRODUCTION = "production", _("Production")
+
+
+class ReglagesStripe(models.Model):
+    """Réglages Stripe saisis par l'administrateur (une seule ligne). Les clés sont chiffrées en base.
+    Clé ou secret vide : valeur du fichier .env (STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET)."""
+    mode = models.CharField(_("Mode"), max_length=12, choices=ModeStripe.choices, default=ModeStripe.TEST)
+    cle_test = models.TextField(blank=True, editable=False)
+    cle_production = models.TextField(blank=True, editable=False)
+    webhook_test = models.TextField(blank=True, editable=False)
+    webhook_production = models.TextField(blank=True, editable=False)
+    pays_vendeur = models.CharField(_("Pays du vendeur (TVA)"), max_length=2, default="BE",
+                                    help_text=_("Pays d'établissement de CarsCosts : taux de TVA et autoliquidation."))
+    carte = models.BooleanField(_("Carte bancaire"), default=True)
+    sepa = models.BooleanField(_("Prélèvement SEPA"), default=True)
+    modifie_le = models.DateTimeField(auto_now=True)
+    modifie_par = models.CharField(max_length=254, blank=True, editable=False)
+
+    class Meta:
+        verbose_name = _("Réglages Stripe")
+        verbose_name_plural = _("Réglages Stripe")
+
+    def __str__(self):
+        return str(_("Réglages Stripe"))
+
+    @classmethod
+    def courant(cls):
+        try:
+            return cls.objects.order_by("pk").first()
+        except Exception:      # table absente (migration pas encore appliquée)
+            return None

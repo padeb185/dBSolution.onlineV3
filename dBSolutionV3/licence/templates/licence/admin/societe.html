@@ -22,6 +22,7 @@
             <h2 class="text-lg font-semibold mb-3">{% trans "Licence" %}</h2>
             <label class="flex items-center gap-2 mb-2"><input type="checkbox" name="facturation_active" {% if licence.facturation_active %}checked{% endif %}> {% trans "Facturation active" %}</label>
             <label class="flex items-center gap-2 mb-3"><input type="checkbox" name="on_trial" {% if societe.on_trial %}checked{% endif %}> {% trans "Période d'essai" %}</label>
+            <label class="flex items-center gap-2 mb-3" title="{% trans 'La direction ne peut pas changer elle-même ses utilisateurs et modules.' %}"><input type="checkbox" name="libre_service_bloque" {% if licence.libre_service_bloque %}checked{% endif %}> {% trans "Modification en ligne bloquée" %}</label>
             <label class="block text-sm font-semibold mb-3">{% trans "Périodicité" %}
                 <select name="periode" class="mt-1 border rounded p-2 w-full">{% for v, l in periodes %}<option value="{{ v }}" {% if v == licence.periode %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
             <label class="block text-sm font-semibold mb-3">{% trans "Payée jusqu'au" %}

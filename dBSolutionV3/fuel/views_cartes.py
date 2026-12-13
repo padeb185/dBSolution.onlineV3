@@ -134,12 +134,12 @@ FAMILLES_UTILISATION = (
 
 
 def _cartes_utilisables(request):
-    """Cartes actives non expirées : celles dont l'utilisateur est titulaire, ou sans titulaire.
-    Direction / comptable : toutes les cartes actives de la société."""
+    """Cartes actives non expirées de l'utilisateur connecté : celles dont il est titulaire, ou sans titulaire
+    (cartes partagées). Vaut pour tous les rôles, direction comprise : la gestion de toutes les cartes
+    se fait dans « Cartes carburant / recharge » (cartes_liste)."""
     from django.db.models import Q
     qs = _cartes(request).filter(actif=True)
-    if not _autorise(request.user):
-        qs = qs.filter(Q(titulaire=request.user) | Q(titulaire__isnull=True))
+    qs = qs.filter(Q(titulaire=request.user) | Q(titulaire__isnull=True))
     aujourdhui = timezone.localdate()
     return qs.filter(Q(date_expiration__isnull=True) | Q(date_expiration__gte=aujourdhui))
 

@@ -96834,6 +96834,355 @@ msgstr "Συνδεδεμένα κιβώτια ταχυτήτων"
 msgid "Modèles équipés de ce moteur"
 msgstr "Μοντέλα με αυτόν τον κινητήρα"
 
+#: licence/configuration.py:35
+msgid "La modification de la licence en ligne n'est pas ouverte. Contactez CarsCosts."
+msgstr "Η ηλεκτρονική τροποποίηση της άδειας δεν είναι διαθέσιμη. Επικοινωνήστε με την CarsCosts."
+
+#: licence/configuration.py:37
+msgid "Votre licence a un prix convenu avec CarsCosts : contactez-nous pour la modifier."
+msgstr "Η άδειά σας έχει τιμή συμφωνημένη με την CarsCosts: επικοινωνήστε μαζί μας για να την τροποποιήσετε."
+
+#: licence/configuration.py:39
+msgid "Votre licence est gérée par CarsCosts : contactez-nous pour la modifier."
+msgstr "Η άδειά σας διαχειρίζεται από την CarsCosts: επικοινωνήστε μαζί μας για να την τροποποιήσετε."
+
+#: licence/configuration.py:68
+msgid "Indiquez un nombre d'utilisateurs."
+msgstr "Καταχωρήστε αριθμό χρηστών."
+
+#: licence/configuration.py:71
+#, python-format
+msgid "Au moins %(n)s utilisateur(s) : c'est le nombre de comptes actifs de votre société. Désactivez d'abord des comptes pour réduire le nombre d'utilisateurs."
+msgstr "Τουλάχιστον %(n)s χρήστης/ες: είναι ο αριθμός των ενεργών λογαριασμών της εταιρείας σας. Απενεργοποιήστε πρώτα λογαριασμούς για να μειώσετε τον αριθμό χρηστών."
+
+#: licence/configuration.py:74
+#, python-format
+msgid "Au-delà de %(n)s utilisateurs, contactez CarsCosts."
+msgstr "Πέραν των %(n)s χρηστών, επικοινωνήστε με την CarsCosts."
+
+#: licence/models.py:46
+msgid "Modification par le client"
+msgstr "Τροποποίηση από τον πελάτη"
+
+#: licence/models.py:47 licence/templates/licence/admin/tarif.html:22
+msgid "La direction peut choisir elle-même son nombre d'utilisateurs et ses modules, puis payer en ligne (au prorata si un abonnement est en cours)."
+msgstr "Η διεύθυνση μπορεί να επιλέξει μόνη της τον αριθμό χρηστών και τις ενότητες και να πληρώσει ηλεκτρονικά (αναλογικά αν υπάρχει ενεργή συνδρομή)."
+
+#: licence/models.py:50 licence/templates/licence/admin/tarif.html:23
+msgid "Utilisateurs maximum en libre-service"
+msgstr "Μέγιστος αριθμός χρηστών σε αυτοεξυπηρέτηση"
+
+#: licence/models.py:51
+msgid "Au-delà, la société doit contacter CarsCosts."
+msgstr "Πέραν αυτού, η εταιρεία πρέπει να επικοινωνήσει με την CarsCosts."
+
+#: licence/models.py:90 licence/templates/licence/admin/societe.html:25
+msgid "Modification en ligne bloquée"
+msgstr "Ηλεκτρονική τροποποίηση αποκλεισμένη"
+
+#: licence/models.py:91
+msgid "Coché : la direction ne peut pas changer elle-même ses utilisateurs et modules (tenants internes, partenaires, conditions particulières)."
+msgstr "Επιλεγμένο: η διεύθυνση δεν μπορεί να αλλάξει μόνη της χρήστες και ενότητες (εσωτερικοί μισθωτές, συνεργάτες, ειδικοί όροι)."
+
+#: licence/models.py:94
+msgid "Configuration en attente de paiement"
+msgstr "Διαμόρφωση σε αναμονή πληρωμής"
+
+#: licence/models.py:95
+msgid "Utilisateurs, modules et périodicité choisis par la direction, appliqués au paiement."
+msgstr "Χρήστες, ενότητες και περιοδικότητα που επέλεξε η διεύθυνση, εφαρμόζονται με την πληρωμή."
+
+#: licence/models.py:239 licence/templates/licence/admin/stripe.html:42
+msgid "Test"
+msgstr "Δοκιμή"
+
+#: licence/models.py:251 licence/templates/licence/admin/stripe.html:71
+msgid "Pays du vendeur (TVA)"
+msgstr "Χώρα του πωλητή (ΦΠΑ)"
+
+#: licence/models.py:252 licence/templates/licence/admin/stripe.html:73
+msgid "Pays d'établissement de CarsCosts : taux de TVA et autoliquidation."
+msgstr "Χώρα εγκατάστασης της CarsCosts: συντελεστής ΦΠΑ και αντίστροφη επιβάρυνση."
+
+#: licence/models.py:254 licence/templates/licence/admin/stripe.html:67
+msgid "Prélèvement SEPA"
+msgstr "Άμεση χρέωση SEPA"
+
+#: licence/models.py:259 licence/models.py:260
+msgid "Réglages Stripe"
+msgstr "Ρυθμίσεις Stripe"
+
+#: licence/templates/licence/admin/liste.html:23
+msgid "non configuré"
+msgstr "μη ρυθμισμένο"
+
+#: licence/templates/licence/admin/liste.html:36
+msgid "Comptes actifs / utilisateurs de la licence"
+msgstr "Ενεργοί λογαριασμοί / χρήστες της άδειας"
+
+#: licence/templates/licence/admin/liste.html:53
+msgid "paiement en attente"
+msgstr "πληρωμή σε αναμονή"
+
+#: licence/templates/licence/admin/liste.html:53
+msgid "en ligne bloqué"
+msgstr "ηλεκτρονικά αποκλεισμένο"
+
+#: licence/templates/licence/admin/societe.html:25
+msgid "La direction ne peut pas changer elle-même ses utilisateurs et modules."
+msgstr "Η διεύθυνση δεν μπορεί να αλλάξει μόνη της χρήστες και ενότητες."
+
+#: licence/templates/licence/admin/stripe.html:15
+msgid "Stripe n'est pas configuré : le paiement en ligne est indisponible."
+msgstr "Το Stripe δεν έχει ρυθμιστεί: η ηλεκτρονική πληρωμή δεν είναι διαθέσιμη."
+
+#: licence/templates/licence/admin/stripe.html:16
+msgid "Mode production : les paiements sont réels."
+msgstr "Λειτουργία παραγωγής: οι πληρωμές είναι πραγματικές."
+
+#: licence/templates/licence/admin/stripe.html:17
+msgid "Mode test : aucun paiement réel (cartes de test Stripe)."
+msgstr "Λειτουργία δοκιμής: καμία πραγματική πληρωμή (δοκιμαστικές κάρτες Stripe)."
+
+#: licence/templates/licence/admin/stripe.html:19
+msgid "Clé utilisée : fichier .env du serveur (aucune clé saisie ici pour ce mode)."
+msgstr "Κλειδί σε χρήση: αρχείο .env του διακομιστή (δεν έχει καταχωρηθεί κλειδί εδώ για αυτή τη λειτουργία)."
+
+#: licence/templates/licence/admin/stripe.html:20
+msgid "Clé utilisée : saisie sur cette page (chiffrée en base)."
+msgstr "Κλειδί σε χρήση: καταχωρημένο σε αυτή τη σελίδα (κρυπτογραφημένο στη βάση)."
+
+#: licence/templates/licence/admin/stripe.html:21
+msgid "Certaines clés ne peuvent plus être déchiffrées (la SECRET_KEY du serveur a changé) : saisissez-les à nouveau."
+msgstr "Ορισμένα κλειδιά δεν μπορούν πλέον να αποκρυπτογραφηθούν (το SECRET_KEY του διακομιστή άλλαξε): καταχωρήστε τα ξανά."
+
+#: licence/templates/licence/admin/stripe.html:23
+msgid "Tester la connexion à Stripe"
+msgstr "Δοκιμή σύνδεσης με το Stripe"
+
+#: licence/templates/licence/admin/stripe.html:37
+msgid "Le mode choisit les clés utilisées. Les abonnements créés en test n'existent pas en production."
+msgstr "Η λειτουργία επιλέγει τα κλειδιά που χρησιμοποιούνται. Οι συνδρομές που δημιουργήθηκαν σε δοκιμή δεν υπάρχουν στην παραγωγή."
+
+#: licence/templates/licence/admin/stripe.html:43 licence/templates/licence/admin/stripe.html:52
+msgid "Clé secrète"
+msgstr "Μυστικό κλειδί"
+
+#: licence/templates/licence/admin/stripe.html:44 licence/templates/licence/admin/stripe.html:53
+msgid "non renseignée"
+msgstr "δεν έχει οριστεί"
+
+#: licence/templates/licence/admin/stripe.html:45 licence/templates/licence/admin/stripe.html:48
+msgid "Effacer"
+msgstr "Διαγραφή"
+
+#: licence/templates/licence/admin/stripe.html:46 licence/templates/licence/admin/stripe.html:55
+msgid "Secret du webhook"
+msgstr "Μυστικό webhook"
+
+#: licence/templates/licence/admin/stripe.html:47 licence/templates/licence/admin/stripe.html:56
+msgid "non renseigné"
+msgstr "δεν έχει οριστεί"
+
+#: licence/templates/licence/admin/stripe.html:60
+msgid "Laissez un champ vide pour garder la valeur enregistrée. Les clés sont chiffrées en base et ne sont jamais réaffichées en entier. Sans clé saisie ici, celle du fichier .env est utilisée."
+msgstr "Αφήστε ένα πεδίο κενό για να διατηρήσετε την αποθηκευμένη τιμή. Τα κλειδιά κρυπτογραφούνται στη βάση και δεν εμφανίζονται ποτέ ξανά ολόκληρα. Χωρίς κλειδί εδώ, χρησιμοποιείται αυτό του αρχείου .env."
+
+#: licence/templates/licence/admin/stripe.html:61
+#, python-format
+msgid "Fichier .env : clé %(c)s"
+msgstr "Αρχείο .env: κλειδί %(c)s"
+
+#: licence/templates/licence/admin/stripe.html:61
+#, python-format
+msgid "webhook %(w)s"
+msgstr "webhook %(w)s"
+
+#: licence/templates/licence/admin/stripe.html:65
+msgid "Moyens de paiement proposés"
+msgstr "Προσφερόμενοι τρόποι πληρωμής"
+
+#: licence/templates/licence/admin/stripe.html:68
+msgid "Chaque moyen doit aussi être activé dans le tableau de bord Stripe."
+msgstr "Κάθε τρόπος πρέπει να ενεργοποιηθεί και στον πίνακα ελέγχου του Stripe."
+
+#: licence/templates/licence/admin/stripe.html:78
+msgid "Webhook à créer dans Stripe"
+msgstr "Webhook προς δημιουργία στο Stripe"
+
+#: licence/templates/licence/admin/stripe.html:79
+msgid "Adresse du point de terminaison :"
+msgstr "Διεύθυνση τελικού σημείου:"
+
+#: licence/templates/licence/admin/stripe.html:80
+msgid "Événements à envoyer :"
+msgstr "Συμβάντα προς αποστολή:"
+
+#: licence/templates/licence/admin/stripe.html:82
+msgid "Copiez ensuite le secret de signature (whsec_…) du point de terminaison dans le champ du mode correspondant."
+msgstr "Στη συνέχεια αντιγράψτε το μυστικό υπογραφής (whsec_…) του τελικού σημείου στο πεδίο της αντίστοιχης λειτουργίας."
+
+#: licence/templates/licence/admin/stripe.html:85
+#, python-format
+msgid "Modifié le %(d)s par %(p)s."
+msgstr "Τροποποιήθηκε στις %(d)s από %(p)s."
+
+#: licence/templates/licence/admin/tarif.html:19
+msgid "Libre-service des clients"
+msgstr "Αυτοεξυπηρέτηση πελατών"
+
+#: licence/templates/licence/admin/tarif.html:32
+msgid "Requiert :"
+msgstr "Απαιτεί:"
+
+#: licence/templates/licence/configurer.html:3 licence/templates/licence/configurer.html:10
+msgid "Modifier ma licence"
+msgstr "Τροποποίηση της άδειάς μου"
+
+#: licence/templates/licence/configurer.html:11
+msgid "Choisissez le nombre d'utilisateurs, les modules et la périodicité : le prix se calcule en direct."
+msgstr "Επιλέξτε τον αριθμό χρηστών, τις ενότητες και την περιοδικότητα: η τιμή υπολογίζεται αμέσως."
+
+#: licence/templates/licence/configurer.html:19
+msgid "Le simulateur reste disponible."
+msgstr "Ο προσομοιωτής παραμένει διαθέσιμος."
+
+#: licence/templates/licence/configurer.html:22
+#, python-format
+msgid "Un paiement est en attente de confirmation pour %(n)s utilisateurs et %(m)s modules : la licence sera mise à jour dès la confirmation par Stripe."
+msgstr "Μια πληρωμή για %(n)s χρήστες και %(m)s ενότητες αναμένει επιβεβαίωση: η άδεια θα ενημερωθεί μόλις το Stripe την επιβεβαιώσει."
+
+#: licence/templates/licence/configurer.html:42
+#, python-format
+msgid "Comptes actifs : %(a)s · licence actuelle : %(n)s utilisateurs."
+msgstr "Ενεργοί λογαριασμοί: %(a)s · τρέχουσα άδεια: %(n)s χρήστες."
+
+#: licence/templates/licence/configurer.html:43
+msgid "Pour descendre sous le nombre de comptes actifs, désactivez d'abord des utilisateurs."
+msgstr "Για να κατεβείτε κάτω από τον αριθμό των ενεργών λογαριασμών, απενεργοποιήστε πρώτα χρήστες."
+
+#: licence/templates/licence/configurer.html:52
+msgid "Tout décocher"
+msgstr "Αποεπιλογή όλων"
+
+#: licence/templates/licence/configurer.html:55
+msgid "Le socle (véhicules, maintenances, agenda, utilisateurs) est compris dans la licence de base. Désactiver un module masque ses pages : ses données sont conservées."
+msgstr "Ο πυρήνας (οχήματα, συντηρήσεις, ημερολόγιο, χρήστες) περιλαμβάνεται στη βασική άδεια. Η απενεργοποίηση μιας ενότητας κρύβει τις σελίδες της: τα δεδομένα της διατηρούνται."
+
+#: licence/templates/licence/configurer.html:85
+msgid "Votre prix"
+msgstr "Η τιμή σας"
+
+#: licence/templates/licence/configurer.html:88 licence/templates/licence/configurer.html:121
+msgid "Total HT / mois"
+msgstr "Σύνολο χωρίς ΦΠΑ / μήνα"
+
+#: licence/templates/licence/configurer.html:89
+msgid "Total HT / an"
+msgstr "Σύνολο χωρίς ΦΠΑ / έτος"
+
+#: licence/templates/licence/configurer.html:91
+#, python-format
+msgid "TVA %(taux)s %%"
+msgstr "ΦΠΑ %(taux)s %%"
+
+#: licence/templates/licence/configurer.html:96
+msgid "Licence actuelle"
+msgstr "Τρέχουσα άδεια"
+
+#: licence/templates/licence/configurer.html:97
+msgid "Différence"
+msgstr "Διαφορά"
+
+#: licence/templates/licence/configurer.html:100
+msgid "Abonnement en cours : la modification est immédiate et la différence est calculée au prorata sur la prochaine facture."
+msgstr "Ενεργή συνδρομή: η αλλαγή είναι άμεση και η διαφορά υπολογίζεται αναλογικά στο επόμενο τιμολόγιο."
+
+#: licence/templates/licence/configurer.html:101
+msgid "Le paiement se fait en ligne (carte ou prélèvement SEPA) ; la licence est mise à jour dès la confirmation du paiement."
+msgstr "Η πληρωμή γίνεται ηλεκτρονικά (κάρτα ή άμεση χρέωση SEPA)· η άδεια ενημερώνεται μόλις επιβεβαιωθεί η πληρωμή."
+
+#: licence/templates/licence/configurer.html:105
+msgid "Appliquer les modifications"
+msgstr "Εφαρμογή αλλαγών"
+
+#: licence/templates/licence/configurer.html:105
+msgid "Payer en ligne"
+msgstr "Πληρωμή online"
+
+#: licence/templates/licence/configurer.html:108
+msgid "Retour à la licence"
+msgstr "Επιστροφή στην άδεια"
+
+#: licence/templates/licence/configurer.html:122
+msgid "À payer par an (HT)"
+msgstr "Πληρωτέο ανά έτος (χωρίς ΦΠΑ)"
+
+#: licence/templates/licence/configurer.html:123
+msgid "À payer par mois (HT)"
+msgstr "Πληρωτέο ανά μήνα (χωρίς ΦΠΑ)"
+
+#: licence/templates/licence/configurer.html:124
+msgid "inclus"
+msgstr "περιλαμβάνεται"
+
+#: licence/templates/licence/configurer.html:125
+msgid "Requis par :"
+msgstr "Απαιτείται από:"
+
+#: licence/templates/licence/configurer.html:126
+msgid "/ mois"
+msgstr "/ μήνα"
+
+#: licence/templates/licence/page.html:40
+msgid "Modifier ma licence : utilisateurs et modules"
+msgstr "Τροποποίηση της άδειάς μου: χρήστες και ενότητες"
+
+#: licence/templates/licence/page.html:40
+msgid "Simuler un prix"
+msgstr "Προσομοίωση τιμής"
+
+#: licence/views_admin.py:222
+#, python-format
+msgid "Connexion à Stripe réussie (mode %(mode)s) : compte « %(nom)s »."
+msgstr "Επιτυχής σύνδεση με το Stripe (λειτουργία %(mode)s): λογαριασμός «%(nom)s»."
+
+#: licence/views_admin.py:225
+#, python-format
+msgid "Connexion à Stripe impossible : %(erreur)s"
+msgstr "Αδύνατη η σύνδεση με το Stripe: %(erreur)s"
+
+#: licence/views_admin.py:239
+#, python-format
+msgid "« %(champ)s » doit commencer par %(prefixe)s."
+msgstr "Το «%(champ)s» πρέπει να αρχίζει με %(prefixe)s."
+
+#: licence/views_admin.py:246
+msgid "Pays du vendeur : code à deux lettres (ex. BE)."
+msgstr "Χώρα του πωλητή: κωδικός δύο γραμμάτων (π.χ. BE)."
+
+#: licence/views_admin.py:250
+msgid "Choisissez au moins un moyen de paiement."
+msgstr "Επιλέξτε τουλάχιστον έναν τρόπο πληρωμής."
+
+#: licence/views_admin.py:262
+msgid "Réglages Stripe enregistrés."
+msgstr "Οι ρυθμίσεις Stripe αποθηκεύτηκαν."
+
+#: licence/views_configuration.py:41
+msgid "Seule la direction peut modifier la licence."
+msgstr "Μόνο η διεύθυνση μπορεί να τροποποιήσει την άδεια."
+
+#: licence/views_configuration.py:57
+#, python-format
+msgid "%(n)s utilisateurs, %(m)s modules, %(p)s"
+msgstr "%(n)s χρήστες, %(m)s ενότητες, %(p)s"
+
+#: licence/views_configuration.py:65
+#, python-format
+msgid "Licence mise à jour (%(resume)s). La différence est calculée au prorata sur la prochaine facture."
+msgstr "Η άδεια ενημερώθηκε (%(resume)s). Η διαφορά υπολογίζεται αναλογικά στο επόμενο τιμολόγιο."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

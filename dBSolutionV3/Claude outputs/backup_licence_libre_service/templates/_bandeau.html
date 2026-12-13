@@ -1,0 +1,13 @@
+{% load i18n %}{% if licence_tenant %}{% with e=licence_tenant %}
+{% if e.code == "lecture_seule" or e.code == "grace" or e.paiement_refuse or e.code == "sans_date" or e.jours_restants is not None and e.jours_restants <= 7 and not e.renouvellement_auto and e.code != "libre" %}
+<div class="mx-[30px] mb-4 px-4 py-3 rounded border text-sm
+    {% if e.code == 'lecture_seule' %}bg-red-100 border-red-300 text-red-900{% else %}bg-orange-50 border-orange-300 text-orange-900{% endif %}">
+    {% if e.code == "lecture_seule" %}{% trans "Compte en lecture seule : la licence n'est pas payée. Les données restent consultables." %}
+    {% elif e.code == "grace" %}{% blocktrans with date=e.fin_grace|date:"SHORT_DATE_FORMAT" %}Licence expirée : régularisez avant le {{ date }} pour éviter le passage en lecture seule.{% endblocktrans %}
+    {% elif e.paiement_refuse %}{% trans "Le dernier paiement de la licence a été refusé." %}
+    {% elif e.code == "sans_date" %}{% trans "Aucune licence payée pour le moment." %}
+    {% else %}{% blocktrans with date=e.date_fin|date:"SHORT_DATE_FORMAT" %}Votre licence se termine le {{ date }}.{% endblocktrans %}{% endif %}
+    {% if request.user.is_superuser or request.user.role == "direction" or request.user.role == "comptable" %}
+    <a href="{% url 'licence:page' %}" class="underline font-semibold ml-2">{% trans "Voir la licence" %}</a>{% endif %}
+</div>
+{% endif %}{% endwith %}{% endif %}

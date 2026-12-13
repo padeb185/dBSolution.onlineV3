@@ -19,7 +19,7 @@ from django.utils.translation import gettext as _
 from . import stripe_api
 from .models import (EvenementStripe, FactureLicence, LicenceSociete, ObjetStripe, PeriodeLicence,
                      StatutPaiementLicence, TarifLicence)
-from .prix import centimes, prix_societe, regime_tva
+from .prix import centimes, detail_prix, prix_societe, regime_tva
 
 log = logging.getLogger(__name__)
 
@@ -72,7 +72,8 @@ def produit(code):
 
 def taux_tva(taux):
     taux = Decimal(taux).quantize(Decimal("0.01"))
-    pays = getattr(settings, "LICENCE_PAYS_VENDEUR", "BE")
+    from .reglages import pays_vendeur
+    pays = pays_vendeur()
     return _objet(f"tva:{taux}", lambda: stripe_api.appel("POST", "tax_rates", {
         "display_name": "TVA", "percentage": str(taux), "inclusive": False, "country": pays,
         "description": f"TVA {taux} %"}))
@@ -103,9 +104,13 @@ def client_stripe(licence):
     return client["id"]
 
 
-def lignes_abonnement(societe, periode):
-    """Lignes Stripe (price_data) : licence de base, utilisateurs (quantité), modules (total)."""
-    detail = prix_societe(societe, periode=periode)
+def lignes_abonnement(societe, periode, config=None):
+    """Lignes Stripe (price_data) : licence de base, utilisateurs (quantité), modules (total).
+    config : {"utilisateurs", "modules"} choisis par la direction (sinon la configuration actuelle)."""
+    if config:
+        detail = detail_prix(TarifLicence.courant(), config["utilisateurs"], config["modules"], periode)
+    else:
+        detail = prix_societe(societe, periode=periode)
     intervalle = INTERVALLES[periode]
     facteur = Decimal("1")
     if periode == PeriodeLicence.ANNUELLE:
@@ -135,25 +140,38 @@ def _taux_societe(societe):
     return regime_tva(pays_de_societe(societe), getattr(societe, "numero_tva", ""))
 
 
-def session_paiement(licence, periode, url_retour, url_annulation):
-    """Stripe Checkout : abonnement par carte ou prélèvement SEPA. Retourne l'URL de paiement."""
+def session_paiement(licence, periode, url_retour, url_annulation, config=None):
+    """Stripe Checkout : abonnement par carte ou prélèvement SEPA. Retourne l'URL de paiement.
+    config : nouvelle configuration (utilisateurs, modules) appliquée à la société quand Stripe confirme."""
+    from .reglages import moyens_paiement
     societe = licence.societe
-    lignes, _detail = lignes_abonnement(societe, periode)
+    lignes, _detail = lignes_abonnement(societe, periode, config)
     if not lignes:
         raise stripe_api.ErreurStripe(_("Le tarif des licences n'est pas encore défini."))
     taux, _mention = _taux_societe(societe)
     abonnement = {"metadata": {"societe": str(societe.pk), "periode": periode}}
+    commande = ""
+    if config:
+        import uuid
+        commande = uuid.uuid4().hex
+        abonnement["metadata"]["commande"] = commande
     if taux:
         abonnement["default_tax_rates"] = [taux_tva(taux)]
     donnees = {
         "mode": "subscription", "customer": client_stripe(licence), "line_items": lignes,
-        "payment_method_types": ["card", "sepa_debit"], "client_reference_id": str(societe.pk),
+        "payment_method_types": moyens_paiement(), "client_reference_id": str(societe.pk),
+        "metadata": {"societe": str(societe.pk), "commande": commande},
         "success_url": url_retour + "?session_id={CHECKOUT_SESSION_ID}", "cancel_url": url_annulation,
         "subscription_data": abonnement, "locale": "auto", "billing_address_collection": "auto",
     }
     session = stripe_api.appel("POST", "checkout/sessions", donnees)
     licence.periode = periode
-    licence.save(update_fields=["periode", "modifie_le"])
+    champs = ["periode", "modifie_le"]
+    if config:
+        licence.commande_en_attente = {"id": commande, "utilisateurs": config["utilisateurs"],
+                                       "modules": list(config["modules"]), "periode": periode}
+        champs.append("commande_en_attente")
+    licence.save(update_fields=champs)
     return session["url"]
 
 
@@ -165,13 +183,14 @@ def portail(licence, url_retour):
                             {"customer": licence.stripe_client, "return_url": url_retour})["url"]
 
 
-def synchroniser_abonnement(licence):
-    """Applique le prix actuel (utilisateurs, modules, tarif) à l'abonnement Stripe, au prorata."""
+def synchroniser_abonnement(licence, periode=None):
+    """Applique le prix actuel (utilisateurs, modules, tarif) à l'abonnement Stripe, au prorata.
+    periode : nouvelle périodicité (mensuelle ↔ annuelle) ; Stripe recalcule le prorata et la date d'échéance."""
     if not licence.stripe_abonnement:
         return False
     ab = stripe_api.appel("GET", f"subscriptions/{licence.stripe_abonnement}")
     anciens = [it["id"] for it in ab.get("items", {}).get("data", [])]
-    lignes, _detail = lignes_abonnement(licence.societe, licence.periode)
+    lignes, _detail = lignes_abonnement(licence.societe, periode or licence.periode)
     items = [{"id": i, "deleted": True} for i in anciens] + \
             [{"price_data": l["price_data"], "quantity": l["quantity"]} for l in lignes]
     stripe_api.appel("POST", f"subscriptions/{licence.stripe_abonnement}",
@@ -243,6 +262,8 @@ def traiter_evenement(evenement):
     if type_ == "checkout.session.completed":
         champs = ["modifie_le", "facturation_active"]
         licence.facturation_active = True
+        if _appliquer_commande(licence, objet):
+            champs += ["commande_en_attente", "periode"]
         if objet.get("subscription"):
             licence.stripe_abonnement = objet["subscription"]
             licence.renouvellement_auto = True
@@ -293,3 +314,38 @@ def _marquer_payee(licence, fin, abonnement=""):
     licence.save(update_fields=champs)
     if licence.date_fin:
         Societe.objects.filter(pk=licence.societe_id).update(paid_until=licence.date_fin, on_trial=False)
+
+
+def modifier_abonnement(licence, config):
+    """Libre-service avec un abonnement en cours : applique utilisateurs / modules / périodicité à la société
+    puis à l'abonnement Stripe (au prorata). En cas de refus de Stripe, la société revient à l'état antérieur."""
+    from .configuration import appliquer_a_la_societe
+    societe = licence.societe
+    avant = {"max_utilisateurs": societe.max_utilisateurs, "modules": societe.modules, "periode": licence.periode}
+    appliquer_a_la_societe(societe, config)
+    try:
+        synchroniser_abonnement(licence, config["periode"])
+    except Exception:
+        from societe.models import Societe
+        Societe.objects.filter(pk=societe.pk).update(max_utilisateurs=avant["max_utilisateurs"],
+                                                     modules=avant["modules"])
+        societe.max_utilisateurs, societe.modules = avant["max_utilisateurs"], avant["modules"]
+        raise
+    licence.periode = config["periode"]
+    licence.commande_en_attente = None
+    licence.save(update_fields=["periode", "commande_en_attente", "modifie_le"])
+
+
+def _appliquer_commande(licence, objet):
+    """checkout.session.completed : applique la configuration payée (si c'est bien la commande attendue)."""
+    commande = licence.commande_en_attente or {}
+    numero = ((objet.get("metadata") or {}).get("commande")
+              or ((objet.get("subscription_details") or {}).get("metadata") or {}).get("commande") or "")
+    if not commande or not numero or commande.get("id") != numero:
+        return False
+    from .configuration import appliquer_a_la_societe
+    appliquer_a_la_societe(licence.societe, commande)
+    if commande.get("periode") in PeriodeLicence.values:
+        licence.periode = commande["periode"]
+    licence.commande_en_attente = None
+    return True

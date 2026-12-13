@@ -19,6 +19,8 @@
 
     <div class="flex flex-wrap gap-3 mb-4">
         <a href="{% url 'licence:admin_tarif' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Tarif des licences" %}</a>
+        <a href="{% url 'licence:admin_stripe' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Réglages Stripe" %}
+            <span class="ml-1 text-xs px-2 py-0.5 rounded {% if not stripe.configure %}bg-orange-200 text-orange-900{% elif stripe.mode == 'production' %}bg-green-200 text-green-900{% else %}bg-yellow-200 text-yellow-900{% endif %}">{% if not stripe.configure %}{% trans "non configuré" %}{% elif stripe.mode == "production" %}{% trans "production" %}{% else %}{% trans "test" %}{% endif %}</span></a>
         <a href="?" class="px-4 py-3 rounded border {% if not filtre %}bg-gray-200{% endif %}">{% trans "Toutes" %}</a>
         <a href="?filtre=facturees" class="px-4 py-3 rounded border {% if filtre == 'facturees' %}bg-gray-200{% endif %}">{% trans "Facturées" %}</a>
         <a href="?filtre=a_payer" class="px-4 py-3 rounded border {% if filtre == 'a_payer' %}bg-gray-200{% endif %}">{% trans "À payer" %}</a>
@@ -31,6 +33,8 @@
             <th class="border px-3 py-2 text-left">{% trans "Société" %}</th>
             <th class="border px-3 py-2">{% trans "Facturation" %}</th>
             <th class="border px-3 py-2">{% trans "Périodicité" %}</th>
+            <th class="border px-3 py-2" title="{% trans 'Comptes actifs / utilisateurs de la licence' %}">{% trans "Utilisateurs" %}</th>
+            <th class="border px-3 py-2">{% trans "Modules" %}</th>
             <th class="border px-3 py-2 text-right">{% trans "Prix mensuel HT" %}</th>
             <th class="border px-3 py-2 text-right">{% trans "Prix annuel HT" %}</th>
             <th class="border px-3 py-2">{% trans "Payée jusqu'au" %}</th>
@@ -45,6 +49,8 @@
             <td class="border px-3 py-2 font-semibold">{{ l.societe.nom }}<div class="text-xs text-gray-500 font-mono">{{ l.societe.schema_name }}</div></td>
             <td class="border px-3 py-2 text-center">{% if l.licence.facturation_active %}<span class="px-2 py-0.5 rounded bg-green-100 text-green-800 text-xs">{% trans "Active" %}</span>{% else %}<span class="text-gray-400 text-xs">{% trans "Non" %}</span>{% endif %}</td>
             <td class="border px-3 py-2 text-center">{% if l.licence %}{{ l.licence.get_periode_display }}{% else %}—{% endif %}</td>
+            <td class="border px-3 py-2 text-center {% if l.actifs > l.societe.max_utilisateurs %}text-red-700 font-semibold{% endif %}">{{ l.actifs }} / {{ l.societe.max_utilisateurs }}</td>
+            <td class="border px-3 py-2 text-center">{% if l.societe.modules is None %}{% trans "Tous" %}{% else %}{{ l.nb_modules }}{% endif %}{% if l.licence.commande_en_attente %}<div class="text-xs text-blue-700">{% trans "paiement en attente" %}</div>{% endif %}{% if l.licence.libre_service_bloque %}<div class="text-xs text-gray-500">{% trans "en ligne bloqué" %}</div>{% endif %}</td>
             <td class="border px-3 py-2 text-right">{{ l.prix.mensuel|floatformat:"2g" }}{% if l.prix.personnalise %} *{% endif %}</td>
             <td class="border px-3 py-2 text-right">{{ l.prix.annuel|floatformat:"2g" }}</td>
             <td class="border px-3 py-2 text-center" data-order="{{ l.etat.date_fin|date:'Y-m-d' }}">{{ l.etat.date_fin|date:"d/m/Y"|default:"—" }}{% if l.societe.on_trial %} <span class="text-xs text-yellow-700">({% trans "essai" %})</span>{% endif %}</td>
@@ -62,7 +68,7 @@
             <td class="border px-3 py-2 text-center"><a href="{% url 'licence:admin_societe' l.societe.pk %}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Gérer" %}</a></td>
         </tr>
         {% empty %}
-        <tr><td colspan="10" class="border px-3 py-6 text-center text-gray-500">{% trans "Aucune société." %}</td></tr>
+        <tr><td colspan="12" class="border px-3 py-6 text-center text-gray-500">{% trans "Aucune société." %}</td></tr>
         {% endfor %}
         </tbody>
     </table>

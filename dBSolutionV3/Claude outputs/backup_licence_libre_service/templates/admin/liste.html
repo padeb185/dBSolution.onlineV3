@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Facturation des licences" %}{% endblock %}
+{% block content %}
+<br>
+<div class="p-6">
+    <h1 class="text-2xl font-bold mb-4 flex items-center gap-3">
+        <img src="{% static 'icons/location_paiement.png' %}" alt="" style="width:60px;height:60px">
+        {% trans "Facturation des licences" %}
+    </h1>
+    {% include "partials/messages.html" %}
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white shadow rounded-lg p-4"><span class="block text-sm text-gray-500">{% trans "Sociétés facturées" %}</span><strong class="text-2xl">{{ nb_facturees }}</strong></div>
+        <div class="bg-white shadow rounded-lg p-4"><span class="block text-sm text-gray-500">{% trans "Revenu mensuel HT (estimé)" %}</span><strong class="text-2xl">{{ mrr|floatformat:"2g" }} {{ tarif.devise }}</strong></div>
+        <div class="bg-white shadow rounded-lg p-4"><span class="block text-sm text-gray-500">{% trans "Revenu annuel HT (estimé)" %}</span><strong class="text-2xl">{{ arr|floatformat:"2g" }} {{ tarif.devise }}</strong></div>
+        <a href="?filtre=a_payer" class="bg-white shadow rounded-lg p-4 hover:bg-orange-50"><span class="block text-sm text-gray-500">{% trans "À payer / à relancer" %}</span><strong class="text-2xl {% if a_relancer %}text-orange-700{% endif %}">{{ a_relancer }}</strong></a>
+    </div>
+
+    <div class="flex flex-wrap gap-3 mb-4">
+        <a href="{% url 'licence:admin_tarif' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Tarif des licences" %}</a>
+        <a href="?" class="px-4 py-3 rounded border {% if not filtre %}bg-gray-200{% endif %}">{% trans "Toutes" %}</a>
+        <a href="?filtre=facturees" class="px-4 py-3 rounded border {% if filtre == 'facturees' %}bg-gray-200{% endif %}">{% trans "Facturées" %}</a>
+        <a href="?filtre=a_payer" class="px-4 py-3 rounded border {% if filtre == 'a_payer' %}bg-gray-200{% endif %}">{% trans "À payer" %}</a>
+        <a href="{% url 'utilisateurs:dashboard_admin' %}" class="px-4 py-3 rounded bg-gray-300 hover:bg-gray-400">{% trans "Retour au tableau de bord administrateur" %}</a>
+    </div>
+
+    <div class="overflow-x-auto">
+    <table class="min-w-full table-auto border-collapse border border-gray-200 bg-white text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-3 py-2 text-left">{% trans "Société" %}</th>
+            <th class="border px-3 py-2">{% trans "Facturation" %}</th>
+            <th class="border px-3 py-2">{% trans "Périodicité" %}</th>
+            <th class="border px-3 py-2 text-right">{% trans "Prix mensuel HT" %}</th>
+            <th class="border px-3 py-2 text-right">{% trans "Prix annuel HT" %}</th>
+            <th class="border px-3 py-2">{% trans "Payée jusqu'au" %}</th>
+            <th class="border px-3 py-2">{% trans "État" %}</th>
+            <th class="border px-3 py-2">{% trans "Prélèvement" %}</th>
+            <th class="border px-3 py-2">{% trans "Dernier paiement" %}</th>
+            <th class="border px-3 py-2"></th>
+        </tr></thead>
+        <tbody>
+        {% for l in lignes %}
+        <tr>
+            <td class="border px-3 py-2 font-semibold">{{ l.societe.nom }}<div class="text-xs text-gray-500 font-mono">{{ l.societe.schema_name }}</div></td>
+            <td class="border px-3 py-2 text-center">{% if l.licence.facturation_active %}<span class="px-2 py-0.5 rounded bg-green-100 text-green-800 text-xs">{% trans "Active" %}</span>{% else %}<span class="text-gray-400 text-xs">{% trans "Non" %}</span>{% endif %}</td>
+            <td class="border px-3 py-2 text-center">{% if l.licence %}{{ l.licence.get_periode_display }}{% else %}—{% endif %}</td>
+            <td class="border px-3 py-2 text-right">{{ l.prix.mensuel|floatformat:"2g" }}{% if l.prix.personnalise %} *{% endif %}</td>
+            <td class="border px-3 py-2 text-right">{{ l.prix.annuel|floatformat:"2g" }}</td>
+            <td class="border px-3 py-2 text-center" data-order="{{ l.etat.date_fin|date:'Y-m-d' }}">{{ l.etat.date_fin|date:"d/m/Y"|default:"—" }}{% if l.societe.on_trial %} <span class="text-xs text-yellow-700">({% trans "essai" %})</span>{% endif %}</td>
+            <td class="border px-3 py-2 text-center">
+                {% if l.etat.code == "lecture_seule" %}<span class="px-2 py-0.5 rounded bg-red-100 text-red-800 text-xs">{% trans "Lecture seule" %}</span>
+                {% elif l.etat.code == "grace" %}<span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 text-xs">{% trans "Délai de grâce" %}</span>
+                {% elif l.etat.code == "sans_date" %}<span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 text-xs">{% trans "À payer" %}</span>
+                {% elif l.etat.code == "essai" %}<span class="px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-xs">{% trans "Essai" %}</span>
+                {% elif l.etat.code == "active" %}<span class="px-2 py-0.5 rounded bg-green-100 text-green-800 text-xs">{% trans "Payée" %}</span>
+                {% else %}<span class="text-gray-400 text-xs">{% trans "Libre" %}</span>{% endif %}
+                {% if l.etat.paiement_refuse %}<div class="text-xs text-red-700">{% trans "Paiement refusé" %}</div>{% endif %}
+            </td>
+            <td class="border px-3 py-2 text-center">{% if l.licence.renouvellement_auto %}✓{% else %}—{% endif %}</td>
+            <td class="border px-3 py-2 text-center">{{ l.derniere|date:"d/m/Y"|default:"—" }}</td>
+            <td class="border px-3 py-2 text-center"><a href="{% url 'licence:admin_societe' l.societe.pk %}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Gérer" %}</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="10" class="border px-3 py-6 text-center text-gray-500">{% trans "Aucune société." %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-2">{% trans "* prix convenu avec la société. Revenus estimés : licences facturées au prix actuel (annuel ramené au mois)." %}</p>
+</div>
+{% endblock %}

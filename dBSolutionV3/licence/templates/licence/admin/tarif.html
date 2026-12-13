@@ -16,11 +16,22 @@
             <label class="text-sm font-semibold">{% trans "Délai de grâce (jours)" %}<input name="jours_grace" type="number" min="0" value="{{ tarif.jours_grace }}" class="mt-1 border rounded p-2 w-full"></label>
             <label class="text-sm font-semibold">{% trans "Devise" %}<input name="devise" maxlength="3" value="{{ tarif.devise }}" class="mt-1 border rounded p-2 w-full"></label>
         </div>
+        <h2 class="font-semibold mb-1">{% trans "Libre-service des clients" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 items-end">
+            <label class="text-sm flex items-center gap-2 md:col-span-2"><input type="checkbox" name="libre_service" {% if tarif.libre_service %}checked{% endif %}>
+                {% trans "La direction peut choisir elle-même son nombre d'utilisateurs et ses modules, puis payer en ligne (au prorata si un abonnement est en cours)." %}</label>
+            <label class="text-sm font-semibold">{% trans "Utilisateurs maximum en libre-service" %}<input name="utilisateurs_max_libre_service" type="number" min="1" value="{{ tarif.utilisateurs_max_libre_service }}" class="mt-1 border rounded p-2 w-full"></label>
+        </div>
         <h2 class="font-semibold mb-1">{% trans "Prix particuliers des modules" %}</h2>
         <p class="text-xs text-gray-500 mb-3">{% trans "Vide : prix par module ci-dessus. 0 : module compris dans le prix de base." %}</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
             {% for m in modules %}
-            <label class="text-sm">{{ m.libelle }}<input name="module_{{ m.code }}" value="{{ m.prix }}" inputmode="decimal" class="mt-1 border rounded p-2 w-full" placeholder="{{ tarif.prix_module_mensuel|stringformat:'s' }}"></label>
+            <label class="text-sm border rounded p-3">
+                <span class="font-semibold">{{ m.libelle }}</span>
+                <span class="block text-xs text-gray-500">{{ m.description }}</span>
+                {% if m.requiert %}<span class="block text-xs text-orange-700">{% trans "Requiert :" %} {{ m.requiert|join:", " }}</span>{% endif %}
+                <span class="flex items-center gap-2 mt-1"><input name="module_{{ m.code }}" value="{{ m.prix }}" inputmode="decimal" class="border rounded p-2 w-full" placeholder="{{ tarif.prix_module_mensuel|stringformat:'s' }}"><span class="text-xs text-gray-500 whitespace-nowrap">{{ tarif.devise }} {% trans "HT / mois" %}</span></span>
+            </label>
             {% endfor %}
         </div>
         <div class="flex gap-3">

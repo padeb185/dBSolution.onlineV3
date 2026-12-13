@@ -1,7 +1,8 @@
 """
 Appels à l'API Stripe sans dépendance supplémentaire (requests) et vérification des webhooks.
 
-Réglages (.env → settings.py) :
+Réglages : page « Réglages Stripe » de l'administration (clés chiffrées en base, mode test / production),
+sinon fichier .env → settings.py :
   STRIPE_SECRET_KEY       clé secrète (sk_test_… en test, sk_live_… en production)
   STRIPE_WEBHOOK_SECRET   secret de signature du point de terminaison webhook (whsec_…)
 """
@@ -19,7 +20,8 @@ class ErreurStripe(Exception):
 
 
 def configure():
-    return bool(getattr(settings, "STRIPE_SECRET_KEY", ""))
+    from .reglages import cle_secrete
+    return bool(cle_secrete())
 
 
 def aplatir(donnees, prefixe=""):
@@ -41,9 +43,11 @@ def aplatir(donnees, prefixe=""):
     return paires
 
 
-def appel(methode, chemin, donnees=None, cle_idempotence=None):
+def appel(methode, chemin, donnees=None, cle_idempotence=None, cle=None):
     import requests
-    if not configure():
+    from .reglages import cle_secrete
+    cle = cle or cle_secrete()
+    if not cle:
         raise ErreurStripe("STRIPE_SECRET_KEY manquant")
     entetes = {"Stripe-Version": "2024-06-20"}
     if cle_idempotence:
@@ -52,9 +56,9 @@ def appel(methode, chemin, donnees=None, cle_idempotence=None):
     paires = aplatir(donnees or {})
     try:
         if methode.upper() == "GET":
-            r = requests.get(url, params=paires, auth=(settings.STRIPE_SECRET_KEY, ""), headers=entetes, timeout=20)
+            r = requests.get(url, params=paires, auth=(cle, ""), headers=entetes, timeout=20)
         else:
-            r = requests.request(methode.upper(), url, data=paires, auth=(settings.STRIPE_SECRET_KEY, ""),
+            r = requests.request(methode.upper(), url, data=paires, auth=(cle, ""),
                                  headers=entetes, timeout=20)
     except requests.RequestException as e:
         raise ErreurStripe(str(e)) from e

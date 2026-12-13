@@ -17,13 +17,8 @@
        class="px-4 py-2 rounded font-semibold {% if vue == 'catalogue' %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Mon catalogue" %}</a>
     <a href="{% url 'voiture_jantes:list' %}?vue=origine"
        class="px-4 py-2 rounded font-semibold {% if vue == 'origine' %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Jantes d'origine (référentiel)" %}</a>
-</div>
-
-<div class="mb-6">
     <a href="{% url 'voiture_jantes:ajouter_jante' %}"
-       class="inline-block bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
-        {% trans "Ajouter des jantes" %}
-    </a>
+       class="px-4 py-2 rounded font-semibold bg-gray-200 hover:bg-gray-300">{% trans "Ajouter des jantes" %}</a>
 </div>
 
 <div class="bg-white shadow-md rounded-lg p-4 mb-4">

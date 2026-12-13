@@ -34,7 +34,11 @@
     </div>
 
     <!-- Prix -->
-    <h2 class="text-lg font-semibold mb-2">{% trans "Votre licence" %}</h2>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <h2 class="text-lg font-semibold">{% trans "Votre licence" %}</h2>
+        <a href="{% url 'licence:configurer' %}" class="px-4 py-2 rounded bg-blue-700 text-white hover:bg-blue-500 font-semibold">
+            {% if peut_payer %}{% trans "Modifier ma licence : utilisateurs et modules" %}{% else %}{% trans "Simuler un prix" %}{% endif %}</a>
+    </div>
     <table class="w-full text-sm mb-2">
         <thead><tr class="text-left text-gray-600 border-b">
             <th class="py-1">{% trans "Élément" %}</th><th class="py-1 text-right">{% trans "Quantité" %}</th>
