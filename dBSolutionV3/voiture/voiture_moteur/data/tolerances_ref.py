@@ -158,6 +158,25 @@ REFERENCES = [
         "maneton_diametre_min": "48.970", "maneton_diametre_max": "48.990",
         "jeu_tourillon_min": "0.025", "jeu_tourillon_max": "0.085",
     }),
+    # --- Renault E7J 1.4 (chemises humides) et K7M 1.6 8V (chemises sèches) — Mégane I
+    #     jeux à la coupe des segments « préréglés » (non publiés) ; tourillons K7M non repris (valeur publiée incohérente)
+    (RENAULT, r"^E7J-\d+ch$", "Renault E7J 1.4",
+     "Manuel de réparation Renault Mégane I, moteurs 1.4 / 1.6 (renaultbook.ru)", {
+        "chemise_diametre_min": "75.80", "chemise_diametre_max": "75.83",
+        "jeu_piston_min": "0.045", "jeu_piston_max": "0.065",
+        "tourillon_diametre_min": "54.785", "tourillon_diametre_max": "54.805",
+        "maneton_diametre_min": "43.960", "maneton_diametre_max": "43.980",
+        "jeu_tourillon_min": "0.020", "jeu_tourillon_max": "0.058",
+        "jeu_maneton_min": "0.014", "jeu_maneton_max": "0.053",
+    }),
+    (RENAULT, r"^K7M-\d+ch$", "Renault K7M 1.6 8V",
+     "Manuel de réparation Renault Mégane I, moteurs 1.4 / 1.6 (renaultbook.ru)", {
+        "chemise_diametre_min": "79.50", "chemise_diametre_max": "79.53",
+        "jeu_piston_min": "0.045", "jeu_piston_max": "0.065",
+        "maneton_diametre_min": "43.960", "maneton_diametre_max": "43.980",
+        "jeu_tourillon_min": "0.020", "jeu_tourillon_max": "0.058",
+        "jeu_maneton_min": "0.014", "jeu_maneton_max": "0.053",
+    }),
     # --- Renault F3R 2.0 (Mégane I) — kits course non couverts
     (RENAULT, r"^(F3R-\d+ch|RENAULT-F3R-2\.0-\d+ch)$", "Renault F3R 2.0",
      "Manuel de réparation Renault Mégane I, moteur F3R (renaultbook.ru)", {

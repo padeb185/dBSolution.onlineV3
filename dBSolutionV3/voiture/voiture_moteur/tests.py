@@ -64,7 +64,8 @@ class CotesExactesTests(_SimpleTestCase):
     EXCEPTIONS = {("Jaguar", "AJ-V6-2.0-157ch"),
                   ("Ferrari", "F163_V6_2.9"), ("Ferrari", "F163_V6_2.9_Speciale"), ("Jaguar", "XK-2.4-113ch"), ("Jaguar", "XK-2.4-122ch"),   # 296 : 2 992 cm³ réels
                   ("Volvo", "B5252S-144ch"), ("Volvo", "B5252S-170ch"),
-                  ("Mazda", "MZR-1.4-80ch"), ("Mazda", "MZR-1.4-84ch")}   # MZR ZJ vendu « 1.4 », 1 348 cm³ réels   # vendu « 2.5 », 2 435 cm³ réels
+                  ("Mazda", "MZR-1.4-80ch"), ("Mazda", "MZR-1.4-84ch"),
+                  ("Aston Martin", "AM-L6-3.0-COURSE-255ch")}   # DBR1 « 3 litres », 2 922 cm³ réels   # MZR ZJ vendu « 1.4 », 1 348 cm³ réels   # vendu « 2.5 », 2 435 cm³ réels
 
     def test_cotes_coherentes(self):
         from .data.cotes import COTES, cotes_pour, cylindree_cm3
@@ -128,6 +129,7 @@ class ToleranceLivreeTests(_SimpleTestCase):
         self.assertIsNone(reference_livree("Peugeot", "DV6TED4"))
         self.assertEqual(reference_livree("Ford", "ZETEC-2.0-136ch").famille, "Zetec-E 2.0")
         self.assertIsNone(reference_livree("Ford", "ZETEC-2.0-215ch"))
+        self.assertEqual(reference_livree("Renault", "K7M-90ch").famille, "Renault K7M 1.6 8V")
 
     def test_valeurs_coherentes(self):
         from .data.tolerances_ref import REFERENCES, ToleranceLivree

@@ -2804,6 +2804,258 @@ COTES = {
     ("Isuzu", "G161W-90ch"): (82.0, 75.7),                        # G161W DOHC 1.6 (Bellett GT-R / 117 coupé), 1 599 cm³
     ("Isuzu", "G161W-95ch"): (82.0, 75.7),
     ("Isuzu", "G161W-120ch"): (82.0, 75.7),
+    # Lot 10 (décembre 2026) – tranche 1/100 de la liste alphabétique des moteurs sans cotes (9ff → Aston Martin)
+    ("Abarth", "R-LANCIA-ECV-1.8TT-600ch"): (88.5, 71.5),         # Triflux 1 759 cm³ (même cotes que Delta S4)
+    ("Abarth", "ABARTH-BIALBERO-1.0-91ch"): (65.0, 74.0),         # Abarth 1000 Bialbero, 982 cm³
+    ("Abarth", "ABARTH-BIALBERO-1.0-104ch"): (65.0, 74.0),
+    ("Acura", "NSX_Hybrid"): (91.0, 89.5),                        # JNC1 V6 biturbo, 3 493 cm³ (Honda R&D Technical Review)
+    ("Acura", "Sport_Hybrid_SH-AWD"): (89.0, 93.0),               # JNB1 V6 (RLX Sport Hybrid), 3 471 cm³ (Honda R&D Technical Review)
+    ("Alfa Romeo", "ALFA-890T-1.5T-650ch"): (74.0, 43.5),         # 890T V8 turbo F1, 1 497 cm³
+    ("Alfa Romeo", "AR-F1-V8-1.5T-640ch"): (74.0, 43.5),
+    ("Alfa Romeo", "F1-ALFA-V8-1.5T-670ch"): (74.0, 43.5),
+    ("Alfa Romeo", "AR-BOXER-1.6-103ch"): (84.0, 72.0),           # Boxer 1.6 (145 / 146), 1 596 cm³
+    ("Alfa Romeo", "AR-155-V6-2.5-420ch"): (93.0, 61.3),          # V6 2.5 DTM / ITC (155 V6 TI)
+    ("Alfa Romeo", "AR-155-V6-2.5-490ch"): (93.0, 61.3),
+    ("Alfa Romeo", "F1-ALFA-B12-3.0-520ch"): (77.0, 53.6),        # 115-12 flat-12, 2 995 cm³
+    ("Alfa Romeo", "AR-F1-V12-3.0-525ch"): (78.5, 51.5),          # 1260 V12, 2 991 cm³
+    ("Alfa Romeo", "F1-ALFA-V12-3.0-525ch"): (78.5, 51.5),
+    ("Alfa Romeo", "F1-ALFA-L8-1.5C-350ch"): (58.0, 70.0),        # 158 / 159 « Alfetta » L8 compresseur, 1 479 cm³
+    ("Alfa Romeo", "F1-ALFA-L8-1.5C-425ch"): (58.0, 70.0),
+    ("Alfa Romeo", "VM-1.8TD-73ch"): (92.0, 89.2),                # VM HR 392 3 cyl. (33 TD), 1 779 cm³
+    ("Alfa Romeo", "VM-1.8TD-84ch"): (92.0, 89.2),
+    ("Alfa Romeo", "VM-2.0TD-82ch"): (88.0, 82.0),                # VM HR 488 (Alfetta / 75 TD), 1 995 cm³
+    ("Alfa Romeo", "VM-2.0TD-95ch"): (88.0, 82.0),
+    ("Alpina", "ALPINA-M70-5.0-350ch"): (84.0, 75.0),             # B12 5.0 (M70), 4 988 cm³
+    ("Alpina", "ALPINA-M73-5.7-387ch"): (86.0, 81.0),             # B12 5.7, 5 646 cm³
+    ("Alpina", "ALPINA-M73-5.7-430ch"): (86.0, 81.0),
+    ("Alpine", "A110_E-TECH"): (79.7, 90.1),                      # M5P 1.8 TCe, 1 798 cm³
+    ("AM General", "LDT-465-7.8-136ch"): (115.8, 124.0),          # Continental LDT-465 multicarburant, 478 ci (4,56 × 4,88 in)
+    ("Apollo", "AUDI-V8-4.2BT-650ch"): (84.5, 92.8),              # Audi V8 4.2 biturbo (Gumpert Apollo), 4 163 cm³
+    ("Apollo", "AUDI-V8-4.2BT-700ch"): (84.5, 92.8),
+    ("Apollo", "AUDI-V8-4.2BT-800ch"): (84.5, 92.8),
+    ("Apollo", "F140-6.3-780ch"): (94.0, 75.2),                   # Ferrari F140 V12 6.3, 6 262 cm³
+    ("Apollo", "F140-6.3-800ch"): (94.0, 75.2),
+    ("Aston Martin", "AM-L6-3.0-COURSE-255ch"): (83.0, 90.0),     # RB6 3.0 (DBR1), 2 922 cm³
+    # Lot 11 (décembre 2026) – tranche 2/100 (Aston Martin → Borgward)
+    ("Auto Union", "AU-V16-4.4C-295ch"): (68.0, 75.0),            # Type A V16 compresseur, 4 358 cm³
+    ("Auto Union", "AU-V16-5.0C-375ch"): (72.5, 75.0),            # Type B, 4 951 cm³
+    ("Auto Union", "AU-V16-6.0C-520ch"): (75.0, 85.0),            # Type C, 6 005 cm³
+    ("Auto Union", "AU-V12-3.0C-420ch"): (65.0, 75.0),            # Type D V12 compresseur, 2 986 cm³
+    ("Auto Union", "AU-V12-3.0C-485ch"): (65.0, 75.0),
+    ("Austin", "DIXI-0.75-15ch"): (56.0, 76.0),                   # Austin Seven / Dixi 3/15, 747 cm³
+    ("Austin", "DIXI-0.75-17ch"): (56.0, 76.0),
+    ("Austin", "DIXI-0.75-21ch"): (56.0, 76.0),
+    ("BMW", "BMW-0.75-15ch"): (56.0, 76.0),                       # Dixi 3/15 DA-1 (Austin Seven sous licence)
+    ("BMW", "F1-BMW-M12-1.5T-850ch"): (89.2, 60.0),               # M12/13 turbo F1, 1 500 cm³
+    ("BMW", "F1-BMW-M12-1.5T-900ch"): (89.2, 60.0),
+    ("BMW", "BMW-S63-4.4-GT3-585ch"): (89.0, 88.3),               # S63 4.4 V8 biturbo (M6 GT3), 4 395 cm³
+    ("BMW", "BMW-S63-4.4-DAKAR-550ch"): (89.0, 88.3),
+    ("Bentley", "Bentley-3.0-70ch"): (80.0, 149.0),               # 3 Litre 1921, 2 996 cm³
+    # Lot 12 (décembre 2026) – tranche 3/100 (Borgward → Chalmers)
+    ("Brabham", "ALFA-115-12-3.0-520ch"): (77.0, 53.6),           # Alfa Romeo 115-12 flat-12, 2 995 cm³
+    ("Brabham", "BMW-M12-1.5T-570ch"): (89.2, 60.0),              # BMW M12/13 turbo, 1 500 cm³
+    ("Brabham", "BMW-M12-1.5T-640ch"): (89.2, 60.0),
+    ("Brabham", "BMW-M12-1.5T-850ch"): (89.2, 60.0),
+    ("Brabham", "CLIMAX-FPF-2.5-240ch"): (94.0, 89.9),            # Coventry Climax FPF 2.5, 2 496 cm³
+    ("Brabham", "REPCO-740-3.0-330ch"): (88.9, 60.3),             # Repco 620/740 V8 3.0, 2 996 cm³
+    ("Bristol", "F1-BRISTOL-L6-2.0-150ch"): (66.0, 96.0),         # Bristol 2 litres 6 cyl., 1 971 cm³
+    ("BRM", "F1-BRM-V16-1.5C-450ch"): (49.53, 48.26),             # P15 V16 compresseur, 1 488 cm³
+    ("BRM", "F1-BRM-H16-3.0-400ch"): (69.85, 48.9),               # P75 H16, 2 996 cm³
+    ("BRM", "F1-BRM-V8-1.5-190ch"): (68.5, 50.8),                 # P56 V8 1.5
+    ("BRM", "F1-BRM-V8-1.5-210ch"): (68.5, 50.8),
+    ("Caterham", "SUZUKI-K6A-T-80ch"): (68.0, 60.4),              # Suzuki K6A turbo 3 cyl., 658 cm³
+    ("Caterham", "SUZUKI-K6A-T-85ch"): (68.0, 60.4),
+    ("Caterham", "VX-2.0-HPC-175ch"): (86.0, 86.0),               # Vauxhall C20XE 2.0 16V, 1 998 cm³
+    ("Caterpillar", "CAT-C15-15.2-507ch"): (137.2, 171.5),        # Cat C15, 15,2 L (fiche Cat)
+    ("Caterpillar", "CAT-C7-7.2-375ch"): (110.0, 127.0),          # Cat C7, 7,2 L (fiche Cat)
+    # Lot 13 (décembre 2026) – tranche 4/100 (Chandler → Cosworth)
+    ("Chevrolet", "B10D-1.0-68ch"): (68.5, 67.5),                 # B10D1 S-TEC II (Spark), 996 cm³
+    ("Chevrolet", "B10D-1.0-75ch"): (68.5, 67.5),
+    ("Citroën", "CIT-SM-2.7-RALLYE-220ch"): (87.0, 75.0),         # Maserati C114 V6 (SM), 2 670 cm³
+    ("Cosworth", "F1-CA-2.4-740ch"): (98.0, 39.75),               # CA2006 V8 F1, 2 399 cm³
+    ("Cosworth", "F1-CA-2.4-750ch"): (98.0, 39.75),
+    # Lot 14 (décembre 2026) – tranche 5/100 (Cosworth → Delage)
+    ("Cummins", "CUMMINS-ISC-8.3-304ch"): (114.0, 135.0),         # C Series / ISC 8.3 L
+    ("Cummins", "CUMMINS-ISL-8.9-335ch"): (114.0, 144.5),         # ISL 8.9 (base C8.3, course allongée)
+    ("Cummins", "CUMMINS-ISL-8.9-355ch"): (114.0, 144.5),
+    ("Cummins", "CUMMINS-ISM-10.8-355ch"): (125.0, 147.0),        # M11 / ISM 10.8 L
+    ("Cummins", "CUMMINS-ISF-2.8-120ch"): (94.0, 100.0),          # F2.8 (ISF / QSF 2.8)
+    ("Cummins", "CUMMINS-QSK19-19.0-963ch"): (159.0, 159.0),      # QSK19 (fiche Cummins)
+    ("DAF", "PACCAR-MX-12.9-410ch"): (130.0, 162.0),              # PACCAR MX-13 (fiche DAF)
+    ("DAF", "PACCAR-MX-10.8-400ch"): (123.0, 152.0),              # PACCAR MX-11 (fiche DAF)
+    ("Dallara", "FORD-ECOBOOST-2.3-400ch"): (87.55, 94.0),        # Ford EcoBoost 2.3, 2 261 cm³
+    ("Dallara", "FORD-ECOBOOST-2.3-500ch"): (87.55, 94.0),
+    ("De Tomaso", "FORD-KENT-1.5-104ch"): (80.96, 72.75),         # Ford 116E 1.5 (Vallelunga), 1 498 cm³
+    ("De Tomaso", "Ford_4.8_V8_305"): (101.6, 72.9),              # Ford 289 V8 (Mangusta), 4 728 cm³
+    # Lot 15 (décembre 2026) – tranche 6/100 (Delage → Ferrari)
+    ("Dixi", "DIXI-0.75-15ch"): (56.0, 76.0),                     # Dixi 3/15 (Austin Seven sous licence), 747 cm³
+    ("Dodge SRT", "Hellephant_7.0_HEMI"): (104.8, 101.6),         # 426 HEMI Gen III (4,125 × 4,0 in), 6 980 cm³
+    ("Dodge SRT", "Hellephant_A170_HEMI"): (104.8, 101.6),        # A170 : même bloc 426 que le Hellephant A30
+    ("Ferrari", "F1-B12-3.0-460ch"): (78.5, 51.5),                # 312 B 1970 flat-12, 2 991 cm³ (fiche Ferrari)
+    ("Ferrari", "F1-B12-3.0-515ch"): (80.0, 49.6),                # 312 B2 / B3 / T flat-12, 2 992 cm³ (fiche Ferrari)
+    ("Ferrari", "F1-FERRARI-B12-1.5-220ch"): (56.0, 50.4),        # Tipo 207 flat-12 (1512 F1), 1 490 cm³
+    ("Ferrari", "F1-V12-3.0-410ch"): (77.0, 53.5),                # 312 F1-68 V12, 2 989 cm³
+    # Lot 16 (décembre 2026) – tranche 7/100 (Ferrari → Germain)
+    ("Ferrari", "F1-V6-1.5-190ch"): (73.0, 58.8),                 # 156 F1 1961, 1 477 cm³ (fiche Ferrari)
+    ("Ferrari", "F1-V6-1.5T-600ch"): (81.0, 48.4),                # 126 CK turbo, 1 496 cm³ (fiche Ferrari)
+    ("Ferrari", "F1-V6-1.5T-900ch"): (81.0, 48.4),                # V6 turbo 1981-1988, cotes uniques
+    ("Ferrari", "F1-V6-2.4-280ch"): (85.0, 71.0),                 # 246 F1 Dino V6, 2 417 cm³
+    ("Ferrari", "F1-V8-1.5-210ch"): (67.0, 52.8),                 # 158 F1 Tipo 205/B, 1 489 cm³
+    ("Ferrari", "F1-V8-2.5-265ch"): (73.6, 73.1),                 # Lancia-Ferrari D50 V8, 2 488 cm³
+    ("Ferrari", "F2-L4-2.0-185ch"): (90.0, 78.0),                 # 500 F2 Lampredi, 1 985 cm³ (fiche Ferrari)
+    ("Ferrari", "LAMPREDI-3.0-200ch"): (68.0, 68.0),              # Lampredi V12 250, 2 963 cm³
+    ("FPT", "F1C-3.0-157ch"): (96.0, 104.0),                      # FPT F1C, 3 011 cm³ (LECTURA specs)
+    ("GAZ", "GAZ-M20-2.1-52ch"): (82.0, 100.0),                   # Pobeda M-20, 2 112 cm³
+    ("General Motors", "OLDS-V8-7.5-253ch"): (104.8, 108.0),      # Oldsmobile Rocket 455 (4,126 × 4,25 in)
+    # Lot 17 (décembre 2026) – tranche 8/100 (Germain → Hispano-Suiza)
+    ("Glas", "GLAS-1.7-80ch"): (78.0, 88.0),                      # Glas 1700, 1 682 cm³ (fiche Glas 1700/TS)
+    ("Glas", "GLAS-1.7-100ch"): (78.0, 88.0),                     # Glas 1700 TS / GT, 1 682 cm³
+    ("Hart", "F1-HART-415T-1.5T-600ch"): (88.0, 61.55),           # Hart 415T, 1 496 cm³
+    ("Hart", "F1-HART-415T-1.5T-750ch"): (88.0, 61.55),           # Hart 415T (1985), 1 496 cm³
+    ("Hart", "F1-HART-V10-3.5-720ch"): (88.0, 57.52),             # Hart 1035 V10, 3 498 cm³
+    # Lot 18 (décembre 2026) – tranche 9/100 (Hispano-Suiza → Ilmor)
+    ("Honda Type R", "C32B Type R"): (93.0, 78.0),                # Honda C32B (NSX 3.2), 3 179 cm³
+    ("Honda", "HONDA-F1-V8-3.0-AIR-430ch"): (88.0, 61.4),         # Honda RA302 V8 refroidi par air, 2 987 cm³
+    ("Hummer", "LL8 3.5 I5"): (93.0, 102.0),                      # GM Atlas L52 (Vortec 3500), 3 460 cm³
+    # Lot 19 (décembre 2026) – tranche 10/100 (Ilmor → Lancia)
+    ("International", "NAV-DT466-7.6-213ch"): (116.6, 118.9),     # Navistar DT466 (NGD, 4,59 × 4,68 in)
+    ("International", "NAV-DT466-7.6-254ch"): (116.6, 118.9),
+    ("International", "NAV-DT466-7.6-304ch"): (116.6, 118.9),
+    ("International", "NAV-POWERSTROKE-7.3-238ch"): (104.4, 106.2),  # Navistar T444E (7.3 Power Stroke)
+    ("International", "NAV-POWERSTROKE-7.3-254ch"): (104.4, 106.2),
+    ("International", "NAV-VT365-6.0-304ch"): (95.0, 105.0),      # Navistar VT365 (6.0 Power Stroke), 5 954 cm³
+    ("International", "NAV-VT365-6.0-330ch"): (95.0, 105.0),
+    ("Iveco", "IVECO-F1C-3.0D-146ch"): (96.0, 104.0),             # FPT F1C, 3 011 cm³ (LECTURA specs)
+    ("KamAZ", "KAMAZ-740-10.9D-210ch"): (120.0, 120.0),           # KamAZ-740.10 V8, 10 850 cm³
+    ("Kubota", "KUBOTA-Z482-7ch"): (67.0, 68.0),                  # Kubota Z482, 479 cm³ (fiche Kubota)
+    # Lot 20 (décembre 2026) – tranche 11/100 (Lancia → Matra)
+    ("Land Rover", "Series-I-2.0"): (77.8, 105.0),                # Series I 2.0 essence, 1 997 cm³
+    ("Lexus", "LEXUS-1LR-4.8-COURSE-560ch"): (88.0, 79.0),        # base 1LR-GUE (LFA), 4 805 cm³
+    ("Maserati", "F1-MASERATI-V12-3.0-360ch"): (70.4, 64.0),      # Tipo 9 V12 (Cooper T81), 2 989 cm³
+    ("Matra", "F1-MATRA-V12-3.0-390ch"): (79.7, 50.0),            # Matra Sports V12, cotes communes à la famille
+    ("Matra", "MATRA-V12-3.0-420ch"): (79.7, 50.0),
+    ("Matra", "MATRA-V12-3.0-450ch"): (79.7, 50.0),
+    ("Matra", "MATRA-V12-3.0-520ch"): (79.7, 50.0),
+    # Lot 21 (décembre 2026) – tranche 12/100 (Maxwell → Morris)
+    ("Mercedes-AMG", "M119-6.0-AMG-381ch"): (100.0, 94.8),        # M119 E60, 5 956 cm³
+    # Lot 22 (décembre 2026) – tranche 13/100 (Mors → Paige)
+    ("Moskvitch", "M400-1.1"): (67.5, 75.0),                      # Moskvitch 400, 1 074 cm³
+    ("Moskvitch", "MZMA-1.1-23ch"): (67.5, 75.0),
+    ("Moskvitch", "MZMA-1.2-35ch"): (72.0, 75.0),                 # MZMA 1 220 cm³ (Moskvitch 402)
+    ("Nissan Nismo", "VQ35HR-Nismo"): (95.5, 81.4),               # Nissan VQ35HR, 3 498 cm³
+    ("Nissan Nismo", "VR38DETT-Nismo"): (95.5, 88.4),             # Nissan VR38DETT, 3 799 cm³
+    ("Packard", "PACKARD-V12-7.3-162ch"): (87.3, 101.6),          # Packard Twelve 445,5 ci (3,4375 × 4,0 in)
+    ("Packard", "PACKARD-V12-7.3-177ch"): (87.3, 101.6),
+    # Lot 23 (décembre 2026) – tranche 14/100 (Panhard → PSA)
+    ("Peugeot", "PEUGEOT-XU10-2.0-ST-300ch"): (86.0, 86.0),       # PSA XU10, 1 998 cm³
+    ("Peugeot Sport", "XU8T-1.8T-200ch"): (83.0, 82.0),           # PSA XU8T (205 T16), 1 775 cm³
+    ("Peugeot Sport", "XU8T-1.8T-350ch"): (83.0, 82.0),
+    ("Peugeot Sport", "XU8T-1.8T-450ch"): (83.0, 82.0),
+    # Lot 24 (décembre 2026) – tranche 15/100 (PSA → Sachsenring)
+    ("PSA", "R-PSA-TU5-1.6-S1600-215ch"): (78.5, 82.0),           # PSA TU5, 1 587 cm³
+    ("PSA", "R-PSA-XU9-1.9-GA-175ch"): (83.0, 88.0),              # PSA XU9, 1 905 cm³
+    ("Radical", "RPE-Radical-Toyota-2ZZ"): (82.0, 85.0),          # Toyota 2ZZ-GE, 1 796 cm³
+    ("Renault RS", "F4R-2.0T"): (82.7, 93.0),                     # Renault F4R, 1 998 cm³
+    ("Renault RS", "F4R-2.0T-Cup"): (82.7, 93.0),
+    # Lot 25 (décembre 2026) – tranche 16/100 (Sachsenring → Stoewer)
+    ("Skoda", "1.4TSI"): (74.5, 80.0),                            # VW EA211 1.4 TSI 150 ch, 1 395 cm³
+    ("SsangYong", "D16DTF-1.6-115ch"): (76.0, 88.0),              # SsangYong D16DTF (e-XDi160), 1 597 cm³
+    ("SsangYong", "D16DTF-1.6-136ch"): (76.0, 88.0),
+    # Lot 26 (décembre 2026) – tranche 17/100 (Stoewer → Toyota)
+    ("Talbot-Lago", "F1-TALBOT-L6-4.5-240ch"): (93.0, 110.0),     # Talbot-Lago T26 / T26C, 4 482 cm³
+    ("Talbot-Lago", "F1-TALBOT-L6-4.5-280ch"): (93.0, 110.0),
+    ("Talbot-Lago", "LAGO-L6-4.5-170ch"): (93.0, 110.0),          # T26 Record
+    ("Talbot-Lago", "LAGO-L6-4.5-190ch"): (93.0, 110.0),          # T26 Grand Sport
+    ("Toyota", "R-TOYOTA-4TGTE-2.1T-370ch"): (89.0, 84.0),        # 4T-GTE course (Celica Gr.B), 2 090 cm³
+    ("Toyota", "TOY-3SGTE-2.0T-RALLYE-300ch"): (86.0, 86.0),      # Toyota 3S-GTE, 1 998 cm³
+    ("Toyota", "TOY-V35A-3.5TT-DKR-385ch"): (85.5, 100.0),        # Toyota V35A-FTS, 3 444 cm³
+    ("Toyota", "TOY-V35A-3.5TT-DKR-400ch"): (85.5, 100.0),
+    # Lot 27 (décembre 2026) – tranche 18/18 (Triumph → Zündapp)
+    ("Vanwall", "F1-VANWALL-L4-2.5-290ch"): (96.0, 86.0),         # Vanwall 254, 2 490 cm³
+    ("Yamaha", "YAMAHA-SHO-3.0-223ch"): (89.0, 80.0),             # Ford/Yamaha SHO V6, 2 986 cm³
+    ("Yamaha", "YAMAHA-V8-3.4-239ch"): (82.4, 79.5),              # Ford/Yamaha SHO V8, 3 392 cm³
+    ("ZIL", "ZIL-4104-V8"): (108.0, 95.0),                        # ZIL 7,0 l (ZIL-4104), 6 960 cm³
+    ("ZIL", "ZIL-41047-V8"): (108.0, 95.0),
+    ("ZIL", "ZIL-V8-7.0-300ch"): (108.0, 95.0),
+    ("ZMZ", "ZMZ-514-2.2D-114ch"): (87.0, 94.0),                  # ZMZ-514, 2 235 cm³
+    # Lot 28 (décembre 2026) – 2e passe, moteurs de série
+    ("Ford", "6.8_Godzilla_V8"): (107.2, 93.5),                   # Ford 6.8 « Mini-Zilla » (4,22 × 3,68 in)
+    ("Ford", "FORD-MINIZILLA-6.8-411ch"): (107.2, 93.5),
+    ("Hummer", "Vortec 8000"): (107.95, 111.0),                   # GM Vortec 8100 L18 (4,25 × 4,37 in)
+    ("Hyundai_N", "G4LK 2.0 T-GDI"): (86.0, 86.0),                # Theta II 2.0 T-GDi (G4KH), fiche Hyundai i30 N
+    ("Hyundai_N", "G4LK 2.0 T-GDI Performance Pack"): (86.0, 86.0),
+    ("Hyundai_N", "G4LK 2.0 T-GDI-280ch"): (86.0, 86.0),
+    ("MazdaSpeed", "MazdaSpeed3-2.3-Turbo"): (87.5, 94.0),        # Mazda L3-VDT (MZR 2.3 DISI Turbo)
+    ("MazdaSpeed", "MazdaSpeed6-2.3-Turbo"): (87.5, 94.0),
+    # Lot 29 (décembre 2026) – 2e passe (Maybach)
+    ("Maybach", "Maybach-57-5.5-V12-TT"): (82.0, 87.0),           # Mercedes M285, 5 513 cm³
+    ("Maybach", "Maybach-62-6.0-V12-TT"): (82.6, 93.0),           # M285 AMG 6.0 (62 S), 5 980 cm³
+    ("Maybach", "S680-Maybach-6.0-V12-TT"): (82.6, 93.0),         # Mercedes M279, 5 980 cm³
+    # Lot 30 (décembre 2026) – 2e passe : Jaguar Land Rover AJ133
+    ("Range Rover", "RangeRover-5.0-V8-Supercharged"): (92.5, 93.0),  # AJ133 5.0 V8 compresseur
+    ("Range Rover", "RangeRover-SVR"): (92.5, 93.0),
+    # Lot 31 (décembre 2026) – 2e passe : Cummins NH/NT 855 (fiches Cummins 140 × 152 mm)
+    ("Cummins", "CUMMINS-NH-14-223ch"): (140.0, 152.0),
+    ("Cummins", "CUMMINS-NH-14.0-266ch"): (140.0, 152.0),
+    ("Cummins", "CUMMINS-NTC-14.0-355ch"): (140.0, 152.0),
+    # Lot 32 (décembre 2026) – 2e passe : International Harvester « Comanche » 4 cylindres
+    ("International Harvester", "IH-COMANCHE-2.5-94ch"): (98.4, 81.8),    # 4-152, 2 488 cm³
+    ("International Harvester", "IH-COMANCHE-3.2-87ch"): (104.8, 92.9),   # 4-196, 3 203 cm³
+    ("International Harvester", "IH-COMANCHE-3.2-113ch"): (104.8, 92.9),
+    # Lot 33 (décembre 2026) – 2e passe : Saab B308E, Renault M5Pt
+    ("Saab", "SAAB-V6-3.0T-200ch"): (86.0, 85.0),                 # Saab B308E (9-5 3.0t)
+    ("Renault", "FR-M5P-1.8T-270ch"): (79.7, 90.1),               # Renault M5Pt 1.8 TCe, 1 798 cm³
+    # Lot 34 (décembre 2026) – 2e passe : Simca Type 180 2.2 (2 155 cm³)
+    ("Simca", "SIMCA-2.2-115ch"): (91.7, 81.6),
+    ("Talbot", "TALBOT-2.2-118ch"): (91.7, 81.6),                 # Talbot Tagora 2.2
+    ("Talbot", "TALBOT-2.2-142ch"): (91.7, 81.6),
+    # Lot 35 (décembre 2026) – 2e passe : Tata 2.2 DICOR (85 × 96, Team-BHP – à confirmer)
+    ("Tata", "TATA-DICOR-2.2-140ch"): (85.0, 96.0),
+    ("Tata", "TATA-DICOR-2.2-150ch"): (85.0, 96.0),
+    ("Tata", "TATA-DICOR-2.2-156ch"): (85.0, 96.0),
+    # Lot 36 (décembre 2026) – 2e passe : Deutz F8L 413 (125 × 130, 12 763 cm³)
+    ("Deutz", "DEUTZ-F8L-12.7-178ch"): (125.0, 130.0),
+    ("Deutz", "DEUTZ-F8L-12.7-256ch"): (125.0, 130.0),
+    # Lot 37 (décembre 2026) – 2e passe : BMW B58, Ford MEL 462
+    ("Morgan", "BMW-3.0-Turbo"): (82.0, 94.6),                    # BMW B58B30 (Morgan Plus Six)
+    ("Lincoln", "FORD-MEL-7.6-345ch"): (111.3, 97.3),             # Ford MEL 462 (4,38 × 3,83 in)
+    # Lot 38 (décembre 2026) – 2e passe : Facel Vega
+    ("Facel Vega", "PAM-1.6-115ch"): (82.0, 78.0),                # Facellia 1 647 cm³
+    ("Facel Vega", "CHRYSLER-HEMI-5.4-253ch"): (96.8, 92.1),      # Chrysler FirePower 331
+    # Lot 39 (décembre 2026) – 2e passe : ZMZ-51432
+    ("UAZ", "UAZ-Patriot-2.2D"): (87.0, 94.0),                    # ZMZ-51432 (manuel UAZ), 2 235 cm³
+    # Lot 40 (décembre 2026) – 2e passe : Mack 672 ci (4,875 × 6 in)
+    ("Mack", "MACK-END673-11.0-172ch"): (123.8, 152.4),
+    ("Mack", "MACK-ENDT676-11.0-289ch"): (123.8, 152.4),
+    # Lot 41 (décembre 2026) – 2e passe : Navistar MaxxForce 13 (126 × 166)
+    ("International", "NAV-MAXXFORCE13-12.4-482ch"): (126.0, 166.0),
+    # Lot 42 (décembre 2026) – 2e passe : DAF 1160 (130 × 146, 11 630 cm³)
+    ("DAF", "DAF-DKX-11.6-280ch"): (130.0, 146.0),
+    ("DAF", "DAF-11.6D-330ch"): (130.0, 146.0),
+    # Lot 43 (décembre 2026) – 2e passe : Triumph slant-four
+    ("Triumph", "TRIUMPH-SLANT-1.85-92ch"): (87.0, 78.0),         # 1 854 cm³
+    ("Triumph", "TRIUMPH-SLANT-2.0-105ch"): (90.3, 78.0),         # 1 998 cm³
+    ("Triumph", "TRIUMPH-SLANT-2.0-16V-129ch"): (90.3, 78.0),     # Dolomite Sprint
+    ("Triumph", "TRIUMPH-SLANT-2.0-16V-200ch"): (90.3, 78.0),
+    # Lot 44 (décembre 2026) – 2e passe : Rootes
+    ("Chrysler UK", "ROOTES-1.6-69ch"): (87.3, 66.6),             # Avenger 1600
+    ("Chrysler UK", "ROOTES-1.6-100ch"): (87.3, 66.6),
+    ("Rootes", "ROOTES-1.7-79ch"): (81.5, 82.5),                  # Rootes 1725
+    ("Rootes", "ROOTES-1.7-93ch"): (81.5, 82.5),
+    ("Hillman", "ROOTES-1.7-72ch"): (81.5, 82.5),
+    # Lot 45 (décembre 2026) – 2e passe : Standard « 85 mm » 2 088 cm³ (Vanguard)
+    ("Standard", "STANDARD-2.1-68ch"): (85.0, 92.0),
+    ("Standard", "STANDARD-L4-2.1-63ch"): (85.0, 92.0),
+    ("Standard", "STANDARD-L4-2.1-68ch"): (85.0, 92.0),
+    # Lot 46 (décembre 2026) – 2e passe : Gardner LW (4,25 × 6 in)
+    ("Gardner", "GARDNER-6LW-8.4-102ch"): (107.95, 152.4),
+    # Lot 47 (décembre 2026) – 2e passe : Pontiac 316.6 (3,9375 × 3,25 in)
+    ("Pontiac", "PONT-V8-5.2-208ch"): (100.0, 82.6),
+    # Lot 48 (décembre 2026) – 2e passe : Packard Twin Six 1916 (3 × 5 in)
+    ("Packard", "PACKARD-V12-7.0-89ch"): (76.2, 127.0),
+    # Lot 49 (décembre 2026) – 2e passe : Talbot-Lago 4 litres (90 × 104,5)
+    ("Talbot-Lago", "LAGO-L6-4.0-115ch"): (90.0, 104.5),
+    ("Talbot-Lago", "LAGO-L6-4.0-140ch"): (90.0, 104.5),
 }
 
 
