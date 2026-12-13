@@ -101,7 +101,7 @@ class Command(BaseCommand):
                 except _DryRun:
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
-                f"[{tenant.schema_name}] embrayages +{st['crees']} | maj {st['maj']} | liens boîtes +{st['liens']}"
+                f"[{tenant.schema_name}] embrayages +{st['crees']} | maj {st['maj']} | liens boîtes +{st['liens']} −{st.get('liens_retires', 0)}"
             ))
             if st["boites_absentes"]:
                 absentes = sorted(st["boites_absentes"])
@@ -118,6 +118,10 @@ class Command(BaseCommand):
         Lien = VoitureEmbrayage.boites.through
         existants = set(Lien.objects.values_list("voitureembrayage_id", "voitureboite_id"))
         nouveaux = []
+        # boîtes produites par le référentiel : seuls ces liens embrayage → boîte sont recalculés
+        from voiture.voiture_boite.data.boites_auto import noms_referentiel
+        boites_ref = {pk for cle, pk in index_boites.items() if cle in noms_referentiel()}
+        obsoletes = []
 
         for constructeur, liste in donnees.items():
             fabricant = fabricant_pour(constructeur)
@@ -145,16 +149,23 @@ class Command(BaseCommand):
                         VoitureEmbrayage.objects.filter(pk=catalogue.pk).update(**diff)
                         st["maj"] += 1
 
+                voulues = set()
                 for fab_boite, nom_boite in d.get("boites", []):
                     pk = index_boites.get((fab_boite.casefold(), nom_boite.casefold()))
                     if pk is None:
                         st["boites_absentes"].add(f"{fab_boite} {nom_boite}")
                         continue
+                    voulues.add(pk)
                     if (catalogue.pk, pk) not in existants:
                         existants.add((catalogue.pk, pk))
                         nouveaux.append(Lien(voitureembrayage_id=catalogue.pk, voitureboite_id=pk))
                         st["liens"] += 1
+                if voulues:   # ex. embrayage à sec lié par erreur à une boîte automatique : lien retiré
+                    obsoletes.extend((catalogue.pk, b) for b in boites_ref - voulues if (catalogue.pk, b) in existants)
                 if barre:
                     barre.avancer()
 
         Lien.objects.bulk_create(nouveaux, batch_size=2000, ignore_conflicts=True)
+        for e, b in obsoletes:
+            Lien.objects.filter(voitureembrayage_id=e, voitureboite_id=b).delete()
+        st["liens_retires"] = len(obsoletes)

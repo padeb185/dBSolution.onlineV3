@@ -54,7 +54,9 @@ Sources (consultées le 12 décembre 2026) :
   - lot 27 : gearboxlist (GM 9T50, 9T65, 8L45, 8L90, 10L80) ;
   - lot 28 : gearboxlist (Mercedes 722.7 ; ZF 5HP19 « 01V » / « 5HP19HL » ; TF-80SC Saab 9-3) ;
   - lot 29 : gearboxlist (Aisin TG-81SC, TG-81SD) ; Volvo (manuel XC40 Recharge : DCT 7), Auto Express (XC40 B3),
-    openers.jp (XC40 B4 2020 : 8 rapports), CarExpert / CarAdvice (B4 2023 : DCT 7).
+    openers.jp (XC40 B4 2020 : 8 rapports), CarExpert / CarAdvice (B4 2023 : DCT 7) ;
+  - lot 30 : MINI CVT ZF VT1F (R50 / R52 One et Cooper) : MiniMania (boîte de remplacement, pièces internes),
+    MotoringFile (historique des boîtes MINI), go4trans « VT1-27 » (couple, quantité d'huile).
 Les quantités d'huile ne sont renseignées que lorsqu'une source les donne ; le reste reprend la boîte générique (indicatif).
 """
 import re
@@ -394,6 +396,13 @@ REFERENCES = {
         type_de_boite="MANUELLE", nombre_rapport=6, qualite_huile="CONSTRUCTEUR",
         remarques="Boîte manuelle Aisin BG6, 6 rapports : MINI John Cooper Works F54 / F60 (2017-2019). "
                   "Source : MotoringFile"),
+    ("ZF", "VT1F (CVT)"): dict(
+        type_de_boite="AUTOMATIQUE", nombre_rapport=0, qualite_huile="ATF_CVT", quantite_huile_l=7.6,
+        remarques="CVT ZF VT1F (Ecotronic, aussi GACVT16Z / CFT25 / CFT27), à poulies et courroie, 6 rapports simulés en "
+                  "mode Steptronic : MINI One / Cooper R50 (2002-2006) et cabriolet R52 One / Cooper (2005-2008), pas les "
+                  "Cooper S ; couple max 150 Nm ; huile Esso EZL 799, 7,6 L (vidange 4,3 L). Démarrage par embrayages "
+                  "multidisques internes (marche avant / arrière) et non par convertisseur de couple. Source : MiniMania, "
+                  "MotoringFile, go4trans « VT1-27 »"),
     ("GM", "6T40"): dict(
         type_de_boite="AUTOMATIQUE", nombre_rapport=6, qualite_huile="ATF_DEXRON_VI", quantite_huile_l=8.2,
         remarques="Boîte automatique GM 6T40, 6 rapports, moteur transversal (depuis 2007), couple max 240 Nm ; Dexron VI, "
@@ -1029,6 +1038,11 @@ def raffiner(marque, d, eng, nom, annee):
     if (mini or bmw_traction) and automatique and eng and not types_electriques(eng):
         gen = re.search(r"\b([RFUJ]\d\d)\b", texte)
         gen = gen.group(1).upper() if gen else ""
+        # MINI One / Cooper R50 et cabriolet R52 (pas les Cooper S R53) : CVT ZF VT1F (MiniMania, MotoringFile)
+        if mini and gen in {"R50", "R52"} and 2001 <= annee <= 2008 \
+                and not any(e.get("carburant") == "DSL" for e in eng) \
+                and not re.search(r"cooper s\b|john cooper works|\bJCW\b", d.get("variante") or "", re.I):
+            return ("ZF", "VT1F (CVT)")
         if mini and re.fullmatch(r"R5[3-9]|R6[01]", gen) and 2005 <= annee <= 2015:
             return ("Aisin", "GA6F21 (6 rapports)")
         if (mini and gen in {"F54", "F55", "F56", "F57", "F60"}) or bmw_traction:

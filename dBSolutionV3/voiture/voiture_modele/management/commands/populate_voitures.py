@@ -111,7 +111,7 @@ class Command(BaseCommand):
                 f"[{tenant.schema_name}] marques +{stats['marques']} | modèles +{stats['crees']} "
                 f"/ maj {stats['maj']} | liens moteurs +{stats['liens']} | liens boîtes +{stats['liens_boites']} "
                 f"(-{stats['liens_boites_retires']} obsolètes) | liens boîtes↔moteurs +{stats['liens_boites_moteurs']} "
-                f"| liens embrayages +{stats['liens_embrayages']} "
+                f"| liens embrayages +{stats['liens_embrayages']} −{stats.get('liens_embrayages_retires', 0)} "
                 f"| erreurs {stats['erreurs']}"
             ))
             if stats["moteurs_absents"]:
@@ -133,7 +133,7 @@ class Command(BaseCommand):
 
     def _peupler(self, tenant, marques, modeles, lier_moteurs, lier_boites=True, lier_embrayages=True):
         st = {"marques": 0, "crees": 0, "maj": 0, "liens": 0, "erreurs": 0, "moteurs_absents": set(),
-              "liens_boites": 0, "liens_boites_retires": 0, "liens_boites_moteurs": 0, "boites_absentes": set(), "liens_embrayages": 0, "embrayages_absents": set()}
+              "liens_boites": 0, "liens_boites_retires": 0, "liens_boites_moteurs": 0, "boites_absentes": set(), "liens_embrayages": 0, "liens_embrayages_retires": 0, "embrayages_absents": set()}
         boites = self._index_boites() if lier_boites else None
         embs = self._index_embrayages() if lier_embrayages else None
 
@@ -185,6 +185,14 @@ class Command(BaseCommand):
             Lien.objects.bulk_create(
                 [Lien(voitureembrayage_id=e, voituremodele_id=m) for e, m in embs["nouveaux"]],
                 batch_size=2000, ignore_conflicts=True)
+        if embs is not None and embs["obsoletes"]:
+            Lien = VoitureEmbrayage.voitures_modeles.through
+            par_emb = {}
+            for e, m in embs["obsoletes"]:
+                par_emb.setdefault(e, []).append(m)
+            for e, mods in par_emb.items():
+                Lien.objects.filter(voitureembrayage_id=e, voituremodele_id__in=mods).delete()
+            st["liens_embrayages_retires"] = len(embs["obsoletes"])
         return st
 
     @staticmethod
@@ -196,19 +204,29 @@ class Command(BaseCommand):
             index[((e.constructeur or "").casefold(), (e.nom_du_type or "").casefold())] = e.pk
         Lien = VoitureEmbrayage.voitures_modeles.through
         existants = set(Lien.objects.values_list("voitureembrayage_id", "voituremodele_id"))
-        return {"index": index, "existants": existants, "nouveaux": []}
+        # embrayages produits par le référentiel : seuls leurs liens sont recalculés (les fiches saisies restent)
+        from voiture.voiture_embrayage.data.embrayages_auto import noms_referentiel
+        referentiel = {pk for cle, pk in index.items() if cle in noms_referentiel()}
+        return {"index": index, "existants": existants, "nouveaux": [], "obsoletes": [], "referentiel": referentiel}
 
     @staticmethod
     def _lier_embrayages(embs, nom_marque, d, obj, st):
+        voulus = set()
         for constructeur, nom in embrayages_de(nom_marque, d):
             pk = embs["index"].get((constructeur.casefold(), nom.casefold()))
             if pk is None:
                 st["embrayages_absents"].add(f"{constructeur} {nom}")
                 continue
+            voulus.add(pk)
             if (pk, obj.pk) not in embs["existants"]:
                 embs["existants"].add((pk, obj.pk))
                 embs["nouveaux"].append((pk, obj.pk))
                 st["liens_embrayages"] += 1
+        if voulus:   # retire les embrayages du référentiel qui ne correspondent plus à cette ligne
+            for pk in embs.get("referentiel", set()) - voulus:
+                if (pk, obj.pk) in embs["existants"]:
+                    embs["existants"].discard((pk, obj.pk))
+                    embs["obsoletes"].append((pk, obj.pk))
 
     @staticmethod
     def _index_boites():
