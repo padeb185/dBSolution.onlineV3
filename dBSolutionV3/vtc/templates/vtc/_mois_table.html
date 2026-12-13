@@ -16,7 +16,7 @@
     <tbody>
     {% for cle, g in groupes.items %}{% with t=g.totaux %}
     <tr class="hover:bg-blue-50">
-        <td class="border px-3 py-2">{% if est_mois %}{{ g.libelle|date:"F Y"|capfirst }}{% else %}{{ g.libelle }}{% endif %}</td>
+        <td class="border px-3 py-2">{% if est_mois %}{{ g.libelle|date:"F Y"|capfirst }}{% elif g.libelle.voiture_exemplaire %}{% include "vtc/_vehicule.html" with vv=g.libelle lien=True %}{% else %}{{ g.libelle }}{% endif %}</td>
         <td class="border px-3 py-2 text-right tabular-nums">{{ t.nb_courses }}</td>
         <td class="border px-3 py-2 text-right tabular-nums">{{ t.km|default:"—" }}</td>
         <td class="border px-3 py-2 text-right tabular-nums">{{ t.montant_brut|floatformat:"2g" }} {{ devise_tenant }}</td>

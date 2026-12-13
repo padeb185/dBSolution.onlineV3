@@ -1,11 +1,11 @@
-{% load i18n %}{# Totaux des relevés regroupés (PDF). Variables : groupes, est_mois, titre_colonne #}
+{% load i18n vtc_plaques %}{# Totaux des relevés regroupés (PDF). Variables : groupes, est_mois, titre_colonne #}
 <table class="t mesures">
     <thead><tr><th>{{ titre_colonne|default:_("Mois") }}</th><th class="n">{% trans "Courses" %}</th><th class="n">{% trans "Km" %}</th>
         <th class="n">{% trans "Brut HT" %}</th><th class="n">{% trans "Commission" %}</th><th class="n">{% trans "Net" %}</th>
         <th class="n">{% trans "Net / km" %}</th><th class="n">{% trans "Revenu société" %}</th></tr></thead>
     <tbody>
     {% for cle, g in groupes.items %}{% with t=g.totaux %}
-        <tr><td class="coin">{% if est_mois %}{{ g.libelle|date:"F Y"|capfirst }}{% else %}{{ g.libelle }}{% endif %}</td>
+        <tr><td class="coin">{% if est_mois %}{{ g.libelle|date:"F Y"|capfirst }}{% elif g.libelle.voiture_exemplaire %}{{ g.libelle|plaque_pdf }} {{ g.libelle.voiture_exemplaire.voiture_marque|default:"" }} {{ g.libelle.voiture_exemplaire.voiture_modele.nom_modele|default:"" }}{% else %}{{ g.libelle }}{% endif %}</td>
             <td class="n">{{ t.nb_courses }}</td><td class="n">{{ t.km|default:"—" }}</td>
             <td class="n">{{ t.montant_brut|floatformat:"2g" }}</td>
             <td class="n">{{ t.commission|floatformat:"2g" }}{% if t.commission_pct is not None %} ({{ t.commission_pct|floatformat:"1" }} %){% endif %}</td>

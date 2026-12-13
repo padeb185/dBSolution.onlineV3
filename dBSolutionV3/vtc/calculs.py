@@ -58,6 +58,25 @@ def documents_manquants(code_pays, cible, titulaires, documents):
     return resultat
 
 
+def manquants_detail(code_pays, cible, titulaires, documents):
+    """[{"titulaire", "cible", "docs": [(code, libellé)]}] : documents obligatoires manquants, avec leur code
+    (lien « Ajouter » prérempli)."""
+    requis = reg.obligatoires(code_pays, cible)
+    presents = {}
+    for d in documents:
+        if d.cible != cible:
+            continue
+        t = d.chauffeur_id if cible == reg.CHAUFFEUR else d.vehicule_id if cible == reg.VEHICULE else "societe"
+        presents.setdefault(t, set()).add(d.type_document)
+    resultat = []
+    for titulaire in titulaires:
+        cle = "societe" if cible == reg.EXPLOITANT else titulaire.pk
+        docs = [(code, lib) for code, _c, lib, _o in requis if code not in presents.get(cle, set())]
+        if docs:
+            resultat.append({"titulaire": titulaire, "cible": cible, "docs": docs})
+    return resultat
+
+
 def alertes(code_pays, societe, chauffeurs, vehicules, documents, aujourdhui=None):
     aujourdhui = aujourdhui or timezone.localdate()
     expires = [d for d in documents if d.etat(aujourdhui) == "expire"]
@@ -65,7 +84,10 @@ def alertes(code_pays, societe, chauffeurs, vehicules, documents, aujourdhui=Non
     manquants = (documents_manquants(code_pays, reg.EXPLOITANT, [societe], documents)
                  + documents_manquants(code_pays, reg.CHAUFFEUR, chauffeurs, documents)
                  + documents_manquants(code_pays, reg.VEHICULE, vehicules, documents))
-    return {"expires": expires, "bientot": bientot, "manquants": manquants,
+    detail = (manquants_detail(code_pays, reg.EXPLOITANT, [societe], documents)
+              + manquants_detail(code_pays, reg.CHAUFFEUR, chauffeurs, documents)
+              + manquants_detail(code_pays, reg.VEHICULE, vehicules, documents))
+    return {"expires": expires, "bientot": bientot, "manquants": manquants, "manquants_detail": detail,
             "nombre": len(expires) + len(bientot) + sum(len(m) for _t, m in manquants)}
 
 

@@ -43,7 +43,7 @@
                 <td class="border px-3 py-2 whitespace-nowrap" data-order="{{ r.date_debut|date:'Y-m-d' }}">{{ r.date_debut|date:"d/m/Y" }}{% if r.date_fin and r.date_fin != r.date_debut %} → {{ r.date_fin|date:"d/m/Y" }}{% endif %}</td>
                 <td class="border px-3 py-2"><a class="text-blue-700 hover:underline" href="{% url 'vtc:chauffeur' r.chauffeur_id %}">{{ r.chauffeur }}</a></td>
                 <td class="border px-3 py-2">{{ r.plateforme|default:"—" }}</td>
-                <td class="border px-3 py-2">{{ r.vehicule.voiture_exemplaire.immatriculation|default:"—" }}</td>
+                <td class="border px-3 py-2">{% include "vtc/_vehicule.html" with vv=r.vehicule lien=True modele="non" %}</td>
                 <td class="border px-3 py-2 text-right tabular-nums">{{ r.nb_courses }}</td>
                 <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ r.montant_brut|unlocalize }}">{{ r.montant_brut|floatformat:"2g" }}</td>
                 <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ r.commission|unlocalize }}">{{ r.commission|floatformat:"2g" }}</td>

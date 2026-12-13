@@ -1,4 +1,4 @@
-{% load i18n static format_numbers %}<!DOCTYPE html>
+{% load i18n static format_numbers vtc_plaques %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'fr' }}">
 <head><meta charset="utf-8">
 {% include "maintenance/pdf/_style.html" %}
@@ -103,7 +103,7 @@
             <thead><tr><th>{% trans "Véhicule" %}</th><th class="n">{% trans "Jour" %}</th><th class="n">{% trans "Mois" %}</th><th class="n">{% trans "An" %}</th><th class="n">{% trans "Cumul" %}</th></tr></thead>
             <tbody>
             {% for v in fisc.par_vehicule %}
-                <tr><td class="coin">{{ v.vehicule }}<span class="sous">{% if v.source_amort == "comptable" %}{% trans "plan d'amortissement comptable" %}{% elif v.source_amort == "economique" %}{% trans "estimation : (achat − revente) / années de détention" %}{% else %}{% trans "prix d'achat inconnu" %}{% endif %} · {{ v.km|milliers }} km · {{ v.cout_km|floatformat:"3g"|default:"—" }} / km</span></td>
+                <tr><td class="coin">{{ v.vehicule|plaque_pdf }} {{ v.vehicule.voiture_exemplaire.voiture_marque|default:"" }} {{ v.vehicule.voiture_exemplaire.voiture_modele.nom_modele|default:"" }}<span class="sous">{% if v.source_amort == "comptable" %}{% trans "plan d'amortissement comptable" %}{% elif v.source_amort == "financement" %}{% trans "plan de la fiche Finances du véhicule" %}{% elif v.source_amort == "renting" %}{% trans "renting : pas d'amortissement, loyers en charges" %}{% elif v.source_amort == "economique" %}{% trans "estimation : (achat − revente) / années de détention" %}{% else %}{% trans "prix d'achat inconnu" %}{% endif %}{% if v.financement %} · {{ v.financement.libelle }}{% if v.cout_financement %} : {{ v.cout_financement|floatformat:"2g" }}{% endif %}{% endif %} · {{ v.km|milliers }} km · {{ v.cout_km|floatformat:"3g"|default:"—" }} / km</span></td>
                     <td class="n">{{ v.amort_jour|floatformat:"2g" }}</td><td class="n">{{ v.amort_mois|floatformat:"2g" }}</td>
                     <td class="n">{{ v.amort_annee|floatformat:"2g" }}</td><td class="n">{{ v.amort_cumul|floatformat:"2g" }}</td></tr>
             {% empty %}
@@ -118,14 +118,15 @@
 <h2>{% blocktrans with a=annee %}Imposition de l'activité VTC – {{ a }}{% endblocktrans %}</h2>
 <table class="trois"><tr>
     <td>
-        <h3>{% trans "TVA sur les courses" %}</h3>
+        <h3>{% if fisc.tva_be %}{% trans "TVA – déclaration belge" %}{% else %}{% trans "TVA sur les courses" %}{% endif %}</h3>
+        {% if fisc.tva_be %}{% include "vtc/_tva_be.html" with pdf=True %}{% else %}
         <table class="t mesures"><tbody>
             <tr><td>{% if fisc.taux_tva is not None %}{% blocktrans with t=fisc.taux_tva|floatformat:"0" %}TVA collectée ({{ t }} %){% endblocktrans %}{% else %}{% trans "TVA collectée" %}{% endif %}
                 <span class="sous">{% if fisc.source_tva == "releves" %}{% trans "TVA saisie sur les relevés" %}{% elif fisc.source_tva == "estimee" %}{% trans "estimée sur le chiffre d'affaires brut" %}{% else %}{% trans "taux non connu pour ce pays : saisissez la TVA sur les relevés" %}{% endif %}</span></td>
                 <td class="n">{{ fisc.tva_collectee|floatformat:"2g" }}</td></tr>
             <tr><td>− {% trans "TVA déductible sur l'énergie des véhicules VTC" %}</td><td class="n">{{ fisc.tva_deductible|floatformat:"2g" }}</td></tr>
             <tr class="total"><td>{% trans "Solde estimé" %}</td><td class="n">{{ fisc.tva_solde|floatformat:"2g" }}</td></tr>
-        </tbody></table>
+        </tbody></table>{% endif %}
     </td>
     <td>
         <h3>{% trans "Taxes propres au VTC" %}</h3>

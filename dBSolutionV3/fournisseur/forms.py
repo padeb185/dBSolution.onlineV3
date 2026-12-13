@@ -149,6 +149,8 @@ class FournisseurForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Le modèle accepte un numéro vide (garage officiel sans TVA) ; la saisie manuelle l'exige
+        self.fields["numero_tva"].required = True
 
         if self.instance and self.instance.pk:
             cp = self.instance

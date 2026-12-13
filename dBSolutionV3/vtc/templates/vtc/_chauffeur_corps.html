@@ -5,7 +5,7 @@
         <p><span class="text-gray-600">{% trans "Téléphone" %} :</span> {{ chauffeur.telephone|default:"—" }}</p>
         <p><span class="text-gray-600">{% trans "E-mail" %} :</span> {{ chauffeur.email|default:"—" }}</p>
         <p><span class="text-gray-600">{% trans "Rémunération" %} :</span> {{ chauffeur.get_remuneration_display }}{% if chauffeur.remuneration == "REDEVANCE_POURCENT" %} ({{ chauffeur.taux_redevance|floatformat:"-2" }} %){% elif chauffeur.remuneration == "REDEVANCE_FIXE" %} ({{ chauffeur.montant_redevance|floatformat:"2g" }} {{ devise_tenant }} {{ chauffeur.get_periodicite_redevance_display }}){% endif %}</p>
-        <p><span class="text-gray-600">{% trans "Véhicule habituel" %} :</span> {{ chauffeur.vehicule_habituel|default:"—" }}</p>
+        <p><span class="text-gray-600">{% trans "Véhicule habituel" %} :</span> {% include "vtc/_vehicule.html" with vv=chauffeur.vehicule_habituel lien=lecture_seule|yesno:",1" %}</p>
         {% if chauffeur.date_entree %}<p><span class="text-gray-600">{% trans "Depuis le" %} :</span> {{ chauffeur.date_entree|date:"d/m/Y" }}</p>{% endif %}
         {% if not lecture_seule %}<p><span class="text-gray-600">{% trans "Accès au logiciel" %} :</span> {% if chauffeur.utilisateur %}{{ chauffeur.utilisateur.email }}{% else %}{% trans "Non" %}{% endif %}</p>{% endif %}
     </div>

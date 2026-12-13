@@ -36,8 +36,16 @@
 
             <p>
                 <strong>{% trans "Numéro de TVA" %} :</strong>
-                {{ fournisseur.numero_tva|format_tva }}
+                {{ fournisseur.numero_tva|format_tva|default_if_none:"—" }}
             </p>
+            {% if fournisseur.garage_officiel_id %}
+            <p>
+                <strong>{% trans "Garage officiel" %} :</strong>
+                <a class="text-blue-700 hover:underline" href="{% url 'garage_officiel:garage_modifier' fournisseur.garage_officiel_id %}">{{ fournisseur.garage_officiel }}</a>
+                {% with m=fournisseur.garage_officiel.marque_ou_groupe %}{% if m %}<span class="text-gray-600">– {{ m }}</span>{% endif %}{% endwith %}
+                <br><span class="text-xs text-gray-500">{% trans "Fiche reprise automatiquement du garage officiel : modifiez le garage pour mettre à jour le nom, la TVA, l'adresse et les contacts." %}</span>
+            </p>
+            {% endif %}
 
             <p>
                 <strong>{% trans "Taux de TVA" %} :</strong>

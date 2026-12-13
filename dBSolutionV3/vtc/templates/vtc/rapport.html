@@ -40,7 +40,7 @@
             <tbody>
             {% for l in rentabilite %}{% with c=l.couts %}
             <tr class="hover:bg-blue-50">
-                <td class="border px-2 py-2"><a class="text-blue-700 hover:underline" href="{% url 'vtc:vehicule' l.vehicule.pk %}">{{ l.vehicule }}</a><div class="text-gray-500">{{ l.totaux.nb_courses }} {% trans "courses" %}</div></td>
+                <td class="border px-2 py-2">{% include "vtc/_vehicule.html" with vv=l.vehicule lien=True %}<div class="text-gray-500">{{ l.totaux.nb_courses }} {% trans "courses" %}</div></td>
                 <td class="border px-2 py-2 text-right tabular-nums font-semibold">{{ l.totaux.revenu_societe|floatformat:"2g" }}</td>
                 {% if c %}
                 <td class="border px-2 py-2 text-right tabular-nums">{{ c.energie|floatformat:"2g" }}</td>

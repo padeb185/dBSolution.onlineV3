@@ -28,10 +28,6 @@ from .models import ChauffeurVTC, DocumentVTC, ExploitantVTC, PlateformeVTC, Rel
 from .synchro import synchroniser_vehicules
 
 ROLES_ADMIN = ("direction",)
-PLATEFORMES_COURANTES = [
-    ("Uber", PlateformeVTC.Type.PLATEFORME), ("Bolt", PlateformeVTC.Type.PLATEFORME),
-    ("FREENOW", PlateformeVTC.Type.PLATEFORME), ("Heetch", PlateformeVTC.Type.PLATEFORME),
-]
 
 
 # ------------------------------------------------------------------
@@ -373,19 +369,38 @@ def plateformes(request, pk=None):
     return render(request, "vtc/plateformes.html", {
         "form": form, "plateforme": obj,
         "plateformes": PlateformeVTC.objects.filter(societe=societe),
-        "courantes": [n for n, _t in PLATEFORMES_COURANTES
-                      if not PlateformeVTC.objects.filter(societe=societe, nom__iexact=n).exists()],
+        **_catalogue(request, societe),
     })
+
+
+def _catalogue(request, societe):
+    from .plateformes_catalogue import proposees
+    noms = list(PlateformeVTC.objects.filter(societe=societe).values_list("nom", flat=True))
+    du_pays, autres = proposees(_pays(request), noms)
+    direct = str(_("Clients directs"))
+    return {"courantes": du_pays, "autres_plateformes": autres,
+            "sans_direct": not any(n.lower() == direct.lower() for n in noms)}
 
 
 @admin_vtc
 @require_POST
 def plateformes_courantes(request):
+    from .plateformes_catalogue import CATALOGUE, autoliquidee, type_de
     societe = request.user.societe
+    demande = (request.POST.get("nom") or "").strip()
+    if demande:                                   # une plateforme du catalogue
+        noms = [n for n, _t, _p in CATALOGUE if n.lower() == demande.lower()]
+        a_creer = [(noms[0], type_de(noms[0]))] if noms else []
+        if demande == "__direct__":
+            a_creer = [(str(_("Clients directs")), PlateformeVTC.Type.DIRECT)]
+    else:                                         # toutes celles du pays + « Clients directs »
+        a_creer = [(n, type_de(n)) for n in _catalogue(request, societe)["courantes"]]
+        a_creer.append((str(_("Clients directs")), PlateformeVTC.Type.DIRECT))
     n = 0
-    for nom, type_p in PLATEFORMES_COURANTES + [(_("Clients directs"), PlateformeVTC.Type.DIRECT)]:
+    for nom, type_p in a_creer:
         if not PlateformeVTC.objects.filter(societe=societe, nom__iexact=nom).exists():
-            PlateformeVTC.objects.create(societe=societe, nom=nom, type_plateforme=type_p)
+            PlateformeVTC.objects.create(societe=societe, nom=nom, type_plateforme=type_p,
+                                         autoliquidation=autoliquidee(nom))
             n += 1
     messages.success(request, _("%(n)s plateforme(s) ajoutée(s). Indiquez leur commission habituelle.") % {"n": n})
     return redirect("vtc:plateformes")
@@ -509,6 +524,93 @@ def _contexte_rapport(request):
         "par_vehicule": calculs.regrouper(sorted(liste, key=lambda r: str(r.vehicule or "")),
                                           lambda r: r.vehicule_id, lambda r: r.vehicule or _("Sans véhicule")),
     }
+
+
+def _contexte_statistiques(request):
+    from .statistiques import statistiques
+    societe = request.user.societe
+    annee = _annee(request)
+    vehicules = list(_vehicules(societe))
+    qs = _releves(societe).select_related("chauffeur", "plateforme", "vehicule__voiture_exemplaire")
+    liste = list(qs.filter(date_debut__year=annee))
+    precedents = list(qs.filter(date_debut__year=annee - 1))
+    fisc = _fiscalite(request, societe, vehicules, annee)
+    from core.pays import devise_pays
+    devise = devise_pays()[1]
+    return {**fisc, "annee": annee, "annees": _annees(societe), "societe": societe,
+            "stats": statistiques(liste, precedents, fisc.get("fisc"), devise)}
+
+
+@admin_vtc
+def statistiques_vtc(request):
+    return render(request, "vtc/statistiques.html", _contexte_statistiques(request))
+
+
+@admin_vtc
+def statistiques_pdf(request):
+    from weasyprint import HTML
+    ctx = _contexte_statistiques(request)
+    ctx["date_export"] = timezone.now()
+    html = render_to_string("vtc/statistiques_pdf.html", ctx, request=request)
+    pdf = HTML(string=html, base_url=request.build_absolute_uri("/")).write_pdf()
+    response = HttpResponse(pdf, content_type="application/pdf")
+    nom = str(_("Statistiques_VTC")).replace(" ", "_").replace("'", "")
+    response["Content-Disposition"] = f'inline; filename="{nom}_{ctx["annee"]}.pdf"'
+    return response
+
+
+def _initial_simulateur(request, vehicule=None):
+    from core.pays import taux_tva_defaut
+    from core.seuil_rentabilite import JOURS_SEMAINE, SEMAINES_AN
+    from voiture.voiture_exemplaire.financement import TVA_DEDUCTIBLE_VOITURE_SOCIETE
+    pays = (_pays(request) or "").upper()
+    initial = {
+        "taux_tva": taux_tva_defaut(), "duree_mois": 48, "jours_travailles_an": JOURS_SEMAINE * SEMAINES_AN,
+        # Belgique : véhicule affecté exclusivement au transport rémunéré de personnes (art. 45, § 2 Code TVA)
+        "tva_deductible": 100 if pays == "BE" else TVA_DEDUCTIBLE_VOITURE_SOCIETE.get(pays, 100),
+        "apport_credit": 0, "apport_leasing": 0, "apport_renting": 0, "valeur_residuelle": 0,
+        "renting_services": True,
+    }
+    if vehicule is None:
+        return initial
+    ex = vehicule.voiture_exemplaire
+    if ex.prix_achat:
+        initial["prix_htva"] = ex.prix_achat
+    if ex.valeur_revente:
+        initial["valeur_revente"] = ex.valeur_revente
+    f = getattr(ex, "financement", None) if hasattr(ex, "financement") else None
+    if f is not None:
+        initial.update({"prix_htva": f.valeur_htva or initial.get("prix_htva"), "taux_tva": f.taux_tva,
+                        "tva_deductible": f.tva_deductible_effective})
+        if f.duree_mois:
+            initial["duree_mois"] = f.duree_mois
+        if f.mode == f.Mode.CREDIT:
+            initial.update({"apport_credit": f.apport or 0, "taux_credit": f.taux_interet})
+        elif f.mode == f.Mode.LEASING:
+            initial.update({"apport_leasing": f.apport or 0, "taux_leasing": f.taux_interet,
+                            "valeur_residuelle": f.valeur_residuelle or 0})
+        elif f.mode == f.Mode.RENTING:
+            initial.update({"loyer_renting": f.mensualite_htva, "apport_renting": f.apport or 0})
+    return initial
+
+
+@admin_vtc
+def simulateur(request):
+    """Simulateur / comparateur de financement : achat comptant, crédit, leasing financier, renting."""
+    from .forms_simulateur import SimulateurForm
+    from .simulateur import simuler
+    societe = request.user.societe
+    vehicules = list(_vehicules(societe))
+    choisi = request.GET.get("vehicule") or ""
+    vehicule = next((v for v in vehicules if str(v.pk) == choisi), None)
+    calculer = "calculer" in request.GET
+    if calculer:
+        form = SimulateurForm(request.GET)
+    else:
+        form = SimulateurForm(initial=_initial_simulateur(request, vehicule))
+    sim = simuler(form.cleaned_data) if calculer and form.is_valid() else None
+    return render(request, "vtc/simulateur.html", {"form": form, "sim": sim, "vehicules": vehicules,
+                                                   "vehicule_choisi": choisi, "submitted": calculer})
 
 
 @admin_vtc

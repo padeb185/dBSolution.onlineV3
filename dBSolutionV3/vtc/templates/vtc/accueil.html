@@ -15,14 +15,20 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white shadow-md rounded-lg p-6">
             <h2 class="text-lg font-semibold mb-3">{% trans "Échéances et documents" %}
-                {% if alertes.nombre %}<span class="ml-2 inline-block px-2 py-0.5 rounded bg-red-600 text-white text-sm">{{ alertes.nombre }}</span>{% endif %}</h2>
+                {% if alertes.nombre %}<span class="ml-2 inline-block px-2 py-0.5 rounded bg-red-600 text-white text-sm" title="{% blocktrans with e=alertes.expires|length b=alertes.bientot|length %}{{ e }} expiré(s), {{ b }} à renouveler, le reste : documents obligatoires manquants{% endblocktrans %}">{{ alertes.nombre }}</span>{% endif %}</h2>
             {% if not alertes.nombre %}<p class="text-green-800">{% trans "Aucun document expiré, à renouveler dans les 60 jours ou manquant." %}</p>{% endif %}
             {% if alertes.expires %}<h3 class="font-semibold text-red-800 mt-2">{% trans "Expirés" %}</h3>
-            <ul class="list-disc ml-5 text-sm">{% for d in alertes.expires %}<li><a class="text-blue-700 hover:underline" href="{% url 'vtc:document_modifier' d.pk %}">{{ d.nom_type }}</a> – {{ d.titulaire }} ({% trans "le" %} {{ d.date_expiration|date:"d/m/Y" }})</li>{% endfor %}</ul>{% endif %}
+            <ul class="list-disc ml-5 text-sm">{% for d in alertes.expires %}<li><a class="text-blue-700 hover:underline" href="{% url 'vtc:document_modifier' d.pk %}">{{ d.nom_type }}</a> – {% if d.cible == "VEHICULE" %}{% include "vtc/_vehicule.html" with vv=d.titulaire lien=True modele="non" %}{% else %}{{ d.titulaire }}{% endif %} ({% trans "le" %} {{ d.date_expiration|date:"d/m/Y" }})</li>{% endfor %}</ul>{% endif %}
             {% if alertes.bientot %}<h3 class="font-semibold text-orange-800 mt-3">{% trans "À renouveler dans les 60 jours" %}</h3>
-            <ul class="list-disc ml-5 text-sm">{% for d in alertes.bientot %}<li><a class="text-blue-700 hover:underline" href="{% url 'vtc:document_modifier' d.pk %}">{{ d.nom_type }}</a> – {{ d.titulaire }} ({{ d.date_expiration|date:"d/m/Y" }}, {% blocktrans with n=d.jours_restants %}{{ n }} jours{% endblocktrans %})</li>{% endfor %}</ul>{% endif %}
-            {% if alertes.manquants %}<h3 class="font-semibold text-gray-800 mt-3">{% trans "Documents obligatoires non enregistrés" %}</h3>
-            <ul class="list-disc ml-5 text-sm">{% for titulaire, liste in alertes.manquants %}<li><b>{{ titulaire }}</b> : {{ liste|join:", " }}</li>{% endfor %}</ul>{% endif %}
+            <ul class="list-disc ml-5 text-sm">{% for d in alertes.bientot %}<li><a class="text-blue-700 hover:underline" href="{% url 'vtc:document_modifier' d.pk %}">{{ d.nom_type }}</a> – {% if d.cible == "VEHICULE" %}{% include "vtc/_vehicule.html" with vv=d.titulaire lien=True modele="non" %}{% else %}{{ d.titulaire }}{% endif %} ({{ d.date_expiration|date:"d/m/Y" }}, {% blocktrans with n=d.jours_restants %}{{ n }} jours{% endblocktrans %})</li>{% endfor %}</ul>{% endif %}
+            {% if alertes.manquants_detail %}<h3 class="font-semibold text-gray-800 mt-3">{% trans "Documents obligatoires non enregistrés" %}</h3>
+            <p class="text-xs text-gray-500 mb-1">{% trans "Cliquez sur un document pour l'ajouter (le formulaire est prérempli)." %}</p>
+            <ul class="list-disc ml-5 text-sm space-y-1">{% for m in alertes.manquants_detail %}<li>
+                {% if m.cible == "CHAUFFEUR" %}<a class="font-semibold text-blue-700 hover:underline" href="{% url 'vtc:chauffeur' m.titulaire.pk %}">{{ m.titulaire }}</a>
+                {% elif m.cible == "VEHICULE" %}{% include "vtc/_vehicule.html" with vv=m.titulaire lien=True %}
+                {% else %}<a class="font-semibold text-blue-700 hover:underline" href="{% url 'vtc:exploitant' %}">{{ m.titulaire }}</a>{% endif %} :
+                {% for code, libelle in m.docs %}<a class="inline-block bg-orange-50 border border-orange-300 text-orange-900 hover:bg-orange-100 rounded px-2 py-0.5 mr-1 mb-1" href="{% url 'vtc:document_ajouter' %}?cible={{ m.cible }}{% if m.cible == 'CHAUFFEUR' %}&amp;chauffeur={{ m.titulaire.pk }}{% elif m.cible == 'VEHICULE' %}&amp;vehicule={{ m.titulaire.pk }}{% endif %}&amp;type_document={{ code }}">+ {{ libelle }}</a>{% endfor %}
+            </li>{% endfor %}</ul>{% endif %}
             <div class="mt-4 flex flex-wrap gap-2">
                 <a href="{% url 'vtc:document_ajouter' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">+ {% trans "Ajouter un document" %}</a>
                 <a href="{% url 'vtc:documents' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Tous les documents" %}</a>

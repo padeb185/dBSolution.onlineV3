@@ -36,7 +36,10 @@ class Fournisseur(models.Model):
     numero_tva = models.CharField(
         _("Numéro de TVA"),
         max_length=20,
-        unique=True
+        unique=True,
+        null=True,
+        blank=True,
+        help_text=_("Obligatoire dans le formulaire ; vide seulement pour un garage officiel sans numéro de TVA."),
     )
 
     taux_tva = models.DecimalField(
@@ -91,6 +94,16 @@ class Fournisseur(models.Model):
         null=True,
         blank=True,
         validators=[validate_iban]
+    )
+
+    # Garage officiel (concession / atelier agréé) repris automatiquement dans les fournisseurs
+    garage_officiel = models.OneToOneField(
+        "garage_officiel.GarageOfficiel",
+        verbose_name=_("Garage officiel"),
+        on_delete=models.SET_NULL,
+        related_name="fournisseur",
+        null=True,
+        blank=True,
     )
 
     # --- Métadonnées ---

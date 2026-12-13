@@ -49,6 +49,14 @@ class ExploitantVTC(models.Model):
         _("Taux réduit de l'impôt des sociétés applicable"), default=True,
         help_text=_("Belgique : 20 % sur 100 000 € si les conditions PME sont remplies (rémunération du dirigeant…) ; "
                     "France : 15 % sur 42 500 €."))
+    class RegimeTVA(models.TextChoices):
+        NORMAL = "NORMAL", _("Assujetti ordinaire (déclarations périodiques)")
+        FRANCHISE = "FRANCHISE", _("Franchise des petites entreprises (art. 56bis du Code TVA)")
+
+    regime_tva = models.CharField(
+        _("Régime de TVA (Belgique)"), max_length=10, choices=RegimeTVA.choices, default=RegimeTVA.NORMAL,
+        help_text=_("Franchise : chiffre d'affaires annuel jusqu'à 25 000 € HTVA ; pas de TVA facturée ni "
+                    "déduite, la TVA autoliquidée sur les commissions étrangères reste due."))
     hebesatz = models.PositiveSmallIntegerField(_("Taux communal de la taxe professionnelle (Hebesatz, %)"), null=True,
                                                 blank=True, help_text=_("Allemagne : au moins 200 %."))
     remarques = models.TextField(_("Remarques"), blank=True)
@@ -148,6 +156,10 @@ class PlateformeVTC(models.Model):
     taux_commission = models.DecimalField(_("Commission habituelle (%)"), max_digits=5, decimal_places=2, null=True,
                                           blank=True, help_text=_("Proposée à la saisie d'un relevé ; le montant "
                                                                   "réel du relevé reste modifiable."))
+    autoliquidation = models.BooleanField(
+        _("Commission facturée depuis un autre pays de l'UE (autoliquidation)"), default=False,
+        help_text=_("Ex. : Uber B.V. (Pays-Bas). La TVA belge sur la commission est due et déduite par "
+                    "l'exploitant (grilles 88, 55 et 59)."))
     actif = models.BooleanField(_("Active"), default=True)
 
     class Meta:

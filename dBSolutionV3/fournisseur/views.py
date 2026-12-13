@@ -34,7 +34,7 @@ class FournisseurListView(ListView):
 
     def get_queryset(self):
         tenant = self.request.user.societe
-        return Fournisseur.objects.filter(societe=tenant)
+        return Fournisseur.objects.filter(societe=tenant).select_related("garage_officiel__voiture_marque")
 
 
 

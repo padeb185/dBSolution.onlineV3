@@ -13,6 +13,13 @@ TVA sur les courses (taux du transport de personnes) :
     DE 19 % (Mietwagen : le taux de 7 % du § 12 al. 2 n° 10 UStG ne vaut que pour les taxis).
 TVA collectée = TVA des relevés, sinon CA brut × taux. TVA déductible estimée : énergie des véhicules VTC.
 
+Belgique (tva_belgique) :
+    • commissions des plateformes établies dans un autre État membre (ex. Uber B.V., Pays-Bas) : autoliquidation,
+      TVA belge 21 % due (grille 55, base en grille 88) et déductible (grille 59) pour l'assujetti ordinaire ;
+    • franchise des petites entreprises (art. 56bis du Code TVA, chiffre d'affaires annuel ≤ 25 000 € HTVA) : pas de
+      TVA sur les courses ni de déduction ; la TVA autoliquidée reste due et devient une charge, comme la TVA
+      payée sur l'énergie.
+
 Impôt sur le résultat VTC de l'année :
     • société BE : 25 %, ou 20 % sur les 100 000 premiers euros (PME, conditions de l'art. 215 CIR 92) ;
     • société FR : 25 %, ou 15 % sur les 42 500 premiers euros (CGI art. 219 I b) ;
@@ -28,7 +35,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy
 
 from .models import ZERO, r2
 
@@ -37,6 +44,9 @@ TAUX_TVA_TRANSPORT = {"BE": Decimal("6"), "FR": Decimal("10"), "NL": Decimal("9"
 ISOC_BE = (Decimal("100000"), Decimal("20"), Decimal("25"))
 IS_FR = (Decimal("42500"), Decimal("15"), Decimal("25"))
 KST_DE, SOLI_DE, MESSZAHL_DE = Decimal("15"), Decimal("5.5"), Decimal("3.5")
+
+TAUX_TVA_NORMAL_BE = Decimal("21")
+SEUIL_FRANCHISE_BE = Decimal("25000")      # art. 56bis du Code TVA, chiffre d'affaires annuel HTVA
 
 TAXE_TAXIS_BXL = Decimal("614.32")          # par vignette, montant 2023 (indexé chaque année)
 TAXE_TAXIS_BXL_ANNEE = 2023
@@ -127,6 +137,22 @@ def amortissement_annuel(ex, annee):
     a = amortissement_vehicule(ex, date(annee, 12, 31))
     if a:
         return r2(a["immobilisation"].dotation(annee)), r2(a["immobilisation"].cumul_fin(annee)), "comptable"
+    f = getattr(ex, "financement", None) if hasattr(ex, "financement") else None
+    if f is not None and f.mode in (f.Mode.ACHAT, f.Mode.CREDIT, f.Mode.LEASING) and f.date_debut:
+        # Plan de la fiche Finances : (valeur + TVA non déductible − revente) / durée d'amortissement
+        from voiture.voiture_exemplaire.financement import cout_rentabilite
+        par_an = cout_rentabilite(f)["amortissement_annuel"]
+        duree = int(f.duree_amortissement_annees or 0)
+        if par_an and duree:
+            debut = f.date_debut
+            fin_plan = date(debut.year + duree, debut.month, min(debut.day, 28))
+            if annee < debut.year or annee > fin_plan.year:
+                return ZERO, (par_an * duree if annee > fin_plan.year else ZERO), "financement"
+            jours = (min(date(annee, 12, 31), fin_plan) - max(date(annee, 1, 1), debut)).days + 1
+            dotation = r2(par_an * Decimal(max(jours, 0)) / Decimal(366 if calendar.isleap(annee) else 365))
+            ecoule = (min(date(annee, 12, 31), fin_plan) - debut).days + 1
+            cumul = min(r2(par_an * Decimal(str(max(ecoule, 0) / 365.25))), r2(par_an * duree))
+            return dotation, cumul, "financement"
     from voiture.voiture_exemplaire.rentabilite import date_depart, rentabilite
     try:
         r = rentabilite(ex)
@@ -145,6 +171,30 @@ def amortissement_annuel(ex, annee):
     dotation = r2(par_an * Decimal(jours_annee) / Decimal(366 if calendar.isleap(annee) else 365))
     cumul = min(r2(par_an * Decimal(str(max((min(date(annee, 12, 31), fin) - debut).days + 1, 0) / 365.25))), base)
     return dotation, cumul, "economique"
+
+
+def financement_annee(ex, annee):
+    """
+    Financement du véhicule (fiche Finances du parc) pour l'année :
+        achat comptant : rien ; crédit : intérêts de l'année ; leasing financier : intérêts de l'année
+        (le véhicule reste amorti) ; renting : loyers HTVA + TVA non déductible de l'année et apport,
+        sans amortissement (le véhicule n'appartient pas à la société).
+    """
+    f = getattr(ex, "financement", None) if hasattr(ex, "financement") else None
+    if f is None:
+        return None
+    from voiture.voiture_exemplaire.financement import echeancier
+    lignes = [l for l in echeancier(f) if l["date"].year == annee]
+    ded = Decimal(f.tva_deductible_effective) / 100
+    res = {"mode": f.mode, "libelle": f.get_mode_display(), "organisme": f.organisme, "loyers": ZERO,
+           "interets": ZERO, "sans_amortissement": f.mode == f.Mode.RENTING, "objet": f}
+    if f.mode == f.Mode.RENTING:
+        apport = Decimal(f.apport or 0) if f.date_debut and f.date_debut.year == annee else ZERO
+        tva_nd = (sum((l["tva"] for l in lignes), ZERO) + apport * Decimal(f.taux_tva or 0) / 100) * (1 - ded)
+        res["loyers"] = r2(sum((l["mensualite"] for l in lignes), ZERO) + apport + tva_nd)
+    elif f.mode in (f.Mode.CREDIT, f.Mode.LEASING):
+        res["interets"] = r2(sum((l["interet"] for l in lignes), ZERO))
+    return res
 
 
 def taxe_vtc_annuelle(exploitant, code_pays):
@@ -211,6 +261,40 @@ def impot_resultat(resultat, code_pays, societe, exploitant, annee, ca_independa
     return {"lignes": lignes, "total": total, "calcule": True}
 
 
+# ------------------------------------------------------------------ TVA belge
+def tva_belgique(code_pays, exploitant, releves, totaux, tva_energie):
+    """
+    Belgique : grilles de la déclaration de TVA pour l'activité VTC de l'année (None hors Belgique).
+        01 : courses au taux de 6 % (base) ; 54 : TVA due sur les courses ;
+        88 : commissions reçues d'un prestataire d'un autre État membre (autoliquidation) ; 55 : TVA due dessus (21 %) ;
+        59 : TVA déductible (énergie des véhicules VTC + TVA autoliquidée), sauf en franchise.
+    """
+    if (code_pays or "").upper() != "BE":
+        return None
+    franchise = exploitant is not None and getattr(exploitant, "regime_tva", "") == "FRANCHISE"
+    commissions_ue = r2(sum((r.commission or ZERO for r in releves
+                             if getattr(r, "plateforme", None) is not None
+                             and getattr(r.plateforme, "autoliquidation", False)), ZERO))
+    tva_autoliquidee = r2(commissions_ue * TAUX_TVA_NORMAL_BE / 100)
+    brut = totaux["montant_brut"]
+    if franchise:
+        g01 = g54 = g59 = ZERO
+        non_deductible = r2(tva_energie + tva_autoliquidee)
+    else:
+        g01 = r2(brut)
+        tva_releves = r2(sum((r.tva or ZERO for r in releves), ZERO))
+        g54 = tva_releves or r2(brut * TAUX_TVA_TRANSPORT["BE"] / 100)
+        g59 = r2(tva_energie + tva_autoliquidee)
+        non_deductible = ZERO
+    return {
+        "franchise": franchise, "commissions_ue": commissions_ue, "tva_autoliquidee": tva_autoliquidee,
+        "grilles": {"01": g01, "54": g54, "88": commissions_ue, "55": tva_autoliquidee, "59": g59},
+        "solde": r2(g54 + tva_autoliquidee - g59), "non_deductible": non_deductible,
+        "seuil_franchise": SEUIL_FRANCHISE_BE, "depasse_franchise": franchise and brut > SEUIL_FRANCHISE_BE,
+        "franchise_possible": (not franchise) and brut <= SEUIL_FRANCHISE_BE,
+    }
+
+
 # ------------------------------------------------------------------ Synthèse d'une année
 def synthese_annee(societe, code_pays, exploitant, vehicules, releves, annee, aujourdhui=None):
     from .calculs import totaux
@@ -219,7 +303,7 @@ def synthese_annee(societe, code_pays, exploitant, vehicules, releves, annee, au
     t = totaux(rel)
     debut, fin = bornes_annee(annee, min((r.date_debut for r in releves), default=None), aujourdhui)
     taxe_unitaire, source_taxe = taxe_vtc_annuelle(exploitant, code_pays)
-    energie = tva_energie = entretien = annuels = amort = taxe = ZERO
+    energie = tva_energie = entretien = annuels = amort = taxe = financement = ZERO
     par_vehicule = []
     for v in vehicules:
         if not vehicule_actif(v, annee):
@@ -228,23 +312,31 @@ def synthese_annee(societe, code_pays, exploitant, vehicules, releves, annee, au
         e_ht, e_tva = energie_periode(ex, date(annee, 1, 1), date(annee, 12, 31))
         ent = entretien_periode(ex, date(annee, 1, 1), date(annee, 12, 31))
         ann = annuels_annee(ex, annee)
-        dot, cumul, source_amort = amortissement_annuel(ex, annee)
+        fi = financement_annee(ex, annee)          # ne pas écraser `fin` (fin de la période)
+        if fi and fi["sans_amortissement"]:
+            dot, cumul, source_amort = ZERO, ZERO, "renting"
+        else:
+            dot, cumul, source_amort = amortissement_annuel(ex, annee)
+        cout_fin = (fi["loyers"] + fi["interets"]) if fi else ZERO
         km_v = sum((r.km or 0 for r in rel if r.vehicule_id == v.pk))
         energie, tva_energie, entretien, annuels, amort, taxe = (energie + e_ht, tva_energie + e_tva, entretien + ent,
                                                                  annuels + ann, amort + dot, taxe + taxe_unitaire)
+        financement += cout_fin
         jours_an = Decimal(366 if calendar.isleap(annee) else 365)
         par_vehicule.append({
             "vehicule": v, "km": km_v, "energie": e_ht, "entretien": ent, "annuels": ann, "taxe": taxe_unitaire,
             "amort_jour": r2(dot / jours_an), "amort_mois": r2(dot / 12), "amort_annee": dot, "amort_cumul": cumul,
-            "source_amort": source_amort,
-            "cout_km": r2((e_ht + ent + ann + taxe_unitaire + dot) / km_v) if km_v else None,
+            "source_amort": source_amort, "financement": fi, "cout_financement": cout_fin,
+            "cout_km": r2((e_ht + ent + ann + taxe_unitaire + dot + cout_fin) / km_v) if km_v else None,
         })
-    couts = r2(energie + entretien + annuels + taxe + amort)
+    tva_be = tva_belgique(code_pays, exploitant, rel, t, tva_energie)
+    tva_nd = tva_be["non_deductible"] if tva_be else ZERO
+    couts = r2(energie + entretien + annuels + taxe + amort + financement + tva_nd)
     revenu = t["revenu_societe"]
     resultat = r2(revenu - couts)
     from collections import defaultdict
     ca_ind = {"resultat": defaultdict(lambda: ZERO, {
-        "chiffre_affaires": revenu, "services": r2(energie + entretien + annuels),
+        "chiffre_affaires": revenu, "services": r2(energie + entretien + annuels + financement + tva_nd),
         "autres_charges_exploitation": taxe, "amortissements": amort})}
     impot = impot_resultat(resultat, code_pays, societe, exploitant, annee, ca_ind)
     taux_tva = TAUX_TVA_TRANSPORT.get((code_pays or "").upper())
@@ -255,15 +347,21 @@ def synthese_annee(societe, code_pays, exploitant, vehicules, releves, annee, au
         tva_collectee, source_tva = r2(t["montant_brut"] * taux_tva / 100), "estimee"
     else:
         tva_collectee, source_tva = ZERO, None
+    tva_deductible, tva_solde = r2(tva_energie), r2(tva_collectee - tva_energie)
+    if tva_be:
+        tva_collectee, tva_deductible, tva_solde = tva_be["grilles"]["54"], tva_be["grilles"]["59"], tva_be["solde"]
+        if tva_be["franchise"]:
+            source_tva = "franchise"
     return {
         "annee": annee, "totaux": t, "debut": debut, "fin": fin,
         "jours_travailles": jours_travailles(rel, date(annee, 1, 1), date(annee, 12, 31)),
         "jours_calendrier": max((fin - debut).days + 1, 0), "mois": mois_periode(debut, fin),
         "energie": r2(energie), "entretien": r2(entretien), "annuels": r2(annuels), "taxe_vtc": r2(taxe),
         "taxe_unitaire": taxe_unitaire, "source_taxe": source_taxe, "amortissement": r2(amort), "couts": couts,
+        "financement": r2(financement),
         "revenu": revenu, "resultat": resultat, "impot": impot, "apres_impot": r2(resultat - impot["total"]),
         "taux_tva": taux_tva, "tva_collectee": tva_collectee, "source_tva": source_tva,
-        "tva_deductible": r2(tva_energie), "tva_solde": r2(tva_collectee - tva_energie),
+        "tva_deductible": tva_deductible, "tva_solde": tva_solde, "tva_be": tva_be, "tva_non_deductible": tva_nd,
         "par_vehicule": par_vehicule,
     }
 
@@ -271,20 +369,22 @@ def synthese_annee(societe, code_pays, exploitant, vehicules, releves, annee, au
 # ------------------------------------------------------------------ Tableau par période
 LIGNES = [
     # (clé, libellé, type) ; type : "int", "eur", "km"
-    ("courses", _l("Courses"), "int"),
-    ("km", _l("Kilomètres"), "km"),
-    ("brut", _l("Chiffre d'affaires brut HT"), "eur"),
-    ("commission", _l("Commissions des plateformes"), "eur"),
-    ("net", _l("Net des courses"), "eur"),
-    ("revenu", _l("Revenu de la société"), "eur"),
-    ("energie", _l("Énergie (carburant, électricité, AdBlue)"), "eur"),
-    ("entretien", _l("Entretien et réparations"), "eur"),
-    ("annuels", _l("Assurance, taxe de circulation et autres coûts annuels"), "eur"),
-    ("taxe_vtc", _l("Taxe VTC"), "eur"),
-    ("amortissement", _l("Amortissement des véhicules"), "eur"),
-    ("resultat", _l("Résultat avant impôt"), "eur"),
-    ("impot", _l("Impôt estimé"), "eur"),
-    ("apres_impot", _l("Résultat après impôt"), "eur"),
+    ("courses", gettext_lazy("Courses"), "int"),
+    ("km", gettext_lazy("Kilomètres"), "km"),
+    ("brut", gettext_lazy("Chiffre d'affaires brut HT"), "eur"),
+    ("commission", gettext_lazy("Commissions des plateformes"), "eur"),
+    ("net", gettext_lazy("Net des courses"), "eur"),
+    ("revenu", gettext_lazy("Revenu de la société"), "eur"),
+    ("energie", gettext_lazy("Énergie (carburant, électricité, AdBlue)"), "eur"),
+    ("entretien", gettext_lazy("Entretien et réparations"), "eur"),
+    ("annuels", gettext_lazy("Assurance, taxe de circulation et autres coûts annuels"), "eur"),
+    ("taxe_vtc", gettext_lazy("Taxe VTC"), "eur"),
+    ("amortissement", gettext_lazy("Amortissement des véhicules"), "eur"),
+    ("financement", gettext_lazy("Financement (loyers de renting, intérêts de crédit et de leasing)"), "eur"),
+    ("tva_non_deductible", gettext_lazy("TVA non déductible (franchise)"), "eur"),
+    ("resultat", gettext_lazy("Résultat avant impôt"), "eur"),
+    ("impot", gettext_lazy("Impôt estimé"), "eur"),
+    ("apres_impot", gettext_lazy("Résultat après impôt"), "eur"),
 ]
 
 
@@ -293,7 +393,9 @@ def _valeurs(s):
     return {"courses": Decimal(t["nb_courses"]), "km": Decimal(t["km"]), "brut": t["montant_brut"],
             "commission": t["commission"], "net": t["net"], "revenu": s["revenu"], "energie": s["energie"],
             "entretien": s["entretien"], "annuels": s["annuels"], "taxe_vtc": s["taxe_vtc"],
-            "amortissement": s["amortissement"], "resultat": s["resultat"], "impot": s["impot"]["total"],
+            "amortissement": s["amortissement"], "financement": s.get("financement", ZERO),
+            "tva_non_deductible": s.get("tva_non_deductible", ZERO),
+            "resultat": s["resultat"], "impot": s["impot"]["total"],
             "apres_impot": s["apres_impot"]}
 
 
@@ -313,6 +415,8 @@ def tableau_periodes(annee_courante, toutes):
 
     lignes = []
     for cle, libelle, typ in LIGNES:
+        if cle == "tva_non_deductible" and not v[cle] and not tout[cle]:
+            continue                                # ligne utile seulement en franchise de TVA
         lignes.append({"cle": cle, "libelle": libelle, "type": typ,
                        "jour_travaille": div(v[cle], jt), "jour_calendrier": div(v[cle], jc),
                        "mois": div(v[cle], mois), "annee": v[cle], "tout": tout[cle]})
@@ -336,5 +440,6 @@ def tableau_periodes(annee_courante, toutes):
 
 
 def moyenne_couts(v):
-    couts = v["energie"] + v["entretien"] + v["annuels"] + v["taxe_vtc"] + v["amortissement"]
+    couts = (v["energie"] + v["entretien"] + v["annuels"] + v["taxe_vtc"] + v["amortissement"] + v["financement"]
+             + v.get("tva_non_deductible", ZERO))
     return (couts / v["km"]) if v["km"] else None

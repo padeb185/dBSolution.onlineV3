@@ -82,8 +82,11 @@
                     style="width:120px; height:35px; object-fit:contain;"
                     onerror="this.onerror=null; this.outerHTML='{{ fournisseur.nom }}';"
                 >
+                {% if fournisseur.garage_officiel_id %}
+                <div class="mt-1"><span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-0.5 rounded">{% trans "Garage officiel" %}{% with m=fournisseur.garage_officiel.marque_ou_groupe %}{% if m %} – {{ m }}{% endif %}{% endwith %}</span></div>
+                {% endif %}
             </td>
-            <td class="border px-4 py-2" data-search="{{ fournisseur.numero_tva|default_if_none:'' }} {{ fournisseur.numero_tva|format_tva|default_if_none:'' }}">{{ fournisseur.numero_tva|format_tva }}</td>
+            <td class="border px-4 py-2" data-search="{{ fournisseur.numero_tva|default_if_none:'' }} {{ fournisseur.numero_tva|format_tva|default_if_none:'' }}">{{ fournisseur.numero_tva|format_tva|default_if_none:"—" }}</td>
             <td class="border px-4 py-2">{{ fournisseur.peppol_id }}</td>
             <td class="border px-4 py-2">{{ fournisseur.email }}</td>
             <td class="border px-4 py-2">{{ fournisseur.telephone_fixe }}</td>

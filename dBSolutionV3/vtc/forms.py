@@ -32,7 +32,7 @@ class ExploitantForm(Style, forms.ModelForm):
     class Meta:
         model = ExploitantVTC
         fields = ["numero_registre", "autorite", "date_inscription", "date_expiration", "region", "taxe_vehicule",
-                  "taux_reduit", "hebesatz", "remarques"]
+                  "regime_tva", "taux_reduit", "hebesatz", "remarques"]
         widgets = {"date_inscription": forms.DateInput(), "date_expiration": forms.DateInput()}
 
     def __init__(self, *args, code_pays="", **kwargs):
@@ -41,6 +41,7 @@ class ExploitantForm(Style, forms.ModelForm):
         pays = (code_pays or "").upper()
         if pays != "BE":
             self.fields.pop("region")
+            self.fields.pop("regime_tva")
         if pays != "DE":
             self.fields.pop("hebesatz")
         if pays not in ("BE", "FR"):
@@ -116,7 +117,7 @@ class VehiculeForm(Style, forms.ModelForm):
 class PlateformeForm(Style, forms.ModelForm):
     class Meta:
         model = PlateformeVTC
-        fields = ["nom", "type_plateforme", "taux_commission", "actif"]
+        fields = ["nom", "type_plateforme", "taux_commission", "autoliquidation", "actif"]
 
     def __init__(self, *args, societe=None, **kwargs):
         self.societe = societe
@@ -214,13 +215,72 @@ class ReleveForm(Style, forms.ModelForm):
         ve = VehiculeVTC.objects.filter(societe=societe).select_related("voiture_exemplaire__voiture_marque",
                                                                          "voiture_exemplaire__voiture_modele")
         self.fields["vehicule"].queryset = ve.filter(Q(actif=True) | Q(pk=actuel("vehicule")))
-        pl = PlateformeVTC.objects.filter(societe=societe)
-        self.fields["plateforme"].queryset = pl.filter(Q(actif=True) | Q(pk=actuel("plateforme")))
+        self.societe = societe
+        self._plateformes(societe, actuel("plateforme"))
         self.fields["commission"].required = False
         self.fields["tva"].required = False
         self.fields["pourboires"].required = False
         self.fields["commission"].help_text = _("Vide : calculée avec la commission habituelle de la plateforme.")
         self.styler()
+
+    PREFIXE = "cat:"
+    DIRECT = "__direct__"
+
+    def _plateformes(self, societe, actuelle):
+        """
+        Liste peuplée : plateformes enregistrées, puis celles du catalogue pour le pays de la société et les autres
+        (vtc.plateformes_catalogue) ; une plateforme du catalogue est créée à l'enregistrement du relevé.
+        """
+        from core.pays import pays_societe
+        from .plateformes_catalogue import proposees
+        champ = self.fields["plateforme"]
+        pl = list(PlateformeVTC.objects.filter(societe=societe).filter(Q(actif=True) | Q(pk=actuelle)))
+        noms = list(PlateformeVTC.objects.filter(societe=societe).values_list("nom", flat=True))
+        du_pays, autres = proposees(pays_societe(societe) if societe is not None else "", noms)
+        direct = str(_("Clients directs"))
+        choix = [("", "---------")]
+        if pl:
+            choix.append((str(_("Vos plateformes")), [(str(p.pk), p.nom) for p in pl]))
+        nouvelles = [(self.PREFIXE + n, n) for n in du_pays]
+        if not any(n.lower() == direct.lower() for n in noms):
+            nouvelles.append((self.DIRECT, direct))
+        if nouvelles:
+            choix.append((str(_("Plateformes courantes (ajoutées à l'enregistrement)")), nouvelles))
+        if autres:
+            choix.append((str(_("Autres plateformes")), [(self.PREFIXE + n, n) for n in autres]))
+        self.fields["plateforme"] = forms.ChoiceField(
+            label=champ.label, required=False, choices=choix, help_text=champ.help_text,
+            widget=forms.Select(attrs=champ.widget.attrs))
+
+    def clean_plateforme(self):
+        from .plateformes_catalogue import CATALOGUE, type_de
+        v = self.cleaned_data.get("plateforme") or ""
+        if not v:
+            return None
+        if v == self.DIRECT or v.startswith(self.PREFIXE):
+            if v == self.DIRECT:
+                nom, type_p = str(_("Clients directs")), PlateformeVTC.Type.DIRECT
+            else:
+                demande = v[len(self.PREFIXE):]
+                nom = next((n for n, _t, _p in CATALOGUE if n.lower() == demande.lower()), None)
+                if nom is None:
+                    raise forms.ValidationError(_("Plateforme inconnue."))
+                type_p = type_de(nom)
+            p = PlateformeVTC.objects.filter(societe=self.societe, nom__iexact=nom).first()
+            from .plateformes_catalogue import autoliquidee
+            return p or PlateformeVTC(societe=self.societe, nom=nom, type_plateforme=type_p,
+                                      autoliquidation=autoliquidee(nom))
+        p = PlateformeVTC.objects.filter(societe=self.societe, pk=v).first() if v.isdigit() else None
+        if p is None:
+            raise forms.ValidationError(_("Plateforme inconnue."))
+        return p
+
+    def save(self, commit=True):
+        p = self.cleaned_data.get("plateforme")
+        if p is not None and p.pk is None:          # plateforme du catalogue choisie : créée maintenant
+            p.save()
+            self.instance.plateforme = p
+        return super().save(commit=commit)
 
     def clean(self):
         cleaned = super().clean()

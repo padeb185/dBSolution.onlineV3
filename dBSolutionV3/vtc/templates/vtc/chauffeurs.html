@@ -21,7 +21,7 @@
                 <td class="border px-3 py-2"><a href="{% url 'vtc:chauffeur' c.pk %}" class="text-blue-700 font-semibold hover:underline">{{ c }}</a>{% if not c.actif %} <span class="text-xs">({% trans "inactif" %})</span>{% endif %}</td>
                 <td class="border px-3 py-2">{{ c.telephone|default:"—" }}</td>
                 <td class="border px-3 py-2">{% if c.remuneration == "SALARIE" %}{% trans "Salarié" %}{% elif c.remuneration == "REDEVANCE_POURCENT" %}{% blocktrans with t=c.taux_redevance|floatformat:"-2" %}Redevance {{ t }} %{% endblocktrans %}{% else %}{% trans "Redevance" %} {{ c.montant_redevance|floatformat:"2g" }} {{ devise_tenant }} {{ c.get_periodicite_redevance_display }}{% endif %}</td>
-                <td class="border px-3 py-2">{{ c.vehicule_habituel|default:"—" }}</td>
+                <td class="border px-3 py-2">{% include "vtc/_vehicule.html" with vv=c.vehicule_habituel lien=True modele="non" %}</td>
                 <td class="border px-3 py-2">{% if c.utilisateur %}{{ c.utilisateur.email }}{% else %}<span class="text-gray-500">{% trans "Non" %}</span>{% endif %}</td>
                 <td class="border px-3 py-2">{% if c.nb_alertes %}<span class="text-red-700 font-semibold">{% blocktrans count n=c.nb_alertes %}{{ n }} échéance{% plural %}{{ n }} échéances{% endblocktrans %}</span>{% endif %}{% if c.nb_manquants %} <span class="text-orange-700">{% blocktrans count n=c.nb_manquants %}{{ n }} manquant{% plural %}{{ n }} manquants{% endblocktrans %}</span>{% endif %}{% if not c.nb_alertes and not c.nb_manquants %}<span class="text-green-800">{% trans "À jour" %}</span>{% endif %}</td>
             </tr>

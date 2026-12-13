@@ -16,7 +16,7 @@
                 <tbody>
                 {% for p in plateformes %}
                 <tr class="hover:bg-blue-50 {% if not p.actif %}text-gray-400{% endif %}">
-                    <td class="border px-3 py-2 font-semibold">{{ p.nom }}{% if not p.actif %} <span class="text-xs font-normal">({% trans "inactive" %})</span>{% endif %}</td>
+                    <td class="border px-3 py-2 font-semibold">{{ p.nom }}{% if p.autoliquidation %} <span class="text-xs font-normal bg-indigo-50 border border-indigo-200 text-indigo-800 rounded px-1" title="{% trans "Commission facturée depuis un autre pays de l'UE (autoliquidation)" %}">{% trans "autoliquidation" %}</span>{% endif %}{% if not p.actif %} <span class="text-xs font-normal">({% trans "inactive" %})</span>{% endif %}</td>
                     <td class="border px-3 py-2">{{ p.get_type_plateforme_display }}</td>
                     <td class="border px-3 py-2 text-right">{% if p.taux_commission is not None %}{{ p.taux_commission|floatformat:"-2" }} %{% else %}<span class="text-orange-700">{% trans "à indiquer" %}</span>{% endif %}</td>
                     <td class="border px-3 py-2 whitespace-nowrap">
@@ -29,10 +29,26 @@
                 {% endfor %}
                 </tbody>
             </table>
-            {% if courantes %}
-            <form method="post" action="{% url 'vtc:plateformes_courantes' %}" class="mt-4">{% csrf_token %}
-                <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold text-sm">{% blocktrans with liste=courantes|join:", " %}Ajouter les plateformes courantes ({{ liste }}) et « Clients directs »{% endblocktrans %}</button>
-            </form>{% endif %}
+            {% if courantes or autres_plateformes or sans_direct %}
+            <div class="mt-6 border-t pt-4">
+                <h2 class="text-lg font-semibold mb-1">{% trans "Ajouter une plateforme connue" %}</h2>
+                <p class="text-xs text-gray-500 mb-3">{% trans "La commission n'est pas préremplie : elle dépend de la plateforme, de la ville et de la course. Indiquez votre commission habituelle après l'ajout." %}</p>
+                {% if courantes or sans_direct %}
+                <div class="text-sm font-semibold text-gray-700 mb-2">{% trans "Pour le pays de la société" %}</div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                    {% for nom in courantes %}<form method="post" action="{% url 'vtc:plateformes_courantes' %}">{% csrf_token %}<input type="hidden" name="nom" value="{{ nom }}"><button class="bg-blue-50 border border-blue-300 text-blue-900 hover:bg-blue-100 rounded px-3 py-1.5 text-sm font-semibold">+ {{ nom }}</button></form>{% endfor %}
+                    {% if sans_direct %}<form method="post" action="{% url 'vtc:plateformes_courantes' %}">{% csrf_token %}<input type="hidden" name="nom" value="__direct__"><button class="bg-gray-50 border border-gray-300 hover:bg-gray-100 rounded px-3 py-1.5 text-sm font-semibold">+ {% trans "Clients directs" %}</button></form>{% endif %}
+                </div>
+                {% if courantes|length > 1 %}<form method="post" action="{% url 'vtc:plateformes_courantes' %}" class="mb-3">{% csrf_token %}
+                    <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold text-sm">{% blocktrans with liste=courantes|join:", " %}Tout ajouter ({{ liste }}) et « Clients directs »{% endblocktrans %}</button>
+                </form>{% endif %}
+                {% endif %}
+                {% if autres_plateformes %}
+                <details class="text-sm"><summary class="cursor-pointer font-semibold text-gray-700">{% trans "Autres plateformes" %} ({{ autres_plateformes|length }})</summary>
+                    <div class="flex flex-wrap gap-2 mt-2">{% for nom in autres_plateformes %}<form method="post" action="{% url 'vtc:plateformes_courantes' %}">{% csrf_token %}<input type="hidden" name="nom" value="{{ nom }}"><button class="bg-white border border-gray-300 hover:bg-gray-100 rounded px-3 py-1.5 text-sm">+ {{ nom }}</button></form>{% endfor %}</div>
+                    <p class="text-xs text-gray-500 mt-2">{% trans "Présence variable selon le pays et la ville. Une plateforme absente de la liste s'ajoute avec le formulaire." %}</p>
+                </details>{% endif %}
+            </div>{% endif %}
         </div>
         <div class="bg-white shadow-md rounded-lg p-6">
             <h2 class="text-lg font-semibold mb-4">{% if plateforme %}{% trans "Modifier" %} – {{ plateforme.nom }}{% else %}{% trans "Ajouter une plateforme" %}{% endif %}</h2>

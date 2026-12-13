@@ -1,0 +1,204 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="styles.css"></head><body class="bg-gray-100" style="width:1300px">
+
+
+
+<div class="p-6 w-full space-y-6">
+    
+
+    <form method="get" class="bg-white shadow-md rounded-lg p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <h2 class="text-lg font-semibold">Achat, crédit, leasing ou renting : hypothèses</h2>
+            
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        
+            <fieldset>
+                <legend class="font-bold mb-2">Véhicule et utilisation</legend>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_prix_htva">Prix du véhicule HTVA</label><input type="number" name="prix_htva" value="38500" min="0" step="0.01" class="border rounded px-3 py-2 w-full" required id="id_prix_htva">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_taux_tva">Taux de TVA (%)</label><input type="number" name="taux_tva" value="21" min="0" max="30" step="0.01" class="border rounded px-3 py-2 w-full" required id="id_taux_tva">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_tva_deductible">TVA déductible (%)</label><input type="number" name="tva_deductible" value="100" min="0" max="100" step="0.01" class="border rounded px-3 py-2 w-full" required aria-describedby="id_tva_deductible_helptext" id="id_tva_deductible">
+                    <p class="text-xs text-gray-500">Belgique : 100 % pour un véhicule affecté exclusivement au transport rémunéré de personnes (art. 45, § 2 du Code TVA).</p>
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_duree_mois">Durée (mois)</label><input type="number" name="duree_mois" value="48" min="1" max="120" class="border rounded px-3 py-2 w-full" required id="id_duree_mois">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_km_an">Kilomètres par an</label><input type="number" name="km_an" value="65000" min="1" class="border rounded px-3 py-2 w-full" required id="id_km_an">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_jours_travailles_an">Jours travaillés par an</label><input type="number" name="jours_travailles_an" value="230" min="1" max="366" class="border rounded px-3 py-2 w-full" required id="id_jours_travailles_an">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_valeur_revente">Valeur de revente en fin de période (HTVA)</label><input type="number" name="valeur_revente" value="12000" min="0" step="0.01" class="border rounded px-3 py-2 w-full" aria-describedby="id_valeur_revente_helptext" id="id_valeur_revente">
+                    <p class="text-xs text-gray-500">Achat, crédit et leasing (après levée de l&#x27;option).</p>
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_frais_annuels">Entretien, pneus, assurance… par an (HTVA)</label><input type="number" name="frais_annuels" value="3200" min="0" step="0.01" class="border rounded px-3 py-2 w-full" aria-describedby="id_frais_annuels_helptext" id="id_frais_annuels">
+                    <p class="text-xs text-gray-500">Hors énergie. Compris dans le loyer de renting si la case est cochée.</p>
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_taux_impot">Taux d&#x27;imposition (%)</label><input type="number" name="taux_impot" value="25" min="0" max="60" step="0.01" class="border rounded px-3 py-2 w-full" aria-describedby="id_taux_impot_helptext" id="id_taux_impot">
+                    <p class="text-xs text-gray-500">Facultatif : coût après impôt (charges déductibles).</p>
+                    
+                </div>
+                
+            </fieldset>
+        
+            <fieldset>
+                <legend class="font-bold mb-2">Crédit</legend>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_apport_credit">Apport (TVAC)</label><input type="number" name="apport_credit" value="5000" min="0" step="0.01" class="border rounded px-3 py-2 w-full" id="id_apport_credit">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_taux_credit">Taux d&#x27;intérêt annuel (%)</label><input type="number" name="taux_credit" value="4.9" min="0" max="30" step="0.01" class="border rounded px-3 py-2 w-full" id="id_taux_credit">
+                    
+                    
+                </div>
+                
+            </fieldset>
+        
+            <fieldset>
+                <legend class="font-bold mb-2">Leasing financier</legend>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_apport_leasing">Premier loyer majoré / apport (HTVA)</label><input type="number" name="apport_leasing" value="3000" min="0" step="0.01" class="border rounded px-3 py-2 w-full" id="id_apport_leasing">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_taux_leasing">Taux d&#x27;intérêt annuel (%)</label><input type="number" name="taux_leasing" value="5.4" min="0" max="30" step="0.01" class="border rounded px-3 py-2 w-full" id="id_taux_leasing">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_valeur_residuelle">Option d&#x27;achat / valeur résiduelle (HTVA)</label><input type="number" name="valeur_residuelle" value="770" min="0" step="0.01" class="border rounded px-3 py-2 w-full" id="id_valeur_residuelle">
+                    
+                    
+                </div>
+                
+            </fieldset>
+        
+            <fieldset>
+                <legend class="font-bold mb-2">Renting / leasing opérationnel</legend>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_loyer_renting">Loyer mensuel HTVA</label><input type="number" name="loyer_renting" value="890" min="0" step="0.01" class="border rounded px-3 py-2 w-full" id="id_loyer_renting">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="id_apport_renting">Premier loyer majoré (HTVA)</label><input type="number" name="apport_renting" value="0" min="0" step="0.01" class="border rounded px-3 py-2 w-full" id="id_apport_renting">
+                    
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label class="text-sm"><input type="checkbox" name="renting_services" id="id_renting_services" checked> Entretien, pneus et assurance compris dans le loyer</label>
+                    
+                    
+                    
+                </div>
+                
+            </fieldset>
+        
+        </div>
+        <button type="submit" name="calculer" value="1" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">Comparer</button>
+    </form>
+
+    
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-1">Comparaison</h2>
+        <p class="text-xs text-gray-500 mb-3">Sur 4,0 ans : 260 000 km et 920 jours travaillés.</p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left"></th>
+                <th class="border px-2 py-2 text-right bg-green-100 text-green-900">Achat comptant<div class="text-xs font-normal">le moins cher</div></th><th class="border px-2 py-2 text-right ">Crédit</th><th class="border px-2 py-2 text-right ">Leasing financier</th><th class="border px-2 py-2 text-right ">Renting / leasing opérationnel</th>
+            </tr></thead>
+            <tbody>
+                <tr><td class="border px-2 py-1">Décaissement initial</td><td class="border px-2 py-1 text-right tabular-nums">46 585,00</td><td class="border px-2 py-1 text-right tabular-nums">5 000,00</td><td class="border px-2 py-1 text-right tabular-nums">3 630,00</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td></tr>
+                <tr><td class="border px-2 py-1">Mensualité</td><td class="border px-2 py-1 text-right tabular-nums">—</td><td class="border px-2 py-1 text-right tabular-nums">955,79</td><td class="border px-2 py-1 text-right tabular-nums">809,58</td><td class="border px-2 py-1 text-right tabular-nums">890,00</td></tr>
+                <tr><td class="border px-2 py-1">Total payé HTVA (intérêts compris)</td><td class="border px-2 py-1 text-right tabular-nums">38 500,00</td><td class="border px-2 py-1 text-right tabular-nums">42 792,92</td><td class="border px-2 py-1 text-right tabular-nums">42 629,84</td><td class="border px-2 py-1 text-right tabular-nums">42 720,00</td></tr>
+                <tr><td class="border px-2 py-1 pl-6 text-gray-600">dont intérêts</td><td class="border px-2 py-1 text-right tabular-nums text-gray-600">0,00</td><td class="border px-2 py-1 text-right tabular-nums text-gray-600">4 292,92</td><td class="border px-2 py-1 text-right tabular-nums text-gray-600">4 129,84</td><td class="border px-2 py-1 text-right tabular-nums text-gray-600">0,00</td></tr>
+                <tr><td class="border px-2 py-1">+ TVA non déductible</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td></tr>
+                <tr><td class="border px-2 py-1">+ Entretien, pneus, assurance…</td><td class="border px-2 py-1 text-right tabular-nums">12 800,00</td><td class="border px-2 py-1 text-right tabular-nums">12 800,00</td><td class="border px-2 py-1 text-right tabular-nums">12 800,00</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td></tr>
+                <tr><td class="border px-2 py-1">− Valeur de revente</td><td class="border px-2 py-1 text-right tabular-nums">12 000,00</td><td class="border px-2 py-1 text-right tabular-nums">12 000,00</td><td class="border px-2 py-1 text-right tabular-nums">12 000,00</td><td class="border px-2 py-1 text-right tabular-nums">0,00</td></tr>
+                <tr class="font-semibold bg-blue-50"><td class="border px-2 py-1">Coût net sur la période</td><td class="border px-2 py-1 text-right tabular-nums">39 300,00 €</td><td class="border px-2 py-1 text-right tabular-nums">43 592,92 €</td><td class="border px-2 py-1 text-right tabular-nums">43 429,84 €</td><td class="border px-2 py-1 text-right tabular-nums">42 720,00 €</td></tr>
+                <tr><td class="border px-2 py-1">Par mois</td><td class="border px-2 py-1 text-right tabular-nums">818,75</td><td class="border px-2 py-1 text-right tabular-nums">908,19</td><td class="border px-2 py-1 text-right tabular-nums">904,79</td><td class="border px-2 py-1 text-right tabular-nums">890,00</td></tr>
+                <tr><td class="border px-2 py-1">Par jour calendrier</td><td class="border px-2 py-1 text-right tabular-nums">26,90</td><td class="border px-2 py-1 text-right tabular-nums">29,84</td><td class="border px-2 py-1 text-right tabular-nums">29,73</td><td class="border px-2 py-1 text-right tabular-nums">29,24</td></tr>
+                <tr><td class="border px-2 py-1">Par jour travaillé</td><td class="border px-2 py-1 text-right tabular-nums">42,72</td><td class="border px-2 py-1 text-right tabular-nums">47,38</td><td class="border px-2 py-1 text-right tabular-nums">47,21</td><td class="border px-2 py-1 text-right tabular-nums">46,43</td></tr>
+                <tr><td class="border px-2 py-1">Par km</td><td class="border px-2 py-1 text-right tabular-nums">0,151</td><td class="border px-2 py-1 text-right tabular-nums">0,168</td><td class="border px-2 py-1 text-right tabular-nums">0,167</td><td class="border px-2 py-1 text-right tabular-nums">0,164</td></tr>
+                
+                <tr class="font-semibold"><td class="border px-2 py-1">Coût net après impôt</td><td class="border px-2 py-1 text-right tabular-nums">29 475,00</td><td class="border px-2 py-1 text-right tabular-nums">32 694,69</td><td class="border px-2 py-1 text-right tabular-nums">32 572,38</td><td class="border px-2 py-1 text-right tabular-nums">32 040,00</td></tr>
+                
+                <tr><td class="border px-2 py-1">Écart avec le moins cher</td><td class="border px-2 py-1 text-right tabular-nums ">0</td><td class="border px-2 py-1 text-right tabular-nums text-red-700">+4 292,92</td><td class="border px-2 py-1 text-right tabular-nums text-red-700">+4 129,84</td><td class="border px-2 py-1 text-right tabular-nums text-red-700">+3 420,00</td></tr>
+            </tbody>
+        </table>
+
+        <h3 class="font-semibold mt-5 mb-2">Coût net sur la période</h3>
+        <div class="space-y-2 max-w-3xl">
+        
+            <div class="flex items-center gap-3 text-sm">
+                <div class="w-56 shrink-0">Achat comptant</div>
+                <div class="flex-1 bg-gray-100 rounded h-5"><div class="h-5 rounded bg-green-600" style="width:90%"></div></div>
+                <div class="w-32 text-right tabular-nums">39 300 €</div>
+            </div>
+        
+            <div class="flex items-center gap-3 text-sm">
+                <div class="w-56 shrink-0">Crédit</div>
+                <div class="flex-1 bg-gray-100 rounded h-5"><div class="h-5 rounded bg-blue-600" style="width:100%"></div></div>
+                <div class="w-32 text-right tabular-nums">43 593 €</div>
+            </div>
+        
+            <div class="flex items-center gap-3 text-sm">
+                <div class="w-56 shrink-0">Leasing financier</div>
+                <div class="flex-1 bg-gray-100 rounded h-5"><div class="h-5 rounded bg-blue-600" style="width:99%"></div></div>
+                <div class="w-32 text-right tabular-nums">43 430 €</div>
+            </div>
+        
+            <div class="flex items-center gap-3 text-sm">
+                <div class="w-56 shrink-0">Renting / leasing opérationnel</div>
+                <div class="flex-1 bg-gray-100 rounded h-5"><div class="h-5 rounded bg-blue-600" style="width:97%"></div></div>
+                <div class="w-32 text-right tabular-nums">42 720 €</div>
+            </div>
+        
+        </div>
+        <p class="text-xs text-gray-500 mt-4">Simulation sur vos hypothèses. Crédit : le prêt finance le prix TVAC moins l'apport, la TVA déductible est récupérée sur la facture d'achat. Leasing financier : loyers HTVA, option d'achat levée en fin de contrat puis revente. Renting : pas de revente ; les frais annuels sont ajoutés si l'entretien n'est pas compris dans le loyer. Le coût après impôt suppose que toutes ces charges sont déductibles (limites de déduction et réintégrations non comprises). Énergie non comprise (identique pour tous les modes).</p>
+    </div>
+    
+</div>
+
+</body></html>

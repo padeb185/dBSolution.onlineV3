@@ -73,3 +73,54 @@ class TableauTests(SimpleTestCase):
         self.assertEqual(courses["jour_travaille"], D("10"))
         self.assertEqual(t["moyennes"]["km_course"], (D("10"), D("10")))
         self.assertEqual(t["moyennes"]["courses_jour"], (D("10"), D("10")))
+
+
+class StatistiquesTests(SimpleTestCase):
+    def test_camembert(self):
+        from .camembert import camembert_3d, regrouper
+        self.assertEqual(camembert_3d([("A", 0)]), "")
+        svg = camembert_3d([("A", 3), ("B", 1)], "€")
+        self.assertIn("<svg", svg)
+        self.assertEqual(svg.count("<path"), 3)   # 2 faces ; seule A (de midi à 9 h) a une paroi à l avant
+        self.assertEqual(regrouper([(str(i), i + 1) for i in range(10)], 4, "X")[-1], ("X", 28.0))
+
+    def test_jours_semaine(self):
+        from .statistiques import courses_par_jour_semaine
+        r = NS(date_debut=date(2026, 12, 7), date_fin=date(2026, 12, 8), nb_courses=10)   # lundi, mardi
+        self.assertEqual(dict(courses_par_jour_semaine([r])), {0: D("5"), 1: D("5")})
+
+
+class ManquantsTests(SimpleTestCase):
+    def test_detail_avec_codes(self):
+        from . import calculs, reglementation as reg
+        v = NS(pk="v1")
+        doc = NS(cible=reg.VEHICULE, chauffeur_id=None, vehicule_id="v1", type_document="VIGNETTE")
+        d = calculs.manquants_detail("BE", reg.VEHICULE, [v], [doc])
+        self.assertEqual([c for c, _l in d[0]["docs"]], ["ASSURANCE_VEHICULE"])
+        self.assertEqual(d[0]["cible"], reg.VEHICULE)
+
+
+class SimulateurTests(SimpleTestCase):
+    base = {"prix_htva": D("30000"), "taux_tva": D("21"), "tva_deductible": D("100"), "duree_mois": 48,
+            "km_an": 50000, "jours_travailles_an": 230, "valeur_revente": D("10000"), "frais_annuels": D("2000"),
+            "taux_impot": None, "apport_credit": D("0"), "taux_credit": D("0"), "apport_leasing": D("0"),
+            "taux_leasing": D("0"), "valeur_residuelle": D("3000"), "loyer_renting": D("700"),
+            "apport_renting": D("0"), "renting_services": True}
+
+    def test_sans_interets(self):
+        from .simulateur import simuler
+        m = {x["mode"]: x for x in simuler(self.base)["modes"]}
+        self.assertEqual([m[k]["cout_net"] for k in ("achat", "credit", "leasing", "renting")],
+                         [D("28000.00"), D("28000.00"), D("28000.00"), D("33600.00")])
+        self.assertEqual(m["credit"]["mensualite"], D("756.25"))
+        self.assertEqual(m["leasing"]["mensualite"], D("562.50"))
+        self.assertTrue(m["achat"]["meilleur"])
+        self.assertEqual(m["renting"]["ecart"], D("5600.00"))
+
+    def test_tva_non_deductible_et_interets(self):
+        from .simulateur import simuler
+        p = dict(self.base, tva_deductible=D("50"), taux_credit=D("5"), taux_impot=D("25"))
+        m = {x["mode"]: x for x in simuler(p)["modes"]}
+        self.assertEqual(m["achat"]["tva_nd"], D("3150.00"))
+        self.assertGreater(m["credit"]["interets"], D("0"))
+        self.assertEqual(m["achat"]["apres_impot"], D("23362.50"))   # (28 000 + 3 150) × 75 %

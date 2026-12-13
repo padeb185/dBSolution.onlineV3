@@ -92,6 +92,10 @@ def tva_deductible_auto(exemplaire, pays):
         return ZERO
     if u == USAGE_LOCATION or getattr(exemplaire, "type_utilisation", "") == "utilitaire":
         return D("100")
+    # Belgique : la limite de 50 % ne vise pas les véhicules affectés exclusivement au transport rémunéré de
+    # personnes (art. 45, § 2 du Code TVA) – VTC / taxi
+    if (pays or "").upper() == "BE" and getattr(exemplaire, "type_utilisation", "") == "vtc":
+        return D("100")
     return TVA_DEDUCTIBLE_VOITURE_SOCIETE.get(pays, D("100"))
 
 
