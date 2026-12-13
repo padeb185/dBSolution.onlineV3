@@ -70,6 +70,7 @@ URLS_MAINTENANCE = {
     "BAS_MOTEUR": ["bas_moteur:bas_moteur_form"],
     "METROLOGIE_MOTEUR": ["metrologie_moteur:metrologie_form", "metrologie_moteur:metrologie_list"],
     "CASSE_MOTEUR": ["casse_moteur:casse_form", "casse_moteur:casse_list"],
+    "USINAGE_MOTEUR": ["usinage_moteur:usinage_form", "usinage_moteur:usinage_list"],
     "CASSE_BOITE": ["casse_boite:casse_form", "casse_boite:casse_list"],
     "ESP": ["esp:esp_form", "esp:esp_list"],
     "AIDE_STATIONNEMENT": ["aide_stationnement:aide_stationnement_form", "aide_stationnement:aide_stationnement_list"],

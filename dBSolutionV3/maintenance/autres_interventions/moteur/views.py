@@ -22,6 +22,7 @@ from maintenance.autres_interventions.moteur.culasse.models import Culasse
 from maintenance.autres_interventions.moteur.bas_moteur.models import BasMoteur
 from maintenance.autres_interventions.moteur.metrologie_moteur.models import MetrologieMoteur
 from maintenance.autres_interventions.moteur.casse_moteur.models import CasseMoteur
+from maintenance.autres_interventions.moteur.usinage_moteur.models import UsinageMoteur
 from maintenance.autres_interventions.moteur.electronique_moteur.models import ElectroniqueMoteur
 from maintenance.autres_interventions.moteur.lubrification.models import Lubrification
 from maintenance.autres_interventions.moteur.remplacement_moteur.models import RemplacementMoteur
@@ -107,6 +108,7 @@ def dashboard_moteur_view(request, exemplaire_id):
     total_bas_moteur = bas_moteur.count()
     total_metrologie = metrologie.count()
     total_casse = casse.count()
+    total_usinage = UsinageMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
     total_electronique = electronique.count()
     total_lubrification = lubrification.count()
     total_remplacement_moteur = moteur_remplacement.count()
@@ -125,7 +127,7 @@ def dashboard_moteur_view(request, exemplaire_id):
     total_demarreur = Demarreur.objects.filter(voiture_exemplaire=exemplaire).count()
     total_access = CourroieAccessoires.objects.filter(voiture_exemplaire=exemplaire).count()
 
-    total_int_moteur = total_demarreur + total_access + total_bougies_moteur + total_admission + total_injection + total_allumage + total_alternateur + total_courroie + total_chaine + total_culasse + total_bas_moteur + total_metrologie + total_casse + total_electronique + total_lubrification + total_remplacement_moteur + total_turbo + total_montage_turbo + total_rodage
+    total_int_moteur = total_demarreur + total_access + total_bougies_moteur + total_admission + total_injection + total_allumage + total_alternateur + total_courroie + total_chaine + total_culasse + total_bas_moteur + total_metrologie + total_casse + total_usinage + total_electronique + total_lubrification + total_remplacement_moteur + total_turbo + total_montage_turbo + total_rodage
 
 
     # --- POST ---
@@ -164,6 +166,7 @@ def dashboard_moteur_view(request, exemplaire_id):
         "total_bas_moteur": total_bas_moteur,
         "total_metrologie": total_metrologie,
         "total_casse": total_casse,
+        "total_usinage": total_usinage,
         "total_bougies": total_bougies_moteur,
         "total_electronique": total_electronique,
         "total_lubrification": total_lubrification,

@@ -330,6 +330,7 @@ TENANT_APPS = (
     "maintenance.autres_interventions.moteur.bas_moteur.apps.BasMoteurConfig",
     "maintenance.autres_interventions.moteur.metrologie_moteur.apps.MetrologieMoteurConfig",
     "maintenance.autres_interventions.moteur.casse_moteur.apps.CasseMoteurConfig",
+    "maintenance.autres_interventions.moteur.usinage_moteur.apps.UsinageMoteurConfig",
     "maintenance.autres_interventions.esp.apps.EspConfig",
     "maintenance.autres_interventions.boitier_electronique.apps.BoitierElectroniqueConfig",
     "maintenance.autres_interventions.aide_stationnement.apps.AideStationnementConfig",

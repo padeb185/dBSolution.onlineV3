@@ -112,6 +112,7 @@ class Maintenance(models.Model):
         ADBLUE_DIAGNOSTIC = "ADBLUE_DIAGNOSTIC", _("Diagnostic AdBlue")
         METROLOGIE_MOTEUR = "METROLOGIE_MOTEUR", _("Métrologie moteur")
         CASSE_MOTEUR = "CASSE_MOTEUR", _("Casse moteur")
+        USINAGE_MOTEUR = "USINAGE_MOTEUR", _("Usinage moteur")
         CASSE_BOITE = "CASSE_BOITE", _("Casse boîte manuelle")
 
     class Tag(models.TextChoices):

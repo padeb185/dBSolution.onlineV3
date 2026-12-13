@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Usinage moteur" %}{% endblock %}
+
+{% block content %}
+    {% url 'usinage_moteur:modifier_usinage' usinage.pk as url_modifier %}
+    {% url 'usinage_moteur:usinage_detail_pdf' usinage.pk as url_pdf %}
+    {% url 'usinage_moteur:delete_usinage' usinage.pk as url_delete %}
+    {% if exemplaire %}{% url 'usinage_moteur:usinage_list' exemplaire.id as url_list %}{% endif %}
+    {% trans "Usinage moteur" as titre %}
+
+    {% include "maintenance/partials/intervention_detail.html" with obj=usinage km_controle=usinage.kilometrage_usinage icone="usinage_moteur.png" extra_template="usinage_moteur/_detail_usinage.html" infos_template="usinage_moteur/_infos_usinage.html" %}
+{% endblock %}

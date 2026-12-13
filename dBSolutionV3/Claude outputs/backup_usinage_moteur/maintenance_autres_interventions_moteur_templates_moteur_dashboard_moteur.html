@@ -1,0 +1,575 @@
+
+{% extends "base.html" %}
+{% load i18n static widget_tweaks %}
+
+{% block title %}
+    {% trans "Moteur et accessoires" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="p-6">
+    <h1 class="text-2xl font-bold mb-6 flex flex-col md:flex-row md:items-center gap-3">
+    <div class="flex items-center gap-3">
+
+        <img src="{% static 'icons/engine.png' %}"
+             alt="moteur"
+             class="w-16 h-16">
+
+        <div class="flex items-center gap-2">
+
+            {% trans "Choisir une intervention pour :" %}
+
+            {% static 'images/marques/' as marques_path %}
+
+            <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                 alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
+                 class="w-16 h-16 object-contain">
+
+            <span class="font-semibold">
+                {{ exemplaire.voiture_modele.nom_modele }}
+
+                {% if exemplaire.voiture_modele.nom_variante %}
+                    {{ exemplaire.voiture_modele.nom_variante }}
+                {% endif %}
+            </span>
+
+        </div>
+    </div>
+
+    {% include "maintenance/partials/plaque.html" %}
+</h1>
+
+    <div id="cartes-interventions" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+        <!-- ================================================== -->
+        <!-- ADMISSION -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'admission:admission_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Admission" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_admission|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/admission.png' %}"
+                alt="{% trans 'Admission' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- ALTERNATEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'alternateur:alternateur_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Alternateur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_alternateur|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/alternateur.png' %}"
+                alt="{% trans 'Alternateur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- COURROIE DE DISTRIBUTION -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'courroie:courroie_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Courroie de distribution" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_courroie|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/courroie-de-distribution.png' %}"
+                alt="{% trans 'Courroie de distribution' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- CHAÎNE DE DISTRIBUTION -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'chaine_distribution:chaine_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Chaîne de distribution" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_chaine|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/chaine-de-distribution.png' %}"
+                alt="{% trans 'Chaîne de distribution' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- CULASSE -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'culasse:culasse_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Culasse" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_culasse|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/culasse.png' %}"
+                alt="{% trans 'Culasse' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- BAS MOTEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'bas_moteur:bas_moteur_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Bas moteur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_bas_moteur|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/bas_moteur.png' %}"
+                alt="{% trans 'Bas moteur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- MÉTROLOGIE MOTEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'metrologie_moteur:metrologie_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Métrologie moteur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_metrologie|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/metrologie_moteur.png' %}"
+                alt="{% trans 'Métrologie moteur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- CASSE MOTEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'casse_moteur:casse_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Casse moteur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_casse|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/casse_moteur.png' %}"
+                alt="{% trans 'Casse moteur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- BOUGIES (dashboard : allumage + préchauffage) -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'bougies:dashboard_bougies' exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Bougies" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_bougies|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/bougies.png' %}"
+                alt="{% trans 'Bougies' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- ÉLECTRONIQUE MOTEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'electronique_moteur:electronique_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Électronique moteur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_electronique|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/calculateur.png' %}"
+                alt="{% trans 'Électronique moteur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- LUBRIFICATION MOTEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'lubrification:lubrification_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Lubrification moteur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_lubrification|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/lubrification.png' %}"
+                alt="{% trans 'Lubrification moteur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- REMPLACEMENT MOTEUR -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'remplacement_moteur:remplacement_moteur_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Remplacement moteur" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_remplacement_moteur|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/engine.png' %}"
+                alt="{% trans 'Remplacement moteur' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- TURBO -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'turbo:turbo_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Turbo" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_turbo|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/turbo.png' %}"
+                alt="{% trans 'Turbo' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- MONTAGE D'UN TURBO PLUS GROS -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'montage_turbo:montage_turbo_list' exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Montage turbo plus gros" %}
+                </h2>
+                <p class="text-xs text-gray-500 mb-1">{% trans "Dimensions, capacité, limites, kit de montage, banc" %}</p>
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_montage_turbo|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/montage_turbo.png' %}"
+                alt="{% trans 'Montage turbo plus gros' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- RODAGE -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'rodage:rodage_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Rodage" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_rodage|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/rodage.png' %}"
+                alt="{% trans 'Rodage' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+           <!-- ================================================== -->
+        <!-- ALLUMAGE -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'allumage:allumage_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Allumage" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_allumage|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/allumage.png' %}"
+                alt="{% trans 'Allumage' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+             <!-- ================================================== -->
+        <!-- ALLUMAGE -->
+        <!-- ================================================== -->
+
+        <a
+            href="{% url 'injection:injection_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">
+                    {% trans "Injection" %}
+                </h2>
+
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">
+                        {{ total_injection|default:0 }}
+                    </span>
+                </p>
+            </div>
+
+            <img
+                src="{% static 'icons/injection.png' %}"
+                alt="{% trans 'Injection' %}"
+                class="h-[60px] w-[60px]"
+            >
+        </a>
+
+        <!-- ================================================== -->
+        <!-- DÉMARREUR -->
+        <!-- ================================================== -->
+        <a
+            href="{% url 'demarreur:demarreur_list' exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">{% trans "Démarreur" %}</h2>
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">{{ total_demarreur|default:0 }}</span>
+                </p>
+            </div>
+            <img src="{% static 'icons/demarreur.png' %}" alt="{% trans 'Démarreur' %}" class="h-[60px] w-[60px]">
+        </a>
+
+        <!-- ================================================== -->
+        <!-- COURROIE D'ACCESSOIRES -->
+        <!-- ================================================== -->
+        <a
+            href="{% url 'courroie_accessoires:courroie_list' exemplaire_id=exemplaire.id %}"
+            class="flex items-center justify-between rounded-lg bg-white p-6 shadow-md transition duration-300 hover:bg-blue-50 hover:shadow-lg"
+        >
+            <div>
+                <h2 class="mb-1 text-lg font-semibold">{% trans "Courroie d'accessoires" %}</h2>
+                <p class="text-sm text-gray-600">
+                    {% trans "Nombre total :" %}
+                    <span class="font-bold">{{ total_access|default:0 }}</span>
+                </p>
+            </div>
+            <img src="{% static 'icons/courroie-daccess.png' %}" alt="{% trans 'Courroie d’accessoires' %}" class="h-[60px] w-[60px]">
+        </a>
+
+    </div>
+
+    <!-- ================================================== -->
+    <!-- RETOUR -->
+    <!-- ================================================== -->
+
+    <div class="mt-10">
+
+        <a
+            href="{% url 'autres_interventions:choisir_autre' exemplaire_id=exemplaire.id %}"
+            class="block rounded bg-blue-700 px-5 py-4 text-center font-semibold text-white hover:bg-blue-400"
+        >
+            {% trans "Retour au tableau des interventions" %}
+        </a>
+
+    </div>
+
+</div>
+
+{% include "autres_interventions/_tri_cartes.html" %}
+{% endblock %}

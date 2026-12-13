@@ -1,0 +1,49 @@
+{% load i18n %}{% with u=obj %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-4">{% trans "Cotes" %}</h2>
+        <table class="min-w-full text-sm">
+            <tbody>
+                <tr><td class="py-1">{% trans "Nombre de cylindres" %}</td><td class="py-1 text-right font-mono">{{ u.nombre_cylindres }}</td></tr>
+                <tr><td class="py-1">{% trans "Alésage d'origine" %}</td><td class="py-1 text-right font-mono">{{ u.alesage_origine_mm|default:"—" }} mm</td></tr>
+                <tr><td class="py-1">{% trans "Alésage après usinage" %}</td><td class="py-1 text-right font-mono">{{ u.alesage_final_mm|default:"—" }} mm{% if u.surcote_alesage_mm %} <span class="text-blue-700">(+{{ u.surcote_alesage_mm }})</span>{% endif %}</td></tr>
+                <tr><td class="py-1">{% trans "Course" %}</td><td class="py-1 text-right font-mono">{{ u.course_mm|default:"—" }} mm</td></tr>
+                {% if u.cylindree_origine %}<tr><td class="py-1">{% trans "Cylindrée d'origine" %}</td><td class="py-1 text-right font-mono">{{ u.cylindree_origine }} cm³</td></tr>{% endif %}
+                {% if u.cylindree_finale and u.surcote_alesage_mm %}<tr class="font-semibold"><td class="py-1">{% trans "Cylindrée après usinage" %}</td><td class="py-1 text-right font-mono">{{ u.cylindree_finale }} cm³</td></tr>{% endif %}
+                <tr><td class="py-1">{% trans "Planage de la culasse" %}</td><td class="py-1 text-right font-mono">{{ u.planage_culasse_mm|default:"—" }} mm</td></tr>
+                <tr><td class="py-1">{% trans "Surfaçage du bloc" %}</td><td class="py-1 text-right font-mono">{{ u.planage_bloc_mm|default:"—" }} mm</td></tr>
+                <tr><td class="py-1">{% trans "Épaisseur du joint de culasse monté" %}</td><td class="py-1 text-right font-mono">{{ u.epaisseur_joint_culasse_mm|default:"—" }} mm</td></tr>
+                <tr><td class="py-1">{% trans "Cote de rectification du vilebrequin" %}</td><td class="py-1 text-right font-mono">{{ u.cote_vilebrequin|default:"—" }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="bg-amber-50 border border-amber-300 shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-4">{% trans "Points d'attention au remontage" %}</h2>
+        {% with p=u.points_attention %}{% if p %}
+            <ul class="list-disc ml-6 text-sm">{% for x in p %}<li>{{ x }}</li>{% endfor %}</ul>
+        {% else %}<p class="text-gray-500">{% trans "Aucun (renseignez les opérations et les cotes)." %}</p>{% endif %}{% endwith %}
+    </div>
+</div>
+
+{% for zone in u.zones_operations %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4 flex justify-between"><span>{{ zone.libelle }}</span><span class="font-mono">{{ zone.total|floatformat:"2g" }} €</span></h2>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-2 py-1 text-left">{% trans "Opération" %}</th>
+            <th class="border px-2 py-1 text-left">{% trans "Statut" %}</th>
+            <th class="border px-2 py-1 text-right">{% trans "Total HTVA" %}</th>
+        </tr></thead>
+        <tbody>{% for o in zone.operations %}
+            <tr>
+                <td class="border px-2 py-1">{{ o.libelle }}</td>
+                <td class="border px-2 py-1"><span class="px-2 py-0.5 rounded text-xs font-semibold {% if o.statut == 'FAIT' %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">{{ o.get_statut_display }}</span></td>
+                <td class="border px-2 py-1 text-right font-mono">{{ o.total|floatformat:"2g" }} €</td>
+            </tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% empty %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6"><p class="text-gray-500">{% trans "Aucune opération d'usinage renseignée." %}</p></div>
+{% endfor %}
+{% endwith %}

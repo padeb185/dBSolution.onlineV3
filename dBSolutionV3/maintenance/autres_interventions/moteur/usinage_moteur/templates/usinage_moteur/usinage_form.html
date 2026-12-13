@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load i18n widget_tweaks static %}
+
+{% block title %}{% trans "Usinage moteur" %}{% endblock %}
+
+{% block content %}
+<br><br>
+<div class="max-w-7xl mx-auto p-6 bg-white rounded shadow">
+
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold">
+            <div class="flex items-center gap-4">
+                <img src="{% static 'icons/usinage_moteur.png' %}" alt="{% trans 'Usinage moteur' %}" class="w-20 h-20">
+                <span>{% trans "Usinage moteur" %}{% if usinage %} – {% trans "Modifier" %}{% endif %}</span>
+            </div>
+            <div class="flex items-center justify-center gap-4 mt-3">
+                {% static 'images/marques/' as marques_path %}
+                <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                     alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}" class="w-20 h-20 object-contain">
+                <span class="font-semibold">
+                    {{ exemplaire.voiture_modele.nom_modele }}{% if exemplaire.voiture_modele.nom_variante %} {{ exemplaire.voiture_modele.nom_variante }}{% endif %}
+                </span>
+            </div>
+        </h1>
+    </div>
+
+    <div class="mb-4 flex justify-center">{% include "maintenance/partials/plaque.html" %}</div>
+    {% include "maintenance/partials/moteur_lie.html" with obj=form exemplaire=exemplaire %}
+
+    {% if messages %}{% for message in messages %}
+        <div class="mb-3 px-4 py-2 rounded {% if message.tags == 'success' %}bg-green-100 text-green-800 border border-green-300{% else %}bg-red-100 text-red-800 border border-red-300{% endif %}">{{ message }}</div>
+    {% endfor %}{% endif %}
+
+    {% if form.errors or zones.0.fs.total_error_count or zones.1.fs.total_error_count or zones.2.fs.total_error_count %}
+        <div class="bg-red-100 text-red-800 border border-red-300 p-4 rounded mb-6">
+            <strong>{% trans "Erreurs :" %}</strong>
+            <ul>
+                {% for field in form %}{% for error in field.errors %}<li>{{ field.label }} : {{ error }}</li>{% endfor %}{% endfor %}
+                {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                {% for z in zones %}{% for f in z.fs %}{% for field in f %}{% for error in field.errors %}<li>{{ z.libelle }} – {% trans "ligne" %} {{ forloop.parentloop.parentloop.counter }} – {{ field.label }} : {{ error }}</li>{% endfor %}{% endfor %}{% endfor %}{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <div id="kilometrage-popup">
+        <div class="kilometrage-popup-box">
+            <h3 class="kilometrage-popup-title">{% trans "Confirmer le kilométrage" %}</h3>
+            <p class="kilometrage-popup-text">{% trans "La variation du kilométrage est de" %}
+                <span class="kilometrage-popup-variation"><span id="popup-variation">0</span> km</span>.</p>
+            <p class="kilometrage-popup-text">{% trans "Cette variation est supérieure à 2 000 km. Voulez-vous vraiment enregistrer ce kilométrage ?" %}</p>
+            <div class="kilometrage-popup-buttons">
+                <button type="button" id="popup-annuler" class="kilometrage-popup-button kilometrage-popup-annuler">{% trans "Annuler" %}</button>
+                <button type="button" id="popup-confirmer" class="kilometrage-popup-button kilometrage-popup-confirmer">{% trans "Confirmer" %}</button>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" id="usinage-form" class="form-2col space-y-4" novalidate>
+        {% csrf_token %}
+        {% for z in zones %}{{ z.fs.management_form }}{% endfor %}
+
+        <!-- KILOMÉTRAGE -->
+        <h2 class="section-titre"><img src="{% static 'icons/compteur.png' %}" class="w-16 h-16" alt="">{% trans "Kilométrage" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">{% for field in sections.kilometrage %}{% include "usinage_moteur/_champ.html" %}{% endfor %}</div>
+
+        <!-- ATELIER -->
+        <h2 class="section-titre">{% trans "Atelier d'usinage" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">{% for field in sections.atelier %}{% include "usinage_moteur/_champ.html" %}{% endfor %}</div>
+
+        <!-- COTES -->
+        <h2 class="section-titre">{% trans "Cotes" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">{% for field in sections.cotes %}{% include "usinage_moteur/_champ.html" %}{% endfor %}</div>
+        <p class="text-sm" id="cylindrees"></p>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">{% for field in sections.planages %}{% include "usinage_moteur/_champ.html" %}{% endfor %}</div>
+
+        <!-- OPÉRATIONS PAR ZONE -->
+        <p class="text-sm text-gray-600">{% trans "Une ligne par opération. La cote / valeur (mm) est par exemple la matière enlevée au planage, la cote de réalésage ou la cote des pistons. Les lignes avec une quantité et un prix sont reprises dans le chiffrage." %}</p>
+        {% for z in zones %}
+        <h2 class="section-titre">{% if z.icone %}<img src="{% static 'icons/'|add:z.icone %}" class="w-16 h-16" alt="">{% endif %}{{ z.libelle }}</h2>
+        <div class="overflow-x-auto">
+            <table class="border-collapse border border-gray-200 text-sm table-operations" id="table-{{ z.fs.prefix }}">
+                <thead><tr class="bg-gray-100">
+                    <th class="border px-2 py-1">{% trans "Opération" %}</th>
+                    <th class="border px-2 py-1">{% trans "Précision" %}</th>
+                    <th class="border px-2 py-1">{% trans "Cyl." %}</th>
+                    <th class="border px-2 py-1">{% trans "Cote (mm)" %}</th>
+                    <th class="border px-2 py-1">{% trans "Statut" %}</th>
+                    <th class="border px-2 py-1">{% trans "Fabricant" %}</th>
+                    <th class="border px-2 py-1">{% trans "Qté" %}</th>
+                    <th class="border px-2 py-1">{% trans "Prix HTVA" %}</th>
+                    <th class="border px-2 py-1">{% trans "Total HTVA" %}</th>
+                    <th class="border px-2 py-1"></th>
+                </tr></thead>
+                <tbody>{% for f in z.fs %}{% include "usinage_moteur/_ligne_operation.html" %}{% endfor %}</tbody>
+                <tfoot><tr class="bg-gray-50 font-semibold">
+                    <td class="border px-2 py-1 text-right" colspan="8">{% trans "Sous-total" %} {{ z.libelle|lower }}</td>
+                    <td class="border px-2 py-1 text-right font-mono sous-total">0,00 €</td>
+                    <td class="border"></td>
+                </tr></tfoot>
+            </table>
+        </div>
+        <button type="button" class="ajouter-operation bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold" data-prefix="{{ z.fs.prefix }}">+ {% trans "Ajouter une opération" %} ({{ z.libelle|lower }})</button>
+        {% with f=z.fs.empty_form %}<template id="tpl-{{ z.fs.prefix }}">{% include "usinage_moteur/_ligne_operation.html" %}</template>{% endwith %}
+        {% endfor %}
+        <p class="text-right font-semibold text-lg">{% trans "Total usinage et pièces HTVA" %} : <span class="font-mono" id="total-operations">0,00 €</span></p>
+
+        <!-- DIVERS -->
+        <h2 class="section-titre"><img src="{% static 'icons/notes.png' %}" class="w-16 h-16" alt="">{% trans "Étiquette, pays et remarques" %}</h2>
+        <div class="grid grid-cols-1 gap-4">{% for field in sections.divers %}{% include "usinage_moteur/_champ.html" %}{% endfor %}</div>
+
+        <h2 class="section-titre"><img src="{% static 'icons/mecanicien.png' %}" class="w-16 h-16" alt="">{% trans "Technicien" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">{% for field in sections.technicien %}{% include "usinage_moteur/_champ.html" %}{% endfor %}</div>
+
+        <h2 class="section-titre"><img src="{% static 'icons/main-doeuvre.png' %}" class="w-16 h-16" alt="">{% trans "Temps de main d'œuvre" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for field in sections.main_oeuvre %}{% include "usinage_moteur/_champ.html" %}{% endfor %}
+            {% with field=form.temps_heures %}{% include "usinage_moteur/_champ.html" %}{% endwith %}
+            {% with field=form.temps_minutes %}{% include "usinage_moteur/_champ.html" %}{% endwith %}
+        </div>
+
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Enregistrer" %}</button>
+            <a href="{% if usinage %}{% url 'usinage_moteur:usinage_detail' usinage.id %}{% else %}{% url 'usinage_moteur:usinage_list' exemplaire.id %}{% endif %}"
+               class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+        <p class="text-sm text-gray-500 mt-4">{% trans "Date actuelle" %} : {{ now|date:"Y-m-d H:i" }}</p>
+    </form>
+</div>
+
+<div class="max-w-7xl mx-auto mt-4">
+    <a href="{% url 'usinage_moteur:usinage_list' exemplaire.id %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Retour à la liste des interventions" %}</a>
+</div>
+
+<span id="libelles-cylindree" class="hidden" data-origine="{% trans 'Cylindrée d’origine' %}" data-finale="{% trans 'Cylindrée après usinage' %}"></span>
+
+<style>
+.input { width: 100% !important; border: 1px solid #ccc !important; border-radius: 6px !important; padding: 8px !important; box-sizing: border-box !important; }
+.section-titre { font-size: 1.25rem; font-weight: 600; margin-top: 2rem; padding-bottom: .25rem; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 1rem; }
+#kilometrage-popup { display: none; position: fixed; inset: 0; z-index: 9999; background-color: rgba(0,0,0,.45); align-items: center; justify-content: center; padding: 20px; }
+#kilometrage-popup.popup-visible { display: flex; }
+.kilometrage-popup-box { width: 100%; max-width: 520px; background-color: #fee2e2; border: 1px solid #fca5a5; border-radius: 10px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+.kilometrage-popup-title { font-size: 1.25rem; font-weight: 700; color: #374151; margin-bottom: 16px; }
+.kilometrage-popup-text { color: #4b5563; font-size: 1rem; line-height: 1.5; margin-bottom: 12px; }
+.kilometrage-popup-variation { font-weight: 700; color: #991b1b; }
+.kilometrage-popup-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.kilometrage-popup-button { border: none; border-radius: 6px; padding: 9px 18px; font-weight: 600; cursor: pointer; }
+.kilometrage-popup-annuler { background-color: #d1d5db; color: #374151; }
+.kilometrage-popup-confirmer { background-color: #991b1b; color: white; }
+</style>
+
+<script src="{% static 'js/usinage_moteur.js' %}"></script>
+{% endblock %}

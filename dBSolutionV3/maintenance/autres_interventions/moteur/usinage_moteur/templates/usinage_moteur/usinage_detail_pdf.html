@@ -1,0 +1,407 @@
+{% load i18n static format_numbers %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+
+    <style>
+         /* ============================================
+           FORMAT PDF A4
+           ============================================ */
+        @page {
+            size: A4;
+            margin: 15mm 12mm 15mm 12mm;
+        }
+
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #111;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 6px;
+            color: #1e3a8a;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            color: #1e40af;
+            border-bottom: 1px solid #93c5fd;
+        }
+
+        .box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+        .ok {
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .not-ok {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .remplace {
+            color: #1e40af;
+            background: #dbeafe;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-vert {
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-rouge {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-bleu {
+            color: #1e40af;
+            background: #dbeafe;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+         .table-2-cols {
+            width: 96%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .table-2-cols th:first-child,
+        .table-2-cols td:first-child {
+            width: 66.67%;
+        }
+
+        .table-2-cols th:last-child,
+        .table-2-cols td:last-child {
+            width: 33.33%;
+        }
+
+        .total-general {
+            font-weight: bold;
+            color: #1e3a8a;
+            background: #dbeafe;
+        }
+
+
+        .tag {
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tag-vert {
+            background: #16a34a;
+        }
+
+        .tag-jaune {
+            background: #ca8a04;
+        }
+
+        .tag-rouge {
+            background: #dc2626;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #d1d5db;
+            padding: 6px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+          .total {
+            font-weight: bold;
+            background: #f8fafc;
+        }
+        .total-general {
+            font-weight: bold;
+            color: #1e3a8a;
+            background: #dbeafe;
+        }
+           .footer {
+            margin-top: 25px;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+            .societe-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        .societe-informations {
+            display: table-cell;
+            width: 75%;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .societe-informations div {
+            margin-bottom: 6px;
+        }
+
+        .societe-nom {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .societe-logo {
+            display: table-cell;
+            width: 25%;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .societe-logo img {
+            max-width: 200px;
+            max-height: 200px;
+        }
+       /* ============================================
+           GESTION DES COUPURES DE PAGE
+           ============================================ */
+
+        h1,
+        h2 {
+            page-break-after: avoid;
+        }
+
+        table {
+            page-break-inside: auto;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-footer-group;
+        }
+
+        .box,
+        .societe-header {
+            page-break-inside: avoid;
+        }
+
+    .hors { color: #991b1b; font-weight: bold; }
+        td.num, th.num { text-align: right; font-family: "DejaVu Sans Mono", monospace; }
+        table.mesures { font-size: 9.5px; }
+        table.mesures th, table.mesures td { padding: 3px 4px; }
+    </style>
+</head>
+<body>
+{% if usinage.tech_societe %}
+    <div class="societe-header">
+
+        <div class="societe-informations">
+            <div class="societe-nom">
+                {{ usinage.tech_societe.nom }}
+            </div>
+
+            {% if usinage.tech_societe.adresse %}
+                <div>
+                    {{ usinage.tech_societe.adresse.rue }}
+                    {{ usinage.tech_societe.adresse.numero }}
+                    {% if usinage.tech_societe.adresse.boite %}
+                        / {{ usinage.tech_societe.adresse.boite }}
+                    {% endif %}
+                </div>
+
+                <div>
+                    {{ usinage.tech_societe.adresse.code_postal }}
+                    {{ usinage.tech_societe.adresse.ville }}
+                </div>
+            {% endif %}
+
+            {% if usinage.tech_societe.adresse.pays %}
+                <div>{{ usinage.tech_societe.adresse.pays }}
+                    {{ usinage.tech_societe.adresse.code_pays  }}
+                </div>
+            {% endif %}
+
+            {% if usinage.tech_societe.numero_tva %}
+                <div>
+                    <strong>{% trans "Numéro de TVA" %} :</strong>
+                    {{ usinage.tech_societe.numero_tva|format_tva }}
+                </div>
+            {% endif %}
+             {% if usinage.tech_societe.iban %}
+                <div>
+                    <strong>{% trans "Numéro de compte" %} :</strong>
+                    {{ usinage.tech_societe.iban|format_iban }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="societe-logo">
+            <img
+                src="{% static 'societe/' %}{{ usinage.tech_societe.nom }}.png"
+                alt="{{ usinage.tech_societe.nom }}"
+            >
+        </div>
+
+    </div>
+{% endif %}
+<h1>{% trans "Usinage moteur" %}</h1>
+
+<div class="box">
+    <div class="grid">
+        <div><span class="label">{% trans "Date" %} :</span> {{ usinage.date|date:"d/m/Y H:i" }}</div>
+        <div><span class="label">{% trans "Technicien" %} :</span> {{ usinage.tech_nom_technicien }}</div>
+        <div><span class="label">{% trans "Société" %} :</span> {{ usinage.tech_societe }}</div>
+        <div><span class="label">{% trans "Véhicule" %} :</span> {{ usinage.voiture_exemplaire }}</div>
+        {% if usinage.moteur_lie %}<div><span class="label">{% trans "Moteur" %} :</span> {{ usinage.moteur_lie }}</div>{% endif %}
+        <div><span class="label">{% trans "Kilométrage véhicule" %} :</span> {{ usinage.kilometres_chassis|milliers }} km</div>
+        <div><span class="label">{% trans "Kilométrage de l'intervention" %} :</span> {{ usinage.kilometrage_usinage|milliers }} km</div>
+        <div><span class="label">{% trans "Motif" %} :</span> {{ usinage.get_motif_display }}</div>
+        <div><span class="label">{% trans "Tag" %} :</span>
+            <span class="tag {% if usinage.tag == 'VERT' %}tag-vert{% elif usinage.tag == 'JAUNE' %}tag-jaune{% else %}tag-rouge{% endif %}">{{ usinage.get_tag_display }}</span></div>
+    </div>
+</div>
+
+<h2>{% trans "Atelier d'usinage" %}</h2>
+<div class="box">
+    <div class="grid">
+        <div><span class="label">{% trans "Atelier d'usinage / rectifieur" %} :</span> {{ usinage.atelier_usinage|default:"-" }}</div>
+        <div><span class="label">{% trans "Référence devis / facture" %} :</span> {{ usinage.reference_devis|default:"-" }}</div>
+        <div><span class="label">{% trans "Date de dépôt" %} :</span> {{ usinage.date_depot|date:"d/m/Y"|default:"-" }}</div>
+        <div><span class="label">{% trans "Date de retour" %} :</span> {{ usinage.date_retour|date:"d/m/Y"|default:"-" }}{% if usinage.duree_immobilisation_jours is not None %} ({{ usinage.duree_immobilisation_jours }} {% trans "jours" %}){% endif %}</div>
+        {% if usinage.casse_liee %}<div><span class="label">{% trans "Casse moteur liée" %} :</span> {{ usinage.casse_liee.date|date:"d/m/Y" }} – {{ usinage.casse_liee.cause_affichee }}</div>{% endif %}
+    </div>
+</div>
+
+<h2>{% trans "Cotes" %}</h2>
+<table class="mesures">
+    <tbody>
+        <tr><td>{% trans "Nombre de cylindres" %}</td><td class="num">{{ usinage.nombre_cylindres }}</td></tr>
+        <tr><td>{% trans "Alésage d'origine" %}</td><td class="num">{{ usinage.alesage_origine_mm|default:"-" }} mm</td></tr>
+        <tr><td>{% trans "Alésage après usinage" %}</td><td class="num">{{ usinage.alesage_final_mm|default:"-" }} mm{% if usinage.surcote_alesage_mm %} (+{{ usinage.surcote_alesage_mm }} mm){% endif %}</td></tr>
+        <tr><td>{% trans "Course" %}</td><td class="num">{{ usinage.course_mm|default:"-" }} mm</td></tr>
+        {% if usinage.cylindree_origine %}<tr><td>{% trans "Cylindrée d'origine" %}</td><td class="num">{{ usinage.cylindree_origine }} cm³</td></tr>{% endif %}
+        {% if usinage.cylindree_finale and usinage.surcote_alesage_mm %}<tr><td>{% trans "Cylindrée après usinage" %}</td><td class="num">{{ usinage.cylindree_finale }} cm³</td></tr>{% endif %}
+        <tr><td>{% trans "Planage de la culasse" %}</td><td class="num">{{ usinage.planage_culasse_mm|default:"-" }} mm</td></tr>
+        <tr><td>{% trans "Surfaçage du bloc" %}</td><td class="num">{{ usinage.planage_bloc_mm|default:"-" }} mm</td></tr>
+        <tr><td>{% trans "Épaisseur du joint de culasse monté" %}</td><td class="num">{{ usinage.epaisseur_joint_culasse_mm|default:"-" }} mm</td></tr>
+        <tr><td>{% trans "Cote de rectification du vilebrequin" %}</td><td class="num">{{ usinage.cote_vilebrequin|default:"-" }}</td></tr>
+    </tbody>
+</table>
+
+{% for zone in usinage.zones_operations %}
+<h2>{{ zone.libelle }}</h2>
+<table class="mesures">
+    <thead><tr><th>{% trans "Opération" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Fabricant" %}</th><th class="num">{% trans "Qté" %}</th><th class="num">{% trans "Prix HTVA" %}</th><th class="num">{% trans "Total HTVA" %}</th></tr></thead>
+    <tbody>{% for o in zone.operations %}
+        <tr><td>{{ o.libelle }}</td>
+            <td>{% if o.statut == 'A_FAIRE' %}<span class="not-ok">{{ o.get_statut_display }}</span>{% else %}{{ o.get_statut_display }}{% endif %}</td>
+            <td>{% if o.fabricant and o.fabricant != "CHOISIR" %}{{ o.get_fabricant_display }}{% else %}-{% endif %}</td>
+            <td class="num">{{ o.quantite }}</td><td class="num">{{ o.prix|floatformat:"2g" }} €</td><td class="num">{{ o.total|floatformat:"2g" }} €</td></tr>
+    {% endfor %}</tbody>
+</table>
+{% empty %}
+<p>{% trans "Aucune opération d'usinage renseignée." %}</p>
+{% endfor %}
+
+{% with p=usinage.points_attention %}{% if p %}
+<h2>{% trans "Points d'attention au remontage" %}</h2>
+<ul>{% for x in p %}<li>{{ x }}</li>{% endfor %}</ul>
+{% endif %}{% endwith %}
+
+<h2>{% trans "Chiffrage" %}</h2>
+<table class="table-2-cols">
+    <tbody>
+        <tr><td class="text-right">{% trans "Total usinage et pièces HTVA" %}</td><td class="text-right">{{ rapport.total_general|default:0|floatformat:"2g" }} €</td></tr>
+        <tr><td class="text-right">{% trans "Temps" %}</td><td class="text-right">{{ usinage.temps_main_oeuvre_display }}</td></tr>
+        <tr class="total"><td class="text-right"><strong>{% trans "Main-d'œuvre HTVA" %}</strong></td><td class="text-right"><strong>{{ usinage.cout_main_oeuvre|default:0|floatformat:"2g" }} €</strong></td></tr>
+        <tr class="total-general"><td class="text-right"><strong>{% trans "Total général avec main-d'œuvre HTVA" %}</strong></td><td class="text-right"><strong>{{ usinage.total_general_avec_main_oeuvre|default:0|floatformat:"2g" }} €</strong></td></tr>
+    </tbody>
+</table>
+
+{% include "piece/stock/_pieces_utilisees_pdf.html" with maintenance=usinage.maintenance %}
+
+<h2>{% trans "Remarques" %}</h2>
+<div class="box">{{ usinage.remarques|default:_("Aucune remarque.") }}</div>
+
+<div class="footer">
+    {% trans "Document généré automatiquement par CarsCosts.com." %}<br>
+    {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}
+</div>
+</body>
+</html>

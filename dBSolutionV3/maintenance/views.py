@@ -45,6 +45,7 @@ from maintenance.autres_interventions.moteur.culasse.models import Culasse
 from maintenance.autres_interventions.moteur.bas_moteur.models import BasMoteur
 from maintenance.autres_interventions.moteur.metrologie_moteur.models import MetrologieMoteur
 from maintenance.autres_interventions.moteur.casse_moteur.models import CasseMoteur
+from maintenance.autres_interventions.moteur.usinage_moteur.models import UsinageMoteur
 from maintenance.autres_interventions.boite_de_vitesse.casse_boite.models import CasseBoite
 from maintenance.autres_interventions.moteur.bougies.composants import total_bougies
 from maintenance.autres_interventions.moteur.electronique_moteur.models import ElectroniqueMoteur
@@ -287,6 +288,7 @@ def choisir_type_maintenance(request, exemplaire_id):
             + bas_moteur.count()
             + MetrologieMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
             + CasseMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
+            + UsinageMoteur.objects.filter(voiture_exemplaire=exemplaire).count()
             + CasseBoite.objects.filter(voiture_exemplaire=exemplaire).count()
             + total_bougies(exemplaire)
             + electronique.count()

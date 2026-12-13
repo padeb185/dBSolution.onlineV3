@@ -1,0 +1,5 @@
+{% load i18n %}
+<p><strong>{% trans "Motif" %} :</strong> {{ obj.get_motif_display }}</p>
+{% if obj.atelier_usinage %}<p><strong>{% trans "Atelier d'usinage / rectifieur" %} :</strong> {{ obj.atelier_usinage }}{% if obj.reference_devis %} – {{ obj.reference_devis }}{% endif %}</p>{% endif %}
+{% if obj.date_depot or obj.date_retour %}<p><strong>{% trans "Dépôt / retour" %} :</strong> {{ obj.date_depot|date:"d/m/Y"|default:"-" }} → {{ obj.date_retour|date:"d/m/Y"|default:"-" }}{% if obj.duree_immobilisation_jours is not None %} ({{ obj.duree_immobilisation_jours }} {% trans "jours" %}){% endif %}</p>{% endif %}
+{% if obj.casse_liee %}<p><strong>{% trans "Casse moteur liée" %} :</strong> <a href="{% url 'casse_moteur:casse_detail' obj.casse_liee.id %}" class="text-blue-700 hover:underline">{{ obj.casse_liee.date|date:"d/m/Y" }} – {{ obj.casse_liee.cause_affichee }}</a></p>{% endif %}
