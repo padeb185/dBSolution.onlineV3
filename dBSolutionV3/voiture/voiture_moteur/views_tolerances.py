@@ -89,13 +89,17 @@ def tolerance_supprimer(request, pk):
 
 def tableau_tolerances(moteur):
     """Tolérances applicables à un moteur, par groupe : [(titre, [{libelle, valeur, origine}])], sources."""
+    from .data.tolerances_ref import reference_livree
     generale, specifique = references(moteur.motoriste, moteur.code_moteur)
+    livree = reference_livree(moteur.motoriste, moteur.code_moteur)
     valeurs_obj = lambda t: {c: getattr(t, c) for c, _l, _g in CHAMPS_TOLERANCES + CHAMPS_CHAMBRE} if t else {}  # noqa: E731
-    valeurs, origine = fusionner(valeurs_obj(generale), valeurs_obj(specifique))
+    valeurs, origine = fusionner(valeurs_obj(generale), valeurs_obj(specifique), livree.valeurs if livree else None)
     groupes = []
     for cle, titre in GROUPES:
         lignes = [{"libelle": lib, "valeur": valeurs[c], "origine": origine[c]}
                   for c, lib, g in CHAMPS_TOLERANCES + CHAMPS_CHAMBRE if g == cle and c in valeurs]
         if lignes:
             groupes.append((titre, lignes))
-    return groupes, generale, specifique
+    if livree is not None and "referentiel" not in origine.values():
+        livree = None
+    return groupes, generale, specifique, livree

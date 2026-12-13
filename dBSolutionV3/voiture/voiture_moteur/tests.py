@@ -62,7 +62,9 @@ class CotesExactesTests(_SimpleTestCase):
 
     # Cylindrée commerciale ≠ cylindrée réelle (AJ20 vendu « 2.0 », 2 099 cm³)
     EXCEPTIONS = {("Jaguar", "AJ-V6-2.0-157ch"),
-                  ("Ferrari", "F163_V6_2.9"), ("Ferrari", "F163_V6_2.9_Speciale"), ("Jaguar", "XK-2.4-113ch"), ("Jaguar", "XK-2.4-122ch")}   # 296 : 2 992 cm³ réels
+                  ("Ferrari", "F163_V6_2.9"), ("Ferrari", "F163_V6_2.9_Speciale"), ("Jaguar", "XK-2.4-113ch"), ("Jaguar", "XK-2.4-122ch"),   # 296 : 2 992 cm³ réels
+                  ("Volvo", "B5252S-144ch"), ("Volvo", "B5252S-170ch"),
+                  ("Mazda", "MZR-1.4-80ch"), ("Mazda", "MZR-1.4-84ch")}   # MZR ZJ vendu « 1.4 », 1 348 cm³ réels   # vendu « 2.5 », 2 435 cm³ réels
 
     def test_cotes_coherentes(self):
         from .data.cotes import COTES, cotes_pour, cylindree_cm3
@@ -77,3 +79,62 @@ class CotesExactesTests(_SimpleTestCase):
             calcul = cylindree_cm3(valeurs[0], valeurs[1], d["nombre_cylindres"])
             cible = d["cylindree_l"] * 1000
             self.assertLessEqual(abs(calcul - cible), max(60, cible * 0.025), f"{motoriste} {code}")
+
+
+class Lot7CotesTests(_SimpleTestCase):
+    """Lot 7 : chaque cote sourcée redonne la cylindrée du référentiel (± 3 %, cylindrées nominales arrondies)."""
+    CAS = [
+        ("Renault", "RENAULT-F3R-2.0-145ch", 2.0, 4), ("Nissan", "KR15DDT-163ch", 1.5, 3),
+        ("Nissan", "KR20DDET-272ch", 2.0, 4), ("Volvo", "B5252S-144ch", 2.435, 5),
+        ("Opel", "D15DT-1.5D-105ch", 1.5, 3), ("Alfa Romeo", "MPI-1.8-140ch", 1.8, 4),
+        ("Citroën", "I3_1.2L_Turbo", 1.2, 3), ("Honda", "K23-T-243ch", 2.3, 4),
+        ("Chrysler", "I6_3.7L_OHV", 3.7, 6), ("Ford", "FF-DURATEC-1.6-155ch", 1.6, 4),
+        ("Hyundai", "SIRIUS-1.6-114ch", 1.6, 4),
+        # Lot 8
+        ("Renault", "RENAULT-16-1.5-79ch", 1.5, 4), ("Opel", "B15XFT-1.5T-140ch", 1.5, 4),
+        ("Opel", "Y26SE-2.6V6-195ch", 2.6, 6), ("Mazda", "MZR-1.4-80ch", 1.35, 4), ("Nissan", "BR10-71ch", 1.0, 3),
+        ("Nissan", "VR35DDTT-456ch", 3.5, 6), ("Nissan", "ePower-1.5-190ch", 1.5, 3), ("Honda", "LFAE", 2.0, 4),
+        ("Honda", "ISUZU-1.7TD-100ch", 1.7, 4), ("Ford", "D-1.8-60ch", 1.8, 4),
+        # Lot 9
+        ("SsangYong", "D22DTR-2.2-178ch", 2.2, 4), ("SsangYong", "G15GDI-1.5T-163ch", 1.5, 4),
+        ("Tata", "REVOTORQ-1.05D-70ch", 1.05, 3), ("Daewoo", "S-TEC_1.0", 1.0, 4),
+        ("Isuzu", "G161W-90ch", 1.6, 4),
+    ]
+
+    def test_cylindrees(self):
+        from .data.cotes import cotes_pour, cylindree_cm3
+        for marque, code, litres, cyl in self.CAS:
+            d, c, _t, famille = cotes_pour(marque, code, litres, cyl)
+            self.assertEqual(famille, "fiche", code)
+            self.assertLess(abs(cylindree_cm3(d, c, cyl) - litres * 1000) / (litres * 1000), 0.03, code)
+
+
+class ToleranceLivreeTests(_SimpleTestCase):
+    def test_arrondi_vers_l_interieur(self):
+        from .data.tolerances_ref import reference_livree
+        ref = reference_livree("Ford", "DV4-1.4-68ch")
+        self.assertEqual(str(ref.valeurs["tol_jeu_piston_min"]), "0.17")   # 0,164 publié
+        self.assertEqual(str(ref.valeurs["tol_jeu_piston_max"]), "0.19")   # 0,196 publié
+        self.assertEqual(str(ref.valeurs["tol_tourillon_diametre_min"]), "49.97")
+        self.assertEqual(str(ref.valeurs["tol_chemise_diametre_max"]), "73.71")
+
+    def test_correspondance(self):
+        from .data.tolerances_ref import reference_livree
+        self.assertEqual(reference_livree("ford", "SIGMA-1.6-100ch").famille, "Duratec-16V (Sigma) 1.6")
+        self.assertIsNone(reference_livree("Ford", "SIGMA-1.6-TI-115ch"))      # Ti-VCT : non couvert
+        self.assertIsNone(reference_livree("Ford", "R-FORD-SIGMA-1.6-R2-180ch"))
+        self.assertIsNone(reference_livree("Renault", "RENAULT-F7R-2.0-KIT-260ch"))  # kit course
+        self.assertEqual(reference_livree("Renault", "F7R-150ch").famille, "Renault F7R 2.0 16V")
+        self.assertIsNone(reference_livree("Peugeot", "DV6TED4"))
+        self.assertEqual(reference_livree("Ford", "ZETEC-2.0-136ch").famille, "Zetec-E 2.0")
+        self.assertIsNone(reference_livree("Ford", "ZETEC-2.0-215ch"))
+
+    def test_valeurs_coherentes(self):
+        from .data.tolerances_ref import REFERENCES, ToleranceLivree
+        from .tolerances import CHAMPS
+        for _m, _motif, famille, source, valeurs in REFERENCES:
+            ref = ToleranceLivree(famille, source, valeurs)
+            for champ, v in ref.valeurs.items():
+                self.assertIn(champ, CHAMPS, famille)
+                if champ.endswith("_min"):
+                    self.assertLessEqual(v, ref.valeurs.get(champ[:-4] + "_max", v), f"{famille} {champ}")

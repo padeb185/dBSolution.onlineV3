@@ -13,8 +13,10 @@ une métrologie peut aussi enregistrer ses tolérances comme données constructe
     from voiture.voiture_moteur.tolerances import tolerances_pour, enregistrer_tolerances
     valeurs, sources = tolerances_pour("Volkswagen", "EA888")
 
-Aucune valeur n'est livrée d'office : les tolérances viennent des manuels constructeur (RTA, ETAI, Elsa,
-WIS, TIS…) saisis dans l'application, d'un CSV (commande recuperer_tolerances_moteurs) ou des métrologies.
+Un référentiel sourcé est livré pour quelques moteurs (data/tolerances_ref.py : manuels d'atelier Ford et
+Renault) ; il sert de base et est complété / remplacé par les tolérances saisies dans l'application (manuels
+RTA, ETAI, Elsa, WIS, TIS…), importées d'un CSV (commande recuperer_tolerances_moteurs) ou reprises des
+métrologies. Priorité, champ par champ : référentiel livré < règles générales du constructeur < code moteur.
 """
 import re
 
@@ -76,13 +78,15 @@ def normaliser_motoriste(motoriste):
     return " ".join(str(motoriste or "").split()).casefold()
 
 
-def fusionner(generale=None, specifique=None):
+def fusionner(generale=None, specifique=None, livree=None):
     """
-    Valeurs du niveau constructeur complétées / remplacées par celles du niveau moteur.
-    generale, specifique : dict {champ: valeur} (ou None). Retourne (valeurs, origine {champ: "moteur"|"constructeur"}).
+    Valeurs du référentiel livré, complétées / remplacées par celles du niveau constructeur, puis du niveau moteur.
+    generale, specifique, livree : dict {champ: valeur} (ou None).
+    Retourne (valeurs, origine {champ: "moteur"|"constructeur"|"referentiel"}).
     """
     valeurs, origine = {}, {}
-    for niveau, donnees in (("constructeur", generale or {}), ("moteur", specifique or {})):
+    for niveau, donnees in (("referentiel", livree or {}), ("constructeur", generale or {}),
+                            ("moteur", specifique or {})):
         for champ in CHAMPS:
             v = donnees.get(champ)
             if v not in (None, ""):
@@ -116,12 +120,18 @@ def references(motoriste, code_moteur=""):
 
 def tolerances_pour(motoriste, code_moteur=""):
     """
-    Tolérances constructeur d'un moteur : (valeurs {champ: Decimal}, sources [ToleranceMoteur]).
-    Les valeurs du code moteur priment sur celles du constructeur.
+    Tolérances constructeur d'un moteur : (valeurs {champ: Decimal}, sources [ToleranceMoteur | ToleranceLivree]).
+    Les valeurs du code moteur priment sur celles du constructeur, qui priment sur le référentiel livré.
     """
+    from .data.tolerances_ref import reference_livree
     generale, specifique = references(motoriste, code_moteur)
-    valeurs, _origine = fusionner(_valeurs_objet(generale), _valeurs_objet(specifique))
-    return valeurs, [t for t in (specifique, generale) if t is not None]
+    livree = reference_livree(motoriste, code_moteur)
+    valeurs, origine = fusionner(_valeurs_objet(generale), _valeurs_objet(specifique),
+                                 livree.valeurs if livree else None)
+    sources = [t for t in (specifique, generale) if t is not None]
+    if livree is not None and "referentiel" in origine.values():
+        sources.append(livree)
+    return valeurs, sources
 
 
 def tolerances_moteur(moteur):

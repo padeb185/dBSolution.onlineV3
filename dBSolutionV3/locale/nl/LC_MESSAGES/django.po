@@ -97353,6 +97353,19 @@ msgstr "Tarief van %(s)s opgeslagen. Een lopend Stripe-abonnement behoudt zijn p
 msgid "Abonnement Stripe mis à jour au prorata."
 msgstr "Stripe-abonnement pro rata bijgewerkt."
 
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:177
+#, python-format
+msgid "Référentiel livré (%(f)s) : %(s)s, valeurs au centième arrondies vers l'intérieur de la plage."
+msgstr "Meegeleverde referentie (%(f)s): %(s)s, waarden op de honderdste afgerond naar de binnenkant van het bereik."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:188 maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:99
+msgid "référentiel livré"
+msgstr "meegeleverde referentie"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:72
+msgid "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Manetons et tourillons : voir le schéma des sections 1 et 2. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur."
+msgstr "Alle maten zijn in millimeter, op de honderdste (bv. 82,53). Cilinders: as A = in de as van de krukas, as B = loodrecht. Krukpennen en hoofdlagertappen: zie het schema van secties 1 en 2. De afwijkingen (ovaliteit, conusvorm, spelingen) worden automatisch berekend en vergeleken met de toleranties van de fabrikant."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

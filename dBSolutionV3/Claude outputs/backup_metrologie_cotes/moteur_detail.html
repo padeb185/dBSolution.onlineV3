@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% load i18n static widget_tweaks moteur_tags %}
+
+
+{% block title %}{{ moteur.motoriste }} - {{ moteur.code_moteur }}{% endblock %}
+
+{% block content %}
+
+<div class="p-6 w-full ml-[-10px] mr-[10px]">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+       <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% with logo=moteur.motoriste|logo_motoriste %}
+                <img src="{% if logo %}{{ logo }}{% else %}{% static 'icons/engine.png' %}{% endif %}"
+                     alt="{{ moteur.motoriste }}"
+                      class="w-20 h-20 object-contain" style="width:160px;height:80px;object-fit:contain;object-position:left center;"
+                     onerror="this.src='{% static 'icons/engine.png' %}';">
+            {% endwith %}
+            <span>{% trans "Détails du moteur :" %}</span>
+
+           <span class="text-black-700">{{ moteur.motoriste }} {{ moteur.code_moteur }}</span>
+        </h1>
+    </div>
+
+
+    <!-- Messages -->
+      {% include "partials/messages.html" %}
+
+
+    <!-- Infos principales -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+        <!-- Informations générales -->
+        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
+            <h2 class="text-lg font-semibold mb-2">
+                {% trans "Informations générales" %}
+            </h2>
+
+            <p>
+                <strong>{% trans "Motoriste (fabricant)" %} :</strong>
+                {{ moteur.motoriste }}
+            </p>
+            <p>
+                <strong>{% trans "Code Moteur" %} :</strong>
+                {{ moteur.code_moteur }}
+            </p>
+            <p>
+                <strong>{% trans "Type de moteur" %} :</strong>
+                {{ moteur.get_type_moteur_display }}
+            </p>
+              <p>
+                <strong>{% trans "Carburant" %} :</strong>
+                {{ moteur.get_carburant_display }}
+            </p>
+            <p>
+                <strong>{% trans "Cylindrée" %} :</strong>
+                {{ moteur.cylindree_l }}
+            </p>
+            <p>
+                <strong>{% trans "Nombre de cylindres" %} :</strong>
+                {{ moteur.nombre_cylindres }}
+            </p>
+            <p>
+                <strong>{% trans "Architecture" %} :</strong>
+                {{ moteur.get_architecture_display|default:"—" }}
+            </p>
+            <p>
+                <strong>{% trans "Distribution" %} :</strong>
+                {{ moteur.get_distribution_display }}
+            </p>
+
+        </div>
+
+        <!-- Peppol -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-4">
+                {% trans "Spécifications" %}
+            </h2>
+
+            <p>
+                <strong>{% trans "Puissance" %} :</strong>
+                {% if moteur.puissance_ch %}{{ moteur.puissance_ch }} ch
+                    ({% widthratio moteur.puissance_ch 1000 736 %} kW){% if moteur.puissance_tr_min %} {% trans "à" %} {{ moteur.puissance_tr_min|milliers }} tr/min{% endif %}
+                {% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Couple" %} :</strong>
+                {% if moteur.couple_nm %}{{ moteur.couple_nm }} Nm{% if moteur.couple_tr_min %} {% trans "à" %} {{ moteur.couple_tr_min|milliers }} tr/min{% endif %}
+                {% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Alésage × course" %} :</strong>
+                {% if moteur.alesage_mm or moteur.course_mm %}{{ moteur.alesage_mm|floatformat:"-2"|default:"?" }} × {{ moteur.course_mm|floatformat:"-2"|default:"?" }} mm{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Taux de compression" %} :</strong>
+                {% if moteur.taux_compression %}{{ moteur.taux_compression|floatformat:"-1" }}:1{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Qualité d'huile" %} :</strong>
+                {{ moteur.get_qualite_huile_display|default:"—" }}
+            </p>
+            <p>
+                <strong>{% trans "Quantité d'huile" %} :</strong>
+                {% if moteur.quantite_huile_l %}{{ moteur.quantite_huile_l|floatformat:"-2" }} L{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Intervalle d'entretien" %} :</strong>
+                {% if moteur.intervalle_km_entretien %}{{ moteur.intervalle_km_entretien|milliers }} km{% else %}—{% endif %}
+            </p>
+            {% if moteur.a_courroie %}
+            <p>
+                <strong>{% trans "Remplacement de la courroie de distribution" %} :</strong>
+                {% if moteur.remplacement_courroie_km or moteur.remplacement_courroie_ans %}
+                    {% if moteur.remplacement_courroie_km %}{{ moteur.remplacement_courroie_km|milliers }} km{% endif %}
+                    {% if moteur.remplacement_courroie_km and moteur.remplacement_courroie_ans %} {% trans "ou" %} {% endif %}
+                    {% if moteur.remplacement_courroie_ans %}{% blocktrans count n=moteur.remplacement_courroie_ans %}{{ n }} an{% plural %}{{ n }} ans{% endblocktrans %}{% endif %}
+                    <span class="text-gray-500 text-sm">({% trans "le premier des deux termes atteint" %})</span>
+                {% else %}—{% endif %}
+            </p>
+            {% endif %}
+            <br>
+
+              <p>
+                <strong>{% trans "Remarques" %} :</strong><br>
+                {{ moteur.remarques }}
+            </p>
+        </div>
+
+         <div class="mt-auto w-full">
+            <a href="{% url 'voiture_moteur:modifier_moteur' moteur_id=moteur.id %}" class="block w-full">
+                <button type="button"
+                        class="w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+                    {% trans "Modifier le moteur" %}
+                </button>
+            </a>
+         </div>
+         {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
+        <div class="mt-auto w-full">
+            <a href="{% url 'voiture_moteur:delete_moteur' moteur.id %}"
+               class="block w-full text-center px-4 py-2 rounded font-semibold"
+               style="background-color:#b91c1c; color:white;">
+
+                {% trans "Supprimer le moteur" %}
+            </a>
+        </div>
+        {% endif %}
+        <br>
+    </div>
+
+
+
+    <!-- Liens référentiel : boîtes de vitesses et modèles équipés de ce moteur -->
+    {% trans "Boîtes de vitesses associées" as titre_boites %}
+    {% include "voiture_boite/partials/liens_boites.html" with boites=boites_liees titre=titre_boites %}
+    {% trans "Modèles équipés de ce moteur" as titre_modeles %}
+    {% include "voiture_boite/partials/liens_modeles.html" with modeles=modeles_lies titre=titre_modeles %}
+
+    <!-- Tolérances constructeur de métrologie -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-2">
+            <h2 class="text-lg font-semibold">{% trans "Tolérances constructeur (métrologie)" %}</h2>
+            <div class="flex gap-2">
+                <a href="{% url 'voiture_moteur:tolerances_du_moteur' moteur.id %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+                    {% if tolerance_moteur %}{% blocktrans with code=moteur.code_moteur %}Modifier les tolérances {{ code }}{% endblocktrans %}{% else %}{% blocktrans with code=moteur.code_moteur %}Saisir les tolérances {{ code }}{% endblocktrans %}{% endif %}
+                </a>
+                {% if tolerance_generale %}
+                <a href="{% url 'voiture_moteur:tolerance_modifier' tolerance_generale.pk %}?next={{ request.path|urlencode }}" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 font-semibold">{% blocktrans with m=moteur.motoriste %}Règles générales {{ m }}{% endblocktrans %}</a>
+                {% else %}
+                <a href="{% url 'voiture_moteur:tolerance_ajouter' %}?motoriste={{ moteur.motoriste|urlencode }}&next={{ request.path|urlencode }}" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 font-semibold">{% blocktrans with m=moteur.motoriste %}Règles générales {{ m }}{% endblocktrans %}</a>
+                {% endif %}
+            </div>
+        </div>
+        <p class="text-sm text-gray-600 mb-3">{% trans "Reprises automatiquement à la création d'une métrologie moteur sur un véhicule équipé de ce moteur." %}
+            {% if tolerance_moteur.source %}{% trans "Source" %} : {{ tolerance_moteur.source }}.{% endif %}</p>
+        {% if tolerances %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for titre, lignes in tolerances %}
+            <div>
+                <h3 class="font-semibold mb-1">{{ titre }}</h3>
+                <table class="min-w-full text-sm border-collapse">
+                    {% for l in lignes %}
+                    <tr class="border-b">
+                        <td class="py-1 pr-3">{{ l.libelle }}</td>
+                        <td class="py-1 pr-3 text-right font-mono">{{ l.valeur|floatformat:2 }}{% if "cm³" in l.libelle %} cm³{% else %} mm{% endif %}</td>
+                        <td class="py-1 text-xs text-gray-500">{% if l.origine == "constructeur" %}{% trans "général constructeur" %}{% else %}{{ moteur.code_moteur }}{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="text-gray-500">{% trans "Aucune tolérance constructeur pour ce moteur." %}</p>
+        {% endif %}
+    </div>
+
+    <!-- Historique des interventions -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-4">{% trans "Historique des interventions" %}</h2>
+        <p class="mb-3"><strong>{% trans "Monté sur" %} :</strong> {{ vehicule_actuel|default:_("Aucun véhicule (moteur déposé)") }}</p>
+        {% if interventions %}
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Date" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Intervention" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Technicien" %}</th>
+                <th class="border px-3 py-2"></th>
+            </tr></thead>
+            <tbody>{% for i in interventions %}
+                <tr>
+                    <td class="border px-3 py-2 whitespace-nowrap">{{ i.date|date:"d/m/Y" }}</td>
+                    <td class="border px-3 py-2">{{ i.type }}</td>
+                    <td class="border px-3 py-2">{{ i.vehicule|default:"—" }}</td>
+                    <td class="border px-3 py-2">{{ i.technicien|default:"—" }}</td>
+                    <td class="border px-3 py-2 text-center">{% if i.url %}<a href="{{ i.url }}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Infos" %}</a>{% endif %}</td>
+                </tr>{% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="text-gray-500">{% trans "Aucune intervention enregistrée pour ce moteur." %}</p>
+        {% endif %}
+    </div>
+
+    <!-- Métadonnées -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <h2 class="text-lg font-semibold mb-4">
+            {% trans "Métadonnées" %}
+        </h2>
+
+        <p>
+            <strong>{% trans "Créé le" %} :</strong>
+            {{ moteur.created_at|date:"d/m/Y H:i" }}
+        </p>
+        <p>
+            <strong>{% trans "Mis à jour le" %} :</strong>
+            {{ moteur.updated_at|date:"d/m/Y H:i" }}
+        </p>
+    </div>
+
+
+    <br>
+    <div>
+        <a href="{% url 'voiture_moteur:list' %}"
+           class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+            {% trans "Retour a la liste des moteurs" %}
+        </a>
+    </div>
+</div>
+
+
+{% if request.GET.saved == "1" or request.GET.deleted == "1" %}
+<script>
+    // Enregistre les messages Django pour la page qu'on va recharger
+    const flash = [
+        {% for message in messages %}
+        { text: "{{ message|escapejs }}", tags: "{{ message.tags }}" },
+        {% endfor %}
+    ];
+    sessionStorage.setItem("flashMessages", JSON.stringify(flash));
+    sessionStorage.setItem("reloadAfterBack", "1");
+
+    // Retour immédiat (plus besoin d'attendre 5 s)
+    window.history.go({% if request.GET.deleted == "1" %}-3{% else %}-2{% endif %});
+</script>
+{% endif %}
+
+
+{% endblock %}

@@ -97373,6 +97373,19 @@ msgstr "Η τιμολόγηση της %(s)s αποθηκεύτηκε. Μια ε
 msgid "Abonnement Stripe mis à jour au prorata."
 msgstr "Η συνδρομή Stripe ενημερώθηκε αναλογικά."
 
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:177
+#, python-format
+msgid "Référentiel livré (%(f)s) : %(s)s, valeurs au centième arrondies vers l'intérieur de la plage."
+msgstr "Παρεχόμενα δεδομένα αναφοράς (%(f)s): %(s)s, τιμές στο εκατοστό, στρογγυλεμένες προς το εσωτερικό του εύρους."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:188 maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:99
+msgid "référentiel livré"
+msgstr "παρεχόμενα δεδομένα αναφοράς"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:72
+msgid "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Manetons et tourillons : voir le schéma des sections 1 et 2. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur."
+msgstr "Όλες οι διαστάσεις είναι σε χιλιοστά, με ακρίβεια εκατοστού (π.χ. 82,53). Κύλινδροι: άξονας A = στον άξονα του στροφαλοφόρου, άξονας B = κάθετα. Στροφεία και κουζινέτα βάσης: δείτε το σχέδιο των τομών 1 και 2. Οι αποκλίσεις (οβαλότητα, κωνικότητα, ανοχές) υπολογίζονται αυτόματα και συγκρίνονται με τις ανοχές του κατασκευαστή."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

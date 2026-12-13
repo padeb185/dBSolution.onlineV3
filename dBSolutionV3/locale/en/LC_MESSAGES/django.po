@@ -96922,6 +96922,19 @@ msgstr "Rate for %(s)s saved. A running Stripe subscription keeps its price unti
 msgid "Abonnement Stripe mis à jour au prorata."
 msgstr "Stripe subscription updated with proration."
 
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:177
+#, python-format
+msgid "Référentiel livré (%(f)s) : %(s)s, valeurs au centième arrondies vers l'intérieur de la plage."
+msgstr "Supplied reference data (%(f)s): %(s)s, values to the hundredth rounded towards the inside of the range."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:188 maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:99
+msgid "référentiel livré"
+msgstr "supplied reference data"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:72
+msgid "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Manetons et tourillons : voir le schéma des sections 1 et 2. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur."
+msgstr "All dimensions are in millimetres, to the hundredth (e.g. 82.53). Cylinders: axis A = along the crankshaft axis, axis B = perpendicular. Crankpins and main journals: see the diagram of sections 1 and 2. Deviations (ovality, taper, clearances) are calculated automatically and compared with the manufacturer tolerances."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

@@ -2757,6 +2757,53 @@ COTES = {
     ("Fiat", "FIAT-108-L4-1.0-20ch"): (65.0, 75.0),  # 508 Balilla, 995 cm³
     ("Fiat", "FIAT-108C-L4-1.1-32ch"): (68.0, 75.0),  # 508 C, 1 089 cm³
     ("Lancia", "LANCIA-DILAMBDA-V8-4.0-100ch"): (79.37, 100.0),  # Dilambda, 3 958 cm³
+    # Lot 7 (décembre 2026) – alésages × courses manquants, sourcés
+    ("Renault", "RENAULT-F3R-2.0-145ch"): (82.7, 93.0),           # F3R 2.0, 1 998 cm³ (manuel Renault Mégane I)
+    ("Renault", "FR-F3R-2.0-160ch"): (82.7, 93.0),                # F3R (Formula Renault 2.0)
+    ("Renault", "RENAULT-F7R-2.0-KIT-260ch"): (82.7, 93.0),       # F7R 2.0 16V (Clio Williams / kit car)
+    ("Renault", "RENAULT-F7R-2.0-KIT-300ch"): (82.7, 93.0),
+    ("Renault", "R-RENAULT-F7R-2.0-KIT-260ch"): (82.7, 93.0),
+    ("Nissan", "KR15DDT-163ch"): (84.0, 90.1),                    # VC-Turbo 3 cyl. : course variable 88,9 – 90,1 (maxi retenu)
+    ("Nissan", "KR20DDET-272ch"): (84.0, 90.1),                   # VC-Turbo 2.0 : course variable 88,9 – 90,1 (maxi retenu)
+    ("Infiniti", "VC-Turbo KR20DDET"): (84.0, 90.1),
+    ("Volvo", "B5252S-144ch"): (83.0, 90.0),                      # 5 cyl. 2.5 10V, 2 435 cm³
+    ("Volvo", "B5252S-170ch"): (83.0, 90.0),
+    ("Opel", "D15DT-1.5D-105ch"): (84.0, 90.0),                   # 1.5 Diesel 3 cyl. (PSA DV5 / F15DVC), 1 496 cm³
+    ("Opel", "D15DT-1.5D-122ch"): (84.0, 90.0),
+    ("Alfa Romeo", "MPI-1.8-140ch"): (82.0, 82.7),                # 1.8 Twin Spark 16V, 1 747 cm³
+    ("Citroën", "I3_1.2L_Turbo"): (75.0, 90.5),                   # PureTech EB2DT 1.2, 1 199 cm³
+    ("Honda", "K23-T-243ch"): (86.0, 99.0),                       # K23A1 2.3 turbo, 2 300 cm³
+    ("Chrysler", "I6_3.7L_OHV"): (86.4, 104.8),                   # Slant-6 225, 3 687 cm³
+    ("Ford", "FF-DURATEC-1.6-155ch"): (79.0, 81.4),               # Duratec-16V (Sigma) 1.6, 1 596 cm³ (manuel Ford)
+    ("Ford", "R-FORD-SIGMA-1.6-R2-180ch"): (79.0, 81.4),
+    ("Hyundai", "SIRIUS-1.6-114ch"): (82.3, 75.0),                # Sirius 4G61 1.6, 1 596 cm³
+    # Lot 8 (décembre 2026) – alésages × courses manquants, sourcés
+    ("Renault", "RENAULT-16-1.5-79ch"): (76.0, 81.0),             # Cléon-Alu A1K, 1 470 cm³
+    ("Renault", "R-RENAULT-C1J-1.4T-180ch"): (76.0, 77.0),        # Cléon-Fonte C1J, 1 397 cm³
+    ("Renault", "R-RENAULT-C6J-1.4-130ch"): (76.0, 77.0),         # Cléon-Fonte C6J (culasse hémisphérique)
+    ("Opel", "B15XFT-1.5T-140ch"): (74.0, 86.6),                  # 1.5 Turbo 4 cyl. (Insignia B), 1 490 cm³
+    ("Opel", "B15XFT-1.5T-165ch"): (74.0, 86.6),
+    ("Opel", "Y26SE-2.6V6-195ch"): (83.2, 79.6),                  # GM 54° V6 2.6, 2 597 cm³
+    ("Mazda", "MZR-1.4-80ch"): (74.0, 78.4),                      # MZR ZJ-VE, 1 348 cm³ (vendu « 1.4 »)
+    ("Mazda", "MZR-1.4-84ch"): (74.0, 78.4),
+    ("Nissan", "BR10-71ch"): (71.0, 84.0),                        # BR10DE 3 cyl. (Micra K14), 998 cm³
+    ("Nissan", "VR35DDTT-456ch"): (86.0, 100.2),                  # VR35DDTT V6 (Patrol Y63 / QX80), 3 492 cm³
+    ("Nissan", "ePower-1.5-190ch"): (84.0, 90.1),                 # KR15DDT VC-Turbo (Qashqai e-Power) : course 88,9 – 90,1 (maxi retenu)
+    ("Nissan", "ePower-1.5-204ch"): (84.0, 90.1),                 # KR15DDT (X-Trail e-Power)
+    ("Honda", "LFAE"): (81.0, 96.7),                              # LFA 2.0 i-MMD (Accord Hybrid), 1 993 cm³
+    ("Honda", "ISUZU-1.7TD-100ch"): (79.0, 86.0),                 # Isuzu 4EE1 1.7 CTDi (Civic VII), 1 686 cm³
+    ("Ford", "D-1.8-60ch"): (82.5, 82.0),                         # Endura-DE 1.8 D, 1 753 cm³ (manuel Ford)
+    # Lot 9 (décembre 2026) – alésages × courses manquants, sourcés
+    ("SsangYong", "D22DTR-2.2-178ch"): (86.2, 92.4),              # D22DTR 2.2 XDi, 2 157 cm³
+    ("SsangYong", "D22DTR-2.2-181ch"): (86.2, 92.4),
+    ("SsangYong", "D22DTR-2.2-202ch"): (86.2, 92.4),
+    ("SsangYong", "Korando-2.2D"): (86.2, 92.4),                  # D22DTF 2.2 e-XDi (Korando C), 2 157 cm³
+    ("SsangYong", "G15GDI-1.5T-163ch"): (76.0, 82.5),             # G15DTF (mStallion 1.5 T-GDI), 1 497 cm³
+    ("Tata", "REVOTORQ-1.05D-70ch"): (75.0, 79.0),                # Revotorq 1.05 3 cyl., 1 047 cm³ (fiche Tata Tigor)
+    ("Daewoo", "S-TEC_1.0"): (68.5, 67.5),                        # S-TEC B10S 4 cyl. (Matiz 1.0), 995 cm³
+    ("Isuzu", "G161W-90ch"): (82.0, 75.7),                        # G161W DOHC 1.6 (Bellett GT-R / 117 coupé), 1 599 cm³
+    ("Isuzu", "G161W-95ch"): (82.0, 75.7),
+    ("Isuzu", "G161W-120ch"): (82.0, 75.7),
 }
 
 

@@ -97418,6 +97418,19 @@ msgstr "Tarif von %(s)s gespeichert. Ein laufendes Stripe-Abonnement behält sei
 msgid "Abonnement Stripe mis à jour au prorata."
 msgstr "Stripe-Abonnement anteilig aktualisiert."
 
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:177
+#, python-format
+msgid "Référentiel livré (%(f)s) : %(s)s, valeurs au centième arrondies vers l'intérieur de la plage."
+msgstr "Mitgelieferte Referenzdaten (%(f)s): %(s)s, Werte auf das Hundertstel zur Innenseite des Bereichs gerundet."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:188 maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:99
+msgid "référentiel livré"
+msgstr "mitgelieferte Referenzdaten"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:72
+msgid "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Manetons et tourillons : voir le schéma des sections 1 et 2. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur."
+msgstr "Alle Maße in Millimetern, auf das Hundertstel (z. B. 82,53). Zylinder: Achse A = in Richtung der Kurbelwelle, Achse B = senkrecht dazu. Hubzapfen und Hauptlagerzapfen: siehe Skizze der Abschnitte 1 und 2. Die Abweichungen (Unrundheit, Konizität, Spiele) werden automatisch berechnet und mit den Herstellertoleranzen verglichen."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

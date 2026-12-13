@@ -97291,6 +97291,19 @@ msgstr "Tariffa di %(s)s salvata. Un abbonamento Stripe in corso mantiene il suo
 msgid "Abonnement Stripe mis à jour au prorata."
 msgstr "Abbonamento Stripe aggiornato pro rata."
 
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:177
+#, python-format
+msgid "Référentiel livré (%(f)s) : %(s)s, valeurs au centième arrondies vers l'intérieur de la plage."
+msgstr "Riferimento fornito (%(f)s): %(s)s, valori al centesimo arrotondati verso l'interno dell'intervallo."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:188 maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:99
+msgid "référentiel livré"
+msgstr "riferimento fornito"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_form.html:72
+msgid "Toutes les cotes sont en millimètres, au centième (ex. 82,53). Chemises : axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Manetons et tourillons : voir le schéma des sections 1 et 2. Les écarts (ovalisation, conicité, jeux) sont calculés automatiquement et comparés aux tolérances constructeur."
+msgstr "Tutte le quote sono in millimetri, al centesimo (es. 82,53). Cilindri: asse A = nell'asse dell'albero motore, asse B = perpendicolare. Perni di biella e di banco: vedere lo schema delle sezioni 1 e 2. Gli scostamenti (ovalizzazione, conicità, giochi) sono calcolati automaticamente e confrontati con le tolleranze del costruttore."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

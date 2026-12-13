@@ -173,7 +173,8 @@
             </div>
         </div>
         <p class="text-sm text-gray-600 mb-3">{% trans "Reprises automatiquement à la création d'une métrologie moteur sur un véhicule équipé de ce moteur." %}
-            {% if tolerance_moteur.source %}{% trans "Source" %} : {{ tolerance_moteur.source }}.{% endif %}</p>
+            {% if tolerance_moteur.source %}{% trans "Source" %} : {{ tolerance_moteur.source }}.{% endif %}
+            {% if tolerance_livree %}{% blocktrans with f=tolerance_livree.famille s=tolerance_livree.source %}Référentiel livré ({{ f }}) : {{ s }}, valeurs au centième arrondies vers l'intérieur de la plage.{% endblocktrans %}{% endif %}</p>
         {% if tolerances %}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             {% for titre, lignes in tolerances %}
@@ -184,7 +185,7 @@
                     <tr class="border-b">
                         <td class="py-1 pr-3">{{ l.libelle }}</td>
                         <td class="py-1 pr-3 text-right font-mono">{{ l.valeur|floatformat:2 }}{% if "cm³" in l.libelle %} cm³{% else %} mm{% endif %}</td>
-                        <td class="py-1 text-xs text-gray-500">{% if l.origine == "constructeur" %}{% trans "général constructeur" %}{% else %}{{ moteur.code_moteur }}{% endif %}</td>
+                        <td class="py-1 text-xs text-gray-500">{% if l.origine == "constructeur" %}{% trans "général constructeur" %}{% elif l.origine == "referentiel" %}{% trans "référentiel livré" %}{% else %}{{ moteur.code_moteur }}{% endif %}</td>
                     </tr>
                     {% endfor %}
                 </table>
