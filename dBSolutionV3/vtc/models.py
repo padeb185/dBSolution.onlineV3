@@ -38,6 +38,19 @@ class ExploitantVTC(models.Model):
                                 help_text=_("Ex. : ministère, préfecture, région, commune, Kiwa…"))
     date_inscription = models.DateField(_("Date d'inscription"), null=True, blank=True)
     date_expiration = models.DateField(_("Date d'expiration / de renouvellement"), null=True, blank=True)
+    # --- Fiscalité (rapport « imposition et rentabilité ») ---
+    region = models.CharField(_("Région de l'autorisation (Belgique)"), max_length=10, blank=True,
+                              choices=[("BXL", _("Région de Bruxelles-Capitale")), ("WAL", _("Région wallonne")),
+                                       ("VLA", _("Région flamande"))])
+    taxe_vehicule = models.DecimalField(
+        _("Taxe VTC annuelle par véhicule"), max_digits=8, decimal_places=2, null=True, blank=True,
+        help_text=_("Montant de votre avertissement-extrait de rôle. Vide : montant connu pour la région, s'il existe."))
+    taux_reduit = models.BooleanField(
+        _("Taux réduit de l'impôt des sociétés applicable"), default=True,
+        help_text=_("Belgique : 20 % sur 100 000 € si les conditions PME sont remplies (rémunération du dirigeant…) ; "
+                    "France : 15 % sur 42 500 €."))
+    hebesatz = models.PositiveSmallIntegerField(_("Taux communal de la taxe professionnelle (Hebesatz, %)"), null=True,
+                                                blank=True, help_text=_("Allemagne : au moins 200 %."))
     remarques = models.TextField(_("Remarques"), blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 

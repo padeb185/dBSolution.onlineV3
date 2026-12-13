@@ -466,6 +466,30 @@ def releve_supprimer(request, pk):
 # ------------------------------------------------------------------
 # Rapport et rentabilité
 # ------------------------------------------------------------------
+def _fiscalite(request, societe, vehicules, annee):
+    """Imposition et rentabilité par période (jour, mois, année, depuis le début)."""
+    from . import fiscalite
+    pays = _pays(request)
+    exploitant = ExploitantVTC.objects.filter(societe=societe).first()
+    tous = list(_releves(societe))
+    annees = sorted({r.date_debut.year for r in tous} | {annee})
+    try:
+        syntheses = {a: fiscalite.synthese_annee(societe, pays, exploitant, vehicules, tous, a) for a in annees}
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception("Fiscalité VTC")
+        return {"fiscalite_erreur": True}
+    courante = syntheses[annee]
+    return {
+        "fisc": courante,
+        "periodes": fiscalite.tableau_periodes(courante, [syntheses[a] for a in annees if a <= annee]),
+        "exploitant": exploitant,
+        "pays_fiscal": pays,
+        "taxe_bxl_annee": fiscalite.TAXE_TAXIS_BXL_ANNEE,
+        "est_independant": getattr(societe, "est_independant", False),
+    }
+
+
 @admin_vtc
 def rapport(request):
     societe = request.user.societe
@@ -474,7 +498,9 @@ def rapport(request):
     vehicules = list(_vehicules(societe))
     tous = list(_releves(societe).filter(vehicule__isnull=False))
     rentabilite = [calculs.rentabilite_vehicule(v, [r for r in tous if r.vehicule_id == v.pk]) for v in vehicules]
+    fisc = _fiscalite(request, societe, vehicules, annee)
     return render(request, "vtc/rapport.html", {
+        **fisc,
         "annee": annee, "annees": _annees(societe), "total": calculs.totaux(liste),
         "par_mois": calculs.par_mois(liste),
         "par_chauffeur": calculs.regrouper(sorted(liste, key=lambda r: str(r.chauffeur)),

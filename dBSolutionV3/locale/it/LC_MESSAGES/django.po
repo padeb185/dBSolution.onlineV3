@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 14:33-0600\n"
+"POT-Creation-Date: 2026-12-13 14:47-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -97,7 +97,7 @@ msgid "Note de débit"
 msgstr "Nota di debito"
 
 #: achat_mds/documents.py:27 achat_mds/forms.py:38 facture/models.py:123
-#: outillage/forms.py:29 vtc/forms.py:135 vtc/models.py:158
+#: outillage/forms.py:29 vtc/forms.py:143 vtc/models.py:171
 msgid "Type de document"
 msgstr "Tipo di documento"
 
@@ -376,7 +376,7 @@ msgstr "Ricevimento a magazzino"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/form.html:99
 #: voiture/voiture_jantes/forms.py:32
 #: voiture/voiture_jantes/templates/voiture_jantes/detail.html:73
-#: vtc/templates/vtc/rapport.html:34
+#: vtc/templates/vtc/rapport.html:35
 msgid "Achat"
 msgstr "Acquisto"
 
@@ -1271,7 +1271,7 @@ msgstr ""
 #: voiture/voiture_remorque/models.py:46
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_detail.html:38
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_list.html:50
-#: vtc/models.py:134 vtc/templates/vtc/plateformes.html:12
+#: vtc/models.py:147 vtc/templates/vtc/plateformes.html:12
 msgid "Type"
 msgstr "Tipo"
 
@@ -5384,11 +5384,11 @@ msgstr "Utente"
 #: voiture/voiture_vente/templates/voiture_vente/choisir_vehicule.html:21
 #: voiture/voiture_vente/templates/voiture_vente/liste.html:44
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:98
-#: vtc/models.py:108 vtc/models.py:157 vtc/models.py:220
-#: vtc/reglementation.py:24 vtc/templates/vtc/document_form.html:32
-#: vtc/templates/vtc/rapport.html:16 vtc/templates/vtc/rapport.html:23
-#: vtc/templates/vtc/releves.html:12 vtc/templates/vtc/releves.html:31
-#: vtc/templates/vtc/vehicule_detail.html:6
+#: vtc/models.py:121 vtc/models.py:170 vtc/models.py:233
+#: vtc/reglementation.py:24 vtc/templates/vtc/_fiscalite.html:53
+#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:17
+#: vtc/templates/vtc/rapport.html:24 vtc/templates/vtc/releves.html:12
+#: vtc/templates/vtc/releves.html:31 vtc/templates/vtc/vehicule_detail.html:6
 #: vtc/templates/vtc/vehicules.html:11
 msgid "Véhicule"
 msgstr "Veicolo"
@@ -6316,7 +6316,7 @@ msgstr "Importo senza IVA"
 #: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html:39
 #: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html:56
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:32
-#: vtc/models.py:228
+#: vtc/models.py:241
 msgid "TVA"
 msgstr "IVA"
 
@@ -6769,8 +6769,8 @@ msgstr "IVA"
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_detail.html:58
 #: voiture/voiture_vente/models.py:152
 #: voiture/voiture_vente/templates/voiture_vente/detail.html:167
-#: vtc/admin.py:93 vtc/models.py:41 vtc/models.py:85 vtc/models.py:113
-#: vtc/models.py:166 vtc/models.py:238
+#: vtc/admin.py:93 vtc/models.py:54 vtc/models.py:98 vtc/models.py:126
+#: vtc/models.py:179 vtc/models.py:251
 msgid "Remarques"
 msgstr "Osservazioni"
 
@@ -7099,7 +7099,7 @@ msgstr "Dettagli del rifornimento di AdBlue:"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_seuil.html:24
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/rapport/rapport.html:44
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/rapport/rapport.html:290
-#: vtc/models.py:226
+#: vtc/models.py:239
 msgid "Kilomètres"
 msgstr "Chilometri"
 
@@ -7559,7 +7559,7 @@ msgstr "IVA totale"
 #: recharge/templates/recharge/electricite_stat.html:124
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_seuil.html:32
 #: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html:286
-#: vtc/templates/vtc/rapport.html:13
+#: vtc/templates/vtc/_fiscalite.html:13 vtc/templates/vtc/rapport.html:14
 msgid "Par mois"
 msgstr "Per mese"
 
@@ -7707,6 +7707,7 @@ msgstr "Per anno"
 #: voiture/voiture_remorque/models.py:42
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_detail.html:32
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:58
+#: vtc/templates/vtc/_fiscalite.html:14 vtc/templates/vtc/_fiscalite.html:33
 #: vtc/templates/vtc/rapport.html:8 vtc/templates/vtc/releves.html:8
 msgid "Année"
 msgstr "Anno"
@@ -9716,7 +9717,7 @@ msgstr "Via"
 #: maintenance/maintenance_externe/templates/maintenance_externe/carrosserie_detail.html:30
 #: maintenance/maintenance_externe/templates/maintenance_externe/carrosserie_detail.html:39
 #: utilisateurs/forms.py:109 utilisateurs/forms_tenants.py:110
-#: vtc/models.py:161 vtc/templates/vtc/_documents_table.html:6
+#: vtc/models.py:174 vtc/templates/vtc/_documents_table.html:6
 msgid "Numéro"
 msgstr "Numero"
 
@@ -13469,7 +13470,7 @@ msgstr "ID Peppol"
 #: utilisateurs/templates/utilisateurs/mon_compte.html:88
 #: voiture/voiture_vente/forms.py:58 voiture/voiture_vente/forms.py:75
 #: voiture/voiture_vente/templates/voiture_vente/detail.html:69
-#: vtc/models.py:70 vtc/templates/vtc/_chauffeur_corps.html:5
+#: vtc/models.py:83 vtc/templates/vtc/_chauffeur_corps.html:5
 #: vtc/templates/vtc/chauffeurs.html:12
 msgid "Téléphone"
 msgstr "Telefono"
@@ -14346,7 +14347,7 @@ msgstr "Scaduta"
 #: particulier/models.py:224 piece/models.py:196
 #: voiture/voiture_location/models.py:1306
 #: voiture/voiture_location/templates/voiture_location/interdictions_liste.html:52
-#: vtc/models.py:138
+#: vtc/models.py:151
 msgid "Active"
 msgstr "Attiva"
 
@@ -14822,7 +14823,7 @@ msgstr "Partita IVA"
 #: societe/modules.py:48 theme/templates/dashboard.html:592
 #: utilisateurs/libelles_journal.py:18
 #: voiture/voiture_exemplaire/rentabilite.py:240
-#: voiture/voiture_location/models.py:1080 vtc/templates/vtc/rapport.html:29
+#: voiture/voiture_location/models.py:1080 vtc/templates/vtc/rapport.html:30
 msgid "Carrosserie"
 msgstr "Carrozzeria"
 
@@ -14859,8 +14860,8 @@ msgstr "Dettagli della carrozzeria:"
 #: utilisateurs/templates/utilisateurs/mon_compte.html:83
 #: utilisateurs/templates/utilisateurs/paie/paie_pdf.html:69
 #: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html:124
-#: voiture/voiture_pneus/templates/voiture_pneus/list.html:83 vtc/models.py:68
-#: vtc/models.py:133
+#: voiture/voiture_pneus/templates/voiture_pneus/list.html:83 vtc/models.py:81
+#: vtc/models.py:146
 msgid "Nom"
 msgstr "Nome"
 
@@ -15013,7 +15014,7 @@ msgstr "La carrozzeria « %(nom)s » è stata eliminata correttamente."
 #: utilisateurs/forms.py:153 utilisateurs/forms.py:714
 #: utilisateurs/forms_tenants.py:116
 #: utilisateurs/templates/utilisateurs/liste_utilisateurs.html:16
-#: vtc/models.py:69
+#: vtc/models.py:82
 msgid "Prénom"
 msgstr "Cognome"
 
@@ -16840,7 +16841,7 @@ msgstr ""
 #: piece/piece_fluides/forms.py:62
 #: piece/piece_fluides/templates/piece_fluides/piece_fluide_list.html:58
 #: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html:137
-#: vtc/models.py:84 vtc/models.py:112
+#: vtc/models.py:97 vtc/models.py:125
 msgid "Actif"
 msgstr "Attivo"
 
@@ -19615,7 +19616,7 @@ msgstr "Tutti i noleggi eseguiti sono fatturati."
 #: fuel/templates/fuel/totaux/energie_totaux_pdf.html:192
 #: utilisateurs/templates/utilisateurs/paie/_ecritures.html:7
 #: utilisateurs/templates/utilisateurs/paie/paie_comptabilite.html:250
-#: vtc/models.py:159
+#: vtc/models.py:172
 msgid "Intitulé"
 msgstr "Descrizione"
 
@@ -21583,7 +21584,7 @@ msgstr "Elimina versamento"
 msgid "Source"
 msgstr "Fonte"
 
-#: compta/views_import.py:100 vtc/forms.py:164
+#: compta/views_import.py:100 vtc/forms.py:172
 msgid "Fichier trop volumineux (10 Mo maximum)."
 msgstr "File troppo grande (massimo 10 MB)."
 
@@ -22069,7 +22070,7 @@ msgstr "Cinghia di distribuzione"
 #: voiture/voiture_location/models.py:1611 voiture/voiture_pneus/models.py:318
 #: voiture/voiture_pneus/templates/voiture_pneus/delete_pneus.html:50
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_detail.html:45
-#: vtc/templates/vtc/rapport.html:27
+#: vtc/templates/vtc/rapport.html:28
 msgid "Pneus"
 msgstr "Pneumatici"
 
@@ -25780,7 +25781,7 @@ msgstr "IVA da versare e da recuperare"
 #: voiture/voiture_location/templates/voiture_location/location_list.html:76
 #: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html:62
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html:56
-#: vtc/models.py:223
+#: vtc/models.py:236
 msgid "Du"
 msgstr "Dal"
 
@@ -27366,7 +27367,7 @@ msgid "Titulaire / conducteur"
 msgstr "Titolare / conducente"
 
 #: fuel/models.py:500 fuel/templates/fuel/cartes/detail.html:31
-#: particulier/models.py:218 vtc/models.py:164
+#: particulier/models.py:218 vtc/models.py:177
 msgid "Date d'expiration"
 msgstr "Data di scadenza"
 
@@ -27413,7 +27414,7 @@ msgstr "Senza carta"
 #: piece/templates/piece/stock/mouvements.html:17
 #: voiture/voiture_location/models.py:1297
 #: voiture/voiture_location/templates/voiture_location/location_list.html:80
-#: vtc/models.py:224
+#: vtc/models.py:237
 msgid "Au"
 msgstr "Al"
 
@@ -27528,7 +27529,7 @@ msgstr "Energia"
 #: fuel/templates/fuel/totaux/energie_totaux_pdf.html:176
 #: fuel/views_cartes.py:182
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:25
-#: vtc/templates/vtc/rapport.html:16
+#: vtc/templates/vtc/rapport.html:17
 msgid "Par véhicule"
 msgstr "Per veicolo"
 
@@ -28511,7 +28512,7 @@ msgstr "Per stazione"
 msgid "Choisissez le type de dépense."
 msgstr "Scegliere il tipo di spesa."
 
-#: fuel/views_cartes.py:213 vtc/forms.py:178
+#: fuel/views_cartes.py:213 vtc/forms.py:186
 msgid "Choisissez le véhicule."
 msgstr "Scegliere il veicolo."
 
@@ -28651,7 +28652,7 @@ msgstr "Formato schema:identificativo, es. 0208:0123456789"
 #: particulier/admin_web.py:286 particulier/models.py:549
 #: stats_fournisseurs/templates/stats_fournisseurs/statistiques_pdf.html:280
 #: utilisateurs/forms.py:715
-#: utilisateurs/templates/utilisateurs/mon_compte.html:86 vtc/models.py:71
+#: utilisateurs/templates/utilisateurs/mon_compte.html:86 vtc/models.py:84
 #: vtc/templates/vtc/_chauffeur_corps.html:6
 msgid "E-mail"
 msgstr "Email"
@@ -49433,7 +49434,7 @@ msgstr "Geometria da corsa eliminata con successo."
 #: particulier/models.py:348 utilisateurs/libelles_journal.py:63
 #: voiture/voiture_exemplaire/cout_km.py:22
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:33
-#: vtc/templates/vtc/rapport.html:26
+#: vtc/templates/vtc/rapport.html:27
 msgid "Entretien"
 msgstr "Manutenzione"
 
@@ -75420,7 +75421,7 @@ msgstr "Opzione di acquisto esercitata"
 
 #: particulier/calculs.py:316 particulier/simulateur.py:365
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:32
-#: vtc/templates/vtc/rapport.html:25
+#: vtc/templates/vtc/rapport.html:26
 msgid "Carburant / énergie"
 msgstr "Carburante / energia"
 
@@ -76718,7 +76719,7 @@ msgstr "Token FCM"
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
 #: particulier/models.py:580 particulier/models.py:1221
-#: vtc/templates/vtc/rapport.html:15 vtc/templates/vtc/releves.html:11
+#: vtc/templates/vtc/rapport.html:16 vtc/templates/vtc/releves.html:11
 #: vtc/templates/vtc/releves.html:30
 msgid "Plateforme"
 msgstr "Piattaforma"
@@ -77500,7 +77501,7 @@ msgstr "Danno di noleggio"
 msgid "Dommages de location"
 msgstr "Danni di noleggio"
 
-#: particulier/models.py:1209 vtc/models.py:130 vtc/views.py:384
+#: particulier/models.py:1209 vtc/models.py:143 vtc/views.py:384
 msgid "Clients directs"
 msgstr "Clienti diretti"
 
@@ -77512,7 +77513,7 @@ msgstr "Altra piattaforma"
 msgid "Vide : une seule journée."
 msgstr "Vuoto: un solo giorno."
 
-#: particulier/models.py:1225 vtc/models.py:225
+#: particulier/models.py:1225 vtc/models.py:238
 msgid "Nombre de courses"
 msgstr "Numero di corse"
 
@@ -84752,7 +84753,7 @@ msgstr "Instructor externo"
 msgid "Comptable"
 msgstr "Contable"
 
-#: utilisateurs/models.py:106 utilisateurs/views.py:412 vtc/models.py:90
+#: utilisateurs/models.py:106 utilisateurs/views.py:412 vtc/models.py:103
 msgid "Chauffeur VTC"
 msgstr "Autista NCC"
 
@@ -91560,7 +91561,7 @@ msgid "Multi-disque"
 msgstr "Multidisco"
 
 #: voiture/voiture_embrayage/models.py:15
-#: voiture/voiture_embrayage/models.py:46 vtc/templates/vtc/rapport.html:28
+#: voiture/voiture_embrayage/models.py:46 vtc/templates/vtc/rapport.html:29
 msgid "Mécanique"
 msgstr "Meccanico"
 
@@ -93426,6 +93427,7 @@ msgid "Revenus réels moyens (locations)"
 msgstr "Ricavi reali medi (noleggi)"
 
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_seuil.html:30
+#: vtc/templates/vtc/_fiscalite.html:11
 msgid "Par jour travaillé"
 msgstr "Per giorno lavorato"
 
@@ -93635,7 +93637,7 @@ msgid "Valeur nette au 31/12"
 msgstr "Valore netto al 31/12"
 
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html:181
-#: vtc/templates/vtc/rapport.html:35
+#: vtc/templates/vtc/rapport.html:36
 msgid "Revente"
 msgstr "Rivendita"
 
@@ -102096,7 +102098,7 @@ msgid "Revenus des locations"
 msgstr "Ricavi da noleggio"
 
 #: voiture/voiture_vente/templates/voiture_vente/detail.html:115
-#: vtc/templates/vtc/rapport.html:36
+#: vtc/templates/vtc/rapport.html:37
 msgid "Résultat global"
 msgstr "Risultato globale"
 
@@ -102442,7 +102444,7 @@ msgstr "Documenti dell'autista"
 msgid "Documents du véhicule"
 msgstr "Documenti del veicolo"
 
-#: vtc/admin.py:91 vtc/models.py:74
+#: vtc/admin.py:91 vtc/models.py:87
 msgid "Rémunération / redevance"
 msgstr "Retribuzione / canone"
 
@@ -102467,55 +102469,108 @@ msgstr "%(n)s rendiconto/i ricalcolato/i."
 msgid "VTC (transport de personnes avec chauffeur)"
 msgstr "NCC (trasporto di persone con conducente)"
 
-#: vtc/forms.py:61
+#: vtc/fiscalite.py:184
+msgid "Cotisations sociales (frais de gestion compris)"
+msgstr "Contributi sociali (spese di gestione comprese)"
+
+#: vtc/fiscalite.py:185
+msgid "Impôt des personnes physiques et taxe communale (après bonification)"
+msgstr "IRPF e addizionale comunale (dopo il bonifico)"
+
+#: vtc/fiscalite.py:189
+msgid "Impôt des sociétés (20 % jusqu'à 100 000 €, puis 25 %)"
+msgstr "Imposta sulle società (20 % fino a 100 000 €, poi 25 %)"
+
+#: vtc/fiscalite.py:190
+msgid "Impôt des sociétés (25 %)"
+msgstr "Imposta sulle società (25 %)"
+
+#: vtc/fiscalite.py:192
+msgid "Impôt sur les sociétés (15 % jusqu'à 42 500 €, puis 25 %)"
+msgstr "Imposta sulle società (15 % fino a 42 500 €, poi 25 %)"
+
+#: vtc/fiscalite.py:193
+msgid "Impôt sur les sociétés (25 %)"
+msgstr "Imposta sulle società (25 %)"
+
+#: vtc/fiscalite.py:196
+msgid "Vennootschapsbelasting"
+msgstr "Imposta sulle società (vennootschapsbelasting)"
+
+#: vtc/fiscalite.py:200
+msgid "Impôt sur le revenu des collectivités"
+msgstr "Imposta sul reddito delle collettività (IRC)"
+
+#: vtc/fiscalite.py:201
+msgid "Fonds pour l'emploi"
+msgstr "Contributo al fondo per l'occupazione"
+
+#: vtc/fiscalite.py:201
+msgid "Impôt commercial communal"
+msgstr "Imposta commerciale comunale (ICC)"
+
+#: vtc/fiscalite.py:204
+msgid "Körperschaftsteuer (15 %)"
+msgstr "Körperschaftsteuer (imposta sulle società, 15 %)"
+
+#: vtc/fiscalite.py:204
+msgid "Solidaritätszuschlag (5,5 %)"
+msgstr "Solidaritätszuschlag (contributo di solidarietà, 5,5 %)"
+
+#: vtc/fiscalite.py:206
+#, python-format
+msgid "Gewerbesteuer (3,5 %% × Hebesatz %(h)s %%)"
+msgstr "Gewerbesteuer (imposta sulle attività, 3,5 %% × Hebesatz %(h)s %%)"
+
+#: vtc/forms.py:69
 msgid "Aucun (pas d'accès au logiciel)"
 msgstr "Nessuno (nessun accesso al software)"
 
-#: vtc/forms.py:71
+#: vtc/forms.py:79
 msgid "Indiquez le pourcentage de la redevance."
 msgstr "Indicate la percentuale del canone."
 
-#: vtc/forms.py:73
+#: vtc/forms.py:81
 msgid "Indiquez le montant de la redevance."
 msgstr "Indicate l'importo del canone."
 
-#: vtc/forms.py:76 vtc/forms.py:130
+#: vtc/forms.py:84 vtc/forms.py:138
 msgid "Le taux doit être compris entre 0 et 100 %."
 msgstr "La percentuale deve essere compresa tra 0 e 100 %."
 
-#: vtc/forms.py:124
+#: vtc/forms.py:132
 msgid "Cette plateforme existe déjà."
 msgstr "Questa piattaforma esiste già."
 
-#: vtc/forms.py:162
+#: vtc/forms.py:170
 msgid "Formats acceptés : PDF, JPG, PNG."
 msgstr "Formati accettati: PDF, JPG, PNG."
 
-#: vtc/forms.py:174
+#: vtc/forms.py:182
 msgid "Choisissez le chauffeur."
 msgstr "Scegliete l'autista."
 
-#: vtc/forms.py:183
+#: vtc/forms.py:191
 msgid "Indiquez l'intitulé du document."
 msgstr "Indicate il titolo del documento."
 
-#: vtc/forms.py:187
+#: vtc/forms.py:195
 msgid "Ce type de document ne concerne pas cette cible."
 msgstr "Questo tipo di documento non riguarda questo destinatario."
 
-#: vtc/forms.py:190
+#: vtc/forms.py:198
 msgid "La date d'expiration précède la date de délivrance."
 msgstr "La data di scadenza precede la data di rilascio."
 
-#: vtc/forms.py:214
+#: vtc/forms.py:222
 msgid "Vide : calculée avec la commission habituelle de la plateforme."
 msgstr "Vuoto: calcolata con la commissione abituale della piattaforma."
 
-#: vtc/forms.py:221
+#: vtc/forms.py:229
 msgid "La date de fin précède la date de début."
 msgstr "La data di fine precede la data di inizio."
 
-#: vtc/forms.py:234
+#: vtc/forms.py:242
 msgid "Montant négatif interdit."
 msgstr "Importo negativo non consentito."
 
@@ -102539,40 +102594,89 @@ msgstr "Data di iscrizione"
 msgid "Date d'expiration / de renouvellement"
 msgstr "Data di scadenza / di rinnovo"
 
-#: vtc/models.py:45 vtc/templates/vtc/exploitant.html:3
+#: vtc/models.py:42
+msgid "Région de l'autorisation (Belgique)"
+msgstr "Regione dell'autorizzazione (Belgio)"
+
+#: vtc/models.py:43
+msgid "Région de Bruxelles-Capitale"
+msgstr "Regione di Bruxelles-Capitale"
+
+#: vtc/models.py:43
+msgid "Région wallonne"
+msgstr "Regione vallona"
+
+#: vtc/models.py:44
+msgid "Région flamande"
+msgstr "Regione fiamminga"
+
+#: vtc/models.py:46
+msgid "Taxe VTC annuelle par véhicule"
+msgstr "Tassa annuale per veicolo (NCC)"
+
+#: vtc/models.py:47
+msgid ""
+"Montant de votre avertissement-extrait de rôle. Vide : montant connu pour la"
+" région, s'il existe."
+msgstr ""
+"Importo del vostro avviso di accertamento. Vuoto: importo noto per la "
+"regione, se esiste."
+
+#: vtc/models.py:49
+msgid "Taux réduit de l'impôt des sociétés applicable"
+msgstr "Aliquota ridotta dell'imposta sulle società applicabile"
+
+#: vtc/models.py:50
+#, no-python-format
+msgid ""
+"Belgique : 20 % sur 100 000 € si les conditions PME sont remplies "
+"(rémunération du dirigeant…) ; France : 15 % sur 42 500 €."
+msgstr ""
+"Belgio: 20 % su 100 000 € se sono soddisfatte le condizioni PMI "
+"(retribuzione del dirigente…); Francia: 15 % su 42 500 €."
+
+#: vtc/models.py:52
+msgid "Taux communal de la taxe professionnelle (Hebesatz, %)"
+msgstr "Moltiplicatore comunale dell'imposta sulle attività (Hebesatz, %)"
+
+#: vtc/models.py:53
+msgid "Allemagne : au moins 200 %."
+msgstr "Germania: almeno 200 %."
+
+#: vtc/models.py:58 vtc/templates/vtc/exploitant.html:3
 msgid "Exploitant VTC"
 msgstr "Esercente NCC"
 
-#: vtc/models.py:46
+#: vtc/models.py:59
 msgid "Exploitants VTC"
 msgstr "Esercenti NCC"
 
-#: vtc/models.py:54
+#: vtc/models.py:67
 msgid "Salarié : le chiffre d'affaires revient à la société"
 msgstr "Dipendente: il fatturato spetta alla società"
 
-#: vtc/models.py:55
+#: vtc/models.py:68
 #, no-python-format
 msgid "Redevance en % du net des courses"
 msgstr "Canone in % del netto delle corse"
 
-#: vtc/models.py:56
+#: vtc/models.py:69
 msgid "Redevance fixe (location du véhicule)"
 msgstr "Canone fisso (noleggio del veicolo)"
 
-#: vtc/models.py:59
+#: vtc/models.py:72
 msgid "par semaine"
 msgstr "a settimana"
 
-#: vtc/models.py:60
+#: vtc/models.py:73
 msgid "par mois"
 msgstr "al mese"
 
-#: vtc/models.py:66
+#: vtc/models.py:79
 msgid "Compte utilisateur"
 msgstr "Account utente"
 
-#: vtc/models.py:67
+#: vtc/models.py:80
 msgid ""
 "Compte avec lequel le chauffeur consulte ses documents et ses courses (« Mon"
 " espace VTC »)."
@@ -102580,73 +102684,73 @@ msgstr ""
 "Account con cui l'autista consulta i propri documenti e le corse («La mia "
 "area NCC»)."
 
-#: vtc/models.py:72
+#: vtc/models.py:85
 msgid "Date d'entrée"
 msgstr "Data di ingresso"
 
-#: vtc/models.py:73
+#: vtc/models.py:86
 msgid "Date de sortie"
 msgstr "Data di uscita"
 
-#: vtc/models.py:76
+#: vtc/models.py:89
 msgid "Taux de redevance (%)"
 msgstr "Percentuale del canone (%)"
 
-#: vtc/models.py:77
+#: vtc/models.py:90
 msgid "Pourcentage du net des courses reversé à la société."
 msgstr "Percentuale del netto delle corse versata alla società."
 
-#: vtc/models.py:78
+#: vtc/models.py:91
 msgid "Montant de la redevance fixe (HT)"
 msgstr "Importo del canone fisso (IVA escl.)"
 
-#: vtc/models.py:80
+#: vtc/models.py:93
 msgid "Périodicité de la redevance"
 msgstr "Periodicità del canone"
 
-#: vtc/models.py:83 vtc/templates/vtc/_chauffeur_corps.html:8
+#: vtc/models.py:96 vtc/templates/vtc/_chauffeur_corps.html:8
 #: vtc/templates/vtc/chauffeurs.html:14
 msgid "Véhicule habituel"
 msgstr "Veicolo abituale"
 
-#: vtc/models.py:91 vtc/templates/vtc/chauffeurs.html:3
+#: vtc/models.py:104 vtc/templates/vtc/chauffeurs.html:3
 msgid "Chauffeurs VTC"
 msgstr "Autisti NCC"
 
-#: vtc/models.py:109 vtc/templates/vtc/vehicule_detail.html:16
+#: vtc/models.py:122 vtc/templates/vtc/vehicule_detail.html:16
 msgid "En service VTC depuis"
 msgstr "In servizio NCC dal"
 
-#: vtc/models.py:110
+#: vtc/models.py:123
 msgid "Retiré du service VTC le"
 msgstr "Ritirato dal servizio NCC il"
 
-#: vtc/models.py:111 vtc/templates/vtc/vehicule_detail.html:15
+#: vtc/models.py:124 vtc/templates/vtc/vehicule_detail.html:15
 #: vtc/templates/vtc/vehicules.html:12
 msgid "N° de licence / vignette"
 msgstr "N. di licenza / contrassegno"
 
-#: vtc/models.py:117
+#: vtc/models.py:130
 msgid "Véhicule VTC"
 msgstr "Veicolo NCC"
 
-#: vtc/models.py:118 vtc/templates/vtc/vehicules.html:3
+#: vtc/models.py:131 vtc/templates/vtc/vehicules.html:3
 msgid "Véhicules VTC"
 msgstr "Veicoli NCC"
 
-#: vtc/models.py:128
+#: vtc/models.py:141
 msgid "Plateforme de réservation"
 msgstr "Piattaforma di prenotazione"
 
-#: vtc/models.py:129
+#: vtc/models.py:142
 msgid "Centrale / partenaire"
 msgstr "Centrale / partner"
 
-#: vtc/models.py:135
+#: vtc/models.py:148
 msgid "Commission habituelle (%)"
 msgstr "Commissione abituale (%)"
 
-#: vtc/models.py:136
+#: vtc/models.py:149
 msgid ""
 "Proposée à la saisie d'un relevé ; le montant réel du relevé reste "
 "modifiable."
@@ -102655,96 +102759,96 @@ msgstr ""
 "modificabile."
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
-#: vtc/models.py:141
+#: vtc/models.py:154
 msgid "Plateforme VTC"
 msgstr "Piattaforma NCC"
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
-#: vtc/models.py:142 vtc/templates/vtc/plateformes.html:3
+#: vtc/models.py:155 vtc/templates/vtc/plateformes.html:3
 msgid "Plateformes VTC"
 msgstr "Piattaforme NCC"
 
-#: vtc/models.py:153 vtc/templates/vtc/_documents_table.html:5
+#: vtc/models.py:166 vtc/templates/vtc/_documents_table.html:5
 msgid "Concerne"
 msgstr "Riguarda"
 
-#: vtc/models.py:155 vtc/models.py:218 vtc/reglementation.py:23
+#: vtc/models.py:168 vtc/models.py:231 vtc/reglementation.py:23
 #: vtc/templates/vtc/chauffeur_detail.html:6
 #: vtc/templates/vtc/chauffeurs.html:11
-#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:14
+#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:15
 #: vtc/templates/vtc/releves.html:10 vtc/templates/vtc/releves.html:29
 msgid "Chauffeur"
 msgstr "Autista"
 
-#: vtc/models.py:160
+#: vtc/models.py:173
 msgid "Obligatoire pour « Autre document »."
 msgstr "Obbligatorio per «Altro documento»."
 
-#: vtc/models.py:162 vtc/templates/vtc/_documents_table.html:7
+#: vtc/models.py:175 vtc/templates/vtc/_documents_table.html:7
 msgid "Délivré par"
 msgstr "Rilasciato da"
 
-#: vtc/models.py:163
+#: vtc/models.py:176
 msgid "Date de délivrance"
 msgstr "Data di rilascio"
 
-#: vtc/models.py:165
+#: vtc/models.py:178
 msgid "Scan (PDF ou photo)"
 msgstr "Scansione (PDF o foto)"
 
-#: vtc/models.py:172
+#: vtc/models.py:185
 msgid "Document VTC"
 msgstr "Documento NCC"
 
-#: vtc/models.py:173 vtc/templates/vtc/documents.html:3
+#: vtc/models.py:186 vtc/templates/vtc/documents.html:3
 msgid "Documents VTC"
 msgstr "Documenti NCC"
 
-#: vtc/models.py:222 vtc/templates/vtc/plateformes.html:11
+#: vtc/models.py:235 vtc/templates/vtc/plateformes.html:11
 msgid "Plateforme / origine"
 msgstr "Piattaforma / origine"
 
-#: vtc/models.py:224
+#: vtc/models.py:237
 msgid "Vide : course ou journée unique."
 msgstr "Vuoto: corsa o giornata singola."
 
-#: vtc/models.py:227
+#: vtc/models.py:240
 msgid "Chiffre d'affaires brut (HT)"
 msgstr "Fatturato lordo (IVA escl.)"
 
-#: vtc/models.py:229
+#: vtc/models.py:242
 msgid "Commission de la plateforme (HT)"
 msgstr "Commissione della piattaforma (IVA escl.)"
 
-#: vtc/models.py:231
+#: vtc/models.py:244
 msgid "Pourboires et primes"
 msgstr "Mance e premi"
 
-#: vtc/models.py:232
+#: vtc/models.py:245
 msgid "Net des courses"
 msgstr "Netto delle corse"
 
-#: vtc/models.py:233
+#: vtc/models.py:246
 msgid "Redevance du chauffeur (HT)"
 msgstr "Canone dell'autista (IVA escl.)"
 
-#: vtc/models.py:234
+#: vtc/models.py:247
 msgid "Vide : calculée d'après le taux du chauffeur."
 msgstr "Vuoto: calcolato in base alla percentuale dell'autista."
 
-#: vtc/models.py:235
+#: vtc/models.py:248
 msgid "Revenu de la société"
 msgstr "Ricavo della società"
 
-#: vtc/models.py:237
+#: vtc/models.py:250
 msgid "Référence du relevé"
 msgstr "Riferimento del rendiconto"
 
-#: vtc/models.py:242
+#: vtc/models.py:255
 msgid "Relevé de courses VTC"
 msgstr "Rendiconto corse NCC"
 
-#: vtc/models.py:243
+#: vtc/models.py:256
 msgid "Relevés de courses VTC"
 msgstr "Rendiconti corse NCC"
 
@@ -102909,6 +103013,270 @@ msgstr "Scansione"
 msgid "%(n)s j restants"
 msgstr "%(n)s gg rimanenti"
 
+#: vtc/templates/vtc/_fiscalite.html:3
+msgid ""
+"Le calcul de l'imposition et de la rentabilité par période a échoué. Les "
+"autres tableaux restent disponibles."
+msgstr ""
+"Il calcolo di imposte e redditività per periodo non è riuscito. Le altre "
+"tabelle restano disponibili."
+
+#: vtc/templates/vtc/_fiscalite.html:6
+#, python-format
+msgid "Rentabilité par période – %(a)s"
+msgstr "Redditività per periodo – %(a)s"
+
+#: vtc/templates/vtc/_fiscalite.html:7
+#, python-format
+msgid ""
+"%(jt)s jours travaillés (jours couverts par au moins un relevé), %(jc)s "
+"jours calendrier, %(m)s mois dans la période."
+msgstr ""
+"%(jt)s giorni lavorati (giorni coperti da almeno un rendiconto), %(jc)s "
+"giorni di calendario, %(m)s mesi nel periodo."
+
+#: vtc/templates/vtc/_fiscalite.html:12
+msgid "Par jour calendrier"
+msgstr "Per giorno di calendario"
+
+#: vtc/templates/vtc/_fiscalite.html:15 vtc/templates/vtc/_fiscalite.html:33
+msgid "Depuis le début"
+msgstr "Dall'inizio"
+
+#: vtc/templates/vtc/_fiscalite.html:31
+msgid "Moyennes"
+msgstr "Medie"
+
+#: vtc/templates/vtc/_fiscalite.html:36
+msgid "Courses par jour travaillé"
+msgstr "Corse per giorno lavorato"
+
+#: vtc/templates/vtc/_fiscalite.html:37
+msgid "Course moyenne (CA brut HT)"
+msgstr "Corsa media (fatturato lordo IVA esclusa)"
+
+#: vtc/templates/vtc/_fiscalite.html:38
+msgid "Course moyenne (net des courses)"
+msgstr "Corsa media (netto delle corse)"
+
+#: vtc/templates/vtc/_fiscalite.html:39
+msgid "Kilomètres par course"
+msgstr "Chilometri per corsa"
+
+#: vtc/templates/vtc/_fiscalite.html:40
+msgid "Revenu de la société par km"
+msgstr "Ricavi della società per km"
+
+#: vtc/templates/vtc/_fiscalite.html:41
+msgid "Coût par km (amortissement compris)"
+msgstr "Costo per km (ammortamento compreso)"
+
+#: vtc/templates/vtc/_fiscalite.html:42
+msgid "Résultat par km (avant impôt)"
+msgstr "Risultato per km (prima delle imposte)"
+
+#: vtc/templates/vtc/_fiscalite.html:46
+msgid ""
+"Coûts des véhicules VTC datés dans la période : pleins, recharges et AdBlue,"
+" entretien et réparations, coûts annuels (assurance, taxe de circulation…), "
+"taxe VTC et amortissement. Les rémunérations des chauffeurs salariés ne sont"
+" pas déduites (le revenu de la société est alors le net des courses)."
+msgstr ""
+"Costi dei veicoli NCC datati nel periodo: rifornimenti, ricariche e AdBlue, "
+"manutenzione e riparazioni, costi annuali (assicurazione, bollo…), tassa NCC"
+" e ammortamento. Le retribuzioni degli autisti dipendenti non sono dedotte "
+"(il ricavo della società è allora il netto delle corse)."
+
+#: vtc/templates/vtc/_fiscalite.html:50
+#, python-format
+msgid "Amortissement et coût des véhicules – %(a)s"
+msgstr "Ammortamento e costo dei veicoli – %(a)s"
+
+#: vtc/templates/vtc/_fiscalite.html:54
+msgid "Amortissement / jour"
+msgstr "Ammortamento / giorno"
+
+#: vtc/templates/vtc/_fiscalite.html:55
+msgid "Amortissement / mois"
+msgstr "Ammortamento / mese"
+
+#: vtc/templates/vtc/_fiscalite.html:56
+msgid "Amortissement / an"
+msgstr "Ammortamento / anno"
+
+#: vtc/templates/vtc/_fiscalite.html:57 vtc/templates/vtc/rapport.html:33
+msgid "Amortissement cumulé"
+msgstr "Ammortamento cumulato"
+
+#: vtc/templates/vtc/_fiscalite.html:58
+msgid "Km VTC"
+msgstr "Km NCC"
+
+#: vtc/templates/vtc/_fiscalite.html:59
+msgid "Coût total / km"
+msgstr "Costo totale / km"
+
+#: vtc/templates/vtc/_fiscalite.html:65
+msgid "plan d'amortissement comptable"
+msgstr "piano di ammortamento contabile"
+
+#: vtc/templates/vtc/_fiscalite.html:65
+msgid "estimation : (achat − revente) / années de détention"
+msgstr "stima: (acquisto − rivendita) / anni di possesso"
+
+#: vtc/templates/vtc/_fiscalite.html:65
+msgid "prix d'achat inconnu"
+msgstr "prezzo d'acquisto sconosciuto"
+
+#: vtc/templates/vtc/_fiscalite.html:74
+msgid "Aucun véhicule VTC en service cette année."
+msgstr "Nessun veicolo NCC in servizio quest'anno."
+
+#: vtc/templates/vtc/_fiscalite.html:81
+#, python-format
+msgid "Imposition de l'activité VTC – %(a)s"
+msgstr "Imposizione dell'attività NCC – %(a)s"
+
+#: vtc/templates/vtc/_fiscalite.html:84
+msgid "TVA sur les courses"
+msgstr "IVA sulle corse"
+
+#: vtc/templates/vtc/_fiscalite.html:86
+#, python-format
+msgid "TVA collectée (%(t)s %%)"
+msgstr "IVA a debito (%(t)s %%)"
+
+#: vtc/templates/vtc/_fiscalite.html:86
+msgid "TVA collectée"
+msgstr "IVA a debito"
+
+#: vtc/templates/vtc/_fiscalite.html:87
+msgid "TVA saisie sur les relevés"
+msgstr "IVA inserita nei rendiconti"
+
+#: vtc/templates/vtc/_fiscalite.html:87
+msgid "estimée sur le chiffre d'affaires brut"
+msgstr "stimata sul fatturato lordo"
+
+#: vtc/templates/vtc/_fiscalite.html:87
+msgid "taux non connu pour ce pays : saisissez la TVA sur les relevés"
+msgstr "aliquota sconosciuta per questo paese: inserite l'IVA nei rendiconti"
+
+#: vtc/templates/vtc/_fiscalite.html:89
+msgid "TVA déductible sur l'énergie des véhicules VTC"
+msgstr "IVA detraibile sull'energia dei veicoli NCC"
+
+#: vtc/templates/vtc/_fiscalite.html:90
+msgid "Solde estimé"
+msgstr "Saldo stimato"
+
+#: vtc/templates/vtc/_fiscalite.html:92
+msgid ""
+"La TVA sur l'entretien, les achats de véhicules et les commissions des "
+"plateformes (souvent autoliquidée) figure dans la déclaration de TVA de la "
+"comptabilité."
+msgstr ""
+"L'IVA su manutenzione, acquisti di veicoli e commissioni delle piattaforme "
+"(spesso in inversione contabile) figura nella dichiarazione IVA della "
+"contabilità."
+
+#: vtc/templates/vtc/_fiscalite.html:95
+msgid "Taxes propres au VTC"
+msgstr "Tasse specifiche NCC"
+
+#: vtc/templates/vtc/_fiscalite.html:97
+msgid "Taxe VTC par véhicule"
+msgstr "Tassa NCC per veicolo"
+
+#: vtc/templates/vtc/_fiscalite.html:98
+msgid "montant saisi dans la fiche Exploitant"
+msgstr "importo inserito nella scheda Esercente"
+
+#: vtc/templates/vtc/_fiscalite.html:98
+#, python-format
+msgid ""
+"Bruxelles, taxe sur les services de taxis (taxis de rue compris) : montant "
+"%(a)s, indexé chaque année"
+msgstr ""
+"Bruxelles, tassa sui servizi di taxi (taxi di strada compresi): importo "
+"%(a)s, indicizzato ogni anno"
+
+#: vtc/templates/vtc/_fiscalite.html:98
+msgid "aucun montant connu : saisissez-le dans la fiche Exploitant"
+msgstr "nessun importo noto: inseritelo nella scheda Esercente"
+
+#: vtc/templates/vtc/_fiscalite.html:100
+#, python-format
+msgid "Total pour %(n)s véhicule"
+msgid_plural "Total pour %(n)s véhicules"
+msgstr[0] "Totale per %(n)s veicolo"
+msgstr[1] "Totale per %(n)s veicoli"
+
+#: vtc/templates/vtc/_fiscalite.html:102
+msgid ""
+"Une voiture affectée exclusivement au transport rémunéré de personnes est "
+"exemptée de la taxe de circulation (art. 66 CIR) : n'encodez alors pas cette"
+" taxe dans les coûts annuels du véhicule."
+msgstr ""
+"Un'auto destinata esclusivamente al trasporto retribuito di persone è esente"
+" dalla tassa di circolazione (art. 66 CIR): non inserite allora questa tassa"
+" nei costi annuali del veicolo."
+
+#: vtc/templates/vtc/_fiscalite.html:105
+msgid "Cotisations sociales et impôt sur le résultat VTC"
+msgstr "Contributi sociali e imposta sul risultato NCC"
+
+#: vtc/templates/vtc/_fiscalite.html:105
+msgid "Impôt sur le résultat VTC"
+msgstr "Imposta sul risultato NCC"
+
+#: vtc/templates/vtc/_fiscalite.html:107
+msgid "Résultat avant impôt"
+msgstr "Risultato prima delle imposte"
+
+#: vtc/templates/vtc/_fiscalite.html:109
+msgid "Pas d'estimation de l'impôt pour ce pays."
+msgstr "Nessuna stima dell'imposta per questo paese."
+
+#: vtc/templates/vtc/_fiscalite.html:110
+msgid "Résultat après impôt"
+msgstr "Risultato dopo le imposte"
+
+#: vtc/templates/vtc/_fiscalite.html:112
+msgid ""
+"Indépendant : cotisations et impôt calculés avec les paramètres de "
+"l'estimation de la comptabilité simplifiée (revenu N-3, commune, situation "
+"familiale…)."
+msgstr ""
+"Lavoratore autonomo: contributi e imposta calcolati con i parametri della "
+"stima della contabilità semplificata (reddito N-3, comune, situazione "
+"familiare…)."
+
+#: vtc/templates/vtc/_fiscalite.html:112
+#, python-format
+msgid ""
+"Taux réduit de 20 %% si la société remplit les conditions PME (dont la "
+"rémunération minimale du dirigeant) ; réglage dans la fiche Exploitant."
+msgstr ""
+"Aliquota ridotta del 20 %% se la società soddisfa le condizioni PMI (tra cui"
+" la retribuzione minima del dirigente); impostazione nella scheda Esercente."
+
+#: vtc/templates/vtc/_fiscalite.html:112
+msgid ""
+"Gewerbesteuer calculée si le Hebesatz de la commune est saisi dans la fiche "
+"Exploitant."
+msgstr ""
+"Gewerbesteuer calcolata se l'Hebesatz del comune è inserito nella scheda "
+"Esercente."
+
+#: vtc/templates/vtc/_fiscalite.html:112
+msgid ""
+"Estimation sur le seul résultat VTC, hors autres activités, réintégrations "
+"et déductions fiscales."
+msgstr ""
+"Stima sul solo risultato NCC, escluse altre attività, riprese e deduzioni "
+"fiscali."
+
 #: vtc/templates/vtc/_manquants.html:3 vtc/templates/vtc/accueil.html:24
 msgid "Documents obligatoires non enregistrés"
 msgstr "Documenti obbligatori non registrati"
@@ -103000,7 +103368,7 @@ msgstr "Assicurazione, tasse e costi annuali"
 msgid "Total exploitation"
 msgstr "Totale esercizio"
 
-#: vtc/templates/vtc/_postes_couts.html:15 vtc/templates/vtc/rapport.html:31
+#: vtc/templates/vtc/_postes_couts.html:15 vtc/templates/vtc/rapport.html:32
 msgid "Résultat d'exploitation"
 msgstr "Risultato operativo"
 
@@ -103023,7 +103391,7 @@ msgstr "Quota %(an)s"
 msgid "Amortissements cumulés (fin %(an)s)"
 msgstr "Ammortamenti cumulati (fine %(an)s)"
 
-#: vtc/templates/vtc/_postes_couts.html:23 vtc/templates/vtc/rapport.html:33
+#: vtc/templates/vtc/_postes_couts.html:23 vtc/templates/vtc/rapport.html:34
 msgid "Résultat après amortissement"
 msgstr "Risultato dopo l'ammortamento"
 
@@ -103291,48 +103659,44 @@ msgstr "Netto medio per corsa: %(n)s %(d)s"
 msgid "%(n)s %(d)s / km"
 msgstr "%(n)s %(d)s / km"
 
-#: vtc/templates/vtc/rapport.html:14
+#: vtc/templates/vtc/rapport.html:15
 msgid "Par chauffeur"
 msgstr "Per autista"
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
-#: vtc/templates/vtc/rapport.html:15
+#: vtc/templates/vtc/rapport.html:16
 msgid "Par plateforme"
 msgstr "Per piattaforma"
 
-#: vtc/templates/vtc/rapport.html:19
+#: vtc/templates/vtc/rapport.html:20
 msgid "Rentabilité des véhicules (depuis l'achat)"
 msgstr "Redditività dei veicoli (dall'acquisto)"
 
-#: vtc/templates/vtc/rapport.html:24
+#: vtc/templates/vtc/rapport.html:25
 msgid "Revenus société"
 msgstr "Ricavi società"
 
-#: vtc/templates/vtc/rapport.html:30
+#: vtc/templates/vtc/rapport.html:31
 msgid "Assurance, taxes"
 msgstr "Assicurazione, tasse"
 
-#: vtc/templates/vtc/rapport.html:32
-msgid "Amortissement cumulé"
-msgstr "Ammortamento cumulato"
-
-#: vtc/templates/vtc/rapport.html:41
+#: vtc/templates/vtc/rapport.html:42
 msgid "courses"
 msgstr "corse"
 
-#: vtc/templates/vtc/rapport.html:51
+#: vtc/templates/vtc/rapport.html:52
 msgid "Aucune immobilisation avec cette immatriculation"
 msgstr "Nessuna immobilizzazione con questa targa"
 
-#: vtc/templates/vtc/rapport.html:56 vtc/templates/vtc/vehicule_detail.html:20
+#: vtc/templates/vtc/rapport.html:57 vtc/templates/vtc/vehicule_detail.html:20
 msgid "Coûts du véhicule indisponibles."
 msgstr "Costi del veicolo non disponibili."
 
-#: vtc/templates/vtc/rapport.html:59
+#: vtc/templates/vtc/rapport.html:60
 msgid "Aucun véhicule VTC."
 msgstr "Nessun veicolo NCC."
 
-#: vtc/templates/vtc/rapport.html:63
+#: vtc/templates/vtc/rapport.html:64
 msgid ""
 "Montants HTVA depuis l'achat. Résultat d'exploitation = revenus − carburant "
 "/ énergie, entretien, pneus, mécanique, carrosserie, assurance et taxes. "
@@ -103497,15 +103861,15 @@ msgid "Relevé supprimé."
 msgstr "Rendiconto eliminato."
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
-#: vtc/views.py:484
+#: vtc/views.py:510
 msgid "Sans plateforme"
 msgstr "Senza piattaforma"
 
-#: vtc/views.py:486
+#: vtc/views.py:512
 msgid "Sans véhicule"
 msgstr "Senza veicolo"
 
-#: vtc/views.py:507
+#: vtc/views.py:533
 msgid ""
 "Votre compte n'est lié à aucune fiche de chauffeur VTC. Contactez la "
 "direction."

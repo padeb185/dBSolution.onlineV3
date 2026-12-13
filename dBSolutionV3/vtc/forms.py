@@ -31,12 +31,20 @@ class Style:
 class ExploitantForm(Style, forms.ModelForm):
     class Meta:
         model = ExploitantVTC
-        fields = ["numero_registre", "autorite", "date_inscription", "date_expiration", "remarques"]
+        fields = ["numero_registre", "autorite", "date_inscription", "date_expiration", "region", "taxe_vehicule",
+                  "taux_reduit", "hebesatz", "remarques"]
         widgets = {"date_inscription": forms.DateInput(), "date_expiration": forms.DateInput()}
 
     def __init__(self, *args, code_pays="", **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["numero_registre"].label = reg.nom_registre(code_pays)
+        pays = (code_pays or "").upper()
+        if pays != "BE":
+            self.fields.pop("region")
+        if pays != "DE":
+            self.fields.pop("hebesatz")
+        if pays not in ("BE", "FR"):
+            self.fields.pop("taux_reduit")
         self.styler()
 
 

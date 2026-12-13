@@ -10,6 +10,7 @@
         {% if total.net_par_course %}<span class="text-sm text-gray-600 ml-4">{% blocktrans with n=total.net_par_course|floatformat:"2g" d=devise_tenant %}Net moyen par course : {{ n }} {{ d }}{% endblocktrans %}</span>{% endif %}
         {% if total.net_par_km %}<span class="text-sm text-gray-600">· {% blocktrans with n=total.net_par_km|floatformat:"2g" d=devise_tenant %}{{ n }} {{ d }} / km{% endblocktrans %}</span>{% endif %}
     </form>
+    {% include "vtc/_fiscalite.html" %}
     <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto"><h2 class="text-lg font-semibold mb-3">{% trans "Par mois" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_mois est_mois=True %}</div>
     <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">{% trans "Chauffeur" as tc %}<h2 class="text-lg font-semibold mb-3">{% trans "Par chauffeur" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_chauffeur titre_colonne=tc %}</div>
     <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">{% trans "Plateforme" as tp %}<h2 class="text-lg font-semibold mb-3">{% trans "Par plateforme" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_plateforme titre_colonne=tp %}</div>
