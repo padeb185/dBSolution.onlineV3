@@ -47,6 +47,22 @@
                     </label>
                 {% endif %}
 
+                {% if section.id == "jante-modeles" %}
+                <div id="choix-modeles" data-url="{% url 'voiture_jantes:recherche_modeles' %}">
+                    <p class="text-gray-600 text-sm mb-2">{% trans "Modèles de véhicules sur lesquels ces jantes sont montées d'origine ou adaptables." %}</p>
+                    <div id="modeles-choisis" class="flex flex-wrap gap-2 mb-3">
+                        {% for m in form.modeles_selectionnes %}
+                            <span class="modele-choisi" data-id="{{ m.id }}">{{ m.voiture_marque }} {{ m.nom_modele }} {{ m.generation|default:"" }} {{ m.nom_variante|default:"" }}
+                                <input type="hidden" name="voitures_modeles" value="{{ m.id }}">
+                                <button type="button" class="retirer-modele" title="{% trans 'Retirer' %}">✕</button></span>
+                        {% endfor %}
+                    </div>
+                    <input type="text" id="recherche-modeles" class="border rounded px-3 py-2 w-full"
+                           placeholder="{% trans 'Rechercher un modèle (ex. golf mk7, 308 t9, clio)…' %}" autocomplete="off">
+                    <div id="resultats-modeles" class="mt-2 max-h-72 overflow-y-auto border rounded hidden"></div>
+                    {% for e in form.voitures_modeles.errors %}<p class="text-red-600 text-sm mt-1">{{ e }}</p>{% endfor %}
+                </div>
+                {% else %}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 {% if section.id == 'jante-arriere' %}champs-arriere{% endif %}">
                     {% for field in section.champs %}
                         <div class="champ-{{ field.name }} {% if field.name == 'remarques' %}md:col-span-2{% endif %}">
@@ -65,6 +81,7 @@
                         </div>
                     {% endfor %}
                 </div>
+                {% endif %}
             </section>
         {% endfor %}
 
@@ -82,7 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const fixations = document.getElementById("id_nombre_fixations");
     const entraxe = document.querySelector(".champ-entraxe_mm");
     const paires = [["diametre_av", "diametre_ar"], ["largeur_av", "largeur_ar"], ["profil", "profil_ar"],
-                    ["deport_av", "deport_ar"], ["reference", "reference_ar"], ["poids_kg", "poids_ar_kg"]];
+                    ["deport_av", "deport_ar"], ["reference", "reference_ar"], ["poids_kg", "poids_ar_kg"],
+                    ["pneu_av", "pneu_ar"]];
 
     function copier() {
         if (!meme || !meme.checked) return;
@@ -109,6 +127,70 @@ document.addEventListener("DOMContentLoaded", function () {
     if (fixations) fixations.addEventListener("change", majEntraxe);
     majArriere();
     majEntraxe();
+
+    /* ---------- Modèles correspondants ---------- */
+    const bloc = document.getElementById("choix-modeles");
+    if (bloc) {
+        const choisis = document.getElementById("modeles-choisis");
+        const champ = document.getElementById("recherche-modeles");
+        const res = document.getElementById("resultats-modeles");
+        const libAjouterTout = "{{ _('Ajouter tout')|escapejs }}";
+        const dejaChoisi = (id) => !!choisis.querySelector(`[data-id="${id}"]`);
+        function ajouter(id, libelle) {
+            if (dejaChoisi(id)) return;
+            const span = document.createElement("span");
+            span.className = "modele-choisi";
+            span.dataset.id = id;
+            span.textContent = libelle + " ";
+            const h = document.createElement("input");
+            h.type = "hidden"; h.name = "voitures_modeles"; h.value = id;
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "retirer-modele"; b.textContent = "✕";
+            span.append(h, b);
+            choisis.appendChild(span);
+        }
+        choisis.addEventListener("click", (e) => {
+            const b = e.target.closest(".retirer-modele");
+            if (b) b.closest(".modele-choisi").remove();
+        });
+        let minuterie = null;
+        champ.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+        champ.addEventListener("input", () => {
+            clearTimeout(minuterie);
+            minuterie = setTimeout(async () => {
+                const q = champ.value.trim();
+                if (q.length < 2) { res.classList.add("hidden"); return; }
+                const r = await fetch(`${bloc.dataset.url}?q=${encodeURIComponent(q)}`, {credentials: "same-origin"});
+                const data = await r.json();
+                res.innerHTML = "";
+                const groupes = {};
+                data.resultats.forEach((m) => (groupes[m.groupe] = groupes[m.groupe] || []).push(m));
+                Object.entries(groupes).forEach(([g, liste]) => {
+                    const t = document.createElement("div");
+                    t.className = "flex justify-between items-center bg-gray-100 px-3 py-1 font-semibold";
+                    t.textContent = g;
+                    const tout = document.createElement("button");
+                    tout.type = "button"; tout.className = "text-blue-700 text-sm"; tout.textContent = `${libAjouterTout} (${liste.length})`;
+                    tout.addEventListener("click", () => liste.forEach((m) => ajouter(m.id, m.libelle)));
+                    t.appendChild(tout);
+                    res.appendChild(t);
+                    liste.forEach((m) => {
+                        const l = document.createElement("button");
+                        l.type = "button"; l.className = "block w-full text-left px-3 py-1 hover:bg-blue-50 text-sm";
+                        l.textContent = m.libelle;
+                        l.addEventListener("click", () => ajouter(m.id, m.libelle));
+                        res.appendChild(l);
+                    });
+                });
+                if (!data.resultats.length) res.innerHTML = `<p class="px-3 py-2 text-gray-500">—</p>`;
+                res.classList.remove("hidden");
+            }, 250);
+        });
+    }
 });
 </script>
+<style>
+.modele-choisi { display:inline-flex; align-items:center; gap:.25rem; background:#e0e7ff; color:#3730a3; border-radius:9999px; padding:.15rem .6rem; font-size:.85rem; }
+.retirer-modele { color:#991b1b; font-weight:700; }
+</style>
 {% endblock %}

@@ -96,6 +96,7 @@
     {% include "voiture_boite/partials/liens_moteurs.html" with moteurs=moteurs_lies titre=titre_moteurs %}
     {% trans "Boîtes de vitesses" as titre_boites %}
     {% include "voiture_boite/partials/liens_boites.html" with boites=boites_liees titre=titre_boites %}
+    {% include "voiture_jantes/partials/liens_jantes.html" with jantes=jantes_liees %}
 
     <!-- Annonces AutoScout24 (pays du tenant, Europe pour un pays européen) -->
     {% if autoscouts %}

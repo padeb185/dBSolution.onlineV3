@@ -1,7 +1,9 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import NombreFixations, VoitureJante
+from voiture.voiture_modele.models import VoitureModele
+
+from .models import NombreFixations, TypeFixation, VoitureJante
 
 CLASSE = "border rounded px-3 py-2 w-full"
 
@@ -13,15 +15,19 @@ PAIRES_AV_AR = [
     ("deport_av", "deport_ar"),
     ("reference", "reference_ar"),
     ("poids_kg", "poids_ar_kg"),
+    ("pneu_av", "pneu_ar"),
 ]
 
 # Sections du formulaire (ordre d'affichage)
 SECTIONS = [
     (_("Identification"), "jante-identification", ["fabricant", "nom_modele", "origine", "competition"]),
     (_("Construction"), "jante-construction", ["matiere", "construction", "finition"]),
-    (_("Fixation"), "jante-fixation", ["nombre_fixations", "entraxe_mm", "alesage_mm"]),
-    (_("Jante avant"), "jante-avant", ["diametre_av", "largeur_av", "profil", "deport_av", "reference", "poids_kg"]),
-    (_("Jante arrière"), "jante-arriere", ["diametre_ar", "largeur_ar", "profil_ar", "deport_ar", "reference_ar", "poids_ar_kg"]),
+    (_("Fixation"), "jante-fixation", ["nombre_fixations", "entraxe_mm", "alesage_mm", "type_fixation", "filetage",
+                                       "couple_serrage_nm"]),
+    (_("Jante avant"), "jante-avant", ["diametre_av", "largeur_av", "profil", "deport_av", "pneu_av", "reference", "poids_kg"]),
+    (_("Jante arrière"), "jante-arriere", ["diametre_ar", "largeur_ar", "profil_ar", "deport_ar", "pneu_ar", "reference_ar",
+                                           "poids_ar_kg"]),
+    (_("Modèles correspondants"), "jante-modeles", ["voitures_modeles"]),
     (_("Caractéristiques"), "jante-caracteristiques", ["charge_max_kg", "quantite"]),
     (_("Achat"), "jante-achat", ["prix_achat", "date_achat", "remarques"]),
 ]
@@ -36,7 +42,7 @@ class VoitureJanteForm(forms.ModelForm):
 
     class Meta:
         model = VoitureJante
-        exclude = ["societe", "voitures_exemplaires", "voitures_modeles"]
+        exclude = ["societe", "voitures_exemplaires", "source"]
         widgets = {
             "date_achat": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             "remarques": forms.Textarea(attrs={"rows": 3}),
@@ -48,10 +54,20 @@ class VoitureJanteForm(forms.ModelForm):
             "poids_kg": forms.NumberInput(attrs={"step": "0.01"}),
             "poids_ar_kg": forms.NumberInput(attrs={"step": "0.01"}),
             "prix_achat": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+            "filetage": forms.TextInput(attrs={"placeholder": "M14 x 1,5"}),
+            "pneu_av": forms.TextInput(attrs={"placeholder": "205/55 R16 91V"}),
+            "pneu_ar": forms.TextInput(attrs={"placeholder": "225/45 R17 91W"}),
         }
+
+    voitures_modeles = forms.ModelMultipleChoiceField(
+        queryset=VoitureModele.objects.all(), required=False, widget=forms.MultipleHiddenInput,
+        label=_("Modèles correspondants"),
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["type_fixation"].choices = [("", _("— Non précisé —"))] + list(TypeFixation.choices)
+        self.fields["deport_av"].required = True
         for name, field in self.fields.items():
             if isinstance(field.widget, forms.CheckboxInput):
                 field.widget.attrs.setdefault("class", "h-5 w-5")
@@ -62,6 +78,22 @@ class VoitureJanteForm(forms.ModelForm):
             self.fields["meme_dimension"].initial = all(
                 getattr(inst, av) == getattr(inst, ar) for av, ar in PAIRES_AV_AR
             )
+
+    @property
+    def modeles_selectionnes(self):
+        """Modèles déjà choisis (formulaire renvoyé ou jante existante), pour l'affichage."""
+        if self.is_bound:
+            ids = [v for v in self.data.getlist("voitures_modeles") if v]
+            try:
+                qs = VoitureModele.objects.filter(id__in=ids)
+            except (ValueError, TypeError):
+                return []
+        elif not self.instance._state.adding:
+            qs = self.instance.voitures_modeles.all()
+        else:
+            return []
+        return list(qs.select_related("voiture_marque").order_by("voiture_marque__nom_marque", "nom_modele",
+                                                                 "generation", "annee_debut", "nom_variante"))
 
     @property
     def sections(self):

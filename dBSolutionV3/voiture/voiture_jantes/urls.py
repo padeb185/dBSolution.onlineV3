@@ -11,4 +11,6 @@ urlpatterns = [
     path("<uuid:jante_id>/modifier/", views.modifier_jante, name="modifier_jante"),
     path("<uuid:jante_id>/supprimer/", views.supprimer_jante, name="supprimer_jante"),
     path("exemplaire/<uuid:exemplaire_id>/lier/", views.lier_jantes, name="lier_jantes"),
+    path("<uuid:jante_id>/copier/", views.copier_jante, name="copier_jante"),
+    path("modeles/recherche/", views.recherche_modeles, name="recherche_modeles"),
 ]

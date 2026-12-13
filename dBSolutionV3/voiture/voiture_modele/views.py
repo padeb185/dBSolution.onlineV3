@@ -53,6 +53,7 @@ def voiture_modele_detail(request, voiture_modele_id):
             "autoscouts": _liens_autoscout_modele(voiture_modele),
             "moteurs_lies": voiture_modele.moteurs.order_by("motoriste", "code_moteur", "puissance_ch"),
             "boites_liees": voiture_modele.boites.order_by("fabricant", "nom_du_type"),
+            "jantes_liees": voiture_modele.jantes.order_by("diametre_av", "largeur_av", "deport_av"),
         },
     )
 

@@ -47,13 +47,33 @@ class FabricantJante(models.TextChoices):
 
 
 class MatiereJante(models.TextChoices):
+    ACIER = "ACIER", _("Acier (tôle)")
+    ALUMINIUM = "ALUMINIUM", _("Aluminium")
     ALU_COULE = "ALU_COULE", _("Aluminium coulé")
     ALU_FLOW_FORMING = "ALU_FLOW_FORMING", _("Aluminium flow-forming")
     ALU_FORGE = "ALU_FORGE", _("Aluminium forgé")
-    ACIER = "ACIER", _("Acier (tôle)")
     MAGNESIUM = "MAGNESIUM", _("Magnésium")
-    CARBONE = "CARBONE", _("Carbone")
+    COMPOSITE = "COMPOSITE", _("Composite")
+    CARBONE = "CARBONE", _("Composite fibre de carbone")
     CARBONE_ALU = "CARBONE_ALU", _("Hybride carbone / aluminium")
+    NON_PRECISEE = "NON_PRECISEE", _("Non précisée")
+
+
+# Famille de matière (acier / aluminium / composite / magnésium) pour les filtres et l'affichage
+FAMILLES_MATIERE = {
+    MatiereJante.ACIER: _("Acier"),
+    MatiereJante.ALUMINIUM: _("Aluminium"), MatiereJante.ALU_COULE: _("Aluminium"),
+    MatiereJante.ALU_FLOW_FORMING: _("Aluminium"), MatiereJante.ALU_FORGE: _("Aluminium"),
+    MatiereJante.MAGNESIUM: _("Magnésium"),
+    MatiereJante.COMPOSITE: _("Composite"), MatiereJante.CARBONE: _("Composite"), MatiereJante.CARBONE_ALU: _("Composite"),
+    MatiereJante.NON_PRECISEE: _("Non précisée"),
+}
+
+
+class TypeFixation(models.TextChoices):
+    VIS = "VIS", _("Vis (boulons de roue)")
+    ECROUS = "ECROUS", _("Écrous sur goujons")
+    ECROU_CENTRAL = "ECROU_CENTRAL", _("Écrou central")
 
 
 class ConstructionJante(models.TextChoices):
@@ -151,6 +171,18 @@ class VoitureJante(models.Model):
         validators=[MinValueValidator(Decimal("40")), MaxValueValidator(Decimal("170"))],
         verbose_name=_("Alésage central (mm)"),
     )
+    type_fixation = models.CharField(
+        max_length=15, choices=TypeFixation.choices, blank=True, default="",
+        verbose_name=_("Type de fixation"),
+    )
+    filetage = models.CharField(
+        max_length=20, blank=True, default="", verbose_name=_("Filetage"),
+        help_text=_("Ex. M14 x 1,5"),
+    )
+    couple_serrage_nm = models.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MaxValueValidator(1000)],
+        verbose_name=_("Couple de serrage (Nm)"),
+    )
 
     # ---------------- Dimensions avant ----------------
     diametre_av = models.DecimalField(
@@ -167,7 +199,7 @@ class VoitureJante(models.Model):
         verbose_name=_("Profil du rebord avant"),
     )
     deport_av = models.SmallIntegerField(
-        default=35,
+        default=35, null=True, blank=True,
         validators=[MinValueValidator(-80), MaxValueValidator(120)],
         verbose_name=_("Déport avant (ET, mm)"),
     )
@@ -187,10 +219,15 @@ class VoitureJante(models.Model):
         verbose_name=_("Profil du rebord arrière"),
     )
     deport_ar = models.SmallIntegerField(
-        default=35,
+        default=35, null=True, blank=True,
         validators=[MinValueValidator(-80), MaxValueValidator(120)],
         verbose_name=_("Déport arrière (ET, mm)"),
     )
+
+    # ---------------- Pneus d'origine ----------------
+    pneu_av = models.CharField(max_length=80, blank=True, default="", verbose_name=_("Pneu(s) d'origine avant"),
+                               help_text=_("Ex. 205/55 R16 91V"))
+    pneu_ar = models.CharField(max_length=80, blank=True, default="", verbose_name=_("Pneu(s) d'origine arrière"))
 
     # ---------------- Caractéristiques ----------------
     poids_kg = models.DecimalField(
@@ -209,6 +246,11 @@ class VoitureJante(models.Model):
     date_achat = models.DateField(null=True, blank=True, verbose_name=_("Date d'achat"))
 
     remarques = models.TextField(blank=True, default="", verbose_name=_("Remarques"))
+
+    # ---------------- Référentiel des jantes d'origine ----------------
+    referentiel = models.BooleanField(default=False, editable=False, verbose_name=_("Référentiel (jantes d'origine)"))
+    code_referentiel = models.CharField(max_length=120, blank=True, default="", db_index=True, editable=False)
+    source = models.CharField(max_length=255, blank=True, default="", verbose_name=_("Source"))
 
     created_at = models.DateTimeField(_("Créé le"), auto_now_add=True, blank=True, null=True)
     updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True, blank=True, null=True)
@@ -236,7 +278,39 @@ class VoitureJante(models.Model):
         return f"{self.nombre_fixations}x{self._nombre(self.entraxe_mm)}"
 
     def _dimension(self, largeur, profil, diametre, deport):
-        return f"{self._nombre(largeur)}{profil} x {self._nombre(diametre)} ET{deport}"
+        et = f" ET{deport}" if deport is not None else ""
+        return f"{self._nombre(largeur)}{profil} x {self._nombre(diametre)}{et}"
+
+    @property
+    def famille_matiere(self):
+        return FAMILLES_MATIERE.get(self.matiere, self.get_matiere_display())
+
+    @property
+    def fixation(self):
+        """« 5x112 – Ø 57,1 – M14 x 1,5 – 120 Nm » (éléments connus seulement)."""
+        parts = [self.entraxe]
+        if self.alesage_mm:
+            parts.append(f"Ø {self._nombre(self.alesage_mm)}")
+        if self.filetage:
+            parts.append(self.filetage)
+        if self.couple_serrage_nm:
+            parts.append(f"{self.couple_serrage_nm} Nm")
+        return " – ".join(p for p in parts if p)
+
+    def modeles_compatibles(self, limite=60):
+        """Modèles du référentiel ayant la même fixation (entraxe + alésage) : ne garantit pas le déport."""
+        if not (self.entraxe_mm and self.alesage_mm):
+            return []
+        from voiture.voiture_modele.models import VoitureModele
+        ids = VoitureJante.objects.filter(
+            referentiel=True, nombre_fixations=self.nombre_fixations, entraxe_mm=self.entraxe_mm,
+            alesage_mm=self.alesage_mm,
+        ).values("voitures_modeles")
+        return list(
+            VoitureModele.objects.filter(id__in=ids).select_related("voiture_marque")
+            .order_by("voiture_marque__nom_marque", "nom_modele", "generation")
+            .distinct("voiture_marque__nom_marque", "nom_modele", "generation")[:limite]
+        )
 
     @property
     def dimension_av(self):

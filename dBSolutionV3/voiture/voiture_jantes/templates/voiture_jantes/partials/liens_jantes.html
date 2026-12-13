@@ -1,0 +1,26 @@
+{% load i18n %}{# Jantes liées à un modèle (variable : jantes) #}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <details {% if jantes|length <= 15 %}open{% endif %}>
+        <summary class="text-lg font-semibold cursor-pointer">{% trans "Jantes" %} ({{ jantes|length }})</summary>
+        {% if jantes %}
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm mt-3">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Jante" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Fixation" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Pneus d'origine" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Matière" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Type" %}</th>
+            </tr></thead>
+            <tbody>{% for j in jantes %}
+                <tr>
+                    <td class="border px-3 py-2 whitespace-nowrap"><a class="text-blue-700 hover:underline" href="{% url 'voiture_jantes:jante_detail' j.id %}">{{ j.dimension_av }}{% if j.est_decalee %} / {{ j.dimension_ar }}{% endif %}</a></td>
+                    <td class="border px-3 py-2 whitespace-nowrap">{{ j.fixation|default:"—" }}</td>
+                    <td class="border px-3 py-2">{{ j.pneu_av|default:"—" }}</td>
+                    <td class="border px-3 py-2">{{ j.get_matiere_display }}</td>
+                    <td class="border px-3 py-2">{% if j.referentiel %}{% trans "Origine (référentiel)" %}{% elif j.origine %}{% trans "Origine" %}{% else %}{% trans "Adaptable" %} – {{ j.libelle }}{% endif %}</td>
+                </tr>{% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="text-gray-500 mt-2">{% trans "Aucune jante liée." %}</p>{% endif %}
+    </details>
+</div>

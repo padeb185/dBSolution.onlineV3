@@ -3,6 +3,7 @@ import uuid
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _, gettext_noop
@@ -12,8 +13,10 @@ from core.securite import url_sure
 from utilisateurs.models import UserLog
 from voiture.voiture_exemplaire.models import VoitureExemplaire
 
+from voiture.voiture_modele.models import VoitureModele
+
 from .forms import VoitureJanteForm
-from .models import VoitureJante
+from .models import FAMILLES_MATIERE, VoitureJante
 
 ROLES_SUPPRESSION = ["direction", "chef_atelier"]
 
@@ -37,12 +40,59 @@ def _log(request, action, jante):
     UserLog.objects.create(utilisateur=request.user, action=f"{action} - {jante}")
 
 
+def libelle_modele(m):
+    annees = f"{m.annee_debut or '?'}–{m.annee_fin or ''}"
+    morceaux = [str(m.voiture_marque), m.nom_modele, m.generation or "", m.nom_variante or "", f"({annees})"]
+    return " ".join(x for x in morceaux if x)
+
+
+def _refuser_referentiel(request, jante):
+    if jante.referentiel:
+        messages.error(request, _("Les jantes du référentiel d'origine ne se modifient pas : copiez-les dans votre catalogue."))
+        return redirect("voiture_jantes:jante_detail", jante_id=jante.id)
+    return None
+
+
 # ---------------------------------------------------------------- liste
 @never_cache
 @login_required
 def liste_jantes(request):
-    jantes = _jantes_du_tenant(request).annotate(nb_vehicules=Count("voitures_exemplaires", distinct=True))
-    return render(request, "voiture_jantes/list.html", {"jantes": jantes})
+    vue = "origine" if request.GET.get("vue") == "origine" else "catalogue"
+    jantes = _jantes_du_tenant(request).filter(referentiel=(vue == "origine")).annotate(
+        nb_vehicules=Count("voitures_exemplaires", distinct=True),
+        nb_modeles=Count("voitures_modeles", distinct=True),
+    )
+    famille = request.GET.get("matiere", "")
+    if famille:
+        jantes = jantes.filter(matiere__in=[k for k, v in FAMILLES_MATIERE.items() if str(v) == famille])
+    return render(request, "voiture_jantes/list.html", {
+        "jantes": jantes,
+        "vue": vue,
+        "familles": sorted({str(v) for v in FAMILLES_MATIERE.values()}),
+        "famille": famille,
+    })
+
+
+# ---------------------------------------------------------------- recherche de modèles (formulaire)
+@never_cache
+@login_required
+def recherche_modeles(request):
+    """JSON des modèles (marque, modèle, génération, variante) correspondant à la recherche."""
+    q = (request.GET.get("q") or "").strip()
+    if len(q) < 2:
+        return JsonResponse({"resultats": []})
+    qs = VoitureModele.objects.select_related("voiture_marque")
+    for mot in q.split():
+        qs = qs.filter(
+            Q(voiture_marque__nom_marque__icontains=mot) | Q(nom_modele__icontains=mot)
+            | Q(generation__icontains=mot) | Q(nom_variante__icontains=mot)
+        )
+    qs = qs.order_by("voiture_marque__nom_marque", "nom_modele", "generation", "annee_debut", "nom_variante")[:80]
+    return JsonResponse({"resultats": [
+        {"id": str(m.id), "libelle": libelle_modele(m),
+         "groupe": " ".join(x for x in (str(m.voiture_marque), m.nom_modele, m.generation or "") if x)}
+        for m in qs
+    ]})
 
 
 # ---------------------------------------------------------------- ajout
@@ -91,11 +141,37 @@ def ajouter_jante(request):
 def jante_detail(request, jante_id):
     jante = get_object_or_404(_jantes_du_tenant(request), id=jante_id)
     vehicules = jante.voitures_exemplaires.select_related("voiture_marque", "voiture_modele")
+    modeles = jante.voitures_modeles.select_related("voiture_marque").order_by(
+        "voiture_marque__nom_marque", "nom_modele", "generation", "annee_debut", "nom_variante")
     return render(request, "voiture_jantes/detail.html", {
         "jante": jante,
         "vehicules": vehicules,
-        "peut_supprimer": request.user.role in ROLES_SUPPRESSION or request.user.is_superuser,
+        "modeles": [libelle_modele(m) for m in modeles],
+        "compatibles": jante.modeles_compatibles(),
+        "peut_supprimer": (request.user.role in ROLES_SUPPRESSION or request.user.is_superuser) and not jante.referentiel,
     })
+
+
+# ---------------------------------------------------------------- copie d'une jante d'origine dans le catalogue
+@never_cache
+@login_required
+def copier_jante(request, jante_id):
+    source = get_object_or_404(_jantes_du_tenant(request), id=jante_id)
+    if request.method != "POST":
+        return redirect("voiture_jantes:jante_detail", jante_id=source.id)
+    modeles = list(source.voitures_modeles.all())
+    copie = VoitureJante.objects.get(pk=source.pk)
+    copie.pk = None
+    copie.id = uuid.uuid4()
+    copie.referentiel = False
+    copie.code_referentiel = ""
+    copie.societe = request.user.societe
+    copie._state.adding = True
+    copie.save()
+    copie.voitures_modeles.set(modeles)
+    _log(request, gettext_noop("Copie de jantes d'origine"), copie)
+    messages.success(request, _("Les jantes ont été copiées dans votre catalogue."))
+    return redirect("voiture_jantes:modifier_jante", jante_id=copie.id)
 
 
 # ---------------------------------------------------------------- modification
@@ -103,6 +179,9 @@ def jante_detail(request, jante_id):
 @login_required
 def modifier_jante(request, jante_id):
     jante = get_object_or_404(_jantes_du_tenant(request), id=jante_id)
+    refus = _refuser_referentiel(request, jante)
+    if refus:
+        return refus
     if request.method == "POST":
         form = VoitureJanteForm(request.POST, instance=jante)
         if form.is_valid():
@@ -135,6 +214,9 @@ def supprimer_jante(request, jante_id):
         return redirect("voiture_jantes:jante_detail", jante_id=jante_id)
 
     jante = get_object_or_404(_jantes_du_tenant(request), id=jante_id)
+    refus = _refuser_referentiel(request, jante)
+    if refus:
+        return refus
     if request.method == "POST":
         libelle = str(jante)
         jante.delete()
@@ -177,9 +259,14 @@ def lier_jantes(request, exemplaire_id):
         return redirect("voiture_jantes:lier_jantes", exemplaire_id=exemplaire.id)
 
     liees = exemplaire.jantes.all()
-    disponibles = catalogue.exclude(id__in=liees.values("id"))
+    disponibles = catalogue.filter(referentiel=False).exclude(id__in=liees.values("id"))
+    origine = catalogue.none()
+    if exemplaire.voiture_modele_id:
+        origine = catalogue.filter(referentiel=True, voitures_modeles=exemplaire.voiture_modele_id).exclude(
+            id__in=liees.values("id")).order_by("diametre_av", "largeur_av")
     return render(request, "voiture_jantes/lier.html", {
         "exemplaire": exemplaire,
         "liees": liees,
         "disponibles": disponibles,
+        "origine": origine,
     })
