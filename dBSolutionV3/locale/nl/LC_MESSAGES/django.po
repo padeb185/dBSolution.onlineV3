@@ -95870,6 +95870,950 @@ msgstr "Ontvangst"
 msgid "Aucune donnée sur la période."
 msgstr "Geen gegevens voor de periode."
 
+#: maintenance/autres_interventions/geometrie/pdf.py:41 maintenance/autres_interventions/geometrie/pdf.py:44
+msgid "Pincement total"
+msgstr "Totale toespoor"
+
+#: maintenance/autres_interventions/geometrie/pdf.py:42 maintenance/autres_interventions/geometrie/pdf.py:45
+msgid "Carrossage G − D"
+msgstr "Camber L − R"
+
+#: maintenance/autres_interventions/geometrie/pdf.py:43
+msgid "Chasse G − D"
+msgstr "Caster L − R"
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:8
+msgid "Angles de train, hauteurs de caisse et pneumatiques"
+msgstr "Wieluitlijningshoeken, bodemhoogtes en banden"
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:12
+msgid "Pincement total avant"
+msgstr "Totale toespoor voor"
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:13
+msgid "Pincement total arrière"
+msgstr "Totale toespoor achter"
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:19
+msgid "Vue de dessus"
+msgstr "Bovenaanzicht"
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:22
+msgid "Angles en degrés ; un pincement positif correspond à une roue pincée (ouverture négative). « G − D » : différence entre côté gauche et côté droit."
+msgstr "Hoeken in graden; positief toespoor betekent toe-in (negatieve opening). „L − R”: verschil tussen linker- en rechterzijde."
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:25
+msgid "Valeurs par roue"
+msgstr "Waarden per wiel"
+
+#: maintenance/autres_interventions/geometrie/templates/geometrie/geometrie_detail_pdf.html:62
+msgid "Pièces et produits HTVA"
+msgstr "Onderdelen en producten excl. btw"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:124
+msgid "Hauteur cible"
+msgstr "Doelhoogte"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:125
+msgid "Carrossage cible"
+msgstr "Doelcamber"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:128
+msgid "Chasse cible"
+msgstr "Doelcaster"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:131
+msgid "Pression à froid"
+msgstr "Koude spanning"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:133
+msgid "Clics compr. / détente"
+msgstr "Klikken compr. / uitgaand"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:136
+msgid "Barre AV"
+msgstr "Stabilisatorstang voor"
+
+#: maintenance/autres_interventions/geometrie_course/reglages.py:137
+msgid "Barre AR"
+msgstr "Stabilisatorstang achter"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:25
+#, python-format
+msgid "Réglage ingénieur %(n)s (dernier) – cibles"
+msgstr "Ingenieursafstelling %(n)s (laatste) – doelwaarden"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:29
+msgid "Configuration"
+msgstr "Configuratie"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:35
+msgid "Lest"
+msgstr "Ballast"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:37
+msgid "Unité de pincement"
+msgstr "Eenheid toespoor"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:39
+msgid "Référence des clics"
+msgstr "Referentie van de klikken"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:54
+msgid "Comparaison des réglages"
+msgstr "Vergelijking van de afstellingen"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:58
+#, python-format
+msgid "Réglage %(n)s"
+msgstr "Afstelling %(n)s"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:75
+msgid "Ingénieur"
+msgstr "Ingenieur"
+
+#: maintenance/autres_interventions/geometrie_course/templates/geometrie_course/reglages_ingenieur_pdf.html:75
+msgid "Pilote / client"
+msgstr "Coureur / klant"
+
+#: maintenance/autres_interventions/geometrie_course/views.py:347
+#, python-format
+msgid "%(n)s réglage enregistré"
+msgid_plural "%(n)s réglages enregistrés"
+msgstr[0] "%(n)s afstelling geregistreerd"
+msgstr[1] "%(n)s afstellingen geregistreerd"
+
+#: maintenance/autres_interventions/geometrie_course/views.py:353
+msgid "Reglages_ingenieur"
+msgstr "Afstelling_ingenieur"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:71 maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:77
+#, python-format
+msgid "Cyl. %(n)s"
+msgstr "Cil. %(n)s"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:76
+msgid "Alésage des chemises (6 mesures par cylindre)"
+msgstr "Boring van de cilinderbussen (6 metingen per cilinder)"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:81
+msgid "Diamètre des manetons"
+msgstr "Diameter van de krukpennen"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:81
+#, python-format
+msgid "Man. %(n)s"
+msgstr "Krukp. %(n)s"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:82
+msgid "Diamètre des tourillons"
+msgstr "Diameter van de hoofdlagertappen"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/pdf.py:82
+#, python-format
+msgid "Tour. %(n)s"
+msgstr "Hoofdl. %(n)s"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/_paliers_pdf_visuel.html:3
+msgid "Section 1 (distribution)"
+msgstr "Sectie 1 (distributiezijde)"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/_paliers_pdf_visuel.html:3
+msgid "Section 2 (volant)"
+msgstr "Sectie 2 (vliegwielzijde)"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/_paliers_pdf_visuel.html:3 maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:72
+msgid "Ovalis."
+msgstr "Ovaliteit"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:11
+msgid "Rapport de métrologie moteur"
+msgstr "Rapport motormetrologie"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:18
+msgid "Cotes conformes"
+msgstr "Conforme maten"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:19
+msgid "Cylindrée mesurée (cm³)"
+msgstr "Gemeten cilinderinhoud (cm³)"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:24
+msgid "Compression moyenne"
+msgstr "Gemiddelde compressie"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:26
+msgid "Cotes en millimètres. Axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Les cellules rouges sont hors tolérance, les vertes dans la tolérance ; sans tolérance renseignée, la valeur est neutre."
+msgstr "Maten in millimeter. As A = in de lijn van de krukas, as B = loodrecht daarop. Rode cellen liggen buiten de tolerantie, groene binnen de tolerantie; zonder ingevulde tolerantie is de waarde neutraal."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:32
+msgid "cylindres"
+msgstr "cilinders"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:32
+msgid "manetons"
+msgstr "krukpennen"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:32
+msgid "tourillons"
+msgstr "hoofdlagertappen"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:53
+msgid "Tolérance mini"
+msgstr "Min. tolerantie"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:53
+msgid "Tolérance maxi"
+msgstr "Max. tolerantie"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:61
+msgid "Toutes les cotes contrôlées sont dans la tolérance."
+msgstr "Alle gecontroleerde maten liggen binnen de tolerantie."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:63
+msgid "Aucune tolérance renseignée : pas de contrôle de conformité."
+msgstr "Geen tolerantie ingevuld: geen conformiteitscontrole."
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:103
+msgid "Volume (cm³)"
+msgstr "Volume (cm³)"
+
+#: maintenance/autres_interventions/moteur/metrologie_moteur/templates/metrologie_moteur/metrologie_detail_pdf.html:123
+msgid "Tolérances appliquées (mm)"
+msgstr "Toegepaste toleranties (mm)"
+
+#: maintenance/autres_interventions/moteur/templates/moteur/dashboard_moteur.html:279 maintenance/autres_interventions/moteur/templates/moteur/dashboard_moteur.html:292
+msgid "Usinage moteur"
+msgstr "Motorbewerking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/forms.py:99 maintenance/autres_interventions/moteur/usinage_moteur/models.py:230
+msgid "La date de retour précède la date de dépôt."
+msgstr "De terugkeerdatum ligt vóór de afgiftedatum."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/forms.py:153
+msgid "Précisez l'opération."
+msgstr "Geef de bewerking op."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:32
+msgid "Pistons et embiellage"
+msgstr "Zuigers en drijfstangen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:38
+msgid "Nettoyage / décalaminage / microbillage"
+msgstr "Reinigen / ontkolen / glasparelstralen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:39
+msgid "Contrôle des fissures (ressuage / magnétoscopie)"
+msgstr "Scheurcontrole (penetrant / magnetisch onderzoek)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:40
+msgid "Épreuve d'étanchéité (test de pression)"
+msgstr "Lektest (druktest)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:41
+msgid "Contrôle de planéité"
+msgstr "Vlakheidscontrole"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:42
+msgid "Planage / surfaçage de la culasse"
+msgstr "Vlakken / planeren van de cilinderkop"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:43
+msgid "Rectification des sièges de soupapes"
+msgstr "Klepzittingen frezen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:44
+msgid "Remplacement des sièges de soupapes"
+msgstr "Vervangen van klepzittingen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:45
+msgid "Remplacement des guides de soupapes"
+msgstr "Vervangen van klepgeleiders"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:46
+msgid "Alésage des guides de soupapes"
+msgstr "Ruimen van klepgeleiders"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:47
+msgid "Rectification des soupapes"
+msgstr "Kleppen slijpen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:48
+msgid "Remplacement des soupapes"
+msgstr "Kleppen vervangen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:50
+msgid "Joints de queue de soupapes"
+msgstr "Klepsteelkeerringen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:51
+msgid "Contrôle / remplacement des ressorts"
+msgstr "Controle / vervanging van de veren"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:52
+msgid "Alésage des paliers d'arbre à cames"
+msgstr "Uitboren van de nokkenaslagers"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:53
+msgid "Rectification de l'arbre à cames"
+msgstr "Nokkenas slijpen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:54 maintenance/autres_interventions/moteur/usinage_moteur/models.py:78
+msgid "Reprise de filetages (inserts)"
+msgstr "Schroefdraadherstel (inserts)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:55
+msgid "Soudure / réparation de fissure"
+msgstr "Lassen / scheurreparatie"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:56
+msgid "Reprise / polissage des conduits"
+msgstr "Bewerken / polijsten van de kanalen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:57
+msgid "Égalisation des volumes de chambres"
+msgstr "Gelijkmaken van de verbrandingskamervolumes"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:58
+msgid "Assemblage de la culasse / réglage du jeu aux soupapes"
+msgstr "Montage van de cilinderkop / afstellen van de klepspeling"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:59
+msgid "Autre opération culasse"
+msgstr "Andere bewerking cilinderkop"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:62
+msgid "Nettoyage / dégraissage du bloc"
+msgstr "Reinigen / ontvetten van het blok"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:63
+msgid "Contrôle des fissures du bloc"
+msgstr "Scheurcontrole van het blok"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:64
+msgid "Alésage des cylindres"
+msgstr "Cilinders uitboren"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:65
+msgid "Réalésage à la cote de réparation"
+msgstr "Overboren naar reparatiemaat"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:66
+msgid "Honage des cylindres"
+msgstr "Cilinders honen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:67
+msgid "Chemisage (pose de nouvelles chemises sèches)"
+msgstr "Bussen (plaatsen van nieuwe droge cilinderbussen)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:68
+msgid "Remplacement des chemises humides / joints d'embase"
+msgstr "Vervangen van natte cilinderbussen / voetpakkingen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:69
+msgid "Réglage du dépassement des chemises"
+msgstr "Afstellen van het uitsteken van de cilinderbussen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:70
+msgid "Surfaçage du plan de joint du bloc"
+msgstr "Vlakken van het blokpakkingvlak"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:71
+msgid "Alésage en ligne des paliers de vilebrequin"
+msgstr "Lijnboren van de krukaslagers"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:72
+msgid "Contrôle / redressage du vilebrequin"
+msgstr "Controle / richten van de krukas"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:73
+msgid "Rectification du vilebrequin"
+msgstr "Krukas slijpen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:74
+msgid "Coussinets de paliers à la cote"
+msgstr "Hoofdlagerschalen op maat"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:75
+msgid "Équilibrage de l'embiellage / du vilebrequin"
+msgstr "Balanceren van het drijfwerk / de krukas"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:76
+msgid "Rectification du volant moteur"
+msgstr "Vliegwiel vlakken"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:77
+msgid "Remplacement des bouchons de dessablage"
+msgstr "Vervangen van de vorstpluggen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:79
+msgid "Autre opération bas moteur"
+msgstr "Andere bewerking onderblok"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:82
+msgid "Pistons neufs (cote de réparation)"
+msgstr "Nieuwe zuigers (reparatiemaat)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:84
+msgid "Ajustage du jeu à la coupe des segments"
+msgstr "Afstellen van de stootspeling van de zuigerveren"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:85
+msgid "Axes de piston / circlips"
+msgstr "Zuigerpennen / borgveren"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:86
+msgid "Appariement pistons / cylindres (jeu)"
+msgstr "Paren van zuigers / cilinders (speling)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:87
+msgid "Mesure du dépassement des pistons"
+msgstr "Meten van het uitsteken van de zuigers"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:88
+msgid "Pesée / égalisation des masses pistons-bielles"
+msgstr "Wegen / gelijkmaken van de massa's zuiger-drijfstang"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:89
+msgid "Contrôle / redressage des bielles"
+msgstr "Controle / richten van de drijfstangen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:90
+msgid "Remplacement des bagues de pied de bielle"
+msgstr "Vervangen van de drijfstangvoetbussen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:91
+msgid "Rectification des têtes de bielles"
+msgstr "Herbewerken van de drijfstangkoppen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:92
+msgid "Coussinets de bielles à la cote"
+msgstr "Drijfstanglagerschalen op maat"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:93
+msgid "Revêtement des pistons (jupe / tête)"
+msgstr "Zuigercoating (rok / kop)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:94
+msgid "Autre opération pistons / embiellage"
+msgstr "Andere bewerking zuigers / drijfwerk"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:103
+msgid "Réfection (usure, consommation d'huile, kilométrage)"
+msgstr "Revisie (slijtage, olieverbruik, kilometerstand)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:104
+msgid "Réparation suite à une casse"
+msgstr "Herstelling na een defect"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:105
+msgid "Préparation / augmentation de cylindrée"
+msgstr "Preparatie / vergroting van de cilinderinhoud"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:106
+msgid "Contrôle avant remontage"
+msgstr "Controle vóór hermontage"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:141 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_infos_usinage.html:5
+msgid "Casse moteur liée"
+msgstr "Gekoppelde motorschade"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:163 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_infos_usinage.html:3
+msgid "Atelier d'usinage / rectifieur"
+msgstr "Bewerkingswerkplaats / revisiebedrijf"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:164 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:344
+msgid "Référence devis / facture"
+msgstr "Referentie offerte / factuur"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:165 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:345
+msgid "Date de dépôt"
+msgstr "Afgiftedatum"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:166 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:346
+msgid "Date de retour"
+msgstr "Terugkeerdatum"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:175
+msgid "Alésage d'origine (mm)"
+msgstr "Oorspronkelijke boring (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:177
+msgid "Alésage après usinage (mm)"
+msgstr "Boring na bewerking (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:180
+msgid "Matière enlevée au planage de la culasse (mm)"
+msgstr "Afgenomen materiaal bij het vlakken van de cilinderkop (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:182
+msgid "Matière enlevée au surfaçage du bloc (mm)"
+msgstr "Afgenomen materiaal bij het vlakken van het blok (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:184
+msgid "Épaisseur du joint de culasse monté (mm)"
+msgstr "Dikte van de gemonteerde koppakking (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:185 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:16
+msgid "Cote de rectification du vilebrequin"
+msgstr "Slijpmaat van de krukas"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:186
+msgid "Ex. : -0,25 mm (tourillons) / -0,25 mm (manetons)"
+msgstr "Bv.: -0,25 mm (hoofdlagertappen) / -0,25 mm (krukpennen)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:211
+msgid "Usinages moteur"
+msgstr "Motorbewerkingen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:269
+msgid "Planage / surfaçage : contrôler le dépassement des pistons et le jeu piston-soupapes, choisir l'épaisseur du joint de culasse en conséquence (le taux de compression augmente) et vérifier le calage de la distribution."
+msgstr "Vlakken / planeren: controleer het uitsteken van de zuigers en de speling zuiger-klep, kies de dikte van de koppakking op basis daarvan (de compressieverhouding stijgt) en controleer de distributieafstelling."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:274
+msgid "Réalésage : pistons et segments à la cote de réparation ; contrôler le jeu piston / cylindre et le jeu à la coupe des segments ; honage obligatoire après alésage."
+msgstr "Overboren: zuigers en zuigerveren in reparatiemaat; controleer de speling zuiger / cilinder en de stootspeling van de zuigerveren; honen is verplicht na het uitboren."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:277
+msgid "Chemises : contrôler le dépassement des chemises avant la pose du joint de culasse."
+msgstr "Cilinderbussen: controleer het uitsteken van de bussen vóór het plaatsen van de koppakking."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:279
+msgid "Vilebrequin / paliers rectifiés : coussinets à la sous-cote, contrôle des jeux (Plastigage ou comparateur) et du jeu axial."
+msgstr "Geslepen krukas / lagers: lagerschalen in ondermaat, controleer de spelingen (Plastigage of meetklok) en de axiale speling."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:282
+msgid "Sièges / soupapes rectifiés : contrôler la hauteur de queue des soupapes et régler le jeu aux soupapes ; prévoir un test d'étanchéité des soupapes."
+msgstr "Geslepen zittingen / kleppen: controleer de hoogte van de klepstelen en stel de klepspeling af; voorzie een lektest van de kleppen."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:285
+msgid "Pistons changés : vérifier l'égalité des masses pistons-bielles."
+msgstr "Zuigers vervangen: controleer of de massa's zuiger-drijfstang gelijk zijn."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:287
+msgid "Remontage : nettoyage soigné des canalisations d'huile, joints neufs, rodage moteur."
+msgstr "Hermontage: grondige reiniging van de oliekanalen, nieuwe pakkingen, inlopen van de motor."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:404 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:33
+msgid "Opération"
+msgstr "Bewerking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:407
+msgid "Vide : tous les cylindres / pièce commune."
+msgstr "Leeg: alle cilinders / gemeenschappelijk onderdeel."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:409
+msgid "Cote / valeur (mm)"
+msgstr "Maat / waarde (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:420
+msgid "Opération d'usinage"
+msgstr "Bewerking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/models.py:421
+msgid "Opérations d'usinage"
+msgstr "Bewerkingen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:4 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:351
+msgid "Cotes"
+msgstr "Maten"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:8 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:355
+msgid "Alésage d'origine"
+msgstr "Oorspronkelijke boring"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:9 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:356
+msgid "Alésage après usinage"
+msgstr "Boring na bewerking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:10 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:357
+msgid "Course"
+msgstr "Slag"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:11 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:358
+msgid "Cylindrée d'origine"
+msgstr "Oorspronkelijke cilinderinhoud"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:12 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:359
+msgid "Cylindrée après usinage"
+msgstr "Cilinderinhoud na bewerking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:14 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:361
+msgid "Surfaçage du bloc"
+msgstr "Vlakken van het blok"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:15 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:362
+msgid "Épaisseur du joint de culasse monté"
+msgstr "Dikte van de gemonteerde koppakking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:21 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:383
+msgid "Points d'attention au remontage"
+msgstr "Aandachtspunten bij de hermontage"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:24
+msgid "Aucun (renseignez les opérations et les cotes)."
+msgstr "Geen (vul de bewerkingen en maten in)."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_detail_usinage.html:47 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:379
+msgid "Aucune opération d'usinage renseignée."
+msgstr "Geen bewerking ingevuld."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/_infos_usinage.html:4
+msgid "Dépôt / retour"
+msgstr "Afgifte / terugkeer"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:340 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:67
+msgid "Atelier d'usinage"
+msgstr "Bewerkingswerkplaats"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_detail_pdf.html:390 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:105
+msgid "Total usinage et pièces HTVA"
+msgstr "Totaal bewerking en onderdelen excl. btw"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:40
+msgid "ligne"
+msgstr "regel"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:77
+msgid "Une ligne par opération. La cote / valeur (mm) est par exemple la matière enlevée au planage, la cote de réalésage ou la cote des pistons. Les lignes avec une quantité et un prix sont reprises dans le chiffrage."
+msgstr "Eén regel per bewerking. De maat / waarde (mm) is bijvoorbeeld het afgenomen materiaal bij het vlakken, de overboormaat of de zuigermaat. Regels met een hoeveelheid en een prijs worden in de kostprijs opgenomen."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:86
+msgid "Cote (mm)"
+msgstr "Maat (mm)"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:102
+msgid "Ajouter une opération"
+msgstr "Een bewerking toevoegen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_form.html:135
+msgid "Cylindrée d’origine"
+msgstr "Oorspronkelijke cilinderinhoud"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_list.html:194
+msgid "Aucun usinage moteur enregistré pour cet exemplaire."
+msgstr "Geen motorbewerking geregistreerd voor dit voertuig."
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_list.html:197
+msgid "Affichage de _START_ à _END_ sur _TOTAL_ usinages moteur"
+msgstr "_START_ tot _END_ van _TOTAL_ motorbewerkingen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_list.html:198 maintenance/autres_interventions/moteur/usinage_moteur/templates/usinage_moteur/usinage_list.html:199
+msgid "Aucun usinage moteur trouvé"
+msgstr "Geen motorbewerking gevonden"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/views.py:183
+msgid "Intervention usinage moteur"
+msgstr "Interventie motorbewerking"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/views.py:285
+msgid "Modification intervention usinage moteur"
+msgstr "Interventie motorbewerking wijzigen"
+
+#: maintenance/autres_interventions/moteur/usinage_moteur/views.py:337
+msgid "Suppression de l’intervention usinage moteur"
+msgstr "Interventie motorbewerking verwijderen"
+
+#: maintenance/templates/maintenance/pdf/_graphique_cotes.html:14
+msgid "Tolérance"
+msgstr "Tolerantie"
+
+#: maintenance/templates/maintenance/pdf/_graphique_cotes.html:15
+msgid "dans la tolérance"
+msgstr "binnen de tolerantie"
+
+#: maintenance/templates/maintenance/pdf/_graphique_cotes.html:15
+msgid "hors tolérance"
+msgstr "buiten de tolerantie"
+
+#: maintenance/templates/maintenance/pdf/_graphique_cotes.html:15
+msgid "mesure (aucune tolérance renseignée)"
+msgstr "meting (geen tolerantie ingevuld)"
+
+#: maintenance/templates/maintenance/pdf/_graphique_cotes.html:16
+msgid "cote constructeur"
+msgstr "fabrikantsmaat"
+
+#: maintenance/templates/maintenance/pdf/_signatures.html:4 maintenance/templates/maintenance/pdf/_signatures.html:6
+msgid "Date et signature"
+msgstr "Datum en handtekening"
+
+#: maintenance/templates/maintenance/pdf/_vue_dessus.html:7
+msgid "AVANT"
+msgstr "VOOR"
+
+#: utilisateurs/blocage.py:34
+msgid "Vous ne pouvez pas bloquer votre propre compte."
+msgstr "U kunt uw eigen account niet blokkeren."
+
+#: utilisateurs/blocage.py:40
+msgid "Seul un administrateur peut bloquer un administrateur."
+msgstr "Alleen een beheerder kan een beheerder blokkeren."
+
+#: utilisateurs/models.py:174 utilisateurs/templates/utilisateurs/_badge_blocage.html:2
+msgid "Bloqué"
+msgstr "Geblokkeerd"
+
+#: utilisateurs/models.py:175
+msgid "Bloqué le"
+msgstr "Geblokkeerd op"
+
+#: utilisateurs/models.py:177
+msgid "Bloqué par"
+msgstr "Geblokkeerd door"
+
+#: utilisateurs/models.py:178
+msgid "Motif du blocage"
+msgstr "Reden van de blokkering"
+
+#: utilisateurs/templates/utilisateurs/_badge_blocage.html:2
+msgid "Trop de tentatives de connexion"
+msgstr "Te veel aanmeldpogingen"
+
+#: utilisateurs/templates/utilisateurs/_badge_blocage.html:2
+msgid "Bloqué temporairement"
+msgstr "Tijdelijk geblokkeerd"
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:2
+msgid "Bloquer cet utilisateur ? Il ne pourra plus se connecter et ses sessions en cours seront fermées."
+msgstr "Deze gebruiker blokkeren? Hij kan zich niet meer aanmelden en zijn lopende sessies worden afgesloten."
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:3
+msgid "Motif (facultatif) :"
+msgstr "Reden (optioneel):"
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:4
+msgid "Débloquer cet utilisateur ?"
+msgstr "Deze gebruiker deblokkeren?"
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:13
+msgid "Lever le blocage"
+msgstr "Blokkering opheffen"
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:13
+msgid "Lever le blocage temporaire (trop de tentatives de connexion)"
+msgstr "Tijdelijke blokkering opheffen (te veel aanmeldpogingen)"
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:14
+msgid "Débloquer"
+msgstr "Deblokkeren"
+
+#: utilisateurs/templates/utilisateurs/_bouton_blocage.html:20
+msgid "Bloquer"
+msgstr "Blokkeren"
+
+#: utilisateurs/templates/utilisateurs/liste_utilisateurs.html:22
+msgid "Accès"
+msgstr "Toegang"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html:31
+msgid "Compte bloqué"
+msgstr "Account geblokkeerd"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html:32
+#, python-format
+msgid "depuis le %(date)s"
+msgstr "sinds %(date)s"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html:33
+#, python-format
+msgid "par %(nom)s"
+msgstr "door %(nom)s"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html:34
+msgid "Motif :"
+msgstr "Reden:"
+
+#: utilisateurs/templates/utilisateurs/mon_compte.html:35
+msgid "L'utilisateur ne peut plus se connecter. Son compte garde sa place dans la licence."
+msgstr "De gebruiker kan zich niet meer aanmelden. Zijn account behoudt zijn plaats in de licentie."
+
+#: utilisateurs/templates/utilisateurs/tenants/tenant_detail.html:54
+msgid "Socle uniquement"
+msgstr "Alleen basismodule"
+
+#: utilisateurs/views_connexion.py:62
+msgid "Ce compte utilisateur est bloqué. Contactez la direction de votre société."
+msgstr "Dit gebruikersaccount is geblokkeerd. Neem contact op met de directie van uw bedrijf."
+
+#: utilisateurs/views_profil.py:114
+#, python-format
+msgid "%(nom)s est bloqué : connexion refusée et sessions fermées."
+msgstr "%(nom)s is geblokkeerd: aanmelding geweigerd en sessies afgesloten."
+
+#: utilisateurs/views_profil.py:117
+#, python-format
+msgid "%(nom)s est débloqué."
+msgstr "%(nom)s is gedeblokkeerd."
+
+#: voiture/voiture_boite/models.py:43
+msgid "Moteurs associés"
+msgstr "Gekoppelde motoren"
+
+#: voiture/voiture_boite/templates/voiture_boite/boite_detail.html:126
+msgid "Modèles équipés de cette boîte"
+msgstr "Modellen met deze versnellingsbak"
+
+#: voiture/voiture_boite/templates/voiture_boite/boite_detail.html:128
+msgid "Moteurs associés à cette boîte"
+msgstr "Motoren gekoppeld aan deze versnellingsbak"
+
+#: voiture/voiture_boite/templates/voiture_boite/partials/liens_boites.html:22
+msgid "Aucune boîte liée."
+msgstr "Geen gekoppelde versnellingsbak."
+
+#: voiture/voiture_boite/templates/voiture_boite/partials/liens_modeles.html:20 voiture/voiture_jantes/templates/voiture_jantes/detail.html:59
+msgid "Aucun modèle lié."
+msgstr "Geen gekoppeld model."
+
+#: voiture/voiture_boite/templates/voiture_boite/partials/liens_moteurs.html:22
+msgid "Aucun moteur lié."
+msgstr "Geen gekoppelde motor."
+
+#: voiture/voiture_jantes/forms.py:30 voiture/voiture_jantes/forms.py:64
+msgid "Modèles correspondants"
+msgstr "Overeenkomstige modellen"
+
+#: voiture/voiture_jantes/forms.py:69
+msgid "— Non précisé —"
+msgstr "— Niet opgegeven —"
+
+#: voiture/voiture_jantes/models.py:51 voiture/voiture_jantes/models.py:65
+msgid "Aluminium"
+msgstr "Aluminium"
+
+#: voiture/voiture_jantes/models.py:57
+msgid "Composite fibre de carbone"
+msgstr "Koolstofvezelcomposiet"
+
+#: voiture/voiture_jantes/models.py:59 voiture/voiture_jantes/models.py:69
+msgid "Non précisée"
+msgstr "Niet opgegeven"
+
+#: voiture/voiture_jantes/models.py:74
+msgid "Vis (boulons de roue)"
+msgstr "Bouten (wielbouten)"
+
+#: voiture/voiture_jantes/models.py:75
+msgid "Écrous sur goujons"
+msgstr "Moeren op tapeinden"
+
+#: voiture/voiture_jantes/models.py:176 voiture/voiture_jantes/templates/voiture_jantes/detail.html:33
+msgid "Type de fixation"
+msgstr "Bevestigingstype"
+
+#: voiture/voiture_jantes/models.py:179 voiture/voiture_jantes/templates/voiture_jantes/detail.html:34
+msgid "Filetage"
+msgstr "Schroefdraad"
+
+#: voiture/voiture_jantes/models.py:180
+msgid "Ex. M14 x 1,5"
+msgstr "Bv. M14 x 1,5"
+
+#: voiture/voiture_jantes/models.py:184 voiture/voiture_jantes/templates/voiture_jantes/detail.html:35
+msgid "Couple de serrage (Nm)"
+msgstr "Aanhaalmoment (Nm)"
+
+#: voiture/voiture_jantes/models.py:228 voiture/voiture_jantes/templates/voiture_jantes/detail.html:41
+msgid "Pneu(s) d'origine avant"
+msgstr "Originele voorband(en)"
+
+#: voiture/voiture_jantes/models.py:229
+msgid "Ex. 205/55 R16 91V"
+msgstr "Bv. 205/55 R16 91V"
+
+#: voiture/voiture_jantes/models.py:230 voiture/voiture_jantes/templates/voiture_jantes/detail.html:45
+msgid "Pneu(s) d'origine arrière"
+msgstr "Originele achterband(en)"
+
+#: voiture/voiture_jantes/models.py:251
+msgid "Référentiel (jantes d'origine)"
+msgstr "Referentiebestand (originele velgen)"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/detail.html:63
+msgid "Modèles avec la même fixation"
+msgstr "Modellen met dezelfde bevestiging"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/detail.html:64
+msgid "Même entraxe et même alésage d'après le référentiel des jantes d'origine. Le déport, la largeur et le dégagement des freins restent à vérifier."
+msgstr "Zelfde steekcirkel en zelfde naafgat volgens het referentiebestand van de originele velgen. Inpersdiepte, breedte en remvrijloop moeten nog worden gecontroleerd."
+
+#: voiture/voiture_jantes/templates/voiture_jantes/detail.html:67
+msgid "Aucun (entraxe et alésage requis)."
+msgstr "Geen (steekcirkel en naafgat vereist)."
+
+#: voiture/voiture_jantes/templates/voiture_jantes/detail.html:96
+msgid "Copier dans mon catalogue"
+msgstr "Kopiëren naar mijn catalogus"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/form.html:52
+msgid "Modèles de véhicules sur lesquels ces jantes sont montées d'origine ou adaptables."
+msgstr "Voertuigmodellen waarop deze velgen af fabriek gemonteerd zijn of passen."
+
+#: voiture/voiture_jantes/templates/voiture_jantes/form.html:61
+msgid "Rechercher un modèle (ex. golf mk7, 308 t9, clio)…"
+msgstr "Zoek een model (bv. golf mk7, 308 t9, clio)…"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/form.html:137
+msgid "Ajouter tout"
+msgstr "Alles toevoegen"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/lier.html:47
+msgid "Jantes d'origine de ce modèle"
+msgstr "Originele velgen van dit model"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/list.html:17
+msgid "Mon catalogue"
+msgstr "Mijn catalogus"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/list.html:19
+msgid "Jantes d'origine (référentiel)"
+msgstr "Originele velgen (referentiebestand)"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/list.html:34
+msgid "Rechercher (fabricant, modèle, 5x112, 57,1, 18, ET45, 205/55…)"
+msgstr "Zoeken (fabrikant, model, 5x112, 57,1, 18, ET45, 205/55…)"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/list.html:36
+msgid "Toutes les matières"
+msgstr "Alle materialen"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/list.html:50 voiture/voiture_jantes/templates/voiture_jantes/partials/liens_jantes.html:10
+msgid "Pneus d'origine"
+msgstr "Originele banden"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/partials/badges.html:4
+msgid "Référentiel"
+msgstr "Referentiebestand"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/partials/liens_jantes.html:20
+msgid "Origine (référentiel)"
+msgstr "Origineel (referentiebestand)"
+
+#: voiture/voiture_jantes/templates/voiture_jantes/partials/liens_jantes.html:24
+msgid "Aucune jante liée."
+msgstr "Geen gekoppelde velg."
+
+#: voiture/voiture_jantes/views.py:51
+msgid "Les jantes du référentiel d'origine ne se modifient pas : copiez-les dans votre catalogue."
+msgstr "Velgen uit het originele referentiebestand kunnen niet worden gewijzigd: kopieer ze naar uw catalogus."
+
+#: voiture/voiture_jantes/views.py:172
+msgid "Copie de jantes d'origine"
+msgstr "Kopie van originele velgen"
+
+#: voiture/voiture_jantes/views.py:173
+msgid "Les jantes ont été copiées dans votre catalogue."
+msgstr "De velgen zijn naar uw catalogus gekopieerd."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:155
+msgid "Boîtes de vitesses associées"
+msgstr "Gekoppelde versnellingsbakken"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html:157
+msgid "Modèles équipés de ce moteur"
+msgstr "Modellen met deze motor"
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"
