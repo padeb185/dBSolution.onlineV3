@@ -456,11 +456,13 @@ def metrologie_detail_pdf_view(request, pk):
             q_intervention_tenant(request.user)),
         pk=pk,
     )
+    from .pdf import contexte_pdf
     html_string = render_to_string("metrologie_moteur/metrologie_detail_pdf.html", {
         "metrologie": metrologie,
         "rapport": metrologie.generer_rapport_remplacement(),
         "date_export": datetime.now(),
-        "societe": request.user.societe,
+        "societe": metrologie.tech_societe or request.user.societe,
+        **contexte_pdf(metrologie),
     }, request=request)
     pdf = HTML(string=html_string, base_url=request.build_absolute_uri()).write_pdf()
 

@@ -11,7 +11,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.decorators import method_decorator
-from django.utils.translation import gettext_lazy as _, gettext_noop
+from django.utils.translation import gettext_lazy as _, gettext_noop, ngettext
 from django.views.decorators.cache import never_cache
 from django.views.generic import ListView
 from weasyprint import HTML
@@ -324,6 +324,36 @@ def reglages_ingenieur_view(request, exemplaire_id):
         "colonnes": colonnes,
         "sections": tableau_reglages(geos),
     })
+
+
+@login_required
+def reglages_ingenieur_pdf_view(request, exemplaire_id):
+    """PDF « réglages ingénieur » : schéma du dernier réglage et comparaison de tous les réglages."""
+    from .reglages import pages_reglages, vue_reglage
+
+    exemplaire = get_object_or_404(
+        VoitureExemplaire.objects.filter(_filtre_tenant_exemplaire(request.user.societe)),
+        id=exemplaire_id,
+    )
+    geos = list(geos_du_vehicule(_geos_du_tenant(request), exemplaire.id).select_related("tech_societe"))
+    dernier = geos[-1] if geos else None
+    html_string = render_to_string("geometrie_course/reglages_ingenieur_pdf.html", {
+        "exemplaire": exemplaire,
+        "geos": geos,
+        "dernier": dernier,
+        "numero_dernier": len(geos),
+        "vue": vue_reglage(dernier) if dernier else None,
+        "blocs": pages_reglages(geos),
+        "sous_titre": ngettext("%(n)s réglage enregistré", "%(n)s réglages enregistrés", len(geos)) % {"n": len(geos)},
+        "societe": (dernier.tech_societe if dernier else None) or request.user.societe,
+        "date_export": datetime.now(),
+    }, request=request)
+    pdf = HTML(string=html_string, base_url=request.build_absolute_uri()).write_pdf()
+    immat = str(exemplaire.immatriculation or "sans_immatriculation").replace(" ", "_")
+    nom_fichier = f"{str(_('Reglages_ingenieur'))}_{immat}_{timezone.now():%Y-%m-%d}.pdf"
+    response = HttpResponse(pdf, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="{nom_fichier}"'
+    return response
 
 
 # -----------------------------

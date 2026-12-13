@@ -1,0 +1,84 @@
+{% load i18n %}{# Style commun des rapports PDF « visuels » (WeasyPrint). Variable optionnelle : paysage #}
+<style>
+    @page {
+        size: A4{% if paysage %} landscape{% endif %};
+        margin: 12mm 11mm 16mm 11mm;
+        @bottom-left { content: "{{ pied_gauche|default:'CarsCosts.com'|escapejs }}"; font-size: 8px; color: #64748b; font-family: "DejaVu Sans", Arial, sans-serif; }
+        @bottom-right { content: "{% trans 'Page' %} " counter(page) " / " counter(pages); font-size: 8px; color: #64748b; font-family: "DejaVu Sans", Arial, sans-serif; }
+    }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5px; color: #0f172a; }
+
+    /* ---------- Bandeau ---------- */
+    .bandeau { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    .bandeau td { border: none; padding: 0; vertical-align: middle; }
+    .bandeau .titre-zone { background: #1e3a8a; color: #fff; padding: 12px 16px; border-radius: 8px 0 0 8px; }
+    .bandeau .titre { font-size: 20px; font-weight: bold; letter-spacing: .3px; }
+    .bandeau .sous-titre { font-size: 10.5px; color: #c7d2fe; margin-top: 3px; }
+    .bandeau .logo-zone { background: #eef2ff; width: 32%; text-align: right; padding: 8px 12px; border-radius: 0 8px 8px 0; }
+    .bandeau .logo-zone img { max-height: 54px; max-width: 170px; }
+    .bandeau .societe { font-size: 9px; color: #334155; line-height: 1.35; }
+    .bandeau .societe strong { color: #1e3a8a; font-size: 11px; }
+
+    /* ---------- Cartes d'identité ---------- */
+    .cartes { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px 10px -6px; }
+    .cartes td.carte { border: 1px solid #c7d2fe; background: #f8fafc; border-radius: 6px; padding: 6px 8px; vertical-align: top; }
+    .carte .l { display: block; font-size: 8px; text-transform: uppercase; color: #64748b; letter-spacing: .4px; }
+    .carte .v { display: block; font-size: 11.5px; font-weight: bold; color: #0f172a; margin-top: 2px; }
+    .plaque { display: inline-block; border: 2px solid #1e3a8a; border-radius: 4px; padding: 1px 6px; font-weight: bold; letter-spacing: 1px; background: #fff; }
+
+    /* ---------- Indicateurs ---------- */
+    .kpis { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 2px -6px 8px -6px; }
+    .kpis td { border-radius: 6px; padding: 7px 6px; text-align: center; vertical-align: middle; }
+    .kpis .v { display: block; font-size: 16px; font-weight: bold; }
+    .kpis .l { display: block; font-size: 8px; text-transform: uppercase; letter-spacing: .4px; margin-top: 2px; }
+    .k-bleu { background: #dbeafe; color: #1e3a8a; }
+    .k-vert { background: #dcfce7; color: #166534; }
+    .k-rouge { background: #fee2e2; color: #991b1b; }
+    .k-gris { background: #f1f5f9; color: #334155; }
+    .k-ambre { background: #fef3c7; color: #92400e; }
+
+    /* ---------- Sections ---------- */
+    h2 { font-size: 12.5px; color: #1e3a8a; margin: 14px 0 6px 0; padding: 4px 8px; background: #eef2ff;
+         border-left: 4px solid #1e3a8a; border-radius: 0 4px 4px 0; page-break-after: avoid; }
+    h3 { font-size: 11px; color: #1e40af; margin: 8px 0 4px 0; }
+    .note { font-size: 8.5px; color: #64748b; margin: 2px 0 6px 0; }
+    .encadre { border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; page-break-inside: avoid; }
+
+    /* ---------- Tableaux ---------- */
+    table.t { width: 100%; border-collapse: collapse; margin: 4px 0 8px 0; font-size: 9.5px; }
+    table.t th { background: #1e3a8a; color: #fff; font-weight: bold; padding: 4px 5px; text-align: left; border: 1px solid #1e3a8a; }
+    table.t td { border: 1px solid #e2e8f0; padding: 3px 5px; vertical-align: middle; }
+    table.t tbody tr:nth-child(even) td { background: #f8fafc; }
+    table.t td.n, table.t th.n { text-align: right; white-space: nowrap; }
+    table.t td.c, table.t th.c { text-align: center; }
+    table.t td.coin { font-weight: bold; color: #1e3a8a; }
+    table.t tr.total td { background: #eef2ff; font-weight: bold; }
+    table.t tr.total-general td { background: #1e3a8a; color: #fff; font-weight: bold; font-size: 11px; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+
+    /* ---------- États ---------- */
+    .b { display: inline-block; padding: 1px 6px; border-radius: 9px; font-weight: bold; font-size: 9px; }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-hors { background: #fee2e2; color: #991b1b; }
+    .b-bleu { background: #dbeafe; color: #1e40af; }
+    .b-gris { background: #f1f5f9; color: #475569; }
+    .b-ambre { background: #fef3c7; color: #92400e; }
+    td.hors { background: #fee2e2 !important; color: #991b1b; font-weight: bold; }
+    td.ok { color: #166534; }
+    td.change { background: #fef3c7 !important; font-weight: bold; }
+    .tag { display: inline-block; padding: 1px 8px; border-radius: 9px; color: #fff; font-weight: bold; }
+    .tag-VERT { background: #16a34a; } .tag-JAUNE { background: #ca8a04; } .tag-ROUGE { background: #dc2626; }
+
+    /* ---------- Signatures ---------- */
+    .signatures { width: 100%; border-collapse: separate; border-spacing: 10px 0; margin: 16px -10px 0 -10px; page-break-inside: avoid; }
+    .signatures td { border: 1px solid #94a3b8; border-radius: 6px; height: 70px; vertical-align: top; padding: 6px 8px; width: 50%; }
+    .signatures .l { font-size: 8.5px; text-transform: uppercase; color: #475569; letter-spacing: .4px; }
+    .signatures .nom { font-size: 10px; font-weight: bold; margin-top: 2px; }
+    .signatures .date { font-size: 8.5px; color: #64748b; margin-top: 30px; }
+
+    .remarques { white-space: pre-wrap; }
+    .pied { margin-top: 10px; font-size: 8px; color: #94a3b8; text-align: center; }
+    svg text { font-family: "DejaVu Sans", Arial, sans-serif; }
+</style>

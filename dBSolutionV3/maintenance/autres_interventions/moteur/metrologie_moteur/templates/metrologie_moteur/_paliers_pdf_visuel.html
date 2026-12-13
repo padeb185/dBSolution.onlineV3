@@ -1,0 +1,11 @@
+{% load i18n %}<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "N°" %}</th>{% if maneton %}<th rowspan="2">{% trans "Cyl." %}</th>{% endif %}<th class="c" colspan="2">{% trans "Section 1 (distribution)" %}</th><th class="c" colspan="2">{% trans "Section 2 (volant)" %}</th><th class="n" rowspan="2">{% trans "Ovalis." %}</th><th class="n" rowspan="2">{% trans "Conicité" %}</th><th class="c" colspan="2">{% trans "Coussinets Ø" %}</th><th class="n" rowspan="2">{% trans "Jeu" %}</th><th rowspan="2">{% trans "Remarque" %}</th></tr>
+        <tr><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th></tr>
+    </thead>
+    <tbody>{% for l in lignes %}
+        <tr><td class="coin">{{ l.numero }}</td>{% if maneton %}<td>{{ l.cylindres|default:"" }}</td>{% endif %}
+            {% for x in l.cellules %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td>{{ l.remarque|default:"" }}</td></tr>
+    {% endfor %}</tbody>
+</table>

@@ -1,0 +1,28 @@
+{% load i18n l10n %}{# Schéma vue de dessus (voir maintenance/rapport_pdf.py : vue_dessus) #}
+{% localize off %}<svg width="100%" viewBox="0 0 560 {{ vue.hauteur }}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="carrosserie" x1="0" x2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+    </defs>
+    <polygon points="280,4 270,18 290,18" fill="#1e3a8a"/>
+    <text x="280" y="30" font-size="9" text-anchor="middle" fill="#1e3a8a" font-weight="bold">{% trans "AVANT" %}</text>
+    <rect x="215" y="38" width="130" height="270" rx="48" ry="48" fill="url(#carrosserie)" stroke="#475569" stroke-width="1.5"/>
+    <rect x="232" y="92" width="96" height="50" rx="10" fill="#cbd5e1" stroke="#64748b"/>
+    <rect x="232" y="214" width="96" height="36" rx="10" fill="#cbd5e1" stroke="#64748b"/>
+    <line x1="206" y1="80" x2="354" y2="80" stroke="#94a3b8" stroke-dasharray="3,3"/>
+    <line x1="206" y1="262" x2="354" y2="262" stroke="#94a3b8" stroke-dasharray="3,3"/>
+    <rect x="196" y="56" width="20" height="48" rx="4" fill="#1f2937"/>
+    <rect x="344" y="56" width="20" height="48" rx="4" fill="#1f2937"/>
+    <rect x="196" y="238" width="20" height="48" rx="4" fill="#1f2937"/>
+    <rect x="344" y="238" width="20" height="48" rx="4" fill="#1f2937"/>
+    {% for t in vue.centre %}<text x="280" y="{{ t.y }}" font-size="8.5" text-anchor="middle" fill="#1e3a8a" font-weight="bold">{{ t.texte }}</text>{% endfor %}
+    {% for c in vue.cartouches %}
+    <rect x="{{ c.x }}" y="{{ c.y }}" width="182" height="{{ c.h }}" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1"/>
+    <rect x="{{ c.x }}" y="{{ c.y }}" width="182" height="16" rx="6" fill="#1e3a8a"/>
+    <rect x="{{ c.x }}" y="{{ c.y_bas_titre }}" width="182" height="6" fill="#1e3a8a"/>
+    <text x="{{ c.x_texte }}" y="{{ c.y_titre }}" font-size="9" fill="#fff" font-weight="bold">{{ c.titre }}</text>
+    {% for l in c.lignes %}
+    <text x="{{ c.x_texte }}" y="{{ l.y }}" font-size="9" fill="#334155">{{ l.l }}</text>
+    <text x="{{ c.x_valeur }}" y="{{ l.y }}" font-size="9" text-anchor="end" font-weight="bold" fill="{% if l.c == 'hors' %}#b91c1c{% elif l.c == 'ok' %}#15803d{% elif l.c == 'bleu' %}#1d4ed8{% elif l.c == 'gris' %}#94a3b8{% else %}#0f172a{% endif %}">{{ l.v }}</text>
+    {% endfor %}
+    {% endfor %}
+</svg>{% endlocalize %}

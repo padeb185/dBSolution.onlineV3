@@ -1,0 +1,7 @@
+{% load i18n %}{# Variables : gauche, gauche_nom, droite, droite_nom #}
+<table class="signatures"><tr>
+    <td><div class="l">{{ gauche|default:_("Technicien") }}</div><div class="nom">{{ gauche_nom|default:"" }}</div>
+        <div class="date">{% trans "Date et signature" %}</div></td>
+    <td><div class="l">{{ droite|default:_("Client") }}</div><div class="nom">{{ droite_nom|default:"" }}</div>
+        <div class="date">{% trans "Date et signature" %}</div></td>
+</tr></table>

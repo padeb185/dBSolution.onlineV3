@@ -1248,15 +1248,23 @@ def delete_geometrie_view(request, geometrie_id):
 
 @login_required
 def geometrie_detail_pdf_view(request, pk):
-    geometrie = get_object_or_404(GeometrieVoiture, pk=pk)
+    geometrie = get_object_or_404(
+        GeometrieVoiture.objects.select_related("voiture_exemplaire", "tech_societe", "main_oeuvre").filter(
+            q_intervention_tenant(request.user)),
+        pk=pk,
+    )
 
+    from .pdf import contexte_pdf
     html_string = render_to_string(
         "geometrie/geometrie_detail_pdf.html",
         {
             "geometrie": geometrie,
+            "rapport": geometrie.generer_rapport_remplacement(),
             "date_export": datetime.now(),
-            "societe": request.user.societe,
-        }
+            "societe": geometrie.tech_societe or request.user.societe,
+            **contexte_pdf(geometrie),
+        },
+        request=request,
     )
 
     pdf = HTML(

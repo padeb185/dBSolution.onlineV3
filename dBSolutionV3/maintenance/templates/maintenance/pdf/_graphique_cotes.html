@@ -1,0 +1,17 @@
+{% load i18n l10n %}{# Graphique de cotes (voir maintenance/rapport_pdf.py : graphique_cotes). Variable : g #}
+{% localize off %}<svg width="100%" viewBox="0 0 {{ g.largeur }} {{ g.hauteur }}" xmlns="http://www.w3.org/2000/svg">
+    {% if g.zone %}<rect x="{{ g.zone.x }}" y="14" width="{{ g.zone.w }}" height="{{ g.zone.h }}" fill="#dcfce7" stroke="#86efac"/>{% endif %}
+    {% if g.nominal is not None %}<line x1="{{ g.nominal }}" y1="12" x2="{{ g.nominal }}" y2="{{ g.y_axe }}" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4,2"/>{% endif %}
+    {% for r in g.rangs %}
+        <line x1="{{ g.x0 }}" y1="{{ r.y }}" x2="{{ g.x1 }}" y2="{{ r.y }}" stroke="#e2e8f0"/>
+        <text x="4" y="{{ r.y_texte }}" font-size="9" fill="#1e3a8a" font-weight="bold">{{ r.libelle }}</text>
+        {% for p in r.points %}<circle cx="{{ p.x }}" cy="{{ r.y }}" r="3.4" fill="{% if p.c == 'hors' %}#dc2626{% elif p.c == 'ok' %}#16a34a{% else %}#64748b{% endif %}" stroke="#fff" stroke-width="0.8"/>{% endfor %}
+    {% endfor %}
+    <line x1="{{ g.x0 }}" y1="{{ g.y_axe }}" x2="{{ g.x1 }}" y2="{{ g.y_axe }}" stroke="#475569"/>
+    {% for t in g.graduations %}<text x="{{ t.x }}" y="{{ g.hauteur|add:-1 }}" font-size="7.5" text-anchor="{{ t.ancre }}" fill="#475569">{{ t.texte }}</text>{% endfor %}
+</svg>{% endlocalize %}
+<p class="note">
+    {% if g.zone %}<span style="display:inline-block;width:10px;height:8px;background:#dcfce7;border:1px solid #86efac"></span> {% trans "Tolérance" %} {{ g.mini|default:"…" }} – {{ g.maxi|default:"…" }} {{ g.unite }} &nbsp;
+    <span style="color:#16a34a">●</span> {% trans "dans la tolérance" %} &nbsp; <span style="color:#dc2626">●</span> {% trans "hors tolérance" %}{% else %}<span style="color:#64748b">●</span> {% trans "mesure (aucune tolérance renseignée)" %}{% endif %}
+    {% if g.nominal is not None %} &nbsp; <span style="color:#1d4ed8">┆</span> {% trans "cote constructeur" %}{% endif %}
+</p>

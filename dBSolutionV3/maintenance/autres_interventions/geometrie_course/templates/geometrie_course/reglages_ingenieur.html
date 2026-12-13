@@ -27,6 +27,12 @@
        style="padding:0.5rem 1rem;border-radius:0.375rem;background:#1d4ed8;color:#fff;font-weight:600;">
         🏁 {% trans "Géométrie course" %}
     </a>
+    {% if colonnes %}
+    <a href="{% url 'geometrie_course:reglages_ingenieur_pdf' exemplaire.id %}" target="_blank"
+       style="padding:0.5rem 1rem;border-radius:0.375rem;background:#0f766e;color:#fff;font-weight:600;">
+        📄 {% trans "Télécharger le PDF" %}
+    </a>
+    {% endif %}
     {% for col in colonnes %}
     <a href="{% url 'geometrie_course:geocourse_detail' col.geo.id %}"
        style="padding:0.5rem 1rem;border-radius:9999px;background:#e0e7ff;color:#3730a3;font-weight:700;">

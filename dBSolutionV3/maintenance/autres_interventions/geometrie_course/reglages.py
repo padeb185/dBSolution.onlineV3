@@ -104,3 +104,55 @@ def tableau_reglages(geos):
         if lignes:
             sections.append({"titre": titre, "lignes": lignes})
     return sections
+
+
+# ---------------------------------------------------------------------------
+# PDF « réglages ingénieur »
+# ---------------------------------------------------------------------------
+COLONNES_PAR_PAGE = 6
+UNITES_PINCEMENT = {"DEGRES": "°", "MINUTES": "′", "MM": "mm"}
+
+
+def vue_reglage(geo):
+    """Schéma vue de dessus des cibles ingénieur d'un réglage."""
+    from maintenance.rapport_pdf import nombre, signe, vue_dessus
+
+    unite = UNITES_PINCEMENT.get(geo.unite_pincement, "")
+    coins = {}
+    for c in COINS_4:
+        lignes = [
+            (_("Hauteur cible"), nombre(getattr(geo, f"hauteur_cible_{c}"), 1, "mm"), ""),
+            (_("Carrossage cible"), signe(getattr(geo, f"carrossage_cible_{c}")), ""),
+        ]
+        if c in COINS_AV:
+            lignes.append((_("Chasse cible"), nombre(getattr(geo, f"chasse_cible_{c}"), 2, "°"), ""))
+        pinc = getattr(geo, f"pincement_cible_{c}")
+        lignes.append((_("Pincement cible"), signe(pinc, 2, unite) if unite in ("°", "′") else nombre(pinc, 2, unite), ""))
+        lignes.append((_("Pression à froid"), nombre(getattr(geo, f"pression_froid_{c}"), 2, "bar"), ""))
+        comp, det = getattr(geo, f"compression_clics_{c}"), getattr(geo, f"detente_clics_{c}")
+        lignes.append((_("Clics compr. / détente"),
+                       f"{comp if comp is not None else '—'} / {det if det is not None else '—'}", "bleu"))
+        coins[c] = lignes
+    centre_av = [str(_("Barre AV")) + " : " + (valeur_affichee(geo, "barre_antiroulis_av") or "—")]
+    centre_ar = [str(_("Barre AR")) + " : " + (valeur_affichee(geo, "barre_antiroulis_ar") or "—")]
+    if geo.cross_cible is not None:
+        centre_ar.append(str(_("Cross cible")) + " : " + nombre(geo.cross_cible, 1, "%"))
+    return vue_dessus(coins, centre_av, centre_ar)
+
+
+def pages_reglages(geos):
+    """Découpe le tableau de comparaison en blocs de COLONNES_PAR_PAGE réglages."""
+    geos = list(geos)
+    sections = tableau_reglages(geos)
+    blocs = []
+    for debut in range(0, len(geos), COLONNES_PAR_PAGE):
+        fin = debut + COLONNES_PAR_PAGE
+        colonnes = [{"numero": i + 1, "geo": g} for i, g in enumerate(geos[debut:fin], start=debut)]
+        secs = []
+        for s in sections:
+            lignes = [{"champ": l["champ"], "libelle": l["libelle"], "cellules": l["cellules"][debut:fin]}
+                      for l in s["lignes"] if any(c["valeur"] for c in l["cellules"][debut:fin])]
+            if lignes:
+                secs.append({"titre": s["titre"], "lignes": lignes})
+        blocs.append({"colonnes": colonnes, "sections": secs})
+    return blocs

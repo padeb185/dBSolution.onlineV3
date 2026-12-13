@@ -1,0 +1,32 @@
+{% load i18n static format_numbers %}{# Bandeau + cartes véhicule. Variables : societe, titre, sous_titre, exemplaire, date, technicien, km, tag, tag_label, moteur #}
+<table class="bandeau"><tr>
+    <td class="titre-zone">
+        <div class="titre">{{ titre }}</div>
+        {% if sous_titre %}<div class="sous-titre">{{ sous_titre }}</div>{% endif %}
+    </td>
+    <td class="logo-zone">
+        {% if societe %}
+            <img src="{% static 'societe/' %}{{ societe.nom }}.png" alt="">
+            <div class="societe"><strong>{{ societe.nom }}</strong>
+                {% if societe.adresse %}<br>{{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %} / {{ societe.adresse.boite }}{% endif %}, {{ societe.adresse.code_postal }} {{ societe.adresse.ville }}{% endif %}
+                {% if societe.numero_tva %}<br>{% trans "TVA" %} {{ societe.numero_tva|format_tva }}{% endif %}
+            </div>
+        {% endif %}
+    </td>
+</tr></table>
+
+<table class="cartes"><tr>
+    <td class="carte"><span class="l">{% trans "Véhicule" %}</span>
+        <span class="v">{% if exemplaire %}{{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }}{% if exemplaire.voiture_modele.nom_variante %} {{ exemplaire.voiture_modele.nom_variante }}{% endif %}{% else %}—{% endif %}</span></td>
+    <td class="carte" style="width:17%"><span class="l">{% trans "Immatriculation" %}</span>
+        <span class="v">{% if exemplaire.immatriculation %}<span class="plaque">{{ exemplaire.immatriculation }}</span>{% else %}—{% endif %}</span></td>
+    <td class="carte" style="width:15%"><span class="l">{% trans "Kilométrage" %}</span>
+        <span class="v">{% if km is not None and km != "" %}{{ km|milliers }} km{% else %}—{% endif %}</span></td>
+    <td class="carte" style="width:15%"><span class="l">{% trans "Date" %}</span>
+        <span class="v">{{ date|date:"d/m/Y"|default:"—" }}</span></td>
+    <td class="carte" style="width:18%"><span class="l">{% trans "Technicien" %}</span>
+        <span class="v">{{ technicien|default:"—" }}</span></td>
+    {% if tag %}<td class="carte" style="width:9%"><span class="l">{% trans "Tag" %}</span>
+        <span class="v"><span class="tag tag-{{ tag }}">{{ tag_label }}</span></span></td>{% endif %}
+</tr></table>
+{% if moteur %}<p class="note"><strong>{% trans "Moteur" %} :</strong> {{ moteur }}</p>{% endif %}

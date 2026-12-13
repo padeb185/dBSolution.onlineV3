@@ -1,0 +1,677 @@
+{% load i18n static format_numbers %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head>
+    <meta charset="utf-8">
+
+    <style>
+        /* ============================================
+           FORMAT PDF A4
+           ============================================ */
+        @page {
+            size: A4;
+            margin: 15mm 12mm 15mm 12mm;
+        }
+
+        html,
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #111;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 6px;
+            color: #1e3a8a;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            color: #1e40af;
+            border-bottom: 1px solid #93c5fd;
+        }
+
+        .box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 15px;
+            row-gap: 15px; /* espace vertical */
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .ok {
+            display: inline-block;
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .not-ok {
+            display: inline-block;
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .remplace {
+            display: inline-block;
+            color: #1e40af;
+            background: #dbeafe;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .carrossage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .etat-gris {
+            display: inline-block;
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+          .total-general {
+            font-weight: bold;
+            color: #1e3a8a;
+            background: #dbeafe;
+        }
+
+        .etat-vert {
+            color: #166534;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-rouge {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .etat-bleu {
+            color: #1e40af;
+            background: #dbeafe;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tag-vert {
+            background: #16a34a;
+        }
+
+        .tag-jaune {
+            background: #ca8a04;
+        }
+
+        .tag-rouge {
+            background: #dc2626;
+        }
+
+
+         .table-2-cols {
+            width: 96%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .table-2-cols th:first-child,
+        .table-2-cols td:first-child {
+            width: 66.67%;
+        }
+
+        .table-2-cols th:last-child,
+        .table-2-cols td:last-child {
+            width: 33.33%;
+        }
+
+        .total-general {
+            font-weight: bold;
+            color: #1e3a8a;
+            background: #dbeafe;
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #d1d5db;
+            padding: 6px;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e3a8a;
+            text-align: left;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .total {
+            font-weight: bold;
+            background: #f8fafc;
+        }
+
+        .remarques {
+            white-space: pre-wrap;
+            min-height: 50px;
+        }
+
+        .small {
+            margin-top: 15px;
+            font-size: 10px;
+            color: #555;
+        }
+         .societe-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        .societe-informations {
+            display: table-cell;
+            width: 75%;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .societe-informations div {
+            margin-bottom: 6px;
+        }
+
+        .societe-nom {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .societe-logo {
+            display: table-cell;
+            width: 25%;
+            text-align: right;
+            vertical-align: top;
+        }
+
+        .societe-logo img {
+            max-width: 200px;
+            max-height: 200px;
+        }
+         .footer {
+            margin-top: 25px;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+       /* ============================================
+           GESTION DES COUPURES DE PAGE
+           ============================================ */
+
+        h1,
+        h2 {
+            page-break-after: avoid;
+        }
+
+        table {
+            page-break-inside: auto;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tfoot {
+            display: table-footer-group;
+        }
+
+        .box,
+        .societe-header {
+            page-break-inside: avoid;
+        }
+
+
+        /* ---------- Présentation compacte par coin ---------- */
+        .kpi { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 8px 0 4px -6px; }
+        .kpi td { border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 4px; text-align: center; padding: 5px; }
+        .kpi .v { display: block; font-size: 13px; font-weight: bold; color: #1e3a8a; }
+        .kpi .l { display: block; font-size: 9px; color: #475569; text-transform: uppercase; }
+        .deux-col { width: 100%; border-collapse: separate; border-spacing: 8px 0; margin: 0 0 0 -8px; }
+        .deux-col > tbody > tr > td { border: none; padding: 0; vertical-align: top; }
+        table.fiche { margin-top: 4px; margin-bottom: 8px; font-size: 11px; }
+        table.fiche th, table.fiche td { padding: 4px 6px; }
+        table.fiche td.n { text-align: right; }
+        table.fiche td.coin { font-weight: bold; color: #1e3a8a; }
+    </style>
+</head>
+
+<body>
+
+{% if geometrie.tech_societe %}
+    <div class="societe-header">
+
+        <div class="societe-informations">
+            <div class="societe-nom">
+                {{ geometrie.tech_societe.nom }}
+            </div>
+
+            {% if geometrie.tech_societe.adresse %}
+                <div>
+                    {{ geometrie.tech_societe.adresse.rue }}
+                    {{ geometrie.tech_societe.adresse.numero }}
+                    {% if geometrie.tech_societe.adresse.boite %}
+                        / {{ geometrie.tech_societe.adresse.boite }}
+                    {% endif %}
+                </div>
+
+                <div>
+                    {{ geometrie.tech_societe.adresse.code_postal }}
+                    {{ geometrie.tech_societe.adresse.ville }}
+                </div>
+            {% endif %}
+
+            {% if geometrie.tech_societe.adresse.pays %}
+                <div>{{ geometrie.tech_societe.adresse.pays }}
+                    {{ geometrie.tech_societe.adresse.code_pays  }}
+                </div>
+            {% endif %}
+
+            {% if geometrie.tech_societe.numero_tva %}
+                <div>
+                    <strong>{% trans "Numéro de TVA" %} :</strong>
+                    {{ geometrie.tech_societe.numero_tva|format_tva }}
+                </div>
+            {% endif %}
+             {% if geometrie.tech_societe.iban %}
+                <div>
+                    <strong>{% trans "Numéro de compte" %} :</strong>
+                    {{ geometrie.tech_societe.iban|format_iban }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="societe-logo">
+            <img
+                src="{% static 'societe/' %}{{ geometrie.tech_societe.nom }}.png"
+                alt="{{ geometrie.tech_societe.nom }}"
+            >
+        </div>
+
+    </div>
+{% endif %}
+
+<h1>{% trans "Rapport de géométrie" %}</h1>
+
+<!-- ================= INFO ================= -->
+<div class="box">
+
+    <div class="grid">
+        <div><span class="label">{% trans "Date" %} :</span> {{ geometrie.date|date:"d/m/Y H:i" }}</div>
+        <div><span class="label">{% trans "Technicien" %} :</span> {{ geometrie.tech_nom_technicien }}</div>
+
+        <div><span class="label">{% trans "Société" %} :</span> {{ geometrie.tech_societe }}</div>
+
+        <div>
+            <span class="label">{% trans "Tag" %} :</span>
+
+            {% if geometrie.tag == "VERT" %}
+                <span class="tag tag-vert">{{ geometrie.get_tag_display }}</span>
+
+            {% elif geometrie.tag == "JAUNE" %}
+                <span class="tag tag-jaune">{{ geometrie.get_tag_display }}</span>
+
+            {% else %}
+                <span class="tag tag-rouge">{{ geometrie.get_tag_display }}</span>
+            {% endif %}
+        </div>
+
+        <div><span class="label">{% trans "Véhicule" %} :</span> {{ geometrie.voiture_exemplaire }}</div>
+        <div><span class="label">{% trans "Kilométrage actuel" %} :</span> {{ geometrie.kilometres_chassis|milliers }} km</div>
+
+        <div><span class="label">{% trans "Kilométrage géométrie" %} :</span> {{ geometrie.kilometrage_geometrie|milliers }} km</div>
+    </div>
+
+</div>
+
+<!-- ================= PNEUS ET ANGLES (vue par coin) ================= -->
+<table class="deux-col"><tbody><tr>
+<td style="width:38%">
+    <h2>{% trans "Pneus" %}</h2>
+    <table class="fiche">
+        <thead><tr><th></th><th>{% trans "État" %}</th><th style="text-align:right">{% trans "Pression" %}</th></tr></thead>
+        <tbody>
+        <tr><td class="coin">{% trans "AVG" %}</td><td>{% with e=geometrie.pneu_bande_avg %}<span class="{% if e == "OK" %}etat-vert{% elif e == "A_REMPLACER" %}etat-rouge{% elif e == "REMPLACE" %}etat-bleu{% else %}etat-gris{% endif %}">{{ geometrie.get_pneu_bande_avg_display|default:"-" }}</span>{% endwith %}</td><td class="n">{{ geometrie.pneu_pression_bar_avg|default_if_none:"-" }} bar</td></tr>
+        <tr><td class="coin">{% trans "AVD" %}</td><td>{% with e=geometrie.pneu_bande_avd %}<span class="{% if e == "OK" %}etat-vert{% elif e == "A_REMPLACER" %}etat-rouge{% elif e == "REMPLACE" %}etat-bleu{% else %}etat-gris{% endif %}">{{ geometrie.get_pneu_bande_avd_display|default:"-" }}</span>{% endwith %}</td><td class="n">{{ geometrie.pneu_pression_bar_avd|default_if_none:"-" }} bar</td></tr>
+        <tr><td class="coin">{% trans "ARG" %}</td><td>{% with e=geometrie.pneu_bande_arg %}<span class="{% if e == "OK" %}etat-vert{% elif e == "A_REMPLACER" %}etat-rouge{% elif e == "REMPLACE" %}etat-bleu{% else %}etat-gris{% endif %}">{{ geometrie.get_pneu_bande_arg_display|default:"-" }}</span>{% endwith %}</td><td class="n">{{ geometrie.pneu_pression_bar_arg|default_if_none:"-" }} bar</td></tr>
+        <tr><td class="coin">{% trans "ARD" %}</td><td>{% with e=geometrie.pneu_bande_ard %}<span class="{% if e == "OK" %}etat-vert{% elif e == "A_REMPLACER" %}etat-rouge{% elif e == "REMPLACE" %}etat-bleu{% else %}etat-gris{% endif %}">{{ geometrie.get_pneu_bande_ard_display|default:"-" }}</span>{% endwith %}</td><td class="n">{{ geometrie.pneu_pression_bar_ard|default_if_none:"-" }} bar</td></tr>
+        </tbody>
+    </table>
+</td>
+<td style="width:62%">
+    <h2>{% trans "Géométrie" %}</h2>
+    <table class="fiche">
+        <thead><tr><th></th>
+            <th style="text-align:right">{% trans "Carrossage" %}</th>
+            <th style="text-align:right">{% trans "Chasse" %}</th>
+            <th style="text-align:right">{% trans "Pincement" %}</th>
+            <th style="text-align:right">{% trans "Hauteur de caisse" %}</th>
+        </tr></thead>
+        <tbody>
+        <tr><td class="coin">{% trans "AVG" %}</td><td class="n">{{ geometrie.carrossage_avant_gauche|default_if_none:"-" }}°</td><td class="n">{{ geometrie.chasse_gauche|default_if_none:"-" }}°</td><td class="n">{{ geometrie.pincement_avant_gauche|default_if_none:"-" }}°</td><td class="n">{{ geometrie.hauteur_caisse_avg|default_if_none:"-" }} mm</td></tr>
+        <tr><td class="coin">{% trans "AVD" %}</td><td class="n">{{ geometrie.carrossage_avant_droit|default_if_none:"-" }}°</td><td class="n">{{ geometrie.chasse_droite|default_if_none:"-" }}°</td><td class="n">{{ geometrie.pincement_avant_droit|default_if_none:"-" }}°</td><td class="n">{{ geometrie.hauteur_caisse_avd|default_if_none:"-" }} mm</td></tr>
+        <tr><td class="coin">{% trans "ARG" %}</td><td class="n">{{ geometrie.carrossage_arriere_gauche|default_if_none:"-" }}°</td><td class="n">–</td><td class="n">{{ geometrie.pincement_arriere_gauche|default_if_none:"-" }}°</td><td class="n">{{ geometrie.hauteur_caisse_arg|default_if_none:"-" }} mm</td></tr>
+        <tr><td class="coin">{% trans "ARD" %}</td><td class="n">{{ geometrie.carrossage_arriere_droit|default_if_none:"-" }}°</td><td class="n">–</td><td class="n">{{ geometrie.pincement_arriere_droit|default_if_none:"-" }}°</td><td class="n">{{ geometrie.hauteur_caisse_ard|default_if_none:"-" }} mm</td></tr>
+        </tbody>
+    </table>
+</td>
+</tr></tbody></table>
+
+<table class="kpi"><tr>
+    <td><span class="v">{{ geometrie.angle_pivot|default_if_none:"-" }}°</span><span class="l">{% trans "Angle de pivot" %}</span></td>
+    <td><span class="v">{{ geometrie.poussee_arriere|default_if_none:"-" }}°</span><span class="l">{% trans "Poussée arrière" %}</span></td>
+    <td><span class="v">{% if geometrie.amortisseur_marque and geometrie.amortisseur_marque != "CHOISIR" %}{{ geometrie.get_amortisseur_marque_display }}{% else %}-{% endif %}</span><span class="l">{% trans "Marque des amortisseurs" %}</span></td>
+</tr></table>
+
+<!-- ================= SUSPENSION (par essieu) ================= -->
+<h2>{% trans "Suspension" %}</h2>
+<table class="fiche">
+    <thead><tr><th></th>
+        <th style="text-align:right">{% trans "Débattement" %}</th>
+        <th style="text-align:right">{% trans "Raideur ressort" %}</th>
+        <th style="text-align:right">{% trans "Amortisseur compression" %}</th>
+        <th style="text-align:right">{% trans "Amortisseur rebond" %}</th>
+    </tr></thead>
+    <tbody>
+        <tr><td class="coin">{% trans "Avant" %}</td>
+            <td class="n">{{ geometrie.debattement_suspension_avant|default_if_none:"-" }} mm</td>
+            <td class="n">{{ geometrie.raideur_ressort_avant|default_if_none:"-" }}</td>
+            <td class="n">{{ geometrie.amortissement_avant_compression|default_if_none:"-" }}</td>
+            <td class="n">{{ geometrie.amortissement_avant_rebond|default_if_none:"-" }}</td></tr>
+        <tr><td class="coin">{% trans "Arrière" %}</td>
+            <td class="n">{{ geometrie.debattement_suspension_arriere|default_if_none:"-" }} mm</td>
+            <td class="n">{{ geometrie.raideur_ressort_arriere|default_if_none:"-" }}</td>
+            <td class="n">{{ geometrie.amortissement_arriere_compression|default_if_none:"-" }}</td>
+            <td class="n">{{ geometrie.amortissement_arriere_rebond|default_if_none:"-" }}</td></tr>
+    </tbody>
+</table>
+
+<!-- ================================================== -->
+<!-- MAIN-D'ŒUVRE -->
+<!-- ================================================== -->
+
+
+<h2>{% trans "Main d'œuvre" %}</h2>
+
+<div class="box">
+    <div class="grid">
+        <div>
+            <span class="label">{% trans "Temps" %} :</span>
+            {{ geometrie.temps_main_oeuvre_display|default:"0h00" }}
+        </div>
+
+        {% if geometrie.main_oeuvre %}
+            <div>
+                <span class="label">{% trans "Taux horaire HTVA" %} :</span>
+                {{ geometrie.main_oeuvre.taux_horaire|floatformat:"2g" }} €
+            </div>
+
+            <div>
+                <span class="label">{% trans "Prix HTVA" %} :</span>
+                {{ geometrie.main_oeuvre.prix_facture|floatformat:"2g" }} €
+            </div>
+
+            <div>
+                <span class="label">{% trans "Descriptif" %} :</span>
+                {{ geometrie.main_oeuvre.descriptif|default:"-" }}
+            </div>
+        {% else %}
+            <div>{% trans "Aucune main d'œuvre liée" %}</div>
+        {% endif %}
+    </div>
+</div>
+
+
+
+<!-- ================================================== -->
+<!-- PIÈCES ET PRODUITS -->
+<!-- ================================================== -->
+
+{% if rapport.lignes %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>{% trans "Pièce / Produit" %}</th>
+                <th>{% trans "État" %}</th>
+                <th class="text-right">{% trans "Quantité" %}</th>
+                <th class="text-right">{% trans "Prix unitaire HTVA" %}</th>
+                <th class="text-right">{% trans "Total HTVA" %}</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for ligne in rapport.lignes %}
+                <tr>
+                    <td>
+                        {{ ligne.champ }}
+                    </td>
+
+                    <td>
+                        {% if ligne.etat == "OK" or ligne.etat == "BON" or ligne.etat == "FAIT" or ligne.etat == "PROPRE" %}
+                            <span class="etat-vert">
+                                {{ ligne.etat_label|default:"-" }}
+                            </span>
+
+                        {% elif ligne.etat == "A_REMPLACER" or ligne.etat == "NOT_OK" or ligne.etat == "REMPLACER" or ligne.etat == "A_FAIRE" %}
+                            <span class="etat-rouge">
+                                {{ ligne.etat_label|default:"-" }}
+                            </span>
+
+                        {% elif ligne.etat == "REMPLACE" or ligne.etat == "AJOUTER" %}
+                            <span class="etat-bleu">
+                                {{ ligne.etat_label|default:"-" }}
+                            </span>
+
+                        {% elif ligne.etat == "REPORTER" %}
+                            <span class="etat-jaune">
+                                {{ ligne.etat_label|default:"-" }}
+                            </span>
+
+                        {% else %}
+                            <span class="etat-gris">
+                                {{ ligne.etat_label|default:"-" }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-right">
+                        {{ ligne.quantite|default:0 }}
+                    </td>
+
+                    <td class="text-right">
+                        {{ ligne.prix|default:0|floatformat:"2g" }} €
+                    </td>
+
+                    <td class="text-right">
+                        {{ ligne.total|default:0|floatformat:"2g" }} €
+                    </td>
+                </tr>
+            {% endfor %}
+
+
+            <tr class="total">
+                <td colspan="4" class="text-right">
+                    <strong>{% trans "Total pièces et produits HTVA" %}</strong>
+                </td>
+
+                <td class="text-right">
+                    <strong>
+                        {{ geometrie.total_pieces|default:0|floatformat:"2g" }} €
+                    </strong>
+                </td>
+            </tr>
+
+
+            <tr class="total">
+                <td colspan="4" class="text-right">
+                    <strong>{% trans "Main-d'œuvre HTVA" %}</strong>
+                </td>
+
+                <td class="text-right">
+                    <strong>
+                        {{ geometrie.cout_main_oeuvre|default:0|floatformat:"2g" }} €
+                    </strong>
+                </td>
+            </tr>
+
+
+            <tr class="total-general">
+                <td colspan="4" class="text-right">
+                    <strong>{% trans "Total général avec main-d'œuvre HTVA" %}</strong>
+                </td>
+
+                <td class="text-right">
+                    <strong>
+                        {{ geometrie.total_general|default:0|floatformat:"2g" }} €
+                    </strong>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+
+    {% else %}
+
+         <p>
+             {% trans "Aucune pièce ou produit utilisé." %}
+         </p>
+
+        <table class="table-2-cols">
+            <tbody>
+
+                <tr class="total">
+                    <td class="text-right">
+                        <strong>
+                            {% trans "Main-d'œuvre HTVA" %}
+                        </strong>
+                    </td>
+
+                    <td class="text-right">
+                        <strong>
+                            {{ geometrie.cout_main_oeuvre|default:0|floatformat:"2g" }} €
+                        </strong>
+                    </td>
+                </tr>
+
+                <tr class="total-general">
+                    <td class="text-right">
+                        <strong>
+                            {% trans "Total général avec main-d'œuvre HTVA" %}
+                        </strong>
+                    </td>
+
+                    <td class="text-right">
+                        <strong>
+                            {{ geometrie.total_general_avec_main_oeuvre|default:0|floatformat:"2g" }} €
+                        </strong>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+{% endif %}
+
+<!-- ================================================== -->
+<!-- REMARQUES -->
+<!-- ================================================== -->
+
+<h2>{% trans "Remarques" %}</h2>
+
+<div class="box remarques">
+    {% if geometrie.remarques %}
+        {{ geometrie.remarques|linebreaksbr }}
+    {% else %}
+        {% trans "Aucune remarque." %}
+    {% endif %}
+</div>
+
+
+
+{% include "piece/stock/_pieces_utilisees_pdf.html" with maintenance=geometrie.maintenance %}
+<div class="footer">
+    {% trans "Document généré automatiquement par CarsCosts.com." %}
+    <br>
+    {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}
+</div>
+
+</body>
+</html>

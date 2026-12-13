@@ -1,0 +1,80 @@
+{% load i18n static format_numbers %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head><meta charset="utf-8">
+{% include "maintenance/pdf/_style.html" with paysage=True %}
+<style>
+    table.t.comparatif { font-size: 8.5px; table-layout: fixed; }
+    table.t.comparatif td, table.t.comparatif th { padding: 2px 4px; }
+    table.t.comparatif td.lib { width: 30%; }
+    table.t.comparatif tr.section td { background: #e0e7ff !important; color: #1e3a8a; font-weight: bold; }
+    table.t.comparatif td.rem { text-align: left; white-space: pre-line; }
+    .deux { width: 100%; border-collapse: collapse; }
+    .deux > tbody > tr > td { border: none; padding: 0; vertical-align: top; }
+    .bloc-page { page-break-before: always; }
+</style>
+</head>
+<body>
+{% trans "Réglages ingénieur" as titre %}
+{% include "maintenance/pdf/_entete.html" with titre=titre sous_titre=sous_titre exemplaire=exemplaire date=date_export technicien=dernier.ingenieur|default:dernier.tech_nom_technicien km=dernier.kilometrage_geometrie %}
+
+{% if not dernier %}
+<p>{% trans "Aucune géométrie course enregistrée pour ce véhicule." %}</p>
+{% else %}
+<table class="deux"><tr>
+    <td style="width:62%">
+        <h2>{% blocktrans with n=numero_dernier %}Réglage ingénieur {{ n }} (dernier) – cibles{% endblocktrans %}</h2>
+        <div class="encadre" style="padding:4px 6px">{% include "maintenance/pdf/_vue_dessus.html" with vue=vue %}</div>
+    </td>
+    <td style="width:38%;padding-left:10px">
+        <h2>{% trans "Configuration" %}</h2>
+        <table class="t">
+            <tbody>
+                <tr><td>{% trans "Date" %}</td><td class="n">{{ dernier.date|date:"d/m/Y" }}</td></tr>
+                <tr><td>{% trans "Ingénieur / préparateur" %}</td><td class="n">{{ dernier.ingenieur|default:"—" }}</td></tr>
+                <tr><td>{% trans "Carburant" %}</td><td class="n">{{ dernier.carburant_litres|default_if_none:"—" }} l</td></tr>
+                <tr><td>{% trans "Lest" %}</td><td class="n">{{ dernier.lest_kg|default_if_none:"—" }} kg</td></tr>
+                <tr><td>{% trans "Poids du pilote équipé" %}</td><td class="n">{{ dernier.poids_pilote|default_if_none:"—" }} kg</td></tr>
+                <tr><td>{% trans "Unité de pincement" %}</td><td class="n">{{ dernier.get_unite_pincement_display }}</td></tr>
+                <tr><td>{% trans "Amortisseurs" %}</td><td class="n">{% if dernier.amortisseur_marque and dernier.amortisseur_marque != "CHOISIR" %}{{ dernier.get_amortisseur_marque_display }}{% else %}—{% endif %} {{ dernier.amortisseur_modele|default:"" }}</td></tr>
+                <tr><td>{% trans "Référence des clics" %}</td><td class="n">{{ dernier.get_reference_clics_display }}</td></tr>
+            </tbody>
+        </table>
+        <h2>{% trans "Historique" %}</h2>
+        <table class="t">
+            <thead><tr><th>{% trans "Réglage" %}</th><th>{% trans "Date" %}</th><th class="n">{% trans "Km" %}</th></tr></thead>
+            <tbody>{% for g in geos %}
+                <tr><td class="coin">{% blocktrans with n=forloop.counter %}Géo {{ n }}{% endblocktrans %}</td><td>{{ g.date|date:"d/m/Y" }}</td><td class="n">{{ g.kilometrage_geometrie|milliers }}</td></tr>
+            {% endfor %}</tbody>
+        </table>
+    </td>
+</tr></table>
+
+{% for bloc in blocs %}
+<div class="bloc-page">
+    <h2>{% trans "Comparaison des réglages" %}{% if blocs|length > 1 %} ({{ forloop.counter }}/{{ blocs|length }}){% endif %}</h2>
+    <p class="note"><span style="display:inline-block;width:10px;height:8px;background:#fef3c7;border:1px solid #f59e0b"></span> {% trans "Valeur modifiée par rapport au réglage précédent" %}</p>
+    <table class="t comparatif">
+        <thead><tr><th class="lib">{% trans "Réglage" %}</th>
+            {% for col in bloc.colonnes %}<th class="c">{% blocktrans with n=col.numero %}Réglage {{ n }}{% endblocktrans %}<br><span style="font-weight:normal">{{ col.geo.date|date:"d/m/Y" }}</span></th>{% endfor %}
+        </tr></thead>
+        <tbody>
+        {% for section in bloc.sections %}
+            <tr class="section"><td colspan="{{ bloc.colonnes|length|add:1 }}">{{ section.titre }}</td></tr>
+            {% for ligne in section.lignes %}
+            <tr><td class="lib">{{ ligne.libelle }}</td>
+                {% for cellule in ligne.cellules %}<td class="c {% if cellule.change %}change{% endif %} {% if ligne.champ == 'remarques' %}rem{% endif %}">{{ cellule.valeur|default:"—" }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endfor %}
+{% endif %}
+
+{% trans "Ingénieur" as sig_gauche %}{% trans "Pilote / client" as sig_droite %}
+{% include "maintenance/pdf/_signatures.html" with gauche=sig_gauche gauche_nom=dernier.ingenieur droite=sig_droite %}
+
+<div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+</body>
+</html>
