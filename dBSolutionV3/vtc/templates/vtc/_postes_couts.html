@@ -1,0 +1,35 @@
+{% load i18n %}{% with c=r.couts %}
+<table class="w-full text-sm border-collapse">
+    <tbody>
+    <tr class="bg-green-50"><td class="py-1 px-2 font-semibold">{% trans "Revenus VTC de la société" %}</td><td class="py-1 px-2 text-right tabular-nums font-semibold">{{ r.totaux.revenu_societe|floatformat:"2g" }} {{ devise_tenant }}</td></tr>
+    <tr><td class="py-1 px-2 text-gray-600" colspan="2">{% trans "Coûts d'exploitation (HTVA, depuis l'achat)" %}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Carburant" %}{% if c.carburant_estime %} <span class="text-xs text-gray-500">({% trans "dont estimation" %} {{ c.carburant_estime|floatformat:"2g" }})</span>{% endif %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.carburant|floatformat:"2g" }}</td></tr>
+    {% if c.electricite %}<tr><td class="py-1 px-2 pl-4">{% trans "Recharges électriques" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.electricite|floatformat:"2g" }}</td></tr>{% endif %}
+    {% if c.adblue %}<tr><td class="py-1 px-2 pl-4">{% trans "AdBlue" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.adblue|floatformat:"2g" }}</td></tr>{% endif %}
+    <tr><td class="py-1 px-2 pl-4">{% trans "Entretien (révisions, vidanges, niveaux, nettoyage)" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.entretien|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Pneus (remplacements, crevaisons)" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.pneus|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Mécanique (freins, embrayage, distribution, moteur…)" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.mecanique|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Carrosserie, vitrage, accidents (reste à charge)" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.carrosserie|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Assurance, taxes et coûts annuels" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.annuels|floatformat:"2g" }}</td></tr>
+    <tr class="border-t font-semibold"><td class="py-1 px-2">{% trans "Total exploitation" %}{% if r.cout_km %} <span class="text-xs font-normal text-gray-500">({{ r.cout_km|floatformat:"2g" }} {{ devise_tenant }}/km)</span>{% endif %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.total_exploitation|floatformat:"2g" }}</td></tr>
+    <tr class="font-semibold"><td class="py-1 px-2">{% trans "Résultat d'exploitation" %}</td><td class="py-1 px-2 text-right tabular-nums {% if r.resultat_utilisation < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ r.resultat_utilisation|floatformat:"2g" }} {{ devise_tenant }}</td></tr>
+
+    <tr><td class="py-1 px-2 text-gray-600 pt-3" colspan="2">{% trans "Amortissement comptable" %}</td></tr>
+    {% if c.amortissement %}{% with a=c.amortissement %}
+    <tr><td class="py-1 px-2 pl-4">{% blocktrans with m=a.methode d=a.duree b=a.base|floatformat:"2g" %}{{ m }} sur {{ d }} ans, base {{ b }}{% endblocktrans %}</td><td class="py-1 px-2 text-right tabular-nums"></td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% blocktrans with an=a.annee %}Dotation {{ an }}{% endblocktrans %}</td><td class="py-1 px-2 text-right tabular-nums">{{ a.dotation_annee|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% blocktrans with an=a.annee %}Amortissements cumulés (fin {{ an }}){% endblocktrans %}</td><td class="py-1 px-2 text-right tabular-nums">{{ a.cumul|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Valeur nette comptable" %}</td><td class="py-1 px-2 text-right tabular-nums">{{ a.vnc|floatformat:"2g" }}</td></tr>
+    <tr class="font-semibold"><td class="py-1 px-2">{% trans "Résultat après amortissement" %}</td><td class="py-1 px-2 text-right tabular-nums {% if r.resultat_amorti < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ r.resultat_amorti|floatformat:"2g" }} {{ devise_tenant }}</td></tr>
+    {% endwith %}{% else %}
+    <tr><td class="py-1 px-2 pl-4 text-gray-500 text-xs" colspan="2">{% trans "Aucune immobilisation avec cette immatriculation (Comptabilité → Immobilisations). Ajoutez-la pour voir l'amortissement." %}</td></tr>
+    {% endif %}
+
+    <tr><td class="py-1 px-2 text-gray-600 pt-3" colspan="2">{% trans "Achat et revente" %}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% if c.financement %}{% trans "Achat / financement (loyers, intérêts)" %}{% else %}{% trans "Achat (prix, taxe de mise en circulation, frais)" %}{% endif %}{% if c.source_achat == "immobilisation" %} <span class="text-xs text-gray-500">({% trans "immobilisation comptable" %})</span>{% endif %}</td><td class="py-1 px-2 text-right tabular-nums">{{ c.achat|floatformat:"2g" }}</td></tr>
+    <tr><td class="py-1 px-2 pl-4">{% trans "Valeur de revente" %} <span class="text-xs text-gray-500">({% if c.source_revente == "vente" %}{% trans "vente réelle" %}{% elif c.source_revente == "estimation" %}{% trans "estimation selon l'âge et les km" %}{% elif c.source_revente == "residuelle" %}{% trans "valeur résiduelle de l'immobilisation" %}{% else %}{% trans "valeur saisie sur la fiche" %}{% endif %})</span></td><td class="py-1 px-2 text-right tabular-nums">− {{ c.valeur_revente|floatformat:"2g" }}</td></tr>
+    {% if not c.achat %}<tr><td class="py-1 px-2 pl-4 text-xs text-orange-700" colspan="2">{% trans "Prix d'achat absent : complétez-le dans les finances du véhicule ou créez l'immobilisation en comptabilité." %}</td></tr>{% endif %}
+    <tr class="font-semibold border-t"><td class="py-1 px-2">{% trans "Résultat global (achat − revente inclus)" %}</td><td class="py-1 px-2 text-right tabular-nums {% if r.resultat < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ r.resultat|floatformat:"2g" }} {{ devise_tenant }}</td></tr>
+    </tbody>
+</table>
+{% endwith %}

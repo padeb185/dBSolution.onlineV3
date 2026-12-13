@@ -172,6 +172,7 @@ TENANT_APPS = (
 
     'proprietaire',
     'parking',
+    'vtc',
 
 
     'maintenance',

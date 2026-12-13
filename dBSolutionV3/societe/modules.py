@@ -59,6 +59,9 @@ MODULES = OrderedDict([
                             ["voiture/exemplaires/finances/"])),
     ("revente", (_("Revente de véhicules"), _("Facture de vente, cession et bilan des véhicules d'occasion."),
                  ["voiture/ventes/"])),
+    ("vtc", (_("VTC"), _("Transport de personnes avec chauffeur : exploitant, chauffeurs, véhicules, documents à "
+                          "échéance, plateformes, courses, redevances et rentabilité."),
+             ["vtc/"])),
 ])
 
 # Modules qui n'ont de sens qu'avec un autre module

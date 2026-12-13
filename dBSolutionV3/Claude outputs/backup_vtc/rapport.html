@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Rapport VTC" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full space-y-6">
+    {% trans "Rapport et rentabilité" as sous_titre %}{% include "vtc/_nav.html" %}
+    <form method="get" class="flex items-center gap-3">
+        <label class="font-semibold">{% trans "Année" %}</label>
+        <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+        {% if total.net_par_course %}<span class="text-sm text-gray-600 ml-4">{% blocktrans with n=total.net_par_course|floatformat:"2g" d=devise_tenant %}Net moyen par course : {{ n }} {{ d }}{% endblocktrans %}</span>{% endif %}
+        {% if total.net_par_km %}<span class="text-sm text-gray-600">· {% blocktrans with n=total.net_par_km|floatformat:"2g" d=devise_tenant %}{{ n }} {{ d }} / km{% endblocktrans %}</span>{% endif %}
+    </form>
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto"><h2 class="text-lg font-semibold mb-3">{% trans "Par mois" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_mois est_mois=True %}</div>
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">{% trans "Chauffeur" as tc %}<h2 class="text-lg font-semibold mb-3">{% trans "Par chauffeur" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_chauffeur titre_colonne=tc %}</div>
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">{% trans "Plateforme" as tp %}<h2 class="text-lg font-semibold mb-3">{% trans "Par plateforme" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_plateforme titre_colonne=tp %}</div>
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">{% trans "Véhicule" as tv %}<h2 class="text-lg font-semibold mb-3">{% trans "Par véhicule" %}</h2>{% include "vtc/_mois_table.html" with groupes=par_vehicule titre_colonne=tv %}</div>
+
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-1">{% trans "Rentabilité des véhicules (depuis l'achat)" %}</h2>
+        <p class="text-xs text-gray-500 mb-3">{% trans "Revenus VTC de la société (tous les relevés) face aux coûts enregistrés pour le véhicule : énergie, entretien, coûts annuels ; puis coût net (achat ou financement, revente déduite)." %}</p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Courses" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Revenus société" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Énergie" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Entretien" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coûts annuels" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Résultat d'exploitation" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coût net du véhicule" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Résultat global" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for l in rentabilite %}
+            <tr class="hover:bg-blue-50">
+                <td class="border px-3 py-2"><a class="text-blue-700 hover:underline" href="{% url 'vtc:vehicule' l.vehicule.pk %}">{{ l.vehicule }}</a></td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ l.totaux.nb_courses }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ l.totaux.revenu_societe|floatformat:"2g" }}</td>
+                {% if l.couts %}
+                <td class="border px-3 py-2 text-right tabular-nums">{{ l.couts.energie|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ l.couts.maintenances|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ l.couts.annuels|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums font-semibold {% if l.resultat_utilisation < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ l.resultat_utilisation|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ l.couts.cout_net|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums font-semibold {% if l.resultat < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ l.resultat|floatformat:"2g" }} {{ devise_tenant }}</td>
+                {% else %}<td colspan="6" class="border px-3 py-2 text-gray-500">{% trans "Coûts du véhicule indisponibles." %}</td>{% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="9" class="border px-3 py-4 text-gray-500">{% trans "Aucun véhicule VTC." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

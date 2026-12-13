@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% if releve %}{% trans "Modifier le relevé" %}{% else %}{% trans "Saisir des courses" %}{% endif %}{% endblock %}
+{% block content %}
+<br>
+<div class="max-w-4xl mx-auto p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-2 flex items-center gap-4"><img src="{% static 'icons/vtc.svg' %}" alt="" class="w-14 h-14"><span>{% if releve %}{% trans "Modifier le relevé" %}{% else %}{% trans "Saisir des courses / un relevé de plateforme" %}{% endif %}</span></h1>
+    <p class="text-sm text-gray-600 mb-4">{% trans "Une course, une journée ou le relevé hebdomadaire d'une plateforme. Montants hors TVA, comme sur le relevé." %}</p>
+    {% include "partials/messages.html" %}
+    {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-4 rounded mb-6">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for field in form %}{% if field.name in "chauffeur vehicule plateforme date_debut date_fin reference nb_courses km" %}{% include "vtc/_champ.html" %}{% endif %}{% endfor %}
+        </div>
+        <h2 class="text-lg font-semibold border-b pb-1">{% trans "Montants" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for field in form %}{% if field.name in "montant_brut tva commission pourboires redevance" %}{% include "vtc/_champ.html" %}{% endif %}{% endfor %}
+            <div class="bg-gray-50 rounded p-3"><p class="text-gray-600 text-sm">{% trans "Net (brut − commission + pourboires)" %}</p><p id="net-calcule" class="text-xl font-bold">—</p></div>
+        </div>
+        {% with field=form.remarques %}{% include "vtc/_champ.html" %}{% endwith %}
+        <div class="flex flex-wrap gap-3">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer" %}</button>
+            {% if not releve %}<button type="submit" name="encore" value="1" class="flex-1 bg-green-600 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold">{% trans "Enregistrer et saisir le suivant" %}</button>{% endif %}
+            <a href="{% url 'vtc:releves' %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+    {% if releve %}
+    <form method="post" action="{% url 'vtc:releve_supprimer' releve.pk %}" class="mt-4" onsubmit="return confirm('{% trans "Supprimer ce relevé ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="text-red-700 hover:underline text-sm">{% trans "Supprimer ce relevé" %}</button></form>
+    {% endif %}
+</div>
+<br>
+{{ taux_plateformes|json_script:"taux-plateformes" }}
+<script>
+(function () {
+    var taux = JSON.parse(document.getElementById("taux-plateformes").textContent);
+    function val(id) { var e = document.getElementById(id); return e && e.value !== "" ? parseFloat(e.value.replace(",", ".")) : null; }
+    var com = document.getElementById("id_commission"), pf = document.getElementById("id_plateforme");
+    function maj() {
+        var brut = val("id_montant_brut"), c = val("id_commission"), p = val("id_pourboires") || 0;
+        if (com && pf && taux[pf.value] !== undefined && brut !== null) {
+            com.placeholder = (brut * parseFloat(taux[pf.value]) / 100).toFixed(2);
+            if (c === null) c = parseFloat(com.placeholder);
+        }
+        var net = brut === null ? null : brut - (c || 0) + p;
+        document.getElementById("net-calcule").textContent = net === null ? "—" : net.toFixed(2) + " {{ devise_tenant|escapejs }}";
+    }
+    ["id_montant_brut", "id_commission", "id_pourboires", "id_plateforme"].forEach(function (id) {
+        var e = document.getElementById(id); if (e) { e.addEventListener("input", maj); e.addEventListener("change", maj); }
+    });
+    maj();
+})();
+</script>
+{% endblock %}

@@ -61,6 +61,18 @@
     <!-- Cartes fonctionnelles -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
+        {% if tenant and modules.vtc %}
+        <!-- Espace VTC du tenant : toutes les fonctions (exploitant, chauffeurs, véhicules, documents, plateformes, courses, rapport) -->
+        <a href="/tenant/{{ tenant.schema_name }}/{{ LANGUAGE_CODE }}/vtc/"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Espace VTC" %}</h2>
+                <p>{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité du tenant." %}</p>
+            </div>
+            <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+        {% endif %}
+
         <a href="{% url 'utilisateurs:tenants_liste' %}"
            class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
             <div>

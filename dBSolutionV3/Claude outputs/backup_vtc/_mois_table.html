@@ -1,0 +1,43 @@
+{% load i18n l10n %}
+<table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+    <thead><tr class="bg-gray-100">
+        <th class="border px-3 py-2 text-left">{{ titre_colonne|default:_("Mois") }}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Courses" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Km" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Brut HT" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Commission" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Pourboires" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Net" %}</th>
+        {% if not masquer_societe %}<th class="border px-3 py-2 text-right">{% trans "Redevance" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Revenu société" %}</th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% for cle, g in groupes.items %}{% with t=g.totaux %}
+    <tr class="hover:bg-blue-50">
+        <td class="border px-3 py-2">{% if est_mois %}{{ g.libelle|date:"F Y"|capfirst }}{% else %}{{ g.libelle }}{% endif %}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ t.nb_courses }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ t.km|default:"—" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ t.montant_brut|floatformat:"2g" }} {{ devise_tenant }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ t.commission|floatformat:"2g" }}{% if t.commission_pct is not None %} <span class="text-xs text-gray-500">({{ t.commission_pct|floatformat:"1" }} %)</span>{% endif %}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ t.pourboires|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums font-semibold">{{ t.net|floatformat:"2g" }} {{ devise_tenant }}</td>
+        {% if not masquer_societe %}<td class="border px-3 py-2 text-right tabular-nums">{{ t.redevance|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums font-semibold text-green-800">{{ t.revenu_societe|floatformat:"2g" }} {{ devise_tenant }}</td>{% endif %}
+    </tr>{% endwith %}
+    {% empty %}
+    <tr><td colspan="9" class="border px-3 py-4 text-gray-500">{% trans "Aucune course sur la période." %}</td></tr>
+    {% endfor %}
+    {% if total and groupes %}
+    <tr class="bg-gray-50 font-semibold">
+        <td class="border px-3 py-2">{% trans "Total" %}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ total.nb_courses }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ total.km|default:"—" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ total.montant_brut|floatformat:"2g" }} {{ devise_tenant }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ total.commission|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ total.pourboires|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ total.net|floatformat:"2g" }} {{ devise_tenant }}</td>
+        {% if not masquer_societe %}<td class="border px-3 py-2 text-right tabular-nums">{{ total.redevance|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums text-green-800">{{ total.revenu_societe|floatformat:"2g" }} {{ devise_tenant }}</td>{% endif %}
+    </tr>{% endif %}
+    </tbody>
+</table>

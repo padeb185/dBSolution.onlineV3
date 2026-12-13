@@ -103,6 +103,7 @@ class Utilisateur(AbstractBaseUser, PermissionsMixin):
         ('vendeur', _('Vendeur')),
         ('comptable', _('Comptable')),
         ('direction', _('Direction')),
+        ('chauffeur_vtc', _('Chauffeur VTC')),
         ('particulier', _('Particulier (application)')),
     ]
 

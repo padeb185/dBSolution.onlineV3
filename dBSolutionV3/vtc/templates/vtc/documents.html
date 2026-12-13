@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Documents VTC" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full">
+    {% trans "Documents" as sous_titre %}{% include "vtc/_nav.html" %}
+    <div class="flex flex-wrap justify-between gap-3 mb-3">
+        <div class="flex flex-wrap gap-2 text-sm">
+            <a href="?" class="px-3 py-2 rounded {% if not filtre %}bg-blue-700 text-white{% else %}bg-gray-200{% endif %}">{% trans "Tous" %}</a>
+            <a href="?etat=expire" class="px-3 py-2 rounded {% if filtre == 'expire' %}bg-red-700 text-white{% else %}bg-gray-200{% endif %}">{% trans "Expirés" %}</a>
+            <a href="?etat=bientot" class="px-3 py-2 rounded {% if filtre == 'bientot' %}bg-orange-600 text-white{% else %}bg-gray-200{% endif %}">{% trans "À renouveler (60 jours)" %}</a>
+            <a href="?etat=valide" class="px-3 py-2 rounded {% if filtre == 'valide' %}bg-green-700 text-white{% else %}bg-gray-200{% endif %}">{% trans "Valides" %}</a>
+        </div>
+        <a href="{% url 'vtc:document_ajouter' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">+ {% trans "Ajouter un document" %}</a>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        {% include "vtc/_documents_table.html" with docs=documents avec_titulaire=True %}
+    </div>
+</div>
+{% endblock %}

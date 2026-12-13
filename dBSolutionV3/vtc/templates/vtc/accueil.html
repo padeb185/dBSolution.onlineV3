@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Espace VTC" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full">
+    {% include "vtc/_nav.html" %}
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% blocktrans with m=debut_mois|date:"F Y" %}Courses ({{ m }}){% endblocktrans %}</p><p class="text-2xl font-bold">{{ mois.nb_courses }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Chiffre d'affaires brut HT du mois" %}</p><p class="text-2xl font-bold">{{ mois.montant_brut|floatformat:"2g" }} {{ devise_tenant }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Net des courses du mois" %}</p><p class="text-2xl font-bold">{{ mois.net|floatformat:"2g" }} {{ devise_tenant }}</p>{% if mois.commission_pct is not None %}<p class="text-xs text-gray-500">{% blocktrans with p=mois.commission_pct|floatformat:"1" %}commissions : {{ p }} % du brut{% endblocktrans %}</p>{% endif %}</div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Revenu de la société du mois" %}</p><p class="text-2xl font-bold text-green-800">{{ mois.revenu_societe|floatformat:"2g" }} {{ devise_tenant }}</p><p class="text-xs text-gray-500">{% trans "net des salariés + redevances" %}</p></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-3">{% trans "Échéances et documents" %}
+                {% if alertes.nombre %}<span class="ml-2 inline-block px-2 py-0.5 rounded bg-red-600 text-white text-sm">{{ alertes.nombre }}</span>{% endif %}</h2>
+            {% if not alertes.nombre %}<p class="text-green-800">{% trans "Aucun document expiré, à renouveler dans les 60 jours ou manquant." %}</p>{% endif %}
+            {% if alertes.expires %}<h3 class="font-semibold text-red-800 mt-2">{% trans "Expirés" %}</h3>
+            <ul class="list-disc ml-5 text-sm">{% for d in alertes.expires %}<li><a class="text-blue-700 hover:underline" href="{% url 'vtc:document_modifier' d.pk %}">{{ d.nom_type }}</a> – {{ d.titulaire }} ({% trans "le" %} {{ d.date_expiration|date:"d/m/Y" }})</li>{% endfor %}</ul>{% endif %}
+            {% if alertes.bientot %}<h3 class="font-semibold text-orange-800 mt-3">{% trans "À renouveler dans les 60 jours" %}</h3>
+            <ul class="list-disc ml-5 text-sm">{% for d in alertes.bientot %}<li><a class="text-blue-700 hover:underline" href="{% url 'vtc:document_modifier' d.pk %}">{{ d.nom_type }}</a> – {{ d.titulaire }} ({{ d.date_expiration|date:"d/m/Y" }}, {% blocktrans with n=d.jours_restants %}{{ n }} jours{% endblocktrans %})</li>{% endfor %}</ul>{% endif %}
+            {% if alertes.manquants %}<h3 class="font-semibold text-gray-800 mt-3">{% trans "Documents obligatoires non enregistrés" %}</h3>
+            <ul class="list-disc ml-5 text-sm">{% for titulaire, liste in alertes.manquants %}<li><b>{{ titulaire }}</b> : {{ liste|join:", " }}</li>{% endfor %}</ul>{% endif %}
+            <div class="mt-4 flex flex-wrap gap-2">
+                <a href="{% url 'vtc:document_ajouter' %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">+ {% trans "Ajouter un document" %}</a>
+                <a href="{% url 'vtc:documents' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Tous les documents" %}</a>
+            </div>
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-6 space-y-3">
+            <h2 class="text-lg font-semibold">{% trans "Exploitant" %}</h2>
+            {% if exploitant and exploitant.numero_registre %}
+            <p class="text-sm"><span class="text-gray-600">{{ nom_registre }} :</span> <b>{{ exploitant.numero_registre }}</b></p>
+            {% if exploitant.date_expiration %}<p class="text-sm"><span class="text-gray-600">{% trans "Renouvellement" %} :</span> {{ exploitant.date_expiration|date:"d/m/Y" }}</p>{% endif %}
+            {% else %}<p class="text-sm text-orange-700">{% trans "Inscription de l'exploitant non renseignée." %}</p>{% endif %}
+            <a href="{% url 'vtc:exploitant' %}" class="text-blue-700 hover:underline text-sm">{% trans "Fiche exploitant" %} →</a>
+            <hr>
+            <p class="text-sm">{% blocktrans with c=nb_chauffeurs v=nb_vehicules %}{{ c }} chauffeur(s) actif(s), {{ v }} véhicule(s) actif(s){% endblocktrans %}</p>
+            <div class="flex flex-col gap-2">
+                <a href="{% url 'vtc:releve_ajouter' %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold text-center">+ {% trans "Saisir des courses / un relevé" %}</a>
+                <a href="{% url 'vtc:chauffeur_ajouter' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold text-center">+ {% trans "Ajouter un chauffeur" %}</a>
+                <a href="{% url 'vtc:vehicule_ajouter' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold text-center">+ {% trans "Ajouter un véhicule VTC" %}</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

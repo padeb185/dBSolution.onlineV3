@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ vehicule }}{% endblock %}
+{% block content %}
+<div class="p-6 w-full">
+    {% trans "Véhicule" as sous_titre %}{% include "vtc/_nav.html" %}
+    <div class="flex justify-end gap-2 mb-3">
+        <a href="{% url 'vtc:vehicule_modifier' vehicule.pk %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Modifier" %}</a>
+        <form method="post" action="{% url 'vtc:vehicule_supprimer' vehicule.pk %}" onsubmit="return confirm('{% trans "Retirer ce véhicule de l'espace VTC ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-semibold">{% trans "Retirer de l'espace VTC" %}</button></form>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <div class="bg-white shadow-md rounded-lg p-6 text-sm space-y-2">
+            {% include "maintenance/partials/plaque.html" with exemplaire=vehicule.voiture_exemplaire %}
+            <p class="font-semibold">{{ vehicule.voiture_exemplaire.voiture_marque }} {{ vehicule.voiture_exemplaire.voiture_modele.nom_modele }} {{ vehicule.voiture_exemplaire.voiture_modele.nom_variante|default:"" }}</p>
+            <p><span class="text-gray-600">{% trans "N° de licence / vignette" %} :</span> {{ vehicule.numero_licence|default:"—" }}</p>
+            <p><span class="text-gray-600">{% trans "En service VTC depuis" %} :</span> {{ vehicule.date_debut|date:"d/m/Y"|default:"—" }}</p>
+            {% with r=rentabilite %}
+            <hr>
+            <h3 class="font-semibold">{% trans "Rentabilité (depuis l'achat)" %}</h3>
+            <p><span class="text-gray-600">{% trans "Revenus VTC de la société" %} :</span> <b>{{ r.totaux.revenu_societe|floatformat:"2g" }} {{ devise_tenant }}</b> ({{ r.totaux.nb_courses }} {% trans "courses" %})</p>
+            {% if r.couts %}
+            <p><span class="text-gray-600">{% trans "Coûts d'utilisation (énergie, entretien, coûts annuels)" %} :</span> {{ r.couts.utilisation|floatformat:"2g" }} {{ devise_tenant }}</p>
+            <p><span class="text-gray-600">{% trans "Résultat d'exploitation" %} :</span> <b class="{% if r.resultat_utilisation < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ r.resultat_utilisation|floatformat:"2g" }} {{ devise_tenant }}</b></p>
+            <p><span class="text-gray-600">{% trans "Coût net du véhicule (achat ou financement inclus, revente déduite)" %} :</span> {{ r.couts.cout_net|floatformat:"2g" }} {{ devise_tenant }}</p>
+            <p><span class="text-gray-600">{% trans "Résultat global" %} :</span> <b class="{% if r.resultat < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ r.resultat|floatformat:"2g" }} {{ devise_tenant }}</b></p>
+            {% else %}<p class="text-gray-500">{% trans "Coûts du véhicule indisponibles." %}</p>{% endif %}
+            {% endwith %}
+        </div>
+        <div class="lg:col-span-2 bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-lg font-semibold">{% trans "Documents" %}</h2>
+                <a href="{% url 'vtc:document_ajouter' %}?vehicule={{ vehicule.pk }}" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded font-semibold text-sm">+ {% trans "Ajouter" %}</a>
+            </div>
+            {% include "vtc/_manquants.html" %}
+            {% include "vtc/_documents_table.html" with docs=documents %}
+        </div>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <form method="get" class="flex justify-between items-center gap-3 mb-3">
+            <h2 class="text-lg font-semibold">{% trans "Courses par mois" %}</h2>
+            <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+        </form>
+        {% include "vtc/_mois_table.html" with groupes=par_mois est_mois=True %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load i18n %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-6 text-sm space-y-1">
+        <h2 class="text-lg font-semibold mb-2">{{ chauffeur }}{% if not chauffeur.actif %} <span class="text-xs text-gray-500">({% trans "inactif" %})</span>{% endif %}</h2>
+        <p><span class="text-gray-600">{% trans "Téléphone" %} :</span> {{ chauffeur.telephone|default:"—" }}</p>
+        <p><span class="text-gray-600">{% trans "E-mail" %} :</span> {{ chauffeur.email|default:"—" }}</p>
+        <p><span class="text-gray-600">{% trans "Rémunération" %} :</span> {{ chauffeur.get_remuneration_display }}{% if chauffeur.remuneration == "REDEVANCE_POURCENT" %} ({{ chauffeur.taux_redevance|floatformat:"-2" }} %){% elif chauffeur.remuneration == "REDEVANCE_FIXE" %} ({{ chauffeur.montant_redevance|floatformat:"2g" }} {{ devise_tenant }} {{ chauffeur.get_periodicite_redevance_display }}){% endif %}</p>
+        <p><span class="text-gray-600">{% trans "Véhicule habituel" %} :</span> {{ chauffeur.vehicule_habituel|default:"—" }}</p>
+        {% if chauffeur.date_entree %}<p><span class="text-gray-600">{% trans "Depuis le" %} :</span> {{ chauffeur.date_entree|date:"d/m/Y" }}</p>{% endif %}
+        {% if not lecture_seule %}<p><span class="text-gray-600">{% trans "Accès au logiciel" %} :</span> {% if chauffeur.utilisateur %}{{ chauffeur.utilisateur.email }}{% else %}{% trans "Non" %}{% endif %}</p>{% endif %}
+    </div>
+    <div class="lg:col-span-2 bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <div class="flex justify-between items-center mb-3">
+            <h2 class="text-lg font-semibold">{% trans "Documents" %}</h2>
+            {% if not lecture_seule %}<a href="{% url 'vtc:document_ajouter' %}?chauffeur={{ chauffeur.pk }}" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded font-semibold text-sm">+ {% trans "Ajouter" %}</a>{% endif %}
+        </div>
+        {% include "vtc/_manquants.html" %}
+        {% include "vtc/_documents_table.html" with docs=documents %}
+    </div>
+</div>
+<div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+    <form method="get" class="flex flex-wrap justify-between items-center gap-3 mb-3">
+        <h2 class="text-lg font-semibold">{% trans "Courses par mois" %}</h2>
+        <div class="flex gap-2 items-center">
+            <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+            {% if not lecture_seule %}<a href="{% url 'vtc:releve_ajouter' %}?chauffeur={{ chauffeur.pk }}" class="bg-blue-700 hover:bg-blue-500 text-white px-3 py-2 rounded font-semibold text-sm">+ {% trans "Saisir des courses" %}</a>{% endif %}
+        </div>
+    </form>
+    {% include "vtc/_mois_table.html" with groupes=par_mois est_mois=True masquer_societe=lecture_seule %}
+</div>

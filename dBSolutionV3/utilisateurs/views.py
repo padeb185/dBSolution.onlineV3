@@ -409,6 +409,7 @@ def dashboard_view(request):
         'vendeur': _("Vendeur"),
         'comptable': _("Comptable"),
         'direction': _("Direction"),
+        'chauffeur_vtc': _("Chauffeur VTC"),
     }
     context['role_display'] = ROLE_DISPLAY.get(user.role, _("Rôle inconnu"))
     context["societe"] = societe

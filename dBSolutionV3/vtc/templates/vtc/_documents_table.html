@@ -1,0 +1,29 @@
+{% load i18n %}
+<table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+    <thead><tr class="bg-gray-100">
+        <th class="border px-3 py-2 text-left">{% trans "Document" %}</th>
+        {% if avec_titulaire %}<th class="border px-3 py-2 text-left">{% trans "Concerne" %}</th>{% endif %}
+        <th class="border px-3 py-2 text-left">{% trans "Numéro" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "Délivré par" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "Expiration" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "État" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "Scan" %}</th>
+        {% if not lecture_seule %}<th class="border px-3 py-2"></th>{% endif %}
+    </tr></thead>
+    <tbody>
+    {% for doc in docs %}
+    <tr class="hover:bg-blue-50">
+        <td class="border px-3 py-2 font-semibold">{{ doc.nom_type }}</td>
+        {% if avec_titulaire %}<td class="border px-3 py-2">{{ doc.get_cible_display }} : {% if doc.cible == "CHAUFFEUR" %}<a class="text-blue-700 hover:underline" href="{% url 'vtc:chauffeur' doc.chauffeur_id %}">{{ doc.chauffeur }}</a>{% elif doc.cible == "VEHICULE" %}<a class="text-blue-700 hover:underline" href="{% url 'vtc:vehicule' doc.vehicule_id %}">{{ doc.vehicule }}</a>{% else %}{{ doc.societe }}{% endif %}</td>{% endif %}
+        <td class="border px-3 py-2">{{ doc.numero|default:"—" }}</td>
+        <td class="border px-3 py-2">{{ doc.autorite|default:"—" }}</td>
+        <td class="border px-3 py-2" data-order="{{ doc.date_expiration|date:'Y-m-d' }}">{{ doc.date_expiration|date:"d/m/Y"|default:"—" }}</td>
+        <td class="border px-3 py-2">{% include "vtc/_etat_doc.html" %}</td>
+        <td class="border px-3 py-2">{% if doc.fichier %}<a href="{% url 'vtc:document_fichier' doc.pk %}" target="_blank" rel="noopener" class="text-blue-700 hover:underline">{% trans "Ouvrir" %}</a>{% else %}—{% endif %}</td>
+        {% if not lecture_seule %}<td class="border px-3 py-2 whitespace-nowrap"><a href="{% url 'vtc:document_modifier' doc.pk %}" class="text-blue-700 hover:underline">{% trans "Modifier" %}</a></td>{% endif %}
+    </tr>
+    {% empty %}
+    <tr><td colspan="8" class="border px-3 py-4 text-gray-500">{% trans "Aucun document." %}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>

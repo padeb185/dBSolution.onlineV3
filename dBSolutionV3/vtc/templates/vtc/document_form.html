@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% if document %}{% trans "Modifier le document" %}{% else %}{% trans "Ajouter un document VTC" %}{% endif %}{% endblock %}
+{% block content %}
+<br>
+<div class="max-w-3xl mx-auto p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-6 flex items-center gap-4"><img src="{% static 'icons/vtc.svg' %}" alt="" class="w-14 h-14"><span>{% if document %}{% trans "Modifier le document" %} – {{ document.nom_type }}{% else %}{% trans "Ajouter un document VTC" %}{% endif %}</span></h1>
+    {% include "partials/messages.html" %}
+    {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-4 rounded mb-6">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+    <form method="post" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for field in form %}{% if field.name != "remarques" %}{% include "vtc/_champ.html" %}{% endif %}{% endfor %}
+        </div>
+        {% with field=form.remarques %}{% include "vtc/_champ.html" %}{% endwith %}
+        {% if document.fichier %}<p class="text-sm"><a href="{% url 'vtc:document_fichier' document.pk %}" target="_blank" rel="noopener" class="text-blue-700 hover:underline">{% trans "Ouvrir le scan enregistré" %}</a></p>{% endif %}
+        <p class="text-xs text-gray-500">{% trans "Le scan n'est accessible qu'à la direction et, pour ses propres documents, au chauffeur. Une alerte apparaît 60 jours avant l'expiration." %}</p>
+        <div class="flex gap-3">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% url 'vtc:documents' %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+    {% if document %}
+    <form method="post" action="{% url 'vtc:document_supprimer' document.pk %}" class="mt-4" onsubmit="return confirm('{% trans "Supprimer ce document ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="text-red-700 hover:underline text-sm">{% trans "Supprimer ce document" %}</button></form>
+    {% endif %}
+</div>
+<br>
+<script>
+(function () {
+    var cible = document.getElementById("id_cible"), type = document.getElementById("id_type_document");
+    var bc = document.getElementById("bloc-chauffeur"), bv = document.getElementById("bloc-vehicule"), bl = document.getElementById("bloc-libelle");
+    var noms = {"CHAUFFEUR": "{% trans 'Chauffeur' as t %}{{ t|escapejs }}", "VEHICULE": "{% trans 'Véhicule' as t %}{{ t|escapejs }}", "EXPLOITANT": "{% trans 'Exploitant (société)' as t %}{{ t|escapejs }}"};
+    function maj() {
+        var c = cible ? cible.value : "";
+        if (bc) bc.style.display = c === "CHAUFFEUR" ? "" : "none";
+        if (bv) bv.style.display = c === "VEHICULE" ? "" : "none";
+        if (type) {
+            Array.prototype.forEach.call(type.querySelectorAll("optgroup"), function (g) {
+                var ok = !c || g.label === noms[c];
+                g.hidden = !ok; g.disabled = !ok;
+            });
+            var sel = type.options[type.selectedIndex];
+            if (sel && sel.parentNode.tagName === "OPTGROUP" && sel.parentNode.disabled) type.value = "";
+        }
+        if (bl && type) bl.style.display = type.value === "AUTRE" || (bl.querySelector("input") && bl.querySelector("input").value) ? "" : "none";
+    }
+    if (cible) cible.addEventListener("change", maj);
+    if (type) type.addEventListener("change", maj);
+    maj();
+})();
+</script>
+{% endblock %}

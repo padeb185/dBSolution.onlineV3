@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ titre }}{% endblock %}
+{% block content %}
+<br>
+<div class="max-w-3xl mx-auto p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-6 flex items-center gap-4"><img src="{% static 'icons/vtc.svg' %}" alt="" class="w-14 h-14"><span>{{ titre }}</span></h1>
+    {% include "partials/messages.html" %}
+    {% if aide %}<p class="bg-blue-50 border border-blue-200 rounded p-3 text-sm mb-4">{{ aide }}</p>{% endif %}
+    {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-4 rounded mb-6">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for field in form %}{% if field.name != "remarques" %}{% include "vtc/_champ.html" %}{% endif %}{% endfor %}
+        </div>
+        {% if form.remarques %}{% with field=form.remarques %}{% include "vtc/_champ.html" %}{% endwith %}{% endif %}
+        <div class="flex gap-3">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% url retour %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+<br>
+{% if js_remuneration %}
+<script>
+(function () {
+    var mode = document.getElementById("id_remuneration");
+    function maj() {
+        if (!mode) return;
+        var v = mode.value;
+        var taux = document.getElementById("bloc-taux_redevance"), montant = document.getElementById("bloc-montant_redevance"),
+            per = document.getElementById("bloc-periodicite_redevance");
+        if (taux) taux.style.display = v === "REDEVANCE_POURCENT" ? "" : "none";
+        if (montant) montant.style.display = v === "REDEVANCE_FIXE" ? "" : "none";
+        if (per) per.style.display = v === "REDEVANCE_FIXE" ? "" : "none";
+    }
+    if (mode) { mode.addEventListener("change", maj); maj(); }
+})();
+</script>
+{% endif %}
+{% endblock %}

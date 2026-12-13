@@ -1011,6 +1011,34 @@
 <br>
 <br>
 
+<!-- ESPACE VTC : administrateur (super admin) qui n'a pas le rôle Direction -->
+{% if modules.vtc and request.user.is_superuser and request.user.role != "direction" %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+    <a href="{% url 'vtc:accueil' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Espace VTC" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité" %}</p>
+        </div>
+        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" class="w-[60px] h-[60px]">
+    </a>
+</div>
+{% endif %}
+
+<!-- ESPACE DU CHAUFFEUR VTC (ses documents et ses courses) -->
+{% if modules.vtc and request.user.role == "chauffeur_vtc" %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+    <a href="{% url 'vtc:mon_espace' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Mon espace VTC" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Mes documents, leurs échéances et mes courses" %}</p>
+        </div>
+        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Mon espace VTC' %}" class="w-[60px] h-[60px]">
+    </a>
+</div>
+{% endif %}
+
 <!-- ================================================== -->
 <!-- SECTION DIRECTION -->
 <!-- ================================================== -->
@@ -1051,6 +1079,18 @@
         </div>
         <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Mes cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
     </a>{% endif %}
+
+    {% if modules.vtc %}
+    <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
+    <a href="{% url 'vtc:accueil' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Espace VTC" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité" %}</p>
+        </div>
+        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
 
     <!-- Licence du logiciel : prix, paiement (Stripe), factures -->
     <a href="{% url 'licence:page' %}"

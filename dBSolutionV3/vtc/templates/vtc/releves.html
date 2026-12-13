@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load i18n l10n %}
+{% block title %}{% trans "Courses VTC" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full">
+    {% trans "Courses" as sous_titre %}{% include "vtc/_nav.html" %}
+    <form method="get" class="bg-white shadow rounded-lg p-4 mb-4 flex flex-wrap gap-3 items-end text-sm">
+        <div><label class="block text-gray-600">{% trans "Année" %}</label><select name="annee" class="border rounded px-3 py-2">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
+        <div><label class="block text-gray-600">{% trans "Mois" %}</label><select name="mois" class="border rounded px-3 py-2"><option value="">{% trans "Tous" %}</option>{% for m, d in liste_mois %}<option value="{{ m }}" {% if mois == m|stringformat:"d" %}selected{% endif %}>{{ d|date:"F"|capfirst }}</option>{% endfor %}</select></div>
+        <div><label class="block text-gray-600">{% trans "Chauffeur" %}</label><select name="chauffeur" class="border rounded px-3 py-2"><option value="">{% trans "Tous" %}</option>{% for c in chauffeurs %}<option value="{{ c.pk }}" {% if filtres.chauffeur == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+        <div><label class="block text-gray-600">{% trans "Plateforme" %}</label><select name="plateforme" class="border rounded px-3 py-2"><option value="">{% trans "Toutes" %}</option>{% for p in plateformes %}<option value="{{ p.pk }}" {% if filtres.plateforme == p.pk|stringformat:"s" %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+        <div><label class="block text-gray-600">{% trans "Véhicule" %}</label><select name="vehicule" class="border rounded px-3 py-2"><option value="">{% trans "Tous" %}</option>{% for v in vehicules %}<option value="{{ v.pk }}" {% if filtres.vehicule == v.pk|stringformat:"s" %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+        <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Filtrer" %}</button>
+        <a href="{% url 'vtc:releve_ajouter' %}" class="ml-auto bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">+ {% trans "Saisir des courses / un relevé" %}</a>
+    </form>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Courses" %}</p><p class="text-xl font-bold">{{ total.nb_courses }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Brut HT" %}</p><p class="text-xl font-bold">{{ total.montant_brut|floatformat:"2g" }} {{ devise_tenant }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Commissions" %}</p><p class="text-xl font-bold">{{ total.commission|floatformat:"2g" }} {{ devise_tenant }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Net" %}</p><p class="text-xl font-bold">{{ total.net|floatformat:"2g" }} {{ devise_tenant }}</p></div>
+        <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Revenu société" %}</p><p class="text-xl font-bold text-green-800">{{ total.revenu_societe|floatformat:"2g" }} {{ devise_tenant }}</p></div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <table id="table-releves" class="min-w-full table-auto border-collapse border border-gray-200 text-sm stripe">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Date" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Chauffeur" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Plateforme" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Courses" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Brut HT" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Commission" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Net" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Redevance" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Revenu société" %}</th>
+                <th class="border px-3 py-2"></th>
+            </tr></thead>
+            <tbody>
+            {% for r in releves %}
+            <tr class="hover:bg-blue-50">
+                <td class="border px-3 py-2 whitespace-nowrap" data-order="{{ r.date_debut|date:'Y-m-d' }}">{{ r.date_debut|date:"d/m/Y" }}{% if r.date_fin and r.date_fin != r.date_debut %} → {{ r.date_fin|date:"d/m/Y" }}{% endif %}</td>
+                <td class="border px-3 py-2"><a class="text-blue-700 hover:underline" href="{% url 'vtc:chauffeur' r.chauffeur_id %}">{{ r.chauffeur }}</a></td>
+                <td class="border px-3 py-2">{{ r.plateforme|default:"—" }}</td>
+                <td class="border px-3 py-2">{{ r.vehicule.voiture_exemplaire.immatriculation|default:"—" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ r.nb_courses }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ r.montant_brut|unlocalize }}">{{ r.montant_brut|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ r.commission|unlocalize }}">{{ r.commission|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums font-semibold" data-order="{{ r.net|unlocalize }}">{{ r.net|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{% if r.redevance is not None %}{{ r.redevance|floatformat:"2g" }}{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 text-right tabular-nums text-green-800" data-order="{{ r.revenu_societe|unlocalize }}">{{ r.revenu_societe|floatformat:"2g" }}</td>
+                <td class="border px-3 py-2"><a href="{% url 'vtc:releve_modifier' r.pk %}" class="text-blue-700 hover:underline">{% trans "Modifier" %}</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="11" class="border px-3 py-4 text-gray-500">{% trans "Aucune course sur la période." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% if releves %}
+<script>
+$(function () {
+    $("#table-releves").DataTable({
+        language: {search: "{% trans 'Recherche globale :' as t1 %}{{ t1|escapejs }}", lengthMenu: "{% trans 'Afficher _MENU_ éléments' as t2 %}{{ t2|escapejs }}",
+                   info: "", infoEmpty: "", zeroRecords: "{% trans 'Aucun élément enregistré.' as t3 %}{{ t3|escapejs }}",
+                   paginate: {next: "{% trans 'Suivant' as t4 %}{{ t4|escapejs }}", previous: "{% trans 'Précédent' as t5 %}{{ t5|escapejs }}"}},
+        order: [[0, "desc"]], pageLength: 50, autoWidth: false
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

@@ -3194,6 +3194,304 @@ COTES = {
     # Lot 104 (décembre 2026) – VinFast Lux (BMW N20B20, 1 997 cm³), 84 × 90,1
     ("VinFast", "VinFast-Lux-A2.0"): (84.0, 90.1),
     ("VinFast", "VinFast-Lux-SUV-2.0"): (84.0, 90.1),
+    # Lot 105 (décembre 2026) – Cosworth DFR 3,5 l : 90 × 68,6 (grandprixengines.co.uk, Note 95)
+    ("Cosworth", "F1-DFR-3.5-575ch"): (90.0, 68.6),
+    ("Cosworth", "F1-DFR-3.5-590ch"): (90.0, 68.6),
+    ("Cosworth", "F1-DFR-3.5-620ch"): (90.0, 68.6),
+    # Lot 106 – Cosworth GMA V12 (T.50) 3 994 cm³ : 81,5 × 63,8 (fiche Cosworth/GMA)
+    ("Cosworth", "GMA-V12-3.9-615ch"): (81.5, 63.8),
+    ("Cosworth", "GMA-V12-3.9-617ch"): (81.5, 63.8),
+    ("Cosworth", "GMA-V12-3.9-663ch"): (81.5, 63.8),
+    ("Cosworth", "GMA-V12-3.9-735ch"): (81.5, 63.8),
+    ("Cosworth", "GMA-V12-4.0-664ch"): (81.5, 63.8),
+    # Lot 107 – Cosworth SCA 997 cm³ : 80,97 × 48,41 (grandprixengines.co.uk, Note 73)
+    ("Cosworth", "F1-COSWORTH-SCA-1.0-115ch"): (80.97, 48.41),
+    # Lot 108 – Cosworth YB 1 993 cm³ : 90,82 × 76,95 (RS Owners Club)
+    ("Cosworth", "COSWORTH-YB-RALLYE-300ch"): (90.82, 76.95),
+    ("Cosworth", "COSWORTH-YB-RALLYE-360ch"): (90.82, 76.95),
+    # Lot 109 – BDA Escort RS1800 1 835 cm³ : 86,75 × 77,62 (Motor Sport 02/1976)
+    ("Ford", "BDA-1.8-117ch"): (86.75, 77.62),
+    # Lot 110 – BDT RS200 1 803 cm³ : 86 × 77,62 (evo / Wikipedia RS200)
+    ("Ford", "BDT-1.8T-250ch"): (86.0, 77.62),
+    ("Ford", "R-FORD-BDT-1.8T-350ch"): (86.0, 77.62),
+    # Lot 111 – BDA rallye 2,0 (Escort RS1800 Gr.4, Hart) 1 977 cm³ : 90 × 77,62 (Motor Sport 01/1976)
+    ("Ford", "BDA-1.8-RALLYE-200ch"): (90.0, 77.62),
+    ("Ford", "BDA-1.8-RALLYE-250ch"): (90.0, 77.62),
+    # Lot 112 – Corvette C5-R 7,0 l : 4 1/8 × 4,0 in (GM/Katech, Corvette Action Center)
+    ("Chevrolet", "CHV-C5R-7.0-600ch"): (104.775, 101.6),
+    ("Chevrolet", "CHV-C5R-7.0-610ch"): (104.775, 101.6),
+    # Lot 113 – Corvette C8.R LT6.R 5,5 l : 104,25 × 80 (cotes LT6, Hagerty/EngineLabs)
+    ("Chevrolet", "CHV-C8R-5.5-500ch"): (104.25, 80.0),
+    ("Chevrolet", "CHV-C8R-5.5-600ch"): (104.25, 80.0),
+    # Lot 114 – Koenigsegg V8 5,0 (Jesko) : 92 × 95,25 (fiche Koenigsegg)
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-1625ch"): (92.0, 95.25),
+    ("Koenigsegg", "KOENIGSEGG-V8-5.0TT-HYB-2300ch"): (92.0, 95.25),
+    # Lot 115 – IH SV-345 : 3,875 × 3,656 in
+    ("International Harvester", "IH-V8-5.6-159ch"): (98.425, 92.862),
+    ("International Harvester", "IH-V8-5.6-200ch"): (98.425, 92.862),
+    # Lot 116 – IH SV-392 : 4,125 × 3,656 in
+    ("International Harvester", "IH-V8-6.4-238ch"): (104.775, 92.862),
+    # Lot 117 – Lycoming BB V12 (Auburn 12) 391 ci : 3,125 × 4,25 in
+    ("Lycoming", "LYCOMING-V12-6.4-162ch"): (79.4, 108.0),
+    # Lot 118 – Packard Standard Eight 319,2 ci : 3,19 × 5 in (conceptcarz)
+    ("Packard", "PACKARD-L8-5.2-91ch"): (81.0, 127.0),
+    ("Packard", "PACKARD-L8-5.2-112ch"): (81.0, 127.0),
+    ("Packard", "PACKARD-L8-5.2-122ch"): (81.0, 127.0),
+    # Lot 119 – Mahindra mHawk100 3 cyl. 1 493 cm³ : 83 × 92 (auto-data)
+    ("Mahindra", "MAH-MHAWK100-1.5D-78ch"): (83.0, 92.0),
+    ("Mahindra", "MAH-MHAWK100-1.5D-100ch"): (83.0, 92.0),
+    # Lot 120 – Honda RA271E/RA272E V12 1 495 cm³ : 58,1 × 47 (Honda)
+    ("Honda", "HONDA-F1-V12-1.5-220ch"): (58.1, 47.0),
+    ("Honda", "HONDA-F1-V12-1.5-230ch"): (58.1, 47.0),
+    # Lot 121 – Honda RA273E V12 2 992 cm³ : 78 × 52,2 (Honda)
+    ("Honda", "HONDA-F1-V12-3.0-420ch"): (78.0, 52.2),
+    # Lot 122 – Fiat 806 (moteur 406) V12 1,5 l : 50 × 63 (Motor Sport 01/1951)
+    ("Fiat", "FIAT-806-V12-1.5-187ch"): (50.0, 63.0),
+    # Lot 123 – Fiat A.12 6 cyl. aviation : 160 × 180
+    ("Fiat", "FIAT-A12-21.7-320ch"): (160.0, 180.0),
+    # Lot 124 – Alfa Romeo Tipo 308 L8 2 991 cm³ : 69 × 100
+    ("Alfa Romeo", "F1-ALFA-308-3.0C-295ch"): (69.0, 100.0),
+    # Lot 125 – Alfa Romeo Tipo 316 V16 2 958 cm³ : 58 × 70
+    ("Alfa Romeo", "F1-ALFA-316-3.0C-350ch"): (58.0, 70.0),
+    # Lot 126 – Mercedes W165 V8 1,5 l à compresseur : 64 × 58 (supercars.net)
+    ("Mercedes-Benz", "F1-MERCEDES-V8-1.5C-254ch"): (64.0, 58.0),
+    # Lot 127 – Ferrari 375 F1 V12 4 493 cm³ : 80 × 74,5 (ferrari.com)
+    ("Ferrari", "F1-V12-4.5-350ch"): (80.0, 74.5),
+    # Lot 128 – Ferrari flat-12 3,0 l (312 PB / 312 B) : 80 × 49,6 (ferrari.com, supercars.net)
+    ("Ferrari", "B12-3.0-COURSE-440ch"): (80.0, 49.6),
+    # Lot 129 – Nissan VRH35Z 3 496 cm³ : 85 × 77
+    ("Nissan", "VRH35-3.5TT-650ch"): (85.0, 77.0),
+    ("Nissan", "VRH35-3.5TT-800ch"): (85.0, 77.0),
+    # Lot 130 – Porsche 935 (930/72) 2 856 cm³ : 92,8 × 70,4 (supercars.net)
+    ("Porsche", "PORSCHE-935-2.85T-590ch"): (92.8, 70.4),
+    # Lot 131 – Porsche 935/78 « Moby Dick » 3 211 cm³ : 95,8 × 74,4 (stuttcars)
+    ("Porsche", "PORSCHE-935-3.2TT-845ch"): (95.8, 74.4),
+    # Lot 132 – Porsche 935/76 (1982) / 956 2 649 cm³ : 92,3 × 66 (source forum Pelican, à confirmer)
+    ("Porsche", "PORSCHE-935-2.65TT-620ch"): (92.3, 66.0),
+    # Lot 133 – Oldsmobile straight-8 240 ci (1932) : 3,00 × 4,25 in (Mac's Motor City Garage)
+    ("Oldsmobile", "OLDS-L8-4.0-96ch"): (76.2, 107.95),
+    # Lot 134 – Hudson Super Six 288,5 ci : 3,5 × 5 in
+    ("Hudson", "HUDSON-L6-4.7-77ch"): (88.9, 127.0),
+    # Lot 135 – Hudson six 212 ci : 3,0 × 5,0 in
+    ("Hudson", "HUDSON-L6-3.5-89ch"): (76.2, 127.0),
+    ("Hudson", "HUDSON-L6-3.5-97ch"): (76.2, 127.0),
+    ("Hudson", "HUDSON-L6-3.5-103ch"): (76.2, 127.0),
+    # Lot 136 – Hudson Eight (1930) : 2,75 × 4,5 in
+    ("Hudson", "HUDSON-L8-3.5-81ch"): (69.85, 114.3),
+    # Lot 137 – Great Wall GW4C20 / GW4C20A/B 1 967 cm³ : 82,5 × 92 (mymotorlist)
+    ("Haval", "GW4C20B 2.0T"): (82.5, 92.0),
+    # Lot 138 – Great Wall GW4G15 / GW4G15B 1 497 cm³ : 75 × 84,7
+    ("Great Wall", "GW4G15"): (75.0, 84.7),
+    ("Great Wall", "GW4G15-1.5T-150ch"): (75.0, 84.7),
+    ("Haval", "GW4G15B 1.5T"): (75.0, 84.7),
+    ("Haval", "GW4G15B 1.5T High"): (75.0, 84.7),
+    # Lot 139 – Geely JLY-4G18 1 792 cm³ : 79 × 91,5 (mymotorlist ; chinapev donne 79 × 91,4)
+    ("Geely", "JLY-4G18"): (79.0, 91.5),
+    # Lot 140 – Daewoo Lanos A13SMS/A14SMS 1 349 cm³ : 76,5 × 73,4
+    ("Daewoo", "SOHC-1.3-75ch"): (76.5, 73.4),
+    ("Daewoo", "SOHC-1.4-75ch"): (76.5, 73.4),
+    # Lot 141 – Lancia Delta S4 (Abarth 233 ATR 18S) 1 759 cm³ : 88,5 × 71,5
+    ("Lancia", "LANCIA-1.8-S4-250ch"): (88.5, 71.5),
+    # Lot 142 – Lancia Rally 037 (232 AR4) 1 995 cm³ : 84 × 90
+    ("Abarth", "R-LANCIA-037-2.0C-310ch"): (84.0, 90.0),
+    ("Abarth", "R-LANCIA-037-2.0C-325ch"): (84.0, 90.0),
+    # Lot 143 – BMW P60B40 (M3 GTR) 3 997 cm³ : 94 × 72
+    ("BMW", "BMW-P60-4.0-450ch"): (94.0, 72.0),
+    # Lot 144 – BMW P66 4,0 l : 93 × 73,6
+    ("BMW", "BMW-P66-4.0-DTM-500ch"): (93.0, 73.6),
+    ("BMW", "BMW-P66-4.0TT-HYB-680ch"): (93.0, 73.6),
+    # Lot 145 – BMW P86 V8 2,4 l F1 : 98 × 39,75
+    ("BMW", "BMW-P86-2.4-F1-750ch"): (98.0, 39.75),
+    # Lot 146 – BMW M49 6 cyl. 3 453 cm³ : 94 × 84 (BMW M)
+    ("BMW", "BMW-M49-3.5-COURSE-430ch"): (94.0, 84.0),
+    # Lot 147 – Aston Martin RB6 (DBR4) 2 493 cm³ : 83 × 76,8 (supercars.net)
+    ("Aston Martin", "AM-L6-2.5-F1-250ch"): (83.0, 76.8),
+    # Lot 148 – AMG M117 6,0 (« Hammer ») 5 953 cm³ : 100 × 94,8 (supercars.net)
+    ("Mercedes-AMG", "M117-6.0-AMG-385ch"): (100.0, 94.8),
+    # Lot 149 – Ford 351 Cleveland : 4,00 × 3,50 in
+    ("Ford", "FORD-CLEVELAND-5.8-G4-470ch"): (101.6, 88.9),
+    # Lot 150 – LaSalle Series 303 V8 (1927) : 3 1/8 × 4 15/16 in (Cadillac-LaSalle Club)
+    ("Cadillac", "LASALLE-V8-5.0-76ch"): (79.4, 125.4),
+    # Lot 151 – LaSalle V8 322 ci (1937-40) : 3 3/8 × 4 1/2 in (Cadillac-LaSalle Club)
+    ("Cadillac", "LASALLE-V8-5.3-127ch"): (85.7, 114.3),
+    ("Cadillac", "LASALLE-V8-5.3-132ch"): (85.7, 114.3),
+    # Lot 152 – Peugeot SA35 V10 (905) 3 499 cm³ : 91 × 53,8
+    ("Peugeot Sport", "SA35-3.5V10-650ch"): (91.0, 53.8),
+    # Lot 153 – Peugeot A10 V10 3,0 l (1995) 2 998 cm³ : 91 × 46,1 (Wikipedia Peugeot V10)
+    ("Peugeot", "F1-PEUGEOT-V10-3.0-760ch"): (91.0, 46.1),
+    # Lot 154 – ERA (base Riley) 6 cyl. 1,5 l à compresseur : 57,5 × 95,2 (conceptcarz, ERA B-Type)
+    ("ERA", "F1-ERA-L6-1.5C-180ch"): (57.5, 95.2),
+    ("ERA", "F1-ERA-L6-1.5C-225ch"): (57.5, 95.2),
+    ("ERA", "F1-ERA-L6-1.5C-260ch"): (57.5, 95.2),
+    # Lot 155 – BRM V12 3,0 l (P101/P142) : 74,6 × 57,2 (Motor Sport, ultimatecarpage)
+    ("BRM", "F1-BRM-V12-3.0-440ch"): (74.6, 57.2),
+    ("BRM", "F1-BRM-V12-3.0-470ch"): (74.6, 57.2),
+    # Lot 156 – Lamborghini LE3512 V12 3,5 l : 87 × 49
+    ("Lamborghini", "LAMBO-F1-V12-3.5-680ch"): (87.0, 49.0),
+    ("Lamborghini", "F1-LAMBO-V12-3.5-650ch"): (87.0, 49.0),
+    ("Lamborghini", "F1-LAMBO-V12-3.5-700ch"): (87.0, 49.0),
+    # Lot 157 – Yamaha OX99 V12 3,5 l : 84 × 52,6 (Wikipedia Yamaha F1 engine)
+    ("Brabham", "YAMAHA-OX99-3.5-660ch"): (84.0, 52.6),
+    ("Yamaha", "F1-YAMAHA-V12-3.5-700ch"): (84.0, 52.6),
+    # Lot 158 – Yamaha V10 3,0 l (OX10/OX11) 2 996 cm³ : 90 × 47,1 (Wikipedia Yamaha F1 engine)
+    ("Yamaha", "F1-YAMAHA-V10-3.0-700ch"): (90.0, 47.1),
+    ("Yamaha", "F1-YAMAHA-V10-3.0-730ch"): (90.0, 47.1),
+    # Lot 159 – Trabant P 50 (2 cyl. 2T, 499 cm³) : 66 × 73
+    ("Sachsenring", "P50-0.5-2T-18ch"): (66.0, 73.0),
+    ("Sachsenring", "P50-0.5-2T-20ch"): (66.0, 73.0),
+    # Lot 160 – Trabant P 60 (594,5 cm³) : 72 × 73
+    ("Sachsenring", "P60-0.6-2T-23ch"): (72.0, 73.0),
+    ("Sachsenring", "P60-0.6-2T-26ch"): (72.0, 73.0),
+    # Lot 161 – Auto Union 1000 / 1000 Sp (3 cyl. 2T, 981 cm³) : 74 × 76
+    ("Auto Union", "AU-2T-1.0-44ch"): (74.0, 76.0),
+    ("Auto Union", "AU-2T-1.0-50ch"): (74.0, 76.0),
+    ("Auto Union", "AU-2T-1.0-55ch"): (74.0, 76.0),
+    # Lot 162 – DKW F8 Reichsklasse (589 cm³) : 74 × 68,5
+    ("DKW", "DKW-2T-0.6-18ch"): (74.0, 68.5),
+    # Lot 163 – DKW / IFA F8 (690 cm³) : 76 × 76
+    ("IFA", "DKW-2T-0.7-20ch"): (76.0, 76.0),
+    ("IFA", "DKW-2T-0.7-22ch"): (76.0, 76.0),
+    # Lot 164 – DKW 3=6 F91/F93 (896 cm³) : 71 × 76 (autoboom)
+    ("DKW", "DKW-2T-0.9-34ch"): (71.0, 76.0),
+    ("DKW", "DKW-2T-0.9-38ch"): (71.0, 76.0),
+    ("DKW", "DKW-2T-0.9-40ch"): (71.0, 76.0),
+    # Lot 165 – IFA F9 / Wartburg 311 (900 cm³) : 70 × 78 (forum Autosport, d'après W. Oswald – à confirmer)
+    ("IFA", "IFA-0.9-2T-28ch"): (70.0, 78.0),
+    ("IFA", "DKW-2T-0.9-28ch"): (70.0, 78.0),
+    ("IFA", "DKW-2T-0.9-30ch"): (70.0, 78.0),
+    # Lot 166 – Lloyd LP 400 (386 cm³) : 62 × 64
+    ("Lloyd", "LLOYD-2T-0.4-13ch"): (62.0, 64.0),
+    # Lot 167 – Lloyd LP 300 (293 cm³) : 54 × 64 (alésage du 400 moins 8 mm, même course)
+    ("Lloyd", "LLOYD-2T-0.3-10ch"): (54.0, 64.0),
+    # Lot 168 – Goliath GP 700 (688 cm³) : 74 × 80 (catalogue Automobil Revue)
+    ("Goliath", "GOLIATH-2T-0.7-24ch"): (74.0, 80.0),
+    ("Goliath", "GOLIATH-2T-0.7-29ch"): (74.0, 80.0),
+    # Lot 169 – DeSoto FireDome Hemi 276 ci (Facel Vega FV) : 92 × 85 (ultimatecarpage)
+    ("Facel Vega", "CHRYSLER-HEMI-4.5-182ch"): (92.0, 85.0),
+    # Lot 170 – Benz Velo (1 cyl., 1 045 cm³, 3 ch) : 110 × 110 (auto.cz)
+    ("Benz", "BENZ-1C-1.1-3ch"): (110.0, 110.0),
+    # Lot 171 – Lycoming 8 cyl. 279,8 ci (Auburn 851/852) : 77,8 × 120,6 (ultimatecarpage, conceptcarz)
+    ("Lycoming", "LYCOMING-L8-4.6-117ch"): (77.8, 120.6),
+    ("Lycoming", "LYCOMING-L8-4.6SC-152ch"): (77.8, 120.6),
+    # Lot 172 – Lycoming 8 cyl. 268,6 ci (Auburn 8-98/8-100) : 3 × 4 3/4 in (conceptcarz, arrondi 76 × 121)
+    ("Lycoming", "LYCOMING-L8-4.4-66ch"): (76.2, 120.65),
+    ("Lycoming", "LYCOMING-L8-4.4-69ch"): (76.2, 120.65),
+    ("Lycoming", "LYCOMING-L8-4.4-86ch"): (76.2, 120.65),
+    ("Lycoming", "LYCOMING-L8-4.4-99ch"): (76.2, 120.65),
+    # Lot 173 – Pontiac 6 cyl. 239 ci (1941-54) : 3 9/16 × 4 in (conceptcarz : 90 × 102 arrondi)
+    ("Pontiac", "PONT-I6-3.9-91ch"): (90.49, 101.6),
+    ("Pontiac", "PONT-I6-3.9-167ch"): (90.49, 101.6),
+    # Lot 174 – Pontiac 8 cyl. 248,9 ci (1937-54) : 3 1/4 × 3 3/4 in (conceptcarz)
+    ("Pontiac", "PONT-I8-4.1-104ch"): (82.55, 95.25),
+    # Lot 175 – Hongqi 8V100 (CA72/CA770, 5 655 cm³) : 100 × 90 (motor-car.net, carbaze, ultimatespecs)
+    ("Hongqi", "HONGQI-V8-5.6-200ch"): (100.0, 90.0),
+    ("Hongqi", "HONGQI-V8-5.6-220ch"): (100.0, 90.0),
+    # Lot 176 – Lycoming 8 cyl. 298,6 ci (Auburn 8-88/120, Cord L-29) : 3 1/4 × 4 1/2 in (uniquecarsandparts, conceptcarz)
+    ("Lycoming", "LYCOMING-L8-4.9-72ch"): (82.55, 114.3),
+    ("Lycoming", "LYCOMING-L8-4.9-117ch"): (82.55, 114.3),
+    ("Lycoming", "LYCOMING-L8-4.9-127ch"): (82.55, 114.3),
+    ("Lycoming", "LYCOMING-L8-4.9-128ch"): (82.55, 114.3),
+    # Lot 177 – Porsche Boxster S 987 3.2 280 ch (3 179 cm³) : 93 × 78 (auto-data.net)
+    ("Porsche", "M97/20"): (93.0, 78.0),
+    # Lot 178 – Porsche 962/70 IMSA 2,8 l (2 869 cm³, 680 ch) : 93 × 70,4 (conceptcarz)
+    ("Porsche", "PORSCHE-962-2.8TT-680ch"): (93.0, 70.4),
+    # Lot 179 – Porsche 935 (2018) = moteur 911 GT2 RS 991.2 (3 800 cm³) : 102 × 77,5 (Porsche Motorsport)
+    ("Porsche", "PORSCHE-MA2-3.8TT-700ch"): (102.0, 77.5),
+    # Lot 180 – Porsche 911 (GT3) RSR 4.0 997/991 (3 996 cm³) : 102,7 × 80,4 (ultimatecarpage, stuttcars)
+    ("Porsche", "PORSCHE-RSR-4.0-485ch"): (102.7, 80.4),
+    # Lot 181 – Porsche 3512 F1 V12 (3 499 cm³) : 76 × 64,3 (Wikipedia)
+    ("Porsche", "F1-PORSCHE-V12-3.5-650ch"): (76.0, 64.3),
+    # Lot 182 – Porsche Type 360 Cisitalia flat-12 (1 493 cm³) : 56 × 50,5 (Wikipedia)
+    ("Porsche", "F1-PORSCHE-360-1.5C-385ch"): (56.0, 50.5),
+    # Lot 183 – Honda S500 AS280E (531 cm³) : 54 × 58 (encycarpedia)
+    ("Honda", "HONDA-S-0.5-44ch"): (54.0, 58.0),
+    # Lot 184 – Toyota 3R (1 897 cm³) : 88 × 78 (sources : 88 / 87,8 × 78 ; 88 retenu, cohérent avec 1 897 cm³)
+    ("Toyota", "TOY-R-1.9-90ch"): (88.0, 78.0),
+    # Lot 185 – Toyota 2U flat-twin (790 cm³) : 83 × 73 (Wikipedia)
+    ("Toyota", "TOY-2U-0.8-45ch"): (83.0, 73.0),
+    # Lot 186 – Toyota V8 4,0 l (Century, moteur 5V, 3 994 cm³) : 87 × 84 (Wikipedia, automoli)
+    ("Toyota", "TOY-3V-4.0-180ch"): (87.0, 84.0),
+    # Lot 187 – Mercedes-Benz M123 (W123 250, 2 525 cm³) : 86 × 72,45 (Wikipedia, ultimatespecs)
+    ("Mercedes-Benz", "M123-2.5-129ch"): (86.0, 72.45),
+    ("Mercedes-Benz", "M123-2.5-140ch"): (86.0, 72.45),
+    # Lot 188 – Mercedes-Benz 2,3 l 150 ch (M111 E23, 2 295 cm³) : 90,9 × 88,4 (Wikipedia)
+    ("Mercedes-Benz", "MB-2.3-150ch"): (90.9, 88.4),
+    # Lot 189 – Mercedes-Benz 3,2 l 6 cyl. (M104 E32 / M112 E32, 3 199 cm³) : 89,9 × 84 (Wikipedia)
+    ("Mercedes-Benz", "MB-3.2-220ch"): (89.9, 84.0),
+    # Lot 190 – PSA bicylindre 652 cm³ (Citroën Visa / LNA, moteur Peugeot) : 77 × 70 (autotitre, ultimatespecs)
+    ("Peugeot", "VISA-652-34ch"): (77.0, 70.0),
+    ("Peugeot", "VISA-652-36ch"): (77.0, 70.0),
+    # Lot 191 – BMW M335 (BMW 335, 3 485 cm³) : 82 × 110 (Wikipedia, ultimatespecs)
+    ("BMW", "BMW-L6-3.5-90ch"): (82.0, 110.0),
+    # Lot 192 – Hanomag 2/10 PS « Kommissbrot » (1 cyl., 502 cm³) : 80 × 100 (Auto Bild)
+    ("Hanomag", "HANOMAG-1C-0.5-10ch"): (80.0, 100.0),
+    # Lot 193 – Daihatsu 1,3 l NR (fiche « 2NR-VE_1.3 » ; 1,3 l = 1NR-VE, 1 329 cm³) : 72,5 × 80,5 (Wikipedia, toyota-club)
+    ("Daihatsu", "2NR-VE_1.3"): (72.5, 80.5),
+    # Lot 194 – Hyundai 2,0 CRDi 185 ch (fiche « U2 » ; 185 ch = R 2.0 D4HA, 1 995 cm³) : 84 × 90 (Wikipedia, auto-data)
+    ("Hyundai", "U2 2.0 CRDi"): (84.0, 90.0),
+    # Lot 195 – Continental F226 / Kaiser-Frazer « Supersonic » 226 ci (3 707 cm³, 100 à 140 ch) :
+    #           3,3125 × 4,375 in (alésage : catalogue Elgin F226 ; course : jeepfan 226 ; cohérent avec 226,2 ci)
+    ("Continental", "CONTINENTAL-L6-3.7-101ch"): (84.14, 111.13),
+    ("Continental", "CONTINENTAL-L6-3.7-114ch"): (84.14, 111.13),
+    ("Continental", "CONTINENTAL-L6-3.7-117ch"): (84.14, 111.13),
+    ("Continental", "CONTINENTAL-L6-3.7SC-142ch"): (84.14, 111.13),
+    # Lot 196 – Vauxhall 30-98 OE (4 224 cm³) : 98 × 140 (Wikipedia, ultimatecarpage)
+    ("Vauxhall", "VX-L4-4.2-114ch"): (98.0, 140.0),
+    # Lot 197 – Vauxhall 30-98 E (4 525 cm³) : 98 × 150 (Wikipedia, Motor Sport 1946)
+    ("Vauxhall", "VX-L4-4.5-91ch"): (98.0, 150.0),
+    # Lot 198 – Vauxhall 4,0 l type D / Prince Henry (3 969 cm³) : 95 × 140
+    #           (Motor Sport 1980 : D-Type alésage 95 mm, 4 litres ; course 140 mm avant l'allongement à 150 du type E)
+    ("Vauxhall", "VX-L4-4.0-61ch"): (95.0, 140.0),
+    ("Vauxhall", "VX-L4-4.0-76ch"): (95.0, 140.0),
+    # Lot 199 – Ford 1,8 D Endura-DE / Lynx (1 753 cm³) : 82,5 × 82 (auto-data, manuel atelier Ford)
+    ("Ford", "D-1.8-67ch"): (82.5, 82.0),
+    # Lot 200 – Ford 1,6 D LT « Dagenham » (1 608 cm³) : 80 × 80
+    #           (Commercial Motor 1988 : alésage porté de 80 à 82,5 mm pour le 1,8 ; course 80 : cohérente avec 1 608 cm³)
+    ("Ford", "D-1.6-54ch"): (80.0, 80.0),
+    # Lot 201 – Fiat 1,9 D (1 929 cm³, Uno / Tipo / Ducato) : 82,6 × 90 (auto-data, ultimatespecs)
+    ("Fiat", "D-1.9-60ch"): (82.6, 90.0),
+    ("Fiat", "D-1.9-72ch"): (82.6, 90.0),
+    # Lot 202 – Perkins 4.203 (3 336 cm³) : 3,6 × 5 in (tractordata, fiches de révision)
+    ("Perkins", "PERKINS-4.203-3.3D-70ch"): (91.44, 127.0),
+    # Lot 203 – Perkins 4.108 (1 760 cm³) : 3,125 × 3,5 in (alésage du 4.107, course du 4.99 dont il dérive : Wikipedia ; cohérent avec 1 760 cm³)
+    ("Perkins", "PERKINS-4.108-1.8D-52ch"): (79.38, 88.9),
+    # Lot 204 – Kubota Z402 (2 cyl., 400 cm³) : 64 × 62,2 (Kubota, engine-specs)
+    ("Kubota", "KUBOTA-Z402-5ch"): (64.0, 62.2),
+    # Lot 205 – Lombardini LDW 502 (2 cyl., 505 cm³) : 72 × 62 (fiche Lombardini Marine)
+    ("Lombardini", "LOMBARDINI-LDW502-5ch"): (72.0, 62.0),
+    # Lot 206 – Iveco / FPT F1A 2,3 l (2 300 cm³) : 88 × 94 (manuel de réparation Iveco F1)
+    ("Iveco", "IVECO-F1A-2.3D-116ch"): (88.0, 94.0),
+    # Lot 207 – Volvo D12 (12,1 l) : 131 × 150 (mymotorlist, Volvo Penta)
+    ("Volvo", "VOLVO-D12-12.1-420ch"): (131.0, 150.0),
+    # Lot 208 – DAF XE 12,6 l (12 580 cm³) : 130 × 158 (mymotorlist)
+    ("DAF", "DAF-XE-12.6-381ch"): (130.0, 158.0),
+    # Lot 209 – Fiat FIRE 769 cm³ (156A4.000) : 65 × 58 (fiche FIRE Fiat Forum, Wikipedia)
+    ("Fiat", "FIRE-0.75-34ch"): (65.0, 58.0),
+    # Lot 210 – Nissan MA12S (1 235 cm³) : 71 × 78 (Wikipedia « Nissan MA engine »)
+    ("Nissan", "MA12-57ch"): (71.0, 78.0),
+    # Lot 211 – Peugeot XK 204 (1 130 cm³) : 75 × 64 (motor-car.net, automoli)
+    ("Peugeot", "XK-53ch"): (75.0, 64.0),
+    # Lot 212 – Peugeot XL 304 1,3 l : 78 × 67,5 (automoli, fiche 304 1.3 SLS / XL5 1 290 cm³ ;
+    #           XL3 = 1 288 cm³ de la même famille – cote moins directe)
+    ("Peugeot", "XL3-65ch"): (78.0, 67.5),
+    ("Peugeot", "XL3-75ch"): (78.0, 67.5),
+    # Lot 213 – Citroën Rosalie 8CV (1 452 cm³) : 68 × 100 (citroenet.org.uk)
+    ("Citroën", "CIT-ROS-1.45-32ch"): (68.0, 100.0),
+    # Lot 214 – Mitsubishi 3G82 (796 cm³, 45 ch, Towny/Minicab 800) : 65 × 80 (Wikipedia « Mitsubishi 3G8 engine »)
+    ("Mitsubishi", "3G8-0.8-45ch"): (65.0, 80.0),
+    # Lot 215 – Mazda PB (987 cm³, OHV) : 68 × 68 (Wikipedia « Mazda OHV engine »)
+    ("Mazda", "MZ-PB-1.0-52ch"): (68.0, 68.0),
+    # Lot 216 – Mazda MA (1 970 cm³) : 80 × 98 (Wikipedia « Mazda F engine », auto-data)
+    ("Mazda", "MZ-MA-2.0-90ch"): (80.0, 98.0),
+    # Lot 217 – Vauxhall Wyvern L/E (1 442 cm³, 35 ch) : 69,5 × 95 (Grace's Guide)
+    ("Vauxhall", "VX-L4-1.4-35ch"): (69.5, 95.0),
+    # Lot 218 – Vauxhall Velox L/E (2 275 cm³, 55 ch) : 69,5 × 100 (Grace's Guide, motor-car.net)
+    ("Vauxhall", "VX-L6-2.3-55ch"): (69.5, 100.0),
+    ("Vauxhall", "VX-L6-2.3-56ch"): (69.5, 100.0),
+    # Lot 219 – MG XPAG (1 250 cm³) : 66,5 × 90 (alésage : MGOC Spares ; course 90 mm du « short-stroke » XPJM/XPAG :
+    #           source historique moins formelle, cohérente avec 1 250 cm³)
+    ("MG", "XPAG-1.3"): (66.5, 90.0),
+    ("MG", "MG-XPAG-1.25-54ch"): (66.5, 90.0),
 }
 
 
