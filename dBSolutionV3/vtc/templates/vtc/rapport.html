@@ -7,6 +7,7 @@
     <form method="get" class="flex items-center gap-3">
         <label class="font-semibold">{% trans "Année" %}</label>
         <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+        <a href="{% url 'vtc:rapport_pdf' %}?annee={{ annee }}" target="_blank" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">PDF</a>
         {% if total.net_par_course %}<span class="text-sm text-gray-600 ml-4">{% blocktrans with n=total.net_par_course|floatformat:"2g" d=devise_tenant %}Net moyen par course : {{ n }} {{ d }}{% endblocktrans %}</span>{% endif %}
         {% if total.net_par_km %}<span class="text-sm text-gray-600">· {% blocktrans with n=total.net_par_km|floatformat:"2g" d=devise_tenant %}{{ n }} {{ d }} / km{% endblocktrans %}</span>{% endif %}
     </form>

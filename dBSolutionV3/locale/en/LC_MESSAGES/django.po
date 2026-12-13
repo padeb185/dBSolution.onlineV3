@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dBSolutionV3 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 14:47-0600\n"
+"POT-Creation-Date: 2026-12-13 14:55-0600\n"
 "PO-Revision-Date: 2025-12-13 12:10+0100\n"
 "Last-Translator: Pierre de Bournonville [EMAIL@ADDRESS](mailto:EMAIL@ADDRESS)\n"
 "Language-Team: English [en@li.org](mailto:en@li.org)\n"
@@ -372,7 +372,7 @@ msgstr "Stock receipt"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/form.html:99
 #: voiture/voiture_jantes/forms.py:32
 #: voiture/voiture_jantes/templates/voiture_jantes/detail.html:73
-#: vtc/templates/vtc/rapport.html:35
+#: vtc/templates/vtc/rapport.html:36
 msgid "Achat"
 msgstr "Purchase"
 
@@ -5380,8 +5380,9 @@ msgstr "User"
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:98
 #: vtc/models.py:121 vtc/models.py:170 vtc/models.py:233
 #: vtc/reglementation.py:24 vtc/templates/vtc/_fiscalite.html:53
-#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:17
-#: vtc/templates/vtc/rapport.html:24 vtc/templates/vtc/releves.html:12
+#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:18
+#: vtc/templates/vtc/rapport.html:25 vtc/templates/vtc/rapport_pdf.html:103
+#: vtc/templates/vtc/rapport_pdf.html:156 vtc/templates/vtc/releves.html:12
 #: vtc/templates/vtc/releves.html:31 vtc/templates/vtc/vehicule_detail.html:6
 #: vtc/templates/vtc/vehicules.html:11
 msgid "Véhicule"
@@ -6310,7 +6311,7 @@ msgstr "Amount excl. VAT"
 #: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html:39
 #: voiture/voiture_vente/templates/voiture_vente/pdf_facture.html:56
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:32
-#: vtc/models.py:241
+#: vtc/models.py:241 vtc/templates/vtc/rapport_pdf.html:30
 msgid "TVA"
 msgstr "VAT"
 
@@ -7093,7 +7094,7 @@ msgstr "AdBlue fill-up details:"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_seuil.html:24
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/rapport/rapport.html:44
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/rapport/rapport.html:290
-#: vtc/models.py:239
+#: vtc/models.py:239 vtc/templates/vtc/rapport_pdf.html:47
 msgid "Kilomètres"
 msgstr "Mileage"
 
@@ -7553,7 +7554,9 @@ msgstr "Total VAT"
 #: recharge/templates/recharge/electricite_stat.html:124
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_seuil.html:32
 #: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html:286
-#: vtc/templates/vtc/_fiscalite.html:13 vtc/templates/vtc/rapport.html:14
+#: vtc/templates/vtc/_fiscalite.html:13 vtc/templates/vtc/rapport.html:15
+#: vtc/templates/vtc/rapport_pdf.html:59
+#: vtc/templates/vtc/rapport_pdf.html:152
 msgid "Par mois"
 msgstr "Per month"
 
@@ -7596,7 +7599,8 @@ msgstr "Per month"
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html:22
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html:38
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:58
-#: vtc/templates/vtc/_mois_table.html:4 vtc/templates/vtc/releves.html:9
+#: vtc/templates/vtc/_groupes_pdf.html:3 vtc/templates/vtc/_mois_table.html:4
+#: vtc/templates/vtc/rapport_pdf.html:103 vtc/templates/vtc/releves.html:9
 msgid "Mois"
 msgstr "Month"
 
@@ -7702,7 +7706,8 @@ msgstr "Per year"
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_detail.html:32
 #: voiture/voiture_vente/templates/voiture_vente/statistiques.html:58
 #: vtc/templates/vtc/_fiscalite.html:14 vtc/templates/vtc/_fiscalite.html:33
-#: vtc/templates/vtc/rapport.html:8 vtc/templates/vtc/releves.html:8
+#: vtc/templates/vtc/rapport.html:8 vtc/templates/vtc/rapport_pdf.html:59
+#: vtc/templates/vtc/releves.html:8
 msgid "Année"
 msgstr "Year"
 
@@ -9563,7 +9568,7 @@ msgstr "Edit a fuel refuelling"
 #: voiture/voiture_location/views_trackday.py:21
 #: voiture/voiture_moteur/views_tolerances.py:82
 #: voiture/voiture_pneus/views.py:200 voiture/voiture_vente/views.py:26
-#: vtc/views.py:50
+#: vtc/views.py:52
 msgid "Accès refusé"
 msgstr "Access denied."
 
@@ -14320,6 +14325,7 @@ msgstr "Contract number"
 #: voiture/voiture_location/templates/voiture_location/location_list.html:66
 #: voiture/voiture_location/templates/voiture_location/statistiques_ventes.html:26
 #: voiture/voiture_location/templates/voiture_location/ventes_detail.html:20
+#: vtc/templates/vtc/rapport_pdf.html:39
 msgid "Période"
 msgstr "Period"
 
@@ -14808,7 +14814,7 @@ msgstr "VAT number"
 #: societe/modules.py:48 theme/templates/dashboard.html:592
 #: utilisateurs/libelles_journal.py:18
 #: voiture/voiture_exemplaire/rentabilite.py:240
-#: voiture/voiture_location/models.py:1080 vtc/templates/vtc/rapport.html:30
+#: voiture/voiture_location/models.py:1080 vtc/templates/vtc/rapport.html:31
 msgid "Carrosserie"
 msgstr "BodyShop"
 
@@ -18341,6 +18347,7 @@ msgstr "Accounts"
 #: compta/templates/compta/immo/immobilisation_detail.html:50
 #: compta/templates/compta/immo/immobilisations_liste.html:12
 #: compta/templates/compta/independant/_contenu.html:5
+#: vtc/templates/vtc/rapport_pdf.html:38
 msgid "Exercice"
 msgstr "Financial year"
 
@@ -22040,7 +22047,7 @@ msgstr "Timing belt"
 #: voiture/voiture_location/models.py:1611 voiture/voiture_pneus/models.py:318
 #: voiture/voiture_pneus/templates/voiture_pneus/delete_pneus.html:50
 #: voiture/voiture_remorque/templates/voiture_remorque/remorque_detail.html:45
-#: vtc/templates/vtc/rapport.html:28
+#: vtc/templates/vtc/rapport.html:29
 msgid "Pneus"
 msgstr "Tires"
 
@@ -25325,6 +25332,7 @@ msgstr "using the payment reference"
 #: stats_fournisseurs/templates/stats_fournisseurs/statistiques_pdf.html:373
 #: voiture/voiture_diagnostic/templates/voiture_diagnostic/diagnostic_pdf.html:121
 #: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html:436
+#: vtc/templates/vtc/rapport_pdf.html:161
 msgid "Document généré automatiquement par CarsCosts.com."
 msgstr "Document automatically generated by CarsCosts.com."
 
@@ -25436,6 +25444,7 @@ msgstr "Document automatically generated by CarsCosts.com."
 #: stats_fournisseurs/templates/stats_fournisseurs/statistiques_pdf.html:375
 #: voiture/voiture_diagnostic/templates/voiture_diagnostic/diagnostic_pdf.html:123
 #: voiture/voiture_location/templates/voiture_location/location_detail_pdf.html:438
+#: vtc/templates/vtc/rapport_pdf.html:161
 msgid "Date export"
 msgstr "Export date"
 
@@ -27473,7 +27482,7 @@ msgstr "Energy"
 #: fuel/templates/fuel/totaux/energie_totaux_pdf.html:176
 #: fuel/views_cartes.py:182
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:25
-#: vtc/templates/vtc/rapport.html:17
+#: vtc/templates/vtc/rapport.html:18 vtc/templates/vtc/rapport_pdf.html:156
 msgid "Par véhicule"
 msgstr "By vehicle"
 
@@ -32143,7 +32152,8 @@ msgstr "By mechanic"
 #: voiture/voiture_location/templates/voiture_location/trackday/statistiques.html:90
 #: voiture/voiture_location/templates/voiture_location/trackday/statistiques.html:116
 #: voiture/voiture_modele/templates/voiture_modele/modeles_par_marque.html:66
-#: vtc/templates/vtc/_nav.html:11 vtc/templates/vtc/vehicules.html:6
+#: vtc/templates/vtc/_nav.html:11 vtc/templates/vtc/rapport_pdf.html:40
+#: vtc/templates/vtc/vehicules.html:6
 msgid "Véhicules"
 msgstr "Vehicles"
 
@@ -49248,7 +49258,7 @@ msgstr "Click reference"
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:29
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/rapport/rapport.html:56
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/rapport/rapport.html:312
-#: vtc/templates/vtc/_mois_table.html:6
+#: vtc/templates/vtc/_groupes_pdf.html:3 vtc/templates/vtc/_mois_table.html:6
 msgid "Km"
 msgstr "Km"
 
@@ -49305,7 +49315,7 @@ msgstr "Race alignment deleted successfully."
 #: particulier/models.py:348 utilisateurs/libelles_journal.py:63
 #: voiture/voiture_exemplaire/cout_km.py:22
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:33
-#: vtc/templates/vtc/rapport.html:27
+#: vtc/templates/vtc/rapport.html:28
 msgid "Entretien"
 msgstr "Service"
 
@@ -75182,7 +75192,7 @@ msgstr "Purchase option exercised"
 
 #: particulier/calculs.py:316 particulier/simulateur.py:365
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html:32
-#: vtc/templates/vtc/rapport.html:26
+#: vtc/templates/vtc/rapport.html:27
 msgid "Carburant / énergie"
 msgstr "Fuel / energy"
 
@@ -76464,8 +76474,8 @@ msgstr "FCM token"
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
 #: particulier/models.py:580 particulier/models.py:1221
-#: vtc/templates/vtc/rapport.html:16 vtc/templates/vtc/releves.html:11
-#: vtc/templates/vtc/releves.html:30
+#: vtc/templates/vtc/rapport.html:17 vtc/templates/vtc/rapport_pdf.html:158
+#: vtc/templates/vtc/releves.html:11 vtc/templates/vtc/releves.html:30
 msgid "Plateforme"
 msgstr "Platform"
 
@@ -77243,7 +77253,7 @@ msgstr "Rental damage"
 msgid "Dommages de location"
 msgstr "Rental damages"
 
-#: particulier/models.py:1209 vtc/models.py:143 vtc/views.py:384
+#: particulier/models.py:1209 vtc/models.py:143 vtc/views.py:386
 msgid "Clients directs"
 msgstr "Direct customers"
 
@@ -87718,6 +87728,7 @@ msgstr "Month by month"
 
 #: utilisateurs/templates/utilisateurs/paie/conges_travailleur.html:79
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html:152
+#: vtc/templates/vtc/rapport_pdf.html:103
 msgid "Cumul"
 msgstr "Cumulative"
 
@@ -87806,8 +87817,8 @@ msgstr "Withholding tax"
 #: utilisateurs/templates/utilisateurs/paie/paie_list.html:108
 #: utilisateurs/templates/utilisateurs/paie/paie_panneau.html:93
 #: utilisateurs/templates/utilisateurs/paie/paie_panneau.html:137
-#: vtc/templates/vtc/_mois_table.html:10 vtc/templates/vtc/releves.html:21
-#: vtc/templates/vtc/releves.html:35
+#: vtc/templates/vtc/_groupes_pdf.html:4 vtc/templates/vtc/_mois_table.html:10
+#: vtc/templates/vtc/releves.html:21 vtc/templates/vtc/releves.html:35
 msgid "Net"
 msgstr "Net"
 
@@ -91250,7 +91261,7 @@ msgid "Multi-disque"
 msgstr "Multi-Plate"
 
 #: voiture/voiture_embrayage/models.py:15
-#: voiture/voiture_embrayage/models.py:46 vtc/templates/vtc/rapport.html:29
+#: voiture/voiture_embrayage/models.py:46 vtc/templates/vtc/rapport.html:30
 msgid "Mécanique"
 msgstr "Mechanical"
 
@@ -93105,7 +93116,7 @@ msgid "Revenus réels moyens (locations)"
 msgstr "Actual average income (rentals)"
 
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_seuil.html:30
-#: vtc/templates/vtc/_fiscalite.html:11
+#: vtc/templates/vtc/_fiscalite.html:11 vtc/templates/vtc/rapport_pdf.html:58
 msgid "Par jour travaillé"
 msgstr "Per working day"
 
@@ -93313,7 +93324,7 @@ msgid "Valeur nette au 31/12"
 msgstr "Net value at 31/12"
 
 #: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/detail.html:181
-#: vtc/templates/vtc/rapport.html:36
+#: vtc/templates/vtc/rapport.html:37
 msgid "Revente"
 msgstr "Resale"
 
@@ -97099,7 +97110,8 @@ msgstr "Commission (%)"
 #: voiture/voiture_location/models.py:1670
 #: voiture/voiture_location/templates/voiture_location/_ventilation.html:27
 #: voiture/voiture_location/templates/voiture_location/reversements.html:41
-#: vtc/templates/vtc/_mois_table.html:8 vtc/templates/vtc/releves.html:34
+#: vtc/templates/vtc/_groupes_pdf.html:4 vtc/templates/vtc/_mois_table.html:8
+#: vtc/templates/vtc/releves.html:34
 msgid "Commission"
 msgstr "Commission"
 
@@ -101712,7 +101724,7 @@ msgid "Revenus des locations"
 msgstr "Rental income"
 
 #: voiture/voiture_vente/templates/voiture_vente/detail.html:115
-#: vtc/templates/vtc/rapport.html:37
+#: vtc/templates/vtc/rapport.html:38
 msgid "Résultat global"
 msgstr "Overall result"
 
@@ -102381,8 +102393,9 @@ msgstr "Concerns"
 #: vtc/models.py:168 vtc/models.py:231 vtc/reglementation.py:23
 #: vtc/templates/vtc/chauffeur_detail.html:6
 #: vtc/templates/vtc/chauffeurs.html:11
-#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:15
-#: vtc/templates/vtc/releves.html:10 vtc/templates/vtc/releves.html:29
+#: vtc/templates/vtc/document_form.html:32 vtc/templates/vtc/rapport.html:16
+#: vtc/templates/vtc/rapport_pdf.html:154 vtc/templates/vtc/releves.html:10
+#: vtc/templates/vtc/releves.html:29
 msgid "Chauffeur"
 msgstr "Driver"
 
@@ -102442,7 +102455,7 @@ msgstr "Driver fee (excl. VAT)"
 msgid "Vide : calculée d'après le taux du chauffeur."
 msgstr "Empty: calculated from the driver's rate."
 
-#: vtc/models.py:248
+#: vtc/models.py:248 vtc/templates/vtc/rapport_pdf.html:48
 msgid "Revenu de la société"
 msgstr "Company income"
 
@@ -102632,7 +102645,7 @@ msgstr ""
 msgid "Rentabilité par période – %(a)s"
 msgstr "Profitability by period – %(a)s"
 
-#: vtc/templates/vtc/_fiscalite.html:7
+#: vtc/templates/vtc/_fiscalite.html:7 vtc/templates/vtc/rapport_pdf.html:53
 #, python-format
 msgid ""
 "%(jt)s jours travaillés (jours couverts par au moins un relevé), %(jc)s "
@@ -102641,47 +102654,48 @@ msgstr ""
 "%(jt)s working days (days covered by at least one statement), %(jc)s "
 "calendar days, %(m)s months in the period."
 
-#: vtc/templates/vtc/_fiscalite.html:12
+#: vtc/templates/vtc/_fiscalite.html:12 vtc/templates/vtc/rapport_pdf.html:58
 msgid "Par jour calendrier"
 msgstr "Per calendar day"
 
 #: vtc/templates/vtc/_fiscalite.html:15 vtc/templates/vtc/_fiscalite.html:33
+#: vtc/templates/vtc/rapport_pdf.html:59 vtc/templates/vtc/rapport_pdf.html:87
 msgid "Depuis le début"
 msgstr "Since the start"
 
-#: vtc/templates/vtc/_fiscalite.html:31
+#: vtc/templates/vtc/_fiscalite.html:31 vtc/templates/vtc/rapport_pdf.html:84
 msgid "Moyennes"
 msgstr "Averages"
 
-#: vtc/templates/vtc/_fiscalite.html:36
+#: vtc/templates/vtc/_fiscalite.html:36 vtc/templates/vtc/rapport_pdf.html:89
 msgid "Courses par jour travaillé"
 msgstr "Rides per working day"
 
-#: vtc/templates/vtc/_fiscalite.html:37
+#: vtc/templates/vtc/_fiscalite.html:37 vtc/templates/vtc/rapport_pdf.html:90
 msgid "Course moyenne (CA brut HT)"
 msgstr "Average ride (gross turnover excl. VAT)"
 
-#: vtc/templates/vtc/_fiscalite.html:38
+#: vtc/templates/vtc/_fiscalite.html:38 vtc/templates/vtc/rapport_pdf.html:91
 msgid "Course moyenne (net des courses)"
 msgstr "Average ride (rides' net)"
 
-#: vtc/templates/vtc/_fiscalite.html:39
+#: vtc/templates/vtc/_fiscalite.html:39 vtc/templates/vtc/rapport_pdf.html:92
 msgid "Kilomètres par course"
 msgstr "Kilometres per ride"
 
-#: vtc/templates/vtc/_fiscalite.html:40
+#: vtc/templates/vtc/_fiscalite.html:40 vtc/templates/vtc/rapport_pdf.html:93
 msgid "Revenu de la société par km"
 msgstr "Company income per km"
 
-#: vtc/templates/vtc/_fiscalite.html:41
+#: vtc/templates/vtc/_fiscalite.html:41 vtc/templates/vtc/rapport_pdf.html:94
 msgid "Coût par km (amortissement compris)"
 msgstr "Cost per km (depreciation included)"
 
-#: vtc/templates/vtc/_fiscalite.html:42
+#: vtc/templates/vtc/_fiscalite.html:42 vtc/templates/vtc/rapport_pdf.html:95
 msgid "Résultat par km (avant impôt)"
 msgstr "Result per km (before tax)"
 
-#: vtc/templates/vtc/_fiscalite.html:46
+#: vtc/templates/vtc/_fiscalite.html:46 vtc/templates/vtc/rapport_pdf.html:149
 msgid ""
 "Coûts des véhicules VTC datés dans la période : pleins, recharges et AdBlue,"
 " entretien et réparations, coûts annuels (assurance, taxe de circulation…), "
@@ -102710,7 +102724,7 @@ msgstr "Depreciation / month"
 msgid "Amortissement / an"
 msgstr "Depreciation / year"
 
-#: vtc/templates/vtc/_fiscalite.html:57 vtc/templates/vtc/rapport.html:33
+#: vtc/templates/vtc/_fiscalite.html:57 vtc/templates/vtc/rapport.html:34
 msgid "Amortissement cumulé"
 msgstr "Accumulated depreciation"
 
@@ -102722,57 +102736,57 @@ msgstr "Ride-hailing km"
 msgid "Coût total / km"
 msgstr "Total cost / km"
 
-#: vtc/templates/vtc/_fiscalite.html:65
+#: vtc/templates/vtc/_fiscalite.html:65 vtc/templates/vtc/rapport_pdf.html:106
 msgid "plan d'amortissement comptable"
 msgstr "accounting depreciation schedule"
 
-#: vtc/templates/vtc/_fiscalite.html:65
+#: vtc/templates/vtc/_fiscalite.html:65 vtc/templates/vtc/rapport_pdf.html:106
 msgid "estimation : (achat − revente) / années de détention"
 msgstr "estimate: (purchase − resale) / years of ownership"
 
-#: vtc/templates/vtc/_fiscalite.html:65
+#: vtc/templates/vtc/_fiscalite.html:65 vtc/templates/vtc/rapport_pdf.html:106
 msgid "prix d'achat inconnu"
 msgstr "purchase price unknown"
 
-#: vtc/templates/vtc/_fiscalite.html:74
+#: vtc/templates/vtc/_fiscalite.html:74 vtc/templates/vtc/rapport_pdf.html:110
 msgid "Aucun véhicule VTC en service cette année."
 msgstr "No ride-hailing vehicle in service this year."
 
-#: vtc/templates/vtc/_fiscalite.html:81
+#: vtc/templates/vtc/_fiscalite.html:81 vtc/templates/vtc/rapport_pdf.html:118
 #, python-format
 msgid "Imposition de l'activité VTC – %(a)s"
 msgstr "Taxation of the ride-hailing activity – %(a)s"
 
-#: vtc/templates/vtc/_fiscalite.html:84
+#: vtc/templates/vtc/_fiscalite.html:84 vtc/templates/vtc/rapport_pdf.html:121
 msgid "TVA sur les courses"
 msgstr "VAT on rides"
 
-#: vtc/templates/vtc/_fiscalite.html:86
+#: vtc/templates/vtc/_fiscalite.html:86 vtc/templates/vtc/rapport_pdf.html:123
 #, python-format
 msgid "TVA collectée (%(t)s %%)"
 msgstr "Output VAT (%(t)s %%)"
 
-#: vtc/templates/vtc/_fiscalite.html:86
+#: vtc/templates/vtc/_fiscalite.html:86 vtc/templates/vtc/rapport_pdf.html:123
 msgid "TVA collectée"
 msgstr "Output VAT"
 
-#: vtc/templates/vtc/_fiscalite.html:87
+#: vtc/templates/vtc/_fiscalite.html:87 vtc/templates/vtc/rapport_pdf.html:124
 msgid "TVA saisie sur les relevés"
 msgstr "VAT entered on the statements"
 
-#: vtc/templates/vtc/_fiscalite.html:87
+#: vtc/templates/vtc/_fiscalite.html:87 vtc/templates/vtc/rapport_pdf.html:124
 msgid "estimée sur le chiffre d'affaires brut"
 msgstr "estimated on gross turnover"
 
-#: vtc/templates/vtc/_fiscalite.html:87
+#: vtc/templates/vtc/_fiscalite.html:87 vtc/templates/vtc/rapport_pdf.html:124
 msgid "taux non connu pour ce pays : saisissez la TVA sur les relevés"
 msgstr "rate unknown for this country: enter the VAT on the statements"
 
-#: vtc/templates/vtc/_fiscalite.html:89
+#: vtc/templates/vtc/_fiscalite.html:89 vtc/templates/vtc/rapport_pdf.html:126
 msgid "TVA déductible sur l'énergie des véhicules VTC"
 msgstr "Deductible VAT on the ride-hailing vehicles' energy"
 
-#: vtc/templates/vtc/_fiscalite.html:90
+#: vtc/templates/vtc/_fiscalite.html:90 vtc/templates/vtc/rapport_pdf.html:127
 msgid "Solde estimé"
 msgstr "Estimated balance"
 
@@ -102785,19 +102799,19 @@ msgstr ""
 "VAT on maintenance, vehicle purchases and platform commissions (often "
 "reverse-charged) is in the accounting VAT return."
 
-#: vtc/templates/vtc/_fiscalite.html:95
+#: vtc/templates/vtc/_fiscalite.html:95 vtc/templates/vtc/rapport_pdf.html:131
 msgid "Taxes propres au VTC"
 msgstr "Ride-hailing taxes"
 
-#: vtc/templates/vtc/_fiscalite.html:97
+#: vtc/templates/vtc/_fiscalite.html:97 vtc/templates/vtc/rapport_pdf.html:133
 msgid "Taxe VTC par véhicule"
 msgstr "Ride-hailing tax per vehicle"
 
-#: vtc/templates/vtc/_fiscalite.html:98
+#: vtc/templates/vtc/_fiscalite.html:98 vtc/templates/vtc/rapport_pdf.html:134
 msgid "montant saisi dans la fiche Exploitant"
 msgstr "amount entered in the Operator record"
 
-#: vtc/templates/vtc/_fiscalite.html:98
+#: vtc/templates/vtc/_fiscalite.html:98 vtc/templates/vtc/rapport_pdf.html:134
 #, python-format
 msgid ""
 "Bruxelles, taxe sur les services de taxis (taxis de rue compris) : montant "
@@ -102806,11 +102820,12 @@ msgstr ""
 "Brussels, tax on taxi services (street taxis included): %(a)s amount, "
 "indexed every year"
 
-#: vtc/templates/vtc/_fiscalite.html:98
+#: vtc/templates/vtc/_fiscalite.html:98 vtc/templates/vtc/rapport_pdf.html:134
 msgid "aucun montant connu : saisissez-le dans la fiche Exploitant"
 msgstr "no known amount: enter it in the Operator record"
 
 #: vtc/templates/vtc/_fiscalite.html:100
+#: vtc/templates/vtc/rapport_pdf.html:136
 #, python-format
 msgid "Total pour %(n)s véhicule"
 msgid_plural "Total pour %(n)s véhicules"
@@ -102827,22 +102842,27 @@ msgstr ""
 "(art. 66 ITC): do not enter this tax in the vehicle's annual costs."
 
 #: vtc/templates/vtc/_fiscalite.html:105
+#: vtc/templates/vtc/rapport_pdf.html:140
 msgid "Cotisations sociales et impôt sur le résultat VTC"
 msgstr "Social contributions and tax on the ride-hailing result"
 
 #: vtc/templates/vtc/_fiscalite.html:105
+#: vtc/templates/vtc/rapport_pdf.html:140
 msgid "Impôt sur le résultat VTC"
 msgstr "Tax on the ride-hailing result"
 
-#: vtc/templates/vtc/_fiscalite.html:107
+#: vtc/templates/vtc/_fiscalite.html:107 vtc/templates/vtc/rapport_pdf.html:49
+#: vtc/templates/vtc/rapport_pdf.html:142
 msgid "Résultat avant impôt"
 msgstr "Result before tax"
 
 #: vtc/templates/vtc/_fiscalite.html:109
+#: vtc/templates/vtc/rapport_pdf.html:144
 msgid "Pas d'estimation de l'impôt pour ce pays."
 msgstr "No tax estimate for this country."
 
-#: vtc/templates/vtc/_fiscalite.html:110
+#: vtc/templates/vtc/_fiscalite.html:110 vtc/templates/vtc/rapport_pdf.html:50
+#: vtc/templates/vtc/rapport_pdf.html:145
 msgid "Résultat après impôt"
 msgstr "Result after tax"
 
@@ -102873,6 +102893,7 @@ msgstr ""
 "Operator record."
 
 #: vtc/templates/vtc/_fiscalite.html:112
+#: vtc/templates/vtc/rapport_pdf.html:149
 msgid ""
 "Estimation sur le seul résultat VTC, hors autres activités, réintégrations "
 "et déductions fiscales."
@@ -102880,38 +102901,43 @@ msgstr ""
 "Estimate on the ride-hailing result only, excluding other activities, add-"
 "backs and tax deductions."
 
-#: vtc/templates/vtc/_manquants.html:3 vtc/templates/vtc/accueil.html:24
-msgid "Documents obligatoires non enregistrés"
-msgstr "Required documents not recorded"
-
-#: vtc/templates/vtc/_mois_table.html:5 vtc/templates/vtc/_nav.html:9
+#: vtc/templates/vtc/_groupes_pdf.html:3 vtc/templates/vtc/_mois_table.html:5
+#: vtc/templates/vtc/_nav.html:9 vtc/templates/vtc/rapport_pdf.html:46
 #: vtc/templates/vtc/releves.html:6 vtc/templates/vtc/releves.html:18
 #: vtc/templates/vtc/releves.html:32
 msgid "Courses"
 msgstr "Rides"
 
-#: vtc/templates/vtc/_mois_table.html:7 vtc/templates/vtc/releves.html:19
-#: vtc/templates/vtc/releves.html:33
+#: vtc/templates/vtc/_groupes_pdf.html:4 vtc/templates/vtc/_mois_table.html:7
+#: vtc/templates/vtc/releves.html:19 vtc/templates/vtc/releves.html:33
 msgid "Brut HT"
 msgstr "Gross excl. VAT"
+
+#: vtc/templates/vtc/_groupes_pdf.html:5 vtc/templates/vtc/_mois_table.html:12
+msgid "Net / km"
+msgstr "Net / km"
+
+#: vtc/templates/vtc/_groupes_pdf.html:5 vtc/templates/vtc/_mois_table.html:14
+#: vtc/templates/vtc/releves.html:22 vtc/templates/vtc/releves.html:37
+msgid "Revenu société"
+msgstr "Company income"
+
+#: vtc/templates/vtc/_groupes_pdf.html:16
+msgid "Aucun relevé."
+msgstr "No statements."
+
+#: vtc/templates/vtc/_manquants.html:3 vtc/templates/vtc/accueil.html:24
+msgid "Documents obligatoires non enregistrés"
+msgstr "Required documents not recorded"
 
 #: vtc/templates/vtc/_mois_table.html:11
 msgid "Brut / km"
 msgstr "Gross / km"
 
-#: vtc/templates/vtc/_mois_table.html:12
-msgid "Net / km"
-msgstr "Net / km"
-
 #: vtc/templates/vtc/_mois_table.html:13 vtc/templates/vtc/chauffeurs.html:23
 #: vtc/templates/vtc/releves.html:36
 msgid "Redevance"
 msgstr "Fee"
-
-#: vtc/templates/vtc/_mois_table.html:14 vtc/templates/vtc/releves.html:22
-#: vtc/templates/vtc/releves.html:37
-msgid "Revenu société"
-msgstr "Company income"
 
 #: vtc/templates/vtc/_mois_table.html:32 vtc/templates/vtc/releves.html:56
 msgid "Aucune course sur la période."
@@ -102927,7 +102953,7 @@ msgid "Plateformes"
 msgstr "Platforms"
 
 #: vtc/templates/vtc/_nav.html:14 vtc/templates/vtc/accueil.html:32
-#: vtc/templates/vtc/exploitant.html:6
+#: vtc/templates/vtc/exploitant.html:6 vtc/templates/vtc/rapport_pdf.html:37
 msgid "Exploitant"
 msgstr "Operator"
 
@@ -102971,7 +102997,7 @@ msgstr "Insurance, taxes and annual costs"
 msgid "Total exploitation"
 msgstr "Total operating costs"
 
-#: vtc/templates/vtc/_postes_couts.html:15 vtc/templates/vtc/rapport.html:32
+#: vtc/templates/vtc/_postes_couts.html:15 vtc/templates/vtc/rapport.html:33
 msgid "Résultat d'exploitation"
 msgstr "Operating result"
 
@@ -102994,7 +103020,7 @@ msgstr "Depreciation %(an)s"
 msgid "Amortissements cumulés (fin %(an)s)"
 msgstr "Accumulated depreciation (end of %(an)s)"
 
-#: vtc/templates/vtc/_postes_couts.html:23 vtc/templates/vtc/rapport.html:34
+#: vtc/templates/vtc/_postes_couts.html:23 vtc/templates/vtc/rapport.html:35
 msgid "Résultat après amortissement"
 msgstr "Result after depreciation"
 
@@ -103123,12 +103149,12 @@ msgid "Saisir des courses / un relevé"
 msgstr "Enter rides / a statement"
 
 #: vtc/templates/vtc/accueil.html:42 vtc/templates/vtc/chauffeurs.html:7
-#: vtc/views.py:169
+#: vtc/views.py:171
 msgid "Ajouter un chauffeur"
 msgstr "Add a driver"
 
 #: vtc/templates/vtc/accueil.html:43 vtc/templates/vtc/vehicules.html:7
-#: vtc/views.py:234
+#: vtc/views.py:236
 msgid "Ajouter un véhicule VTC"
 msgstr "Add a VTC vehicle"
 
@@ -103251,54 +103277,54 @@ msgstr "Add a platform"
 msgid "Rapport VTC"
 msgstr "VTC report"
 
-#: vtc/templates/vtc/rapport.html:10
+#: vtc/templates/vtc/rapport.html:11
 #, python-format
 msgid "Net moyen par course : %(n)s %(d)s"
 msgstr "Average net per ride: %(n)s %(d)s"
 
-#: vtc/templates/vtc/rapport.html:11
+#: vtc/templates/vtc/rapport.html:12
 #, python-format
 msgid "%(n)s %(d)s / km"
 msgstr "%(n)s %(d)s / km"
 
-#: vtc/templates/vtc/rapport.html:15
+#: vtc/templates/vtc/rapport.html:16 vtc/templates/vtc/rapport_pdf.html:154
 msgid "Par chauffeur"
 msgstr "By driver"
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
-#: vtc/templates/vtc/rapport.html:16
+#: vtc/templates/vtc/rapport.html:17 vtc/templates/vtc/rapport_pdf.html:158
 msgid "Par plateforme"
 msgstr "By platform"
 
-#: vtc/templates/vtc/rapport.html:20
+#: vtc/templates/vtc/rapport.html:21
 msgid "Rentabilité des véhicules (depuis l'achat)"
 msgstr "Vehicle profitability (since purchase)"
 
-#: vtc/templates/vtc/rapport.html:25
+#: vtc/templates/vtc/rapport.html:26
 msgid "Revenus société"
 msgstr "Company income"
 
-#: vtc/templates/vtc/rapport.html:31
+#: vtc/templates/vtc/rapport.html:32
 msgid "Assurance, taxes"
 msgstr "Insurance, taxes"
 
-#: vtc/templates/vtc/rapport.html:42
+#: vtc/templates/vtc/rapport.html:43
 msgid "courses"
 msgstr "rides"
 
-#: vtc/templates/vtc/rapport.html:52
+#: vtc/templates/vtc/rapport.html:53
 msgid "Aucune immobilisation avec cette immatriculation"
 msgstr "No fixed asset with this registration"
 
-#: vtc/templates/vtc/rapport.html:57 vtc/templates/vtc/vehicule_detail.html:20
+#: vtc/templates/vtc/rapport.html:58 vtc/templates/vtc/vehicule_detail.html:20
 msgid "Coûts du véhicule indisponibles."
 msgstr "Vehicle costs unavailable."
 
-#: vtc/templates/vtc/rapport.html:60
+#: vtc/templates/vtc/rapport.html:61
 msgid "Aucun véhicule VTC."
 msgstr "No VTC vehicles."
 
-#: vtc/templates/vtc/rapport.html:64
+#: vtc/templates/vtc/rapport.html:65
 msgid ""
 "Montants HTVA depuis l'achat. Résultat d'exploitation = revenus − carburant "
 "/ énergie, entretien, pneus, mécanique, carrosserie, assurance et taxes. "
@@ -103311,6 +103337,43 @@ msgstr ""
 "depreciation: minus the accumulated depreciation of the fixed asset "
 "(Accounting, same registration). Overall: minus the purchase (or financing),"
 " plus the resale value (* estimate)."
+
+#: vtc/templates/vtc/rapport_pdf.html:22
+msgid "Rentabilité et imposition VTC"
+msgstr "Ride-hailing profitability and taxation"
+
+#: vtc/templates/vtc/rapport_pdf.html:23
+#, python-format
+msgid "Exercice %(a)s – courses, coûts des véhicules, amortissement et impôts"
+msgstr "Financial year %(a)s – rides, vehicle costs, depreciation and taxes"
+
+#: vtc/templates/vtc/rapport_pdf.html:41
+msgid "Jours travaillés"
+msgstr "Working days"
+
+#: vtc/templates/vtc/rapport_pdf.html:51
+msgid "Résultat par km"
+msgstr "Result per km"
+
+#: vtc/templates/vtc/rapport_pdf.html:53
+msgid "Montants hors TVA."
+msgstr "Amounts excluding VAT."
+
+#: vtc/templates/vtc/rapport_pdf.html:56
+msgid "Rentabilité par période"
+msgstr "Profitability by period"
+
+#: vtc/templates/vtc/rapport_pdf.html:101
+msgid "Amortissement des véhicules"
+msgstr "Vehicle depreciation"
+
+#: vtc/templates/vtc/rapport_pdf.html:103
+msgid "Jour"
+msgstr "Day"
+
+#: vtc/templates/vtc/rapport_pdf.html:103
+msgid "An"
+msgstr "Year"
 
 #: vtc/templates/vtc/releve_form.html:3 vtc/templates/vtc/releve_form.html:7
 msgid "Modifier le relevé"
@@ -103372,38 +103435,38 @@ msgstr "In service since"
 msgid "Aucun véhicule VTC. Ajoutez un véhicule du parc à l'espace VTC."
 msgstr "No VTC vehicles. Add a fleet vehicle to the VTC area."
 
-#: vtc/views.py:131
+#: vtc/views.py:133
 msgid "Exploitant enregistré."
 msgstr "Operator saved."
 
-#: vtc/views.py:166
+#: vtc/views.py:168
 msgid "Chauffeur enregistré."
 msgstr "Driver saved."
 
-#: vtc/views.py:169
+#: vtc/views.py:171
 msgid "Modifier le chauffeur"
 msgstr "Edit the driver"
 
-#: vtc/views.py:199
+#: vtc/views.py:201
 msgid "Chauffeur supprimé."
 msgstr "Driver deleted."
 
-#: vtc/views.py:201
+#: vtc/views.py:203
 msgid ""
 "Ce chauffeur a des relevés de courses : désactivez-le au lieu de le "
 "supprimer."
 msgstr ""
 "This driver has ride statements: deactivate them instead of deleting them."
 
-#: vtc/views.py:231
+#: vtc/views.py:233
 msgid "Véhicule enregistré."
 msgstr "Vehicle saved."
 
-#: vtc/views.py:234
+#: vtc/views.py:236
 msgid "Modifier le véhicule VTC"
 msgstr "Edit the VTC vehicle"
 
-#: vtc/views.py:236
+#: vtc/views.py:238
 msgid ""
 "Les véhicules du parc de type « VTC / taxi » sont ajoutés automatiquement à "
 "l'espace VTC. Ici, vous pouvez y ajouter un autre véhicule du parc. Ses "
@@ -103414,62 +103477,66 @@ msgstr ""
 " Here you can add another fleet vehicle. Its costs (energy, maintenance, "
 "annual costs, financing) are used for profitability."
 
-#: vtc/views.py:264
+#: vtc/views.py:266
 msgid "Véhicule retiré de l'espace VTC (il reste dans le parc)."
 msgstr "Vehicle removed from the VTC area (it remains in the fleet)."
 
-#: vtc/views.py:266
+#: vtc/views.py:268
 msgid ""
 "Ce véhicule a des relevés de courses : désactivez-le au lieu de le "
 "supprimer."
 msgstr ""
 "This vehicle has ride statements: deactivate it instead of deleting it."
 
-#: vtc/views.py:305
+#: vtc/views.py:307
 msgid "Document enregistré."
 msgstr "Document saved."
 
-#: vtc/views.py:327
+#: vtc/views.py:329
 msgid "Document supprimé."
 msgstr "Document deleted."
 
-#: vtc/views.py:369
+#: vtc/views.py:371
 msgid "Plateforme enregistrée."
 msgstr "Platform saved."
 
-#: vtc/views.py:388
+#: vtc/views.py:390
 #, python-format
 msgid "%(n)s plateforme(s) ajoutée(s). Indiquez leur commission habituelle."
 msgstr "%(n)s platform(s) added. Enter their usual commission."
 
-#: vtc/views.py:398
+#: vtc/views.py:400
 msgid "Plateforme supprimée."
 msgstr "Platform deleted."
 
-#: vtc/views.py:400
+#: vtc/views.py:402
 msgid ""
 "Cette plateforme a des relevés : désactivez-la au lieu de la supprimer."
 msgstr "This platform has statements: deactivate it instead of deleting it."
 
-#: vtc/views.py:446
+#: vtc/views.py:448
 #, python-format
 msgid "Relevé enregistré : net %(net)s, revenu de la société %(rev)s."
 msgstr "Statement saved: net %(net)s, company income %(rev)s."
 
-#: vtc/views.py:462
+#: vtc/views.py:464
 msgid "Relevé supprimé."
 msgstr "Statement deleted."
 
 # --- Ajouts I18N du 01/12/2026 au 03/12/2026 ---
-#: vtc/views.py:510
+#: vtc/views.py:508 vtc/views.py:545
 msgid "Sans plateforme"
 msgstr "No platform"
 
-#: vtc/views.py:512
+#: vtc/views.py:510 vtc/views.py:547
 msgid "Sans véhicule"
 msgstr "No vehicle"
 
-#: vtc/views.py:533
+#: vtc/views.py:523
+msgid "Rentabilite_VTC"
+msgstr "Ride_hailing_profitability"
+
+#: vtc/views.py:568
 msgid ""
 "Votre compte n'est lié à aucune fiche de chauffeur VTC. Contactez la "
 "direction."

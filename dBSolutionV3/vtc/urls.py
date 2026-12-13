@@ -31,5 +31,6 @@ urlpatterns = [
     path("courses/<uuid:pk>/modifier/", views.releve_form, name="releve_modifier"),
     path("courses/<uuid:pk>/supprimer/", views.releve_supprimer, name="releve_supprimer"),
     path("rapport/", views.rapport, name="rapport"),
+    path("rapport/pdf/", views.rapport_pdf, name="rapport_pdf"),
     path("mon-espace/", views.mon_espace, name="mon_espace"),
 ]

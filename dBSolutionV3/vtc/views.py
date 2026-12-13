@@ -11,6 +11,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import ProtectedError
 from django.http import FileResponse, Http404
+from django.template.loader import render_to_string
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -488,6 +490,39 @@ def _fiscalite(request, societe, vehicules, annee):
         "taxe_bxl_annee": fiscalite.TAXE_TAXIS_BXL_ANNEE,
         "est_independant": getattr(societe, "est_independant", False),
     }
+
+
+def _contexte_rapport(request):
+    societe = request.user.societe
+    annee = _annee(request)
+    liste = list(_releves(societe).filter(date_debut__year=annee))
+    vehicules = list(_vehicules(societe))
+    return {
+        **_fiscalite(request, societe, vehicules, annee),
+        "annee": annee, "societe": societe, "total": calculs.totaux(liste),
+        "par_mois": calculs.par_mois(liste),
+        "par_chauffeur": calculs.regrouper(sorted(liste, key=lambda r: str(r.chauffeur)),
+                                           lambda r: r.chauffeur_id, lambda r: r.chauffeur),
+        "par_plateforme": calculs.regrouper(sorted(liste, key=lambda r: str(r.plateforme or "")),
+                                            lambda r: r.plateforme_id,
+                                            lambda r: r.plateforme or _("Sans plateforme")),
+        "par_vehicule": calculs.regrouper(sorted(liste, key=lambda r: str(r.vehicule or "")),
+                                          lambda r: r.vehicule_id, lambda r: r.vehicule or _("Sans véhicule")),
+    }
+
+
+@admin_vtc
+def rapport_pdf(request):
+    """PDF « Rentabilité et imposition VTC » (même présentation que les rapports de métrologie)."""
+    from weasyprint import HTML
+    ctx = _contexte_rapport(request)
+    ctx["date_export"] = timezone.now()
+    html = render_to_string("vtc/rapport_pdf.html", ctx, request=request)
+    pdf = HTML(string=html, base_url=request.build_absolute_uri("/")).write_pdf()
+    response = HttpResponse(pdf, content_type="application/pdf")
+    nom = str(_("Rentabilite_VTC")).replace(" ", "_").replace("'", "")
+    response["Content-Disposition"] = f'inline; filename="{nom}_{ctx["annee"]}.pdf"'
+    return response
 
 
 @admin_vtc
