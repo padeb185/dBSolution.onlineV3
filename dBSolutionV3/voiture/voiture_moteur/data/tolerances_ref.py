@@ -17,13 +17,17 @@ ne donnent pas de cote d'usure, la chemise est donc jugée par rapport à sa cot
 
 Sources :
   FORD = manuels d'atelier Ford (workshop-manuals.com), chapitre 303-01 « Specifications » du véhicule cité ;
-  RENAULT = manuel de réparation Renault Mégane I, moteur F (renaultbook.ru).
+  RENAULT = manuel de réparation Renault Mégane I, moteur F (renaultbook.ru) ;
+  MAZDA = manuel d'atelier Mazda RX-7 1983, moteur rotatif 12A (manualslib n°847472, p. 92 et 95).
+Moteur rotatif (Wankel) : « maneton » = portée de rotor de l'arbre excentrique, « coussinets de bielle » = coussinet
+de rotor ; le jeu « coussinet de rotor / portée » est donc contrôlé par jeu_maneton.
 """
 import re
 from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal
 
 FORD = {"ford"}
 RENAULT = {"renault"}
+MAZDA = {"mazda"}
 WM = "Manuel d'atelier Ford (workshop-manuals.com) "
 
 # motoristes, motif (code moteur), famille, source, valeurs {champ sans « tol_ » : "valeur publiée"}
@@ -194,6 +198,12 @@ REFERENCES = [
         "tourillon_diametre_min": "54.785", "tourillon_diametre_max": "54.805",
         "jeu_tourillon_min": "0.020", "jeu_tourillon_max": "0.058",
         "jeu_maneton_min": "0.025", "jeu_maneton_max": "0.050",
+    }),
+    # --- Mazda 12A (moteur rotatif) — RX-7 1983 : jeu latéral rotor / flasques 0,12 – 0,18 mm (p. 92) ;
+    #     jeu coussinet de rotor / portée 0,04 – 0,08 mm, remplacement au-delà de 0,10 mm (p. 95) → limite d'usure retenue
+    (MAZDA, r"^R-12A-", "Mazda 12A (rotatif)", "Manuel d'atelier Mazda RX-7 1983 (manualslib 847472), p. 92 et 95", {
+        "jeu_lateral_rotor_min": "0.12", "jeu_lateral_rotor_max": "0.18",
+        "jeu_maneton_min": "0.04", "jeu_maneton_max": "0.10",
     }),
 ]
 

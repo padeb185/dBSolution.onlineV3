@@ -1,7 +1,7 @@
 {% load i18n %}{% with m=obj %}
 <!-- Moteur : alésage / course / cylindrée -->
 <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
-    <h2 class="text-lg font-semibold mb-4">{% trans "Alésage, course et cylindrée" %}</h2>
+    <h2 class="text-lg font-semibold mb-4">{% if m.est_rotatif %}{% trans "Trochoïde et cylindrée (moteur rotatif)" %}{% else %}{% trans "Alésage, course et cylindrée" %}{% endif %}</h2>
     <table class="min-w-full table-auto border-collapse border border-gray-200">
         <thead><tr class="bg-gray-100">
             <th class="border px-3 py-2 text-left"></th>
@@ -10,13 +10,24 @@
         </tr></thead>
         <tbody>
             <tr><td class="border px-3 py-2">{% trans "Architecture" %}</td><td class="border px-3 py-2 text-right" colspan="2">{{ m.get_architecture_display }}</td></tr>
+            {% if m.est_rotatif %}
+            <tr><td class="border px-3 py-2">{% trans "Nombre de rotors" %}</td><td class="border px-3 py-2 text-right" colspan="2">{{ m.nombre_cylindres }}</td></tr>
+            <tr><td class="border px-3 py-2">{% trans "Portées de rotor / paliers principaux" %}</td><td class="border px-3 py-2 text-right" colspan="2">{{ m.nombre_manetons|default:"—" }} / {{ m.nombre_tourillons|default:"—" }}</td></tr>
+            <tr><td class="border px-3 py-2">{% trans "Rayon générateur R (mm)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.wankel_rayon_generateur|floatformat:"2g"|default:"—" }}</td><td class="border px-3 py-2"></td></tr>
+            <tr><td class="border px-3 py-2">{% trans "Excentricité e (mm)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.wankel_excentricite|floatformat:"2g"|default:"—" }}</td><td class="border px-3 py-2"></td></tr>
+            <tr><td class="border px-3 py-2">{% trans "Largeur b (mm)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.wankel_largeur|floatformat:"2g"|default:"—" }}</td><td class="border px-3 py-2 text-right font-mono">{{ m.largeur_stator_moyenne|floatformat:"2g"|default:"—" }}</td></tr>
+            {% if m.wankel_equidistante %}<tr><td class="border px-3 py-2">{% trans "Équidistante a (mm)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.wankel_equidistante|floatformat:"2g" }}</td><td class="border px-3 py-2"></td></tr>{% endif %}
+            <tr><td class="border px-3 py-2">{% trans "Cylindrée (cm³)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.cylindree_constructeur_cm3|floatformat:"1g"|default:"—" }}{% if m.cylindree_wankel_constructeur %} <span class="text-gray-500">({% trans "trochoïde" %} {{ m.cylindree_wankel_constructeur|floatformat:"1g" }})</span>{% endif %}</td><td class="border px-3 py-2 text-right font-mono font-semibold">{{ m.cylindree_cm3|floatformat:"1g"|default:"—" }}</td></tr>
+            <tr><td class="border px-3 py-2">{% trans "Volume d'une chambre (cm³)" %}</td><td class="border px-3 py-2"></td><td class="border px-3 py-2 text-right font-mono">{{ m.cylindree_unitaire_cm3|floatformat:"1g"|default:"—" }}</td></tr>
+            {% else %}
             <tr><td class="border px-3 py-2">{% trans "Nombre de cylindres" %}</td><td class="border px-3 py-2 text-right" colspan="2">{{ m.nombre_cylindres }}</td></tr>
             <tr><td class="border px-3 py-2">{% trans "Manetons / tourillons" %}</td><td class="border px-3 py-2 text-right" colspan="2">{{ m.nombre_manetons|default:"—" }} / {{ m.nombre_tourillons|default:"—" }}</td></tr>
             <tr><td class="border px-3 py-2">{% trans "Alésage (mm)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.alesage_nominal|floatformat:"2g"|default:"—" }}</td><td class="border px-3 py-2 text-right font-mono">{{ m.alesage_mesure|floatformat:"2g"|default:"—" }}</td></tr>
             <tr><td class="border px-3 py-2">{% trans "Course (mm)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.course_nominale|floatformat:"2g"|default:"—" }}</td><td class="border px-3 py-2 text-right font-mono">{{ m.course_mesuree|floatformat:"2g"|default:"—" }}</td></tr>
             <tr><td class="border px-3 py-2">{% trans "Cylindrée (cm³)" %}</td><td class="border px-3 py-2 text-right font-mono">{{ m.cylindree_constructeur_cm3|floatformat:"1g"|default:"—" }}</td><td class="border px-3 py-2 text-right font-mono font-semibold">{{ m.cylindree_cm3|floatformat:"1g"|default:"—" }}</td></tr>
             <tr><td class="border px-3 py-2">{% trans "Cylindrée unitaire (cm³)" %}</td><td class="border px-3 py-2"></td><td class="border px-3 py-2 text-right font-mono">{{ m.cylindree_unitaire_cm3|floatformat:"1g"|default:"—" }}</td></tr>
-            <tr><td class="border px-3 py-2">{% trans "Rapport course / alésage" %}</td><td class="border px-3 py-2"></td><td class="border px-3 py-2 text-right">{% if m.rapport_course_alesage %}{{ m.rapport_course_alesage|floatformat:"2g" }} ({{ m.type_moteur_geometrie }}){% else %}—{% endif %}</td></tr>
+            {% endif %}
+            {% if not m.est_rotatif %}<tr><td class="border px-3 py-2">{% trans "Rapport course / alésage" %}</td><td class="border px-3 py-2"></td><td class="border px-3 py-2 text-right">{% if m.rapport_course_alesage %}{{ m.rapport_course_alesage|floatformat:"2g" }} ({{ m.type_moteur_geometrie }}){% else %}—{% endif %}</td></tr>{% endif %}
             {% if m.ecart_cylindree_pct is not None %}<tr><td class="border px-3 py-2">{% trans "Écart de cylindrée / constructeur" %}</td><td class="border px-3 py-2"></td><td class="border px-3 py-2 text-right">{{ m.ecart_cylindree_pct|floatformat:"2g" }} %</td></tr>{% endif %}
         </tbody>
     </table>
@@ -48,6 +59,58 @@
     {% endif %}
 </div>
 {% endwith %}
+
+{% with rotors=m.rotors.all %}{% if rotors %}
+<!-- Moteur rotatif (Wankel) : stator et flasques -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Rotatif (Wankel) – stator et flasques" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-2 py-1">{% trans "Rotor" %}</th>
+            <th class="border px-2 py-1">{% trans "Largeur stator 1 / 2 / 3 / 4" %}</th>
+            <th class="border px-2 py-1">{% trans "Mini – maxi" %}</th><th class="border px-2 py-1">{% trans "Écart" %}</th>
+            <th class="border px-2 py-1">{% trans "Usure trochoïde" %}</th>
+            <th class="border px-2 py-1">{% trans "Usure flasques av. / arr." %}</th><th class="border px-2 py-1">{% trans "Planéité" %}</th>
+        </tr></thead>
+        <tbody>{% for r in rotors %}
+            <tr>
+                <td class="border px-2 py-1 text-center font-semibold">{{ r.numero }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ r.stator_largeur_1|floatformat:"2g"|default:"—" }} / {{ r.stator_largeur_2|floatformat:"2g"|default:"—" }} / {{ r.stator_largeur_3|floatformat:"2g"|default:"—" }} / {{ r.stator_largeur_4|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{% if r.stator_largeur_min is not None %}{{ r.stator_largeur_min|floatformat:"2g" }} – {{ r.stator_largeur_max|floatformat:"2g" }}{% else %}—{% endif %}</td>
+                <td class="border px-2 py-1 text-right font-mono">{{ r.stator_largeur_ecart|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono">{{ r.trochoide_usure|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ r.flasque_avant_usure|floatformat:"2g"|default:"—" }} / {{ r.flasque_arriere_usure|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono">{{ r.flasque_planeite|floatformat:"2g"|default:"—" }}</td>
+            </tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Rotatif (Wankel) – rotor et segments d'étanchéité" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-2 py-1">{% trans "Rotor" %}</th>
+            <th class="border px-2 py-1">{% trans "Largeur rotor" %}</th><th class="border px-2 py-1">{% trans "Jeu latéral" %}</th>
+            <th class="border px-2 py-1">{% trans "Apex : hauteurs 1 / 2 / 3" %}</th>
+            <th class="border px-2 py-1">{% trans "Apex : jeu gorge / longueur" %}</th>
+            <th class="border px-2 py-1">{% trans "Latéraux : jeu gorge / coin" %}</th>
+            <th class="border px-2 py-1">{% trans "Coin : jeu" %}</th>
+        </tr></thead>
+        <tbody>{% for r in rotors %}
+            <tr>
+                <td class="border px-2 py-1 text-center font-semibold">{{ r.numero }}</td>
+                <td class="border px-2 py-1 text-right font-mono">{{ r.rotor_largeur|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono">{{ r.jeu_lateral|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ r.apex_1_hauteur|floatformat:"2g"|default:"—" }} / {{ r.apex_2_hauteur|floatformat:"2g"|default:"—" }} / {{ r.apex_3_hauteur|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ r.apex_gorge_jeu|floatformat:"2g"|default:"—" }} / {{ r.apex_longueur_jeu|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ r.segment_lateral_gorge_jeu|floatformat:"2g"|default:"—" }} / {{ r.segment_lateral_coin_jeu|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono">{{ r.segment_coin_jeu|floatformat:"2g"|default:"—" }}</td>
+            </tr>
+            {% if r.remarque %}<tr><td></td><td colspan="6" class="border px-2 py-1 text-gray-600 italic">{{ r.remarque }}</td></tr>{% endif %}
+        {% endfor %}</tbody>
+    </table>
+</div>
+{% endif %}{% endwith %}
 
 {% with cylindres=m.cylindres.all %}{% if cylindres %}
 <!-- Chemises / pistons -->
@@ -146,7 +209,7 @@
 
 {% with paliers=m.manetons.all %}{% if paliers %}
 <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
-    <h2 class="text-lg font-semibold mb-4">{% trans "Vilebrequin – manetons et coussinets de bielle" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <h2 class="text-lg font-semibold mb-4">{% if m.est_rotatif %}{% trans "Arbre excentrique – portées de rotor et coussinets de rotor" %}{% else %}{% trans "Vilebrequin – manetons et coussinets de bielle" %}{% endif %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
     {% include "metrologie_moteur/_aide_sections.html" %}
     {% include "metrologie_moteur/_detail_paliers.html" with maneton=True %}
 </div>
@@ -154,7 +217,7 @@
 
 {% with paliers=m.tourillons.all %}{% if paliers %}
 <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
-    <h2 class="text-lg font-semibold mb-4">{% trans "Vilebrequin – tourillons et coussinets de palier" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <h2 class="text-lg font-semibold mb-4">{% if m.est_rotatif %}{% trans "Arbre excentrique – paliers principaux et coussinets" %}{% else %}{% trans "Vilebrequin – tourillons et coussinets de palier" %}{% endif %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
     {% include "metrologie_moteur/_detail_paliers.html" %}
 </div>
 {% endif %}{% endwith %}

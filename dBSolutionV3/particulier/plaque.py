@@ -150,17 +150,34 @@ def _monaco(numero, hauteur):
 
 
 def _amerique(numero, pays, region, comte, hauteur):
-    """Plaque 2:1 : nom de l'État / de la province en haut, numéro, devise ou comté en bas."""
+    """Plaque 2:1 : nom de l'État / de la province en haut (couleur et police du modèle réel), légende du haut,
+    numéro, devise ou comté en bas ; fond dégradé reprenant les couleurs dominantes du décor (plaques US)."""
     from .plaques import style_amerique
     st = style_amerique(pays, region, comte)
     h = float(hauteur) * 1.6
     l = h * 2
     e = max(1.0, h * 0.035)
-    parties = [f'<rect x="{e / 2:.2f}" y="{e / 2:.2f}" width="{l - e:.2f}" height="{h - e:.2f}" rx="{h * 0.09:.2f}" '
-               f'fill="{st["fond"]}" stroke="{st["texte"]}" stroke-width="{e:.2f}"/>',
-               _texte(l / 2, h * 0.2, h * 0.15, st["texte"], st["nom"].upper(), espacement=h * 0.008)]
+    parties = []
+    fond = st["fond"]
+    if st.get("degrade"):
+        stops = "".join(f'<stop offset="{p}%" stop-color="{c}"/>' for c, p in st["degrade"])
+        parties.append(f'<defs><linearGradient id="fp-{pays}-{region}" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient></defs>')
+        fond = f"url(#fp-{pays}-{region})"
+    parties.append(f'<rect x="{e / 2:.2f}" y="{e / 2:.2f}" width="{l - e:.2f}" height="{h - e:.2f}" rx="{h * 0.09:.2f}" '
+                   f'fill="{fond}" stroke="{st["texte"]}" stroke-width="{e:.2f}"/>')
+    if st.get("bandeau"):
+        parties.append(f'<rect x="{e:.2f}" y="{e:.2f}" width="{l - 2 * e:.2f}" height="{h * 0.22:.2f}" fill="{st["bandeau"]}"/>')
+    couleur_nom = st.get("couleur_nom") or st["texte"]
+    if st.get("police") == "script":
+        parties.append(f'<text x="{l / 2:.2f}" y="{h * 0.22:.2f}" text-anchor="middle" '
+                       f'font-family="Brush Script MT, Segoe Script, cursive" font-style="italic" font-weight="bold" '
+                       f'font-size="{h * 0.2:.2f}" fill="{couleur_nom}">{escape(st["nom"])}</text>')
+    else:
+        parties.append(_texte(l / 2, h * 0.2, h * 0.15, couleur_nom, st["nom"].upper(), espacement=h * 0.008))
+    if st.get("haut"):
+        parties.append(_texte(l / 2, h * 0.3, h * 0.08, couleur_nom, st["haut"], gras=False))
     taille = min(h * 0.42, (l * 0.86) / max(1, len(numero)) / 0.66)
-    parties.append(_texte(l / 2, h * 0.52 + taille * 0.36, taille, st["texte"], numero, espacement=h * 0.01))
+    parties.append(_texte(l / 2, h * 0.54 + taille * 0.36, taille, st["texte"], numero, espacement=h * 0.01))
     if st["bas"]:
-        parties.append(_texte(l / 2, h * 0.9, h * 0.11, st["texte"], st["bas"].upper(), gras=False))
+        parties.append(_texte(l / 2, h * 0.9, h * 0.11, st.get("couleur_bas") or st["texte"], st["bas"], gras=False))
     return _svg(l, h, parties)

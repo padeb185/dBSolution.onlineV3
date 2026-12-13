@@ -1,0 +1,150 @@
+{% load i18n static format_numbers %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head><meta charset="utf-8">
+{% include "maintenance/pdf/_style.html" %}
+<style>
+    table.t.mesures { font-size: 8.5px; }
+    table.t.mesures th, table.t.mesures td { padding: 2px 3px; }
+</style>
+</head>
+<body>
+{% trans "Rapport de métrologie moteur" as titre %}
+{% include "maintenance/pdf/_entete.html" with titre=titre sous_titre=metrologie.moteur_lie|default:metrologie.get_architecture_display exemplaire=metrologie.voiture_exemplaire date=metrologie.date technicien=metrologie.tech_nom_technicien km=metrologie.kilometrage_metrologie tag=metrologie.tag tag_label=metrologie.get_tag_display %}
+
+<!-- ===================== SYNTHÈSE ===================== -->
+<table class="kpis"><tr>
+    <td class="{% if nb_hors %}k-rouge{% elif nb_controles_tol %}k-vert{% else %}k-gris{% endif %}">
+        <span class="v">{{ nb_hors }}</span><span class="l">{% trans "Cotes hors tolérance" %}</span></td>
+    <td class="k-vert"><span class="v">{{ nb_ok }}</span><span class="l">{% trans "Cotes conformes" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ metrologie.cylindree_cm3|floatformat:"0g"|default:"—" }}</span><span class="l">{% trans "Cylindrée mesurée (cm³)" %}</span></td>
+    <td class="{% if metrologie.ecart_cylindree_pct is None %}k-gris{% else %}k-ambre{% endif %}">
+        <span class="v">{% if metrologie.ecart_cylindree_pct is not None %}{{ metrologie.ecart_cylindree_pct|floatformat:"2g" }} %{% else %}—{% endif %}</span>
+        <span class="l">{% trans "Écart / constructeur" %}</span></td>
+    <td class="k-bleu"><span class="v">{% if metrologie.taux_compression_moyen %}{{ metrologie.taux_compression_moyen|floatformat:"1g" }}:1{% else %}—{% endif %}</span>
+        <span class="l">{% trans "Compression moyenne" %}</span></td>
+</tr></table>
+<p class="note">{% trans "Cotes en millimètres. Axe A = dans l'axe du vilebrequin, axe B = perpendiculaire. Les cellules rouges sont hors tolérance, les vertes dans la tolérance ; sans tolérance renseignée, la valeur est neutre." %}</p>
+
+<h2>{% trans "Moteur" %}</h2>
+<table class="t">
+    <thead><tr><th></th><th class="n">{% trans "Constructeur" %}</th><th class="n">{% trans "Mesuré / calculé" %}</th></tr></thead>
+    <tbody>
+        <tr><td>{% trans "Architecture" %}</td><td class="n" colspan="2">{{ metrologie.get_architecture_display }} – {{ metrologie.nombre_cylindres }} {% trans "cylindres" %} – {{ metrologie.nombre_manetons|default:"—" }} {% trans "manetons" %} / {{ metrologie.nombre_tourillons|default:"—" }} {% trans "tourillons" %}</td></tr>
+        <tr><td>{% trans "Alésage (mm)" %}</td><td class="n">{{ metrologie.alesage_nominal|floatformat:"2g"|default:"—" }}</td><td class="n">{{ metrologie.alesage_mesure|floatformat:"2g"|default:"—" }}</td></tr>
+        <tr><td>{% trans "Course (mm)" %}</td><td class="n">{{ metrologie.course_nominale|floatformat:"2g"|default:"—" }}</td><td class="n">{{ metrologie.course_mesuree|floatformat:"2g"|default:"—" }}</td></tr>
+        <tr class="total"><td>{% trans "Cylindrée (cm³)" %}</td><td class="n">{{ metrologie.cylindree_constructeur_cm3|floatformat:"1g"|default:"—" }}</td><td class="n">{{ metrologie.cylindree_cm3|floatformat:"1g"|default:"—" }}</td></tr>
+        <tr><td>{% trans "Rapport course / alésage" %}</td><td></td><td class="n">{% if metrologie.rapport_course_alesage %}{{ metrologie.rapport_course_alesage|floatformat:"2g" }} ({{ metrologie.type_moteur_geometrie }}){% else %}—{% endif %}</td></tr>
+        <tr><td>{% trans "Taux de compression" %}</td><td class="n">{% if metrologie.taux_compression_constructeur %}{{ metrologie.taux_compression_constructeur|floatformat:"2g" }}:1{% else %}—{% endif %}</td><td class="n">{% if metrologie.taux_compression_moyen %}{{ metrologie.taux_compression_moyen|floatformat:"2g" }}:1{% else %}—{% endif %}</td></tr>
+    </tbody>
+</table>
+
+<!-- ===================== GRAPHIQUES ===================== -->
+{% for gr in graphiques %}
+<div class="encadre">
+    <h3>{{ gr.titre }}</h3>
+    {% include "maintenance/pdf/_graphique_cotes.html" with g=gr.g %}
+</div>
+{% endfor %}
+
+<!-- ===================== HORS TOLÉRANCE ===================== -->
+<h2>{% trans "Cotes hors tolérance" %}</h2>
+{% if hors %}
+<table class="t">
+    <thead><tr><th>{% trans "Élément" %}</th><th>{% trans "Contrôle" %}</th><th class="n">{% trans "Mesure" %}</th><th class="n">{% trans "Tolérance mini" %}</th><th class="n">{% trans "Tolérance maxi" %}</th></tr></thead>
+    <tbody>{% for h in hors %}
+        <tr><td class="coin">{{ h.element }}</td><td>{{ h.libelle }}</td><td class="n hors">{{ h.valeur|floatformat:"3g" }}</td>
+            <td class="n">{% if h.mini is not None %}{{ h.mini|floatformat:"3g" }}{% else %}—{% endif %}</td>
+            <td class="n">{% if h.maxi is not None %}{{ h.maxi|floatformat:"3g" }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}</tbody>
+</table>
+{% elif nb_controles_tol %}
+<p><span class="b b-ok">{% trans "Toutes les cotes contrôlées sont dans la tolérance." %}</span></p>
+{% else %}
+<p><span class="b b-gris">{% trans "Aucune tolérance renseignée : pas de contrôle de conformité." %}</span></p>
+{% endif %}
+
+<!-- ===================== CYLINDRES ===================== -->
+{% if lignes_cyl %}
+<h2>{% trans "Chemises et pistons" %}</h2>
+<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "Cyl." %}</th><th class="c" colspan="2">{% trans "Haut" %}</th><th class="c" colspan="2">{% trans "Milieu" %}</th><th class="c" colspan="2">{% trans "Bas" %}</th>
+            <th class="n" rowspan="2">{% trans "Ovalis." %}</th><th class="n" rowspan="2">{% trans "Conicité" %}</th><th class="n" rowspan="2">{% trans "Piston Ø" %}</th><th class="n" rowspan="2">{% trans "Jeu piston" %}</th></tr>
+        <tr><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th></tr>
+    </thead>
+    <tbody>{% for l in lignes_cyl %}
+        <tr><td class="coin">{{ l.numero }}</td>
+            {% for x in l.chemise %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td class="n {{ l.ovalisation.c }}">{{ l.ovalisation.v }}</td><td class="n {{ l.conicite.c }}">{{ l.conicite.v }}</td>
+            <td class="n">{{ l.piston.v }}</td><td class="n {{ l.jeu_piston.c }}">{{ l.jeu_piston.v }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+
+<h2>{% trans "Segments et pieds de bielle" %}</h2>
+<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "Cyl." %}</th><th class="c" colspan="3">{% trans "Segments – jeu à la coupe" %}</th><th class="c" colspan="3">{% trans "Pied de bielle" %}</th><th rowspan="2">{% trans "Remarque" %}</th></tr>
+        <tr><th class="n">{% trans "Feu" %}</th><th class="n">{% trans "Étanchéité" %}</th><th class="n">{% trans "Racleur" %}</th>
+            <th class="n">{% trans "Ø A / B" %}</th><th class="n">{% trans "Axe Ø" %}</th><th class="n">{% trans "Jeu" %}</th></tr>
+    </thead>
+    <tbody>{% for l in lignes_cyl %}
+        <tr><td class="coin">{{ l.numero }}</td>
+            {% for x in l.segments %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td class="n {{ l.pied_bielle.c }}">{{ l.pied_bielle.v }}</td><td class="n">{{ l.axe.v }}</td>
+            <td class="n {{ l.jeu_pied.c }}">{{ l.jeu_pied.v }}</td><td>{{ l.remarque|default:"" }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+
+{% if metrologie.volume_chambre_moyen_cm3 is not None %}
+<h2>{% trans "Chambres de combustion et taux de compression" %}</h2>
+<table class="t mesures">
+    <thead><tr><th>{% trans "Cyl." %}</th>{% for l in lignes_cyl %}<th class="n">{{ l.numero }}</th>{% endfor %}<th class="n">{% trans "Moyenne" %}</th><th class="n">{% trans "Écart" %}</th></tr></thead>
+    <tbody>
+        <tr><td>{% trans "Volume (cm³)" %}</td>{% for l in lignes_cyl %}<td class="n">{{ l.chambre|floatformat:"2g"|default:"—" }}</td>{% endfor %}
+            <td class="n">{{ metrologie.volume_chambre_moyen_cm3|floatformat:"2g" }}</td><td class="n">{{ metrologie.ecart_chambres_cm3|floatformat:"2g"|default:"—" }}</td></tr>
+        <tr><td>{% trans "Taux" %}</td>{% for l in lignes_cyl %}<td class="n">{% if l.taux %}{{ l.taux|floatformat:"2g" }}{% else %}—{% endif %}</td>{% endfor %}
+            <td class="n">{% if metrologie.taux_compression_moyen %}{{ metrologie.taux_compression_moyen|floatformat:"2g" }}{% else %}—{% endif %}</td><td></td></tr>
+    </tbody>
+</table>
+{% endif %}
+{% endif %}
+
+<!-- ===================== VILEBREQUIN ===================== -->
+{% if lignes_manetons %}
+<h2>{% trans "Vilebrequin – manetons et coussinets de bielle" %}</h2>
+{% include "metrologie_moteur/_paliers_pdf_visuel.html" with lignes=lignes_manetons maneton=True %}
+{% endif %}
+{% if lignes_tourillons %}
+<h2>{% trans "Vilebrequin – tourillons et coussinets de palier" %}</h2>
+{% include "metrologie_moteur/_paliers_pdf_visuel.html" with lignes=lignes_tourillons %}
+{% endif %}
+
+{% if tolerances_lignes %}
+<h2>{% trans "Tolérances appliquées (mm)" %}</h2>
+<table class="t mesures">
+    <tbody>{% for a, b in tolerances_lignes %}
+        <tr><td>{{ a.0 }}</td><td class="n">{{ a.1 }}</td><td>{{ b.0|default:"" }}</td><td class="n">{{ b.1|default:"" }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+{% endif %}
+
+<!-- ===================== COÛT ===================== -->
+<h2>{% trans "Main-d'œuvre" %}</h2>
+<table class="t" style="width:55%;margin-left:45%">
+    <tbody>
+        <tr><td>{% trans "Temps" %}</td><td class="n">{{ metrologie.temps_main_oeuvre_display }}</td></tr>
+        <tr><td>{% trans "Main-d'œuvre HTVA" %}</td><td class="n">{{ metrologie.cout_main_oeuvre|default:0|floatformat:"2g" }} €</td></tr>
+        <tr class="total-general"><td>{% trans "Total HTVA" %}</td><td class="n">{{ metrologie.total_general_avec_main_oeuvre|default:0|floatformat:"2g" }} €</td></tr>
+    </tbody>
+</table>
+
+{% include "piece/stock/_pieces_utilisees_pdf.html" with maintenance=metrologie.maintenance %}
+
+<h2>{% trans "Remarques" %}</h2>
+<div class="encadre remarques">{{ metrologie.remarques|default:_("Aucune remarque.") }}</div>
+
+{% include "maintenance/pdf/_signatures.html" with gauche_nom=metrologie.tech_nom_technicien %}
+
+<div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+</body>
+</html>

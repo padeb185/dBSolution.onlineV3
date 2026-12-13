@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from maindoeuvre.models import MainDoeuvre
-from .models import MesureCylindre, MesureManeton, MesureTourillon, MetrologieMoteur
+from .models import MesureCylindre, MesureManeton, MesureRotor, MesureTourillon, MetrologieMoteur
 
 _COTE = {"step": "0.01", "min": "0", "inputmode": "decimal", "class": "input cote"}
 _COTE_TABLE = {"step": "0.01", "min": "0", "inputmode": "decimal",
@@ -60,6 +60,9 @@ class MetrologieMoteurForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
         self.user = kwargs.pop("user", None)
         self.exemplaire = kwargs.pop("exemplaire", None)
         super().__init__(*args, **kwargs)
+
+        if "nombre_cylindres" in self.fields:
+            self.fields["nombre_cylindres"].help_text = _("Moteur rotatif (Wankel) : nombre de rotors.")
 
         # Cotes en mm au centième
         for name, field in self.fields.items():
@@ -189,6 +192,23 @@ class MesureTourillonForm(_LigneMesureForm):
         fields = ("numero",) + _CHAMPS_PALIER + ("remarque",)
 
 
+_CHAMPS_ROTOR = (
+    "stator_largeur_1", "stator_largeur_2", "stator_largeur_3", "stator_largeur_4",
+    "trochoide_usure", "flasque_avant_usure", "flasque_arriere_usure", "flasque_planeite",
+    "rotor_largeur", "apex_1_hauteur", "apex_2_hauteur", "apex_3_hauteur",
+    "apex_gorge_jeu", "apex_longueur_jeu", "segment_lateral_gorge_jeu", "segment_lateral_coin_jeu", "segment_coin_jeu",
+)
+
+
+class MesureRotorForm(_LigneMesureForm):
+    """Moteur rotatif (Wankel) : un rotor, son stator et ses flasques."""
+    champs_mesure = _CHAMPS_ROTOR
+
+    class Meta:
+        model = MesureRotor
+        fields = ("numero",) + _CHAMPS_ROTOR + ("remarque",)
+
+
 MesureCylindreFormSet = forms.inlineformset_factory(
     MetrologieMoteur, MesureCylindre, form=MesureCylindreForm, extra=0, can_delete=True,
 )
@@ -197,4 +217,7 @@ MesureManetonFormSet = forms.inlineformset_factory(
 )
 MesureTourillonFormSet = forms.inlineformset_factory(
     MetrologieMoteur, MesureTourillon, form=MesureTourillonForm, extra=0, can_delete=True,
+)
+MesureRotorFormSet = forms.inlineformset_factory(
+    MetrologieMoteur, MesureRotor, form=MesureRotorForm, extra=0, can_delete=True,
 )

@@ -139,6 +139,13 @@ class MoteurVoitureForm(forms.ModelForm):
 
         super().__init__(*args, **kwargs)
 
+        # Moteur rotatif (Wankel) : trochoïde R / e / b au lieu de l'alésage × course
+        for nom in ("rayon_generateur_mm", "excentricite_mm", "largeur_rotor_mm"):
+            if nom in self.fields:
+                self.fields[nom].widget.attrs.update({"class": "border rounded px-3 py-2 w-full text-sm",
+                                                      "step": "0.01", "min": "0"})
+                self.fields[nom].help_text = _("Moteur rotatif uniquement (le nombre de cylindres = nombre de rotors).")
+
         self.fields["type_moteur"].choices = TypeMoteur.choices
         self.fields["carburant"].choices = TypeCarburant.choices
 

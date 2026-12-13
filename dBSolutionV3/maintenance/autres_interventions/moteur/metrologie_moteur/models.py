@@ -10,6 +10,11 @@ Métrologie moteur : relevé des cotes du moteur en centièmes de millimètre.
   (en ligne, en V, à plat, en W) : voir nombre_paliers().
 - Pied de bielle : alésage sur deux axes + diamètre de l'axe de piston → jeu.
 - Alésage / course / cylindrée : calcul dans les deux sens.
+- Moteur rotatif (Wankel, architecture « Rotatif ») : pas de chemise ni de piston. Par rotor : largeur du stator
+  (4 points), usure de la trochoïde, usure et planéité des flasques, largeur du rotor → jeu latéral, hauteur des
+  3 segments d'apex et jeux des segments (apex, latéraux, de coin). L'arbre excentrique réutilise les paliers :
+  « manetons » = portées de rotor (une par rotor, coussinet de rotor), « tourillons » = paliers principaux (2).
+  Cylindrée = 3·√3 · e · b · (R + a) × rotors (R rayon générateur, e excentricité, b largeur, a équidistante).
 - Chambres de combustion : volume par cylindre (cm³) → écart entre cylindres et taux de compression
   ε = (cylindrée unitaire + volume chambre + volume joint / piston) / (volume chambre + volume joint / piston).
 
@@ -112,6 +117,7 @@ class ArchitectureMoteur(models.TextChoices):
     VR = "VR", pgettext_lazy("architecture moteur", "En VR (V étroit)")
     PLAT = "PLAT", pgettext_lazy("architecture moteur", "À plat (boxer)")
     W = "W", pgettext_lazy("architecture moteur", "En W")
+    ROTATIF = "ROTATIF", pgettext_lazy("architecture moteur", "Rotatif (Wankel)")
 
 
 def nombre_paliers(architecture, nombre_cylindres):
@@ -121,12 +127,16 @@ def nombre_paliers(architecture, nombre_cylindres):
     - en VR (V étroit à une culasse, VR6 Volkswagen, V4 Lancia) : manetons décalés, comme en ligne (VR6 : 6 / 7) ;
     - à plat (boxer) : un maneton par cylindre, n + 1 tourillons (Subaru 4 cyl. : 4 / 5, Porsche 6 cyl. : 6 / 7) ;
     - en V : deux bielles par maneton, n / 2 manetons et n / 2 + 1 tourillons (V8 : 4 / 5) ;
-    - en W : deux bielles par maneton, n / 2 manetons et n / 2 + 1 tourillons (W12 : 6 / 7, W16 : 8 / 9).
+    - en W : deux bielles par maneton, n / 2 manetons et n / 2 + 1 tourillons (W12 : 6 / 7, W16 : 8 / 9) ;
+    - rotatif (Wankel, n = nombre de rotors) : une portée de rotor par rotor, 2 paliers principaux
+      sur l'arbre excentrique (13B : 2 / 2) — modifiable pour un moteur à palier central.
     Retourne (manetons, tourillons).
     """
     n = int(nombre_cylindres or 0)
     if n <= 0:
         return 0, 0
+    if architecture == ArchitectureMoteur.ROTATIF:
+        return n, 2
     if architecture in (ArchitectureMoteur.V, ArchitectureMoteur.W):
         m = (n + 1) // 2
         return m, m + 1
@@ -219,6 +229,12 @@ class MetrologieMoteur(TechnicienMixin, models.Model):
     cylindree_constructeur_cm3 = models.DecimalField(
         max_digits=8, decimal_places=1, null=True, blank=True, verbose_name=_("Cylindrée constructeur (cm³)")
     )
+    # Moteur rotatif (Wankel) : trochoïde constructeur
+    wankel_rayon_generateur = cote(_("Wankel : rayon générateur R (mm)"))
+    wankel_excentricite = cote(_("Wankel : excentricité e (mm)"))
+    wankel_largeur = cote(_("Wankel : largeur du rotor / stator b (mm)"))
+    wankel_equidistante = cote(_("Wankel : équidistante a (mm)"),
+                               _("Écart entre trochoïde théorique et piste (NSU : 2 mm). Vide : 0 (convention Mazda)."))
     alesage_mesure = cote(_("Alésage mesuré (mm)"), _("Vide : moyenne des chemises mesurées."))
     course_mesuree = cote(_("Course mesurée (mm)"))
     cylindree_cm3 = models.DecimalField(
@@ -269,6 +285,21 @@ class MetrologieMoteur(TechnicienMixin, models.Model):
     tol_pied_bielle_ovalisation_max = cote(_("Pied de bielle : ovalisation maxi"))
     tol_jeu_pied_bielle_min = cote(_("Jeu axe / pied de bielle mini"))
     tol_jeu_pied_bielle_max = cote(_("Jeu axe / pied de bielle maxi"))
+    # Moteur rotatif (Wankel)
+    tol_stator_largeur_min = cote(_("Stator : largeur mini"))
+    tol_stator_largeur_max = cote(_("Stator : largeur maxi"))
+    tol_stator_largeur_ecart_max = cote(_("Stator : écart de largeur maxi"))
+    tol_trochoide_usure_max = cote(_("Trochoïde : usure maxi"))
+    tol_flasque_usure_max = cote(_("Flasques : usure maxi"))
+    tol_flasque_planeite_max = cote(_("Flasques : défaut de planéité maxi"))
+    tol_jeu_lateral_rotor_min = cote(_("Jeu latéral rotor / flasques mini"))
+    tol_jeu_lateral_rotor_max = cote(_("Jeu latéral rotor / flasques maxi"))
+    tol_apex_hauteur_min = cote(_("Segment d'apex : hauteur mini"))
+    tol_jeu_apex_gorge_max = cote(_("Segment d'apex : jeu dans la gorge maxi"))
+    tol_jeu_apex_longueur_max = cote(_("Segment d'apex : jeu en longueur maxi"))
+    tol_jeu_segment_lateral_gorge_max = cote(_("Segment latéral : jeu dans la gorge maxi"))
+    tol_jeu_segment_lateral_coin_max = cote(_("Segment latéral / segment de coin : jeu maxi"))
+    tol_jeu_segment_coin_max = cote(_("Segment de coin : jeu dans son logement maxi"))
 
     # -------------------------
     # DIVERS
@@ -339,17 +370,50 @@ class MetrologieMoteur(TechnicienMixin, models.Model):
             return None
         return (sum(valeurs) / len(valeurs)).quantize(CENTIEME, rounding=ROUND_HALF_UP)
 
+    @property
+    def est_rotatif(self):
+        return self.architecture == ArchitectureMoteur.ROTATIF
+
+    @property
+    def largeur_stator_moyenne(self):
+        """Moyenne des largeurs de stator mesurées (tous rotors)."""
+        if not self.pk:
+            return None
+        v = [x for r in self.rotors.all() for x in r.stator_valeurs]
+        return (sum(v) / len(v)).quantize(CENTIEME, rounding=ROUND_HALF_UP) if v else None
+
+    def cylindree_wankel(self, largeur=None):
+        """3·√3 · e · b · (R + a) × rotors, au dixième de cm³ (b mesurée si fournie, sinon constructeur)."""
+        r, e = self.wankel_rayon_generateur, self.wankel_excentricite
+        b = largeur or self.wankel_largeur
+        if not (r and e and b and self.nombre_cylindres):
+            return None
+        a = self.wankel_equidistante or 0
+        v = Decimal(3) * Decimal(3).sqrt() * Decimal(str(e)) * Decimal(str(b)) * (Decimal(str(r)) + Decimal(str(a))) \
+            * self.nombre_cylindres / 1000
+        return v.quantize(DIXIEME_CM3, rounding=ROUND_HALF_UP)
+
+    @property
+    def cylindree_wankel_constructeur(self):
+        return self.cylindree_wankel()
+
     def paliers_par_defaut(self):
         """(manetons, tourillons) selon l'architecture et le nombre de cylindres."""
         return nombre_paliers(self.architecture, self.nombre_cylindres)
 
     def calculer_cylindree(self):
+        if self.est_rotatif:
+            # pas d'alésage × course : cylindrée de la trochoïde (largeur de stator mesurée, sinon constructeur)
+            v = self.cylindree_wankel(self.largeur_stator_moyenne)
+            if v is not None:
+                self.cylindree_cm3 = v
+            return
         d, c, v = calcul_cylindree(self.alesage_mesure, self.course_mesuree, self.cylindree_cm3, self.nombre_cylindres)
         self.alesage_mesure, self.course_mesuree, self.cylindree_cm3 = d, c, v
 
     def finaliser(self):
         """Après l'enregistrement des lignes : alésage moyen des chemises si vide, puis cylindrée."""
-        if self.alesage_mesure is None:
+        if self.alesage_mesure is None and not self.est_rotatif:
             self.alesage_mesure = self.alesage_moyen_chemises
         self.calculer_cylindree()
         type(self).objects.filter(pk=self.pk).update(
@@ -437,14 +501,21 @@ class MetrologieMoteur(TechnicienMixin, models.Model):
             for ctl in c.controles():
                 if ctl["statut"] == StatutCote.HORS:
                     hors.append({"element": _("Cylindre %(n)s") % {"n": c.numero}, **ctl})
+        rotatif = self.est_rotatif
+        for r in (self.rotors.all() if self.pk else []):
+            for ctl in r.controles():
+                if ctl["statut"] == StatutCote.HORS:
+                    hors.append({"element": _("Rotor %(n)s") % {"n": r.numero}, **ctl})
         for mt in self.manetons.all():
             for ctl in mt.controles():
                 if ctl["statut"] == StatutCote.HORS:
-                    hors.append({"element": _("Maneton %(n)s") % {"n": mt.numero}, **ctl})
+                    lib = _("Portée de rotor %(n)s") if rotatif else _("Maneton %(n)s")
+                    hors.append({"element": lib % {"n": mt.numero}, **ctl})
         for t in self.tourillons.all():
             for ctl in t.controles():
                 if ctl["statut"] == StatutCote.HORS:
-                    hors.append({"element": _("Tourillon %(n)s") % {"n": t.numero}, **ctl})
+                    lib = _("Palier principal %(n)s") if rotatif else _("Tourillon %(n)s")
+                    hors.append({"element": lib % {"n": t.numero}, **ctl})
         return hors
 
     @property
@@ -752,6 +823,10 @@ class MesureManeton(_PalierMixin, models.Model):
     cle_tolerance = "maneton"
 
     def libelles(self):
+        if self.metrologie.est_rotatif:
+            return (_("Portée de rotor : diamètre mini"), _("Portée de rotor : diamètre maxi"),
+                    _("Portée de rotor : ovalisation"), _("Portée de rotor : conicité"),
+                    _("Jeu coussinet de rotor / portée mini"), _("Jeu coussinet de rotor / portée maxi"))
         return (_("Maneton : diamètre mini"), _("Maneton : diamètre maxi"), _("Maneton : ovalisation"),
                 _("Maneton : conicité"), _("Jeu coussinets de bielle / maneton mini"),
                 _("Jeu coussinets de bielle / maneton maxi"))
@@ -785,6 +860,10 @@ class MesureTourillon(_PalierMixin, models.Model):
     cle_tolerance = "tourillon"
 
     def libelles(self):
+        if self.metrologie.est_rotatif:
+            return (_("Palier principal : diamètre mini"), _("Palier principal : diamètre maxi"),
+                    _("Palier principal : ovalisation"), _("Palier principal : conicité"),
+                    _("Jeu coussinet principal / palier mini"), _("Jeu coussinet principal / palier maxi"))
         return (_("Tourillon : diamètre mini"), _("Tourillon : diamètre maxi"), _("Tourillon : ovalisation"),
                 _("Tourillon : conicité"), _("Jeu coussinets de palier / tourillon mini"),
                 _("Jeu coussinets de palier / tourillon maxi"))
@@ -809,3 +888,113 @@ class MesureTourillon(_PalierMixin, models.Model):
 
     def __str__(self):
         return f"Tourillon {self.numero}"
+
+
+# =====================================================================
+# MOTEUR ROTATIF (WANKEL) : MESURES PAR ROTOR
+# =====================================================================
+class MesureRotor(models.Model):
+    """
+    Un rotor et son stator (carter trochoïde) avec les flasques qui l'encadrent.
+    - Stator : largeur en 4 points (près de la piste) → largeur mini / maxi et écart ; usure de la trochoïde
+      (profondeur maxi, petit axe / zone d'échappement).
+    - Flasques (avant / intermédiaire / arrière) : usure (marche des segments latéraux) et planéité.
+    - Rotor : largeur → jeu latéral = largeur mini du stator − largeur du rotor.
+    - Segments d'apex (3) : hauteur, jeu dans la gorge, jeu en longueur (largeur du stator − longueur du segment).
+    - Segments latéraux et de coin : jeux.
+    Les portées de rotor et paliers principaux de l'arbre excentrique sont saisis comme manetons / tourillons.
+    """
+    metrologie = models.ForeignKey(MetrologieMoteur, on_delete=models.CASCADE, related_name="rotors",
+                                   verbose_name=_("Métrologie"))
+    numero = models.PositiveSmallIntegerField(verbose_name=_("Rotor n°"))
+
+    stator_largeur_1 = cote(_("Stator : largeur point 1"))
+    stator_largeur_2 = cote(_("Stator : largeur point 2"))
+    stator_largeur_3 = cote(_("Stator : largeur point 3"))
+    stator_largeur_4 = cote(_("Stator : largeur point 4"))
+    trochoide_usure = cote(_("Trochoïde : usure maxi mesurée"))
+    flasque_avant_usure = cote(_("Flasque avant : usure"))
+    flasque_arriere_usure = cote(_("Flasque arrière : usure"))
+    flasque_planeite = cote(_("Flasques : défaut de planéité"))
+    rotor_largeur = cote(_("Rotor : largeur"))
+    apex_1_hauteur = cote(_("Segment d'apex 1 : hauteur"))
+    apex_2_hauteur = cote(_("Segment d'apex 2 : hauteur"))
+    apex_3_hauteur = cote(_("Segment d'apex 3 : hauteur"))
+    apex_gorge_jeu = cote(_("Segments d'apex : jeu dans la gorge (maxi)"))
+    apex_longueur_jeu = cote(_("Segments d'apex : jeu en longueur (maxi)"))
+    segment_lateral_gorge_jeu = cote(_("Segments latéraux : jeu dans la gorge (maxi)"))
+    segment_lateral_coin_jeu = cote(_("Segment latéral / segment de coin : jeu (maxi)"))
+    segment_coin_jeu = cote(_("Segments de coin : jeu dans le logement (maxi)"))
+
+    remarque = models.CharField(max_length=200, blank=True, verbose_name=_("Remarque"))
+
+    class Meta:
+        ordering = ["numero", "id"]
+        verbose_name = _("Mesure rotor (Wankel)")
+        verbose_name_plural = _("Mesures rotors (Wankel)")
+
+    def __str__(self):
+        return f"Rotor {self.numero}"
+
+    @property
+    def stator_valeurs(self):
+        return _valeurs(self.stator_largeur_1, self.stator_largeur_2, self.stator_largeur_3, self.stator_largeur_4)
+
+    @property
+    def stator_largeur_min(self):
+        v = self.stator_valeurs
+        return min(v) if v else None
+
+    @property
+    def stator_largeur_max(self):
+        v = self.stator_valeurs
+        return max(v) if v else None
+
+    @property
+    def stator_largeur_ecart(self):
+        return _ecart(*self.stator_valeurs)
+
+    @property
+    def flasque_usure_max(self):
+        v = _valeurs(self.flasque_avant_usure, self.flasque_arriere_usure)
+        return max(v) if v else None
+
+    @property
+    def jeu_lateral(self):
+        """Largeur mini du stator − largeur du rotor (manuel Mazda : largeur du stator − largeur maxi du rotor)."""
+        if self.rotor_largeur is None or self.stator_largeur_min is None:
+            return None
+        return self.stator_largeur_min - self.rotor_largeur
+
+    @property
+    def apex_hauteur_min(self):
+        v = _valeurs(self.apex_1_hauteur, self.apex_2_hauteur, self.apex_3_hauteur)
+        return min(v) if v else None
+
+    def controles(self):
+        t = self.metrologie.tolerances_dict()
+        lignes = [
+            (_("Stator : largeur mini"), self.stator_largeur_min, t["stator_largeur_min"], t["stator_largeur_max"]),
+            (_("Stator : largeur maxi"), self.stator_largeur_max, t["stator_largeur_min"], t["stator_largeur_max"]),
+            (_("Stator : écart de largeur"), self.stator_largeur_ecart, None, t["stator_largeur_ecart_max"]),
+            (_("Trochoïde : usure"), self.trochoide_usure, None, t["trochoide_usure_max"]),
+            (_("Flasques : usure"), self.flasque_usure_max, None, t["flasque_usure_max"]),
+            (_("Flasques : planéité"), self.flasque_planeite, None, t["flasque_planeite_max"]),
+            (_("Jeu latéral rotor / flasques"), self.jeu_lateral, t["jeu_lateral_rotor_min"], t["jeu_lateral_rotor_max"]),
+            (_("Segment d'apex : hauteur mini"), self.apex_hauteur_min, t["apex_hauteur_min"], None),
+            (_("Segment d'apex : jeu dans la gorge"), self.apex_gorge_jeu, None, t["jeu_apex_gorge_max"]),
+            (_("Segment d'apex : jeu en longueur"), self.apex_longueur_jeu, None, t["jeu_apex_longueur_max"]),
+            (_("Segment latéral : jeu dans la gorge"), self.segment_lateral_gorge_jeu, None,
+             t["jeu_segment_lateral_gorge_max"]),
+            (_("Segment latéral / segment de coin : jeu"), self.segment_lateral_coin_jeu, None,
+             t["jeu_segment_lateral_coin_max"]),
+            (_("Segment de coin : jeu dans le logement"), self.segment_coin_jeu, None, t["jeu_segment_coin_max"]),
+        ]
+        return [
+            {"libelle": lib, "valeur": val, "mini": mini, "maxi": maxi, "statut": _verifier(val, mini, maxi)}
+            for lib, val, mini, maxi in lignes if val is not None
+        ]
+
+    @property
+    def nombre_hors_tolerance(self):
+        return sum(1 for c in self.controles() if c["statut"] == StatutCote.HORS)

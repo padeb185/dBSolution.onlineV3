@@ -6,7 +6,8 @@ Sources, dans l'ordre :
   2. un fichier CSV  (--csv fichier.csv : motoriste;code_moteur;alesage_mm;course_mm;taux_compression) ;
   3. le référentiel voiture/voiture_moteur/data/cotes.py (familles de moteurs : EA888, B48, K9K, DV6…) ;
   4. les moteurs de même motoriste + code moteur (une fiche renseignée complète les autres) ;
-  5. une seule cote connue + cylindrée + nombre de cylindres : l'autre est calculée.
+  5. une seule cote connue + cylindrée + nombre de cylindres : l'autre est calculée ;
+  6. moteurs rotatifs (Wankel) : trochoïde R / e / b du référentiel data/wankel.py (pas d'alésage × course).
 Seuls les champs vides sont remplis, sauf avec --ecraser.
 
 Exemples :
@@ -23,9 +24,11 @@ from django_tenants.utils import get_public_schema_name, tenant_context
 
 from societe.models import Societe
 from voiture.voiture_moteur.data.cotes import cotes_pour
+from voiture.voiture_moteur.data.wankel import dec as _dec_wankel, wankel_pour
 from voiture.voiture_moteur.models import MoteurVoiture
 
 CHAMPS = ("alesage_mm", "course_mm", "taux_compression")
+CHAMPS_WANKEL = ("rayon_generateur_mm", "excentricite_mm", "largeur_rotor_mm")
 
 
 class _DryRun(Exception):
@@ -82,7 +85,8 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] moteurs complétés {st['moteurs']} | depuis métrologies {st['metrologie']} | "
-                f"CSV / référentiel {st['externe']} | même code moteur {st['code']} | calculés {st['calcul']}"
+                f"CSV / référentiel {st['externe']} | même code moteur {st['code']} | calculés {st['calcul']} | "
+                f"Wankel (R / e / b) {st['wankel']}"
             ))
 
     def _lire_csv(self, chemin):
@@ -103,7 +107,7 @@ class Command(BaseCommand):
         return res
 
     def _recuperer(self, externes, ecraser):
-        st = {"moteurs": 0, "metrologie": 0, "externe": 0, "code": 0, "calcul": 0}
+        st = {"moteurs": 0, "metrologie": 0, "externe": 0, "code": 0, "calcul": 0, "wankel": 0}
         moteurs = {m.pk: m for m in MoteurVoiture.objects.all()}
         origine = {}   # pk -> source de la première valeur trouvée
 
@@ -169,6 +173,22 @@ class Command(BaseCommand):
                                             m.nombre_cylindres)
                 if poser(m, (d, c, None), "calcul"):
                     st["calcul"] += 1
+
+        # 6. Moteurs rotatifs (Wankel) : trochoïde R / e / b
+        wankel = []
+        for m in moteurs.values():
+            r = wankel_pour(m.motoriste, m.code_moteur)
+            if not r:
+                continue
+            change = False
+            for champ, v in zip(CHAMPS_WANKEL, (_dec_wankel(r[0]), _dec_wankel(r[1]), _dec_wankel(r[2]))):
+                if (ecraser or getattr(m, champ) is None) and getattr(m, champ) != v:
+                    setattr(m, champ, v)
+                    change = True
+            if change:
+                wankel.append(m)
+        MoteurVoiture.objects.bulk_update(wankel, list(CHAMPS_WANKEL), batch_size=500)
+        st["wankel"] = len(wankel)
 
         a_enregistrer = [m for m in moteurs.values() if m.pk in origine]
         for m in a_enregistrer:

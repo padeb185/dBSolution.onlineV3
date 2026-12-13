@@ -89,10 +89,18 @@
                 {% if moteur.couple_nm %}{{ moteur.couple_nm }} Nm{% if moteur.couple_tr_min %} {% trans "à" %} {{ moteur.couple_tr_min|milliers }} tr/min{% endif %}
                 {% else %}—{% endif %}
             </p>
+            {% if moteur.rayon_generateur_mm or moteur.excentricite_mm or moteur.largeur_rotor_mm %}
+            <p>
+                <strong>{% trans "Trochoïde (Wankel) R / e / b" %} :</strong>
+                {{ moteur.rayon_generateur_mm|floatformat:"-2"|default:"?" }} / {{ moteur.excentricite_mm|floatformat:"-2"|default:"?" }} / {{ moteur.largeur_rotor_mm|floatformat:"-2"|default:"?" }} mm
+                {% if moteur.cylindree_wankel_cm3 %}<span class="text-sm text-gray-600">({{ moteur.nombre_cylindres }} {% trans "rotor(s)" %} · 3√3 · e · b · R = {{ moteur.cylindree_wankel_cm3|floatformat:"0" }} cm³)</span>{% endif %}
+            </p>
+            {% else %}
             <p>
                 <strong>{% trans "Alésage × course" %} :</strong>
                 {% if moteur.alesage_mm or moteur.course_mm %}{{ moteur.alesage_mm|floatformat:"-2"|default:"?" }} × {{ moteur.course_mm|floatformat:"-2"|default:"?" }} mm{% else %}—{% endif %}
             </p>
+            {% endif %}
             <p>
                 <strong>{% trans "Taux de compression" %} :</strong>
                 {% if moteur.taux_compression %}{{ moteur.taux_compression|floatformat:"-1" }}:1{% else %}—{% endif %}

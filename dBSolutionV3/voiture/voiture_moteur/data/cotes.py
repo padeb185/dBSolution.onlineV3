@@ -3492,6 +3492,199 @@ COTES = {
     #           source historique moins formelle, cohérente avec 1 250 cm³)
     ("MG", "XPAG-1.3"): (66.5, 90.0),
     ("MG", "MG-XPAG-1.25-54ch"): (66.5, 90.0),
+    # Lot 220 – Tata 1,4 l (1 405 cm³, Indica essence et diesel 475) : 75 × 79,5 (auto-data, automoli)
+    ("Tata", "Indica-1.4"): (75.0, 79.5),
+    ("Tata", "TATA-1.4-85ch"): (75.0, 79.5),
+    ("Tata", "TATA-475-1.4D-53ch"): (75.0, 79.5),
+    # Lot 221 – Morris Eight / Minor MM side-valve (918 cm³) : 57 × 90 (kfz-tech, MMOC)
+    ("Morris", "MORRIS-L4-0.9-24ch"): (57.0, 90.0),
+    # Lot 222 – Morris Oxford MO / Hindustan Fourteen side-valve (1 476 cm³) : 73,5 × 87 (Unique Cars and Parts)
+    ("Hindustan Motors", "MORRIS-SV-1.5-41ch"): (73.5, 87.0),
+    # Lot 223 – Moskvitch 400 (1 074 cm³) : 67,5 × 75 (auto-data)
+    ("Moskvitch", "MZMA-1.1-26ch"): (67.5, 75.0),
+    # Lot 224 – Subaru EK31 (356 cm³, 2T) : 61,5 × 60 (liste des moteurs Subaru, kfz-tech)
+    ("Subaru", "EK31-0.36-16ch"): (61.5, 60.0),
+    # Lot 225 – Fiat 100 633 cm³ (SEAT 600) : 60 × 56 (Wikipedia « Fiat 100 series engine »)
+    ("SEAT", "SEAT-0.6-19ch"): (60.0, 56.0),
+    # Lot 226 – Fiat-Abarth 750 (748 cm³) : 61 × 64 (Wikipedia « Fiat 100 series engine »)
+    ("Abarth", "ABARTH-750-47ch"): (61.0, 64.0),
+    ("Abarth", "ABARTH-750-57ch"): (61.0, 64.0),
+    # Lot 227 – Daewoo / GM B10S S-TEC 1,0 (995 cm³) : 68,5 × 67,5 (Wikipedia S-TEC, auto-data)
+    ("Daewoo", "SOHC-1.0-64ch"): (68.5, 67.5),
+    ("Daewoo", "SOHC-1.0-67ch"): (68.5, 67.5),
+    # Lot 228 – Rover Ten P1 (1 389 cm³) : 66,5 × 100 (Grace's Guide, Unique Cars and Parts)
+    ("Rover", "ROVER-L4-1.4-39ch"): (66.5, 100.0),
+    # Lot 229 – Rover IOE 2,0 l 4 cyl. (1 997 cm³, Rover 60) : 77,8 × 105 (Unique Cars and Parts)
+    ("Rover", "ROVER-IOE-2.0-61ch"): (77.8, 105.0),
+    #           ROVER-2.0-52ch : même bloc 2,0 l (Land Rover 52 ch) – rattachement moins direct
+    ("Rover", "ROVER-2.0-52ch"): (77.8, 105.0),
+    # Lot 230 – Alpina B7 Turbo (M30, 2 986 cm³) : 89 × 80 (supercars.net)
+    ("Alpina", "ALPINA-M30-3.0T-300ch"): (89.0, 80.0),
+    # Lot 231 – Dacia 1410 (1 397 cm³) : 76 × 77 (automoli, liste des moteurs Renault)
+    ("Dacia", "DACIA-1.4-63ch"): (76.0, 77.0),
+    # Lot 232 – Renault K4M (1 598 cm³) : 79,5 × 80,5 (Wikipedia « Renault K-Type engine »)
+    ("Iran Khodro", "K4M850CNG"): (79.5, 80.5),
+    # Lot 233 – Isuzu 4XF1 (1 809 cm³) : 80 × 90 (liste des moteurs Isuzu)
+    ("Isuzu", "ISUZU-4XF1-1.8-142ch"): (80.0, 90.0),
+    # Lot 234 – sources de forum (moins formelles), cohérentes avec la cylindrée :
+    #   Holden Red 138 ci : 3,125 × 3,0 in ; Oldsmobile Viking V8 260 ci : 3,375 × 3,625 in
+    ("Holden", "HOLDEN-RED-2.25-96ch"): (79.375, 76.2),
+    ("Oldsmobile", "VIKING-V8-4.3-82ch"): (85.725, 92.075),
+    # Lot 235 – Renault Frégate type 668 (1 996 cm³) : 85 × 88 ; Étendard 671 (2 141 cm³) : 88 × 88
+    #           (techno-science.net / Wikipedia FR, ultimatespecs, planeterenault)
+    ("Renault", "RENAULT-668-2.0-58ch"): (85.0, 88.0),
+    ("Renault", "RENAULT-ETENDARD-2.1-77ch"): (88.0, 88.0),
+    # Lot 236 – Renault Juvaquatre (1 003 cm³) : 58 × 95 (Wikipedia « Renault Juvaquatre »)
+    ("Renault", "RENAULT-1.0-24ch"): (58.0, 95.0),
+    # Lot 237 – Lancia Appia V4 (1 090 cm³) : 68 × 75 (conceptcarz, supercars.net)
+    ("Lancia", "Lancia-Appia-1.1"): (68.0, 75.0),
+    ("Lancia", "LANCIA-V4-1.1-38ch"): (68.0, 75.0),
+    # Lot 238 – Citroën Rosalie 10CV (1 767 cm³) : 75 × 100 (citroenet) ;
+    #           15CV 6 cyl. (2 650 cm³) : mêmes cylindres que le 10CV (Wikipedia « Citroën Rosalie »)
+    ("Citroën", "CIT-ROS-1.8-36ch"): (75.0, 100.0),
+    ("Citroën", "CIT-ROS-L6-2.65-56ch"): (75.0, 100.0),
+    # Lot 239 – Opel 1,5 l OHV (1 488 cm³) : 80 × 74 (alt-opel.eu, fiche Rekord P2 1,5 ;
+    #           même moteur 1 488 cm³ que l'Olympia 1,5 – rattachement moins direct pour les versions anciennes)
+    ("Opel", "OPEL-1.5-36ch"): (80.0, 74.0),
+    ("Opel", "OPEL-1.5-37ch"): (80.0, 74.0),
+    ("Opel", "OPEL-1.5-40ch"): (80.0, 74.0),
+    ("Opel", "OPEL-1.5-45ch"): (80.0, 74.0),
+    # Lot 240 – Fiat 124 1,4 (1 438 cm³) : 80 × 71,5 (Wikipedia « Fiat 124 series engine » : alésage 80, course 71,5 de la série)
+    ("Fiat", "FIAT-1.4-65ch"): (80.0, 71.5),
+    ("Fiat", "FIAT-1.4-72ch"): (80.0, 71.5),
+    # Lot 241 – Vauxhall 4 cyl. « short-stroke » 1 508 cm³ (Wyvern EIX, Victor F/FB, VX4/90 FB) : 79,37 × 76,2
+    #           (Motor Sport 1962, Unique Cars and Parts, motorheritage.org.au)
+    ("Vauxhall", "VX-L4-1.5-41ch"): (79.37, 76.2),
+    ("Vauxhall", "VX-L4-1.5-56ch"): (79.37, 76.2),
+    ("Vauxhall", "VX-L4-1.5-57ch"): (79.37, 76.2),
+    ("Vauxhall", "VX-L4-1.5-72ch"): (79.37, 76.2),
+    # Lot 242 – Vauxhall FB30 1 594 cm³ : alésage 81,6 (Motor Sport 1963), course 76,2 conservée
+    ("Vauxhall", "VX-L4-1.6-60ch"): (81.6, 76.2),
+    ("Vauxhall", "VX-L4-1.6-86ch"): (81.6, 76.2),
+    # Lot 243 – Vauxhall 6 cyl. « short-stroke » 2 262 cm³ (Velox EIPV, Cresta) : 79,37 × 76,2 (motorheritage.org.au)
+    ("Vauxhall", "VX-L6-2.3-65ch"): (79.37, 76.2),
+    ("Vauxhall", "VX-L6-2.3-84ch"): (79.37, 76.2),
+    # Lot 244 – Vauxhall 10-4 (1 203 cm³) : 63,5 × 95 (Wikipedia 12-4, amazingclassiccars)
+    ("Vauxhall", "VX-L4-1.2-32ch"): (63.5, 95.0),
+    # Lot 245 – Vauxhall Light Six ASY 1 530 cm³ : 57 × 100 ; ASX/14-6 1 781 cm³ : 61,5 × 100 (Wikipedia « Vauxhall Light Six »)
+    ("Vauxhall", "VX-L6-1.5-42ch"): (57.0, 100.0),
+    ("Vauxhall", "VX-L6-1.8-49ch"): (61.5, 100.0),
+    # Lot 246 – Vauxhall Cadet (2 048 cm³) : 67,5 × 95,25 (Wikipedia « Vauxhall Cadet »)
+    ("Vauxhall", "VX-L6-2.0-49ch"): (67.5, 95.25),
+    # Lot 247 – BL S-series 1,6 (1 598 cm³) : 76,2 × 87,6 (auto-data, cararac)
+    ("British Leyland", "BL-S-1.6-86ch"): (76.2, 87.6),
+    ("British Leyland", "BL-S-1.6-104ch"): (76.2, 87.6),
+    # Lot 248 – Crosley CoBra / CIBA (724 cm³) : 2,5 × 2,25 in (Mac's Motor City Garage, Crosley Auto Club)
+    ("Crosley", "CROSLEY-CIBA-0.7-27ch"): (63.5, 57.15),
+    ("Crosley", "CROSLEY-COBRA-0.7-27ch"): (63.5, 57.15),
+    # Lot 249 – Borgward Hansa 1500 (1 498 cm³) : 72 × 92 (motor-car.net)
+    ("Borgward", "BORGWARD-1.5-48ch"): (72.0, 92.0),
+    # Lot 250 – Willys Whippet Four (134,2 ci) : 3 1/8 × 4 3/8 in (Mac's Motor City Garage, Wikipedia Go Devil)
+    ("Willys", "WHIPPET-L4-2.2-30ch"): (79.375, 111.125),
+    # Lot 252 – Rockne 6 (189,8 ci) : 3 1/8 × 4 1/8 in (Studebaker Drivers Club, forum – source moins formelle)
+    ("Studebaker", "ROCKNE-L6-3.1-67ch"): (79.375, 104.775),
+    # Lot 253 – Packard Single Eight (357,8 ci, 5 863 cm³) : 85,7 × 127 (Packard Eight, classiccars wiki ; conceptcarz)
+    ("Packard", "PACKARD-L8-5.9-86ch"): (85.725, 127.0),
+    # Lot 254 – Hanomag (de.wikipedia) : Rekord Typ 15 1 504 cm³ 71 × 95 ; Diesel D 19 1 910 cm³ 80 × 95 ;
+    #           Sturm 2 252 cm³ 71 × 95 ; Garant/Kurier Typ 11 1 097 cm³ 63 × 88
+    ("Hanomag", "HANOMAG-L4-1.5-32ch"): (71.0, 95.0),
+    ("Hanomag", "HANOMAG-D19-1.9-35ch"): (80.0, 95.0),
+    ("Hanomag", "HANOMAG-L6-2.3-50ch"): (71.0, 95.0),
+    ("Hanomag", "HANOMAG-L4-1.1-23ch"): (63.0, 88.0),
+    # Lot 255 – Tatra 87 V8 (2 969 cm³, 75 ch) : 75 × 84 ; Tatra 57 (1 155 cm³) : 70 × 75 (de.wikipedia)
+    ("Tatra", "TATRA-V8-3.0-75ch"): (75.0, 84.0),
+    ("Tatra", "TATRA-B4-1.2-18ch"): (70.0, 75.0),
+    ("Tatra", "TATRA-B4-1.2-20ch"): (70.0, 75.0),
+    # Lot 256 – SAIC 15S4C (1 498 cm³) : 75 × 84,8 (carsart, thecarspec – MG3 1.5 VTi-Tech)
+    ("SAIC", "SAIC-1.5-106ch"): (75.0, 84.8),
+    ("SAIC", "SAIC-M2-1.5"): (75.0, 84.8),
+    # Lot 257 – Daihatsu CL diesel (993 cm³) : 76 × 73 (Wikipedia C-series, Commercial Motor 1983)
+    ("Daihatsu", "CL-1.0TD-46ch"): (76.0, 73.0),
+    ("Daihatsu", "DAIHATSU-CL-1.0D-37ch"): (76.0, 73.0),
+    # Lot 258 – Subaru EN07 (658 cm³) : 56 × 66,8 (Wikipedia « Subaru EN engine »)
+    ("Subaru", "EN07-0.66SC-64ch"): (56.0, 66.8),
+    # Lot 259 – Suzuki 2T FB/L50 (359 cm³, 2 cyl.) et T5/LJ50 (539 cm³, 3 cyl.) : 61 × 61,5 (liste des moteurs Suzuki)
+    ("Suzuki", "SZ-2T-0.36-25ch"): (61.0, 61.5),
+    ("Suzuki", "SZ-2T-0.55-33ch"): (61.0, 61.5),
+    # Lot 260 – Amilcar CC (903 cm³) : 55 × 95 (Motor Sport 1947, Unique Cars and Parts) ;
+    #           CGS / CGSS (1 074 cm³) : 60 × 95 (Motor Sport 1947, conceptcarz, museo Nicolis) ;
+    #           C6 (1 094 cm³, 6 cyl.) : 56 × 74 (goldenera.fi)
+    ("Amilcar", "AMILCAR-0.9-18ch"): (55.0, 95.0),
+    ("Amilcar", "AMILCAR-1.1-30ch"): (60.0, 95.0),
+    ("Amilcar", "AMILCAR-1.1-35ch"): (60.0, 95.0),
+    ("Amilcar", "AMILCAR-1.1-L6C-83ch"): (56.0, 74.0),
+    # Lot 261 – Delage DI (2 121 cm³) : 75 × 120 (Wikipedia « Delage »)
+    ("Delage", "DELAGE-2.1-30ch"): (75.0, 120.0),
+    ("Delage", "DELAGE-2.1-38ch"): (75.0, 120.0),
+    # Lot 262 – Salmson AL / Grand Sport (1 086 cm³) : 62,2 × 90 (motormarques.com)
+    ("Salmson", "SALMSON-AL-1.1-18ch"): (62.2, 90.0),
+    ("Salmson", "SALMSON-DOHC-1.1-33ch"): (62.2, 90.0),
+    # Lot 263 – BMW 3/20 AM (782 cm³) : 56 × 80 (Wikipedia « BMW 3/20 » : course 80 ; « BMW 319 » : alésage 56 → 58) ;
+    #           BMW 309 (845 cm³) : 58 × 80 (Wikipedia « BMW 319 », BMW Group Classic 845 cm³)
+    ("BMW", "BMW-0.8-20ch"): (56.0, 80.0),
+    ("BMW", "BMW-0.85-22ch"): (58.0, 80.0),
+    # Lot 264 – Audi Typ K 14/50 (3 560 cm³) : 90 × 140 ; Typ M 18/70 (4 655 cm³) : 90 × 122 (Wikipedia, kfz-tech.de)
+    ("Audi", "AUDI-K-3.6-50ch"): (90.0, 140.0),
+    ("Audi", "AUDI-M-L6-4.7-70ch"): (90.0, 122.0),
+    # Lot 265 – ALFA 20-30 ES Sport (4 250 cm³, 67 ch) : 102 × 130 (Unique Cars and Parts)
+    ("Alfa Romeo", "ALFA-20HP-4.2-67ch"): (102.0, 130.0),
+    # Lot 267 – Essex Four 1919-1923 : 3 3/8 × 5 in = 85,725 × 127 (forum HET Club – source secondaire, à confirmer)
+    ("Hudson", "ESSEX-2.9-56ch"): (85.725, 127.0),
+    # Lot 268 – ALFA 24 HP / 20-30 HP (4 084 cm³ réels, référentiel « 4.2 ») : 100 × 130 (Museo Storico Alfa Romeo, Wikipedia « ALFA 24 HP »)
+    ("Alfa Romeo", "ALFA-20HP-4.2-49ch"): (100.0, 130.0),
+    # Lot 269 – Alfa Romeo RL Normale (2 916 cm³ réels, « 3 litres ») : 75 × 110 (Stellantis Heritage : Sport alésage 76 au lieu de 75, course 110 ; carbaze)
+    ("Alfa Romeo", "AR-RL-L6-3.0-56ch"): (75.0, 110.0),
+    # Lot 270 – Borgward Hansa 1800 (1 758 cm³, 60 ch) : 78 × 92 (motor-car.net : alésage porté à 78 mm, course 92 inchangée)
+    ("Borgward", "BORGWARD-1.8-60ch"): (78.0, 92.0),
+    # Lot 271 – Hansa 1800 Diesel (1 758 cm³, 42 ch) : 78 × 92 — même cylindrée que l'essence, cote non publiée explicitement (à confirmer)
+    ("Borgward", "BORGWARD-1.8D-42ch"): (78.0, 92.0),
+    # Lot 272 – Hyundai Smartstream G1.6 T-GDi (1 598 cm³, i20 N / i30 N) : 75,6 × 89 (Kia owner's manual, Wikipedia « Hyundai Smartstream engine »)
+    ("Hyundai_N", "G4LP 1.6 T-GDI"): (75.6, 89.0),
+    # Lot 273 – Mercedes M176 4.0 V8 biturbo (3 982 cm³, S 560 / Maybach) : 83 × 92 (Wikipedia, Auto Bild, australiancar.reviews)
+    ("Maybach", "S560-Maybach-4.0-V8-TT"): (83.0, 92.0),
+    # Lot 274 – Great Wall GW4D20 2.0 diesel (1 996 cm³) : 83,1 × 92 (mymotorlist, manuel GW4D20 todomecanica)
+    ("Great Wall", "GW4D20-2.0D-143ch"): (83.1, 92.0),
+    # Lot 275 – Great Wall GW4C20 2.0 GDIT (1 967 cm³) : 82,5 × 92 (avtotachki, carsart Poer 2.0 GDIT)
+    ("Haval", "GW4C20S 2.0T Sport"): (82.5, 92.0),
+    # Lot 276 – FAW Hongqi CA4GC18TD 1.8T (1 796 cm³) : 82,5 × 84,1 (automoli Hongqi H5 CA4GC18TD-11 ; une autre fiche donne 84 × 90,
+    #           incompatible avec 1 796 cm³ — à confirmer)
+    ("Hongqi", "CA4GC18TD-32"): (82.5, 84.1),
+    # Lot 277 – GM Small Gasoline Engine L3A 1.5 (1 490 cm³, Volt II) : 74 × 86,6 (Wikipedia « GM small gasoline engine », mymotorlist)
+    ("Chevrolet", "VOLTEC-1.5-151ch"): (74.0, 86.6),
+    # Lot 278 – Chery ACTECO SQRE4G16 1.6 (1 598 cm³, 126 ch) : 77 × 85,8 (fiche fabricant ACTECO E4G16C ; auto-data F4J16)
+    ("Chery", "ACTECO_1.6L"): (77.0, 85.8),
+    # Lot 279 – Geely JLE-4G18TDB 1.8T (1 799 cm³) : 82,5 × 84,2 — cote publiée pour la 1re génération JLE-4G18TD (mymotorlist),
+    #           la TDB étant sa 2e génération de même cylindrée (à confirmer)
+    ("Geely", "JLE-4G18TDB"): (82.5, 84.2),
+    # Lot 280 – Lincoln KB V12 L-head 447,9 ci (7,3 l, 150 ch) : course 4,5 in = 114,3 ; alésage publié arrondi « 3,3 in » (conceptcarz) —
+    #           3 1/4 in = 82,55 retenu car seul cohérent avec 447,9 ci (à confirmer)
+    ("Lincoln", "LINCOLN-V12-7.3-152ch"): (82.55, 114.3),
+    # Lot 281 – Fiat/Lancia Twin Cam 1,3 l (1 297 cm³, Lancia Beta 1300) : 76 × 71,5 (Wikipedia « Fiat Twin Cam engine », motor-car.net)
+    ("Lancia", "FTC-1.3-75ch"): (76.0, 71.5),
+    ("Lancia", "FTC-1.3-78ch"): (76.0, 71.5),
+    ("Lancia", "FTC-1.3-82ch"): (76.0, 71.5),
+    # Lot 282 – Tata 3.0 DICOR / 4SP TC (2 956 cm³) : 97 × 100 (homologation Tata Motors aggregate.tatamotors.com, 4SP TC73)
+    ("Tata", "TATA-DICOR-3.0-85ch"): (97.0, 100.0),
+    ("Tata", "TATA-DICOR-3.0-116ch"): (97.0, 100.0),
+    # Lot 283 – Fiat 1.3 Multijet « Quadrajet » (1 248 cm³, Tata Indica Vista) : 69,6 × 82 (Wikipedia « Fiat JTD engine », carbaze)
+    ("Tata", "Vista-1.3D"): (69.6, 82.0),
+    # Lot 284 – Tata 1.4 DICOR (1 396 cm³) : bloc 475 de l'Indica, 75 × 79,5 (auto-data Indica 1.4 D ; forum Team-BHP « même bloc 475 ») — à confirmer
+    ("Tata", "TATA-DICOR-1.4-70ch"): (75.0, 79.5),
+    # Lot 285 – Mahindra 2.5 diesel NEF (2 498 cm³, Pik-Up) : 94 × 90 (carexpert.com.au) ; Bolero 2.5 / m2DiCR rattachés à la même famille 2.5 — à confirmer
+    ("Mahindra", "Bolero-2.5-TDI"): (94.0, 90.0),
+    ("Mahindra", "MAH-M2DICR-2.5D-63ch"): (94.0, 90.0),
+    # Lot 286 – Land Rover 3.0 TDV6 306DT (2 993 cm³, 245 ch) : 84 × 90 (ultimatespecs, cars-data, avtotachki)
+    ("Range Rover", "RangeRover-3.0-TDI"): (84.0, 90.0),
+    # Lot 287 – GM SGE LV7 1.4 (1 399 cm³, VinFast Fadil) : 74 × 81,3 (Wikipedia « VinFast Fadil » : moteur LV7 ; « GM small gasoline engine »)
+    ("VinFast", "VinFast-Fadil-1.4"): (74.0, 81.3),
+    # Lot 288 – SGMW L2B / LAR 1.5 (1 485 cm³) : 74,7 × 84,7 (mymotorlist L2B, drom.ru LAR Wuling Hongguang)
+    ("SGMW", "SGMW-L2B-1.5-107ch"): (74.7, 84.7),
+    ("Wuling", "Wuling-Hongguang-1.5"): (74.7, 84.7),
+    # Lot 289 – SGMW LL5 1.5T (1 451 cm³, Wuling Hongguang S3) : 73,8 × 84,7 (tableau des moteurs SGM(W), mjs.home.xs4all.nl)
+    ("Wuling", "Wuling-Hongguang-S-1.5T"): (73.8, 84.7),
+    # Lot 290 – Holden Starfire 1.9 (1 892 cm³) : 6 cyl. 173 ci (3,5 × 3 in) amputé de deux cylindres → 88,9 × 76,2
+    #           (Wikipedia « Holden straight-six motor » ; Unique Cars and Parts, table HK–WB) ; une fiche Torana UC indique 93 × 69,8 — à confirmer
+    ("Holden", "HOLDEN-STARFIRE-1.9-78ch"): (88.9, 76.2),
 }
 
 
@@ -3520,3 +3713,61 @@ def cotes_pour(motoriste, code, cylindree_l, cylindres, carburant=""):
         if ecart <= max(60, cible * 0.025) and (meilleure is None or ecart < meilleure[0]):
             meilleure = (ecart, (d, c, None, famille))
     return meilleure[1] if meilleure else None
+
+
+# ---------------------------------------------------------------------------
+# Hors périmètre : moteurs pour lesquels aucune cote constructeur n'est publiée de façon fiable.
+# Ils ne reçoivent AUCUNE valeur (rien n'est inventé) ; ils sont seulement exclus du décompte
+# « cotes manquantes » pour que celui-ci ne mesure que les moteurs de série documentables.
+# Un moteur présent dans COTES reste toujours couvert, même s'il correspond à un critère ci-dessous.
+# ---------------------------------------------------------------------------
+# « 8C » seul désigne aussi l'Alfa Romeo 8C (8 cylindres) : le 8C rotatif Mazda est codé « R-8C-… »
+_HP_ROTATIF = re.compile(r"ROTARY|RENESIS|KKM|(^|-)R?(10A|12A|13A|13B|20B|26B)(-|$)|(^|-)R-8C(-|$)")
+_HP_COURSE = re.compile(
+    r"(^|-)(F1|NASCAR|WRC|DTM|GT3|GT4|GT500|GTE|GT1|LMP\d?|LMH|DPI|TCR|WTCC|BTCC|STW|INDY|CANAM|"
+    r"RALLY1?|R5|R4|R2|S1600|S2000|KIT|COURSE|DAKAR|RAID|PISTES|ITC|G5|LC1|LC2|SPEED8|AMR1|VULCAN|"
+    r"S7R|PP|GA|DKR|RA|RA302E|NGTC|XP20|HYPERCAR|LM|GT)(-|$)|^R-"
+)
+_HP_PREPARATEURS = {
+    "cosworth", "judd", "hwa", "dallara", "menard", "mountune", "powertec", "ruf", "9ff",
+    "brabus", "gemballa", "callaway", "peugeot sport", "citroën racing",
+    # motoristes / constructeurs de compétition et hypercars confidentielles (cotes non publiées)
+    "offenhauser", "gibson", "zytek", "aer", "osella", "gordini", "brabham", "radical", "ginetta",
+    "koenigsegg", "ssc", "hennessey", "rezvani", "mazzanti", "spania gta", "czinger", "vector", "saleen",
+}
+# Prototypes Le Mans / IMSA / F1 nommés sans les mots-clés génériques ci-dessus
+_HP_PROTOTYPES = re.compile(
+    r"^(AUDI-R(8|10|15|18)-|ACURA-AR\d|VRX30A|TOY-R(36V|V10|VX)|LEXUS-RI4A|GENESIS-V8-3\.2TT|LAMBO-V8-3\.8TT-HYB|"
+    r"CAD-V8-5\.5-HYB|CAD-NORTHSTAR-4\.0TT|CHV-C6R|BMW-P(48|58|63|65)-|ALP-V6-|ALP-V8-3\.0|ALP-GIBSON|"
+    r"9X8|MHP8|BDT-E|CAT-FORD|FORD-CJ-|ROUSH-|AMG-ONE|PAGANI-M297-6\.0-R|LOTEC-|LOTUS-XHYBRID|"
+    r"V6-3\.0TT-33|COSWORTH-|OLDS-V8-4\.4-300|BRABHAM-|JUDD-|MG-V64V-3\.0-RALLYE|CIT-DS-2\.2-RALLYE|"
+    r"MZ-MX5CUP|SUZUKI-1\.3-(175|185|230)ch|VAZ-SAMARA-T3|353-SPORT|ROVER-V8-4\.5-TUSCAN|ROVER-TURBINE|"
+    r"DUESENBERG-L8-1\.5C|FIAT-805-L8-2\.0C|AAC-L8-1\.5|BALLOT-2\.0-DOHC|BALLOT-L8-(3\.0|4\.9)|"
+    r"RENAULT-C1J-1\.4T-B|AUDI-RSQ|ALP-CLEON-1\.8-G4|ALP-GORDINI-1\.0)"
+)
+HORS_PERIMETRE_LIBELLES = {
+    "rotatif": "moteur rotatif (Wankel) : pas d'alésage × course",
+    "preparateur": "préparateur / motoriste de compétition : cotes non publiées",
+    "course": "moteur de compétition ou prototype : cotes non publiées",
+    "ancien": "moteur ancien (< 10 ch/l, avant ~1920) : cotes rarement documentées",
+}
+
+
+def hors_perimetre(motoriste, code, cylindree_l=None, cylindres=None, carburant="", puissance_ch=None):
+    """Code de la raison d'exclusion (clé de HORS_PERIMETRE_LIBELLES) ou None."""
+    texte = (code or "").upper().replace("_", "-")
+    if _HP_ROTATIF.search(texte):
+        # Wankel à cotes de référence connues (R, e, b : data/wankel.py) : couvert, pas hors périmètre
+        from .wankel import wankel_pour
+        return None if wankel_pour(motoriste, code) else "rotatif"
+    if (motoriste or "").strip().casefold() in _HP_PREPARATEURS:
+        return "preparateur"
+    if _HP_COURSE.search(texte) or _HP_PROTOTYPES.search(texte):
+        return "course"
+    carb = (carburant or "")[:3].upper()
+    try:
+        if carb == "ESS" and cylindree_l and puissance_ch and float(puissance_ch) / float(cylindree_l) < 10:
+            return "ancien"
+    except (TypeError, ValueError, ZeroDivisionError):
+        pass
+    return None

@@ -43,6 +43,29 @@ def contexte_pdf(m):
     cylindres = list(m.cylindres.all())
     manetons = list(m.manetons.all())
     tourillons = list(m.tourillons.all())
+    rotors = list(m.rotors.all())
+
+    # Moteur rotatif (Wankel)
+    lignes_rotors = []
+    for r in rotors:
+        smin, smax = t["stator_largeur_min"], t["stator_largeur_max"]
+        lignes_rotors.append({
+            "numero": r.numero, "remarque": r.remarque,
+            "stator": [_c(getattr(r, f"stator_largeur_{i}"), smin, smax) for i in (1, 2, 3, 4)],
+            "ecart": _c(r.stator_largeur_ecart, None, t["stator_largeur_ecart_max"]),
+            "trochoide": _c(r.trochoide_usure, None, t["trochoide_usure_max"]),
+            "flasques": [_c(r.flasque_avant_usure, None, t["flasque_usure_max"]),
+                         _c(r.flasque_arriere_usure, None, t["flasque_usure_max"]),
+                         _c(r.flasque_planeite, None, t["flasque_planeite_max"])],
+            "rotor": _c(r.rotor_largeur),
+            "jeu_lateral": _c(r.jeu_lateral, t["jeu_lateral_rotor_min"], t["jeu_lateral_rotor_max"]),
+            "apex": [_c(getattr(r, f"apex_{i}_hauteur"), t["apex_hauteur_min"], None) for i in (1, 2, 3)],
+            "jeux": [_c(r.apex_gorge_jeu, None, t["jeu_apex_gorge_max"]),
+                     _c(r.apex_longueur_jeu, None, t["jeu_apex_longueur_max"]),
+                     _c(r.segment_lateral_gorge_jeu, None, t["jeu_segment_lateral_gorge_max"]),
+                     _c(r.segment_lateral_coin_jeu, None, t["jeu_segment_lateral_coin_max"]),
+                     _c(r.segment_coin_jeu, None, t["jeu_segment_coin_max"])],
+        })
 
     lignes_cyl = []
     for c in cylindres:
@@ -78,18 +101,27 @@ def contexte_pdf(m):
                         t["jeu_piston_min"], t["jeu_piston_max"])
     if g:
         graphiques.append({"titre": _("Jeu piston / chemise"), "g": g})
-    for qs, k, titre, lib in ((manetons, "maneton", _("Diamètre des manetons"), _("Man. %(n)s")),
-                              (tourillons, "tourillon", _("Diamètre des tourillons"), _("Tour. %(n)s"))):
+    g = graphique_cotes([(_("Rotor %(n)s") % {"n": r.numero}, r.stator_valeurs) for r in rotors],
+                        t["stator_largeur_min"], t["stator_largeur_max"], m.wankel_largeur)
+    if g:
+        graphiques.append({"titre": _("Largeur des stators (4 mesures par rotor)"), "g": g})
+    rot = m.est_rotatif
+    for qs, k, titre, lib in ((manetons, "maneton", _("Diamètre des portées de rotor") if rot else _("Diamètre des manetons"),
+                               _("Rotor %(n)s") if rot else _("Man. %(n)s")),
+                              (tourillons, "tourillon", _("Diamètre des paliers principaux") if rot else _("Diamètre des tourillons"),
+                               _("Pal. %(n)s") if rot else _("Tour. %(n)s"))):
         g = graphique_cotes([(lib % {"n": p.numero}, p.valeurs) for p in qs],
                             t[f"{k}_diametre_min"], t[f"{k}_diametre_max"])
         if g:
             graphiques.append({"titre": titre, "g": g})
 
     hors = m.synthese()
-    nb_controles = sum(len(x.controles()) for x in cylindres + manetons + tourillons)
-    nb_tol = sum(1 for x in cylindres + manetons + tourillons for ctl in x.controles() if ctl["statut"] is not None)
+    elements = cylindres + manetons + tourillons + rotors
+    nb_controles = sum(len(x.controles()) for x in elements)
+    nb_tol = sum(1 for x in elements for ctl in x.controles() if ctl["statut"] is not None)
     return {
         "lignes_cyl": lignes_cyl,
+        "lignes_rotors": lignes_rotors,
         "lignes_manetons": _paliers(manetons, t, "maneton"),
         "lignes_tourillons": _paliers(tourillons, t, "tourillon"),
         "graphiques": graphiques,

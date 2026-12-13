@@ -85,6 +85,14 @@ class MoteurVoiture(models.Model):
                                      verbose_name=_("Alésage (mm)"))
     course_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
                                     verbose_name=_("Course (mm)"))
+    # Moteur rotatif (Wankel) : pas d'alésage × course mais une trochoïde (data/wankel.py) ;
+    # le nombre de cylindres est alors le nombre de rotors. Cylindrée = 3·√3 · e · b · R × rotors.
+    rayon_generateur_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
+                                              verbose_name=_("Wankel : rayon générateur R (mm)"))
+    excentricite_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
+                                          verbose_name=_("Wankel : excentricité e (mm)"))
+    largeur_rotor_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
+                                           verbose_name=_("Wankel : largeur du rotor b (mm)"))
     taux_compression = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
                                            verbose_name=_("Taux de compression"),
                                            help_text=_("Exemple : 10,5 pour 10,5:1"))
@@ -123,6 +131,17 @@ class MoteurVoiture(models.Model):
 
     def __str__(self):
         return f"Moteur {self.motoriste} - {self.cylindree_l}L - {self.type_moteur} - {self.puissance_ch} ch"
+
+    @property
+    def est_rotatif(self):
+        return self.architecture == ArchitectureMoteur.ROTATIF or self.type_moteur == "WANKEL"
+
+    @property
+    def cylindree_wankel_cm3(self):
+        """3·√3 · e · b · R × rotors (convention constructeur), si la trochoïde est renseignée."""
+        from .data.wankel import cylindree_wankel_cm3
+        return cylindree_wankel_cm3(self.rayon_generateur_mm, self.excentricite_mm, self.largeur_rotor_mm,
+                                    self.nombre_cylindres)
 
     @property
     def a_courroie(self):
@@ -167,6 +186,7 @@ class MoteurVoiture(models.Model):
                     "puissance_tr_min", "couple_nm", "couple_tr_min",
                     "qualite_huile", "quantite_huile_l", "intervalle_km_entretien",
                     "alesage_mm", "course_mm", "taux_compression",
+                    "rayon_generateur_mm", "excentricite_mm", "largeur_rotor_mm",
                     "remplacement_courroie_km", "remplacement_courroie_ans",
                 ]
 
@@ -234,6 +254,21 @@ class ToleranceMoteur(models.Model):
     tol_pied_bielle_ovalisation_max = _cote(_("Pied de bielle : ovalisation maxi"))
     tol_jeu_pied_bielle_min = _cote(_("Jeu axe / pied de bielle mini"))
     tol_jeu_pied_bielle_max = _cote(_("Jeu axe / pied de bielle maxi"))
+    # Moteur rotatif (Wankel)
+    tol_stator_largeur_min = _cote(_("Stator : largeur mini"))
+    tol_stator_largeur_max = _cote(_("Stator : largeur maxi"))
+    tol_stator_largeur_ecart_max = _cote(_("Stator : écart de largeur maxi"))
+    tol_trochoide_usure_max = _cote(_("Trochoïde : usure maxi"))
+    tol_flasque_usure_max = _cote(_("Flasques : usure maxi"))
+    tol_flasque_planeite_max = _cote(_("Flasques : défaut de planéité maxi"))
+    tol_jeu_lateral_rotor_min = _cote(_("Jeu latéral rotor / flasques mini"))
+    tol_jeu_lateral_rotor_max = _cote(_("Jeu latéral rotor / flasques maxi"))
+    tol_apex_hauteur_min = _cote(_("Segment d'apex : hauteur mini"))
+    tol_jeu_apex_gorge_max = _cote(_("Segment d'apex : jeu dans la gorge maxi"))
+    tol_jeu_apex_longueur_max = _cote(_("Segment d'apex : jeu en longueur maxi"))
+    tol_jeu_segment_lateral_gorge_max = _cote(_("Segment latéral : jeu dans la gorge maxi"))
+    tol_jeu_segment_lateral_coin_max = _cote(_("Segment latéral / segment de coin : jeu maxi"))
+    tol_jeu_segment_coin_max = _cote(_("Segment de coin : jeu dans son logement maxi"))
     volume_chambre_nominal_cm3 = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True,
                                  verbose_name=_("Volume de la chambre de combustion constructeur (cm³)"))
     volume_complementaire_cm3 = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True,

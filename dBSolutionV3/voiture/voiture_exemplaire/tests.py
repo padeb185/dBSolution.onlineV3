@@ -200,3 +200,29 @@ class EntretienTemoinTests(_SimpleTestCase):
             self.assertEqual(ex.alerte_entretien["temoin"], date(2026, 12, 1))
             ex.kilometres_entretien = 15000                      # intervalle kilométrique : comportement inchangé
             self.assertIsNotNone(ex.alerte_entretien)
+
+
+class PlaquesUsaTests(_SimpleTestCase):
+    """Plaques US : plaque standard actuelle (légendes, couleurs, décor) et comté imprimé."""
+
+    def test_californie(self):
+        from .plaques_usa import style_plaque_usa
+        st = style_plaque_usa("CA")
+        self.assertEqual(st["bas"], "dmv.ca.gov")          # pas de devise : le site du DMV
+        self.assertEqual(st["police"], "script")             # « California » rouge manuscrit
+        self.assertEqual(st["couleur_nom"], "#C8102E")
+
+    def test_comte_remplace_la_devise(self):
+        from .plaques_usa import style_plaque_usa
+        self.assertEqual(style_plaque_usa("GA", "Fulton County")["bas"], "FULTON COUNTY")
+        self.assertEqual(style_plaque_usa("GA")["bas"], "Peach State")
+        self.assertEqual(style_plaque_usa("CA", "Los Angeles County")["bas"], "dmv.ca.gov")  # pas de comté en Californie
+
+    def test_designs_et_territoires(self):
+        from .plaques_usa import DESIGNS, ETATS, comtes, style_plaque_usa
+        self.assertTrue(set(DESIGNS) <= set(ETATS))
+        for code in ("GU", "VI", "AS", "MP"):
+            self.assertTrue(comtes(code), code)
+        self.assertIn("linear-gradient", style_plaque_usa("AZ")["degrade_css"])
+        self.assertEqual(style_plaque_usa("DC")["nom"], "Washington, DC")
+        self.assertEqual(style_plaque_usa("ID")["haut"], "Scenic Idaho")

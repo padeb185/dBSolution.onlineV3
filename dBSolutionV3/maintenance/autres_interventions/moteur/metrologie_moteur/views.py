@@ -24,7 +24,8 @@ from utils.securite import q_intervention_tenant
 from voiture.voiture_exemplaire.models import VoitureExemplaire
 
 from ..moteur_lie import moteur_actuel
-from .forms import MesureCylindreFormSet, MesureManetonFormSet, MesureTourillonFormSet, MetrologieMoteurForm
+from .forms import (MesureCylindreFormSet, MesureManetonFormSet, MesureRotorFormSet, MesureTourillonFormSet,
+                    MetrologieMoteurForm)
 from .models import ArchitectureMoteur, MetrologieMoteur, cylindres_du_maneton
 
 ROLES_AUTORISES = ["mecanicien", "apprenti", "apprentis", "magasinier", "chef_mecanicien", "chef_atelier", "direction"]
@@ -48,7 +49,12 @@ def _sections(form):
         "kilometrage": champs("kilometres_chassis", "kilometrage_metrologie", "kilometrage_variation"),
         "moteur": champs("architecture", "nombre_cylindres", "nombre_manetons", "nombre_tourillons",
                          "alesage_nominal", "course_nominale", "cylindree_constructeur_cm3"),
-        "cylindree": champs("alesage_mesure", "course_mesuree", "cylindree_cm3"),
+        "cylindree": champs("alesage_mesure", "course_mesuree"),
+        "cylindree_totale": champs("cylindree_cm3"),
+        "wankel": champs("wankel_rayon_generateur", "wankel_excentricite", "wankel_largeur", "wankel_equidistante"),
+        "tol_wankel": prefixe("tol_stator_") + prefixe("tol_trochoide_") + prefixe("tol_flasque_")
+                      + prefixe("tol_jeu_lateral_rotor_") + prefixe("tol_apex_") + prefixe("tol_jeu_apex_")
+                      + prefixe("tol_jeu_segment_lateral_") + prefixe("tol_jeu_segment_coin_"),
         "chambre": champs("volume_chambre_nominal_cm3", "volume_complementaire_cm3", "taux_compression_constructeur"),
         "tol_chemise": prefixe("tol_chemise_") + prefixe("tol_jeu_piston_"),
         "tol_segments": prefixe("tol_segment_"),
@@ -82,7 +88,7 @@ def _enregistrer_tolerances_constructeur(request, form, obj, exemplaire):
             "moteur": ref, "n": modifies})
 
 
-def _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrologie=None, moteur=None,
+def _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs, exemplaire, metrologie=None, moteur=None,
               tolerances_sources=None):
     return {
         "moteur": moteur,
@@ -92,6 +98,7 @@ def _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrol
         "cylindres_fs": cylindres_fs,
         "manetons_fs": manetons_fs,
         "tourillons_fs": tourillons_fs,
+        "rotors_fs": rotors_fs,
         "exemplaire": exemplaire,
         "immatriculation": exemplaire.immatriculation if exemplaire else "",
         "metrologie": metrologie,
@@ -107,13 +114,15 @@ def _formset_initial(formset_class, nombre, prefix, initial=None):
                    initial=initial or [{"numero": i} for i in range(1, nombre + 1)])
 
 
-def _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs):
+def _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs):
     cylindres_fs.instance = obj
     cylindres_fs.save()
     manetons_fs.instance = obj
     manetons_fs.save()
     tourillons_fs.instance = obj
     tourillons_fs.save()
+    rotors_fs.instance = obj
+    rotors_fs.save()
     obj.finaliser()
 
 
@@ -160,8 +169,10 @@ def metrologie_form_view(request, exemplaire_id):
         cylindres_fs = MesureCylindreFormSet(request.POST, instance=MetrologieMoteur(), prefix="cyl")
         manetons_fs = MesureManetonFormSet(request.POST, instance=MetrologieMoteur(), prefix="man")
         tourillons_fs = MesureTourillonFormSet(request.POST, instance=MetrologieMoteur(), prefix="tour")
+        rotors_fs = MesureRotorFormSet(request.POST, instance=MetrologieMoteur(), prefix="rot")
 
-        if form.is_valid() and cylindres_fs.is_valid() and manetons_fs.is_valid() and tourillons_fs.is_valid():
+        if (form.is_valid() and cylindres_fs.is_valid() and manetons_fs.is_valid() and tourillons_fs.is_valid()
+                and rotors_fs.is_valid()):
             try:
                 ancien_km = exemplaire.kilometres_chassis or 0
                 ancien_km_boite = exemplaire.kilometres_boite or 0
@@ -218,7 +229,7 @@ def metrologie_form_view(request, exemplaire_id):
                     obj.assign_technicien(request.user)
                     form.enregistrer_main_oeuvre(obj)
                     obj.save()
-                    _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs)
+                    _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs)
                     _enregistrer_tolerances_constructeur(request, form, obj, exemplaire)
 
                 UserLog.objects.create(
@@ -249,7 +260,9 @@ def metrologie_form_view(request, exemplaire_id):
                                                             "nombre_tourillons", "alesage_nominal", "course_nominale",
                                                             "cylindree_constructeur_cm3", "volume_chambre_nominal_cm3",
                                                             "volume_complementaire_cm3",
-                                                            "taux_compression_constructeur"):
+                                                            "taux_compression_constructeur", "wankel_rayon_generateur",
+                                                            "wankel_excentricite", "wankel_largeur",
+                                                            "wankel_equidistante"):
                     setattr(nouveau, f.name, getattr(precedente, f.name))
         # Le moteur lié est prioritaire : nombre de cylindres (= pistons) et cylindrée (litres → cm³)
         if moteur:
@@ -269,8 +282,20 @@ def metrologie_form_view(request, exemplaire_id):
                 nouveau.course_nominale = moteur.course_mm
             if getattr(moteur, "taux_compression", None):
                 nouveau.taux_compression_constructeur = moteur.taux_compression
+            # Moteur rotatif (Wankel) : trochoïde R / e / b de la fiche moteur, équidistante du référentiel
+            if getattr(moteur, "rayon_generateur_mm", None):
+                nouveau.wankel_rayon_generateur = moteur.rayon_generateur_mm
+                nouveau.wankel_excentricite = moteur.excentricite_mm
+                nouveau.wankel_largeur = moteur.largeur_rotor_mm
+                from voiture.voiture_moteur.data.wankel import dec, wankel_pour
+                ref = wankel_pour(moteur.motoriste, moteur.code_moteur)
+                if ref and ref[3]:
+                    nouveau.wankel_equidistante = dec(ref[3])
+                if nouveau.architecture != ArchitectureMoteur.ROTATIF:
+                    nouveau.architecture = ArchitectureMoteur.ROTATIF
+                    nouveau.nombre_manetons = nouveau.nombre_tourillons = None
             # Une seule cote connue + cylindrée : l'autre est calculée (π/4 × D² × C × n)
-            if nouveau.cylindree_constructeur_cm3 and nouveau.nombre_cylindres and \
+            if nouveau.cylindree_constructeur_cm3 and nouveau.nombre_cylindres and not nouveau.est_rotatif and \
                     bool(nouveau.alesage_nominal) != bool(nouveau.course_nominale):
                 from .models import calcul_cylindree
                 d, c, _v = calcul_cylindree(nouveau.alesage_nominal, nouveau.course_nominale,
@@ -290,8 +315,10 @@ def metrologie_form_view(request, exemplaire_id):
         nb_tour = nouveau.nombre_tourillons = nouveau.nombre_tourillons or nb_tour
 
         form = MetrologieMoteurForm(instance=nouveau, user=request.user, exemplaire=exemplaire)
-        # Une ligne par cylindre, par maneton et par tourillon
-        cylindres_fs = _formset_initial(MesureCylindreFormSet, n, "cyl")
+        # Une ligne par cylindre, par maneton et par tourillon ; en rotatif, une ligne par rotor (pas de cylindre)
+        rotatif = nouveau.est_rotatif
+        cylindres_fs = _formset_initial(MesureCylindreFormSet, 0 if rotatif else n, "cyl")
+        rotors_fs = _formset_initial(MesureRotorFormSet, n if rotatif else 0, "rot")
         manetons_fs = _formset_initial(MesureManetonFormSet, nb_man, "man", initial=[
             {"numero": i, "cylindres": cylindres_du_maneton(nouveau.architecture, n, i)} for i in range(1, nb_man + 1)
         ])
@@ -302,7 +329,7 @@ def metrologie_form_view(request, exemplaire_id):
         moteur = moteur_actuel(exemplaire)
         tolerances_sources = tolerances_moteur(moteur)[1]
     return render(request, "metrologie_moteur/metrologie_form.html",
-                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, moteur=moteur,
+                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs, exemplaire, moteur=moteur,
                             tolerances_sources=tolerances_sources))
 
 
@@ -344,8 +371,10 @@ def modifier_metrologie_view(request, metrologie_id):
         cylindres_fs = MesureCylindreFormSet(request.POST, instance=metrologie, prefix="cyl")
         manetons_fs = MesureManetonFormSet(request.POST, instance=metrologie, prefix="man")
         tourillons_fs = MesureTourillonFormSet(request.POST, instance=metrologie, prefix="tour")
+        rotors_fs = MesureRotorFormSet(request.POST, instance=metrologie, prefix="rot")
 
-        if form.is_valid() and cylindres_fs.is_valid() and manetons_fs.is_valid() and tourillons_fs.is_valid():
+        if (form.is_valid() and cylindres_fs.is_valid() and manetons_fs.is_valid() and tourillons_fs.is_valid()
+                and rotors_fs.is_valid()):
             try:
                 with transaction.atomic():
                     km = form.cleaned_data.get("kilometrage_metrologie")
@@ -368,7 +397,7 @@ def modifier_metrologie_view(request, metrologie_id):
 
                     obj.kilometres_chassis = km_avant
                     obj.save()
-                    _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs)
+                    _enregistrer_lignes(obj, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs)
                     _enregistrer_tolerances_constructeur(request, form, obj, exemplaire)
 
                 UserLog.objects.create(
@@ -388,11 +417,12 @@ def modifier_metrologie_view(request, metrologie_id):
         cylindres_fs = MesureCylindreFormSet(instance=metrologie, prefix="cyl")
         manetons_fs = MesureManetonFormSet(instance=metrologie, prefix="man")
         tourillons_fs = MesureTourillonFormSet(instance=metrologie, prefix="tour")
+        rotors_fs = MesureRotorFormSet(instance=metrologie, prefix="rot")
 
     from voiture.voiture_moteur.tolerances import tolerances_moteur
     moteur = metrologie.moteur_lie or moteur_actuel(exemplaire)
     return render(request, "metrologie_moteur/metrologie_form.html",
-                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, exemplaire, metrologie, moteur=moteur,
+                  _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs, exemplaire, metrologie, moteur=moteur,
                             tolerances_sources=tolerances_moteur(moteur)[1]))
 
 

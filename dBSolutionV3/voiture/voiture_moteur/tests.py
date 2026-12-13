@@ -65,7 +65,9 @@ class CotesExactesTests(_SimpleTestCase):
                   ("Ferrari", "F163_V6_2.9"), ("Ferrari", "F163_V6_2.9_Speciale"), ("Jaguar", "XK-2.4-113ch"), ("Jaguar", "XK-2.4-122ch"),   # 296 : 2 992 cm³ réels
                   ("Volvo", "B5252S-144ch"), ("Volvo", "B5252S-170ch"),
                   ("Mazda", "MZR-1.4-80ch"), ("Mazda", "MZR-1.4-84ch"),
-                  ("Aston Martin", "AM-L6-3.0-COURSE-255ch")}   # DBR1 « 3 litres », 2 922 cm³ réels   # MZR ZJ vendu « 1.4 », 1 348 cm³ réels   # vendu « 2.5 », 2 435 cm³ réels
+                  ("Aston Martin", "AM-L6-3.0-COURSE-255ch"),
+                  ("Alfa Romeo", "ALFA-20HP-4.2-49ch"),   # 24 HP / 20-30 HP : 4 084 cm³ réels, référentiel « 4.2 »
+                  ("Alfa Romeo", "AR-RL-L6-3.0-56ch")}    # RL Normale « 3 litres » : 2 916 cm³ réels   # DBR1 « 3 litres », 2 922 cm³ réels   # MZR ZJ vendu « 1.4 », 1 348 cm³ réels   # vendu « 2.5 », 2 435 cm³ réels
 
     def test_cotes_coherentes(self):
         from .data.cotes import COTES, cotes_pour, cylindree_cm3
@@ -140,3 +142,58 @@ class ToleranceLivreeTests(_SimpleTestCase):
                 self.assertIn(champ, CHAMPS, famille)
                 if champ.endswith("_min"):
                     self.assertLessEqual(v, ref.valeurs.get(champ[:-4] + "_max", v), f"{famille} {champ}")
+
+
+class HorsPerimetreTests(_SimpleTestCase):
+    """Exclusion du décompte : compétition, préparateurs, rotatifs, moteurs anciens — jamais de valeur inventée."""
+
+    def test_classement(self):
+        from .data.cotes import hors_perimetre
+        self.assertEqual(hors_perimetre("Ferrari", "F1-FERRARI-V10-3.0-850ch", 3.0, 10, "ESS", 850), "course")
+        self.assertEqual(hors_perimetre("Skoda", "R-SKODA-1.6-KIT-175ch", 1.6, 4, "ESS", 175), "course")
+        # rotatif sans trochoïde de référence : hors périmètre ; avec (data/wankel.py) : couvert
+        self.assertEqual(hors_perimetre("Mazda", "R-13A-126ch", 1.3, 2, "ESS", 126), "rotatif")
+        self.assertIsNone(hors_perimetre("Mazda", "R-13B-150ch", 1.3, 2, "ESS", 150))
+        self.assertEqual(hors_perimetre("RUF", "RUF-3.6TT-527ch", 3.6, 6, "ESS", 527), "preparateur")
+        self.assertEqual(hors_perimetre("Benz", "BENZ-1C-1.7-3ch", 1.7, 1, "ESS", 3), "ancien")
+
+    def test_moteurs_de_serie_non_exclus(self):
+        from .data.cotes import hors_perimetre
+        self.assertIsNone(hors_perimetre("Maybach", "S560-Maybach-4.0-V8-TT", 4.0, 8, "ESS", 469))
+        self.assertIsNone(hors_perimetre("Renault", "K9K", 1.5, 4, "DSL", 110))
+        self.assertIsNone(hors_perimetre("Tata", "TATA-DICOR-1.4-70ch", 1.4, 4, "DSL", 70))
+        self.assertIsNone(hors_perimetre("Lancia", "Lancia-Appia-1.1", 1.1, 4, "ESS", 48))
+        # « 8C » de l'Alfa Romeo (8 cylindres) : pas un rotatif Mazda 8C
+        self.assertNotEqual(hors_perimetre("Alfa Romeo", "AR-8C-2.9C-180ch", 2.9, 8, "ESS", 180), "rotatif")
+
+
+class WankelTests(_SimpleTestCase):
+    """Moteurs rotatifs : trochoïde R / e / b sourcée, contrôlée par la cylindrée du référentiel."""
+
+    def test_cylindree_13b(self):
+        from .data.wankel import cylindree_wankel_cm3, volume_chambre_cm3
+        self.assertAlmostEqual(volume_chambre_cm3(105, 15, 80), 654.7, places=1)
+        self.assertAlmostEqual(cylindree_wankel_cm3(105, 15, 80, 2), 1309.4, places=1)
+        # NSU KKM 502 : équidistante a = 2 mm → 497,1 cm³ (497,5 annoncés)
+        self.assertAlmostEqual(volume_chambre_cm3(100, 14, 67, 2), 497.1, places=1)
+
+    def test_referentiel_coherent(self):
+        from .data.moteurs import MOTEURS
+        from .data.wankel import cylindree_wankel_cm3, wankel_pour
+        trouves = 0
+        for motoriste, liste in MOTEURS.items():
+            for d in liste:
+                r = wankel_pour(motoriste, d["code_moteur"])
+                if not r:
+                    continue
+                trouves += 1
+                v = cylindree_wankel_cm3(r[0], r[1], r[2], r[4], r[3])
+                cible = d["cylindree_l"] * 1000
+                self.assertLessEqual(abs(v - cible), max(60, cible * 0.025), f"{motoriste} {d['code_moteur']}")
+        self.assertGreaterEqual(trouves, 15)
+
+    def test_wankel_pour(self):
+        from .data.wankel import wankel_pour
+        self.assertEqual(wankel_pour("Mazda", "R-RENESIS-231ch")[:5], (105, 15, 80, 0, 2))
+        self.assertEqual(wankel_pour("Mazda", "R-8C-REV-170ch")[:3], (120, 17.5, 76))
+        self.assertIsNone(wankel_pour("Alfa Romeo", "AR-8C-2.9C-180ch"))

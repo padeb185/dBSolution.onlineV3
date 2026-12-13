@@ -1,6 +1,8 @@
 /* Métrologie moteur : calculs en direct (ovalisation, conicité, jeux, cylindrée), contrôle des tolérances,
    ajout / retrait de lignes (cylindres, manetons, tourillons). Nombre de manetons et de tourillons selon
-   l'architecture (en ligne, en V, à plat, en W). Cotes en mm au centième. */
+   l'architecture (en ligne, en V, à plat, en W). Moteur rotatif (Wankel) : lignes « rotor » (stator, flasques,
+   rotor, segments d'apex / latéraux / de coin) au lieu des cylindres, arbre excentrique = portées de rotor (manetons)
+   + 2 paliers principaux (tourillons), cylindrée 3·√3 · e · b · (R + a) × rotors. Cotes en mm au centième. */
 (function () {
     "use strict";
 
@@ -130,6 +132,64 @@
         return del && del.checked ? 0 : hors;
     }
 
+    /* Moteur rotatif (Wankel) : stator, flasques, rotor et segments */
+    function calculerRotor(prefix) {
+        const g = (n) => val(`${prefix}-${n}`);
+        let hors = 0;
+        const rows = lignesDe(prefix);
+        const R = (cle, texte, ok) => { rows.forEach((r) => { hors += afficher(r, cle, texte, ok) || 0; }); };
+        const larg = ["stator_largeur_1", "stator_largeur_2", "stator_largeur_3", "stator_largeur_4"].map(g);
+        const lmin = mini(...larg), lmax = maxi(...larg);
+        R("stator_largeur", lmin === null ? "—" : `${fmt(lmin)} – ${fmt(lmax)}`,
+            statut([lmin, lmax], tol("stator_largeur_min"), tol("stator_largeur_max")));
+        const e = ecart(...larg);
+        R("stator_ecart", fmt(e), statut([e], null, tol("stator_largeur_ecart_max")));
+        // valeurs saisies directement contrôlées : bordure rouge
+        [["trochoide_usure", null, "trochoide_usure_max"], ["flasque_avant_usure", null, "flasque_usure_max"],
+         ["flasque_arriere_usure", null, "flasque_usure_max"], ["flasque_planeite", null, "flasque_planeite_max"],
+         ["apex_gorge_jeu", null, "jeu_apex_gorge_max"], ["apex_longueur_jeu", null, "jeu_apex_longueur_max"],
+         ["segment_lateral_gorge_jeu", null, "jeu_segment_lateral_gorge_max"],
+         ["segment_lateral_coin_jeu", null, "jeu_segment_lateral_coin_max"],
+         ["segment_coin_jeu", null, "jeu_segment_coin_max"],
+         ["apex_1_hauteur", "apex_hauteur_min", null], ["apex_2_hauteur", "apex_hauteur_min", null],
+         ["apex_3_hauteur", "apex_hauteur_min", null]].forEach(([n, tmin, tmax]) => {
+            const el = champ(`${prefix}-${n}`);
+            const st = statut([g(n)], tmin ? tol(tmin) : null, tmax ? tol(tmax) : null);
+            if (el) el.classList.toggle("hors", st === false);
+            if (st === false) hors += 1;
+        });
+        const rl = g("rotor_largeur");
+        const jl = rl !== null && lmin !== null ? lmin - rl : null;
+        R("jeu_lateral", fmt(jl), statut([jl], tol("jeu_lateral_rotor_min"), tol("jeu_lateral_rotor_max")));
+        const ah = mini(g("apex_1_hauteur"), g("apex_2_hauteur"), g("apex_3_hauteur"));
+        R("apex_hauteur", fmt(ah), statut([ah], tol("apex_hauteur_min"), null));
+        const numero = champ(`${prefix}-numero`);
+        rows.forEach((r) => { const c = r.querySelector(".numero-cyl"); if (c && numero) c.textContent = numero.value; });
+        const del = champ(`${prefix}-DELETE`);
+        rows.forEach((r) => r.classList.toggle("opacity-40", !!(del && del.checked)));
+        return del && del.checked ? 0 : hors;
+    }
+
+    /* Cylindrée de la trochoïde : 3·√3 · e · b · (R + a) × rotors, b = moyenne des largeurs de stator mesurées */
+    function cylindreeWankel() {
+        const r = val("wankel_rayon_generateur"), e = val("wankel_excentricite"), a = val("wankel_equidistante") || 0;
+        const larg = [];
+        prefixes("ligne-rot").forEach((p) => {
+            const d = champ(`${p}-DELETE`);
+            if (d && d.checked) return;
+            ["stator_largeur_1", "stator_largeur_2", "stator_largeur_3", "stator_largeur_4"]
+                .forEach((n) => { const x = val(`${p}-${n}`); if (x !== null) larg.push(x); });
+        });
+        const b = larg.length ? larg.reduce((x, y) => x + y, 0) / larg.length : val("wankel_largeur");
+        const n = nbCyl();
+        const res = document.getElementById("res-wankel");
+        if (!res) return;
+        if (r && e && b && n) {
+            const v = 3 * Math.sqrt(3) * e * b * (r + a) * n / 1000;
+            res.textContent = `${v.toFixed(1).replace(".", ",")} cm³ (${n} × ${(v / n).toFixed(1).replace(".", ",")} cm³, b = ${fmt(b)})`;
+        } else res.textContent = "—";
+    }
+
     function prefixes(classe) {
         return Array.from(form.querySelectorAll(`tr.${classe}`)).map((r) => r.dataset.prefix);
     }
@@ -217,11 +277,13 @@
         prefixes("ligne-cyl").forEach((p) => { hors += calculerCylindre(p); });
         prefixes("ligne-man").forEach((p) => { hors += calculerPalier(p); });
         prefixes("ligne-tour").forEach((p) => { hors += calculerPalier(p); });
+        prefixes("ligne-rot").forEach((p) => { hors += calculerRotor(p); });
         const h = document.getElementById("res-hors");
         h.textContent = hors;
         h.className = "font-bold " + (hors ? "text-red-700" : "text-green-700");
         resumeCylindree();
         chambres();
+        cylindreeWankel();
     }
 
     /* ---------------- Lignes ---------------- */
@@ -241,13 +303,22 @@
         ["tpl-cyl-bielle", "table-bielle"], ["tpl-cyl-chambre", "table-chambre"]];
     const GABARITS_MAN = [["tpl-man", "table-maneton"]];
     const GABARITS_TOUR = [["tpl-tour", "table-tourillon"]];
+    const GABARITS_ROT = [["tpl-rot-stator", "table-stator"], ["tpl-rot-rotor", "table-rotor"]];
 
     /* ---------------- Architecture : nombre de manetons / tourillons (même règle que models.nombre_paliers) ---------------- */
     const architecture = () => (champ("architecture") || {}).value || "EN_LIGNE";
+    const rotatif = () => architecture() === "ROTATIF";
     const bielleParManeton = () => ["V", "W"].includes(architecture()) ? 2 : 1;
+    /* Rotatif : sections pistons masquées, sections Wankel affichées (et inversement) */
+    function afficherSelonArchitecture() {
+        const r = rotatif();
+        document.querySelectorAll(".bloc-piston").forEach((el) => el.classList.toggle("cache-archi", r));
+        document.querySelectorAll(".bloc-wankel").forEach((el) => el.classList.toggle("cache-archi", !r));
+    }
     function paliers() {
         const n = nbCyl();
         if (!n) return [0, 0];
+        if (rotatif()) return [n, 2];   // une portée par rotor, 2 paliers principaux
         const m = bielleParManeton() === 2 ? Math.ceil(n / 2) : n;
         return [m, m + 1];
     }
@@ -293,7 +364,8 @@
         if (!n) return;
         const [mDefaut, tDefaut] = paliers();
         const nbMan = val("nombre_manetons") || mDefaut, nbTour = val("nombre_tourillons") || tDefaut;
-        ajusterLignes("ligne-cyl", "cyl", GABARITS_CYL, n);           // une ligne (chemise, piston, segments, bielle) par cylindre
+        ajusterLignes("ligne-cyl", "cyl", GABARITS_CYL, rotatif() ? 0 : n);   // une ligne (chemise, piston, segments, bielle) par cylindre
+        ajusterLignes("ligne-rot", "rot", GABARITS_ROT, rotatif() ? n : 0);   // rotatif : une ligne (stator, rotor, segments) par rotor
         ajusterLignes("ligne-man", "man", GABARITS_MAN, nbMan);       // en ligne / à plat : n ; en V / en W : n / 2
         ajusterLignes("ligne-tour", "tour", GABARITS_TOUR, nbTour);   // en ligne / à plat : n + 1 ; en V / en W : n / 2 + 1
         proposerCylindres();
@@ -301,6 +373,7 @@
     }
     /* Architecture ou nombre de cylindres modifié : nombres de manetons / tourillons recalculés, puis lignes ajustées */
     function architectureModifiee() {
+        afficherSelonArchitecture();
         const [m, t] = paliers();
         if (m && champ("nombre_manetons")) champ("nombre_manetons").value = m;
         if (t && champ("nombre_tourillons")) champ("nombre_tourillons").value = t;
@@ -318,6 +391,8 @@
     });
     document.getElementById("ajouter-cylindre").addEventListener("click", () => { ajouter("cyl", GABARITS_CYL, prochainNumero("ligne-cyl")); tout(); });
     document.getElementById("ajouter-tourillon").addEventListener("click", () => { ajouter("tour", GABARITS_TOUR, prochainNumero("ligne-tour")); tout(); });
+    const btnRotor = document.getElementById("ajouter-rotor");
+    if (btnRotor) btnRotor.addEventListener("click", () => { ajouter("rot", GABARITS_ROT, prochainNumero("ligne-rot")); tout(); });
 
     form.addEventListener("click", (e) => {
         const b = e.target.closest(".retirer-ligne");
@@ -356,5 +431,6 @@
         variation();
     }
 
+    afficherSelonArchitecture();
     tout();
 })();

@@ -29,11 +29,18 @@
 <table class="t">
     <thead><tr><th></th><th class="n">{% trans "Constructeur" %}</th><th class="n">{% trans "Mesuré / calculé" %}</th></tr></thead>
     <tbody>
+        {% if metrologie.est_rotatif %}
+        <tr><td>{% trans "Architecture" %}</td><td class="n" colspan="2">{{ metrologie.get_architecture_display }} – {{ metrologie.nombre_cylindres }} {% trans "rotor(s)" %} – {{ metrologie.nombre_manetons|default:"—" }} {% trans "portées de rotor" %} / {{ metrologie.nombre_tourillons|default:"—" }} {% trans "paliers principaux" %}</td></tr>
+        <tr><td>{% trans "Trochoïde R / e (mm)" %}</td><td class="n">{{ metrologie.wankel_rayon_generateur|floatformat:"2g"|default:"—" }} / {{ metrologie.wankel_excentricite|floatformat:"2g"|default:"—" }}{% if metrologie.wankel_equidistante %} (a {{ metrologie.wankel_equidistante|floatformat:"2g" }}){% endif %}</td><td></td></tr>
+        <tr><td>{% trans "Largeur b (mm)" %}</td><td class="n">{{ metrologie.wankel_largeur|floatformat:"2g"|default:"—" }}</td><td class="n">{{ metrologie.largeur_stator_moyenne|floatformat:"2g"|default:"—" }}</td></tr>
+        <tr class="total"><td>{% trans "Cylindrée (cm³)" %}</td><td class="n">{{ metrologie.cylindree_constructeur_cm3|floatformat:"1g"|default:"—" }}</td><td class="n">{{ metrologie.cylindree_cm3|floatformat:"1g"|default:"—" }}</td></tr>
+        {% else %}
         <tr><td>{% trans "Architecture" %}</td><td class="n" colspan="2">{{ metrologie.get_architecture_display }} – {{ metrologie.nombre_cylindres }} {% trans "cylindres" %} – {{ metrologie.nombre_manetons|default:"—" }} {% trans "manetons" %} / {{ metrologie.nombre_tourillons|default:"—" }} {% trans "tourillons" %}</td></tr>
         <tr><td>{% trans "Alésage (mm)" %}</td><td class="n">{{ metrologie.alesage_nominal|floatformat:"2g"|default:"—" }}</td><td class="n">{{ metrologie.alesage_mesure|floatformat:"2g"|default:"—" }}</td></tr>
         <tr><td>{% trans "Course (mm)" %}</td><td class="n">{{ metrologie.course_nominale|floatformat:"2g"|default:"—" }}</td><td class="n">{{ metrologie.course_mesuree|floatformat:"2g"|default:"—" }}</td></tr>
         <tr class="total"><td>{% trans "Cylindrée (cm³)" %}</td><td class="n">{{ metrologie.cylindree_constructeur_cm3|floatformat:"1g"|default:"—" }}</td><td class="n">{{ metrologie.cylindree_cm3|floatformat:"1g"|default:"—" }}</td></tr>
         <tr><td>{% trans "Rapport course / alésage" %}</td><td></td><td class="n">{% if metrologie.rapport_course_alesage %}{{ metrologie.rapport_course_alesage|floatformat:"2g" }} ({{ metrologie.type_moteur_geometrie }}){% else %}—{% endif %}</td></tr>
+        {% endif %}
         <tr><td>{% trans "Taux de compression" %}</td><td class="n">{% if metrologie.taux_compression_constructeur %}{{ metrologie.taux_compression_constructeur|floatformat:"2g" }}:1{% else %}—{% endif %}</td><td class="n">{% if metrologie.taux_compression_moyen %}{{ metrologie.taux_compression_moyen|floatformat:"2g" }}:1{% else %}—{% endif %}</td></tr>
     </tbody>
 </table>
@@ -61,6 +68,42 @@
 <p><span class="b b-ok">{% trans "Toutes les cotes contrôlées sont dans la tolérance." %}</span></p>
 {% else %}
 <p><span class="b b-gris">{% trans "Aucune tolérance renseignée : pas de contrôle de conformité." %}</span></p>
+{% endif %}
+
+<!-- ===================== MOTEUR ROTATIF (WANKEL) ===================== -->
+{% if lignes_rotors %}
+<h2>{% trans "Rotatif (Wankel) – stator et flasques" %}</h2>
+<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "Rotor" %}</th><th class="c" colspan="4">{% trans "Largeur du stator" %}</th><th class="n" rowspan="2">{% trans "Écart" %}</th>
+            <th class="n" rowspan="2">{% trans "Usure trochoïde" %}</th><th class="c" colspan="3">{% trans "Flasques" %}</th></tr>
+        <tr><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th>
+            <th class="n">{% trans "Usure av." %}</th><th class="n">{% trans "Usure arr." %}</th><th class="n">{% trans "Planéité" %}</th></tr>
+    </thead>
+    <tbody>{% for l in lignes_rotors %}
+        <tr><td class="coin">{{ l.numero }}</td>
+            {% for x in l.stator %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td class="n {{ l.ecart.c }}">{{ l.ecart.v }}</td><td class="n {{ l.trochoide.c }}">{{ l.trochoide.v }}</td>
+            {% for x in l.flasques %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}</tr>
+    {% endfor %}</tbody>
+</table>
+
+<h2>{% trans "Rotatif (Wankel) – rotor et segments d'étanchéité" %}</h2>
+<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "Rotor" %}</th><th class="n" rowspan="2">{% trans "Largeur" %}</th><th class="n" rowspan="2">{% trans "Jeu latéral" %}</th>
+            <th class="c" colspan="3">{% trans "Apex – hauteur" %}</th><th class="c" colspan="2">{% trans "Apex – jeu" %}</th>
+            <th class="c" colspan="2">{% trans "Latéraux – jeu" %}</th><th class="n" rowspan="2">{% trans "Coin" %}</th><th rowspan="2">{% trans "Remarque" %}</th></tr>
+        <tr><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="n">{% trans "Gorge" %}</th><th class="n">{% trans "Long." %}</th>
+            <th class="n">{% trans "Gorge" %}</th><th class="n">{% trans "/ coin" %}</th></tr>
+    </thead>
+    <tbody>{% for l in lignes_rotors %}
+        <tr><td class="coin">{{ l.numero }}</td><td class="n">{{ l.rotor.v }}</td><td class="n {{ l.jeu_lateral.c }}">{{ l.jeu_lateral.v }}</td>
+            {% for x in l.apex %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            {% for x in l.jeux %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td>{{ l.remarque|default:"" }}</td></tr>
+    {% endfor %}</tbody>
+</table>
 {% endif %}
 
 <!-- ===================== CYLINDRES ===================== -->
@@ -111,11 +154,11 @@
 
 <!-- ===================== VILEBREQUIN ===================== -->
 {% if lignes_manetons %}
-<h2>{% trans "Vilebrequin – manetons et coussinets de bielle" %}</h2>
+<h2>{% if metrologie.est_rotatif %}{% trans "Arbre excentrique – portées de rotor et coussinets de rotor" %}{% else %}{% trans "Vilebrequin – manetons et coussinets de bielle" %}{% endif %}</h2>
 {% include "metrologie_moteur/_paliers_pdf_visuel.html" with lignes=lignes_manetons maneton=True %}
 {% endif %}
 {% if lignes_tourillons %}
-<h2>{% trans "Vilebrequin – tourillons et coussinets de palier" %}</h2>
+<h2>{% if metrologie.est_rotatif %}{% trans "Arbre excentrique – paliers principaux et coussinets" %}{% else %}{% trans "Vilebrequin – tourillons et coussinets de palier" %}{% endif %}</h2>
 {% include "metrologie_moteur/_paliers_pdf_visuel.html" with lignes=lignes_tourillons %}
 {% endif %}
 

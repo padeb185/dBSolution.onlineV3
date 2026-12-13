@@ -52,6 +52,24 @@ CHAMPS_TOLERANCES = [
     ("tol_jeu_pied_bielle_min", _("Jeu axe / pied de bielle mini"), "bielle"),
     ("tol_jeu_pied_bielle_max", _("Jeu axe / pied de bielle maxi"), "bielle"),
 ]
+# Moteur rotatif (Wankel) : stator (trochoïde), flasques, rotor et segments d'étanchéité
+CHAMPS_TOLERANCES_WANKEL = [
+    ("tol_stator_largeur_min", _("Stator : largeur mini"), "wankel"),
+    ("tol_stator_largeur_max", _("Stator : largeur maxi"), "wankel"),
+    ("tol_stator_largeur_ecart_max", _("Stator : écart de largeur maxi"), "wankel"),
+    ("tol_trochoide_usure_max", _("Trochoïde : usure maxi"), "wankel"),
+    ("tol_flasque_usure_max", _("Flasques : usure maxi"), "wankel"),
+    ("tol_flasque_planeite_max", _("Flasques : défaut de planéité maxi"), "wankel"),
+    ("tol_jeu_lateral_rotor_min", _("Jeu latéral rotor / flasques mini"), "wankel"),
+    ("tol_jeu_lateral_rotor_max", _("Jeu latéral rotor / flasques maxi"), "wankel"),
+    ("tol_apex_hauteur_min", _("Segment d'apex : hauteur mini"), "wankel"),
+    ("tol_jeu_apex_gorge_max", _("Segment d'apex : jeu dans la gorge maxi"), "wankel"),
+    ("tol_jeu_apex_longueur_max", _("Segment d'apex : jeu en longueur maxi"), "wankel"),
+    ("tol_jeu_segment_lateral_gorge_max", _("Segment latéral : jeu dans la gorge maxi"), "wankel"),
+    ("tol_jeu_segment_lateral_coin_max", _("Segment latéral / segment de coin : jeu maxi"), "wankel"),
+    ("tol_jeu_segment_coin_max", _("Segment de coin : jeu dans son logement maxi"), "wankel"),
+]
+CHAMPS_TOLERANCES = CHAMPS_TOLERANCES + CHAMPS_TOLERANCES_WANKEL
 # Données constructeur complémentaires (chambre de combustion)
 CHAMPS_CHAMBRE = [
     ("volume_chambre_nominal_cm3", _("Volume de la chambre de combustion constructeur (cm³)"), "chambre"),
@@ -66,6 +84,7 @@ GROUPES = [
     ("coussinets", _("Coussinets – jeux de fonctionnement")),
     ("bielle", _("Pied de bielle")),
     ("chambre", _("Chambre de combustion")),
+    ("wankel", _("Moteur rotatif (Wankel) – stator, flasques, rotor et segments")),
 ]
 
 

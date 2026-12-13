@@ -53,3 +53,36 @@ class TauxCompressionTests(SimpleTestCase):
         self.assertEqual(taux_compression(Decimal("500"), Decimal("50")), Decimal("11.00"))
         self.assertIsNone(taux_compression(None, Decimal("50")))
         self.assertIsNone(taux_compression(Decimal("500"), None))
+
+
+class WankelMetrologieTests(SimpleTestCase):
+    """Moteur rotatif : paliers de l'arbre excentrique, cylindrée de la trochoïde, contrôles par rotor."""
+
+    def test_paliers_rotatif(self):
+        from .models import ArchitectureMoteur, nombre_paliers
+        self.assertEqual(nombre_paliers(ArchitectureMoteur.ROTATIF, 2), (2, 2))
+        self.assertEqual(nombre_paliers(ArchitectureMoteur.ROTATIF, 3), (3, 2))
+
+    def test_cylindree_trochoide(self):
+        from .models import ArchitectureMoteur, MetrologieMoteur
+        m = MetrologieMoteur(architecture=ArchitectureMoteur.ROTATIF, nombre_cylindres=2,
+                             wankel_rayon_generateur=Decimal("105"), wankel_excentricite=Decimal("15"),
+                             wankel_largeur=Decimal("80"))
+        self.assertEqual(m.cylindree_wankel(), Decimal("1309.4"))
+        m.calculer_cylindree()
+        self.assertEqual(m.cylindree_cm3, Decimal("1309.4"))
+        self.assertIsNone(m.alesage_mesure)
+
+    def test_controles_rotor(self):
+        from .models import ArchitectureMoteur, MesureRotor, MetrologieMoteur, StatutCote
+        m = MetrologieMoteur(architecture=ArchitectureMoteur.ROTATIF, nombre_cylindres=2,
+                             tol_jeu_lateral_rotor_min=Decimal("0.12"), tol_jeu_lateral_rotor_max=Decimal("0.18"),
+                             tol_apex_hauteur_min=Decimal("7.00"))
+        r = MesureRotor(metrologie=m, numero=1, stator_largeur_1=Decimal("80.05"), stator_largeur_2=Decimal("80.02"),
+                        rotor_largeur=Decimal("79.85"), apex_1_hauteur=Decimal("7.50"), apex_2_hauteur=Decimal("6.90"))
+        self.assertEqual(r.stator_largeur_ecart, Decimal("0.03"))
+        self.assertEqual(r.jeu_lateral, Decimal("0.17"))
+        self.assertEqual(r.apex_hauteur_min, Decimal("6.90"))
+        statuts = {c["libelle"]: c["statut"] for c in r.controles()}
+        self.assertEqual(statuts["Jeu latéral rotor / flasques"], StatutCote.OK)
+        self.assertEqual(statuts["Segment d'apex : hauteur mini"], StatutCote.HORS)
