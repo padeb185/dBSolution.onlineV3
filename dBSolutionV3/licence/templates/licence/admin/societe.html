@@ -59,6 +59,37 @@
         </form>
     </div>
 
+    <!-- Tarif particulier -->
+    <form method="post" class="bg-white shadow rounded-lg p-6 mb-6">
+        {% csrf_token %}<input type="hidden" name="action" value="tarif">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+            <h2 class="text-lg font-semibold">{% trans "Tarif de la société" %}</h2>
+            <label class="flex items-center gap-2"><input type="checkbox" name="tarif_actif" {% if not tarif_societe or tarif_societe.actif %}checked{% endif %}> {% trans "Tarif particulier actif" %}</label>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">{% trans "Champ vide : prix du tarif général (indiqué en grisé). Le prix mensuel personnalisé ci-dessus, s'il est rempli, remplace tout le calcul." %}</p>
+        {% if licence.prix_mensuel_personnalise is not None %}<p class="text-sm text-orange-700 mb-3">{% trans "Un prix mensuel personnalisé est défini : ce tarif ne s'applique pas tant qu'il n'est pas vidé." %}</p>{% endif %}
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            <label class="text-sm font-semibold">{% trans "Prix de base par mois (HT)" %}<input name="t_prix_base_mensuel" inputmode="decimal" value="{{ tarif_societe.prix_base_mensuel|default_if_none:''|stringformat:'s' }}" placeholder="{{ tarif_general.prix_base_mensuel|stringformat:'s' }}" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Prix par utilisateur et par mois (HT)" %}<input name="t_prix_utilisateur_mensuel" inputmode="decimal" value="{{ tarif_societe.prix_utilisateur_mensuel|default_if_none:''|stringformat:'s' }}" placeholder="{{ tarif_general.prix_utilisateur_mensuel|stringformat:'s' }}" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Prix par module et par mois (HT)" %}<input name="t_prix_module_mensuel" inputmode="decimal" value="{{ tarif_societe.prix_module_mensuel|default_if_none:''|stringformat:'s' }}" placeholder="{{ tarif_general.prix_module_mensuel|stringformat:'s' }}" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Remise annuelle (%)" %}<input name="t_remise_annuelle" inputmode="decimal" value="{{ tarif_societe.remise_annuelle|default_if_none:''|stringformat:'s' }}" placeholder="{{ tarif_general.remise_annuelle|stringformat:'s' }}" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Remise commerciale (%)" %}<input name="t_remise_pourcentage" inputmode="decimal" value="{% if tarif_societe %}{{ tarif_societe.remise_pourcentage|stringformat:'s' }}{% endif %}" placeholder="0" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold">{% trans "Valable jusqu'au" %}<input type="date" name="t_valable_jusqu_au" value="{{ tarif_societe.valable_jusqu_au|date:'Y-m-d' }}" class="mt-1 border rounded p-2 w-full"></label>
+            <label class="text-sm font-semibold col-span-2">{% trans "Motif" %}<input name="t_motif" maxlength="200" value="{{ tarif_societe.motif }}" class="mt-1 border rounded p-2 w-full" placeholder="{% trans 'Ex. partenaire, offre de lancement…' %}"></label>
+        </div>
+        <h3 class="font-semibold text-sm mb-1">{% trans "Prix des modules pour cette société (HT / mois)" %}</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">
+            {% for m in modules_tarif %}
+            <label class="text-xs">{{ m.libelle }}<input name="t_module_{{ m.code }}" inputmode="decimal" value="{{ m.societe }}" placeholder="{{ m.general|stringformat:'s' }}" class="mt-1 border rounded p-1.5 w-full text-sm"></label>
+            {% endfor %}
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <button class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Enregistrer le tarif" %}</button>
+            {% if licence.stripe_abonnement %}<button name="action" value="synchroniser" class="px-5 py-3 rounded border hover:bg-gray-50">{% trans "Mettre l'abonnement à jour (utilisateurs, modules)" %}</button>{% endif %}
+            <a href="{% url 'licence:admin_recapitulatif_pdf' societe.pk %}" target="_blank" class="px-5 py-3 rounded border hover:bg-gray-50">📄 {% trans "Récapitulatif de commande (PDF)" %}</a>
+        </div>
+    </form>
+
     <!-- Factures et paiements -->
     <div class="bg-white shadow rounded-lg p-6 mb-6">
         <h2 class="text-lg font-semibold mb-3">{% trans "Factures et paiements" %}</h2>
@@ -76,7 +107,8 @@
                 <td class="py-1 text-right">{{ f.montant_ht|floatformat:"2g" }}</td><td class="py-1 text-right">{{ f.montant_tva|floatformat:"2g" }}</td>
                 <td class="py-1 text-right">{{ f.montant_ttc|floatformat:"2g" }} {{ f.devise }}</td>
                 <td class="py-1">{% if f.statut == "paid" %}{% trans "Payée" %}{% elif f.statut == "open" %}{% trans "À payer" %}{% elif f.statut == "void" %}{% trans "Annulée" %}{% else %}{{ f.statut }}{% endif %}</td>
-                <td class="py-1">{% if f.stripe_facture|slice:":7" == "manuel-" %}{% trans "Manuel" %}{% else %}Stripe{% if f.lien_pdf %} · <a href="{{ f.lien_pdf }}" target="_blank" rel="noopener" class="text-blue-700 underline">PDF</a>{% endif %}{% endif %}</td>
+                <td class="py-1">{% if f.stripe_facture|slice:":7" == "manuel-" %}{% trans "Manuel" %}{% else %}Stripe{% if f.lien_pdf %} · <a href="{{ f.lien_pdf }}" target="_blank" rel="noopener" class="text-blue-700 underline">PDF Stripe</a>{% endif %}{% endif %}
+                    · <a href="{% url 'licence:admin_facture_pdf' f.pk %}" target="_blank" class="text-blue-700 underline">PDF</a></td>
                 <td class="py-1 text-right">{% if f.stripe_facture|slice:":7" == "manuel-" %}
                     <form method="post" onsubmit="return confirm('{% trans "Supprimer ce paiement ?" as q %}{{ q|escapejs }}')">{% csrf_token %}<input type="hidden" name="action" value="supprimer_paiement"><input type="hidden" name="facture" value="{{ f.pk }}"><button class="text-red-700 text-xs underline">{% trans "Supprimer" %}</button></form>{% endif %}</td>
             </tr>

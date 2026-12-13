@@ -182,6 +182,35 @@ def facturation_societe(request, pk):
                 if licence.date_fin:
                     Societe.objects.filter(pk=societe.pk).update(paid_until=licence.date_fin, on_trial=False)
                 messages.success(request, _("Paiement enregistré."))
+            elif action == "tarif":
+                from .models import TarifSociete
+                from societe.modules import MODULES
+                ts, _c = TarifSociete.objects.get_or_create(licence=licence)
+                ts.actif = request.POST.get("tarif_actif") == "on"
+                ts.prix_base_mensuel = _decimal(request.POST.get("t_prix_base_mensuel"))
+                ts.prix_utilisateur_mensuel = _decimal(request.POST.get("t_prix_utilisateur_mensuel"))
+                ts.prix_module_mensuel = _decimal(request.POST.get("t_prix_module_mensuel"))
+                ts.remise_annuelle = _decimal(request.POST.get("t_remise_annuelle"))
+                ts.remise_pourcentage = _decimal(request.POST.get("t_remise_pourcentage"), Decimal("0"))
+                if (ts.remise_annuelle or 0) > 100 or ts.remise_pourcentage > 100:
+                    raise ValueError("remise")
+                ts.valable_jusqu_au = _date(request.POST.get("t_valable_jusqu_au"))
+                ts.motif = (request.POST.get("t_motif") or "").strip()[:200]
+                ts.prix_par_module = {c: str(v) for c in MODULES
+                                      if (v := _decimal(request.POST.get(f"t_module_{c}"))) is not None}
+                ts.full_clean(exclude=["licence"])
+                ts.save()
+                messages.success(request, _("Tarif de %(s)s enregistré. Un abonnement Stripe en cours garde son prix "
+                                            "jusqu'à sa mise à jour (bouton « Mettre l'abonnement à jour »).") % {"s": societe.nom})
+            elif action == "synchroniser":
+                from . import services, stripe_api
+                try:
+                    if services.synchroniser_abonnement(licence):
+                        messages.success(request, _("Abonnement Stripe mis à jour au prorata."))
+                    else:
+                        messages.info(request, _("Aucun abonnement actif à mettre à jour."))
+                except stripe_api.ErreurStripe as e:
+                    messages.error(request, str(e))
             elif action == "supprimer_paiement":
                 FactureLicence.objects.filter(licence=licence, pk=request.POST.get("facture"),
                                               stripe_facture__startswith="manuel-").delete()
@@ -196,7 +225,16 @@ def facturation_societe(request, pk):
             messages.error(request, "; ".join(e.messages))
         return redirect("licence:admin_societe", pk=societe.pk)
     societe.refresh_from_db()
+    from societe.modules import MODULES
+    from .models import TarifSociete
+    general = TarifLicence.courant()
+    ts = TarifSociete.objects.filter(licence=licence).first()
+    particuliers_generaux = {str(k): v for k, v in (general.prix_par_module or {}).items()}
+    modules_tarif = [{"code": c, "libelle": v[0],
+                      "general": particuliers_generaux.get(c, general.prix_module_mensuel),
+                      "societe": ((ts.prix_par_module or {}).get(c, "") if ts else "")} for c, v in MODULES.items()]
     return render(request, "licence/admin/societe.html", {
+        "tarif_general": general, "tarif_societe": ts, "modules_tarif": modules_tarif,
         "societe": societe, "licence": licence, "etat": etat_societe(societe),
         "mensuel": prix_societe(societe, periode=PeriodeLicence.MENSUELLE),
         "annuel": prix_societe(societe, periode=PeriodeLicence.ANNUELLE),

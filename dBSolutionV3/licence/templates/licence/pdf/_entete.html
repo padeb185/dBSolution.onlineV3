@@ -1,0 +1,22 @@
+{% load i18n %}{# En-tête : titre, référence, vendeur, client. Variables : titre, sous_titre, vendeur, client #}
+<table class="bandeau"><tr>
+    <td class="titre-zone">
+        <div class="titre">{{ titre }}</div>
+        <div class="sous-titre">{{ sous_titre }}</div>
+    </td>
+    <td class="logo-zone">
+        <div class="societe"><strong>{{ vendeur.nom }}{% if vendeur.forme %} {{ vendeur.forme }}{% endif %}</strong><br>
+            {% if vendeur.adresse %}{{ vendeur.adresse }}<br>{% endif %}
+            {% if vendeur.tva %}{% trans "TVA" %} {{ vendeur.tva }}{% elif vendeur.bce %}{% trans "BCE" %} {{ vendeur.bce }}{% endif %}
+            {% if vendeur.email %}<br>{{ vendeur.email }}{% endif %}</div>
+    </td>
+</tr></table>
+<table class="cartes"><tr>
+    <td class="carte" style="width:50%">
+        <span class="l">{% trans "Client" %}</span>
+        <span class="v">{{ client.nom }}</span>
+        {% if client.adresse %}<span style="display:block;margin-top:2px">{{ client.adresse }}</span>{% endif %}
+        {% if client.tva %}<span style="display:block">{% trans "TVA" %} {{ client.tva }}</span>{% endif %}
+    </td>
+    {% block cartes %}{% endblock %}
+</tr></table>

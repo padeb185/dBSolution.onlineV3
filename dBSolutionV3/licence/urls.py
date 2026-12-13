@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_admin, views_configuration, views_contrat
+from . import views, views_admin, views_configuration, views_contrat, views_pdf
 
 app_name = "licence"
 
@@ -11,10 +11,14 @@ urlpatterns = [
     path("gerer/", views.gerer, name="gerer"),
     path("mettre-a-jour/", views.mettre_a_jour, name="mettre_a_jour"),
     path("configurer/", views_configuration.configurer, name="configurer"),
+    path("recapitulatif/pdf/", views_pdf.recapitulatif_pdf, name="recapitulatif_pdf"),
+    path("facture/<int:pk>/pdf/", views_pdf.facture_pdf, name="facture_pdf"),
     # Administration de la plateforme (superadministrateurs)
     path("admin/", views_admin.facturation_liste, name="admin_liste"),
     path("admin/tarif/", views_admin.facturation_tarif, name="admin_tarif"),
     path("admin/stripe/", views_admin.reglages_stripe, name="admin_stripe"),
+    path("admin/societe/<int:pk>/recapitulatif/pdf/", views_pdf.admin_recapitulatif_pdf, name="admin_recapitulatif_pdf"),
+    path("admin/facture/<int:pk>/pdf/", views_pdf.admin_facture_pdf, name="admin_facture_pdf"),
     path("admin/societe/<int:pk>/", views_admin.facturation_societe, name="admin_societe"),
     # Contrat de fourniture / CGV
     path("contrat/", views_contrat.contrat_client, name="contrat"),

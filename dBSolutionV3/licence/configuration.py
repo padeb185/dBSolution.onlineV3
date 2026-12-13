@@ -13,7 +13,7 @@ Règles :
 from django.utils.translation import gettext as _
 
 from .models import PeriodeLicence, TarifLicence
-from .prix import detail_prix, modules_factures
+from .prix import detail_prix, modules_factures, tarif_pour
 
 
 def nb_utilisateurs_actifs(societe):
@@ -80,8 +80,9 @@ def valider(societe, donnees, tarif=None):
     return {"utilisateurs": n, "modules": modules, "periode": periode}, erreurs
 
 
-def prix(config, tarif=None):
-    tarif = tarif or TarifLicence.courant()
+def prix(config, tarif=None, societe=None):
+    """Prix d'une configuration ; avec `societe`, son tarif particulier s'applique."""
+    tarif = tarif_pour(societe, tarif) if societe is not None else (tarif or TarifLicence.courant())
     return detail_prix(tarif, config["utilisateurs"], config["modules"], config["periode"])
 
 
@@ -105,6 +106,7 @@ def donnees_simulateur(tarif, taux_tva):
         "modules": {c: str(arrondi(particuliers.get(c, tarif.prix_module_mensuel))) for c in MODULES},
         "dependances": DEPENDANCES,
         "remise": str(tarif.remise_annuelle),
+        "remise_commerciale": str(getattr(tarif, "remise_pourcentage", 0) or 0),
         "tva": str(taux_tva or 0),
         "devise": tarif.devise,
     }

@@ -19,7 +19,7 @@ from django.utils.translation import gettext as _
 from . import stripe_api
 from .models import (EvenementStripe, FactureLicence, LicenceSociete, ObjetStripe, PeriodeLicence,
                      StatutPaiementLicence, TarifLicence)
-from .prix import centimes, detail_prix, prix_societe, regime_tva
+from .prix import centimes, detail_prix, prix_societe, regime_tva, tarif_pour
 
 log = logging.getLogger(__name__)
 
@@ -108,13 +108,13 @@ def lignes_abonnement(societe, periode, config=None):
     """Lignes Stripe (price_data) : licence de base, utilisateurs (quantité), modules (total).
     config : {"utilisateurs", "modules"} choisis par la direction (sinon la configuration actuelle)."""
     if config:
-        detail = detail_prix(TarifLicence.courant(), config["utilisateurs"], config["modules"], periode)
+        detail = detail_prix(tarif_pour(societe), config["utilisateurs"], config["modules"], periode)
     else:
         detail = prix_societe(societe, periode=periode)
     intervalle = INTERVALLES[periode]
-    facteur = Decimal("1")
+    facteur = Decimal("1") - detail.get("remise_commerciale", Decimal("0")) / 100   # remise répartie sur chaque ligne
     if periode == PeriodeLicence.ANNUELLE:
-        facteur = Decimal("12") * (1 - detail["remise_annuelle"] / 100)
+        facteur *= Decimal("12") * (1 - detail["remise_annuelle"] / 100)
     devise = detail["devise"].lower()
     base = utilisateurs_pu = modules = Decimal("0")
     nb_util = 0
@@ -123,7 +123,7 @@ def lignes_abonnement(societe, periode, config=None):
             base = total
         elif code == "utilisateurs":
             utilisateurs_pu, nb_util = pu, qte
-        else:
+        elif code.startswith("module:"):
             modules += total
     lignes = []
     for code, pu, qte in (("base", base, 1), ("utilisateurs", utilisateurs_pu, nb_util), ("modules", modules, 1)):

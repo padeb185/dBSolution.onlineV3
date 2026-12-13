@@ -277,3 +277,75 @@ class LibreServiceTests(SimpleTestCase):
         for t in ("licence/configurer.html", "licence/admin/stripe.html", "licence/admin/tarif.html",
                   "licence/admin/liste.html", "licence/page.html", "licence/admin/societe.html"):
             get_template(t)
+
+
+class TarifSocieteTests(SimpleTestCase):
+    def _ts(self, **kw):
+        d = dict(prix_base_mensuel=None, prix_utilisateur_mensuel=None, prix_module_mensuel=None, prix_par_module={},
+                 remise_annuelle=None, remise_pourcentage=Decimal("0"))
+        d.update(kw)
+        return SimpleNamespace(**d)
+
+    def test_fusion(self):
+        from .prix import fusionner
+        g = tarif()
+        t = fusionner(g, self._ts(prix_utilisateur_mensuel=Decimal("8"), prix_par_module={"paie": "0"}))
+        self.assertEqual(t.prix_base_mensuel, Decimal("29"))
+        self.assertEqual(t.prix_utilisateur_mensuel, Decimal("8"))
+        self.assertEqual(t.prix_par_module, {"comptabilite": 15, "paie": "0"})   # particuliers généraux conservés
+        t = fusionner(g, self._ts(prix_module_mensuel=Decimal("3")))
+        self.assertEqual(t.prix_par_module, {})                                   # prix module société : remplace tout
+        self.assertEqual(t.remise_annuelle, Decimal("10"))
+
+    def test_remise_commerciale(self):
+        from .prix import fusionner
+        t = fusionner(tarif(), self._ts(prix_utilisateur_mensuel=Decimal("8"), remise_pourcentage=Decimal("15")))
+        d = detail_prix(t, 5, ["stock", "comptabilite", "paie"], "annuelle")
+        # 29 + 5 × 8 + 5 + 15 + 5 = 94 ; −15 % = 79,90 ; annuel 79,90 × 12 × 0,9 = 862,92
+        self.assertEqual(d["lignes"][-1][0], "remise")
+        self.assertEqual(d["mensuel"], Decimal("79.90"))
+        self.assertEqual(d["montant"], Decimal("862.92"))
+        self.assertTrue(d["particulier"])
+
+    def test_lignes_stripe_avec_remise(self):
+        from . import services
+        from .prix import fusionner
+        t = fusionner(tarif(), self._ts(remise_pourcentage=Decimal("10")))
+        with mock.patch.object(services, "tarif_pour", return_value=t), \
+                mock.patch.object(services, "produit", side_effect=lambda c: f"prod_{c}"):
+            lignes, detail = services.lignes_abonnement(None, "mensuelle", {"utilisateurs": 2, "modules": ["stock"]})
+        total = sum(l["price_data"]["unit_amount"] * l["quantity"] for l in lignes)
+        self.assertEqual(total, centimes(detail["mensuel"]))       # 29 + 19 + 5 = 53 ; −10 % = 47,70
+        self.assertEqual(total, 4770)
+
+    def test_validite(self):
+        from datetime import date as d
+        from .models import TarifSociete
+        ts = TarifSociete(actif=True, valable_jusqu_au=d(2026, 12, 31))
+        self.assertTrue(ts.en_vigueur(d(2026, 12, 31)))
+        self.assertFalse(ts.en_vigueur(d(2027, 1, 1)))
+        ts.actif = False
+        self.assertFalse(ts.en_vigueur(d(2026, 1, 1)))
+
+
+class PdfLicenceTests(SimpleTestCase):
+    def test_titres_facture(self):
+        from .pdf import contexte_facture
+        soc = SimpleNamespace(nom="X", adresse="", numero_tva="", schema_name="x")
+        def f(code, numero, tva=Decimal("21")):
+            return SimpleNamespace(stripe_facture=code, numero=numero, montant_ht=Decimal("100"), montant_tva=tva,
+                                   statut="paid", licence=SimpleNamespace(societe=soc))
+        with mock.patch("licence.pdf.vendeur", return_value={}), mock.patch("core.pays.pays_de_societe", return_value="BE"):
+            self.assertEqual(str(contexte_facture(f("in_1", "A1"))["titre"]), "Facture (copie)")
+            self.assertEqual(str(contexte_facture(f("manuel-1", "F-7"))["titre"]), "Facture")
+            self.assertEqual(str(contexte_facture(f("manuel-2", ""))["titre"]), "Reçu de paiement")
+            self.assertEqual(contexte_facture(f("in_1", "A1"))["taux_tva"], Decimal("21.00"))
+
+    def test_urls_et_gabarits(self):
+        from django.template.loader import get_template
+        from django.urls import reverse
+        self.assertTrue(reverse("licence:recapitulatif_pdf").endswith("/recapitulatif/pdf/"))
+        self.assertTrue(reverse("licence:facture_pdf", args=[3]).endswith("/facture/3/pdf/"))
+        reverse("licence:admin_recapitulatif_pdf", args=[1]); reverse("licence:admin_facture_pdf", args=[1])
+        for t in ("licence/pdf/recapitulatif.html", "licence/pdf/facture.html", "licence/admin/societe.html"):
+            get_template(t)

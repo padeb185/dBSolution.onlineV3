@@ -1,0 +1,33 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}"><head><meta charset="utf-8"><title>{{ titre }}</title>
+{% include "maintenance/pdf/_style.html" with pied_gauche=vendeur.site %}
+</head><body>
+{% if facture.numero %}{% blocktrans with n=facture.numero asvar st %}N° {{ n }}{% endblocktrans %}{% else %}{% trans "Licence du logiciel CarsCosts" as st %}{% endif %}
+{% include "licence/pdf/_entete.html" with sous_titre=st %}
+<table class="cartes" style="margin-top:-4px"><tr>
+    <td class="carte"><span class="l">{% trans "Numéro" %}</span><span class="v">{{ facture.numero|default:"—" }}</span></td>
+    <td class="carte"><span class="l">{% trans "Date" %}</span><span class="v">{{ facture.date|date:"d/m/Y" }}</span></td>
+    <td class="carte"><span class="l">{% trans "Période" %}</span><span class="v">{% if facture.periode_debut or facture.periode_fin %}{{ facture.periode_debut|date:"d/m/Y"|default:"…" }} – {{ facture.periode_fin|date:"d/m/Y"|default:"…" }}{% else %}—{% endif %}</span></td>
+    <td class="carte"><span class="l">{% trans "Statut" %}</span><span class="v">{% if payee %}<span class="b b-ok">{% trans "Payée" %}</span>{% elif facture.statut == "open" %}<span class="b b-ambre">{% trans "À payer" %}</span>{% elif facture.statut == "void" %}<span class="b b-gris">{% trans "Annulée" %}</span>{% else %}{{ facture.statut }}{% endif %}</span></td>
+</tr></table>
+
+<h2>{% trans "Détail" %}</h2>
+<table class="t">
+    <thead><tr><th>{% trans "Désignation" %}</th><th class="n">{% trans "Montant HT" %}</th></tr></thead>
+    <tbody>
+        <tr><td>{% trans "Licence du logiciel CarsCosts" %}{% if facture.periode_debut or facture.periode_fin %} – {% blocktrans with d=facture.periode_debut|date:"d/m/Y"|default:"…" f=facture.periode_fin|date:"d/m/Y"|default:"…" %}période du {{ d }} au {{ f }}{% endblocktrans %}{% endif %}</td>
+            <td class="n">{{ facture.montant_ht|floatformat:"2g" }} {{ facture.devise }}</td></tr>
+    </tbody>
+</table>
+<table class="t" style="width:45%;margin-left:55%;margin-top:8px">
+    <tbody>
+    <tr><td>{% trans "Total HT" %}</td><td class="n">{{ facture.montant_ht|floatformat:"2g" }} {{ facture.devise }}</td></tr>
+    <tr><td>{% blocktrans with taux=taux_tva|floatformat:"-2" %}TVA {{ taux }} %{% endblocktrans %}</td><td class="n">{{ facture.montant_tva|floatformat:"2g" }} {{ facture.devise }}</td></tr>
+    <tr class="total-general"><td>{% trans "Total TTC" %}</td><td class="n">{{ facture.montant_ttc|floatformat:"2g" }} {{ facture.devise }}</td></tr>
+    </tbody>
+</table>
+{% if mention_tva %}<p class="note">{{ mention_tva }}</p>{% endif %}
+{% if not manuel %}<p class="note">{% trans "Copie établie à partir de la facture émise par Stripe pour CarsCosts ; l'original est disponible en PDF depuis la page Licence." %}</p>
+{% elif payee %}<p class="note">{% blocktrans with d=facture.date|date:"d/m/Y" %}Paiement reçu le {{ d }}.{% endblocktrans %}</p>{% endif %}
+{% if vendeur.bce or vendeur.tva %}<p class="pied">{{ vendeur.nom }}{% if vendeur.forme %} {{ vendeur.forme }}{% endif %}{% if vendeur.bce %} · {% trans "BCE" %} {{ vendeur.bce }}{% endif %}{% if vendeur.tva %} · {% trans "TVA" %} {{ vendeur.tva }}{% endif %}{% if vendeur.adresse %} · {{ vendeur.adresse }}{% endif %}</p>{% endif %}
+</body></html>

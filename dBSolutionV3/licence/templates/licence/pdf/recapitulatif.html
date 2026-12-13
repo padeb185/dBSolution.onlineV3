@@ -1,0 +1,53 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}"><head><meta charset="utf-8"><title>{{ titre }}</title>
+{% include "maintenance/pdf/_style.html" with pied_gauche=vendeur.site %}
+</head><body>
+{% trans "Licence du logiciel CarsCosts" as st %}
+{% include "licence/pdf/_entete.html" with sous_titre=st %}
+<table class="cartes" style="margin-top:-4px"><tr>
+    <td class="carte"><span class="l">{% trans "Référence" %}</span><span class="v">{{ reference }}</span></td>
+    <td class="carte"><span class="l">{% trans "Date" %}</span><span class="v">{{ jour|date:"d/m/Y" }}</span></td>
+    <td class="carte"><span class="l">{% trans "Utilisateurs" %}</span><span class="v">{{ config.utilisateurs }}</span></td>
+    <td class="carte"><span class="l">{% trans "Périodicité" %}</span><span class="v">{{ periode_libelle }}</span></td>
+</tr></table>
+
+{% if source == "attente" %}<p class="note">{% trans "Commande en attente de la confirmation du paiement par Stripe." %}</p>
+{% elif source == "choix" %}<p class="note">{% trans "Simulation de prix : aucune commande n'est passée tant que le paiement n'est pas validé." %}</p>{% endif %}
+
+<h2>{% trans "Détail de la licence" %}</h2>
+<table class="t">
+    <thead><tr><th>{% trans "Élément" %}</th><th class="n">{% trans "Quantité" %}</th><th class="n">{% trans "Prix unitaire / mois" %}</th><th class="n">{% trans "Total / mois" %}</th></tr></thead>
+    <tbody>
+    {% for code, libelle, qte, pu, total in detail.lignes %}
+        <tr><td>{{ libelle }}</td><td class="n">{{ qte }}</td><td class="n">{{ pu|floatformat:"2g" }} {{ detail.devise }}</td><td class="n">{{ total|floatformat:"2g" }} {{ detail.devise }}</td></tr>
+    {% endfor %}
+        <tr class="total"><td colspan="3">{% trans "Total HT / mois" %}</td><td class="n">{{ detail.mensuel|floatformat:"2g" }} {{ detail.devise }}</td></tr>
+    </tbody>
+</table>
+
+<table style="width:100%;margin-top:10px;border-collapse:collapse"><tr>
+<td style="width:55%;vertical-align:top;padding-right:10px;border:none">
+    <h2>{% trans "Modules activés" %}</h2>
+    {% if modules %}<p style="line-height:1.6">{{ modules|join:" · " }}</p>{% else %}<p>{% trans "Aucun module en plus du socle." %}</p>{% endif %}
+    <p class="note">{% trans "Le socle (véhicules, maintenances, agenda, utilisateurs) est compris dans la licence de base." %}</p>
+</td>
+<td style="vertical-align:top;border:none">
+    <table class="t">
+        <tbody>
+        <tr><td>{% if config.periode == "annuelle" %}{% trans "Montant annuel HT" %}{% if detail.remise_annuelle %} (−{{ detail.remise_annuelle|floatformat:"-2" }} %){% endif %}{% else %}{% trans "Montant mensuel HT" %}{% endif %}</td><td class="n">{{ montant|floatformat:"2g" }} {{ detail.devise }}</td></tr>
+        <tr><td>{% blocktrans with taux=taux_tva|floatformat:"-2" %}TVA {{ taux }} %{% endblocktrans %}</td><td class="n">{{ tva|floatformat:"2g" }} {{ detail.devise }}</td></tr>
+        <tr class="total-general"><td>{% if config.periode == "annuelle" %}{% trans "Total TTC par an" %}{% else %}{% trans "Total TTC par mois" %}{% endif %}</td><td class="n">{{ ttc|floatformat:"2g" }} {{ detail.devise }}</td></tr>
+        </tbody>
+    </table>
+    {% if mention_tva %}<p class="note">{{ mention_tva }}</p>{% endif %}
+</td>
+</tr></table>
+
+<h2>{% trans "Conditions" %}</h2>
+<p class="note" style="line-height:1.5">
+    {% trans "Paiement en ligne par carte ou prélèvement SEPA, renouvelé automatiquement à chaque échéance jusqu'à résiliation." %}
+    {% trans "Un changement d'utilisateurs ou de modules en cours d'abonnement est calculé au prorata sur la facture suivante." %}
+    {% trans "Le contrat de fourniture et les conditions générales de vente acceptés s'appliquent." %}
+</p>
+<p class="pied">{% blocktrans with d=jour|date:"d/m/Y" %}Document établi le {{ d }} par CarsCosts.{% endblocktrans %}</p>
+</body></html>

@@ -97228,6 +97228,196 @@ msgstr "%(n)s Benutzer, %(m)s Module, %(p)s"
 msgid "Licence mise à jour (%(resume)s). La différence est calculée au prorata sur la prochaine facture."
 msgstr "Lizenz aktualisiert (%(resume)s). Die Differenz wird anteilig mit der nächsten Rechnung verrechnet."
 
+#: licence/models.py:116 licence/templates/licence/admin/societe.html:67
+msgid "Tarif particulier actif"
+msgstr "Sondertarif aktiv"
+
+#: licence/models.py:127
+msgid "Remise commerciale (%)"
+msgstr "Handelsrabatt (%)"
+
+#: licence/models.py:129
+msgid "Remise sur le total mensuel (base, utilisateurs et modules)."
+msgstr "Rabatt auf die Monatssumme (Basis, Benutzer und Module)."
+
+#: licence/models.py:131
+msgid "Vide : sans limite. Après cette date, le tarif général s'applique."
+msgstr "Leer: unbegrenzt. Nach diesem Datum gilt der allgemeine Tarif."
+
+#: licence/models.py:136 licence/templates/licence/admin/societe.html:66
+msgid "Tarif de la société"
+msgstr "Tarif des Unternehmens"
+
+#: licence/models.py:137
+msgid "Tarifs des sociétés"
+msgstr "Tarife der Unternehmen"
+
+#: licence/pdf.py:48
+msgid "Récapitulatif de la licence"
+msgstr "Lizenzübersicht"
+
+#: licence/pdf.py:48
+msgid "Récapitulatif de commande"
+msgstr "Bestellübersicht"
+
+#: licence/pdf.py:49
+msgid "Devis de licence"
+msgstr "Lizenzangebot"
+
+#: licence/pdf.py:68
+msgid "Reçu de paiement"
+msgstr "Zahlungsbeleg"
+
+#: licence/pdf.py:70
+msgid "Facture (copie)"
+msgstr "Rechnung (Kopie)"
+
+#: licence/prix.py:115
+#, python-format
+msgid "Remise commerciale (%(p)s %%)"
+msgstr "Handelsrabatt (%(p)s %%)"
+
+#: licence/templates/licence/admin/liste.html:76
+msgid "† tarif particulier de la société."
+msgstr "† Sondertarif des Unternehmens."
+
+#: licence/templates/licence/admin/societe.html:69
+msgid "Champ vide : prix du tarif général (indiqué en grisé). Le prix mensuel personnalisé ci-dessus, s'il est rempli, remplace tout le calcul."
+msgstr "Leeres Feld: Preis des allgemeinen Tarifs (grau angezeigt). Der individuelle Monatspreis oben ersetzt, falls ausgefüllt, die gesamte Berechnung."
+
+#: licence/templates/licence/admin/societe.html:70
+msgid "Un prix mensuel personnalisé est défini : ce tarif ne s'applique pas tant qu'il n'est pas vidé."
+msgstr "Ein individueller Monatspreis ist festgelegt: Dieser Tarif gilt erst, wenn er gelöscht wird."
+
+#: licence/templates/licence/admin/societe.html:78
+msgid "Ex. partenaire, offre de lancement…"
+msgstr "Z. B. Partner, Einführungsangebot…"
+
+#: licence/templates/licence/admin/societe.html:80
+msgid "Prix des modules pour cette société (HT / mois)"
+msgstr "Modulpreise für dieses Unternehmen (netto / Monat)"
+
+#: licence/templates/licence/admin/societe.html:87
+msgid "Enregistrer le tarif"
+msgstr "Tarif speichern"
+
+#: licence/templates/licence/admin/societe.html:89 licence/templates/licence/configurer.html:23
+msgid "Récapitulatif de commande (PDF)"
+msgstr "Bestellübersicht (PDF)"
+
+#: licence/templates/licence/configurer.html:110
+msgid "Devis PDF de ce choix"
+msgstr "PDF-Angebot für diese Auswahl"
+
+#: licence/templates/licence/configurer.html:130
+msgid "Remise commerciale"
+msgstr "Handelsrabatt"
+
+#: licence/templates/licence/page.html:40
+msgid "Récapitulatif (PDF)"
+msgstr "Übersicht (PDF)"
+
+#: licence/templates/licence/page.html:129
+msgid "Facture originale émise par Stripe"
+msgstr "Von Stripe ausgestellte Originalrechnung"
+
+#: licence/templates/licence/page.html:129
+msgid "Original Stripe"
+msgstr "Stripe-Original"
+
+#: licence/templates/licence/pdf/_entete.html:10 licence/templates/licence/pdf/facture.html:32
+msgid "BCE"
+msgstr "Unternehmensnr."
+
+#: licence/templates/licence/pdf/facture.html:5
+#, python-format
+msgid "N° %(n)s"
+msgstr "Nr. %(n)s"
+
+#: licence/templates/licence/pdf/facture.html:5 licence/templates/licence/pdf/facture.html:18
+msgid "Licence du logiciel CarsCosts"
+msgstr "Lizenz der Software CarsCosts"
+
+#: licence/templates/licence/pdf/facture.html:18
+#, python-format
+msgid "période du %(d)s au %(f)s"
+msgstr "Zeitraum vom %(d)s bis %(f)s"
+
+#: licence/templates/licence/pdf/facture.html:24
+msgid "Total HT"
+msgstr "Summe netto"
+
+#: licence/templates/licence/pdf/facture.html:30
+msgid "Copie établie à partir de la facture émise par Stripe pour CarsCosts ; l'original est disponible en PDF depuis la page Licence."
+msgstr "Kopie auf Grundlage der von Stripe für CarsCosts ausgestellten Rechnung; das Original ist als PDF auf der Seite Lizenz verfügbar."
+
+#: licence/templates/licence/pdf/facture.html:31
+#, python-format
+msgid "Paiement reçu le %(d)s."
+msgstr "Zahlung erhalten am %(d)s."
+
+#: licence/templates/licence/pdf/recapitulatif.html:14
+msgid "Commande en attente de la confirmation du paiement par Stripe."
+msgstr "Bestellung wartet auf die Zahlungsbestätigung durch Stripe."
+
+#: licence/templates/licence/pdf/recapitulatif.html:15
+msgid "Simulation de prix : aucune commande n'est passée tant que le paiement n'est pas validé."
+msgstr "Preissimulation: Es wird keine Bestellung aufgegeben, solange die Zahlung nicht bestätigt ist."
+
+#: licence/templates/licence/pdf/recapitulatif.html:17
+msgid "Détail de la licence"
+msgstr "Details der Lizenz"
+
+#: licence/templates/licence/pdf/recapitulatif.html:31
+msgid "Aucun module en plus du socle."
+msgstr "Kein Modul außer dem Grundumfang."
+
+#: licence/templates/licence/pdf/recapitulatif.html:32
+msgid "Le socle (véhicules, maintenances, agenda, utilisateurs) est compris dans la licence de base."
+msgstr "Der Grundumfang (Fahrzeuge, Wartungen, Kalender, Benutzer) ist in der Basislizenz enthalten."
+
+#: licence/templates/licence/pdf/recapitulatif.html:37
+msgid "Montant annuel HT"
+msgstr "Jahresbetrag netto"
+
+#: licence/templates/licence/pdf/recapitulatif.html:37
+msgid "Montant mensuel HT"
+msgstr "Monatsbetrag netto"
+
+#: licence/templates/licence/pdf/recapitulatif.html:39
+msgid "Total TTC par an"
+msgstr "Summe brutto pro Jahr"
+
+#: licence/templates/licence/pdf/recapitulatif.html:39
+msgid "Total TTC par mois"
+msgstr "Summe brutto pro Monat"
+
+#: licence/templates/licence/pdf/recapitulatif.html:48
+msgid "Paiement en ligne par carte ou prélèvement SEPA, renouvelé automatiquement à chaque échéance jusqu'à résiliation."
+msgstr "Online-Zahlung per Karte oder SEPA-Lastschrift, automatisch zu jedem Fälligkeitstermin verlängert bis zur Kündigung."
+
+#: licence/templates/licence/pdf/recapitulatif.html:49
+msgid "Un changement d'utilisateurs ou de modules en cours d'abonnement est calculé au prorata sur la facture suivante."
+msgstr "Eine Änderung von Benutzern oder Modulen während des Abonnements wird anteilig mit der nächsten Rechnung verrechnet."
+
+#: licence/templates/licence/pdf/recapitulatif.html:50
+msgid "Le contrat de fourniture et les conditions générales de vente acceptés s'appliquent."
+msgstr "Es gelten der akzeptierte Liefervertrag und die Allgemeinen Verkaufsbedingungen."
+
+#: licence/templates/licence/pdf/recapitulatif.html:52
+#, python-format
+msgid "Document établi le %(d)s par CarsCosts."
+msgstr "Dokument erstellt am %(d)s von CarsCosts."
+
+#: licence/views_admin.py:203
+#, python-format
+msgid "Tarif de %(s)s enregistré. Un abonnement Stripe en cours garde son prix jusqu'à sa mise à jour (bouton « Mettre l'abonnement à jour »)."
+msgstr "Tarif von %(s)s gespeichert. Ein laufendes Stripe-Abonnement behält seinen Preis bis zur Aktualisierung (Schaltfläche „Abonnement aktualisieren“)."
+
+#: licence/views_admin.py:209
+msgid "Abonnement Stripe mis à jour au prorata."
+msgstr "Stripe-Abonnement anteilig aktualisiert."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

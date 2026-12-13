@@ -97163,6 +97163,196 @@ msgstr "%(n)s gebruikers, %(m)s modules, %(p)s"
 msgid "Licence mise à jour (%(resume)s). La différence est calculée au prorata sur la prochaine facture."
 msgstr "Licentie bijgewerkt (%(resume)s). Het verschil wordt pro rata op de volgende factuur verrekend."
 
+#: licence/models.py:116 licence/templates/licence/admin/societe.html:67
+msgid "Tarif particulier actif"
+msgstr "Bijzonder tarief actief"
+
+#: licence/models.py:127
+msgid "Remise commerciale (%)"
+msgstr "Commerciële korting (%)"
+
+#: licence/models.py:129
+msgid "Remise sur le total mensuel (base, utilisateurs et modules)."
+msgstr "Korting op het maandtotaal (basis, gebruikers en modules)."
+
+#: licence/models.py:131
+msgid "Vide : sans limite. Après cette date, le tarif général s'applique."
+msgstr "Leeg: onbeperkt. Na deze datum geldt het algemene tarief."
+
+#: licence/models.py:136 licence/templates/licence/admin/societe.html:66
+msgid "Tarif de la société"
+msgstr "Tarief van het bedrijf"
+
+#: licence/models.py:137
+msgid "Tarifs des sociétés"
+msgstr "Tarieven van de bedrijven"
+
+#: licence/pdf.py:48
+msgid "Récapitulatif de la licence"
+msgstr "Overzicht van de licentie"
+
+#: licence/pdf.py:48
+msgid "Récapitulatif de commande"
+msgstr "Overzicht van de bestelling"
+
+#: licence/pdf.py:49
+msgid "Devis de licence"
+msgstr "Offerte voor de licentie"
+
+#: licence/pdf.py:68
+msgid "Reçu de paiement"
+msgstr "Betalingsbewijs"
+
+#: licence/pdf.py:70
+msgid "Facture (copie)"
+msgstr "Factuur (kopie)"
+
+#: licence/prix.py:115
+#, python-format
+msgid "Remise commerciale (%(p)s %%)"
+msgstr "Commerciële korting (%(p)s %%)"
+
+#: licence/templates/licence/admin/liste.html:76
+msgid "† tarif particulier de la société."
+msgstr "† bijzonder tarief van het bedrijf."
+
+#: licence/templates/licence/admin/societe.html:69
+msgid "Champ vide : prix du tarif général (indiqué en grisé). Le prix mensuel personnalisé ci-dessus, s'il est rempli, remplace tout le calcul."
+msgstr "Leeg veld: prijs van het algemene tarief (in het grijs). De aangepaste maandprijs hierboven vervangt, indien ingevuld, de hele berekening."
+
+#: licence/templates/licence/admin/societe.html:70
+msgid "Un prix mensuel personnalisé est défini : ce tarif ne s'applique pas tant qu'il n'est pas vidé."
+msgstr "Er is een aangepaste maandprijs ingesteld: dit tarief geldt pas als die wordt gewist."
+
+#: licence/templates/licence/admin/societe.html:78
+msgid "Ex. partenaire, offre de lancement…"
+msgstr "Bv. partner, lanceringsaanbod…"
+
+#: licence/templates/licence/admin/societe.html:80
+msgid "Prix des modules pour cette société (HT / mois)"
+msgstr "Moduleprijzen voor dit bedrijf (excl. btw / maand)"
+
+#: licence/templates/licence/admin/societe.html:87
+msgid "Enregistrer le tarif"
+msgstr "Tarief opslaan"
+
+#: licence/templates/licence/admin/societe.html:89 licence/templates/licence/configurer.html:23
+msgid "Récapitulatif de commande (PDF)"
+msgstr "Overzicht van de bestelling (PDF)"
+
+#: licence/templates/licence/configurer.html:110
+msgid "Devis PDF de ce choix"
+msgstr "PDF-offerte voor deze keuze"
+
+#: licence/templates/licence/configurer.html:130
+msgid "Remise commerciale"
+msgstr "Commerciële korting"
+
+#: licence/templates/licence/page.html:40
+msgid "Récapitulatif (PDF)"
+msgstr "Overzicht (PDF)"
+
+#: licence/templates/licence/page.html:129
+msgid "Facture originale émise par Stripe"
+msgstr "Originele factuur uitgereikt door Stripe"
+
+#: licence/templates/licence/page.html:129
+msgid "Original Stripe"
+msgstr "Origineel Stripe"
+
+#: licence/templates/licence/pdf/_entete.html:10 licence/templates/licence/pdf/facture.html:32
+msgid "BCE"
+msgstr "KBO"
+
+#: licence/templates/licence/pdf/facture.html:5
+#, python-format
+msgid "N° %(n)s"
+msgstr "Nr. %(n)s"
+
+#: licence/templates/licence/pdf/facture.html:5 licence/templates/licence/pdf/facture.html:18
+msgid "Licence du logiciel CarsCosts"
+msgstr "Licentie voor de CarsCosts-software"
+
+#: licence/templates/licence/pdf/facture.html:18
+#, python-format
+msgid "période du %(d)s au %(f)s"
+msgstr "periode van %(d)s tot %(f)s"
+
+#: licence/templates/licence/pdf/facture.html:24
+msgid "Total HT"
+msgstr "Totaal excl. btw"
+
+#: licence/templates/licence/pdf/facture.html:30
+msgid "Copie établie à partir de la facture émise par Stripe pour CarsCosts ; l'original est disponible en PDF depuis la page Licence."
+msgstr "Kopie opgemaakt op basis van de factuur die Stripe voor CarsCosts heeft uitgereikt; het origineel is als pdf beschikbaar op de pagina Licentie."
+
+#: licence/templates/licence/pdf/facture.html:31
+#, python-format
+msgid "Paiement reçu le %(d)s."
+msgstr "Betaling ontvangen op %(d)s."
+
+#: licence/templates/licence/pdf/recapitulatif.html:14
+msgid "Commande en attente de la confirmation du paiement par Stripe."
+msgstr "Bestelling in afwachting van de bevestiging van de betaling door Stripe."
+
+#: licence/templates/licence/pdf/recapitulatif.html:15
+msgid "Simulation de prix : aucune commande n'est passée tant que le paiement n'est pas validé."
+msgstr "Prijssimulatie: er wordt geen bestelling geplaatst zolang de betaling niet bevestigd is."
+
+#: licence/templates/licence/pdf/recapitulatif.html:17
+msgid "Détail de la licence"
+msgstr "Details van de licentie"
+
+#: licence/templates/licence/pdf/recapitulatif.html:31
+msgid "Aucun module en plus du socle."
+msgstr "Geen module naast de basis."
+
+#: licence/templates/licence/pdf/recapitulatif.html:32
+msgid "Le socle (véhicules, maintenances, agenda, utilisateurs) est compris dans la licence de base."
+msgstr "De basis (voertuigen, onderhoud, agenda, gebruikers) is inbegrepen in de basislicentie."
+
+#: licence/templates/licence/pdf/recapitulatif.html:37
+msgid "Montant annuel HT"
+msgstr "Jaarbedrag excl. btw"
+
+#: licence/templates/licence/pdf/recapitulatif.html:37
+msgid "Montant mensuel HT"
+msgstr "Maandbedrag excl. btw"
+
+#: licence/templates/licence/pdf/recapitulatif.html:39
+msgid "Total TTC par an"
+msgstr "Totaal incl. btw per jaar"
+
+#: licence/templates/licence/pdf/recapitulatif.html:39
+msgid "Total TTC par mois"
+msgstr "Totaal incl. btw per maand"
+
+#: licence/templates/licence/pdf/recapitulatif.html:48
+msgid "Paiement en ligne par carte ou prélèvement SEPA, renouvelé automatiquement à chaque échéance jusqu'à résiliation."
+msgstr "Online betaling met kaart of SEPA-domiciliëring, automatisch verlengd op elke vervaldag tot opzegging."
+
+#: licence/templates/licence/pdf/recapitulatif.html:49
+msgid "Un changement d'utilisateurs ou de modules en cours d'abonnement est calculé au prorata sur la facture suivante."
+msgstr "Een wijziging van gebruikers of modules tijdens het abonnement wordt pro rata op de volgende factuur verrekend."
+
+#: licence/templates/licence/pdf/recapitulatif.html:50
+msgid "Le contrat de fourniture et les conditions générales de vente acceptés s'appliquent."
+msgstr "Het aanvaarde leveringscontract en de algemene verkoopvoorwaarden zijn van toepassing."
+
+#: licence/templates/licence/pdf/recapitulatif.html:52
+#, python-format
+msgid "Document établi le %(d)s par CarsCosts."
+msgstr "Document opgemaakt op %(d)s door CarsCosts."
+
+#: licence/views_admin.py:203
+#, python-format
+msgid "Tarif de %(s)s enregistré. Un abonnement Stripe en cours garde son prix jusqu'à sa mise à jour (bouton « Mettre l'abonnement à jour »)."
+msgstr "Tarief van %(s)s opgeslagen. Een lopend Stripe-abonnement behoudt zijn prijs tot het wordt bijgewerkt (knop „Abonnement bijwerken”)."
+
+#: licence/views_admin.py:209
+msgid "Abonnement Stripe mis à jour au prorata."
+msgstr "Stripe-abonnement pro rata bijgewerkt."
+
 #~ msgid ""
 #~ "Problème signalé au dernier retour (tag rouge), pas de checkup piste vert "
 #~ "depuis"

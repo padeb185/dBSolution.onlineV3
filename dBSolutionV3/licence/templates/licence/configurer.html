@@ -20,6 +20,7 @@
     {% if attente and not abonnement_actif %}
     <div class="mb-4 px-4 py-3 rounded bg-blue-50 text-blue-900 border border-blue-200 text-sm">
         {% blocktrans with n=attente.utilisateurs m=attente.modules|length %}Un paiement est en attente de confirmation pour {{ n }} utilisateurs et {{ m }} modules : la licence sera mise à jour dès la confirmation par Stripe.{% endblocktrans %}
+        <a href="{% url 'licence:recapitulatif_pdf' %}?source=attente" target="_blank" class="underline ml-1">{% trans "Récapitulatif de commande (PDF)" %}</a>
     </div>
     {% endif %}
 
@@ -105,6 +106,8 @@
                     {% if abonnement_actif %}{% trans "Appliquer les modifications" %}{% else %}{% trans "Payer en ligne" %}{% endif %}
                 </button>
                 {% endif %}
+                <button type="button" id="devis-pdf" data-url="{% url 'licence:recapitulatif_pdf' %}"
+                        class="w-full mt-2 px-4 py-2 rounded border bg-white hover:bg-gray-50">📄 {% trans "Devis PDF de ce choix" %}</button>
                 <a href="{% url 'licence:page' %}" class="block text-center mt-2 px-4 py-2 rounded bg-gray-200 hover:bg-gray-300">{% trans "Retour à la licence" %}</a>
             </aside>
         </div>
@@ -124,6 +127,7 @@
         inclus: "{% trans 'inclus' as t %}{{ t|escapejs }}",
         requis: "{% trans 'Requis par :' as t %}{{ t|escapejs }}",
         parMois: "{% trans '/ mois' as t %}{{ t|escapejs }}",
+        remise: "{% trans 'Remise commerciale' as t %}{{ t|escapejs }}",
     };
     const actuel = Number("{{ prix_actuel.mensuel|stringformat:'s' }}");
     const lang = document.documentElement.lang || "fr";
@@ -155,6 +159,8 @@
         const lignes = [[T.base, Number(D.base)]];
         if (n && Number(D.utilisateur)) lignes.push([`${T.utilisateurs} (${n} × ${fmt(Number(D.utilisateur))})`, r2(n * Number(D.utilisateur))]);
         cases.filter(c => c.checked).forEach(c => { const p = Number(D.modules[c.value]); if (p) lignes.push([libelle(c), p]); });
+        const rc = Number(D.remise_commerciale || 0);
+        if (rc) { const st = r2(lignes.reduce((s, l) => s + l[1], 0)); lignes.push([`${T.remise} (${rc} %)`, -r2(st * rc / 100)]); }
         const mensuel = r2(lignes.reduce((s, l) => s + l[1], 0));
         const annuel = r2(mensuel * 12 * (1 - Number(D.remise) / 100));
         const du = periode === "annuelle" ? annuel : mensuel;
@@ -184,6 +190,13 @@
     cases.forEach(c => c.addEventListener("change", () => { dependances(c); calculer(); }));
     form.addEventListener("input", calculer);
     form.addEventListener("change", calculer);
+    // Devis PDF du choix (sans le jeton CSRF dans l'adresse)
+    document.getElementById("devis-pdf").addEventListener("click", () => {
+        const p = new URLSearchParams({source: "choix", utilisateurs: champU.value,
+            periode: (form.querySelector("input[name=periode]:checked") || {}).value || "mensuelle"});
+        cases.filter(c => c.checked).forEach(c => p.append("modules", c.value));
+        window.open(document.getElementById("devis-pdf").dataset.url + "?" + p.toString(), "_blank");
+    });
     dependances(); calculer();
 })();
 </script>

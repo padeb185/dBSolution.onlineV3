@@ -13,7 +13,7 @@ from django.views.decorators.cache import never_cache
 from . import configuration as conf
 from . import services, stripe_api
 from .models import PeriodeLicence, TarifLicence
-from .prix import regime_tva
+from .prix import regime_tva, tarif_pour
 
 log = logging.getLogger(__name__)
 
@@ -78,11 +78,11 @@ def configurer(request):
     modules = [{"code": c, "libelle": v[0], "description": v[1], "coche": c in choix["modules"]}
                for c, v in MODULES.items()]
     return render(request, "licence/configurer.html", {
-        "societe": societe, "licence": licence, "tarif": tarif, "refus": refus, "erreurs": erreurs,
+        "societe": societe, "licence": licence, "tarif": tarif_pour(societe, tarif), "refus": refus, "erreurs": erreurs,
         "choix": choix, "actuelle": actuelle, "modules": modules, "abonnement_actif": abonnement_actif,
-        "prix_actuel": conf.prix(actuelle, tarif), "prix_choix": conf.prix(choix, tarif),
+        "prix_actuel": conf.prix(actuelle, tarif, societe), "prix_choix": conf.prix(choix, tarif, societe),
         "nb_actifs": conf.nb_utilisateurs_actifs(societe), "taux_tva": taux, "mention_tva": mention,
-        "simulateur": conf.donnees_simulateur(tarif, taux),
+        "simulateur": conf.donnees_simulateur(tarif_pour(societe, tarif), taux),
         "periodes": PeriodeLicence.choices,
         "attente": (licence.commande_en_attente if licence else None),
     })

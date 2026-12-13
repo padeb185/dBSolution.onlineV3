@@ -36,8 +36,11 @@
     <!-- Prix -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
         <h2 class="text-lg font-semibold">{% trans "Votre licence" %}</h2>
+        <div class="flex flex-wrap gap-2">
+        <a href="{% url 'licence:recapitulatif_pdf' %}" target="_blank" class="px-4 py-2 rounded border hover:bg-gray-50">📄 {% trans "Récapitulatif (PDF)" %}</a>
         <a href="{% url 'licence:configurer' %}" class="px-4 py-2 rounded bg-blue-700 text-white hover:bg-blue-500 font-semibold">
             {% if peut_payer %}{% trans "Modifier ma licence : utilisateurs et modules" %}{% else %}{% trans "Simuler un prix" %}{% endif %}</a>
+        </div>
     </div>
     <table class="w-full text-sm mb-2">
         <thead><tr class="text-left text-gray-600 border-b">
@@ -123,7 +126,7 @@
             <td class="py-1">{% if f.periode_debut %}{{ f.periode_debut|date:"SHORT_DATE_FORMAT" }} – {{ f.periode_fin|date:"SHORT_DATE_FORMAT" }}{% endif %}</td>
             <td class="py-1 text-right">{{ f.montant_ttc|floatformat:"2g" }} {{ f.devise }}</td>
             <td class="py-1">{% if f.statut == "paid" %}{% trans "Payée" %}{% elif f.statut == "open" %}{% trans "À payer" %}{% elif f.statut == "void" %}{% trans "Annulée" %}{% else %}{{ f.statut }}{% endif %}</td>
-            <td class="py-1 text-right">{% if f.lien_pdf %}<a class="text-blue-700 hover:underline" href="{{ f.lien_pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+            <td class="py-1 text-right"><a class="text-blue-700 hover:underline" href="{% url 'licence:facture_pdf' f.pk %}" target="_blank">PDF</a>{% if f.lien_pdf %} · <a class="text-blue-700 hover:underline" href="{{ f.lien_pdf }}" target="_blank" rel="noopener" title="{% trans 'Facture originale émise par Stripe' %}">{% trans "Original Stripe" %}</a>{% endif %}
                 {% if f.lien and f.statut == "open" %} · <a class="text-blue-700 hover:underline" href="{{ f.lien }}" target="_blank" rel="noopener">{% trans "Payer" %}</a>{% endif %}</td>
         </tr>
         {% endfor %}

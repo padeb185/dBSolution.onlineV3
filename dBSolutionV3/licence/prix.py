@@ -40,6 +40,47 @@ def modules_factures(societe):
     return list(TOUS) if modules is None else [m for m in TOUS if m in modules]
 
 
+def tarif_pour(societe, general=None):
+    """Tarif effectif d'une société : tarif général complété par son tarif particulier (s'il est en vigueur)."""
+    from types import SimpleNamespace
+    from .models import TarifLicence
+    general = general or TarifLicence.courant()
+    particulier = None
+    licence = getattr(societe, "licence", None) if getattr(societe, "pk", None) else None
+    if licence is not None and getattr(licence, "pk", None):
+        try:
+            particulier = licence.tarif_societe
+        except Exception:
+            particulier = None
+    if particulier is None or not particulier.en_vigueur():
+        return general
+    return fusionner(general, particulier)
+
+
+def fusionner(general, p):
+    """Tarif général + tarif particulier (objet aux mêmes attributs que TarifLicence)."""
+    from types import SimpleNamespace
+    if p.prix_module_mensuel is not None:
+        par_module = {str(k): v for k, v in (p.prix_par_module or {}).items()}
+    else:
+        par_module = {str(k): v for k, v in (general.prix_par_module or {}).items()}
+        par_module.update({str(k): v for k, v in (p.prix_par_module or {}).items()})
+    choisir = lambda a, b: a if a is not None else b
+    return SimpleNamespace(
+        devise=general.devise,
+        prix_base_mensuel=choisir(p.prix_base_mensuel, general.prix_base_mensuel),
+        prix_utilisateur_mensuel=choisir(p.prix_utilisateur_mensuel, general.prix_utilisateur_mensuel),
+        prix_module_mensuel=choisir(p.prix_module_mensuel, general.prix_module_mensuel),
+        prix_par_module=par_module,
+        remise_annuelle=choisir(p.remise_annuelle, general.remise_annuelle),
+        remise_pourcentage=_dec(p.remise_pourcentage),
+        jours_grace=general.jours_grace,
+        libre_service=getattr(general, "libre_service", True),
+        utilisateurs_max_libre_service=getattr(general, "utilisateurs_max_libre_service", 50),
+        particulier=True,
+    )
+
+
 def detail_prix(tarif, nb_utilisateurs, modules, periode="mensuelle", prix_personnalise=None):
     """
     Lignes et totaux HT : {"lignes": [(code, libellé, quantité, prix unitaire mensuel, total mensuel)],
@@ -67,17 +108,24 @@ def detail_prix(tarif, nb_utilisateurs, modules, periode="mensuelle", prix_perso
         if prix:
             libelle = MODULES[code][0] if code in MODULES else code
             lignes.append((f"module:{code}", _("Module « %(module)s »") % {"module": libelle}, 1, prix, prix))
+    remise_commerciale = _dec(getattr(tarif, "remise_pourcentage", 0))
+    if remise_commerciale:
+        sous_total = arrondi(sum(l[4] for l in lignes))
+        montant = -arrondi(sous_total * remise_commerciale / 100)
+        lignes.append(("remise", _("Remise commerciale (%(p)s %%)") % {"p": f"{remise_commerciale.normalize():f}"},
+                       1, montant, montant))
     mensuel = arrondi(sum(l[4] for l in lignes))
     remise = _dec(tarif.remise_annuelle) / 100
     annuel = arrondi(mensuel * 12 * (1 - remise))
     return {"lignes": lignes, "mensuel": mensuel, "annuel": annuel, "periode": periode,
             "montant": annuel if periode == "annuelle" else mensuel, "devise": tarif.devise,
-            "remise_annuelle": _dec(tarif.remise_annuelle)}
+            "remise_annuelle": _dec(tarif.remise_annuelle), "remise_commerciale": remise_commerciale,
+            "particulier": bool(getattr(tarif, "particulier", False))}
 
 
 def prix_societe(societe, tarif=None, periode=None):
-    from .models import TarifLicence
-    tarif = tarif or TarifLicence.courant()
+    """Prix de la société : tarif général (ou `tarif`) complété par son tarif particulier."""
+    tarif = tarif_pour(societe, tarif)
     licence = getattr(societe, "licence", None) if getattr(societe, "pk", None) else None
     periode = periode or getattr(licence, "periode", None) or "mensuelle"
     return detail_prix(tarif, getattr(societe, "max_utilisateurs", 0), modules_factures(societe), periode,

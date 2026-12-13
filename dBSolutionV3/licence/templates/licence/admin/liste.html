@@ -21,10 +21,9 @@
         <a href="{% url 'licence:admin_tarif' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Tarif des licences" %}</a>
         <a href="{% url 'licence:admin_stripe' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Réglages Stripe" %}
             <span class="ml-1 text-xs px-2 py-0.5 rounded {% if not stripe.configure %}bg-orange-200 text-orange-900{% elif stripe.mode == 'production' %}bg-green-200 text-green-900{% else %}bg-yellow-200 text-yellow-900{% endif %}">{% if not stripe.configure %}{% trans "non configuré" %}{% elif stripe.mode == "production" %}{% trans "production" %}{% else %}{% trans "test" %}{% endif %}</span></a>
-        <a href="?" class="px-4 py-3 rounded border {% if not filtre %}bg-gray-200{% endif %}">{% trans "Toutes" %}</a>
-        <a href="?filtre=facturees" class="px-4 py-3 rounded border {% if filtre == 'facturees' %}bg-gray-200{% endif %}">{% trans "Facturées" %}</a>
-        <a href="?filtre=a_payer" class="px-4 py-3 rounded border {% if filtre == 'a_payer' %}bg-gray-200{% endif %}">{% trans "À payer" %}</a>
-        <a href="{% url 'utilisateurs:dashboard_admin' %}" class="px-4 py-3 rounded bg-gray-300 hover:bg-gray-400">{% trans "Retour au tableau de bord administrateur" %}</a>
+        <a href="?" class="px-4 py-3 rounded font-semibold {% if not filtre %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Toutes" %}</a>
+        <a href="?filtre=facturees" class="px-4 py-3 rounded font-semibold {% if filtre == 'facturees' %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Facturées" %}</a>
+        <a href="?filtre=a_payer" class="px-4 py-3 rounded font-semibold {% if filtre == 'a_payer' %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "À payer" %}</a>
     </div>
 
     <div class="overflow-x-auto">
@@ -51,7 +50,7 @@
             <td class="border px-3 py-2 text-center">{% if l.licence %}{{ l.licence.get_periode_display }}{% else %}—{% endif %}</td>
             <td class="border px-3 py-2 text-center {% if l.actifs > l.societe.max_utilisateurs %}text-red-700 font-semibold{% endif %}">{{ l.actifs }} / {{ l.societe.max_utilisateurs }}</td>
             <td class="border px-3 py-2 text-center">{% if l.societe.modules is None %}{% trans "Tous" %}{% else %}{{ l.nb_modules }}{% endif %}{% if l.licence.commande_en_attente %}<div class="text-xs text-blue-700">{% trans "paiement en attente" %}</div>{% endif %}{% if l.licence.libre_service_bloque %}<div class="text-xs text-gray-500">{% trans "en ligne bloqué" %}</div>{% endif %}</td>
-            <td class="border px-3 py-2 text-right">{{ l.prix.mensuel|floatformat:"2g" }}{% if l.prix.personnalise %} *{% endif %}</td>
+            <td class="border px-3 py-2 text-right">{{ l.prix.mensuel|floatformat:"2g" }}{% if l.prix.personnalise %} *{% elif l.prix.particulier %} †{% endif %}</td>
             <td class="border px-3 py-2 text-right">{{ l.prix.annuel|floatformat:"2g" }}</td>
             <td class="border px-3 py-2 text-center" data-order="{{ l.etat.date_fin|date:'Y-m-d' }}">{{ l.etat.date_fin|date:"d/m/Y"|default:"—" }}{% if l.societe.on_trial %} <span class="text-xs text-yellow-700">({% trans "essai" %})</span>{% endif %}</td>
             <td class="border px-3 py-2 text-center">
@@ -73,6 +72,7 @@
         </tbody>
     </table>
     </div>
-    <p class="text-xs text-gray-500 mt-2">{% trans "* prix convenu avec la société. Revenus estimés : licences facturées au prix actuel (annuel ramené au mois)." %}</p>
+    <p class="text-xs text-gray-500 mt-2">{% trans "* prix convenu avec la société. Revenus estimés : licences facturées au prix actuel (annuel ramené au mois)." %} {% trans "† tarif particulier de la société." %}</p>
+    <a href="{% url 'utilisateurs:dashboard_admin' %}" class="inline-block mt-6 px-5 py-3 rounded bg-gray-300 hover:bg-gray-400">{% trans "Retour au tableau de bord administrateur" %}</a>
 </div>
 {% endblock %}

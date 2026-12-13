@@ -107,6 +107,43 @@ class LicenceSociete(models.Model):
         return self.date_fin or getattr(self.societe, "paid_until", None)
 
 
+class TarifSociete(models.Model):
+    """Tarif particulier d'une société : chaque prix vide reprend le tarif général (TarifLicence).
+    Ordre de priorité d'un module : prix particulier du module pour la société > prix par module de la société
+    > prix particulier du module (tarif général) > prix par module (tarif général)."""
+    licence = models.OneToOneField(LicenceSociete, on_delete=models.CASCADE, related_name="tarif_societe",
+                                   verbose_name=_("Licence"))
+    actif = models.BooleanField(_("Tarif particulier actif"), default=True)
+    prix_base_mensuel = models.DecimalField(_("Prix de base par mois (HT)"), max_digits=10, decimal_places=2,
+                                            null=True, blank=True)
+    prix_utilisateur_mensuel = models.DecimalField(_("Prix par utilisateur et par mois (HT)"), max_digits=10,
+                                                   decimal_places=2, null=True, blank=True)
+    prix_module_mensuel = models.DecimalField(_("Prix par module et par mois (HT)"), max_digits=10,
+                                              decimal_places=2, null=True, blank=True)
+    prix_par_module = models.JSONField(_("Prix particuliers des modules"), default=dict, blank=True)
+    remise_annuelle = models.DecimalField(_("Remise annuelle (%)"), max_digits=5, decimal_places=2, null=True,
+                                          blank=True, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    remise_pourcentage = models.DecimalField(
+        _("Remise commerciale (%)"), max_digits=5, decimal_places=2, default=Decimal("0"),
+        validators=[MinValueValidator(0), MaxValueValidator(100)],
+        help_text=_("Remise sur le total mensuel (base, utilisateurs et modules)."))
+    valable_jusqu_au = models.DateField(_("Valable jusqu'au"), null=True, blank=True,
+                                        help_text=_("Vide : sans limite. Après cette date, le tarif général s'applique."))
+    motif = models.CharField(_("Motif"), max_length=200, blank=True)
+    modifie_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Tarif de la société")
+        verbose_name_plural = _("Tarifs des sociétés")
+
+    def __str__(self):
+        return str(self.licence)
+
+    def en_vigueur(self, jour=None):
+        from datetime import date
+        return self.actif and (self.valable_jusqu_au is None or (jour or date.today()) <= self.valable_jusqu_au)
+
+
 class FactureLicence(models.Model):
     """Copie des factures Stripe (numéro, montants, liens vers la facture et le PDF)."""
     licence = models.ForeignKey(LicenceSociete, on_delete=models.CASCADE, related_name="factures")

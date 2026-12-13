@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Modifier ma licence" %}{% endblock %}
+{% block content %}
+<br>
+<div class="bg-white p-6 pb-12 max-w-5xl mx-auto rounded-lg shadow-md">
+    <div class="flex items-center gap-4 mb-6">
+        <img src="{% static 'icons/location_paiement.png' %}" alt="" style="width:60px;height:60px">
+        <div>
+            <h1 class="text-2xl font-bold">{% trans "Modifier ma licence" %}</h1>
+            <p class="text-gray-600 text-sm">{% trans "Choisissez le nombre d'utilisateurs, les modules et la périodicité : le prix se calcule en direct." %}</p>
+        </div>
+    </div>
+
+    {% for message in messages %}
+    <div class="mb-3 px-4 py-2 rounded {% if message.tags == 'success' %}bg-green-100 text-green-800 border border-green-300{% elif message.tags == 'info' %}bg-blue-50 text-blue-800 border border-blue-200{% else %}bg-red-100 text-red-800 border border-red-300{% endif %}">{{ message }}</div>
+    {% endfor %}
+    {% for e in erreurs %}<div class="mb-3 px-4 py-2 rounded bg-red-100 text-red-800 border border-red-300">{{ e }}</div>{% endfor %}
+    {% if refus %}<div class="mb-4 px-4 py-3 rounded bg-yellow-50 text-yellow-900 border border-yellow-300">{{ refus }} <span class="text-sm">{% trans "Le simulateur reste disponible." %}</span></div>{% endif %}
+    {% if attente and not abonnement_actif %}
+    <div class="mb-4 px-4 py-3 rounded bg-blue-50 text-blue-900 border border-blue-200 text-sm">
+        {% blocktrans with n=attente.utilisateurs m=attente.modules|length %}Un paiement est en attente de confirmation pour {{ n }} utilisateurs et {{ m }} modules : la licence sera mise à jour dès la confirmation par Stripe.{% endblocktrans %}
+    </div>
+    {% endif %}
+
+    <form method="post" id="form-licence">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2">
+                <!-- Utilisateurs -->
+                <h2 class="text-lg font-semibold mb-2">{% trans "Utilisateurs" %}</h2>
+                <div class="border rounded-md p-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <button type="button" class="px-3 py-1 border rounded text-lg" data-pas="-1" aria-label="−">−</button>
+                        <input type="number" name="utilisateurs" id="utilisateurs" value="{{ choix.utilisateurs }}"
+                               min="{% if nb_actifs %}{{ nb_actifs }}{% else %}1{% endif %}" max="{{ tarif.utilisateurs_max_libre_service }}"
+                               class="border rounded p-2 w-24 text-center text-lg">
+                        <button type="button" class="px-3 py-1 border rounded text-lg" data-pas="1" aria-label="+">+</button>
+                        <span class="text-gray-600">× <span data-prix-unitaire></span> {% trans "HT / mois" %}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">
+                        {% blocktrans with a=nb_actifs n=actuelle.utilisateurs %}Comptes actifs : {{ a }} · licence actuelle : {{ n }} utilisateurs.{% endblocktrans %}
+                        {% trans "Pour descendre sous le nombre de comptes actifs, désactivez d'abord des utilisateurs." %}
+                    </p>
+                </div>
+
+                <!-- Modules -->
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-lg font-semibold">{% trans "Modules" %}</h2>
+                    <div class="text-sm flex gap-3">
+                        <button type="button" class="text-blue-700 hover:underline" id="tout-cocher">{% trans "Tout cocher" %}</button>
+                        <button type="button" class="text-blue-700 hover:underline" id="tout-decocher">{% trans "Tout décocher" %}</button>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mb-2">{% trans "Le socle (véhicules, maintenances, agenda, utilisateurs) est compris dans la licence de base. Désactiver un module masque ses pages : ses données sont conservées." %}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-6">
+                    {% for m in modules %}
+                    <label class="border rounded-md p-3 flex gap-3 items-start cursor-pointer hover:bg-blue-50">
+                        <input type="checkbox" name="modules" value="{{ m.code }}" {% if m.coche %}checked{% endif %} class="mt-1" data-module="{{ m.code }}">
+                        <span class="flex-1">
+                            <span class="font-semibold">{{ m.libelle }}</span>
+                            <span class="float-right text-sm text-gray-700 whitespace-nowrap"><span data-prix-module="{{ m.code }}"></span></span>
+                            <span class="block text-xs text-gray-500">{{ m.description }}</span>
+                            <span class="block text-xs text-orange-700 hidden" data-dependance="{{ m.code }}"></span>
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <!-- Périodicité -->
+                <h2 class="text-lg font-semibold mb-2">{% trans "Périodicité" %}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+                    {% for code, libelle in periodes %}
+                    <label class="border rounded-md p-3 flex gap-3 items-center cursor-pointer hover:bg-blue-50">
+                        <input type="radio" name="periode" value="{{ code }}" {% if choix.periode == code %}checked{% endif %}>
+                        <span class="font-semibold">{{ libelle }}</span>
+                        {% if code == "annuelle" and tarif.remise_annuelle %}<span class="text-green-700 text-sm">(−{{ tarif.remise_annuelle|floatformat:"-2" }} %)</span>{% endif %}
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Simulateur -->
+            <aside class="lg:sticky lg:top-4 self-start border rounded-lg p-4 bg-gray-50">
+                <h2 class="text-lg font-semibold mb-3">{% trans "Votre prix" %}</h2>
+                <table class="w-full text-sm mb-3"><tbody id="lignes-prix"></tbody></table>
+                <div class="border-t pt-2 text-sm space-y-1">
+                    <div class="flex justify-between"><span>{% trans "Total HT / mois" %}</span><strong data-total="mensuel"></strong></div>
+                    <div class="flex justify-between"><span>{% trans "Total HT / an" %}</span><strong data-total="annuel"></strong></div>
+                    <div class="flex justify-between text-lg mt-2"><span data-libelle-periode></span><strong data-total="periode"></strong></div>
+                    {% if taux_tva %}<div class="flex justify-between text-gray-600"><span>{% blocktrans with taux=taux_tva|floatformat:"-2" %}TVA {{ taux }} %{% endblocktrans %}</span><span data-total="tva"></span></div>
+                    <div class="flex justify-between font-semibold"><span>{% trans "Total TTC" %}</span><span data-total="ttc"></span></div>{% endif %}
+                    {% if mention_tva %}<p class="text-xs text-gray-500">{{ mention_tva }}</p>{% endif %}
+                </div>
+                <div class="border-t mt-3 pt-2 text-sm">
+                    <div class="flex justify-between text-gray-600"><span>{% trans "Licence actuelle" %}</span><span>{{ prix_actuel.mensuel|floatformat:"2g" }} {{ tarif.devise }} {% trans "HT / mois" %}</span></div>
+                    <div class="flex justify-between"><span>{% trans "Différence" %}</span><strong data-total="difference"></strong></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">
+                    {% if abonnement_actif %}{% trans "Abonnement en cours : la modification est immédiate et la différence est calculée au prorata sur la prochaine facture." %}
+                    {% else %}{% trans "Le paiement se fait en ligne (carte ou prélèvement SEPA) ; la licence est mise à jour dès la confirmation du paiement." %}{% endif %}
+                </p>
+                {% if not refus %}
+                <button type="submit" class="w-full mt-4 px-4 py-3 bg-blue-700 text-white rounded hover:bg-blue-500 font-semibold">
+                    {% if abonnement_actif %}{% trans "Appliquer les modifications" %}{% else %}{% trans "Payer en ligne" %}{% endif %}
+                </button>
+                {% endif %}
+                <a href="{% url 'licence:page' %}" class="block text-center mt-2 px-4 py-2 rounded bg-gray-200 hover:bg-gray-300">{% trans "Retour à la licence" %}</a>
+            </aside>
+        </div>
+    </form>
+</div>
+
+{{ simulateur|json_script:"donnees-simulateur" }}
+<script>
+(function () {
+    const D = JSON.parse(document.getElementById("donnees-simulateur").textContent);
+    const T = {
+        base: "{% trans 'Licence de base' as t %}{{ t|escapejs }}",
+        utilisateurs: "{% trans 'Utilisateurs' as t %}{{ t|escapejs }}",
+        mensuel: "{% trans 'Total HT / mois' as t %}{{ t|escapejs }}",
+        annuelle: "{% trans 'À payer par an (HT)' as t %}{{ t|escapejs }}",
+        mensuelle: "{% trans 'À payer par mois (HT)' as t %}{{ t|escapejs }}",
+        inclus: "{% trans 'inclus' as t %}{{ t|escapejs }}",
+        requis: "{% trans 'Requis par :' as t %}{{ t|escapejs }}",
+        parMois: "{% trans '/ mois' as t %}{{ t|escapejs }}",
+    };
+    const actuel = Number("{{ prix_actuel.mensuel|stringformat:'s' }}");
+    const lang = document.documentElement.lang || "fr";
+    const fmt = n => n.toLocaleString(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " " + D.devise;
+    const r2 = n => Math.round(n * 100) / 100;
+    const form = document.getElementById("form-licence");
+    const champU = document.getElementById("utilisateurs");
+    const cases = [...form.querySelectorAll("input[name=modules]")];
+    const libelle = c => c.closest("label").querySelector(".font-semibold").textContent.trim();
+
+    // Dépendances : cocher un module coche ceux dont il a besoin ; décocher un module requis décoche ceux qui en dépendent
+    function dependances(source) {
+        const coche = c => cases.find(x => x.value === c);
+        if (source && source.checked) (D.dependances[source.value] || []).forEach(d => { const x = coche(d); if (x) x.checked = true; });
+        if (source && !source.checked) Object.entries(D.dependances).forEach(([m, req]) => {
+            if (req.includes(source.value)) { const x = coche(m); if (x) x.checked = false; }
+        });
+        cases.forEach(c => {
+            const qui = Object.entries(D.dependances).filter(([m, req]) => req.includes(c.value) && coche(m) && coche(m).checked).map(([m]) => libelle(coche(m)));
+            const zone = form.querySelector(`[data-dependance="${c.value}"]`);
+            zone.textContent = qui.length ? T.requis + " " + qui.join(", ") : "";
+            zone.classList.toggle("hidden", !qui.length);
+        });
+    }
+
+    function calculer() {
+        const n = Math.max(parseInt(champU.value || "0", 10) || 0, 0);
+        const periode = (form.querySelector("input[name=periode]:checked") || {}).value || "mensuelle";
+        const lignes = [[T.base, Number(D.base)]];
+        if (n && Number(D.utilisateur)) lignes.push([`${T.utilisateurs} (${n} × ${fmt(Number(D.utilisateur))})`, r2(n * Number(D.utilisateur))]);
+        cases.filter(c => c.checked).forEach(c => { const p = Number(D.modules[c.value]); if (p) lignes.push([libelle(c), p]); });
+        const mensuel = r2(lignes.reduce((s, l) => s + l[1], 0));
+        const annuel = r2(mensuel * 12 * (1 - Number(D.remise) / 100));
+        const du = periode === "annuelle" ? annuel : mensuel;
+        const tva = r2(du * Number(D.tva) / 100);
+        document.getElementById("lignes-prix").innerHTML = lignes.map(([l, p]) =>
+            `<tr><td class="py-0.5 pr-2">${l.replace(/</g, "&lt;")}</td><td class="py-0.5 text-right whitespace-nowrap">${fmt(p)}</td></tr>`).join("");
+        const set = (k, v) => { const e = form.querySelector(`[data-total="${k}"]`); if (e) e.textContent = v; };
+        set("mensuel", fmt(mensuel)); set("annuel", fmt(annuel)); set("periode", fmt(du));
+        set("tva", fmt(tva)); set("ttc", fmt(r2(du + tva)));
+        const diff = r2(mensuel - actuel);
+        set("difference", (diff > 0 ? "+" : "") + fmt(diff) + " " + T.parMois);
+        form.querySelector("[data-libelle-periode]").textContent = periode === "annuelle" ? T.annuelle : T.mensuelle;
+        form.querySelector("[data-prix-unitaire]").textContent = fmt(Number(D.utilisateur));
+        cases.forEach(c => {
+            const p = Number(D.modules[c.value]);
+            form.querySelector(`[data-prix-module="${c.value}"]`).textContent = p ? fmt(p) + " " + T.parMois : T.inclus;
+        });
+    }
+
+    form.querySelectorAll("[data-pas]").forEach(b => b.addEventListener("click", () => {
+        const min = Number(champU.min || 1), max = Number(champU.max || 9999);
+        champU.value = Math.min(max, Math.max(min, (parseInt(champU.value, 10) || 0) + Number(b.dataset.pas)));
+        calculer();
+    }));
+    document.getElementById("tout-cocher").addEventListener("click", () => { cases.forEach(c => c.checked = true); dependances(); calculer(); });
+    document.getElementById("tout-decocher").addEventListener("click", () => { cases.forEach(c => c.checked = false); dependances(); calculer(); });
+    cases.forEach(c => c.addEventListener("change", () => { dependances(c); calculer(); }));
+    form.addEventListener("input", calculer);
+    form.addEventListener("change", calculer);
+    dependances(); calculer();
+})();
+</script>
+{% endblock %}
