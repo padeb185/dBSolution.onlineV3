@@ -16,7 +16,7 @@ KW_EN_CH = Decimal("1.35962")
 HP_EN_CH = Decimal("1.01387")
 TOLERANCE_CH = 4
 
-RE_JANTE = re.compile(r"^\s*(\d+(?:[.,]\d)?)\s*([A-Z]{0,2})\s*x\s*(\d+(?:[.,]\d)?)(?:\s*ET\s*(-?\d+(?:[.,]\d)?))?\s*$", re.I)
+RE_JANTE = re.compile(r"^\s*(\d+(?:[.,]\d)?)\s*([A-Z]{0,2})\s*x\s*(\d+(?:[.,]\d)?)(?:\s*ET\s*(-?\d+(?:[.,]\d{1,2})?))?\s*$", re.I)
 
 
 def analyser_jante(texte):
