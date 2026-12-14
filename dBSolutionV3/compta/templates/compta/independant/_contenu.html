@@ -1,5 +1,6 @@
 {% load i18n %}
 {# Comptabilité simplifiée de l'indépendant : résultat et estimations, journaux, inventaire (page et PDF) #}
+{% if est_pays %}{% include "compta/independant/_estimation_pays.html" %}{% else %}
 <h2 class="text-xl font-bold p-3 titre">{% trans "1. RÉSULTAT DE L'INDÉPENDANT ET ESTIMATIONS" %}</h2>
 <table class="tbl w-full">
     <thead><tr><th class="text-left">{% trans "Poste" %}</th><th class="n">{% trans "Exercice" %} {{ annee }}</th></tr></thead>
@@ -107,6 +108,8 @@
     <p>{% trans "PLCI 2026 (circulaire 2026/C/93) : déductible jusqu'à 8,50 % (PLCI sociale 9,78 %) du revenu servant au calcul des cotisations provisoires, au maximum 4 251,39 € (4 891,60 €)." %}</p>
     <p>{% trans "IPP : revenus 2026, exercice d'imposition 2027 (loi du 15 juillet 2026). Quotité exemptée de 11 550 € et suppléments pour enfants à charge (2 130, 5 130, 11 440, 18 510 €, puis 7 070 € par enfant), isolé avec enfant 1 980 € ; quotient conjugal de 30 % plafonné à 11 780 € (12 790 € si les deux conjoints ont 66 ans). Plus de majoration pour versements anticipés insuffisants sur les bénéfices ; bonification de 3 / 2,5 / 2 / 1,5 / 1 % pour VA1 à VA5, dans la limite de 106 % de l'impôt. Ne sont pas calculés : réductions d'impôt (titres-services, libéralités, épargne-pension…), précompte professionnel sur les autres revenus, revenus mobiliers et immobiliers." %}</p>
 </div>
+
+{% endif %}
 
 <h2 class="text-xl font-bold p-3 titre saut">{% trans "2. JOURNAL DES VENTES" %}{% if lien_export %} <a href="?annee={{ annee }}&export=ventes" class="text-sm font-normal text-blue-700 underline">CSV</a>{% endif %}</h2>
 <table class="tbl w-full">

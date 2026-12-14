@@ -1,0 +1,55 @@
+{% load i18n %}
+{# Indépendant hors Belgique : régime, résultat et estimation du pays (compta.independant_pays) — page et PDF #}
+<h2 class="text-xl font-bold p-3 titre">{% trans "1. RÉSULTAT DE L'INDÉPENDANT ET ESTIMATIONS" %}</h2>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Régime" %}</th><th class="n"></th></tr></thead>
+    <tbody>
+        <tr class="niv-1"><td class="lib" colspan="2"><strong>{{ est_pays.regime }}</strong>
+            <span class="sous">{{ est_pays.livres }}</span>
+            {% if est_pays.seuil is not None %}<span class="sous">{% blocktrans with s=est_pays.seuil|floatformat:"0g" d=devise %}Seuil de chiffre d'affaires du régime : {{ s }} {{ d }}{% endblocktrans %}</span>{% endif %}</td></tr>
+    </tbody>
+</table>
+
+<table class="tbl w-full" style="margin-top:12px">
+    <thead><tr><th class="text-left">{% trans "Poste" %}</th><th class="n">{% trans "Exercice" %} {{ annee }} ({{ devise }})</th></tr></thead>
+    <tbody>
+    {% for code, libelle, montant in est.postes %}
+        <tr class="niv-1"><td class="lib">{% if code != "produits" %}− {% endif %}{{ libelle }}</td><td class="n">{{ montant|floatformat:"2g" }}</td></tr>
+    {% endfor %}
+        <tr class="niv-0 gras"><td class="lib">{% trans "Bénéfice comptable (avant cotisations sociales et impôt)" %}</td><td class="n">{{ est.benefice|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+
+{% for s in est_pays.calcul.sections %}
+<h3 class="font-bold p-3">1.{{ forloop.counter }} {{ s.titre }}</h3>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Calcul" %}</th><th class="n">{% trans "Montant" %} ({{ devise }})</th></tr></thead>
+    <tbody>
+    {% for l in s.lignes %}
+        <tr class="{% if l.gras %}niv-0 gras{% else %}niv-1{% endif %}"><td class="lib">{% if l.signe %}{{ l.signe }} {% endif %}{{ l.libelle }}{% if l.detail %}<span class="sous">{{ l.detail }}</span>{% endif %}</td>
+            <td class="n">{% if l.montant is not None %}{{ l.montant|floatformat:"2g" }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endfor %}
+
+<table class="tbl w-full" style="margin-top:12px">
+    <thead><tr><th class="text-left">{% trans "Synthèse" %}</th><th class="n">{% trans "Montant" %} ({{ devise }})</th></tr></thead>
+    <tbody>
+        <tr class="niv-1"><td class="lib">{{ est_pays.base_libelle }}</td><td class="n">{{ est_pays.base|floatformat:"2g" }}</td></tr>
+        <tr class="niv-1"><td class="lib">{% trans "Cotisations sociales estimées" %}</td><td class="n">{{ est_pays.cotisations|floatformat:"2g" }}</td></tr>
+        <tr class="niv-1"><td class="lib">{% trans "Impôts estimés" %}</td><td class="n">{{ est_pays.impot|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "Revenu net de l'indépendant après cotisations et impôts" %}</td><td class="n">{{ est_pays.net|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+
+<div class="note">
+    {% if est_pays.a_verifier or est_pays.calcul.a_verifier %}
+    {% for t in est_pays.calcul.a_verifier %}<p style="color:#b45309"><strong>{% trans "À vérifier" %} :</strong> {{ t }}</p>{% endfor %}
+    {% endif %}
+    {% for t in est_pays.calcul.notes %}<p>{{ t }}</p>{% endfor %}
+    {% if est_pays.annee_bareme != annee %}<p style="color:#b45309"><strong>{% trans "À vérifier" %} :</strong> {% blocktrans with a=est_pays.annee_bareme b=annee %}barème {{ a }} appliqué faute de barème {{ b }} : mettez les valeurs à jour dans la page « Barème ».{% endblocktrans %}</p>{% endif %}
+    {% if est_pays.modifiees %}<p>{% blocktrans count n=est_pays.modifiees|length %}{{ n }} valeur du barème a été modifiée dans la page « Barème ».{% plural %}{{ n }} valeurs du barème ont été modifiées dans la page « Barème ».{% endblocktrans %}</p>{% endif %}
+    <p><strong>{% trans "Sources" %} :</strong>
+    {% for titre, url in est_pays.sources %}<a href="{{ url }}" target="_blank" rel="noopener">{{ titre }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+</div>

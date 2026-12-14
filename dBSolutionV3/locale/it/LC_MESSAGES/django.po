@@ -105918,3 +105918,141 @@ msgstr "aria"
 #: maintenance/autres_interventions/geometrie_course
 msgid "vent"
 msgstr "vento"
+
+#: compta/independant
+msgid "Bénéfice comptable (avant cotisations sociales et impôt)"
+msgstr "Utile contabile (prima dei contributi sociali e delle imposte)"
+
+#: compta/independant
+msgid "Synthèse"
+msgstr "Sintesi"
+
+#: compta/independant
+msgid "Cotisations sociales estimées"
+msgstr "Contributi sociali stimati"
+
+#: compta/independant
+msgid "Impôts estimés"
+msgstr "Imposte stimate"
+
+#: compta/independant
+msgid "Revenu net de l'indépendant après cotisations et impôts"
+msgstr "Reddito netto del lavoratore autonomo dopo contributi e imposte"
+
+#: compta/independant
+msgid "À vérifier"
+msgstr "Da verificare"
+
+#: compta/independant
+#, python-format
+msgid "Seuil de chiffre d'affaires du régime : %(s)s %(d)s"
+msgstr "Soglia di ricavi del regime: %(s)s %(d)s"
+
+#: compta/independant
+#, python-format
+msgid "barème %(a)s appliqué faute de barème %(b)s : mettez les valeurs à jour dans la page « Barème »."
+msgstr "tabella %(a)s applicata in mancanza della tabella %(b)s: aggiornare i valori nella pagina «Tabella»."
+
+#: compta/independant
+msgid "Barème de l'indépendant"
+msgstr "Tabella del lavoratore autonomo"
+
+#: compta/independant
+msgid "Retour à la comptabilité simplifiée"
+msgstr "Torna alla contabilità semplificata"
+
+#: compta/independant
+msgid "Enregistrer le barème"
+msgstr "Salva la tabella"
+
+#: compta/independant
+msgid "Revenir aux valeurs par défaut"
+msgstr "Ripristina i valori predefiniti"
+
+#: compta/independant
+#, python-format
+msgid "Barème de l'indépendant – %(p)s"
+msgstr "Tabella del lavoratore autonomo – %(p)s"
+
+#: compta/independant
+#, python-format
+msgid "montants en %(d)s"
+msgstr "importi in %(d)s"
+
+#: compta/independant
+#, python-format
+msgid "Valeurs par défaut : barème %(a)s, sourcé (voir ci-dessous). Saisissez une valeur pour la remplacer ; laissez vide pour garder la valeur par défaut."
+msgstr "Valori predefiniti: tabella %(a)s, con fonti (vedi sotto). Inserire un valore per sostituirlo; lasciare vuoto per mantenere il predefinito."
+
+#: compta/independant
+#, python-format
+msgid "aucun barème %(b)s n'est encore intégré : le barème %(a)s est proposé par défaut."
+msgstr "nessuna tabella %(b)s ancora integrata: viene usata la tabella %(a)s."
+
+#: compta/independant
+msgid "Barème"
+msgstr "Tabella"
+
+#: compta/independant
+msgid "Livres et estimations établis automatiquement à partir des données de l'application et du barème du pays. Ils doivent être vérifiés par votre comptable avant toute déclaration et ne remplacent pas le calcul des organismes sociaux et de l'administration fiscale."
+msgstr "Libri e stime redatti automaticamente in base ai dati dell'applicazione e alla tabella del paese. Devono essere verificati dal commercialista prima di ogni dichiarazione e non sostituiscono il calcolo degli enti previdenziali e dell'amministrazione finanziaria."
+
+#: compta/independant
+#, python-format
+msgid "Comptabilité simplifiée de l'indépendant – %(p)s"
+msgstr "Contabilità semplificata del lavoratore autonomo – %(p)s"
+
+#: compta/independant
+#, python-format
+msgid "Le chiffre d'affaires de l'exercice dépasse le seuil du régime (%(s)s %(d)s) : vérifiez avec votre comptable le régime applicable à partir de l'exercice suivant."
+msgstr "I ricavi dell'esercizio superano la soglia del regime (%(s)s %(d)s): verificare con il commercialista il regime applicabile dall'esercizio successivo."
+
+#: compta/independant
+#, python-format
+msgid "Paramètres de l'estimation %(a)s (activité, situation, options du pays)"
+msgstr "Parametri della stima %(a)s (attività, situazione, opzioni del paese)"
+
+#: compta/independant
+#, python-format
+msgid "Indépendant (personne physique) – %(r)s – %(p)s – montants en %(d)s"
+msgstr "Lavoratore autonomo (persona fisica) – %(r)s – %(p)s – importi in %(d)s"
+
+#: compta/independant
+msgid "Le barème belge est intégré au calcul (cotisations, PLCI et IPP 2026)."
+msgstr "La tabella belga è integrata nel calcolo (contributi, PLCI e imposta sul reddito 2026)."
+
+#: compta/independant
+msgid "Barème remis aux valeurs par défaut."
+msgstr "Tabella ripristinata ai valori predefiniti."
+
+#: compta/independant
+msgid "Barème enregistré."
+msgstr "Tabella salvata."
+
+#: compta/independant
+msgid "Paramètres de l'estimation"
+msgstr "Parametri della stima"
+
+#: compta/independant
+#, python-format
+msgid "Défaut : %(v)s"
+msgstr "Predefinito: %(v)s"
+
+#: compta/independant
+msgid "Options propres au pays"
+msgstr "Opzioni specifiche del paese"
+
+#: compta/independant
+msgid "Valeurs modifiées"
+msgstr "Valori modificati"
+
+#: compta/independant
+msgid "Barèmes de l'indépendant"
+msgstr "Tabelle del lavoratore autonomo"
+
+#: compta/independant
+#, python-format
+msgid "%(n)s valeur du barème a été modifiée dans la page « Barème »."
+msgid_plural "%(n)s valeurs du barème ont été modifiées dans la page « Barème »."
+msgstr[0] "%(n)s valore della tabella è stato modificato nella pagina «Tabella»."
+msgstr[1] "%(n)s valori della tabella sono stati modificati nella pagina «Tabella»."

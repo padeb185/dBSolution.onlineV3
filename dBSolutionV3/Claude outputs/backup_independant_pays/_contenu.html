@@ -1,0 +1,171 @@
+{% load i18n %}
+{# Comptabilité simplifiée de l'indépendant : résultat et estimations, journaux, inventaire (page et PDF) #}
+<h2 class="text-xl font-bold p-3 titre">{% trans "1. RÉSULTAT DE L'INDÉPENDANT ET ESTIMATIONS" %}</h2>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Poste" %}</th><th class="n">{% trans "Exercice" %} {{ annee }}</th></tr></thead>
+    <tbody>
+    {% for code, libelle, montant in est.postes %}
+        <tr class="niv-1"><td class="lib">{% if code != "produits" %}− {% endif %}{{ libelle }}</td><td class="n">{{ montant|floatformat:"2g" }}</td></tr>
+    {% endfor %}
+        <tr class="niv-0 gras"><td class="lib">{% trans "Bénéfice (avant cotisations sociales)" %}</td><td class="n">{{ est.benefice|floatformat:"2g" }}</td></tr>
+    {% if est.plci %}
+        <tr class="niv-1"><td class="lib">− {% trans "Prime PLCI déductible" %}
+            <span class="sous">{% blocktrans with p=est.plci|floatformat:"2g" m=est.plci_max|floatformat:"2g" %}payée {{ p }} €, maximum déductible {{ m }} €{% endblocktrans %}</span></td>
+            <td class="n">{{ est.plci_deductible|floatformat:"2g" }}</td></tr>
+    {% endif %}
+        <tr class="niv-1"><td class="lib">− {% trans "Cotisations sociales payées dans l'année (frais de gestion compris)" %}
+            <span class="sous">{% if est.cotisations_source == "saisi" %}{% trans "montant saisi" %}{% elif est.cotisations_source == "provisoires" %}{% trans "cotisations provisoires estimées (point 1.1)" %}{% else %}{% trans "à défaut de revenu de référence : calculées sur le revenu de l'année" %}{% endif %}
+            – {% blocktrans with t=est.cotisations_trimestre|floatformat:"2g" %}soit {{ t }} € par trimestre{% endblocktrans %}</span></td>
+            <td class="n">{{ est.cotisations|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "Revenu professionnel net imposable" %}</td><td class="n">{{ est.revenu_net|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+
+<h3 class="font-bold p-3">{% trans "1.1 Cotisations sociales (indépendant à titre principal)" %}</h3>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Calcul" %}</th><th class="n">{% trans "Montant" %}</th></tr></thead>
+    <tbody>
+    {% if est.debutant %}
+        <tr class="niv-1"><td class="lib">{% trans "Début d'activité : revenu de base des cotisations provisoires" %}
+            <span class="sous">{% trans "revenu minimum légal ou revenu estimé choisi, s'il est plus élevé" %}</span></td><td class="n">{{ est.base_provisoire|floatformat:"2g" }}</td></tr>
+    {% elif est.reference is not None %}
+        <tr class="niv-1"><td class="lib">{% blocktrans with a=annee|add:"-3" %}Revenu professionnel de {{ a }} (N-3){% endblocktrans %}
+            <span class="sous">{% if est.reference_source == "saisi" %}{% trans "montant saisi" %}{% else %}{% trans "bénéfice tiré de l'application, à remplacer par le revenu de l'avertissement-extrait de rôle" %}{% endif %}</span></td>
+            <td class="n">{{ est.reference|floatformat:"2g" }}</td></tr>
+        <tr class="niv-1"><td class="lib">{% blocktrans with c=est.coefficient|floatformat:"6" %}Revenu réévalué (× {{ c }}){% endblocktrans %}</td><td class="n">{{ est.base_provisoire|floatformat:"2g" }}</td></tr>
+    {% else %}
+        <tr class="niv-1"><td class="lib" colspan="2">{% trans "Revenu de l'année N-3 inconnu : renseignez-le dans les paramètres pour calculer les cotisations provisoires." %}</td></tr>
+    {% endif %}
+    {% if est.provisoires is not None %}
+        <tr class="niv-1"><td class="lib">{% trans "Cotisations provisoires de l'année" %}</td><td class="n">{{ est.provisoires|floatformat:"2g" }}</td></tr>
+        <tr class="niv-1"><td class="lib">+ {% blocktrans with t=est.frais_taux|floatformat:"2" %}Frais de gestion de la caisse ({{ t }} %){% endblocktrans %}</td><td class="n">{{ est.provisoires_frais|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "Cotisations provisoires à payer" %}
+            <span class="sous">{% blocktrans with t=est.provisoires_trimestre|floatformat:"2g" %}soit {{ t }} € par trimestre{% endblocktrans %}</span></td><td class="n">{{ est.provisoires_total|floatformat:"2g" }}</td></tr>
+    {% endif %}
+        <tr class="niv-1"><td class="lib">{% trans "Cotisations définitives sur le revenu de l'année" %}</td><td class="n">{{ est.definitives|floatformat:"2g" }}</td></tr>
+        <tr class="niv-1"><td class="lib">+ {% blocktrans with t=est.frais_taux|floatformat:"2" %}Frais de gestion de la caisse ({{ t }} %){% endblocktrans %}</td><td class="n">{{ est.definitives_frais|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "Cotisations définitives" %}</td><td class="n">{{ est.definitives_total|floatformat:"2g" }}</td></tr>
+    {% if est.regularisation is not None %}
+        <tr class="niv-0 gras"><td class="lib">{% if est.regularisation >= 0 %}{% trans "Régularisation estimée : supplément à payer" %}{% else %}{% trans "Régularisation estimée : remboursement" %}{% endif %}
+            <span class="sous">{% trans "réclamée par la caisse quand l'administration fiscale lui communique le revenu de l'année (en général deux ans plus tard)" %}</span></td>
+            <td class="n">{{ est.regularisation|floatformat:"2g" }}</td></tr>
+    {% endif %}
+    </tbody>
+</table>
+{% if not est.frais_saisis %}<p class="note">{% trans "Taux de frais de gestion non renseigné : le taux le plus élevé pratiqué par les caisses (4,25 %) est appliqué." %}</p>{% endif %}
+
+<h3 class="font-bold p-3">{% trans "1.2 Impôt des personnes physiques" %}</h3>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Calcul" %}</th><th class="n">{% if est.couple %}{% trans "Indépendant" %}{% else %}{% trans "Montant" %}{% endif %}</th>{% if est.couple %}<th class="n">{% trans "Conjoint" %}</th>{% endif %}</tr></thead>
+    <tbody>
+        <tr class="niv-1"><td class="lib">{% trans "Revenu professionnel net imposable" %}</td><td class="n">{{ est.revenu_net|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint_revenus|floatformat:"2g" }}</td>{% endif %}</tr>
+    {% if est.autres_revenus %}
+        <tr class="niv-1"><td class="lib">+ {% trans "Autres revenus professionnels" %}</td><td class="n">{{ est.autres_revenus|floatformat:"2g" }}</td>{% if est.couple %}<td></td>{% endif %}</tr>
+    {% endif %}
+    {% if est.quotient %}
+        <tr class="niv-1"><td class="lib">{% trans "Quotient conjugal (30 % des revenus professionnels du ménage, plafonné)" %}</td><td class="n">−{{ est.quotient|floatformat:"2g" }}</td><td class="n">+{{ est.quotient|floatformat:"2g" }}</td></tr>
+    {% endif %}
+        <tr class="niv-0 gras"><td class="lib">{% trans "Revenu imposable" %}</td><td class="n">{{ est.contribuable.imposable|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint.imposable|floatformat:"2g" }}</td>{% endif %}</tr>
+        <tr class="niv-1"><td class="lib">{% trans "Impôt selon le barème (25 / 40 / 45 / 50 %)" %}</td><td class="n">{{ est.contribuable.bareme|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint.bareme|floatformat:"2g" }}</td>{% endif %}</tr>
+        <tr class="niv-1"><td class="lib">− {% trans "Réduction pour la quotité exemptée" %}
+            <span class="sous">{% if est.enfants %}{% blocktrans with s=est.supplement|floatformat:"0g" count n=est.enfants %}quotité de base 11 550 € et supplément de {{ s }} € pour {{ n }} enfant à charge{% plural %}quotité de base 11 550 € et supplément de {{ s }} € pour {{ n }} enfants à charge{% endblocktrans %}{% else %}{% trans "quotité de base 11 550 €" %}{% endif %}</span></td>
+            <td class="n">{{ est.contribuable.reduction|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint.reduction|floatformat:"2g" }}</td>{% endif %}</tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "Impôt de l'État" %}</td><td class="n">{{ est.contribuable.impot|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint.impot|floatformat:"2g" }}</td>{% endif %}</tr>
+        <tr class="niv-1"><td class="lib">+ {% if est.taux_communal is not None %}{% blocktrans with t=est.taux_communal|floatformat:"2" %}Taxe additionnelle communale ({{ t }} %){% endblocktrans %}{% else %}{% trans "Taxe additionnelle communale (taux de la commune non renseigné)" %}{% endif %}</td>
+            <td class="n">{{ est.contribuable.communal|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint.communal|floatformat:"2g" }}</td>{% endif %}</tr>
+    {% if est.credits %}
+        <tr class="niv-1"><td class="lib">− {% trans "Crédit d'impôt remboursable pour enfants à charge" %}</td><td class="n">{{ est.contribuable.credit|floatformat:"2g" }}</td>{% if est.couple %}<td class="n">{{ est.conjoint.credit|floatformat:"2g" }}</td>{% endif %}</tr>
+    {% endif %}
+    </tbody>
+</table>
+
+<table class="tbl w-full" style="margin-top:12px">
+    <thead><tr><th class="text-left">{% trans "Versements anticipés" %}</th><th class="n">{% trans "Versé" %}</th><th class="n">{% trans "Taux" %}</th><th class="n">{% trans "Bonification" %}</th></tr></thead>
+    <tbody>
+    {% for v in est.lignes_va %}
+        <tr class="niv-1"><td class="lib">VA{{ v.numero }}</td><td class="n">{{ v.montant|floatformat:"2g" }}</td><td class="n">{{ v.taux|floatformat:"1" }} %</td><td class="n">{{ v.bonification|floatformat:"2g" }}</td></tr>
+    {% endfor %}
+        <tr class="niv-0 gras"><td class="lib">{% trans "Total" %}</td><td class="n">{{ est.total_va|floatformat:"2g" }}</td><td></td><td class="n">{{ est.bonification|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+
+<table class="tbl w-full" style="margin-top:12px">
+    <thead><tr><th class="text-left">{% if est.couple %}{% trans "Impôt du ménage" %}{% else %}{% trans "Impôt" %}{% endif %}</th><th class="n">{% trans "Montant" %}</th></tr></thead>
+    <tbody>
+        <tr class="niv-1"><td class="lib">{% trans "Impôt de l'État et taxe communale" %}</td><td class="n">{{ est.impot_brut|floatformat:"2g" }}</td></tr>
+    {% if est.credits %}<tr class="niv-1"><td class="lib">− {% trans "Crédit d'impôt remboursable pour enfants à charge" %}</td><td class="n">{{ est.credits|floatformat:"2g" }}</td></tr>{% endif %}
+        <tr class="niv-1"><td class="lib">− {% trans "Bonification pour versements anticipés" %}</td><td class="n">{{ est.bonification|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "IPP estimé" %}
+            <span class="sous">{% blocktrans with t=est.taux_moyen|floatformat:"2" %}taux moyen {{ t }} %{% endblocktrans %}</span></td><td class="n">{{ est.impot_total|floatformat:"2g" }}</td></tr>
+        <tr class="niv-1"><td class="lib">− {% trans "Versements anticipés" %}</td><td class="n">{{ est.total_va|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% if est.solde >= 0 %}{% trans "Solde à payer (avertissement-extrait de rôle)" %}{% else %}{% trans "Solde à rembourser" %}{% endif %}</td><td class="n">{{ est.solde|floatformat:"2g" }}</td></tr>
+        <tr class="niv-0 gras"><td class="lib">{% trans "Revenu net de l'indépendant après cotisations et impôt" %}</td><td class="n">{{ est.net_apres_impots|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+<div class="note">
+    <p>{% trans "Cotisations sociales 2026 (SPF Sécurité sociale) : 20,50 % du revenu jusqu'à 75 024,54 € (revenu minimum 17 374,08 €), 14,16 % de 75 024,54 € à 110 562,42 € ; minimum 890,42 € et maximum 5 103,05 € par trimestre, hors frais de gestion. Cotisations provisoires sur le revenu de 2023 multiplié par 676,50 / 630,85 ; en début d'activité (année incomplète et trois premières années civiles complètes), revenu minimum ou revenu estimé choisi. Les cotisations payées dans l'année sont déductibles comme frais professionnels." %}</p>
+    <p>{% trans "PLCI 2026 (circulaire 2026/C/93) : déductible jusqu'à 8,50 % (PLCI sociale 9,78 %) du revenu servant au calcul des cotisations provisoires, au maximum 4 251,39 € (4 891,60 €)." %}</p>
+    <p>{% trans "IPP : revenus 2026, exercice d'imposition 2027 (loi du 15 juillet 2026). Quotité exemptée de 11 550 € et suppléments pour enfants à charge (2 130, 5 130, 11 440, 18 510 €, puis 7 070 € par enfant), isolé avec enfant 1 980 € ; quotient conjugal de 30 % plafonné à 11 780 € (12 790 € si les deux conjoints ont 66 ans). Plus de majoration pour versements anticipés insuffisants sur les bénéfices ; bonification de 3 / 2,5 / 2 / 1,5 / 1 % pour VA1 à VA5, dans la limite de 106 % de l'impôt. Ne sont pas calculés : réductions d'impôt (titres-services, libéralités, épargne-pension…), précompte professionnel sur les autres revenus, revenus mobiliers et immobiliers." %}</p>
+</div>
+
+<h2 class="text-xl font-bold p-3 titre saut">{% trans "2. JOURNAL DES VENTES" %}{% if lien_export %} <a href="?annee={{ annee }}&export=ventes" class="text-sm font-normal text-blue-700 underline">CSV</a>{% endif %}</h2>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Date" %}</th><th class="text-left">{% trans "Pièce" %}</th><th class="text-left">{% trans "Libellé" %}</th>
+        <th class="n">{% trans "HTVA" %}</th><th class="n">{% trans "TVA" %}</th><th class="n">{% trans "TVAC" %}</th></tr></thead>
+    <tbody>
+    {% for l in ventes %}
+        <tr><td>{{ l.date|date:"d/m/Y" }}</td><td>{{ l.piece }}</td><td>{{ l.libelle }}</td>
+            <td class="n">{{ l.htva|floatformat:"2g" }}</td><td class="n">{{ l.tva|floatformat:"2g" }}</td><td class="n">{{ l.tvac|floatformat:"2g" }}</td></tr>
+    {% empty %}<tr><td colspan="6">{% trans "Aucune vente sur l'exercice." %}</td></tr>{% endfor %}
+        <tr class="niv-0 gras"><td colspan="3">{% trans "Total" %}</td><td class="n">{{ total_ventes.htva|floatformat:"2g" }}</td>
+            <td class="n">{{ total_ventes.tva|floatformat:"2g" }}</td><td class="n">{{ total_ventes.tvac|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+
+<h2 class="text-xl font-bold p-3 titre saut">{% trans "3. JOURNAL DES ACHATS" %}{% if lien_export %} <a href="?annee={{ annee }}&export=achats" class="text-sm font-normal text-blue-700 underline">CSV</a>{% endif %}</h2>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Date" %}</th><th class="text-left">{% trans "Pièce" %}</th><th class="text-left">{% trans "Libellé" %}</th>
+        <th class="n">{% trans "HTVA" %}</th><th class="n">{% trans "TVA déductible" %}</th><th class="n">{% trans "Total" %}</th></tr></thead>
+    <tbody>
+    {% for l in achats %}
+        <tr><td>{{ l.date|date:"d/m/Y" }}</td><td>{{ l.piece }}</td><td>{{ l.libelle }}</td>
+            <td class="n">{{ l.htva|floatformat:"2g" }}</td><td class="n">{{ l.tva|floatformat:"2g" }}</td><td class="n">{{ l.total|floatformat:"2g" }}</td></tr>
+    {% empty %}<tr><td colspan="6">{% trans "Aucun achat sur l'exercice." %}</td></tr>{% endfor %}
+        <tr class="niv-0 gras"><td colspan="3">{% trans "Total" %}</td><td class="n">{{ total_achats.htva|floatformat:"2g" }}</td>
+            <td class="n">{{ total_achats.tva|floatformat:"2g" }}</td><td class="n">{{ total_achats.total|floatformat:"2g" }}</td></tr>
+    </tbody>
+</table>
+
+<h2 class="text-xl font-bold p-3 titre saut">{% trans "4. JOURNAL FINANCIER (BANQUE ET CAISSE)" %}{% if lien_export %} <a href="?annee={{ annee }}&export=financier" class="text-sm font-normal text-blue-700 underline">CSV</a>{% endif %}</h2>
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Date" %}</th><th class="text-left">{% trans "Pièce" %}</th><th class="text-left">{% trans "Compte" %}</th><th class="text-left">{% trans "Libellé" %}</th>
+        <th class="n">{% trans "Recette" %}</th><th class="n">{% trans "Dépense" %}</th><th class="n">{% trans "Solde" %}</th></tr></thead>
+    <tbody>
+        <tr class="niv-1"><td colspan="6">{% blocktrans with a=annee %}Solde au 1er janvier {{ a }} (tous comptes){% endblocktrans %}</td><td class="n">{{ ouverture|floatformat:"2g" }}</td></tr>
+    {% for l in financier %}
+        <tr><td>{{ l.date|date:"d/m/Y" }}</td><td>{{ l.piece }}</td><td>{% if l.caisse %}{% trans "Caisse" %}{% else %}{% trans "Banque" %}{% endif %} {{ l.compte }}</td><td>{{ l.libelle }}</td>
+            <td class="n">{% if l.recette %}{{ l.recette|floatformat:"2g" }}{% endif %}</td><td class="n">{% if l.depense %}{{ l.depense|floatformat:"2g" }}{% endif %}</td><td class="n">{{ l.solde|floatformat:"2g" }}</td></tr>
+    {% empty %}<tr><td colspan="7">{% trans "Aucun mouvement de banque ou de caisse sur l'exercice." %}</td></tr>{% endfor %}
+        <tr class="niv-0 gras"><td colspan="4">{% trans "Total" %}</td><td class="n">{{ total_financier.recette|floatformat:"2g" }}</td>
+            <td class="n">{{ total_financier.depense|floatformat:"2g" }}</td><td></td></tr>
+    </tbody>
+</table>
+<p class="note">{% trans "Le solde est suivi par compte (chaque banque, chaque caisse)." %}</p>
+
+<h2 class="text-xl font-bold p-3 titre saut">{% blocktrans with a=annee %}5. INVENTAIRE AU 31/12/{{ a }}{% endblocktrans %}</h2>
+{% trans "Avoirs et dettes" as titre_tableau %}
+<table class="tbl w-full">
+    <thead><tr><th class="text-left">{% trans "Avoirs (actif)" %}</th><th class="n">{{ annee }}</th><th class="n">{{ annee_precedente }}</th></tr></thead>
+    <tbody>{% for l in actif %}{% if l.n or l.n1 or l.gras %}<tr class="niv-{{ l.niveau }}{% if l.gras %} gras{% endif %}"><td class="lib">{{ l.libelle }}</td><td class="n">{{ l.n|floatformat:"2g" }}</td><td class="n">{{ l.n1|floatformat:"2g" }}</td></tr>{% endif %}{% endfor %}</tbody>
+</table>
+<table class="tbl w-full" style="margin-top:12px">
+    <thead><tr><th class="text-left">{% trans "Capital et dettes (passif)" %}</th><th class="n">{{ annee }}</th><th class="n">{{ annee_precedente }}</th></tr></thead>
+    <tbody>{% for l in passif %}{% if l.n or l.n1 or l.gras %}<tr class="niv-{{ l.niveau }}{% if l.gras %} gras{% endif %}"><td class="lib">{{ l.libelle }}</td><td class="n">{{ l.n|floatformat:"2g" }}</td><td class="n">{{ l.n1|floatformat:"2g" }}</td></tr>{% endif %}{% endfor %}</tbody>
+</table>
+{% if immobilisations %}
+<table class="tbl w-full" style="margin-top:12px">
+    <thead><tr><th class="text-left">{% trans "Immobilisations" %}</th><th class="text-left">{% trans "Date d'acquisition" %}</th><th class="n">{% trans "Valeur d'acquisition HTVA" %}</th></tr></thead>
+    <tbody>{% for i in immobilisations %}<tr><td>{{ i.libelle }}{% if i.immatriculation %} ({{ i.immatriculation }}){% endif %}</td><td>{{ i.date_acquisition|date:"d/m/Y" }}</td><td class="n">{{ i.valeur_comptable_brute|floatformat:"2g" }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+<p class="note">{% trans "Inventaire établi à partir des écritures de l'application (immobilisations nettes d'amortissements, stock, créances, banque et caisse, dettes). Le stock doit être compté physiquement au 31 décembre." %}</p>

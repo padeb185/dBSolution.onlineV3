@@ -106025,3 +106025,141 @@ msgstr "lucht"
 #: maintenance/autres_interventions/geometrie_course
 msgid "vent"
 msgstr "wind"
+
+#: compta/independant
+msgid "Bénéfice comptable (avant cotisations sociales et impôt)"
+msgstr "Boekhoudkundige winst (vóór sociale bijdragen en belasting)"
+
+#: compta/independant
+msgid "Synthèse"
+msgstr "Samenvatting"
+
+#: compta/independant
+msgid "Cotisations sociales estimées"
+msgstr "Geraamde sociale bijdragen"
+
+#: compta/independant
+msgid "Impôts estimés"
+msgstr "Geraamde belastingen"
+
+#: compta/independant
+msgid "Revenu net de l'indépendant après cotisations et impôts"
+msgstr "Netto-inkomen van de zelfstandige na bijdragen en belastingen"
+
+#: compta/independant
+msgid "À vérifier"
+msgstr "Te controleren"
+
+#: compta/independant
+#, python-format
+msgid "Seuil de chiffre d'affaires du régime : %(s)s %(d)s"
+msgstr "Omzetdrempel van de regeling: %(s)s %(d)s"
+
+#: compta/independant
+#, python-format
+msgid "barème %(a)s appliqué faute de barème %(b)s : mettez les valeurs à jour dans la page « Barème »."
+msgstr "tarieven %(a)s toegepast bij gebrek aan tarieven %(b)s: werk de waarden bij op de pagina „Tarieven”."
+
+#: compta/independant
+msgid "Barème de l'indépendant"
+msgstr "Tarieven zelfstandige"
+
+#: compta/independant
+msgid "Retour à la comptabilité simplifiée"
+msgstr "Terug naar de vereenvoudigde boekhouding"
+
+#: compta/independant
+msgid "Enregistrer le barème"
+msgstr "Tarieven opslaan"
+
+#: compta/independant
+msgid "Revenir aux valeurs par défaut"
+msgstr "Terug naar standaardwaarden"
+
+#: compta/independant
+#, python-format
+msgid "Barème de l'indépendant – %(p)s"
+msgstr "Tarieven zelfstandige – %(p)s"
+
+#: compta/independant
+#, python-format
+msgid "montants en %(d)s"
+msgstr "bedragen in %(d)s"
+
+#: compta/independant
+#, python-format
+msgid "Valeurs par défaut : barème %(a)s, sourcé (voir ci-dessous). Saisissez une valeur pour la remplacer ; laissez vide pour garder la valeur par défaut."
+msgstr "Standaardwaarden: tarieven %(a)s, met bronnen (zie hieronder). Vul een waarde in om ze te vervangen; laat leeg om de standaardwaarde te behouden."
+
+#: compta/independant
+#, python-format
+msgid "aucun barème %(b)s n'est encore intégré : le barème %(a)s est proposé par défaut."
+msgstr "nog geen tarieven %(b)s ingebouwd: de tarieven %(a)s worden standaard gebruikt."
+
+#: compta/independant
+msgid "Barème"
+msgstr "Tarieven"
+
+#: compta/independant
+msgid "Livres et estimations établis automatiquement à partir des données de l'application et du barème du pays. Ils doivent être vérifiés par votre comptable avant toute déclaration et ne remplacent pas le calcul des organismes sociaux et de l'administration fiscale."
+msgstr "Boeken en ramingen worden automatisch opgesteld op basis van de gegevens van de toepassing en de tarieven van het land. Ze moeten vóór elke aangifte door uw boekhouder worden gecontroleerd en vervangen de berekening van de sociale instellingen en de belastingdienst niet."
+
+#: compta/independant
+#, python-format
+msgid "Comptabilité simplifiée de l'indépendant – %(p)s"
+msgstr "Vereenvoudigde boekhouding van de zelfstandige – %(p)s"
+
+#: compta/independant
+#, python-format
+msgid "Le chiffre d'affaires de l'exercice dépasse le seuil du régime (%(s)s %(d)s) : vérifiez avec votre comptable le régime applicable à partir de l'exercice suivant."
+msgstr "De omzet van het boekjaar overschrijdt de drempel van de regeling (%(s)s %(d)s): controleer met uw boekhouder welke regeling vanaf het volgende boekjaar geldt."
+
+#: compta/independant
+#, python-format
+msgid "Paramètres de l'estimation %(a)s (activité, situation, options du pays)"
+msgstr "Instellingen van de raming %(a)s (activiteit, situatie, opties van het land)"
+
+#: compta/independant
+#, python-format
+msgid "Indépendant (personne physique) – %(r)s – %(p)s – montants en %(d)s"
+msgstr "Zelfstandige (natuurlijke persoon) – %(r)s – %(p)s – bedragen in %(d)s"
+
+#: compta/independant
+msgid "Le barème belge est intégré au calcul (cotisations, PLCI et IPP 2026)."
+msgstr "De Belgische tarieven zitten in de berekening (bijdragen, VAPZ en personenbelasting 2026)."
+
+#: compta/independant
+msgid "Barème remis aux valeurs par défaut."
+msgstr "Tarieven teruggezet naar de standaardwaarden."
+
+#: compta/independant
+msgid "Barème enregistré."
+msgstr "Tarieven opgeslagen."
+
+#: compta/independant
+msgid "Paramètres de l'estimation"
+msgstr "Instellingen van de raming"
+
+#: compta/independant
+#, python-format
+msgid "Défaut : %(v)s"
+msgstr "Standaard: %(v)s"
+
+#: compta/independant
+msgid "Options propres au pays"
+msgstr "Landspecifieke opties"
+
+#: compta/independant
+msgid "Valeurs modifiées"
+msgstr "Gewijzigde waarden"
+
+#: compta/independant
+msgid "Barèmes de l'indépendant"
+msgstr "Tarieven zelfstandige"
+
+#: compta/independant
+#, python-format
+msgid "%(n)s valeur du barème a été modifiée dans la page « Barème »."
+msgid_plural "%(n)s valeurs du barème ont été modifiées dans la page « Barème »."
+msgstr[0] "%(n)s tariefwaarde is gewijzigd op de pagina „Tarieven”."
+msgstr[1] "%(n)s tariefwaarden zijn gewijzigd op de pagina „Tarieven”."

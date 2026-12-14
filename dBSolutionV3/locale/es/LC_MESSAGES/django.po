@@ -106005,3 +106005,142 @@ msgstr "aire"
 #: maintenance/autres_interventions/geometrie_course
 msgid "vent"
 msgstr "viento"
+
+#: compta/independant
+msgid "Bénéfice comptable (avant cotisations sociales et impôt)"
+msgstr "Beneficio contable (antes de cotizaciones sociales e impuestos)"
+
+#: compta/independant
+msgid "Synthèse"
+msgstr "Resumen"
+
+#: compta/independant
+msgid "Cotisations sociales estimées"
+msgstr "Cotizaciones sociales estimadas"
+
+#: compta/independant
+msgid "Impôts estimés"
+msgstr "Impuestos estimados"
+
+#: compta/independant
+msgid "Revenu net de l'indépendant après cotisations et impôts"
+msgstr "Ingreso neto del autónomo tras cotizaciones e impuestos"
+
+#: compta/independant
+msgid "À vérifier"
+msgstr "A verificar"
+
+#: compta/independant
+#, python-format
+msgid "Seuil de chiffre d'affaires du régime : %(s)s %(d)s"
+msgstr "Umbral de facturación del régimen: %(s)s %(d)s"
+
+#: compta/independant
+#, python-format
+msgid "barème %(a)s appliqué faute de barème %(b)s : mettez les valeurs à jour dans la page « Barème »."
+msgstr "baremo %(a)s aplicado a falta de baremo %(b)s: actualice los valores en la página «Baremo»."
+
+#: compta/independant
+msgid "Barème de l'indépendant"
+msgstr "Baremo del autónomo"
+
+#: compta/independant
+msgid "Retour à la comptabilité simplifiée"
+msgstr "Volver a la contabilidad simplificada"
+
+#: compta/independant
+msgid "Enregistrer le barème"
+msgstr "Guardar el baremo"
+
+#: compta/independant
+msgid "Revenir aux valeurs par défaut"
+msgstr "Volver a los valores predeterminados"
+
+#: compta/independant
+#, python-format
+msgid "Barème de l'indépendant – %(p)s"
+msgstr "Baremo del autónomo – %(p)s"
+
+#: compta/independant
+#, python-format
+msgid "montants en %(d)s"
+msgstr "importes en %(d)s"
+
+#: compta/independant
+#, python-format
+msgid "Valeurs par défaut : barème %(a)s, sourcé (voir ci-dessous). Saisissez une valeur pour la remplacer ; laissez vide pour garder la valeur par défaut."
+msgstr "Valores predeterminados: baremo %(a)s, con fuentes (ver abajo). Introduzca un valor para sustituirlo; déjelo vacío para mantener el predeterminado."
+
+#: compta/independant
+#, python-format
+msgid "aucun barème %(b)s n'est encore intégré : le barème %(a)s est proposé par défaut."
+msgstr "todavía no hay baremo %(b)s: se usa por defecto el baremo %(a)s."
+
+#: compta/independant
+msgid "Barème"
+msgstr "Baremo"
+
+#: compta/independant
+msgid "Livres et estimations établis automatiquement à partir des données de l'application et du barème du pays. Ils doivent être vérifiés par votre comptable avant toute déclaration et ne remplacent pas le calcul des organismes sociaux et de l'administration fiscale."
+msgstr "Libros y estimaciones elaborados automáticamente a partir de los datos de la aplicación y del baremo del país. Deben ser verificados por su contable antes de cualquier declaración y no sustituyen el cálculo de los organismos sociales y de la administración tributaria."
+
+#: compta/independant
+#, python-format
+msgid "Comptabilité simplifiée de l'indépendant – %(p)s"
+msgstr "Contabilidad simplificada del autónomo – %(p)s"
+
+#: compta/independant
+#, python-format
+msgid "Le chiffre d'affaires de l'exercice dépasse le seuil du régime (%(s)s %(d)s) : vérifiez avec votre comptable le régime applicable à partir de l'exercice suivant."
+msgstr "La facturación del ejercicio supera el umbral del régimen (%(s)s %(d)s): consulte con su contable el régimen aplicable a partir del ejercicio siguiente."
+
+#: compta/independant
+#, python-format
+msgid "Paramètres de l'estimation %(a)s (activité, situation, options du pays)"
+msgstr "Parámetros de la estimación %(a)s (actividad, situación, opciones del país)"
+
+#: compta/independant
+#, python-format
+msgid "Indépendant (personne physique) – %(r)s – %(p)s – montants en %(d)s"
+msgstr "Autónomo (persona física) – %(r)s – %(p)s – importes en %(d)s"
+
+#: compta/independant
+msgid "Le barème belge est intégré au calcul (cotisations, PLCI et IPP 2026)."
+msgstr "El baremo belga está integrado en el cálculo (cotizaciones, PLCI e IRPF 2026)."
+
+#: compta/independant
+msgid "Barème remis aux valeurs par défaut."
+msgstr "Baremo restablecido a los valores predeterminados."
+
+#: compta/independant
+msgid "Barème enregistré."
+msgstr "Baremo guardado."
+
+#: compta/independant
+msgid "Paramètres de l'estimation"
+msgstr "Parámetros de la estimación"
+
+#: compta/independant
+#, python-format
+msgid "Défaut : %(v)s"
+msgstr "Predeterminado: %(v)s"
+
+#: compta/independant
+msgid "Options propres au pays"
+msgstr "Opciones propias del país"
+
+#: compta/independant
+msgid "Valeurs modifiées"
+msgstr "Valores modificados"
+
+#: compta/independant
+msgid "Barèmes de l'indépendant"
+msgstr "Baremos del autónomo"
+
+#: compta/independant
+#, python-format
+msgid "%(n)s valeur du barème a été modifiée dans la page « Barème »."
+msgid_plural "%(n)s valeurs du barème ont été modifiées dans la page « Barème »."
+msgstr[0] "%(n)s valor del baremo se ha modificado en la página «Baremo»."
+msgstr[1] "%(n)s valores del baremo se han modificado en la página «Baremo»."
+msgstr[2] "%(n)s valores del baremo se han modificado en la página «Baremo»."

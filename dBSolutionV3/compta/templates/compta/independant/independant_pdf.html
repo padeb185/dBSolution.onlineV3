@@ -25,10 +25,10 @@
 </head>
 <body>
 <div class="avert"><strong>{% trans "Document à titre indicatif" %}</strong> –
-    {% trans "Livres et estimations établis automatiquement à partir des données de l'application. Ils doivent être vérifiés par votre comptable ou expert-comptable avant la déclaration à l'impôt des personnes physiques (partie 2) et ne remplacent pas le calcul de votre caisse d'assurances sociales." %}</div>
+    {% if est_pays %}{% trans "Livres et estimations établis automatiquement à partir des données de l'application et du barème du pays. Ils doivent être vérifiés par votre comptable avant toute déclaration et ne remplacent pas le calcul des organismes sociaux et de l'administration fiscale." %}{% else %}{% trans "Livres et estimations établis automatiquement à partir des données de l'application. Ils doivent être vérifiés par votre comptable ou expert-comptable avant la déclaration à l'impôt des personnes physiques (partie 2) et ne remplacent pas le calcul de votre caisse d'assurances sociales." %}{% endif %}</div>
 <h1>{% trans "Comptabilité simplifiée" %} – {% trans "exercice" %} {{ annee }}<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 <p><strong>{{ societe.nom }}</strong>{% if societe.numero_tva %} – {% trans "N° d'entreprise / TVA" %} : {{ societe.numero_tva }}{% endif %}<br>
-{% trans "Indépendant (personne physique) – art. III.85 du Code de droit économique – montants en euros" %}</p>
+{% if est_pays %}{% blocktrans with r=est_pays.regime p=nom_pays d=code_devise %}Indépendant (personne physique) – {{ r }} – {{ p }} – montants en {{ d }}{% endblocktrans %}{% else %}{% trans "Indépendant (personne physique) – art. III.85 du Code de droit économique – montants en euros" %}{% endif %}</p>
 {% include "compta/independant/_contenu.html" %}
 <p class="note">{% trans "Document généré le" %} {{ date_export|date:"d/m/Y H:i" }}.</p>
 {% include "core/_mention_indicative.html" %}

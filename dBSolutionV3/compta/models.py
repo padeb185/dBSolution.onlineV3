@@ -1377,6 +1377,8 @@ class ParametresIndependant(models.Model):
     autres_revenus = models.DecimalField(
         _("Autres revenus professionnels nets imposables"), max_digits=12, decimal_places=2, default=Decimal("0"),
         help_text=_("Par exemple une rémunération de salarié, nette imposable."))
+    options = models.JSONField(_("Options propres au pays"), default=dict, blank=True,
+                               help_text=_("Hors Belgique : activité, situation familiale, caisse… (compta.independant_pays)."))
     updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
 
     class Meta:
@@ -1386,3 +1388,23 @@ class ParametresIndependant(models.Model):
 
     def __str__(self):
         return f"{self.societe} – {self.annee}"
+
+
+class BaremeIndependant(models.Model):
+    """
+    Barème de l'indépendant d'un pays pour une année, modifiable : chaque valeur saisie remplace la valeur par défaut
+    sourcée du module du pays (compta.independant_pays) — taux, plafonds, tranches d'impôt.
+    """
+    societe = models.ForeignKey("societe.Societe", on_delete=models.CASCADE, related_name="baremes_independant")
+    pays = models.CharField(_("Pays"), max_length=2)
+    annee = models.PositiveSmallIntegerField(_("Année de revenus"))
+    valeurs = models.JSONField(_("Valeurs modifiées"), default=dict, blank=True)
+    updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Barème de l'indépendant")
+        verbose_name_plural = _("Barèmes de l'indépendant")
+        constraints = [models.UniqueConstraint(fields=["societe", "pays", "annee"], name="bareme_independant_unique")]
+
+    def __str__(self):
+        return f"{self.pays} {self.annee}"

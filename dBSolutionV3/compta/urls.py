@@ -32,6 +32,7 @@ urlpatterns = [
     path("bilan/", vb.bilan, name="bilan"),
     path("independant/", vind.independant, name="independant"),
     path("independant/pdf/", vind.independant_pdf, name="independant_pdf"),
+    path("independant/bareme/", vind.independant_bareme, name="independant_bareme"),
     path("bilan/pdf/", vb.bilan_pdf, name="bilan_pdf"),
     path("creances-clients/", vb.creances_clients, name="creances_clients"),
     path("bilan/dernier/", vb.references_liste, name="references_liste"),

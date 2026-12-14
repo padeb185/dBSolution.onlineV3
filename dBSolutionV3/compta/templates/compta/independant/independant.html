@@ -3,7 +3,7 @@
 {% block title %}{% trans "Comptabilité simplifiée" %} {{ annee }}{% endblock %}
 {% block content %}
 <div class="p-6 max-w-7xl mx-auto">
-{% trans "Comptabilité simplifiée de l'indépendant (art. III.85 CDE)" as titre %}
+{% if est_pays %}{% blocktrans asvar titre with p=nom_pays %}Comptabilité simplifiée de l'indépendant – {{ p }}{% endblocktrans %}{% else %}{% trans "Comptabilité simplifiée de l'indépendant (art. III.85 CDE)" as titre %}{% endif %}
 {% include "compta/immo/_nav.html" with icone="icons/bilan.png" indicatif=True %}
 {% include "compta/bilan/_styles.html" %}
 <style>.note{font-size:12px;color:#6b7280;margin:8px 0 20px}.sous{display:block;font-size:12px;font-weight:400;color:#6b7280}</style>
@@ -17,22 +17,27 @@
     </form>
     <div class="flex gap-2">
         <a href="{% url 'compta:journal_general' %}?annee={{ annee }}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Journal général" %}</a>
-        <a href="{% url 'compta:independant_pdf' %}?annee={{ annee }}" target="_blank" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">PDF</a>
+{% if est_pays %}        <a href="{% url 'compta:independant_bareme' %}?annee={{ annee }}" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded font-semibold">{% trans "Barème" %}{% if est_pays.modifiees %} ({{ est_pays.modifiees|length }}){% endif %}</a>
+{% endif %}        <a href="{% url 'compta:independant_pdf' %}?annee={{ annee }}" target="_blank" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">PDF</a>
     </div>
 </div>
 
 <div class="mb-4 p-3 rounded border-2 border-amber-400 bg-amber-50 text-amber-900 text-sm">
     <strong>{% trans "Document à titre indicatif" %}</strong> –
-    {% trans "Livres et estimations établis automatiquement à partir des données de l'application. Ils doivent être vérifiés par votre comptable ou expert-comptable avant la déclaration à l'impôt des personnes physiques (partie 2) et ne remplacent pas le calcul de votre caisse d'assurances sociales." %}
+    {% if est_pays %}{% trans "Livres et estimations établis automatiquement à partir des données de l'application et du barème du pays. Ils doivent être vérifiés par votre comptable avant toute déclaration et ne remplacent pas le calcul des organismes sociaux et de l'administration fiscale." %}{% else %}{% trans "Livres et estimations établis automatiquement à partir des données de l'application. Ils doivent être vérifiés par votre comptable ou expert-comptable avant la déclaration à l'impôt des personnes physiques (partie 2) et ne remplacent pas le calcul de votre caisse d'assurances sociales." %}{% endif %}
 </div>
-{% if seuil_depasse %}
+{% if seuil_depasse and est_pays %}
+<div class="mb-4 p-3 rounded border border-red-300 bg-red-50 text-red-800 text-sm">
+    {% blocktrans with s=est_pays.seuil|floatformat:"0g" d=devise %}Le chiffre d'affaires de l'exercice dépasse le seuil du régime ({{ s }} {{ d }}) : vérifiez avec votre comptable le régime applicable à partir de l'exercice suivant.{% endblocktrans %}
+</div>
+{% elif seuil_depasse %}
 <div class="mb-4 p-3 rounded border border-red-300 bg-red-50 text-red-800 text-sm">
     {% blocktrans with s=est.seuil|floatformat:"0g" %}Le chiffre d'affaires HTVA de l'exercice dépasse {{ s }} € : la comptabilité simplifiée n'est plus permise à partir de l'exercice suivant (comptabilité en partie double obligatoire).{% endblocktrans %}
 </div>
 {% endif %}
 
 <details id="parametres" class="mb-4 bg-white shadow rounded p-4" {% if form_ouvert %}open{% endif %}>
-    <summary class="font-semibold cursor-pointer">{% blocktrans with a=annee %}Paramètres de l'estimation {{ a }} (cotisations, PLCI, situation familiale, commune, versements anticipés){% endblocktrans %}</summary>
+    <summary class="font-semibold cursor-pointer">{% if est_pays %}{% blocktrans with a=annee %}Paramètres de l'estimation {{ a }} (activité, situation, options du pays){% endblocktrans %}{% else %}{% blocktrans with a=annee %}Paramètres de l'estimation {{ a }} (cotisations, PLCI, situation familiale, commune, versements anticipés){% endblocktrans %}{% endif %}</summary>
     <form method="post" class="mt-3">
         {% csrf_token %}
         <input type="hidden" name="annee" value="{{ annee }}">

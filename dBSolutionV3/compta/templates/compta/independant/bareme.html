@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Barème de l'indépendant" %} {{ annee }}{% endblock %}
+{% block content %}
+<div class="p-6 max-w-5xl mx-auto">
+{% blocktrans asvar titre with p=nom_pays %}Barème de l'indépendant – {{ p }}{% endblocktrans %}
+{% include "compta/immo/_nav.html" with icone="icons/bilan.png" indicatif=True %}
+
+<div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+    <form method="get">
+        <label class="block text-sm font-semibold mb-1">{% trans "Année de revenus" %}</label>
+        <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            {% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}
+        </select>
+    </form>
+    <a href="{% url 'compta:independant' %}?annee={{ annee }}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Retour à la comptabilité simplifiée" %}</a>
+</div>
+
+<div class="mb-4 p-3 rounded border border-blue-300 bg-blue-50 text-blue-900 text-sm">
+    <p><strong>{{ regime }}</strong> – {% blocktrans with d=devise %}montants en {{ d }}{% endblocktrans %}</p>
+    <p>{% blocktrans with a=annee_bareme %}Valeurs par défaut : barème {{ a }}, sourcé (voir ci-dessous). Saisissez une valeur pour la remplacer ; laissez vide pour garder la valeur par défaut.{% endblocktrans %}</p>
+    {% if annee_bareme != annee %}<p class="text-amber-800"><strong>{% trans "À vérifier" %} :</strong> {% blocktrans with a=annee_bareme b=annee %}aucun barème {{ b }} n'est encore intégré : le barème {{ a }} est proposé par défaut.{% endblocktrans %}</p>{% endif %}
+</div>
+
+<form method="post" class="bg-white shadow rounded p-4">
+    {% csrf_token %}
+    <input type="hidden" name="annee" value="{{ annee }}">
+    <div class="grid md:grid-cols-3 gap-4">
+    {% for f in form %}
+        <div>
+            <label class="block text-sm font-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+            <p class="text-xs text-gray-500">{{ f.help_text }}</p>
+            {% for e in f.errors %}<p class="text-xs text-red-700">{{ e }}</p>{% endfor %}
+        </div>
+    {% endfor %}
+    </div>
+    <div class="flex gap-2 mt-4">
+        <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Enregistrer le barème" %}</button>
+        {% if nb_modifiees %}<button type="submit" name="reinitialiser" value="1" class="bg-red-700 hover:bg-red-500 text-white px-4 py-2 rounded font-semibold" formnovalidate>{% trans "Revenir aux valeurs par défaut" %}</button>{% endif %}
+    </div>
+</form>
+
+<div class="mt-4 text-sm text-gray-600">
+    <p><strong>{% trans "Sources" %} :</strong></p>
+    <ul class="list-disc ml-6">{% for t, url in sources %}<li><a class="text-blue-700 underline" href="{{ url }}" target="_blank" rel="noopener">{{ t }}</a></li>{% endfor %}</ul>
+</div>
+</div>
+{% include "core/_mention_indicative.html" %}
+{% endblock %}

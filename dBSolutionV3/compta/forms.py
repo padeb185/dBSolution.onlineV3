@@ -295,3 +295,62 @@ class ParametresIndependantForm(forms.ModelForm):
         if v is not None and not (Decimal("0") <= v <= Decimal("15")):
             raise forms.ValidationError(_("Taux invalide."))
         return v
+
+
+# ---------------------------------------------------------------- Indépendant hors Belgique
+_CLASSE = "border rounded px-2 py-1 w-full"
+
+
+def _champ_option(o):
+    if o.type == "bool":
+        return forms.BooleanField(label=o.libelle, required=False, help_text=o.aide)
+    if o.type == "choix":
+        return forms.ChoiceField(label=o.libelle, choices=o.choix, required=False, help_text=o.aide,
+                                 widget=forms.Select(attrs={"class": _CLASSE}))
+    if o.type == "entier":
+        return forms.IntegerField(label=o.libelle, required=False, min_value=0, help_text=o.aide,
+                                  widget=forms.NumberInput(attrs={"class": _CLASSE}))
+    return forms.DecimalField(label=o.libelle, required=False, max_digits=12, decimal_places=2, help_text=o.aide,
+                              widget=forms.NumberInput(attrs={"class": _CLASSE, "step": "0.01"}))
+
+
+class OptionsIndependantPaysForm(forms.Form):
+    """Options de l'estimation propres au pays (enregistrées dans ParametresIndependant.options)."""
+
+    def __init__(self, *args, module=None, initial_options=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.module = module
+        initial_options = initial_options or {}
+        for o in module.OPTIONS:
+            self.fields[o.nom] = _champ_option(o)
+            v = initial_options.get(o.nom, o.defaut)
+            self.fields[o.nom].initial = v
+
+    def groupes(self):
+        return [(_("Paramètres de l'estimation"), [self[n] for n in self.fields])]
+
+    def options(self):
+        res = {}
+        for nom, v in self.cleaned_data.items():
+            res[nom] = str(v) if isinstance(v, Decimal) else v
+        return res
+
+
+class BaremeIndependantForm(forms.Form):
+    """Valeurs du barème d'un pays : vide = valeur par défaut sourcée."""
+
+    def __init__(self, *args, module=None, annee_bareme=None, valeurs=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        valeurs = valeurs or {}
+        self.params = module.BAREMES[annee_bareme]
+        for p in self.params:
+            unite = {"%": " (%)", "montant": ""}.get(p.unite, "")
+            self.fields[p.cle] = forms.DecimalField(
+                label=f"{p.libelle}{unite}", required=False, max_digits=14, decimal_places=4,
+                widget=forms.NumberInput(attrs={"class": _CLASSE, "step": "any", "placeholder": str(p.defaut)}),
+                help_text=_("Défaut : %(v)s") % {"v": p.defaut})
+            if p.cle in valeurs:
+                self.fields[p.cle].initial = valeurs[p.cle]
+
+    def valeurs(self):
+        return {k: str(v.normalize()) for k, v in self.cleaned_data.items() if v is not None}
