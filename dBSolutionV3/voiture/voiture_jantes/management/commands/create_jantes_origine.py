@@ -15,6 +15,7 @@ from decimal import Decimal
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.db.models import Q
 from django_tenants.utils import get_public_schema_name, tenant_context
 
 from societe.models import Societe
@@ -84,7 +85,7 @@ class Command(BaseCommand):
         parser.add_argument("--all", action="store_true", help="Tous les tenants (hors public)")
         parser.add_argument("--marque", action="append", dest="marques", default=[])
         parser.add_argument("--purger", action="store_true",
-                            help="Supprimer les jantes du référentiel qui ne sont plus dans les données")
+                            help="Supprimer les jantes du référentiel qui ne sont plus dans les données (limité aux --marque données)")
         parser.add_argument("--dry-run", action="store_true")
 
     def handle(self, *args, **opts):
@@ -106,7 +107,7 @@ class Command(BaseCommand):
             with tenant_context(tenant):
                 try:
                     with transaction.atomic():
-                        self._peupler(donnees, st, opts["purger"] and not filtre)
+                        self._peupler(donnees, st, opts["purger"], filtre)
                         if opts["dry_run"]:
                             raise _DryRun
                 except _DryRun:
@@ -117,7 +118,7 @@ class Command(BaseCommand):
                 f" | supprimées {st['purges']}"
             ))
 
-    def _peupler(self, donnees, st, purger):
+    def _peupler(self, donnees, st, purger, marques=frozenset()):
         codes = set()
         plan, servies = [], set()
         for g in donnees:
@@ -160,5 +161,16 @@ class Command(BaseCommand):
             st["liens"] += len(lies)
         if purger:
             qs = VoitureJante.objects.filter(referentiel=True).exclude(code_referentiel__in=codes)
+            if marques:
+                # --marque : purge limitée aux jantes de ces marques (code « marque|modèle|… »)
+                filtre_marques = Q()
+                for m in marques:
+                    filtre_marques |= Q(code_referentiel__startswith=f"{m}|")
+                qs = qs.filter(filtre_marques)
+            # jantes montées sur un exemplaire : conservées, mais détachées des modèles
+            gardees = qs.filter(voitures_exemplaires__isnull=False).distinct()
+            for jante in gardees:
+                jante.voitures_modeles.clear()
+            qs = qs.exclude(pk__in=gardees.values("pk"))
             st["purges"] += qs.count()
             qs.delete()
