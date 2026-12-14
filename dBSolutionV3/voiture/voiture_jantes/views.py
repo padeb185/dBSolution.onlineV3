@@ -43,13 +43,14 @@ def _log(request, action, jante):
 def affichage_marque(jante):
     """Jante d'origine : marque de la voiture (annotation « marque_oem ») à la place du fabricant, et nom de modèle
     sans cette marque en tête (« BMW Série 1 E87 » → « Série 1 E87 »)."""
-    marque = getattr(jante, "marque_oem", None) or ""
+    marque = (jante.marque_constructeur.nom_marque if jante.marque_constructeur_id else "") \
+        or getattr(jante, "marque_oem", None) or ""
     if jante.fabricant != FabricantJante.CONSTRUCTEUR_OEM:
         marque = ""
     modele = jante.nom_modele or ""
     if marque and modele.casefold().startswith(marque.casefold() + " "):
         modele = modele[len(marque) + 1:]
-    jante.marque_constructeur = marque
+    jante.marque_constructeur_nom = marque
     jante.marque_affichee = marque or jante.get_fabricant_display()
     jante.modele_affiche = modele
     return jante
@@ -78,7 +79,8 @@ def _refuser_referentiel(request, jante):
 @login_required
 def liste_jantes(request):
     vue = "origine" if request.GET.get("vue") == "origine" else "catalogue"
-    jantes = _jantes_du_tenant(request).filter(referentiel=(vue == "origine")).annotate(
+    jantes = _jantes_du_tenant(request).filter(referentiel=(vue == "origine")).select_related(
+        "marque_constructeur").annotate(
         nb_vehicules=Count("voitures_exemplaires", distinct=True),
         nb_modeles=Count("voitures_modeles", distinct=True),
         marque_oem=Min("voitures_modeles__voiture_marque__nom_marque"),
@@ -127,7 +129,7 @@ def ajouter_jante(request):
         exemplaire = _exemplaire_du_tenant(request, exemplaire_id)
 
     if request.method == "POST":
-        form = VoitureJanteForm(request.POST)
+        form = VoitureJanteForm(request.POST, user=request.user)
         if form.is_valid():
             jante = form.save(commit=False)
             jante.societe = request.user.societe
@@ -144,7 +146,7 @@ def ajouter_jante(request):
             return redirect("voiture_jantes:jante_detail", jante_id=jante.id)
         messages.error(request, _("Le formulaire contient des erreurs."))
     else:
-        form = VoitureJanteForm()
+        form = VoitureJanteForm(user=request.user)
 
     return render(request, "voiture_jantes/form.html", {
         "form": form,
@@ -205,7 +207,7 @@ def modifier_jante(request, jante_id):
     if refus:
         return refus
     if request.method == "POST":
-        form = VoitureJanteForm(request.POST, instance=jante)
+        form = VoitureJanteForm(request.POST, instance=jante, user=request.user)
         if form.is_valid():
             jante = form.save()
             _log(request, gettext_noop("Modification de jantes"), jante)
@@ -216,7 +218,7 @@ def modifier_jante(request, jante_id):
             )
         messages.error(request, _("Le formulaire contient des erreurs."))
     else:
-        form = VoitureJanteForm(instance=jante)
+        form = VoitureJanteForm(instance=jante, user=request.user)
 
     return render(request, "voiture_jantes/form.html", {
         "form": form,

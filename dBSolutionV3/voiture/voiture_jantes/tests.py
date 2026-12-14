@@ -90,5 +90,5 @@ class TriMarqueTests(SimpleTestCase):
         jantes = sorted((affichage_marque(j) for j in (a, b, c)), key=cle_tri_jante)
         self.assertEqual([(j.marque_affichee, j.modele_affiche) for j in jantes],
                          [("Audi", "A3 8V"), ("BBS", "CH-R"), ("BMW M", "M3 E92")])
-        self.assertEqual(c.marque_constructeur, "")
+        self.assertEqual(c.marque_constructeur_nom, "")
 

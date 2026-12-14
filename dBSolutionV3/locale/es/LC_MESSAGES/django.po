@@ -105709,3 +105709,11 @@ msgstr "Las cifras son orientativas y deben ser verificadas por un contable."
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Cifras orientativas: a verificar por un contable"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Llantas del fabricante: marca de coche de origen."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Elegir la marca —"

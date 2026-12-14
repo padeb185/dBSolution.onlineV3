@@ -33,7 +33,7 @@
         {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
 
         {% for section in form.sections %}
-            <section id="{{ section.id }}">
+            <section id="{{ section.id }}"{% if section.id == "jante-marque" %} class="volet-marque"{% endif %}>
                 <h2 class="titre-section-jante">
                     {% with "icons/"|add:section.id|add:".png" as icone %}
                     <img src="{% static icone %}" alt="{{ section.titre }}" class="w-12 h-12">
@@ -125,6 +125,16 @@ document.addEventListener("DOMContentLoaded", function () {
         if (a) { a.addEventListener("input", copier); a.addEventListener("change", copier); }
     });
     if (fixations) fixations.addEventListener("change", majEntraxe);
+
+    /* Volet « Marque du véhicule » : seulement pour les jantes du constructeur */
+    const fabricant = document.getElementById("id_fabricant");
+    const voletMarque = document.getElementById("jante-marque");
+    function majMarque() {
+        if (!fabricant || !voletMarque) return;
+        voletMarque.style.display = fabricant.value === "CONSTRUCTEUR_OEM" ? "" : "none";
+    }
+    if (fabricant) fabricant.addEventListener("change", majMarque);
+    majMarque();
     majArriere();
     majEntraxe();
 

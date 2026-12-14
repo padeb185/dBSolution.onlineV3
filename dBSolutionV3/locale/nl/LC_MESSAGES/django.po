@@ -105729,3 +105729,11 @@ msgstr "De cijfers zijn indicatief en moeten door een boekhouder worden gecontro
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Indicatieve cijfers: te laten controleren door een boekhouder"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Velgen van de constructeur: oorspronkelijk automerk."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Kies het merk —"

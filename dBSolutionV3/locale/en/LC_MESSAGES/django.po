@@ -105041,3 +105041,11 @@ msgstr "Figures are for guidance only and must be checked by an accountant."
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Indicative figures: to be checked by an accountant"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Manufacturer wheels: original car make."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Choose the make —"

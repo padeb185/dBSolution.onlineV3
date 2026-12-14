@@ -92,7 +92,7 @@
             <td class="border px-4 py-2 whitespace-nowrap" data-order="{{ jante.diametre_av|default:0|stringformat:'05.1f' }} {{ jante.dimension_av }}">{{ jante.dimension_av }}</td>
             <td class="border px-4 py-2 whitespace-nowrap">{{ jante.dimension_ar }}</td>
             <td class="border px-4 py-2 whitespace-nowrap">{{ jante.fixation|default:"-" }}</td>
-            <td class="border px-4 py-2 text-sm">{{ jante.pneu_av|default:"-" }}</td>
+            <td class="border px-4 py-2 text-sm">{% if jante.est_decalee %}{% trans "AV" %} {{ jante.pneu_av|default:"-" }}<br>{% trans "AR" %} {{ jante.pneu_ar|default:"-" }}{% else %}{{ jante.pneu_av|default:"-" }}{% endif %}</td>
             <td class="border px-4 py-2">{{ jante.get_matiere_display }}</td>
             <td class="border px-4 py-2">{% include "voiture_jantes/partials/badges.html" %}</td>
             <td class="border px-4 py-2 text-center">{{ jante.nb_modeles }}</td>

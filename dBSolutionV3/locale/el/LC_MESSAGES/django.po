@@ -105766,3 +105766,11 @@ msgstr "Τα στοιχεία είναι ενδεικτικά και πρέπε�
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Ενδεικτικά στοιχεία: να ελεγχθούν από λογιστή"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Ζάντες κατασκευαστή: αρχική μάρκα αυτοκινήτου."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Επιλέξτε μάρκα —"

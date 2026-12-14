@@ -105804,3 +105804,11 @@ msgstr "Die Zahlen dienen nur zur Orientierung und müssen von einem Buchhalter 
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Richtwerte: von einem Buchhalter prüfen lassen"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Herstellerfelgen: ursprüngliche Automarke."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Marke wählen —"

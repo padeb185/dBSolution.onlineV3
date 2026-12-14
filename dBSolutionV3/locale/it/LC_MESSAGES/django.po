@@ -105622,3 +105622,11 @@ msgstr "Le cifre sono indicative e devono essere verificate da un commercialista
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Cifre indicative: da far verificare da un commercialista"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Cerchi del costruttore: marca dell'auto di origine."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Scegliere la marca —"

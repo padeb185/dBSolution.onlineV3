@@ -103041,3 +103041,11 @@ msgstr "Les chiffres sont à titre indicatif et doivent être vérifiés par un 
 #: core/templates/core/_mention_indicative.html
 msgid "Chiffres indicatifs : à faire vérifier par un comptable"
 msgstr "Chiffres indicatifs : à faire vérifier par un comptable"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : marque de voiture d'origine."
+msgstr "Jantes du constructeur : marque de voiture d'origine."
+
+#: voiture/voiture_jantes
+msgid "— Choisir la marque —"
+msgstr "— Choisir la marque —"

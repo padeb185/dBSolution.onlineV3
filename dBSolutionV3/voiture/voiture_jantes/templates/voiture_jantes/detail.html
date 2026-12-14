@@ -17,6 +17,7 @@
         <div class="carte-jante">
             <h2 class="titre-section-jante">{% trans "Identification" %}</h2>
             <div class="ligne-info"><span>{% trans "Fabricant" %}</span><span>{{ jante.get_fabricant_display }}</span></div>
+            {% if jante.marque_constructeur %}<div class="ligne-info"><span>{% trans "Marque du véhicule" %}</span><span>{{ jante.marque_constructeur.nom_marque }}</span></div>{% endif %}
             <div class="ligne-info"><span>{% trans "Modèle de jante" %}</span><span>{{ jante.nom_modele|default:"-" }}</span></div>
             <div class="ligne-info"><span>{% trans "Jantes d'origine" %}</span><span>{{ jante.origine|yesno:_("Oui,Non") }}</span></div>
             <div class="ligne-info"><span>{% trans "Jantes compétition" %}</span><span>{{ jante.competition|yesno:_("Oui,Non") }}</span></div>

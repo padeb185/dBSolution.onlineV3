@@ -138,6 +138,11 @@ class VoitureJante(models.Model):
         max_length=30, choices=FabricantJante.choices,
         default=FabricantJante.CONSTRUCTEUR_OEM, verbose_name=_("Fabricant"),
     )
+    marque_constructeur = models.ForeignKey(
+        "voiture_marque.VoitureMarque", null=True, blank=True, on_delete=models.SET_NULL, related_name="jantes_origine",
+        verbose_name=_("Marque du véhicule"),
+        help_text=_("Jantes du constructeur : marque de voiture d'origine."),
+    )
     nom_modele = models.CharField(max_length=80, blank=True, default="", verbose_name=_("Modèle de jante"))
     reference = models.CharField(max_length=50, blank=True, default="", verbose_name=_("Référence jante avant / n° OEM"))
     reference_ar = models.CharField(max_length=50, blank=True, default="", verbose_name=_("Référence jante arrière / n° OEM"))

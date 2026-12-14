@@ -1,9 +1,12 @@
 from django import forms
+from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
 from voiture.voiture_modele.models import VoitureModele
 
-from .models import NombreFixations, TypeFixation, VoitureJante
+from voiture.voiture_marque.models import VoitureMarque
+
+from .models import FabricantJante, NombreFixations, TypeFixation, VoitureJante
 
 CLASSE = "border rounded px-3 py-2 w-full"
 
@@ -21,6 +24,7 @@ PAIRES_AV_AR = [
 # Sections du formulaire (ordre d'affichage)
 SECTIONS = [
     (_("Identification"), "jante-identification", ["fabricant", "nom_modele", "origine", "competition"]),
+    (_("Marque du véhicule"), "jante-marque", ["marque_constructeur"]),
     (_("Construction"), "jante-construction", ["matiere", "construction", "finition"]),
     (_("Fixation"), "jante-fixation", ["nombre_fixations", "entraxe_mm", "alesage_mm", "type_fixation", "filetage",
                                        "couple_serrage_nm"]),
@@ -65,7 +69,15 @@ class VoitureJanteForm(forms.ModelForm):
     )
 
     def __init__(self, *args, **kwargs):
+        user = kwargs.pop("user", None)
         super().__init__(*args, **kwargs)
+        # Marques de voiture du tenant, par ordre alphabétique (volet affiché si fabricant = constructeur)
+        marques = VoitureMarque.objects.all()
+        societe = getattr(user, "societe", None)
+        if societe is not None:
+            marques = marques.filter(societe=societe)
+        self.fields["marque_constructeur"].queryset = marques.order_by(Lower("nom_marque"))
+        self.fields["marque_constructeur"].empty_label = _("— Choisir la marque —")
         self.fields["type_fixation"].choices = [("", _("— Non précisé —"))] + list(TypeFixation.choices)
         self.fields["deport_av"].required = True
         for name, field in self.fields.items():
@@ -108,6 +120,9 @@ class VoitureJanteForm(forms.ModelForm):
             for av, ar in PAIRES_AV_AR:
                 data[ar] = data.get(av)
                 self.errors.pop(ar, None)
+
+        if data.get("fabricant") != FabricantJante.CONSTRUCTEUR_OEM:
+            data["marque_constructeur"] = None
 
         fixations = data.get("nombre_fixations")
         if fixations and fixations != NombreFixations.ECROU_CENTRAL and not data.get("entraxe_mm"):
