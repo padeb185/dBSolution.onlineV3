@@ -521,6 +521,13 @@
             <h2 class="text-lg font-semibold mb-1">
                 {% trans "Freins" %}
             </h2>
+
+            <p class="text-gray-600 text-sm">
+                {% trans "Nombre total :" %}
+                <span class="font-bold">
+                    {{ total_freins_tous }}
+                </span>
+            </p>
         </div>
 
         <img src="{% static 'icons/disque-de-frein.png' %}"

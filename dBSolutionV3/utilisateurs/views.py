@@ -154,6 +154,7 @@ def dashboard_view(request):
     total_boites = total_embrayages = total_freins = 0
     total_freins_ar = total_pneus = total_maintenance = 0
     total_jantes = 0
+    total_freins_tous = 0
     total_parking_box = total_parking_occupes = 0
     total_fournisseur = total_client_particulier = 0
     total_carrosserie = total_societe_cliente = 0
@@ -220,7 +221,14 @@ def dashboard_view(request):
             total_freins_ar = freins_ar.count()
             total_pneus = pneus.count()
             from voiture.voiture_jantes.models import VoitureJante
-            total_jantes = VoitureJante.objects.filter(societe=societe).count()
+            from django.db.models import Q as _Q
+            # Jantes : nombre de jantes d'origine (référentiel commun + éventuelles copies du tenant)
+            total_jantes = VoitureJante.objects.filter(
+                _Q(societe=societe) | _Q(societe__isnull=True), referentiel=True).count()
+            # Freins : disques avant + freins arrière + tambours
+            from voiture.voiture_freins_tambours.models import VoitureFreinsTambour
+            total_freins_tous = total_freins + total_freins_ar + VoitureFreinsTambour.objects.filter(
+                societe=societe).count()
             from parking.models import OccupationBox, Parking
             parkings = list(Parking.objects.filter(societe=societe))
             total_parking_box = sum(p.nombre_box for p in parkings)
@@ -318,6 +326,7 @@ def dashboard_view(request):
         'total_freins_ar': total_freins_ar,
         'total_pneus': total_pneus,
         'total_jantes': total_jantes,
+        'total_freins_tous': total_freins_tous,
         'total_parking_box': total_parking_box,
         'total_parking_occupes': total_parking_occupes,
 
