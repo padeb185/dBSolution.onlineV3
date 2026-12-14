@@ -50,6 +50,19 @@ class DonneesTests(SimpleTestCase):
             self.assertIn(m, FAMILLES_MATIERE)
 
 
+    def test_longueurs_champs(self):
+        """Aucune valeur du référentiel ne dépasse la longueur des champs texte (sinon erreur PostgreSQL)."""
+        from .management.commands.create_jantes_origine import valeurs_jante
+        limites = {f.name: f.max_length for f in VoitureJante._meta.fields if getattr(f, "max_length", None)}
+        trop_longs = set()
+        for g in JANTES_ORIGINE:
+            for t in g.tailles:
+                for champ, valeur in valeurs_jante(g, t).items():
+                    if champ in limites and isinstance(valeur, str) and len(valeur) > limites[champ]:
+                        trop_longs.add((g.marque, g.modele, g.generation, champ, valeur))
+        self.assertFalse(trop_longs, trop_longs)
+
+
 class AffichageTests(SimpleTestCase):
     def test_fixation_et_dimension(self):
         j = VoitureJante(nombre_fixations=5, entraxe_mm=Decimal("112"), alesage_mm=Decimal("57.1"),

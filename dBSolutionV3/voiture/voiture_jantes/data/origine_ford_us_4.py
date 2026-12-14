@@ -25,7 +25,7 @@ def drw(filetage="M14 x 1,5", couple=224):
 
 JANTES = [
     # ------------------------------------------------------------------ F-250
-    G(F, "F-250", "1999", srw("M14 x 2,0 ou M14 x 1,5", None), variantes=r"^5\.4 V8 264", source=F2 + "phn131-super-duty-1999-2007/2773",
+    G(F, "F-250", "1999", srw("M14x2,0 / M14x1,5", None), variantes=r"^5\.4 V8 264", source=F2 + "phn131-super-duty-1999-2007/2773",
       remarques="Filetage : la source donne M14 x 2,0 ou M14 x 1,5 pour ce moteur (À vérifier).", tailles=[
           T("7Jx16 ET6.35", "LT235/85 R16 120/116Q", kw=(194,)),
       ]),

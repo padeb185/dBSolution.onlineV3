@@ -68,7 +68,7 @@ JANTES = [
         T("8.5Jx22 ET44", "275/50 R22 115T", kw=(433,)),
     ]),
     # ------------------------------------------------------------------ EXPEDITION / EXCURSION
-    G(F, "Expedition", "UN93", c5("M12 x 1,75 ou M14 x 2,0", None), source=EX + "un93-1996-2002/2739",
+    G(F, "Expedition", "UN93", c5("M12x1,75 / M14x2,0", None), source=EX + "un93-1996-2002/2739",
       remarques="Filetage : la source donne M12 x 1,75 ou M14 x 2,0 pour les mêmes moteurs (À vérifier).", tailles=[
           T("7Jx16 ET14", "255/70 R16 109S", kw=(160, 171, 173, 179, 194)),
           T("7.5Jx17 ET14", "265/70 R17 113S ; 275/60 R17 110S", kw=(160, 171, 173, 179, 194)),
@@ -92,7 +92,7 @@ JANTES = [
         T("8.5Jx20 ET44", "275/55 R20 113T", kw=(280, 298)),
         T("9.5Jx22 ET44", "285/45 R22 114H", kw=(280, 298)),
     ]),
-    G(F, "Excursion", "Excursion", Fixation(8, "170", "125", "M14 x 2,0 ou M14 x 1,5", "ECROUS", None),
+    G(F, "Excursion", "Excursion", Fixation(8, "170", "125", "M14x2,0 / M14x1,5", "ECROUS", None),
       source=K + "excursion/1530/1999-2005/3007",
       remarques="Filetage : la source donne M14 x 2,0 ou M14 x 1,5 selon les moteurs (À vérifier).", tailles=[
           T("7Jx16 ET6.35", "LT265/75 R16", kw=(186, 190, 231, 242)),
