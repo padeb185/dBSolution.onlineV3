@@ -97,7 +97,8 @@ JANTES = [
         d("8.5Jx19 ET53", "235/35 ZR19", "12Jx19 ET68", "305/30 ZR19", variantes=r"^GT3 415$"),
         d("8.5Jx19 ET56", "235/35 ZR19", "11Jx19 ET51", "305/30 ZR19", variantes=r"^Turbo"),
     ]),
-    G(P, "911", "997", vis(), phase="2", libelle="phase 2", source=N911 + "997-2008-2013/7674", tailles=[
+    G(P, "911", "997", vis(), phase="2", libelle="phase 2", exclure=r"^GT3 (435|RS 450)$|^GT2 RS", source=N911 + "997-2008-2013/7674",
+      tailles=[
         d("8Jx18 ET57", "235/40 R18 91V ; 235/40 ZR18 91Y", "10.5Jx18 ET60", "265/40 R18 97V ; 265/40 ZR18 101Y",
           variantes=r"^Carrera (S )?\d+$"),
         d("8Jx19 ET57", "235/35 ZR19 87Y", "10.5Jx19 ET67", "295/30 ZR19 100Y", variantes=r"^Carrera S"),
@@ -106,10 +107,9 @@ JANTES = [
         d("8Jx19 ET57", "235/35 ZR19 87Y", "11Jx19 ET51", "305/30 ZR19 102Y", variantes=r"^(Carrera|Targa) 4S"),
         d("8.5Jx19 ET56", "235/35 ZR19 87Y", "11Jx19 ET51", "305/30 ZR19 102Y", variantes=r"^(Carrera GTS|Turbo)"),
         d("9Jx19 ET47", "245/35 ZR19 ; 245/35 R19 89Z", "12Jx19 ET48", "325/30 ZR19 ; 325/30 R19 101Z",
-          variantes=r"^(GT2 RS|GT3 RS)"),
-        d("8.5Jx19 ET53", "235/35 ZR19", "12Jx19 ET63", "305/30 R19", variantes=r"^GT3 435$"),
+          variantes=r"^GT3 RS"),
     ]),
-    G(P, "911", "991", vis(), phase="1", source=N911 + "991-2011-2017/7675", tailles=[
+    G(P, "911", "991", vis(), phase="1", exclure=r"^GT3", source=N911 + "991-2011-2017/7675", tailles=[
         d("8.5Jx19 ET54", "235/40 ZR19 92Y ; 235/40 R19 92V", "11Jx19 ET69", "285/35 ZR19 102Y ; 285/35 R19 99V",
           variantes=r"^Carrera (S )?\d+$"),
         d("8.5Jx20 ET51", "245/35 ZR20 91Y", "11Jx20 ET70", "295/30 ZR20 101Y", variantes=r"^Carrera S"),
@@ -118,14 +118,11 @@ JANTES = [
         d("8.5Jx20 ET51", "245/35 ZR20 91Y ; 245/35 R20 91V", "11Jx20 ET52", "305/30 ZR20 103Y ; 295/30 R20 97V",
           variantes=r"^(Carrera|Targa) 4S|^Turbo"),
         d("9Jx20 ET51", "245/35 ZR20 91Y", "11Jx20 ET52", "305/30 ZR20 103Y", variantes=r"^Carrera GTS"),
-        d("8.5Jx20 ET51", "245/35 R20 91V", "11Jx20 ET59", "295/30 R20 97V", variantes=r"^GT3 475$"),
-        d("9Jx20 ET55", "245/35 ZR20 91Y ; 245/35 R20 91V", "12Jx20 ET47", "305/30 ZR20 103Y ; 315/30 R20 110V",
-          variantes=r"^GT3 (RS )?\d+$"),
-        d("9.5Jx20 ET50", "265/35 ZR20 99Y", "12.5Jx21 ET48", "325/30 ZR21 108Y", variantes=r"^GT3 RS"),
         d("8.5Jx20 ET51", "245/35 ZR20 91Y", "11Jx20 ET56", "305/30 ZR20 103Y", variantes=r"^Turbo 520$"),
         d("9Jx20 ET51", "245/35 ZR20 91Y", "11.5Jx20 ET56", "305/30 ZR20 103Y", variantes=r"^Turbo S"),
     ]),
-    G(P, "911", "991", vis(), phase="2", libelle="phase 2", source=N911 + "991-2015-2020/7676", tailles=[
+    G(P, "911", "991", vis(), phase="2", libelle="phase 2", exclure=r"^(GT3|GT2 RS)", source=N911 + "991-2015-2020/7676",
+      tailles=[
         d("8.5Jx19 ET50", "235/40 R19 92V", "11Jx19 ET77", "295/35 R19 100V", variantes=r"^Carrera (S |T )?\d+$"),
         d("8.5Jx19 ET50", "235/40 ZR19 92Y", "11.5Jx19 ET76", "295/35 ZR19 100Y", variantes=r"^Carrera \d+$"),
         d("8.5Jx20 ET49", "245/35 ZR20 91Y", "11.5Jx20 ET76", "305/30 ZR20 103Y", variantes=r"^Carrera (S|T) "),
@@ -134,21 +131,17 @@ JANTES = [
         d("8.5Jx19 ET50", "235/40 ZR19 92Y", "11.5Jx19 ET56", "295/35 ZR19 100Y", variantes=r"^Targa 4 \d+$"),
         d("8.5Jx20 ET49", "245/35 ZR20 91Y", "11.5Jx20 ET56", "305/30 ZR20 103Y", variantes=r"^(Carrera|Targa) 4S"),
         d("9Jx20 ET51", "245/35 ZR20", "12Jx20 ET63", "305/30 ZR20 103Y", variantes=r"^Carrera GTS"),
-        d("8.5Jx20 ET51", "245/35 R20 91V", "11Jx20 ET59", "295/30 R20 97V", variantes=r"^Turbo|^GT3 \d+$"),
+        d("8.5Jx20 ET51", "245/35 R20 91V", "11Jx20 ET59", "295/30 R20 97V", variantes=r"^Turbo"),
         d("9Jx20 ET51", "245/35 ZR20 91Y", "11.5Jx20 ET56", "305/30 ZR20 103Y", variantes=r"^Turbo"),
-        d("9Jx20 ET55", "245/35 R20 91Z ; 245/35 R20 91V", "12Jx20 ET47", "305/30 ZR20 103Y ; 315/30 R20 110V",
-          variantes=r"^GT3|^GT2 RS"),
-        d("9.5Jx20 ET50", "265/35 ZR20 99Y", "12.5Jx21 ET48", "325/30 ZR21 108Y", variantes=r"^(GT2 RS|GT3 RS)"),
     ]),
-    G(P, "911", "992", vis(), phase="1", source=N911 + "992-2019-now/7677", tailles=[
+    G(P, "911", "992", vis(), phase="1", exclure=r"^(GT3|S/T)", source=N911 + "992-2019-now/7677", tailles=[
         d("8.5Jx19 ET52", "235/40 ZR19 96Y", "11.5Jx20 ET67", "295/35 ZR20 101Y",
           variantes=r"^(Carrera|Carrera 4|Carrera T|Targa 4) \d+$"),
         d("8.5Jx20 ET53", "245/35 ZR20 95Y", "11.5Jx21 ET67", "305/30 ZR21 100Y", variantes=r"^Carrera (4S|S|GTS) "),
         d("8.5Jx20 ET53", "245/35 ZR20 95Y", "11.5Jx20 ET67", "305/30 ZR20 100Y", variantes=r"^Targa 4S"),
         d("8Jx19 ET38", "245/45 ZR19 98Y", "11.5Jx20 ET63", "295/40 ZR20 106Y", variantes=r"^Dakar"),
-        d("9.5Jx20 ET46", "255/35 ZR20 97Y", "12Jx21 ET45", "315/30 ZR21 105Y", variantes=r"^(Sport Classic|GT3 \d+$|S/T)"),
+        d("9.5Jx20 ET46", "255/35 ZR20 97Y", "12Jx21 ET45", "315/30 ZR21 105Y", variantes=r"^Sport Classic"),
         d("9Jx20 ET41", "255/35 ZR20 97Y", "11.5Jx21 ET67", "315/30 ZR21 105Y", variantes=r"^Turbo"),
-        d("10Jx20 ET45", "275/35 ZR20 102Y", "13Jx21 ET31", "335/30 ZR21 109Y", variantes=r"^GT3 RS"),
     ]),
     # ================================================================== Boxster / Cayman / 718
     G(P, "Boxster", "986", vis(None), source=BOX + "986-1996-2004/7699", tailles=[

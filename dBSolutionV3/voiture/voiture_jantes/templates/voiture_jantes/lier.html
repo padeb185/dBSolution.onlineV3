@@ -49,7 +49,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 py-3 border-b">
                 <div>
                     <a href="{% url 'voiture_jantes:jante_detail' jante.id %}" class="font-semibold text-blue-800 hover:underline">{{ jante.dimension_av }}{% if jante.est_decalee %} / {{ jante.dimension_ar }}{% endif %}</a>
-                    <div class="text-sm text-gray-700">{{ jante.fixation }}{% if jante.pneu_av %} · {{ jante.pneu_av }}{% endif %} · {{ jante.get_matiere_display }}</div>
+                    <div class="text-sm text-gray-700">{{ jante.fixation }}{% if jante.pneu_av %} · {{ jante.pneu_av }}{% if jante.est_decalee and jante.pneu_ar %} / {{ jante.pneu_ar }}{% endif %}{% endif %} · {{ jante.get_matiere_display }}</div>
                 </div>
                 <form method="post">
                     {% csrf_token %}

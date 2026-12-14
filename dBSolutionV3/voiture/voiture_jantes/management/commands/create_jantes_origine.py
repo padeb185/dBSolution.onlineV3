@@ -67,7 +67,7 @@ def valeurs_jante(g, t):
     return dict(
         fabricant=FabricantJante.CONSTRUCTEUR_OEM, nom_modele=nom[:80], origine=True, competition=False,
         matiere=t.matiere if t.matiere in MatiereJante.values else MatiereJante.NON_PRECISEE,
-        nombre_fixations=f.trous, entraxe_mm=Decimal(f.entraxe), alesage_mm=Decimal(f.alesage),
+        nombre_fixations=f.trous, entraxe_mm=Decimal(f.entraxe) if f.entraxe else None, alesage_mm=Decimal(f.alesage) if f.alesage else None,
         type_fixation=f.type_fixation, filetage=f.filetage, couple_serrage_nm=f.couple,
         diametre_av=d_av, largeur_av=l_av, profil=p_av, deport_av=et_av,
         diametre_ar=d_ar, largeur_ar=l_ar, profil_ar=p_ar, deport_ar=et_ar,

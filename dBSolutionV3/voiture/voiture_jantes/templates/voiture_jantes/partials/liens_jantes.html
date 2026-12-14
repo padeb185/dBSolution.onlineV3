@@ -15,7 +15,7 @@
                 <tr>
                     <td class="border px-3 py-2 whitespace-nowrap"><a class="text-blue-700 hover:underline" href="{% url 'voiture_jantes:jante_detail' j.id %}">{{ j.dimension_av }}{% if j.est_decalee %} / {{ j.dimension_ar }}{% endif %}</a></td>
                     <td class="border px-3 py-2 whitespace-nowrap">{{ j.fixation|default:"—" }}</td>
-                    <td class="border px-3 py-2">{{ j.pneu_av|default:"—" }}</td>
+                    <td class="border px-3 py-2">{% if j.est_decalee %}{% trans "AV" %} {{ j.pneu_av|default:"—" }}<br>{% trans "AR" %} {{ j.pneu_ar|default:"—" }}{% else %}{{ j.pneu_av|default:"—" }}{% endif %}</td>
                     <td class="border px-3 py-2">{{ j.get_matiere_display }}</td>
                     <td class="border px-3 py-2">{% if j.referentiel %}{% trans "Origine (référentiel)" %}{% elif j.origine %}{% trans "Origine" %}{% else %}{% trans "Adaptable" %} – {{ j.libelle }}{% endif %}</td>
                 </tr>{% endfor %}

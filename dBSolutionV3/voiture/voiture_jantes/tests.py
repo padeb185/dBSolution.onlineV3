@@ -36,7 +36,7 @@ class DonneesTests(SimpleTestCase):
         codes = set()
         for g in JANTES_ORIGINE:
             self.assertTrue(g.source.startswith("http"), g)
-            self.assertIn(g.fixation.trous, (3, 4, 5, 6, 8))
+            self.assertIn(g.fixation.trous, (1, 3, 4, 5, 6, 8))
             for t in g.tailles:
                 l, p, d, et = analyser_jante(t.jante)
                 self.assertIn(Decimal(f"{d:.1f}"), diametres, t.jante)
