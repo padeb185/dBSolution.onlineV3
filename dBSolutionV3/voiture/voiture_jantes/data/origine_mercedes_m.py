@@ -1,6 +1,7 @@
 """
 Jantes d'origine — Mercedes-Benz, modèles manquants : 190 W201, Classe E W124 (phase 3), Classe S W126, SL R107,
-SLC C107, Classe G W460, CLE C236.
+SLC C107, Classe G W460, CLE C236 ;
+et Mercedes-AMG CLE 53.
 
 Source : base wheel-size.com, consultée via koleso.ee (« valuveljed / mercedes-benz »), une page par génération.
 Montes marquées « OEM », avec les puissances (kW) des versions qui les reçoivent.
@@ -63,5 +64,12 @@ JANTES = [
       remarques="Monte décalée ; la source ne donne que le CLE 200.", tailles=[
           T("8Jx19 ET45.1", "245/40 ZR19 98Y", jante_ar="9Jx19 ET60.5", pneu_ar="275/35 ZR19 100Y", kw=(150,)),
           T("8Jx20 ET45.1", "245/35 R20", jante_ar="9Jx20 ET60.5", pneu_ar="275/30 R20", kw=(150,)),
+      ]),
+    # ------------------------------------------------------------------ Mercedes-AMG
+    G("Mercedes-AMG", "CLE 53", "C236", c112("M14 x 1,5"), source=K + "cle-class-amg/2053/br236-2023-now/4118",
+      remarques="Monte décalée avant / arrière.", tailles=[
+          T("9.5Jx19 ET19", "265/40 ZR19 102Y ; 265/40 R19", jante_ar="11Jx19 ET24", pneu_ar="295/35 ZR19 104Y ; 295/35 R19",
+            kw=(330,)),
+          T("9.5Jx20 ET19", "265/35 ZR20 99Y", jante_ar="11Jx20 ET24", pneu_ar="295/30 ZR20 101Y", kw=(330,)),
       ]),
 ]
