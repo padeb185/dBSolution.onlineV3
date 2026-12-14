@@ -315,3 +315,42 @@ class TarifsFormulesTests(SimpleTestCase):
                                                        prix_annuel=Decimal("24.99"), devise="EUR")]
             self.assertEqual(abonnements.tarifs()[Formule.GOLD]["annuel"], Decimal("24.99"))
         self.assertEqual(abonnements.au_dela()["limite"], 10)
+
+
+class FacturationStoresTests(SimpleTestCase):
+    """Prix TVAC → TVA reversée par le store, commission sur le HTVA, net (facturation.py)."""
+
+    def test_calcul_belgique(self):
+        from decimal import Decimal as D
+        from .facturation import calculer
+        tva, ht, com, net = calculer(D("2.99"), D("21"), D("15"))
+        self.assertEqual((tva, ht, com, net), (D("0.52"), D("2.47"), D("0.37"), D("2.10")))
+
+    def test_calcul_etats_unis_sans_tva(self):
+        from decimal import Decimal as D
+        from .facturation import calculer
+        self.assertEqual(calculer(D("9.99"), D("0"), D("30")), (D("0.00"), D("9.99"), D("3.00"), D("6.99")))
+
+    def test_pays_et_tva(self):
+        from decimal import Decimal as D
+        from .facturation import pays_alpha2, taux_tva
+        self.assertEqual(pays_alpha2("BEL"), "BE")
+        self.assertEqual(pays_alpha2("fr"), "FR")
+        self.assertEqual(taux_tva("CH"), D("8.1"))
+        self.assertEqual(taux_tva("US"), D("0"))
+        self.assertIsNone(taux_tva("ZZ"))
+
+    def test_taux_commission(self):
+        from datetime import date, datetime, timezone as tz
+        from decimal import Decimal as D
+        from types import SimpleNamespace
+        from .facturation import taux_commission
+        r = SimpleNamespace(apple_petite_entreprise=False, apple_taux_standard=D("30"), apple_taux_ue=D("26"),
+                            apple_date_ue=date(2026, 10, 1), apple_taux_reduit=D("15"), google_taux=D("15"))
+        d = datetime(2026, 11, 1, tzinfo=tz.utc)
+        self.assertEqual(taux_commission("apple", "US", d, d, r), D("30"))
+        self.assertEqual(taux_commission("apple", "BE", d, d, r), D("26"))
+        self.assertEqual(taux_commission("apple", "BE", d, datetime(2025, 10, 1, tzinfo=tz.utc), r), D("15"))
+        self.assertEqual(taux_commission("google", "BE", d, d, r), D("15"))
+        r.apple_petite_entreprise = True
+        self.assertEqual(taux_commission("apple", "US", d, d, r), D("15"))

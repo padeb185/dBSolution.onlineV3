@@ -323,6 +323,7 @@ def _enregistrer(user, achat):
         if (ab.source == SourceAbonnement.ADMIN and formule_effective(user, ab) != Formule.GRATUIT
                 and ORDRE.index(ab.formule) >= ORDRE.index(formule)
                 and (ab.date_fin is None or (achat["date_fin"] and ab.date_fin >= achat["date_fin"]))):
+            _facturer(ab, achat)        # le store a tout de même facturé
             return ab
         ab.formule = formule
         ab.date_fin = achat["date_fin"]
@@ -351,8 +352,21 @@ def _enregistrer(user, achat):
         except IntegrityError:
             raise AchatRefuse(_("Cet abonnement est déjà utilisé par un autre compte CarsCosts."), statut=409)
         ab_id = ab.pk
+        _facturer(ab, achat)
         transaction.on_commit(lambda: _notifier(ab_id, avant))
     return ab
+
+
+def _facturer(ab, achat):
+    """Enregistre la facturation du store (prix, TVA, commission) : voir facturation.py."""
+    if not achat.get("reference_transaction"):
+        return
+    from . import facturation
+    try:
+        with transaction.atomic():
+            facturation.enregistrer(ab, achat)
+    except Exception:       # la facturation ne doit jamais bloquer l'accès à la formule
+        log.exception("Facturation non enregistrée (%s)", achat.get("reference_transaction"))
 
 
 def _notifier(ab_id, avant):
@@ -376,7 +390,8 @@ def valider_achat(user, plateforme, produit, jeton):
         achat = {"source": SourceAbonnement.TEST, "produit": produit, "reference": "test-%s" % user.pk,
                  "date_fin": maintenant + timedelta(days=jours), "environnement": "Test",
                  "renouvellement_auto": False, "date_facturation": maintenant,
-                 "statut_paiement": StatutPaiement.OK}
+                 "statut_paiement": StatutPaiement.OK,
+                 "reference_transaction": "test-%s-%s" % (user.pk, int(maintenant.timestamp()))}
     elif plateforme == "apple":
         achat = transaction_apple(jeton)
     elif plateforme == "google":
@@ -478,6 +493,14 @@ def _achat_apple(info):
         "environnement": info.get("environment", ""),
         "renouvellement_auto": True,
         "revoque": bool(info.get("revocationDate")),
+        # Facturation : prix payé (en millièmes d'unité), devise et pays du client (storefront, ISO alpha-3)
+        "reference_transaction": str(info.get("transactionId") or ""),
+        "prix": (Decimal(info["price"]) / 1000) if info.get("price") is not None else None,
+        "devise": info.get("currency") or "",
+        "pays": info.get("storefront") or "",
+        "essai": info.get("offerDiscountType") == "FREE_TRIAL",
+        "renouvellement": info.get("transactionReason") == "RENEWAL",
+        "date_revocation": _ms(info.get("revocationDate")),
     }
 
 
@@ -610,6 +633,7 @@ def abonnement_google(produit, purchase_token):
     ligne = next((l for l in lignes if l.get("productId") == produit), lignes[0] if lignes else {})
     date_fin = _iso(ligne.get("expiryTime"))
     etat_g = d.get("subscriptionState", "")
+    order_id = ligne.get("latestSuccessfulOrderId") or d.get("latestOrderId") or ""
     return {
         "source": SourceAbonnement.GOOGLE,
         "produit": ligne.get("productId", produit),
@@ -623,6 +647,14 @@ def abonnement_google(produit, purchase_token):
                                and bool((ligne.get("autoRenewingPlan") or {}).get("autoRenewEnabled")),
         # Achat en attente de paiement : pas d'accès à la formule
         "revoque": etat_g in ETATS_GOOGLE_SANS_ACCES,
+        # Facturation : la commande (orderId) ; les renouvellements portent le suffixe « ..N ».
+        # L'API ne donne pas le prix : le tarif de la formule est appliqué (montant estimé).
+        "reference_transaction": order_id,
+        "prix": None,
+        "pays": d.get("regionCode") or "",
+        "renouvellement": ".." in order_id,
+        "essai": etat_g == "SUBSCRIPTION_STATE_ACTIVE" and any(
+            "trial" in (t or "").lower() for t in ((ligne.get("offerDetails") or {}).get("offerTags") or [])),
     }
 
 
@@ -636,6 +668,8 @@ def notification_google(message):
         return None     # testNotification, achats ponctuels…
     achat = abonnement_google(notif.get("subscriptionId", ""), notif["purchaseToken"])
     type_notif = TYPES_GOOGLE.get(notif.get("notificationType"), notif.get("notificationType"))
+    if notif.get("notificationType") == 12:          # REVOKED : remboursement de la dernière commande
+        achat["date_revocation"] = timezone.now()
     try:
         ab = mettre_a_jour_par_reference(achat["reference"], achat, achat.get("anciennes", ()))
         _noter_store("Google", type_notif, None, ab, achat)

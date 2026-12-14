@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="pa-carte">
+    <h3 class="font-semibold mb-2">{{ titre }}</h3>
+    <table class="pa-table"><thead><tr><th></th><th>{% trans "Devise" %}</th><th class="num">{% trans "Nombre" %}</th><th class="num">{% trans "TVAC" %}</th><th class="num">{% trans "TVA" %}</th><th class="num">{% trans "Commission" %}</th><th class="num">{% trans "Net" %}</th></tr></thead>
+    <tbody>{% for l in lignes %}<tr><td>{{ l.libelle }}</td><td>{{ l.devise }}</td><td class="num">{{ l.n }}</td><td class="num">{{ l.ttc|floatformat:"2g" }}</td><td class="num">{{ l.tva|floatformat:"2g" }}</td><td class="num">{{ l.com|floatformat:"2g" }}</td><td class="num">{{ l.net|floatformat:"2g" }}</td></tr>
+    {% empty %}<tr><td colspan="7">—</td></tr>{% endfor %}</tbody></table>
+</div>

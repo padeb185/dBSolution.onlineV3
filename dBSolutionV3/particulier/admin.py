@@ -287,3 +287,34 @@ class TarifFormuleAdmin(AccesAdminParticuliers, admin.ModelAdmin):
     """Prix affichés des formules (le prix facturé est celui des stores)."""
     list_display = ("formule", "prix_mensuel", "prix_annuel", "devise", "modifie_le")
 
+
+
+
+# ------------------------------------------------------------------ facturation des stores
+from .models import ReglagesStores, TransactionStore, VersementStore  # noqa: E402
+
+
+@admin.register(TransactionStore)
+class TransactionStoreAdmin(AccesAdminParticuliers, admin.ModelAdmin):
+    """Facturations des stores (lecture : alimentées par les achats et les notifications d'Apple et de Google)."""
+    list_display = ("date", "plateforme", "type", "utilisateur", "formule", "periode", "pays", "montant_ttc", "devise",
+                    "montant_tva", "commission", "net", "statut", "montant_estime", "environnement")
+    list_filter = ("plateforme", "type", "formule", "periode", "statut", "montant_estime", "environnement", "devise")
+    search_fields = ("reference_transaction", "reference_abonnement", "utilisateur__email", "produit")
+    date_hierarchy = "date"
+    list_select_related = ("utilisateur",)
+    raw_id_fields = ("utilisateur", "versement")
+    readonly_fields = ("created_at", "updated_at")
+
+
+@admin.register(VersementStore)
+class VersementStoreAdmin(AccesAdminParticuliers, admin.ModelAdmin):
+    list_display = ("date_versement", "plateforme", "periode_debut", "periode_fin", "montant", "devise", "reference")
+    list_filter = ("plateforme", "devise")
+    date_hierarchy = "date_versement"
+
+
+@admin.register(ReglagesStores)
+class ReglagesStoresAdmin(AccesAdminParticuliers, admin.ModelAdmin):
+    list_display = ("__str__", "apple_petite_entreprise", "apple_taux_standard", "apple_taux_ue", "apple_taux_reduit",
+                    "google_taux", "modifie_le")

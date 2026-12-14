@@ -416,3 +416,150 @@ def tarifs(request):
         "lignes": lignes, "devise": actuels[formules[0]]["devise"], "au_dela": abonnements.au_dela(),
         "produits": abonnements.produits()})
 
+
+
+# ==================================================================
+# Facturation par les stores : licences, transactions, TVA, commission, versements, rapports
+# ==================================================================
+def _periode_facturation(request):
+    from datetime import date
+    aujourd_hui = timezone.localdate()
+    try:
+        annee = int(request.GET.get("annee") or aujourd_hui.year)
+    except ValueError:
+        annee = aujourd_hui.year
+    try:
+        mois = int(request.GET.get("mois") or 0)
+    except ValueError:
+        mois = 0
+    if 1 <= mois <= 12:
+        debut = date(annee, mois, 1)
+        fin = date(annee + (mois == 12), mois % 12 + 1, 1) - timedelta(days=1)
+    else:
+        mois, debut, fin = 0, date(annee, 1, 1), date(annee, 12, 31)
+    return annee, mois, debut, fin
+
+
+@admin_particuliers
+def facturation(request):
+    import csv
+    from django.http import HttpResponse
+    from . import facturation as fac
+    from .models import (Formule as F, PeriodeFacturation, ReglagesStores, SourceAbonnement, StatutTransaction,
+                         TypeTransaction, VersementStore)
+    annee, mois, debut, fin = _periode_facturation(request)
+    plateforme = request.GET.get("plateforme") or ""
+    tests = request.GET.get("tests") == "1"
+    statut = request.GET.get("statut") or ""
+    qs = fac.transactions(debut, fin, plateforme, tests)
+
+    if request.GET.get("export") == "csv":
+        reponse = HttpResponse(content_type="text/csv; charset=utf-8")
+        reponse["Content-Disposition"] = f'attachment; filename="facturation_particuliers_{debut:%Y%m%d}_{fin:%Y%m%d}.csv"'
+        reponse.write("﻿")
+        w = csv.writer(reponse, delimiter=";")
+        w.writerow([_("Date"), _("Plateforme"), _("Type"), _("Compte"), _("Formule"), _("Période"), _("Pays"),
+                    _("Devise"), _("TVAC"), _("Taux TVA"), _("TVA"), _("HTVA"), _("Taux commission"), _("Commission"),
+                    _("Net"), _("Statut"), _("Versement"), _("Montant estimé"), _("Référence")])
+        n2 = lambda x: f"{x:.2f}".replace(".", ",") if x is not None else ""  # noqa: E731
+        for t in qs.order_by("date"):
+            w.writerow([f"{timezone.localtime(t.date):%d/%m/%Y %H:%M}", t.get_plateforme_display(), t.get_type_display(),
+                        t.utilisateur.email if t.utilisateur else "", t.get_formule_display(), t.get_periode_display(),
+                        t.pays, t.devise, n2(t.montant_ttc), n2(t.taux_tva), n2(t.montant_tva), n2(t.montant_ht),
+                        n2(t.taux_commission), n2(t.commission), n2(t.net), t.get_statut_display(),
+                        f"{t.versement.date_versement:%d/%m/%Y}" if t.versement else "",
+                        _("oui") if t.montant_estime else "", t.reference_transaction])
+        return reponse
+
+    liste = qs.filter(statut=statut) if statut else qs
+    page = Paginator(liste, 50).get_page(request.GET.get("page"))
+    plateformes = dict(SourceAbonnement.choices)
+    noms_mois = [(i, _(n)) for i, n in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+                                                    "août", "septembre", "octobre", "novembre", "décembre"], 1)]
+    return render(request, "particulier/admin/facturation.html", {
+        "annee": annee, "mois": mois, "debut": debut, "fin": fin, "plateforme": plateforme, "tests": tests,
+        "statut": statut, "annees": range(timezone.localdate().year - 4, timezone.localdate().year + 1),
+        "noms_mois": noms_mois, "plateformes": [(SourceAbonnement.APPLE, plateformes[SourceAbonnement.APPLE]),
+                                                (SourceAbonnement.GOOGLE, plateformes[SourceAbonnement.GOOGLE]),
+                                                (SourceAbonnement.TEST, plateformes[SourceAbonnement.TEST])],
+        "statuts": StatutTransaction.choices,
+        "licences": fac.licences(),
+        "totaux": fac.totaux(qs),
+        "par_plateforme": fac.ventilation(qs, "plateforme", plateformes),
+        "par_formule": fac.ventilation(qs, "formule", dict(F.choices)),
+        "par_periode": fac.ventilation(qs, "periode", dict(PeriodeFacturation.choices)),
+        "par_type": fac.ventilation(qs, "type", dict(TypeTransaction.choices)),
+        "par_pays": fac.ventilation(qs, "pays"),
+        "par_mois": [dict(r, nom=dict(noms_mois).get(r["mois"])) for r in fac.par_mois(qs, annee)] if not mois else [],
+        "page": page,
+        "versements": VersementStore.objects.filter(periode_fin__gte=debut, periode_debut__lte=fin)
+                       .annotate(nb=Count("transactions")),
+        "reglages": ReglagesStores.actuels(),
+    })
+
+
+@admin_particuliers
+@require_POST
+def facturation_versement(request):
+    """Ajoute un versement d'un store et marque « versées » les transactions de sa période."""
+    from datetime import date
+    from decimal import Decimal, InvalidOperation
+    from . import facturation as fac
+    from .models import SourceAbonnement, VersementStore
+    p = request.POST
+    try:
+        plateforme = p.get("plateforme")
+        if plateforme not in (SourceAbonnement.APPLE, SourceAbonnement.GOOGLE):
+            raise ValueError
+        v = VersementStore.objects.create(
+            plateforme=plateforme, date_versement=date.fromisoformat(p.get("date_versement")),
+            periode_debut=date.fromisoformat(p.get("periode_debut")), periode_fin=date.fromisoformat(p.get("periode_fin")),
+            montant=Decimal((p.get("montant") or "").replace(",", ".")), devise=(p.get("devise") or "EUR").upper()[:3],
+            reference=(p.get("reference") or "")[:120], note=(p.get("note") or "")[:255])
+    except (ValueError, TypeError, InvalidOperation):
+        messages.error(request, _("Versement invalide : vérifiez la plateforme, les dates et le montant."))
+        return redirect(request.META.get("HTTP_REFERER") or "particulier_admin:facturation")
+    n = fac.appliquer_versement(v)
+    from .journal import noter
+    noter("admin", "versement", None, _("Versement %(p)s du %(d)s : %(m)s %(dev)s, %(n)s transaction(s) rapprochée(s).") % {
+        "p": v.get_plateforme_display(), "d": v.date_versement.strftime("%d/%m/%Y"), "m": v.montant, "dev": v.devise,
+        "n": n}, par=request.user.email)
+    messages.success(request, _("Versement enregistré : %(n)s transaction(s) marquée(s) « versée ».") % {"n": n})
+    return redirect(request.META.get("HTTP_REFERER") or "particulier_admin:facturation")
+
+
+@admin_particuliers
+@require_POST
+def facturation_versement_supprimer(request, pk):
+    from . import facturation as fac
+    from .models import VersementStore
+    v = get_object_or_404(VersementStore, pk=pk)
+    fac.annuler_versement(v)
+    v.delete()
+    messages.success(request, _("Versement supprimé : ses transactions sont de nouveau « versement attendu »."))
+    return redirect(request.META.get("HTTP_REFERER") or "particulier_admin:facturation")
+
+
+@admin_particuliers
+@require_POST
+def facturation_reglages(request):
+    """Taux de commission des stores."""
+    from datetime import date
+    from decimal import Decimal, InvalidOperation
+    from .models import ReglagesStores
+    r = ReglagesStores.objects.first() or ReglagesStores.actuels()
+    p = request.POST
+    try:
+        r.apple_petite_entreprise = p.get("apple_petite_entreprise") == "on"
+        for champ in ("apple_taux_standard", "apple_taux_ue", "apple_taux_reduit", "google_taux"):
+            v = Decimal((p.get(champ) or "").replace(",", "."))
+            if not (0 <= v <= 100):
+                raise InvalidOperation
+            setattr(r, champ, v)
+        r.apple_date_ue = date.fromisoformat(p["apple_date_ue"]) if p.get("apple_date_ue") else None
+        r.save()
+    except (ValueError, InvalidOperation):
+        messages.error(request, _("Taux invalide."))
+    else:
+        messages.success(request, _("Taux de commission enregistrés (appliqués aux nouvelles transactions)."))
+    return redirect(request.META.get("HTTP_REFERER") or "particulier_admin:facturation")

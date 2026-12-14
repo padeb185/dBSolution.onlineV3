@@ -106200,3 +106200,305 @@ msgid "%(n)s valeur du barème a été modifiée dans la page « Barème »."
 msgid_plural "%(n)s valeurs du barème ont été modifiées dans la page « Barème »."
 msgstr[0] "%(n)s τιμή της κλίμακας τροποποιήθηκε στη σελίδα «Κλίμακα»."
 msgstr[1] "%(n)s τιμές της κλίμακας τροποποιήθηκαν στη σελίδα «Κλίμακα»."
+
+#: particulier/facturation
+msgid "Facturation des abonnements"
+msgstr "Τιμολόγηση συνδρομών"
+
+#: particulier/facturation
+msgid "Application CarsCosts : abonnements vendus par l'App Store et Google Play"
+msgstr "Εφαρμογή CarsCosts: συνδρομές μέσω App Store και Google Play"
+
+#: particulier/facturation
+msgid "Tarifs"
+msgstr "Τιμές"
+
+#: particulier/facturation
+msgid "Apple et Google vendent l'abonnement en leur nom : ils encaissent le prix TVAC, reversent la TVA du pays du client, retiennent leur commission sur le prix hors TVA et versent le solde chaque mois. Enregistrez chaque versement reçu pour rapprocher les transactions de la période."
+msgstr "Η Apple και η Google πωλούν τη συνδρομή στο όνομά τους: εισπράττουν την τιμή με ΦΠΑ, αποδίδουν τον ΦΠΑ της χώρας του πελάτη, παρακρατούν την προμήθεια επί της τιμής χωρίς ΦΠΑ και καταβάλλουν το υπόλοιπο κάθε μήνα. Καταχωρίστε κάθε πληρωμή για συμφωνία των συναλλαγών."
+
+#: particulier/facturation
+msgid "Licences en cours"
+msgstr "Ενεργές άδειες"
+
+#: particulier/facturation
+msgid "Par période de facturation"
+msgstr "Ανά περίοδο χρέωσης"
+
+#: particulier/facturation
+msgid "Inclure les achats de test (Sandbox)"
+msgstr "Συμπερίληψη δοκιμαστικών αγορών (Sandbox)"
+
+#: particulier/facturation
+msgid "Facturations"
+msgstr "Χρεώσεις"
+
+#: particulier/facturation
+msgid "Payé par les clients (TVAC)"
+msgstr "Πληρωμή πελατών (με ΦΠΑ)"
+
+#: particulier/facturation
+msgid "TVA reversée par les stores"
+msgstr "ΦΠΑ που απέδωσαν τα καταστήματα"
+
+#: particulier/facturation
+msgid "Commission retenue par les stores"
+msgstr "Προμήθεια καταστημάτων"
+
+#: particulier/facturation
+msgid "Net pour CarsCosts"
+msgstr "Καθαρό για CarsCosts"
+
+#: particulier/facturation
+msgid "versé"
+msgstr "καταβλήθηκε"
+
+#: particulier/facturation
+msgid "attendu"
+msgstr "αναμένεται"
+
+#: particulier/facturation
+msgid "Aucune facturation sur la période."
+msgstr "Καμία χρέωση στην περίοδο."
+
+#: particulier/facturation
+msgid "Versements des stores"
+msgstr "Πληρωμές καταστημάτων"
+
+#: particulier/facturation
+msgid "Supprimer ce versement ?"
+msgstr "Διαγραφή αυτής της πληρωμής;"
+
+#: particulier/facturation
+msgid "Aucun versement enregistré sur la période."
+msgstr "Καμία πληρωμή στην περίοδο."
+
+#: particulier/facturation
+msgid "Date du versement"
+msgstr "Ημερομηνία πληρωμής"
+
+#: particulier/facturation
+msgid "Montant reçu"
+msgstr "Ποσό που ελήφθη"
+
+#: particulier/facturation
+msgid "Apple : rapport financier mensuel d'App Store Connect (paiement environ 33 jours après la fin du mois fiscal Apple). Google : rapport des revenus de la Play Console (virement mensuel). Les transactions encaissées de la période passent en « versé »."
+msgstr "Apple: μηνιαία οικονομική αναφορά App Store Connect (πληρωμή περίπου 33 ημέρες μετά το τέλος του οικονομικού μήνα της Apple). Google: αναφορά εσόδων Play Console (μηνιαία μεταφορά). Οι συναλλαγές της περιόδου γίνονται «καταβλήθηκε»."
+
+#: particulier/facturation
+msgid "Aucune transaction."
+msgstr "Καμία συναλλαγή."
+
+#: particulier/facturation
+msgid "Taux de commission des stores"
+msgstr "Ποσοστά προμήθειας καταστημάτων"
+
+#: particulier/facturation
+msgid "Inscrit au App Store Small Business Program (15 % sur toutes les ventes)"
+msgstr "Μέλος του App Store Small Business Program (15% σε όλες τις πωλήσεις)"
+
+#: particulier/facturation
+msgid "Apple – taux standard, 1re année (%)"
+msgstr "Apple – τυπικό ποσοστό, 1ο έτος (%)"
+
+#: particulier/facturation
+msgid "Apple – taux standard Union européenne (%)"
+msgstr "Apple – τυπικό ποσοστό ΕΕ (%)"
+
+#: particulier/facturation
+msgid "Apple – taux UE à partir du"
+msgstr "Apple – ποσοστό ΕΕ από"
+
+#: particulier/facturation
+msgid "Apple – taux réduit, après un an ou petite entreprise (%)"
+msgstr "Apple – μειωμένο ποσοστό, μετά από ένα έτος ή μικρή επιχείρηση (%)"
+
+#: particulier/facturation
+msgid "Google Play – abonnements (%)"
+msgstr "Google Play – συνδρομές (%)"
+
+#: particulier/facturation
+msgid "Apple : 30 % la première année d'un abonnement puis 15 %, 15 % dès le début dans le Small Business Program, 26 % dans l'Union européenne (conditions du 18 août 2026). Google Play : 15 % sur les abonnements (10 % de frais de service + 5 % de frais de facturation depuis le 30 juin 2026). Commission calculée sur le prix hors TVA. Les nouveaux taux s'appliquent aux transactions enregistrées ensuite."
+msgstr "Apple: 30% το πρώτο έτος συνδρομής και μετά 15%, 15% από την αρχή στο Small Business Program, 26% στην ΕΕ (όροι 18ης Αυγούστου 2026). Google Play: 15% στις συνδρομές (10% τέλος υπηρεσίας + 5% τέλος χρέωσης από 30 Ιουνίου 2026). Η προμήθεια υπολογίζεται χωρίς ΦΠΑ. Τα νέα ποσοστά ισχύουν για τις επόμενες συναλλαγές."
+
+#: particulier/facturation
+msgid "Montant estimé (tarif de la formule)"
+msgstr "Εκτιμώμενο ποσό (τιμή πακέτου)"
+
+#: particulier/facturation
+msgid "Par formule"
+msgstr "Ανά πακέτο"
+
+#: particulier/facturation
+msgid "Par type"
+msgstr "Ανά τύπο"
+
+#: particulier/facturation
+msgid "Par pays du client"
+msgstr "Ανά χώρα πελάτη"
+
+#: particulier/facturation
+#, python-format
+msgid "%(n)s en renouvellement automatique"
+msgstr "%(n)s με αυτόματη ανανέωση"
+
+#: particulier/facturation
+#, python-format
+msgid "Rapport du %(d)s au %(f)s"
+msgstr "Αναφορά από %(d)s έως %(f)s"
+
+#: particulier/facturation
+#, python-format
+msgid "dont %(n)s au montant estimé"
+msgstr "εκ των οποίων %(n)s με εκτιμώμενο ποσό"
+
+#: particulier/facturation
+#, python-format
+msgid "%(n)s remboursement(s) : %(m)s %(d)s TVAC (non compris ci-dessus)."
+msgstr "%(n)s επιστροφή(ές): %(m)s %(d)s με ΦΠΑ (εκτός των παραπάνω)."
+
+#: particulier/facturation
+msgid "Premier achat"
+msgstr "Πρώτη αγορά"
+
+#: particulier/facturation
+msgid "Essai gratuit"
+msgstr "Δωρεάν δοκιμή"
+
+#: particulier/facturation
+msgid "Changement de formule"
+msgstr "Αλλαγή πακέτου"
+
+#: particulier/facturation
+msgid "Encaissé par le store – versement attendu"
+msgstr "Εισπράχθηκε από το κατάστημα – αναμένεται πληρωμή"
+
+#: particulier/facturation
+msgid "Versé par le store"
+msgstr "Καταβλήθηκε από το κατάστημα"
+
+#: particulier/facturation
+msgid "Période au"
+msgstr "Περίοδος έως"
+
+#: particulier/facturation
+msgid "Référence (rapport financier, virement)"
+msgstr "Αναφορά (οικονομική αναφορά, μεταφορά)"
+
+#: particulier/facturation
+msgid "Versement d'un store"
+msgstr "Πληρωμή καταστήματος"
+
+#: particulier/facturation
+msgid "Référence de la transaction"
+msgstr "Αναφορά συναλλαγής"
+
+#: particulier/facturation
+msgid "transactionId (Apple) ou orderId (Google)."
+msgstr "transactionId (Apple) ή orderId (Google)."
+
+#: particulier/facturation
+msgid "Référence de l'abonnement"
+msgstr "Αναφορά συνδρομής"
+
+#: particulier/facturation
+msgid "Pays du client"
+msgstr "Χώρα πελάτη"
+
+#: particulier/facturation
+msgid "Prix payé par le client (TVAC)"
+msgstr "Τιμή που πλήρωσε ο πελάτης (με ΦΠΑ)"
+
+#: particulier/facturation
+msgid "TVA collectée et reversée par le store"
+msgstr "ΦΠΑ που εισέπραξε και απέδωσε το κατάστημα"
+
+#: particulier/facturation
+msgid "Prix hors TVA"
+msgstr "Τιμή χωρίς ΦΠΑ"
+
+#: particulier/facturation
+msgid "Commission du store (%)"
+msgstr "Προμήθεια καταστήματος (%)"
+
+#: particulier/facturation
+msgid "Commission retenue par le store"
+msgstr "Προμήθεια που παρακράτησε το κατάστημα"
+
+#: particulier/facturation
+msgid "Montant net revenant à CarsCosts"
+msgstr "Καθαρό ποσό για CarsCosts"
+
+#: particulier/facturation
+msgid "Prix non transmis par le store : tarif de la formule appliqué."
+msgstr "Η τιμή δεν διαβιβάστηκε: εφαρμόστηκε η τιμή του πακέτου."
+
+#: particulier/facturation
+msgid "Date du remboursement"
+msgstr "Ημερομηνία επιστροφής"
+
+#: particulier/facturation
+msgid "Transaction d'un store"
+msgstr "Συναλλαγή καταστήματος"
+
+#: particulier/facturation
+msgid "Transactions des stores"
+msgstr "Συναλλαγές καταστημάτων"
+
+#: particulier/facturation
+msgid "Inscrit au App Store Small Business Program"
+msgstr "Μέλος του App Store Small Business Program"
+
+#: particulier/facturation
+msgid "Moins d'un million de dollars de produits par an : 15 % sur toutes les ventes."
+msgstr "Κάτω από ένα εκατ. δολάρια έσοδα ετησίως: 15% σε όλες τις πωλήσεις."
+
+#: particulier/facturation
+msgid "Apple – taux standard (1re année d'abonnement)"
+msgstr "Apple – τυπικό ποσοστό (1ο έτος συνδρομής)"
+
+#: particulier/facturation
+msgid "Apple – taux standard dans l'Union européenne"
+msgstr "Apple – τυπικό ποσοστό στην ΕΕ"
+
+#: particulier/facturation
+msgid "Apple – taux de l'Union européenne à partir du"
+msgstr "Apple – ποσοστό ΕΕ από"
+
+#: particulier/facturation
+msgid "Apple – taux réduit (Small Business Program, abonnement après un an)"
+msgstr "Apple – μειωμένο ποσοστό (Small Business Program, συνδρομή μετά από ένα έτος)"
+
+#: particulier/facturation
+msgid "Google Play – abonnements (frais de service et de facturation)"
+msgstr "Google Play – συνδρομές (τέλη υπηρεσίας και χρέωσης)"
+
+#: particulier/facturation
+msgid "Réglages des stores"
+msgstr "Ρυθμίσεις καταστημάτων"
+
+#: particulier/facturation
+msgid "Taux commission"
+msgstr "Ποσοστό προμήθειας"
+
+#: particulier/facturation
+msgid "Versement invalide : vérifiez la plateforme, les dates et le montant."
+msgstr "Μη έγκυρη πληρωμή: ελέγξτε πλατφόρμα, ημερομηνίες και ποσό."
+
+#: particulier/facturation
+#, python-format
+msgid "Versement %(p)s du %(d)s : %(m)s %(dev)s, %(n)s transaction(s) rapprochée(s)."
+msgstr "Πληρωμή %(p)s της %(d)s: %(m)s %(dev)s, %(n)s συναλλαγή(ές) συμφωνήθηκαν."
+
+#: particulier/facturation
+#, python-format
+msgid "Versement enregistré : %(n)s transaction(s) marquée(s) « versée »."
+msgstr "Η πληρωμή καταχωρίστηκε: %(n)s συναλλαγή(ές) σημειώθηκαν «καταβλήθηκε»."
+
+#: particulier/facturation
+msgid "Versement supprimé : ses transactions sont de nouveau « versement attendu »."
+msgstr "Η πληρωμή διαγράφηκε: οι συναλλαγές επανέρχονται σε «αναμένεται πληρωμή»."
+
+#: particulier/facturation
+msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
+msgstr "Τα ποσοστά προμήθειας αποθηκεύτηκαν (για νέες συναλλαγές)."

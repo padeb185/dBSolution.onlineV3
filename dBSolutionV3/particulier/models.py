@@ -1279,3 +1279,122 @@ class TarifFormule(models.Model):
     def __str__(self):
         return f"{self.get_formule_display()} : {self.prix_mensuel} / {self.prix_annuel} {self.devise}"
 
+
+
+# ==================================================================
+# Facturation des abonnements par les stores (App Store / Google Play)
+# ==================================================================
+class TypeTransaction(models.TextChoices):
+    ACHAT = "achat", _("Premier achat")
+    RENOUVELLEMENT = "renouvellement", _("Renouvellement")
+    ESSAI = "essai", _("Essai gratuit")
+    CHANGEMENT = "changement", _("Changement de formule")
+
+
+class StatutTransaction(models.TextChoices):
+    ATTENDU = "attendu", _("Encaissé par le store – versement attendu")
+    VERSE = "verse", _("Versé par le store")
+    REMBOURSE = "rembourse", _("Remboursé au client")
+
+
+class VersementStore(models.Model):
+    """Versement (payout) reçu d'Apple ou de Google pour une période : rapproché des transactions de la période."""
+    plateforme = models.CharField(_("Plateforme"), max_length=10, choices=SourceAbonnement.choices)
+    date_versement = models.DateField(_("Date du versement"))
+    periode_debut = models.DateField(_("Période du"))
+    periode_fin = models.DateField(_("Période au"))
+    montant = models.DecimalField(_("Montant reçu"), max_digits=12, decimal_places=2)
+    devise = models.CharField(_("Devise"), max_length=3, default="EUR")
+    reference = models.CharField(_("Référence (rapport financier, virement)"), max_length=120, blank=True)
+    note = models.CharField(_("Note"), max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("Versement d'un store")
+        verbose_name_plural = _("Versements des stores")
+        ordering = ["-date_versement"]
+
+    def __str__(self):
+        return f"{self.get_plateforme_display()} {self.date_versement:%d/%m/%Y} – {self.montant} {self.devise}"
+
+
+class TransactionStore(models.Model):
+    """
+    Facturation d'un abonnement par un store (achat, renouvellement, essai) : prix payé par le client, TVA
+    collectée et reversée par le store, commission retenue par le store, montant net attendu, puis versé.
+    """
+    plateforme = models.CharField(_("Plateforme"), max_length=10, choices=SourceAbonnement.choices, db_index=True)
+    reference_transaction = models.CharField(_("Référence de la transaction"), max_length=255,
+                                             help_text=_("transactionId (Apple) ou orderId (Google)."))
+    reference_abonnement = models.CharField(_("Référence de l'abonnement"), max_length=255, blank=True,
+                                            help_text=_("originalTransactionId (Apple) ou purchaseToken (Google)."))
+    utilisateur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                    related_name="transactions_store")
+    type = models.CharField(_("Type"), max_length=15, choices=TypeTransaction.choices, default=TypeTransaction.ACHAT)
+    formule = models.CharField(_("Formule"), max_length=10, choices=Formule.choices)
+    periode = models.CharField(_("Période"), max_length=10, choices=PeriodeFacturation.choices, blank=True)
+    produit = models.CharField(_("Produit (store)"), max_length=120, blank=True)
+    date = models.DateTimeField(_("Date de facturation"), db_index=True)
+    pays = models.CharField(_("Pays du client"), max_length=2, blank=True)
+    devise = models.CharField(_("Devise"), max_length=3, default="EUR")
+    montant_ttc = models.DecimalField(_("Prix payé par le client (TVAC)"), max_digits=10, decimal_places=2)
+    taux_tva = models.DecimalField(_("Taux de TVA (%)"), max_digits=5, decimal_places=2, null=True, blank=True)
+    montant_tva = models.DecimalField(_("TVA collectée et reversée par le store"), max_digits=10, decimal_places=2,
+                                      default=0)
+    montant_ht = models.DecimalField(_("Prix hors TVA"), max_digits=10, decimal_places=2, default=0)
+    taux_commission = models.DecimalField(_("Commission du store (%)"), max_digits=5, decimal_places=2, default=0)
+    commission = models.DecimalField(_("Commission retenue par le store"), max_digits=10, decimal_places=2, default=0)
+    net = models.DecimalField(_("Montant net revenant à CarsCosts"), max_digits=10, decimal_places=2, default=0)
+    montant_estime = models.BooleanField(_("Montant estimé"), default=False,
+                                         help_text=_("Prix non transmis par le store : tarif de la formule appliqué."))
+    statut = models.CharField(_("Statut"), max_length=10, choices=StatutTransaction.choices,
+                              default=StatutTransaction.ATTENDU, db_index=True)
+    versement = models.ForeignKey(VersementStore, on_delete=models.SET_NULL, null=True, blank=True,
+                                  related_name="transactions")
+    date_remboursement = models.DateTimeField(_("Date du remboursement"), null=True, blank=True)
+    environnement = models.CharField(_("Environnement"), max_length=20, blank=True)
+    details = models.JSONField(_("Détails"), default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Transaction d'un store")
+        verbose_name_plural = _("Transactions des stores")
+        ordering = ["-date"]
+        constraints = [models.UniqueConstraint(fields=["plateforme", "reference_transaction"],
+                                               name="transaction_store_unique")]
+
+    def __str__(self):
+        return f"{self.get_plateforme_display()} {self.reference_transaction} – {self.montant_ttc} {self.devise}"
+
+
+class ReglagesStores(models.Model):
+    """Taux de commission des stores (une seule ligne, modifiable dans « Facturation › Réglages »)."""
+    apple_petite_entreprise = models.BooleanField(
+        _("Inscrit au App Store Small Business Program"), default=True,
+        help_text=_("Moins d'un million de dollars de produits par an : 15 % sur toutes les ventes."))
+    apple_taux_standard = models.DecimalField(_("Apple – taux standard (1re année d'abonnement)"), max_digits=5,
+                                              decimal_places=2, default=30)
+    apple_taux_ue = models.DecimalField(_("Apple – taux standard dans l'Union européenne"), max_digits=5,
+                                        decimal_places=2, default=26)
+    apple_date_ue = models.DateField(_("Apple – taux de l'Union européenne à partir du"), null=True, blank=True)
+    apple_taux_reduit = models.DecimalField(_("Apple – taux réduit (Small Business Program, abonnement après un an)"),
+                                            max_digits=5, decimal_places=2, default=15)
+    google_taux = models.DecimalField(_("Google Play – abonnements (frais de service et de facturation)"),
+                                      max_digits=5, decimal_places=2, default=15)
+    modifie_le = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Réglages des stores")
+        verbose_name_plural = _("Réglages des stores")
+
+    def __str__(self):
+        return str(_("Réglages des stores"))
+
+    @classmethod
+    def actuels(cls):
+        obj = cls.objects.first()
+        if obj is None:
+            from datetime import date as _date
+            obj = cls(apple_date_ue=_date(2026, 10, 1))
+        return obj

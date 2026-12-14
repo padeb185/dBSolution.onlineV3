@@ -106144,3 +106144,305 @@ msgid_plural "%(n)s valeurs du barème ont été modifiées dans la page « Bar�
 msgstr[0] "%(n)s valor del baremo se ha modificado en la página «Baremo»."
 msgstr[1] "%(n)s valores del baremo se han modificado en la página «Baremo»."
 msgstr[2] "%(n)s valores del baremo se han modificado en la página «Baremo»."
+
+#: particulier/facturation
+msgid "Facturation des abonnements"
+msgstr "Facturación de las suscripciones"
+
+#: particulier/facturation
+msgid "Application CarsCosts : abonnements vendus par l'App Store et Google Play"
+msgstr "App CarsCosts: suscripciones vendidas por App Store y Google Play"
+
+#: particulier/facturation
+msgid "Tarifs"
+msgstr "Tarifas"
+
+#: particulier/facturation
+msgid "Apple et Google vendent l'abonnement en leur nom : ils encaissent le prix TVAC, reversent la TVA du pays du client, retiennent leur commission sur le prix hors TVA et versent le solde chaque mois. Enregistrez chaque versement reçu pour rapprocher les transactions de la période."
+msgstr "Apple y Google venden la suscripción en su nombre: cobran el precio con IVA, ingresan el IVA del país del cliente, retienen su comisión sobre el precio sin IVA y abonan el saldo cada mes. Registre cada pago recibido para conciliar las transacciones del periodo."
+
+#: particulier/facturation
+msgid "Licences en cours"
+msgstr "Licencias en curso"
+
+#: particulier/facturation
+msgid "Par période de facturation"
+msgstr "Por periodo de facturación"
+
+#: particulier/facturation
+msgid "Inclure les achats de test (Sandbox)"
+msgstr "Incluir compras de prueba (Sandbox)"
+
+#: particulier/facturation
+msgid "Facturations"
+msgstr "Facturaciones"
+
+#: particulier/facturation
+msgid "Payé par les clients (TVAC)"
+msgstr "Pagado por los clientes (IVA incl.)"
+
+#: particulier/facturation
+msgid "TVA reversée par les stores"
+msgstr "IVA ingresado por las tiendas"
+
+#: particulier/facturation
+msgid "Commission retenue par les stores"
+msgstr "Comisión retenida por las tiendas"
+
+#: particulier/facturation
+msgid "Net pour CarsCosts"
+msgstr "Neto para CarsCosts"
+
+#: particulier/facturation
+msgid "versé"
+msgstr "abonado"
+
+#: particulier/facturation
+msgid "attendu"
+msgstr "pendiente"
+
+#: particulier/facturation
+msgid "Aucune facturation sur la période."
+msgstr "Ninguna facturación en el periodo."
+
+#: particulier/facturation
+msgid "Versements des stores"
+msgstr "Pagos de las tiendas"
+
+#: particulier/facturation
+msgid "Supprimer ce versement ?"
+msgstr "¿Eliminar este pago?"
+
+#: particulier/facturation
+msgid "Aucun versement enregistré sur la période."
+msgstr "Ningún pago registrado en el periodo."
+
+#: particulier/facturation
+msgid "Date du versement"
+msgstr "Fecha del pago"
+
+#: particulier/facturation
+msgid "Montant reçu"
+msgstr "Importe recibido"
+
+#: particulier/facturation
+msgid "Apple : rapport financier mensuel d'App Store Connect (paiement environ 33 jours après la fin du mois fiscal Apple). Google : rapport des revenus de la Play Console (virement mensuel). Les transactions encaissées de la période passent en « versé »."
+msgstr "Apple: informe financiero mensual de App Store Connect (pago unos 33 días después del fin del mes fiscal de Apple). Google: informe de ingresos de Play Console (transferencia mensual). Las transacciones cobradas del periodo pasan a «abonado»."
+
+#: particulier/facturation
+msgid "Aucune transaction."
+msgstr "Ninguna transacción."
+
+#: particulier/facturation
+msgid "Taux de commission des stores"
+msgstr "Tasas de comisión de las tiendas"
+
+#: particulier/facturation
+msgid "Inscrit au App Store Small Business Program (15 % sur toutes les ventes)"
+msgstr "Inscrito en el App Store Small Business Program (15 % en todas las ventas)"
+
+#: particulier/facturation
+msgid "Apple – taux standard, 1re année (%)"
+msgstr "Apple – tasa estándar, 1.er año (%)"
+
+#: particulier/facturation
+msgid "Apple – taux standard Union européenne (%)"
+msgstr "Apple – tasa estándar Unión Europea (%)"
+
+#: particulier/facturation
+msgid "Apple – taux UE à partir du"
+msgstr "Apple – tasa UE a partir del"
+
+#: particulier/facturation
+msgid "Apple – taux réduit, après un an ou petite entreprise (%)"
+msgstr "Apple – tasa reducida, tras un año o pequeña empresa (%)"
+
+#: particulier/facturation
+msgid "Google Play – abonnements (%)"
+msgstr "Google Play – suscripciones (%)"
+
+#: particulier/facturation
+msgid "Apple : 30 % la première année d'un abonnement puis 15 %, 15 % dès le début dans le Small Business Program, 26 % dans l'Union européenne (conditions du 18 août 2026). Google Play : 15 % sur les abonnements (10 % de frais de service + 5 % de frais de facturation depuis le 30 juin 2026). Commission calculée sur le prix hors TVA. Les nouveaux taux s'appliquent aux transactions enregistrées ensuite."
+msgstr "Apple: 30 % el primer año de una suscripción y luego 15 %, 15 % desde el inicio en el Small Business Program, 26 % en la Unión Europea (condiciones del 18 de agosto de 2026). Google Play: 15 % en suscripciones (10 % de tarifa de servicio + 5 % de tarifa de facturación desde el 30 de junio de 2026). Comisión calculada sobre el precio sin IVA. Las nuevas tasas se aplican a las transacciones registradas después."
+
+#: particulier/facturation
+msgid "Montant estimé (tarif de la formule)"
+msgstr "Importe estimado (tarifa del plan)"
+
+#: particulier/facturation
+msgid "Par formule"
+msgstr "Por plan"
+
+#: particulier/facturation
+msgid "Par type"
+msgstr "Por tipo"
+
+#: particulier/facturation
+msgid "Par pays du client"
+msgstr "Por país del cliente"
+
+#: particulier/facturation
+#, python-format
+msgid "%(n)s en renouvellement automatique"
+msgstr "%(n)s con renovación automática"
+
+#: particulier/facturation
+#, python-format
+msgid "Rapport du %(d)s au %(f)s"
+msgstr "Informe del %(d)s al %(f)s"
+
+#: particulier/facturation
+#, python-format
+msgid "dont %(n)s au montant estimé"
+msgstr "de las cuales %(n)s con importe estimado"
+
+#: particulier/facturation
+#, python-format
+msgid "%(n)s remboursement(s) : %(m)s %(d)s TVAC (non compris ci-dessus)."
+msgstr "%(n)s reembolso(s): %(m)s %(d)s IVA incl. (no incluido arriba)."
+
+#: particulier/facturation
+msgid "Premier achat"
+msgstr "Primera compra"
+
+#: particulier/facturation
+msgid "Essai gratuit"
+msgstr "Prueba gratuita"
+
+#: particulier/facturation
+msgid "Changement de formule"
+msgstr "Cambio de plan"
+
+#: particulier/facturation
+msgid "Encaissé par le store – versement attendu"
+msgstr "Cobrado por la tienda – pago pendiente"
+
+#: particulier/facturation
+msgid "Versé par le store"
+msgstr "Abonado por la tienda"
+
+#: particulier/facturation
+msgid "Période au"
+msgstr "Periodo hasta"
+
+#: particulier/facturation
+msgid "Référence (rapport financier, virement)"
+msgstr "Referencia (informe financiero, transferencia)"
+
+#: particulier/facturation
+msgid "Versement d'un store"
+msgstr "Pago de una tienda"
+
+#: particulier/facturation
+msgid "Référence de la transaction"
+msgstr "Referencia de la transacción"
+
+#: particulier/facturation
+msgid "transactionId (Apple) ou orderId (Google)."
+msgstr "transactionId (Apple) u orderId (Google)."
+
+#: particulier/facturation
+msgid "Référence de l'abonnement"
+msgstr "Referencia de la suscripción"
+
+#: particulier/facturation
+msgid "Pays du client"
+msgstr "País del cliente"
+
+#: particulier/facturation
+msgid "Prix payé par le client (TVAC)"
+msgstr "Precio pagado por el cliente (IVA incl.)"
+
+#: particulier/facturation
+msgid "TVA collectée et reversée par le store"
+msgstr "IVA cobrado e ingresado por la tienda"
+
+#: particulier/facturation
+msgid "Prix hors TVA"
+msgstr "Precio sin IVA"
+
+#: particulier/facturation
+msgid "Commission du store (%)"
+msgstr "Comisión de la tienda (%)"
+
+#: particulier/facturation
+msgid "Commission retenue par le store"
+msgstr "Comisión retenida por la tienda"
+
+#: particulier/facturation
+msgid "Montant net revenant à CarsCosts"
+msgstr "Importe neto para CarsCosts"
+
+#: particulier/facturation
+msgid "Prix non transmis par le store : tarif de la formule appliqué."
+msgstr "Precio no transmitido por la tienda: se aplica la tarifa del plan."
+
+#: particulier/facturation
+msgid "Date du remboursement"
+msgstr "Fecha del reembolso"
+
+#: particulier/facturation
+msgid "Transaction d'un store"
+msgstr "Transacción de una tienda"
+
+#: particulier/facturation
+msgid "Transactions des stores"
+msgstr "Transacciones de las tiendas"
+
+#: particulier/facturation
+msgid "Inscrit au App Store Small Business Program"
+msgstr "Inscrito en el App Store Small Business Program"
+
+#: particulier/facturation
+msgid "Moins d'un million de dollars de produits par an : 15 % sur toutes les ventes."
+msgstr "Menos de un millón de dólares de ingresos al año: 15 % en todas las ventas."
+
+#: particulier/facturation
+msgid "Apple – taux standard (1re année d'abonnement)"
+msgstr "Apple – tasa estándar (1.er año de suscripción)"
+
+#: particulier/facturation
+msgid "Apple – taux standard dans l'Union européenne"
+msgstr "Apple – tasa estándar en la Unión Europea"
+
+#: particulier/facturation
+msgid "Apple – taux de l'Union européenne à partir du"
+msgstr "Apple – tasa de la Unión Europea a partir del"
+
+#: particulier/facturation
+msgid "Apple – taux réduit (Small Business Program, abonnement après un an)"
+msgstr "Apple – tasa reducida (Small Business Program, suscripción tras un año)"
+
+#: particulier/facturation
+msgid "Google Play – abonnements (frais de service et de facturation)"
+msgstr "Google Play – suscripciones (tarifas de servicio y facturación)"
+
+#: particulier/facturation
+msgid "Réglages des stores"
+msgstr "Ajustes de las tiendas"
+
+#: particulier/facturation
+msgid "Taux commission"
+msgstr "Tasa de comisión"
+
+#: particulier/facturation
+msgid "Versement invalide : vérifiez la plateforme, les dates et le montant."
+msgstr "Pago no válido: compruebe la plataforma, las fechas y el importe."
+
+#: particulier/facturation
+#, python-format
+msgid "Versement %(p)s du %(d)s : %(m)s %(dev)s, %(n)s transaction(s) rapprochée(s)."
+msgstr "Pago %(p)s del %(d)s: %(m)s %(dev)s, %(n)s transacción(es) conciliada(s)."
+
+#: particulier/facturation
+#, python-format
+msgid "Versement enregistré : %(n)s transaction(s) marquée(s) « versée »."
+msgstr "Pago registrado: %(n)s transacción(es) marcada(s) como «abonada»."
+
+#: particulier/facturation
+msgid "Versement supprimé : ses transactions sont de nouveau « versement attendu »."
+msgstr "Pago eliminado: sus transacciones vuelven a «pago pendiente»."
+
+#: particulier/facturation
+msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
+msgstr "Tasas de comisión guardadas (aplicadas a las nuevas transacciones)."
