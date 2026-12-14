@@ -36,6 +36,8 @@ def modeles_de(g):
     qs = VoitureModele.objects.filter(
         voiture_marque__nom_marque__iexact=g.marque, nom_modele__iexact=g.modele, generation__iexact=g.generation,
     )
+    if g.phase:
+        qs = qs.filter(phase=g.phase)
     a, b = g.annees
     if a:
         qs = qs.filter(annee_debut__gte=a)
@@ -50,6 +52,11 @@ def modeles_de(g):
             continue
         res.append(m)
     return res
+
+
+def cle_voisine(g, t):
+    """Même monte, même page source : partagée par des modèles voisins (S 63 / S 65…)."""
+    return (g.marque, g.generation, g.source, t.jante, t.jante_ar, tuple(t.kw))
 
 
 def valeurs_jante(g, t):
@@ -95,7 +102,7 @@ class Command(BaseCommand):
         donnees = [g for g in JANTES_ORIGINE if not filtre or g.marque.casefold() in filtre]
 
         for tenant in tenants:
-            st = {"crees": 0, "maj": 0, "liens": 0, "sans_modele": 0, "purges": 0}
+            st = {"crees": 0, "maj": 0, "liens": 0, "sans_modele": 0, "voisins": 0, "purges": 0}
             with tenant_context(tenant):
                 try:
                     with transaction.atomic():
@@ -106,32 +113,52 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
                 f"[{tenant.schema_name}] jantes d'origine +{st['crees']} | maj {st['maj']} | liens modèles {st['liens']}"
-                f" | tailles sans modèle {st['sans_modele']} | purgées {st['purges']}"
+                f" | montes du modèle voisin {st['voisins']} | sans version CarsCosts {st['sans_modele']}"
+                f" | supprimées {st['purges']}"
             ))
 
     def _peupler(self, donnees, st, purger):
         codes = set()
+        plan, servies = [], set()
         for g in donnees:
             modeles = modeles_de(g)
             for t in g.tailles:
-                code = code_referentiel(g, t)
-                codes.add(code)
-                valeurs = valeurs_jante(g, t)
-                jante = VoitureJante.objects.filter(referentiel=True, code_referentiel=code).first()
-                if jante is None:
-                    jante = VoitureJante(code_referentiel=code, **valeurs)
-                    jante.save()
-                    st["crees"] += 1
-                else:
-                    for k, v in valeurs.items():
-                        setattr(jante, k, v)
-                    jante.save()
-                    st["maj"] += 1
                 lies = [m for m in modeles if taille_concerne(t, m.nom_variante)]
-                jante.voitures_modeles.set(lies)
-                st["liens"] += len(lies)
-                st["sans_modele"] += not lies
+                plan.append((g, t, lies))
+                if lies:
+                    servies.add(cle_voisine(g, t))
+        for g, t, lies in plan:
+            code = code_referentiel(g, t)
+            jante = VoitureJante.objects.filter(referentiel=True, code_referentiel=code).first()
+            if not lies:
+                # Monte déjà rattachée au modèle voisin (même page source) ou sans variante CarsCosts :
+                # pas de jante orpheline dans le référentiel.
+                if cle_voisine(g, t) in servies:
+                    st["voisins"] += 1
+                else:
+                    st["sans_modele"] += 1
+                if jante is not None:
+                    if jante.voitures_exemplaires.exists():
+                        codes.add(code)
+                        jante.voitures_modeles.clear()
+                    else:
+                        jante.delete()
+                        st["purges"] += 1
+                continue
+            codes.add(code)
+            valeurs = valeurs_jante(g, t)
+            if jante is None:
+                jante = VoitureJante(code_referentiel=code, **valeurs)
+                jante.save()
+                st["crees"] += 1
+            else:
+                for k, v in valeurs.items():
+                    setattr(jante, k, v)
+                jante.save()
+                st["maj"] += 1
+            jante.voitures_modeles.set(lies)
+            st["liens"] += len(lies)
         if purger:
             qs = VoitureJante.objects.filter(referentiel=True).exclude(code_referentiel__in=codes)
-            st["purges"] = qs.count()
+            st["purges"] += qs.count()
             qs.delete()

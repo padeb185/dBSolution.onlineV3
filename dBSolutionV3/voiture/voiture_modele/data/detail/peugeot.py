@@ -150,6 +150,7 @@ L += g("3008", "P84", "1", "2016-10", "2020-09",
 L += g("3008", "P84", "2", "2020-10", "2023-12",
        ["1.2 PureTech 130", "1.6 PureTech 180 EAT8", "1.5 BlueHDi 130",
         ("Hybrid 136 e-DCS6", {"debut": "2023-06"}),
+        ("Hybrid 180 e-EAT8", {"debut": "2022-11", "reservoir": 43, "batterie": 12}),
         ("Hybrid 225 e-EAT8", {"reservoir": 43, "batterie": 13}),
         ("Hybrid4 300 e-EAT8", {"reservoir": 43, "batterie": 13})],
        reservoir=53)
@@ -213,7 +214,7 @@ L += g("Partner", "M59", "1", "1996-07", "2008-03", ["1.4 75", "1.6 HDi 75", "1.
 L += g("Partner", "B9", "1", "2008-04", "2012-03", ["1.6 VTi 98", "1.6 HDi 75", "1.6 HDi 90", "1.6 HDi 110"],
        places=3, reservoir=60, remarques="Fourgon ; Tepee 5/7 places")
 L += g("Partner", "B9", "2", "2012-04", "2018-06",
-       ["1.6 VTi 98", "1.6 HDi 75", "1.6 BlueHDi 75", "1.6 BlueHDi 100", "1.6 BlueHDi 120",
+       ["1.6 VTi 98", "1.6 HDi 75", ("1.6 HDi 90", {"fin": "2015-12"}), "1.6 BlueHDi 75", "1.6 BlueHDi 100", "1.6 BlueHDi 120",
         ("Electric 67", el(23, debut="2013-06"))], places=3, reservoir=60, remarques="Fourgon ; Tepee 5/7 places")
 L += g("Partner", "K9", "1", "2018-06", "2024-05",
        ["1.2 PureTech 110", "1.5 BlueHDi 75", "1.5 BlueHDi 100", "1.5 BlueHDi 130",

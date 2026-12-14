@@ -70,6 +70,7 @@ class G:
     exclure: str = ""                   # variantes exclues
     libelle: str = ""                   # complément de nom (« phase 2 »…)
     remarques: str = ""
+    phase: str = ""                     # filtre sur la phase CarsCosts (« 1 », « 2 »…)
     tailles_vues: list = field(default_factory=list)
 
 
