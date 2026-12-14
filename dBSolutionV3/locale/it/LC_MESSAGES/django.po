@@ -105630,3 +105630,15 @@ msgstr "Cerchi del costruttore: marca dell'auto di origine."
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Scegliere la marca —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Cerchi originali per questo pneumatico"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Cerchi del costruttore montati di serie con questa misura di pneumatico."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Cerchi del costruttore: l'elenco mostra i modelli della marca scelta."

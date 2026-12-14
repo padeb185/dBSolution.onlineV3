@@ -59,6 +59,7 @@
                     </div>
                     <input type="text" id="recherche-modeles" class="border rounded px-3 py-2 w-full"
                            placeholder="{% trans 'Rechercher un modèle (ex. golf mk7, 308 t9, clio)…' %}" autocomplete="off">
+                    <p id="aide-modeles-marque" class="text-gray-500 text-xs mt-1">{% trans "Jantes du constructeur : la liste affiche les modèles de la marque choisie." %}</p>
                     <div id="resultats-modeles" class="mt-2 max-h-72 overflow-y-auto border rounded hidden"></div>
                     {% for e in form.voitures_modeles.errors %}<p class="text-red-600 text-sm mt-1">{{ e }}</p>{% endfor %}
                 </div>
@@ -132,6 +133,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function majMarque() {
         if (!fabricant || !voletMarque) return;
         voletMarque.style.display = fabricant.value === "CONSTRUCTEUR_OEM" ? "" : "none";
+        const aide = document.getElementById("aide-modeles-marque");
+        if (aide) aide.style.display = fabricant.value === "CONSTRUCTEUR_OEM" ? "" : "none";
     }
     if (fabricant) fabricant.addEventListener("change", majMarque);
     majMarque();
@@ -164,13 +167,19 @@ document.addEventListener("DOMContentLoaded", function () {
             if (b) b.closest(".modele-choisi").remove();
         });
         let minuterie = null;
+        const selMarque = document.getElementById("id_marque_constructeur");
+        /* Jantes du constructeur avec une marque choisie : seulement les modèles de cette marque */
+        const marqueChoisie = () => (fabricant && fabricant.value === "CONSTRUCTEUR_OEM" && selMarque && selMarque.value) ? selMarque.value : "";
         champ.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
-        champ.addEventListener("input", () => {
-            clearTimeout(minuterie);
-            minuterie = setTimeout(async () => {
+        champ.addEventListener("input", () => { clearTimeout(minuterie); minuterie = setTimeout(chercher, 250); });
+        champ.addEventListener("focus", () => { if (marqueChoisie() && !champ.value.trim()) chercher(); });
+        if (selMarque) selMarque.addEventListener("change", () => { champ.value = ""; chercher(); });
+        if (fabricant) fabricant.addEventListener("change", () => { if (champ.value.trim() || marqueChoisie()) chercher(); else res.classList.add("hidden"); });
+        async function chercher() {
                 const q = champ.value.trim();
-                if (q.length < 2) { res.classList.add("hidden"); return; }
-                const r = await fetch(`${bloc.dataset.url}?q=${encodeURIComponent(q)}`, {credentials: "same-origin"});
+                const marque = marqueChoisie();
+                if (q.length < 2 && !marque) { res.classList.add("hidden"); return; }
+                const r = await fetch(`${bloc.dataset.url}?q=${encodeURIComponent(q)}&marque=${encodeURIComponent(marque)}`, {credentials: "same-origin"});
                 const data = await r.json();
                 res.innerHTML = "";
                 const groupes = {};
@@ -194,8 +203,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
                 if (!data.resultats.length) res.innerHTML = `<p class="px-3 py-2 text-gray-500">—</p>`;
                 res.classList.remove("hidden");
-            }, 250);
-        });
+        }
+        if (marqueChoisie()) chercher();
     }
 });
 </script>

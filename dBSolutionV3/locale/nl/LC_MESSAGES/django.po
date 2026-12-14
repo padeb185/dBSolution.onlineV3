@@ -105737,3 +105737,15 @@ msgstr "Velgen van de constructeur: oorspronkelijk automerk."
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Kies het merk —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Originele velgen voor deze band"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Velgen van de constructeur die af fabriek met deze bandenmaat gemonteerd zijn."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Velgen van de constructeur: de lijst toont de modellen van het gekozen merk."

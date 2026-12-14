@@ -60,11 +60,24 @@ def cle_voisine(g, t):
     return (g.marque, g.generation, g.source, t.jante, t.jante_ar, tuple(t.kw))
 
 
+_PHASES = {}
+for _g in JANTES_ORIGINE:
+    _PHASES.setdefault((_g.marque, _g.modele, _g.generation), set()).add(_g.phase or "")
+
+
+def nom_jante(g):
+    """« Porsche Macan 95B phase 1 » : la phase est ajoutée quand la génération en a plusieurs dans les données."""
+    libelle = g.libelle or ""
+    if g.phase and "phase" not in libelle.lower() and len(_PHASES.get((g.marque, g.modele, g.generation), ())) > 1:
+        libelle = f"{libelle} phase {g.phase}".strip()
+    return " ".join(x for x in (g.marque, g.modele, g.generation, libelle) if x)
+
+
 def valeurs_jante(g, t):
     l_av, p_av, d_av, et_av = analyser_jante(t.jante)
     l_ar, p_ar, d_ar, et_ar = analyser_jante(t.jante_ar) if t.jante_ar else (l_av, p_av, d_av, et_av)
     f = g.fixation
-    nom = " ".join(x for x in (g.marque, g.modele, g.generation, g.libelle) if x)
+    nom = nom_jante(g)
     return dict(
         fabricant=FabricantJante.CONSTRUCTEUR_OEM, nom_modele=nom[:80], origine=True, competition=False,
         matiere=t.matiere if t.matiere in MatiereJante.values else MatiereJante.NON_PRECISEE,

@@ -103049,3 +103049,15 @@ msgstr "Jantes du constructeur : marque de voiture d'origine."
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Choisir la marque —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Jantes d'origine pour ce pneu"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Jantes du constructeur : la liste affiche les modèles de la marque choisie."

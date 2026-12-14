@@ -105049,3 +105049,15 @@ msgstr "Manufacturer wheels: original car make."
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Choose the make —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Original wheels for this tyre"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Manufacturer wheels fitted as original equipment with this tyre size."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Manufacturer wheels: the list shows the models of the chosen make."

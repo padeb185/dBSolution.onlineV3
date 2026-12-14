@@ -98,20 +98,39 @@ def liste_jantes(request):
 
 
 # ---------------------------------------------------------------- recherche de modèles (formulaire)
+def _uuid_valide(valeur):
+    import uuid as _uuid
+    try:
+        _uuid.UUID(str(valeur))
+        return True
+    except ValueError:
+        return False
+
+
 @never_cache
 @login_required
 def recherche_modeles(request):
     """JSON des modèles (marque, modèle, génération, variante) correspondant à la recherche."""
     q = (request.GET.get("q") or "").strip()
-    if len(q) < 2:
+    marque = None
+    marque_id = (request.GET.get("marque") or "").strip()
+    if marque_id:
+        from voiture.voiture_marque.models import VoitureMarque
+        marque = VoitureMarque.objects.filter(pk=marque_id).first() if _uuid_valide(marque_id) else None
+    if len(q) < 2 and marque is None:
         return JsonResponse({"resultats": []})
     qs = VoitureModele.objects.select_related("voiture_marque")
+    limite = 80
+    if marque is not None:
+        # Jantes du constructeur : seulement les modèles de la marque choisie (toute la gamme si pas de recherche)
+        qs = qs.filter(voiture_marque__nom_marque__iexact=marque.nom_marque)
+        limite = 80 if q else 600
     for mot in q.split():
         qs = qs.filter(
             Q(voiture_marque__nom_marque__icontains=mot) | Q(nom_modele__icontains=mot)
             | Q(generation__icontains=mot) | Q(nom_variante__icontains=mot)
         )
-    qs = qs.order_by("voiture_marque__nom_marque", "nom_modele", "generation", "annee_debut", "nom_variante")[:80]
+    qs = qs.order_by("voiture_marque__nom_marque", "nom_modele", "generation", "annee_debut", "nom_variante")[:limite]
     return JsonResponse({"resultats": [
         {"id": str(m.id), "libelle": libelle_modele(m),
          "groupe": " ".join(x for x in (str(m.voiture_marque), m.nom_modele, m.generation or "") if x)}

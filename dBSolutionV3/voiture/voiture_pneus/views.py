@@ -76,8 +76,10 @@ def pneus_detail_view(request, pneu_id):
     if request.GET.get("success"):
         messages.success(request, "Pneu changé avec succès.")
 
+    from voiture.voiture_jantes.pour_pneu import jantes_pour_pneu
     context = {
-        'pneus': pneu
+        'pneus': pneu,
+        'jantes_origine': jantes_pour_pneu(pneu, getattr(request.user, "societe", None)),
     }
 
     return render(request, "voiture_pneus/pneus_detail.html", context)

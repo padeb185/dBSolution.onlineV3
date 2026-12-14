@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ jante.libelle }}{% endblock %}
+
+{% block content %}
+{% include "voiture_jantes/partials/styles.html" %}
+<div class="p-6">
+    <h1 class="text-2xl font-bold mb-2 flex items-center gap-3">
+        <img src="{% static 'icons/jante.png' %}" alt="{% trans 'Jantes' %}" class="w-16 h-16">
+        {{ jante.libelle }}
+    </h1>
+    <div class="mb-6">{% include "voiture_jantes/partials/badges.html" %}</div>
+
+    {% include "partials/messages.html" %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Identification" %}</h2>
+            <div class="ligne-info"><span>{% trans "Fabricant" %}</span><span>{{ jante.get_fabricant_display }}</span></div>
+            <div class="ligne-info"><span>{% trans "Modèle de jante" %}</span><span>{{ jante.nom_modele|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Jantes d'origine" %}</span><span>{{ jante.origine|yesno:_("Oui,Non") }}</span></div>
+            <div class="ligne-info"><span>{% trans "Jantes compétition" %}</span><span>{{ jante.competition|yesno:_("Oui,Non") }}</span></div>
+        </div>
+
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Construction et fixation" %}</h2>
+            <div class="ligne-info"><span>{% trans "Matière" %}</span><span>{{ jante.get_matiere_display }}</span></div>
+            <div class="ligne-info"><span>{% trans "Famille" %}</span><span>{{ jante.famille_matiere }}</span></div>
+            <div class="ligne-info"><span>{% trans "Jante en pièces" %}</span><span>{{ jante.get_construction_display }}</span></div>
+            <div class="ligne-info"><span>{% trans "Couleur / finition" %}</span><span>{{ jante.finition|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Entraxe" %}</span><span>{{ jante.entraxe|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Alésage central (mm)" %}</span><span>{{ jante.alesage_mm|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Type de fixation" %}</span><span>{{ jante.get_type_fixation_display|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Filetage" %}</span><span>{{ jante.filetage|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Couple de serrage (Nm)" %}</span><span>{{ jante.couple_serrage_nm|default:"-" }}</span></div>
+        </div>
+
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Dimensions" %}</h2>
+            <div class="ligne-info"><span>{% trans "Avant" %}</span><span>{{ jante.dimension_av }}</span></div>
+            <div class="ligne-info"><span>{% trans "Pneu(s) d'origine avant" %}</span><span>{{ jante.pneu_av|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Référence jante avant / n° OEM" %}</span><span>{{ jante.reference|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Poids jante avant (kg)" %}</span><span>{{ jante.poids_kg|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Arrière" %}</span><span>{{ jante.dimension_ar }}</span></div>
+            <div class="ligne-info"><span>{% trans "Pneu(s) d'origine arrière" %}</span><span>{{ jante.pneu_ar|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Référence jante arrière / n° OEM" %}</span><span>{{ jante.reference_ar|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Poids jante arrière (kg)" %}</span><span>{{ jante.poids_ar_kg|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Poids du jeu (kg)" %}</span><span>{{ jante.poids_jeu_kg|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Charge maximale (kg)" %}</span><span>{{ jante.charge_max_kg|default:"-" }}</span></div>
+            <div class="ligne-info"><span>{% trans "Nombre de jantes" %}</span><span>{{ jante.quantite }}</span></div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Modèles correspondants" %} ({{ modeles|length }})</h2>
+            {% if modeles %}
+                <ul class="text-sm max-h-80 overflow-y-auto">{% for m in modeles %}<li class="py-1 border-b">{{ m }}</li>{% endfor %}</ul>
+            {% else %}<p class="text-gray-500">{% trans "Aucun modèle lié." %}</p>{% endif %}
+            {% if jante.source %}<p class="text-xs text-gray-500 mt-3">{% trans "Source" %} : {% if jante.source|slice:":4" == "http" %}<a href="{{ jante.source }}" target="_blank" rel="noopener" class="underline">{{ jante.source }}</a>{% else %}{{ jante.source }}{% endif %}</p>{% endif %}
+        </div>
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Modèles avec la même fixation" %}</h2>
+            <p class="text-xs text-gray-500 mb-2">{% trans "Même entraxe et même alésage d'après le référentiel des jantes d'origine. Le déport, la largeur et le dégagement des freins restent à vérifier." %}</p>
+            {% if compatibles %}
+                <ul class="text-sm max-h-80 overflow-y-auto">{% for m in compatibles %}<li class="py-1 border-b">{{ m.voiture_marque }} {{ m.nom_modele }} {{ m.generation|default:"" }}</li>{% endfor %}</ul>
+            {% else %}<p class="text-gray-500">{% trans "Aucun (entraxe et alésage requis)." %}</p>{% endif %}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Achat" %}</h2>
+            <div class="ligne-info"><span>{% trans "Prix d'achat HTVA (jeu)" %}</span><span>{{ jante.prix_achat|floatformat:"2g" }} €</span></div>
+            <div class="ligne-info"><span>{% trans "Date d'achat" %}</span><span>{{ jante.date_achat|date:"d/m/Y"|default:"-" }}</span></div>
+            {% if jante.remarques %}<p class="mt-3 text-gray-700 whitespace-pre-line">{{ jante.remarques }}</p>{% endif %}
+        </div>
+
+        <div class="carte-jante">
+            <h2 class="titre-section-jante">{% trans "Véhicules équipés" %}</h2>
+            {% for v in vehicules %}
+                <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=v.id %}" class="flex items-center justify-between gap-3 py-2 border-b hover:bg-gray-50">
+                    <span class="font-semibold">{{ v.voiture_marque }} {{ v.voiture_modele.nom_modele }}</span>
+                    {% include "maintenance/partials/plaque.html" with exemplaire=v %}
+                </a>
+            {% empty %}
+                <p class="text-gray-500">{% trans "Aucun véhicule lié." %}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-3">
+        {% if jante.referentiel %}
+            <form method="post" action="{% url 'voiture_jantes:copier_jante' jante.id %}" class="flex-1">
+                {% csrf_token %}
+                <button type="submit" class="btn-jante w-full">{% trans "Copier dans mon catalogue" %}</button>
+            </form>
+        {% else %}
+            <a href="{% url 'voiture_jantes:modifier_jante' jante.id %}" class="btn-jante flex-1">{% trans "Modifier" %}</a>
+        {% endif %}
+        {% if peut_supprimer %}
+            <a href="{% url 'voiture_jantes:supprimer_jante' jante.id %}" class="btn-jante btn-jante-rouge flex-1">{% trans "Supprimer" %}</a>
+        {% endif %}
+        <a href="{% url 'voiture_jantes:list' %}{% if jante.referentiel %}?vue=origine{% endif %}" class="btn-jante btn-jante-gris flex-1">{% trans "Retour à la liste des jantes" %}</a>
+    </div>
+</div>
+{% endblock %}

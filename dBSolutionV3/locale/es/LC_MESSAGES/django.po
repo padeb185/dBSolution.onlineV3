@@ -105717,3 +105717,15 @@ msgstr "Llantas del fabricante: marca de coche de origen."
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Elegir la marca —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Llantas de origen para este neumático"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Llantas del fabricante montadas de origen con esta medida de neumático."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Llantas del fabricante: la lista muestra los modelos de la marca elegida."

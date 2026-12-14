@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{{ titre }}{% endblock %}
+
+{% block content %}
+{% include "voiture_jantes/partials/styles.html" %}
+<br>
+<div class="max-w-2xl mx-auto mt-10 mb-6 carte-jante">
+
+    <h1 class="text-2xl font-bold mb-4 flex items-center justify-center gap-3">
+        <img src="{% static 'icons/jante.png' %}" alt="{% trans 'Jantes' %}" class="w-16 h-16">
+        {{ titre }}
+    </h1>
+
+    {% if exemplaire %}
+        <div class="flex items-center justify-center gap-3 mb-4 text-gray-700">
+            {% trans "Seront liées au véhicule :" %}
+            {% include "maintenance/partials/plaque.html" %}
+        </div>
+    {% endif %}
+
+    {% include "partials/messages.html" %}
+
+    {% if form.non_field_errors %}
+        <div class="mb-4 px-4 py-2 rounded bg-red-100 text-red-800 border border-red-300">
+            {% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" id="jante-form" class="space-y-6">
+        {% csrf_token %}
+        {% if exemplaire %}<input type="hidden" name="exemplaire" value="{{ exemplaire.id }}">{% endif %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        {% for section in form.sections %}
+            <section id="{{ section.id }}"{% if section.id == "jante-marque" %} class="volet-marque"{% endif %}>
+                <h2 class="titre-section-jante">
+                    {% with "icons/"|add:section.id|add:".png" as icone %}
+                    <img src="{% static icone %}" alt="{{ section.titre }}" class="w-12 h-12">
+                    {% endwith %}
+                    {{ section.titre }}
+                </h2>
+
+                {% if section.id == "jante-arriere" %}
+                    <label class="flex items-center gap-2 mb-3 font-semibold">
+                        {{ form.meme_dimension }} {% trans "Jantes avant et arrière identiques" %}
+                    </label>
+                {% endif %}
+
+                {% if section.id == "jante-modeles" %}
+                <div id="choix-modeles" data-url="{% url 'voiture_jantes:recherche_modeles' %}">
+                    <p class="text-gray-600 text-sm mb-2">{% trans "Modèles de véhicules sur lesquels ces jantes sont montées d'origine ou adaptables." %}</p>
+                    <div id="modeles-choisis" class="flex flex-wrap gap-2 mb-3">
+                        {% for m in form.modeles_selectionnes %}
+                            <span class="modele-choisi" data-id="{{ m.id }}">{{ m.voiture_marque }} {{ m.nom_modele }} {{ m.generation|default:"" }} {{ m.nom_variante|default:"" }}
+                                <input type="hidden" name="voitures_modeles" value="{{ m.id }}">
+                                <button type="button" class="retirer-modele" title="{% trans 'Retirer' %}">✕</button></span>
+                        {% endfor %}
+                    </div>
+                    <input type="text" id="recherche-modeles" class="border rounded px-3 py-2 w-full"
+                           placeholder="{% trans 'Rechercher un modèle (ex. golf mk7, 308 t9, clio)…' %}" autocomplete="off">
+                    <div id="resultats-modeles" class="mt-2 max-h-72 overflow-y-auto border rounded hidden"></div>
+                    {% for e in form.voitures_modeles.errors %}<p class="text-red-600 text-sm mt-1">{{ e }}</p>{% endfor %}
+                </div>
+                {% else %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 {% if section.id == 'jante-arriere' %}champs-arriere{% endif %}">
+                    {% for field in section.champs %}
+                        <div class="champ-{{ field.name }} {% if field.name == 'remarques' %}md:col-span-2{% endif %}">
+                            {% if field.field.widget.input_type == "checkbox" %}
+                                <label class="flex items-center gap-2 font-semibold mt-6">
+                                    {{ field }} {{ field.label }}
+                                </label>
+                            {% else %}
+                                <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">
+                                    {{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}
+                                </label>
+                                {{ field }}
+                            {% endif %}
+                            {% if field.help_text %}<p class="text-gray-500 text-xs mt-1">{{ field.help_text }}</p>{% endif %}
+                            {% for e in field.errors %}<p class="text-red-600 text-sm mt-1">{{ e }}</p>{% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </section>
+        {% endfor %}
+
+        <div class="flex gap-3 pt-2">
+            <button type="submit" class="btn-jante flex-1">{% trans "Enregistrer" %}</button>
+            <a href="{{ url_annuler }}" class="btn-jante btn-jante-gris flex-1">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const meme = document.getElementById("id_meme_dimension");
+    const arriere = document.querySelector(".champs-arriere");
+    const fixations = document.getElementById("id_nombre_fixations");
+    const entraxe = document.querySelector(".champ-entraxe_mm");
+    const paires = [["diametre_av", "diametre_ar"], ["largeur_av", "largeur_ar"], ["profil", "profil_ar"],
+                    ["deport_av", "deport_ar"], ["reference", "reference_ar"], ["poids_kg", "poids_ar_kg"],
+                    ["pneu_av", "pneu_ar"]];
+
+    function copier() {
+        if (!meme || !meme.checked) return;
+        paires.forEach(function (p) {
+            const a = document.getElementById("id_" + p[0]);
+            const b = document.getElementById("id_" + p[1]);
+            if (a && b) b.value = a.value;
+        });
+    }
+    function majArriere() {
+        if (!meme || !arriere) return;
+        arriere.style.display = meme.checked ? "none" : "";
+        copier();
+    }
+    function majEntraxe() {
+        if (!fixations || !entraxe) return;
+        entraxe.style.display = fixations.value === "1" ? "none" : "";
+    }
+    if (meme) meme.addEventListener("change", majArriere);
+    paires.forEach(function (p) {
+        const a = document.getElementById("id_" + p[0]);
+        if (a) { a.addEventListener("input", copier); a.addEventListener("change", copier); }
+    });
+    if (fixations) fixations.addEventListener("change", majEntraxe);
+
+    /* Volet « Marque du véhicule » : seulement pour les jantes du constructeur */
+    const fabricant = document.getElementById("id_fabricant");
+    const voletMarque = document.getElementById("jante-marque");
+    function majMarque() {
+        if (!fabricant || !voletMarque) return;
+        voletMarque.style.display = fabricant.value === "CONSTRUCTEUR_OEM" ? "" : "none";
+    }
+    if (fabricant) fabricant.addEventListener("change", majMarque);
+    majMarque();
+    majArriere();
+    majEntraxe();
+
+    /* ---------- Modèles correspondants ---------- */
+    const bloc = document.getElementById("choix-modeles");
+    if (bloc) {
+        const choisis = document.getElementById("modeles-choisis");
+        const champ = document.getElementById("recherche-modeles");
+        const res = document.getElementById("resultats-modeles");
+        const libAjouterTout = "{{ _('Ajouter tout')|escapejs }}";
+        const dejaChoisi = (id) => !!choisis.querySelector(`[data-id="${id}"]`);
+        function ajouter(id, libelle) {
+            if (dejaChoisi(id)) return;
+            const span = document.createElement("span");
+            span.className = "modele-choisi";
+            span.dataset.id = id;
+            span.textContent = libelle + " ";
+            const h = document.createElement("input");
+            h.type = "hidden"; h.name = "voitures_modeles"; h.value = id;
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "retirer-modele"; b.textContent = "✕";
+            span.append(h, b);
+            choisis.appendChild(span);
+        }
+        choisis.addEventListener("click", (e) => {
+            const b = e.target.closest(".retirer-modele");
+            if (b) b.closest(".modele-choisi").remove();
+        });
+        let minuterie = null;
+        champ.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+        champ.addEventListener("input", () => {
+            clearTimeout(minuterie);
+            minuterie = setTimeout(async () => {
+                const q = champ.value.trim();
+                if (q.length < 2) { res.classList.add("hidden"); return; }
+                const r = await fetch(`${bloc.dataset.url}?q=${encodeURIComponent(q)}`, {credentials: "same-origin"});
+                const data = await r.json();
+                res.innerHTML = "";
+                const groupes = {};
+                data.resultats.forEach((m) => (groupes[m.groupe] = groupes[m.groupe] || []).push(m));
+                Object.entries(groupes).forEach(([g, liste]) => {
+                    const t = document.createElement("div");
+                    t.className = "flex justify-between items-center bg-gray-100 px-3 py-1 font-semibold";
+                    t.textContent = g;
+                    const tout = document.createElement("button");
+                    tout.type = "button"; tout.className = "text-blue-700 text-sm"; tout.textContent = `${libAjouterTout} (${liste.length})`;
+                    tout.addEventListener("click", () => liste.forEach((m) => ajouter(m.id, m.libelle)));
+                    t.appendChild(tout);
+                    res.appendChild(t);
+                    liste.forEach((m) => {
+                        const l = document.createElement("button");
+                        l.type = "button"; l.className = "block w-full text-left px-3 py-1 hover:bg-blue-50 text-sm";
+                        l.textContent = m.libelle;
+                        l.addEventListener("click", () => ajouter(m.id, m.libelle));
+                        res.appendChild(l);
+                    });
+                });
+                if (!data.resultats.length) res.innerHTML = `<p class="px-3 py-2 text-gray-500">—</p>`;
+                res.classList.remove("hidden");
+            }, 250);
+        });
+    }
+});
+</script>
+<style>
+.modele-choisi { display:inline-flex; align-items:center; gap:.25rem; background:#e0e7ff; color:#3730a3; border-radius:9999px; padding:.15rem .6rem; font-size:.85rem; }
+.retirer-modele { color:#991b1b; font-weight:700; }
+</style>
+{% endblock %}

@@ -105812,3 +105812,15 @@ msgstr "Herstellerfelgen: ursprüngliche Automarke."
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Marke wählen —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Originalfelgen für diesen Reifen"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Herstellerfelgen, die ab Werk mit dieser Reifengröße montiert sind."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Herstellerfelgen: Die Liste zeigt die Modelle der gewählten Marke."

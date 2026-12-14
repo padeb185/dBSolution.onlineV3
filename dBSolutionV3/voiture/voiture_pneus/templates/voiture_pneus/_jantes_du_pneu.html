@@ -1,0 +1,35 @@
+{% load i18n %}
+{% if jantes_origine %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-semibold mb-1">{% trans "Jantes d'origine pour ce pneu" %}</h2>
+    <p class="text-sm text-gray-500 mb-4">{% trans "Jantes du constructeur montées d'origine avec cette dimension de pneu." %}</p>
+    <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+            <thead>
+                <tr class="text-left border-b">
+                    <th class="py-2 pr-4">{% trans "Véhicule" %}</th>
+                    <th class="py-2 pr-4">{% trans "Versions" %}</th>
+                    <th class="py-2 pr-4">{% trans "Jante" %}</th>
+                    <th class="py-2 pr-4">{% trans "Fixation" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in jantes_origine %}
+                <tr class="border-b align-top">
+                    <td class="py-2 pr-4 whitespace-nowrap">
+                        <strong>{{ l.marque }} {{ l.modele }}</strong>{% if l.generation %} ({{ l.generation }}{% if l.phase and l.phase != "1" %} – {% trans "phase" %} {{ l.phase }}{% endif %}){% endif %}
+                    </td>
+                    <td class="py-2 pr-4">{{ l.versions|default:"–" }}</td>
+                    <td class="py-2 pr-4 whitespace-nowrap">
+                        <a href="{% url 'voiture_jantes:jante_detail' l.jante.id %}" class="text-blue-700 hover:underline">
+                        {% for pos, dim in l.positions %}{% if pos == "AV" %}{% trans "AV" %}{% else %}{% trans "AR" %}{% endif %} {{ dim }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+                        </a>
+                    </td>
+                    <td class="py-2 pr-4 whitespace-nowrap">{{ l.jante.fixation|default:"–" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}

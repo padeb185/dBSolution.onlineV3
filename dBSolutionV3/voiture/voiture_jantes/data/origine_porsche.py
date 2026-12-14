@@ -12,7 +12,7 @@ Remarques :
   existent en écrou central ; la fixation 5x130 indiquée est celle des versions à vis (À vérifier pour ces versions).
 - 911 964 : seule la première paire 16" des Carrera 2 / 4 est reprise (la source cite aussi un arrière 7Jx16 ET55).
 Non repris : 911 901 et 1969-1977 (aucune monte marquée OEM), 911 2.7 de 1973-1975, 968 (aucune monte OEM),
-356, 550, 912, 914, 924, 959, Carrera GT (absents de la source), 992 phase 2 et Cayenne électrique (absents),
+356, 550, 912, 914, 924, 959, Carrera GT (absents de la source), Cayenne électrique (absent) ; 992 phase 2 : certificat Porsche 11/26 (NHTSA),
 Cayenne 92A GTS en 20" (avant / arrière non précisés), modèles de course.
 """
 from ._outils import Fixation, G, T
@@ -20,6 +20,8 @@ from ._outils import Fixation, G, T
 K = "https://koleso.ee/en/valuveljed/porsche/"
 P = "Porsche"
 N911, BOX, CAY, B718 = K + "911/3806/", K + "boxster/3815/", K + "cayman/3816/", K + "718/3805/"
+CERT_992_26 = "https://static.nhtsa.gov/odi/tsbs/2026/MC-11033626-0001.pdf"
+TOUS_MACAN_1 = (155, 174, 184, 185, 190, 234, 250, 265, 294, 324)
 CAYENNE, MACAN, PANA, TAYCAN = K + "cayenne/3807/", K + "macan/3808/", K + "panamera/3809/", K + "taycan/3810/"
 
 
@@ -143,6 +145,31 @@ JANTES = [
         d("9.5Jx20 ET46", "255/35 ZR20 97Y", "12Jx21 ET45", "315/30 ZR21 105Y", variantes=r"^Sport Classic"),
         d("9Jx20 ET41", "255/35 ZR20 97Y", "11.5Jx21 ET67", "315/30 ZR21 105Y", variantes=r"^Turbo"),
     ]),
+    # 992 phase 2 (type 992PA, millésime 2025+) : Manufacturer's Certificate Porsche 11/26 « Wheels and Tires »
+    # (NHTSA MC-11033626, état mars 2026) — Carrera, T, S, 4S, Targa 4S, GTS T-Hybrid, Turbo S. GT3 : origine_porsche_gt3.
+    G(P, "911", "992", vis(), phase="2", libelle="phase 2", exclure=r"^GT3", source=CERT_992_26, tailles=[
+        d("8.5Jx19 ET52", "235/40 ZR19 96Y", "11.5Jx20 ET81", "295/35 ZR20 105Y",
+          variantes=r"^(Carrera|Carrera 4S|Targa 4S) \d+$"),
+        # même jante 11.5Jx21 ET79 : 305/30 (Carrera, T, S, 4S, Targa 4S) ou 315/30 (GTS T-Hybrid)
+        d("8.5Jx20 ET50", "245/35 ZR20 95Y ; 245/35 ZR20 91Y", "11.5Jx21 ET79",
+          "305/30 ZR21 104Y ; 305/30 ZR21 100Y ; 315/30 ZR21 105Y (GTS)",
+          variantes=r"^(Carrera|Carrera T|Carrera S|Carrera 4S|Targa 4S) \d+$|GTS T-Hybrid"),
+        d("9.5Jx20 ET44", "255/35 ZR20 97Y", "12Jx21 ET63", "325/30 ZR21 108Y", variantes=r"^Turbo S"),
+    ]),
+    G(P, "911", "992", vis(), phase="2", libelle="phase 2 Carrera 4 / Targa 4", variantes=r"^(Carrera|Targa) 4 \d+$",
+      source=CERT_992_26, remarques="À vérifier : Carrera 4 et Targa 4 absents du certificat 11/26 ; montes de la Carrera reprises",
+      tailles=[
+          d("8.5Jx19 ET52", "235/40 ZR19 96Y", "11.5Jx20 ET81", "295/35 ZR20 105Y"),
+          d("8.5Jx20 ET50", "245/35 ZR20 95Y ; 245/35 ZR20 91Y", "11.5Jx21 ET79", "305/30 ZR21 104Y ; 305/30 ZR21 100Y"),
+      ]),
+    G(P, "911", "992", vis(), phase="2", libelle="phase 2 jantes hiver", exclure=r"^GT3", source=CERT_992_26,
+      remarques="Jantes hiver Porsche (pneus M+S, chaînes à l'arrière seulement)", tailles=[
+          d("8.5Jx19 ET52", "235/40 R19 96V", "11Jx20 ET80", "295/35 R20 105V",
+            variantes=r"^(Carrera|Carrera T|Carrera 4S|Targa 4S) \d+$"),
+          d("8.5Jx20 ET50", "245/35 R20 95V", "11Jx21 ET82", "305/30 R21 104V",
+            variantes=r"^(Carrera|Carrera T|Carrera S|Carrera 4S|Targa 4S) \d+$|GTS T-Hybrid"),
+          d("8.5Jx20 ET40", "245/35 R20 95V", "11.5Jx21 ET62", "315/30 R21 105V", variantes=r"^Turbo S"),
+      ]),
     # ================================================================== Boxster / Cayman / 718
     G(P, "Boxster", "986", vis(None), source=BOX + "986-1996-2004/7699", tailles=[
         d("6Jx16 ET50", "205/55 R16 89T ; 205/55 ZR16 89W", "7Jx16 ET40", "225/50 R16 92T ; 225/50 ZR16 92W",
@@ -227,13 +254,19 @@ JANTES = [
         d("9.5Jx21 ET46", "285/45 ZR21 113Y", "11Jx21 ET58", "315/40 ZR21 115Y", kw=(349, 368, 543)),
     ]),
     # ================================================================== Macan
+    # Phase 1 : 2.0 (174/185 kW), S (250), S Diesel (155/184/190), GTS (265), Turbo (234/294/324)
     G(P, "Macan", "95B", Fixation(5, "112", "66.5", "M14 x 1,5", "VIS", 160), phase="1",
       source=MACAN + "95b-2014-2018/7684", tailles=[
           d("8Jx18 ET21", "235/60 R18 103V ; 235/60 ZR18 103W", "9Jx18 ET21", "255/55 R18 105V ; 255/55 ZR18 105W",
             kw=(155, 174, 184, 185, 190, 250)),
           d("8Jx19 ET21", "235/55 R19 101V ; 235/55 ZR19 101Y", "9Jx19 ET21", "255/50 R19 103V ; 255/50 ZR19 103Y",
-            kw=(234, 265, 294, 324)),
-      ]),
+            kw=TOUS_MACAN_1),
+          # Options usine 20" / 21" (Porsche Technical Information Macan 95B, NHTSA MC-10166914 / MC-10163758 :
+          # « Macan, Macan S, Macan Turbo » ; jantes 911 Turbo Design 9Jx21 ET26 / 10Jx21 ET19, réf. 95B.601.025)
+          d("9Jx20 ET26", "265/45 ZR20 104Y ; 265/45 R20 104V", "10Jx20 ET19", "295/40 ZR20 106Y ; 295/40 R20 106V",
+            kw=TOUS_MACAN_1),
+          d("9Jx21 ET26", "265/40 ZR21 101Y", "10Jx21 ET19", "295/35 ZR21 103Y", kw=TOUS_MACAN_1),
+      ], remarques="Série : 18\" (Macan, S, S Diesel), 19\" (GTS, Turbo) ; autres tailles : options usine ; 20\" uniquement avec élargisseurs d'ailes AR (Porsche TI)"),
     G(P, "Macan", "95B", Fixation(5, "112", "66.5", "M14 x 1,5", "VIS", 160), phase="2", libelle="phase 2",
       source=MACAN + "95b-2019-2021/7685", tailles=[
           d("8Jx18 ET21", "235/60 ZR18 103W ; 235/60 R18 103V", "9Jx18 ET21", "255/55 ZR18 105W ; 255/55 R18 105V",

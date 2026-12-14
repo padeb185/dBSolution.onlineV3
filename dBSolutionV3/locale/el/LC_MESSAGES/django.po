@@ -105774,3 +105774,15 @@ msgstr "Ζάντες κατασκευαστή: αρχική μάρκα αυτο�
 #: voiture/voiture_jantes
 msgid "— Choisir la marque —"
 msgstr "— Επιλέξτε μάρκα —"
+
+#: voiture/voiture_jantes
+msgid "Jantes d'origine pour ce pneu"
+msgstr "Γνήσιες ζάντες για αυτό το ελαστικό"
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur montées d'origine avec cette dimension de pneu."
+msgstr "Ζάντες κατασκευαστή που τοποθετούνται εργοστασιακά με αυτή τη διάσταση ελαστικού."
+
+#: voiture/voiture_jantes
+msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
+msgstr "Ζάντες κατασκευαστή: η λίστα δείχνει τα μοντέλα της επιλεγμένης μάρκας."
