@@ -37,6 +37,8 @@
         <table class="t">
             <tbody>
                 <tr><td>{% trans "Ingénieur / préparateur" %}</td><td class="n">{{ geo.ingenieur|default:"—" }}</td></tr>
+                {% if geo.lieu_affiche %}<tr><td>{% if geo.type_epreuve %}{{ geo.get_type_epreuve_display }}{% else %}{% trans "Lieu" %}{% endif %}</td><td class="n">{{ geo.lieu_affiche }}</td></tr>{% endif %}
+                {% if geo.meteo_affichee %}<tr><td>{% trans "Conditions météo" %}</td><td class="n">{{ geo.meteo_affichee }}</td></tr>{% endif %}
                 <tr><td>{% trans "Poids du pilote équipé" %}</td><td class="n">{% if geo.poids_pilote %}{{ geo.poids_pilote }} kg{% else %}—{% endif %}</td></tr>
                 <tr><td>{% trans "Pesée avec pilote" %}</td><td class="n">{{ geo.pesee_avec_pilote|yesno:_("Oui,Non") }}</td></tr>
                 <tr><td>{% trans "Essence pour le réglage" %}</td><td class="n">{% if geo.carburant_litres is not None %}{{ geo.carburant_litres }} l{% else %}—{% endif %}</td></tr>

@@ -29,6 +29,75 @@
     <div class="pt-7">{% include "geometrie_course/partials/champ.html" with field=form.pesee_avec_pilote %}</div>
 </div>
 
+<!-- ================= LIEU ET MÉTÉO ================= -->
+{% trans "Lieu et conditions météo" as titre %}
+{% include "geometrie_course/partials/titre_section.html" with icone="meteo.png" titre=titre %}
+<div id="geo-lieu">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.type_epreuve %}
+    <div class="lieu-circuit">{% include "geometrie_course/partials/champ.html" with field=form.continent %}</div>
+    <div class="lieu-circuit">{% include "geometrie_course/partials/champ.html" with field=form.circuit %}</div>
+    <div class="lieu-rallye">{% include "geometrie_course/partials/champ.html" with field=form.rallye_pays %}</div>
+    <div class="lieu-rallye">{% include "geometrie_course/partials/champ.html" with field=form.rallye %}</div>
+    <div class="lieu-autre">{% include "geometrie_course/partials/champ.html" with field=form.lieu_autre %}</div>
+    <div class="lieu-detail">{% include "geometrie_course/partials/champ.html" with field=form.speciale %}</div>
+</div>
+<h3 class="font-semibold mt-2 mb-2">{% trans "Météo" %}</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-x-4">
+    {% include "geometrie_course/partials/champ.html" with field=form.etat_piste %}
+    {% include "geometrie_course/partials/champ.html" with field=form.temperature_air %}
+    {% include "geometrie_course/partials/champ.html" with field=form.temperature_piste %}
+    {% include "geometrie_course/partials/champ.html" with field=form.humidite %}
+    {% include "geometrie_course/partials/champ.html" with field=form.vent_vitesse %}
+    {% include "geometrie_course/partials/champ.html" with field=form.vent_direction %}
+</div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const bloc = document.getElementById("geo-lieu");
+    if (!bloc) return;
+    const type = document.getElementById("id_type_epreuve");
+    const continent = document.getElementById("id_continent");
+    const circuit = document.getElementById("id_circuit");
+    const paysRallye = document.getElementById("id_rallye_pays");
+    const rallye = document.getElementById("id_rallye");
+    const montrer = (sel, oui) => bloc.querySelectorAll(sel).forEach((e) => (e.style.display = oui ? "" : "none"));
+    /* Filtre d'une liste groupée : garde les groupes dont le libellé correspond (et « Autre ») */
+    function filtrer(select, garder) {
+        if (!select) return;
+        select.querySelectorAll("optgroup").forEach((g) => {
+            const ok = garder(g.label) || g.querySelector('option[value="autre"]');
+            g.hidden = !ok;
+            g.querySelectorAll("option").forEach((o) => (o.hidden = !ok));
+        });
+        const choisi = select.options[select.selectedIndex];
+        if (choisi && choisi.hidden) select.value = "";
+    }
+    function majCircuits() {
+        const c = continent && continent.value ? continent.options[continent.selectedIndex].text : "";
+        filtrer(circuit, (label) => !c || label.startsWith(c + " – "));
+    }
+    function majRallyes() {
+        const p = paysRallye && paysRallye.value ? paysRallye.options[paysRallye.selectedIndex].text : "";
+        filtrer(rallye, (label) => !p || label === p);
+    }
+    function majType() {
+        const t = type ? type.value : "";
+        const autreCircuit = circuit && circuit.value === "autre";
+        const autreRallye = rallye && rallye.value === "autre";
+        montrer(".lieu-circuit", t === "CIRCUIT");
+        montrer(".lieu-rallye", t === "RALLYE");
+        montrer(".lieu-autre", t === "COTE" || t === "AUTRE" || (t === "CIRCUIT" && autreCircuit) || (t === "RALLYE" && autreRallye));
+        montrer(".lieu-detail", !!t);
+    }
+    if (type) type.addEventListener("change", majType);
+    if (continent) continent.addEventListener("change", majCircuits);
+    if (paysRallye) paysRallye.addEventListener("change", majRallyes);
+    [circuit, rallye].forEach((s) => s && s.addEventListener("change", majType));
+    majCircuits(); majRallyes(); majType();
+});
+</script>
+
 <!-- ================= BALANCE ================= -->
 {% trans "Balance : pesée de chaque roue" as titre %}
 {% include "geometrie_course/partials/titre_section.html" with icone="balance-pesee.png" titre=titre %}

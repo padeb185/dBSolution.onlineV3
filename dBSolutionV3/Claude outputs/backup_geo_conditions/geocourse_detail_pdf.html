@@ -1,0 +1,169 @@
+{% load i18n static format_numbers %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head><meta charset="utf-8">
+{% include "maintenance/pdf/_style.html" %}
+<style>
+    table.t.mesures { font-size: 8.5px; }
+    table.t.mesures th, table.t.mesures td { padding: 2px 3px; }
+    table.t td.final { font-weight: bold; background: #f0fdf4; }
+    .deux { width: 100%; border-collapse: separate; border-spacing: 8px 0; margin-left: -8px; }
+    .deux > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
+    .k-cross { background: #fff7ed; border-color: #fdba74; }
+    .k-cross .v { color: #c2410c; }
+</style>
+</head>
+<body>
+{% trans "Rapport de géométrie course" as titre %}
+{% include "maintenance/pdf/_entete.html" with titre=titre sous_titre=geo.ingenieur exemplaire=geo.voiture_exemplaire date=geo.date technicien=geo.tech_nom_technicien km=geo.kilometrage_geometrie tag=geo.tag tag_label=geo.get_tag_display %}
+
+<!-- ===================== SYNTHÈSE ===================== -->
+{% with p=pesee_finale %}
+<table class="kpis"><tr>
+    <td class="k-bleu"><span class="v">{% if p %}{{ p.total }} kg{% else %}—{% endif %}</span><span class="l">{% trans "Masse pesée" %}</span></td>
+    <td class="k-bleu"><span class="v">{% if p %}{{ p.pct_avant }} / {{ p.pct_arriere }} %{% else %}—{% endif %}</span><span class="l">{% trans "Avant / arrière" %}</span></td>
+    <td class="k-bleu"><span class="v">{% if p %}{{ p.pct_gauche }} / {{ p.pct_droite }} %{% else %}—{% endif %}</span><span class="l">{% trans "Gauche / droite" %}</span></td>
+    <td class="{% if not p or p.cible is None %}k-cross{% elif p.a_la_cible %}k-vert{% else %}k-ambre{% endif %}">
+        <span class="v">{% if p %}{{ p.cross }} %{% else %}—{% endif %}</span>
+        <span class="l">{% trans "Cross" %}{% if p and p.cible is not None %} ({% trans "cible" %} {{ p.cible }} %){% endif %}</span></td>
+    <td class="{% if geo.serrage_roues == 'FAIT' %}k-vert{% else %}k-rouge{% endif %}"><span class="v">{{ geo.get_serrage_roues_display }}</span><span class="l">{% trans "Serrage des roues" %}</span></td>
+</tr></table>
+{% endwith %}
+<p class="note">{% trans "Valeurs « cible » demandées par l'ingénieur ; la colonne « après géo » (en gras) donne le réglage final de la voiture." %}</p>
+
+<!-- ===================== CONFIGURATION ===================== -->
+<table class="deux"><tr>
+    <td>
+        <h2>{% trans "Configuration du réglage" %}</h2>
+        <table class="t">
+            <tbody>
+                <tr><td>{% trans "Ingénieur / préparateur" %}</td><td class="n">{{ geo.ingenieur|default:"—" }}</td></tr>
+                <tr><td>{% trans "Poids du pilote équipé" %}</td><td class="n">{% if geo.poids_pilote %}{{ geo.poids_pilote }} kg{% else %}—{% endif %}</td></tr>
+                <tr><td>{% trans "Pesée avec pilote" %}</td><td class="n">{{ geo.pesee_avec_pilote|yesno:_("Oui,Non") }}</td></tr>
+                <tr><td>{% trans "Essence pour le réglage" %}</td><td class="n">{% if geo.carburant_litres is not None %}{{ geo.carburant_litres }} l{% else %}—{% endif %}</td></tr>
+                <tr><td>{% trans "Lest et position" %}</td><td class="n">{{ geo.lest_affiche|default:"—" }}</td></tr>
+                {% if geo.aileron_x_affiche or geo.aileron_y_affiche or geo.aileron_inclinaison is not None %}
+                <tr><td>{% trans "Aileron arrière (trou X / Y, inclinaison)" %}</td><td class="n">{{ geo.aileron_x_affiche|default:"—" }} / {{ geo.aileron_y_affiche|default:"—" }}{% if geo.aileron_inclinaison is not None %}, {{ geo.aileron_inclinaison }}°{% endif %}</td></tr>
+                {% endif %}
+                {% if geo.cross_cible is not None %}<tr><td>{% trans "Cross cible" %}</td><td class="n">{{ geo.cross_cible }} % · {{ geo.get_cross_diagonale_display }}</td></tr>{% endif %}
+            </tbody>
+        </table>
+    </td>
+    <td>
+        <h2>{% trans "Mesure et kilométrage" %}</h2>
+        <table class="t">
+            <tbody>
+                <tr><td>{% trans "Mesure de la hauteur de caisse" %}</td><td class="n">{{ geo.get_moyen_mesure_hauteur_display }}{% if geo.point_mesure_hauteur %} – {{ geo.point_mesure_hauteur }}{% endif %}</td></tr>
+                <tr><td>{% trans "Clics comptés depuis" %}</td><td class="n">{{ geo.get_reference_clics_display }}</td></tr>
+                <tr><td>{% trans "Kilométrage avant contrôle" %}</td><td class="n">{{ geo.kilometres_chassis|default:0|milliers }} km</td></tr>
+                <tr><td>{% trans "Kilométrage contrôle" %}</td><td class="n">{{ geo.kilometrage_geometrie|milliers }} km</td></tr>
+                <tr><td>{% trans "Amortisseurs" %}</td><td class="n">{% if geo.amortisseur_marque and geo.amortisseur_marque != "CHOISIR" %}{{ geo.get_amortisseur_marque_display }}{% else %}—{% endif %} {{ geo.amortisseur_modele|default:"" }}</td></tr>
+            </tbody>
+        </table>
+    </td>
+</tr></table>
+
+<!-- ===================== VUE DE DESSUS ===================== -->
+{% if vue %}
+<h2>{% trans "Vue de dessus – cibles ingénieur" %}</h2>
+<div class="encadre" style="padding:4px 6px">{% include "maintenance/pdf/_vue_dessus.html" with vue=vue %}</div>
+{% endif %}
+
+<!-- ===================== PESÉES ===================== -->
+{% if pesees %}
+<h2>{% trans "Pilote et pesées" %}</h2>
+<table class="t mesures">
+    <thead><tr><th>{% trans "Pesée" %}</th><th class="n">AVG</th><th class="n">AVD</th><th class="n">ARG</th><th class="n">ARD</th>
+        <th class="n">{% trans "Total" %}</th><th class="n">{% trans "Avant / arrière" %}</th><th class="n">{% trans "Gauche / droite" %}</th>
+        <th class="n">{% trans "Cross" %}</th><th class="n">{% trans "Écart à la cible" %}</th><th class="n">{% trans "Sans pilote" %}</th></tr></thead>
+    <tbody>{% for titre, p in pesees %}
+        <tr><td class="coin">{{ titre }}</td>
+            <td class="n">{{ p.coins.avg|default_if_none:"—" }}</td><td class="n">{{ p.coins.avd|default_if_none:"—" }}</td>
+            <td class="n">{{ p.coins.arg|default_if_none:"—" }}</td><td class="n">{{ p.coins.ard|default_if_none:"—" }}</td>
+            <td class="n">{{ p.total }} kg</td><td class="n">{{ p.pct_avant }} / {{ p.pct_arriere }} %</td><td class="n">{{ p.pct_gauche }} / {{ p.pct_droite }} %</td>
+            <td class="n">{{ p.cross }} % ({{ p.cross_kg }} kg)</td>
+            <td class="n {% if p.cible is not None %}{% if p.a_la_cible %}ok{% else %}hors{% endif %}{% endif %}">{% if p.ecart is not None %}{% if p.ecart > 0 %}+{% endif %}{{ p.ecart }} pt · {{ p.transfert_abs }} kg{% else %}—{% endif %}</td>
+            <td class="n">{% if p.sans_pilote is not None %}{{ p.sans_pilote }} kg{% else %}—{% endif %}</td></tr>
+    {% endfor %}</tbody>
+</table>
+{% with p=pesee_finale %}{% if p and p.cible is not None and not p.a_la_cible %}<p class="note">↳ {% include "geometrie_course/partials/_reglage_cross.html" %}</p>{% endif %}{% endwith %}
+{% endif %}
+
+<!-- ===================== GÉOMÉTRIE ===================== -->
+<h2>{% trans "Géométrie et réglages" %}</h2>
+{% with sections=geo.sections_fiche %}
+<table class="deux"><tbody>
+{% for s in sections %}
+    {% if forloop.counter0|divisibleby:2 %}<tr>{% endif %}
+    <td>
+        <h3>{{ s.titre }}{% if s.unite %} ({{ s.unite }}){% endif %}</h3>
+        <table class="t mesures">
+            <thead><tr><th></th>{% for e in s.entetes %}<th class="n">{{ e }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for l in s.lignes %}
+                <tr><td class="coin">{{ l.coin }}</td>
+                {% for v in l.valeurs %}<td class="n{% if forloop.last and s.entetes|length > 1 %} final{% endif %}">{{ v|default_if_none:"—" }}</td>{% endfor %}</tr>
+            {% endfor %}</tbody>
+        </table>
+    </td>
+    {% if forloop.counter|divisibleby:2 or forloop.last %}{% if forloop.last and not forloop.counter|divisibleby:2 %}<td></td>{% endif %}</tr>{% endif %}
+{% empty %}
+    <tr><td>{% trans "Aucune mesure saisie." %}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endwith %}
+
+<!-- ===================== ÉTAPES ===================== -->
+{% if geo.etapes_liste %}
+<h2>{% trans "Étapes de réglage" %}</h2>
+{% for e in geo.etapes_liste %}
+<div class="encadre">
+    <h3>{{ e.titre }}</h3>
+    {% for sct in e.sections %}
+    <table class="t mesures">
+        <thead><tr><th>{{ sct.titre }}</th>{% for h in sct.entetes %}<th class="n">{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for l in sct.lignes %}<tr><td class="coin">{{ l.coin }}</td>{% for v in l.valeurs %}<td class="n">{{ v|default_if_none:"—" }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    {% endfor %}
+    {% if e.remarques %}<p class="note">{{ e.remarques|linebreaksbr }}</p>{% endif %}
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- ===================== SUSPENSIONS ===================== -->
+<h2>{% trans "Réglages ingénieur : suspensions" %}</h2>
+<table class="t mesures">
+    <thead><tr><th></th><th>{% trans "Type de ressort" %}</th><th>{% trans "Marque / référence" %}</th>
+        <th class="n">{% trans "Raideur" %}</th><th class="n">{% trans "Longueur" %}</th>
+        <th>{% trans "Ressort de rappel" %}</th><th>{% trans "Barre anti-roulis" %}</th></tr></thead>
+    <tbody>{% for e in geo.essieux_fiche %}
+        <tr><td class="coin">{{ e.titre }}</td><td>{{ e.type }}</td><td>{{ e.marque|default:"—" }}</td>
+            <td class="n">{% if e.raideur %}{{ e.raideur }} N/mm{% else %}—{% endif %}</td>
+            <td class="n">{% if e.longueur %}{{ e.longueur }} mm{% else %}—{% endif %}</td>
+            <td>{{ e.rappel_type }}{% if e.rappel_actif %}{% if e.rappel_raideur %} – {{ e.rappel_raideur }} N/mm{% endif %}{% if e.rappel_longueur %} – {{ e.rappel_longueur }} mm{% endif %}{% endif %}</td>
+            <td>{{ e.barre|default:"—" }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+
+<!-- ===================== MAIN-D'ŒUVRE ===================== -->
+<h2>{% trans "Main-d'œuvre" %}</h2>
+<table class="t" style="width:55%;margin-left:45%">
+    <tbody>
+        <tr><td>{% trans "Temps" %}</td><td class="n">{{ geo.temps_main_oeuvre_display|default:"0h00" }}</td></tr>
+        {% if geo.main_oeuvre %}<tr><td>{% trans "Taux horaire HTVA" %}</td><td class="n">{{ geo.taux_horaire_main_oeuvre|floatformat:"2g" }} €</td></tr>{% endif %}
+        {% if rapport.total_pieces %}<tr><td>{% trans "Pièces et produits HTVA" %}</td><td class="n">{{ rapport.total_pieces|floatformat:"2g" }} €</td></tr>{% endif %}
+        <tr><td>{% trans "Main-d'œuvre HTVA" %}</td><td class="n">{{ geo.cout_main_oeuvre|default:0|floatformat:"2g" }} €</td></tr>
+        <tr class="total-general"><td>{% trans "Total HTVA" %}</td><td class="n">{{ geo.total_general_avec_main_oeuvre|default:0|floatformat:"2g" }} €</td></tr>
+    </tbody>
+</table>
+{% if geo.main_oeuvre and geo.main_oeuvre.descriptif %}<p class="note"><strong>{% trans "Descriptif" %} :</strong> {{ geo.main_oeuvre.descriptif }}</p>{% endif %}
+
+{% include "piece/stock/_pieces_utilisees_pdf.html" with maintenance=geo.maintenance %}
+
+<h2>{% trans "Remarques de l'ingénieur" %}</h2>
+<div class="encadre remarques">{{ geo.remarques|default:_("Aucune remarque.") }}</div>
+
+{% trans "Ingénieur" as sig_droite %}
+{% include "maintenance/pdf/_signatures.html" with gauche_nom=geo.tech_nom_technicien droite=sig_droite droite_nom=geo.ingenieur %}
+
+<div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+</body>
+</html>

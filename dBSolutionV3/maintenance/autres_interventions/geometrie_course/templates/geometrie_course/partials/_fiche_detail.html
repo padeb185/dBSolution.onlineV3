@@ -16,6 +16,14 @@
     </div>
     {% endif %}
 
+    <!-- Lieu et météo -->
+    {% if obj.lieu_affiche or obj.meteo_affichee %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4 text-sm">
+        <div class="rounded bg-green-50 p-2"><span class="block text-xs text-gray-500">{% if obj.type_epreuve %}{{ obj.get_type_epreuve_display }}{% else %}{% trans "Lieu" %}{% endif %}</span><strong>{{ obj.lieu_affiche|default:"—" }}</strong></div>
+        <div class="rounded bg-green-50 p-2"><span class="block text-xs text-gray-500">{% trans "Conditions météo" %}</span><strong>{{ obj.meteo_affichee|default:"—" }}</strong></div>
+    </div>
+    {% endif %}
+
     <!-- Pilote / pesée -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4 text-sm">
         <div class="rounded bg-gray-50 p-2"><span class="block text-xs text-gray-500">{% trans "Poids du pilote" %}</span><strong>{{ obj.poids_pilote|default_if_none:"—" }}{% if obj.poids_pilote %} kg{% endif %}</strong></div>

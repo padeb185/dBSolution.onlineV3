@@ -13,7 +13,14 @@ from .models import COINS, COINS_AV, EtapeGeometrieCourse, GeometrieCourse
 
 
 
+def _choix_continents():
+    from .lieux import CONTINENTS
+    return [("", _("— Tous les continents —"))] + list(CONTINENTS)
+
+
 class GeometrieCourseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
+    # Filtre de la liste des circuits (non enregistré : le continent se déduit du circuit)
+    continent = forms.ChoiceField(required=False, choices=_choix_continents, label=_("Continent"))
     temps_heures = forms.IntegerField(required=False, min_value=0)
     temps_minutes = forms.IntegerField(required=False, min_value=0, max_value=59)
 
@@ -66,6 +73,19 @@ class GeometrieCourseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
             self.fields["lest_kg"].widget.attrs["min"] = 0
         if "remarques" in self.fields:
             self.fields["remarques"].widget = forms.Textarea(attrs={"rows": 4})
+        # Lieu : continent du circuit enregistré, listes vides en tête
+        from .lieux import CIRCUIT_PAYS, continent_de
+        if self.instance.circuit in CIRCUIT_PAYS:
+            self.fields["continent"].initial = continent_de(CIRCUIT_PAYS[self.instance.circuit])
+        for nom, vide in (("circuit", _("— Choisir le circuit —")), ("rallye", _("— Choisir le rallye —")),
+                          ("rallye_pays", _("— Tous les pays —")), ("type_epreuve", _("— Choisir —")),
+                          ("etat_piste", _("— Choisir —")), ("vent_direction", _("— Choisir —"))):
+            if nom in self.fields:
+                choix = [c for c in self.fields[nom].choices if c[0] != ""]
+                self.fields[nom].choices = [("", vide)] + choix
+        for nom in ("temperature_air", "temperature_piste"):
+            if nom in self.fields:
+                self.fields[nom].widget.attrs.update({"min": -40, "max": 80})
 
         # Le kilométrage "avant" est affiché mais jamais modifiable
         if "kilometres_chassis" in self.fields:

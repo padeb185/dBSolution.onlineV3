@@ -105642,3 +105642,279 @@ msgstr "Cerchi del costruttore montati di serie con questa misura di pneumatico.
 #: voiture/voiture_jantes
 msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
 msgstr "Cerchi del costruttore: l'elenco mostra i modelli della marca scelta."
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Afrique"
+msgstr "Africa"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Afrique du Sud"
+msgstr "Sudafrica"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Amérique du Nord"
+msgstr "America del Nord"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Amérique du Sud"
+msgstr "America del Sud"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Arabie saoudite"
+msgstr "Arabia Saudita"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Argentine"
+msgstr "Argentina"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Asie"
+msgstr "Asia"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Australie"
+msgstr "Australia"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Autre lieu / épreuve"
+msgstr "Altro luogo / gara"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Autre rallye"
+msgstr "Altro rally"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Azerbaïdjan"
+msgstr "Azerbaigian"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Bahreïn"
+msgstr "Bahrein"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Brésil"
+msgstr "Brasile"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Chili"
+msgstr "Cile"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Chine"
+msgstr "Cina"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Circuit / rallye"
+msgstr "Circuito / rally"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Circuit, rallye ou course de côte absent de la liste."
+msgstr "Circuito, rally o cronoscalata non presente nell'elenco."
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Conditions météo"
+msgstr "Condizioni meteo"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Continent"
+msgstr "Continente"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Corée du Sud"
+msgstr "Corea del Sud"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Course de côte"
+msgstr "Cronoscalata"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Direction du vent"
+msgstr "Direzione del vento"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Est"
+msgstr "Est"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Europe"
+msgstr "Europa"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Ex. ES 4 Stavelot, essais libres 2, qualifications."
+msgstr "Es. PS 4 Stavelot, prove libere 2, qualifiche."
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Humide"
+msgstr "Umido"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Humidité de l'air (%)"
+msgstr "Umidità dell'aria (%)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Inde"
+msgstr "India"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Indonésie"
+msgstr "Indonesia"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Japon"
+msgstr "Giappone"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Kenya"
+msgstr "Kenya"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Lieu et conditions météo"
+msgstr "Luogo e condizioni meteo"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Lieu et météo"
+msgstr "Luogo e meteo"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Malaisie"
+msgstr "Malesia"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Maroc"
+msgstr "Marocco"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Mixte / séchant"
+msgstr "Misto / in asciugatura"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Moyen-Orient"
+msgstr "Medio Oriente"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Météo"
+msgstr "Meteo"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Neige / glace"
+msgstr "Neve / ghiaccio"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nord"
+msgstr "Nord"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nord-Est"
+msgstr "Nord-est"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nord-Ouest"
+msgstr "Nord-ovest"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nouvelle-Zélande"
+msgstr "Nuova Zelanda"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Océanie"
+msgstr "Oceania"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Ouest"
+msgstr "Ovest"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Paraguay"
+msgstr "Paraguay"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Pays du rallye"
+msgstr "Paese del rally"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Qatar"
+msgstr "Qatar"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Rallye"
+msgstr "Rally"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Singapour"
+msgstr "Singapore"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Spéciale / séance"
+msgstr "Prova speciale / sessione"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Sud"
+msgstr "Sud"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Sud-Est"
+msgstr "Sud-est"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Sud-Ouest"
+msgstr "Sud-ovest"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Température de l'air (°C)"
+msgstr "Temperatura dell'aria (°C)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Température de la piste (°C)"
+msgstr "Temperatura della pista (°C)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Thaïlande"
+msgstr "Thailandia"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Tous les lieux"
+msgstr "Tutti i luoghi"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Turquie"
+msgstr "Turchia"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Type d'épreuve"
+msgstr "Tipo di gara"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Vent (km/h)"
+msgstr "Vento (km/h)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Émirats arabes unis"
+msgstr "Emirati Arabi Uniti"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "État de la piste / route"
+msgstr "Condizioni pista / strada"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Choisir le circuit —"
+msgstr "— Scegliere il circuito —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Choisir le rallye —"
+msgstr "— Scegliere il rally —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Tous les continents —"
+msgstr "— Tutti i continenti —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Tous les pays —"
+msgstr "— Tutti i paesi —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "air"
+msgstr "aria"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "vent"
+msgstr "vento"

@@ -105786,3 +105786,279 @@ msgstr "Ζάντες κατασκευαστή που τοποθετούνται 
 #: voiture/voiture_jantes
 msgid "Jantes du constructeur : la liste affiche les modèles de la marque choisie."
 msgstr "Ζάντες κατασκευαστή: η λίστα δείχνει τα μοντέλα της επιλεγμένης μάρκας."
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Afrique"
+msgstr "Αφρική"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Afrique du Sud"
+msgstr "Νότια Αφρική"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Amérique du Nord"
+msgstr "Βόρεια Αμερική"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Amérique du Sud"
+msgstr "Νότια Αμερική"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Arabie saoudite"
+msgstr "Σαουδική Αραβία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Argentine"
+msgstr "Αργεντινή"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Asie"
+msgstr "Ασία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Australie"
+msgstr "Αυστραλία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Autre lieu / épreuve"
+msgstr "Άλλος χώρος / αγώνας"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Autre rallye"
+msgstr "Άλλο ράλι"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Azerbaïdjan"
+msgstr "Αζερμπαϊτζάν"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Bahreïn"
+msgstr "Μπαχρέιν"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Brésil"
+msgstr "Βραζιλία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Chili"
+msgstr "Χιλή"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Chine"
+msgstr "Κίνα"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Circuit / rallye"
+msgstr "Πίστα / ράλι"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Circuit, rallye ou course de côte absent de la liste."
+msgstr "Πίστα, ράλι ή ανάβαση που δεν υπάρχει στη λίστα."
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Conditions météo"
+msgstr "Καιρικές συνθήκες"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Continent"
+msgstr "Ήπειρος"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Corée du Sud"
+msgstr "Νότια Κορέα"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Course de côte"
+msgstr "Ανάβαση"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Direction du vent"
+msgstr "Κατεύθυνση ανέμου"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Est"
+msgstr "Ανατολικά"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Europe"
+msgstr "Ευρώπη"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Ex. ES 4 Stavelot, essais libres 2, qualifications."
+msgstr "Π.χ. ΕΔ 4 Stavelot, ελεύθερες δοκιμές 2, κατατακτήριες."
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Humide"
+msgstr "Υγρό"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Humidité de l'air (%)"
+msgstr "Υγρασία αέρα (%)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Inde"
+msgstr "Ινδία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Indonésie"
+msgstr "Ινδονησία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Japon"
+msgstr "Ιαπωνία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Kenya"
+msgstr "Κένυα"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Lieu et conditions météo"
+msgstr "Χώρος και καιρικές συνθήκες"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Lieu et météo"
+msgstr "Χώρος και καιρός"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Malaisie"
+msgstr "Μαλαισία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Maroc"
+msgstr "Μαρόκο"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Mixte / séchant"
+msgstr "Μικτό / στεγνώνει"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Moyen-Orient"
+msgstr "Μέση Ανατολή"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Météo"
+msgstr "Καιρός"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Neige / glace"
+msgstr "Χιόνι / πάγος"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nord"
+msgstr "Βόρεια"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nord-Est"
+msgstr "Βορειοανατολικά"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nord-Ouest"
+msgstr "Βορειοδυτικά"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Nouvelle-Zélande"
+msgstr "Νέα Ζηλανδία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Océanie"
+msgstr "Ωκεανία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Ouest"
+msgstr "Δυτικά"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Paraguay"
+msgstr "Παραγουάη"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Pays du rallye"
+msgstr "Χώρα ράλι"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Qatar"
+msgstr "Κατάρ"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Rallye"
+msgstr "Ράλι"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Singapour"
+msgstr "Σιγκαπούρη"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Spéciale / séance"
+msgstr "Ειδική διαδρομή / σύνοδος"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Sud"
+msgstr "Νότια"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Sud-Est"
+msgstr "Νοτιοανατολικά"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Sud-Ouest"
+msgstr "Νοτιοδυτικά"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Température de l'air (°C)"
+msgstr "Θερμοκρασία αέρα (°C)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Température de la piste (°C)"
+msgstr "Θερμοκρασία πίστας (°C)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Thaïlande"
+msgstr "Ταϊλάνδη"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Tous les lieux"
+msgstr "Όλοι οι χώροι"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Turquie"
+msgstr "Τουρκία"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Type d'épreuve"
+msgstr "Τύπος αγώνα"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Vent (km/h)"
+msgstr "Άνεμος (km/h)"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "Émirats arabes unis"
+msgstr "Ηνωμένα Αραβικά Εμιράτα"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "État de la piste / route"
+msgstr "Κατάσταση πίστας / δρόμου"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Choisir le circuit —"
+msgstr "— Επιλέξτε πίστα —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Choisir le rallye —"
+msgstr "— Επιλέξτε ράλι —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Tous les continents —"
+msgstr "— Όλες οι ήπειροι —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "— Tous les pays —"
+msgstr "— Όλες οι χώρες —"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "air"
+msgstr "αέρας"
+
+#: maintenance/autres_interventions/geometrie_course
+msgid "vent"
+msgstr "άνεμος"

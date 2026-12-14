@@ -41,6 +41,18 @@
     {% endfor %}
 </div>
 
+{% if lieux %}
+<form method="get" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+    <label for="filtre-lieu" style="font-weight:600;">{% trans "Circuit / rallye" %} :</label>
+    <select id="filtre-lieu" name="lieu" class="input" style="max-width:28rem;" onchange="this.form.submit()">
+        <option value="">{% trans "Tous les lieux" %}</option>
+        {% for cle, libelle, n in lieux %}
+        <option value="{{ cle }}" {% if cle == lieu %}selected{% endif %}>{{ libelle }} ({{ n }})</option>
+        {% endfor %}
+    </select>
+</form>
+{% endif %}
+
 {% if not colonnes %}
 <div class="bg-white shadow-md rounded-lg p-6">
     {% trans "Aucune géométrie course enregistrée pour ce véhicule." %}
@@ -63,6 +75,8 @@
                     {% blocktrans with n=col.numero %}Géo {{ n }}{% endblocktrans %}
                 </a><br>
                 <span style="font-weight:400;font-size:0.8rem;">{{ col.geo.date|date:"d/m/Y" }}</span>
+                {% if col.geo.lieu_affiche %}<br><span style="font-weight:400;font-size:0.75rem;color:#bbf7d0;">{{ col.geo.lieu_affiche }}</span>{% endif %}
+                {% if col.geo.meteo_affichee %}<br><span style="font-weight:400;font-size:0.75rem;color:#bfdbfe;">{{ col.geo.meteo_affichee }}</span>{% endif %}
             </th>
             {% endfor %}
         </tr>

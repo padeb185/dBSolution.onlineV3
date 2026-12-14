@@ -19,6 +19,10 @@ SECTIONS = [
         "carburant_litres", "lest_kg", "lest_position", "lest_position_detail",
         "aileron_trou_x", "aileron_trous_x", "aileron_trou_y", "aileron_trous_y", "aileron_inclinaison",
     ]),
+    (_("Lieu et conditions météo"), [
+        "type_epreuve", "circuit", "rallye_pays", "rallye", "lieu_autre", "speciale",
+        "etat_piste", "temperature_air", "temperature_piste", "humidite", "vent_vitesse", "vent_direction",
+    ]),
     (_("Pilote et conditions"), [
         "kilometrage_geometrie", "ingenieur", "poids_pilote", "pesee_avec_pilote",
     ]),
@@ -156,3 +160,30 @@ def pages_reglages(geos):
                 secs.append({"titre": s["titre"], "lignes": lignes})
         blocs.append({"colonnes": colonnes, "sections": secs})
     return blocs
+
+
+# ---------------------------------------------------------------------------
+# Filtre par lieu (circuit / rallye) de la page « réglages ingénieur »
+# ---------------------------------------------------------------------------
+def cle_lieu(geo):
+    """Clé du lieu d'un réglage : « c:spa_francorchamps », « r:ypres », « a:<texte> » ou ''."""
+    if geo.circuit and geo.circuit != "autre":
+        return f"c:{geo.circuit}"
+    if geo.rallye and geo.rallye != "autre":
+        return f"r:{geo.rallye}"
+    if geo.lieu_autre:
+        return f"a:{geo.lieu_autre.strip().casefold()}"
+    return ""
+
+
+def lieux_des_reglages(geos):
+    """[(clé, libellé, nombre de réglages)] des lieux présents, triés par libellé."""
+    vus = {}
+    for g in geos:
+        cle = cle_lieu(g)
+        if not cle:
+            continue
+        libelle = g.lieu_affiche.split(" – ")[0] if g.speciale else g.lieu_affiche
+        n = vus.get(cle, (libelle, 0))[1]
+        vus[cle] = (libelle, n + 1)
+    return sorted(((k, l, n) for k, (l, n) in vus.items()), key=lambda x: str(x[1]).casefold())

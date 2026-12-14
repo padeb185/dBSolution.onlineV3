@@ -136,6 +136,47 @@ class PositionLest(models.TextChoices):
     AUTRE = "AUTRE", _("Autre")
 
 
+class TypeEpreuve(models.TextChoices):
+    CIRCUIT = "CIRCUIT", _("Circuit")
+    RALLYE = "RALLYE", _("Rallye")
+    COTE = "COTE", _("Course de côte")
+    AUTRE = "AUTRE", _("Autre")
+
+
+class EtatPiste(models.TextChoices):
+    SEC = "SEC", _("Sec")
+    HUMIDE = "HUMIDE", _("Humide")
+    PLUIE = "PLUIE", _("Pluie")
+    MIXTE = "MIXTE", _("Mixte / séchant")
+    NEIGE = "NEIGE", _("Neige / glace")
+
+
+class DirectionVent(models.TextChoices):
+    N = "N", _("Nord")
+    NE = "NE", _("Nord-Est")
+    E = "E", _("Est")
+    SE = "SE", _("Sud-Est")
+    S = "S", _("Sud")
+    SO = "SO", _("Sud-Ouest")
+    O = "O", _("Ouest")
+    NO = "NO", _("Nord-Ouest")
+
+
+def _choix_circuits():
+    from .lieux import choix_circuits
+    return choix_circuits()
+
+
+def _choix_rallyes():
+    from .lieux import choix_rallyes
+    return choix_rallyes()
+
+
+def _choix_pays_rallyes():
+    from .lieux import choix_pays_rallyes
+    return choix_pays_rallyes()
+
+
 class GeometrieCourse(TechnicienMixin, models.Model):
     pays = models.CharField(
         max_length=5,
@@ -399,6 +440,32 @@ class GeometrieCourse(TechnicienMixin, models.Model):
         verbose_name=_("Inclinaison de l'aileron arrière (°)"),
         help_text=_("Angle d'incidence du plan : plus d'angle = plus d'appui et plus de traînée."))
 
+    # --- Lieu d'utilisation du réglage ---
+    type_epreuve = models.CharField(max_length=10, choices=TypeEpreuve.choices, blank=True, default="",
+                                    verbose_name=_("Type d'épreuve"))
+    circuit = models.CharField(max_length=40, choices=_choix_circuits, blank=True, default="",
+                               verbose_name=_("Circuit"))
+    rallye_pays = models.CharField(max_length=2, choices=_choix_pays_rallyes, blank=True, default="",
+                                   verbose_name=_("Pays du rallye"))
+    rallye = models.CharField(max_length=40, choices=_choix_rallyes, blank=True, default="", verbose_name=_("Rallye"))
+    lieu_autre = models.CharField(max_length=120, blank=True, default="", verbose_name=_("Autre lieu / épreuve"),
+                                  help_text=_("Circuit, rallye ou course de côte absent de la liste."))
+    speciale = models.CharField(max_length=120, blank=True, default="", verbose_name=_("Spéciale / séance"),
+                                help_text=_("Ex. ES 4 Stavelot, essais libres 2, qualifications."))
+    # --- Conditions météo ---
+    etat_piste = models.CharField(max_length=10, choices=EtatPiste.choices, blank=True, default="",
+                                  verbose_name=_("État de la piste / route"))
+    temperature_air = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
+                                          verbose_name=_("Température de l'air (°C)"))
+    temperature_piste = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
+                                            verbose_name=_("Température de la piste (°C)"))
+    humidite = models.PositiveSmallIntegerField(null=True, blank=True, validators=[MaxValueValidator(100)],
+                                                verbose_name=_("Humidité de l'air (%)"))
+    vent_vitesse = models.PositiveSmallIntegerField(null=True, blank=True, validators=[MaxValueValidator(200)],
+                                                    verbose_name=_("Vent (km/h)"))
+    vent_direction = models.CharField(max_length=2, choices=DirectionVent.choices, blank=True, default="",
+                                      verbose_name=_("Direction du vent"))
+
     remarques = models.TextField(blank=True, verbose_name=_("Remarques de l'ingénieur"))
 
     TAG_CHOICES = [
@@ -470,6 +537,55 @@ class GeometrieCourse(TechnicienMixin, models.Model):
         self.tech_societe = user.societe
 
     @property
+    def lieu_affiche(self):
+        """« Spa-Francorchamps (Belgique) », « Ypres Rally (Belgique) – ES 4 », « Autre lieu »…"""
+        from .lieux import CIRCUIT_PAYS, RALLYE_PAYS, AUTRE, nom_pays
+        morceaux = []
+        if self.circuit and self.circuit != AUTRE and self.type_epreuve in ("", TypeEpreuve.CIRCUIT):
+            morceaux.append(f"{self.get_circuit_display()} ({nom_pays(CIRCUIT_PAYS.get(self.circuit, ''))})")
+        elif self.rallye and self.rallye != AUTRE and self.type_epreuve in ("", TypeEpreuve.RALLYE):
+            morceaux.append(f"{self.get_rallye_display()} ({nom_pays(RALLYE_PAYS.get(self.rallye, ''))})")
+        elif self.lieu_autre:
+            pays = nom_pays(self.rallye_pays) if self.type_epreuve == TypeEpreuve.RALLYE and self.rallye_pays else ""
+            morceaux.append(f"{self.lieu_autre} ({pays})" if pays else self.lieu_autre)
+        if self.speciale:
+            morceaux.append(self.speciale)
+        return " – ".join(str(m) for m in morceaux)
+
+    @property
+    def meteo_affichee(self):
+        """« Pluie · air 14 °C · piste 17 °C · 65 % · vent 20 km/h SO »."""
+        morceaux = []
+        if self.etat_piste:
+            morceaux.append(str(self.get_etat_piste_display()))
+        if self.temperature_air is not None:
+            morceaux.append(f"{_('air')} {self.temperature_air} °C")
+        if self.temperature_piste is not None:
+            morceaux.append(f"{_('piste')} {self.temperature_piste} °C")
+        if self.humidite is not None:
+            morceaux.append(f"{self.humidite} %")
+        if self.vent_vitesse is not None or self.vent_direction:
+            vent = f"{_('vent')}"
+            if self.vent_vitesse is not None:
+                vent += f" {self.vent_vitesse} km/h"
+            if self.vent_direction:
+                vent += f" {self.get_vent_direction_display()}"
+            morceaux.append(vent)
+        return " · ".join(morceaux)
+
+    def clean_lieu(self):
+        """Ne garde que le lieu correspondant au type d'épreuve ; le pays du rallye suit le rallye choisi."""
+        from .lieux import RALLYE_PAYS
+        if self.type_epreuve == TypeEpreuve.CIRCUIT:
+            self.rallye = self.rallye_pays = ""
+        elif self.type_epreuve == TypeEpreuve.RALLYE:
+            self.circuit = ""
+            if self.rallye in RALLYE_PAYS:
+                self.rallye_pays = RALLYE_PAYS[self.rallye]
+        elif self.type_epreuve in (TypeEpreuve.COTE, TypeEpreuve.AUTRE):
+            self.circuit = self.rallye = self.rallye_pays = ""
+
+    @property
     def configuration_renseignee(self):
         """Configuration du réglage (essence, lest, aileron) renseignée."""
         return (self.carburant_litres is not None or self.lest_kg is not None or bool(self.lest_position)
@@ -507,6 +623,7 @@ class GeometrieCourse(TechnicienMixin, models.Model):
 
     def clean(self):
         super().clean()
+        self.clean_lieu()
         erreurs = {}
         for axe in ("x", "y"):
             trou, total = getattr(self, f"aileron_trou_{axe}"), getattr(self, f"aileron_trous_{axe}")

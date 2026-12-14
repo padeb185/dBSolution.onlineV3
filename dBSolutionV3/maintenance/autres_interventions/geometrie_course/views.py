@@ -316,13 +316,20 @@ def reglages_ingenieur_view(request, exemplaire_id):
         VoitureExemplaire.objects.filter(_filtre_tenant_exemplaire(request.user.societe)),
         id=exemplaire_id,
     )
+    from .reglages import cle_lieu, lieux_des_reglages
     geos = list(geos_du_vehicule(_geos_du_tenant(request), exemplaire.id))
-    colonnes = [{"numero": i, "geo": g} for i, g in enumerate(geos, start=1)]
+    lieux = lieux_des_reglages(geos)
+    lieu = request.GET.get("lieu", "")
+    # Le numéro « Géo n » reste celui de la chronologie complète, même filtrée par lieu
+    colonnes = [{"numero": i, "geo": g} for i, g in enumerate(geos, start=1) if not lieu or cle_lieu(g) == lieu]
+    geos_affiches = [c["geo"] for c in colonnes]
 
     return render(request, "geometrie_course/reglages_ingenieur.html", {
         "exemplaire": exemplaire,
         "colonnes": colonnes,
-        "sections": tableau_reglages(geos),
+        "sections": tableau_reglages(geos_affiches),
+        "lieux": lieux,
+        "lieu": lieu,
     })
 
 
