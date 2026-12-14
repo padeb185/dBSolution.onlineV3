@@ -9,7 +9,7 @@
     <h1 class="text-2xl font-bold flex items-center">
         <img src="{% static 'icons/pompe-a-essence.png' %}" alt="" style="width:60px; margin-right:10px;">
         {% trans "Totaux carburants, recharges et AdBlue" %} – {{ periode.libelle }}
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 </div>
 
 <!-- Sélection de la période -->
@@ -350,4 +350,5 @@
     maj();
 })();
 </script>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

@@ -4,7 +4,7 @@
 {% block content %}
 <div class="p-6 max-w-7xl mx-auto">
 {% trans "Comptabilité simplifiée de l'indépendant (art. III.85 CDE)" as titre %}
-{% include "compta/immo/_nav.html" with icone="icons/bilan.png" %}
+{% include "compta/immo/_nav.html" with icone="icons/bilan.png" indicatif=True %}
 {% include "compta/bilan/_styles.html" %}
 <style>.note{font-size:12px;color:#6b7280;margin:8px 0 20px}.sous{display:block;font-size:12px;font-weight:400;color:#6b7280}</style>
 
@@ -63,4 +63,5 @@
 {% include "compta/independant/_contenu.html" with lien_export=True %}
 </div>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

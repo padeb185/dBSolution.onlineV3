@@ -9,7 +9,7 @@
     <img src="{% if voit_tout %}{% static 'icons/stats.png' %}{% else %}{% static 'icons/mes_statistiques.png' %}{% endif %}" alt="{% trans 'Statistiques' %}"
          style="width:60px; height:60px; margin-right:10px;">
     {% if voit_tout and not mecanicien %}{% trans "Statistiques des mécaniciens" %}{% elif voit_tout %}{% trans "Statistiques du mécanicien" %}{% else %}{% trans "Mes statistiques" %}{% endif %}
-</h1>
+<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 {% if mecanicien %}
 <p class="mb-4 text-gray-700">
     {% trans "Mécanicien" %} : <span class="font-semibold">{{ mecanicien.prenom }} {{ mecanicien.nom }}</span>
@@ -245,4 +245,5 @@
     });
 })();
 </script>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

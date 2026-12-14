@@ -3,7 +3,7 @@
 {% block title %}{% trans "Courses VTC" %}{% endblock %}
 {% block content %}
 <div class="p-6 w-full">
-    {% trans "Courses" as sous_titre %}{% include "vtc/_nav.html" %}
+    {% trans "Courses" as sous_titre %}{% include "vtc/_nav.html" with indicatif=True %}
     <form method="get" class="bg-white shadow rounded-lg p-4 mb-4 flex flex-wrap gap-3 items-end text-sm">
         <div><label class="block text-gray-600">{% trans "Année" %}</label><select name="annee" class="border rounded px-3 py-2">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></div>
         <div><label class="block text-gray-600">{% trans "Mois" %}</label><select name="mois" class="border rounded px-3 py-2"><option value="">{% trans "Tous" %}</option>{% for m, d in liste_mois %}<option value="{{ m }}" {% if mois == m|stringformat:"d" %}selected{% endif %}>{{ d|date:"F"|capfirst }}</option>{% endfor %}</select></div>
@@ -71,4 +71,5 @@ $(function () {
 });
 </script>
 {% endif %}
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

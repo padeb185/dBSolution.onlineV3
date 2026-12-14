@@ -12,7 +12,7 @@
         <img src="{% static 'icons/paie.png' %}" alt=""
              style="width:60px; height:60px; margin-right:10px;">
         {% trans "Comptabilité des salaires" %}
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
     <form method="get" class="flex flex-wrap items-center gap-2">
         <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">
@@ -323,4 +323,5 @@
         {% trans "Retour au tableau de bord" %}
     </a>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

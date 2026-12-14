@@ -31,7 +31,7 @@
     </td>
 </tr></table>
 
-<h2>{% blocktrans with a=annee %}Chiffres clés – {{ a }}{% endblocktrans %}</h2>
+<h2>{% blocktrans with a=annee %}Chiffres clés – {{ a }}{% endblocktrans %}<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h2>
 <table class="cles">
 {% for c in stats.chiffres_cles %}{% if forloop.counter0|divisibleby:5 %}<tr>{% endif %}
     <td><span class="l">{{ c.libelle }}</span><span class="v">{{ c.valeur }}</span>{% if c.detail %}<span class="d">{{ c.detail }}</span>{% endif %}</td>
@@ -50,5 +50,6 @@
 <p class="note">{% trans "Montants hors TVA. Les courses d'un relevé couvrant plusieurs jours sont réparties à parts égales sur ces jours. « Utilisation du revenu de la société » reprend les coûts, l'amortissement et l'impôt estimé du rapport de rentabilité." %}</p>
 
 <div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+{% include "core/_mention_indicative.html" %}
 </body>
 </html>

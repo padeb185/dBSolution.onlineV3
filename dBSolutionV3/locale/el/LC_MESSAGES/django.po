@@ -105758,3 +105758,11 @@ msgstr ""
 
 #~ msgid "sur"
 #~ msgstr "από"
+
+#: core/templates/core/_mention_indicative.html
+msgid "Les chiffres sont à titre indicatif et doivent être vérifiés par un comptable."
+msgstr "Τα στοιχεία είναι ενδεικτικά και πρέπει να ελεγχθούν από λογιστή."
+
+#: core/templates/core/_mention_indicative.html
+msgid "Chiffres indicatifs : à faire vérifier par un comptable"
+msgstr "Ενδεικτικά στοιχεία: να ελεγχθούν από λογιστή"

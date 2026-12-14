@@ -10,7 +10,7 @@
         <img src="{% static 'icons/paie.png' %}" alt=""
              style="width:60px; height:60px; margin-right:10px;">
         {% trans "Panneau de contrôle des paies" %}
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
     <form method="get" class="flex items-center gap-2">
         <label for="annee" class="font-semibold">{% trans "Année" %}</label>
@@ -212,4 +212,5 @@
     </a>
 </div>
 <br>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

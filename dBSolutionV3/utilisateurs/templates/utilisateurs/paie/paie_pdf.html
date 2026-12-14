@@ -55,7 +55,7 @@
     {% endif %}
 </div>
 
-<h1>{% trans "Fiche de paie" %}</h1>
+<h1>{% trans "Fiche de paie" %}<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 <div class="periode">
     {% trans "Période" %} : <strong>{{ mois_nom|capfirst }} {{ paie.annee }}</strong>
     {% if paie.date_paiement %} — {% trans "Payé le" %} {{ paie.date_paiement|date:"d/m/Y" }}{% endif %}
@@ -154,5 +154,6 @@
     <br>{% trans "Document généré le" %} {{ date_export|date:"d/m/Y H:i" }}.
 </p>
 
+{% include "core/_mention_indicative.html" %}
 </body>
 </html>

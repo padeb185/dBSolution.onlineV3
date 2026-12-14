@@ -16,7 +16,7 @@
                 {% if s.brut_mensuel %}· {% trans "Brut mensuel" %} {{ s.brut_mensuel|floatformat:"2g" }} €{% endif %}
             </span>
         </span>
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
     <form method="get" class="flex items-center gap-2">
         <label for="annee" class="font-semibold">{% trans "Année" %}</label>
         <select id="annee" name="annee" onchange="this.form.submit()" class="border rounded px-3 py-2">
@@ -271,4 +271,5 @@
 </div>
 <br><br>
 {% include "utilisateurs/paie/_retour_paie.html" %}
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

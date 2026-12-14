@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Simulateur de financement VTC" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full space-y-6">
+    {% trans "Simulateur de financement" as sous_titre %}{% include "vtc/_nav.html" %}
+
+    <form method="get" class="bg-white shadow-md rounded-lg p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <h2 class="text-lg font-semibold">{% trans "Achat, crédit, leasing ou renting : hypothèses" %}</h2>
+            {% if vehicules %}
+            <div class="flex items-end gap-2">
+                <div><label class="block text-sm font-semibold">{% trans "Préremplir depuis un véhicule" %}</label>
+                <select name="vehicule" class="border rounded px-3 py-2">
+                    <option value="">—</option>
+                    {% for v in vehicules %}<option value="{{ v.pk }}" {% if v.pk|stringformat:"s" == vehicule_choisi %}selected{% endif %}>{{ v }}</option>{% endfor %}
+                </select></div>
+                <button type="submit" name="prefill" value="1" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Préremplir" %}</button>
+            </div>
+            {% endif %}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        {% for titre, champs in form.groupes %}
+            <fieldset>
+                <legend class="font-bold mb-2">{{ titre }}</legend>
+                {% for f in champs %}
+                <div class="mb-3">
+                    {% if f.field.widget.input_type == "checkbox" %}<label class="text-sm">{{ f }} {{ f.label }}</label>
+                    {% else %}<label class="block text-sm font-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
+                    {% if f.help_text %}<p class="text-xs text-gray-500">{{ f.help_text }}</p>{% endif %}
+                    {% if submitted %}{% for e in f.errors %}<p class="text-xs text-red-700">{{ e }}</p>{% endfor %}{% endif %}
+                </div>
+                {% endfor %}
+            </fieldset>
+        {% endfor %}
+        </div>
+        <button type="submit" name="calculer" value="1" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">{% trans "Comparer" %}</button>
+    </form>
+
+    {% if sim %}
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-1">{% trans "Comparaison" %}</h2>
+        <p class="text-xs text-gray-500 mb-3">{% blocktrans with a=sim.annees|floatformat:"1g" km=sim.km_total|floatformat:"0g" j=sim.jours_travailles|floatformat:"0g" %}Sur {{ a }} ans : {{ km }} km et {{ j }} jours travaillés.{% endblocktrans %}</p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left"></th>
+                {% for m in sim.modes %}<th class="border px-2 py-2 text-right {% if m.meilleur %}bg-green-100 text-green-900{% endif %}">{{ m.libelle }}{% if m.meilleur %}<div class="text-xs font-normal">{% trans "le moins cher" %}</div>{% endif %}</th>{% endfor %}
+            </tr></thead>
+            <tbody>
+                <tr><td class="border px-2 py-1">{% trans "Décaissement initial" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.initial|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">{% trans "Mensualité" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{% if m.mensualite %}{{ m.mensualite|floatformat:"2g" }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">{% trans "Total payé HTVA (intérêts compris)" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.paye_ht|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1 pl-6 text-gray-600">{% trans "dont intérêts" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums text-gray-600">{{ m.interets|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">+ {% trans "TVA non déductible" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.tva_nd|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">+ {% trans "Entretien, pneus, assurance…" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.frais|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">− {% trans "Valeur de revente" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.revente|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr class="font-semibold bg-blue-50"><td class="border px-2 py-1">{% trans "Coût net sur la période" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{% if m.renting_sans_loyer %}<span class="text-gray-400 font-normal">{% trans "loyer non saisi" %}</span>{% else %}{{ m.cout_net|floatformat:"2g" }} {{ devise_tenant }}{% endif %}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">{% trans "Par mois" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.par_mois|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">{% trans "Par jour calendrier" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.par_jour|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">{% trans "Par jour travaillé" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.par_jour_travaille|floatformat:"2g" }}</td>{% endfor %}</tr>
+                <tr><td class="border px-2 py-1">{% trans "Par km" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.par_km|floatformat:"3g" }}</td>{% endfor %}</tr>
+                {% if sim.modes.0.apres_impot is not None %}
+                <tr class="font-semibold"><td class="border px-2 py-1">{% trans "Coût net après impôt" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums">{{ m.apres_impot|floatformat:"2g" }}</td>{% endfor %}</tr>
+                {% endif %}
+                <tr><td class="border px-2 py-1">{% trans "Écart avec le moins cher" %}</td>{% for m in sim.modes %}<td class="border px-2 py-1 text-right tabular-nums {% if m.ecart %}text-red-700{% endif %}">{% if m.ecart is None %}—{% elif m.ecart %}+{{ m.ecart|floatformat:"2g" }}{% else %}0{% endif %}</td>{% endfor %}</tr>
+            </tbody>
+        </table>
+
+        <h3 class="font-semibold mt-5 mb-2">{% trans "Coût net sur la période" %}</h3>
+        <div class="space-y-2 max-w-3xl">
+        {% for m in sim.modes %}{% if not m.renting_sans_loyer %}
+            <div class="flex items-center gap-3 text-sm">
+                <div class="w-56 shrink-0">{{ m.libelle }}</div>
+                <div class="flex-1 bg-gray-100 rounded h-5"><div class="h-5 rounded {% if m.meilleur %}bg-green-600{% else %}bg-blue-600{% endif %}" style="width:{{ m.barre }}%"></div></div>
+                <div class="w-32 text-right tabular-nums">{{ m.cout_net|floatformat:"0g" }} {{ devise_tenant }}</div>
+            </div>
+        {% endif %}{% endfor %}
+        </div>
+        <p class="text-xs text-gray-500 mt-4">{% trans "Simulation sur vos hypothèses. Crédit : le prêt finance le prix TVAC moins l'apport, la TVA déductible est récupérée sur la facture d'achat. Leasing financier : loyers HTVA, option d'achat levée en fin de contrat puis revente. Renting : pas de revente ; les frais annuels sont ajoutés si l'entretien n'est pas compris dans le loyer. Le coût après impôt suppose que toutes ces charges sont déductibles (limites de déduction et réintégrations non comprises). Énergie non comprise (identique pour tous les modes)." %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

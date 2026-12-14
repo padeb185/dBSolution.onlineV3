@@ -105614,3 +105614,11 @@ msgstr ""
 
 #~ msgid "sur"
 #~ msgstr "su"
+
+#: core/templates/core/_mention_indicative.html
+msgid "Les chiffres sont à titre indicatif et doivent être vérifiés par un comptable."
+msgstr "Le cifre sono indicative e devono essere verificate da un commercialista."
+
+#: core/templates/core/_mention_indicative.html
+msgid "Chiffres indicatifs : à faire vérifier par un comptable"
+msgstr "Cifre indicative: da far verificare da un commercialista"

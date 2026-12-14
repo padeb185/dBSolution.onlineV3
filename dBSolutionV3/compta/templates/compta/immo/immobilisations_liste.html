@@ -4,7 +4,7 @@
 {% block content %}
 <div class="p-6">
 {% trans "Immobilisations et amortissements" as titre %}
-{% include "compta/immo/_nav.html" with icone="icons/immobilisations.png" %}
+{% include "compta/immo/_nav.html" with icone="icons/immobilisations.png" indicatif=True %}
 
 <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
     <form method="get" class="flex flex-wrap items-end gap-3">
@@ -97,4 +97,5 @@
 </div>
 <p class="text-xs text-gray-500 mt-4">{% trans "Exercice comptable = année civile. Amortissements actés au 31/12 (compte 630200 / comptes xx9 de la classe 2). Les terrains ne s'amortissent pas." %}</p>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

@@ -1,0 +1,20 @@
+{% load i18n static %}
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <h1 class="text-2xl font-bold flex items-center gap-4">
+        <img src="{% static 'icons/vtc.svg' %}" alt="" class="w-16 h-16">
+        <span>{% trans "Espace VTC" %}{% if sous_titre %} – {{ sous_titre }}{% endif %}</span>
+    </h1>
+    <nav class="flex flex-wrap gap-2 text-sm">
+        {% url 'vtc:accueil' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if request.path == u %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Tableau de bord" %}</a>
+        {% url 'vtc:releves' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Courses" %}</a>
+        {% url 'vtc:chauffeurs' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Chauffeurs" %}</a>
+        {% url 'vtc:vehicules' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Véhicules" %}</a>
+        {% url 'vtc:documents' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Documents" %}</a>
+        {% url 'vtc:plateformes' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Plateformes" %}</a>
+        {% url 'vtc:exploitant' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Exploitant" %}</a>
+        {% url 'vtc:simulateur' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-purple-700 text-white{% else %}bg-purple-100 hover:bg-purple-200{% endif %}">{% trans "Simulateur de financement" %}</a>
+        {% url 'vtc:statistiques' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-purple-700 text-white{% else %}bg-purple-100 hover:bg-purple-200{% endif %}">{% trans "Statistiques" %}</a>
+        {% url 'vtc:rapport' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-purple-700 text-white{% else %}bg-purple-100 hover:bg-purple-200{% endif %}">{% trans "Rapport et rentabilité" %}</a>
+    </nav>
+</div>
+{% include "partials/messages.html" %}

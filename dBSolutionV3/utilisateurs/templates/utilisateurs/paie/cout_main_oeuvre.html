@@ -10,7 +10,7 @@
     <h1 class="text-2xl font-bold flex items-center">
         <img src="{% static 'icons/main-doeuvre.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
         {% trans "Coût de la main-d'œuvre" %}
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
     <form method="get" class="flex flex-wrap items-center gap-2">
         <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">
@@ -159,4 +159,5 @@
     </a>
 </div>
 <br>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

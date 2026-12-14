@@ -3,7 +3,7 @@
 {% block title %}{% trans "Simulateur de financement VTC" %}{% endblock %}
 {% block content %}
 <div class="p-6 w-full space-y-6">
-    {% trans "Simulateur de financement" as sous_titre %}{% include "vtc/_nav.html" %}
+    {% trans "Simulateur de financement" as sous_titre %}{% include "vtc/_nav.html" with indicatif=True %}
 
     <form method="get" class="bg-white shadow-md rounded-lg p-6">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
@@ -80,4 +80,5 @@
     </div>
     {% endif %}
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Statistiques VTC" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full space-y-6">
+    {% trans "Statistiques" as sous_titre %}{% include "vtc/_nav.html" %}
+    <form method="get" class="flex items-center gap-3">
+        <label class="font-semibold">{% trans "Année" %}</label>
+        <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
+        <a href="{% url 'vtc:statistiques_pdf' %}?annee={{ annee }}" target="_blank" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">PDF</a>
+    </form>
+
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <h2 class="text-lg font-semibold mb-3">{% blocktrans with a=annee %}Chiffres clés – {{ a }}{% endblocktrans %}</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+        {% for c in stats.chiffres_cles %}
+            <div class="border border-indigo-200 bg-slate-50 rounded-lg p-3">
+                <div class="text-xs uppercase text-gray-500">{{ c.libelle }}</div>
+                <div class="text-lg font-bold text-blue-900">{{ c.valeur }}</div>
+                {% if c.detail %}<div class="text-xs text-gray-600">{{ c.detail }}</div>{% endif %}
+            </div>
+        {% empty %}
+            <p class="text-gray-500">{% trans "Aucun relevé de courses pour cette année." %}</p>
+        {% endfor %}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    {% for g in stats.graphiques %}
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-3">{{ g.titre }}</h2>
+            {{ g.svg }}
+        </div>
+    {% endfor %}
+    </div>
+    <p class="text-xs text-gray-500">{% trans "Montants hors TVA. Les courses d'un relevé couvrant plusieurs jours sont réparties à parts égales sur ces jours. « Utilisation du revenu de la société » reprend les coûts, l'amortissement et l'impôt estimé du rapport de rentabilité." %}</p>
+</div>
+{% endblock %}

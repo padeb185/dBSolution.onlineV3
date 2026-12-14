@@ -16,7 +16,7 @@
         {% trans "Toutes les paies" %}
     {% endif %}
     {% if annee %}<span class="ml-2 text-gray-500">– {{ annee }}</span>{% endif %}
-</h1>
+<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
 {% include "partials/messages.html" %}
 
@@ -176,4 +176,5 @@ $(document).ready(function () {
 });
 </script>
 {% include "utilisateurs/paie/_retour_paie.html" %}
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

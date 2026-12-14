@@ -1,0 +1,54 @@
+{% load i18n static format_numbers %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head><meta charset="utf-8">
+{% include "maintenance/pdf/_style.html" %}
+<style>
+    .grille { width: 100%; border-collapse: separate; border-spacing: 8px 8px; margin: -8px -8px 0 -8px; }
+    .grille > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
+    .bloc { border: 1px solid #c7d2fe; border-radius: 6px; padding: 6px 8px; page-break-inside: avoid; }
+    .bloc h3 { margin: 0 0 4px 0; }
+    .cles { width: 100%; border-collapse: separate; border-spacing: 6px 6px; margin: -6px -6px 4px -6px; }
+    .cles td { border: 1px solid #c7d2fe; background: #f8fafc; border-radius: 6px; padding: 5px 7px; vertical-align: top; width: 20%; }
+    .cles .l { display: block; font-size: 7.5px; text-transform: uppercase; color: #64748b; letter-spacing: .3px; }
+    .cles .v { display: block; font-size: 12px; font-weight: bold; color: #1e3a8a; margin-top: 2px; }
+    .cles .d { display: block; font-size: 7.5px; color: #475569; margin-top: 1px; }
+</style>
+</head>
+<body>
+<table class="bandeau"><tr>
+    <td class="titre-zone">
+        <div class="titre">{% trans "Statistiques VTC" %}</div>
+        <div class="sous-titre">{% blocktrans with a=annee %}Exercice {{ a }} – chiffres clés et répartitions{% endblocktrans %}</div>
+    </td>
+    <td class="logo-zone">
+        {% if societe %}
+            <img src="{% static 'societe/' %}{{ societe.nom }}.png" alt="">
+            <div class="societe"><strong>{{ societe.nom }}</strong>
+                {% if societe.adresse %}<br>{{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %} / {{ societe.adresse.boite }}{% endif %}, {{ societe.adresse.code_postal }} {{ societe.adresse.ville }}{% endif %}
+                {% if societe.numero_tva %}<br>{% trans "TVA" %} {{ societe.numero_tva|format_tva }}{% endif %}
+            </div>
+        {% endif %}
+    </td>
+</tr></table>
+
+<h2>{% blocktrans with a=annee %}Chiffres clés – {{ a }}{% endblocktrans %}</h2>
+<table class="cles">
+{% for c in stats.chiffres_cles %}{% if forloop.counter0|divisibleby:5 %}<tr>{% endif %}
+    <td><span class="l">{{ c.libelle }}</span><span class="v">{{ c.valeur }}</span>{% if c.detail %}<span class="d">{{ c.detail }}</span>{% endif %}</td>
+{% if forloop.counter|divisibleby:5 or forloop.last %}</tr>{% endif %}
+{% empty %}<tr><td>{% trans "Aucun relevé de courses pour cette année." %}</td></tr>{% endfor %}
+</table>
+
+<h2>{% trans "Répartitions" %}</h2>
+<table class="grille"><tbody>
+{% for g in stats.graphiques %}
+    {% if forloop.counter0|divisibleby:2 %}<tr>{% endif %}
+    <td><div class="bloc"><h3>{{ g.titre }}</h3>{{ g.svg }}</div></td>
+    {% if forloop.counter|divisibleby:2 or forloop.last %}{% if forloop.last and not forloop.counter|divisibleby:2 %}<td></td>{% endif %}</tr>{% endif %}
+{% endfor %}
+</tbody></table>
+<p class="note">{% trans "Montants hors TVA. Les courses d'un relevé couvrant plusieurs jours sont réparties à parts égales sur ces jours. « Utilisation du revenu de la société » reprend les coûts, l'amortissement et l'impôt estimé du rapport de rentabilité." %}</p>
+
+<div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+</body>
+</html>

@@ -9,7 +9,7 @@
     <img src="{% static 'icons/ventes_details.png' %}" alt="{% trans 'Ventes' %}"
          style="width:60px; height:60px; margin-right:10px;">
     {% trans "Ventes détails – locations" %}
-</h1>
+<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
 {% include "voiture_location/_messages.html" %}
 
@@ -270,4 +270,5 @@ $(document).ready(function () {
     });
 });
 </script>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

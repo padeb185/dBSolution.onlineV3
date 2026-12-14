@@ -1,0 +1,164 @@
+{% load i18n static format_numbers vtc_plaques %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head><meta charset="utf-8">
+{% include "maintenance/pdf/_style.html" %}
+<style>
+    table.t.mesures { font-size: 8.5px; }
+    table.t.mesures th, table.t.mesures td { padding: 2px 4px; }
+    table.t tr.fort td { font-weight: bold; background: #eef2ff; }
+    td.neg { color: #b91c1c; } td.pos { color: #15803d; }
+    .deux { width: 100%; border-collapse: separate; border-spacing: 8px 0; margin-left: -8px; }
+    .deux > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 50%; }
+    .trois { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin-left: -6px; }
+    .trois > tbody > tr > td { border: none; padding: 0; vertical-align: top; width: 33.3%; }
+    .sous { display: block; font-size: 7.5px; color: #64748b; font-weight: normal; }
+    .saut { page-break-before: always; }
+</style>
+</head>
+<body>
+{# ===================== BANDEAU ===================== #}
+<table class="bandeau"><tr>
+    <td class="titre-zone">
+        <div class="titre">{% trans "Rentabilité et imposition VTC" %}</div>
+        <div class="sous-titre">{% blocktrans with a=annee %}Exercice {{ a }} – courses, coûts des véhicules, amortissement et impôts{% endblocktrans %}</div>
+    </td>
+    <td class="logo-zone">
+        {% if societe %}
+            <img src="{% static 'societe/' %}{{ societe.nom }}.png" alt="">
+            <div class="societe"><strong>{{ societe.nom }}</strong>
+                {% if societe.adresse %}<br>{{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %} / {{ societe.adresse.boite }}{% endif %}, {{ societe.adresse.code_postal }} {{ societe.adresse.ville }}{% endif %}
+                {% if societe.numero_tva %}<br>{% trans "TVA" %} {{ societe.numero_tva|format_tva }}{% endif %}
+            </div>
+        {% endif %}
+    </td>
+</tr></table>
+
+<table class="cartes"><tr>
+    <td class="carte"><span class="l">{% trans "Exploitant" %}</span><span class="v">{{ societe.nom|default:"—" }}{% if exploitant.numero_registre %} – {{ exploitant.numero_registre }}{% endif %}</span></td>
+    <td class="carte" style="width:14%"><span class="l">{% trans "Exercice" %}</span><span class="v">{{ annee }}</span></td>
+    <td class="carte" style="width:22%"><span class="l">{% trans "Période" %}</span><span class="v">{{ fisc.debut|date:"d/m/Y" }} – {{ fisc.fin|date:"d/m/Y" }}</span></td>
+    <td class="carte" style="width:12%"><span class="l">{% trans "Véhicules" %}</span><span class="v">{{ fisc.par_vehicule|length }}</span></td>
+    <td class="carte" style="width:16%"><span class="l">{% trans "Jours travaillés" %}</span><span class="v">{{ periodes.jours_travailles }} / {{ periodes.jours_calendrier }}</span></td>
+</tr></table>
+
+{# ===================== SYNTHÈSE ===================== #}
+<table class="kpis"><tr>
+    <td class="k-bleu"><span class="v">{{ fisc.totaux.nb_courses|milliers }}</span><span class="l">{% trans "Courses" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ fisc.totaux.km|milliers }} km</span><span class="l">{% trans "Kilomètres" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ fisc.revenu|floatformat:"0g" }} {{ devise_tenant }}</span><span class="l">{% trans "Revenu de la société" %}</span></td>
+    <td class="{% if fisc.resultat < 0 %}k-rouge{% else %}k-vert{% endif %}"><span class="v">{{ fisc.resultat|floatformat:"0g" }} {{ devise_tenant }}</span><span class="l">{% trans "Résultat avant impôt" %}</span></td>
+    <td class="{% if fisc.apres_impot < 0 %}k-rouge{% else %}k-vert{% endif %}"><span class="v">{{ fisc.apres_impot|floatformat:"0g" }} {{ devise_tenant }}</span><span class="l">{% trans "Résultat après impôt" %}</span></td>
+    <td class="k-ambre"><span class="v">{{ periodes.moyennes.resultat_km.0|floatformat:"3g"|default:"—" }}</span><span class="l">{% trans "Résultat par km" %}</span></td>
+</tr></table>
+<p class="note">{% blocktrans with jt=periodes.jours_travailles jc=periodes.jours_calendrier m=periodes.mois|floatformat:"1g" %}{{ jt }} jours travaillés (jours couverts par au moins un relevé), {{ jc }} jours calendrier, {{ m }} mois dans la période.{% endblocktrans %} {% trans "Montants hors TVA." %}</p>
+
+{# ===================== PÉRIODES ===================== #}
+<h2>{% trans "Rentabilité par période" %}</h2>
+<table class="t mesures">
+    <thead><tr><th></th><th class="n">{% trans "Par jour travaillé" %}</th><th class="n">{% trans "Par jour calendrier" %}</th>
+        <th class="n">{% trans "Par mois" %}</th><th class="n">{% trans "Année" %} {{ annee }}</th><th class="n">{% trans "Depuis le début" %}</th></tr></thead>
+    <tbody>
+    {% for l in periodes.lignes %}
+        <tr class="{% if l.cle == 'revenu' or l.cle == 'resultat' or l.cle == 'apres_impot' %}fort{% endif %}">
+            <td>{{ l.libelle }}</td>
+            {% if l.type == 'eur' %}
+            <td class="n {% if l.cle == 'resultat' or l.cle == 'apres_impot' %}{% if l.annee < 0 %}neg{% else %}pos{% endif %}{% endif %}">{{ l.jour_travaille|floatformat:"2g"|default:"—" }}</td>
+            <td class="n">{{ l.jour_calendrier|floatformat:"2g"|default:"—" }}</td>
+            <td class="n">{{ l.mois|floatformat:"2g"|default:"—" }}</td>
+            <td class="n">{{ l.annee|floatformat:"2g" }}</td>
+            <td class="n">{{ l.tout|floatformat:"2g" }}</td>
+            {% else %}
+            <td class="n">{{ l.jour_travaille|floatformat:"1g"|default:"—" }}</td>
+            <td class="n">{{ l.jour_calendrier|floatformat:"1g"|default:"—" }}</td>
+            <td class="n">{{ l.mois|floatformat:"0g"|default:"—" }}</td>
+            <td class="n">{{ l.annee|floatformat:"0g" }}</td>
+            <td class="n">{{ l.tout|floatformat:"0g" }}</td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<table class="deux"><tr>
+    <td>
+        <h2>{% trans "Moyennes" %}</h2>
+        {% with m=periodes.moyennes %}
+        <table class="t mesures">
+            <thead><tr><th></th><th class="n">{{ annee }}</th><th class="n">{% trans "Depuis le début" %}</th></tr></thead>
+            <tbody>
+                <tr><td>{% trans "Courses par jour travaillé" %}</td><td class="n">{{ m.courses_jour.0|floatformat:"1g"|default:"—" }}</td><td class="n">{{ m.courses_jour.1|floatformat:"1g"|default:"—" }}</td></tr>
+                <tr><td>{% trans "Course moyenne (CA brut HT)" %}</td><td class="n">{{ m.brut_course.0|floatformat:"2g"|default:"—" }}</td><td class="n">{{ m.brut_course.1|floatformat:"2g"|default:"—" }}</td></tr>
+                <tr><td>{% trans "Course moyenne (net des courses)" %}</td><td class="n">{{ m.net_course.0|floatformat:"2g"|default:"—" }}</td><td class="n">{{ m.net_course.1|floatformat:"2g"|default:"—" }}</td></tr>
+                <tr><td>{% trans "Kilomètres par course" %}</td><td class="n">{{ m.km_course.0|floatformat:"1g"|default:"—" }}</td><td class="n">{{ m.km_course.1|floatformat:"1g"|default:"—" }}</td></tr>
+                <tr><td>{% trans "Revenu de la société par km" %}</td><td class="n">{{ m.revenu_km.0|floatformat:"3g"|default:"—" }}</td><td class="n">{{ m.revenu_km.1|floatformat:"3g"|default:"—" }}</td></tr>
+                <tr><td>{% trans "Coût par km (amortissement compris)" %}</td><td class="n">{{ m.cout_km.0|floatformat:"3g"|default:"—" }}</td><td class="n">{{ m.cout_km.1|floatformat:"3g"|default:"—" }}</td></tr>
+                <tr class="fort"><td>{% trans "Résultat par km (avant impôt)" %}</td><td class="n">{{ m.resultat_km.0|floatformat:"3g"|default:"—" }}</td><td class="n">{{ m.resultat_km.1|floatformat:"3g"|default:"—" }}</td></tr>
+            </tbody>
+        </table>
+        {% endwith %}
+    </td>
+    <td>
+        <h2>{% trans "Amortissement des véhicules" %}</h2>
+        <table class="t mesures">
+            <thead><tr><th>{% trans "Véhicule" %}</th><th class="n">{% trans "Jour" %}</th><th class="n">{% trans "Mois" %}</th><th class="n">{% trans "An" %}</th><th class="n">{% trans "Cumul" %}</th></tr></thead>
+            <tbody>
+            {% for v in fisc.par_vehicule %}
+                <tr><td class="coin">{{ v.vehicule|plaque_pdf }} {{ v.vehicule.voiture_exemplaire.voiture_marque|default:"" }} {{ v.vehicule.voiture_exemplaire.voiture_modele.nom_modele|default:"" }}<span class="sous">{% if v.source_amort == "comptable" %}{% trans "plan d'amortissement comptable" %}{% elif v.source_amort == "financement" %}{% trans "plan de la fiche Finances du véhicule" %}{% elif v.source_amort == "renting" %}{% trans "renting : pas d'amortissement, loyers en charges" %}{% elif v.source_amort == "economique" %}{% trans "estimation : (achat − revente) / années de détention" %}{% else %}{% trans "prix d'achat inconnu" %}{% endif %}{% if v.financement %} · {{ v.financement.libelle }}{% if v.cout_financement %} : {{ v.cout_financement|floatformat:"2g" }}{% endif %}{% endif %} · {{ v.km|milliers }} km · {{ v.cout_km|floatformat:"3g"|default:"—" }} / km</span></td>
+                    <td class="n">{{ v.amort_jour|floatformat:"2g" }}</td><td class="n">{{ v.amort_mois|floatformat:"2g" }}</td>
+                    <td class="n">{{ v.amort_annee|floatformat:"2g" }}</td><td class="n">{{ v.amort_cumul|floatformat:"2g" }}</td></tr>
+            {% empty %}
+                <tr><td colspan="5">{% trans "Aucun véhicule VTC en service cette année." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </td>
+</tr></table>
+
+{# ===================== IMPOSITION ===================== #}
+<h2>{% blocktrans with a=annee %}Imposition de l'activité VTC – {{ a }}{% endblocktrans %}</h2>
+<table class="trois"><tr>
+    <td>
+        <h3>{% if fisc.tva_be %}{% trans "TVA – déclaration belge" %}{% else %}{% trans "TVA sur les courses" %}{% endif %}</h3>
+        {% if fisc.tva_be %}{% include "vtc/_tva_be.html" with pdf=True %}{% else %}
+        <table class="t mesures"><tbody>
+            <tr><td>{% if fisc.taux_tva is not None %}{% blocktrans with t=fisc.taux_tva|floatformat:"0" %}TVA collectée ({{ t }} %){% endblocktrans %}{% else %}{% trans "TVA collectée" %}{% endif %}
+                <span class="sous">{% if fisc.source_tva == "releves" %}{% trans "TVA saisie sur les relevés" %}{% elif fisc.source_tva == "estimee" %}{% trans "estimée sur le chiffre d'affaires brut" %}{% else %}{% trans "taux non connu pour ce pays : saisissez la TVA sur les relevés" %}{% endif %}</span></td>
+                <td class="n">{{ fisc.tva_collectee|floatformat:"2g" }}</td></tr>
+            <tr><td>− {% trans "TVA déductible sur l'énergie des véhicules VTC" %}</td><td class="n">{{ fisc.tva_deductible|floatformat:"2g" }}</td></tr>
+            <tr class="total"><td>{% trans "Solde estimé" %}</td><td class="n">{{ fisc.tva_solde|floatformat:"2g" }}</td></tr>
+        </tbody></table>{% endif %}
+    </td>
+    <td>
+        <h3>{% trans "Taxes propres au VTC" %}</h3>
+        <table class="t mesures"><tbody>
+            <tr><td>{% trans "Taxe VTC par véhicule" %}
+                <span class="sous">{% if fisc.source_taxe == "saisi" %}{% trans "montant saisi dans la fiche Exploitant" %}{% elif fisc.source_taxe == "bruxelles" %}{% blocktrans with a=taxe_bxl_annee %}Bruxelles, taxe sur les services de taxis (taxis de rue compris) : montant {{ a }}, indexé chaque année{% endblocktrans %}{% else %}{% trans "aucun montant connu : saisissez-le dans la fiche Exploitant" %}{% endif %}</span></td>
+                <td class="n">{{ fisc.taxe_unitaire|floatformat:"2g" }}</td></tr>
+            <tr class="total"><td>{% blocktrans count n=fisc.par_vehicule|length %}Total pour {{ n }} véhicule{% plural %}Total pour {{ n }} véhicules{% endblocktrans %}</td><td class="n">{{ fisc.taxe_vtc|floatformat:"2g" }}</td></tr>
+        </tbody></table>
+    </td>
+    <td>
+        <h3>{% if est_independant %}{% trans "Cotisations sociales et impôt sur le résultat VTC" %}{% else %}{% trans "Impôt sur le résultat VTC" %}{% endif %}</h3>
+        <table class="t mesures"><tbody>
+            <tr><td>{% trans "Résultat avant impôt" %}</td><td class="n">{{ fisc.resultat|floatformat:"2g" }}</td></tr>
+            {% for libelle, montant in fisc.impot.lignes %}<tr><td>− {{ libelle }}</td><td class="n">{{ montant|floatformat:"2g" }}</td></tr>{% endfor %}
+            {% if not fisc.impot.calcule %}<tr><td colspan="2">{% trans "Pas d'estimation de l'impôt pour ce pays." %}</td></tr>{% endif %}
+            <tr class="total-general"><td>{% trans "Résultat après impôt" %}</td><td class="n">{{ fisc.apres_impot|floatformat:"2g" }} {{ devise_tenant }}</td></tr>
+        </tbody></table>
+    </td>
+</tr></table>
+<p class="note">{% trans "Estimation sur le seul résultat VTC, hors autres activités, réintégrations et déductions fiscales." %} {% trans "Coûts des véhicules VTC datés dans la période : pleins, recharges et AdBlue, entretien et réparations, coûts annuels (assurance, taxe de circulation…), taxe VTC et amortissement. Les rémunérations des chauffeurs salariés ne sont pas déduites (le revenu de la société est alors le net des courses)." %}</p>
+
+{# ===================== DÉTAIL ===================== #}
+<h2 class="saut">{% trans "Par mois" %}</h2>
+{% include "vtc/_groupes_pdf.html" with groupes=par_mois est_mois=True %}
+{% trans "Chauffeur" as tc %}<h2>{% trans "Par chauffeur" %}</h2>
+{% include "vtc/_groupes_pdf.html" with groupes=par_chauffeur titre_colonne=tc %}
+{% trans "Véhicule" as tv %}<h2>{% trans "Par véhicule" %}</h2>
+{% include "vtc/_groupes_pdf.html" with groupes=par_vehicule titre_colonne=tv %}
+{% trans "Plateforme" as tp %}<h2>{% trans "Par plateforme" %}</h2>
+{% include "vtc/_groupes_pdf.html" with groupes=par_plateforme titre_colonne=tp %}
+
+<div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+</body>
+</html>

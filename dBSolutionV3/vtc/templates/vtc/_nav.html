@@ -3,7 +3,7 @@
     <h1 class="text-2xl font-bold flex items-center gap-4">
         <img src="{% static 'icons/vtc.svg' %}" alt="" class="w-16 h-16">
         <span>{% trans "Espace VTC" %}{% if sous_titre %} – {{ sous_titre }}{% endif %}</span>
-    </h1>
+    {% if indicatif %}<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup>{% endif %}</h1>
     <nav class="flex flex-wrap gap-2 text-sm">
         {% url 'vtc:accueil' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if request.path == u %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Tableau de bord" %}</a>
         {% url 'vtc:releves' as u %}<a href="{{ u }}" class="px-3 py-2 rounded font-semibold {% if u in request.path %}bg-blue-700 text-white{% else %}bg-gray-200 hover:bg-gray-300{% endif %}">{% trans "Courses" %}</a>

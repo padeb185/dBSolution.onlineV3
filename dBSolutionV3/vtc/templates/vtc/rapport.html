@@ -3,7 +3,7 @@
 {% block title %}{% trans "Rapport VTC" %}{% endblock %}
 {% block content %}
 <div class="p-6 w-full space-y-6">
-    {% trans "Rapport et rentabilité" as sous_titre %}{% include "vtc/_nav.html" %}
+    {% trans "Rapport et rentabilité" as sous_titre %}{% include "vtc/_nav.html" with indicatif=True %}
     <form method="get" class="flex items-center gap-3">
         <label class="font-semibold">{% trans "Année" %}</label>
         <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
@@ -65,4 +65,5 @@
         <p class="text-xs text-gray-500 mt-2">{% trans "Montants HTVA depuis l'achat. Résultat d'exploitation = revenus − carburant / énergie, entretien, pneus, mécanique, carrosserie, assurance et taxes. Après amortissement : moins les amortissements cumulés de l'immobilisation (Comptabilité, même immatriculation). Global : moins l'achat (ou le financement), plus la valeur de revente (* estimation)." %}</p>
     </div>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

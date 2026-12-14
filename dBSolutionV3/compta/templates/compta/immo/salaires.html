@@ -4,7 +4,7 @@
 {% block content %}
 <div class="p-6 max-w-7xl mx-auto">
 {% trans "Salaires – paiements (débit / crédit)" as titre %}
-{% include "compta/immo/_nav.html" with icone="icons/paie.png" %}
+{% include "compta/immo/_nav.html" with icone="icons/paie.png" indicatif=True %}
 
 <form method="get" class="mb-4">
     <label class="text-sm font-semibold mr-2">{% trans "Année" %}</label>
@@ -97,4 +97,5 @@
 <p class="text-right mt-2 font-semibold">{% trans "Total débit" %} : {{ total_debit|floatformat:"2g" }} € — {% trans "Total crédit" %} : {{ total_credit|floatformat:"2g" }} €</p>
 <br>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

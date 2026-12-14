@@ -105701,3 +105701,11 @@ msgstr ""
 
 #~ msgid "sur"
 #~ msgstr "de"
+
+#: core/templates/core/_mention_indicative.html
+msgid "Les chiffres sont à titre indicatif et doivent être vérifiés par un comptable."
+msgstr "Las cifras son orientativas y deben ser verificadas por un contable."
+
+#: core/templates/core/_mention_indicative.html
+msgid "Chiffres indicatifs : à faire vérifier par un comptable"
+msgstr "Cifras orientativas: a verificar por un contable"

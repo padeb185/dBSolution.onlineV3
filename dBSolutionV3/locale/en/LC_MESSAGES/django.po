@@ -105033,3 +105033,11 @@ msgstr ""
 
 #~ msgid "sur"
 #~ msgstr "out of"
+
+#: core/templates/core/_mention_indicative.html
+msgid "Les chiffres sont à titre indicatif et doivent être vérifiés par un comptable."
+msgstr "Figures are for guidance only and must be checked by an accountant."
+
+#: core/templates/core/_mention_indicative.html
+msgid "Chiffres indicatifs : à faire vérifier par un comptable"
+msgstr "Indicative figures: to be checked by an accountant"

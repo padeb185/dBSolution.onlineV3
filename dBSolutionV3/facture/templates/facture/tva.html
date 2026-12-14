@@ -15,7 +15,7 @@
                     {% trans "Du" %} {{ calcul.debut|date:"d/m/Y" }} {% trans "au" %} {{ calcul.fin|date:"d/m/Y" }}
                 </span>
             </span>
-        </h1>
+        <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
         <div class="flex gap-2">
             <a href="?{% if request.GET %}{{ request.GET.urlencode }}&{% else %}periode={{ type_periode }}&annee={{ annee }}&numero={{ numero }}&pays={{ pays }}&{% endif %}export=csv"
                class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Exporter en CSV" %}</a>
@@ -510,4 +510,5 @@ function filtrerJournalRecup(source) {
     });
 }
 </script>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

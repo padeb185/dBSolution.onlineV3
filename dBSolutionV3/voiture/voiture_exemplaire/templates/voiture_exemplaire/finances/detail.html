@@ -8,7 +8,7 @@
     <h1 class="text-2xl font-bold mb-4 flex items-center gap-4">
         {% include "voiture_exemplaire/finances/_icone.html" with classe="w-20 h-20" %}
         {% trans "Données financières" %}
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
     {% include "voiture_exemplaire/finances/_messages.html" %}
 
@@ -579,4 +579,5 @@
 })();
 </script>
 {% endif %}
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

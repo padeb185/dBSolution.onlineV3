@@ -9,7 +9,7 @@
 <h1 class="text-2xl font-bold mb-6 flex items-center">
     <img src="{% static 'icons/comptabilite.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
     {% trans "Comptabilité – trésorerie" %}
-</h1>
+<sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
 
 {% include "partials/messages.html" %}
 
@@ -178,4 +178,5 @@
     </a>
 </div>
 <br>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

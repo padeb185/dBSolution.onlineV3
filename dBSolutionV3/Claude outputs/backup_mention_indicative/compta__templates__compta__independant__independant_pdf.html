@@ -1,0 +1,35 @@
+{% load i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head>
+<meta charset="utf-8">
+<title>{% trans "Comptabilité simplifiée" %} {{ annee }} – {{ societe.nom }}</title>
+<style>
+    @page { size: A4; margin: 14mm 12mm 16mm 12mm;
+        @bottom-center { content: "{% trans 'Page' %} " counter(page) " / " counter(pages); font-size: 8pt; color: #6b7280; } }
+    body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.5pt; color: #111827; }
+    h1 { font-size: 15pt; color: #1e3a8a; margin: 0; }
+    h2.titre { font-size: 11pt; color: #1e3a8a; margin: 6mm 0 2mm 0; padding: 0; }
+    .saut { page-break-before: always; }
+    .tbl { width: 100%; border-collapse: collapse; }
+    .tbl th { background: #1e3a8a; color: #fff; padding: 1.6mm 2mm; text-align: left; }
+    .tbl td { padding: 1.2mm 2mm; border-bottom: 1px solid #e5e7eb; }
+    .tbl .n { text-align: right; white-space: nowrap; width: 26mm; }
+    .tbl tr.niv-0 td { font-weight: bold; background: #eef2ff; }
+    .tbl tr.niv-1 td.lib { padding-left: 5mm; }
+    .tbl tr.niv-2 td.lib { padding-left: 9mm; }
+    .tbl tr.gras td { font-weight: bold; }
+    .note { margin-top: 3mm; font-size: 7pt; color: #6b7280; }
+    .sous { display: block; font-size: 7pt; font-weight: normal; color: #6b7280; }
+    .avert { border: 1.5px solid #f59e0b; background: #fffbeb; color: #92400e; padding: 2.5mm 3mm; margin-bottom: 4mm; font-size: 8pt; }
+</style>
+</head>
+<body>
+<div class="avert"><strong>{% trans "Document à titre indicatif" %}</strong> –
+    {% trans "Livres et estimations établis automatiquement à partir des données de l'application. Ils doivent être vérifiés par votre comptable ou expert-comptable avant la déclaration à l'impôt des personnes physiques (partie 2) et ne remplacent pas le calcul de votre caisse d'assurances sociales." %}</div>
+<h1>{% trans "Comptabilité simplifiée" %} – {% trans "exercice" %} {{ annee }}</h1>
+<p><strong>{{ societe.nom }}</strong>{% if societe.numero_tva %} – {% trans "N° d'entreprise / TVA" %} : {{ societe.numero_tva }}{% endif %}<br>
+{% trans "Indépendant (personne physique) – art. III.85 du Code de droit économique – montants en euros" %}</p>
+{% include "compta/independant/_contenu.html" %}
+<p class="note">{% trans "Document généré le" %} {{ date_export|date:"d/m/Y H:i" }}.</p>
+</body>
+</html>

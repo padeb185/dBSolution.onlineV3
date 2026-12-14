@@ -3,7 +3,7 @@
 {% block title %}{% trans "Statistiques VTC" %}{% endblock %}
 {% block content %}
 <div class="p-6 w-full space-y-6">
-    {% trans "Statistiques" as sous_titre %}{% include "vtc/_nav.html" %}
+    {% trans "Statistiques" as sous_titre %}{% include "vtc/_nav.html" with indicatif=True %}
     <form method="get" class="flex items-center gap-3">
         <label class="font-semibold">{% trans "Année" %}</label>
         <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select>
@@ -35,4 +35,5 @@
     </div>
     <p class="text-xs text-gray-500">{% trans "Montants hors TVA. Les courses d'un relevé couvrant plusieurs jours sont réparties à parts égales sur ces jours. « Utilisation du revenu de la société » reprend les coûts, l'amortissement et l'impôt estimé du rapport de rentabilité." %}</p>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

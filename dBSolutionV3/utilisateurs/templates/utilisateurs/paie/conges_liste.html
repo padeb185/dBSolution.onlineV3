@@ -10,7 +10,7 @@
     <h1 class="text-2xl font-bold flex items-center">
         <img src="{% static 'icons/paie.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
         {% trans "Congés payés, pécules et 13e mois" %} – {{ annee }}
-    </h1>
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
     <form method="get" class="flex items-center gap-2">
         <label for="annee" class="font-semibold">{% trans "Année" %}</label>
         <select id="annee" name="annee" onchange="this.form.submit()" class="border rounded px-3 py-2">
@@ -102,4 +102,5 @@
     <a href="{% url 'utilisateurs:creer_paie_utilisateur' %}" class="block bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold text-center">{% trans "Créer une paie mensuelle" %}</a>
 </div>
 <br><br>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

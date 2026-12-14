@@ -3,7 +3,7 @@
 {% block title %}{{ immo.libelle }}{% endblock %}
 {% block content %}
 <div class="p-6 max-w-6xl mx-auto">
-{% include "compta/immo/_nav.html" with icone="icons/immobilisations.png" titre=immo.libelle %}
+{% include "compta/immo/_nav.html" with icone="icons/immobilisations.png" titre=immo.libelle indicatif=True %}
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
     <div class="bg-white shadow rounded p-5 space-y-1">
@@ -77,4 +77,5 @@
     <a href="{% url 'compta:immobilisation_supprimer' immo.pk %}" class="block bg-red-700 text-white px-4 py-3 rounded hover:bg-red-400 font-semibold text-center">{% trans "Supprimer" %}</a>
 </div>
 </div>
+{% include "core/_mention_indicative.html" %}
 {% endblock %}

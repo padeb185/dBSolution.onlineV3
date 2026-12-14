@@ -1,0 +1,513 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "TVA" %}{% endblock %}
+
+{% block content %}
+<div class="p-6 w-full ml-[-10px] mr-[10px]">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% include "facture/_icone.html" %}
+            <span>
+                {% trans "TVA à payer et à récupérer" %}
+                <span class="block text-lg font-semibold text-gray-600">
+                    {% trans "Du" %} {{ calcul.debut|date:"d/m/Y" }} {% trans "au" %} {{ calcul.fin|date:"d/m/Y" }}
+                </span>
+            </span>
+        </h1>
+        <div class="flex gap-2">
+            <a href="?{% if request.GET %}{{ request.GET.urlencode }}&{% else %}periode={{ type_periode }}&annee={{ annee }}&numero={{ numero }}&pays={{ pays }}&{% endif %}export=csv"
+               class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Exporter en CSV" %}</a>
+            <a href="{% url 'facture:maintenances' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">
+                {% trans "Facturation" %}
+            </a>
+        </div>
+    </div>
+
+    {% include "partials/messages.html" %}
+
+    <!-- Choix de la période -->
+    <form method="get" class="bg-white shadow-md rounded-lg p-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+            <div>
+                <label class="font-semibold" for="periode">{% trans "Période" %}</label>
+                <select name="periode" id="periode" class="input" onchange="majNumero()">
+                    <option value="mois" {% if type_periode == "mois" %}selected{% endif %}>{% trans "Mois" %}</option>
+                    <option value="trimestre" {% if type_periode == "trimestre" %}selected{% endif %}>{% trans "Trimestre" %}</option>
+                    <option value="annee" {% if type_periode == "annee" %}selected{% endif %}>{% trans "Année" %}</option>
+                </select>
+            </div>
+            <div>
+                <label class="font-semibold" for="annee">{% trans "Année" %}</label>
+                <select name="annee" id="annee" class="input">
+                    {% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}
+                </select>
+            </div>
+            <div id="bloc-mois">
+                <label class="font-semibold" for="numero-mois">{% trans "Mois" %}</label>
+                <select id="numero-mois" class="input">
+                    {% for m in mois %}<option value="{{ m }}" {% if type_periode == "mois" and m == numero %}selected{% endif %}>{{ m }}</option>{% endfor %}
+                </select>
+            </div>
+            <div id="bloc-trimestre">
+                <label class="font-semibold" for="numero-trimestre">{% trans "Trimestre" %}</label>
+                <select id="numero-trimestre" class="input">
+                    {% for t in trimestres %}<option value="{{ t }}" {% if type_periode == "trimestre" and t == numero %}selected{% endif %}>T{{ t }}</option>{% endfor %}
+                </select>
+            </div>
+            <input type="hidden" name="numero" id="numero" value="{{ numero }}">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+            <div>
+                <label class="font-semibold" for="pays">{% trans "Pays de la déclaration" %}</label>
+                <select name="pays" id="pays" class="input">
+                    {% for code, nom in pays_choices %}
+                        <option value="{{ code }}" {% if code == pays %}selected{% endif %}>{{ nom }} ({{ code }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <h2 class="text-lg font-semibold mt-6 mb-2">{% trans "Part de TVA déductible (%)" %}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {% for l in a_recuperer.lignes %}{% if not l.informatif %}
+                <div>
+                    <label class="font-semibold" for="ded_{{ l.cle }}">{{ l.label }}</label>
+                    <input type="number" step="0.01" min="0" max="100" name="ded_{{ l.cle }}" id="ded_{{ l.cle }}"
+                           value="{{ l.deductible|floatformat:'-2' }}" class="input">
+                </div>
+            {% endif %}{% endfor %}
+        </div>
+        <p class="text-sm text-gray-500 mt-2">
+            {% trans "Ex. : en Belgique, la TVA sur le carburant d'une voiture de société n'est souvent déductible qu'à 50 %. Vérifiez avec votre comptable." %}
+        </p>
+
+        <button type="submit" class="w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold mt-4">
+            {% trans "Calculer" %}
+        </button>
+    </form>
+
+    <!-- Résumé -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-2">{% trans "TVA à payer (ventes)" %}</h2>
+            <p class="text-2xl font-bold">{{ a_payer.tva|floatformat:"2g" }} €</p>
+            <p class="text-sm text-gray-600">{{ a_payer.nb_factures }} {% trans "facture(s) émise(s)" %}</p>
+            {% if a_payer.locations.nb %}
+                <p class="text-sm text-gray-600">{% trans "Dont locations" %} : {{ a_payer.locations.tva|floatformat:"2g" }} € ({{ a_payer.locations.nb }})</p>
+            {% endif %}
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-2">{% trans "TVA à récupérer (achats)" %}</h2>
+            <p class="text-2xl font-bold">{{ a_recuperer.tva_deductible|floatformat:"2g" }} €</p>
+            <p class="text-sm text-gray-600">{% trans "TVA payée" %} : {{ a_recuperer.tva|floatformat:"2g" }} €</p>
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h2 class="text-lg font-semibold mb-2">{% trans "Solde" %}</h2>
+            {% if calcul.a_payer %}
+                <p class="text-2xl font-bold text-red-800">{{ calcul.solde|floatformat:"2g" }} €</p>
+                <p class="text-sm text-gray-600">{% trans "à payer à l'État" %}</p>
+            {% else %}
+                <p class="text-2xl font-bold text-green-800">{{ calcul.solde|floatformat:"2g" }} €</p>
+                <p class="text-sm text-gray-600">{% trans "à récupérer (crédit de TVA)" %}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 mb-6">
+        <!-- Ventes -->
+        <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+            <h2 class="text-lg font-semibold mb-4">{% trans "TVA à payer – par taux" %}</h2>
+            <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-2 text-left">{% trans "Taux" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Base HTVA" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for l in a_payer.lignes %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ l.taux|floatformat:"-2g" }} %</td>
+                            <td class="border px-2 py-1 text-right">{{ l.base|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ l.tva|floatformat:"2g" }} €</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3" class="border px-2 py-2 text-gray-500">{% trans "Aucune facture émise sur la période." %}</td></tr>
+                    {% endfor %}
+                    {% if a_payer.base_autoliquidation %}
+                        <tr>
+                            <td class="border px-2 py-1">{% trans "Autoliquidation" %}</td>
+                            <td class="border px-2 py-1 text-right">{{ a_payer.base_autoliquidation|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">0,00 €</td>
+                        </tr>
+                    {% endif %}
+                    <tr class="bg-gray-100 font-semibold">
+                        <td class="border px-2 py-1">{% trans "Total" %}</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.base|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.tva|floatformat:"2g" }} €</td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- Locations (circuit / route) : prix TVAC, incluses dans la TVA à payer -->
+            <h3 class="font-semibold mt-4 mb-2 flex items-center gap-2">
+                <img src="{% static 'icons/location.png' %}" alt="" class="w-8 h-8">
+                {% trans "Dont locations (circuit / route)" %}
+            </h3>
+            <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-2 text-left">{% trans "Locations" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Base HTVA" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="border px-2 py-1">{% trans "Acomptes reçus avant la location" %} ({{ a_payer.locations.acomptes.nb }})</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.locations.acomptes.base|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.locations.acomptes.tva|floatformat:"2g" }} €</td>
+                    </tr>
+                    <tr>
+                        <td class="border px-2 py-1">{% trans "Locations réalisées (solde)" %} ({{ a_payer.locations.prestations.nb }})</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.locations.prestations.base|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.locations.prestations.tva|floatformat:"2g" }} €</td>
+                    </tr>
+                    <tr class="bg-gray-100 font-semibold">
+                        <td class="border px-2 py-1">{% trans "Total" %} ({{ a_payer.locations.nb }})</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.locations.base|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.locations.tva|floatformat:"2g" }} €</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="text-xs text-gray-500 mt-1">
+                {% trans "TVA due à la réception d'un acompte (sur le montant reçu), le solde à la fin de la location – que la location soit payée ou non." %}
+            </p>
+            {% if a_payer.locations.liste %}
+                <details class="mt-2 text-sm">
+                    <summary class="cursor-pointer text-blue-700">{% trans "Détail des locations comptées" %}</summary>
+                    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm mt-2">
+                        <tbody>
+                        {% for l in a_payer.locations.liste %}
+                            <tr>
+                                <td class="border px-2 py-1">{{ l.date|date:"d/m/Y" }}</td>
+                                <td class="border px-2 py-1">{% if l.nature == "acompte" %}{% trans "Acompte" %}{% else %}{% trans "Location réalisée" %}{% endif %}</td>
+                                <td class="border px-2 py-1">{{ l.location.voiture_exemplaire.immatriculation }} – {{ l.location.lieu|default:"—" }}</td>
+                                <td class="border px-2 py-1 text-right">{{ l.tvac|floatformat:"2g" }} € {% trans "TVAC" %}</td>
+                                <td class="border px-2 py-1 text-right">{{ l.tva|floatformat:"2g" }} €</td>
+                                <td class="border px-2 py-1">{% if l.facture %}{{ l.facture.numero }}{% else %}{% trans "Non facturée" %}{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </details>
+            {% else %}
+                <p class="text-sm text-gray-500 mt-1">{% trans "Aucune location sur la période." %}</p>
+            {% endif %}
+            <p class="text-sm text-gray-600 mt-1">
+                <a href="{% url 'voiture_location:ventes_detail' %}" class="text-blue-700 underline">{% trans "Ventes détails" %}</a>
+            </p>
+            {% if a_payer.factures_internes %}
+                <p class="text-sm text-gray-600 mt-2">
+                    {% blocktrans count n=a_payer.factures_internes|length %}{{ n }} maintenance interne (facture à notre société) n'est pas une vente : la TVA sur ses pièces est récupérée via les achats fournisseurs.{% plural %}{{ n }} maintenances internes (factures à notre société) ne sont pas des ventes : la TVA sur leurs pièces est récupérée via les achats fournisseurs.{% endblocktrans %}
+                </p>
+            {% endif %}
+        </div>
+
+        <!-- Achats -->
+        <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+            <h2 class="text-lg font-semibold mb-4">{% trans "TVA à récupérer – par source" %}</h2>
+            <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-2 text-left">{% trans "Source" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Nombre" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Base HTVA" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA payée" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Déductible" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA à récupérer" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for l in a_recuperer.lignes %}
+                        {% if l.informatif %}
+                        <tr class="text-gray-500">
+                            <td class="border px-2 py-1">{{ l.label }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.nb }}</td>
+                            <td class="border px-2 py-1 text-right">({{ l.base|floatformat:"2g" }} €)</td>
+                            <td class="border px-2 py-1 text-right">({{ l.tva|floatformat:"2g" }} €)</td>
+                            <td class="border px-2 py-1 text-right" colspan="2">{% trans "déjà dans « Achats »" %}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ l.label }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.nb }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.base|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ l.tva|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ l.deductible|floatformat:"-2g" }} %</td>
+                            <td class="border px-2 py-1 text-right font-semibold">{{ l.tva_deductible|floatformat:"2g" }} €</td>
+                        </tr>
+                        {% endif %}
+                    {% endfor %}
+                    <tr class="bg-gray-100 font-semibold">
+                        <td class="border px-2 py-1" colspan="2">{% trans "Total" %}</td>
+                        <td class="border px-2 py-1 text-right">{{ a_recuperer.base|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1 text-right">{{ a_recuperer.tva|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1"></td>
+                        <td class="border px-2 py-1 text-right">{{ a_recuperer.tva_deductible|floatformat:"2g" }} €</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- JOURNAL DES MOUVEMENTS – TVA À PAYER -->
+    <!-- ================================================== -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <details {% if journal_a_payer|length <= 50 %}open{% endif %}>
+            <summary class="cursor-pointer text-lg font-semibold mb-2">
+                {% trans "Journal des mouvements – TVA à payer" %}
+                <span class="text-sm font-normal text-gray-500">({{ journal_a_payer|length }})</span>
+            </summary>
+            <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm mt-2">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-2 text-left">{% trans "Date" %}</th>
+                        <th class="border px-2 py-2 text-left">{% trans "Pièce" %}</th>
+                        <th class="border px-2 py-2 text-left">{% trans "Client" %}</th>
+                        <th class="border px-2 py-2 text-left">{% trans "Nature" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Taux" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Base HTVA" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Cumul TVA" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in journal_a_payer %}
+                        <tr>
+                            <td class="border px-2 py-1 whitespace-nowrap">{{ m.date|date:"d/m/Y" }}</td>
+                            <td class="border px-2 py-1">{{ m.piece|default:"—" }}</td>
+                            <td class="border px-2 py-1">
+                                {{ m.tiers|default:"—" }}
+                                {% if m.libelle %}<span class="block text-xs text-gray-500">{{ m.libelle }}</span>{% endif %}
+                            </td>
+                            <td class="border px-2 py-1">
+                                {% if m.nature == "acompte" %}{% trans "Acompte location" %}
+                                {% elif m.nature == "location" %}{% trans "Location réalisée" %}
+                                {% elif m.nature == "note_credit" %}{% trans "Note de crédit" %}
+                                {% elif m.nature == "note_debit" %}{% trans "Note de débit" %}
+                                {% elif m.nature == "vente_vehicule" %}{% trans "Vente de véhicule" %}
+                                {% else %}{% trans "Facture" %}{% endif %}
+                                {% if m.autoliquidation %}<span class="ml-1 px-1 rounded bg-yellow-100 text-yellow-800 text-xs">{% trans "Autoliquidation" %}</span>{% endif %}
+                            </td>
+                            <td class="border px-2 py-1 text-right">{{ m.taux|floatformat:"-2g" }} %</td>
+                            <td class="border px-2 py-1 text-right">{{ m.base|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right">{{ m.tva|floatformat:"2g" }} €</td>
+                            <td class="border px-2 py-1 text-right font-semibold">{{ m.cumul|floatformat:"2g" }} €</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="8" class="border px-2 py-2 text-gray-500">{% trans "Aucun mouvement sur la période." %}</td></tr>
+                    {% endfor %}
+                </tbody>
+                {% if journal_a_payer %}
+                <tfoot>
+                    <tr class="bg-gray-100 font-semibold">
+                        <td class="border px-2 py-1" colspan="6">{% trans "Total TVA à payer" %}</td>
+                        <td class="border px-2 py-1 text-right">{{ a_payer.tva|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1"></td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </details>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- JOURNAL DES MOUVEMENTS – TVA À RÉCUPÉRER -->
+    <!-- ================================================== -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <details {% if journal_a_recuperer|length <= 50 %}open{% endif %}>
+            <summary class="cursor-pointer text-lg font-semibold mb-2">
+                {% trans "Journal des mouvements – TVA à récupérer" %}
+                <span class="text-sm font-normal text-gray-500">({{ journal_a_recuperer|length }})</span>
+            </summary>
+            <div class="flex items-center gap-2 my-2 text-sm">
+                <label for="filtre-source-recup">{% trans "Source" %} :</label>
+                <select id="filtre-source-recup" class="border rounded px-2 py-1" onchange="filtrerJournalRecup(this.value)">
+                    <option value="">{% trans "Toutes" %}</option>
+                    {% for l in a_recuperer.lignes %}{% if l.nb %}<option value="{{ l.cle }}">{{ l.label }} ({{ l.nb }})</option>{% endif %}{% endfor %}
+                </select>
+            </div>
+            <table id="journal-recup" class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-2 text-left">{% trans "Date" %}</th>
+                        <th class="border px-2 py-2 text-left">{% trans "Source" %}</th>
+                        <th class="border px-2 py-2 text-left">{% trans "Pièce" %}</th>
+                        <th class="border px-2 py-2 text-left">{% trans "Fournisseur" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Base HTVA" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA payée" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Déductible" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "TVA à récupérer" %}</th>
+                        <th class="border px-2 py-2 text-right">{% trans "Cumul TVA" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in journal_a_recuperer %}
+                        <tr data-source="{{ m.cle }}" {% if m.informatif %}class="text-gray-500"{% endif %}>
+                            <td class="border px-2 py-1 whitespace-nowrap">{{ m.date|date:"d/m/Y" }}</td>
+                            <td class="border px-2 py-1">{{ m.source }}</td>
+                            <td class="border px-2 py-1">{{ m.piece|default:"—" }}</td>
+                            <td class="border px-2 py-1">
+                                {{ m.tiers|default:"—" }}
+                                {% if m.libelle %}<span class="block text-xs text-gray-500">{{ m.libelle }}</span>{% endif %}
+                            </td>
+                            {% if m.informatif %}
+                                <td class="border px-2 py-1 text-right">({{ m.base|floatformat:"2g" }} €)</td>
+                                <td class="border px-2 py-1 text-right">({{ m.tva|floatformat:"2g" }} €)</td>
+                                <td class="border px-2 py-1 text-right" colspan="2">{% trans "informatif – hors total" %}</td>
+                            {% else %}
+                                <td class="border px-2 py-1 text-right">{{ m.base|floatformat:"2g" }} €</td>
+                                <td class="border px-2 py-1 text-right">{{ m.tva|floatformat:"2g" }} €</td>
+                                <td class="border px-2 py-1 text-right">{{ m.deductible|floatformat:"-2g" }} %</td>
+                                <td class="border px-2 py-1 text-right">{{ m.tva_deductible|floatformat:"2g" }} €</td>
+                            {% endif %}
+                            <td class="border px-2 py-1 text-right font-semibold">{{ m.cumul|floatformat:"2g" }} €</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="9" class="border px-2 py-2 text-gray-500">{% trans "Aucun mouvement sur la période." %}</td></tr>
+                    {% endfor %}
+                </tbody>
+                {% if journal_a_recuperer %}
+                <tfoot>
+                    <tr class="bg-gray-100 font-semibold">
+                        <td class="border px-2 py-1" colspan="7">{% trans "Total TVA à récupérer" %}</td>
+                        <td class="border px-2 py-1 text-right">{{ a_recuperer.tva_deductible|floatformat:"2g" }} €</td>
+                        <td class="border px-2 py-1"></td>
+                    </tr>
+                </tfoot>
+                {% endif %}
+            </table>
+        </details>
+    </div>
+
+    <!-- Grilles -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-1">
+            {% trans "Déclaration TVA" %} – {{ declaration.pays_nom }} ({{ declaration.pays }})
+        </h2>
+        <p class="text-gray-600 mb-4">{{ declaration.formulaire }}</p>
+        {% if not declaration.officiel %}
+            <div class="mb-4 p-4 bg-yellow-100 border border-yellow-300 rounded text-sm text-yellow-800">
+                {% trans "Modèle générique : les numéros de cases du formulaire national ne sont pas encore repris pour ce pays. Les montants (bases par taux, TVA due, TVA déductible, solde) restent valables." %}
+            </div>
+        {% endif %}
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-2 text-left">{% trans "Case" %}</th>
+                    <th class="border px-2 py-2 text-left">{% trans "Libellé" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Montant" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for g in declaration.lignes %}
+                    <tr>
+                        <td class="border px-2 py-1 font-semibold">{{ g.grille }}</td>
+                        <td class="border px-2 py-1">{{ g.libelle }}</td>
+                        <td class="border px-2 py-1 text-right">{{ g.montant|floatformat:"2g" }} €</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p class="text-sm text-gray-500 mt-2">
+            {% trans "Calcul indicatif basé sur les données encodées dans CarsCosts : à faire valider par votre comptable avant la déclaration." %}
+        </p>
+    </div>
+
+    <!-- Maintenances internes : où vont les coûts -->
+    {% if internes %}
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-1">{% trans "Maintenances internes : coûts à charge de la société" %}</h2>
+        <p class="text-sm text-gray-600 mb-4">
+            {% trans "Une facture à votre propre société n'est pas une vente : pas de TVA à payer, pas de chiffre d'affaires. La TVA sur les pièces est récupérée via les achats fournisseurs. Le reste (pièces au prix d'achat HTVA + main-d'œuvre) est une charge d'entretien de vos véhicules : elle est déjà dans votre comptabilité (achats pour les pièces, salaires pour la main-d'œuvre) et est imputée ici au véhicule concerné, sans nouvelle écriture." %}
+        </p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-2 text-left">{% trans "Facture" %}</th>
+                    <th class="border px-2 py-2 text-left">{% trans "Véhicule" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Pièces au prix d'achat HTVA" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "TVA pièces (récupérée via achats)" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Main-d'œuvre HTVA" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Autres HTVA" %}</th>
+                    <th class="border px-2 py-2 text-right">{% trans "Coût de revient HTVA" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for i in internes %}
+                <tr>
+                    <td class="border px-2 py-1"><a href="{% url 'facture:detail' i.facture.pk %}" class="text-blue-700 hover:underline">{{ i.facture.numero }}</a></td>
+                    <td class="border px-2 py-1">{% if i.facture.voiture_exemplaire %}{{ i.facture.voiture_exemplaire }}{% else %}—{% endif %}</td>
+                    <td class="border px-2 py-1 text-right">{{ i.pieces|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right text-gray-500">{{ i.tva_pieces|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ i.main_oeuvre|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ i.autres|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right font-semibold">{{ i.total|floatformat:"2g" }} €</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="bg-gray-100 font-semibold">
+                    <td class="border px-2 py-1" colspan="2">{% trans "Total" %}</td>
+                    <td class="border px-2 py-1 text-right">{{ tot_internes.pieces|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ tot_internes.tva_pieces|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ tot_internes.main_oeuvre|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ tot_internes.autres|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ tot_internes.total|floatformat:"2g" }} €</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    {% endif %}
+
+    <a href="{% url 'facture:maintenances' %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-500 font-semibold text-center">
+        {% trans "Retour à la facturation" %}
+    </a>
+</div>
+
+<style>
+.input {
+    width: 100% !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+}
+</style>
+
+<script>
+function majNumero() {
+    const periode = document.getElementById("periode").value;
+    document.getElementById("bloc-mois").style.display = periode === "mois" ? "" : "none";
+    document.getElementById("bloc-trimestre").style.display = periode === "trimestre" ? "" : "none";
+}
+document.querySelector("form[method=get]").addEventListener("submit", function () {
+    const periode = document.getElementById("periode").value;
+    const source = periode === "mois" ? "numero-mois" : (periode === "trimestre" ? "numero-trimestre" : null);
+    document.getElementById("numero").value = source ? document.getElementById(source).value : 1;
+});
+majNumero();
+
+function filtrerJournalRecup(source) {
+    document.querySelectorAll("#journal-recup tbody tr[data-source]").forEach(function (tr) {
+        tr.style.display = (!source || tr.dataset.source === source) ? "" : "none";
+    });
+}
+</script>
+{% endblock %}
