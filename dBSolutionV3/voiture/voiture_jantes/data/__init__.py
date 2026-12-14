@@ -22,6 +22,10 @@ from .origine_renault_m import JANTES as _RENAULT_M
 from .origine_renault_m2 import JANTES as _RENAULT_M2
 from .origine_manquants_3 import JANTES as _MANQUANTS_3
 from .origine_vw_m2 import JANTES as _VW_M2
+from .origine_vw_m3 import JANTES as _VW_M3
+from .origine_bmw_m import JANTES as _BMW_M_MANQ
+from .origine_bmw_m_manq import JANTES as _BMWM_MANQ
+from .origine_mercedes_m import JANTES as _MERCEDES_M
 from .origine_mini import JANTES as _MINI
 from .origine_peugeot import JANTES as _PEUGEOT
 from .origine_renault import JANTES as _RENAULT
@@ -48,4 +52,4 @@ from .origine_ford_us_3 import JANTES as _FORD_US_3
 from .origine_ford_us_4 import JANTES as _FORD_US_4
 from .origine_ford_us_5 import JANTES as _FORD_US_5
 
-JANTES_ORIGINE = _VAG + _VAG_2 + _VAG_3 + _VAG_4 + _VAG_5 + _VAG_6 + _AUDI + _AUDI_2 + _AUDI_3 + _AUDI_S + _AUDI_RS + _SKODA_M + _SKODA_M2 + _SEAT_M + _CUPRA + _PEUGEOT_M + _PEUGEOT_M2 + _CITROEN_M + _CITROEN_M2 + _RENAULT_M + _RENAULT_M2 + _MANQUANTS_3 + _VW_M2 + _MINI + _PEUGEOT + _RENAULT + _CITROEN + _BMW + _BMW_2 + _BMW_3 + _MERCEDES + _MERCEDES_2 + _MERCEDES_3 + _MERCEDES_4 + _MERCEDES_5 + _AMG + _AMG_2 + _AMG_3 + _FORD + _FORD_2 + _OPEL + _OPEL_2 + _OPEL_3 + _FORD_US + _FORD_US_2 + _FORD_US_3 + _FORD_US_4 + _FORD_US_5
+JANTES_ORIGINE = _VAG + _VAG_2 + _VAG_3 + _VAG_4 + _VAG_5 + _VAG_6 + _AUDI + _AUDI_2 + _AUDI_3 + _AUDI_S + _AUDI_RS + _SKODA_M + _SKODA_M2 + _SEAT_M + _CUPRA + _PEUGEOT_M + _PEUGEOT_M2 + _CITROEN_M + _CITROEN_M2 + _RENAULT_M + _RENAULT_M2 + _MANQUANTS_3 + _VW_M2 + _VW_M3 + _BMW_M_MANQ + _BMWM_MANQ + _MERCEDES_M + _MINI + _PEUGEOT + _RENAULT + _CITROEN + _BMW + _BMW_2 + _BMW_3 + _MERCEDES + _MERCEDES_2 + _MERCEDES_3 + _MERCEDES_4 + _MERCEDES_5 + _AMG + _AMG_2 + _AMG_3 + _FORD + _FORD_2 + _OPEL + _OPEL_2 + _OPEL_3 + _FORD_US + _FORD_US_2 + _FORD_US_3 + _FORD_US_4 + _FORD_US_5
