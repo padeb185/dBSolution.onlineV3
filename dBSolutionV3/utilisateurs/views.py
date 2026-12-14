@@ -820,6 +820,8 @@ def dashboard_admin(request):
         "tenant_en_ligne": tenant_en_ligne,
         "utilisateurs_actifs": utilisateurs_actifs,
         "total_admins": total_admins,
+        # Administration de l'application CarsCosts (tenant des particuliers) : facturation par les stores
+        "schema_particuliers": getattr(__import__("django.conf").conf.settings, "PARTICULIERS_SCHEMA", "particuliers"),
     }
     return render(request, "admin/dashboard_admin.html", context)
 

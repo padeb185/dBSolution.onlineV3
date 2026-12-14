@@ -106446,3 +106446,11 @@ msgstr "Pago eliminado: sus transacciones vuelven a «pago pendiente»."
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Tasas de comisión guardadas (aplicadas a las nuevas transacciones)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "Facturación de la app CarsCosts"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Suscripciones de particulares vendidas por App Store y Google Play: licencias, IVA, comisión de las tiendas, pagos e informes."

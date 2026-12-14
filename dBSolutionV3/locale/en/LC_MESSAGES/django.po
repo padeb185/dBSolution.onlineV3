@@ -105777,3 +105777,11 @@ msgstr "Payout deleted: its transactions are “payout expected” again."
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Commission rates saved (applied to new transactions)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "CarsCosts app billing"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Private users' subscriptions sold through the App Store and Google Play: licences, VAT, store commission, payouts and reports."

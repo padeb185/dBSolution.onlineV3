@@ -103777,3 +103777,11 @@ msgstr "Versement supprimé : ses transactions sont de nouveau « versement atte
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "Facturation de l'app CarsCosts"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."

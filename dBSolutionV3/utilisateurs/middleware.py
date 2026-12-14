@@ -195,6 +195,11 @@ class TenantUserAccessMiddleware:
         if tenant_requete.schema_name == "public":
             return self.get_response(request)
 
+        # Super admin : administration de l'application CarsCosts (tenant des particuliers)
+        from dBSolutionV3.middleware.tenant_required import acces_admin_particuliers
+        if acces_admin_particuliers(request):
+            return self.get_response(request)
+
         societe_utilisateur = getattr(
             request.user,
             "societe",

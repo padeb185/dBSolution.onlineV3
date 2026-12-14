@@ -91,6 +91,15 @@
             <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Facturation des licences' %}" style="width:60px; height:60px; margin-right:10px;">
         </a>
 
+        <a href="/tenant/{{ schema_particuliers }}/{{ LANGUAGE_CODE }}/particuliers/facturation/"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Facturation de l'app CarsCosts" %}</h2>
+                <p>{% trans "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports." %}</p>
+            </div>
+            <img src="{% static 'icons/app_facturation.svg' %}" alt="{% trans "Facturation de l'app CarsCosts" %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+
         <a href="{% url 'licence:contrat_admin' %}"
            class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
             <div>

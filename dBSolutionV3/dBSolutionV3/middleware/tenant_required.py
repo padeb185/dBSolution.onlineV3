@@ -26,6 +26,29 @@ def _vue_app_tenant(request, path):
     return any(config.name == a or a.startswith(config.name + ".apps.") for a in tenant_apps)
 
 
+def acces_admin_particuliers(request, path=None):
+    """
+    Super admin de la plateforme vers l'administration web de l'application CarsCosts (tenant des particuliers,
+    /tenant/<schéma particuliers>/<langue>/particuliers/…) : seule exception au cloisonnement par tenant, limitée
+    à ce schéma et à ces pages (comptes, abonnements, tarifs, facturation). Les vues vérifient elles-mêmes l'accès.
+    """
+    user = getattr(request, "user", None)
+    if not (user is not None and user.is_authenticated and user.is_superuser and user.is_staff):
+        return False
+    schema = getattr(getattr(request, "tenant", None), "schema_name", None)
+    if schema != getattr(settings, "PARTICULIERS_SCHEMA", "particuliers"):
+        return False
+    chemin = path if path is not None else (request.path_info or "/")
+    morceaux = [m for m in chemin.split("/") if m]
+    prefixe = getattr(settings, "TENANT_SUBFOLDER_PREFIX", "tenant").strip("/")
+    if morceaux[:1] == [prefixe]:               # /tenant/<schéma>/…
+        morceaux = morceaux[2:]
+    langues = {code for code, _nom in getattr(settings, "LANGUAGES", ())}
+    if morceaux and morceaux[0] in langues:     # /<langue>/…
+        morceaux = morceaux[1:]
+    return morceaux[:1] == ["particuliers"]
+
+
 class TenantRequiredMiddleware:
 
     EXCLUDED_PATH_PARTS = (
@@ -82,6 +105,10 @@ class TenantRequiredMiddleware:
                 if request.META.get("QUERY_STRING"):
                     cible += "?" + request.META["QUERY_STRING"]
                 return redirect(cible)
+            return self.get_response(request)
+
+        # Super admin : administration de l'application CarsCosts (tenant des particuliers)
+        if acces_admin_particuliers(request, path):
             return self.get_response(request)
 
         # Dans un tenant privé, utilisateur obligatoire

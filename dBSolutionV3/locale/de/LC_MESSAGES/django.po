@@ -106540,3 +106540,11 @@ msgstr "Auszahlung gelöscht: ihre Transaktionen sind wieder „Auszahlung erwar
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Provisionssätze gespeichert (für neue Transaktionen)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "Abrechnung der CarsCosts-App"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Über App Store und Google Play verkaufte Abonnements der Privatkunden: Lizenzen, USt., Store-Provision, Auszahlungen und Berichte."

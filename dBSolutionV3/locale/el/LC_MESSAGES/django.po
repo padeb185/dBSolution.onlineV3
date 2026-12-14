@@ -106502,3 +106502,11 @@ msgstr "Η πληρωμή διαγράφηκε: οι συναλλαγές επα
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Τα ποσοστά προμήθειας αποθηκεύτηκαν (για νέες συναλλαγές)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "Τιμολόγηση εφαρμογής CarsCosts"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Συνδρομές ιδιωτών μέσω App Store και Google Play: άδειες, ΦΠΑ, προμήθεια καταστημάτων, πληρωμές και αναφορές."

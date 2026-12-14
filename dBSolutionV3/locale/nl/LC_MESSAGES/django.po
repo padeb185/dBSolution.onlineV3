@@ -106465,3 +106465,11 @@ msgstr "Uitbetaling verwijderd: de transacties staan opnieuw op „uitbetaling v
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Commissietarieven opgeslagen (toegepast op nieuwe transacties)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "Facturatie van de CarsCosts-app"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Abonnementen van particulieren verkocht via de App Store en Google Play: licenties, btw, commissie van de stores, uitbetalingen en rapporten."

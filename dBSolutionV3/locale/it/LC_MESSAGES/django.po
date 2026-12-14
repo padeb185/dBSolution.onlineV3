@@ -106358,3 +106358,11 @@ msgstr "Versamento eliminato: le transazioni tornano «versamento atteso»."
 #: particulier/facturation
 msgid "Taux de commission enregistrés (appliqués aux nouvelles transactions)."
 msgstr "Commissioni salvate (applicate alle nuove transazioni)."
+
+#: theme/admin
+msgid "Facturation de l'app CarsCosts"
+msgstr "Fatturazione dell'app CarsCosts"
+
+#: theme/admin
+msgid "Abonnements des particuliers vendus par l'App Store et Google Play : licences, TVA, commission des stores, versements et rapports."
+msgstr "Abbonamenti dei privati venduti tramite App Store e Google Play: licenze, IVA, commissione degli store, versamenti e report."
