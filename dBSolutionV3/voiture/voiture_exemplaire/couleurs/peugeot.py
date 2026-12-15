@@ -16,7 +16,7 @@ unie. Teinte : classement CarsCosts d'après la désignation.
 from . import Cible, Couleur
 
 IT = "https://www.peugeot.it/content/dam/peugeot/italy/b2c/our-range/info-and-price-pdf/{}"
-FIN = {"U": "unie", "M": "metallisee", "S": "speciale"}
+FIN = {"U": "unie", "M": "metallisee", "S": "speciale", "N": "nacree"}
 
 # clé : (cibles, source, libellé, année, [(code, nom, teinte, finition, remarque)])
 LISTES = {
@@ -76,9 +76,59 @@ LISTES = {
 
 VERIF = {("2008", "M0DP"): "Nom de la teinte M0DP à confirmer sur le listino 2008."}
 
+# --- Extension 2000+ (décembre 2026) : tarifs officiels Peugeot France archivés sur peugeot.fr ---------------------
+_ITALIA = set(LISTES)
+_FR = "https://www.peugeot.fr/content/dam/peugeot/france/b2c/documentation/catalogues/{}"
+_CAT = "Finition déduite du code (M0… métallisée, M5… vernis coloré, M6… nacrée/spéciale) : le tarif ne la précise pas."
+LISTES.update({
+    "208_p21_1": ([Cible("208", "P21", "1")], _FR.format("2302/208.pdf"), "Tarif PEUGEOT 208 applicable au 01/02/2023 (Peugeot France)", 2023, [
+        ("M02T", "Jaune Faro", "jaune", "U", "Teinte gratuite, donnée « opaque » par le tarif malgré le préfixe M."),
+        ("M0F4", "Gris Artense", "gris", "M", ""), ("M0VL", "Gris Platinium", "gris", "M", "Versions thermiques seulement."),
+        ("M6SM", "Bleu Vertigo", "bleu", "S", "Électrique seulement en Like, Active et Style."),
+        ("M09V", "Noir Perla Nera", "noir", "M", "Pas avec le toit Black Diamond."),
+        ("M5VH", "Rouge Elixir", "rouge", "S", "Pas en Like."), ("P0WP", "Blanc Banquise", "blanc", "U", ""),
+    ]),
+    "2008_p24_1": ([Cible("2008", "P24", "1")], _FR.format("2301/2008.pdf"), "Tarif PEUGEOT 2008 applicable au 03/01/2023 (Peugeot France)", 2023, [
+        ("M02S", "Orange Fusion", "orange", "M", "Teinte gratuite."), ("M0F4", "Gris Artense", "gris", "M", "Pas sur les versions électriques."),
+        ("M0VL", "Gris Platinium", "gris", "M", ""), ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""),
+        ("M6SM", "Bleu Vertigo", "bleu", "S", ""), ("M09V", "Noir Perla Nera", "noir", "M", ""),
+        ("M5VH", "Rouge Elixir", "rouge", "S", ""),
+    ]),
+    "3008_p84_2": ([Cible("3008", "P84", "2")], _FR.format("2302/3008.pdf"), "Tarif PEUGEOT SUV 3008 applicable au 01/02/2023 (Peugeot France)", 2023, [
+        ("M0SY", "Bleu Célèbes", "bleu", "M", "Teinte gratuite."), ("M0F4", "Gris Artense", "gris", "M", ""),
+        ("M09V", "Noir Perla Nera", "noir", "M", "Pas avec le toit Black Diamond."), ("M0VL", "Gris Platinium", "gris", "M", ""),
+        ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""), ("M5F3", "Rouge Ultimate", "rouge", "S", ""),
+    ]),
+    "5008_p87_2": ([Cible("5008", "P87", "2")], _FR.format("2302/5008.pdf"), "Tarif PEUGEOT SUV 5008 applicable au 01/02/2023 (Peugeot France)", 2023, [
+        ("M0LG", "Metallic Copper", "bronze", "M", "Teinte gratuite."), ("M0F4", "Gris Artense", "gris", "M", ""),
+        ("M09V", "Noir Perla Nera", "noir", "M", "Pas avec le toit Black Diamond."), ("M0SY", "Bleu Célèbes", "bleu", "M", ""),
+        ("M0VL", "Gris Platinium", "gris", "M", ""), ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""),
+    ]),
+    "508_r8_1": ([Cible("508", "R8", "1")], _FR.format("2301/508.pdf"), "Tarif PEUGEOT 508 applicable au 03/01/2023 (Peugeot France)", 2023, [
+        ("M0KU", "Bleu Encre", "bleu_fonce", "M", "Teinte gratuite."), ("M0F4", "Gris Artense", "gris", "M", ""),
+        ("M0VL", "Gris Platinium", "gris", "M", ""), ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""),
+        ("M09V", "Noir Perla Nera", "noir", "M", ""), ("M5VH", "Rouge Elixir", "rouge", "S", "Vernis coloré."),
+    ]),
+    "508_r8_2": ([Cible("508", "R8", "2")], _FR.format("2306/CT_508.pdf"), "Tarif NOUVELLE PEUGEOT 508 applicable au 17/04/2023 (Peugeot France)", 2023, [
+        ("M0SU", "Blanc Okénite", "blanc", "M", ""), ("M0F4", "Gris Artense", "gris", "M", "Pas sur PSE."),
+        ("M01J", "Gris Titane", "gris", "M", "Pas sur PSE."), ("M0LD", "Gris Selenium", "gris_anthracite", "M", "Sans supplément sur PSE."),
+        ("M5VH", "Rouge Elixir", "rouge", "S", "Vernis coloré ; pas sur PSE."), ("M09V", "Noir Perla Nera", "noir", "M", ""),
+        ("M06L", "Bleu Eclipse", "bleu_fonce", "M", "Teinte gratuite hors PSE (alignement du tableau incertain)."),
+    ]),
+    "308_p5_1": ([Cible("308", "P5", "1")], _FR.format("2306/CT308.pdf"), "Tarif PEUGEOT 308 applicable au 06/06/2023 (Peugeot France)", 2023, [
+        ("M0M1", "Vert Olivine", "vert_olive", "M", "Teinte gratuite ; berline seulement."),
+        ("M0BK", "Bleu Avatar", "bleu", "M", "Teinte gratuite ; SW seulement."),
+        ("M09V", "Noir Perla Nera", "noir", "M", ""), ("M0F4", "Gris Artense", "gris", "M", ""),
+        ("M0LD", "Gris Sélénium", "gris_anthracite", "M", ""), ("M0SU", "Blanc Okénite", "blanc", "M", ""),
+        ("M5VH", "Rouge Elixir", "rouge", "S", ""), ("M6SM", "Bleu Vertigo", "bleu", "S", "Berline seulement."),
+    ]),
+})
+for _cle in ("208_p21_1", "2008_p24_1", "3008_p84_2", "5008_p87_2"):
+    LISTES[_cle] = LISTES[_cle][:4] + ([(c, n, t, f, " ".join(x for x in (r, _CAT) if x)) for c, n, t, f, r in LISTES[_cle][4]],)
+
 COULEURS = [
     Couleur("Peugeot", code, nom, teinte, FIN[f], cibles, src, annees=(annee, None),
-            remarques=" ".join(x for x in (f"{libelle} (Peugeot Italia).", rem) if x),
+            remarques=" ".join(x for x in (f"{libelle}{' (Peugeot Italia)' if cle in _ITALIA else ''}.", rem) if x),
             a_verifier=[v for v in (VERIF.get((cle, code)),) if v])
     for cle, (cibles, src, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, f, rem in lignes
 ]

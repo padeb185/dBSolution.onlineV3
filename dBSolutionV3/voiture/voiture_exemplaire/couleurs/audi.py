@@ -262,6 +262,60 @@ for _cle, _m, _mq, _g, _ph in (("q7", "SQ7", "Audi S", "4M", "2"), ("q5gu", "SQ5
     LISTES[_cle + "_s"] = (_mq, [Cible(_m, _g, _ph) if _ph else Cible(_m, _g)], _l[2], _l[3],
                            [r for r in _l[4] if r[0] not in _EXCL.get(_cle, set())])
 
+# --- Lot 4 (décembre 2026) : copies de listes de prix Audi Deutschland publiées par l'Audi Zentrum Ingolstadt
+# (audi-zentrum-ingolstadt.de/media/…). A7 4K : codes imprimés entre parenthèses. A1 GB, A4 B9 phase 2, Q2 GA
+# phase 1 : la liste imprime les codes dans une colonne séparée, sans les relier aux noms → noms seuls (code vide).
+_AZI = "https://www.audi-zentrum-ingolstadt.de/media/{}"
+_CP = " (copie publiée par l'Audi Zentrum Ingolstadt)"
+SRC.update({"a7": _AZI.format("preisliste_a7-sportback.pdf"), "a1gb": _AZI.format("preisliste_a1_2025.pdf"),
+            "a4b9": _AZI.format("preisliste_a4-limousine_a4-avant_a4-allroad-quattro.pdf"),
+            "q2ga1": _AZI.format("q2_2019-preisliste.pdf")})
+_NC = "Code non relié au nom dans la liste."
+LISTES.update({
+    "a7": ("Audi", [Cible("A7", "4K")], "Preisliste Audi A7 Sportback (Audi Deutschland)" + _CP, 2018, [
+        ("A2", "Brillantschwarz", "noir", "unie", ""), ("T9", "Ibisweiß", "blanc", "unie", ""),
+        ("F4", "Vesuvgrau Metallic", "gris_anthracite", "metallisee", ""), ("L5", "Florettsilber Metallic", "argent", "metallisee", ""),
+        ("2F", "Sohobraun Metallic", "marron", "metallisee", ""),
+        ("2L", "Taifungrau Metallic", "gris", "metallisee", "Pas avec le pack extérieur S line."),
+        ("2Y", "Gletscherweiß Metallic", "blanc", "metallisee", ""),
+        ("Y1", "Tangorot Metallic", "rouge", "metallisee", "Seulement avec le pack extérieur S line."),
+        ("5U", "Firmamentblau Metallic", "bleu_fonce", "metallisee", ""), ("N3", "Karatbeige Metallic", "beige", "metallisee", ""),
+        ("6Y", "Daytonagrau Perleffekt", "gris", "nacree", "Seulement avec le pack extérieur S line."),
+        ("7W", "Tritonblau Metallic", "bleu", "metallisee", "Pas avec le pack extérieur S line."),
+        ("0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+    ]),
+    "a1gb": ("Audi", [Cible("A1", "GB")], "Preisliste Audi A1 Sportback / A1 allstreet (Audi Deutschland)" + _CP, 2025, [
+        ("", "Cortinaweiß", "blanc", "unie", _NC + " Pas avec le dôme de toit contrasté."),
+        ("", "Gletscherweiß Metallic", "blanc", "metallisee", _NC), ("", "Tausilber Metallic", "argent", "metallisee", _NC),
+        ("", "Distriktgrün Metallic", "vert", "metallisee", _NC), ("", "Pfeilgrau Perleffekt", "gris", "nacree", _NC),
+        ("", "Mythosschwarz Metallic", "noir", "metallisee", _NC), ("", "Progressivrot Metallic", "rouge", "metallisee", _NC),
+        ("", "Navarrablau Metallic", "bleu", "metallisee", _NC),
+        ("", "Chronosgrau Metallic", "gris", "metallisee", _NC + " Seulement en S line."),
+    ]),
+    "a4b9": ("Audi", [Cible("A4", "B9", "2")], "Preisliste Audi A4 Limousine / Avant / allroad quattro (Audi Deutschland)" + _CP, 2024, [
+        ("", "Arkonaweiß", "blanc", "unie", _NC), ("", "Brillantschwarz", "noir", "unie", _NC + " Pas en S line."),
+        ("", "Navarrablau Metallic", "bleu", "metallisee", _NC), ("", "Gletscherweiß Metallic", "blanc", "metallisee", _NC),
+        ("", "Mythosschwarz Metallic", "noir", "metallisee", _NC), ("", "Distriktgrün Metallic", "vert", "metallisee", _NC),
+        ("", "Progressivrot Metallic", "rouge", "metallisee", _NC + " Pas sur l'allroad quattro."),
+        ("", "Florettsilber Metallic", "argent", "metallisee", _NC + " Pas en S line."),
+        ("", "Manhattangrau Metallic", "gris_anthracite", "metallisee", _NC + " Pas en S line."),
+        ("", "Chronosgrau Metallic", "gris", "metallisee", _NC + " S line et allroad quattro seulement."),
+        ("", "Ascariblau Metallic", "bleu", "metallisee", _NC + " S line seulement."),
+        ("", "Daytonagrau Perleffekt", "gris", "nacree", _NC + " S line seulement."),
+    ]),
+    "q2ga1": ("Audi", [Cible("Q2", "GA", "1")], "Preisliste Audi Q2 Modelljahr 2019 (Audi Deutschland)" + _CP, 2018, [
+        ("", "Brillantschwarz", "noir", "unie", "Code non imprimé. Pas avec le pack extérieur S line."),
+        ("", "Ibisweiß", "blanc", "unie", "Code non imprimé."), ("", "Vegasgelb", "jaune", "unie", "Code non imprimé."),
+        ("", "Quantumgrau", "gris", "unie", "Code non imprimé."), ("", "Korallenorange Metallic", "orange", "metallisee", "Code non imprimé."),
+        ("", "Nanograu Metallic", "gris", "metallisee", "Code non imprimé."), ("", "Florettsilber Metallic", "argent", "metallisee", "Code non imprimé."),
+        ("", "Gletscherweiß Metallic", "blanc", "metallisee", "Code non imprimé."), ("", "Mythosschwarz Metallic", "noir", "metallisee", "Code non imprimé."),
+        ("", "Tangorot Metallic", "rouge", "metallisee", "Code non imprimé."), ("", "Arablau Kristalleffekt", "bleu", "speciale", "Code non imprimé."),
+        ("", "Daytonagrau Perleffekt", "gris", "nacree", "Code non imprimé. Seulement avec le pack sport S line."),
+    ]),
+})
+SRC["a7_s"] = SRC["a7"]
+LISTES["a7_s"] = ("Audi S", [Cible("S7", "4K")], LISTES["a7"][2], 2018, [r for r in LISTES["a7"][4] if r[0] not in ("2L", "7W")])
+
 COULEURS = [
     Couleur(marque, code, nom, teinte, fin, cibles, SRC[cle], annees=(annee, None),
             remarques=" ".join(x for x in (f"{libelle} (Audi Suisse).", rem) if x))

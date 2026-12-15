@@ -16,7 +16,7 @@ Teinte : classement CarsCosts d'après la désignation.
 """
 from . import Cible, Couleur
 
-FIN = {"U": "unie", "M": "metallisee", "X": "mate"}
+FIN = {"U": "unie", "M": "metallisee", "X": "mate", "?": "non_precisee"}
 
 # clé : (cibles, source, libellé, année, [(code, nom, teinte, finition, remarque)])
 LISTES = {
@@ -98,6 +98,297 @@ LISTES = {
         ("9922", "Argento high-tech metallizzato", "argent", "M", ""),
     ]),
 }
+
+# --- Lot 2 (décembre 2026) : autres listini Mercedes-Benz Italia, copies publiées par le concessionnaire Motorsud -----
+_MS = "https://www.motorsud.com/upload/docs/cars/{}"
+_MSL = " (copie publiée par le concessionnaire Motorsud)"
+_PU = {"040": ("Nero", "noir"), "149": ("Bianco polare", "blanc"), "696": ("Nero notte", "noir")}
+LISTES.update({
+    "classe_e": ([Cible("Classe E", "W214")], _MS.format("4/listino-classe-e-berlina-6a019880322ba.pdf"),
+                 "Listino Classe E Berlina W214 in vigore dal 08/04/2026" + _MSL, 2026, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""),
+        ("188", "Verde silver", "vert", "M", ""), ("197", "Nero ossidiana", "noir", "M", ""),
+        ("595", "Blu nautico", "bleu_fonce", "M", ""), ("771", "Marrone velluto", "marron", "M", ""),
+        ("831", "Grigio grafite", "gris_anthracite", "M", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("659", "Bianco opalite magno MANUFAKTUR", "blanc", "X", "Versions AMG seulement."),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+        ("956", "Grigio alpi standard MANUFAKTUR", "gris", "U", ""),
+        ("993", "Rosso Patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "cle": ([Cible("CLE", "C236")], _MS.format("164/cle-coupe-68f898f068525.pdf"),
+            "Listino CLE in vigore dal 07/10/2025" + _MSL, 2025, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""), ("914", "Giallo sole", "jaune", "U", ""),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("831", "Grigio grafite", "gris_anthracite", "M", "Seulement avec DQ8."),
+        ("922", "Argento high-tech", "argent", "M", ""), ("970", "Blu spettrale", "bleu", "M", "Pas avec 104, 204, 207, 804."),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+        ("956", "Grigio alpi MANUFAKTUR", "gris", "U", "Seulement avec DQ8."),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+        ("818", "Grigio grafite magno MANUFAKTUR", "gris_anthracite", "X", "Seulement avec 524."),
+        ("593", "Blu spettrale magno MANUFAKTUR", "bleu", "X", "Pas avec 251, 804, 887."),
+    ]),
+    "glc": ([Cible("GLC", "X254")], _MS.format("28/listino-glc-suv-69e5d1db6eaed.pdf"),
+            "Listino GLC SUV X254 del 01/04/2026" + _MSL, 2026, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""),
+        ("188", "Verde silver", "vert", "M", ""), ("197", "Nero ossidiana", "noir", "M", ""),
+        ("831", "Grigio grafite", "gris_anthracite", "M", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("970", "Blu spettrale", "bleu", "M", "Pas avec 104, 194, 294, 297, 804."),
+        ("956", "Grigio alpi standard MANUFAKTUR", "gris", "U", ""),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", "Seulement avec 524."),
+        ("818", "Grigio grafite magno MANUFAKTUR", "gris_anthracite", "X", "Seulement avec 524."),
+        ("734", "Argento high-tech magno MANUFAKTUR", "argent", "X", ""),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", "Seulement avec 524 ; pas avec 104, 194, 294, 804."),
+    ]),
+    "classe_b": ([Cible("Classe B", "W247", "2")], _MS.format("7/classe-b-68f747ff600ea.pdf"),
+                 "Listino Classe B W247 in vigore dal 01/07/2025" + _MSL, 2025, [
+        ("149", "Bianco polare", "blanc", "U", ""), ("696", "Nero notte", "noir", "U", ""),
+        ("922", "Argento high-tech", "argent", "M", ""), ("191", "Nero cosmo", "noir", "M", ""),
+        ("787", "Grigio montagna", "gris", "M", ""), ("662", "Grigio Montagna magno MANUFAKTUR", "gris", "X", ""),
+        ("993", "Rosso patagonia MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "eqa": ([Cible("EQA", "H243", "2")], _MS.format("26/listino-eqa-69a96ada9c8de.pdf"),
+            "Listino EQA H243 del 15/01/2026" + _MSL, 2026, [
+        ("696", "Nero notte", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""),
+        ("787", "Grigio montagna", "gris", "M", ""), ("191", "Nero cosmo", "noir", "M", ""),
+        ("922", "Argento high-tech", "argent", "M", ""),
+        ("662", "Grigio montagna magno MANUFAKTUR", "gris", "X", "Seulement avec 524."),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "eqb": ([Cible("EQB", "X243", "2")], _MS.format("109/eqb-68f9e9a26715c.pdf"),
+            "Listino EQB X243 in vigore dal 01/07/2025" + _MSL, 2025, [
+        ("696", "Nero notte", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""),
+        ("787", "Grigio montagna", "gris", "M", ""), ("191", "Nero cosmo", "noir", "M", ""),
+        ("970", "Blu spettrale", "bleu", "M", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("662", "Grigio montagna magno MANUFAKTUR", "gris", "X", "Seulement avec 524."),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "eqe": ([Cible("EQE", "V295")], _MS.format("114/listino-eqe-69e5d0c82de75.pdf"),
+            "Listino EQE V295 del 08/04/2026" + _MSL, 2026, [
+        ("149", "Bianco polare", "blanc", "U", ""), ("040", "Nero", "noir", "U", ""),
+        ("922", "Argento high-tech", "argent", "M", ""), ("842", "Blu sodalite", "bleu", "M", ""),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("831", "Grigio grafite", "gris_anthracite", "M", ""),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+        ("818", "Grigio grafite magno MANUFAKTUR", "gris_anthracite", "X", ""),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+        ("956", "Grigio alpi standard MANUFAKTUR", "gris", "U", ""),
+        ("659", "Bianco opalite magno MANUFAKTUR", "blanc", "X", ""),
+    ]),
+    "eqs": ([Cible("EQS", "V297", "2")], _MS.format("84/eqs-68f884be83b69.pdf"),
+            "Listino EQS V297 in vigore dal 07/10/2025" + _MSL, 2025, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("346", "Nero onice", "noir", "M", ""),
+        ("595", "Blu nautico", "bleu_fonce", "M", ""), ("771", "Marrone velluto", "marron", "M", ""),
+        ("831", "Grigio grafite", "gris_anthracite", "M", ""), ("842", "Blu sodalite", "bleu", "M", ""),
+        ("922", "Argento high-tech", "argent", "M", ""), ("934", "Blu vintage MANUFAKTUR", "bleu", "U", ""),
+        ("677", "Oro kalahari magno MANUFAKTUR", "or", "X", ""),
+        ("660", "Rosso rubellite metallizzato MANUFAKTUR", "rouge_fonce", "M", ""),
+        ("385", "Blu costa azzurra metallizzato MANUFAKTUR", "bleu_clair", "M", ""),
+        ("190", "Grigio silicio MANUFAKTUR", "gris", "U", ""), ("056", "Nero notte magno MANUFAKTUR", "noir", "X", ""),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+        ("993", "Rosso patagonia MANUFAKTUR", "rouge", "M", ""), ("818", "Grigio grafite magno MANUFAKTUR", "gris_anthracite", "X", ""),
+    ]),
+    "gla": ([Cible("GLA", "H247", "2")], _MS.format("42/gla-68f9e3fecde30.pdf"),
+            "Listino GLA H247 in vigore dal 08/07/2025" + _MSL, 2025, [
+        ("149", "Bianco polare", "blanc", "U", ""), ("696", "Nero notte", "noir", "U", ""),
+        ("191", "Nero cosmo", "noir", "M", ""), ("787", "Grigio montagna", "gris", "M", ""),
+        ("922", "Argento high-tech", "argent", "M", ""), ("662", "Grigio montagna magno MANUFAKTUR", "gris", "X", ""),
+        ("956", "Grigio alpi MANUFAKTUR", "gris", "U", ""), ("993", "Rosso Patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "eqe_suv": ([Cible("EQE SUV", "X294")], _MS.format("159/eqe-suv-68f9dfbb5af01.pdf"),
+                "Listino EQE SUV X294 del 14/10/2025" + _MSL, 2025, [
+        ("149", "Bianco polare", "blanc", "U", ""), ("040", "Nero", "noir", "U", ""),
+        ("992", "Grigio selenite metallizzato", "gris", "M", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("771", "Marrone velluto", "marron", "M", ""),
+        ("842", "Blu sodalite", "bleu", "M", ""), ("956", "Grigio alpi MANUFAKTUR", "gris", "U", ""),
+        ("799", "Bianco diamante bright MANUFAKTUR", "blanc_nacre", "M", ""),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+    ]),
+    "eqs_suv": ([Cible("EQS SUV", "X296")], _MS.format("126/eqs-suv-68f9e5619e1b3.pdf"),
+                "Listino EQS SUV X296 del 14/10/2025" + _MSL, 2025, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("771", "Marrone velvet", "marron", "M", ""),
+        ("842", "Blu sodalite", "bleu", "M", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("992", "Grigio selenite", "gris", "M", ""), ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+        ("956", "Grigio alpi MANUFAKTUR", "gris", "U", ""), ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "gls": ([Cible("GLS", "X167", "3")], _MS.format("30/nuova-gls-x167-15102026-6ae1bc2b6b345.pdf"),
+            "Listino Nuova GLS X167 del 15/10/2026" + _MSL, 2026, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", ""), ("489", "Dark petrol", "bleu_fonce", "U", ""),
+        ("922", "Argento high-tech", "argent", "M", ""), ("197", "Nero ossidiana", "noir", "M", ""),
+        ("842", "Blu sodalite", "bleu", "M", ""), ("831", "Grigio grafite", "gris_anthracite", "M", ""),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+        ("190", "Grigio silicio MANUFAKTUR", "gris", "U", "Seulement avec 950."),
+        ("956", "Grigio alpi standard MANUFAKTUR", "gris", "U", ""),
+        ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M", ""),
+        ("385", "Blu costa azzurra metallizzato MANUFAKTUR", "bleu_clair", "M", "Seulement avec 950."),
+        ("032", "Blu mystic metallizzato MANUFAKTUR", "bleu", "M", "Seulement avec 950."),
+        ("886", "Ireland mid green metallic MANUFAKTUR", "vert", "M", ""),
+        ("659", "Bianco opalite magno MANUFAKTUR", "blanc", "X", ""),
+        ("734", "Argento high-tech magno MANUFAKTUR", "argent", "X", ""),
+    ]),
+    "glb_new": ([Cible("GLB", "MMA")], _MS.format("27/listino-nuova-glb-x248-14072026-14072026-6a59d72ebe414.pdf"),
+                "Listino Nuova GLB X248 del 14/07/2026" + _MSL, 2026, [
+        ("696", "Nero notte", "noir", "U", ""), ("341", "Aquamint standard", "turquoise", "U", ""),
+        ("149", "Bianco polare", "blanc", "U", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("809", "Blu limpido", "bleu_clair", "M", ""), ("191", "Nero cosmo", "noir", "M", ""),
+        ("957", "Nero cosmo magno MANUFAKTUR", "noir", "X", "Seulement avec P19."),
+        ("993", "Rosso patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+        ("956", "Grigio alpi standard MANUFAKTUR", "gris", "U", ""),
+    ]),
+    "classe_v": ([Cible("Classe V", "W447", "3")], _MS.format("56/classe-v-68f9ee114387b.pdf"),
+                 "Listino Nuova Classe V del 01/07/2025" + _MSL, 2025, [
+        ("9147", "Bianco Artico", "blanc", "U", "Teinte de base."),
+        ("5389", "Blu acciaio", "bleu", "?", ""), ("3589", "Rosso Giove", "rouge", "?", ""),
+        ("9197", "Nero ossidiana", "noir", "M", "Avec PS2 (AMG Line)."),
+        ("9922", "Argento hightech", "argent", "M", "Avec PS2 (AMG Line)."),
+        ("7831", "Grigio scuro grafite", "gris_anthracite", "M", "Avec PS2 (AMG Line)."),
+        ("5842", "Blu sodalite", "bleu", "M", "Avec PS2 (AMG Line)."),
+        ("1802", "Oro del Kalahari", "or", "?", "Avec PS2 (AMG Line)."),
+        ("7956", "Grigio alpino", "gris", "?", "Avec PS2 (AMG Line)."),
+        ("5934", "Blu vintage", "bleu", "?", ""),
+        ("3334", "Rosso giacinto", "rouge_fonce", "?", "Avec PS2 (AMG Line)."),
+    ]),
+})
+# Classe G (WN465, listino del 23/06/2026) : liste reprise sans la teinte bicolore 2FA
+_G = [("149", "Bianco polare", "blanc", "U"), ("040", "Nero", "noir", "U"), ("914", "Giallo sole", "jaune", "U"),
+      ("992", "Grigio selenite", "gris", "M"), ("989", "Verde smeraldo", "vert", "M"), ("896", "Blu brillante", "bleu", "M"),
+      ("859", "Argento mojave", "argent", "M"), ("197", "Nero ossidiana", "noir", "M"), ("775", "Argento iridio", "argent", "M"),
+      ("842", "Blu sodalite", "bleu", "M"), ("054", "Grigio Monza magno AMG", "gris", "X"), ("376", "Verde chiaro magno AMG", "vert_clair", "X"),
+      ("885", "Bianco opalite metallizzato MANUFAKTUR", "blanc", "M"), ("823", "Rosso giacinto magno MANUFAKTUR", "rouge_fonce", "X"),
+      ("271", "Marrone citrino magno MANUFAKTUR", "marron", "X"), ("996", "Rosso giacinto metallizzato MANUFAKTUR", "rouge_fonce", "M"),
+      ("255", "Verde oliva MANUFAKTUR metallizzato", "vert_olive", "M"), ("026", "Blu mare metallizzato MANUFAKTUR", "bleu", "M"),
+      ("660", "Rosso rubellite metallizzato MANUFAKTUR", "rouge_fonce", "M"), ("056", "Nero notte magno MANUFAKTUR", "noir", "X"),
+      ("051", "Platino magno MANUFAKTUR", "argent", "X"), ("795", "Grigio manganite metallizzato shape magno MANUFAKTUR", "gris_anthracite", "X"),
+      ("041", "Grafite metallizzato MANUFAKTUR", "gris_anthracite", "M"), ("464", "Sabbia del deserto MANUFAKTUR", "beige", "?"),
+      ("693", "Beige travertino metallizzato MANUFAKTUR", "beige", "M"), ("904", "Blu scuro MANUFAKTUR", "bleu_fonce", "?"),
+      ("162", "Blu mare del sud metallizzato MANUFAKTUR", "bleu", "M"), ("963", "Grigio indio metallizzato MANUFAKTUR", "gris", "M"),
+      ("164", "Verde oliva scuro magno MANUFAKTUR", "vert_olive", "X"), ("124", "Grigio classic MANUFAKTUR", "gris", "?"),
+      ("934", "Blu vintage MANUFAKTUR", "bleu", "?"), ("825", "Verde intenso MANUFAKTUR", "vert", "?"),
+      ("964", "Hyper blu magno MANUFAKTUR", "bleu", "X"), ("658", "Arancione rame magno MANUFAKTUR", "orange", "X"),
+      ("677", "Oro kalahari magno MANUFAKTUR", "or", "X"), ("659", "Bianco opalite magno MANUFAKTUR", "blanc", "X"),
+      ("644", "Blu brillante magno MANUFAKTUR", "bleu", "X"), ("739", "Verde oliva magno MANUFAKTUR", "vert_olive", "X"),
+      ("591", "Blu mari del sud magno MANUFAKTUR", "bleu", "X"), ("201", "Crema MANUFAKTUR", "creme", "?"),
+      ("470", "Colorado Beige MANUFAKTUR", "beige", "?"), ("880", "Verde Agave", "vert", "?")]
+LISTES["classe_g"] = ([Cible("Classe G", "W463A", "2")], _MS.format("31/listino-classe-g-wn465-23062026-23062026-6a59d7ea7318d.pdf"),
+                      "Listino Classe G (WN465) del 23/06/2026" + _MSL + " ; liste interrompue après le code 880 dans la copie", 2026,
+                      [(c, n, t, f, "") for c, n, t, f in _G])
+
+# --- Lot 3 : générations précédentes (listini officiels Mercedes-Benz Italia ; liste suisse via le concessionnaire Merbag) ---
+LISTES.update({
+    "classe_c_w206_1": ([Cible("Classe C", "W206", "1")], "https://media.mercedes-benz.it/download/1008697/c-4.pdf",
+                        "Listino Classe C Berlina W206 in vigore dal 30/03/2021 (Mercedes-Benz Italia)", 2021, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco Polare", "blanc", "U", ""),
+        ("890", "Blu cavansite metallizzato", "bleu_fonce", "M", ""), ("859", "Argento Mojave", "argent", "M", ""),
+        ("197", "Nero Ossidiana", "noir", "M", ""), ("992", "Grigio selenite metallizzato", "gris", "M", ""),
+        ("831", "Grigio grafite", "gris_anthracite", "M", ""), ("970", "Blu spettrale", "bleu", "M", ""),
+        ("922", "Argento high-tech", "argent", "M", ""), ("996", "Rosso giacinto metallizzato designo", "rouge_fonce", "M", ""),
+        ("885", "Bianco opalite bright designo", "blanc", "M", ""), ("297", "Grigio Selenite magno designo", "gris", "X", ""),
+    ]),
+    "cla_c118": ([Cible("CLA", "C118")], "https://media.mercedes-benz.it/download/1134993/listino-cla-coupe-c118-01102021-01022022.pdf",
+                 "Listino CLA Coupé C118 in vigore dal 01/10/2021, aggiornato al 01/02/2022 (Mercedes-Benz Italia)", 2021, [
+        ("914", "Giallo sole", "jaune", "U", ""), ("696", "Nero notte", "noir", "U", ""), ("149", "Bianco Polare", "blanc", "U", ""),
+        ("191", "Nero cosmo", "noir", "M", ""), ("667", "Blue Denim", "bleu", "M", ""), ("787", "Grigio montagna", "gris", "M", ""),
+        ("144", "Digital white", "blanc_nacre", "M", ""), ("817", "Rose' gold metallizzato", "or", "M", ""),
+        ("775", "Argento Iridio", "argent", "M", ""), ("662", "Grigio Montagna magno MANUFAKTUR", "gris", "X", ""),
+        ("993", "Rosso patagonia MANUFAKTUR", "rouge", "M", ""),
+    ]),
+    "classe_e_w213_2": ([Cible("Classe E", "W213", "2")], "https://www.merbag.ch/media/vuqddmwd/e-class-ws213-price-list-it.pdf",
+                        "Listino prezzi Mercedes-Benz Svizzera Classe E Berlina e Station Wagon al 01/02/2023 (copie publiée par le concessionnaire Merbag)", 2023, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", "De série."),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("831", "Grigio grafite", "gris_anthracite", "M", ""),
+        ("859", "Argento mojave", "argent", "M", ""), ("799", "Bianco diamante bright MANUFAKTUR", "blanc_nacre", "M", ""),
+        ("297", "Grigio selenite magno MANUFAKTUR", "gris", "X", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("992", "Grigio selenite", "gris", "M", ""), ("996", "Rosso giacinto metallizzato MANUFAKTUR", "rouge_fonce", "M", "Peut-être réservée à l'AMG E 63 (renvoi ambigu dans la liste)."),
+        ("595", "Nautico blu", "bleu_fonce", "M", ""), ("593", "Blu spettrale magno MANUFAKTUR", "bleu", "X", ""),
+    ]),
+})
+
+# --- Lot 4 : compactes et SUV, générations précédentes ---
+_COMPACT_1 = [("696", "Nero notte", "noir", "U", ""), ("149", "Bianco Polare", "blanc", "U", ""),
+              ("817", "Rose' gold metallizzato", "or", "M", ""), ("144", "Digital white", "blanc_nacre", "M", ""),
+              ("191", "Nero cosmo", "noir", "M", ""), ("787", "Grigio montagna", "gris", "M", ""),
+              ("775", "Argento Iridio", "argent", "M", "")]
+LISTES.update({
+    "gla_h247_1": ([Cible("GLA", "H247", "1")], "https://media.mercedes-benz.it/download/984327/gla-3.pdf",
+                   "Listino GLA H247 in vigore dal 20/10/2020 (Mercedes-Benz Italia)", 2020, _COMPACT_1 + [
+        ("667", "Blue Denim", "bleu", "M", ""), ("993", "Rosso patagonia designo", "rouge", "M", ""),
+        ("662", "Grigio Montagna magno designo", "gris", "X", ""),
+    ]),
+    "glb_x247_2": ([Cible("GLB", "X247", "2")], "https://media.mercedes-benz.it/download/ed08ccb8-6c45-463a-9f7f-723ef7e39571/listino-nuova-glb-x247-11052023-11052023.pdf",
+                   "Listino Nuova GLB X247 in vigore dal 11/05/2023 (Mercedes-Benz Italia)", 2023, _COMPACT_1 + [
+        ("993", "Rosso patagonia MANUFAKTUR", "rouge", "M", ""),
+        ("662", "Grigio Montagna magno MANUFAKTUR", "gris", "X", "Seulement avec 524."),
+    ]),
+    "glc_x253_2": ([Cible("GLC", "X253", "2")], "https://www.merbag.ch/media/1cvnqptu/xc253-glc-price-list-it_2022-03-25.pdf",
+                   "Listino prezzi Mercedes-Benz Svizzera GLC SUV e Coupé al 01/02/2022 (copie publiée par le concessionnaire Merbag)", 2022, [
+        ("040", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", "De série."),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("970", "Blu spettrale", "bleu", "M", ""),
+        ("831", "Grigio grafite", "gris_anthracite", "M", ""), ("992", "Grigio selenite", "gris", "M", ""),
+        ("297", "Grigio selenite magno designo", "gris", "X", "Seulement avec 524."),
+        ("799", "Bianco diamante bright designo", "blanc_nacre", "M", ""),
+        ("996", "Rosso giacinto metallizzato designo", "rouge_fonce", "M", ""),
+        ("890", "Blu cavansite", "bleu_fonce", "M", ""), ("859", "Argento mojave", "argent", "M", ""),
+        ("922", "Argento high-tech", "argent", "M", ""),
+    ]),
+    "classe_a_w177_1": ([Cible("Classe A", "W177", "1")], "https://www.merbag.ch/media/elwh25by/a-class-wv177-price-list-it_2022-03-11.pdf",
+                        "Listino prezzi Mercedes-Benz Svizzera Classe A Compatta e Berlina al 01/02/2022 (copie publiée par le concessionnaire Merbag)", 2022, [
+        ("696", "Nero", "noir", "U", ""), ("149", "Bianco polare", "blanc", "U", "De série."),
+        ("914", "Giallo solare", "jaune", "U", ""), ("191", "Nero cosmo", "noir", "M", ""),
+        ("144", "Bianco digitale", "blanc_nacre", "M", ""), ("667", "Blu denim", "bleu", "M", ""),
+        ("787", "Grigio mountain", "gris", "M", ""), ("662", "Grigio mountain magno MANUFAKTUR", "gris", "X", ""),
+        ("775", "Argento iridio", "argent", "M", ""), ("817", "Oro rosa", "or", "M", ""),
+        ("993", "Rosso Patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+    ]),
+})
+
+# --- Lot 5 : listes suisses 2022-2023 (copies publiées par le concessionnaire Merbag) ---
+_MB = "https://www.merbag.ch/media/{}"
+_MBL = " (copie publiée par le concessionnaire Merbag)"
+_COMPACT_CH = [("149", "Bianco polare", "blanc", "U", "De série."), ("696", "Nero", "noir", "U", ""),
+               ("667", "Blu denim", "bleu", "M", ""), ("775", "Argento iridio", "argent", "M", ""),
+               ("144", "Bianco digitale", "blanc_nacre", "M", ""), ("787", "Grigio mountain", "gris", "M", ""),
+               ("191", "Nero cosmo", "noir", "M", ""), ("817", "Oro rosé", "or", "M", ""),
+               ("993", "Rosso Patagonia metallizzato MANUFAKTUR", "rouge", "M", ""),
+               ("662", "Grigio mountain magno MANUFAKTUR", "gris", "X", "")]
+LISTES.update({
+    "gle_v167_1": ([Cible("GLE", "V167", "1")], _MB.format("caahfwzn/gle-suv-v167-price-list-it.pdf"),
+                   "Listino prezzi Mercedes-Benz Svizzera GLE SUV del 21/06/2022" + _MBL, 2022, [
+        ("040", "Nero", "noir", "U", ""), ("922", "Argento high-tech", "argent", "M", ""),
+        ("859", "Argento mojave", "argent", "M", ""), ("149", "Bianco polare", "blanc", "U", "De série."),
+        ("989", "Verde smeraldo", "vert", "M", ""), ("197", "Nero ossidiana", "noir", "M", ""),
+        ("992", "Grigio selenite", "gris", "M", ""), ("890", "Blu cavansite", "bleu_fonce", "M", ""),
+        ("799", "Bianco diamante bright designo", "blanc_nacre", "M", ""),
+        ("996", "Rosso giacinto metallizzato designo", "rouge_fonce", "M", ""),
+    ]),
+    "classe_b_w247_1": ([Cible("Classe B", "W247", "1")], _MB.format("ttunv101/b-class-w247-price-list-it.pdf"),
+                        "Listino prezzi Mercedes-Benz Svizzera Classe B al 20/04/2022" + _MBL, 2022, _COMPACT_CH),
+    "eqa_h243_1": ([Cible("EQA", "H243", "1")], _MB.format("ql1mu5wc/eqa-h243-price-list-it.pdf"),
+                   "Listino prezzi Mercedes-Benz Svizzera EQA in vigore dal 12/05/2022" + _MBL, 2022, _COMPACT_CH),
+    "eqb_x243_1": ([Cible("EQB", "X243", "1")], _MB.format("k00kar5c/eqb-x243-price-list-it.pdf"),
+                   "Listino prezzi Mercedes-Benz Svizzera EQB in vigore dal 10/05/2023" + _MBL, 2023, _COMPACT_CH),
+    "eqs_v297_1": ([Cible("EQS", "V297", "1")], _MB.format("gyunsfzt/eqs-v297-price-list-it.pdf"),
+                   "Listino prezzi Mercedes-Benz Svizzera EQS in vigore dal 05/10/2022" + _MBL, 2022, [
+        ("040", "Nero", "noir", "U", "Pas avec 519A/C35/P19/U66."), ("595", "Blu marino", "bleu_fonce", "M", "Pas avec 519A/C35/P19/U66."),
+        ("922", "Argento high-tech", "argent", "M", ""), ("149", "Bianco polare", "blanc", "U", "Pas avec 519A/C35/P19/U66."),
+        ("197", "Nero ossidiana", "noir", "M", ""), ("831", "Grigio grafite", "gris_anthracite", "M", "Pas avec 519A/C35/P19/U66."),
+        ("346", "Nero onice", "noir", "M", "Pas avec 519A/C35/P19/U66."), ("842", "Blu sodalite", "bleu", "M", ""),
+        ("996", "Rosso giacinto metallizzato MANUFAKTUR", "rouge_fonce", "M", "Pas avec 18R/519A/C35/P19/U66."),
+        ("799", "Bianco diamante bright MANUFAKTUR", "blanc_nacre", "M", ""),
+        ("297", "Grigio selenite magno MANUFAKTUR", "gris", "X", ""),
+    ]),
+})
+
+# --- Lot 6 : Classe C W205 phase 2 (Preisliste Mercedes-Benz Deutschland, copie publiée par le concessionnaire Süverkrüp) ---
+LISTES["classe_c_w205_2"] = ([Cible("Classe C", "W205", "2")],
+    "https://www.sueverkruep.de/mercedes-benz/wp-content/uploads/sites/2/2019/07/Mercedes-Benz-Preisliste-C-Klasse-Limousine-W205.pdf",
+    "Preisliste C-Klasse Limousine W205 gültig ab 09.01.2020 (copie publiée par le concessionnaire Süverkrüp)", 2020, [
+    ("040", "Schwarz", "noir", "U", ""), ("149", "Polarweiß", "blanc", "U", ""),
+    ("197", "Obsidianschwarz", "noir", "M", ""), ("775", "Iridiumsilber", "argent", "M", ""),
+    ("831", "Graphitgrau", "gris_anthracite", "M", ""), ("859", "Mojavesilber", "argent", "M", ""),
+    ("890", "Cavansitblau", "bleu_fonce", "M", ""), ("896", "Brillantblau", "bleu", "M", ""),
+    ("992", "Selenitgrau", "gris", "M", ""), ("799", "designo Diamantweiß bright", "blanc_nacre", "M", ""),
+    ("996", "designo Hyazinthrot metallic", "rouge_fonce", "M", ""),
+])
 
 COULEURS = [
     Couleur("Mercedes-Benz", code, nom, teinte, FIN[f], cibles, src, annees=(annee, None),

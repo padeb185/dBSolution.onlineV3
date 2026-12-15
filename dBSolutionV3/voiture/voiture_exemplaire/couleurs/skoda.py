@@ -103,6 +103,52 @@ LISTES = {
     ]),
 }
 
+# --- Lot 2 (décembre 2026) : générations précédentes, anciens Product Guides de Škoda Ireland ----------------------
+LISTES.update({
+    "octavia_nx1": ([Cible("Octavia", "NX", "1")], "https://skoda.ie/_doc/a9d2a8eb-8b15-43a2-bd8e-4eb286b78490",
+                    "Octavia Product Guide, juin 2023", 2020, [
+        ("K4K4", "Energy Blue", "bleu", "S", "Pas en RS."), ("9P9P", "Candy White", "blanc", "S", ""),
+        ("I3I3", "Mamba Green", "vert_clair", "S", "RS et Sportline seulement."),
+        ("1Z1Z", "Black Magic", "noir", "M", ""), ("2Y2Y", "Moon White", "blanc", "M", ""),
+        ("0F0F", "Lava Blue", "bleu", "M", "Pas en RS."), ("8X8X", "Race Blue", "bleu", "M", ""),
+        ("5X5X", "Graphite Grey", "gris_anthracite", "M", ""), ("8E8E", "Brilliant Silver", "argent", "M", ""),
+        ("K1K1", "Velvet Red", "rouge", "E", ""), ("2X2X", "Phoenix Orange", "orange", "E", ""),
+    ]),
+    "kodiaq_ns2": ([Cible("Kodiaq", "NS", "2")], IE.format("2a1a16b3-8ab3-42c8-b4b7-2237abbc4707"),
+                   "Kodiaq Product Guide, avril 2023", 2021, [
+        ("K4K4", "Energy Blue", "bleu", "S", "Pas en Sportline."), ("M3M3", "Steel Grey", "gris", "S", ""),
+        ("2Y2Y", "Moon White", "blanc", "M", ""), ("8E8E", "Brilliant Silver", "argent", "M", ""),
+        ("0F0F", "Lava Blue", "bleu", "M", ""), ("1Z1Z", "Black Magic", "noir", "M", ""),
+        ("8X8X", "Race Blue", "bleu", "M", ""), ("5X5X", "Graphite Grey", "gris_anthracite", "M", ""),
+        ("K1K1", "Velvet Red", "rouge", "E", ""),
+    ]),
+    "superb_3v2": ([Cible("Superb", "3V", "2")], IE.format("837b2f51-f0da-432c-9be4-e893a1e424ed"),
+                   "Superb Product Guide, mars 2022", 2019, [
+        ("K4K4", "Energy Blue", "bleu", "S", "Pas en Sportline."), ("M3M3", "Steel Grey", "gris", "S", "Sportline seulement."),
+        ("0F0F", "Lava Blue", "bleu", "M", ""), ("8E8E", "Brilliant Silver", "argent", "M", ""),
+        ("2Y2Y", "Moon White", "blanc", "M", ""), ("8X8X", "Race Blue", "bleu", "M", ""),
+        ("5X5X", "Graphite Grey", "gris_anthracite", "M", ""), ("1Z1Z", "Black Magic", "noir", "M", ""),
+        ("K1K1", "Velvet Red", "rouge", "E", ""),
+    ]),
+    "enyaq_1": ([Cible("Enyaq", "MEB", "1")], IE.format("32ed18ce-c227-40d1-884a-94d5ccd637d7"),
+                "Enyaq Product Guide, octobre 2023", 2020, [
+        ("K4K4", "Energy Blue", "bleu", "S", ""), ("2Y2Y", "Moon White", "blanc", "M", ""),
+        ("8E8E", "Brilliant Silver", "argent", "M", ""), ("1Z1Z", "Black Magic", "noir", "M", ""),
+        ("5X5X", "Graphite Grey", "gris_anthracite", "M", ""), ("K1K1", "Velvet Red", "rouge", "E", ""),
+        ("2X2X", "Phoenix Orange", "orange", "E", ""), ("I3I3", "Mamba Green", "vert_clair", "S", "RS seulement."),
+        ("H6H6", "Artic Silver", "argent", "M", "Imprimé « Artic »."), ("8X8X", "Race Blue", "bleu", "M", ""),
+    ]),
+})
+
+LISTES["kamiq_nw4_1"] = ([Cible("Kamiq", "NW4", "1")], IE.format("3674cab9-700f-485a-b409-9812accc99ad"),
+                         "Kamiq Product Guide, novembre 2022", 2019, [
+    ("K4K4", "Energy Blue", "bleu", "S", ""), ("9P9P", "Candy White", "blanc", "S", ""),
+    ("1Z1Z", "Black Magic", "noir", "M", ""), ("K1K1", "Velvet Red", "rouge", "E", ""),
+    ("2Y2Y", "Moon White", "blanc", "M", ""), ("5X5X", "Graphite Grey", "gris_anthracite", "M", ""),
+    ("8X8X", "Race Blue", "bleu", "M", ""), ("8E8E", "Brilliant Silver", "argent", "M", ""),
+    ("2X2X", "Phoenix Orange", "orange", "E", ""),
+])
+
 COULEURS = [
     Couleur("Skoda", code, nom, teinte, FIN[f], cibles, src, annees=(annee, None),
             remarques=f"{libelle} (Škoda Ireland). {'Couleur « Exclusive ». ' if f == 'E' else ''}{rem}".strip())
