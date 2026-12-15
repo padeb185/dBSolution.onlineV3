@@ -14,6 +14,7 @@ Motorisations : table « nom de variante → (famille, ch, Nm) » qui
     code = "<famille>-<ch>ch".
 Une clé "nom@ERE" prime pour les générations rattachées à cette ère (ex. EA111 vs EA211).
 """
+from voiture.voiture_moteur.data.cotes_anciens import cylindree_exacte
 
 
 def _annee_mois(valeur):
@@ -105,7 +106,7 @@ class Motorisations:
             f = self.familles[fam]
             res.setdefault(motoriste, []).append({
                 "code_moteur": f"{fam}-{ch}ch", "type_moteur": f["t"], "carburant": f["c"],
-                "cylindree_l": f["l"], "distribution": f["d"], "nombre_cylindres": f["n"],
+                "cylindree_l": cylindree_exacte(motoriste, fam) or f["l"], "distribution": f["d"], "nombre_cylindres": f["n"],
                 "architecture": f["a"], "puissance_ch": ch, "puissance_tr_min": f["rpm"],
                 "couple_nm": nm, "couple_tr_min": f["nmrpm"], "qualite_huile": f["h"],
                 "quantite_huile_l": f["q"], "intervalle_km_entretien": f["km"],

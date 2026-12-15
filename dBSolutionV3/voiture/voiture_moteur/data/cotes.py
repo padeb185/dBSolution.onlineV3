@@ -1890,6 +1890,9 @@ R = [
     ({"geely", "lynk & co", "lynk&co", "proton"}, r"GEELY-1\.5T-P?HEV", "ESS", 3, 82.0, 94.6, "Geely JLH-3G15TD 1.5 turbo"),
     ({"chery", "omoda", "jaecoo", "exeed"}, r"1\.6TGDI|F4J16", "ESS", 4, 77.0, 85.8, "Chery SQRF4J16 1.6 TGDI"),
 ]
+# Série 13 : moteurs anciens ajoutés en décembre 2026 (cotes_anciens.py)
+from .cotes_anciens import REGLES_ANCIENS  # noqa: E402
+R += REGLES_ANCIENS
 REGLES = [(groupe, re.compile(motif), carb, cyl, d, c, famille) for groupe, motif, carb, cyl, d, c, famille in R]
 
 COTES = {

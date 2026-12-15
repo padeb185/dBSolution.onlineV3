@@ -265,6 +265,8 @@ MODULES = [
     "japonaises_classiques",
     "mitsubishi_daihatsu_classiques",
     "est_classiques",
+    "chrysler_dodge_classiques",
+    "ford_usa_classiques",
     "lancia_ancetres",
     "renault_ancetres",
     "renault_anciennes",
