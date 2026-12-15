@@ -135,10 +135,12 @@ class _VtcEcranState extends State<VtcEcran> {
                   value: _annee,
                   items: [for (final a in annees) DropdownMenuItem(value: a, child: Text('$a'))],
                   onChanged: (a) {
-                    if (a != null) setState(() {
-                      _annee = a;
-                      _charger();
-                    });
+                    if (a != null) {
+                      setState(() {
+                        _annee = a;
+                        _charger();
+                      });
+                    }
                   },
                 ),
               ]),

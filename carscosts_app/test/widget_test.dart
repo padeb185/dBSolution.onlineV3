@@ -14,7 +14,7 @@ Widget _avecSession(Widget enfant, Session session) => MultiProvider(
         ChangeNotifierProvider<Langue>.value(value: session.langue),
         ChangeNotifierProvider<Session>.value(value: session),
         // Racine lit aussi la biométrie (déverrouillage Face ID / empreinte)
-        ChangeNotifierProvider<Biometrie>(create: (_) => Biometrie()),
+        ChangeNotifierProvider<Biometrie>(create: (_) => Biometrie(session.api)),
       ],
       child: enfant,
     );

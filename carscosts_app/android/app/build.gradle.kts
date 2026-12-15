@@ -19,7 +19,8 @@ android {
         applicationId = "com.carscosts.carscosts_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // 23 au minimum : coffre biométrique (biometric_storage)
+        minSdk = maxOf(23, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
@@ -46,4 +47,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Thème AppCompat requis par l'invite biométrique (biometric_storage)
+    implementation("androidx.appcompat:appcompat:1.7.0")
 }

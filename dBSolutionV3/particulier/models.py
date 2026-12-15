@@ -589,6 +589,38 @@ class AppareilNotification(models.Model):
         return f"{self.utilisateur_id} – {self.plateforme}"
 
 
+class SessionAppareil(models.Model):
+    """Connexion de l'application sur un appareil : jeton d'accès court + jeton de renouvellement tournant.
+
+    Seules les empreintes SHA-256 des jetons sont enregistrées. La session est invalide si elle est révoquée,
+    expirée, ou si le mot de passe du compte a changé depuis sa création (empreinte_mdp).
+    """
+    utilisateur = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                    related_name="sessions_appareil")
+    appareil_id = models.CharField(_("Identifiant de l'appareil"), max_length=64, db_index=True)
+    nom = models.CharField(_("Appareil"), max_length=100, blank=True)
+    plateforme = models.CharField(_("Plateforme"), max_length=10, blank=True)
+    empreinte_acces = models.CharField(max_length=64, unique=True)
+    acces_expire = models.DateTimeField()
+    empreinte_renouvellement = models.CharField(max_length=64, unique=True)
+    renouvellement_precedent = models.CharField(max_length=64, blank=True, db_index=True)
+    renouvellement_expire = models.DateTimeField()
+    empreinte_mdp = models.CharField(max_length=64)
+    ip = models.GenericIPAddressField(_("Adresse IP"), null=True, blank=True)
+    cree_le = models.DateTimeField(_("Connecté le"), auto_now_add=True)
+    derniere_activite = models.DateTimeField(_("Dernière activité"), auto_now_add=True)
+    revoque_le = models.DateTimeField(_("Déconnecté le"), null=True, blank=True)
+    motif_revocation = models.CharField(_("Motif"), max_length=30, blank=True)
+
+    class Meta:
+        verbose_name = _("Appareil connecté")
+        verbose_name_plural = _("Appareils connectés")
+        ordering = ["-derniere_activite"]
+
+    def __str__(self):
+        return f"{self.utilisateur_id} – {self.nom or self.plateforme}"
+
+
 class UniteDistance(models.TextChoices):
     KM = "km", _("Kilomètres")
     MI = "mi", _("Miles")

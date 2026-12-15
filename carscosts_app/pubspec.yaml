@@ -18,6 +18,8 @@ dependencies:
   provider: ^6.1.2
   flutter_secure_storage: ^9.2.2
   local_auth: ^2.3.0
+  # Jeton de renouvellement protégé par Face ID / Touch ID / empreinte (Keychain, Keystore)
+  biometric_storage: ^5.0.1
   image_picker: ^1.1.2
   file_picker: ^8.1.2
   mobile_scanner: ^7.0.0

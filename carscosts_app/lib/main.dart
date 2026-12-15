@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -18,7 +20,8 @@ Future<void> main() async {
   final langue = Langue();
   await langue.charger();
   final api = ApiClient();
-  final biometrie = Biometrie();
+  await api.charger();
+  final biometrie = Biometrie(api);
   await biometrie.charger();
   final session = Session(api, langue)..biometrie = biometrie;
   final abonnement = Abonnement(api)..demarrer();
@@ -71,7 +74,7 @@ class CarsCostsApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       // Paquets qui importent encore package:flutter/material.dart (fl_chart, flutter_map…) : thème et
       // traductions transmis à leurs widgets
-      builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
+      builder: (context, child) => MaterialUiCompatibilityBridge(child: CacheApercu(child: child!)),
       home: const Racine(),
     );
   }
@@ -143,5 +146,55 @@ class _RacineState extends State<Racine> with WidgetsBindingObserver {
       });
     }
     return const AccueilEcran();
+  }
+}
+
+
+/// Aperçu masqué dans le sélecteur d'applications (iPhone, Android) : au-dessus de tous les écrans et
+/// dialogues, dès que l'application n'est plus au premier plan.
+class CacheApercu extends StatefulWidget {
+  const CacheApercu({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<CacheApercu> createState() => _CacheApercuState();
+}
+
+class _CacheApercuState extends State<CacheApercu> with WidgetsBindingObserver {
+  static final bool _mobile = Platform.isIOS || Platform.isAndroid;
+  bool _cache = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_mobile) WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    if (_mobile) WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState etat) {
+    final cacher = etat != AppLifecycleState.resumed;
+    if (cacher != _cache) setState(() => _cache = cacher);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_cache) return widget.child;
+    final theme = Theme.of(context);
+    return Stack(children: [
+      widget.child,
+      Positioned.fill(
+        child: ColoredBox(
+          color: theme.colorScheme.surface,
+          child: Center(child: Icon(Icons.directions_car_filled, size: 72, color: theme.colorScheme.primary)),
+        ),
+      ),
+    ]);
   }
 }

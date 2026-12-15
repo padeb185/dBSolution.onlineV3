@@ -1,13 +1,14 @@
 """
-Socle de l'API particuliers : jeton (DRF TokenAuthentication), schéma du tenant partagé
+Socle de l'API particuliers : session par appareil (securite.AuthentificationAppareil), schéma du tenant partagé
 « particuliers », permission « particulier » et filtrage par propriétaire.
 """
 from django.conf import settings
 from django.http import FileResponse, Http404
 from django_tenants.utils import schema_context
 from rest_framework import permissions
-from rest_framework.authentication import TokenAuthentication
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+
+from ..securite import AuthentificationAppareil
 
 ROLE_PARTICULIER = "particulier"
 
@@ -33,13 +34,18 @@ class LimiteConnexion(AnonRateThrottle):
     rate = "20/min"
 
 
+class LimiteRenouvellement(AnonRateThrottle):
+    scope = "renouvellement"
+    rate = "60/min"
+
+
 class LimiteUtilisateur(UserRateThrottle):
     rate = "600/min"
 
 
 class SchemaParticuliersMixin:
     """Toute la requête s'exécute dans le schéma du tenant des particuliers."""
-    authentication_classes = [TokenAuthentication]
+    authentication_classes = [AuthentificationAppareil]
     permission_classes = [EstParticulier]
     throttle_classes = [LimiteUtilisateur]
 

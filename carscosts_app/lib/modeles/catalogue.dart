@@ -109,8 +109,23 @@ class Catalogue {
   }
 
   /// Tri alphabétique sans tenir compte des majuscules ni des accents
+  /// Ordre naturel : les nombres sont comparés par leur valeur (208, 308, 2008, 3008 ; Golf 7 avant Golf 8).
   static List<String> _alpha(Iterable<String> noms) =>
-      noms.toList()..sort((a, b) => normaliserRecherche(a).compareTo(normaliserRecherche(b)));
+      noms.toList()..sort((a, b) => _comparerNaturel(normaliserRecherche(a), normaliserRecherche(b)));
+
+  static final RegExp _morceaux = RegExp(r'\d+|\D+');
+
+  static int _comparerNaturel(String a, String b) {
+    final ma = _morceaux.allMatches(a).map((m) => m[0]!).toList();
+    final mb = _morceaux.allMatches(b).map((m) => m[0]!).toList();
+    for (var i = 0; i < ma.length && i < mb.length; i++) {
+      final na = int.tryParse(ma[i]);
+      final nb = int.tryParse(mb[i]);
+      final c = na != null && nb != null ? na.compareTo(nb) : ma[i].compareTo(mb[i]);
+      if (c != 0) return c;
+    }
+    return ma.length != mb.length ? ma.length.compareTo(mb.length) : a.compareTo(b);
+  }
 
   static List<String> suggestionsMarques(String saisie) =>
       _alpha([for (final m in marques.keys) if (correspond(m, saisie)) m]);

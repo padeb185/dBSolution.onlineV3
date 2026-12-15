@@ -6,12 +6,18 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
 
 import '../l10n/langue.dart';
+import 'api_client.dart';
+import 'coffre.dart';
 
-/// Déverrouillage biométrique (Face ID / Touch ID sur iPhone et Mac, empreinte ou visage sur Android,
-/// Windows Hello) : proposé après une connexion par mot de passe. Durée de bail : l'application reste
-/// déverrouillée [delaiVerrou] après sa mise en arrière-plan ou sa fermeture ; au-delà, elle demande la
-/// biométrie (au retour ou à la réouverture). Le jeton de session reste dans le stockage sécurisé.
+/// Déverrouillage biométrique (Face ID / Touch ID sur iPhone et Mac, empreinte ou visage sur Android) :
+/// proposé après une connexion par mot de passe. Activé, le jeton de renouvellement de la session est gardé
+/// dans le coffre biométrique : sans Face ID / empreinte, l'application ne peut plus obtenir de jeton.
+/// Durée de bail : l'application reste déverrouillée [delaiVerrou] après sa mise en arrière-plan ; au-delà,
+/// et à chaque réouverture, elle redemande la biométrie.
 class Biometrie extends ChangeNotifier {
+  Biometrie(this.api);
+
+  final ApiClient api;
   final LocalAuthentication _auth = LocalAuthentication();
   static const FlutterSecureStorage _stockage = FlutterSecureStorage();
   static const _cleActive = 'biometrie_active';
@@ -45,7 +51,7 @@ class Biometrie extends ChangeNotifier {
     try {
       disponible = await _auth.isDeviceSupported() && await _auth.canCheckBiometrics;
       if (disponible) _types = await _auth.getAvailableBiometrics();
-      disponible = disponible && _types.isNotEmpty;
+      disponible = disponible && _types.isNotEmpty && await CoffreBiometrique.disponible();
     } catch (_) {
       disponible = false;
     }
@@ -65,24 +71,31 @@ class Biometrie extends ChangeNotifier {
     try {
       return await _auth.authenticate(
         localizedReason: t('Déverrouillez CarsCosts'),
-        // Échec répété de la biométrie : le code de l'appareil reste possible
-        options: const AuthenticationOptions(biometricOnly: false, stickyAuth: true),
+        // Biométrie seulement (le coffre exige la biométrie forte) ; en cas d'échec : mot de passe
+        options: const AuthenticationOptions(biometricOnly: true, stickyAuth: true),
       );
     } on PlatformException {
       return false;
     }
   }
 
+  /// Appelé après un déverrouillage réussi (rechargement du profil).
+  VoidCallback? apresDeverrouillage;
+
   Future<void> deverrouiller() async {
-    if (await authentifier()) {
+    final ok = api.renouvellementProtege ? await api.deverrouiller() : await authentifier();
+    if (ok) {
       verrouille = false;
       notifyListeners();
+      apresDeverrouillage?.call();
     }
   }
 
-  /// Activation (après une vérification biométrique) ou désactivation.
+  /// Activation (après une vérification biométrique) ou désactivation : le jeton de renouvellement entre dans
+  /// le coffre biométrique ou en sort.
   Future<bool> activer(bool valeur) async {
     if (valeur && !await authentifier()) return false;
+    if (!await api.proteger(valeur)) return false;
     active = valeur;
     proposee = true;
     await _stockage.write(key: _cleActive, value: valeur ? '1' : '0');
@@ -96,8 +109,10 @@ class Biometrie extends ChangeNotifier {
     await _stockage.write(key: _cleProposee, value: '1');
   }
 
-  /// Ouverture de l'application avec une session enregistrée : verrouillée si fermée depuis plus de [delaiVerrou]
-  void auDemarrage(bool connecte) => verrouille = connecte && active && _bailExpire(_quitteeLe);
+  /// Ouverture de l'application avec une session enregistrée : toujours verrouillée si le jeton est dans le
+  /// coffre biométrique (aucun jeton utilisable en mémoire), sinon si fermée depuis plus de [delaiVerrou].
+  void auDemarrage(bool connecte) =>
+      verrouille = connecte && (api.renouvellementProtege || (active && _bailExpire(_quitteeLe)));
 
   /// Arrière-plan ou fermeture : début du bail (enregistré pour une réouverture après fermeture).
   /// Si l'application était verrouillée, le bail ne redémarre pas.
@@ -112,7 +127,7 @@ class Biometrie extends ChangeNotifier {
   void premierPlan(bool connecte) {
     final depuis = _arrierePlanDepuis;
     _arrierePlanDepuis = null;
-    if (connecte && active && depuis != null && _bailExpire(depuis)) {
+    if (connecte && (active || api.renouvellementProtege) && depuis != null && _bailExpire(depuis)) {
       verrouille = true;
       notifyListeners();
     }

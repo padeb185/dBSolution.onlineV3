@@ -13,24 +13,41 @@ from rest_framework.permissions import SAFE_METHODS, AllowAny, BasePermission
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .. import abonnements, calculs
+from .. import abonnements, calculs, securite
 from ..comptes import supprimer_compte
 from ..models import Depense, LocationParticulier, RevenuVTC, Document, Entretien, MaintenanceParticulier, Plein, TrainPneus, Rappel, ReleveKilometrique, Vehicule
 from . import serializers as S
-from .base import (ROLE_PARTICULIER, EstParticulier, LimiteConnexion, SchemaParticuliersMixin,
+from .base import (ROLE_PARTICULIER, EstParticulier, LimiteConnexion, LimiteRenouvellement, SchemaParticuliersMixin,
                    schema_particuliers, servir_fichier)
 
 
 # ==================================================================
 # COMPTES
 # ==================================================================
-def _reponse_connexion(user, statut=status.HTTP_200_OK):
+def _reponse_connexion(user, request=None, statut=status.HTTP_200_OK):
+    """Connexion réussie. Avec « appareil » dans la requête : session par appareil (jetons d'accès et de
+    renouvellement). Sans (versions précédentes de l'application) : ancien jeton permanent, si encore autorisé."""
+    from django.conf import settings
     from .base import noter_activite
     noter_activite(user)
-    token, _c = Token.objects.get_or_create(user=user)
+    appareil = securite.lire_appareil(request.data) if request is not None else None
     with schema_context(schema_particuliers()):     # préférences (langue) : schéma des particuliers
         utilisateur = S.UtilisateurSerializer(user).data
+    if appareil is not None:
+        return Response({**securite.creer_session(user, appareil, request), "utilisateur": utilisateur}, status=statut)
+    if not getattr(settings, "PARTICULIERS_JETONS_ANCIENS", True):
+        return Response({"detail": _("Mettez l'application à jour pour vous connecter.")},
+                        status=status.HTTP_426_UPGRADE_REQUIRED)
+    token, _c = Token.objects.get_or_create(user=user)
     return Response({"token": token.key, "utilisateur": utilisateur}, status=statut)
+
+
+def _bloque(email):
+    secondes = securite.attente(email)
+    if not secondes:
+        return None
+    return Response({"detail": _("Trop de tentatives : réessayez dans %(n)d s.") % {"n": secondes}, "attente": secondes},
+                    status=status.HTTP_429_TOO_MANY_REQUESTS, headers={"Retry-After": str(secondes)})
 
 
 class InscriptionView(APIView):
@@ -63,10 +80,12 @@ class InscriptionView(APIView):
                         utilisateur=user, langue=d.get("langue") or "fr", pays_defaut=pays,
                         unite_distance=d.get("unite_distance") or distance, unite_volume=d.get("unite_volume") or volume,
                         systeme_mesure=d.get("systeme_mesure") or systeme_par_defaut(pays))
-            return _reponse_connexion(user, status.HTTP_201_CREATED)
+            return _reponse_connexion(user, request, status.HTTP_201_CREATED)
 
 
 class ConnexionView(APIView):
+    """Email + mot de passe (+ « appareil »). Sur un appareil jamais utilisé par le compte : 202 et un code
+    envoyé par e-mail, à confirmer sur auth/verifier/. Blocage progressif du compte après des échecs."""
     authentication_classes = []
     permission_classes = [AllowAny]
     throttle_classes = [LimiteConnexion]
@@ -75,21 +94,106 @@ class ConnexionView(APIView):
         from utilisateurs.models import Utilisateur
         email = (request.data.get("email") or "").strip().lower()
         password = request.data.get("password") or ""
+        bloque = _bloque(email)
+        if bloque:
+            return bloque
         erreur = Response({"detail": _("Email ou mot de passe incorrect.")}, status=status.HTTP_400_BAD_REQUEST)
         with schema_context(get_public_schema_name()):
             user = Utilisateur.objects.filter(email__iexact=email).select_related("societe").first()
             if user is None or not user.is_active or not user.check_password(password):
-                return erreur
+                securite.noter_echec(email, user if user is not None and user.is_active else None)
+                return _bloque(email) or erreur
+            securite.effacer_echecs(email)
             if user.role != ROLE_PARTICULIER:
                 return Response({"detail": _("Ce compte est un compte professionnel : connectez-vous sur le site web.")},
                                 status=status.HTTP_403_FORBIDDEN)
-            return _reponse_connexion(user)
+            appareil = securite.lire_appareil(request.data)
+            if appareil is not None and securite.verification_requise(user, appareil):
+                defi = securite.lancer_verification(user, appareil, request)
+                return Response({"verification": defi, "email": securite.masquer_email(user.email),
+                                 "detail": _("Nouvel appareil : un code vous a été envoyé par e-mail.")},
+                                status=status.HTTP_202_ACCEPTED)
+            return _reponse_connexion(user, request)
+
+
+class VerificationView(APIView):
+    """Code reçu par e-mail pour un nouvel appareil : {"verification": …, "code": "123456"}."""
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [LimiteConnexion]
+
+    def post(self, request):
+        from utilisateurs.models import Utilisateur
+        user_id, appareil = securite.verifier_code(request.data.get("verification"), request.data.get("code"))
+        with schema_context(get_public_schema_name()):
+            user = Utilisateur.objects.filter(pk=user_id, is_active=True).first()
+            if user is None:
+                return Response({"detail": _("Compte indisponible.")}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({**securite.creer_session(user, appareil, request),
+                             "utilisateur": _utilisateur(user)})
+
+
+def _utilisateur(user):
+    with schema_context(schema_particuliers()):
+        return S.UtilisateurSerializer(user).data
+
+
+class RenouvellementView(APIView):
+    """{"renouvellement": "r.…"} → nouvelle paire de jetons (l'ancien jeton de renouvellement ne vaut plus)."""
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [LimiteRenouvellement]
+
+    def post(self, request):
+        return Response(securite.renouveler(request.data.get("renouvellement"), request))
+
+
+class MigrationView(SchemaParticuliersMixin, APIView):
+    """Application mise à jour encore connectée avec un ancien jeton permanent : {"appareil": …} → session par
+    appareil, et l'ancien jeton est supprimé (pas de reconnexion à faire)."""
+
+    def post(self, request):
+        appareil = securite.lire_appareil(request.data)
+        if appareil is None or not isinstance(request.auth, Token):
+            return Response({"detail": _("Requête invalide.")}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(securite.creer_session(request.user, appareil, request))
 
 
 class DeconnexionView(SchemaParticuliersMixin, APIView):
+    """Déconnecte cet appareil seulement (les autres restent connectés)."""
+
     def post(self, request):
-        Token.objects.filter(user=request.user).delete()
+        from ..models import SessionAppareil
+        if isinstance(request.auth, SessionAppareil):
+            securite.revoquer(SessionAppareil.objects.filter(pk=request.auth.pk), "deconnexion")
+        else:
+            Token.objects.filter(user=request.user).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class SessionsView(SchemaParticuliersMixin, APIView):
+    """Appareils connectés : GET liste ; DELETE sessions/<id>/ ; POST sessions/deconnecter-autres/."""
+
+    def _actives(self, request):
+        from django.utils import timezone
+        from ..models import SessionAppareil
+        return SessionAppareil.objects.filter(utilisateur=request.user, revoque_le__isnull=True,
+                                              renouvellement_expire__gt=timezone.now())
+
+    def get(self, request):
+        actuelle = getattr(request.auth, "pk", None)
+        return Response([{
+            "id": s.pk, "nom": s.nom, "plateforme": s.plateforme, "cree_le": s.cree_le,
+            "derniere_activite": s.derniere_activite, "ip": s.ip, "actuelle": s.pk == actuelle,
+        } for s in self._actives(request)])
+
+    def delete(self, request, pk):
+        n = securite.revoquer(self._actives(request).filter(pk=pk), "deconnexion_distante")
+        return Response(status=status.HTTP_204_NO_CONTENT if n else status.HTTP_404_NOT_FOUND)
+
+    def post(self, request):
+        n = securite.revoquer(self._actives(request).exclude(pk=getattr(request.auth, "pk", None)), "deconnexion_distante")
+        return Response({"deconnectes": n})
 
 
 class MoiView(SchemaParticuliersMixin, APIView):
@@ -112,16 +216,23 @@ class MoiView(SchemaParticuliersMixin, APIView):
 
 
 class MotDePasseView(SchemaParticuliersMixin, APIView):
-    """Changement du mot de passe : les autres appareils sont déconnectés, un nouveau jeton est renvoyé."""
+    """Changement du mot de passe : tous les autres appareils sont déconnectés, celui-ci reste connecté."""
 
     def post(self, request):
+        from ..models import SessionAppareil
         ser = S.MotDePasseSerializer(data=request.data, context={"request": request})
         ser.is_valid(raise_exception=True)
         user = request.user
         user.set_password(ser.validated_data["nouveau"])
         user.save(update_fields=["password", "updated_at"])
         Token.objects.filter(user=user).delete()
-        token = Token.objects.create(user=user)
+        courante = request.auth if isinstance(request.auth, SessionAppareil) else None
+        securite.revoquer(SessionAppareil.objects.filter(utilisateur=user).exclude(pk=getattr(courante, "pk", None)),
+                          "mot_de_passe")
+        if courante is not None:
+            SessionAppareil.objects.filter(pk=courante.pk).update(empreinte_mdp=securite.empreinte_mdp(user))
+            return Response({})
+        token = Token.objects.create(user=user)       # anciennes versions de l'application
         return Response({"token": token.key})
 
 

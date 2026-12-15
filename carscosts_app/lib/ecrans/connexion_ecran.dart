@@ -55,7 +55,8 @@ class _ConnexionEcranState extends State<ConnexionEcran> {
         await session.inscription(
             _email.text.trim(), _motDePasse.text, _prenom.text.trim(), _nom.text.trim(), _pays);
       } else {
-        await session.connexion(_email.text.trim(), _motDePasse.text);
+        final verification = await session.connexion(_email.text.trim(), _motDePasse.text);
+        if (verification != null && mounted) await _demanderCode(verification);
       }
     } on ApiException catch (e) {
       if (!mounted) return;
@@ -64,6 +65,65 @@ class _ConnexionEcranState extends State<ConnexionEcran> {
     } finally {
       if (mounted) setState(() => _envoi = false);
     }
+  }
+
+  /// Nouvel appareil : code à 6 chiffres reçu par e-mail.
+  Future<void> _demanderCode(VerificationRequise v) async {
+    final session = context.read<Session>();
+    final code = TextEditingController();
+    String? erreur;
+    var envoi = false;
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (c) => StatefulBuilder(
+        builder: (c, setDialogue) {
+          Future<void> valider() async {
+            setDialogue(() {
+              envoi = true;
+              erreur = null;
+            });
+            try {
+              await session.verifier(v, code.text.trim());
+              if (c.mounted) Navigator.pop(c);
+            } on ApiException catch (e) {
+              setDialogue(() => erreur = e.champs['code'] ?? e.message);
+            } finally {
+              if (c.mounted) setDialogue(() => envoi = false);
+            }
+          }
+
+          return AlertDialog(
+            icon: const Icon(Icons.mark_email_read_outlined),
+            title: Text(t('Nouvel appareil')),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(t('Pour confirmer qu\'il s\'agit bien de vous, saisissez le code envoyé à {email}.',
+                    {'email': v.email})),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: code,
+                  autofocus: true,
+                  keyboardType: TextInputType.number,
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  maxLength: 6,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(c).textTheme.headlineSmall?.copyWith(letterSpacing: 8),
+                  decoration: InputDecoration(labelText: t('Code'), errorText: erreur, counterText: ''),
+                  onSubmitted: (_) => envoi ? null : valider(),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(onPressed: envoi ? null : () => Navigator.pop(c), child: Text(t('Annuler'))),
+              FilledButton(onPressed: envoi ? null : valider, child: Text(t('Valider'))),
+            ],
+          );
+        },
+      ),
+    );
+    code.dispose();
   }
 
   String? _obligatoire(String? v) => v == null || v.trim().isEmpty ? t('Champ obligatoire') : null;

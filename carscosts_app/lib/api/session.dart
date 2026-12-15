@@ -25,39 +25,65 @@ class Session extends ChangeNotifier {
 
   bool get connecte => api.connecte;
 
+  /// Démarrage : jetons déjà chargés par [ApiClient.charger] (main). Ancien jeton permanent converti en
+  /// session par appareil ; biométrie déjà choisie : le jeton passe dans le coffre biométrique.
   Future<void> demarrer() async {
-    await api.chargerJeton();
-    biometrie?.auDemarrage(api.connecte);
-    if (api.connecte) {
-      try {
-        utilisateur = Map<String, dynamic>.from(await api.get('moi/') as Map);
-        await _appliquerLangue();
-        push?.enregistrer();
-      } on ApiException catch (e) {
-        if (e.statut == 401) await api.enregistrerJeton(null);
-      }
+    api.surSessionExpiree = sessionExpiree;
+    biometrie?.apresDeverrouillage = () => chargerUtilisateur();
+    if (api.ancienJeton) await api.migrer();
+    if (api.connecte && (biometrie?.active ?? false) && !api.renouvellementProtege) {
+      await api.proteger(true);
     }
+    biometrie?.auDemarrage(api.connecte);
+    if (api.connecte && !(biometrie?.verrouille ?? false)) await chargerUtilisateur();
     pret = true;
     notifyListeners();
   }
 
-  Future<void> connexion(String email, String motDePasse) =>
-      _ouvrir(api.post('auth/connexion/', {'email': email, 'password': motDePasse}));
+  /// Profil du compte (après le démarrage ou un déverrouillage biométrique).
+  Future<void> chargerUtilisateur() async {
+    try {
+      utilisateur = Map<String, dynamic>.from(await api.get('moi/') as Map);
+      await _appliquerLangue();
+      push?.enregistrer();
+      notifyListeners();
+    } on ApiException catch (_) {
+      // 401 : la session a été effacée par le client (retour à la connexion) ; réseau : réessayé plus tard
+    }
+  }
+
+  /// Connexion. Sur un appareil jamais utilisé par le compte, le serveur envoie un code par e-mail :
+  /// [VerificationRequise] est renvoyée et la connexion se termine avec [verifier].
+  Future<VerificationRequise?> connexion(String email, String motDePasse) async {
+    final r = Map<String, dynamic>.from(await api.post('auth/connexion/', {
+      'email': email,
+      'password': motDePasse,
+      'appareil': await api.appareil(),
+    }) as Map);
+    if (r['verification'] != null) {
+      return VerificationRequise(r['verification'] as String, '${r['email'] ?? ''}');
+    }
+    await _ouvrir(r);
+    return null;
+  }
+
+  Future<void> verifier(VerificationRequise v, String code) async =>
+      _ouvrir(Map<String, dynamic>.from(await api.post('auth/verifier/', {'verification': v.defi, 'code': code}) as Map));
 
   /// Inscription dans la langue choisie ; le pays donne le pays par défaut et les unités (miles, gallons…).
-  Future<void> inscription(String email, String motDePasse, String prenom, String nom, String pays) =>
-      _ouvrir(api.post('auth/inscription/', {
+  Future<void> inscription(String email, String motDePasse, String prenom, String nom, String pays) async =>
+      _ouvrir(Map<String, dynamic>.from(await api.post('auth/inscription/', {
         'email': email,
         'password': motDePasse,
         'prenom': prenom,
         'nom': nom,
         'langue': Langue.courante,
         'pays': pays,
-      }));
+        'appareil': await api.appareil(),
+      }) as Map));
 
-  Future<void> _ouvrir(Future<dynamic> requete) async {
-    final reponse = Map<String, dynamic>.from(await requete as Map);
-    await api.enregistrerJeton(reponse['token'] as String);
+  Future<void> _ouvrir(Map<String, dynamic> reponse) async {
+    await api.ouvrirSession(reponse);
     connexionParMotDePasse = true;
     utilisateur = Map<String, dynamic>.from(reponse['utilisateur'] as Map);
     await _appliquerLangue();
@@ -81,10 +107,10 @@ class Session extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Changement du mot de passe : le serveur renvoie un nouveau jeton (les autres appareils sont déconnectés).
+  /// Changement du mot de passe : les autres appareils sont déconnectés, celui-ci reste connecté.
   Future<void> changerMotDePasse(String ancien, String nouveau) async {
     final r = Map<String, dynamic>.from(await api.post('moi/mot-de-passe/', {'ancien': ancien, 'nouveau': nouveau}) as Map);
-    await api.enregistrerJeton(r['token'] as String);
+    if (r['token'] != null) await api.ouvrirSession(r);     // ancien jeton permanent remplacé
   }
 
   Future<void> changerEmail(String email, String motDePasse) async {
@@ -97,7 +123,7 @@ class Session extends ChangeNotifier {
     try {
       await api.post('auth/deconnexion/');
     } catch (_) {}
-    await api.enregistrerJeton(null);
+    await api.effacer();
     await biometrie?.reinitialiser();
     utilisateur = null;
     notifyListeners();
@@ -105,15 +131,26 @@ class Session extends ChangeNotifier {
 
   Future<void> supprimerCompte(String motDePasse) async {
     await api.delete('moi/', {'password': motDePasse});
-    await api.enregistrerJeton(null);
+    await api.effacer();
     await biometrie?.reinitialiser();
     utilisateur = null;
     notifyListeners();
   }
 
-  /// Appelé quand une requête renvoie 401 (jeton révoqué).
+  /// Session révoquée ou expirée (appareil déconnecté à distance, mot de passe changé ailleurs…).
   void sessionExpiree() {
     utilisateur = null;
+    biometrie?.verrouille = false;
     notifyListeners();
   }
+}
+
+/// Connexion en attente du code envoyé par e-mail (nouvel appareil).
+class VerificationRequise {
+  VerificationRequise(this.defi, this.email);
+
+  final String defi;
+
+  /// Adresse masquée (pi•••@exemple.be)
+  final String email;
 }

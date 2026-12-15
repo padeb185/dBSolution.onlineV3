@@ -695,6 +695,14 @@ PARTICULIERS_SCHEMA = env("PARTICULIERS_SCHEMA", default="particuliers")
 
 # Formules Gratuit / Bronze / Silver / Gold et achats intégrés – voir particulier/abonnements.py
 # "test" : achats de test acceptés sans store (développement) ; "store" : preuves vérifiées par Apple / Google
+# Connexion de l'application (voir particulier/securite.py) : jeton d'accès court, jeton de renouvellement
+# tournant (glissant), code par e-mail sur un nouvel appareil, blocage progressif après des échecs.
+PARTICULIERS_ACCES_MINUTES = env.int("PARTICULIERS_ACCES_MINUTES", default=30)
+PARTICULIERS_RENOUVELLEMENT_JOURS = env.int("PARTICULIERS_RENOUVELLEMENT_JOURS", default=60)
+PARTICULIERS_CODE_NOUVEL_APPAREIL = env.bool("PARTICULIERS_CODE_NOUVEL_APPAREIL", default=True)
+# Anciens jetons « Token … » des versions précédentes de l'application : à passer à False quand
+# toutes les installations sont à jour (les utilisateurs concernés devront se reconnecter).
+PARTICULIERS_JETONS_ANCIENS = env.bool("PARTICULIERS_JETONS_ANCIENS", default=True)
 PARTICULIERS_ACHATS_MODE = env("PARTICULIERS_ACHATS_MODE", default="test" if DEBUG else "store")
 PARTICULIERS_ACHATS_SANDBOX = env.bool("PARTICULIERS_ACHATS_SANDBOX", default=DEBUG)
 APPLE_BUNDLE_ID = env("APPLE_BUNDLE_ID", default="com.carscosts.carscostsApp")

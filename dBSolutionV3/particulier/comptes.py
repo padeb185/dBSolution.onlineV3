@@ -9,13 +9,14 @@ from rest_framework.authtoken.models import Token
 def supprimer_compte(user):
     """Supprime le compte, ses véhicules, toutes leurs données et ses fichiers (RGPD, App Store)."""
     from .models import (AbonnementParticulier, AppareilNotification, JournalAbonnement, NotificationAbonnement,
-                         PreferencesParticulier, Vehicule)
+                         PreferencesParticulier, SessionAppareil, Vehicule)
     dossier = settings.MEDIA_ROOT / "particuliers" / str(user.pk)
     with transaction.atomic():
         Vehicule.objects.filter(proprietaire=user).delete()
         AbonnementParticulier.objects.filter(utilisateur=user).delete()
         NotificationAbonnement.objects.filter(utilisateur=user).delete()
         AppareilNotification.objects.filter(utilisateur=user).delete()
+        SessionAppareil.objects.filter(utilisateur=user).delete()
         JournalAbonnement.objects.filter(utilisateur=user).delete()
         PreferencesParticulier.objects.filter(utilisateur=user).delete()
         Token.objects.filter(user=user).delete()
@@ -29,3 +30,9 @@ def activer(user, actif):
     user.save(update_fields=["is_active", "updated_at"])
     if not actif:
         Token.objects.filter(user=user).delete()
+        from django_tenants.utils import schema_context
+        from .api.base import schema_particuliers
+        from .models import SessionAppareil
+        from .securite import revoquer
+        with schema_context(schema_particuliers()):
+            revoquer(SessionAppareil.objects.filter(utilisateur=user), "compte_desactive")

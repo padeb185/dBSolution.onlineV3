@@ -9,6 +9,7 @@ import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/pays.dart';
 import '../widgets/champ_pays.dart';
+import 'appareils_ecran.dart';
 import 'confidentialite_ecran.dart';
 import 'formules_ecran.dart';
 
@@ -248,6 +249,13 @@ class ReglagesEcran extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => _motDePasse(context),
           ),
+          ListTile(
+            leading: const Icon(Icons.devices),
+            title: Text(t('Appareils connectés')),
+            subtitle: Text(t('Voir et déconnecter vos appareils')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AppareilsEcran())),
+          ),
           if (!biometrie.disponible)
             ListTile(
               enabled: false,
@@ -259,9 +267,14 @@ class ReglagesEcran extends StatelessWidget {
             SwitchListTile(
               secondary: Icon(biometrie.methode == 'Face ID' ? Icons.face : Icons.fingerprint),
               title: Text(t('Connexion avec {methode}', {'methode': biometrie.methode})),
-              subtitle: Text(t('Demandée à l\'ouverture de l\'application')),
+              subtitle: Text(t('Demandée à chaque ouverture : la connexion est protégée par {methode}.',
+                  {'methode': biometrie.methode})),
               value: biometrie.active,
-              onChanged: (v) => biometrie.activer(v),
+              onChanged: (v) async {
+                if (!await biometrie.activer(v) && context.mounted) {
+                  _message(context, t('Impossible de modifier la protection biométrique.'));
+                }
+              },
             ),
           _titre(context, t('Préférences')),
           ListTile(
