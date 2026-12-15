@@ -127,7 +127,7 @@ mg(L, "Series 75", "1936", "1", "1936-01", "1949-12",
 mg(L, "Series 62", "1949", "1", "1949-01", "1953-12", V331, **B, reservoir=76, remarques="Nouveau V8 331 à soupapes en tête, dont Coupe de Ville (1949) ; " + IND)
 mg(L, "Series 62", "1954", "1", "1954-01", "1956-12", V1954, **B, reservoir=76, remarques=IND)
 mg(L, "Series 62", "1957", "1", "1957-01", "1958-12", V1957, **B, reservoir=79, remarques=IND)
-mg(L, "Series 62", "1959", "1", "1959-01", "1960-12", V1959, **B, reservoir=79, remarques="Ailerons de 1959 ; " + IND)
+mg(L, "Series 62", "1959", "1", "1959-01", "1960-12", V1959[:1], **B, reservoir=79, remarques="Ailerons de 1959 ; " + IND)
 mg(L, "Series 62", "1961", "1", "1961-01", "1964-12", V1959, **B, reservoir=79, remarques="Remplacée par la Calais en 1965 ; " + IND)
 mg(L, "Sixty Special", "1949", "1", "1949-01", "1953-12", V331, **B, reservoir=76, remarques=IND)
 mg(L, "Sixty Special", "1954", "1", "1954-01", "1956-12", V1954, **B, reservoir=76, remarques=IND)
