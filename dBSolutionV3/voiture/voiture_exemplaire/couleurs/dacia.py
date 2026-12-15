@@ -46,3 +46,55 @@ COULEURS = [
             remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
     for cle, (cibles, src, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, rem in lignes
 ]
+
+# --- Extension 2000+ (décembre 2026) : autres tarifs officiels Dacia (Suisse, Autriche, Allemagne) -----------------
+FIN2 = {"U": "unie", "M": "metallisee", "?": "non_precisee"}
+# clé : (cibles, url, libellé, année, [(code, nom, teinte, finition, remarque)])
+LISTES2 = {
+    "sandero_bji1": ([Cible("Sandero", "BJI", "1")],
+        "https://cdn.group.renault.com/dac/ch/dacia-new-cars/pricelists/Neuer_Sandero_PL_d.pdf.asset.pdf/a47f78088c.pdf",
+        "Dacia Suisse, Sandero / Sandero Stepway Preise Nr. 11.5, gültig ab Januar 2025", 2025, [
+        ("369", "Blanc Glacier", "blanc", "U", ""), ("KPW", "Gris Urbain", "gris", "U", ""),
+        ("676", "Noir Nacré", "noir", "M", ""), ("RQH", "Bleu Iron", "bleu", "M", ""),
+        ("KQG", "Gris Schiste", "gris", "M", ""), ("DQK", "Vert Cèdre", "vert", "M", ""),
+        ("KQM", "Kaki Lichen", "vert_olive", "U", "Proposée sur une partie des finitions (tableau peu lisible)."),
+        ("HNY", "Beige Safari", "beige", "M", "Proposée sur une partie des finitions (tableau peu lisible)."),
+    ]),
+    "spring_bbg3": ([Cible("Spring", "BBG", "3")],
+        "https://cdn.group.renault.com/dac/at/downloadcenter/neuer-spring-twd/neuer-spring-preisliste.pdf",
+        "Dacia Österreich, Preisliste Spring, Datenstand 23.09.2026", 2026, [
+        ("369", "Gletscher-Weiß", "blanc", "U", ""), ("DQQ", "Agave", "vert", "?", ""),
+        ("GNE", "Diamant-Schwarz", "noir", "?", ""), ("KQG", "Schiefer-Grau", "gris", "?", ""),
+    ]),
+    "spring_bbg2": ([Cible("Spring", "BBG", "2")],
+        "https://cdn.group.renault.com/dac/de/vehicles/broschueren-download/pdf-neuer-spring/preisliste-dacia-spring-11a-rz.pdf.asset.pdf/4ff2f7d894.pdf",
+        "Dacia Deutschland, Neuer Dacia Spring Preise und Ausstattungen gültig ab 05.04.2024", 2024, [
+        ("QPA", "Kaolin-Weiß", "blanc", "U", ""), ("DQH", "Oliv-Grün", "vert_olive", "?", "« Sonderlackierung »."),
+        ("HNW", "Safari-Beige", "beige", "?", "« Sonderlackierung » ; Expression et Extreme."),
+        ("NPR", "Brick Red", "rouge_fonce", "?", "« Sonderlackierung » ; Expression et Extreme."),
+        ("RRN", "Schiefer-Blau", "bleu", "?", "« Sonderlackierung » ; Expression et Extreme."),
+        ("KQE", "Lightning-Grau", "gris", "M", "Expression et Extreme."),
+    ]),
+}
+LISTES2.update({
+    "jogger_rji1": ([Cible("Jogger", "RJI", "1")],
+        "https://cdn.group.renault.com/dac/ch/dacia-new-cars/pricelists/Dacia_Jogger_PL_d.pdf.asset.pdf/07b6a1c1fd.pdf",
+        "Dacia Suisse, Jogger Preise und Ausstattungen (TCe 110 / hybrid 140)", 2024, [
+        ("369", "Blanc Glacier", "blanc", "U", ""), ("CNZ", "Brun Terracotta", "marron", "M", ""),
+        ("KQG", "Gris Schiste", "gris", "M", ""), ("676", "Noir Nacré", "noir", "M", ""),
+        ("DQK", "Vert Cèdre", "vert", "M", ""), ("KPW", "Gris Urbain", "gris", "U", ""),
+        ("KQM", "Kaki Lichen", "vert_olive", "U", ""),
+    ]),
+    "duster_hjd": ([Cible("Duster", "HJD", "1")],
+        "https://cdn.group.renault.com/dac/ch/dacia-new-cars/pricelists/Dacia_Duster_PL_d.pdf.asset.pdf/87ada4b968.pdf",
+        "Dacia Suisse, Duster Preise und Ausstattungen (Duster II, jantes Tergan, Media Nav)", 2023, [
+        ("369", "Blanc Glacier", "blanc", "U", ""), ("KNA", "Gris Comète", "gris", "M", ""),
+        ("676", "Noir Nacré", "noir", "M", ""), ("KPW", "Gris Urbain", "gris", "U", ""),
+        ("KQM", "Kaki Lichen", "vert_olive", "U", ""),
+    ]),
+})
+COULEURS += [
+    Couleur("Dacia", code, nom, teinte, FIN2[f], cibles, url, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
+    for cle, (cibles, url, libelle, annee, lignes) in LISTES2.items() for code, nom, teinte, f, rem in lignes
+]

@@ -58,3 +58,44 @@ COULEURS = [
             remarques=" ".join(x for x in (f"{libelle} (Nissan Deutschland).", rem) if x))
     for cle, (cibles, chemin, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Extension 2000+ (décembre 2026) : Preislisten / prislistor Nissan plus anciennes ----------------------------
+# clé : (cibles, url, libellé, année, [(code, nom, teinte, finition, remarque)])
+LISTES2 = {
+    "xtrail_t32": ([Cible("X-Trail", "T32", "1")], "https://www.nissan.de/content/dam/Nissan/de/brochures/pkw/x-trail-preisliste.pdf",
+                   "Preisliste Nissan X-Trail, gültig ab 01. November 2021 (Nissan Deutschland)", 2021, [
+        ("G41", "Black", "noir", "M", ""), ("K23", "Silver", "argent", "M", ""), ("KAD", "Dark Grey", "gris_anthracite", "M", ""),
+        ("QAB", "Pearl White", "blanc_nacre", "N", ""), ("NBF", "Palatial Ruby", "rouge_fonce", "N", ""),
+        ("EBB", "Monarch Orange", "orange", "N", ""), ("RAW", "Caspian Blue", "bleu", "N", ""),
+        ("CAS", "Imperial Amber", "marron", "N", ""),
+    ]),
+    "qashqai_j11_2": ([Cible("Qashqai", "J11", "2")], "https://professional.auto-motor-und-sport.de/static-download/news/3376127/114502_Qashqai_-_Preise.pdf",
+                      "Preisliste Nissan Qashqai, gültig ab 07. September 2018 (Nissan Deutschland ; copie publiée par auto motor und sport)", 2018, [
+        ("Z10", "Solid Red", "rouge", "U", ""), ("326", "Solid White", "blanc", "U", ""),
+        ("Z11", "Black", "noir", "M", ""), ("KAD", "Dark Grey", "gris_anthracite", "M", ""),
+        ("KY0", "Silver", "argent", "M", ""), ("GAB", "Night Shade", "violet", "M", ""),
+        ("NAJ", "New Red", "rouge", "M", ""), ("CAN", "Bronze", "bronze", "M", ""),
+        ("RBN", "Ink Blue", "bleu_fonce", "M", ""), ("RCA", "Vivid Blue", "bleu", "M", ""),
+        ("QAB", "Pearl White", "blanc_nacre", "N", ""),
+    ]),
+    "leaf_ze1": ([Cible("Leaf", "ZE1", "1")], "https://www.nissan.se/content/dam/Nissan/se/brochures/pricelists/LEAF_Kundprislista_MY22.pdf",
+                 "Nissan LEAF Kundprislista MY22 (Nissan Sverige) ; teintes bicolores non reprises", 2022, [
+        ("326", "White", "blanc", "U", ""), ("Z10", "Red", "rouge", "U", ""),
+        ("KAD", "Dark Metal Grey", "gris_anthracite", "M", ""), ("RCJ", "Universal Blue", "bleu", "M", ""),
+        ("Z11", "Black", "noir", "M", ""), ("QAB", "Pearl White", "blanc_nacre", "N", ""),
+    ]),
+}
+LISTES2["xtrail_t33"] = ([Cible("X-Trail", "T33", "1")], "https://vogl-auto.at/app/uploads/2024/10/2024-05-20_X-Trail_MY24.pdf",
+    "Preisliste Nissan X-Trail MY24, gültig ab 20. Mai 2024 (Nissan Österreich ; copie publiée par le concessionnaire Vogl)", 2024, [
+    ("QAK", "Solid White", "blanc", "U", "Sans supplément."),
+    ("G41", "Diamond Black", "noir", "N", ""), ("QBE", "Pearl White", "blanc_nacre", "N", "Bicolore toit noir : XKJ."),
+    ("K23", "Silver", "argent", "M", ""), ("KAD", "Dark Grey", "gris_anthracite", "M", ""),
+    ("RBY", "Blue", "bleu", "M", "Bicolore toit noir : XEU."), ("NBL", "Tinted Red", "rouge_fonce", "M", ""),
+    ("KAY", "Champagne Silver", "beige", "M", "Bicolore toit noir : XEW."),
+    ("KBY", "Ceramic Grey", "gris_clair", "N", "Bicolore toit noir : XEX."),
+])
+COULEURS += [
+    Couleur("Nissan", code, nom, teinte, FIN[f], cibles, url, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
+    for cle, (cibles, url, libelle, annee, lignes) in LISTES2.items() for code, nom, teinte, f, rem in lignes
+]

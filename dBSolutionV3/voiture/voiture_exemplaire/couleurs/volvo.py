@@ -63,3 +63,124 @@ COULEURS = [
             remarques=" ".join(x for x in (f"{libelle} (Volvo Cars Ireland).", rem) if x))
     for cle, (cibles, chemin, libelle, annee, lignes) in LISTES.items() for code, rem in lignes
 ]
+
+# --- Extension 2000+ (décembre 2026) : listes plus anciennes (tarif Volvo France via le diffuseur presse officiel
+# de Volvo, mb.cision.com ; listes Volvo Car UK, copies publiées par le Volvo Owners Club, signalées) -------------
+# clé : (cibles, url, libellé, année, [(code, nom, teinte, finition, remarque)])
+LISTES2 = {
+    "xc60_spa2": ([Cible("XC60", "SPA", "2")], "https://mb.cision.com/Public/23608/4183731/b0e35aa91f77b04d.pdf",
+                  "Tarif Nouveau Volvo XC60 au 8 septembre 2021 (Volvo Car France)", 2021, [
+        ("019", "Noir", "noir", "unie", "Pas sur B4 essence."), ("614", "Blanc Glace", "blanc", "unie", "Pas sur Polestar Engineered."),
+        ("707", "Blanc Cristal Métallisé", "blanc_nacre", "metallisee", "Teinte « exclusive »."),
+        ("717", "Noir Onyx Métallisé", "noir", "metallisee", ""),
+        ("723", "Bleu Denim Métallisé", "bleu", "metallisee", "Pas sur Polestar Engineered."),
+        ("724", "Gris Épicéa Métallisé", "gris", "metallisee", "Pas sur Polestar Engineered."),
+        ("725", "Rouge Fusion Métallisé", "rouge", "metallisee", "Pas sur Polestar Engineered."),
+        ("728", "Gris Tonnerre Métallisé", "gris_anthracite", "metallisee", ""),
+        ("731", "Gris Platinium Métallisé", "gris", "metallisee", "Pas sur Polestar Engineered."),
+        ("735", "Argent Aurore Métallisé", "argent", "metallisee", ""),
+    ]),
+    "xc60_spa1": ([Cible("XC60", "SPA", "1")], "https://www.volvoclub.org.uk/pdf/xc60/Volvo-XC60-2021.pdf",
+                  "Volvo XC60 Price and Specification, Model Year 2021, Edition 9, 11/01/21 (Volvo Car UK ; copie publiée par le Volvo Owners Club)", 2021, [
+        ("019", "Black Stone", "noir", "unie", "Pas sur Plug-in Hybrid."), ("614", "Ice White", "blanc", "unie", "Pas sur Polestar Engineered."),
+        ("711", "Bright Silver", "argent", "metallisee", "Pas sur Polestar Engineered ni Plug-in Hybrid."),
+        ("714", "Osmium Grey", "gris_anthracite", "metallisee", ""), ("717", "Onyx Black", "noir", "metallisee", ""),
+        ("719", "Luminous Sand", "beige", "metallisee", ""), ("722", "Maple Brown", "marron", "metallisee", ""),
+        ("723", "Denim Blue", "bleu", "metallisee", ""), ("724", "Pine Grey", "gris", "metallisee", "Pas sur Polestar Engineered."),
+        ("725", "Fusion Red", "rouge", "metallisee", "Pas sur Polestar Engineered."),
+        ("707", "Crystal White", "blanc_nacre", "metallisee", "« Premium metallic »."),
+        ("720", "Bursting Blue", "bleu", "metallisee", "« Premium metallic » ; R-Design seulement."),
+    ]),
+    "xc90_spa2": ([Cible("XC90", "SPA", "2")], "https://www.volvoclub.org.uk/pdf/xc90/Volvo-XC90-2021.pdf",
+                  "Volvo XC90 Price and Specification, Model Year 2021, Edition 7 (Volvo Car UK ; copie publiée par le Volvo Owners Club)", 2021, [
+        ("614", "Ice White", "blanc", "unie", ""), ("492", "Savile Grey", "gris", "metallisee", ""),
+        ("711", "Bright Silver", "argent", "metallisee", ""), ("717", "Onyx Black", "noir", "metallisee", ""),
+        ("722", "Maple Brown", "marron", "metallisee", "Une partie des finitions seulement."),
+        ("723", "Denim Blue", "bleu", "metallisee", ""), ("724", "Pine Grey", "gris", "metallisee", ""),
+        ("726", "Birch Light", "beige", "metallisee", ""), ("727", "Pebble Grey", "gris_clair", "metallisee", ""),
+        ("728", "Thunder Grey", "gris_anthracite", "metallisee", "Une partie des finitions seulement."),
+        ("707", "Crystal White", "blanc_nacre", "metallisee", "« Premium metallic »."),
+    ]),
+}
+_VOC = " (Volvo Car UK ; copie publiée par le Volvo Owners Club)"
+LISTES2.update({
+    "s60_v60_spa": ([Cible("S60 / V60", "SPA", "1")], "https://www.volvocars.com/media/united-kingdom/documents/pricelists/volvo-s60-pricelist.pdf?la=en-gb",
+                    "Volvo S60 and V60 Price and Specification, Model Year 2023, Edition 2 (Volvo Car UK)", 2023, [
+        ("019", "Black Stone", "noir", "unie", ""), ("717", "Onyx Black", "noir", "metallisee", ""),
+        ("723", "Denim Blue", "bleu", "metallisee", ""), ("725", "Fusion Red", "rouge", "metallisee", ""),
+        ("728", "Thunder Grey", "gris_anthracite", "metallisee", ""), ("731", "Platinum Grey", "gris", "metallisee", ""),
+        ("735", "Silver Dawn", "argent", "metallisee", ""), ("736", "Bright Dusk", "beige", "metallisee", ""),
+        ("707", "Crystal White", "blanc_nacre", "metallisee", "« Premium metallic » ; V60 Plus et Ultimate seulement."),
+    ]),
+    "s90_spa2": ([Cible("S90 / V90", "SPA", "2")], "https://www.volvoclub.org.uk/pdf/s90/Volvo-S90-2021.pdf",
+                 "Volvo S90 Price and Specification, Model Year 2021, Edition 5" + _VOC, 2021, [
+        ("614", "Ice White", "blanc", "unie", ""), ("711", "Bright Silver", "argent", "metallisee", ""),
+        ("717", "Onyx Black", "noir", "metallisee", ""), ("723", "Denim Blue", "bleu", "metallisee", ""),
+        ("724", "Pine Grey", "gris", "metallisee", ""), ("726", "Birch Light", "beige", "metallisee", "Inscription seulement."),
+        ("728", "Thunder Grey", "gris_anthracite", "metallisee", "R-Design seulement."), ("731", "Platinum Grey", "gris", "metallisee", ""),
+    ]),
+    "xc40_cma1": ([Cible("XC40", "CMA", "1")], "https://www.volvoclub.org.uk/pdf/xc40/Volvo-XC40-2021.pdf",
+                  "Volvo XC40 Price and Specification, Model Year 2021, Edition 8, 11/01/21" + _VOC, 2021, [
+        ("019", "Black Stone", "noir", "unie", ""), ("614", "Ice White", "blanc", "unie", "Momentum Core et Momentum."),
+        ("717", "Onyx Black", "noir", "metallisee", ""), ("723", "Denim Blue", "bleu", "metallisee", "Momentum et Inscription."),
+        ("725", "Fusion Red", "rouge", "metallisee", ""), ("727", "Pebble Grey", "gris_clair", "metallisee", "Momentum et Inscription."),
+        ("728", "Thunder Grey", "gris_anthracite", "metallisee", "Momentum Core et R-Design."),
+        ("729", "Glacier Silver", "argent", "metallisee", ""), ("733", "Sage Green", "vert", "metallisee", "P8 Pure Electric First Edition seulement."),
+        ("707", "Crystal White", "blanc_nacre", "metallisee", "« Premium metallic » ; R-Design et Inscription."),
+        ("720", "Bursting Blue", "bleu", "metallisee", "« Premium metallic » ; R-Design seulement."),
+    ]),
+})
+_XR = " (Volvo Car UK ; copie publiée par le site xr793.com)"
+LISTES2.update({
+    "xc90_spa1": ([Cible("XC90", "SPA", "1")], "https://xr793.com/wp-content/uploads/2022/12/2016-Volvo-XC90-PL-UK.pdf",
+                  "All-New Volvo XC90 Price and Specification, Model Year 2016, Edition 3" + _XR, 2016, [
+        ("612", "Passion Red", "rouge", "unie", "Une partie des finitions seulement."), ("614", "Ice White", "blanc", "unie", ""),
+        ("467", "Magic Blue", "bleu_fonce", "metallisee", "Une partie des finitions seulement."),
+        ("492", "Savile Grey", "gris", "metallisee", ""), ("700", "Twilight Bronze", "bronze", "metallisee", "Une partie des finitions seulement."),
+        ("711", "Bright Silver", "argent", "metallisee", ""), ("714", "Osmium Grey", "gris_anthracite", "metallisee", ""),
+        ("717", "Onyx Black", "noir", "metallisee", ""), ("719", "Luminous Sand", "beige", "metallisee", "Une partie des finitions seulement."),
+        ("720", "Bursting Blue", "bleu", "metallisee", "Une partie des finitions seulement."),
+        ("477", "Electric Silver", "argent", "metallisee", "« Premium metallic »."),
+        ("487", "Ember Black", "noir", "metallisee", "« Premium metallic » ; une partie des finitions seulement."),
+        ("707", "Crystal White", "blanc_nacre", "metallisee", "« Premium metallic »."),
+    ]),
+    "v40": ([Cible("V40", "P1-V40", "1")], "https://xr793.com/wp-content/uploads/2022/12/2018-Volvo-V40-PL-UK.pdf",
+            "Volvo V40 Price and Specification, Model Year 2018, Edition 1" + _XR, 2017, [
+        ("019", "Black Stone", "noir", "unie", "Pas en R-Design."), ("612", "Passion Red", "rouge", "unie", ""),
+        ("614", "Ice White", "blanc", "unie", ""), ("621", "Amazon Blue", "bleu", "unie", "Pas en R-Design."),
+        ("702", "Flamenco Red", "rouge", "metallisee", "Pas en R-Design."), ("711", "Bright Silver", "argent", "metallisee", ""),
+        ("712", "Rich Java", "marron", "metallisee", "Cross Country seulement."), ("714", "Osmium Grey", "gris_anthracite", "metallisee", ""),
+        ("717", "Onyx Black", "noir", "metallisee", ""), ("719", "Luminous Sand", "beige", "metallisee", "Pas en R-Design."),
+        ("721", "Mussel Blue", "bleu", "metallisee", "Pas en R-Design."), ("723", "Denim Blue", "bleu", "metallisee", "Pas en R-Design."),
+        ("477", "Electric Silver", "argent", "metallisee", "« Premium metallic »."),
+        ("707", "Crystal White", "blanc_nacre", "metallisee", "« Premium metallic »."),
+        ("720", "Bursting Blue", "bleu", "metallisee", "« Premium metallic » ; R-Design seulement."),
+    ]),
+})
+_P3 = [("019", "Black Stone", "noir", "unie"), ("612", "Passion Red", "rouge", "unie"), ("614", "Ice White", "blanc", "unie"),
+       ("467", "Magic Blue", "bleu_fonce", "metallisee"), ("492", "Savile Grey", "gris", "metallisee"),
+       ("700", "Twilight Bronze", "bronze", "metallisee"), ("702", "Flamenco Red", "rouge", "metallisee"),
+       ("711", "Bright Silver", "argent", "metallisee"), ("712", "Rich Java", "marron", "metallisee"),
+       ("713", "Power Blue", "bleu", "metallisee"), ("714", "Osmium Grey", "gris_anthracite", "metallisee"),
+       ("717", "Onyx Black", "noir", "metallisee"), ("719", "Luminous Sand", "beige", "metallisee"),
+       ("721", "Mussel Blue", "bleu", "metallisee"), ("477", "Electric Silver", "argent", "metallisee"),
+       ("707", "Crystal White", "blanc_nacre", "metallisee"), ("720", "Bursting Blue", "bleu", "metallisee")]
+_REM_XC60 = {"019": "SE et SE Lux.", "612": "R-Design.", "467": "SE et SE Lux.", "700": "SE et SE Lux.", "702": "SE et SE Lux.",
+             "711": "SE et SE Lux.", "719": "SE et SE Lux.", "721": "SE et SE Lux.", "720": "R-Design (« premium metallic »).",
+             "477": "« Premium metallic ».", "707": "« Premium metallic »."}
+_REM_V60 = {"019": "V60 et Cross Country.", "467": "V60.", "700": "Cross Country.", "702": "V60.", "711": "V60 et Cross Country.",
+            "712": "Cross Country.", "713": "V60 et R-Design.", "719": "V60 et Cross Country.", "721": "V60 et Cross Country.",
+            "720": "R-Design (« premium metallic »).", "477": "« Premium metallic ».", "707": "« Premium metallic »."}
+LISTES2.update({
+    "xc60_p3": ([Cible("XC60", "P3", "2")], "https://xr793.com/wp-content/uploads/2022/12/2017-Volvo-XC60-PL-ED3-UK.pdf",
+                "Volvo XC60 Price and Specification, Model Year 2017, Edition 3, 18/04/16" + _XR + " ; colonnes de finitions peu lisibles", 2016,
+                [(c, n, t, f, _REM_XC60.get(c, "")) for c, n, t, f in _P3]),
+    "s60_v60_p3": ([Cible("S60 / V60", "P3", "1")], "https://xr793.com/wp-content/uploads/2022/12/2017-Volvo-V60-PL-ED2-UK.pdf",
+                   "Volvo V60 Price and Specification, Model Year 2017, Edition 2" + _XR + " ; liste de la V60 (S60 non lue)", 2016,
+                   [(c, n, t, f, _REM_V60.get(c, "")) for c, n, t, f in _P3]),
+})
+COULEURS += [
+    Couleur("Volvo", code, nom, teinte, fin, cibles, url, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
+    for cle, (cibles, url, libelle, annee, lignes) in LISTES2.items() for code, nom, teinte, fin, rem in lignes
+]

@@ -63,3 +63,84 @@ COULEURS = [
             a_verifier=[v for v in (VERIF.get((cle, code)) or VERIF.get((cle, "*")),) if v])
     for cle, (cibles, fichier, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, rem in lignes
 ]
+
+# --- Extension 2000+ (décembre 2026) : Preislisten officielles de Renault Österreich (cdn.group.renault.com/ren/at) ---
+# Tableau « Farben / Polsterungen » : code peinture Renault + nom allemand + catégorie (Uni / Metallic / Spezial).
+# Les codes bicolores (toit Black-Pearl : X…, Y…, Z…) ne sont pas repris, comme pour les listini italiens.
+AT = "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/{}"
+FIN_AT = {"U": "unie", "M": "metallisee", "S": "speciale"}
+# clé : (cibles, chemin, libellé, année, [(code, nom, teinte, finition, remarque)])
+LISTES_AT = {
+    "austral": ([Cible("Austral", "HCB", "1")], "austral/neuer-austral-preisliste.pdf",
+                "Preisliste Renault Austral, Datenstand 22.04.2025", 2025, [
+        ("GNE", "Black-Pearl", "noir", "M", ""), ("KQG", "Schiefer-Grau", "gris", "M", ""),
+        ("RRS", "Südsee-Blau", "bleu", "S", ""), ("NNP", "Dezir-Rot", "rouge", "S", ""),
+        ("QNC", "Perlmutt-Weiß", "blanc_nacre", "S", "Teinte de série d'après la liste."),
+    ]),
+    "grand_scenic": ([Cible("Scénic", "JFA", "1")], "scenic/grandscenic-preisliste.pdf",
+                     "Preisliste Renault Grand Scénic, Datenstand 13.01.2023", 2023, [
+        ("369", "Gletscher-Weiß", "blanc", "U", "Pas en Executive."), ("GNE", "Black-Pearl", "noir", "M", ""),
+        ("KNG", "Cassio-Grau", "gris", "M", "Pas en Executive."), ("D69", "Platin-Grau", "gris_clair", "M", "Pas en Executive."),
+        ("QNC", "Perlmutt-Weiß", "blanc_nacre", "S", "Pas en Executive."),
+    ]),
+    "clio_bf2": ([Cible("Clio", "BF", "2")], "clio/clio-e-tech-preisliste.pdf",
+                 "Preisliste Renault Clio, Datenstand 16.07.2025", 2025, [
+        ("369", "Gletscher-Weiß", "blanc", "U", ""), ("GNE", "Black-Pearl", "noir", "M", ""),
+        ("EQB", "Valencia-Orange", "orange", "M", ""), ("RQH", "Iron-Blau", "bleu", "S", ""),
+        ("KQJ", "Rafal-Grau", "gris", "S", ""), ("KQG", "Schiefer-Grau", "gris", "S", ""),
+    ]),
+    "rafale": ([Cible("Rafale", "RHN", "1")], "rafale/preisliste-rafale.pdf",
+               "Preisliste Renault Rafale, Datenstand 01.07.2025", 2025, [
+        ("GNE", "Black-Pearl", "noir", "M", "Pas en Hypnotic."), ("KQG", "Schiefer-Grau", "gris", "M", "Pas en Hypnotic."),
+        ("QNC", "Perlmutt-Weiß", "blanc_nacre", "S", "Pas en Hypnotic."),
+        ("RRK", "Gipfel-Blau", "bleu", "S", "Esprit Alpine et Atelier Alpine seulement."),
+    ]),
+    "talisman": ([Cible("Talisman", "L2M", "2")], "talisman/talisman-preisliste.pdf",
+                 "Preisliste Renault Talisman (Lagerfahrzeuge), Datenstand 01.04.2022 ; codes non lisibles, noms seuls", 2022, [
+        ("", "Gletscher-Weiss", "blanc", "U", ""), ("", "Cassio-Grau", "gris", "M", ""),
+        ("", "Highland-Grau", "gris", "M", ""), ("", "Cosmos-Blau", "bleu_fonce", "M", ""),
+        ("", "Black-Pearl", "noir", "M", ""), ("", "Baltikum-Grau", "gris", "S", ""),
+        ("", "Kastanien-Rot", "rouge_fonce", "S", ""), ("", "Perlmutt-Weiß", "blanc_nacre", "S", ""),
+    ]),
+}
+LISTES_AT.update({
+    "captur_hjb2": ([Cible("Captur", "HJB", "2")], "captur/captur-preisliste.pdf",
+                    "Preisliste Renault Captur, Datenstand 15.05.2025 ; codes non imprimés par teinte, noms seuls", 2025, [
+        ("", "Perlmutt-Weiß", "blanc_nacre", "U", "Donnée « Standard-Lackierung » par la liste."),
+        ("", "Black-Pearl", "noir", "M", ""), ("", "Cassio-Grau", "gris", "M", ""),
+        ("", "Rafal-Grau", "gris", "S", ""), ("", "Dezir-Rot", "rouge", "S", ""), ("", "Iron-Blau", "bleu", "S", ""),
+    ]),
+    "megane_b9a2": ([Cible("Mégane", "B9A", "2")],
+                    "https://www.sueverkruep.de/renault/wp-content/uploads/sites/3/2023/09/Megane-preisliste_September_2023.pdf",
+                    "Preisliste Renault Mégane 5-Türer & Grandtour (Renault Österreich), Datenstand 23.08.2023 ; copie publiée par le concessionnaire Süverkrüp", 2023, [
+        ("369", "Gletscher-Weiß", "blanc", "U", ""), ("GNE", "Black-Pearl", "noir", "M", ""),
+        ("KQA", "Highland-Grau", "gris", "M", ""), ("KPN", "Titanium-Grau", "gris", "M", ""),
+        ("RQH", "Iron-Blau", "bleu", "S", ""),
+    ]),
+    "arkana_ljl": ([Cible("Arkana", "LJL", "1")], "https://vogl-auto.at/app/uploads/2024/10/PL_Arkana-20240408.pdf",
+                   "Preisliste Der neue Renault Arkana (Renault Österreich), Datenstand 08.04.2024 ; copie publiée par le concessionnaire Vogl", 2024, [
+        ("QXB", "Schnee-Weiß", "blanc", "U", "Pas en Esprit Alpine."), ("KAD", "Graphit-Grau", "gris_anthracite", "M", ""),
+        ("GXA", "Onyx-Schwarz", "noir", "S", "Pas avec le toit noir."), ("QXD", "Kyanit-Weiß", "blanc", "S", ""),
+        ("NNP", "Dezir-Rot", "rouge", "S", "Sans supplément en Esprit Alpine."),
+        ("RRF", "Sansibar-Blau", "bleu", "S", ""), ("RRE", "Nacht-Blau", "bleu_fonce", "S", ""),
+    ]),
+    "zoe_x10_2": ([Cible("Zoe", "X10", "2")], "https://cdn.group.renault.com/ren/de/product-plans/zoe-b10-ph2-/REND-A-064409-Zoe_1a_RZ_www.pdf",
+                  "Preisliste Renault Zoe E-Tech gültig ab 22.07.2022 (Renault Deutschland) ; noms seuls", 2022, [
+        ("", "Arktis-Weiß", "blanc", "U", ""), ("", "Aquamarin-Blau", "bleu_clair", "M", ""),
+        ("", "Blueberry Violett", "violet", "M", ""), ("", "Black-Pearl-Schwarz", "noir", "S", ""),
+        ("", "DeZir-Rot", "rouge", "S", ""), ("", "Dolomit-Grau", "gris", "S", ""), ("", "Nacht-Blau", "bleu_fonce", "S", ""),
+    ]),
+    "scenic_etech": ([Cible("Scénic E-Tech", "RHN", "1")],
+                     "https://professional.auto-motor-und-sport.de/static-download/news/11726288/Preisliste_Scenic_E-Tech_0901.pdf",
+                     "Preisliste Renault Scenic E-Tech gültig ab 09.01.2024 (Renault Deutschland ; copie publiée par auto motor und sport) ; noms seuls", 2024, [
+        ("", "DeZir-Rot", "rouge", "U", "Donnée « Standard-Lackierung » ; pas en Esprit Alpine."),
+        ("", "Perlmutt-Weiß", "blanc_nacre", "M", ""), ("", "Black-Pearl-Schwarz", "noir", "S", ""),
+        ("", "Dolomit-Grau", "gris", "S", "Pas en Evolution."), ("", "Nacht-Blau", "bleu_fonce", "S", "Techno et Iconic seulement."),
+    ]),
+})
+COULEURS += [
+    Couleur("Renault", code, nom, teinte, FIN_AT[f], cibles, chemin if chemin.startswith("https") else AT.format(chemin),
+            annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{'' if chemin.startswith('https') else ' (Renault Österreich)'}.", rem) if x))
+    for cle, (cibles, chemin, libelle, annee, lignes) in LISTES_AT.items() for code, nom, teinte, f, rem in lignes
+]
