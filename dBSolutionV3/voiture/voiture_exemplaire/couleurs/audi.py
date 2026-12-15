@@ -129,6 +129,139 @@ LISTES = {
     ]),
 }
 
+# --- Lot 2 (décembre 2026) : listes de prix Audi Suisse MJ26 (emea-dam.audi.com), en allemand -----------------
+_EMEA = "https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:{}/original/as/{}"
+SRC.update({
+    "q8": _EMEA.format("8a37f5ae-664c-41cd-92a4-8a8a7f8ace5d", "Audi_Q8_Preisliste_MJ26_mit_PlugIn_ab_01.01.26_DE.pdf"),
+    "a6etron": _EMEA.format("cc182a26-a1cf-4198-a2ab-2eab8229dcdd", "Audi_A6_e-tron_Preisliste_MJ26_ab_01.01.2026_DE.pdf"),
+    "q4": _EMEA.format("77547dc8-e3d7-4a3d-a086-d6ecfd911439", "Audi_Q4_e-tron_inkl_Sportback_Preisliste_MJ26_01.01.26_DE.pdf"),
+    "a8": _EMEA.format("ee297bc2-4c38-42a8-84c4-87b9dd1527dd", "Audi_A8_Preisliste_MJ26_ab_01.01.26_DE.pdf"),
+})
+_Q8 = [
+    ("0Q0Q", "Carraraweiss", "blanc", "unie", "De série."),
+    ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""),
+    ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+    ("W0W0", "Chilirot Metallic", "rouge", "metallisee", ""),
+    ("F0F0", "Satellitsilber Metallic", "argent", "metallisee", ""),
+    ("D6D6", "Waitomoblau Metallic", "bleu", "metallisee", ""),
+    ("2Z2Z", "Sakhirgold Metallic", "or", "metallisee", "Offre Audi Sport GmbH."),
+    ("9W9W", "Ascariblau Metallic", "bleu", "metallisee", "Offre Audi Sport GmbH."),
+    ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", ""),
+]
+_A6E = [
+    ("G5G5", "Magnetgrau", "gris", "unie", "De série."),
+    ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""),
+    ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+    ("U8U8", "Malpeloblau Metallic", "bleu", "metallisee", ""),
+    ("3D3D", "Plasmablau Metallic", "bleu", "metallisee", ""),
+    ("7M7M", "Siambeige Metallic", "beige", "metallisee", ""),
+    ("2L2L", "Taifungrau Metallic", "gris", "metallisee", ""),
+    ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", ""),
+]
+_A8 = [
+    ("A2A2", "Brillantschwarz", "noir", "unie", "De série."),
+    ("9E9E", "Madeirabraun Metallic", "marron", "metallisee", ""),
+    ("5U5U", "Firmamentblau Metallic", "bleu_fonce", "metallisee", ""),
+    ("L5L5", "Florettsilber Metallic", "argent", "metallisee", ""),
+    ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""),
+    ("H1H1", "Manhattangrau Metallic", "gris_anthracite", "metallisee", "Pas sur la S8 ; pas avec l'extérieur S line."),
+    ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+    ("6I6I", "Ultrablau Metallic", "bleu", "metallisee", "Seulement avec l'extérieur S line."),
+    ("Z7Z7", "Chronosgrau Metallic", "gris", "metallisee", "Pas sur la S8."),
+    ("R5R5", "Sebringschwarz Kristalleffekt", "noir", "speciale", ""),
+    ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", "Seulement avec l'extérieur S line."),
+]
+LISTES.update({
+    "q8": ("Audi", [Cible("Q8", "4M", "2")], "Preisliste Audi Q8 / Q8 TFSI e / SQ8 MJ26, gültig ab 01.01.2026", 2026, _Q8),
+    "a6etron": ("Audi", [Cible("A6 e-tron", "PPE")], "Preisliste Audi A6 / S6 e-tron MJ26, gültig ab 01.01.2026", 2026, _A6E),
+    "q4": ("Audi", [Cible("Q4 e-tron", "FZ", "1")], "Preisliste Audi Q4 e-tron / Q4 Sportback e-tron MJ26, gültig ab 01.01.2026", 2026, [
+        ("C2C2", "Kieselgrau", "gris", "unie", ""),
+        ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+        ("2D2D", "Navarrablau Metallic", "bleu", "metallisee", ""),
+        ("2L2L", "Taifungrau Metallic", "gris", "metallisee", ""),
+        ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""),
+        ("5Y5Y", "Geysirblau Metallic", "bleu_clair", "metallisee", ""),
+        ("L5L5", "Florettsilber Metallic", "argent", "metallisee", ""),
+        ("J6J6", "Auroraviolett Metallic", "violet", "metallisee", ""),
+    ]),
+    "a8": ("Audi", [Cible("A8", "D5")], "Preisliste Audi A8 / A8 L / S8 MJ26, gültig ab 01.01.2026", 2026, _A8),
+})
+# mêmes listes pour les modèles S (marque « Audi S » dans le référentiel)
+for _cle, _cib in (("q8", "SQ8|4M"), ("a6etron", "S6 e-tron|PPE"), ("a8", "S8|D5")):
+    _m, _g = _cib.split("|")
+    SRC[_cle + "_s"] = SRC[_cle]
+    _l = LISTES[_cle]
+    LISTES[_cle + "_s"] = ("Audi S", [Cible(_m, _g)], _l[2], _l[3],
+                           [r for r in _l[4] if not (_cle == "a8" and r[0] in ("H1H1", "Z7Z7"))])
+
+# --- Lot 3 (décembre 2026) : Q2, Q7, Q5 (GU), e-tron GT, Q6 e-tron — listes Audi Suisse MJ26 / MJ27 en allemand ---
+SRC.update({
+    "q2": _EMEA.format("718a8405-0b19-47c6-9769-d8b492e671d2", "Audi_Q2_Preisliste_MJ26_ab_01.01.26_DE.pdf"),
+    "q7": _EMEA.format("31361e6d-02a1-4bea-a8de-cfd190495d29", "Audi_Q7_Preisliste_MJ26_ab_27.05.25_DE.pdf"),
+    "q5gu": _EMEA.format("215d39eb-b541-4734-bdef-5c5e23b1bd11", "Audi_Q5_SQ5_Preisliste_MJ26_ab_01.01.26_DE.pdf"),
+    "etrongt": _EMEA.format("32009a89-845a-4c63-94c7-14ca6071a958", "Audi_e-tron_GT_Preisliste_MJ26_ab_01.01.26_DE.pdf"),
+    "q6": _EMEA.format("51db1ac2-020d-4962-a385-d56d4e60ed06", "Audi_Q6_e-tron_Preisliste_DE.pdf"),
+})
+_SL = "Seulement avec l'extérieur S line."
+LISTES.update({
+    "q2": ("Audi", [Cible("Q2", "GA", "2")], "Preisliste Audi Q2 / SQ2 MJ26, gültig ab 01.01.2026", 2026, [
+        ("A2A2", "Brillantschwarz", "noir", "unie", ""), ("Z9Z9", "Arkonaweiss", "blanc", "unie", ""),
+        ("L5L5", "Florettsilber Metallic", "argent", "metallisee", ""), ("2D2D", "Navarrablau Metallic", "bleu", "metallisee", ""),
+        ("H1H1", "Manhattangrau Metallic", "gris_anthracite", "metallisee", ""),
+        ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""), ("B1B1", "Progressivrot Metallic", "rouge", "metallisee", ""),
+        ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", "Pas avec le pack extérieur SQ2 (YNY)."),
+        ("N8N8", "Tausilber Metallic", "argent", "metallisee", "En advanced, S line et SQ2 : seulement avec boucliers contrastés."),
+        ("9W9W", "Ascariblau Metallic", "bleu", "metallisee", _SL + " Offre Audi Sport GmbH."),
+        ("1X1X", "Pfeilgrau Perleffekt", "gris", "nacree", "En S line et SQ2 : seulement avec bouclier contrasté."),
+        ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", ""),
+    ]),
+    "q7": ("Audi", [Cible("Q7", "4M", "2")], "Preisliste Audi Q7 / Q7 TFSI e / SQ7 MJ26, gültig ab 27.05.2025", 2025, [
+        ("0Q0Q", "Carraraweiss", "blanc", "unie", "De série."),
+        ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""), ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+        ("D6D6", "Waitomoblau Metallic", "bleu", "metallisee", ""), ("F0F0", "Satellitsilber Metallic", "argent", "metallisee", ""),
+        ("5Q5Q", "Vikunjabeige Metallic", "beige", "metallisee", "Pas en S line ni SQ7."),
+        ("3V3V", "Tamarindenbraun Metallic", "marron", "metallisee", "Pas en S line ni SQ7."),
+        ("3M3M", "Samuraigrau Metallic", "gris", "metallisee", "Pas en S line ni SQ7."),
+        ("W0W0", "Chilirot Metallic", "rouge", "metallisee", "S line et SQ7 seulement."),
+        ("2Z2Z", "Sakhirgold Metallic", "or", "metallisee", "Offre Audi Sport GmbH."),
+        ("9W9W", "Ascariblau Metallic", "bleu", "metallisee", "S line et SQ7 seulement ; offre Audi Sport GmbH."),
+        ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", "S line et SQ7 seulement."),
+    ]),
+    "q5gu": ("Audi", [Cible("Q5", "GU")], "Preisliste Audi Q5 / SQ5 / Q5 e-hybrid (SUV et Sportback) MJ26, gültig ab 01.01.2026", 2026, [
+        ("Z9Z9", "Arkonaweiss", "blanc", "unie", ""),
+        ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""), ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""),
+        ("2D2D", "Navarrablau Metallic", "bleu", "metallisee", ""), ("N7N7", "Tamboragrau Metallic", "gris", "metallisee", ""),
+        ("M4M4", "Distriktgrün Metallic", "vert", "metallisee", ""),
+        ("6I6I", "Ultrablau Metallic", "bleu", "metallisee", _SL), ("2Z2Z", "Sakhirgold Metallic", "or", "metallisee", _SL),
+        ("L5L5", "Florettsilber Metallic", "argent", "metallisee", "Pas avec l'extérieur S line."),
+        ("S5S5", "Grenadinerot Metallic", "rouge", "metallisee", ""),
+        ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", _SL),
+    ]),
+    "etrongt": ("Audi", [Cible("e-tron GT", "J1", "2")], "Preisliste Audi e-tron GT / S e-tron GT / RS e-tron GT MJ26, gültig ab 01.01.2026", 2026, [
+        ("Z9Z9", "Arkonaweiss", "blanc", "unie", ""),
+        ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""), ("L5L5", "Florettsilber Metallic", "argent", "metallisee", ""),
+        ("8R8R", "Kemoragrau Metallic", "gris", "metallisee", ""), ("B1B1", "Progressivrot Metallic", "rouge", "metallisee", ""),
+        ("9W9W", "Ascariblau Metallic", "bleu", "metallisee", ""),
+        ("E8E8", "Bedfordgrün Metallic", "vert", "metallisee", "Pas sur toutes les versions (colonnes illisibles)."),
+        ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", ""),
+        ("6Z6Z", "Nimbusgrau Perleffekt", "gris", "nacree", "Pas sur toutes les versions (colonnes illisibles)."),
+    ]),
+    "q6": ("Audi", [Cible("Q6 e-tron", "PPE")], "Preisliste Audi Q6 / SQ6 e-tron (SUV et Sportback) MJ27, gültig ab 08.06.2026", 2026, [
+        ("G5G5", "Magnetgrau", "gris", "unie", "De série."),
+        ("2Y2Y", "Gletscherweiss Metallic", "blanc", "metallisee", ""), ("H1H1", "Manhattangrau Metallic", "gris_anthracite", "metallisee", ""),
+        ("0E0E", "Mythosschwarz Metallic", "noir", "metallisee", ""), ("3D3D", "Plasmablau Metallic", "bleu", "metallisee", ""),
+        ("9W9W", "Ascariblau Metallic", "bleu", "metallisee", ""), ("G1G1", "Soneirarot Metallic", "rouge", "metallisee", ""),
+        ("6Y6Y", "Daytonagrau Perleffekt", "gris", "nacree", ""),
+    ]),
+})
+_EXCL = {"q7": {"5Q5Q", "3V3V", "3M3M"}, "q5gu": {"L5L5"}}
+for _cle, _m, _mq, _g, _ph in (("q7", "SQ7", "Audi S", "4M", "2"), ("q5gu", "SQ5", "Audi S", "GU", None),
+                               ("etrongt", "S e-tron GT", "Audi S", "J1", "2"), ("q6", "SQ6 e-tron", "Audi S", "PPE", None)):
+    SRC[_cle + "_s"] = SRC[_cle]
+    _l = LISTES[_cle]
+    LISTES[_cle + "_s"] = (_mq, [Cible(_m, _g, _ph) if _ph else Cible(_m, _g)], _l[2], _l[3],
+                           [r for r in _l[4] if r[0] not in _EXCL.get(_cle, set())])
+
 COULEURS = [
     Couleur(marque, code, nom, teinte, fin, cibles, SRC[cle], annees=(annee, None),
             remarques=" ".join(x for x in (f"{libelle} (Audi Suisse).", rem) if x))
