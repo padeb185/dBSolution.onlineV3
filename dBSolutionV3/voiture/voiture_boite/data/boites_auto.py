@@ -49,6 +49,7 @@ US = {"AMC", "AM General", "Allstate", "Auburn", "Avanti", "Buick", "Cadillac", 
 SPORT_US = re.compile(r"mustang|corvette|camaro|viper|challenger|firebird|trans am|gto|charger|cobra|shelby|"
                       r"\bss\b|hellcat|demon|barracuda|cuda|road runner|super bee|chevelle|nova|z28|grand national|"
                       r"wrangler|bronco|\bcj", re.I)
+MANUELLE_US = re.compile(r"skylark|skyhawk|gran sport|\bgsx?\b|wildcat|cimarron", re.I)
 UTIL_US = re.compile(r"pick-?up|\bC/K\b|\b3100\b|blazer|suburban|\bK5\b|jimmy|el camino|ranchero|"
                      r"\bF-?(100|150|250)\b|\bD-?(100|150)\b|power wagon|scout|sierra|silverado|\bS-10\b", re.I)
 CAMIONS = {"Scania", "MAN", "Kenworth", "Mack", "Peterbilt", "Freightliner", "Renault Trucks", "Western Star",
@@ -480,7 +481,7 @@ def _regles(marque, d, eng):
         if annee >= 2010 and marque != "Dacia" or annee >= 2017:
             if ch >= 90:   # pas d'EDC sur les SCe / dCi de moins de 90 ch
                 res.append("EDC 6 rapports" if annee < 2016 else "EDC 7 rapports")
-        elif annee >= 1975 and marque == "Renault":
+        elif annee >= 1975 and marque == "Renault" and not re.search(r"trafic|master|express|estafette|goélette|rodeo", modele, re.I):
             res.append("BVA 4 rapports" if annee >= 1990 else "BVA 3 rapports")
         return res
 
@@ -548,7 +549,7 @@ def _regles(marque, d, eng):
         return res
     if marque in US:
         res = []
-        if annee < 1960 or SPORT_US.search(texte) or UTIL_US.search(modele):
+        if annee < 1960 or SPORT_US.search(texte) or UTIL_US.search(modele) or MANUELLE_US.search(modele):
             # boîtes manuelles américaines : 3 ou 4 rapports jusqu'au début des années 1980 (5 rapports Borg-Warner T-5 dès 1983)
             nb = _bvm(annee, ch, True) if annee >= 1960 else 3
             res.append(f"BVM {min(nb, 4) if annee < 1983 else nb} rapports")
