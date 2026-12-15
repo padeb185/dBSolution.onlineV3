@@ -1,0 +1,37 @@
+{% load i18n %}
+{% if comparaison_specs %}
+<div class="mt-6 mb-6">
+    <h2 class="text-xl font-semibold mb-2 border-b pb-1">{% trans "Mesures et valeurs constructeur" %}</h2>
+    <p class="text-sm text-gray-700 mb-2">
+        {{ geometrie.specs_constructeur.marque }} {{ geometrie.specs_constructeur.modele }}{% if geometrie.specs_constructeur.libelle %} – {{ geometrie.specs_constructeur.libelle }}{% endif %}
+    </p>
+    <div class="overflow-x-auto">
+    <table class="min-w-full text-sm border">
+        <thead class="bg-gray-200"><tr>
+            <th class="p-2 text-left">{% trans "Angle" %}</th><th class="p-2">{% trans "Côté" %}</th>
+            <th class="p-2">{% trans "Mesure" %}</th><th class="p-2">{% trans "Min." %}</th>
+            <th class="p-2">{% trans "Nominal" %}</th><th class="p-2">{% trans "Max." %}</th><th class="p-2">{% trans "Résultat" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for r in comparaison_specs %}
+            <tr class="border-t">
+                <td class="p-2">{% trans r.libelle %}</td>
+                <td class="p-2 text-center">{% if r.coin == "G" %}{% trans "Gauche" %}{% elif r.coin == "D" %}{% trans "Droite" %}{% else %}—{% endif %}</td>
+                <td class="p-2 text-center">{% if r.mesure is not None %}{{ r.mesure|floatformat:2 }}°{% else %}—{% endif %}</td>
+                <td class="p-2 text-center">{% if r.min is not None %}{{ r.min|floatformat:2 }}°{% else %}—{% endif %}</td>
+                <td class="p-2 text-center font-semibold">{% if r.nominal is not None %}{{ r.nominal|floatformat:2 }}°{% else %}—{% endif %}</td>
+                <td class="p-2 text-center">{% if r.max is not None %}{{ r.max|floatformat:2 }}°{% else %}—{% endif %}</td>
+                <td class="p-2 text-center">
+                    {% if r.ok is True %}<span class="px-2 py-1 rounded bg-green-100 text-green-800 font-semibold">{% trans "OK" %}</span>
+                    {% elif r.ok is False %}<span class="px-2 py-1 rounded bg-red-100 text-red-800 font-semibold">{% trans "Hors tolérance" %}</span>
+                    {% else %}—{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% for x in geometrie.specs_constructeur.a_verifier %}<p class="text-sm mt-1 text-orange-700"><strong>{% trans "À vérifier" %}</strong> : {{ x }}</p>{% endfor %}
+    {% if geometrie.specs_constructeur.source %}<p class="text-xs mt-1 text-gray-600">{% trans "Source" %} : <a class="text-blue-700 underline" href="{{ geometrie.specs_constructeur.source }}" target="_blank" rel="noopener">{{ geometrie.specs_constructeur.source }}</a></p>{% endif %}
+</div>
+{% endif %}

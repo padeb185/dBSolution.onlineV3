@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+"""Estimations de l'indépendant hors Belgique : cas chiffrés recalculés à la main à partir des barèmes sourcés."""
+from decimal import Decimal as D
+
+from django.test import SimpleTestCase
+
+from .independant_pays import PAYS, estimation, module_pays
+from .independant_pays.base import bareme_effectif
+
+RES = {"produits": D("60000"), "charges": D("15000"), "benefice": D("45000"), "postes": []}
+
+
+def est(pays, options=None, surcharges=None, annee=2026):
+    return estimation(module_pays(pays), RES, options or {}, surcharges or {}, annee, "€")
+
+
+class IndependantPaysTests(SimpleTestCase):
+    def test_tous_les_pays(self):
+        for p in PAYS:
+            e = est(p)
+            self.assertEqual(e["net"], RES["produits"] - RES["charges"] - e["cotisations"] - e["impot"]
+                             if p in ("FR", "IT") else RES["benefice"] - e["cotisations"] - e["impot"], p)
+
+    def test_france_micro_bic(self):
+        e = est("FR")
+        self.assertEqual(e["cotisations"], D("12780.00"))      # 21,2 % + CFP 0,1 % de 60 000
+        self.assertEqual(e["impot"], D("2103.99"))             # 1 977,69 + 30 % de 421 (exemple service-public)
+
+    def test_allemagne_tarif(self):
+        from .independant_pays.de import est_grundtarif
+        b, _a, _m = bareme_effectif(module_pays("DE"), 2026)
+        self.assertEqual(est_grundtarif(12348, b), 0)
+        self.assertEqual(est_grundtarif(30000, b), D("4217"))
+        self.assertEqual(est_grundtarif(100000, b), D("30864"))
+        self.assertEqual(est("DE")["cotisations"], D("9495.00"))   # 17,5 % + 3,6 % de 45 000
+
+    def test_royaume_uni(self):
+        e = est("GB")
+        self.assertEqual(e["cotisations"], D("1945.80"))
+        self.assertEqual(e["impot"], D("6486.00"))
+
+    def test_etats_unis(self):
+        e = est("US")
+        self.assertEqual(e["cotisations"], D("6358.30"))
+        self.assertEqual(e["impot"], D("2221.20"))
+
+    def test_suisse(self):
+        e = est("CH")
+        self.assertEqual(e["cotisations"], D("3249.90"))       # 7,222 % (barème dégressif)
+        self.assertEqual(e["impot"], D("213.40"))              # IFD personne seule
+
+    def test_grece(self):
+        e = est("GR")
+        self.assertEqual(e["cotisations"], D("3009.24"))
+        self.assertEqual(e["impot"], D("9676.40"))
+
+    def test_italie(self):
+        e = est("IT")
+        self.assertEqual(e["cotisations"], D("9848.40"))
+        self.assertEqual(e["impot"], D("4552.74"))
+
+    def test_luxembourg_et_pays_bas(self):
+        self.assertEqual(est("LU")["cotisations"], D("11202.29"))
+        self.assertEqual(est("NL")["cotisations"], D("1854.51"))
+
+    def test_bareme_parametrable(self):
+        e = est("GB", surcharges={"c4_main": "8"})
+        self.assertEqual(e["cotisations"], D("2594.40"))       # 8 % au lieu de 6 %
+        self.assertEqual(e["modifiees"], ["c4_main"])
+
+    def test_annee_sans_bareme(self):
+        e = est("FR", annee=2027)
+        self.assertEqual(e["annee_bareme"], 2026)
+
+    def test_seuil(self):
+        e = est("IT", options={"coefficiente": "78"})
+        self.assertEqual(e["seuil"], D("85000"))
+        self.assertFalse(e["seuil_depasse"])

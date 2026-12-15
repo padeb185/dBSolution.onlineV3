@@ -288,6 +288,13 @@ class GeometrieVoiture(models.Model):
         null=True
     )
 
+    # Valeurs constructeur et tolérances retenues (copie figée du référentiel geometrie/specs au moment du contrôle)
+    specs_constructeur = models.JSONField(
+        verbose_name=_("Valeurs constructeur"),
+        default=dict,
+        blank=True,
+    )
+
     TAG_CHOICES = [
         ("VERT", _("Vert")),
         ("JAUNE", _("Jaune")),

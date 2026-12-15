@@ -1,0 +1,31 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "STEUERN VOM EINKOMMEN UND VOM ERTRAG – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Kapitalgesellschaft (GmbH, UG, AG), exercice de 12 mois, un seul établissement. Un Einzelunternehmen ou une Personengesellschaft ne paie pas la Körperschaftsteuer (Gewerbesteuer avec Freibetrag de 24 500 €)." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / base" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">Ergebnis vor Ertragsteuern</td><td></td><td class="n">{{ impots_de.vor_steuern|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">Körperschaftsteuer</td><td>{{ impots_de.taux_kst|floatformat:"0" }} %</td><td class="n">{{ impots_de.kst|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">Solidaritätszuschlag</td><td>{% blocktrans with t=impots_de.taux_soli|floatformat:"1" %}{{ t }} % de la Körperschaftsteuer{% endblocktrans %}</td><td class="n">{{ impots_de.soli|floatformat:"2g" }}</td></tr>
+            {% if impots_de.hinzurechnung %}<tr class="niv-2"><td class="lib">{% trans "Hinzurechnung : 25 % des intérêts au-delà de 200 000 €" %}</td><td></td><td class="n">{{ impots_de.hinzurechnung|floatformat:"2g" }}</td></tr>{% endif %}
+            <tr class="niv-1"><td class="lib">Gewerbesteuer</td>
+                <td>{% blocktrans with e=impots_de.gewerbeertrag|floatformat:"0g" m=impots_de.messzahl|floatformat:"1" h=impots_de.hebesatz|floatformat:"0" %}{{ e }} € × {{ m }} % × Hebesatz {{ h }} %{% endblocktrans %}{% if impots_de.hebesatz_defaut %} <span class="text-red-700">{% trans "(Hebesatz par défaut, à adapter)" %}</span>{% endif %}</td>
+                <td class="n">{{ impots_de.gewst|floatformat:"2g" }}</td></tr>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_de.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_de.total|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Steuern vom Einkommen und vom Ertrag comptabilisées (GuV 14.)" %}</td><td></td><td class="n">{{ impots_de.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <form method="get" class="p-3 text-sm flex flex-wrap items-center gap-2 print:hidden">
+        <input type="hidden" name="annee" value="{{ annee }}"><input type="hidden" name="schema" value="{{ schema }}">
+        <label for="hebesatz">{% trans "Hebesatz de la commune (%)" %}</label>
+        <input id="hebesatz" name="hebesatz" type="number" step="1" min="200" max="1000" value="{{ impots_de.hebesatz|floatformat:'0' }}" class="border rounded px-2 py-1 w-24">
+        <button class="bg-gray-700 text-white px-3 py-1 rounded">{% trans "Recalculer" %}</button>
+    </form>
+    <p class="p-3 text-xs text-gray-500">{% trans "Estimation sans außerbilanzielle Korrekturen (nicht abziehbare Betriebsausgaben, verdeckte Gewinnausschüttungen), Verlustvortrag, Zinsschranke ni Hinzurechnungen autres que les intérêts. Hebesatz : celui saisi ci-dessus, sinon celui de l'exploitant VTC, sinon 400 % ; minimum légal 200 %. Sources : § 23 KStG, § 4 SolZG, §§ 8, 11 et 16 GewStG." %}</p>
+</div>

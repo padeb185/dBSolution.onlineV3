@@ -11,7 +11,10 @@ Sources (consultées en décembre 2026) :
     größen 2026 » ; Mindestbemessungsgrundlage 2026 = 1/90 × Bezugsgröße 3 955 € × 30 = 1 318,33 € / mois ;
   • Gewerbesteuer : Freibetrag 24 500 €, Steuermesszahl 3,5 % (§ 11 GewStG), imputation 4,0 × Messbetrag
     (§ 35 EStG) ;
-  • Buchführungspflicht (§ 141 AO) au-delà de 800 000 € de chiffre d'affaires ou 80 000 € de bénéfice.
+  • Buchführungspflicht (§ 141 AO) au-delà de 800 000 € de chiffre d'affaires ou 80 000 € de bénéfice ;
+  • Freibeträge für Kinder 2026 : 4 878 € par parent (3 414 € Kinderfreibetrag + 1 464 € BEA), 9 756 € par enfant
+    en Zusammenveranlagung ; Kindergeld 259 € par mois (§ 32 al. 6 EStG, § 66 EStG) — BMF Monatsbericht
+    février 2026, lto.de ; Günstigerprüfung (§ 31 EStG).
 """
 from django.utils.translation import gettext as _g, gettext_lazy as _
 
@@ -56,6 +59,8 @@ BAREMES = {2026: [
     Param("gewst_anrechnung", _("Imputation sur l'impôt sur le revenu (× Messbetrag)"), "4.0"),
     Param("seuil_umsatz", _("Buchführungspflicht – chiffre d'affaires"), "800000", "montant"),
     Param("seuil_gewinn", _("Buchführungspflicht – bénéfice"), "80000", "montant"),
+    Param("kinderfreibetrag", _("Freibeträge für Kinder par enfant (couple ; moitié par parent seul)"), "9756", "montant"),
+    Param("kindergeld", _("Kindergeld mensuel par enfant"), "259", "montant"),
 ]}
 
 OPTIONS = [
@@ -73,6 +78,7 @@ OPTIONS = [
     Option("hebesatz", _("Hebesatz de la commune (%)"), "decimal", None,
            aide=_("Par exemple 400 %. Vide : taxe professionnelle non calculée.")),
     Option("kirchensteuer", _("Kirchensteuer (%)"), "choix", "0", [("0", _("Aucune")), ("8", "8 %"), ("9", "9 %")]),
+    Option("kinder", _("Enfants ouvrant droit au Kindergeld"), "entier", 0),
 ]
 
 
@@ -145,27 +151,41 @@ def estimer(res, o, b, annee, devise):
     zve = max(gewinn - sozial, ZERO)
     c.ligne(s, _g("Bénéfice (Gewinn)"), gewinn)
     c.ligne(s, _g("Vorsorgeaufwendungen déduites (assurances sociales)"), sozial, signe="−")
-    if o["zusammen"]:
-        total = zve + d(o["partner_zve"])
-        est = est_grundtarif(total / 2, b) * 2
-        c.ligne(s, _g("Revenu imposable du couple (zvE)"), total, gras=True)
-        c.ligne(s, _g("Einkommensteuer (Splittingtarif)"), est)
-        freigrenze = b.n("soli_freigrenze") * 2
-    else:
-        est = est_grundtarif(zve, b)
-        c.ligne(s, _g("Revenu imposable (zvE)"), zve, gras=True)
-        c.ligne(s, _g("Einkommensteuer (Grundtarif)"), est)
-        freigrenze = b.n("soli_freigrenze")
+    kinder = int(o.get("kinder") or 0)
+    fb = b.n("kinderfreibetrag") * kinder * (1 if o["zusammen"] else d("0.5"))
+    kindergeld = b.n("kindergeld") * 12 * kinder
+
+    def tarif(x):
+        return est_grundtarif(x / 2, b) * 2 if o["zusammen"] else est_grundtarif(x, b)
+
+    total = zve + (d(o["partner_zve"]) if o["zusammen"] else ZERO)
+    c.ligne(s, _g("Revenu imposable du couple (zvE)") if o["zusammen"] else _g("Revenu imposable (zvE)"), total, gras=True)
+    est = tarif(total)
+    soli_basis = est
+    if kinder:
+        est_fb = tarif(max(total - fb, ZERO))
+        soli_basis = est_fb
+        if est - est_fb > kindergeld:
+            c.ligne(s, _g("Einkommensteuer sans Freibeträge für Kinder"), est)
+            c.ligne(s, _g("Freibeträge für Kinder plus favorables que le Kindergeld (%(f)s)") % {"f": mt(fb, devise)},
+                    est - est_fb - kindergeld, signe="−")
+            est = est_fb + kindergeld
+        else:
+            c.notes.append(_g("Günstigerprüfung : le Kindergeld (%(k)s par an) est plus favorable que les Freibeträge "
+                              "für Kinder ; il n'est pas compté dans le revenu de l'activité.") % {"k": mt(kindergeld, devise)})
+    c.ligne(s, _g("Einkommensteuer (Splittingtarif)") if o["zusammen"] else _g("Einkommensteuer (Grundtarif)"), est)
+    freigrenze = b.n("soli_freigrenze") * (2 if o["zusammen"] else 1)
     erm = ZERO
     if messbetrag:
         erm = min(q(messbetrag * b.n("gewst_anrechnung")), gewst, est)
         c.ligne(s, _g("Imputation de la Gewerbesteuer (§ 35 EStG)"), erm, signe="−")
     est_netto = est - erm
     soli = ZERO
-    if est_netto > freigrenze:
-        soli = q(min(est_netto * b.n("soli") / 100, (est_netto - freigrenze) * b.n("soli_milderung") / 100))
+    soli_netto = max(soli_basis - erm, ZERO)
+    if soli_netto > freigrenze:
+        soli = q(min(soli_netto * b.n("soli") / 100, (soli_netto - freigrenze) * b.n("soli_milderung") / 100))
     c.ligne(s, _g("Solidaritätszuschlag"), soli)
-    kist = q(est_netto * d(o["kirchensteuer"] or 0) / 100)
+    kist = q(soli_netto * d(o["kirchensteuer"] or 0) / 100)
     if kist:
         c.ligne(s, _g("Kirchensteuer (%(t)s %%)") % {"t": o["kirchensteuer"]}, kist)
     impot_total = est_netto + soli + kist
@@ -176,7 +196,7 @@ def estimer(res, o, b, annee, devise):
     else:
         impot = q(impot_total)
         c.ligne(s, _g("Impôt sur le revenu total"), impot, gras=True)
-    c.notes.append(_g("Non calculés : Kinderfreibetrag, Sonderausgaben autres que les assurances, plafonds des "
+    c.notes.append(_g("Non calculés : Sonderausgaben autres que les assurances, plafonds des "
                       "Vorsorgeaufwendungen, Investitionsabzugsbetrag. Les assurances sociales sont déduites en "
                       "totalité (assurance de base)."))
     impot_tot = impot + gewst

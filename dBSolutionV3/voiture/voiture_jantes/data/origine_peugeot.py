@@ -42,12 +42,13 @@ JANTES = [
       ]),
     # ------------------------------------------------------------------ 205 / 206 / 207
     G("Peugeot", "205", "205", p4(85), source=K + "205/3723/1983-1998/7523",
-      remarques="Vis ou écrous selon la motorisation (source).", tailles=[
+      remarques="Vis ou écrous selon la motorisation (source). 1.6 GTI 115 (1987+) : absent de la source ; monte 14\" "
+                "du 1.6 GTI 105 (77 kW) reprise — À vérifier.", tailles=[
           T("4.5Bx13 ET24", "135 SR13 ; 145 SR13", kw=(32, 40, 48, 44)),
           T("4.5Jx13 ET24", "145 SR13", kw=(57,)),
           T("5Jx13 ET28", "165/70 SR13", kw=(55, 65, 57)),
           T("4.5Jx14 ET24", "145 SR14", kw=(55,)),
-          T("5.5Jx14 ET24", "185/60 HR14", kw=(65, 77)),
+          T("5.5Jx14 ET24", "185/60 HR14", kw=(65, 77), variantes=r"^1\.6 GTI 115$"),
           T("6Jx15 ET19", "185/55 VR15", kw=(96,)),
       ]),
     G("Peugeot", "206", "206", p4(85), source=K + "206/3724/jm-1998-2010/7524", tailles=[
@@ -56,10 +57,12 @@ JANTES = [
         T("6Jx15 ET27", "195/55 R15 85H", kw=(80, 65, 66, 100)),
         T("6.5Jx16 ET28", "205/45 R16 83V", kw=(100, 130)),
     ]),
-    G("Peugeot", "207", "A7", p4(100), source=K + "207/3726/pf1-2006-2009/7526", tailles=[
+    G("Peugeot", "207", "A7", p4(100), source=K + "207/3726/pf1-2006-2009/7526",
+      remarques="1.6 THP 156 (2009+) : absent de la source ; jante 17\" des 1.6 THP 150 et 175 reprise — À vérifier.",
+      tailles=[
         T("6Jx15 ET23", "185/65 R15 88T / 88H", kw=(50, 71, 65, 54, 67, 82)),
         T("6Jx16 ET27", "195/55 R16 87H / 88H", kw=(50, 71, 65, 54, 67, 82, 88)),
-        T("7Jx17 ET26", "205/45 R17 88V", kw=(110, 128)),
+        T("7Jx17 ET26", "205/45 R17 88V", kw=(110, 128), variantes=r"THP 156"),
     ]),
     # ------------------------------------------------------------------ 208
     G("Peugeot", "208", "A9", p4(95), source=K + "208/3700/a9-2012-2021/7460", tailles=[
@@ -96,10 +99,13 @@ JANTES = [
         T("7Jx18 ET35", "215/55 R18 95H", kw=(96, 114, 100)),
     ]),
     G("Peugeot", "2008", "P24", p4(95), annees=(2023, None), libelle="phase 2",
-      source=K + "2008/3699/p24-2023-now/7459", tailles=[
-          T("6.5Jx16 ET32", "215/65 R16 98H", kw=(74, 96, 100, 115)),
-          T("6.5Jx17 ET32", "215/60 R17 96H", kw=(74, 96, 100, 115)),
-          T("7Jx18 ET35", "215/55 R18 95H", kw=(74, 96, 100, 115)),
+      source=K + "2008/3699/p24-2023-now/7459",
+      remarques="Hybrid 145 : absent de la source ; mêmes pneus 215/65 R16, 215/60 R17 et 215/55 R18 que les autres "
+                "moteurs d'après allopneus (https://www.allopneus.com/vehicule/peugeot/2008/2008-ii) — À vérifier.",
+      tailles=[
+          T("6.5Jx16 ET32", "215/65 R16 98H", kw=(74, 96, 100, 115), variantes=r"Hybrid 145"),
+          T("6.5Jx17 ET32", "215/60 R17 96H", kw=(74, 96, 100, 115), variantes=r"Hybrid 145"),
+          T("7Jx18 ET35", "215/55 R18 95H", kw=(74, 96, 100, 115), variantes=r"Hybrid 145"),
       ]),
     # ------------------------------------------------------------------ 308
     G("Peugeot", "308", "T7", p4(95), source=K + "308/3702/t7-2007-2015/7470", tailles=[
@@ -124,10 +130,15 @@ JANTES = [
           T("8Jx18 ET48", "225/40 ZR18 92W", kw=(165, 151, 130)),
           T("8Jx19 ET42", "235/35 ZR19 91Y", kw=(193, 201, 200)),
       ]),
-    G("Peugeot", "308", "P5", p5(115), source=K + "308/3702/p5-2021-now/7473", tailles=[
-        T("7Jx16 ET44", "205/55 R16 91V ; 205/60 R16 96H", kw=(96, 81, 100)),
-        T("7.5Jx17 ET44", "225/45 R17 94V", kw=(96, 100, 133)),
-        T("7.5Jx18 ET44", "225/40 ZR18 92Y ; 215/45 R18 93V", kw=(96, 133, 165, 115)),
+    G("Peugeot", "308", "P5", p5(115), source=K + "308/3702/p5-2021-now/7473",
+      remarques="e-308 GT : seule la e-308 115 kW figure dans la source ; sa monte 18\" est reprise. Phase 2 (2025) : "
+                "Hybrid 145 = montes 16/17\" du 1.2 48V 100 kW (Hybrid 136) ; Plug-in Hybrid 195 = montes 17/18\" du PHEV "
+                "133 kW ; versions GT = 18\" — À vérifier.",
+      tailles=[
+        T("7Jx16 ET44", "205/55 R16 91V ; 205/60 R16 96H", kw=(96, 81, 100), variantes=r"^1\.2 Hybrid 145"),
+        T("7.5Jx17 ET44", "225/45 R17 94V", kw=(96, 100, 133), variantes=r"^1\.2 Hybrid 145|^Plug-in Hybrid 195"),
+        T("7.5Jx18 ET44", "225/40 ZR18 92Y ; 215/45 R18 93V", kw=(96, 133, 165, 115),
+          variantes=r"^e-308|^Plug-in Hybrid 195|^GT (Plug-in )?Hybrid"),
     ]),
     # ------------------------------------------------------------------ 3008 / 5008
     G("Peugeot", "3008", "T84", p4(95), annees=(2009, 2012), source=K + "3008/3701/t8-2009-2013/7463", tailles=[
@@ -141,17 +152,21 @@ JANTES = [
           T("7.5Jx17 ET29", "225/50 R17 98V", kw=(96, 88, 84, 115, 121, 110, 120)),
           T("7.5Jx18 ET29", "235/45 ZR18 98W", kw=(88, 84, 115, 121, 120)),
       ]),
-    G("Peugeot", "3008", "P84", p5(115), phase="1", source=K + "3008/3701/p84-2016-2021/7467", tailles=[
-        T("7Jx17 ET42", "215/65 R17 99V / 99H", kw=(96, 88, 73, 133)),
-        T("7.5Jx18 ET49", "225/55 R18 98V", kw=(96, 88, 73, 165, 133, 121, 130)),
+    G("Peugeot", "3008", "P84", p5(115), phase="1", source=K + "3008/3701/p84-2016-2021/7467",
+      remarques="2.0 BlueHDi 150 : absent de la page phase 1 ; montes 17/18\" du 2.0 HDi 110 kW de la page phase 2 "
+                "(" + K + "3008/3701/p84-2021-2024/7468) reprises — À vérifier.", tailles=[
+        T("7Jx17 ET42", "215/65 R17 99V / 99H", kw=(96, 88, 73, 133), variantes=r"2\.0 BlueHDi 150"),
+        T("7.5Jx18 ET49", "225/55 R18 98V", kw=(96, 88, 73, 165, 133, 121, 130), variantes=r"2\.0 BlueHDi 150"),
         T("7Jx19 ET42", "205/55 R19 97V", kw=(165, 220, 130)),
         T("7Jx19 ET38", "205/55 R19 97V", kw=(121,)),
         T("7.5Jx19 ET42", "235/50 R19 99V", kw=(220, 133)),
     ]),
     G("Peugeot", "3008", "P84", p5(115), phase="2", libelle="phase 2",
-      source=K + "3008/3701/p84-2021-2024/7468", tailles=[
-          T("7Jx17 ET42", "215/65 R17 99H", kw=(96, 133, 132, 110)),
-          T("7.5Jx18 ET49", "225/55 R18 98V ; 215/55 R18 98V", kw=(96, 133, 165, 132, 130, 110)),
+      source=K + "3008/3701/p84-2021-2024/7468",
+      remarques="Hybrid 136 (2023) : absent de la source ; montes 17/18\" du 1.2 PureTech 96 kW reprises — À vérifier.",
+      tailles=[
+          T("7Jx17 ET42", "215/65 R17 99H", kw=(96, 133, 132, 110), variantes=r"^Hybrid 136"),
+          T("7.5Jx18 ET49", "225/55 R18 98V ; 215/55 R18 98V", kw=(96, 133, 165, 132, 130, 110), variantes=r"^Hybrid 136"),
           T("7Jx19 ET42", "205/55 R19 97V", kw=(165, 220, 130)),
           T("7.5Jx19 ET42", "235/50 R19 99V", kw=(220,)),
       ]),
@@ -168,10 +183,13 @@ JANTES = [
           T("7.5Jx18 ET49", "225/55 R18 102V", kw=(96, 133, 130)),
       ]),
     # ------------------------------------------------------------------ 408 / 508
-    G("Peugeot", "408", "P54", p5(), source=K + "408/3704/p54-2022-now/7481", tailles=[
-        T("7Jx17 ET42", "215/65 R17 99V", kw=(96, 100, 132)),
-        T("7Jx19 ET41", "205/55 R19 97V", kw=(96, 100, 132, 165)),
-        T("8Jx20 ET50", "245/40 ZR20 99W", kw=(132, 165)),
+    G("Peugeot", "408", "P54", p5(), source=K + "408/3704/p54-2022-now/7481",
+      remarques="Hybrid 145 : absent de la source ; pneus 215/65 R17, 205/55 R19 et 245/40 R20 d'après allopneus "
+                "(https://www.allopneus.com/vehicule/peugeot/408/408-ii), jantes des mêmes pneus — À vérifier.",
+      tailles=[
+        T("7Jx17 ET42", "215/65 R17 99V", kw=(96, 100, 132), variantes=r"Hybrid 145"),
+        T("7Jx19 ET41", "205/55 R19 97V", kw=(96, 100, 132, 165), variantes=r"Hybrid 145"),
+        T("8Jx20 ET50", "245/40 ZR20 99W", kw=(132, 165), variantes=r"Hybrid 145"),
     ]),
     G("Peugeot", "508", "W2", p5(95), annees=(None, 2013), source=K + "508/3707/w23-2010-2014/7488", tailles=[
         T("7Jx16 ET46", "215/60 R16 95H", kw=(82, 88)),
@@ -197,12 +215,15 @@ JANTES = [
         T("5.5Jx14 ET24", "165/70 R14 89R ; 175/70 R14 84T ; 175/65 R14 86T / 90T", kw=(55, 66, 51)),
         T("6Jx15 ET18", "185/65 R15 88H", kw=(80, 66)),
     ]),
-    G("Peugeot", "Partner", "B9", p4(), annees=(2008, 2011), source=K + "partner/3713/b9-2008-2012/7505", tailles=[
-        T("6.5Jx15 ET27", "195/65 R15 91H", kw=(66, 80)),
+    G("Peugeot", "Partner", "B9", p4(), annees=(2008, 2011), source=K + "partner/3713/b9-2008-2012/7505",
+      remarques="Seule monte de la source (1.6 HDi 66 kW et 1.6i 80 kW), appliquée à tous les moteurs — À vérifier.", tailles=[
+        T("6.5Jx15 ET27", "195/65 R15 91H"),
     ]),
     G("Peugeot", "Partner", "B9", p4(), annees=(2012, None), libelle="phase 2",
-      source=K + "partner/3713/b9-2012-2015/7507", tailles=[
-          T("6.5Jx15 ET27", "195/65 R15 91H", kw=(66, 80)),
+      source=K + "partner/3713/b9-2012-2015/7507",
+      remarques="Seule monte de la source (1.6 HDi 66 kW et 1.6 VTi 80 kW), appliquée à tous les moteurs — À vérifier.",
+      tailles=[
+          T("6.5Jx15 ET27", "195/65 R15 91H"),
       ]),
     G("Peugeot", "Partner", "K9", p5(100), annees=(2018, 2023), source=K + "partner/3713/k9-2018-2024/7509", tailles=[
         T("6.5Jx15 ET42", "195/65 R15 91H", kw=(81, 75, 56, 74, 55, 68, 100)),

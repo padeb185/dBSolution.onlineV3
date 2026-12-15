@@ -216,6 +216,8 @@
         {% csrf_token %}
 
 
+        {% include "geometrie/_specs_constructeur.html" %}
+
         {% for section in sections %}
             <br>
             <div class="mb-16">

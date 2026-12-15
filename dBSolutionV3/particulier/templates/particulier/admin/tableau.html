@@ -10,6 +10,7 @@
             <p class="text-gray-600">{% trans "Comptes de l'application CarsCosts (iPhone, Android, Mac, Windows)" %}</p>
         </div>
         <div class="flex flex-wrap gap-2">
+            <a href="{% url 'particulier_admin:statistiques' %}" class="pa-btn pa-btn-vert">{% trans "Statistiques" %}</a>
             <a href="{% url 'particulier_admin:monitoring' %}" class="pa-btn pa-btn-bleu">{% trans "Monitoring du serveur" %}</a>
             <a href="{% url 'particulier_admin:abonnements' %}" class="pa-btn pa-btn-bleu">{% trans "Abonnements et notifications" %}</a>
             <a href="{% url 'particulier_admin:tarifs' %}" class="pa-btn pa-btn-bleu">{% trans "Tarifs des formules" %}</a>

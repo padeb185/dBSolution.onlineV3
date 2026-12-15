@@ -31,3 +31,19 @@ class ArborescenceModelesTests(_SimpleTestCase):
         self.assertIn("autoscout24.com", liens_autoscout("Audi", "A4", pays="GB")[0]["url"])
         # Hors Europe : autoscout24.com sans filtre de pays
         self.assertEqual(liens_autoscout("Ford", "Mustang", pays="US")[0]["url"], "https://www.autoscout24.com/lst/ford/mustang")
+
+
+class LiensGoogleTests(_SimpleTestCase):
+    def test_requete_sans_doublon(self):
+        from .google import requete
+        self.assertEqual(requete("Tesla", "Model 3", "Model 3", "2", "Performance"), "Tesla Model 3 phase 2 Performance")
+        self.assertEqual(requete("Porsche", "911", "992", "", "Carrera S"), "Porsche 911 992 Carrera S")
+        self.assertEqual(requete("Porsche", "Macan", "95B", "", "S"), "Porsche Macan 95B S")
+
+    def test_liens(self):
+        from django.utils import translation
+        from .google import liens_google
+        with translation.override("fr"):
+            images, web = liens_google("Porsche", "718 Cayman", "982c", "", "GT4 RS")
+        self.assertEqual(images["url"], "https://www.google.com/search?q=Porsche+718+Cayman+982c+GT4+RS&tbm=isch&hl=fr")
+        self.assertEqual(web["url"], "https://www.google.com/search?q=Porsche+718+Cayman+982c+GT4+RS&hl=fr")

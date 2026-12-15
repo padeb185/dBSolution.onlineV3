@@ -1,0 +1,3578 @@
+[
+{
+"ctx": null,
+"id": "Hors Belgique : activité, situation familiale, caisse… (compta.independant_pays).",
+"plural": null,
+"f": "./compta/models.py"
+},
+{
+"ctx": null,
+"id": "PGC – Plan General de Contabilidad (RD 1514/2007, PGC PYMES RD 1515/2007)",
+"plural": null,
+"f": "./compta/plans_comptables.py"
+},
+{
+"ctx": null,
+"id": "asesor fiscal / gestor",
+"plural": null,
+"f": "./compta/plans_comptables.py"
+},
+{
+"ctx": null,
+"id": "Caja 5700–5709, Bancos 5720–5729",
+"plural": null,
+"f": "./compta/plans_comptables.py"
+},
+{
+"ctx": null,
+"id": "PGC : 5700 pour la caisse (5701, 5702… pour d'autres caisses), 5720 pour la banque (5721, 5722… pour d'autres comptes bancaires).",
+"plural": null,
+"f": "./compta/plans_comptables.py"
+},
+{
+"ctx": null,
+"id": "Ex. : 400 proveedores, 430 clientes, 629 otros servicios, 705 prestaciones de servicios, 700 ventas de mercaderías…",
+"plural": null,
+"f": "./compta/plans_comptables.py"
+},
+{
+"ctx": null,
+"id": "Einnahmen-Überschuss-Rechnung (EÜR, § 4 Abs. 3 EStG)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Enregistrement chronologique des recettes et des dépenses (encaissements / décaissements), Anlagenverzeichnis des biens amortissables, formulaire Anlage EÜR joint à la déclaration d'impôt sur le revenu ; pièces à conserver 8 à 10 ans (GoBD).",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Zusammenveranlagung (couple marié, Splittingtarif)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Revenu imposable du conjoint",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Assurance maladie",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Zusatzbeitrag de la caisse (%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Sans enfant (23 ans et plus)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Prime mensuelle de l'assurance privée (maladie et dépendance)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Cotisations de retraite payées dans l'année",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Activité commerciale (Gewerbetreibender, pas Freiberufler)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Hebesatz de la commune (%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Kirchensteuer (%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Enfants ouvrant droit au Kindergeld",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Assurances sociales",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Total des assurances sociales",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gewerbesteuer",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Einkommensteuer",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Bénéfice (Gewinn)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Vorsorgeaufwendungen déduites (assurances sociales)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Non calculés : Sonderausgaben autres que les assurances, plafonds des Vorsorgeaufwendungen, Investitionsabzugsbetrag. Les assurances sociales sont déduites en totalité (assurance de base).",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Grundfreibetrag",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Fin de la 1re zone de progression",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Coefficient zone 2 (y²)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Coefficient zone 2 (y)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Fin de la 2e zone de progression",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Coefficient zone 3 (z²)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Coefficient zone 3 (z)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Constante zone 3",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Fin de la zone à 42 %",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Constante zone à 42 %",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Constante zone à 45 %",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Freigrenze du Soli (Einzelveranlagung)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Milderungszone du Soli",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Assurance maladie – taux général",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Assurance maladie – taux réduit (sans Krankengeld)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Pflegeversicherung",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Pflegeversicherung sans enfant (23 ans et plus)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Beitragsbemessungsgrenze KV / PV (annuelle)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Mindestbemessungsgrundlage KV / PV (mensuelle)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gewerbesteuer – Freibetrag",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gewerbesteuer – Steuermesszahl",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Imputation sur l'impôt sur le revenu (× Messbetrag)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Buchführungspflicht – chiffre d'affaires",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Buchführungspflicht – bénéfice",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Freibeträge für Kinder par enfant (couple ; moitié par parent seul)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Kindergeld mensuel par enfant",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Rentenversicherung (obligatoire ou volontaire), Rürup…",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Par exemple 400 %. Vide : taxe professionnelle non calculée.",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Assurance maladie et dépendance privées (12 × prime mensuelle)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Cotisations calculées sur le bénéfice de l'année ; la caisse les fixe d'abord sur le dernier avis d'imposition puis régularise.",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Cotisations de retraite",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gewerbesteuer : réintégrations et déductions (§§ 8 et 9 GewStG) non prises en compte.",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Revenu imposable du couple (zvE)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Revenu imposable (zvE)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Einkommensteuer (Splittingtarif)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Einkommensteuer (Grundtarif)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Imputation de la Gewerbesteuer (§ 35 EStG)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Impôt du couple",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Part de l'impôt due à l'activité (au prorata)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Impôt sur le revenu total",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gesetzlich, avec Krankengeld",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gesetzlich, sans Krankengeld",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Privée",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Bénéfice supérieur à %(s)s : obligation de tenir une comptabilité en partie double (§ 141 AO) dès que l'administration la notifie.",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Base des cotisations (minimum %(m)s, plafond %(p)s)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Krankenversicherung (%(t)s %%, Zusatzbeitrag compris)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Pflegeversicherung (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gewerbeertrag après Freibetrag (%(f)s)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Steuermessbetrag (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Gewerbesteuer (Hebesatz %(h)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Hebesatz de la commune non renseigné : Gewerbesteuer non calculée",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Freiberufler : pas de Gewerbesteuer",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Einkommensteuer sans Freibeträge für Kinder",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Kirchensteuer (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Freibeträge für Kinder plus favorables que le Kindergeld (%(f)s)",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Günstigerprüfung : le Kindergeld (%(k)s par an) est plus favorable que les Freibeträge für Kinder ; il n'est pas compté dans le revenu de l'activité.",
+"plural": null,
+"f": "./compta/independant_pays/de.py"
+},
+{
+"ctx": null,
+"id": "Ελεύθερος επαγγελματίας – livres simplifiés (απλογραφικά βιβλία)",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Livres simplifiés (recettes et dépenses, απλογραφικά βιβλία) selon les normes comptables grecques (loi 4308/2014), transmission des factures à myDATA, déclaration E1 avec E3. Pièces à conserver cinq ans au moins.",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Catégorie d'assurance EFKA",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Mois d'assurance dans l'année",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Trois premières années d'activité",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Revenu minimum présumé (ελάχιστο τεκμαρτό εισόδημα) calculé par l'AADE",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations EFKA",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Impôt sur le revenu",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations EFKA déductibles",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "La προκαταβολή est une avance sur l'impôt de l'année suivante : elle n'est pas comprise dans le net. Non calculés : réductions d'impôt accordées sous conditions aux indépendants à partir de 2026, cotisations complémentaires des professions réglementées. Pas de τέλος επιτηδεύματος depuis 2025.",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Pas de revenu minimum présumé et προκαταβολή réduite de moitié.",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Vide : non appliqué. S'il dépasse le revenu imposable, l'impôt est calculé sur ce montant.",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Catégorie %(c)s : %(m)s par mois × %(n)s mois (retraite et santé)",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Revenu minimum présumé retenu (supérieur au revenu déclaré)",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Revenu minimum présumé appliqué : il peut être contesté (preuves, cas de réduction ou d'exonération prévus par le ν. 5073/2023 et le ν. 5355/2026).",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Impôt selon le barème (%(a)s / %(b)s / %(c)s / %(d)s / %(e)s / %(f)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Quatre enfants ou plus : taux réduits supplémentaires non appliqués (taux de trois enfants retenus).",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Προκαταβολή pour l'année suivante (%(t)s %% de l'impôt, due avec lui)",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Fin de la tranche à 9 %",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Fin de la 2e tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Fin de la 3e tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Fin de la tranche à 34 %",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Fin de la tranche à 39 %",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Taux de la 1re tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Taux de la 2e tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Taux de la 3e tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Taux de la 4e tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Taux de la 5e tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Taux de la dernière tranche",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "2e tranche – 1 enfant",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "2e tranche – 2 enfants",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "2e tranche – 3 enfants",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "3e tranche – 1 enfant",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "3e tranche – 2 enfants",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "3e tranche – 3 enfants",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Προκαταβολή – part de l'impôt",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Προκαταβολή à partir de l'année fiscale 2027",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Jusqu'à 25 ans",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "26 à 30 ans",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Plus de 30 ans",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "EFKA – catégorie %(c)s (par mois)",
+"plural": null,
+"f": "./compta/independant_pays/gr.py"
+},
+{
+"ctx": null,
+"id": "Regime forfettario (legge 190/2014) ou contabilità semplificata (art. 66 TUIR) selon l'option choisie",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Forfettario : pas de tenue de livres comptables obligatoire, numérotation et conservation des factures émises et reçues (facturation électronique obligatoire), Modello Redditi PF quadro LM. Contabilità semplificata : registres IVA des achats et des ventes tenant lieu de livres (art. 18 DPR 600/1973), registre des biens amortissables, Modello Redditi PF quadro RG (entreprise) ou RE (profession). Pièces à conserver dix ans.",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "40 % – industries alimentaires, commerce (y compris ambulant alimentaire), hébergement et restauration",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "54 % – commerce ambulant d'autres produits",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "62 % – intermédiaires du commerce",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "67 % – autres activités économiques",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "78 % – activités professionnelles, scientifiques, techniques, santé, enseignement",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "86 % – construction et immobilier",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Régime fiscal",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Caisse de retraite (INPS)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Coefficient de rentabilité (code ATECO, forfettario)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Cinq premières années d'activité (taux de 5 %, forfettario)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Réduction de 35 % des cotisations demandée (forfettario)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Activité de services (plafond de la contabilità semplificata : 500 000 €)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus imposables à l'IRPEF (salaires…, contabilità semplificata)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Total des cotisations INPS",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Revenu forfaitaire",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Recettes encaissées",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Cotisations INPS",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Imposta sostitutiva",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Cotisations déductibles",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Recettes",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Reddito d'impresa / di lavoro autonomo",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Ricavi / compensi",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Costi deducibili",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Revenu de l'activité",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF et addizionali",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Cotisations INPS déductibles (art. 10 TUIR)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Reddito imponibile",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF netta",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Addizionali : taux régional minimal et taux communal maximal par défaut, à adapter dans le barème selon la région et la commune. Non calculés : détractions familiales et pour charges (19 %), acconti, ritenuta d'acconto de 20 % sur les honoraires des professionnels (à déduire du solde), ISA. Les persone fisiche ne paient pas l'IRAP.",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Seuil de recettes du forfettario",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Imposta sostitutiva – cinq premières années",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "INPS – revenu minimal",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "INPS – taux artisans",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "INPS – taux commerçants",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "INPS – seuil du point supplémentaire",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "INPS – point supplémentaire",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "INPS – contribution maternité annuelle",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Réduction des cotisations des forfettari",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Gestione separata",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF – fin de la 1re tranche",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF – fin de la 2e tranche",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF – taux de la 1re tranche",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF – taux de la 2e tranche",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF – taux de la 3e tranche",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Addizionale regionale IRPEF",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Addizionale comunale IRPEF",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Contabilità semplificata – plafond (services)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Contabilità semplificata – plafond (autres activités)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Contribution maternité",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Revenu forfaitaire (coefficient %(c)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Imposta sostitutiva (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Les cotisations sont déduites l'année où elles sont payées ; l'estimation suppose qu'elles le sont dans l'année. Les charges réelles (%(c)s) ne sont pas déductibles : le coefficient les remplace.",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "IRPEF lorda (%(a)s %% / %(b)s %% / %(c)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Détraction pour revenus d'activité indépendante (art. 13 c. 5 TUIR)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus déclarés : la détraction (lavoro dipendente ou autonomo) n'est pas calculée.",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Addizionale regionale (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Addizionale comunale (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Impôt total",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Regime forfettario (imposta sostitutiva)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Contabilità semplificata (IRPEF au barème)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Artisans",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Commerçants",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Gestione separata (professionnels sans caisse)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Gestione separata (%(t)s %% du revenu)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Cotisations IVS (%(t)s %% sur au moins %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Réduction forfettari (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/it.py"
+},
+{
+"ctx": null,
+"id": "Micro-entrepreneur (régime micro-fiscal et micro-social)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Livre des recettes (chronologique, avec le mode d'encaissement) et, pour la vente de marchandises ou la fourniture de logement, registre des achats (art. L123-28 du Code de commerce). Pas de bilan ni de compte de résultat ; factures à conserver dix ans.",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Vente de marchandises, hébergement (BIC)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Prestations de services commerciales ou artisanales (BIC)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Professions libérales non réglementées (BNC, SSI)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Professions libérales réglementées (CIPAV)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Artisan (inscrit au répertoire des métiers)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "ACRE (taux réduit de début d'activité)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Option pour le versement libératoire de l'impôt",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Nombre de parts du foyer fiscal",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Marié ou pacsé (imposition commune)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus nets imposables du foyer",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations sociales (micro-social, sur le chiffre d'affaires encaissé)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Chiffre d'affaires de l'année",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Barème de l'impôt sur le revenu : loi de finances pour 2026 (revenus 2025), repris tant que le barème des revenus de l'année n'est pas publié.",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations – vente (BIC)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations – prestations BIC",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations – libéral BNC (SSI)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations – libéral CIPAV",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Taux ACRE – vente",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Taux ACRE – prestations BIC",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Taux ACRE – libéral BNC",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Taux ACRE – libéral CIPAV",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Versement libératoire – vente",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Versement libératoire – prestations BIC",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Versement libératoire – libéral",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Formation professionnelle – commerçant",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Formation professionnelle – artisan",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Formation professionnelle – libéral",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Abattement forfaitaire – vente",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Abattement forfaitaire – prestations BIC",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Abattement forfaitaire – BNC",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Abattement minimum",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Plafond de chiffre d'affaires – vente",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Plafond de chiffre d'affaires – prestations",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "IR – fin de la tranche à 0 %",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "IR – fin de la tranche à 11 %",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "IR – fin de la tranche à 30 %",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "IR – fin de la tranche à 41 %",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Plafond de l'avantage par demi-part",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Possible si le revenu fiscal de référence N-2 ne dépasse pas la limite de la 2e tranche par part.",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Cotisations et contributions sociales (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Contribution à la formation professionnelle (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Bénéfice imposable de la micro-entreprise",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "La décote, les réductions et crédits d'impôt et les prélèvements sociaux sur les autres revenus ne sont pas calculés.",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Versement libératoire (%(t)s %% du chiffre d'affaires)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Abattement forfaitaire pour frais (%(t)s %%, minimum %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus du foyer",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Impôt du foyer selon le barème (%(p)s parts, quotient familial plafonné)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Part de l'impôt due à la micro-entreprise (au prorata)",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "En micro-entreprise, les charges réelles (%(c)s) ne sont pas déductibles : l'abattement forfaitaire les remplace. Si elles dépassent l'abattement, le régime réel peut être plus favorable.",
+"plural": null,
+"f": "./compta/independant_pays/fr.py"
+},
+{
+"ctx": null,
+"id": "Eenmanszaak – winst uit onderneming (box 1)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Administration des recettes et des dépenses avec les pièces, registre des immobilisations, déclarations de TVA ; pas de comptes annuels publiés. Pièces à conserver sept ans (art. 52 AWR).",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Urencriterium rempli (au moins 1 225 heures)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Starter (startersaftrek)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Autre revenu de travail et logement (box 1)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Bénéfice imposable",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Winst uit onderneming",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Belastbare winst",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Inkomstenbelasting et cotisations nationales (box 1)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Algemene heffingskorting",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Impôt dû sur le revenu de l'activité",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Zorgverzekeringswet",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "La prime de base de l'assurance maladie (zorgverzekering) et les assurances volontaires (AOV, pension) ne sont pas comprises. Aftrekbeperking estimée simplement.",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Fin de la 1re tranche",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Zelfstandigenaftrek",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Startersaftrek",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "MKB-winstvrijstelling",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Algemene heffingskorting maximale",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Début de la réduction de l'AHK",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Taux de réduction de l'AHK",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – 1er seuil",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – taux jusqu'au 1er seuil",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – 2e seuil",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – taux jusqu'au 2e seuil",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – 3e seuil",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – taux jusqu'au 3e seuil",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting maximale",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Arbeidskorting – taux de réduction",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Bijdrage Zvw",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Maximumbijdrage-inkomen Zvw",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "MKB-winstvrijstelling (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Autre revenu box 1",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Impôt selon les tranches (%(a)s / %(b)s / %(c)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Bijdrage Zvw (%(t)s %% jusqu'à %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Ondernemersaftrek (zelfstandigenaftrek%(s)s)",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Limitation de la déduction au taux de %(t)s %%",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": " et startersaftrek",
+"plural": null,
+"f": "./compta/independant_pays/nl.py"
+},
+{
+"ctx": null,
+"id": "Raison individuelle – comptabilité simplifiée (recettes, dépenses et patrimoine)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Comptabilité simplifiée des recettes et des dépenses et de la situation patrimoniale (art. 957 al. 2 CO) si le chiffre d'affaires est inférieur à 500 000 CHF ; au-delà, comptabilité commerciale complète. Pièces à conserver dix ans.",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Marié ou en partenariat enregistré",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Frais d'administration de la caisse de compensation (% des cotisations)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Affilié à une institution de prévoyance (2e pilier)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Versement au pilier 3a",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Impôts cantonal et communal : taux moyen estimé (%)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "AVS / AI / APG",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Total des cotisations sociales",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Le revenu déterminant AVS est fixé par la caisse de compensation sur la base de la taxation fiscale (intérêt du capital propre déduit) ; les acomptes sont ensuite régularisés.",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Impôt fédéral direct",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Impôts cantonal et communal",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Non calculés : 2e pilier (rachats), primes d'assurance et intérêts d'épargne, frais de garde, impôt sur la fortune.",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "AVS/AI/APG – taux maximal",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "AVS/AI/APG – cotisation minimale",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Limite inférieure du barème dégressif",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Limite supérieure du barème dégressif",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Pilier 3a – maximum avec 2e pilier",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Pilier 3a – maximum sans 2e pilier",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Pilier 3a – part du revenu sans 2e pilier",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "IFD – taux unique des revenus élevés",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "IFD – début du taux unique (personne seule)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "IFD – début du taux unique (couple marié)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "IFD – réduction d'impôt par enfant",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "IFD – déduction par enfant",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "IFD – déduction pour couple marié",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Taux moyen sur le revenu imposable, selon le canton et la commune de domicile.",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Revenu du conjoint",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Déductions sociales (enfants, couple marié)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Impôt selon le barème (%(b)s)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Réduction pour enfants",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Taux moyen non renseigné : non calculés",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Part des impôts due à l'activité (au prorata)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Cotisation minimale (revenu inférieur à %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Cotisations AVS/AI/APG (%(t)s %%, barème dégressif sous %(h)s)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Frais d'administration (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Pilier 3a (maximum %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Estimation au taux moyen saisi (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "couples et familles",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "personnes seules",
+"plural": null,
+"f": "./compta/independant_pays/ch.py"
+},
+{
+"ctx": null,
+"id": "Sole trader – Self Assessment (cash basis)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Registre des recettes et des dépenses (cash basis par défaut), pièces justificatives ; à partir de Making Tax Digital for Income Tax, tenue numérique et envois trimestriels au-delà du seuil de revenus. Pièces à conserver au moins cinq ans après la date limite de la déclaration.",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Déduire la trading allowance (1 000 £) au lieu des frais réels",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Payer la Class 2 volontaire",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus imposables (salaires…)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Trading profit",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Total National Insurance",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Income Tax",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Personal allowance",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Écosse : taux et tranches propres non appliqués. Non calculés : marriage allowance, Gift Aid, pension relief, payments on account (acomptes du 31 janvier et du 31 juillet).",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Début de la réduction de la personal allowance",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Basic rate band (revenu imposable)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Seuil de l'additional rate",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Basic rate",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Higher rate",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Additional rate",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 4 – lower profits limit",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 4 – upper profits limit",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 4 – taux principal",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 4 – taux au-delà de l'upper limit",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 2 volontaire (par semaine)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Trading allowance",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Bénéfice (recettes − frais admis)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 4 (%(a)s %% de %(l)s à %(u)s, %(b)s %% au-delà)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Class 2 volontaire (52 semaines)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Income Tax (%(a)s / %(b)s / %(c)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Part due au trading profit (au prorata)",
+"plural": null,
+"f": "./compta/independant_pays/gb.py"
+},
+{
+"ctx": null,
+"id": "Indépendant – comptabilité simplifiée (recettes et dépenses)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Livre des recettes et des dépenses, inventaire des biens d'investissement (amortissements) ; commerçants : livres prévus par le Code de commerce. Bénéfice déclaré à l'impôt sur le revenu (formulaire 100) ; pièces à conserver dix ans.",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Classe d'impôt",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Revenu imposable du conjoint (classe 2)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Facteur bonus-malus de l'assurance accident",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Classe de la Mutualité des employeurs (si affilié)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Cotisations sociales (CCSS)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Cotisations sociales déductibles",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Revenu imposable de l'activité",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Contribution au Fonds pour l'emploi",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Non calculés : classe 1a, crédit d'impôt pour indépendants (CII), abattements et dépenses spéciales autres que les cotisations sociales, bonifications pour enfants.",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Les cotisations sont d'abord calculées sur un revenu provisoire puis régularisées sur le revenu définitif communiqué par l'administration des contributions.",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assiette cotisable (minimum 1 SSM %(m)s, maximum 5 SSM %(x)s)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assurance maladie-maternité",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Majoration pour prestations en espèces",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assurance pension",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assurance accident",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assurance dépendance (%(t)s %% du revenu sans plafond, après abattement de %(a)s)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Impôt selon le barème (classe %(c)s)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assurance dépendance",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Assurance accident (taux de base)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Mutualité des employeurs – classe 1",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Mutualité des employeurs – classe 2",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Mutualité des employeurs – classe 3",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Mutualité des employeurs – classe 4",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Salaire social minimum (janvier à mai)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Salaire social minimum (juin à décembre)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Nombre de mois au premier SSM",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Contribution au Fonds pour l'emploi (tranche haute)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Seuil de la tranche haute (classe 1)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Classe 1",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Classe 2 (couple imposé collectivement)",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Non affilié",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Mutualité des employeurs",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Fin de tranche %(n)s",
+"plural": null,
+"f": "./compta/independant_pays/lu.py"
+},
+{
+"ctx": null,
+"id": "Estimación directa simplificada (IRPF, art. 28 et 30 RIRPF) – RETA selon les rendements réels",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Libros registro de ventas e ingresos, de compras y gastos et de bienes de inversión (art. 68 RIRPF) ; pagos fraccionados trimestriels de l'IRPF (modelo 130), déclarations d'IVA (modelos 303 et 390), déclaration annuelle de la renta (modelo 100). Factures et pièces à conserver quatre ans au moins.",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Tarifa plana (12 premiers mois d'activité)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Autónomo societario (administrateur ou associé d'une société)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Base de cotización mensuelle choisie",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Mínimos por descendientes, ascendientes ou discapacidad (total annuel)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus de la base liquidable general (salaires…)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Cotisations sociales (RETA)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "La Seguridad Social fixe d'abord la cuota sur les rendements prévus, puis la régularise l'année suivante sur les rendements définitifs communiqués par l'AEAT.",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Rendimiento neto de la actividad",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Ingresos íntegros",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Gastos deducibles",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Cuotas RETA (gasto deducible)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Rendimiento neto previo",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Rendimiento neto",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "IRPF",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Base liquidable general",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Mínimo personal y familiar (imposé à 0 %)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Cuota estatal (9,5 % à 24,5 %)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Cuota autonómica (barème de la comunidad)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Barème autonómico de référence (mêmes taux que l'escala estatal jusqu'à 300 000 €, 22,5 % au-delà) : chaque comunidad autónoma fixe le sien (par exemple Madrid plus bas, Cataluña ou Comunitat Valenciana plus haut) ; les taux sont modifiables dans le barème. Non calculés : déductions autonómicas, réduction pour rendements faibles (art. 32.2 LIRPF), plans de pension, retenciones de 15 % (7 % les trois premières années) sur les factures aux professionnels.",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Plafond de la cifra de negocios de l'estimación directa simplificada",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "RETA – tipo de cotización total (MEI compris)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "RETA – déduction pour frais génériques (personne physique)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "RETA – déduction pour frais génériques (autónomo societario)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "RETA – tarifa plana mensuelle",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Provisiones y gastos de difícil justificación",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Plafond des gastos de difícil justificación",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Mínimo personal",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala estatal – jusqu'à 12 450 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala estatal – 12 450 à 20 200 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala estatal – 20 200 à 35 200 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala estatal – 35 200 à 60 000 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala estatal – 60 000 à 300 000 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala estatal – au-delà de 300 000 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala autonómica – jusqu'à 12 450 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala autonómica – 12 450 à 20 200 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala autonómica – 20 200 à 35 200 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala autonómica – 35 200 à 60 000 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala autonómica – 60 000 à 300 000 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Escala autonómica – au-delà de 300 000 €",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Pago fraccionado (modelo 130)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Pago fraccionado réduit (cifra de negocios < 250 000 €)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Seuil du pago fraccionado réduit",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Vide : base mínima du tramo correspondant aux rendements. Elle doit rester entre la base mínima et la base máxima du tramo.",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Montant qui s'ajoute au mínimo personal (art. 58 à 60 LIRPF), par exemple 2 400 € pour un enfant.",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Rendements nets pour la cotisation (bénéfice − %(t)s %% de frais génériques)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Rendements nets mensuels : tramo %(n)s (base de %(a)s à %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Base de cotización mensuelle",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Provisiones y gastos de difícil justificación (%(t)s %%, maximum %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Autres revenus de la base general",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "IRPF total",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Part de l'IRPF due à l'activité (au prorata)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Pagos fraccionados de l'année (modelo 130, %(t)s %% du rendement net, à imputer)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Tarifa plana (12 × %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Cuotas RETA (12 × base × %(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Cifra de negocios supérieure à %(s)s : estimación directa normal obligatoire l'année suivante (pas de gastos de difícil justificación).",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "La base choisie (%(b)s) sort des limites du tramo %(n)s (%(a)s à %(m)s) : la Seguridad Social régularisera.",
+"plural": null,
+"f": "./compta/independant_pays/es.py"
+},
+{
+"ctx": null,
+"id": "Sole proprietor – Schedule C (Form 1040)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Registre des recettes et des dépenses (cash ou accrual method), justificatifs des frais, registre des immobilisations (Form 4562) ; acomptes trimestriels (Form 1040-ES) aux 15 avril, 15 juin, 15 septembre et 15 janvier. Pièces à conserver au moins trois ans (sept ans dans certains cas).",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Filing status",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Salaires et autres revenus du foyer (W-2…)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Enfants de moins de 17 ans (child tax credit)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Plan de retraite de l'indépendant",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Cotisation de retraite souhaitée (plafonnée au maximum autorisé)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Primes d'assurance santé de l'indépendant et de sa famille",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "État de résidence fiscale",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Impôt de l'État : taux moyen estimé (%) pour les États à barème progressif",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Self-employment tax (Schedule SE)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Total self-employment tax",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Federal income tax (Form 1040)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Bénéfice Schedule C",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Moitié déductible de la self-employment tax",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Adjusted gross income",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Standard deduction",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Taxable income",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Impôt fédéral selon les tranches (10 % à 37 %)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Impôt sur le revenu de l'État",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Acomptes trimestriels (Form 1040-ES)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Acompte fédéral par trimestre (self-employment tax et impôt fédéral) ÷ 4",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Non calculés : EITC et autres crédits, itemized deductions, IRA personnelle, HSA, impôts locaux. Pour éviter la pénalité, les acomptes doivent couvrir 90 % de l'impôt de l'année ou 100 % (110 % au-delà de 150 000 $ d'AGI) de celui de l'année précédente.",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Net profit (Schedule C)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Net earnings from self-employment (%(t)s %% du bénéfice)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Social Security (%(t)s %% jusqu'à %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Medicare (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Retraite de l'indépendant",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Cotisation retenue (déductible)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Cotisation de retraite",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Self-employed health insurance deduction",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Déduction QBI (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Impôt fédéral du foyer",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Part due à l'activité (au prorata)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Impôt fédéral net",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Standard deduction – célibataire",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Standard deduction – couple",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Part du bénéfice soumise (net earnings)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Social Security wage base",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Additional Medicare Tax",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Seuil Additional Medicare – célibataire",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Seuil Additional Medicare – couple",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Déduction QBI (section 199A)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Seuil QBI – célibataire",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Seuil QBI – couple",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Cotisation employeur SEP / Solo 401(k) (part du bénéfice net)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Plafond annuel des cotisations (plan à cotisations définies)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Solo 401(k) – elective deferral",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Child tax credit par enfant",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Part remboursable du child tax credit par enfant",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Child tax credit – début de la réduction (célibataire)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Child tax credit – début de la réduction (couple)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Single",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "SEP-IRA",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Solo 401(k)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Additional Medicare Tax (%(t)s %%)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Cotisation maximale %(p)s (plafond %(m)s)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Revenu imposable au-delà de %(s)s : la déduction QBI est limitée (W-2 wages, activités de services spécifiées) ; montant à vérifier.",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Child tax credit (%(n)s enfant(s))",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Additional child tax credit (remboursable)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "%(e)s : pas d'impôt sur le revenu des personnes physiques",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Impôt de l'État à taux unique : base approchée (revenu fédéral de l'activité moins la déduction de l'État, doublée pour un couple) ; impôts de comté ou de ville (Indiana, Michigan, Pennsylvanie…) non calculés.",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "État de la société (fiche société)",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "%(e)s : taux unique de %(t)s %% après déduction de %(d)s",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Célibataire – fin de la tranche à %(t)s %%",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Couple – fin de la tranche à %(t)s %%",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "%(e)s : taux moyen saisi %(t)s %%",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "%(e)s : barème progressif, taux moyen non saisi – non calculé",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "État non renseigné",
+"plural": null,
+"f": "./compta/independant_pays/us.py"
+},
+{
+"ctx": null,
+"id": "Ces χρηματοοικονομικές καταστάσεις sont générées automatiquement à partir des données de l'application. Elles ne remplacent pas les comptes établis par un λογιστής et doivent être vérifiées avant toute utilisation, toute publication au ΓΕΜΗ ou toute déclaration d'impôt. Les impôts affichés sont des estimations.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Ces comptes annuels sont générés automatiquement à partir des données de l'application. Ils ne remplacent pas les comptes établis par une fiduciaire et doivent être vérifiés avant toute approbation, toute révision ou toute déclaration d'impôt. Les impôts affichés sont des estimations.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Ce bilancio d'esercizio est généré automatiquement à partir des données de l'application. Il ne remplace pas le bilancio établi par un commercialista et doit être vérifié avant toute utilisation, tout dépôt au Registro delle imprese ou toute dichiarazione (Redditi SC, IRAP). Les impôts affichés sont des estimations.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Ces cuentas anuales sont générées automatiquement à partir des données de l'application. Elles ne remplacent pas les comptes établis par un asesor fiscal, un gestor ou un auditor et doivent être vérifiées avant toute utilisation, tout dépôt au Registro Mercantil ou toute déclaration de l'Impuesto sobre Sociedades (modelo 200). Les impôts affichés sont des estimations.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "N° IDE / TVA",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "montants en francs suisses",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "BILAN – ACTIFS",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "BILAN – PASSIFS",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "COMPTE DE RÉSULTAT",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Présentation selon les Ελληνικά Λογιστικά Πρότυπα (ν. 4308/2014, παράρτημα Β) : ισολογισμός par catégorie (modèle Β.1.1) et κατάσταση αποτελεσμάτων κατά είδος (modèle Β.2.2), charges entre parenthèses ; schéma abrégé : regroupements seuls (proche des modèles Β.5 / Β.6). Détail par compte du ΕΓΛΣ. Montants en euros.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Présentation selon le Code des obligations : bilan (art. 959a CO, actif circulant et immobilisé, capitaux étrangers à court et à long terme, capitaux propres) et compte de résultat par nature (art. 959b al. 2 CO, postes 1 à 11), charges entre parenthèses ; schéma abrégé : regroupements seuls. Détail par compte du plan comptable suisse PME. Montants en francs suisses.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Présentation selon le codice civile : stato patrimoniale (art. 2424) et conto economico par nature (art. 2425, schémas du D.Lgs. 139/2015) ; forma abbreviata (art. 2435-bis) : stato patrimoniale limité aux lettres et chiffres romains. Détail par conto du piano dei conti à 6 chiffres. Montants en euros.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Présentation selon les modèles du Plan General de Contabilidad de PYMES (RD 1515/2007) : balance (activo no corriente et corriente, patrimonio neto, pasivo no corriente et corriente) et cuenta de pérdidas y ganancias par nature, charges entre parenthèses ; schéma abrégé : postes en chiffres romains. Détail par cuenta du Plan General de Contabilidad (RD 1514/2007). Montants en euros.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Document de travail établi à partir des écritures de l'application. La publication au ΓΕΜΗ, la déclaration d'impôt des personnes morales (Ε3 et Ν), les transmissions myDATA et les déclarations de ΦΠΑ doivent être effectuées par votre λογιστής – φοροτεχνικός.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Document de travail établi à partir des écritures de l'application. L'approbation par l'assemblée générale, la révision (contrôle restreint ou renonciation, art. 727a CO), les déclarations d'impôt cantonale et fédérale et les décomptes de TVA (AFC) doivent être effectués par votre fiduciaire.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Document de travail établi à partir des écritures de l'application. Le dépôt du bilancio au Registro delle imprese (XBRL), la dichiarazione dei redditi (modello Redditi SC), la dichiarazione IRAP et les déclarations d'IVA (liquidazioni périodiques, dichiarazione annuale) doivent être effectués par votre commercialista.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Document de travail établi à partir des écritures de l'application. Le dépôt des cuentas anuales au Registro Mercantil, la déclaration de l'Impuesto sobre Sociedades (modelo 200, pagos fraccionados modelo 202) et les déclarations d'IVA (modelos 303 et 390) doivent être effectués par votre asesor fiscal ou gestor.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan_pdf.html"
+},
+{
+"ctx": null,
+"id": "Χρηματοοικονομικές καταστάσεις – ισολογισμός et κατάσταση αποτελεσμάτων (Grèce, ΕΛΠ)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan.html"
+},
+{
+"ctx": null,
+"id": "Comptes annuels – bilan et compte de résultat (Suisse, art. 959a et 959b CO)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan.html"
+},
+{
+"ctx": null,
+"id": "Bilancio d'esercizio – stato patrimoniale et conto economico (Italie, codice civile)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan.html"
+},
+{
+"ctx": null,
+"id": "Cuentas anuales – balance et cuenta de pérdidas y ganancias (Espagne, PGC PYMES)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/bilan.html"
+},
+{
+"ctx": null,
+"id": "STEUERN VOM EINKOMMEN UND VOM ERTRAG – ESTIMATION",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "Kapitalgesellschaft (GmbH, UG, AG), exercice de 12 mois, un seul établissement. Un Einzelunternehmen ou une Personengesellschaft ne paie pas la Körperschaftsteuer (Gewerbesteuer avec Freibetrag de 24 500 €).",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "Taux / base",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "%(t)s %% de la Körperschaftsteuer",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "Hinzurechnung : 25 %% des intérêts au-delà de 200 000 €",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "%(e)s € × %(m)s %% × Hebesatz %(h)s %%",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "(Hebesatz par défaut, à adapter)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "Steuern vom Einkommen und vom Ertrag comptabilisées (GuV 14.)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "Hebesatz de la commune (%%)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "Estimation sans außerbilanzielle Korrekturen (nicht abziehbare Betriebsausgaben, verdeckte Gewinnausschüttungen), Verlustvortrag, Zinsschranke ni Hinzurechnungen autres que les intérêts. Hebesatz : celui saisi ci-dessus, sinon celui de l'exploitant VTC, sinon 400 %% ; minimum légal 200 %%. Sources : § 23 KStG, § 4 SolZG, §§ 8, 11 et 16 GewStG.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_de.html"
+},
+{
+"ctx": null,
+"id": "ΦΟΡΟΣ ΕΙΣΟΔΗΜΑΤΟΣ ΝΟΜΙΚΩΝ ΠΡΟΣΩΠΩΝ – ESTIMATION",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "Personne morale (ΑΕ, ΙΚΕ, ΕΠΕ, ΟΕ, ΕΕ), exercice de 12 mois. Une ατομική επιχείρηση est imposée à l'impôt sur le revenu des personnes physiques.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "%(t)s %% du résultat avant impôts",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "Προκαταβολή de l'exercice suivant (due avec l'impôt)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "%(t)s %% de l'impôt",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "Φόροι εισοδήματος comptabilisés (ΕΓΛΣ 88.08)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "Estimation sans ajustements fiscaux (dépenses non déductibles, amortissements fiscaux), report des pertes (5 ans) ni déduction de la προκαταβολή de l'exercice précédent. Τέλος επιτηδεύματος des personnes morales non calculé : supprimé en 2026 hors Attique, réduit de 50 %% en Attique en 2027, aboli en 2028 (ν. 5355/2026). Sources : art. 58 et 71 ν. 4172/2013, Deloitte « Greece Highlights 2026 », KPMG Greece (30/11/2026).",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_gr.html"
+},
+{
+"ctx": null,
+"id": "IMPÔTS SUR LE BÉNÉFICE – ESTIMATION",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "Société de capitaux (SA, Sàrl), exercice de 12 mois. Une raison individuelle ou une société de personnes n'est pas imposée elle-même : le bénéfice l'est chez l'exploitant ou les associés.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "Résultat avant impôts",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "taux effectif saisi : %(t)s %%",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "taux effectif non saisi : non calculés",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "%(t)s %% du bénéfice après impôts (%(e)s %% avant impôts)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "Impôts directs comptabilisés (poste 10)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "Taux effectif cantonal et communal (%% du bénéfice avant impôts)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "Les impôts sont déductibles du bénéfice imposable : l'IFD de 8,5 %% (art. 68 LIFD) est calculé sur le bénéfice avant impôts diminué des impôts. Le taux cantonal et communal dépend du siège (de 4 %% à 13 %% environ) ; impôt sur le capital, réduction pour participations et patent box non calculés.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_ch.html"
+},
+{
+"ctx": null,
+"id": "IMPUESTO SOBRE SOCIEDADES – ESTIMATION",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Sociedad limitada ou anónima, période de 12 mois commencée dans l'année, territoire commun (hors País Vasco et Navarra). Un autónomo ou une comunidad de bienes ne paie pas l'Impuesto sobre Sociedades : le bénéfice est soumis à l'IRPF.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Microempresa (importe neto de la cifra de negocios inférieur à 1 000 000 €)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Entidad de reducida dimensión (art. 101 LIS, cifra de negocios inférieure à 10 000 000 €)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Tipo general",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "cifra de negocios retenue : %(c)s €",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "(exercice précédent sans chiffre d'affaires : cifra de negocios de l'exercice retenue)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Impuesto sobre Sociedades – première tranche",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Impuesto sobre Sociedades – seconde tranche",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Impuesto sobre Sociedades",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "%(t)s %% de la base imponible",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Cuota íntegra estimée",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Impuesto sobre beneficios comptabilisé (cuenta 6300)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "Base imponible assimilée au résultat comptable avant impôts, sans ajustements extracontables, compensation de bases imponibles negativas, reserva de capitalización ni deducciones ; pagos fraccionados (modelo 202) et retenciones non déduits. Taux : art. 29 et disposición transitoria 44ª de la Ley 27/2014 (Ley 7/2024) ; entidades de nueva creación (15 %%) non appliqué automatiquement. Source : Agencia Tributaria, « Tipos de gravamen ».",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_es.html"
+},
+{
+"ctx": null,
+"id": "IRES ET IRAP – ESTIMATION",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "Società di capitali (srl, spa), période de 12 mois. Une ditta individuale ou une società di persone (snc, sas) ne paie pas l'IRES : le revenu est soumis à l'IRPEF des associés ; les persone fisiche ne paient plus l'IRAP depuis 2022.",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "Base IRAP : différence A − B",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "+ personale (B.9), svalutazioni, accantonamenti non déductibles",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "− deduzione du coût du personnel à durée indéterminée (hypothèse : tout le personnel)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "%(t)s %% du valore della produzione netta (%(b)s €)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "Imposte comptabilisées (voce 20, conto 390100)",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "Estimation sans variazioni in aumento / in diminuzione (voitures, téléphonie, IMU…), perdite pregresse, ACE, IRES premiale (20 %%), déduction de l'IRAP de la base IRES ni acconti. IRAP : aliquota ordinaria de 3,9 %%, que les régions peuvent majorer. Sources : art. 77 TUIR (IRES 24 %%), art. 5, 11 et 16 du D.Lgs. 446/1997 (IRAP).",
+"plural": null,
+"f": "./compta/templates/compta/bilan/_impots_it.html"
+},
+{
+"ctx": null,
+"id": "Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03, KSt, Soli et Gewerbesteuer estimés",
+"plural": null,
+"f": "./core/pays.py"
+},
+{
+"ctx": null,
+"id": "Bilancio d'esercizio (stato patrimoniale art. 2424, conto economico art. 2425 c.c., forma abbreviata art. 2435-bis), IRES et IRAP estimées",
+"plural": null,
+"f": "./core/pays.py"
+},
+{
+"ctx": null,
+"id": "Ισολογισμός et κατάσταση αποτελεσμάτων κατά είδος (ν. 4308/2014, modèles Β.1.1 / Β.2.2), impôt sur les sociétés estimé",
+"plural": null,
+"f": "./core/pays.py"
+},
+{
+"ctx": null,
+"id": "Bilan et compte de résultat CO (art. 959a / 959b), IFD et impôts cantonaux estimés",
+"plural": null,
+"f": "./core/pays.py"
+},
+{
+"ctx": null,
+"id": "Balance et cuenta de pérdidas y ganancias (modèle PGC PYMES), Impuesto sobre Sociedades estimé",
+"plural": null,
+"f": "./core/pays.py"
+},
+{
+"ctx": null,
+"id": "Inscrit au App Store Small Business Program (15 %% sur toutes les ventes)",
+"plural": null,
+"f": "./particulier/templates/particulier/admin/facturation.html"
+},
+{
+"ctx": null,
+"id": "Apple – taux standard, 1re année (%%)",
+"plural": null,
+"f": "./particulier/templates/particulier/admin/facturation.html"
+},
+{
+"ctx": null,
+"id": "Apple – taux standard Union européenne (%%)",
+"plural": null,
+"f": "./particulier/templates/particulier/admin/facturation.html"
+},
+{
+"ctx": null,
+"id": "Apple – taux réduit, après un an ou petite entreprise (%%)",
+"plural": null,
+"f": "./particulier/templates/particulier/admin/facturation.html"
+},
+{
+"ctx": null,
+"id": "Google Play – abonnements (%%)",
+"plural": null,
+"f": "./particulier/templates/particulier/admin/facturation.html"
+},
+{
+"ctx": null,
+"id": "Apple : 30 %% la première année d'un abonnement puis 15 %%, 15 %% dès le début dans le Small Business Program, 26 %% dans l'Union européenne (conditions du 18 août 2026). Google Play : 15 %% sur les abonnements (10 %% de frais de service + 5 %% de frais de facturation depuis le 30 juin 2026). Commission calculée sur le prix hors TVA. Les nouveaux taux s'appliquent aux transactions enregistrées ensuite.",
+"plural": null,
+"f": "./particulier/templates/particulier/admin/facturation.html"
+},
+{
+"ctx": null,
+"id": "Dimension (18, 8Jx18, ET45…)",
+"plural": null,
+"f": "./voiture/voiture_jantes/templates/voiture_jantes/list.html"
+},
+{
+"ctx": null,
+"id": "Fixation (5x112, 57.1…)",
+"plural": null,
+"f": "./voiture/voiture_jantes/templates/voiture_jantes/list.html"
+},
+{
+"ctx": null,
+"id": "Pneus (205/55…)",
+"plural": null,
+"f": "./voiture/voiture_jantes/templates/voiture_jantes/list.html"
+},
+{
+"ctx": null,
+"id": "Affichage de _START_ à _END_ sur _TOTAL_ jantes",
+"plural": null,
+"f": "./voiture/voiture_jantes/templates/voiture_jantes/list.html"
+},
+{
+"ctx": null,
+"id": "Aucune jante trouvée",
+"plural": null,
+"f": "./voiture/voiture_jantes/templates/voiture_jantes/list.html"
+},
+{
+"ctx": null,
+"id": "Encaissement",
+"plural": null,
+"f": "./voiture/voiture_vente/models.py"
+}
+]

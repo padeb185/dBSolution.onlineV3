@@ -1,0 +1,31 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "IMPÔTS SUR LE BÉNÉFICE – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Société de capitaux (SA, Sàrl), exercice de 12 mois. Une raison individuelle ou une société de personnes n'est pas imposée elle-même : le bénéfice l'est chez l'exploitant ou les associés." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Résultat avant impôts" %}</td><td></td><td class="n">{{ impots_ch.avant_impots|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôts cantonal et communal" %}</td>
+                <td>{% if impots_ch.cantonal is not None %}{% blocktrans with t=impots_ch.taux_cantonal|floatformat:"-2" %}taux effectif saisi : {{ t }} %{% endblocktrans %}{% else %}{% trans "taux effectif non saisi : non calculés" %}{% endif %}</td>
+                <td class="n">{% if impots_ch.cantonal is not None %}{{ impots_ch.cantonal|floatformat:"2g" }}{% else %}–{% endif %}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôt fédéral direct" %}</td>
+                <td>{% blocktrans with t=impots_ch.taux_ifd|floatformat:"1" e=impots_ch.taux_ifd_effectif|floatformat:"3" %}{{ t }} % du bénéfice après impôts ({{ e }} % avant impôts){% endblocktrans %}</td>
+                <td class="n">{{ impots_ch.ifd|floatformat:"2g" }}</td></tr>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_ch.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_ch.total|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôts directs comptabilisés (poste 10)" %}</td><td></td><td class="n">{{ impots_ch.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <form method="get" class="p-3 text-sm flex flex-wrap items-center gap-2 print:hidden">
+        <input type="hidden" name="annee" value="{{ annee }}"><input type="hidden" name="schema" value="{{ schema }}">
+        <label for="taux_cantonal">{% trans "Taux effectif cantonal et communal (% du bénéfice avant impôts)" %}</label>
+        <input id="taux_cantonal" name="taux_cantonal" type="number" step="0.01" min="0" max="30" value="{{ impots_ch.taux_cantonal|default_if_none:''|stringformat:'s' }}" class="border rounded px-2 py-1 w-24">
+        <button class="bg-gray-700 text-white px-3 py-1 rounded">{% trans "Recalculer" %}</button>
+    </form>
+    <p class="p-3 text-xs text-gray-500">{% trans "Les impôts sont déductibles du bénéfice imposable : l'IFD de 8,5 % (art. 68 LIFD) est calculé sur le bénéfice avant impôts diminué des impôts. Le taux cantonal et communal dépend du siège (de 4 % à 13 % environ) ; impôt sur le capital, réduction pour participations et patent box non calculés." %}</p>
+</div>

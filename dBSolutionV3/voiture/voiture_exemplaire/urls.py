@@ -9,6 +9,8 @@ from .views import ajouter_exemplaire_all, liste_exemplaires, voiture_exemplaire
     finances_financement, \
     delier_composant, rapport_voitures
 
+from .vues_couleurs import couleurs_modele_json, couleurs_origine_view
+
 app_name = "voiture_exemplaire"
 
 
@@ -29,6 +31,8 @@ urlpatterns = [
 
     path('exemplaires/', liste_exemplaires_all, name='liste_exemplaires_all'),
     path('exemplaires/ajouter/', views.ajouter_exemplaire, name='ajouter_exemplaire'),
+    path('couleurs-origine/', couleurs_origine_view, name='couleurs_origine'),
+    path('couleurs-origine/modele/<uuid:modele_id>/', couleurs_modele_json, name='couleurs_modele_json'),
     path('exemplaires/referentiel-modeles/', views.referentiel_modeles, name='referentiel_modeles'),
 
     path('exemplaire/<uuid:exemplaire_id>/catalogue/<str:type_composant>/', views.catalogue_composants, name='catalogue_composants'),

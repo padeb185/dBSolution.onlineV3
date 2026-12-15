@@ -22,6 +22,8 @@ from django.utils.translation import gettext_lazy as _, gettext_noop
 from weasyprint import HTML
 from .forms import GeometrieVoitureForm
 from .models import GeometrieVoiture
+from .specs import tableau as tableau_specs
+from .vues_specs import appliquer_choix
 from utils.securite import atelier_requis, q_intervention_tenant
 
 
@@ -424,6 +426,7 @@ def geometrie_check_view(request, exemplaire_id):
                             # SAVE GÉOMÉTRIE
                             # =====================================
 
+                            appliquer_choix(request, geometrie, exemplaire)
                             geometrie.save()
 
                             form.save_m2m()
@@ -741,6 +744,7 @@ def geometrie_detail_view(request, geometrie_id):
     context = {
         "geometrie": geometrie,
         "exemplaire": geometrie.voiture_exemplaire,
+        "comparaison_specs": tableau_specs(geometrie),
     }
     return render(request, "geometrie/geometrie_detail.html", context)
 
@@ -898,6 +902,7 @@ def geometrie_modifier_view(request, geometrie_id):
                     # ==================================================
                     # SAUVEGARDE ÉCHAPPEMENT
                     # ==================================================
+                    appliquer_choix(request, geometrie, exemplaire)
                     geometrie.save()
 
                     form.save_m2m()
@@ -1260,6 +1265,7 @@ def geometrie_detail_pdf_view(request, pk):
         {
             "geometrie": geometrie,
             "rapport": geometrie.generer_rapport_remplacement(),
+            "comparaison_specs": tableau_specs(geometrie),
             "date_export": datetime.now(),
             "societe": geometrie.tech_societe or request.user.societe,
             **contexte_pdf(geometrie),

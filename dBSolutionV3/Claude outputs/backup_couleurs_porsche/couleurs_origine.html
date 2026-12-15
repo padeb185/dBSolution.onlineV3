@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Couleurs de carrosserie d'origine" %}{% endblock %}
+
+{% block content %}
+{% include "voiture_exemplaire/partials/_pastille_style.html" %}
+<div class="max-w-6xl mx-auto py-6 px-3">
+    <h1 class="text-2xl font-bold mb-1">{% trans "Couleurs de carrosserie d'origine" %}</h1>
+    <p class="text-gray-600 mb-4">
+        {% blocktrans count n=lignes|length %}{{ n }} couleur affichée{% plural %}{{ n }} couleurs affichées{% endblocktrans %}
+        {% blocktrans %}sur {{ total }} : code peinture, nom officiel du constructeur, teinte et finition.{% endblocktrans %}
+    </p>
+
+    <form method="get" class="bg-white shadow-md rounded-lg p-4 mb-4 flex flex-wrap items-end gap-3">
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="c-marque">{% trans "Marque" %}</label>
+            <select id="c-marque" name="marque" class="border rounded px-3 py-2" onchange="this.form.modele.value='';this.form.submit()">
+                <option value="">{% trans "Toutes les marques" %}</option>
+                {% for m in marques %}<option value="{{ m }}" {% if m|lower == marque|lower %}selected{% endif %}>{{ m }}</option>{% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="c-modele">{% trans "Modèle" %}</label>
+            <select id="c-modele" name="modele" class="border rounded px-3 py-2" onchange="this.form.submit()">
+                <option value="">{% trans "Tous les modèles" %}</option>
+                {% for m in modeles %}<option value="{{ m }}" {% if m|lower == modele|lower %}selected{% endif %}>{{ m }}</option>{% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="c-teinte">{% trans "Teinte" %}</label>
+            <select id="c-teinte" name="teinte" class="border rounded px-3 py-2" onchange="this.form.submit()">
+                <option value="">{% trans "Toutes les teintes" %}</option>
+                {% for cle, lib in teintes %}<option value="{{ cle }}" {% if cle == teinte %}selected{% endif %}>{{ lib }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="flex-1 min-w-[180px]">
+            <label class="block text-sm font-semibold mb-1" for="c-q">{% trans "Code ou nom" %}</label>
+            <input id="c-q" type="search" name="q" value="{{ q }}" class="border rounded px-3 py-2 w-full" placeholder="{% trans 'Ex. PMNG, Stealth Gray' %}">
+        </div>
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Filtrer" %}</button>
+    </form>
+
+    <div class="bg-white shadow-md rounded-lg overflow-x-auto">
+        <table class="min-w-full text-sm">
+            <thead class="bg-gray-100"><tr>
+                <th class="p-2"></th>
+                <th class="p-2 text-left">{% trans "Marque" %}</th>
+                <th class="p-2 text-left">{% trans "Modèles" %}</th>
+                <th class="p-2 text-left">{% trans "Code" %}</th>
+                <th class="p-2 text-left">{% trans "Nom officiel" %}</th>
+                <th class="p-2 text-left">{% trans "Teinte" %}</th>
+                <th class="p-2 text-left">{% trans "Finition" %}</th>
+                <th class="p-2 text-left">{% trans "Années" %}</th>
+                <th class="p-2 text-left">{% trans "Source" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for l in lignes %}
+                <tr class="border-t align-top">
+                    <td class="p-2"><span class="pastille-teinte" tabindex="0" title="{{ l.c.teinte_libelle }}" style="display:inline-block;width:28px;height:28px;border-radius:6px;border:1px solid #9ca3af;background:{{ l.c.apercu }}"></span></td>
+                    <td class="p-2 font-semibold">{{ l.c.marque }}</td>
+                    <td class="p-2">{{ l.cibles }}</td>
+                    <td class="p-2 font-mono font-semibold">{{ l.c.code }}</td>
+                    <td class="p-2">{{ l.c.nom }}{% if l.c.autres_noms %}<div class="text-xs text-gray-500">{% trans "Aussi" %} : {{ l.c.autres_noms }}</div>{% endif %}
+                        {% if l.c.remarques %}<div class="text-xs text-gray-500">{{ l.c.remarques }}</div>{% endif %}
+                        {% for x in l.c.a_verifier %}<div class="text-xs text-orange-700"><strong>{% trans "À vérifier" %}</strong> : {{ x }}</div>{% endfor %}</td>
+                    <td class="p-2">{{ l.c.teinte_libelle }}</td>
+                    <td class="p-2">{{ l.c.finition_libelle }}</td>
+                    <td class="p-2 whitespace-nowrap">{% if l.c.annees.0 %}{{ l.c.annees.0 }}–{{ l.c.annees.1|default:"" }}{% else %}—{% endif %}</td>
+                    <td class="p-2"><a class="text-blue-700 underline" href="{{ l.c.source }}" target="_blank" rel="noopener">{% trans "Document" %}</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="9" class="p-4 text-center text-gray-500">{% trans "Aucune couleur ne correspond aux filtres." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-3">{% trans "La teinte est un classement CarsCosts établi d'après le nom officiel ; l'aperçu de couleur est indicatif. Le code peinture figure en général sur l'étiquette constructeur (montant de porte, compartiment moteur ou carnet d'entretien)." %}</p>
+</div>
+{% endblock %}

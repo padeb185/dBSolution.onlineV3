@@ -1,0 +1,133 @@
+PENSE-BETE FISCAL — ALLEMAGNE (DE)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : TVA
+Plan comptable : SKR03 (DATEV Standardkontenrahmen 03)
+Comptes annuels : Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03, KSt, Soli et
+  Gewerbesteuer estimés
+Paie nationale dans l'application : oui
+TVA sur les courses VTC (transport de personnes) : 19 % (vtc/fiscalite.py)
+
+Jahresabschluss allemand : Bilanz selon § 266 HGB et Gewinn- und Verlustrechnung selon § 275 al. 2 HGB
+(Gesamtkostenverfahren, numérotation BilRUG), établis à partir des mêmes rubriques que le schéma BNB
+(compta.bilan.comptes_annuels) : les montants sont identiques, seule la présentation change.
+
+    COMPLET  : große / mittelgroße Kapitalgesellschaft (§ 266 al. 2 et 3, § 275 al. 2)
+    ABREGE   : kleine Kapitalgesellschaft (§ 266 al. 1 phrase 3 : postes à lettres et chiffres romains ;
+               § 276 : GuV ouverte par le Rohergebnis, postes 1 à 5 regroupés)
+
+Correspondances retenues (à valider par le Steuerberater) :
+  • frais d'établissement → A.I immaterielle Vermögensgegenstände (l'HGB ne les porte pas à l'actif) ;
+  • mobilier, matériel roulant, location-financement, autres → A.II.3 andere Anlagen, BGA ;
+  • créances à plus d'un an → B.II.4 sonstige Vermögensgegenstände ;
+  • plus-values de réévaluation → A.II Kapitalrücklage ; subsides en capital → Sonderposten für
+    Investitionszuschüsse ;
+  • dettes à plus d'un an, échéant dans l'année et financières → C.2 Verbindlichkeiten gegenüber Kreditinstituten
+    ;
+  • services et biens divers (classe 61) → 8. sonstige betriebliche Aufwendungen ; les taxes de la classe 64
+    y restent (le poste 16 « sonstige Steuern » n'est pas isolé).
+Impôts estimés (impots_hgb) : Körperschaftsteuer 15 %, Solidaritätszuschlag 5,5 % de la KSt, Gewerbesteuer =
+  (bénéfice + 25 % des intérêts au-delà de 200 000 €, arrondi à 100 € inférieur) × 3,5 % × Hebesatz.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Einnahmen-Überschuss-Rechnung (EÜR, § 4 Abs. 3 EStG)
+
+
+Allemagne — Einzelunternehmer / Freiberufler : Einnahmen-Überschuss-Rechnung (EÜR, § 4 Abs. 3 EStG).
+
+Sources (consultées en décembre 2026) :
+  • Einkommensteuertarif 2026, § 32a EStG (Grundfreibetrag 12 348 €, formules des zones) — gesetze-im-internet.de,
+    buzer.de (Steuerfortentwicklungsgesetz, art. 2), finanzamt.nrw.de ;
+  • Solidaritätszuschlag 2026 : Freigrenze 20 350 € / 40 700 €, Milderungszone 11,9 % — haufe.de, tk.de ;
+  • GKV 2026 : 14,6 % (14,0 % sans indemnités journalières), Zusatzbeitrag moyen 2,9 %, BBG 69 750 € / an —
+    bundesgesundheitsministerium.de ; Pflegeversicherung 3,6 % (4,2 % sans enfant) — R+V « Sozialversicherungs-
+    größen 2026 » ; Mindestbemessungsgrundlage 2026 = 1/90 × Bezugsgröße 3 955 € × 30 = 1 318,33 € / mois ;
+  • Gewerbesteuer : Freibetrag 24 500 €, Steuermesszahl 3,5 % (§ 11 GewStG), imputation 4,0 × Messbetrag
+    (§ 35 EStG) ;
+  • Buchführungspflicht (§ 141 AO) au-delà de 800 000 € de chiffre d'affaires ou 80 000 € de bénéfice ;
+  • Freibeträge für Kinder 2026 : 4 878 € par parent (3 414 € Kinderfreibetrag + 1 464 € BEA), 9 756 € par enfant
+    en Zusammenveranlagung ; Kindergeld 259 € par mois (§ 32 al. 6 EStG, § 66 EStG) — BMF Monatsbericht
+    février 2026, lto.de ; Günstigerprüfung (§ 31 EStG).
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Grundfreibetrag : 12 348
+  - Fin de la 1re zone de progression : 17 799
+  - Coefficient zone 2 (y²) : 914,51
+  - Coefficient zone 2 (y) : 1 400
+  - Fin de la 2e zone de progression : 69 878
+  - Coefficient zone 3 (z²) : 173,10
+  - Coefficient zone 3 (z) : 2 397
+  - Constante zone 3 : 1 034,87
+  - Fin de la zone à 42 % : 277 825
+  - Constante zone à 42 % : 11 135,63
+  - Constante zone à 45 % : 19 246,67
+  - Solidaritätszuschlag : 5,5 %
+  - Freigrenze du Soli (Einzelveranlagung) : 20 350
+  - Milderungszone du Soli : 11,9 %
+  - Assurance maladie – taux général : 14,6 %
+  - Assurance maladie – taux réduit (sans Krankengeld) : 14,0 %
+  - Pflegeversicherung : 3,6 %
+  - Pflegeversicherung sans enfant (23 ans et plus) : 4,2 %
+  - Beitragsbemessungsgrenze KV / PV (annuelle) : 69 750
+  - Mindestbemessungsgrundlage KV / PV (mensuelle) : 1 318,33
+  - Gewerbesteuer – Freibetrag : 24 500
+  - Gewerbesteuer – Steuermesszahl : 3,5 %
+  - Imputation sur l'impôt sur le revenu (× Messbetrag) : 4
+  - Buchführungspflicht – chiffre d'affaires : 800 000
+  - Buchführungspflicht – bénéfice : 80 000
+  - Freibeträge für Kinder par enfant (couple ; moitié par parent seul) : 9 756
+  - Kindergeld mensuel par enfant : 259
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Zusammenveranlagung (couple marié, Splittingtarif) (défaut : False)
+  - Revenu imposable du conjoint (défaut : 0)
+  - Assurance maladie (défaut : Gesetzlich, avec Krankengeld) ; choix : Gesetzlich, avec Krankengeld, Gesetzlich,
+    sans Krankengeld, Privée
+  - Zusatzbeitrag de la caisse (%) (défaut : 2.9)
+  - Sans enfant (23 ans et plus) (défaut : False)
+  - Prime mensuelle de l'assurance privée (maladie et dépendance) (défaut : 0)
+  - Cotisations de retraite payées dans l'année (défaut : 0)
+  - Activité commerciale (Gewerbetreibender, pas Freiberufler) (défaut : True)
+  - Hebesatz de la commune (%) (défaut : —)
+  - Kirchensteuer (%) (défaut : Aucune) ; choix : Aucune, 8 %, 9 %
+  - Enfants ouvrant droit au Kindergeld (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Enregistrement chronologique des recettes et des dépenses (encaissements / décaissements), Anlagenverzeichnis des
+  biens amortissables, formulaire Anlage EÜR joint à la déclaration d'impôt sur le revenu ; pièces à conserver 8 à
+  10 ans (GoBD).
+
+Sources
+-------
+
+  - § 32a EStG – Einkommensteuertarif : https://www.gesetze-im-internet.de/estg/__32a.html
+  - BMG – Beiträge und Tarife 2026 : https://www.bundesgesundheitsministerium.de/beitraege-und-tarife.html
+  - § 11 GewStG – Steuermesszahl und Freibetrag : https://www.gesetze-im-internet.de/gewstg/__11.html
+  - § 35 EStG – Steuerermäßigung bei Einkünften aus Gewerbebetrieb : https://www.gesetze-im-
+    internet.de/estg/__35.html
+  - § 141 AO – Buchführungspflicht : https://www.gesetze-im-internet.de/ao_1977/__141.html
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Gewerbesteuer : Hebesatz de la commune (Gemeinde) ; à défaut 400 %, valeur à vérifier — saisie dans la fiche
+  exploitant ou dans l'URL du bilan (?hebesatz=).
+- Kirchensteuer de l'indépendant : 8 % ou 9 % selon le Land (option de l'estimation).

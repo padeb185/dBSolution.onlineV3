@@ -48,24 +48,30 @@ JANTES = [
           d("9Jx20 ET55", "245/35 ZR20 91Y", "12Jx20 ET47", "305/30 ZR20 103Y", r"^GT3 \d+$"),
           d("9.5Jx20 ET50", "265/35 ZR20 99Y", "12.5Jx21 ET48", "325/30 ZR21 108Y", r"^GT3 RS"),
       ]),
-    G(P, "911", "991", ecrou_central(), phase="2", variantes=r"^GT3", libelle="GT3 écrou central phase 2", source=TI_991,
+    G(P, "911", "991", ecrou_central(), phase="2", variantes=r"^(GT3|Speedster|R \d)", libelle="GT3 écrou central phase 2", source=TI_991,
       remarques="Dimensions : koleso.ee / wheel-size, page 991 2015-2020 (" + N911 + "991-2015-2020/7676) ; "
-                "écrou central d'après la Technical Information 991 GT3 / GT3 RS et la source (alésage « 101 », écrous).",
+                "écrou central d'après la Technical Information 991 GT3 / GT3 RS et la source (alésage « 101 », écrous). "
+                "GT3 Touring (2017) : absente des deux sources, montes de la GT3 reprises (mécanique identique) — À vérifier. "
+                "911 R : fiche technique Porsche 2016 (jantes « 20\" GT3 » 9J x 20 ET55 / 12J x 20 ET47, "
+                "https://newsroom.porsche.com/dam/jcr:2b3da612-12ca-4458-b37f-22da99433cd7/2016_911_R_Technical_Specifications.pdf.PDF).",
       tailles=[
-          d("8.5Jx20 ET51", "245/35 R20 91V", "11Jx20 ET59", "295/30 R20 97V", r"^GT3 \d+$"),
-          d("9Jx20 ET55", "245/35 R20 91Z", "12Jx20 ET47", "305/30 ZR20 103Y", r"^GT3 \d+$"),
+          d("8.5Jx20 ET51", "245/35 R20 91V", "11Jx20 ET59", "295/30 R20 97V", r"^GT3( Touring)? \d+$"),
+          d("9Jx20 ET55", "245/35 R20 91Z ; 245/35 ZR20 91Y", "12Jx20 ET47", "305/30 ZR20 103Y",
+            r"^(GT3( Touring)? \d+$|Speedster|R \d)"),
           d("9.5Jx20 ET50", "265/35 ZR20 99Y", "12.5Jx21 ET48", "325/30 ZR21 108Y", r"^GT3 RS"),
       ]),
     G(P, "911", "992", ecrou_central(600), phase="1", variantes=r"^(GT3|S/T)", libelle="GT3 écrou central",
       source=CERT_992_23, tailles=[
           d("9.5Jx20 ET46", "255/35 ZR20 97Y ; 255/35 ZR20 93Y", "12Jx21 ET45", "315/30 ZR21 105Y",
-            r"^(GT3 \d+$|S/T)"),
+            r"^(GT3( Touring)? \d+$|S/T)"),
           d("10Jx20 ET45", "275/35 ZR20 102Y", "13Jx21 ET31", "335/30 ZR21 109Y", r"^GT3 RS"),
       ]),
-    G(P, "911", "992", ecrou_central(600), phase="2", variantes=r"^GT3 \d+$", libelle="GT3 écrou central phase 2",
-      source=CERT_992_25, remarques="Manufacturer's Certificate Porsche 36/25, type 992PA (911 GT3 et Touring).",
+    G(P, "911", "992", ecrou_central(600), phase="2", variantes=r"^GT3( Touring| S/C)? \d+$", libelle="GT3 écrou central phase 2",
+      source=CERT_992_25, remarques="Manufacturer's Certificate Porsche 36/25, type 992PA (911 GT3 et Touring). GT3 S/C (2026) : absente du "
+                "certificat ; pneus 255/35 ZR 20 / 315/30 ZR 21 et jantes magnésium de la S/T d'après le dossier de presse "
+                "Porsche du 14/04/2026, largeurs et déports de la S/T (certificat 26/23) — À vérifier.",
       tailles=[
-          d("9.5Jx20 ET46", "255/35 ZR20 97Y", "12Jx21 ET45", "315/30 ZR21 105Y", r"^GT3 \d+$"),
+          d("9.5Jx20 ET46", "255/35 ZR20 97Y", "12Jx21 ET45", "315/30 ZR21 105Y", r"^GT3( Touring| S/C)? \d+$"),
       ]),
     # ------------------------------------------------------------------ GT2 / GT2 RS
     G(P, "911", "993", Fixation(5, "130", "71.6", "M14 x 1,5", "ECROUS", 130), variantes=r"^GT2", libelle="GT2",
@@ -87,6 +93,11 @@ JANTES = [
           d("9.5Jx20 ET50", "265/35 ZR20 99Y", "12.5Jx21 ET48", "325/30 ZR21 108Y", r"^GT2 RS"),
       ]),
     # ------------------------------------------------------------------ course
+    G(P, "911 GT3 Cup", "Cup", ecrou_central(470), variantes=r"^3\.8 450$", libelle="997",
+      source="https://www.carreracup.com.au/wp-content/uploads/2018/04/PA07_0002_Technical_Manual_GT3-Cup_2007_en_en.pdf",
+      remarques="Technical handbook Porsche 911 GT3 Cup modèle 2007 : jantes BBS 3 pièces à écrou central (470 Nm), "
+                "pneus pluie Michelin à la livraison. Versions 2010+ (jantes 9.5J / 12J) — À vérifier.",
+      tailles=[d("9Jx18 ET43", "24/64-18", "11Jx18 ET30", "27/68-18", r"^3\.8 450$")]),
     G(P, "911 GT3 Cup", "Cup", ecrou_central(), variantes=r"^4\.0 485$", libelle="991",
       source="https://newsroom.porsche.com/en_AU/motorsports/media-guide/race-cars/porsche-911-gt3-cup.html",
       remarques="Jantes monobloc APP-Tech ; pneus course Michelin.", tailles=[

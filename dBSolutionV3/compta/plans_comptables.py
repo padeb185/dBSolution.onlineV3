@@ -15,12 +15,14 @@ converties dans le plan comptable national du pays de la société :
     CH → plan comptable suisse PME (Kontenrahmen KMU), comptes à 4 chiffres
     NL → grootboekschema décimal à 4 chiffres (1000 Kas, 1100 Bank, 1300 Debiteuren, 8000 Omzet)
     LU → PCN (plan comptable normalisé, RGD du 12 septembre 2019 : 4011 Clients, 44111 Fournisseurs, 5131 Banques)
+    ES → PGC (Plan General de Contabilidad, RD 1514/2007 et PGC PYMES, RD 1515/2007 : 430 Clientes, 400 Proveedores,
+         572 Bancos – subcuentas de trésorerie 5720, 5721… / caja 5700, 5701…)
 
     from compta.plans_comptables import convertir_ecritures, plan_du_pays
     E = convertir_ecritures(E, "DE")   # e["compte"] devient le compte SKR03, e["compte_pcmn"] garde l'origine
 
 ⚠ Correspondance proposée pour les comptes utilisés par l'application : à valider par le Steuerberater (DE),
-  l'expert-comptable (FR, CH), le CPA (US), le commercialista (IT), le λογιστής (GR), le boekhouder (NL) ou l'expert-comptable (LU).
+  l'expert-comptable (FR, CH), le CPA (US), le commercialista (IT), le λογιστής (GR), le boekhouder (NL), l'expert-comptable (LU) ou l'asesor fiscal (ES).
 """
 from django.utils.translation import gettext_lazy as _
 
@@ -958,6 +960,107 @@ PCN_DEFAUT = [
 ]
 
 
+# PCMN (interne) → (PGC, intitulé espagnol) – Plan General de Contabilidad (RD 1514/2007) / PGC PYMES (RD 1515/2007).
+# Cuentas officielles à 3 ou 4 chiffres (les subcuentas sont libres) ; amortissements cumulés en 281x.
+PGC_ES = {
+    "100000": ("100", "Capital social"),
+    "130000": ("112", "Reserva legal y estatutaria"),
+    "140000": ("120", "Remanente"),
+    "170000": ("170", "Deudas a largo plazo con entidades de crédito"),
+    "172000": ("174", "Acreedores por arrendamiento financiero a largo plazo"),
+    "173000": ("170", "Deudas a largo plazo con entidades de crédito"),
+    "200000": ("203", "Propiedad industrial"),
+    "210000": ("206", "Aplicaciones informáticas"),
+    "220000": ("210", "Terrenos y bienes naturales"),
+    "221000": ("211", "Construcciones"),
+    "221900": ("2811", "Amortización acumulada de construcciones"),
+    "230000": ("212", "Instalaciones técnicas"),
+    "230900": ("2812", "Amortización acumulada de instalaciones técnicas"),
+    "235500": ("214", "Utillaje"),
+    "240000": ("217", "Equipos para procesos de información"),
+    "240900": ("2817", "Amortización acumulada de equipos para procesos de información"),
+    "241000": ("218", "Elementos de transporte"),
+    "241900": ("2818", "Amortización acumulada de elementos de transporte"),
+    "252000": ("218", "Elementos de transporte (arrendamiento financiero)"),
+    "252900": ("2818", "Amortización acumulada de elementos de transporte"),
+    "260000": ("216", "Mobiliario"),
+    "260900": ("2816", "Amortización acumulada de mobiliario"),
+    "280000": ("250", "Inversiones financieras a largo plazo en instrumentos de patrimonio"),
+    "340000": ("300", "Mercaderías"),
+    "400000": ("430", "Clientes"),
+    "404000": ("4309", "Clientes, facturas pendientes de formalizar"),
+    "411000": ("472", "Hacienda Pública, IVA soportado"),
+    "416000": ("440", "Deudores"),
+    "416100": ("440", "Deudores"),
+    "430000": ("520", "Deudas a corto plazo con entidades de crédito"),
+    "440000": ("400", "Proveedores"),
+    "451000": ("477", "Hacienda Pública, IVA repercutido"),
+    "453000": ("4751", "Hacienda Pública, acreedora por retenciones practicadas"),
+    "454000": ("476", "Organismos de la Seguridad Social, acreedores"),
+    "454100": ("476", "Organismos de la Seguridad Social, acreedores"),
+    "455000": ("465", "Remuneraciones pendientes de pago"),
+    "456000": ("465", "Remuneraciones pendientes de pago"),
+    "459000": ("476", "Organismos de la Seguridad Social, acreedores"),
+    "460000": ("438", "Anticipos de clientes"),
+    "480000": ("410", "Acreedores por prestaciones de servicios"),
+    "489000": ("410", "Acreedores por prestaciones de servicios"),
+    "488000": ("560", "Fianzas recibidas a corto plazo"),
+    "490000": ("480", "Gastos anticipados"),
+    "492000": ("4109", "Acreedores por prestaciones de servicios, facturas pendientes de recibir o de formalizar"),
+    "493000": ("485", "Ingresos anticipados"),
+    "499000": ("555", "Partidas pendientes de aplicación"),
+    "550000": ("572", "Bancos e instituciones de crédito c/c vista, euros"),
+    "570000": ("570", "Caja, euros"),
+    "580000": ("555", "Partidas pendientes de aplicación"),
+    "600000": ("600", "Compras de mercaderías"),
+    "604000": ("600", "Compras de mercaderías"),
+    "604100": ("600", "Compras de mercaderías"),
+    "609400": ("610", "Variación de existencias de mercaderías"),
+    "610000": ("629", "Otros servicios"),
+    "612700": ("628", "Suministros"),
+    "612710": ("628", "Suministros"),
+    "612720": ("629", "Otros servicios"),
+    "612730": ("622", "Reparaciones y conservación"),
+    "612740": ("622", "Reparaciones y conservación"),
+    "612750": ("625", "Primas de seguros"),
+    "612400": ("621", "Arrendamientos y cánones"),
+    "613000": ("623", "Servicios de profesionales independientes"),
+    "618000": ("640", "Sueldos y salarios"),
+    "620200": ("640", "Sueldos y salarios"),
+    "620300": ("640", "Sueldos y salarios"),
+    "621000": ("642", "Seguridad Social a cargo de la empresa"),
+    "625000": ("640", "Sueldos y salarios"),
+    "630200": ("681", "Amortización del inmovilizado material"),
+    "640000": ("659", "Otras pérdidas en gestión corriente"),
+    "650000": ("662", "Intereses de deudas"),
+    "663000": ("671", "Pérdidas procedentes del inmovilizado material"),
+    "670000": ("6300", "Impuesto corriente"),
+    "700000": ("705", "Prestaciones de servicios"),
+    "700100": ("700", "Ventas de mercaderías"),
+    "700200": ("705", "Prestaciones de servicios"),
+    "700300": ("752", "Ingresos por arrendamientos"),
+    "740000": ("778", "Ingresos excepcionales"),
+    "750000": ("769", "Otros ingresos financieros"),
+    "763000": ("771", "Beneficios procedentes del inmovilizado material"),
+}
+
+PGC_ES_DEFAUT = [
+    ("10", ("100", "Capital social")), ("13", ("113", "Reservas voluntarias")),
+    ("14", ("120", "Remanente")), ("16", ("142", "Provisión para otras responsabilidades")),
+    ("17", ("170", "Deudas a largo plazo con entidades de crédito")),
+    ("2", ("219", "Otro inmovilizado material")), ("3", ("300", "Mercaderías")),
+    ("40", ("430", "Clientes")), ("41", ("440", "Deudores")), ("44", ("400", "Proveedores")),
+    ("45", ("475", "Hacienda Pública, acreedora por conceptos fiscales")), ("4", ("410", "Acreedores por prestaciones de servicios")),
+    ("55", ("572", "Bancos e instituciones de crédito c/c vista, euros")), ("57", ("570", "Caja, euros")),
+    ("5", ("555", "Partidas pendientes de aplicación")),
+    ("60", ("600", "Compras de mercaderías")), ("61", ("629", "Otros servicios")),
+    ("62", ("640", "Sueldos y salarios")), ("63", ("681", "Amortización del inmovilizado material")),
+    ("64", ("659", "Otras pérdidas en gestión corriente")), ("65", ("662", "Intereses de deudas")),
+    ("66", ("678", "Gastos excepcionales")), ("67", ("6300", "Impuesto corriente")),
+    ("70", ("705", "Prestaciones de servicios")), ("7", ("759", "Ingresos por servicios diversos")),
+]
+
+
 PLANS = {
     "DE": {"code": "SKR03", "nom": _("SKR03 (DATEV Standardkontenrahmen 03)"), "comptes": SKR03, "defaut": SKR03_DEFAUT,
            "conseil": _("Steuerberater"), "plages": _("Kasse 1000–1099, Bank 1200–1299")},
@@ -1002,6 +1105,13 @@ PLANS = {
                                 "(513101, 513102… pour d'autres comptes bancaires)."),
            "aide_contrepartie": _("Ex. : 44111 fournisseurs, 4011 clients, 6188 autres charges externes, "
                                   "7033 prestations de services, 7061 ventes de marchandises…")},
+    "ES": {"code": "PGC_ES", "nom": _("PGC – Plan General de Contabilidad (RD 1514/2007, PGC PYMES RD 1515/2007)"),
+           "comptes": PGC_ES, "defaut": PGC_ES_DEFAUT, "conseil": _("asesor fiscal / gestor"),
+           "plages": _("Caja 5700–5709, Bancos 5720–5729"),
+           "aide_tresorerie": _("PGC : 5700 pour la caisse (5701, 5702… pour d'autres caisses), 5720 pour la banque "
+                                "(5721, 5722… pour d'autres comptes bancaires)."),
+           "aide_contrepartie": _("Ex. : 400 proveedores, 430 clientes, 629 otros servicios, 705 prestaciones de "
+                                  "servicios, 700 ventas de mercaderías…")},
 }
 
 
@@ -1026,6 +1136,7 @@ TRESORERIE = {
     "CH": {"55": ("102", "Banque", 4, 1), "57": ("100", "Caisse", 4, 1)},
     "NL": {"55": ("11", "Bank", 4), "57": ("10", "Kas", 4)},
     "LU": {"55": ("5131", "Banques et CCP : avoirs", 6), "57": ("516", "Caisse", 5)},
+    "ES": {"55": ("572", "Bancos e instituciones de crédito c/c vista, euros", 4, 1), "57": ("570", "Caja, euros", 4, 1)},
 }
 
 # Compte national → PCMN interne quand plusieurs comptes PCMN partagent le même compte national
@@ -1052,7 +1163,12 @@ PCN_INVERSE_PREFERE = {
     "42188": "416000", "4621": "454000", "4714": "455000", "4718": "480000", "6061": "600000", "6188": "610000",
     "61223": "612730", "6211": "620200", "7033": "700200",
 }
-INVERSE_PREFERE = {"SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE,
+PGC_ES_INVERSE_PREFERE = {
+    "170": "173000", "218": "241000", "2818": "241900", "440": "416000", "476": "454000", "465": "455000",
+    "410": "480000", "555": "499000", "600": "600000", "628": "612700", "629": "610000", "622": "612730",
+    "640": "620200", "705": "700000",
+}
+INVERSE_PREFERE = {"PGC_ES": PGC_ES_INVERSE_PREFERE, "SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE,
                    "UKGAAP": UKGAAP_INVERSE_PREFERE, "PCN": PCN_INVERSE_PREFERE}
 
 
@@ -1167,6 +1283,6 @@ def comptes_proposes(comptes_pcmn, pays):
 
 def code_plan(pays):
     """'SKR03' (DE), 'PCG' (FR), 'UKGAAP' (GB), 'USGAAP' (US), 'PDC_IT' (IT), 'EGLS' (GR), 'KMU' (CH),
-    'GBS_NL' (NL), 'PCN' (LU) ou 'PCMN'."""
+    'GBS_NL' (NL), 'PCN' (LU), 'PGC_ES' (ES) ou 'PCMN'."""
     plan = plan_du_pays(pays)
     return plan["code"] if plan else "PCMN"

@@ -61,9 +61,11 @@ JANTES = [
         T("6Jx15 ET31", "195/65 R15 94T", kw=(66, 73, 80, 89, 97, 100)),
         T("6.5Jx15 ET31", "205/65 R15 95H", kw=(80, 97, 100, 108)),
     ]),
-    G(P, "807", "EB", f(5, "98", "58.1", "M14 x 1,5"), source=K + "807/3745/2002-2014/7551", tailles=[
+    G(P, "807", "EB", f(5, "98", "58.1", "M14 x 1,5"), source=K + "807/3745/2002-2014/7551",
+      remarques="2.0 HDi 120 : absent de la source ; monte 15\" commune à tous les moteurs 2.0 reprise — À vérifier.",
+      tailles=[
         T("6.5Jx15 ET27", "205/65 R15 95T ; 205/65 R15 94T ; 215/65 R15 96T ; 215/60 R15 99H ; 215/65 R15 96H",
-          kw=(80, 94, 100, 103, 116, 125)),
+          kw=(80, 94, 100, 103, 116, 125), variantes=r"^2\.0 HDi 120$"),
         T("6.5Jx16 ET27", "215/60 R16 98V ; 215/60 R16 96V", kw=(116, 125, 150)),
     ]),
     G(P, "Bipper", "AA", f(4, "98", "58.1"), source=K + "bipper/3746/225-2008-2018/7552", tailles=[
@@ -92,10 +94,12 @@ JANTES = [
           T("4.5Jx14 ET23", "145 SR14 ; 155 SR14 ; 170/65 R14 ; 165/70 SR14", kw=(37, 48, 52, 65, 69)),
           T("5.5Jx14 ET25", "185/60 HR14", kw=(77,)),
       ]),
-    G(P, "309", "10C", f(4, "108"), source=K + "309/3733/1985-1993/7537", tailles=[
+    G(P, "309", "10C", f(4, "108"), source=K + "309/3733/1985-1993/7537",
+      remarques="La source ne cite qu'un « 1.9GTi » à 84 kW ; sa monte 15\" est reprise pour les GTI 1.9 130 — À vérifier.",
+      tailles=[
         T("5Jx13 ET28", "165/70 R13 79T", kw=(40, 47, 55, 67)),
         T("5.5Jx14 ET24", "175/65 R14 82T ; 175/65 R14 82H ; 185/60 R14 82H", kw=(40, 47, 55, 67, 75)),
-        T("6Jx15 ET19", "185/55 R15 82V", kw=(84,)),
+        T("6Jx15 ET19", "185/55 R15 82V", kw=(84,), variantes=r"^GTI 1\.9 130$"),
     ]),
     G(P, "405", "15B", f(4, "108"), source=K + "405/3735/1987-1999/7539",
       remarques="Une seule page source pour les deux phases.", tailles=[

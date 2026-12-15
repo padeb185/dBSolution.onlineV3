@@ -1,0 +1,109 @@
+PENSE-BETE FISCAL — FRANCE (FR)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : TVA
+Plan comptable : PCG (Plan comptable général – ANC 2014-03)
+Comptes annuels : Schéma BNB (belge) – liasse fiscale française (2050 à 2059) non disponible
+Paie nationale dans l'application : oui
+TVA sur les courses VTC (transport de personnes) : 10 % (vtc/fiscalite.py)
+
+Impôt sur les sociétés : 25 %, ou 15 % sur les 42 500 premiers euros (CGI art. 219 I b) — vtc/fiscalite.py. Liasse
+  fiscale française (2050 à 2059) non disponible : comptes annuels au schéma BNB.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Micro-entrepreneur (régime micro-fiscal et micro-social)
+
+
+France — micro-entrepreneur (régime micro-fiscal et micro-social simplifié).
+
+Sources (consultées en décembre 2026) :
+  • taux de cotisations 2026 : 12,3 % vente (BIC), 21,2 % prestations BIC, 25,6 % BNC (SSI), 23,2 % CIPAV ;
+    plafonds de CA 2026 : 203 100 € (vente, hébergement) et 83 600 € (prestations) — l-expert-comptable.com,
+    lecoindesentrepreneurs.fr, circulaire CNAV 2025-23 ;
+  • taux ACRE 2026 (6,2 / 10,6 / 12,8 / 13,4 %) — economie.gouv.fr, « Micro-entreprises : quel est le montant de
+    vos cotisations sociales ? » (06/03/2026) ;
+  • versement libératoire 1 / 1,7 / 2,2 % et contribution à la formation professionnelle 0,1 / 0,3 / 0,2 % —
+    legisocial.fr « Cotisations sociales auto-entrepreneurs 2026 » ;
+  • abattements forfaitaires 71 / 50 / 34 %, minimum 305 € (art. 50-0 et 102 ter du CGI) ;
+  • barème de l'impôt sur le revenu (loi n° 2026-103 du 19 février 2026 de finances pour 2026, revenus 2025) :
+    11 600 / 29 579 / 84 577 / 181 917 €, 0 / 11 / 30 / 41 / 45 % ; plafond du quotient familial 1 807 € par
+    demi-part — service-public.gouv.fr, BOFiP 14954-PGP, moneyvox.fr.
+Le barème des revenus 2026 (loi de finances pour 2027) est repris de celui des revenus 2025 tant qu'il n'est pas
+publié : à mettre à jour dans la page « Barème ».
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Cotisations – vente (BIC) : 12,3 %
+  - Cotisations – prestations BIC : 21,2 %
+  - Cotisations – libéral BNC (SSI) : 25,6 %
+  - Cotisations – libéral CIPAV : 23,2 %
+  - Taux ACRE – vente : 6,2 %
+  - Taux ACRE – prestations BIC : 10,6 %
+  - Taux ACRE – libéral BNC : 12,8 %
+  - Taux ACRE – libéral CIPAV : 13,4 %
+  - Versement libératoire – vente : 1,0 %
+  - Versement libératoire – prestations BIC : 1,7 %
+  - Versement libératoire – libéral : 2,2 %
+  - Formation professionnelle – commerçant : 0,1 %
+  - Formation professionnelle – artisan : 0,3 %
+  - Formation professionnelle – libéral : 0,2 %
+  - Abattement forfaitaire – vente : 71 %
+  - Abattement forfaitaire – prestations BIC : 50 %
+  - Abattement forfaitaire – BNC : 34 %
+  - Abattement minimum : 305
+  - Plafond de chiffre d'affaires – vente : 203 100
+  - Plafond de chiffre d'affaires – prestations : 83 600
+  - IR – fin de la tranche à 0 % : 11 600
+  - IR – fin de la tranche à 11 % : 29 579
+  - IR – fin de la tranche à 30 % : 84 577
+  - IR – fin de la tranche à 41 % : 181 917
+  - Plafond de l'avantage par demi-part : 1 807
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Activité (défaut : Prestations de services commerciales ou artisanales (BIC)) ; choix : Vente de marchandises,
+    hébergement (BIC), Prestations de services commerciales ou artisanales (BIC), Professions libérales non
+    réglementées (BNC, SSI), Professions libérales réglementées (CIPAV)
+  - Artisan (inscrit au répertoire des métiers) (défaut : False)
+  - ACRE (taux réduit de début d'activité) (défaut : False)
+  - Option pour le versement libératoire de l'impôt (défaut : False)
+  - Nombre de parts du foyer fiscal (défaut : 1)
+  - Marié ou pacsé (imposition commune) (défaut : False)
+  - Autres revenus nets imposables du foyer (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Livre des recettes (chronologique, avec le mode d'encaissement) et, pour la vente de marchandises ou la fourniture
+  de logement, registre des achats (art. L123-28 du Code de commerce). Pas de bilan ni de compte de résultat ;
+  factures à conserver dix ans.
+
+Sources
+-------
+
+  - Service-Public.fr – Barème de l'impôt sur le revenu : https://www.service-
+    public.gouv.fr/particuliers/vosdroits/F1419
+  - Économie.gouv – Cotisations sociales des micro-entreprises : https://www.economie.gouv.fr/entreprises/gerer-
+    sa-micro-entreprise/micro-entreprises-quel-est-le-montant-de-vos-cotisations-sociales
+  - BOFiP – Indexation du barème (revenus 2025) : https://bofip.impots.gouv.fr/bofip/14954-PGP.html
+  - Legisocial – Cotisations sociales auto-entrepreneurs 2026 : https://www.legisocial.fr/reperes-
+    sociaux/cotisations-sociales-auto-entrepreneurs-2026.html
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée (impôts nationaux uniquement).

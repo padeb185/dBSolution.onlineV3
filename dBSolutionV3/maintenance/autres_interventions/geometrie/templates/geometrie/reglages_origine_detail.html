@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Réglages d'origine" %} – {{ spec.marque }} {{ spec.modele }}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-6 px-3">
+    <h1 class="text-2xl font-bold mb-1 flex items-center gap-3">
+        {% static 'images/marques/' as marques_path %}
+        <img src="{{ marques_path }}{{ spec.marque|lower }}.png" alt="{{ spec.marque }}" class="w-16 h-16 object-contain">
+        <span>{{ spec.marque }} {{ spec.modele }} – {{ spec.generation }}{% if spec.phase %} {% trans "phase" %} {{ spec.phase }}{% endif %}</span>
+    </h1>
+    <p class="text-gray-700 mb-4">
+        {% trans "Réglages d'origine" %}{% if spec.libelle %} : <strong>{{ spec.libelle }}</strong>{% endif %}
+        {% if source == "constructeur" %}<span class="ml-2 px-2 py-1 rounded bg-green-100 text-green-800 text-xs font-semibold">{% trans "Constructeur" %}</span>
+        {% else %}<span class="ml-2 px-2 py-1 rounded bg-orange-100 text-orange-800 text-xs font-semibold">{% trans "À vérifier" %}</span>{% endif %}
+    </p>
+
+    {% if autres %}
+    <div class="mb-4 text-sm">
+        {% trans "Autres fiches pour cette génération" %} :
+        {% for i, s in autres %}<a class="text-blue-700 underline ml-2" href="{% url 'geometrie:reglages_origine_detail' i %}">{{ s.libelle|default:"—" }}</a>{% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="bg-white shadow-md rounded-lg overflow-x-auto mb-4">
+        <table class="min-w-full text-sm">
+            <thead class="bg-gray-100"><tr>
+                <th class="p-2 text-left">{% trans "Angle" %}</th><th class="p-2">{% trans "Min." %}</th>
+                <th class="p-2">{% trans "Nominal" %}</th><th class="p-2">{% trans "Max." %}</th>
+                <th class="p-2">{% trans "Écart G/D max." %}</th>
+            </tr></thead>
+            <tbody>
+            {% for a in angles %}
+                <tr class="border-t">
+                    <td class="p-2">{% trans a.libelle %}</td>
+                    <td class="p-2 text-center">{% if a.min is not None %}{{ a.min|floatformat:2 }}°{% else %}—{% endif %}</td>
+                    <td class="p-2 text-center font-semibold">{% if a.nominal is not None %}{{ a.nominal|floatformat:2 }}°{% else %}—{% endif %}</td>
+                    <td class="p-2 text-center">{% if a.max is not None %}{{ a.max|floatformat:2 }}°{% else %}—{% endif %}</td>
+                    <td class="p-2 text-center">{% if a.ecart %}± {{ a.ecart|floatformat:2 }}°{% else %}—{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500 mb-4">{% trans "Angles en degrés ; pincement par roue, positif = roue pincée, négatif = ouverture. Valeurs issues des manuels constructeurs publics : vérifiez la révision en vigueur." %}</p>
+
+    {% if spec.remarques %}<p class="mb-2"><strong>{% trans "Remarques" %}</strong> : {{ spec.remarques }}</p>{% endif %}
+    {% for x in spec.a_verifier %}<p class="mb-1 text-orange-700"><strong>{% trans "À vérifier" %}</strong> : {{ x }}</p>{% endfor %}
+    <p class="text-sm mb-6"><strong>{% trans "Source" %}</strong> :
+        <a class="text-blue-700 underline break-all" href="{{ spec.source }}" target="_blank" rel="noopener">{{ spec.source }}</a></p>
+
+    <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white shadow-md rounded-lg p-4">
+            <h2 class="font-semibold mb-2">{% trans "Versions couvertes" %} ({{ variantes|length }})</h2>
+            {% if variantes %}
+                <ul class="text-sm list-disc ml-5">
+                {% for v in variantes %}<li>{{ v.nom_variante|default:v.nom_modele }}{% if v.annee_debut %} <span class="text-gray-500">({{ v.annee_debut }}{% if v.annee_fin %}–{{ v.annee_fin }}{% endif %})</span>{% endif %}</li>{% endfor %}
+                </ul>
+            {% else %}<p class="text-sm text-gray-500">{% trans "Aucune version dans le référentiel" %}</p>{% endif %}
+        </div>
+        <div class="bg-white shadow-md rounded-lg p-4">
+            <h2 class="font-semibold mb-2">{% trans "Véhicules de l'atelier" %} ({{ atelier|length }})</h2>
+            {% if atelier %}
+                <table class="min-w-full text-sm">
+                {% for e in atelier %}
+                    <tr class="border-t">
+                        <td class="py-1">{{ e.immatriculation|default:"—" }}</td>
+                        <td class="py-1">{{ e.voiture_modele.nom_variante|default:"" }}</td>
+                        <td class="py-1 text-right whitespace-nowrap">
+                            <a class="text-blue-700 underline" href="{% url 'geometrie:geometrie_list' e.id %}">{% trans "Géométries" %}</a>
+                            · <a class="text-blue-700 underline" href="{% url 'geometrie:geometrie_check' e.id %}">{% trans "Nouveau contrôle" %}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </table>
+            {% else %}<p class="text-sm text-gray-500">{% trans "Aucun véhicule de l'atelier ne correspond à cette fiche." %}</p>{% endif %}
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <a href="{% url 'geometrie:reglages_origine_liste' %}" class="inline-block bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-400 font-semibold">
+            {% trans "Retour à la liste des réglages d'origine" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

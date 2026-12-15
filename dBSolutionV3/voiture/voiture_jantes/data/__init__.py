@@ -63,9 +63,85 @@ from .origine_ford_us_2 import JANTES as _FORD_US_2
 from .origine_ford_us_3 import JANTES as _FORD_US_3
 from .origine_ford_us_4 import JANTES as _FORD_US_4
 from .origine_ford_us_5 import JANTES as _FORD_US_5
+from .origine_abarth import JANTES as _ABARTH
+from .origine_toyota import JANTES as _TOYOTA
+from .origine_alfa_romeo import JANTES as _ALFA_ROMEO
+from .origine_hyundai import JANTES as _HYUNDAI
+from .origine_volvo import JANTES as _VOLVO
+from .origine_holden import JANTES as _HOLDEN
+from .origine_toyota_usa import JANTES as _TOYOTA_USA
+from .origine_fiat import JANTES as _FIAT
+from .origine_nissan import JANTES as _NISSAN
+from .origine_chevrolet import JANTES as _CHEVROLET
+from .origine_mazda import JANTES as _MAZDA
+from .origine_kia import JANTES as _KIA
+from .origine_ferrari import JANTES as _FERRARI
+from .origine_jaguar import JANTES as _JAGUAR
+from .origine_mitsubishi import JANTES as _MITSUBISHI
+from .origine_pontiac import JANTES as _PONTIAC
+from .origine_honda import JANTES as _HONDA
+from .origine_oldsmobile import JANTES as _OLDSMOBILE
+from .origine_jeep import JANTES as _JEEP
+from .origine_lancia import JANTES as _LANCIA
+from .origine_plymouth import JANTES as _PLYMOUTH
+from .origine_suzuki import JANTES as _SUZUKI
+from .origine_dodge import JANTES as _DODGE
+from .origine_subaru import JANTES as _SUBARU
+from .origine_maserati import JANTES as _MASERATI
+from .origine_mercury import JANTES as _MERCURY
+from .origine_ds import JANTES as _DS
+from .origine_rover import JANTES as _ROVER
+from .origine_range_rover import JANTES as _RANGE_ROVER
+from .origine_bentley import JANTES as _BENTLEY
+from .origine_aston_martin import JANTES as _ASTON
+from .origine_lotus import JANTES as _LOTUS
+from .origine_cadillac import JANTES as _CADILLAC
+from .origine_saab import JANTES as _SAAB
+from .origine_land_rover import JANTES as _LAND_ROVER
+from .origine_mg import JANTES as _MG
+from .origine_lada import JANTES as _LADA
+from .origine_lexus import JANTES as _LEXUS
+from .origine_acura import JANTES as _ACURA
+from .origine_alpine import JANTES as _ALPINE
+from .origine_byd import JANTES as _BYD
+from .origine_chrysler import JANTES as _CHRYSLER
+from .origine_daewoo import JANTES as _DAEWOO
+from .origine_daihatsu import JANTES as _DAIHATSU
+from .origine_genesis import JANTES as _GENESIS
+from .origine_infiniti import JANTES as _INFINITI
+from .origine_lamborghini import JANTES as _LAMBORGHINI
+from .origine_polestar import JANTES as _POLESTAR
+from .origine_rolls_royce import JANTES as _ROLLS_ROYCE
+from .origine_mclaren import JANTES as _MCLAREN
+from .origine_tesla import JANTES as _TESLA
+from .origine_smart import JANTES as _SMART
+from .origine_ssangyong import JANTES as _SSANGYONG
+from .origine_maybach import JANTES as _MAYBACH
+from .origine_isuzu import JANTES as _ISUZU
+from .origine_toyota_gr import JANTES as _TOYOTA_GR
+from .origine_honda_sport import JANTES as _HONDA_SPORT
+from .origine_nissan_nismo import JANTES as _NISSAN_NISMO
+from .origine_chevrolet_corvette import JANTES as _CORVETTE
+from .origine_kia_gt import JANTES as _KIA_GT
+from .origine_mazda_speed import JANTES as _MAZDA_SPEED
+from .origine_renault_rs import JANTES as _RENAULT_RS
+from .origine_subaru_sti import JANTES as _SUBARU_STI
+from .origine_mitsubishi_evo import JANTES as _MITSUBISHI_EVO
+from .origine_jaguar_r import JANTES as _JAGUAR_R
+from .origine_dodge_srt import JANTES as _DODGE_SRT
+from .origine_camaro_zl1 import JANTES as _CAMARO_ZL1
+from .origine_lancia_hf import JANTES as _LANCIA_HF
+from .origine_gmc import JANTES as _GMC
+from .origine_lincoln import JANTES as _LINCOLN
+from .origine_buick import JANTES as _BUICK
+from .origine_alpina import JANTES as _ALPINA
 
-JANTES_ORIGINE = _VAG + _VAG_2 + _VAG_3 + _VAG_4 + _VAG_5 + _VAG_6 + _AUDI + _AUDI_2 + _AUDI_3 + _AUDI_4 + _AUDI_S + _AUDI_RS + _SKODA_M + _SKODA_M2 + _SEAT_M + _CUPRA + _PEUGEOT_M + _PEUGEOT_M2 + _CITROEN_M + _CITROEN_M2 + _RENAULT_M + _RENAULT_M2 + _MANQUANTS_3 + _VW_M2 + _VW_M3 + _VW_M4 + _MANQUANTS_4 + _MANQUANTS_5 + _MANQUANTS_6 + _PORSCHE + _PORSCHE_GT3 + _DACIA + _BMW_M_MANQ + _BMWM_MANQ + _MERCEDES_M + _FORD_M + _FORD_M2 + _FORD_US_M + _OPEL_M + _MINI + _PEUGEOT + _RENAULT + _CITROEN + _BMW + _BMW_2 + _BMW_3 + _MERCEDES + _MERCEDES_2 + _MERCEDES_3 + _MERCEDES_4 + _MERCEDES_5 + _AMG + _AMG_2 + _AMG_3 + _FORD + _FORD_2 + _OPEL + _OPEL_2 + _OPEL_3 + _FORD_US + _FORD_US_2 + _FORD_US_3 + _FORD_US_4 + _FORD_US_5
+JANTES_ORIGINE = _VAG + _VAG_2 + _VAG_3 + _VAG_4 + _VAG_5 + _VAG_6 + _AUDI + _AUDI_2 + _AUDI_3 + _AUDI_4 + _AUDI_S + _AUDI_RS + _SKODA_M + _SKODA_M2 + _SEAT_M + _CUPRA + _PEUGEOT_M + _PEUGEOT_M2 + _CITROEN_M + _CITROEN_M2 + _RENAULT_M + _RENAULT_M2 + _MANQUANTS_3 + _VW_M2 + _VW_M3 + _VW_M4 + _MANQUANTS_4 + _MANQUANTS_5 + _MANQUANTS_6 + _PORSCHE + _PORSCHE_GT3 + _DACIA + _BMW_M_MANQ + _BMWM_MANQ + _MERCEDES_M + _FORD_M + _FORD_M2 + _FORD_US_M + _OPEL_M + _MINI + _PEUGEOT + _RENAULT + _CITROEN + _BMW + _BMW_2 + _BMW_3 + _MERCEDES + _MERCEDES_2 + _MERCEDES_3 + _MERCEDES_4 + _MERCEDES_5 + _AMG + _AMG_2 + _AMG_3 + _FORD + _FORD_2 + _OPEL + _OPEL_2 + _OPEL_3 + _FORD_US + _FORD_US_2 + _FORD_US_3 + _FORD_US_4 + _FORD_US_5 + _ABARTH + _TOYOTA + _ALFA_ROMEO + _HYUNDAI + _VOLVO + _HOLDEN + _TOYOTA_USA + _FIAT + _NISSAN + _CHEVROLET + _MAZDA + _KIA + _FERRARI + _JAGUAR + _MITSUBISHI + _PONTIAC + _HONDA + _OLDSMOBILE + _JEEP + _LANCIA + _PLYMOUTH + _SUZUKI + _DODGE + _SUBARU + _MASERATI + _MERCURY + _DS + _ROVER + _RANGE_ROVER + _BENTLEY + _ASTON + _LOTUS + _CADILLAC + _SAAB + _LAND_ROVER + _MG + _LADA + _LEXUS + _ACURA + _ALPINE + _BYD + _CHRYSLER + _DAEWOO + _DAIHATSU + _GENESIS + _INFINITI + _LAMBORGHINI + _POLESTAR + _ROLLS_ROYCE + _MCLAREN + _TESLA + _SMART + _SSANGYONG + _MAYBACH + _ISUZU + _TOYOTA_GR + _HONDA_SPORT + _NISSAN_NISMO + _CORVETTE + _KIA_GT + _MAZDA_SPEED + _RENAULT_RS + _SUBARU_STI + _MITSUBISHI_EVO + _JAGUAR_R + _DODGE_SRT + _CAMARO_ZL1 + _LANCIA_HF + _GMC + _LINCOLN + _BUICK + _ALPINA
 
 from ._arrieres import completer_arrieres  # noqa: E402
 
 COMPLEMENTS_ARRIERE_INUTILISES = completer_arrieres(JANTES_ORIGINE)
+
+from .origine_vauxhall import jantes_vauxhall  # noqa: E402
+
+JANTES_ORIGINE += jantes_vauxhall(JANTES_ORIGINE)

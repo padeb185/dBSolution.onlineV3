@@ -354,3 +354,47 @@ class FacturationStoresTests(SimpleTestCase):
         self.assertEqual(taux_commission("google", "BE", d, d, r), D("15"))
         r.apple_petite_entreprise = True
         self.assertEqual(taux_commission("apple", "US", d, d, r), D("15"))
+
+
+class StatistiquesAppTests(SimpleTestCase):
+    """Fonctions pures de particulier/statistiques.py et rendu de la page."""
+
+    def test_mois_glissants(self):
+        from datetime import datetime, timezone as tz
+        from .statistiques import mois_glissants
+        self.assertEqual(mois_glissants(3, datetime(2026, 2, 10, tzinfo=tz.utc)), [(2025, 12), (2026, 1), (2026, 2)])
+
+    def test_repartition(self):
+        from .statistiques import _repartition
+        r = _repartition([("BE", 3), ("FR", 1), ("NL", 0), ("DE", 2)], top=2)
+        self.assertEqual([(l["cle"], l["n"]) for l in r], [("BE", 3), ("DE", 2), ("…", 1)])
+        self.assertEqual(r[0]["pct"], 50.0)
+        self.assertEqual(_repartition([]), [])
+
+    def test_rendu_page(self):
+        from datetime import datetime, timezone as tz
+        from django.template.loader import render_to_string
+        from django.test import RequestFactory
+        from unittest import mock
+        from . import statistiques as st
+        serie = [{"mois": "01/2026", "inscriptions": 2, "cumul": 5, "actifs": 3,
+                  "saisies": {lib: 1 for _m, lib in st.SAISIES}}]
+        s = {"maintenant": datetime(2026, 1, 31, tzinfo=tz.utc), "nb_mois": 12, "periodes_mois": st.PERIODES_MOIS,
+             "kpi": {k: 1 for k in ("comptes", "actives", "desactives", "nouveaux_7j", "nouveaux_30j", "dau", "wau",
+                                     "mau", "stickiness", "retention_30", "retention_90", "payants", "conversion",
+                                     "en_grace", "renouvellement_coupe", "vehicules", "vehicules_actifs",
+                                     "vehicules_par_compte")},
+             "serie": serie, "libelles_saisies": [lib for _m, lib in st.SAISIES],
+             "formules": [{"cle": "gratuit", "libelle": "Gratuit", "n": 4, "pct": 80.0}],
+             "sources": [], "periodes": [], "plateformes": [{"cle": "ios", "libelle": "iPhone", "n": 1, "pct": 100.0}],
+             "langues": [], "pays": [{"cle": "BE", "libelle": "BE", "n": 4, "pct": 100.0}],
+             "repart_vehicules": [], "energies": [], "types": [], "marques": [],
+             "fonctions": [{"libelle": "Pleins et recharges", "comptes": 2, "pct": 40.0, "enregistrements": 9,
+                            "recents": 3}]}
+        requete = RequestFactory().get("/")
+        requete.user = mock.Mock(is_staff=False)
+        with mock.patch("django.template.defaulttags.URLNode.render", return_value="/x/"):
+            html = render_to_string("particulier/admin/statistiques.html",
+                                    {"s": s, "graphiques": st.graphiques(s), "request": requete})
+        self.assertIn("g-croissance", html)
+        self.assertIn("Pleins et recharges", html)

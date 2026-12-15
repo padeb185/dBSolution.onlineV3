@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if lignes %}
+<table class="pa-table">
+    <tbody>
+    {% for l in lignes %}
+        <tr><td>{{ l.libelle }}</td><td class="num" style="width:3.5rem">{{ l.n }}</td>
+            <td style="width:40%"><div class="flex items-center gap-2"><div class="st-barre" style="flex:1"><span style="width:{{ l.pct|stringformat:'f' }}%"></span></div><span class="pa-aide">{{ l.pct }} %</span></div></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}<p class="pa-aide">{% trans "Aucune donnée." %}</p>{% endif %}

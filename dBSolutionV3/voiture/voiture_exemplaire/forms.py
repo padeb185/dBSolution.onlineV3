@@ -87,6 +87,9 @@ class VoitureExemplaireForm(forms.ModelForm):
             "kilometres_entretien",
             "mois_production",
             "date_mise_en_circulation",
+            "teinte",
+            "couleur",
+            "code_couleur",
             
         )
 
@@ -115,6 +118,7 @@ class VoitureExemplaireForm(forms.ModelForm):
                                   "véhicule de la société (TVA selon le pays). Privé / client : aucune écriture comptable. "
                                   "Le financement et l'immobilisation liée sont recalculés à l'enregistrement."),
             "kilometrage_achat": _("Neuf : 0 km. Occasion : kilométrage du véhicule au moment de l'achat."),
+            "code_couleur": _("Sur l'étiquette constructeur (montant de porte, compartiment moteur ou carnet d'entretien)."),
         }
 
     def __init__(self, *args, **kwargs):
@@ -138,7 +142,12 @@ class VoitureExemplaireForm(forms.ModelForm):
                 "voiture_marque__nom_marque", "nom_modele", "nom_variante")
             ancien = champ.widget
             champ.widget = SelectModeleParMarque(attrs=ancien.attrs, choices=ancien.choices)
-            champ.widget.choices = champ.choices
+            # Ordre : marque, modèle, génération (chronologique), phase, variante, puissance
+            from django.forms.models import ModelChoiceIteratorValue
+            from ..voiture_modele.tri import trier_modeles
+            vide = [("", champ.empty_label)] if champ.empty_label is not None else []
+            champ.widget.choices = vide + [(ModelChoiceIteratorValue(champ.prepare_value(m), m), champ.label_from_instance(m))
+                                           for m in trier_modeles(champ.queryset)]
             champ.widget.is_required = champ.required
 
         if self.cascade:

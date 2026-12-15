@@ -1,0 +1,73 @@
+{% include "voiture_exemplaire/partials/_pastille_style.html" %}
+{% load i18n %}
+{# Proposition des couleurs d'origine du modèle choisi : remplit teinte, nom officiel et code couleur #}
+<template id="tpl-couleurs-origine">
+    <div class="mb-4 border rounded p-3 bg-gray-50" id="bloc-couleurs-origine">
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-couleurs-origine" class="bg-blue-700 text-white px-3 py-2 rounded hover:bg-blue-400 font-semibold text-sm">
+                {% trans "Couleurs d'origine du modèle" %}
+            </button>
+            <a href="{% url 'voiture_exemplaire:couleurs_origine' %}" target="_blank" class="text-blue-700 underline text-sm">{% trans "Toutes les couleurs d'origine" %}</a>
+        </div>
+        <p id="msg-couleurs-origine" class="text-sm text-gray-600 mt-2"></p>
+        <div id="liste-couleurs-origine" class="flex flex-wrap gap-2 mt-2"></div>
+    </div>
+</template>
+<script>
+(function () {
+    const champCouleur = document.getElementById("id_couleur");
+    const tpl = document.getElementById("tpl-couleurs-origine");
+    if (!champCouleur || !tpl) return;
+    const conteneur = document.getElementById("champ-teinte") || champCouleur.closest("div");
+    conteneur.parentNode.insertBefore(tpl.content.cloneNode(true), conteneur);
+    const urlModele = "{% url 'voiture_exemplaire:couleurs_modele_json' '00000000-0000-0000-0000-000000000000' %}";
+    const modeleFixe = "{{ modele_couleurs|default:'' }}";
+    const T = {
+        choisir: "{% trans 'Choisissez d’abord la marque, le modèle et la version.' %}",
+        aucune: "{% trans 'Aucune couleur d’origine dans le référentiel pour ce modèle.' %}",
+        erreur: "{% trans 'Impossible de charger les couleurs d’origine.' %}",
+        choisie: "{% trans 'Couleur reprise : vérifiez le code sur l’étiquette du véhicule.' %}",
+        cliquez: "{% trans 'Cliquez sur une couleur pour remplir la teinte, le nom officiel et le code.' %}"
+    };
+    const msg = document.getElementById("msg-couleurs-origine");
+    const zone = document.getElementById("liste-couleurs-origine");
+    const esc = (s) => String(s || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+    function modeleId() {
+        const champ = document.getElementById("id_voiture_modele");
+        return (champ && champ.value) || modeleFixe;
+    }
+
+    function remplir(c) {
+        const teinte = document.getElementById("id_teinte");
+        const code = document.getElementById("id_code_couleur");
+        champCouleur.value = c.nom;
+        if (code && c.code) code.value = c.code;   // couleur sans code publié : on garde la saisie
+        if (teinte) teinte.value = c.teinte;
+        msg.textContent = T.choisie;
+    }
+
+    document.getElementById("btn-couleurs-origine").addEventListener("click", function () {
+        const id = modeleId();
+        zone.innerHTML = "";
+        if (!id) { msg.textContent = T.choisir; return; }
+        fetch(urlModele.replace("00000000-0000-0000-0000-000000000000", id), {credentials: "same-origin"})
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(d => {
+                if (!d.couleurs.length) { msg.textContent = T.aucune; return; }
+                msg.textContent = T.cliquez;
+                d.couleurs.forEach(c => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "flex items-center gap-2 border rounded px-2 py-1 bg-white hover:bg-blue-50 text-left text-sm";
+                    b.title = c.teinte_libelle + " – " + c.finition_libelle + (c.remarques ? " – " + c.remarques : "");
+                    b.innerHTML = '<span class="pastille-teinte" style="display:inline-block;width:20px;height:20px;border-radius:4px;border:1px solid #9ca3af;background:'
+                        + esc(c.apercu) + '"></span><span>' + (c.code ? '<strong class="font-mono">' + esc(c.code) + "</strong> " : "") + esc(c.nom) + "</span>";
+                    b.addEventListener("click", () => remplir(c));
+                    zone.appendChild(b);
+                });
+            })
+            .catch(() => { msg.textContent = T.erreur; });
+    });
+})();
+</script>

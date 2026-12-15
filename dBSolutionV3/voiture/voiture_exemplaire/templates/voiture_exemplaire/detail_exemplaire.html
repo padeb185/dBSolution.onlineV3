@@ -2,6 +2,7 @@
 {% load i18n static %}
 
 {% block content %}
+{% include "voiture_exemplaire/partials/_pastille_style.html" %}
 <div class="p-6 w-full ml-[-10px] mr-[10px]">
 
     <!-- Header -->
@@ -46,6 +47,13 @@
             <br>
             <p><strong>{% trans "Numéro Vin" %}:</strong> {{ exemplaire.numero_vin }} </p>
             <p><strong>{% trans "Vin simplifié" %}:</strong> {{ exemplaire.vin_simplifie }}</p>
+            {% if exemplaire.couleur or exemplaire.code_couleur or exemplaire.teinte %}
+            <p class="flex items-center gap-2"><strong>{% trans "Couleur" %}:</strong>
+                {% if exemplaire.teinte %}<span class="pastille-teinte" tabindex="0" title="{{ exemplaire.get_teinte_display }}" style="display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #9ca3af;background:{{ exemplaire.apercu_teinte }}"></span>{% endif %}
+                {{ exemplaire.couleur|default:"" }}{% if exemplaire.code_couleur %} ({{ exemplaire.code_couleur }}){% endif %}
+                {% if exemplaire.teinte %}<span class="text-gray-500">– {{ exemplaire.get_teinte_display }}</span>{% endif %}
+            </p>
+            {% endif %}
             <br>
             <p><strong>{% trans "Kilométrage du châssis" %}          :</strong> {{ exemplaire.kilometres_chassis|milliers }} km</p>
             <p {% if exemplaire.alerte_entretien %}class="text-red-600 font-bold"{% endif %}><strong>{% trans "Kilométrage du moteur" %}           :</strong> {{ exemplaire.kilometres_moteur|milliers }} km</p>

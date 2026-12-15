@@ -1,0 +1,161 @@
+{% load i18n static %}
+{# Valeurs constructeur + tolérances : récupération, choix et contrôle en direct des mesures #}
+<div id="specs-constructeur" class="mb-10 border rounded p-4 bg-gray-50"
+     data-url="{% url 'geometrie:geometrie_specs' exemplaire.id %}">
+    <h2 class="text-xl font-semibold mb-2 border-b pb-1 flex items-center gap-4">
+        <img src="{% static 'icons/carrossage.png' %}" class="w-12 h-12" alt="">
+        {% trans "Valeurs constructeur et tolérances" %}
+    </h2>
+    <input type="hidden" name="specs_index" id="specs-index" value="">
+    {% if geometrie.specs_constructeur %}
+        <p class="text-sm text-gray-700 mb-2" id="specs-actuelles">
+            {% trans "Valeurs enregistrées" %} : <strong>{{ geometrie.specs_constructeur.marque }} {{ geometrie.specs_constructeur.modele }}{% if geometrie.specs_constructeur.libelle %} – {{ geometrie.specs_constructeur.libelle }}{% endif %}</strong>
+        </p>
+        {{ geometrie.specs_constructeur|json_script:"specs-enregistrees" }}
+    {% endif %}
+    <div class="flex flex-wrap gap-3 items-center">
+        <button type="button" id="specs-recuperer"
+                class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
+            {% trans "Récupérer les valeurs constructeur" %}
+        </button>
+        <select id="specs-choix" class="input hidden" aria-label="{% trans 'Valeurs constructeur' %}"></select>
+        {% if geometrie.specs_constructeur %}
+            <button type="button" id="specs-retirer" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 font-semibold">
+                {% trans "Retirer les valeurs constructeur" %}
+            </button>
+        {% endif %}
+    </div>
+    <p id="specs-message" class="text-sm text-gray-600 mt-2"></p>
+    <div id="specs-tableau" class="mt-3 overflow-x-auto"></div>
+    <p class="text-xs text-gray-500 mt-2">
+        {% trans "Angles en degrés ; pincement par roue, positif = roue pincée, négatif = ouverture. Valeurs issues des manuels constructeurs publics : vérifiez la révision en vigueur." %}
+    </p>
+</div>
+
+<script>
+(function () {
+    const bloc = document.getElementById("specs-constructeur");
+    if (!bloc) return;
+    const T = {
+        cherche: "{% trans 'Recherche des valeurs constructeur…' %}",
+        erreur: "{% trans 'Impossible de récupérer les valeurs constructeur.' %}",
+        angle: "{% trans 'Angle' %}", min: "{% trans 'Min.' %}", nominal: "{% trans 'Nominal' %}", max: "{% trans 'Max.' %}",
+        ecart: "{% trans 'Écart G/D max.' %}", source: "{% trans 'Source' %}", averifier: "{% trans 'À vérifier' %}",
+        hors: "{% trans 'hors tolérance' %}", ok: "{% trans 'dans la tolérance' %}", plage: "{% trans 'Constructeur' %}",
+        retire: "{% trans 'Les valeurs constructeur seront retirées à l’enregistrement.' %}",
+        choisi: "{% trans 'Ces valeurs seront enregistrées avec la géométrie.' %}"
+    };
+    const ECARTS = {carrossage_av: "ecart_carrossage_av", carrossage_ar: "ecart_carrossage_ar", chasse: "ecart_chasse",
+                    pincement_av: "ecart_pincement_av", pincement_ar: "ecart_pincement_ar"};
+    const CHAMPS = {
+        carrossage_av: ["carrossage_avant_gauche", "carrossage_avant_droit"],
+        carrossage_ar: ["carrossage_arriere_gauche", "carrossage_arriere_droit"],
+        chasse: ["chasse_gauche", "chasse_droite"],
+        pincement_av: ["pincement_avant_gauche", "pincement_avant_droit"],
+        pincement_ar: ["pincement_arriere_gauche", "pincement_arriere_droit"],
+        poussee: ["poussee_arriere"], angle_pivot: ["angle_pivot"]
+    };
+    const angles = [
+        {cle: "carrossage_av", libelle: "{% trans 'Carrossage avant' %}"},
+        {cle: "carrossage_ar", libelle: "{% trans 'Carrossage arrière' %}"},
+        {cle: "chasse", libelle: "{% trans 'Chasse' %}"},
+        {cle: "pincement_av", libelle: "{% trans 'Pincement avant (par roue)' %}"},
+        {cle: "pincement_ar", libelle: "{% trans 'Pincement arrière (par roue)' %}"},
+        {cle: "poussee", libelle: "{% trans 'Angle de poussée' %}"},
+        {cle: "angle_pivot", libelle: "{% trans 'Angle de pivot' %}"}
+    ];
+    let specs = [], courant = null;
+    const index = document.getElementById("specs-index");
+    const choix = document.getElementById("specs-choix");
+    const msg = document.getElementById("specs-message");
+    const zone = document.getElementById("specs-tableau");
+    const f = (v) => (v === null || v === undefined || v === "") ? "—" : Number(v).toFixed(2).replace(".", ",") + "°";
+    const esc = (s) => String(s || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+    function nombre(input) {
+        const v = parseFloat(String(input.value || "").replace(",", "."));
+        return isNaN(v) ? null : v;
+    }
+
+    function controler() {
+        Object.entries(CHAMPS).forEach(([cle, champs]) => {
+            champs.forEach(nom => {
+                const input = document.getElementById("id_" + nom);
+                if (!input) return;
+                let aide = document.getElementById("specs-aide-" + nom);
+                const p = courant && courant[cle];
+                input.classList.remove("border-red-600", "border-green-600", "border-2");
+                if (!p) { if (aide) aide.remove(); return; }
+                if (!aide) {
+                    aide = document.createElement("p");
+                    aide.id = "specs-aide-" + nom;
+                    aide.className = "text-sm mt-1";
+                    input.insertAdjacentElement("afterend", aide);
+                }
+                const v = nombre(input);
+                let texte = T.plage + " : " + f(p[1]) + " (" + f(p[0]) + " … " + f(p[2]) + ")";
+                aide.className = "text-sm mt-1 text-gray-600";
+                if (v !== null) {
+                    const ok = v >= parseFloat(p[0]) - 1e-9 && v <= parseFloat(p[2]) + 1e-9;
+                    input.classList.add("border-2", ok ? "border-green-600" : "border-red-600");
+                    aide.className = "text-sm mt-1 font-semibold " + (ok ? "text-green-700" : "text-red-700");
+                    texte += " – " + (ok ? T.ok : T.hors);
+                }
+                aide.textContent = texte;
+            });
+        });
+    }
+
+    function afficher(s) {
+        courant = s;
+        if (!s) { zone.innerHTML = ""; controler(); return; }
+        let h = '<table class="min-w-full text-sm border"><thead class="bg-gray-200"><tr>' +
+            "<th class='p-2 text-left'>" + T.angle + "</th><th class='p-2'>" + T.min + "</th><th class='p-2'>" + T.nominal +
+            "</th><th class='p-2'>" + T.max + "</th><th class='p-2'>" + T.ecart + "</th></tr></thead><tbody>";
+        angles.forEach(a => {
+            const p = s[a.cle];
+            const e = ECARTS[a.cle] ? s[ECARTS[a.cle]] : null;
+            if (!p && !e) return;
+            h += "<tr class='border-t'><td class='p-2'>" + esc(a.libelle) + "</td><td class='p-2 text-center'>" +
+                (p ? f(p[0]) : "—") + "</td><td class='p-2 text-center font-semibold'>" + (p ? f(p[1]) : "—") +
+                "</td><td class='p-2 text-center'>" + (p ? f(p[2]) : "—") + "</td><td class='p-2 text-center'>" +
+                (e ? "± " + f(e) : "—") + "</td></tr>";
+        });
+        h += "</tbody></table>";
+        if (s.remarques) h += "<p class='text-sm mt-2'>" + esc(s.remarques) + "</p>";
+        (s.a_verifier || []).forEach(x => { h += "<p class='text-sm mt-1 text-orange-700'><strong>" + T.averifier + "</strong> : " + esc(x) + "</p>"; });
+        if (s.source) h += "<p class='text-xs mt-1'>" + T.source + " : <a class='text-blue-700 underline' target='_blank' rel='noopener' href='" + esc(s.source) + "'>" + esc(s.source) + "</a></p>";
+        zone.innerHTML = h;
+        controler();
+    }
+
+    function libelle(s) { return [s.modele, s.libelle].filter(Boolean).join(" – "); }
+
+    document.getElementById("specs-recuperer").addEventListener("click", function () {
+        msg.textContent = T.cherche;
+        fetch(bloc.dataset.url, {headers: {"X-Requested-With": "XMLHttpRequest"}, credentials: "same-origin"})
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(d => {
+                specs = d.specs;
+                if (!specs.length) { msg.textContent = d.message; afficher(null); choix.classList.add("hidden"); return; }
+                choix.innerHTML = specs.map((s, i) => "<option value='" + i + "'>" + esc(libelle(s)) + "</option>").join("");
+                choix.classList.toggle("hidden", specs.length < 2);
+                choix.value = "0"; index.value = "0";
+                msg.textContent = d.vehicule + " – " + T.choisi;
+                afficher(specs[0]);
+            })
+            .catch(() => { msg.textContent = T.erreur; });
+    });
+    choix.addEventListener("change", function () { index.value = choix.value; afficher(specs[parseInt(choix.value, 10)]); });
+    const retirer = document.getElementById("specs-retirer");
+    if (retirer) retirer.addEventListener("click", function () {
+        index.value = "-1"; msg.textContent = T.retire; choix.classList.add("hidden"); afficher(null);
+    });
+    Object.values(CHAMPS).flat().forEach(nom => {
+        const input = document.getElementById("id_" + nom);
+        if (input) input.addEventListener("input", controler);
+    });
+    const enreg = document.getElementById("specs-enregistrees");
+    if (enreg) afficher(JSON.parse(enreg.textContent));
+})();
+</script>

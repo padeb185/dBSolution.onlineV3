@@ -36,6 +36,28 @@ def _schema(request, societe, annee):
     return ref.schema if ref else BilanReference.Schema.ABREGE
 
 
+def _decimal_get(request, nom):
+    """Paramètre décimal facultatif de l'URL (?taux_cantonal=8.5), sinon None."""
+    try:
+        v = Decimal(str(request.GET.get(nom, "")).replace(",", "."))
+    except Exception:
+        return None
+    return v if v >= 0 else None
+
+
+def _hebesatz(request, societe):
+    """Hebesatz : ?hebesatz=, sinon celui de l'exploitant VTC de la société s'il est renseigné, sinon None (défaut)."""
+    v = _decimal_get(request, "hebesatz")
+    if v is not None:
+        return v
+    try:
+        from vtc.models import ExploitantVTC
+        e = ExploitantVTC.objects.exclude(hebesatz=None).first()
+        return e.hebesatz if e else None
+    except Exception:
+        return None
+
+
 def _contexte_bilan(request, annee):
     societe = request.user.societe
     schema = _schema(request, societe, annee)
@@ -44,13 +66,15 @@ def _contexte_bilan(request, annee):
     pays = pays_societe(societe)
     impots = None
     impots_uk = None
-    impots_pays_bas = autos_pays_bas = impots_luxembourg = None
+    impots_pays_bas = autos_pays_bas = impots_luxembourg = impots_espagne = impots_italie = impots_grece = impots_suisse = impots_allemagne = None
     if pays == "DE":
         # Jahresabschluss allemand : Bilanz § 266 HGB, GuV § 275 al. 2 (ou § 276 pour le schéma abrégé)
         from .bilan_hgb import detail_resultat_hgb, presentation_hgb
         actif, passif, resultats = presentation_hgb(n, n1, schema)
         detail = detail_resultat_hgb(n, n1, pays)
         norme = "HGB"
+        from .bilan_hgb import impots_hgb
+        impots_allemagne = impots_hgb(n, _hebesatz(request, societe))
     elif pays == "GB":
         # Royaume-Uni : Companies Act 2006 (balance sheet format 1, P&L format 2), Corporation Tax estimée
         from .bilan_gb import detail_resultat_gb, impots_gb, presentation_gb
@@ -76,6 +100,35 @@ def _contexte_bilan(request, annee):
         detail = detail_resultat_lu(n, n1, pays)
         norme = "LUX"
         impots_luxembourg = calcul_impots_lu(n)
+    elif pays == "GR":
+        # Grèce : ισολογισμός et κατάσταση αποτελεσμάτων κατά είδος (ν. 4308/2014, παράρτημα Β), impôt 22 % estimé
+        from .bilan_gr import detail_resultat_gr, impots_gr as calcul_impots_gr, presentation_gr
+        actif, passif, resultats = presentation_gr(n, n1, schema)
+        detail = detail_resultat_gr(n, n1, pays)
+        norme = "ELP"
+        impots_grece = calcul_impots_gr(n)
+    elif pays == "CH":
+        # Suisse : bilan (art. 959a CO) et compte de résultat par nature (art. 959b al. 2 CO), IFD et impôts cantonaux
+        from .bilan_ch import detail_resultat_ch, impots_ch as calcul_impots_ch, presentation_ch
+        actif, passif, resultats = presentation_ch(n, n1, schema)
+        detail = detail_resultat_ch(n, n1, pays)
+        norme = "CO"
+        impots_suisse = calcul_impots_ch(n, _decimal_get(request, "taux_cantonal"))
+    elif pays == "IT":
+        # Italie : bilancio d'esercizio (stato patrimoniale art. 2424, conto economico art. 2425 c.c. ; forma
+        # abbreviata art. 2435-bis), IRES et IRAP estimées
+        from .bilan_it import detail_resultat_it, impots_it as calcul_impots_it, presentation_it
+        actif, passif, resultats = presentation_it(n, n1, schema)
+        detail = detail_resultat_it(n, n1, pays)
+        norme = "ITGAAP"
+        impots_italie = calcul_impots_it(n)
+    elif pays == "ES":
+        # Espagne : balance et cuenta de pérdidas y ganancias (modèle PGC PYMES), Impuesto sobre Sociedades estimé
+        from .bilan_es import detail_resultat_es, impots_es as calcul_impots_es, presentation_es
+        actif, passif, resultats = presentation_es(n, n1, schema)
+        detail = detail_resultat_es(n, n1, pays)
+        norme = "PGC_ES"
+        impots_espagne = calcul_impots_es(n, n1, annee)
     elif pays == "US":
         # US GAAP : Balance Sheet classé et Income Statement multi-step, impôts fédéral + État estimés
         from core.pays import etat_societe
@@ -91,6 +144,8 @@ def _contexte_bilan(request, annee):
     return {
         "norme": norme, "pays": pays, "impots_us": impots, "impots_gb": impots_uk,
         "impots_nl": impots_pays_bas, "autos_nl": autos_pays_bas, "impots_lu": impots_luxembourg,
+        "impots_es": impots_espagne, "impots_it": impots_italie,
+        "impots_gr": impots_grece, "impots_ch": impots_suisse, "impots_de": impots_allemagne,
         "schema": schema, "schemas": BilanReference.Schema.choices,
         "schema_libelle": BilanReference.Schema(schema).label,
         "reference": n.get("reference"), "source": n.get("source"),

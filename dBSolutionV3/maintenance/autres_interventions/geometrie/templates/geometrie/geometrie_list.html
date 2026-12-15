@@ -55,6 +55,10 @@
          class="btn-geo-course ml-2 px-5 py-4 rounded font-semibold text-center">
         🏁 {% trans "Géométrie course" %}
     </a>
+    <a href="{% url 'geometrie:reglages_origine_liste' %}"
+         class="inline-block ml-2 bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold text-center">
+        {% trans "Réglages d'origine" %}
+    </a>
     <style>
         /* Indépendant de la compilation Tailwind */
         .btn-geo-course { background-color: #ea580c; color: #fff; transition: background-color .2s; display: inline-block; }

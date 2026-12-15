@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Comptes annuels" %} {{ annee }}{% endblock %}
+{% block content %}
+{% include "core/_avertissement_pays.html" with module="bilan" %}
+<div class="p-6 max-w-7xl mx-auto">
+{% if norme == "HGB" %}{% trans "Jahresabschluss – Bilanz et Gewinn- und Verlustrechnung (HGB)" as titre %}{% elif norme == "ITGAAP" %}{% trans "Bilancio d'esercizio – stato patrimoniale et conto economico (Italie, codice civile)" as titre %}{% elif norme == "PGC_ES" %}{% trans "Cuentas anuales – balance et cuenta de pérdidas y ganancias (Espagne, PGC PYMES)" as titre %}{% elif norme == "LUX" %}{% trans "Comptes annuels – bilan et compte de profits et pertes (Luxembourg, PCN)" as titre %}{% elif norme == "NLGAAP" %}{% trans "Jaarrekening – balans et winst-en-verliesrekening (titel 9 boek 2 BW)" as titre %}{% elif norme == "UKGAAP" %}{% trans "Annual accounts – balance sheet et profit and loss account (Companies Act 2006)" as titre %}{% elif norme == "USGAAP" %}{% trans "Financial statements – Balance Sheet et Income Statement (US GAAP)" as titre %}{% else %}{% trans "Comptes annuels – bilan et compte de résultats (normes belges)" as titre %}{% endif %}
+{% include "compta/immo/_nav.html" with icone="icons/bilan.png" indicatif=True %}
+{% include "compta/bilan/_styles.html" %}
+
+<div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+    <form method="get" class="flex items-end gap-3">
+        <div>
+            <label class="block text-sm font-semibold mb-1">{% trans "Exercice (au 31/12)" %}</label>
+            <select name="annee" class="border rounded px-3 py-2" onchange="this.form.submit()">
+                {% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-semibold mb-1">{% trans "Schéma" %}</label>
+            <select name="schema" class="border rounded px-3 py-2" onchange="this.form.submit()">
+                {% for v, l in schemas %}<option value="{{ v }}" {% if v == schema %}selected{% endif %}>{{ l }}</option>{% endfor %}
+            </select>
+        </div>
+    </form>
+    <div class="flex gap-2">
+        <a href="{% url 'compta:od_ajouter' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">+ {% trans "Opération diverse" %}</a>
+        <a href="{% url 'compta:journal_general' %}?annee={{ annee }}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Journal général" %}</a>
+        <a href="{% url 'compta:creances_clients' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Créances clients" %}</a>
+        <a href="{% url 'compta:references_liste' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Dernier bilan (comptable)" %}</a>
+        <a href="{% url 'compta:bilan_pdf' %}?annee={{ annee }}&schema={{ schema }}" target="_blank" class="bg-purple-700 hover:bg-purple-500 text-white px-4 py-2 rounded font-semibold">PDF</a>
+    </div>
+</div>
+
+{% include "compta/bilan/_avertissement.html" %}
+
+{% include "compta/bilan/_source.html" %}
+
+<div class="mb-4 p-3 rounded border {% if equilibre %}bg-green-50 border-green-300 text-green-800{% else %}bg-red-50 border-red-300 text-red-800{% endif %}">
+    {% if equilibre %}
+        ✓ {% trans "Bilan équilibré : total de l'actif = total du passif." %}
+    {% else %}
+        ✗ {% blocktrans with e=ecart|floatformat:2 %}Bilan déséquilibré : écart de {{ e }} €. Vérifiez le journal général (contrôle débit / crédit) et les soldes d'ouverture.{% endblocktrans %}
+    {% endif %}
+    {% if source != "reference" %}<span class="text-sm">({{ n.nb_ecritures }} {% trans "écritures prises en compte" %})</span>{% endif %}
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white shadow rounded overflow-x-auto">
+        <h2 class="text-xl font-bold p-3">{% if norme == "HGB" %}AKTIVA{% elif norme == "USGAAP" %}ASSETS{% elif norme == "NLGAAP" %}BALANS – ACTIVA{% elif norme == "ITGAAP" %}STATO PATRIMONIALE – ATTIVO{% elif norme == "PGC_ES" %}BALANCE – ACTIVO{% elif norme == "LUX" %}{% trans "BILAN – ACTIF" %}{% elif norme == "UKGAAP" %}BALANCE SHEET – ASSETS{% else %}{% trans "ACTIF" %}{% endif %}</h2>
+        {% trans "Rubriques" as titre_tableau %}
+        {% include "compta/bilan/_tableau.html" with lignes=actif %}
+    </div>
+    <div class="bg-white shadow rounded overflow-x-auto">
+        <h2 class="text-xl font-bold p-3">{% if norme == "HGB" %}PASSIVA{% elif norme == "USGAAP" %}LIABILITIES AND STOCKHOLDERS' EQUITY{% elif norme == "NLGAAP" %}BALANS – PASSIVA{% elif norme == "ITGAAP" %}STATO PATRIMONIALE – PASSIVO{% elif norme == "PGC_ES" %}BALANCE – PATRIMONIO NETO Y PASIVO{% elif norme == "LUX" %}{% trans "BILAN – PASSIF" %}{% elif norme == "UKGAAP" %}BALANCE SHEET – CREDITORS, CAPITAL AND RESERVES{% else %}{% trans "PASSIF" %}{% endif %}</h2>
+        {% include "compta/bilan/_tableau.html" with lignes=passif %}
+    </div>
+</div>
+
+<div class="bg-white shadow rounded overflow-x-auto mb-6">
+    <h2 class="text-xl font-bold p-3">{% if norme == "HGB" %}GEWINN- UND VERLUSTRECHNUNG{% elif norme == "USGAAP" %}INCOME STATEMENT{% elif norme == "NLGAAP" %}WINST-EN-VERLIESREKENING{% elif norme == "ITGAAP" %}CONTO ECONOMICO{% elif norme == "PGC_ES" %}CUENTA DE PÉRDIDAS Y GANANCIAS{% elif norme == "LUX" %}{% trans "COMPTE DE PROFITS ET PERTES" %}{% elif norme == "UKGAAP" %}PROFIT AND LOSS ACCOUNT{% else %}{% trans "COMPTE DE RÉSULTATS" %}{% endif %}</h2>
+    {% include "compta/bilan/_tableau.html" with lignes=resultats %}
+</div>
+
+<div class="bg-white shadow rounded overflow-x-auto mb-6">
+    <h2 class="text-xl font-bold p-3">{% trans "DÉTAIL DU COMPTE DE RÉSULTATS" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Par compte : ventes (pièces, main-d'œuvre, locations), achats, carburants, recharges, AdBlue, maintenances et carrosserie externes, assurances, salaires, amortissements…" %}</span>
+    </h2>
+    {% include "compta/bilan/_detail_resultat.html" %}
+{% if impots_us %}{% include "compta/bilan/_impots_us.html" %}{% endif %}{% if impots_gb %}{% include "compta/bilan/_impots_gb.html" %}{% endif %}{% if impots_nl %}{% include "compta/bilan/_impots_nl.html" %}{% endif %}{% if impots_lu %}{% include "compta/bilan/_impots_lu.html" %}{% endif %}{% if impots_es %}{% include "compta/bilan/_impots_es.html" %}{% endif %}{% if impots_it %}{% include "compta/bilan/_impots_it.html" %}{% endif %}
+</div>
+
+<div class="text-xs text-gray-500 space-y-1 mb-8">
+    <p>{% if norme == "HGB" %}{% trans "Présentation selon le Handelsgesetzbuch : Bilanz § 266 (al. 2 et 3, ou al. 1 phrase 3 pour le schéma abrégé des petites sociétés) et Gewinn- und Verlustrechnung § 275 al. 2, Gesamtkostenverfahren (§ 276 : Rohergebnis pour le schéma abrégé). Détail par compte en SKR03. Montants en euros." %}{% elif norme == "ITGAAP" %}{% trans "Présentation selon le codice civile : stato patrimoniale (art. 2424) et conto economico par nature (art. 2425, schémas du D.Lgs. 139/2015) ; forma abbreviata (art. 2435-bis) : stato patrimoniale limité aux lettres et chiffres romains. Détail par conto du piano dei conti à 6 chiffres. Montants en euros." %}{% elif norme == "PGC_ES" %}{% trans "Présentation selon les modèles du Plan General de Contabilidad de PYMES (RD 1515/2007) : balance (activo no corriente et corriente, patrimonio neto, pasivo no corriente et corriente) et cuenta de pérdidas y ganancias par nature, charges entre parenthèses ; schéma abrégé : postes en chiffres romains. Détail par cuenta du Plan General de Contabilidad (RD 1514/2007). Montants en euros." %}{% elif norme == "LUX" %}{% trans "Présentation selon la loi modifiée du 19 décembre 2002 (schémas du bilan et du compte de profits et pertes déposés via eCDF) : actif A à E, passif A à D, compte de profits et pertes par nature (postes 1 à 18) ; schéma abrégé : créances et dettes à un an au plus / à plus d'un an, postes 1 à 5 regroupés en résultat brut. Détail par compte du plan comptable normalisé (PCN, RGD du 12 septembre 2019). Montants en euros." %}{% elif norme == "NLGAAP" %}{% trans "Présentation selon le titre 9 du livre 2 du Burgerlijk Wetboek et le Besluit modellen jaarrekening : balans (art. 2:364 à 2:376 BW) et winst-en-verliesrekening par nature (categoriale indeling, art. 2:377 lid 3 BW, postes a à o) ; schéma abrégé (kleine rechtspersoon) : postes principaux du bilan et bruto-bedrijfsresultaat (art. 2:397 lid 3 BW). Détail par grootboekrekening (grootboekschema à 4 chiffres). Montants en euros." %}{% elif norme == "UKGAAP" %}{% trans "Présentation selon le Companies Act 2006 (SI 2008/410 et 2008/409, Schedule 1) : balance sheet format 1 (postes A à K, présentation verticale) et profit and loss account format 2 (charges par nature) ; schéma abrégé : postes à lettres et chiffres romains, postes 1 à 5 regroupés en gross profit. Détail par nominal code (numérotation Sage 50). Montants en livres sterling." %}{% elif norme == "USGAAP" %}{% blocktrans with e=impots_us.etat_nom %}Présentation US GAAP : Balance Sheet classé (courant / non courant) et Income Statement multi-step. Détail par compte selon le plan de comptes US GAAP à 4 chiffres ; sales tax collectée sur le compte 2200 de l'État ({{ e }}). Exercice = année civile. Montants en dollars US.{% endblocktrans %}{% else %}{% trans "Présentation selon le schéma des comptes annuels de la Banque nationale de Belgique (codes des rubriques), à partir du plan comptable minimum normalisé (PCMN). Montants en euros." %}{% endif %}</p>
+    <p>{% trans "Exercice = année civile. Le résultat de l'exercice est présenté avant affectation ; les résultats des exercices antérieurs non affectés sont repris en « Bénéfice (Perte) reporté(e) ». Les amortissements sont déduits des immobilisations (valeurs nettes)." %}</p>
+    <p>{% if norme == "HGB" %}{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). La transmission E-Bilanz (§ 5b EStG) et la publication au Unternehmensregister (§ 325 HGB) doivent être effectuées par votre Steuerberater." %}{% elif norme == "ITGAAP" %}{% trans "Document de travail établi à partir des écritures de l'application. Le dépôt du bilancio au Registro delle imprese (XBRL), la dichiarazione dei redditi (modello Redditi SC), la dichiarazione IRAP et les déclarations d'IVA (liquidazioni périodiques, dichiarazione annuale) doivent être effectués par votre commercialista." %}{% elif norme == "PGC_ES" %}{% trans "Document de travail établi à partir des écritures de l'application. Le dépôt des cuentas anuales au Registro Mercantil, la déclaration de l'Impuesto sobre Sociedades (modelo 200, pagos fraccionados modelo 202) et les déclarations d'IVA (modelos 303 et 390) doivent être effectués par votre asesor fiscal ou gestor." %}{% elif norme == "LUX" %}{% trans "Document de travail établi à partir des écritures de l'application. Le dépôt du solde des comptes (PCN) et des comptes annuels au RCS via eCDF, les déclarations d'impôt (IRC, ICC, impôt sur la fortune) et les déclarations de TVA doivent être effectués par votre expert-comptable ou fiduciaire." %}{% elif norme == "NLGAAP" %}{% trans "Document de travail établi à partir des écritures de l'application. Le dépôt de la jaarrekening à la KVK, l'aangifte vennootschapsbelasting et les aangiftes omzetbelasting doivent être effectués par votre boekhouder ou accountant." %}{% elif norme == "UKGAAP" %}{% trans "Document de travail établi à partir des écritures de l'application. Le dépôt des comptes à Companies House, la déclaration de Corporation Tax (CT600, avec comptes et calculs au format iXBRL) et les déclarations de VAT (Making Tax Digital) doivent être effectués par votre accountant." %}{% elif norme == "USGAAP" %}{% trans "Document de travail établi à partir des écritures de l'application. Les déclarations d'impôt (formulaire 1120 ou 1120-S, déclaration de l'État) et les déclarations de sales tax doivent être établies par votre CPA." %}{% else %}{% trans "Document de travail établi à partir des écritures de l'application (ventes, achats, carburants, recharges, maintenances et carrosserie externes, assurances, salaires, immobilisations, stock, trésorerie, opérations diverses). Le dépôt à la BNB doit être effectué par votre comptable ou expert-comptable." %}{% endif %}</p>
+</div>
+</div>
+{% include "core/_mention_indicative.html" %}
+{% endblock %}

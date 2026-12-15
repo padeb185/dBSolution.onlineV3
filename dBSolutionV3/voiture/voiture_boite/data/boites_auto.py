@@ -49,6 +49,8 @@ US = {"AMC", "AM General", "Allstate", "Auburn", "Avanti", "Buick", "Cadillac", 
 SPORT_US = re.compile(r"mustang|corvette|camaro|viper|challenger|firebird|trans am|gto|charger|cobra|shelby|"
                       r"\bss\b|hellcat|demon|barracuda|cuda|road runner|super bee|chevelle|nova|z28|grand national|"
                       r"wrangler|bronco|\bcj", re.I)
+UTIL_US = re.compile(r"pick-?up|\bC/K\b|\b3100\b|blazer|suburban|\bK5\b|jimmy|el camino|ranchero|"
+                     r"\bF-?(100|150|250)\b|\bD-?(100|150)\b|power wagon|scout|sierra|silverado|\bS-10\b", re.I)
 CAMIONS = {"Scania", "MAN", "Kenworth", "Mack", "Peterbilt", "Freightliner", "Renault Trucks", "Western Star",
            "Navistar", "International", "Diamond T", "Autocar", "Oshkosh", "Faun", "Krupp", "Büssing", "Henschel",
            "Magirus-Deutz", "Berliet", "Saviem", "Unic", "Willème", "Sterling", "Federal", "Kässbohrer", "Setra",
@@ -535,6 +537,8 @@ def _regles(marque, d, eng):
         return [f"BVA {_bva(annee, marque)} rapports"]
 
     # 6) Règles générales
+    if marque == "Cadillac" and re.search(r"\bcimarron\b", modele, re.I):
+        return [f"BVM {_bvm(annee, ch)} rapports", f"BVA {_bva(annee, marque)} rapports"]
     if marque in AUTO_SEULE and annee >= 1965:
         return [f"BVA {_bva(annee, marque)} rapports"]
     if marque in AUTO_SEULE and marque not in US:
@@ -544,8 +548,10 @@ def _regles(marque, d, eng):
         return res
     if marque in US:
         res = []
-        if annee < 1960 or SPORT_US.search(texte):
-            res.append(f"BVM {_bvm(annee, ch, True) if annee >= 1960 else 3} rapports")
+        if annee < 1960 or SPORT_US.search(texte) or UTIL_US.search(modele):
+            # boîtes manuelles américaines : 3 ou 4 rapports jusqu'au début des années 1980 (5 rapports Borg-Warner T-5 dès 1983)
+            nb = _bvm(annee, ch, True) if annee >= 1960 else 3
+            res.append(f"BVM {min(nb, 4) if annee < 1983 else nb} rapports")
         auto = _auto_us(marque, annee, modele)
         if auto:
             res.append(auto)
@@ -625,6 +631,8 @@ def _anciens(marque, d, annee, texte, modele, ch, types):
     if annee < 1891:
         return ["Courroies 1 rapport"]
     if marque in {"Ford", "Ford USA"} and re.search(r"model [tnskr]\b|model a \(1903\)|^t\b", modele.strip(), re.I):
+        return ["Planétaire 2 rapports"]
+    if "transmission planétaire" in t and annee < 1915:
         return ["Planétaire 2 rapports"]
     if "variomatic" in t or marque == "Volvo" and re.search(r"\b(66|340|343|345|360)\b", modele) and annee < 1992:
         return ["Variomatic", f"BVM {4 if annee < 1979 else 5} rapports"] if "manuelle" in t or annee >= 1979 \

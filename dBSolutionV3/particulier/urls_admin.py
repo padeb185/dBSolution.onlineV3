@@ -10,6 +10,7 @@ urlpatterns = [
     path("comptes/<uuid:pk>/activer/", admin_web.compte_activer, name="compte_activer"),
     path("comptes/<uuid:pk>/formule/", admin_web.compte_formule, name="compte_formule"),
     path("comptes/<uuid:pk>/supprimer/", admin_web.compte_supprimer, name="compte_supprimer"),
+    path("statistiques/", admin_web.statistiques, name="statistiques"),
     path("monitoring/", admin_web.monitoring, name="monitoring"),
     path("monitoring/api/", admin_web.monitoring_api, name="monitoring_api"),
     path("abonnements/", admin_web.abonnements_monitoring, name="abonnements"),

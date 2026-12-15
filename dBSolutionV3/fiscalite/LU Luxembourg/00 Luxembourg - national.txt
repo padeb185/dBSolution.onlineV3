@@ -1,0 +1,136 @@
+PENSE-BETE FISCAL — LUXEMBOURG (LU)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : TVA
+Plan comptable : PCN – plan comptable normalisé luxembourgeois (RGD du 12 septembre 2019)
+Comptes annuels : Bilan et compte de profits et pertes (loi du 19 décembre 2002), IRC et ICC estimés, export FAIA
+Paie nationale dans l'application : non
+
+Comptes annuels luxembourgeois (loi modifiée du 19 décembre 2002 ; schémas déposés via eCDF, références du PCN)
+établis à partir des rubriques internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.
+
+    Bilan : actif A à E (frais d'établissement, actif immobilisé C.I à C.III, actif circulant D.I à D.IV,
+            comptes de régularisation), passif A à D (capitaux propres A.I à A.VIII, provisions, dettes
+              C.1 à C.8,
+            comptes de régularisation)
+    Compte de profits et pertes : présentation par nature, postes 1 à 18
+
+    COMPLET : schéma complet
+    ABREGE  : bilan abrégé (créances et dettes ventilées seulement à un an au plus / à plus d'un an) et compte
+      de
+              profits et pertes abrégé (postes 1 à 5 regroupés en « Résultat brut »)
+
+Références des postes : correspondances du PCN 2020 (KPMG Luxembourg) – A] D.II.1.a) clients, P] C.8.a) TVA,
+P] C.8.b) CCSS, compte de profits et pertes 5.a), 6.a), 6.b), 7.a), 8., 14.b), 15., 17.
+
+Correspondances retenues (à valider par l'expert-comptable) :
+  • mobilier, matériel roulant, location-financement et autres → C.II.3 ;
+  • créances à plus d'un an → D.II.4.b) autres créances à plus d'un an ;
+  • dettes à plus d'un an échéant dans l'année et dettes financières → C.2.a) établissements de crédit ≤ 1 an ;
+  • dettes salariales et sociales (PCMN 454/9) → C.8.b) dettes au titre de la sécurité sociale ;
+  • charges sociales : comptes PCMN 621, 622 et 624 ; le reste des rémunérations en 6.a) salaires et traitements.
+
+Impôts (estimation, année d'imposition 2026, une seule commune, sans ajustements fiscaux) :
+  • IRC : 14 % jusqu'à 175 000 €, 24 500 € + 30 % au-delà de 175 000 € jusqu'à 200 000 €, 16 % au-delà
+    (ACD, « Tarif applicable aux collectivités », à partir de l'année d'imposition 2025) ;
+  • contribution au fonds pour l'emploi : 7 % de l'IRC (ACD, « Charge fiscale ») ;
+  • ICC : (bénéfice − abattement de 17 500 €) × 3 % × taux communal, 225 % à Luxembourg-Ville
+    (ACD, « Calcul de l'impôt commercial ») ; le taux communal varie selon la commune (225 % à 350 %) ;
+  • impôt sur la fortune (minimum) non calculé.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Indépendant – comptabilité simplifiée (recettes et dépenses)
+
+
+Luxembourg — indépendant (commerçant, artisan, profession libérale), personne physique.
+
+Sources (consultées en décembre 2026) :
+  • CCSS, « Avis aux non-salariés – taux de cotisation au 01.01.2026 » (13 mars 2026) : maladie 5,60 %, majoration
+    prestations en espèces 0,50 %, pension 17,00 %, dépendance 1,40 %, accident 0,65 % (× facteur bonus-malus),
+    Mutualité des employeurs 0,23 / 0,95 / 1,56 / 2,66 % ; minimum cotisable 2 703,74 € (SSM), maximum 5 × SSM ;
+  • salaire social minimum porté à 2 771,33 € au 1er juin 2026 (indexation) — pixie.lu, luxtoday.lu ;
+  • abattement dépendance : ¼ du SSM par mois — CCSS, avis aux employeurs du 16 janvier 2026 ;
+  • barème de l'impôt sur le revenu à partir de l'année d'imposition 2025 (23 tranches, 0 % à 42 %) —
+    impotsdirects.public.lu ; contribution au Fonds pour l'emploi 7 % (9 % au-delà de 150 000 €, 300 000 € en
+    classe 2) — luxtoday.lu.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Assurance maladie-maternité : 5,60 %
+  - Majoration pour prestations en espèces : 0,50 %
+  - Assurance pension : 17,00 %
+  - Assurance dépendance : 1,40 %
+  - Assurance accident (taux de base) : 0,65 %
+  - Mutualité des employeurs – classe 1 : 0,23 %
+  - Mutualité des employeurs – classe 2 : 0,95 %
+  - Mutualité des employeurs – classe 3 : 1,56 %
+  - Mutualité des employeurs – classe 4 : 2,66 %
+  - Salaire social minimum (janvier à mai) : 2 703,74
+  - Salaire social minimum (juin à décembre) : 2 771,33
+  - Nombre de mois au premier SSM : 5
+  - Contribution au Fonds pour l'emploi : 7 %
+  - Contribution au Fonds pour l'emploi (tranche haute) : 9 %
+  - Seuil de la tranche haute (classe 1) : 150 000
+  - Fin de tranche 1 : 13 230
+  - Fin de tranche 2 : 15 435
+  - Fin de tranche 3 : 17 640
+  - Fin de tranche 4 : 19 845
+  - Fin de tranche 5 : 22 050
+  - Fin de tranche 6 : 24 255
+  - Fin de tranche 7 : 26 550
+  - Fin de tranche 8 : 28 845
+  - Fin de tranche 9 : 31 140
+  - Fin de tranche 10 : 33 435
+  - Fin de tranche 11 : 35 730
+  - Fin de tranche 12 : 38 025
+  - Fin de tranche 13 : 40 320
+  - Fin de tranche 14 : 42 615
+  - Fin de tranche 15 : 44 910
+  - Fin de tranche 16 : 47 205
+  - Fin de tranche 17 : 49 500
+  - Fin de tranche 18 : 51 795
+  - Fin de tranche 19 : 54 090
+  - Fin de tranche 20 : 117 450
+  - Fin de tranche 21 : 176 160
+  - Fin de tranche 22 : 234 870
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Classe d'impôt (défaut : Classe 1) ; choix : Classe 1, Classe 2 (couple imposé collectivement)
+  - Revenu imposable du conjoint (classe 2) (défaut : 0)
+  - Facteur bonus-malus de l'assurance accident (défaut : 1,0) ; choix : 0,85, 1,0, 1,1, 1,3, 1,5
+  - Classe de la Mutualité des employeurs (si affilié) (défaut : Non affilié) ; choix : Non affilié, 1, 2, 3, 4
+
+Livres et obligations
+---------------------
+
+Livre des recettes et des dépenses, inventaire des biens d'investissement (amortissements) ; commerçants : livres
+  prévus par le Code de commerce. Bénéfice déclaré à l'impôt sur le revenu (formulaire 100) ; pièces à conserver dix
+  ans.
+
+Sources
+-------
+
+  - CCSS – Taux de cotisation des non-salariés au 01.01.2026 : https://ccss.public.lu/dam-
+    assets/publications/2026/ccss-20260313-avis-60-fr-de.pdf
+  - ACD – Tarif de base de l'impôt sur le revenu : https://impotsdirects.public.lu/fr/az/t/tarif_pers.html
+  - CCSS – Paramètres sociaux : https://ccss.public.lu/fr/parametres-sociaux.html
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- ICC : taux communal, 225 % à Luxembourg-Ville (de 225 % à 350 % selon la commune) — compta/bilan_lu.py.

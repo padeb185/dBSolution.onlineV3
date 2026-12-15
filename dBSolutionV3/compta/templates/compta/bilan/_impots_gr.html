@@ -1,0 +1,24 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "ΦΟΡΟΣ ΕΙΣΟΔΗΜΑΤΟΣ ΝΟΜΙΚΩΝ ΠΡΟΣΩΠΩΝ – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Personne morale (ΑΕ, ΙΚΕ, ΕΠΕ, ΟΕ, ΕΕ), exercice de 12 mois. Une ατομική επιχείρηση est imposée à l'impôt sur le revenu des personnes physiques." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">Αποτέλεσμα προ φόρων</td><td></td><td class="n">{{ impots_gr.pro_foron|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">Φόρος εισοδήματος</td>
+                <td>{% blocktrans with t=impots_gr.taux|floatformat:"0" %}{{ t }} % du résultat avant impôts{% endblocktrans %}</td>
+                <td class="n">{{ impots_gr.impot|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Προκαταβολή de l'exercice suivant (due avec l'impôt)" %}</td>
+                <td>{% blocktrans with t=impots_gr.taux_prokatavoli|floatformat:"0" %}{{ t }} % de l'impôt{% endblocktrans %}</td>
+                <td class="n">{{ impots_gr.prokatavoli|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Φόροι εισοδήματος comptabilisés (ΕΓΛΣ 88.08)" %}</td><td></td><td class="n">{{ impots_gr.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <p class="p-3 text-xs text-gray-500">{% trans "Estimation sans ajustements fiscaux (dépenses non déductibles, amortissements fiscaux), report des pertes (5 ans) ni déduction de la προκαταβολή de l'exercice précédent. Τέλος επιτηδεύματος des personnes morales non calculé : supprimé en 2026 hors Attique, réduit de 50 % en Attique en 2027, aboli en 2028 (ν. 5355/2026). Sources : art. 58 et 71 ν. 4172/2013, Deloitte « Greece Highlights 2026 », KPMG Greece (30/11/2026)." %}</p>
+</div>

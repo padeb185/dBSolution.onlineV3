@@ -1,0 +1,35 @@
+{% load i18n %}
+<style>
+/* Carré de teinte : aperçu agrandi au survol (ou au focus clavier), au-dessus de tout conteneur à défilement */
+.pastille-teinte { cursor: zoom-in; transition: box-shadow .15s ease; }
+.pastille-teinte:hover, .pastille-teinte:focus { box-shadow: 0 0 0 2px #1d4ed8; outline: none; }
+#apercu-teinte { position: fixed; z-index: 2147483000; width: 140px; height: 140px; border-radius: 12px;
+                 border: 1px solid #9ca3af; box-shadow: 0 10px 30px rgba(0,0,0,.35); pointer-events: none; display: none; }
+</style>
+<script>
+(function () {
+    if (window.__apercuTeinte) return;          // une seule fois par page
+    window.__apercuTeinte = true;
+    var boite = null;
+    function montrer(el) {
+        if (!boite) { boite = document.createElement("div"); boite.id = "apercu-teinte"; document.body.appendChild(boite); }
+        boite.style.background = el.style.background || getComputedStyle(el).backgroundColor;
+        // Aperçu au-dessus du carré (en dessous s'il manque de place), recentré pour rester entre les marges de la page
+        var r = el.getBoundingClientRect(), taille = 140, ecart = 12;
+        var main = document.querySelector("main"), mr = main ? main.getBoundingClientRect() : {left: 0, right: window.innerWidth};
+        var gauche = Math.max(mr.left + 30, 8), droite = Math.min(mr.right - 30, window.innerWidth - 8);
+        var x = r.left + r.width / 2 - taille / 2;
+        x = Math.max(gauche, Math.min(x, droite - taille));
+        var y = r.top - taille - ecart;
+        if (y < 8) y = r.bottom + ecart;
+        y = Math.min(y, window.innerHeight - taille - 8);
+        boite.style.left = x + "px"; boite.style.top = y + "px"; boite.style.display = "block";
+    }
+    function cacher() { if (boite) boite.style.display = "none"; }
+    document.addEventListener("mouseover", function (e) { var el = e.target.closest && e.target.closest(".pastille-teinte"); if (el) montrer(el); });
+    document.addEventListener("mouseout", function (e) { if (e.target.closest && e.target.closest(".pastille-teinte")) cacher(); });
+    document.addEventListener("focusin", function (e) { if (e.target.classList && e.target.classList.contains("pastille-teinte")) montrer(e.target); });
+    document.addEventListener("focusout", cacher);
+    window.addEventListener("scroll", cacher, true);
+})();
+</script>

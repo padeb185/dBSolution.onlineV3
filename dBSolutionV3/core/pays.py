@@ -33,7 +33,7 @@ PROFILS = {
         "taxe_nom": _("TVA"),
         "plan_comptable": "SKR03",
         "plan_comptable_nom": _("SKR03 (DATEV Standardkontenrahmen 03)"),
-        "comptes_annuels": _("Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03"),
+        "comptes_annuels": _("Bilanz § 266 HGB et GuV § 275 HGB (Gesamtkostenverfahren), comptes SKR03, KSt, Soli et Gewerbesteuer estimés"),
         "compta_native": True,
         "paie_native": True,
         "bilan_natif": True,
@@ -86,36 +86,36 @@ PROFILS = {
     },
 }
 
-# Italie, Grèce, Suisse, Pays-Bas, Luxembourg : journal, balance, comptes de trésorerie et contreparties dans le plan
-# national (compta/plans_comptables.py) ; comptes annuels nationaux pour NL et LU (les autres : schéma BNB) ; paie
+# Italie, Grèce, Suisse, Pays-Bas, Luxembourg, Espagne : journal, balance, comptes de trésorerie et contreparties dans le plan
+# national (compta/plans_comptables.py) ; comptes annuels nationaux pour NL, LU, ES, IT, GR et CH (les autres : schéma BNB) ; paie
 # nationale non disponible.
 PROFILS.update({
     "IT": {
         "taxe_nom": _("IVA"),
         "plan_comptable": "PDC_IT",
         "plan_comptable_nom": _("Piano dei conti (6 chiffres, bilancio CEE art. 2424-2425 c.c.)"),
-        "comptes_annuels": _("Schéma BNB (belge) – bilancio CEE (art. 2424 / 2425 c.c.) non disponible"),
+        "comptes_annuels": _("Bilancio d'esercizio (stato patrimoniale art. 2424, conto economico art. 2425 c.c., forma abbreviata art. 2435-bis), IRES et IRAP estimées"),
         "compta_native": True,
         "paie_native": False,
-        "bilan_natif": False,
+        "bilan_natif": True,
     },
     "GR": {
         "taxe_nom": _("ΦΠΑ"),
         "plan_comptable": "EGLS",
         "plan_comptable_nom": _("ΕΓΛΣ – Ελληνικό Γενικό Λογιστικό Σχέδιο (ΠΔ 1123/1980)"),
-        "comptes_annuels": _("Schéma BNB (belge) – modèles ΕΛΠ (ν. 4308/2014) non disponibles"),
+        "comptes_annuels": _("Ισολογισμός et κατάσταση αποτελεσμάτων κατά είδος (ν. 4308/2014, modèles Β.1.1 / Β.2.2), impôt sur les sociétés estimé"),
         "compta_native": True,
         "paie_native": False,
-        "bilan_natif": False,
+        "bilan_natif": True,
     },
     "CH": {
         "taxe_nom": _("TVA"),
         "plan_comptable": "KMU",
         "plan_comptable_nom": _("Plan comptable suisse PME (Kontenrahmen KMU)"),
-        "comptes_annuels": _("Schéma BNB (belge) – bilan et compte de résultat CO (art. 959a / 959b) non disponibles"),
+        "comptes_annuels": _("Bilan et compte de résultat CO (art. 959a / 959b), IFD et impôts cantonaux estimés"),
         "compta_native": True,
         "paie_native": False,
-        "bilan_natif": False,
+        "bilan_natif": True,
     },
     "NL": {
         "taxe_nom": _("Btw"),
@@ -133,6 +133,17 @@ PROFILS.update({
         "plan_comptable": "PCN",
         "plan_comptable_nom": _("PCN – plan comptable normalisé luxembourgeois (RGD du 12 septembre 2019)"),
         "comptes_annuels": _("Bilan et compte de profits et pertes (loi du 19 décembre 2002), IRC et ICC estimés, export FAIA"),
+        "compta_native": True,
+        "paie_native": False,
+        "bilan_natif": True,
+    },
+    # Espagne : PGC (RD 1514/2007, PGC PYMES RD 1515/2007), balance et cuenta de pérdidas y ganancias modèle PYMES,
+    # Impuesto sobre Sociedades estimé (art. 29 et DT 44ª LIS). Paie espagnole non disponible.
+    "ES": {
+        "taxe_nom": _("IVA"),
+        "plan_comptable": "PGC_ES",
+        "plan_comptable_nom": _("PGC – Plan General de Contabilidad (RD 1514/2007, PGC PYMES RD 1515/2007)"),
+        "comptes_annuels": _("Balance et cuenta de pérdidas y ganancias (modèle PGC PYMES), Impuesto sobre Sociedades estimé"),
         "compta_native": True,
         "paie_native": False,
         "bilan_natif": True,

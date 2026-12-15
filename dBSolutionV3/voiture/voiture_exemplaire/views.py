@@ -714,6 +714,7 @@ def modifier_exemplaire(request, exemplaire_id):
     return render(request, "voiture_exemplaire/modifier_exemplaire.html", {
         "form": form,
         "exemplaire": exemplaire,
+        "modele_couleurs": exemplaire.voiture_modele_id or "",
     })
 
 
@@ -846,6 +847,7 @@ def ajouter_exemplaire_all(request, modele_id):
         "form": form,
         "modele": modele,
         "marque": marque,
+        "modele_couleurs": modele.pk,
     })
 
 
@@ -898,7 +900,8 @@ def referentiel_modeles(request):
     try:
         qs = (VoitureModele.objects.filter(voiture_marque_id=marque)
               .prefetch_related("moteurs", "boites__embrayages", "embrayages__boites").order_by("nom_modele", "annee_debut", "generation", "phase", "nom_variante"))
-        modeles = list(qs)
+        from ..voiture_modele.tri import trier_modeles
+        modeles = trier_modeles(qs.select_related("voiture_marque"))
     except (ValueError, ValidationError):
         return JsonResponse({"modeles": []})
     # Boîtes par variante (sinon celles de la génération, puis du modèle) : choix si plusieurs

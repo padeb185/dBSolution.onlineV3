@@ -1,0 +1,65 @@
+PENSE-BETE FISCAL — BELGIQUE (BE)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : TVA
+Plan comptable : Plan comptable minimum normalisé (PCMN)
+Comptes annuels : Schéma BNB (Banque nationale de Belgique)
+Paie nationale dans l'application : oui
+TVA sur les courses VTC (transport de personnes) : 6 % (vtc/fiscalite.py)
+
+Impôt des sociétés : 25 %, ou 20 % sur les 100 000 premiers euros (PME, conditions de l'art. 215 CIR 92) —
+  vtc/fiscalite.py. Comptes annuels : schéma BNB.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Indépendant (personne physique, Belgique) : comptabilité simplifiée et estimations fiscales et sociales.
+
+Comptabilité simplifiée (art. III.85, § 1er du Code de droit économique et AR d'exécution) : permise si le chiffre
+d'affaires du dernier exercice, hors TVA, ne dépasse pas 500 000 €. Elle comprend le journal des achats, le journal
+des ventes, le journal financier (banque et caisse) et l'inventaire annuel. Les livres sont tirés des mêmes
+  écritures
+que le journal général de l'application (compta.journal.ecritures_societe) :
+    • ventes  : journal VEN, une ligne par pièce (HTVA = classe 7, TVA = 451, TVAC = 400) ;
+    • achats  : journal ACH, une ligne par pièce (HTVA = classes 2, 3, 6, TVA déductible = 411, total) ;
+    • financier : mouvements des comptes 55 (banques) et 57 (caisse), recettes, dépenses et solde ;
+    • inventaire : actif et passif au 31/12 (schéma abrégé), immobilisations.
+
+Résultat de l'indépendant : produits (classe 7) − charges professionnelles (classe 6 hors impôts sur le résultat),
+amortissements compris.
+
+Cotisations sociales 2026, indépendant à titre principal (SPF Sécurité sociale, « Note de cotisations 2026 ») :
+20,50 % du revenu R jusqu'à 75 024,54 €, sur un R minimum de 17 374,08 € ; 14,16 % de 75 024,54 € à
+110 562,42 € ; rien au-delà. Minimum 890,42 € et maximum 5 103,05 € par trimestre, hors frais de gestion.
+    • provisoires : revenu de l'année N-3 × 676,50 / 630,85 ; débutant (année incomplète du début et 3 premières
+      années civiles complètes) : revenu minimum ou revenu estimé choisi ;
+    • définitives : revenu de l'année N, puis régularisation (définitives − provisoires) ;
+    • frais de gestion de la caisse : 3,05 % à 4,25 % des cotisations selon la caisse.
+Les cotisations payées dans l'année (provisoires et régularisations, frais compris) sont des frais professionnels.
+
+PLCI 2026 (circulaire 2026/C/93) : déductible jusqu'à 8,50 % (9,78 % PLCI sociale) du revenu des cotisations
+provisoires, plafond 4 251,39 € (4 891,60 €).
+
+IPP (revenus 2026, exercice d'imposition 2027, loi du 15 juillet 2026) : barème 25 / 40 / 45 / 50 % (16 720,
+29 510, 51 070 €) ; quotité exemptée 11 550 € et suppléments (1 enfant 2 130 €, 2 enfants 5 130 €, 3 enfants
+11 440 €, 4 enfants 18 510 €, + 7 070 € par enfant au-delà, isolé avec enfant 1 980 €), réduction calculée selon
+l'art. 134 (25 % jusqu'à 11 750 €, 30 % jusqu'à 16 720 €, 40 % jusqu'à 27 860 €, 45 % jusqu'à 51 070 €, 50 %) ;
+quotient conjugal 30 %, plafond 11 780 € (12 790 € si les deux conjoints ont 66 ans) ; taxe additionnelle
+communale au taux de la commune ; versements anticipés : plus de majoration pour les bénéfices, bonification de
+3 / 2,5 / 2 / 1,5 / 1 % (VA1 à VA5) dans la limite de 106 % de l'impôt.
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- IPP : taxe additionnelle communale au taux de la commune de résidence (compta/independant.py).
+- Région de Bruxelles-Capitale : taxe sur les services de taxis (VLC compris), 614,32 € par vignette pour 2023,
+  indexée chaque année (ordonnance du 9 juin 2022) ; montant saisi par l'exploitant (vtc/fiscalite.py).
+- Wallonie, Flandre : aucune règle régionale codée.

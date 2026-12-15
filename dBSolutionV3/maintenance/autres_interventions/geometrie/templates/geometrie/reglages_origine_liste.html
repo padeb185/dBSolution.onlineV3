@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Réglages d'origine (géométrie)" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-6 px-3">
+    <h1 class="text-2xl font-bold mb-2 flex items-center gap-3">
+        <img src="{% static 'icons/geometrie-laser.png' %}" alt="" class="w-14 h-14">
+        {% trans "Réglages d'origine (géométrie)" %}
+    </h1>
+    <p class="text-gray-600 mb-4">
+        {% blocktrans count n=lignes|length %}{{ n }} fiche affichée{% plural %}{{ n }} fiches affichées{% endblocktrans %}
+        {% blocktrans %}sur {{ total }} : véhicules du référentiel pour lesquels des valeurs constructeur et des tolérances sont disponibles.{% endblocktrans %}
+    </p>
+
+    {% include "partials/messages.html" %}
+
+    <form method="get" class="bg-white shadow-md rounded-lg p-4 mb-4 flex flex-wrap items-end gap-3">
+        <div>
+            <label class="block text-sm font-semibold mb-1" for="f-marque">{% trans "Marque" %}</label>
+            <select id="f-marque" name="marque" class="border rounded px-3 py-2" onchange="this.form.submit()">
+                <option value="">{% trans "Toutes les marques" %}</option>
+                {% for m in marques %}<option value="{{ m }}" {% if m|lower == marque|lower %}selected{% endif %}>{{ m }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="flex-1 min-w-[200px]">
+            <label class="block text-sm font-semibold mb-1" for="f-q">{% trans "Recherche" %}</label>
+            <input id="f-q" type="search" name="q" value="{{ q }}" class="border rounded px-3 py-2 w-full"
+                   placeholder="{% trans 'Modèle, génération, version…' %}">
+        </div>
+        <label class="inline-flex items-center gap-2 py-2">
+            <input type="checkbox" name="atelier" value="1" {% if atelier_seul %}checked{% endif %} onchange="this.form.submit()">
+            <span>{% trans "Uniquement les modèles présents dans l'atelier" %}</span>
+        </label>
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Filtrer" %}</button>
+    </form>
+
+    <div class="bg-white shadow-md rounded-lg overflow-x-auto">
+        <table class="min-w-full text-sm">
+            <thead class="bg-gray-100">
+            <tr>
+                <th class="p-2 text-left">{% trans "Marque" %}</th>
+                <th class="p-2 text-left">{% trans "Modèle" %}</th>
+                <th class="p-2 text-left">{% trans "Génération" %}</th>
+                <th class="p-2 text-left">{% trans "Fiche" %}</th>
+                <th class="p-2 text-left">{% trans "Versions couvertes" %}</th>
+                <th class="p-2 text-center">{% trans "Véhicules de l'atelier" %}</th>
+                <th class="p-2 text-center">{% trans "Source" %}</th>
+                <th class="p-2"></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for l in lignes %}
+                <tr class="border-t hover:bg-blue-50 cursor-pointer" onclick="window.location='{% url 'geometrie:reglages_origine_detail' l.index %}'">
+                    <td class="p-2 font-semibold">{{ l.spec.marque }}</td>
+                    <td class="p-2">{{ l.spec.modele }}</td>
+                    <td class="p-2">{{ l.spec.generation }}{% if l.spec.phase %} – {% trans "phase" %} {{ l.spec.phase }}{% endif %}</td>
+                    <td class="p-2">{{ l.spec.libelle|default:"—" }}</td>
+                    <td class="p-2">
+                        {% if l.variantes %}
+                            <span title="{{ l.variantes|join:', ' }}">{{ l.variantes|slice:":3"|join:", " }}{% if l.variantes|length > 3 %} {% blocktrans count n=l.variantes|length|add:"-3" %}+ {{ n }} autre{% plural %}+ {{ n }} autres{% endblocktrans %}{% endif %}</span>
+                        {% else %}<span class="text-gray-500">{% trans "Aucune version dans le référentiel" %}</span>{% endif %}
+                    </td>
+                    <td class="p-2 text-center">{% if l.nb_atelier %}<span class="px-2 py-1 rounded bg-blue-100 text-blue-800 font-semibold">{{ l.nb_atelier }}</span>{% else %}—{% endif %}</td>
+                    <td class="p-2 text-center">
+                        {% if l.source == "constructeur" %}<span class="px-2 py-1 rounded bg-green-100 text-green-800 text-xs font-semibold">{% trans "Constructeur" %}</span>
+                        {% else %}<span class="px-2 py-1 rounded bg-orange-100 text-orange-800 text-xs font-semibold">{% trans "À vérifier" %}</span>{% endif %}
+                    </td>
+                    <td class="p-2"><a href="{% url 'geometrie:reglages_origine_detail' l.index %}" class="text-blue-700 underline">{% trans "Voir" %}</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="8" class="p-4 text-center text-gray-500">{% trans "Aucune fiche ne correspond aux filtres." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-3">
+        {% trans "« Constructeur » : valeurs reprises d'un document publié par le constructeur. « À vérifier » : valeurs incomplètes ou reprises d'une source secondaire, à contrôler sur la documentation du constructeur." %}
+    </p>
+</div>
+{% endblock %}

@@ -563,3 +563,29 @@ def facturation_reglages(request):
     else:
         messages.success(request, _("Taux de commission enregistrés (appliqués aux nouvelles transactions)."))
     return redirect(request.META.get("HTTP_REFERER") or "particulier_admin:facturation")
+
+
+# ==================================================================
+# STATISTIQUES DE L'APPLICATION
+# ==================================================================
+@admin_particuliers
+def statistiques(request):
+    from . import statistiques as st
+    try:
+        nb_mois = int(request.GET.get("mois") or 12)
+    except ValueError:
+        nb_mois = 12
+    if nb_mois not in st.PERIODES_MOIS:
+        nb_mois = 12
+    stats = st.calculer(nb_mois)
+    if request.GET.get("export") == "csv":
+        import csv
+        from django.http import HttpResponse
+        reponse = HttpResponse(content_type="text/csv; charset=utf-8")
+        reponse["Content-Disposition"] = f'attachment; filename="statistiques_carscosts_{timezone.now():%Y%m%d}.csv"'
+        reponse.write("\ufeff")
+        ecrivain = csv.writer(reponse, delimiter=";")
+        for ligne in st.lignes_csv(stats):
+            ecrivain.writerow(ligne)
+        return reponse
+    return render(request, "particulier/admin/statistiques.html", {"s": stats, "graphiques": st.graphiques(stats)})

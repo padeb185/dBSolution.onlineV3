@@ -8,7 +8,12 @@ Sources (consultées en décembre 2026) :
     10 000 à 30 000 € (18 / 16 / 9 % et 24 / 22 / 20 % pour 1 / 2 / 3 enfants) ; jeunes : 0 % jusqu'à 20 000 € avant
     25 ans, 9 % de 10 000 à 20 000 € de 26 à 30 ans — KPMG Greece (20/11/2025), aaptaxlaw.com, jobbers.io ;
   • cotisations EFKA 2026 des indépendants (montants mensuels des 6 catégories et de la catégorie spéciale) —
-    PwC Greece, Legal flash, février 2026.
+    PwC Greece, Legal flash, février 2026 ;
+  • revenu minimum présumé (ελάχιστο τεκμαρτό εισόδημα, ν. 5073/2023, modifié par ν. 5355/2026 à partir des revenus
+    2026) : non applicable les trois premières années d'activité ; montant calculé par l'AADE, saisi en option ;
+  • προκαταβολή de 55 % de l'impôt (50 % à partir de l'année fiscale 2027, ν. 5355/2026), réduite de moitié les
+    trois premières années ; τέλος επιτηδεύματος supprimé pour les indépendants depuis 2025 — KPMG Greece
+    (30/11/2026), cnn.gr, in.gr.
 """
 from django.utils.translation import gettext as _g, gettext_lazy as _
 
@@ -23,6 +28,7 @@ SOURCES = [
     ("KPMG Greece – Tax updates (nouveau barème 2026)", "https://kpmg.com/gr/en/insights/2025/11/tax-updates-20112025.html"),
     ("PwC Greece – Cotisations des indépendants 2026", "https://www.pwc.com/gr/en/Legal%20flash_New%20cap%20on%20remuneration%20subject%20to%20social%20security%20contributions_EN%20(1).pdf"),
     ("AAP Tax Law – Greece tax rates 2026", "https://www.aaptaxlaw.com/World-Taxes/greece-tax-rates-income-tax-scale-corporate-tax-vat-withholding-tax.html"),
+    ("KPMG Greece – Tax updates ν. 5355/2026", "https://assets.kpmg.com/content/dam/kpmgsites/gr/pdf/2026/11/gr-tax-updates-30112026-en.pdf"),
 ]
 
 CATEGORIES = [("1", "1η"), ("2", "2η"), ("3", "3η"), ("4", "4η"), ("5", "5η"), ("6", "6η"), ("S", _("Spéciale"))]
@@ -46,6 +52,8 @@ BAREMES = {2026: [
     Param("r3_1", _("3e tranche – 1 enfant"), "24", "%"),
     Param("r3_2", _("3e tranche – 2 enfants"), "22", "%"),
     Param("r3_3", _("3e tranche – 3 enfants"), "20", "%"),
+    Param("prokatavoli", _("Προκαταβολή – part de l'impôt"), "55", "%"),
+    Param("prokatavoli_2027", _("Προκαταβολή à partir de l'année fiscale 2027"), "50", "%"),
 ] + [Param(f"efka_{k}", _("EFKA – catégorie %(c)s (par mois)") % {"c": k}, v, "montant") for k, v in EFKA_2026.items()]}
 
 OPTIONS = [
@@ -53,6 +61,10 @@ OPTIONS = [
     Option("mois", _("Mois d'assurance dans l'année"), "entier", 12),
     Option("enfants", _("Enfants à charge"), "entier", 0),
     Option("age", _("Âge"), "choix", "AUTRE", [("M25", _("Jusqu'à 25 ans")), ("26_30", _("26 à 30 ans")), ("AUTRE", _("Plus de 30 ans"))]),
+    Option("debut", _("Trois premières années d'activité"), "bool", False,
+           aide=_("Pas de revenu minimum présumé et προκαταβολή réduite de moitié.")),
+    Option("tekmarto", _("Revenu minimum présumé (ελάχιστο τεκμαρτό εισόδημα) calculé par l'AADE"), "decimal", None,
+           aide=_("Vide : non appliqué. S'il dépasse le revenu imposable, l'impôt est calculé sur ce montant.")),
 ]
 
 
@@ -74,6 +86,12 @@ def estimer(res, o, b, annee, devise):
     c.ligne(s, _g("Bénéfice"), benef)
     c.ligne(s, _g("Cotisations EFKA déductibles"), efka, signe="−")
     c.ligne(s, _g("Revenu imposable"), revenu, gras=True)
+    tekmarto = d(o.get("tekmarto")) if o.get("tekmarto") not in (None, "") else ZERO
+    if tekmarto and not o.get("debut") and tekmarto > revenu:
+        revenu = q(tekmarto)
+        c.ligne(s, _g("Revenu minimum présumé retenu (supérieur au revenu déclaré)"), revenu, gras=True)
+        c.a_verifier.append(_g("Revenu minimum présumé appliqué : il peut être contesté (preuves, cas de réduction "
+                               "ou d'exonération prévus par le ν. 5073/2023 et le ν. 5355/2026)."))
     n = int(o["enfants"] or 0)
     k = min(n, 3)
     r1, r2, r3 = b.n("r1"), b.n(f"r2_{k}") if k else b.n("r2"), b.n(f"r3_{k}") if k else b.n("r3")
@@ -88,7 +106,13 @@ def estimer(res, o, b, annee, devise):
     if n > 3:
         c.a_verifier.append(_g("Quatre enfants ou plus : taux réduits supplémentaires non appliqués (taux de trois "
                                "enfants retenus)."))
-    c.notes.append(_g("Non calculés : revenu minimum présumé (τεκμαρτό εισόδημα), avance d'impôt (προκαταβολή), "
-                      "cotisations complémentaires des professions réglementées."))
+    taux_pk = b.n("prokatavoli_2027" if annee >= 2027 else "prokatavoli")
+    if o.get("debut"):
+        taux_pk = taux_pk / 2
+    prokatavoli = q(impot * taux_pk / 100)
+    c.ligne(s, _g("Προκαταβολή pour l'année suivante (%(t)s %% de l'impôt, due avec lui)") % {"t": pct(taux_pk)}, prokatavoli)
+    c.notes.append(_g("La προκαταβολή est une avance sur l'impôt de l'année suivante : elle n'est pas comprise dans le "
+                      "net. Non calculés : réductions d'impôt accordées sous conditions aux indépendants à partir de 2026, "
+                      "cotisations complémentaires des professions réglementées. Pas de τέλος επιτηδεύματος depuis 2025."))
     return {"calcul": c, "cotisations": efka, "impot": impot, "net": q(benef - efka - impot), "base": benef,
             "base_libelle": _g("Bénéfice")}

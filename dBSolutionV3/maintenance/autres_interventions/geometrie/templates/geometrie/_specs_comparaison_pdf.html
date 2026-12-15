@@ -1,0 +1,22 @@
+{% load i18n %}
+{% if comparaison_specs %}
+<h2>{% trans "Mesures et valeurs constructeur" %}</h2>
+<p class="note">{{ geometrie.specs_constructeur.marque }} {{ geometrie.specs_constructeur.modele }}{% if geometrie.specs_constructeur.libelle %} – {{ geometrie.specs_constructeur.libelle }}{% endif %}</p>
+<table class="t">
+    <thead><tr><th>{% trans "Angle" %}</th><th class="c">{% trans "Côté" %}</th><th class="n">{% trans "Mesure" %}</th>
+        <th class="n">{% trans "Min." %}</th><th class="n">{% trans "Nominal" %}</th><th class="n">{% trans "Max." %}</th><th class="c">{% trans "Résultat" %}</th></tr></thead>
+    <tbody>
+    {% for r in comparaison_specs %}
+        <tr><td>{% trans r.libelle %}</td>
+            <td class="c">{% if r.coin == "G" %}{% trans "Gauche" %}{% elif r.coin == "D" %}{% trans "Droite" %}{% else %}—{% endif %}</td>
+            <td class="n">{% if r.mesure is not None %}{{ r.mesure|floatformat:2 }}°{% else %}—{% endif %}</td>
+            <td class="n">{% if r.min is not None %}{{ r.min|floatformat:2 }}°{% else %}—{% endif %}</td>
+            <td class="n">{% if r.nominal is not None %}{{ r.nominal|floatformat:2 }}°{% else %}—{% endif %}</td>
+            <td class="n">{% if r.max is not None %}{{ r.max|floatformat:2 }}°{% else %}—{% endif %}</td>
+            <td class="c">{% if r.ok is True %}<span class="b b-ok">{% trans "OK" %}</span>{% elif r.ok is False %}<span class="b b-hors">{% trans "Hors tolérance" %}</span>{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% for x in geometrie.specs_constructeur.a_verifier %}<p class="note"><strong>{% trans "À vérifier" %}</strong> : {{ x }}</p>{% endfor %}
+{% if geometrie.specs_constructeur.source %}<p class="note">{% trans "Source" %} : {{ geometrie.specs_constructeur.source }}</p>{% endif %}
+{% endif %}

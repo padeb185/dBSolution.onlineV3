@@ -39,6 +39,11 @@ def _liens_autoscout_modele(m):
     return liens_autoscout(str(m.voiture_marque.nom_marque), m.nom_modele, annee_debut=m.annee_debut, annee_fin=fin)
 
 
+def _liens_google_modele(m):
+    from .google import liens_google
+    return liens_google(str(m.voiture_marque.nom_marque), m.nom_modele, m.generation, m.phase, m.nom_variante)
+
+
 @login_required
 def voiture_modele_detail(request, voiture_modele_id):
     voiture_modele = get_object_or_404(VoitureModele, id=voiture_modele_id)
@@ -51,6 +56,8 @@ def voiture_modele_detail(request, voiture_modele_id):
             "voiture_modele": voiture_modele,
             # Annonces AutoScout24 du modèle, limitées à ses années de production
             "autoscouts": _liens_autoscout_modele(voiture_modele),
+            # Recherche Google (images, web) : marque, modèle, génération, phase, variante
+            "googles": _liens_google_modele(voiture_modele),
             "moteurs_lies": voiture_modele.moteurs.order_by("motoriste", "code_moteur", "puissance_ch"),
             "boites_liees": voiture_modele.boites.order_by("fabricant", "nom_du_type"),
             "jantes_liees": voiture_modele.jantes.order_by("diametre_av", "largeur_av", "deport_av"),

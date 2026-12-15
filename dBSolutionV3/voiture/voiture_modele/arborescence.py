@@ -9,6 +9,7 @@ from django.utils.text import slugify
 from django.utils.translation import gettext as _
 
 from .autoscout import liens_autoscout
+from .google import liens_google
 
 
 def _mm_aaaa(mois, annee):
@@ -43,15 +44,18 @@ def arborescence(marque, modeles):
             "nom": m.nom_modele, "ancre": f"modele-{slugify(m.nom_modele) or m.pk}", "phases": OrderedDict(),
             "nb_vehicules": 0, "nb_variantes": 0, "reference": m,
             "autoscout": lien_autoscout(marque.nom_marque, m.nom_modele),
-            "autoscouts": liens_autoscout(marque.nom_marque, m.nom_modele)})
+            "autoscouts": liens_autoscout(marque.nom_marque, m.nom_modele),
+            "googles": liens_google(marque.nom_marque, m.nom_modele)})
         cle = ((m.generation or "").strip(), (m.phase or "").strip())
         ph = mod["phases"].setdefault(cle, {
             "generation": cle[0], "phase": cle[1], "variantes": [], "nb_vehicules": 0, "reference": m,
-            "ancre": f"{mod['ancre']}-{slugify(cle[0]) or 'g'}-{slugify(cle[1]) or 'p'}"})
+            "ancre": f"{mod['ancre']}-{slugify(cle[0]) or 'g'}-{slugify(cle[1]) or 'p'}",
+            "googles": liens_google(marque.nom_marque, m.nom_modele, cle[0], cle[1])})
         ph["variantes"].append({
             "objet": m, "nom": m.nom_variante or _("Version de base"),
             "production": production(m.mois_debut, m.annee_debut, m.mois_fin, m.annee_fin),
             "en_production": bool(m.annee_debut and not m.annee_fin),
+            "googles": liens_google(marque.nom_marque, m.nom_modele, cle[0], cle[1], m.nom_variante),
         })
         ph["nb_vehicules"] += m.nb_vehicules
         mod["nb_vehicules"] += m.nb_vehicules

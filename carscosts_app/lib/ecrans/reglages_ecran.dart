@@ -9,9 +9,11 @@ import '../l10n/langue.dart';
 import '../l10n/unites.dart';
 import '../modeles/pays.dart';
 import '../widgets/champ_pays.dart';
+import 'confidentialite_ecran.dart';
 import 'formules_ecran.dart';
 
-/// Réglages : profil, email, mot de passe, langue, pays par défaut, formule, déconnexion, suppression du compte.
+/// Réglages : profil, email, mot de passe, langue, pays par défaut, formule, confidentialité, déconnexion,
+/// suppression du compte.
 class ReglagesEcran extends StatelessWidget {
   const ReglagesEcran({super.key});
 
@@ -316,6 +318,14 @@ class ReglagesEcran extends StatelessWidget {
             ].join('\n')),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FormulesEcran())),
+          ),
+          _titre(context, t('Confidentialité')),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(t('Confidentialité')),
+            subtitle: Text(t('Pas de cookies · données conservées · services tiers · vos droits')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ConfidentialiteEcran())),
           ),
           const Divider(height: 32),
           ListTile(

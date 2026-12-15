@@ -336,7 +336,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function majModeles() {
         vider(sGen, sVar);
         choisirVariante("");
-        const noms = [...new Set(modeles.map(r => r.modele))].sort((a, b) => a.localeCompare(b));
+        const noms = [...new Set(modeles.map(r => r.modele))].sort((a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: "base"}));
         remplir(sModele, noms.map(n => ({value: n, label: n})));
         if (!noms.length) { resume.textContent = T.aucun; resume.classList.remove("hidden"); }
         if (sModele.value) majGenerations();
@@ -375,4 +375,5 @@ document.addEventListener("DOMContentLoaded", function () {
     charger();
 });
 </script>
+{% include "voiture_exemplaire/partials/_couleurs_origine.html" %}
 {% endblock %}

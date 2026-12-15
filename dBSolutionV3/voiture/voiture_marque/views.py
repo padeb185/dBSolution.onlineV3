@@ -63,6 +63,7 @@ def modeles_par_marque(request, marque_id):
 
     # Arborescence Modèle › Génération / phase › Variantes (mois / années de production)
     from voiture.voiture_modele.arborescence import arborescence, lien_autoscout, liens_autoscout
+    from voiture.voiture_modele.google import liens_google
     arbre = arborescence(marque, modeles)
 
     return render(
@@ -75,6 +76,7 @@ def modeles_par_marque(request, marque_id):
             "nb_variantes": sum(m["nb_variantes"] for m in arbre),
             "autoscout": lien_autoscout(marque.nom_marque),
             "autoscouts": liens_autoscout(marque.nom_marque),
+            "googles": liens_google(marque.nom_marque),
         },
     )
 

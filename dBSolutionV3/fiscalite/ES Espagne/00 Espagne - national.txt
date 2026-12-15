@@ -1,0 +1,138 @@
+PENSE-BETE FISCAL — ESPAGNE (ES)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : IVA
+Plan comptable : PGC – Plan General de Contabilidad (RD 1514/2007, PGC PYMES RD 1515/2007)
+Comptes annuels : Balance et cuenta de pérdidas y ganancias (modèle PGC PYMES), Impuesto sobre Sociedades estimé
+Paie nationale dans l'application : non
+
+Cuentas anuales espagnoles (Plan General de Contabilidad de PYMES, RD 1515/2007 – modèles de balance et de cuenta de
+pérdidas y ganancias ; même structure que les modèles abrégés du PGC, RD 1514/2007) établies à partir des rubriques
+internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.
+
+    Balance : activo no corriente (A.I à A.VII) et corriente (B.I à B.VI) ; patrimonio neto (A-1 fondos propios,
+              A-2 subvenciones), pasivo no corriente (B) et corriente (C)
+    Cuenta de pérdidas y ganancias : présentation par nature (postes 1 à 8, otros resultados, résultat
+              d'exploitation, résultat financier, résultat avant impôts, impuestos sobre beneficios)
+
+    COMPLET : modèle PYMES avec le détail des postes (terrains et constructions, clients, proveedores…)
+    ABREGE  : postes en chiffres romains seulement
+
+Correspondances retenues (à valider par l'asesor fiscal / gestor) :
+  • frais d'établissement (inexistants dans le PGC 2007) → inmovilizado intangible ;
+  • créances à plus d'un an → A.VII deudores comerciales no corrientes ;
+  • plus-values de réévaluation → reservas (reserva de revalorización) ;
+  • dettes fiscales, salariales, sociales, acomptes reçus et autres dettes → C.IV.2 otros acreedores ;
+  • réductions de valeur sur l'actif circulant et provisions pour risques → 7. otros gastos de explotación ;
+  • charges sociales : comptes PCMN 621, 622 et 624 (cuenta 642), le reste des rémunérations en sueldos y
+    salarios.
+
+Impuesto sobre Sociedades (estimation, période commençant dans l'année, sans ajustements extracontables,
+compensation de bases négatives, réserve de capitalisation ni déductions) — art. 29 et DT 44ª de la Ley 27/2014
+modifiés par la Ley 7/2024 (sede.agenciatributaria.gob.es, « Tipos de gravamen ») :
+  • microempresa (importe neto de la cifra de negocios de l'exercice précédent < 1 000 000 €) : 2025 21 % jusqu'à
+    50 000 € puis 22 % ; 2026 19 % / 21 % ; à partir de 2027 17 % / 20 % ;
+  • entidad de reducida dimensión (art. 101 LIS, < 10 000 000 €) : 2025 24 %, 2026 23 %, 2027 22 %, 2028 21 %,
+    à partir de 2029 20 % ;
+  • tipo general : 25 % ; entidades de nueva creación (15 %) non gérées automatiquement.
+Les territoires forales (País Vasco, Navarra) appliquent leur propre impôt : non couverts.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Estimación directa simplificada (IRPF, art. 28 et 30 RIRPF) – RETA selon les rendements réels
+
+
+Espagne — trabajador autónomo en estimación directa simplificada (IRPF, art. 28 et 30 du Reglamento del IRPF),
+cotisations au RETA (Régimen Especial de Trabajadores Autónomos) selon les rendements réels.
+
+Sources (consultées en décembre 2026) :
+  • RETA 2026 : tables générale et réduite de 2025 prorogées (RDL 16/2025), base maximale 5 101,20 € par mois,
+    tipo total 31,50 % (contingencias comunes 28,30 %, profesionales 1,30 %, cese de actividad 0,90 %, formación
+    profesional 0,10 %, MEI 0,90 %) — Orden PJC/297/2026, de 30 de marzo (résumé UPTA) ; déduction pour frais
+    génériques de 7 % (3 % pour les autónomos societarios) avant le choix du tramo ; tarifa plana de 80 € par
+      mois
+    les 12 premiers mois (seg-social.es) ;
+  • provisions et gastos de difícil justificación 2026 : 10 % du rendement net préalable, plafond 3 000 €
+    (5 % / 2 000 € auparavant) — Real Decreto-ley 43/2026, de 24 de noviembre (AEAT, « Novedades normativa 2026
+      ») ;
+  • escala estatal de la base liquidable general (art. 63 LIRPF) : 9,5 % jusqu'à 12 450 €, 12 % jusqu'à 20 200 €,
+    15 % jusqu'à 35 200 €, 18,5 % jusqu'à 60 000 €, 22,5 % jusqu'à 300 000 €, 24,5 % au-delà ; mínimo personal
+    5 550 € (art. 57 LIRPF) ; escala autonómica de référence (barème « tipo » de 19 % à 47 % au total) — AEAT,
+    Wolters Kluwer « Tramos IRPF 2026 » ;
+  • pagos fraccionados (modelo 130) : 20 % du rendement net cumulé ; 19 % à partir de 2026 si la cifra de negocios
+    est inférieure à 250 000 € (RDL 43/2026).
+Territoires forales (País Vasco, Navarra) : IRPF propre, non couverts.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Plafond de la cifra de negocios de l'estimación directa simplificada : 600 000
+  - RETA – tipo de cotización total (MEI compris) : 31,5 %
+  - RETA – déduction pour frais génériques (personne physique) : 7 %
+  - RETA – déduction pour frais génériques (autónomo societario) : 3 %
+  - RETA – tarifa plana mensuelle : 80
+  - Provisiones y gastos de difícil justificación : 10 %
+  - Plafond des gastos de difícil justificación : 3 000
+  - Mínimo personal : 5 550
+  - Escala estatal – jusqu'à 12 450 € : 9,5 %
+  - Escala estatal – 12 450 à 20 200 € : 12 %
+  - Escala estatal – 20 200 à 35 200 € : 15 %
+  - Escala estatal – 35 200 à 60 000 € : 18,5 %
+  - Escala estatal – 60 000 à 300 000 € : 22,5 %
+  - Escala estatal – au-delà de 300 000 € : 24,5 %
+  - Escala autonómica – jusqu'à 12 450 € : 9,5 %
+  - Escala autonómica – 12 450 à 20 200 € : 12 %
+  - Escala autonómica – 20 200 à 35 200 € : 15 %
+  - Escala autonómica – 35 200 à 60 000 € : 18,5 %
+  - Escala autonómica – 60 000 à 300 000 € : 22,5 %
+  - Escala autonómica – au-delà de 300 000 € : 22,5 %
+  - Pago fraccionado (modelo 130) : 20 %
+  - Pago fraccionado réduit (cifra de negocios < 250 000 €) : 19 %
+  - Seuil du pago fraccionado réduit : 250 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Tarifa plana (12 premiers mois d'activité) (défaut : False)
+  - Autónomo societario (administrateur ou associé d'une société) (défaut : False)
+  - Base de cotización mensuelle choisie (défaut : —)
+  - Mínimos por descendientes, ascendientes ou discapacidad (total annuel) (défaut : 0)
+  - Autres revenus de la base liquidable general (salaires…) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Libros registro de ventas e ingresos, de compras y gastos et de bienes de inversión (art. 68 RIRPF) ; pagos
+  fraccionados trimestriels de l'IRPF (modelo 130), déclarations d'IVA (modelos 303 et 390), déclaration annuelle de
+  la renta (modelo 100). Factures et pièces à conserver quatre ans au moins.
+
+Sources
+-------
+
+  - AEAT – Estimación directa simplificada : https://sede.agenciatributaria.gob.es/Sede/irpf/empresarios-
+    individuales-profesionales/regimenes-determinar-rendimiento-actividad/estimacion-directa-simplificada.html
+  - AEAT – Novedades normativa IRPF 2026 (RDL 43/2026) :
+    https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026.html
+  - Seguridad Social – Cotización de los trabajadores autónomos : https://portal.seg-
+    social.gob.es/wps/portal/importass/importass/tramites/simuladorRETAPublico/inicio/
+  - UPTA – Bases y tipos de cotización al RETA 2026 (Orden PJC/297/2026) : https://upta.es/wp-
+    content/uploads/2026/03/RES-ORDEN-COTIZACION-2026-RETA.pdf
+  - Ley 35/2006 del IRPF (art. 57 et 63) : https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- IRPF : escala autonómica de référence (total 19 % à 47 %) ; les barèmes propres de chaque communauté autonome ne
+  sont pas codés.
+- Territoires forales (País Vasco, Navarra) : IRPF et Impuesto sobre Sociedades propres, non couverts.

@@ -1,0 +1,77 @@
+{% load i18n static format_numbers %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+<head><meta charset="utf-8">
+{% include "maintenance/pdf/_style.html" %}
+</head>
+<body>
+{% trans "Rapport de géométrie" as titre %}
+{% trans "Angles de train, hauteurs de caisse et pneumatiques" as sous_titre %}
+{% include "maintenance/pdf/_entete.html" with titre=titre sous_titre=sous_titre exemplaire=geometrie.voiture_exemplaire date=geometrie.date technicien=geometrie.tech_nom_technicien km=geometrie.kilometrage_geometrie tag=geometrie.tag tag_label=geometrie.get_tag_display %}
+
+<table class="kpis"><tr>
+    <td class="k-bleu"><span class="v">{{ pincement_total_av }}</span><span class="l">{% trans "Pincement total avant" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ pincement_total_ar }}</span><span class="l">{% trans "Pincement total arrière" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ poussee }}</span><span class="l">{% trans "Poussée arrière" %}</span></td>
+    <td class="k-bleu"><span class="v">{{ pivot }}</span><span class="l">{% trans "Angle de pivot" %}</span></td>
+    <td class="{% if geometrie.serrage_roues == 'FAIT' %}k-vert{% else %}k-rouge{% endif %}"><span class="v">{{ geometrie.get_serrage_roues_display }}</span><span class="l">{% trans "Serrage des roues" %}</span></td>
+</tr></table>
+
+<h2>{% trans "Vue de dessus" %}</h2>
+<div class="encadre" style="padding:4px 6px">
+    {% include "maintenance/pdf/_vue_dessus.html" with vue=vue %}
+    <p class="note">{% trans "Angles en degrés ; un pincement positif correspond à une roue pincée (ouverture négative). « G − D » : différence entre côté gauche et côté droit." %}</p>
+</div>
+
+<h2>{% trans "Valeurs par roue" %}</h2>
+<table class="t">
+    <thead><tr><th></th><th class="n">{% trans "Carrossage" %}</th><th class="n">{% trans "Pincement" %}</th><th class="n">{% trans "Chasse" %}</th>
+        <th class="n">{% trans "Hauteur de caisse" %}</th><th class="n">{% trans "Pression" %}</th><th class="c">{% trans "Pneu" %}</th></tr></thead>
+    <tbody>
+    {% for r in lignes_roues %}
+        <tr><td class="coin">{{ r.coin }}</td><td class="n">{{ r.carrossage }}</td><td class="n">{{ r.pincement }}</td>
+            <td class="n">{{ r.chasse }}</td><td class="n">{{ r.hauteur }}</td><td class="n">{{ r.pression }}</td>
+            <td class="c"><span class="b {% if r.pneu_c == 'ok' %}b-ok{% elif r.pneu_c == 'hors' %}b-hors{% elif r.pneu_c == 'bleu' %}b-bleu{% else %}b-gris{% endif %}">{{ r.pneu }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>{% trans "Suspension" %}</h2>
+<table class="t">
+    <thead><tr><th></th><th class="n">{% trans "Débattement" %}</th><th class="n">{% trans "Raideur ressort" %}</th>
+        <th class="n">{% trans "Amortisseur compression" %}</th><th class="n">{% trans "Amortisseur rebond" %}</th></tr></thead>
+    <tbody>
+        <tr><td class="coin">{% trans "Avant" %}</td>
+            <td class="n">{{ geometrie.debattement_suspension_avant|default_if_none:"—" }} mm</td>
+            <td class="n">{{ geometrie.raideur_ressort_avant|default_if_none:"—" }}</td>
+            <td class="n">{{ geometrie.amortissement_avant_compression|default_if_none:"—" }}</td>
+            <td class="n">{{ geometrie.amortissement_avant_rebond|default_if_none:"—" }}</td></tr>
+        <tr><td class="coin">{% trans "Arrière" %}</td>
+            <td class="n">{{ geometrie.debattement_suspension_arriere|default_if_none:"—" }} mm</td>
+            <td class="n">{{ geometrie.raideur_ressort_arriere|default_if_none:"—" }}</td>
+            <td class="n">{{ geometrie.amortissement_arriere_compression|default_if_none:"—" }}</td>
+            <td class="n">{{ geometrie.amortissement_arriere_rebond|default_if_none:"—" }}</td></tr>
+    </tbody>
+</table>
+{% if geometrie.amortisseur_marque and geometrie.amortisseur_marque != "CHOISIR" %}<p class="note"><strong>{% trans "Marque des amortisseurs" %} :</strong> {{ geometrie.get_amortisseur_marque_display }}</p>{% endif %}
+
+<h2>{% trans "Coût" %}</h2>
+<table class="t" style="width:55%;margin-left:45%">
+    <tbody>
+        <tr><td>{% trans "Temps" %}</td><td class="n">{{ geometrie.temps_main_oeuvre_display|default:"0h00" }}</td></tr>
+        {% if geometrie.main_oeuvre %}<tr><td>{% trans "Taux horaire HTVA" %}</td><td class="n">{{ geometrie.main_oeuvre.taux_horaire|floatformat:"2g" }} €</td></tr>{% endif %}
+        {% if rapport.total_pieces %}<tr><td>{% trans "Pièces et produits HTVA" %}</td><td class="n">{{ rapport.total_pieces|floatformat:"2g" }} €</td></tr>{% endif %}
+        <tr><td>{% trans "Main-d'œuvre HTVA" %}</td><td class="n">{{ geometrie.cout_main_oeuvre|default:0|floatformat:"2g" }} €</td></tr>
+        <tr class="total-general"><td>{% trans "Total HTVA" %}</td><td class="n">{{ geometrie.total_general_avec_main_oeuvre|default:0|floatformat:"2g" }} €</td></tr>
+    </tbody>
+</table>
+
+{% include "piece/stock/_pieces_utilisees_pdf.html" with maintenance=geometrie.maintenance %}
+
+<h2>{% trans "Remarques" %}</h2>
+<div class="encadre remarques">{{ geometrie.remarques|default:_("Aucune remarque.") }}</div>
+
+{% include "maintenance/pdf/_signatures.html" with gauche_nom=geometrie.tech_nom_technicien %}
+
+<div class="pied">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</div>
+</body>
+</html>

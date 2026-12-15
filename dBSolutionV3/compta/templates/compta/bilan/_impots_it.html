@@ -1,0 +1,28 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{% trans "IRES ET IRAP – ESTIMATION" %}
+        <span class="block text-sm font-normal text-gray-600">{% trans "Società di capitali (srl, spa), période de 12 mois. Une ditta individuale ou une società di persone (snc, sas) ne paie pas l'IRES : le revenu est soumis à l'IRPEF des associés ; les persone fisiche ne paient plus l'IRAP depuis 2022." %}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / base" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">Risultato prima delle imposte</td><td></td><td class="n">{{ impots_it.ante_imposte|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">IRES</td>
+                <td>{% blocktrans with t=impots_it.aliquota_ires|floatformat:"-1" %}{{ t }} % du résultat avant impôts{% endblocktrans %}</td>
+                <td class="n">{{ impots_it.ires|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Base IRAP : différence A − B" %}</td><td></td><td class="n">{{ impots_it.differenza|floatformat:"2g" }}</td></tr>
+            <tr class="niv-2"><td class="lib">{% trans "+ personale (B.9), svalutazioni, accantonamenti non déductibles" %}</td><td></td><td class="n">{{ impots_it.rettifiche|floatformat:"2g" }}</td></tr>
+            <tr class="niv-2"><td class="lib">{% trans "− deduzione du coût du personnel à durée indéterminée (hypothèse : tout le personnel)" %}</td><td></td><td class="n">{{ impots_it.deduzione|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">IRAP</td>
+                <td>{% blocktrans with t=impots_it.aliquota_irap|floatformat:"-1" b=impots_it.base_irap|floatformat:"2g" %}{{ t }} % du valore della produzione netta ({{ b }} €){% endblocktrans %}</td>
+                <td class="n">{{ impots_it.irap|floatformat:"2g" }}</td></tr>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Total estimé" %}</td><td>{% blocktrans with t=impots_it.taux_effectif|floatformat:"2" %}taux effectif {{ t }} %{% endblocktrans %}</td><td class="n">{{ impots_it.totale|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Imposte comptabilisées (voce 20, conto 390100)" %}</td><td></td><td class="n">{{ impots_it.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <p class="p-3 text-xs text-gray-500">{% trans "Estimation sans variazioni in aumento / in diminuzione (voitures, téléphonie, IMU…), perdite pregresse, ACE, IRES premiale (20 %), déduction de l'IRAP de la base IRES ni acconti. IRAP : aliquota ordinaria de 3,9 %, que les régions peuvent majorer. Sources : art. 77 TUIR (IRES 24 %), art. 5, 11 et 16 du D.Lgs. 446/1997 (IRAP)." %}</p>
+</div>

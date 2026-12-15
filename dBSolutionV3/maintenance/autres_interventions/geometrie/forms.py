@@ -33,7 +33,7 @@ class GeometrieVoitureForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
             "kilometres_boite",
             "kilometres_moteur",
             "kilometres_embrayage",
-
+            "specs_constructeur",
         }
         widgets = {
             'maintenance': forms.HiddenInput(),

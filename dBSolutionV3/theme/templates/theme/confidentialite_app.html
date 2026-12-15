@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Politique de confidentialité de l'application CarsCosts" %}{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 space-y-4">
+    <h1 class="text-3xl font-bold">{% trans "Politique de confidentialité de l'application CarsCosts" %}</h1>
+
+    <h2 class="text-xl font-semibold mt-6">{% trans "Responsable du traitement" %}</h2>
+    {% if f and f.fournisseur_nom %}
+    <p>{{ f.fournisseur_nom }}{% if f.fournisseur_forme %} {{ f.fournisseur_forme }}{% endif %}{% if f.fournisseur_adresse %}, {{ f.fournisseur_adresse }}{% endif %}{% if f.fournisseur_bce %} – {% trans "BCE" %} {{ f.fournisseur_bce }}{% endif %}.
+       {% if f.fournisseur_email %}{% trans "Contact" %} : <a class="text-blue-700 underline" href="mailto:{{ f.fournisseur_email }}">{{ f.fournisseur_email }}</a>{% endif %}</p>
+    {% else %}
+    <p>{% trans "CarsCosts – les coordonnées complètes figurent dans le contrat de fourniture en vigueur." %}</p>
+    {% endif %}
+
+    <h2 class="text-xl font-semibold mt-6">{% trans "Données traitées et finalités" %}</h2>
+    <ul class="list-disc ml-6 space-y-1">
+        <li>{% trans "Compte : e-mail, nom, prénom et téléphone, pour vous identifier et vous contacter au sujet du service." %}</li>
+        <li>{% trans "Données saisies dans l'application : véhicules, kilométrages, pleins, entretiens, dépenses, documents et photos, pour calculer vos coûts et vous rappeler les échéances." %}</li>
+        <li>{% trans "Abonnement : formule, dates et références d'achat transmises par l'App Store ou Google Play (aucune donnée de carte bancaire)." %}</li>
+        <li>{% trans "Position : uniquement quand vous ouvrez la carte, pour chercher les stations et garages autour de vous ; elle n'est pas enregistrée." %}</li>
+    </ul>
+    <p>{% trans "Base légale : l'exécution du contrat (le service que vous utilisez). Les notifications et la localisation reposent sur votre accord, donné et retiré dans les réglages du téléphone." %}</p>
+
+    <h2 class="text-xl font-semibold mt-6">{% trans "Cookies et stockage sur le téléphone" %}</h2>
+    <p>{% trans "L'application n'utilise ni cookies, ni publicité, ni outil de statistiques ou de suivi. Elle garde dans le stockage chiffré de l'appareil uniquement le jeton de connexion, la langue choisie et les réglages de déverrouillage biométrique, nécessaires à son fonctionnement." %}</p>
+
+    <h2 class="text-xl font-semibold mt-6">{% trans "Destinataires et sous-traitants" %}</h2>
+    <ul class="list-disc ml-6 space-y-1">
+        <li>{% trans "OpenStreetMap (fonds de carte) et Overpass (recherche de lieux, par nos serveurs)." %}</li>
+        <li>{% trans "Google Firebase Cloud Messaging (notifications)." %}</li>
+        <li>{% trans "Apple App Store et Google Play (abonnements et paiements)." %}</li>
+        <li>{% trans "Anthropic (lecture automatique des tickets de carburant, si vous l'utilisez)." %}</li>
+        <li>{% trans "Brevo (envoi des e-mails)." %}</li>
+    </ul>
+    <p>{% trans "Vos données ne sont ni vendues ni utilisées pour de la publicité. Certains de ces prestataires peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD." %}</p>
+
+    <h2 class="text-xl font-semibold mt-6">{% trans "Durée de conservation" %}</h2>
+    <p>{% trans "Tant que votre compte existe. Quand vous supprimez votre compte (Réglages › Supprimer mon compte), vos données et documents sont supprimés définitivement, sauf les pièces que la loi impose de conserver (par exemple les données de facturation)." %}</p>
+
+    <h2 class="text-xl font-semibold mt-6">{% trans "Vos droits" %}</h2>
+    <p>{% trans "Vous avez le droit d'accéder à vos données, de les rectifier, de les effacer, d'en limiter le traitement, de vous y opposer et d'en recevoir une copie (portabilité). Écrivez-nous à l'adresse de contact ci-dessus. Vous pouvez aussi introduire une réclamation auprès de l'Autorité de protection des données (www.autoriteprotectiondonnees.be) ou de l'autorité de votre pays." %}</p>
+
+    <p class="text-sm text-gray-500 mt-8">{% trans "Voir aussi la politique cookies du site" %} : <a class="text-blue-700 underline" href="{% url 'politique_cookies' %}">{% trans "Politique cookies" %}</a></p>
+</div>
+{% endblock %}

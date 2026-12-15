@@ -10,6 +10,7 @@ from societe.models import Societe
 from voiture.voiture_exemplaire.utils_vin import VinDecoderService
 from core.pays import taux_tva_defaut
 from .plaques_usa import ETATS_CHOICES
+from .couleurs import CHOIX_TEINTES, TEINTES
 
 
 class TypeUtilisation(models.TextChoices):
@@ -336,8 +337,10 @@ class VoitureExemplaire(models.Model):
     date_mise_en_circulation = models.DateField(null=True, blank=True)
 
 
-    couleur = models.CharField(max_length=50, blank=True, null=True)
-    code_couleur = models.CharField(max_length=50, blank=True, null=True)
+    teinte = models.CharField(_("Teinte"), max_length=20, blank=True, default="",
+                              choices=CHOIX_TEINTES)
+    couleur = models.CharField(_("Couleur (nom officiel)"), max_length=50, blank=True, null=True)
+    code_couleur = models.CharField(_("Code couleur constructeur"), max_length=50, blank=True, null=True)
 
     # 💰 Données financières
     ETAT_ACHAT_CHOICES = [
@@ -501,6 +504,11 @@ class VoitureExemplaire(models.Model):
 
     def __str__(self):
         return f"{self.voiture_marque.nom_marque} {self.voiture_modele.nom_modele} {self.voiture_modele.nom_variante} - {self.immatriculation}"
+
+    @property
+    def apercu_teinte(self):
+        """Couleur d'aperçu de la teinte (classement CarsCosts)."""
+        return TEINTES.get(self.teinte or "", ("", ""))[1]
 
     def save(self, *args, **kwargs):
 

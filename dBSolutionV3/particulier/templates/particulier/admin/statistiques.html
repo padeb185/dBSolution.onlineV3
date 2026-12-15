@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Statistiques de l'app CarsCosts" %}{% endblock %}
+{% block content %}
+{% include "particulier/admin/_styles.html" %}
+<style>
+    .st-grille { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .st-grille { grid-template-columns: 1fr 1fr; } }
+    .st-barre { background: #e5e7eb; border-radius: 4px; height: 8px; min-width: 60px; }
+    .st-barre span { display: block; height: 8px; border-radius: 4px; background: #2563eb; }
+    .st-titre { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+</style>
+<div class="mx-auto py-6 px-3" style="max-width:72rem">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+            <h1 class="text-2xl font-bold">{% trans "Statistiques de l'app CarsCosts" %}</h1>
+            <p class="text-gray-600">{% blocktrans with date=s.maintenant|date:"d/m/Y H:i" %}Comptes particuliers – situation au {{ date }}{% endblocktrans %}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+            <form method="get">
+                <select name="mois" class="pa-champ" onchange="this.form.submit()" aria-label="{% trans 'Période' %}">
+                    {% for n in s.periodes_mois %}<option value="{{ n }}" {% if n == s.nb_mois %}selected{% endif %}>{% blocktrans %}{{ n }} derniers mois{% endblocktrans %}</option>{% endfor %}
+                </select>
+            </form>
+            <a href="?mois={{ s.nb_mois }}&export=csv" class="pa-btn pa-btn-vert">{% trans "Exporter (CSV)" %}</a>
+            <a href="{% url 'particulier_admin:facturation' %}" class="pa-btn pa-btn-bleu">{% trans "Facturation" %}</a>
+            <a href="{% url 'particulier_admin:tableau' %}" class="pa-btn pa-btn-clair">{% trans "Retour" %}</a>
+        </div>
+    </div>
+
+    <dl class="pa-kpi">
+        <div><dt>{% trans "Comptes" %}</dt><dd>{{ s.kpi.comptes }} <small>({{ s.kpi.actives }} {% trans "activés" %})</small></dd></div>
+        <div><dt>{% trans "Nouveaux comptes" %}</dt><dd>{{ s.kpi.nouveaux_30j }} <small>{% trans "en 30 jours" %} · {{ s.kpi.nouveaux_7j }} {% trans "en 7 jours" %}</small></dd></div>
+        <div><dt>{% trans "Utilisateurs actifs (24 h / 7 j / 30 j)" %}</dt><dd>{{ s.kpi.dau }} / {{ s.kpi.wau }} / {{ s.kpi.mau }}</dd></div>
+        <div><dt>{% trans "Fidélité (actifs 24 h ÷ actifs 30 j)" %}</dt><dd>{{ s.kpi.stickiness }} %</dd></div>
+        <div><dt>{% trans "Rétention" %}</dt><dd style="font-size:1rem">{{ s.kpi.retention_30 }} % <small>{% trans "comptes de plus de 30 j" %}</small><br>{{ s.kpi.retention_90 }} % <small>{% trans "comptes de plus de 90 j" %}</small></dd></div>
+        <div><dt>{% trans "Comptes payants" %}</dt><dd>{{ s.kpi.payants }} <small>({{ s.kpi.conversion }} % {% trans "des comptes activés" %})</small></dd></div>
+        <div><dt>{% trans "Paiements en délai de grâce" %}</dt><dd>{{ s.kpi.en_grace }} <small>· {{ s.kpi.renouvellement_coupe }} {% trans "renouvellements coupés" %}</small></dd></div>
+        <div><dt>{% trans "Véhicules" %}</dt><dd>{{ s.kpi.vehicules_actifs }} <small>{% trans "actifs" %} / {{ s.kpi.vehicules }} · {{ s.kpi.vehicules_par_compte }} {% trans "par compte équipé" %}</small></dd></div>
+    </dl>
+    <p class="pa-aide mb-4">{% trans "Un compte est actif sur une période s'il s'est connecté ou a saisi des données (plein, relevé, entretien, intervention, dépense, document). Pour les mois passés, seule la dernière connexion de chaque compte est connue : le nombre d'actifs mensuels repose surtout sur les saisies." %}</p>
+
+    <div class="st-grille">
+        <div class="pa-carte"><div class="st-titre">{% trans "Inscriptions et comptes cumulés" %}</div><canvas id="g-croissance" height="220"></canvas></div>
+        <div class="pa-carte"><div class="st-titre">{% trans "Comptes actifs par mois" %}</div><canvas id="g-actifs" height="220"></canvas></div>
+        <div class="pa-carte" style="grid-column:1/-1"><div class="st-titre">{% trans "Saisies par mois" %}</div><canvas id="g-saisies" height="120"></canvas></div>
+        <div class="pa-carte"><div class="st-titre">{% trans "Formules (comptes activés)" %}</div><canvas id="g-formules" height="200"></canvas></div>
+        <div class="pa-carte"><div class="st-titre">{% trans "Appareils (notifications activées)" %}</div>
+            {% if s.plateformes %}<canvas id="g-plateformes" height="200"></canvas>{% else %}<p class="pa-aide">{% trans "Aucun appareil enregistré." %}</p>{% endif %}</div>
+    </div>
+
+    <div class="st-grille">
+        <div class="pa-carte">
+            <div class="st-titre">{% trans "Abonnements en cours" %}</div>
+            <table class="pa-table"><thead><tr><th>{% trans "Formule" %}</th><th class="num">{% trans "Comptes" %}</th><th class="num">%</th></tr></thead>
+                <tbody>{% for f in s.formules %}<tr><td><span class="pa-badge pa-f-{{ f.cle }}">{{ f.libelle }}</span></td><td class="num">{{ f.n }}</td><td class="num">{{ f.pct }} %</td></tr>{% endfor %}</tbody></table>
+            <div class="grid grid-cols-2 gap-4 mt-4">
+                <div><p class="font-semibold mb-1">{% trans "Source" %}</p>{% include "particulier/admin/_repartition.html" with lignes=s.sources %}</div>
+                <div><p class="font-semibold mb-1">{% trans "Période de facturation" %}</p>{% include "particulier/admin/_repartition.html" with lignes=s.periodes %}</div>
+            </div>
+        </div>
+        <div class="pa-carte">
+            <div class="st-titre">{% trans "Comptes par nombre de véhicules actifs" %}</div>
+            {% include "particulier/admin/_repartition.html" with lignes=s.repart_vehicules %}
+        </div>
+        <div class="pa-carte"><div class="st-titre">{% trans "Langues de l'application" %}</div>{% include "particulier/admin/_repartition.html" with lignes=s.langues %}</div>
+        <div class="pa-carte"><div class="st-titre">{% trans "Pays (réglages)" %}</div>{% include "particulier/admin/_repartition.html" with lignes=s.pays %}</div>
+        <div class="pa-carte"><div class="st-titre">{% trans "Marques (véhicules actifs)" %}</div>{% include "particulier/admin/_repartition.html" with lignes=s.marques %}</div>
+        <div class="pa-carte">
+            <div class="st-titre">{% trans "Énergie et usage (véhicules actifs)" %}</div>
+            {% include "particulier/admin/_repartition.html" with lignes=s.energies %}
+            <div class="mt-4">{% include "particulier/admin/_repartition.html" with lignes=s.types %}</div>
+        </div>
+    </div>
+
+    <div class="pa-carte">
+        <div class="st-titre">{% trans "Utilisation des fonctions" %}</div>
+        <div class="overflow-x-auto">
+        <table class="pa-table">
+            <thead><tr><th>{% trans "Fonction" %}</th><th class="num">{% trans "Comptes utilisateurs" %}</th><th>% {% trans "des comptes" %}</th>
+                <th class="num">{% trans "Enregistrements" %}</th><th class="num">{% trans "Ajoutés en 30 jours" %}</th></tr></thead>
+            <tbody>
+            {% for f in s.fonctions %}
+                <tr><td>{% trans f.libelle %}</td><td class="num">{{ f.comptes }}</td>
+                    <td><div class="flex items-center gap-2"><div class="st-barre" style="flex:1"><span style="width:{{ f.pct|stringformat:'f' }}%"></span></div><span class="pa-aide">{{ f.pct }} %</span></div></td>
+                    <td class="num">{{ f.enregistrements }}</td><td class="num">{% if f.recents is not None %}{{ f.recents }}{% else %}—{% endif %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+{{ graphiques|json_script:"graphiques-stats" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    const g = JSON.parse(document.getElementById("graphiques-stats").textContent);
+    const couleurs = ["#2563eb", "#16a34a", "#d97706", "#9333ea", "#dc2626", "#0891b2", "#4b5563"];
+    const options = {responsive: true, plugins: {legend: {position: "bottom"}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}};
+    new Chart(document.getElementById("g-croissance"), {data: {labels: g.mois, datasets: [
+        {type: "bar", label: "{% trans 'Inscriptions' %}", data: g.inscriptions, backgroundColor: "#93c5fd", yAxisID: "y"},
+        {type: "line", label: "{% trans 'Comptes cumulés' %}", data: g.cumul, borderColor: "#1d4ed8", tension: .25, yAxisID: "y1"}]},
+        options: {responsive: true, plugins: {legend: {position: "bottom"}}, scales: {
+            y: {beginAtZero: true, ticks: {precision: 0}}, y1: {beginAtZero: true, position: "right", grid: {drawOnChartArea: false}, ticks: {precision: 0}}}}});
+    new Chart(document.getElementById("g-actifs"), {type: "line", data: {labels: g.mois, datasets: [
+        {label: "{% trans 'Comptes actifs' %}", data: g.actifs, borderColor: "#16a34a", backgroundColor: "rgba(22,163,74,.15)", fill: true, tension: .25}]}, options: options});
+    new Chart(document.getElementById("g-saisies"), {type: "bar", data: {labels: g.mois, datasets: Object.keys(g.saisies).map((lib, i) => (
+        {label: lib, data: g.saisies[lib], backgroundColor: couleurs[i % couleurs.length]}))},
+        options: {responsive: true, plugins: {legend: {position: "bottom"}}, scales: {x: {stacked: true}, y: {stacked: true, beginAtZero: true, ticks: {precision: 0}}}}});
+    new Chart(document.getElementById("g-formules"), {type: "doughnut", data: {labels: g.formules.libelles, datasets: [
+        {data: g.formules.n, backgroundColor: ["#d1d5db", "#c2763a", "#9ca3af", "#eab308"]}]}, options: {plugins: {legend: {position: "bottom"}}}});
+    const p = document.getElementById("g-plateformes");
+    if (p) new Chart(p, {type: "doughnut", data: {labels: g.plateformes.libelles, datasets: [
+        {data: g.plateformes.n, backgroundColor: couleurs}]}, options: {plugins: {legend: {position: "bottom"}}}});
+})();
+</script>
+{% endblock %}
