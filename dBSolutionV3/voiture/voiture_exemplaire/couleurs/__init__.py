@@ -95,13 +95,13 @@ class Couleur:
 
 
 def _toutes():
-    from . import audi, peugeot, mercedes, skoda, seat_cupra, bmw, brochures_us, mini, volkswagen, camaro_charger, jeep_gladiator_gc, coreennes_mazda, corvette_jeep, ford, honda, lexus, porsche, porsche_brochures, porsche_configurateur, subaru, tesla, toyota
+    from . import audi, dacia, citroen, renault, peugeot, mercedes, skoda, seat_cupra, bmw, brochures_us, mini, volkswagen, camaro_charger, jeep_gladiator_gc, coreennes_mazda, corvette_jeep, ford, honda, lexus, porsche, porsche_brochures, porsche_configurateur, subaru, tesla, toyota
     return [*tesla.COULEURS, *subaru.COULEURS, *porsche.COULEURS, *porsche_brochures.COULEURS,
             *porsche_configurateur.COULEURS, *toyota.COULEURS, *honda.COULEURS, *lexus.COULEURS,
             *coreennes_mazda.COULEURS, *ford.COULEURS,
             *corvette_jeep.COULEURS, *camaro_charger.COULEURS,
             *jeep_gladiator_gc.COULEURS, *brochures_us.COULEURS,
-            *bmw.COULEURS, *mini.COULEURS, *volkswagen.COULEURS, *audi.COULEURS, *skoda.COULEURS, *seat_cupra.COULEURS, *mercedes.COULEURS, *peugeot.COULEURS]
+            *bmw.COULEURS, *mini.COULEURS, *volkswagen.COULEURS, *audi.COULEURS, *skoda.COULEURS, *seat_cupra.COULEURS, *mercedes.COULEURS, *peugeot.COULEURS, *renault.COULEURS, *citroen.COULEURS, *dacia.COULEURS]
 
 
 def _norm(x):
