@@ -161,3 +161,87 @@ def _regrouper():
 
 
 COULEURS = _regrouper()
+
+# --- Listes de prix BMW UK (« Price List »), copies publiées par xr793.com ou pièces jointes du site presse BMW Group UK ---
+_FB = {"U": "unie", "M": "metallisee", "?": "non_precisee"}
+_NMS, _OMS = "Pas sur M Sport.", "M Sport seulement."
+_IND = "BMW Individual."
+LISTES_UK = {
+    "e90_2": ([Cible("Série 3", "E90", "2")], "https://xr793.com/wp-content/uploads/2022/12/2009-BMW-3-Series-Touring-UK.pdf",
+              "Liste de prix BMW Série 3 Touring UK, mars 2009 (copie publiée par xr793.com)", 2009, [
+        ("668", "Jet Black", "noir", "U", _NMS), ("300", "Alpine White", "blanc", "U", ""), ("A61", "Crimson Red", "rouge", "U", _NMS),
+        ("X03", "BMW Individual Ruby Black", "noir", "M", _IND), ("X04", "BMW Individual Moonstone", "gris_clair", "M", _IND),
+        ("A53", "Platinum Bronze", "bronze", "M", _NMS), ("A51", "Montego Blue", "bleu", "M", _NMS),
+        ("S34", "BMW Individual Azurite Black", "noir", "M", _IND), ("A39", "Barbera Red", "rouge_fonce", "M", _NMS),
+        ("A81", "Tasman", "vert", "M", _NMS), ("S58", "BMW Individual Aventurine Silver", "argent", "M", _IND),
+        ("354", "Titanium Silver", "argent", "M", ""), ("A52", "Space Grey", "gris_anthracite", "M", ""), ("A35", "Monaco Blue", "bleu_fonce", "M", _NMS),
+        ("896", "Bluewater", "bleu", "M", ""), ("381", "Le Mans Blue", "bleu", "M", _OMS), ("475", "Black Sapphire", "noir", "M", ""),
+    ]),
+    "f30_1": ([Cible("Série 3", "F30", "1")], "https://xr793.com/wp-content/uploads/2022/12/2014-BMW-3-Series-Saloon-Price-List-UK.pdf",
+              "Liste de prix BMW Série 3 Saloon UK, 2014 (copie publiée par xr793.com) ; codes non imprimés", 2014, [
+        ("", "Alpine White", "blanc", "U", ""), ("", "Jet Black", "noir", "U", ""), ("", "Black Sapphire", "noir", "M", ""),
+        ("", "Glacier Silver", "argent", "M", ""), ("", "Melbourne Red", "rouge_fonce", "M", ""), ("", "Mineral Grey", "gris_anthracite", "M", ""),
+        ("", "Estoril Blue", "bleu", "M", _OMS), ("", "Havanna", "marron", "M", _NMS), ("", "Imperial Blue", "bleu_fonce", "M", _NMS),
+        ("", "Liquid Blue", "bleu", "M", _NMS), ("", "Mineral White", "blanc", "M", _NMS), ("", "Orion Silver", "argent", "M", _NMS),
+        ("", "Sparkling Bronze", "bronze", "M", _NMS), ("", "BMW Individual Brilliant White", "blanc", "?", _IND),
+        ("", "BMW Individual Citrine Black", "noir", "?", _IND), ("", "BMW Individual Moonstone", "gris_clair", "?", _IND),
+        ("", "BMW Individual Smoked Topaz", "marron", "?", _IND), ("", "BMW Individual Tanzanite Blue", "bleu_fonce", "?", _IND),
+    ]),
+    "f20_2": ([Cible("Série 1", "F20", "2")], "https://www.press.bmwgroup.com/united-kingdom/article/attachment/T0215025EN_GB/374157",
+              "Liste de prix nouvelle BMW Série 1 Sports Hatch UK, avril 2015 (site presse BMW Group UK) ; codes non imprimés", 2015, [
+        ("", "Alpine White", "blanc", "U", ""), ("", "Crimson Red", "rouge", "U", "SE et Sport seulement."), ("", "Jet Black", "noir", "U", "SE et Sport seulement."),
+        ("", "Black Sapphire", "noir", "M", ""), ("", "Deep Sea Blue", "bleu_fonce", "M", "SE et Sport seulement."),
+        ("", "Estoril Blue", "bleu", "M", "M Sport et M135i seulement."), ("", "Glacier Silver", "argent", "M", ""),
+        ("", "Midnight Blue", "bleu_fonce", "M", "SE et Sport seulement."), ("", "Mineral Grey", "gris_anthracite", "M", ""),
+        ("", "Mineral White", "blanc", "M", "SE et Sport seulement."), ("", "Platinum Silver", "argent", "M", "SE et Sport seulement."),
+        ("", "Sparkling Brown", "marron", "M", "SE et Sport seulement."), ("", "Valencia Orange", "orange", "M", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("BMW", code, nom, teinte, _FB[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_UK.items() for code, nom, teinte, f, rem in lignes
+]
+
+LISTES_UK2 = {
+    "e60_2": ([Cible("Série 5", "E60", "2")], "https://xr793.com/wp-content/uploads/2022/12/2009-BMW-5-Series-Saloon-UK.pdf",
+              "Liste de prix BMW Série 5 Saloon UK, mars 2009 (copie publiée par xr793.com)", 2009, [
+        ("300", "Alpine White", "blanc", "U", ""), ("668", "Jet Black", "noir", "U", ""), ("381", "Le Mans Blue", "bleu", "M", _OMS),
+        ("A39", "Barbera Red", "rouge_fonce", "M", _NMS), ("A52", "Space Grey", "gris_anthracite", "M", ""), ("A68", "Platinum Grey", "gris", "M", ""),
+        ("475", "Black Sapphire", "noir", "M", _NMS), ("A35", "Monaco Blue", "bleu_fonce", "M", _NMS), ("354", "Titanium Silver", "argent", "M", ""),
+        ("S34", "BMW Individual Azurite Black", "noir", "M", _IND), ("A76", "Deep Sea Blue", "bleu_fonce", "M", ""),
+        ("A53", "Platinum Bronze", "bronze", "M", _NMS), ("S58", "BMW Individual Aventurine Silver", "argent", "M", _IND),
+        ("A85", "Neptune Blue", "bleu", "M", _NMS), ("405", "Imola Red", "rouge", "U", _OMS), ("X03", "BMW Individual Ruby Black", "noir", "M", _IND),
+        ("416", "Carbon Black", "noir", "M", _OMS), ("X04", "BMW Individual Moonstone", "gris_clair", "M", _IND), ("A43", "Deep Green", "vert_bouteille", "M", _NMS),
+    ]),
+    "x3_e83_2": ([Cible("X3", "E83", "2")], "https://www.press.bmwgroup.com/united-kingdom/article/attachment/T0076675EN_GB/111634",
+                 "Liste de prix BMW X3 UK, janvier 2010 (site presse BMW Group UK) ; codes non imprimés", 2010, [
+        ("", "Alpine White", "blanc", "U", ""), ("", "Jet Black", "noir", "U", ""),
+        ("", "Carbon Black", "noir", "M", "De série sur Limited Sport Edition seulement."), ("", "Black Sapphire", "noir", "M", ""),
+        ("", "Mineral Green", "vert", "M", "Edition Exclusive seulement."), ("", "Monaco Blue", "bleu_fonce", "M", ""), ("", "Montego Blue", "bleu", "M", ""),
+        ("", "Platinum Bronze", "bronze", "M", _NMS), ("", "Space Grey", "gris_anthracite", "M", ""), ("", "Titanium Silver", "argent", "M", ""),
+        ("", "Vermilion Red", "rouge", "M", _NMS), ("", "BMW Individual Moonstone", "gris_clair", "M", _IND), ("", "BMW Individual Ruby Black", "noir", "M", _IND),
+    ]),
+    "x3_f25_2": ([Cible("X3", "F25", "2")], "https://xr793.com/wp-content/uploads/2022/12/2014-BMW-X3-Price-List-UK.pdf",
+                 "Liste de prix BMW X3 UK, décembre 2014 (copie publiée par xr793.com) ; codes non imprimés", 2014, [
+        ("", "Alpine White", "blanc", "U", ""), ("", "Jet Black", "noir", "U", ""), ("", "Black Sapphire", "noir", "M", ""),
+        ("", "Glacier Silver", "argent", "M", ""), ("", "Melbourne Red", "rouge_fonce", "M", ""), ("", "Space Grey", "gris_anthracite", "M", ""),
+        ("", "Carbon Black", "noir", "M", _OMS), ("", "Deep Sea Blue", "bleu_fonce", "M", _NMS), ("", "Mineral Silver", "argent", "M", _NMS),
+        ("", "Mineral White", "blanc", "M", _NMS), ("", "Sparkling Brown", "marron", "M", _NMS),
+    ]),
+    "f10_2": ([Cible("Série 5", "F10", "2")], "https://xr793.com/wp-content/uploads/2022/12/2014-BMW-5-Series-Touring-Price-List-UK.pdf",
+              "Liste de prix BMW Série 5 Touring UK, 2014 (copie publiée par xr793.com) ; codes non imprimés", 2014, [
+        ("", "Alpine White", "blanc", "U", ""), ("", "Jet Black", "noir", "U", ""), ("", "Black Sapphire", "noir", "M", _NMS),
+        ("", "Callisto Grey", "gris", "M", _NMS), ("", "Carbon Black", "noir", "M", _OMS), ("", "Cashmere Silver", "beige", "M", _NMS),
+        ("", "Glacier Silver", "argent", "M", ""), ("", "Imperial Blue", "bleu_fonce", "M", ""), ("", "Jatoba", "marron", "M", _NMS),
+        ("", "Mineral White", "blanc", "M", _NMS), ("", "Sophisto Grey", "gris_anthracite", "M", ""), ("", "Space Grey", "gris_anthracite", "M", ""),
+        ("", "BMW Individual Azurite Black", "noir", "?", _IND + " Pas sur 535i."), ("", "BMW Individual Champagne Quartz", "beige", "?", _IND + " Pas sur 535i."),
+        ("", "BMW Individual Citrine Black", "noir", "?", _IND + " Pas sur 535i."), ("", "BMW Individual Moonstone", "gris_clair", "?", _IND + " Pas sur 535i."),
+        ("", "BMW Individual Pyrite Brown", "marron", "?", _IND + " Pas sur 535i."),
+    ]),
+}
+COULEURS += [
+    Couleur("BMW", code, nom, teinte, _FB[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_UK2.items() for code, nom, teinte, f, rem in lignes
+]

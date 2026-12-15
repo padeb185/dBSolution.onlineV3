@@ -107,3 +107,84 @@ COULEURS = [
             a_verifier=[v for v in (VERIF.get((fichier, code)),) if v])
     for fichier, (cibles, am, validita, lignes) in LISTES.items() for code, nom, teinte, bicolore in lignes
 ]
+
+# --- Brochures Volkswagen UK (copies publiées par xr793.com) : code à 2 caractères imprimé, écrit ici doublé comme le reste du fichier ---
+_VWF = {"U": "unie", "M": "metallisee", "N": "nacree"}
+LISTES_VW_UK = {
+    "passat_b5_2": ([Cible("Passat", "B5", "2")], "https://xr793.com/wp-content/uploads/2022/12/2002-VW-Passat-Saloon-UK.pdf",
+                    "Brochure Volkswagen Passat Saloon UK, millésime 2003, édition du 10 mai 2002", 2002, [
+        ("A1", "Black", "noir", "U", ""), ("K1", "Maritime Blue", "bleu_fonce", "U", ""), ("L7", "Racing Green", "vert_bouteille", "U", ""),
+        ("B4", "Candy White", "blanc", "U", ""), ("1W", "Desert Beige", "beige", "M", ""), ("2A", "Urban Grey", "gris", "M", ""),
+        ("3P", "Fresco Green", "vert", "M", ""), ("5A", "Silver Blue", "bleu_clair", "M", ""), ("8E", "Reflex Silver", "argent", "M", ""),
+        ("9Y", "Pine Green", "vert_bouteille", "M", ""), ("F8", "Grey Anthracite", "gris_anthracite", "N", ""),
+        ("Q7", "Colorado Red", "rouge_fonce", "N", ""), ("Z4", "Diamond Black", "noir", "N", "Type lu dans le nuancier (liste mise en page de façon confuse)."),
+        ("7D", "Indigo Blue", "bleu_fonce", "N", ""), ("8J", "Inky Blue", "bleu_fonce", "N", ""),
+    ]),
+    "passat_b6_1": ([Cible("Passat", "B6", "1")], "https://xr793.com/wp-content/uploads/2022/12/2009-VW-Passat-UK.pdf",
+                    "Brochure Volkswagen Passat UK, édition du 1er juillet 2009", 2009, [
+        ("B4", "Candy White", "blanc", "U", "Aussi en R36."), ("A1", "Black", "noir", "U", ""), ("G2", "Tornado Red", "rouge", "U", "Aussi en R36."),
+        ("K1", "Maritime Blue", "bleu_fonce", "U", ""), ("7B", "Silver Leaf", "argent", "M", ""), ("8E", "Reflex Silver", "argent", "M", "Aussi en R36."),
+        ("9H", "Iron Grey", "gris_anthracite", "M", ""), ("C9", "Island Grey", "gris", "N", ""), ("P6", "Shadow Blue", "bleu_fonce", "M", ""),
+        ("2T", "Deep Black", "noir", "N", ""), ("3Q", "Mocca Anthracite", "marron", "N", ""),
+        ("7Q", "Biscay Blue", "bleu", "N", "R-Line et R36 seulement."), ("Z4", "Diamond Black", "noir", "N", "R36 seulement."),
+    ]),
+    "passat_b7_1": ([Cible("Passat", "B7", "1")], "https://xr793.com/wp-content/uploads/2022/12/2014-VW-Passat-1-UK.pdf",
+                    "Brochure Volkswagen Passat UK, édition du 1er juillet 2014 ; liste nacrée peut-être incomplète à la lecture", 2014, [
+        ("5K", "Urano Grey", "gris", "U", ""), ("B4", "Candy White", "blanc", "U", ""), ("G2", "Tornado Red", "rouge", "U", "Pas en BlueMotion."),
+        ("7S", "Autumn Brown", "marron", "M", ""), ("8E", "Reflex Silver", "argent", "M", "Imprimé « Refex Silver »."),
+        ("K5", "Tungsten Silver", "argent", "M", "Pas en Executive / Executive Style avec pack R-Line."),
+        ("P0", "Dark Oak Brown", "marron", "M", ""), ("Z2", "Night Blue", "bleu_fonce", "M", ""),
+        ("2T", "Deep Black", "noir", "N", ""), ("C9", "Island Grey", "gris", "N", ""),
+    ]),
+    "touran_1t_2": ([Cible("Touran", "1T", "2")], "https://xr793.com/wp-content/uploads/2022/12/2009-VW-Touran-UK.pdf",
+                    "Brochure Volkswagen Touran UK, édition du 1er octobre 2009", 2009, [
+        ("B4", "Candy White", "blanc", "U", ""), ("F3", "Indian Blue", "bleu", "U", ""), ("2K", "Wild Cherry", "rouge_fonce", "M", ""),
+        ("7B", "Silver Leaf", "argent", "M", ""), ("8E", "Reflex Silver", "argent", "M", ""), ("P6", "Shadow Blue", "bleu_fonce", "M", ""),
+        ("X9", "Slate Grey", "gris", "M", ""), ("Z3", "Mountain Grey", "gris_anthracite", "M", ""), ("2T", "Deep Black", "noir", "N", ""),
+        ("7Q", "Biscay Blue", "bleu", "N", ""), ("E5", "Venetian Green", "vert", "N", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("Volkswagen", code * 2, nom, teinte, _VWF[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (copie publiée par xr793.com) ; code imprimé « {code} ».", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_VW_UK.items() for code, nom, teinte, f, rem in lignes
+]
+
+LISTES_VW_UK2 = {
+    "golf_mk5_1": ([Cible("Golf", "Mk5", "1")], "https://xr793.com/wp-content/uploads/2022/12/2008-VW-Golf-UK.pdf",
+                   "Brochure Volkswagen Golf UK, édition du 1er juillet 2008", 2008, [
+        ("D3", "Ink Blue", "bleu_fonce", "U", "Pas en R32 ni GT Sport."), ("G2", "Tornado Red", "rouge", "U", ""), ("A1", "Black", "noir", "U", ""),
+        ("B4", "Candy White", "blanc", "U", "GTI et R32 seulement (R32 : avec toit ouvrant en option)."),
+        ("8E", "Reflex Silver", "argent", "M", ""), ("P6", "Shadow Blue", "bleu_fonce", "M", ""), ("X6", "Steel Grey", "gris", "M", ""),
+        ("6X", "Deep Blue", "bleu_fonce", "N", "R32 seulement."), ("W9", "Blue Graphite", "gris_anthracite", "N", "Pas en R32."),
+        ("Z4", "Diamond Black", "noir", "N", ""),
+    ]),
+    "golf_mk6_1": ([Cible("Golf", "Mk6", "1")], "https://xr793.com/wp-content/uploads/2022/12/2009-VW-Golf-UK.pdf",
+                   "Brochure Volkswagen Golf UK, édition du 1er juillet 2009", 2009, [
+        ("B4", "Candy White", "blanc", "U", ""), ("G2", "Tornado Red", "rouge", "U", ""), ("A1", "Black", "noir", "U", ""),
+        ("7B", "Silver Leaf", "argent", "M", ""), ("8E", "Reflex Silver", "argent", "M", ""), ("2T", "Deep Black", "noir", "N", ""),
+        ("W9", "Blue Graphite", "gris_anthracite", "N", ""), ("5R", "Georgia Blue", "bleu", "M", ""), ("1U", "Passion Red", "rouge_fonce", "M", ""),
+        ("P6", "Shadow Blue", "bleu_fonce", "M", ""), ("X6", "Steel Grey", "gris", "M", ""),
+    ]),
+    "polo_9n_2": ([Cible("Polo", "9N", "2")], "https://xr793.com/wp-content/uploads/2022/12/2008-VW-Polo-UK.pdf",
+                  "Brochure Volkswagen Polo UK, édition du 1er novembre 2008 ; liste partielle lue (teintes GTI / BlueMotion surtout)", 2008, [
+        ("P6", "Shadow Blue", "bleu_fonce", "M", "GTI seulement."), ("A1", "Black", "noir", "U", "BlueMotion et GTI."),
+        ("B4", "Candy White", "blanc", "U", "BlueMotion et GTI."), ("D8", "Flash Red", "rouge", "U", "GTI seulement."),
+        ("E1", "Summer Blue", "bleu_clair", "U", ""), ("Z4", "Diamond Black", "noir", "N", "GTI seulement."),
+        ("8E", "Reflex Silver", "argent", "M", "BlueMotion et GTI."), ("F8", "Grey Anthracite", "gris_anthracite", "N", "BlueMotion seulement."),
+    ]),
+    "tiguan_5n_1": ([Cible("Tiguan", "5N", "1")], "https://xr793.com/wp-content/uploads/2022/12/2009-VW-Tiguan-R-Line-UK.pdf",
+                    "Brochure Volkswagen Tiguan R Line UK, édition du 14 avril 2009 ; teintes de la finition R Line", 2009, [
+        ("B4", "Candy White", "blanc", "U", ""), ("8E", "Reflex Silver", "argent", "M", ""), ("Z3", "Mountain Grey", "gris_anthracite", "M", ""),
+        ("2T", "Deep Black", "noir", "N", ""), ("7Q", "Biscay Blue", "bleu", "N", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("Volkswagen", code * 2, nom, teinte, _VWF[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (copie publiée par xr793.com) ; code imprimé « {code} ».", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_VW_UK2.items() for code, nom, teinte, f, rem in lignes
+]
+COULEURS.append(Couleur("Volkswagen", "", "Ice Silver", "argent", "metallisee", [Cible("Polo", "9N", "2")],
+    "https://xr793.com/wp-content/uploads/2022/12/2008-VW-Polo-UK.pdf", annees=(2008, None),
+    remarques="Brochure Volkswagen Polo UK, édition du 1er novembre 2008 (copie publiée par xr793.com) ; BlueMotion seulement ; code lu « 9020 », non repris.",
+    a_verifier=["code"]))

@@ -99,3 +99,42 @@ COULEURS += [
             remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
     for cle, (cibles, url, libelle, annee, lignes) in LISTES2.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Brochures Nissan UK (Nissan Motor GB), copies publiées par xr793.com ; noms anglais ---
+_FN = {"U": "unie", "M": "metallisee", "N": "nacree", "?": "non_precisee"}
+_NXR = "https://xr793.com/wp-content/uploads/2022/10/{}"
+_K13 = "Code imprimé {} (appariement nom/code incertain dans le texte du PDF)."
+LISTES_NI_UK = {
+    "xtrail_t30": ([Cible("X-Trail", "T30", "1")], "2003-Nissan-X-Trail-UK.pdf", "Brochure Nissan X-Trail UK, 2003", 2003, [
+        ("QM1", "Alabaster", "blanc", "U", ""), ("AX6", "Chilli Pepper", "rouge", "U", ""), ("KH3", "Kuro Black", "noir", "?", "Type peu lisible (unie probable)."),
+        ("KX4", "Zinc", "gris", "M", ""), ("FX0", "Cyclone", "gris_anthracite", "M", ""), ("AX5", "Merlot", "rouge_fonce", "N", "« Pearl metallic »."),
+        ("DS2", "Fairway Green", "vert_bouteille", "N", "« Pearl metallic »."), ("BW6", "Aruba Blue", "bleu", "N", "« Pearl metallic »."),
+    ]),
+    "xtrail_t31": ([Cible("X-Trail", "T31", "1")], "2009-Nissan-X-Trail-UK.pdf", "Brochure électronique Nissan X-Trail UK, septembre 2008 ; sans code", 2008, [
+        ("", "Chilli Pepper", "rouge", "U", ""), ("", "Thundercloud", "gris", "M", ""), ("", "Ebisu Black", "noir", "M", ""),
+        ("", "Pearl White", "blanc_nacre", "N", "Marque « P » non définie dans la légende."), ("", "Savannah", "beige", "M", ""),
+        ("", "Twilight Grey", "gris_anthracite", "M", ""), ("", "Atlas Blue", "bleu_fonce", "M", ""), ("", "Blade", "argent", "M", ""),
+    ]),
+    "note_e11": ([Cible("Note", "E11", "1")], "2008-Nissan-NOTE-UK.pdf", "Brochure électronique Nissan Note UK, octobre 2008 ; sans code", 2008, [
+        ("", "Arctic White", "blanc", "U", ""), ("", "Blade", "argent", "M", ""), ("", "Caffé Latte", "marron", "M", ""), ("", "Cayman Blue", "bleu", "M", ""),
+        ("", "Faded Denim", "bleu", "M", ""), ("", "Flame Red", "rouge", "U", ""), ("", "Intense Blue", "bleu_fonce", "M", ""),
+        ("", "Pearl Black", "noir", "M", "Imprimée « M »."), ("", "Emotion Red", "rouge_fonce", "M", ""),
+    ]),
+    "micra_k12": ([Cible("Micra", "K12", "1")], "2006-Nissan-Micra-UK.pdf", "Brochure électronique Nissan Micra UK, février 2006 ; sans code ni type lisible", 2006, [
+        ("", "Pacific Blue", "bleu", "?", ""), ("", "Blade Techno Grey", "gris", "?", ""), ("", "Arctic White", "blanc", "?", ""), ("", "Flame Red", "rouge", "?", ""),
+        ("", "Vanilla", "creme", "?", ""), ("", "Emotion Red", "rouge_fonce", "?", ""), ("", "Nero Black", "noir", "?", ""), ("", "Soft Green", "vert_clair", "?", ""),
+        ("", "Caffé Latte", "marron", "?", ""), ("", "Cool Blue", "bleu_clair", "?", ""), ("", "Aruba Blue", "bleu", "?", ""),
+    ]),
+    "micra_k13": ([Cible("Micra", "K13", "1")], "2011-Nissan-Micra-UK.pdf", "Brochure électronique nouvelle Nissan Micra UK, 2011 ; types non imprimés", 2011, [
+        ("", "Shiraz", "rouge_fonce", "?", _K13.format("AY4")), ("", "Pearl White", "blanc_nacre", "N", _K13.format("QX1")),
+        ("", "Alabaster White", "blanc", "?", _K13.format("QM1")), ("", "Tungsten Grey", "gris_anthracite", "?", _K13.format("FAA")),
+        ("", "Tangerine", "orange", "?", _K13.format("A55")), ("", "Kuro Black", "noir", "?", _K13.format("KH3")),
+        ("", "Active Blue", "bleu", "?", _K13.format("B51")), ("", "Nightshade", "violet", "?", _K13.format("GAB")),
+        ("", "Spring Green", "vert_clair", "?", _K13.format("JAD")), ("", "Universal Silver", "argent", "?", _K13.format("K23")),
+    ]),
+}
+COULEURS += [
+    Couleur("Nissan", code, nom, teinte, _FN[f], cibles, _NXR.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (Nissan UK ; copie publiée par xr793.com).", rem) if x))
+    for cle, (cibles, fichier, libelle, annee, lignes) in LISTES_NI_UK.items() for code, nom, teinte, f, rem in lignes
+]

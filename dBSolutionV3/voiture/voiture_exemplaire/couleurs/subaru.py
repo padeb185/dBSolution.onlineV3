@@ -218,3 +218,23 @@ def _construire():
 
 
 COULEURS = _construire()
+
+# --- Brochures Subaru Australie (copie australiancar.reviews) et Subaru Canada (subaru.ca) : noms anglais, sans code ---
+COULEURS += [
+    Couleur("Subaru", "", nom, teinte, fin, [Cible(*cible)], src, annees=(annee, None), remarques=" ".join(x for x in (libelle, rem) if x))
+    for cible, src, libelle, annee, lignes in [
+        (("Forester", "SH", "1"), "https://australiancar.reviews/_pdfs/subaru_forester_sh_brochure_201101.pdf",
+         "Brochure Subaru Forester Australie MY11, 2011 (copie publiée par australiancar.reviews).", 2011, [
+            ("Spark silver metallic", "argent", "metallisee", ""), ("Steel silver metallic", "gris", "metallisee", ""),
+            ("Obsidian black pearl", "noir", "nacree", ""), ("Marine blue pearl", "bleu_fonce", "nacree", ""),
+            ("Camellia red pearl", "rouge_fonce", "nacree", ""), ("Satin white pearl", "blanc_nacre", "nacree", ""),
+            ("Sky blue metallic", "bleu_clair", "metallisee", "Pas sur Forester XT ni S-EDITION."), ("Dark grey metallic", "gris_anthracite", "metallisee", ""),
+        ]),
+        (("Outback", "BP", "1"), "https://www.subaru.ca/Content/7907/media/en-ca/download/Outback2008_Brochure.pdf",
+         "Brochure Subaru Outback 2008 (Subaru Canada) ; type déduit du nom.", 2007, [
+            ("Deep Bronze Metallic", "bronze", "metallisee", "Pas sur 2.5XT."), ("Diamond Grey Metallic", "gris", "metallisee", "2.5i seulement."),
+            ("Harvest Gold Metallic", "or", "metallisee", ""), ("Newport Blue Pearl", "bleu_fonce", "nacree", ""),
+            ("Obsidian Black Pearl", "noir", "nacree", "2.5XT et 3.0R seulement."), ("Quartz Silver Metallic", "argent", "metallisee", ""),
+        ]),
+    ] for nom, teinte, fin, rem in lignes
+]

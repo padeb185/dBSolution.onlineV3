@@ -184,3 +184,47 @@ COULEURS += [
             remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
     for cle, (cibles, url, libelle, annee, lignes) in LISTES2.items() for code, nom, teinte, fin, rem in lignes
 ]
+
+# --- Listes de prix et brochures Volvo UK 2007-2011 (copies xr793.com et volvoclub.org.uk) : code à 3 chiffres imprimé ---
+_NP = "Type non imprimé."
+_NRD = "Pas en R-Design Sport ni R-Design SE Sport."
+_RD9 = "Teinte proposée aussi en R-DESIGN."
+LISTES3 = {
+    "xc90_p2": ([Cible("XC90", "P2", "1")], "https://xr793.com/wp-content/uploads/2022/12/2011-Volvo-XC90-PL-UK.pdf",
+                "Brochure et prix Volvo XC90 UK 2011 (copie publiée par xr793.com)", 2010, [
+        ("467", "Magic Blue", "bleu_fonce", "metallisee", ""), ("614", "Ice White", "blanc", "non_precisee", _NP + " Aussi en Executive et R-DESIGN."),
+        ("493", "Caper Green", "vert_olive", "metallisee", ""), ("612", "Passion Red", "rouge", "non_precisee", _NP + " R-DESIGN seulement."),
+        ("702", "Flamenco Red", "rouge_fonce", "metallisee", ""), ("426", "Silver", "argent", "metallisee", ""),
+        ("477", "Inscription Electric Silver", "argent", "speciale", "Métallisé gros grain (« coarse flake ») ; aussi en Executive et R-DESIGN."),
+        ("472", "Oyster Grey", "gris", "metallisee", "Aussi en Executive."), ("492", "Savile Grey", "gris", "metallisee", "Aussi en R-DESIGN."),
+        ("452", "Black Sapphire", "noir", "metallisee", "Aussi en Executive et R-DESIGN."),
+        ("487", "Inscription Ember Black", "noir", "metallisee", "Aussi en Executive."), ("019", "Black Stone", "noir", "non_precisee", _NP),
+    ]),
+    "v70_p3": ([Cible("V70 / XC70", "P3", "1")], "https://www.volvoclub.org.uk/pdf/v70/V70MY09PriceListMay.pdf",
+               "Liste de prix Volvo V70 UK, millésime 2009, édition 1, mai 2008 (copie publiée par volvoclub.org.uk) ; liste de la V70 (XC70 non lue)", 2008, [
+        ("426", "Silver", "argent", "metallisee", _RD9), ("466", "Barents Blue", "bleu_fonce", "nacree", ""),
+        ("454", "Ruby Red", "rouge_fonce", "nacree", _RD9), ("019", "Black Stone", "noir", "non_precisee", _NP),
+        ("455", "Titanium Grey", "gris", "nacree", _RD9), ("467", "Magic Blue", "bleu_fonce", "nacree", _RD9),
+        ("472", "Oyster Grey", "gris", "nacree", _RD9), ("477", "Inscription Electric Silver", "argent", "speciale", "Métallisé gros grain. " + _RD9),
+        ("484", "Seashell", "beige", "metallisee", ""), ("492", "Savile Grey", "gris", "nacree", _RD9),
+        ("485", "Glacier Blue", "bleu_clair", "metallisee", _RD9), ("493", "Caper Green", "vert_olive", "nacree", ""),
+        ("612", "Passion Red", "rouge", "non_precisee", _NP + " " + _RD9), ("614", "Ice White", "blanc", "non_precisee", _NP + " " + _RD9),
+        ("452", "Black Sapphire", "noir", "metallisee", _RD9),
+    ]),
+    "s40_p1": ([Cible("S40 / V50", "P1-C1", "1")], "https://www.volvoclub.org.uk/pdf/s40/S40PDFPriceListMY08.pdf",
+               "Liste de prix Volvo S40 UK, millésime 2008, édition 2, juillet 2007 (copie publiée par volvoclub.org.uk) ; liste de la S40 (V50 non lue)", 2007, [
+        ("462", "Flint Grey", "gris", "metallisee", _NRD), ("019", "Black Stone", "noir", "non_precisee", _NP + " " + _NRD),
+        ("426", "Silver", "argent", "metallisee", ""), ("452", "Black Sapphire", "noir", "metallisee", ""),
+        ("466", "Barents Blue", "bleu_fonce", "nacree", ""), ("464", "Safari Green", "vert", "metallisee", _NRD),
+        ("476", "Brilliant Blue", "bleu", "nacree", ""), ("614", "Ice White", "blanc", "non_precisee", _NP),
+        ("455", "Titanium Grey", "gris", "nacree", ""), ("477", "Inscription Electric Silver", "argent", "speciale", "Métallisé gros grain."),
+        ("478", "Maple Red", "rouge_fonce", "nacree", _NRD), ("479", "Orinoco Blue", "bleu_fonce", "nacree", ""),
+        ("488", "Gecko Green", "vert_clair", "nacree", ""), ("612", "Passion Red", "rouge", "non_precisee", _NP),
+        ("489", "Matt Gold", "or", "nacree", _NRD + " Nom imprimé « Matt Gold pearl »."), ("490", "Chameleon Blue", "bleu", "nacree", _NRD),
+    ]),
+}
+COULEURS += [
+    Couleur("Volvo", code, nom, teinte, fin, cibles, url, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
+    for cle, (cibles, url, libelle, annee, lignes) in LISTES3.items() for code, nom, teinte, fin, rem in lignes
+]

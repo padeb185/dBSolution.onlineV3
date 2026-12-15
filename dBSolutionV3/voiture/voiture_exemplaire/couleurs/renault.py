@@ -144,3 +144,27 @@ COULEURS += [
             remarques=" ".join(x for x in (f"{libelle}{'' if chemin.startswith('https') else ' (Renault Österreich)'}.", rem) if x))
     for cle, (cibles, chemin, libelle, annee, lignes) in LISTES_AT.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Brochures Renault UK de la Clio III phase 2 (2009 et 2011) : code peinture imprimé (NM / MI / MP) ---
+_RFIN = {"NM": "unie", "MI": "metallisee", "MP": "nacree"}
+_RTYP = {"NM": "« Non-Metallic Supergloss ».", "MI": "« Metallic Illusion ».", "MP": "« Metallic Pearlescent »."}
+_CLIO11 = "https://xr793.com/wp-content/uploads/2022/12/2011-Renault-Clio-1-UK.pdf"
+_CLIO09 = "https://manualmachine.com/renault/cliogt/10291826-user-manual"
+COULEURS += [
+    Couleur("Renault", code, nom, teinte, _RFIN[t], [Cible("Clio", "R", "2")], src, annees=(annee, None),
+            remarques=f"{libelle} ; noms anglais. {_RTYP[t]}")
+    for code, nom, teinte, t, src, libelle, annee in [
+        ("KNG", "Oyster Grey", "gris", "MI", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("HNK", "Stone", "beige", "MI", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("369", "Glacier White", "blanc", "NM", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("727", "Capsicum Red", "rouge", "NM", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("D69", "Mercury", "argent", "MI", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("J47", "Tempest", "gris_anthracite", "MI", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("NNJ", "Ruby Red", "rouge_fonce", "MI", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("676", "Pearl Black", "noir", "MP", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("RNA", "Extreme Blue", "bleu", "MI", _CLIO11, "Brochure Renault Clio UK, juillet 2011 (copie publiée par xr793.com)", 2011),
+        ("DNQ", "Pistachio", "vert_clair", "MI", _CLIO09, "Brochure Renault « Clio 2009 » UK (copie publiée par manualmachine.com)", 2009),
+        ("RNT", "Malta Blue", "bleu", "MI", _CLIO09, "Brochure Renault « Clio 2009 » UK (copie publiée par manualmachine.com)", 2009),
+        ("RNL", "Nightwatch Blue", "bleu_fonce", "MI", _CLIO09, "Brochure Renault « Clio 2009 » UK (copie publiée par manualmachine.com)", 2009),
+    ]
+]

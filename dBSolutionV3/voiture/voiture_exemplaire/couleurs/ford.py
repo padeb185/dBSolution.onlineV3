@@ -119,3 +119,43 @@ def _construire():
 
 
 COULEURS = _construire()
+
+# --- Ford Royaume-Uni : « Customer Ordering Guide and Price List » (media.ford.com, copies tierces) et brochure 2005 ---
+_FF = {"U": "unie", "M": "metallisee", "N": "nacree", "S": "speciale"}
+_CMAX15 = [("Blazer Blue", "bleu", "U", ""), ("Frozen White", "blanc", "U", "En supplément."), ("Deep Impact Blue", "bleu_fonce", "M", ""),
+           ("Magnetic", "gris_anthracite", "M", ""), ("Guard", "vert_olive", "M", ""), ("Metalicious", "gris", "M", ""),
+           ("Moondust Silver", "argent", "M", ""), ("Panther Black", "noir", "M", ""), ("Ruby Red", "rouge_fonce", "S", "« Special » (métallisée spéciale).")]
+LISTES_UK = {
+    "smax_cd539": ([Cible("S-Max", "CD539", "1")], "https://media.ford.com/content/dam/fordmedia/Europe/gb/2015/03/All%20New%20S-MAX%20Effective%201st%20April%202015%20-%20Customer.pdf",
+                   "Customer Ordering Guide and Price List S-MAX UK, 1er avril 2015 (media.ford.com)", 2015, _CMAX15),
+    "galaxy_cd539": ([Cible("Galaxy", "CD539", "1")], "https://media.ford.com/content/dam/fordmedia/Europe/gb/2015/05/Galaxy2015Pricelist.pdf",
+                     "Customer Ordering Guide and Price List Galaxy UK, 1er mai 2015 (media.ford.com)", 2015, _CMAX15),
+    "mondeo_cd391": ([Cible("Mondeo", "CD391", "1")], "https://www.autoevolution.com/pdf/news_attachements/2015-ford-mondeo-available-in-britain-from-20795-full-brochure-87170.pdf",
+                     "Customer Ordering Guide and Price List Mondeo UK, 29 septembre 2014 (copie publiée par autoevolution.com)", 2014, [
+        ("Blazer Blue", "bleu", "U", ""), ("Frozen White", "blanc", "U", "En supplément."), ("Deep Impact Blue", "bleu_fonce", "M", ""),
+        ("Lunar Sky", "beige", "M", ""), ("Magnetic", "gris_anthracite", "M", ""), ("Tectonic Silver", "gris", "M", ""),
+        ("Moondust Silver", "argent", "M", ""), ("Panther Black", "noir", "M", ""),
+        ("Ruby Red", "rouge_fonce", "S", "« Special »."), ("White Platinum", "blanc_nacre", "S", "« Special »."),
+    ]),
+    "fiesta_mk6_2": ([Cible("Fiesta", "Mk6", "2")], "https://www.newtonnet.co.uk/fiesta/Fiesta%20Price%20List%20%28Sep%202013%29.pdf",
+                     "Customer Ordering Guide and Price List Fiesta UK, septembre 2013 (copie publiée par un concessionnaire, newtonnet.co.uk) ;"
+                     " disponibilité par série lue sur une grille mal alignée", 2013, [
+        ("Blazer Blue", "bleu", "U", "Studio et Style."), ("Race Red", "rouge", "U", ""), ("Frozen White", "blanc", "U", ""),
+        ("Copper Pulse", "marron", "M", "Zetec, Zetec S, Titanium et Titanium X."), ("Fashionista", "violet", "M", "Style, Zetec, Titanium et Titanium X."),
+        ("Hot Mustard", "jaune", "M", "Zetec, Zetec S, Titanium et Titanium X."), ("Midnight Sky", "bleu_fonce", "M", ""), ("Moondust Silver", "argent", "M", ""),
+        ("Deep Impact Blue", "bleu_fonce", "M", ""), ("Panther Black", "noir", "M", ""), ("Spirit Blue", "bleu", "M", "Fiesta ST seulement."),
+        ("Candy Blue", "bleu", "N", "Zetec, Zetec S, Titanium et Titanium X."), ("Hot Magenta", "rose", "N", ""),
+        ("Molten Orange", "orange", "N", "Fiesta ST seulement."),
+    ]),
+    "mondeo_cd132": ([Cible("Mondeo", "CD132", "1")], "https://issuu.com/mustaphamondeo/docs/ford_mondeo_2006",
+                     "Brochure Ford Mondeo UK MY2005.5, mai 2005 (copie publiée sur issuu.com)", 2005, [
+        ("Colorado Red", "rouge", "U", ""), ("Diamond White", "blanc", "U", ""), ("Deep Rosso Red", "rouge_fonce", "M", ""),
+        ("Honour Green", "vert_bouteille", "M", ""), ("Ink Blue", "bleu_fonce", "M", ""), ("Machine Silver", "argent", "M", ""),
+        ("Magnum Grey", "gris_anthracite", "M", ""), ("Octane Blue", "bleu", "M", ""), ("Panther Black", "noir", "M", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("Ford", "", nom, teinte, _FF[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} ; noms anglais, sans code.", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_UK.items() for nom, teinte, f, rem in lignes
+]

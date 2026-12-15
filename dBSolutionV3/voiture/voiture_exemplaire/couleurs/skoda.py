@@ -154,3 +154,34 @@ COULEURS = [
             remarques=f"{libelle} (Škoda Ireland). {'Couleur « Exclusive ». ' if f == 'E' else ''}{rem}".strip())
     for cle, (cibles, src, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Brochures et listes Škoda UK, copies publiées par xr793.com : code couleur Škoda (doublé) imprimé ---
+_FS = {"U": "unie", "M": "metallisee", "N": "nacree", "?": "non_precisee"}
+_NVRS = "Pas en vRS."
+LISTES_SK_UK = {
+    "octavia_1u_2": ([Cible("Octavia", "1U", "2")], "https://xr793.com/wp-content/uploads/2022/09/2004-Skoda-Octavia-UK.pdf",
+                     "Brochure Škoda Octavia UK, édition 09/03", 2003, [
+        ("F7F7", "Stone Grey Metallic", "gris", "M", _NVRS), ("M7M7", "Eucalyptus Metallic", "vert_clair", "M", _NVRS),
+        ("X9X9", "Admiral Blue Metallic", "bleu_fonce", "M", _NVRS + " Plus produite à partir de la semaine 46."),
+        ("9P9P", "Candy White", "blanc", "U", "Pas en vRS ni Laurin & Klement."),
+        ("7Q7Q", "Cayenne Metallic", "rouge_fonce", "M", _NVRS + " Plus produite à partir de la semaine 04/2004."),
+        ("8Q8Q", "Lemon Yellow", "jaune", "U", "vRS seulement."), ("6D6D", "Dynamic Blue", "bleu", "U", "Pas en vRS ni Laurin & Klement."),
+        ("D7D7", "Dark Blue Metallic", "bleu_fonce", "M", _NVRS), ("1B1B", "Diamond Silver Metallic", "argent", "M", ""),
+        ("1Z1Z", "Black Magic Pearl-effect", "noir", "N", ""), ("8T8T", "Corrida Red", "rouge", "U", "Pas en Laurin & Klement."),
+        ("U9U9", "Graphite Grey Metallic", "gris_anthracite", "M", _NVRS + " À partir de la semaine 32."), ("3Y3Y", "Nature Green Metallic", "vert", "M", _NVRS),
+    ]),
+    "superb_3t_1": ([Cible("Superb", "3T", "1")], "https://xr793.com/wp-content/uploads/2022/09/2010-Skoda-Superb-Specs-Prices-UK.pdf",
+                    "Spécifications et prix Škoda Superb UK, édition 01/10 ; une mention « Estate only » non rattachable à une teinte", 2010, [
+        ("7R7R", "Amazonian Green metallic", "vert_bouteille", "M", ""), ("9P9P", "Candy White", "blanc", "?", "Type non imprimé."),
+        ("Z5Z5", "Pacific Blue", "bleu_fonce", "?", "Type non imprimé."), ("4K4K", "Cappuccino metallic", "beige", "M", ""),
+        ("1Z1Z", "Black Magic pearl effect", "noir", "N", ""), ("6Q6Q", "Mocca metallic", "marron", "M", ""),
+        ("X7X7", "Rosso Brunello metallic", "rouge_fonce", "M", ""), ("8D8D", "Storm Blue metallic", "bleu_fonce", "M", ""),
+        ("2G2G", "Steel Grey metallic", "gris", "M", ""), ("8E8E", "Brilliant Silver metallic", "argent", "M", ""),
+        ("3X3X", "Amethyst Purple", "violet", "?", "Type non imprimé."),
+    ]),
+}
+COULEURS += [
+    Couleur("Skoda", code, nom, teinte, _FS[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (copie publiée par xr793.com) ; noms anglais.", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_SK_UK.items() for code, nom, teinte, f, rem in lignes
+]

@@ -186,3 +186,16 @@ COULEURS = [
             remarques=" ".join(x for x in (f"{libelle} (Suzuki Nederland).", rem) if x))
     for cle, (cibles, fichier, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, rem in lignes
 ]
+
+# --- Brochure Suzuki Swift Australie (réf. 99999-SWIFT-001, non datée ; classée 2006 par xr793.com qui en publie la copie) ---
+_SW_AU = "Brochure Suzuki Swift Australie, réf. 99999-SWIFT-001, non datée (copie publiée par xr793.com) ; finition d'après le nom, pas de code imprimé."
+COULEURS += [
+    Couleur("Suzuki", "", nom, teinte, fin, [Cible("Swift", "RS", "1")], "https://xr793.com/wp-content/uploads/2023/07/2006-Suzuki-Swift-AUS.pdf",
+            annees=(2005, None), remarques=_SW_AU)
+    for nom, teinte, fin in [
+        ("Bluish Black Metallic", "noir", "metallisee"), ("Pearl White", "blanc_nacre", "nacree"),
+        ("Silky Silver Metallic", "argent", "metallisee"), ("Pearl Red Metallic", "rouge", "nacree"),
+        ("Kashmir Blue Metallic", "bleu", "metallisee"), ("Garnet Orange Metallic", "orange", "metallisee"),
+        ("Lavender Metallic", "violet", "metallisee"), ("Azure Grey Metallic", "gris", "metallisee"),
+    ]
+]

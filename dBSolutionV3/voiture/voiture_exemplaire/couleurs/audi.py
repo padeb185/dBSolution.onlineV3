@@ -321,3 +321,380 @@ COULEURS = [
             remarques=" ".join(x for x in (f"{libelle} (Audi Suisse).", rem) if x))
     for cle, (marque, cibles, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, fin, rem in lignes
 ]
+
+# --- Guides de prix et d'équipement Audi UK (« Pricing and Specification Guide »), copies publiées par xr793.com ---
+# Code imprimé : code couleur Audi à deux caractères. Teintes « Audi exclusive » non reprises (au choix, sans liste fixe).
+XR_A = "https://xr793.com/wp-content/uploads/2022/10/{}"
+_XRA = " (Audi UK ; copie publiée par xr793.com)"
+_STD = "Teinte de série ; type non imprimé."
+LISTES_UK = {
+    "a4_b8_1": ("Audi", [Cible("A4", "B8", "1")], "2008-Audi-A4-UK.pdf", "Pricing and Specification Guide A4 Saloon/Avant, édition 4, juillet 2008 (MY2009)", 2008, [
+        ("A2", "Brilliant black", "noir", "?", _STD), ("C8", "Brilliant red", "rouge", "?", _STD), ("T9", "Ibis white", "blanc", "?", _STD),
+        ("Q9", "Aruba blue", "bleu", "N", ""), ("Q1", "Liquid blue", "bleu", "M", ""), ("X5", "Meteor grey", "gris_anthracite", "N", ""),
+        ("1R", "Lava grey", "gris_anthracite", "N", ""), ("L8", "Phantom black", "noir", "N", ""), ("P5", "Ice silver", "argent", "M", ""),
+        ("9C", "Garnet red", "rouge_fonce", "M", ""), ("9X", "Dakar beige", "beige", "M", ""),
+        ("9F", "Sphere blue", "bleu", "M", "S line seulement."), ("Q4", "Quartz grey", "gris", "M", "S line seulement."),
+        ("3W", "Deep green", "vert_bouteille", "N", "S line seulement."), ("8A", "Deep sea blue", "bleu_fonce", "N", "S line seulement."),
+        ("N9", "Misano red", "rouge", "N", "S line seulement."), ("U7", "Monza silver", "argent", "M", "S line seulement."),
+    ]),
+    "a4_b8_2": ("Audi", [Cible("A4", "B8", "2")], "2012-Audi-A4-A4-Allroad-S4-UK.pdf", "Pricing and Specification Guide A4, A4 allroad et S4, août 2012", 2012, [
+        ("T9", "Ibis white", "blanc", "U", ""), ("2Y", "Glacier white", "blanc", "M", ""), ("S9", "Scuba blue", "bleu", "M", "Pas sur S4."),
+        ("P5", "Ice silver", "argent", "M", ""), ("1R", "Lava grey", "gris_anthracite", "N", ""), ("Y7", "Dakota grey", "gris", "M", ""),
+        ("0C", "Monsoon grey", "gris", "M", ""), ("L8", "Phantom black", "noir", "N", ""), ("1G", "Volcano red", "rouge_fonce", "M", ""),
+        ("W1", "Moonlight blue", "bleu_fonce", "M", ""), ("4U", "Teak brown", "marron", "M", "Pas sur S4."),
+        ("A2", "Brilliant black", "noir", "U", ""), ("C8", "Brilliant red", "rouge", "?", "Pas sur A4 allroad ni S4 ; type non imprimé."),
+        ("0D", "Cuvée silver", "argent", "M", "Pas sur S4."), ("N9", "Misano red", "rouge", "N", "S line, Black Edition et S4."),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", "S line et Black Edition ; pas sur S4."),
+    ]),
+    "s4_b8": ("Audi S", [Cible("S4", "B8", "1")], "2012-Audi-A4-A4-Allroad-S4-UK.pdf", "Pricing and Specification Guide A4, A4 allroad et S4, août 2012", 2012, [
+        ("K0", "Estoril blue", "bleu", "S", "« Crystal effect » ; S4 seulement."),
+    ]),
+    "a4_b9_1": ("Audi", [Cible("A4", "B9", "1")], "2016-Audi-A4-UK.pdf", "Guide « The all-new Audi A4 », non daté (fin 2015 d'après le texte)", 2015, [
+        ("T9", "Ibis white", "blanc", "U", ""), ("W3", "Argus brown", "marron", "M", ""), ("A2", "Brilliant black", "noir", "U", ""),
+        ("Q6", "Gotland green", "vert", "M", ""), ("2Y", "Glacier white", "blanc", "M", ""), ("Y1", "Tango red", "rouge", "M", ""),
+        ("0D", "Cuvée silver", "argent", "M", ""), ("T7", "Matador red", "rouge_fonce", "M", ""), ("L5", "Floret silver", "argent", "M", ""),
+        ("S9", "Scuba blue", "bleu", "M", ""), ("H1", "Manhattan grey", "gris_anthracite", "M", ""), ("W1", "Moonlight blue", "bleu_fonce", "M", ""),
+        ("0C", "Monsoon grey", "gris", "M", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", "S line seulement."), ("0E", "Mythos black", "noir", "M", ""),
+    ]),
+    "a3_8p_1": ("Audi", [Cible("A3", "8P", "1")], "2006-Audi-A3-UK.pdf", "Pricing and Specification Guide A3 / A3 Sportback, édition 1, avril 2006 (MY2007)", 2006, [
+        ("A2", "Brilliant black", "noir", "?", _STD), ("C8", "Brilliant red", "rouge", "?", _STD),
+        ("9X", "Dakar beige", "beige", "?", _STD + " A3 Sportback seulement."), ("9N", "Toucan yellow", "jaune", "?", _STD),
+        ("C2", "Avus silver", "argent", "N", "S line seulement."), ("2S", "Akoya silver", "argent", "M", ""),
+        ("3W", "Deep green", "vert_bouteille", "N", ""), ("F5", "Dolphin grey", "gris", "M", ""), ("9C", "Garnet red", "rouge_fonce", "N", ""),
+        ("1R", "Lava grey", "gris_anthracite", "N", ""), ("Q1", "Liquid blue", "bleu", "M", ""), ("5B", "Silver", "argent", "M", ""),
+        ("2Y", "Mauritius blue", "bleu", "N", ""), ("P7", "Moro blue", "bleu_fonce", "N", ""), ("L8", "Phantom black", "noir", "N", ""),
+        ("N9", "Misano red", "rouge", "N", "S line seulement."),
+    ]),
+    "a3_8v_1": ("Audi", [Cible("A3", "8V", "1")], "2013-Audi-A3-S3-UK.pdf", "Pricing and Specification Guide A3 et nouvelle S3, août 2013", 2013, [
+        ("A2", "Brilliant black", "noir", "?", _STD), ("Y5", "Amalfi white", "blanc", "?", _STD), ("C8", "Brilliant red", "rouge", "?", _STD),
+        ("L8", "Phantom black", "noir", "N", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("2Y", "Glacier white", "blanc", "M", ""),
+        ("S9", "Scuba blue", "bleu", "M", ""), ("M5", "Beluga brown", "marron", "M", ""), ("3A", "Shiraz red", "rouge_fonce", "M", ""),
+        ("Y7", "Dakota grey", "gris", "M", ""), ("P5", "Ice silver", "argent", "M", ""), ("0C", "Monsoon grey", "gris", "M", ""),
+        ("N9", "Misano red", "rouge", "N", "Optionnelle et S line."),
+    ]),
+    "s3_8v": ("Audi S", [Cible("S3", "8V", "1")], "2013-Audi-A3-S3-UK.pdf", "Pricing and Specification Guide A3 et nouvelle S3, août 2013", 2013, [
+        ("A2", "Brilliant black", "noir", "?", _STD), ("Y5", "Amalfi white", "blanc", "?", _STD), ("C8", "Brilliant red", "rouge", "?", _STD),
+        ("L8", "Phantom black", "noir", "N", ""), ("2Y", "Glacier white", "blanc", "M", ""), ("M5", "Beluga brown", "marron", "M", ""),
+        ("P5", "Ice silver", "argent", "M", ""), ("0C", "Monsoon grey", "gris", "M", ""), ("N9", "Misano red", "rouge", "N", ""),
+        ("K0", "Estoril blue", "bleu", "S", "« Crystal effect » ; S3 seulement."), ("H8", "Panther black", "noir", "S", "« Crystal effect » ; S3 seulement."),
+    ]),
+}
+_FA = {"U": "unie", "M": "metallisee", "N": "nacree", "S": "speciale", "?": "non_precisee"}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK.items() for code, nom, teinte, f, rem in lignes
+]
+
+_SL = "S line seulement."
+LISTES_UK2 = {
+    "q7_4l_1": ("Audi", [Cible("Q7", "4L", "1")], "2007-Audi-Q7-UK.pdf", "Pricing and Specification Guide Q7, édition 5, février 2007", 2007, [
+        ("A1", "Night black", "noir", "?", "Teinte de série ; type non imprimé."), ("6L", "Bahia beige", "beige", "M", ""), ("5Q", "Condor grey", "gris", "M", ""),
+        ("8M", "Sycamore green", "vert", "M", ""), ("5B", "Silver", "argent", "M", ""), ("9C", "Garnet red", "rouge_fonce", "N", ""),
+        ("5F", "Cobalt blue", "bleu", "M", ""), ("Q4", "Quartz grey", "gris", "M", ""), ("1R", "Lava grey", "gris_anthracite", "N", ""),
+        ("L8", "Phantom black", "noir", "N", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", _SL), ("5W", "Mugello blue", "bleu", "N", _SL),
+    ]),
+    "q5_8r_1": ("Audi", [Cible("Q5", "8R", "1")], "2008-Audi-Q5-UK.pdf", "Pricing and Specification Guide Q5, édition 1, septembre 2008 (MY2009)", 2008, [
+        ("A2", "Brilliant black", "noir", "U", ""), ("T9", "Ibis white", "blanc", "U", ""), ("P5", "Ice silver", "argent", "M", ""),
+        ("9X", "Dakar beige", "beige", "M", ""), ("1J", "Tungsten grey", "gris", "M", ""), ("U7", "Monza silver", "argent", "M", _SL),
+        ("X5", "Meteor grey", "gris_anthracite", "N", ""), ("9C", "Garnet red", "rouge_fonce", "N", ""), ("1R", "Lava grey", "gris_anthracite", "N", ""),
+        ("L8", "Phantom black", "noir", "N", ""), ("Q4", "Quartz grey", "gris", "N", "Imprimée sous « pearl effect » (métallisée dans d'autres guides)."),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", _SL), ("X4", "Stratos blue", "bleu", "N", "Disponibilité imprimée ambiguë."),
+        ("8A", "Deep sea blue", "bleu_fonce", "N", "Disponibilité imprimée ambiguë."),
+    ]),
+    "a6_c7_1": ("Audi", [Cible("A6", "C7", "1")], "2011-Audi-A6-Jan-11-UK.pdf", "Pricing and Specification Guide nouvelle A6 Saloon, édition 1.0, janvier 2011", 2011, [
+        ("A2", "Brilliant black", "noir", "?", "Teinte de série ou S line ; type non imprimé."), ("T9", "Ibis white", "blanc", "?", "Teinte de série ou S line ; type non imprimé."),
+        ("Y7", "Dakota grey", "gris", "M", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("Q4", "Quartz grey", "gris", "M", ""),
+        ("W1", "Moonlight blue", "bleu_fonce", "M", ""), ("9C", "Garnet red", "rouge_fonce", "N", ""), ("P5", "Ice silver", "argent", "M", ""),
+        ("4N", "Oolong grey", "gris", "M", ""), ("4J", "Havanna black", "noir", "M", ""), ("L8", "Phantom black", "noir", "N", ""),
+        ("U0", "Aviator blue", "bleu", "M", ""),
+    ]),
+    "a6_c6_1": ("Audi", [Cible("A6", "C6", "1")], "2006-Audi-A6-Price-List-UK.pdf", "Liste de prix A6 Saloon/Avant, février 2006 (MY2006)", 2006, [
+        ("Y9B", "Brilliant Black", "noir", "?", "Teinte de série ; type non imprimé."), ("Y5K", "Brilliant Blue", "bleu", "?", "Teinte de série ; type non imprimé."),
+        ("Y5R", "Aero Blue", "bleu", "M", ""), ("Y7H", "Akoya Silver", "argent", "M", ""), ("Y7Q", "Atlas Grey", "gris", "M", ""),
+        ("Y1Q", "Dakar Beige", "beige", "M", ""), ("Z7Q", "Oyster Grey", "gris_clair", "M", ""), ("Y7W", "Silver", "argent", "M", ""),
+        ("Z7R", "Aurora Blue", "bleu", "N", ""), ("Z3G", "Canyon Red", "rouge_fonce", "N", ""), ("Z6E", "Deep Green", "vert_bouteille", "N", ""),
+        ("Z5D", "Night Blue", "bleu_fonce", "N", ""), ("Z9Y", "Phantom Black", "noir", "N", ""), ("Z5B", "Stratos Blue", "bleu", "N", ""),
+        ("Y7J", "Avus Silver", "argent", "N", _SL), ("N7S", "Daytona Grey", "gris_anthracite", "N", _SL), ("Z3M", "Misano Red", "rouge", "N", _SL),
+    ]),
+    "tt_8j_1": ("Audi", [Cible("TT", "8J", "1")], "2007-Audi-TT-UK.pdf", "Pricing and Specification Guide TT, édition 3, mai 2007 (MY2008)", 2007, [
+        ("A2", "Brilliant black", "noir", "?", "Type non imprimé."), ("T9", "Ibis white", "blanc", "?", "Type non imprimé."), ("C8", "Brilliant red", "rouge", "?", "Type non imprimé."),
+        ("P5", "Ice silver", "argent", "M", ""), ("F5", "Dolphin grey", "gris", "M", ""), ("8A", "Deep Sea blue", "bleu_fonce", "N", ""),
+        ("9X", "Dakar beige", "beige", "M", ""), ("5Q", "Condor grey", "gris", "M", ""), ("9C", "Garnet red", "rouge_fonce", "N", ""),
+        ("2Y", "Mauritius blue", "bleu", "N", ""), ("L8", "Phantom black", "noir", "N", ""), ("M7", "Petrol blue", "bleu_fonce", "N", ""),
+        ("9T", "Sahara silver", "argent", "M", ""),
+    ]),
+    "tt_8n": ("Audi", [Cible("TT", "8N", "1")], "2004-Audi-TT-Price-List-UK.pdf", "Liste de prix TT Coupé/Roadster, édition 5, juin 2004", 2004, [
+        ("", "Brilliant Black", "noir", "U", ""), ("", "Brilliant Red", "rouge", "U", ""), ("", "Deep Green", "vert_bouteille", "N", ""),
+        ("", "Dolomite Grey", "gris", "N", ""), ("", "Ebony Black", "noir", "N", ""), ("", "Glacier Blue", "bleu_clair", "N", ""),
+        ("", "Mauritius Blue", "bleu", "N", ""), ("", "Moro Blue", "bleu_fonce", "N", ""), ("", "Silver", "argent", "M", ""),
+        ("", "Avus Silver", "argent", "M", "Pas sur Roadster 150 PS au tarif normal."), ("", "Misano Red", "rouge", "N", "Pas sur Roadster 150 PS au tarif normal."),
+    ]),
+}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK2.items() for code, nom, teinte, f, rem in lignes
+]
+
+_TNI = "Type non imprimé."
+_NS5 = "Pas sur S5."
+LISTES_UK3 = {
+    "a5_8t_1": ("Audi", [Cible("A5", "8T", "1")], "2008-Audi-A5-S5-UK.pdf", "Pricing and Specification Guide A5 et S5, édition 5, juillet 2008 (MY2009)", 2008, [
+        ("A2", "Brilliant black", "noir", "?", _TNI), ("C8", "Brilliant red", "rouge", "?", _TNI), ("T9", "Ibis white", "blanc", "?", _TNI),
+        ("L8", "Phantom black", "noir", "N", ""), ("9T", "Sahara silver", "argent", "M", _NS5), ("9C", "Garnet red", "rouge_fonce", "M", ""),
+        ("P5", "Ice silver", "argent", "M", ""), ("Q4", "Quartz grey", "gris", "M", ""), ("X5", "Meteor grey", "gris_anthracite", "N", ""),
+        ("8A", "Deep Sea blue", "bleu_fonce", "N", ""), ("Q9", "Aruba blue", "bleu", "N", _NS5), ("3W", "Deep green", "vert_bouteille", "N", _NS5),
+        ("T6", "Topaz blue", "bleu", "N", _NS5),
+    ]),
+    "s5_8t_1": ("Audi S", [Cible("S5", "8T", "1")], "2008-Audi-A5-S5-UK.pdf", "Pricing and Specification Guide A5 et S5, édition 5, juillet 2008 (MY2009)", 2008, [
+        ("A2", "Brilliant black", "noir", "?", _TNI), ("C8", "Brilliant red", "rouge", "?", _TNI), ("T9", "Ibis white", "blanc", "?", _TNI),
+        ("L8", "Phantom black", "noir", "N", ""), ("9C", "Garnet red", "rouge_fonce", "M", ""), ("P5", "Ice silver", "argent", "M", ""),
+        ("Q4", "Quartz grey", "gris", "M", ""), ("X5", "Meteor grey", "gris_anthracite", "N", ""), ("8A", "Deep Sea blue", "bleu_fonce", "N", ""),
+        ("5N", "Sprint blue", "bleu", "N", "S5 seulement."),
+    ]),
+    "s5_8t_1b": ("Audi S", [Cible("S5", "8T", "1")], "2011-Audi-A5-S5-UK.pdf", "Pricing and Specification Guide A5 et S5 Coupé, édition 6.0, octobre 2011", 2011, [
+        ("1G", "Volcano red", "rouge_fonce", "M", "Teinte S5 Coupé (phase restylée)."),
+        ("T0", "Prism silver", "argent", "S", "« Crystal effect » ; teinte S5 Coupé (phase restylée)."),
+    ]),
+    "a5_8t_2": ("Audi", [Cible("A5", "8T", "2")], "2011-Audi-A5-S5-UK.pdf", "Pricing and Specification Guide A5 et S5 Coupé, édition 6.0, octobre 2011", 2011, [
+        ("A2", "Brilliant black", "noir", "?", _TNI), ("T9", "Ibis white", "blanc", "?", _TNI), ("C8", "Brilliant red", "rouge", "?", _TNI + " " + _NS5),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", _NS5), ("P5", "Ice silver", "argent", "M", ""), ("4U", "Teak brown", "marron", "M", _NS5),
+        ("1R", "Lava Grey", "gris_anthracite", "N", ""), ("L8", "Phantom black", "noir", "N", ""), ("N9", "Misano red", "rouge", "N", _NS5),
+        ("3A", "Shiraz red", "rouge_fonce", "M", _NS5), ("0D", "Cuvée silver", "argent", "M", _NS5),
+        ("2Y", "Glacier white", "blanc", "M", "Peut-être S line seulement (mise en page ambiguë)."),
+        ("W1", "Moonlight blue", "bleu_fonce", "M", "Peut-être S line seulement (mise en page ambiguë)."),
+        ("S9", "Scuba blue", "bleu", "M", _NS5 + " Peut-être S line seulement (mise en page ambiguë)."),
+        ("0C", "Monsoon grey", "gris", "M", "Peut-être S line seulement (mise en page ambiguë)."),
+    ]),
+    "r8_42_1": ("Audi", [Cible("R8", "42", "1")], "2008-Audi-R8-UK.pdf", "Pricing and Specification Guide R8, édition 3, août 2008 (MY2009) ; codes non imprimés", 2008, [
+        ("", "Ibis white", "blanc", "?", _TNI + " Sideblade Ice silver."), ("", "Brilliant red", "rouge", "?", _TNI + " Sideblade Brilliant red."),
+        ("", "Ice silver", "argent", "M", "Sideblade Apollo silver."), ("", "Jet blue", "bleu", "M", "Sideblade Ice silver."),
+        ("", "Phantom black", "noir", "N", "Sideblade Lava grey."), ("", "Monterey green", "vert", "N", "Sideblade Deep green."),
+        ("", "Daytona grey", "gris_anthracite", "N", "Sideblade Quartz grey."), ("", "Mugello blue", "bleu", "N", "Sideblade Night blue."),
+    ]),
+    "a8_d3": ("Audi", [Cible("A8", "D3", "1")], "2006-Audi-A8-Price-List-UK.pdf", "Liste de prix A8 et A8 L, édition 6, janvier 2006 (MY2006) ; codes non imprimés", 2006, [
+        ("", "Brilliant Black", "noir", "?", _TNI), ("", "Akoya Silver", "argent", "M", ""), ("", "Oyster Grey", "gris_clair", "M", ""),
+        ("", "Quartz Grey", "gris", "M", ""), ("", "Silver", "argent", "M", ""), ("", "Aqua Blue", "bleu", "N", ""),
+        ("", "Aurora Blue", "bleu", "N", ""), ("", "Deep Green", "vert_bouteille", "N", ""), ("", "Night Blue", "bleu_fonce", "N", ""),
+        ("", "Pearl Beige", "beige", "N", ""), ("", "Phantom Black", "noir", "N", ""),
+    ]),
+    "a8_d4_1": ("Audi", [Cible("A8", "D4", "1")], "2012-Audi-A8-UK.pdf", "Pricing and Specification Guide A8 et S8, édition 7.1, juin 2012 (MY2013)", 2012, [
+        ("A2", "Brilliant black", "noir", "?", _TNI), ("T9", "Ibis white", "blanc", "?", _TNI), ("Q4", "Quartz grey", "gris", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("4N", "Oolong grey", "gris", "M", ""), ("T2", "Impala beige", "beige", "N", ""),
+        ("3G", "Emerald black", "noir", "M", ""), ("2Y", "Glacier white", "blanc", "M", ""), ("L8", "Phantom black", "noir", "N", ""),
+        ("P5", "Ice silver", "argent", "M", ""), ("4J", "Havanna black", "noir", "M", ""), ("7X", "Night blue", "bleu_fonce", "N", ""),
+    ]),
+    "s8_d4": ("Audi S", [Cible("S8", "D4", "1")], "2012-Audi-A8-UK.pdf", "Pricing and Specification Guide A8 et S8, édition 7.1, juin 2012 (MY2013)", 2012, [
+        ("T0", "Prism silver", "argent", "S", "« Crystal effect » ; teinte S8."),
+    ]),
+    "q3_8u_1": ("Audi", [Cible("Q3", "8U", "1")], "2014-Audi-Q3-UK.pdf", "Pricing and Specification Guide Q3, édition 6.1, juin 2014", 2014, [
+        ("A2", "Brilliant black", "noir", "U", "Type non imprimé (non métallisée)."), ("B4", "Shell white", "blanc", "U", "Type non imprimé (non métallisée)."),
+        ("L5", "Floret silver", "argent", "M", ""), ("L7", "Platinum beige", "beige", "M", ""), ("S3", "Tundra brown", "marron", "M", ""),
+        ("0E", "Mythos black", "noir", "M", ""), ("5F", "Cobalt blue", "bleu", "M", ""),
+        ("N9", "Misano red", "rouge", "N", "Seulement avec peinture intégrale VJ1 (supplément sur SE)."), ("J0", "Samoa orange", "orange", "M", ""),
+        ("0C", "Monsoon grey", "gris", "M", "Probablement seulement avec peinture intégrale VJ1 sur SE."), ("2Y", "Glacier white", "blanc", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", "S line (mise en page peu claire)."),
+    ]),
+}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK3.items() for code, nom, teinte, f, rem in lignes
+]
+
+_NS3, _NSQ5 = "Pas sur S3.", "Pas sur SQ5."
+_BE = "Fait partie de la gamme réduite Black Edition."
+_A3_09 = [
+    ("T9", "Ibis white", "blanc", "?", _TNI + " " + _BE, True), ("9X", "Dakar beige", "beige", "M", "Sportback seulement. " + _NS3, False),
+    ("A2", "Brilliant black", "noir", "?", _TNI + " " + _BE, True), ("C8", "Brilliant red", "rouge", "?", _TNI, True),
+    ("X5", "Meteor grey", "gris_anthracite", "M", "", True), ("P5", "Ice silver", "argent", "M", "", True), ("5Q", "Condor grey", "gris", "M", "", True),
+    ("5G", "Glass blue", "bleu", "N", _NS3, False), ("1R", "Lava grey", "gris_anthracite", "N", _NS3, False),
+    ("9F", "Sphere blue", "bleu", "M", _NS3, False), ("Q9", "Aruba blue", "bleu", "N", _NS3, False),
+    ("N9", "Misano red", "rouge", "N", "S line seulement. " + _NS3 + " " + _BE, False), ("3W", "Deep green", "vert_bouteille", "N", _NS3, False),
+    ("1T", "Imola yellow", "jaune", "?", _TNI, True), ("9C", "Garnet red", "rouge_fonce", "N", _NS3, False),
+    ("8A", "Deep sea blue", "bleu_fonce", "N", "", True), ("L8", "Phantom black", "noir", "N", _BE, True),
+    ("3F", "Solar orange", "orange", "?", _TNI, True), ("U7", "Monza silver", "argent", "M", "S line seulement. " + _NS3 + " " + _BE, False),
+]
+_Q5_13 = [
+    ("A2", "Brilliant black", "noir", "?", _TNI, True), ("T9", "Ibis white", "blanc", "?", _TNI, True), ("P5", "Ice silver", "argent", "M", "", True),
+    ("L8", "Phantom black", "noir", "N", "", True), ("6Y", "Daytona grey", "gris_anthracite", "N", _NSQ5, False),
+    ("1R", "Lava grey", "gris_anthracite", "N", "", True), ("4U", "Teak brown", "marron", "M", _NSQ5, False),
+    ("2Y", "Glacier white", "blanc", "M", "", True), ("W1", "Moonlight blue", "bleu_fonce", "M", "", True),
+    ("0D", "Cuvée silver", "argent", "M", _NSQ5, False), ("0C", "Monsoon grey", "gris", "M", "", True), ("S9", "Scuba blue", "bleu", "M", _NSQ5, False),
+    ("1G", "Volcano red", "rouge_fonce", "M", "", True), ("G4", "Maya brown", "marron", "M", _NSQ5, False),
+    ("K0", "Estoril blue", "bleu", "S", "« Crystal effect ».", True), ("H8", "Panther black", "noir", "S", "« Crystal effect ».", True),
+]
+LISTES_UK4 = {
+    "tt_8s_1": ("Audi", [Cible("TT", "8S", "1")], "2014-Audi-TT-UK.pdf", "Pricing and Specification Guide nouvelle TT Coupé, édition 0.1, août 2014 (MY2015)", 2014, [
+        ("A2", "Brilliant black", "noir", "?", _TNI), ("T9", "Ibis white", "blanc", "?", _TNI), ("Y1", "Tango red", "rouge", "M", ""),
+        ("2Y", "Glacier white", "blanc", "M", ""), ("0C", "Monsoon grey", "gris", "M", ""), ("G3", "Nano grey", "gris", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", "Associée à la finition S line."), ("0E", "Mythos black", "noir", "M", ""),
+        ("L5", "Floret silver", "argent", "M", ""), ("S9", "Scuba blue", "bleu", "M", ""),
+    ]),
+    "q7_4m_1": ("Audi", [Cible("Q7", "4M", "1")], "2016-Audi-Q7-UK.pdf", "Pricing and Specification Guide nouvelle Q7, édition 2.0, janvier 2016", 2016, [
+        ("A1", "Night black", "noir", "?", _TNI), ("0Q", "Pure white", "blanc", "?", _TNI), ("W3", "Argus brown", "marron", "M", ""),
+        ("2Y", "Glacier white", "blanc", "M", ""), ("C7", "Ink blue", "bleu_fonce", "M", ""), ("2T", "Orca black", "noir", "M", ""),
+        ("9Q", "Graphite grey", "gris_anthracite", "M", ""), ("N3", "Diamond beige", "beige", "M", ""), ("L5", "Floret silver", "argent", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", "Optionnelle / S line."), ("E9", "Sepang blue", "bleu", "N", "Optionnelle / S line."),
+    ]),
+    "a3_8p_2": ("Audi", [Cible("A3", "8P", "2")], "2009-Audi-A3-S3-UK.pdf", "Pricing and Specification Guide A3 et S3, édition 3.1, avril 2009 (MY2010)", 2009,
+                [l[:5] for l in _A3_09]),
+    "s3_8p": ("Audi S", [Cible("S3", "8P", "1")], "2009-Audi-A3-S3-UK.pdf", "Pricing and Specification Guide A3 et S3, édition 3.1, avril 2009 (MY2010)", 2009,
+              [l[:5] for l in _A3_09 if l[5]] + [("5N", "Sprint blue", "bleu", "N", "Code imprimé sans nom dans la rubrique S3 ; nom imprimé sans code ailleurs.")]),
+    "q5_8r_2": ("Audi", [Cible("Q5", "8R", "2")], "2013-Audi-Q5-SQ5-UK.pdf", "Pricing and Specification Guide Q5 et nouveau SQ5, édition 4.0, mai 2013 (MY2014)", 2013,
+                [l[:5] for l in _Q5_13]),
+    "sq5_8r": ("Audi S", [Cible("SQ5", "8R", "1")], "2013-Audi-Q5-SQ5-UK.pdf", "Pricing and Specification Guide Q5 et nouveau SQ5, édition 4.0, mai 2013 (MY2014)", 2013,
+               [l[:5] for l in _Q5_13 if l[5]]),
+    "tt_rs_8j": ("Audi RS", [Cible("TT RS", "8J", "1")], "2012-Audi-TT-RS-UK.pdf", "Pricing and Specification Guide TT RS, édition 7.0, juin 2012 (MY2013)", 2012, [
+        ("T9", "Ibis white", "blanc", "?", "Teinte de série ; type non imprimé."), ("M1", "Suzuka grey", "gris", "M", ""), ("E9", "Sepang blue", "bleu", "M", ""),
+        ("N9", "Misano red", "rouge", "N", ""), ("H8", "Panther black", "noir", "S", "« Crystal effect »."), ("6Y", "Daytona grey", "gris_anthracite", "N", ""),
+        ("L8", "Phantom black", "noir", "N", ""), ("U7", "Monza silver", "argent", "M", ""),
+    ]),
+}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK4.items() for code, nom, teinte, f, rem in lignes
+]
+
+_NCOD = " ; codes non imprimés"
+_DISP = "Disponibilité par modèle illisible dans le document."
+LISTES_UK5 = {
+    "a1_8x_1": ("Audi", [Cible("A1", "8X", "1")], "2010-Audi-A1-UK.pdf", "Pricing and Specification Guide A1, juin 2010 (MY2011)", 2010, [
+        ("Y5", "Amalfi white", "blanc", "U", "« Gloss »."), ("A2", "Brilliant black", "noir", "U", "« Gloss »."), ("3A", "Shiraz red", "rouge_fonce", "M", ""),
+        ("L8", "Phantom black", "noir", "N", ""), ("S9", "Scuba blue", "bleu", "M", ""), ("9F", "Sphere blue", "bleu", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", "S line seulement."), ("U4", "Cumulus blue", "bleu_clair", "U", "« Gloss » ; en supplément."),
+        ("N9", "Misano red", "rouge", "N", ""), ("P5", "Ice silver", "argent", "M", ""), ("4U", "Teak brown", "marron", "M", ""),
+    ]),
+    "a7_4g_1": ("Audi", [Cible("A7", "4G", "1")], "2011-Audi-A7-Sportback-UK.pdf", "Pricing and Specification Guide A7 Sportback, édition 3.0, mai 2011 (MY2012)", 2011, [
+        ("A2", "Brilliant black", "noir", "?", _TNI), ("T9", "Ibis white", "blanc", "?", _TNI), ("6Y", "Daytona grey", "gris_anthracite", "N", ""),
+        ("P5", "Ice silver", "argent", "M", ""), ("4N", "Oolong grey", "gris", "M", ""), ("L8", "Phantom black", "noir", "N", ""),
+        ("T2", "Impala beige", "beige", "N", ""), ("9C", "Garnet red", "rouge_fonce", "N", ""),
+        ("Y7", "Dakota grey", "gris", "M", "Rubrique S line (mise en page peu claire)."), ("Q4", "Quartz grey", "gris", "M", "Rubrique S line (mise en page peu claire)."),
+        ("4J", "Havanna black", "noir", "M", "Rubrique S line (mise en page peu claire)."), ("W1", "Moonlight blue", "bleu_fonce", "M", ""),
+        ("2Y", "Glacier white", "blanc", "M", ""),
+    ]),
+    "a4_b6": ("Audi", [Cible("A4", "B6", "1")], "2004-Audi-A4-Price-List-UK.pdf", "Liste de prix A4 Saloon/Avant, édition 4, avril 2004" + _NCOD, 2004, [
+        ("", "Arctic White", "blanc", "?", _TNI + " Pas sur S4."), ("", "Brilliant Black", "noir", "?", _TNI), ("", "Brilliant Blue", "bleu", "?", _TNI + " Pas sur 1.8T S line ni S4."),
+        ("", "Brilliant Red", "rouge", "?", _TNI), ("", "Akoya Silver", "argent", "M", _DISP), ("", "Atlas Grey", "gris", "M", _DISP),
+        ("", "Canvas Beige", "beige", "M", _DISP), ("", "Crystal Blue", "bleu_clair", "M", _DISP), ("", "Dolphin Grey", "gris", "M", _DISP),
+        ("", "Imola Yellow", "jaune", "M", _DISP + " Imprimée sous « metallic »."), ("", "Nogaro Blue", "bleu", "M", _DISP), ("", "Silver", "argent", "M", _DISP),
+        ("", "Avus Silver", "argent", "N", _DISP), ("", "Cherry Red", "rouge_fonce", "N", _DISP), ("", "Ebony Black", "noir", "N", _DISP),
+        ("", "Goodwood Green", "vert_bouteille", "N", _DISP), ("", "Deep Green", "vert_bouteille", "N", _DISP), ("", "Mauritius Blue", "bleu", "N", _DISP),
+        ("", "Misano Red", "rouge", "N", _DISP), ("", "Moro Blue", "bleu_fonce", "N", _DISP),
+    ]),
+    "a4_b7": ("Audi", [Cible("A4", "B7", "1")], "2006-Audi-A4-Price-List-UK.pdf", "Liste de prix A4 et S4 Saloon/Avant, février 2006 (MY2006)" + _NCOD, 2006, [
+        ("", "Brilliant Black", "noir", "?", _TNI), ("", "Brilliant Blue", "bleu", "?", _TNI), ("", "Brilliant Red", "rouge", "?", _TNI),
+        ("", "Avus Silver", "argent", "N", _DISP), ("", "Akoya Silver", "argent", "N", _DISP + " Imprimée « pearl effect »."), ("", "Dakar Beige", "beige", "M", _DISP),
+        ("", "Deep Green", "vert_bouteille", "N", _DISP), ("", "Dolphin Grey", "gris", "M", _DISP), ("", "Garnet Red", "rouge_fonce", "N", _DISP),
+        ("", "Imola Yellow", "jaune", "?", _DISP + " " + _TNI), ("", "Liquid Blue", "bleu", "M", _DISP), ("", "Silver", "argent", "M", _DISP),
+        ("", "Mauritius Blue", "bleu", "N", _DISP), ("", "Misano Red", "rouge", "N", _DISP), ("", "Moro Blue", "bleu_fonce", "N", _DISP),
+        ("", "Phantom Black", "noir", "N", _DISP), ("", "Quartz Grey", "gris", "M", _DISP), ("", "Sprint Blue", "bleu", "N", _DISP),
+    ]),
+    "a2_8z": ("Audi", [Cible("A2", "8Z", "1")], "2005-Audi-A2-Price-List-UK.pdf", "Liste de prix A2, édition 2, mars 2005" + _NCOD, 2005, [
+        ("", "Arctic White", "blanc", "?", _TNI), ("", "Brilliant Black", "noir", "?", _TNI), ("", "Brilliant Blue", "bleu", "?", _TNI), ("", "Brilliant Red", "rouge", "?", _TNI),
+        ("", "Akoya Silver", "argent", "M", ""), ("", "Cobalt Blue", "bleu", "M", ""), ("", "Crystal Blue", "bleu_clair", "M", ""), ("", "Dolphin Grey", "gris", "M", ""),
+        ("", "Silver", "argent", "M", ""), ("", "Cherry Red", "rouge_fonce", "N", ""), ("", "Deep Green", "vert_bouteille", "N", ""),
+        ("", "Ebony Black", "noir", "N", ""), ("", "Mauritius Blue", "bleu", "N", ""),
+        ("", "Imola Yellow", "jaune", "?", "Teinte « Colour Storm » (série spéciale) ; " + _TNI), ("", "Misano Red", "rouge", "N", "Teinte « Colour Storm » (série spéciale)."),
+        ("", "Sprint Blue", "bleu", "N", "Teinte « Colour Storm » (série spéciale)."),
+    ]),
+    "rs4_b7": ("Audi RS", [Cible("RS4", "B7", "1")], "2007-Audi-RS-4-UK.pdf", "Pricing and Specification Guide RS 4, édition 6, mars 2007", 2007, [
+        ("1T", "Imola yellow", "jaune", "?", "N° de peinture Y1C ; " + _TNI + " Cabriolet : capote noire seulement."),
+        ("5B", "Silver", "argent", "M", "N° de peinture Y7W."), ("5W", "Mugello blue", "bleu", "N", "N° de peinture Z5E."),
+        ("5N", "Sprint blue", "bleu", "N", "N° de peinture Z5F ; Cabriolet : capote noire ou bleue."),
+        ("L8", "Phantom black", "noir", "N", "N° de peinture Z9Y ; Cabriolet : capote noire ou rouge."),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", "N° de peinture Z7S ; Cabriolet : capote noire ou rouge."),
+        ("3W", "Deep green", "vert_bouteille", "N", "N° de peinture Z6E ; Cabriolet : capote noire ou rouge."),
+        ("C2", "Avus silver", "argent", "N", "N° de peinture Y7J."), ("N9", "Misano red", "rouge", "N", "N° de peinture Z3M ; Cabriolet : capote noire seulement."),
+    ]),
+}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK5.items() for code, nom, teinte, f, rem in lignes
+]
+
+_FA["X"] = "mate"
+_CRY = "« Crystal effect »."
+_MAT = "Mate ; délai de livraison allongé."
+_NS7, _NS1 = "Pas sur S7.", "Pas sur S1."
+_A1_15 = [
+    ("B4", "Shell white", "blanc", "U", "« Gloss ». " + _NS1, "A"), ("A2", "Brilliant black", "noir", "U", "« Gloss ».", "AS"),
+    ("3A", "Shiraz red", "rouge_fonce", "M", _NS1, "A"), ("S9", "Scuba blue", "bleu", "M", "", "AS"),
+    ("6Y", "Daytona grey", "gris_anthracite", "N", "S line et S1 seulement.", "AS"), ("0E", "Mythos black", "noir", "M", "", "AS"),
+    ("N9", "Misano red", "rouge", "N", "", "AS"), ("D2", "Utopia blue", "bleu", "M", _NS1, "A"), ("2Y", "Glacier white", "blanc", "M", "", "AS"),
+    ("L5", "Floret silver", "argent", "M", "", "AS"), ("G3", "Nano grey", "gris", "M", "", "AS"),
+    ("E9", "Sepang blue", "bleu", "N", "S1 seulement.", "S"), ("L1", "Vegas yellow", "jaune", "U", "« Gloss » ; S1 seulement.", "S"),
+]
+_A7_13 = [
+    ("A2", "Brilliant black", "noir", "?", _TNI, True), ("T9", "Ibis white", "blanc", "?", _TNI, True), ("P5", "Ice silver", "argent", "M", "", True),
+    ("Y7", "Dakota grey", "gris", "M", _NS7, False), ("4N", "Oolong grey", "gris", "M", "", True), ("L8", "Phantom black", "noir", "N", "", True),
+    ("T2", "Impala beige", "beige", "N", _NS7, False), ("Q4", "Quartz grey", "gris", "M", "", True), ("4J", "Havanna black", "noir", "M", "", True),
+    ("9C", "Garnet red", "rouge_fonce", "N", _NS7, False), ("W1", "Moonlight blue", "bleu_fonce", "M", "", True), ("2Y", "Glacier white", "blanc", "M", "", True),
+    ("3W", "Deep green", "vert_bouteille", "N", _NS7, False), ("6Y", "Daytona grey", "gris_anthracite", "N", _NS7, False),
+]
+LISTES_UK6 = {
+    "rs4_b8": ("Audi RS", [Cible("RS4", "B8", "1")], "2012-Audi-RS4-Avant-UK.pdf", "Pricing and Specification Guide RS 4 Avant, édition 1.0, juin 2012 (MY2013)", 2012, [
+        ("T9", "Ibis white", "blanc", "?", "Teinte de série ; " + _TNI), ("H8", "Panther black", "noir", "S", _CRY), ("T0", "Prism silver", "argent", "S", _CRY),
+        ("M1", "Suzuka grey", "gris", "M", ""), ("L8", "Phantom black", "noir", "N", ""), ("N9", "Misano red", "rouge", "N", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("E9", "Sepang blue", "bleu", "N", ""),
+    ]),
+    "rs6_c7": ("Audi RS", [Cible("RS6", "C7", "1")], "2014-Audi-RS6-Avant-UK.pdf", "Pricing and Specification Guide RS 6 Avant, édition 3.2, juin 2014", 2014, [
+        ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("N9", "Misano red", "rouge", "N", ""), ("T0", "Prism silver", "argent", "S", _CRY),
+        ("I6", "Daytona grey matt", "gris_anthracite", "X", _MAT), ("L8", "Phantom black", "noir", "N", ""),
+        ("T3", "Nardo grey", "gris", "?", _TNI), ("H8", "Panther black", "noir", "S", _CRY),
+    ]),
+    "rs7_4g": ("Audi RS", [Cible("RS7", "4G", "1")], "2013-Audi-RS7-Sportback-UK.pdf", "Pricing and Specification Guide RS 7 Sportback, édition 0.1, août 2013 (MY2014)", 2013, [
+        ("M1", "Suzuka grey", "gris", "M", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("N9", "Misano red", "rouge", "N", ""),
+        ("T0", "Prism silver", "argent", "S", _CRY), ("L8", "Phantom black", "noir", "N", ""), ("T9", "Ibis white", "blanc", "?", _TNI),
+        ("T3", "Nardo grey", "gris", "?", _TNI), ("H8", "Panther black", "noir", "S", _CRY), ("K0", "Estoril blue", "bleu", "S", _CRY),
+        ("I6", "Daytona grey matt", "gris_anthracite", "X", _MAT),
+    ]),
+    "rsq3_8u": ("Audi RS", [Cible("RS Q3", "8U", "1")], "2015-Audi-RS-Q3-UK.pdf", "Pricing and Specification Guide RS Q3, édition 0.1, janvier 2015", 2015, [
+        ("B4", "Shell white", "blanc", "U", "Teinte de série."), ("E9", "Sepang blue", "bleu", "N", ""), ("F7", "Hainan blue", "bleu", "M", ""),
+        ("2Y", "Glacier white", "blanc", "M", ""), ("N9", "Misano red", "rouge", "N", ""), ("L5", "Floret silver", "argent", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("0E", "Mythos black", "noir", "M", ""),
+    ]),
+    "s7_4g": ("Audi S", [Cible("S7", "4G", "1")], "2013-Audi-A7-S7-Sportback-UK.pdf", "Pricing and Specification Guide A7 et S7 Sportback, édition 2.0, mai 2013 (MY2014)", 2013,
+              [l[:5] for l in _A7_13 if l[5]]),
+    "a1_8x_2": ("Audi", [Cible("A1", "8X", "2")], "2015-Audi-A1-S1-UK.pdf", "Pricing and Specification Guide A1 et S1, édition 2.0, avril 2015 (MY2016)", 2015,
+                [l[:5] for l in _A1_15 if "A" in l[5]]),
+    "s1_8x_2": ("Audi S", [Cible("S1", "8X", "2")], "2015-Audi-A1-S1-UK.pdf", "Pricing and Specification Guide A1 et S1, édition 2.0, avril 2015 (MY2016)", 2015,
+                [l[:5] for l in _A1_15 if "S" in l[5]]),
+}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK6.items() for code, nom, teinte, f, rem in lignes
+]
+
+LISTES_UK7 = {
+    "rs5_8t": ("Audi RS", [Cible("RS5", "8T", "1")], "2010-Audi-RS5-Coupe-UK.pdf", "Pricing and Specification Guide RS 5, édition 1.0, juin 2010 (MY2011)", 2010, [
+        ("T9", "Ibis white", "blanc", "?", "Teinte de série ; " + _TNI), ("M1", "Suzuka grey", "gris", "M", ""), ("U7", "Monza silver", "argent", "M", ""),
+        ("L8", "Phantom black", "noir", "N", ""), ("N9", "Misano red", "rouge", "N", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", ""),
+        ("E9", "Sepang blue", "bleu", "N", ""), ("H8", "Panther black", "noir", "S", _CRY),
+    ]),
+    "rs6_c6": ("Audi RS", [Cible("RS6", "C6", "1")], "2009-Audi-RS-6-Dec-09-UK.pdf", "Pricing and Specification Guide RS 6, décembre 2009", 2009, [
+        ("U7", "Monza silver", "argent", "M", ""), ("E9", "Sepang blue", "bleu", "N", ""), ("3R", "Monterey green", "vert", "N", ""),
+        ("L8", "Phantom black", "noir", "N", ""), ("N9", "Misano red", "rouge", "N", ""), ("6Y", "Daytona grey", "gris_anthracite", "N", ""),
+        ("5W", "Mugello blue", "bleu", "N", ""),
+    ]),
+}
+COULEURS += [
+    Couleur(marque, code, nom, teinte, _FA[f], cibles, XR_A.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle}{_XRA}.", rem) if x))
+    for cle, (marque, cibles, fichier, libelle, annee, lignes) in LISTES_UK7.items() for code, nom, teinte, f, rem in lignes
+]
+
+COULEURS += [
+    Couleur("Audi RS", code, nom, teinte, _FA[f], [Cible("RS3", "8V", "1")], XR_A.format("2016-Audi-RS-3-Sportback-UK.pdf"), annees=(2016, None),
+            remarques=" ".join(x for x in ("Pricing and Specification Guide RS 3 Sportback, édition 2.0, janvier 2016" + _XRA + ".", rem) if x))
+    for code, nom, teinte, f, rem in [
+        ("T3", "Nardo grey", "gris", "?", "Teinte de série ; " + _TNI), ("0E", "Mythos black", "noir", "M", "Pas avec les coques de rétroviseur noir brillant (6FJ)."),
+        ("Y6", "Catalunya red", "rouge", "M", ""), ("2Y", "Glacier white", "blanc", "M", ""), ("L5", "Floret silver", "argent", "M", ""),
+        ("6Y", "Daytona grey", "gris_anthracite", "N", ""), ("E9", "Sepang blue", "bleu", "N", ""),
+        ("H8", "Panther black", "noir", "S", _CRY + " Pas avec les coques de rétroviseur noir brillant (6FJ)."),
+    ]
+]

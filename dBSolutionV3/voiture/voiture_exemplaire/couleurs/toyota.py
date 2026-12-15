@@ -189,3 +189,37 @@ def _construire():
 
 
 COULEURS = _construire()
+
+# --- Brochures Toyota (GB), copies publiées par xr793.com : code couleur Toyota à 3 caractères ---
+_FT = {"U": "unie", "M": "metallisee", "N": "nacree", "?": "non_precisee"}
+_TXR = "https://xr793.com/wp-content/uploads/2022/12/{}"
+_PAIR = "Code apparié d'après la même teinte dans la brochure Auris 2011 (appariement peu lisible ici)."
+LISTES_TO_UK = {
+    "avensis_t270": ([Cible("Avensis", "T270", "1")], "2010-Toyota-Avensis-UK.pdf", "Brochure Toyota Avensis UK, 2010", 2010, [
+        ("1G3", "Decuma Grey", "gris_anthracite", "M", ""), ("1G6", "Aspen Grey", "gris", "M", ""), ("1F7", "Tyrol Silver", "argent", "M", ""),
+        ("040", "Pure White", "blanc", "U", "Non marquée métallisée."), ("209", "Eclipse Black", "noir", "M", ""), ("8U5", "Tungsten Blue", "bleu", "M", ""),
+        ("8S6", "Dark Blue", "bleu_fonce", "M", ""),
+    ]),
+    "auris_e150_2": ([Cible("Auris", "E150", "2")], "2011-Toyota-Auris-UK.pdf", "Brochure Toyota Auris UK, 2011", 2011, [
+        ("040", "Pure White", "blanc", "U", "Non marquée métallisée. Edition, Colour Collection, TR, SR."),
+        ("8S6", "Dark Blue", "bleu_fonce", "M", "Edition, Colour Collection, TR."), ("1H2", "Deep Titanium", "gris_anthracite", "M", "Colour Collection, TR, SR."),
+        ("8T7", "Island Blue", "bleu", "M", ""), ("1F7", "Tyrol Silver", "argent", "M", ""), ("209", "Eclipse Black", "noir", "M", "Colour Collection, TR, SR."),
+        ("3R3", "Vermillion Red", "rouge", "M", "Colour Collection, TR."), ("1G3", "Decuma Grey", "gris_anthracite", "M", "Colour Collection, TR, SR."),
+        ("8S1", "Ixion Blue", "bleu_fonce", "M", "Colour Collection, TR."),
+    ]),
+    "auris_e180_1": ([Cible("Auris", "E180", "1")], "2013-Toyota-New-Auris-UK.pdf", "E-brochure nouvelle Toyota Auris UK, fin 2012", 2012, [
+        ("8T7", "Island Blue", "bleu", "M", _PAIR), ("", "Avant Garde Bronze", "bronze", "M", "Code non lisible."), ("3R3", "Vermillion Red", "rouge", "M", _PAIR),
+        ("1H2", "Deep Titanium", "gris_anthracite", "M", _PAIR), ("1F7", "Tyrol Silver", "argent", "M", _PAIR), ("209", "Eclipse Black", "noir", "M", _PAIR),
+        ("1G6", "Aspen Grey", "gris", "M", "Code apparié d'après la brochure Avensis 2010."), ("", "Zenith Blue", "bleu_fonce", "M", "Code non imprimé."),
+        ("040", "Pure White", "blanc", "U", "Non marquée métallisée."), ("070", "White Pearl", "blanc_nacre", "N", "Auris Hybrid seulement."),
+    ]),
+    "aygo_ab10_1": ([Cible("Aygo", "AB10", "1")], "2008-Toyota-Range-UK.pdf", "Brochure gamme Toyota UK, 2008 (aussi gamme 2005) ; sans code", 2008, [
+        ("", "Chilli Red", "rouge", "U", "Teinte de l'Aygo de base."), ("", "Ice Blue", "bleu_clair", "M", "Aygo+."),
+        ("", "Carbon Quartz", "gris_anthracite", "M", "Aygo+."), ("", "Crystal Silver", "argent", "M", "Aygo+ ; citée en 2008, pas en 2005."),
+    ]),
+}
+COULEURS += [
+    Couleur("Toyota", code, nom, teinte, _FT[f], cibles, _TXR.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (Toyota GB ; copie publiée par xr793.com) ; noms anglais.", rem) if x))
+    for cle, (cibles, fichier, libelle, annee, lignes) in LISTES_TO_UK.items() for code, nom, teinte, f, rem in lignes
+]

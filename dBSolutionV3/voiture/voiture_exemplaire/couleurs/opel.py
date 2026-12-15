@@ -269,3 +269,50 @@ COULEURS = [
             a_verifier=[v for v in (VERIF.get((cle, code)),) if v])
     for cle, (cibles, src, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Brochures Vauxhall (Royaume-Uni) des archives vauxhall.co.uk : générations 2002–2013 ---
+_XC = "Optionnelle, sauf sur Exterior Pack."
+_NXP = "Non disponible sur les modèles Exterior Pack."
+_SES = "Seulement sur S, Exclusiv et SE ; en supplément."
+LISTES_VX2 = {
+    "astra_h": ([Cible("Astra", "Astra H", "1")], "https://stage1-www.vauxhall.co.uk/content/dam/vauxhall/Home/brochure-library/cars/astra/Astra_H_BP_February_2010.pdf",
+                "Brochure Vauxhall Astra Estate, février 2010 (archives vauxhall.co.uk)", 2010, [
+        ("Olympic White", "blanc", "U", ""), ("Power Red", "rouge", "U", "Unie bicouche."),
+        ("Technical Grey", "gris_anthracite", "M", ""), ("Sovereign Silver", "argent", "M", ""), ("Metro Blue", "bleu_fonce", "M", ""),
+        ("Silver Lightning", "argent", "M", ""), ("Ultra Blue", "bleu", "N", ""),
+        ("Black Sapphire", "noir", "N", "Supprime le film noir des montants de porte."), ("Panacotta", "beige", "N", ""),
+    ]),
+    "vectra_c": ([Cible("Vectra", "Vectra C", "1")], "https://stage2-www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/historical-brochures/discounted-models/vectra/Vectra_February_2008.pdf",
+                 "Brochure Vauxhall Vectra 2008 Models Edition 2, février 2008 (archives vauxhall.co.uk)", 2008, [
+        ("Glacier White", "blanc", "U", _NXP), ("Flame Red", "rouge", "U", ""),
+        ("Star Silver", "argent", "M", ""), ("Silver Lightning", "argent", "M", ""), ("Metro Blue", "bleu_fonce", "M", ""),
+        ("Peacock", "bleu", "N", _NXP), ("Black Sapphire", "noir", "N", ""), ("Panacotta", "beige", "N", _NXP),
+        ("Pomegranate Red", "rouge_fonce", "N", _NXP), ("Ultra Blue", "bleu", "N", ""),
+    ]),
+    "meriva_b": ([Cible("Meriva", "Meriva B", "1")], VX.format("brochure-library/cars/meriva/Meriva_BP_June_2010.pdf"),
+                 "Brochure de lancement Vauxhall Meriva, juin 2010", 2010, [
+        ("Glacier White", "blanc", "U", ""), ("Flame Red", "rouge", "U", ""),
+        ("Technical Grey", "gris_anthracite", "M", _SES), ("Star Silver", "argent", "M", _SES), ("Pepperdust", "beige", "M", _SES),
+        ("Silver Lake", "argent", "M", _SES), ("Oriental Blue", "bleu_fonce", "N", _SES), ("Black Sapphire", "noir", "N", _SES),
+    ]),
+    "insignia_a_1": ([Cible("Insignia", "Insignia A", "1")], VX.format("PDFs/historical-brochures/discounted-models/insignia-a/Insignia_February_2013.pdf"),
+                     "Brochure Vauxhall Insignia 2013 Models Edition 2, février 2013", 2013, [
+        ("Royal Blue", "bleu", "U", ""), ("Power Red", "rouge", "U", "Unie bicouche ; seulement SRi VX-Line Red."),
+        ("Summit White", "blanc", "U", _BR), ("Flip Chip Silver", "argent", "M", ""), ("Silver Lake", "argent", "M", ""),
+        ("Carbon Flash", "noir", "M", ""), ("Waterworld", "bleu", "N", ""), ("Asteroid Grey", "gris_anthracite", "N", ""),
+        ("Mercure Red", "rouge_fonce", "N", ""), ("Luxor Blue", "bleu_fonce", "N", ""), ("Macadamia", "beige", "N", ""),
+    ]),
+    "corsa_d_2": ([Cible("Corsa", "Corsa D", "2")], VX.format("PDFs/Cars/corsa/brochures/New_Corsa_2011_Edition_2.pdf"),
+                  "Brochure Vauxhall New Corsa 2011 Edition 2, avril 2011", 2011, [
+        ("Lime Green", "vert_clair", "N", ""), ("Black Sapphire", "noir", "N", ""), ("Oriental Blue", "bleu_fonce", "N", "Exclusiv seulement."),
+        ("Guacamole", "vert", "U", _BR), ("Sunny Melon", "jaune", "U", _BR), ("Pepperdust", "beige", "M", "Exclusiv et SE."),
+        ("Technical Grey", "gris_anthracite", "M", ""), ("Waterworld", "bleu", "N", ""),
+        ("Flame Red", "rouge", "U", ""), ("Glacier White", "blanc", "U", _BR), ("Star Silver", "argent", "M", ""),
+        ("Chilli Orange", "orange", "M", ""), ("Royal Blue", "bleu", "U", "S, Exclusiv et SE."), ("Silver Lake", "argent", "M", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("Opel", "", nom, teinte, FIN[f], cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} ; noms Vauxhall, sans code.", rem) if x))
+    for cle, (cibles, src, libelle, annee, lignes) in LISTES_VX2.items() for nom, teinte, f, rem in lignes
+]

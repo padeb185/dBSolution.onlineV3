@@ -395,3 +395,42 @@ COULEURS = [
             remarques=" ".join(x for x in (f"{libelle}.", rem) if x))
     for cle, (cibles, src, libelle, annee, lignes) in LISTES.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Listes de prix Mercedes-Benz UK et fiche Mercedes-Benz Australie, copies publiées par xr793.com (code à 3 chiffres) ---
+_FM = {"U": "unie", "M": "metallisee", "S": "speciale", "?": "non_precisee"}
+_MBX = "https://xr793.com/wp-content/uploads/{}"
+LISTES_MB_UK = {
+    "cl_c216": ([Cible("CL", "C216", "1")], "2022/12/2013-Mercedes-Benz-CL-Class-Price-List-UK.pdf", "Liste de prix CL-Class Coupé UK, 1er juin 2013", 2013, [
+        ("040", "Black", "noir", "U", ""), ("183", "Magnetite Black", "noir", "M", ""), ("197", "Obsidian Black", "noir", "M", ""),
+        ("228", "Cornetite Blue", "bleu_fonce", "M", ""), ("370", "Andorite Grey", "gris_anthracite", "M", ""), ("474", "Peridot Brown", "marron", "M", ""),
+        ("775", "Iridium Silver", "argent", "M", ""), ("792", "Palladium Silver", "argent", "M", ""), ("799", "Diamond White", "blanc", "M", "En supplément."),
+        ("890", "Cavansite Blue", "bleu_fonce", "M", ""), ("988", "Diamond Silver", "argent", "M", ""),
+    ]),
+    "c_w204_2": ([Cible("Classe C", "W204", "2")], "2024/03/2013-Mercedes-Benz-C-Class-Saloon-Estate-UK.pdf", "Brochure et liste C-Class Saloon/Estate UK, 2013", 2013, [
+        ("040", "Black", "noir", "U", ""), ("149", "Polar White", "blanc", "U", ""), ("590", "Fire Opal", "rouge", "U", ""),
+        ("183", "Magnetite Black", "noir", "M", ""), ("197", "Obsidian Black", "noir", "M", ""), ("526", "Dolomite Brown", "marron", "M", ""),
+        ("755", "Tenorite Grey", "gris_anthracite", "M", ""), ("775", "Iridium Silver", "argent", "M", ""), ("792", "Palladium Silver", "argent", "M", ""),
+        ("890", "Cavansite Blue", "bleu_fonce", "M", ""), ("988", "Diamond Silver", "argent", "M", ""),
+        ("799", "Diamond White", "blanc", "S", "« Special metallic »."),
+    ]),
+    "e_w212_2": ([Cible("Classe E", "W212", "2")], "2022/12/2013-Mercedes-Benz-E-Class-Saloon-UK.pdf",
+                 "Brochure et liste E-Class Saloon UK, non datée (2013, phase restylée d'après les teintes)", 2013, [
+        ("040", "Black", "noir", "U", "Pas sur AMG Sport ni E 63 AMG."), ("149", "Polar White", "blanc", "U", ""),
+        ("799", "Diamond White", "blanc", "?", "En supplément ; type peu lisible."), ("755", "Tenorite Grey", "gris_anthracite", "?", "Type peu lisible."),
+        ("197", "Obsidian Black", "noir", "M", ""), ("585", "Covelline Blue", "bleu", "M", ""), ("890", "Cavansite Blue", "bleu_fonce", "M", ""),
+        ("988", "Diamond Silver", "argent", "M", ""), ("996", "Hyacinth Red", "rouge_fonce", "?", "En supplément ; type peu lisible."),
+        ("775", "Iridium Silver", "argent", "M", ""), ("792", "Palladium Silver", "argent", "M", ""),
+    ]),
+    "a_w176_1": ([Cible("Classe A", "W176", "1")], "2023/10/2013-Mercedes-Benz-A-Class-Specs-AUS.pdf",
+                 "Fiche d'équipement A-Class Mercedes-Benz Australie, 2013 ; disponibilité des métallisées illisible", 2013, [
+        ("589", "Jupiter Red", "rouge", "U", ""), ("650", "Cirrus White", "blanc", "U", ""), ("696", "Night Black", "noir", "U", ""),
+        ("162", "South Seas Blue", "bleu", "M", ""), ("191", "Cosmos Black", "noir", "M", ""), ("761", "Polar Silver", "argent", "M", ""),
+        ("787", "Mountain Grey", "gris", "M", ""), ("893", "Monolith Grey", "gris_anthracite", "M", ""), ("894", "Universe Blue", "bleu_fonce", "M", ""),
+        ("895", "Canyon Beige", "beige", "M", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("Mercedes-Benz", code, nom, teinte, _FM[f], cibles, _MBX.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (copie publiée par xr793.com) ; noms anglais.", rem) if x))
+    for cle, (cibles, fichier, libelle, annee, lignes) in LISTES_MB_UK.items() for code, nom, teinte, f, rem in lignes
+]

@@ -124,3 +124,49 @@ def _construire():
 
 
 COULEURS = _construire()
+
+# --- Brochures Honda UK, copies publiées par xr793.com : noms anglais, sans code ---
+_FH = {"U": "unie", "M": "metallisee", "N": "nacree", "?": "non_precisee"}
+_HXR = "https://xr793.com/wp-content/uploads/2022/10/{}"
+_TYPE = "Type non imprimé."
+LISTES_UK = {
+    "accord_cl": ([Cible("Accord", "CL", "1")], "2003-Honda-Accord-UK.pdf", "Brochure Honda Accord UK, 2003 (8 teintes annoncées, 7 nommées)", 2003, [
+        ("Satin Silver Metallic", "argent", "M", ""), ("Graphite Pearl", "gris_anthracite", "N", ""), ("Nighthawk Black Pearl", "noir", "N", ""),
+        ("Indigo Blue Pearl", "bleu_fonce", "N", "Pas sur 2.4 Type S."), ("Arctic Blue Pearl", "bleu_clair", "N", ""),
+        ("Milano Red", "rouge", "?", _TYPE), ("Royal Ruby Red", "rouge_fonce", "?", _TYPE + " Pas sur 2.0 Sport ni 2.4 Type S."),
+    ]),
+    "crv_re": ([Cible("CR-V", "RE", "1")], "2008-Honda-CR-V-UK.pdf", "Brochure Honda CR-V UK, réf. BEZ-285, novembre 2007", 2007, [
+        ("Milano Red", "rouge", "?", _TYPE), ("Nighthawk Black", "noir", "?", _TYPE), ("Whistler Silver Metallic", "argent", "M", ""),
+        ("Royal Blue", "bleu", "?", _TYPE), ("Blueish Silver", "argent", "?", _TYPE), ("Sparkle Grey Pearl", "gris", "N", ""),
+        ("Galaxy Grey", "gris_anthracite", "?", _TYPE), ("Deep Bronze Pearl", "bronze", "N", ""),
+    ]),
+    "jazz_gd": ([Cible("Jazz", "GD", "1")], "2004-Honda-Jazz-UK.pdf", "Brochure Honda Jazz UK, réf. CARM 0990, février 2004", 2004, [
+        ("Nighthawk Black Pearl", "noir", "N", ""), ("Milano Red", "rouge", "?", _TYPE), ("Storm Silver Metallic", "gris", "M", ""),
+        ("Satin Silver Metallic", "argent", "M", ""), ("Eternal Blue Pearl", "bleu_fonce", "N", ""), ("Vivid Blue Pearl", "bleu", "N", ""),
+        ("Ice Blue Metallic", "bleu_clair", "M", ""), ("Mint Opal Green Metallic", "vert_clair", "M", ""), ("Iris Red Pearl", "rouge_fonce", "N", ""),
+        ("Orchid Yellow", "jaune", "?", _TYPE),
+    ]),
+    "jazz_ge": ([Cible("Jazz", "GE", "1")], "2013-Honda-Jazz-UK.pdf", "Brochure Honda Jazz UK, réf. CAR-JAZBR-0113, janvier 2013", 2013, [
+        ("Milano Red", "rouge", "U", ""), ("Crystal Black Pearl", "noir", "N", "Commande spéciale sur Jazz Hybrid."),
+        ("Alabaster Silver Metallic", "argent", "M", "Pas sur Si."), ("Deep Ocean Blue", "bleu_fonce", "U", "Essence seulement."),
+        ("Urban Titanium Metallic", "gris", "M", "Essence seulement."), ("Polished Metal Metallic", "gris_anthracite", "M", "Essence seulement."),
+        ("White Orchid Pearl", "blanc_nacre", "N", "Versions essence."), ("Premium White Pearl", "blanc_nacre", "N", "Jazz Hybrid."),
+        ("Azure Blue Metallic", "bleu", "M", ""), ("Fresh Lime Metallic", "vert_clair", "M", "Jazz Hybrid seulement."),
+    ]),
+    "civic_fk": ([Cible("Civic", "FK", "1")], "2008-Honda-Civic-UK.pdf", "Brochure Honda Civic UK, novembre 2007 ; types non imprimés", 2007, [
+        ("Milano Red", "rouge", "?", ""), ("Champagne Silver", "beige", "?", ""), ("Nighthawk Black", "noir", "?", ""), ("Alabaster Silver", "argent", "?", ""),
+        ("Royal Blue", "bleu", "?", ""), ("Blueish Silver", "argent", "?", ""), ("Galaxy Grey", "gris_anthracite", "?", ""), ("Tangerine Orange", "orange", "?", ""),
+    ]),
+    "civic_ep": ([Cible("Civic", "EP", "1")], "2004-Honda-Civic-UK.pdf", "Brochure Honda Civic UK, réf. CARM 0975, novembre 2003", 2003, [
+        ("Taffeta White", "blanc", "?", _TYPE + " Berline 4 portes IMA."), ("Milano Red", "rouge", "?", _TYPE), ("Clover Green Pearl", "vert", "N", ""),
+        ("Cosmic Grey Pearl", "gris_anthracite", "N", "À partir de janvier 2004."), ("Fluorite Silver Metallic", "argent", "M", "Berline 4 portes IMA."),
+        ("Cool Jade Silver Metallic", "gris_clair", "M", "À partir de janvier 2004."), ("Vivid Blue Pearl", "bleu", "N", ""),
+        ("Magnetic Blue Metallic", "bleu", "M", "Citée dans le nuancier mais dans aucune finition."), ("Eternal Blue Pearl", "bleu_fonce", "N", ""),
+        ("Radiant Ruby Pearl", "rouge_fonce", "N", "Berline 4 portes IMA."), ("Satin Silver Metallic", "argent", "M", ""), ("Nighthawk Black Pearl", "noir", "N", ""),
+    ]),
+}
+COULEURS += [
+    Couleur("Honda", "", nom, teinte, _FH[f], cibles, _HXR.format(fichier), annees=(annee, None),
+            remarques=" ".join(x for x in (f"{libelle} (Honda UK ; copie publiée par xr793.com) ; sans code.", rem) if x))
+    for cle, (cibles, fichier, libelle, annee, lignes) in LISTES_UK.items() for nom, teinte, f, rem in lignes
+]
