@@ -177,6 +177,23 @@ D = [
  ("Renault","RENAULT-668-2.0","ESS",4,85,88,"Frégate 1997"),("Renault","RENAULT-ETENDARD-2.1","ESS",4,88,88,"Frégate Étendard 2141"),
  ("Renault","RENAULT-L6-3.2","ESS",6,75,120,"Vivastella 3181"),("Renault","RENAULT-L6-4.1","ESS",6,85,120,"Viva Grand Sport 4085"),
  ("Fiat","FIAT-1.1-SIMCA","ESS",4,68,75,"Simca 8 1089"),
+ # Compléments (recherche web, décembre 2026)
+ ("Nissan","E10","ESS",4,73,59,"Nissan E10"),("Mitsubishi","4G42-1.2","ESS",4,71,75,"Mitsubishi 4G42 Neptune"),
+ ("Daihatsu","DAI-AB-0.55","ESS",2,71.6,68,"Daihatsu AB10"),("FSO","SYRENA-2T-0.75","",2,76,82,"Syrena S-15 744"),
+ ("FSO","SYRENA-2T-0.84","",3,70,73,"Syrena S-31 842"),("Aro","ARO-L25-2.5","ESS",4,97,84.4,"Aro L25"),
+ ("Buick","BUICK-L6-3.1","ESS",6,76.2,114.3,"Buick six 191"),("Buick","BUICK-L6-3.9","ESS",6,85.7,114.3,"Buick six 242"),
+ ("Buick","BUICK-L6-5.5","ESS",6,95.25,127,"Buick six 331"),("Oldsmobile","OLDS-L6-2.8","ESS",6,69.85,120.65,"Oldsmobile six 169"),
+ ("Oldsmobile","OLDS-L6-3.5","ESS",6,81,104.8,"Oldsmobile six 197 (F-28)"),("Pontiac","PONT-L6-3.4","ESS",6,85.7,98.4,"Pontiac six 208"),
+ ("Chevrolet","CHV-I6-3.8","ESS",6,98.4,82.55,"Chevrolet six 230"),("Renault","RENAULT-2.1","ESS",4,75,120,"Renault KZ / Vivaquatre 2120"),
+ ("Renault","BILL-0.6","ESS",4,49,80,"Renault 3 (603)"),("Citroën","CIT-M-2.2D","DSL",4,90,85.5,"Citroën 2175 Diesel"),
+ ("Cadillac","CAD-1CYL-1.6","ESS",1,127,127,"Cadillac monocylindre 98"),("Cadillac","CAD-L4-3.7","ESS",4,101.6,114.3,"Cadillac Model 30 226"),
+ ("Cadillac","CAD-L4-4.7","ESS",4,114.3,114.3,"Cadillac Model 30 286"),("Buick","BUICK-B2-2.6","ESS",2,114.3,127,"Buick Model B bicylindre"),
+ ("Buick","BUICK-L4-2.7","ESS",4,95.25,95.25,"Buick Model 10"),
+ ("Buick","BUICK-L6-4.7","ESS",6,88.9,120.65,"Buick six 274 (Master Six 1926-1928)"),("Chevrolet","CHV-L6-4.9","ESS",6,90.5,127,"Chevrolet Classic Six 299"),
+ ("Mercedes-Benz","MB-SIMPLEX-L4-6.8","ESS",4,120,150,"Mercedes-Simplex 40 PS"),("Iso","ISO-2T-0.24","",2,48,65.2,"Iso Isetta 236 (pistons jumelés, course moy. 64,3/66)"),
+ ("Chevrolet","CHV-VEGA-2.3","ESS",4,88.9,92.1,"Chevrolet Vega 2300 (Astre)"),
+ ("Aro","ARO-D-3.1","",4,95,110,"Aro D-127 Diesel 3119"),("Peugeot","PEU-177-1.5","ESS",4,68,105,"Peugeot 177 B 1525"),
+ ("Lancia","LANCIA-L4-3.1","ESS",4,95,110,"Lancia Beta 15/20 HP tipo 54"),
 ]
 
 ANCIENS = D

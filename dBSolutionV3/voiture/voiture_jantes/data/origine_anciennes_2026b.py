@@ -1,5 +1,5 @@
 """
-Jantes d'origine — modèles anciens ajoutés en décembre 2026, suite (Nissan, Honda, Daihatsu, Mitsubishi, Chrysler, Dodge).
+Jantes d'origine — modèles anciens ajoutés en décembre 2026, suite (Nissan, Honda, Daihatsu, Mitsubishi, Aro, Chrysler, Dodge).
 
 Source : base wheel-size.com consultée via koleso.ee (« valuveljed ») : fixation et montes marquées « OEM » seulement ;
 autres pneus d'origine notés en remarque.
@@ -7,7 +7,8 @@ Sans monte OEM dans la source (non repris) : Daihatsu Charade G10 / G11, Ford US
 Chrysler Fifth Avenue écartée (fixation 5x100 de la source incohérente avec la plateforme M-body à propulsion).
 Absents de la source : Nissan Cherry et Stanza, Bluebird d'avant 1985, Patrol 160, Mitsubishi d'avant 1987, Dodge 600 /
 Lancer / Diplomat / Mirada, Chrysler Cordoba / Laser, Ford Econoline d'avant 1992.
-Pages Austin, Morris, Hillman, Reliant, Jensen et AC toujours en erreur du serveur.
+Pages Austin, Morris, Hillman, Reliant, Jensen, AC, Sunbeam, ZAZ, Zastava, Yugo et FSO en erreur du serveur ;
+Volkswagen Type 147 et Polski Fiat absents de la source.
 """
 from ._outils import Fixation, G, T
 
@@ -60,6 +61,8 @@ JANTES = [
     G("Daihatsu", "Cuore", "L80", F_DAI, source=K + "daihatsu/cuore/1022/l8081-1986-1990/2053", tailles=[T("4Jx12 ET50", "145/70 SR12 69S")]),
     G("Mitsubishi", "L300", "P10-P20", Fixation(5, "114.3", "67.1", "M12 x 1,5", "ECROUS", None), source=K + "mitsubishi/l300/3310/1987-2013/6513",
       remarques="2.0 : aussi LT185 R14 sur la même jante.", tailles=[T("5.5Jx14 ET40", "LT195 R14")]),
+    G("Aro", "24", "24", Fixation(5, "139.7", "111", "M14 x 1,5", "ECROUS", None), source=K + "aro/24/73/320-240-1978-2006/122",
+      remarques="Autre monte d'origine : 235/70 R16 sur 6.5Jx16 ET30.", tailles=[T("6Jx15 ET33", "235/75 SR15")]),
     # ---------------------------------------------------------------- Chrysler, Dodge
     G("Chrysler", "LeBaron", "K-body", Fixation(4, "100", "57.1", "M12 x 1,5", "ECROUS", None), source=K + "chrysler/lebaron/870/k-body-1982-1988/1700",
       tailles=[T("5.5Jx14 ET40", "185/70 R14 92T")]),

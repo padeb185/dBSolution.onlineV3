@@ -2,7 +2,7 @@
 # Sauvegarde PostgreSQL de CarsCosts, un dump par tenant, dans le dépôt restic carscosts.
 #   - un snapshot restic par tenant (tag tenant:<schéma>) -> restauration d'un seul tenant possible
 #   - plus le schéma public (tables partagées) et les rôles (pg_dumpall --globals-only)
-#   - rétention 7 jours / 4 semaines / 12 mois / 3 ans, par tenant
+#   - rétention 7 jours / 4 semaines / 12 mois, puis 1 par an sans limite, par tenant
 # Configuration : /etc/carscosts-backup.conf   Journal : /var/log/carscosts-backup-tenants.log
 # À lancer en root (systemd : carscosts-backup-tenants.timer).
 set -euo pipefail
@@ -22,7 +22,9 @@ PG_BIN="${PG_BIN:-/usr/lib/postgresql/19/bin}"
 TABLE_TENANTS="${TABLE_TENANTS:-societe_societe}"
 DUMP_DIR="${DUMP_DIR:-/var/backups/carscosts/dumps}"
 REPO_GROUP="${REPO_GROUP:-}"          # groupe qui doit pouvoir lire le dépôt (ex. backupreader)
-KEEP="${KEEP:---keep-daily 7 --keep-weekly 4 --keep-monthly 12 --keep-yearly 3}"
+# 1 snapshot par an conservé indéfiniment ("unlimited" exige restic >= 0.16, sinon 1000 ans)
+if restic version 2>/dev/null | awk '{split($2,v,"."); exit !(v[1]>0 || v[2]>=16)}'; then ANNUEL=unlimited; else ANNUEL=1000; fi
+KEEP="${KEEP:---keep-daily 7 --keep-weekly 4 --keep-monthly 12 --keep-yearly $ANNUEL}"
 TAG="carscosts-db"
 HOTE="$(hostname -s)"
 LOG=/var/log/carscosts-backup-tenants.log
