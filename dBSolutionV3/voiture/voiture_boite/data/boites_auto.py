@@ -707,7 +707,10 @@ def _construire():
     cat = {}
     for marque, L in MODELES.items():
         for d in L:
-            if d.get("boites"):
+            if d.get("boites"):   # boîtes imposées par la ligne : les créer si le catalogue ne les a pas
+                for fab, nom in d["boites"]:
+                    if (fab, nom) not in NOMS_CONNUS:
+                        cat.setdefault(fab, {}).setdefault(nom, {"nom_du_type": nom, **specs(fab, nom)})
                 continue
             for (fab, nom), generique in _boites_detaillees(marque, d):
                 if (fab, nom) in NOMS_CONNUS:
