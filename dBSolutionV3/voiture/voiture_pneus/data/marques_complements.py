@@ -35,8 +35,22 @@ Sources consultées en décembre 2026 :
   dimension (265/35R22 + 285/35R22 : Model X ; 275/35R22, 275/40R21 : XC90 ; 255/40R21 : XC60 ; 275/40R22 +
   315/35R22 : Eletre). Les autres Pirelli T0 / T1 / T2 (Model S, Y) sont déjà dans tesla.py (liste Tesla, sans
   marquage) ; FR 305/30ZR20 et 315/30ZR20 sans modèle Ford identifiable.
-Non repris faute d'indices : montes Hankook du catalogue 2025 (Porsche Boxster, Cayenne, Macan, Taycan, Panamera 19
-et 20", Tesla Model 3 / Y) ; Hankook Ventus evo SUV des VW Tiguan / Tayron ; Nexen Kia Seltos, Sorento Hybrid 2027,
+- Hyundai N, Lucid, Polestar, Alpina : même catalogue (marquages HN, LM2, POL, ALP ; le code ALPINA est utilisé ici pour
+  ne pas confondre avec ALP d'Alpine dans marques_a.py). 245/35R21 + 265/35R21 LM2 : Lucid Air ; 275/35R21 HN :
+  IONIQ 5 N (le P Zero est déjà dans marques_diverses.py, 235/35R19 HN dans pirelli.py).
+- Hankook (catalogue produits Amérique du Nord 2025, tableau « OE Supply » + tableaux de dimensions de chaque gamme,
+  qui donnent l'indice et le véhicule d'origine) : Tesla Model Y 2023-2024 iON evo AS SUV 255/35R21 98W XL /
+  275/35R21 103W XL ; Tesla Model 3 2021- Ventus S1 AS 235/45R18 98V XL ; Porsche Cayenne 2023- Winter i*cept evo3 X
+  255/55R20 110V XL (indice du tableau de la gamme ; le 295/45R20 arrière n'y figure pas).
+- Falken (Data Book Falken Amérique du Nord 2023, section « Original Equipment » : dimension, indice, véhicule) :
+  Sincera SN250A A/S (VW Jetta, Golf Alltrack, Passat, Nissan Altima, Rogue Sport, Mitsubishi Eclipse Cross) ; Porsche
+  Macan 2019 : la ligne porte « Ziex ZE914A Ecorun / Azenis FK510A SUV », saisie en Azenis FK510A SUV (gamme que Falken
+  donne comme monte d'origine du Macan). Non repris : lignes dont la gamme est ambiguë dans la mise en page (Wildpeak
+  H/T ou Ziex pour Nissan Rogue, Mazda 6, Subaru Ascent / Crosstrek / Forester ; Ziex ZE001 / CT50 pour VW Tiguan et
+  Audi Q3 ; Jeep Renegade / Compass, Chrysler Pacifica, Mazda CX-9, RAM 1500, Mercedes Classe G, Toyota RAV4 TRD sans
+  gamme) et pneus LT à double indice (Wildpeak M/T et A/T3W des Jeep Wrangler / Gladiator Rubicon).
+Non repris faute d'indices : autres montes Hankook du catalogue 2025 (Porsche Boxster, Cayenne, Macan, Taycan, Panamera
+19 et 20" : gammes absentes des tableaux de dimensions ; Tesla Model 3 Kinergy GT 235/45R18 : 94V ou 94H selon la ligne) ; Hankook Ventus evo SUV des VW Tiguan / Tayron ; Nexen Kia Seltos, Sorento Hybrid 2027,
 Hyundai Grandeur.
 Non repris faute de dimension publiée : Honda Super-ONE (Advan Fleva V701), Subaru Uncharted (Dunlop SP Sport Maxx 060
 et e. Sport Maxx), Toyota Hilux Travo (Grandtrek A/T31, dimension tronquée), Lexus LX (Grandtrek H/T31), Toyota Crown
@@ -49,7 +63,8 @@ from ._monte_origine import construire
 HOMOLOGATIONS = {"": "Monte d'origine", "ND0": "Monte d'origine Porsche ND0", "*": "* (BMW)", "MC": "MC (McLaren)", "MC1": "MC1 (McLaren)", "MGT": "MGT (Maserati)",
                  "MGT1": "MGT1 (Maserati)", "MGT2": "MGT2 (Maserati)",
                  "J": "J (Jaguar)", "JRS": "JRS (Jaguar)", "AR": "AR (Alfa Romeo)", "LR": "LR (Land Rover)",
-                 "T0": "T0 (Tesla)", "VOL": "VOL (Volvo)", "LTS": "LTS (Lotus)", "FR": "FR (Ford)"}
+                 "T0": "T0 (Tesla)", "VOL": "VOL (Volvo)", "LTS": "LTS (Lotus)", "FR": "FR (Ford)",
+                 "HN": "HN (Hyundai N)", "LM2": "LM2 (Lucid)", "POL": "POL (Polestar)", "ALPINA": "ALP (Alpina)"}
 
 LISTE = """
 Mazda CX-5 (2026-, Japon et Europe) | YOKOHAMA | Advan V61 | 225/65 R 17 102 V | ete |
@@ -137,6 +152,31 @@ Lotus Eletre (arrière, jantes 22") | PIRELLI | P Zero Corsa (PZC4) | 315/35 R 2
 Lotus Eletre (arrière, jantes 22") | PIRELLI | Scorpion Winter | 315/35 R 22 111 V XL | hiver | LTS
 Ford (avant, pneu marqué FR, modèle non précisé par Pirelli) | PIRELLI | P Zero R | 305/30 ZR 20 103 Y XL | ete | FR
 Ford (arrière, pneu marqué FR, modèle non précisé par Pirelli) | PIRELLI | P Zero R | 315/30 ZR 20 104 Y XL | ete | FR
+Hyundai IONIQ 5 N | PIRELLI | P Zero Corsa (PZC4) | 275/35 ZR 21 103 Y XL | ete | HN
+Hyundai IONIQ 5 N | PIRELLI | Winter Sottozero 3 | 275/35 R 21 103 V XL | hiver | HN
+Lucid Air (avant, jantes 21") | PIRELLI | P Zero (PZ4) | 245/35 R 21 99 Y XL | ete | LM2
+Lucid Air (arrière, jantes 21") | PIRELLI | P Zero (PZ4) | 265/35 R 21 103 Y XL | ete | LM2
+Polestar (pneu marqué POL, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 21 99 Y XL | ete | POL
+Volvo (pneu marqué VOL, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 R 21 96 Y XL | ete | VOL
+Maserati (pneu marqué MGT, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 21 96 Y XL | ete | MGT
+Maserati (pneu marqué MGT, modèle non précisé par Pirelli) | PIRELLI | Winter Sottozero 3 | 245/35 R 21 96 W XL | hiver | MGT
+BMW Alpina (pneu marqué ALP, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 21 96 Y XL | ete | ALPINA
+Tesla Model Y (2023-2024, avant, jantes 21") | HANKOOK | iON evo AS SUV | 255/35 R 21 98 W XL | 4saisons |
+Tesla Model Y (2023-2024, arrière, jantes 21") | HANKOOK | iON evo AS SUV | 275/35 R 21 103 W XL | 4saisons |
+Tesla Model 3 (2021-, jantes 18") | HANKOOK | Ventus S1 AS | 235/45 R 18 98 V XL | 4saisons |
+Porsche Cayenne (2023-, jantes 20", avant) | HANKOOK | Winter i*cept evo3 X | 255/55 R 20 110 V XL | hiver |
+Volkswagen Jetta (2019-) | FALKEN | Sincera SN250A A/S | 205/60 R 16 92 H | 4saisons |
+Volkswagen Jetta (2019-) | FALKEN | Sincera SN250A A/S | 205/55 R 17 91 H | 4saisons |
+Volkswagen Golf Alltrack (2017-) | FALKEN | Sincera SN250A A/S | 205/55 R 17 95 H XL | 4saisons |
+Nissan Altima (2019-) | FALKEN | Sincera SN250A A/S | 215/60 R 16 95 H | 4saisons |
+Mitsubishi Eclipse Cross (2018-) | FALKEN | Sincera SN250A A/S | 215/70 R 16 99 H | 4saisons |
+Nissan Rogue Sport (2017-) | FALKEN | Sincera SN250A A/S | 215/60 R 17 96 H | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 215/60 R 16 95 T | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 215/55 R 17 94 H | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 235/45 R 18 94 H | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 235/40 R 19 92 H | 4saisons |
+Porsche Macan (2019-, avant, Amérique du Nord) | FALKEN | Azenis FK510A SUV | 235/60 R 18 103 W | ete |
+Porsche Macan (2019-, arrière, Amérique du Nord) | FALKEN | Azenis FK510A SUV | 255/55 R 18 105 W | ete |
 BMW i3 (NA0, 2026-) | CONTINENTAL | EcoContact 7 | 245/45 R 19 102 W XL | ete | *
 BMW i3 (NA0, 2026-, arrière en monte décalée) | CONTINENTAL | EcoContact 7 | 255/45 R 19 104 W XL | ete | *
 BMW i3 (NA0, 2026-) | CONTINENTAL | EcoContact 7 | 245/45 R 19 102 Y XL | ete | *
@@ -151,4 +191,7 @@ BMW i3 (NA0, 2026-) | CONTINENTAL | WinterContact 8 S | 245/40 R 20 99 H XL | hi
 
 
 def pneus_marques_complements():
-    return construire(LISTE, HOMOLOGATIONS)
+    res = construire(LISTE, HOMOLOGATIONS)
+    for d in res:  # marquage réel sur le flanc : ALP (code interne ALPINA, distinct d'Alpine)
+        d["marquages"] = " ".join("ALP" if m == "ALPINA" else m for m in d["marquages"].split())
+    return res
