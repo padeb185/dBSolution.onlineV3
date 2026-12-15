@@ -126,6 +126,60 @@ LISTES.update({
 for _cle in ("208_p21_1", "2008_p24_1", "3008_p84_2", "5008_p87_2"):
     LISTES[_cle] = LISTES[_cle][:4] + ([(c, n, t, f, " ".join(x for x in (r, _CAT) if x)) for c, n, t, f, r in LISTES[_cle][4]],)
 
+# Tarifs officiels Peugeot France 2019-2020 (copies publiées par le site Forum-Peugeot.com)
+_FP = "https://www.forum-peugeot.com/wp-content/uploads/{}"
+_FPL = " (Peugeot France ; copie publiée par Forum-Peugeot.com)"
+_REPRIS = "Code absent de la copie, repris des autres tarifs Peugeot France de la même période."
+LISTES.update({
+    "308_t9_2": ([Cible("308", "T9", "2")], _FP.format("2020/02/prix30819dv3.pdf"), "Tarif PEUGEOT 308 Berline & SW 19D V3.0 applicable au 02/01/2020" + _FPL, 2020, [
+        ("P09G", "Gris Hurricane", "gris", "U", ""), ("P0WP", "Blanc Banquise", "blanc", "U", ""),
+        ("M0F4", "Gris Artense", "gris", "M", ""), ("M0VL", "Gris Platinium", "gris", "M", ""),
+        ("M0KU", "Dark Blue", "bleu_fonce", "M", ""), ("M09V", "Noir Perla Nera", "noir", "M", ""),
+        ("M0EG", "Bleu Magnetic", "bleu", "M", ""),
+        ("M5F3", "Rouge Ultimate", "rouge", "S", "Vernis coloré ; incompatible avec la Hi-Fi Denon."),
+        ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""),
+    ]),
+    "3008_p84_1": ([Cible("3008", "P84", "1")], _FP.format("2019/04/prix300819b.pdf"), "Tarif SUV PEUGEOT 3008 19B V2.0 applicable au 29/04/2019" + _FPL, 2019, [
+        ("P09G", "Gris Hurricane", "gris", "U", _REPRIS), ("P0WP", "Blanc Banquise", "blanc", "U", _REPRIS),
+        ("M0F4", "Gris Artense", "gris", "M", _REPRIS), ("M0VL", "Gris Platinium", "gris", "M", _REPRIS),
+        ("", "Gris Amazonite", "gris", "M", "Code absent de la copie."),
+        ("M09V", "Noir Perla Nera", "noir", "M", "Pas avec le toit Black Diamond."),
+        ("M0EG", "Bleu Magnetic", "bleu", "M", ""), ("M0LG", "Metallic Copper", "bronze", "M", ""),
+        ("M5F3", "Rouge Ultimate", "rouge", "S", ""), ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""),
+    ]),
+    "208_a9_2": ([Cible("208", "A9", "2")], _FP.format("2019/04/prix20819b.pdf"), "Tarif PEUGEOT 208 19B V2.0 (2019)" + _FPL, 2019, [
+        ("P09G", "Gris Hurricane", "gris", "U", "Teinte de série."), ("P0WP", "Blanc Banquise", "blanc", "U", ""),
+        ("M09V", "Noir Perla Nera", "noir", "M", ""), ("M0F4", "Gris Artense", "gris", "M", ""),
+        ("M0VL", "Gris Platinium", "gris", "M", "Pas en Like."),
+        ("M0KU", "Dark Blue", "bleu_fonce", "M", "Pas en Tech Edition ni GT Line (tableau en partie décalé)."),
+        ("M04T", "Orange Power", "orange", "M", "Pas sur les finitions hautes (tableau en partie décalé)."),
+        ("M5VH", "Rouge Elixir", "rouge", "S", "Vernis coloré ; pas en Like ni GT Line."),
+        ("M6FC", "Blanc Perle Nacré", "blanc_nacre", "N", "À partir d'Allure."),
+    ]),
+    "2008_a94_2": ([Cible("2008", "A94", "2")], _FP.format("2019/08/prix200819c.pdf"), "Tarif SUV PEUGEOT 2008 19C V1.0 applicable au 01/07/2019" + _FPL, 2019, [
+        ("P09G", "Gris Hurricane", "gris", "U", "Teinte de série sur la plupart des finitions."),
+        ("P0WP", "Blanc Banquise", "blanc", "U", "Pas sur toutes les finitions."),
+        ("M09V", "Noir Perla Nera", "noir", "M", ""), ("M0VL", "Gris Platinium", "gris", "M", ""),
+        ("M0F4", "Gris Artense", "gris", "M", ""), ("M0QB", "Bleu Quasar", "bleu", "M", ""),
+        ("M5F3", "Rouge Ultimate", "rouge", "S", "Vernis coloré."), ("M6N9", "Blanc Nacré", "blanc_nacre", "N", ""),
+    ]),
+})
+
+LISTES.update({
+    "rifter_k9_1": ([Cible("Rifter", "K9", "1")], "https://www.peugeot.fr/content/dam/peugeot/france/b2c/documentation/tarifs/novembre-2021/ct_rifter_-amp-e-rifter-tarif-de-novembre-2021.pdf",
+                    "Tarif PEUGEOT RIFTER & e-RIFTER applicable au 02/11/2021 (Peugeot France)", 2021, [
+        ("P0WP", "Blanc Banquise", "blanc", "U", "Teinte de série."), ("M0JG", "Deep Blue", "bleu_fonce", "M", ""),
+        ("M0F4", "Gris Artense", "gris", "M", ""), ("M0VL", "Gris Platinium", "gris", "M", ""),
+        ("M0LG", "Metallic Copper", "bronze", "M", ""), ("M0EU", "Silky Grey", "gris_clair", "M", ""),
+        ("M09V", "Noir Perla Nera", "noir", "M", ""),
+    ]),
+    "expert_k0_1": ([Cible("Expert", "K0", "1")], "https://www.peugeot.fr/content/dam/peugeot/france/b2c/documentation/brochures/EXPERT-COMBI_BROCHURE.pdf",
+                    "Tarif PEUGEOT EXPERT COMBI 20D V1.0 applicable au 30/11/2020 (Peugeot France)", 2020, [
+        ("P0WP", "Blanc Banquise", "blanc", "U", ""), ("M0F4", "Gris Artense", "gris", "M", ""),
+        ("M0VL", "Gris Platinium", "gris", "M", ""), ("M09V", "Noir Perla Nera", "noir", "M", ""),
+    ]),
+})
+
 COULEURS = [
     Couleur("Peugeot", code, nom, teinte, FIN[f], cibles, src, annees=(annee, None),
             remarques=" ".join(x for x in (f"{libelle}{' (Peugeot Italia)' if cle in _ITALIA else ''}.", rem) if x),
