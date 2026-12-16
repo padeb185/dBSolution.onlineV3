@@ -99,12 +99,44 @@ SPORT = {
         "SQ5": ("Q5", {}), "SQ7": ("Q7", {}), "SQ8": ("Q8", {}),
     }),
 }
+
+
+import re as _re
+
+# Autres sous-marques sportives : règle (marque de série, fonction modèle, fonction génération).
+def _sans(*suffixes):
+    def f(x):
+        for suf in suffixes:
+            if x.endswith(suf):
+                return x[: -len(suf)].strip()
+        return x
+    return f
+
+
+_RS_GEN = {"Clio II": "B/C/S", "Clio III": "R", "Clio IV": "X98", "Mégane II": "M", "Mégane III": "Z", "Mégane IV": "B9A",
+           "Twingo II": "CN0"}
+SPORT_REGLES = {
+    "Cadillac V-Series": ("Cadillac", _sans("-V"), lambda g: g),
+    "Dodge SRT": ("Dodge", lambda m: _re.sub(r"\s+SRT.*$", "", m), lambda g: g),
+    "Kia GT": ("Kia", lambda m: {"K5": "K5 / Optima"}.get(_sans(" GT")(m), _sans(" GT")(m)), lambda g: g),
+    "Hyundai N": ("Hyundai", _sans(" N"), lambda g: {"PDe": "PD"}.get(_sans(" N")(g), _sans(" N")(g))),
+    "Lexus F": ("Lexus", lambda m: m.split()[0], lambda g: g),
+    "Renault RS": ("Renault", _sans(" RS", " V6"), lambda g: _RS_GEN.get(g, g)),
+    "Opel OPC": ("Opel", _sans(" OPC", " GSe", " GSE", " GSi"), _sans(" OPC", " GSe", " GSE", " GSi")),
+    "Honda Type R": ("Honda", _sans(" Type R"), lambda g: {"FK8": "FK7", "FL5": "FL"}.get(g, g)),
+    "Jaguar R": ("Jaguar", lambda m: {"XFR": "XF", "XFR-S": "XF", "XJR": "XJ", "XKR": "XK", "XKR-S": "XK"}.get(
+        m, _re.sub(r"\s+(SVR|R|SV Project 8)$", "", m)), lambda g: g),
+}
+
 _NOTE_SP = ("Teinte du modèle de série de même génération, appliquée à la version sportive (hypothèse) : les versions "
             "sportives avaient en plus des teintes exclusives et pouvaient ne pas proposer toutes les teintes de série ; à vérifier.")
 _CACHE = {}
 
 
 def _base_de(marque, modele, generation):
+    if marque in SPORT_REGLES:
+        base_marque, fm, fg = SPORT_REGLES[marque]
+        return base_marque, fm(modele), fg(generation)
     regle = SPORT.get(marque)
     if not regle:
         return None
@@ -124,7 +156,7 @@ def _generations_sportives():
         except Exception:
             ref = {}
         gens = {}
-        for marque in SPORT:
+        for marque in list(SPORT) + list(SPORT_REGLES):
             for l in ref.get(marque, []):
                 gens.setdefault((marque, l["modele"], l["generation"]), set()).add(l.get("phase", ""))
         _CACHE["gen"] = gens

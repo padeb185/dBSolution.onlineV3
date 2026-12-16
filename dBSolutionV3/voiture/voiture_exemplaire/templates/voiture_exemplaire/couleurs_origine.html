@@ -61,7 +61,7 @@
                     <td class="p-2 font-semibold">{{ l.c.marque }}</td>
                     <td class="p-2">{{ l.cibles }}</td>
                     <td class="p-2 font-mono font-semibold">{{ l.c.code|default:"—" }}</td>
-                    <td class="p-2">{{ l.c.nom }}{% if l.c.autres_noms %}<div class="text-xs text-gray-500">{% trans "Aussi" %} : {{ l.c.autres_noms }}</div>{% endif %}
+                    <td class="p-2">{% if l.traduit %}<div class="font-semibold">{{ l.traduit }}</div><div class="text-xs text-gray-600">{% trans "Nom officiel" %} : {{ l.c.nom }}</div>{% else %}{{ l.c.nom }}{% endif %}{% if l.c.autres_noms %}<div class="text-xs text-gray-500">{% trans "Aussi" %} : {{ l.c.autres_noms }}</div>{% endif %}
                         {% if l.c.remarques %}<div class="text-xs text-gray-500">{{ l.c.remarques }}</div>{% endif %}
                         {% for x in l.c.a_verifier %}<div class="text-xs text-orange-700"><strong>{% trans "À vérifier" %}</strong> : {{ x }}</div>{% endfor %}</td>
                     <td class="p-2">{{ l.c.teinte_libelle }}</td>

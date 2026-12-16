@@ -129,7 +129,7 @@ Alfa Romeo;33;905;1;1983;1989;1980-1999;0;0
 Alfa Romeo;33;907;1;1990;1994;1980-1999;0;0
 Alfa Romeo;33 Stradale;33S;1;2024;2026;2000 et après;0;0
 Alfa Romeo;40-60 HP;40-60 HP;1;1913;1915;avant 1980;0;0
-Alfa Romeo;4C;960;1;2013;2020;2000 et après;0;0
+Alfa Romeo;4C;960;1;2013;2020;2000 et après;10;10
 Alfa Romeo;6C 1500;6C 1500;1;1927;1929;avant 1980;0;0
 Alfa Romeo;6C 1750;6C 1750;1;1929;1933;avant 1980;0;0
 Alfa Romeo;6C 2300;6C 2300;1;1934;1939;avant 1980;0;0
@@ -153,7 +153,7 @@ Alfa Romeo;C43;Alfa Romeo Racing;1;2019;2023;2000 et après;0;0
 Alfa Romeo;GT;937;1;2003;2010;2000 et après;0;0
 Alfa Romeo;GTV;916;1;1995;2005;1980-1999;0;0
 Alfa Romeo;Giulia;105;1;1962;1978;avant 1980;0;0
-Alfa Romeo;Giulia;952;1;2016;2022;2000 et après;0;0
+Alfa Romeo;Giulia;952;1;2016;2022;2000 et après;10;10
 Alfa Romeo;Giulia;952;2;2023;;2000 et après;0;0
 Alfa Romeo;Giulia Sprint GTA;GTA;1;1965;1971;avant 1980;0;0
 Alfa Romeo;Giulia TZ;TZ;1;1963;1967;avant 1980;0;0
@@ -173,7 +173,7 @@ Alfa Romeo;RM;RM;1;1923;1925;avant 1980;0;0
 Alfa Romeo;SZ;ES-30;1;1989;1993;1980-1999;0;0
 Alfa Romeo;Spider;105 Spider;1;1966;1993;avant 1980;0;0
 Alfa Romeo;Spider;916;1;1995;2005;1980-1999;0;0
-Alfa Romeo;Stelvio;949;1;2017;2022;2000 et après;0;0
+Alfa Romeo;Stelvio;949;1;2017;2022;2000 et après;10;10
 Alfa Romeo;Stelvio;949;2;2023;;2000 et après;0;0
 Alfa Romeo;Tipo 33;33/2;1;1967;1969;avant 1980;0;0
 Alfa Romeo;Tipo 33;33/3;1;1969;1973;avant 1980;0;0
@@ -290,10 +290,10 @@ Artega;GT;GT;1;2009;2012;2000 et après;0;0
 Artega;Karo;Karo-Isetta;1;2020;2022;2000 et après;0;0
 Aston Martin;AMR1;AMR1;1;1989;1989;1980-1999;0;0
 Aston Martin;AMR23;F1;1;2021;2025;2000 et après;0;0
-Aston Martin;Cygnet;AJ10;1;2011;2013;2000 et après;0;0
+Aston Martin;Cygnet;AJ10;1;2011;2013;2000 et après;24;24
 Aston Martin;DB Mark III;DB Mk III;1;1957;1959;avant 1980;0;0
-Aston Martin;DB11;DB11;1;2016;2018;2000 et après;0;0
-Aston Martin;DB11;DB11;2;2018;2023;2000 et après;0;0
+Aston Martin;DB11;DB11;1;2016;2018;2000 et après;15;15
+Aston Martin;DB11;DB11;2;2018;2023;2000 et après;15;15
 Aston Martin;DB12;DB12;1;2023;;2000 et après;0;0
 Aston Martin;DB2;DB2;1;1950;1953;avant 1980;0;0
 Aston Martin;DB2/4;DB2/4;1;1953;1957;avant 1980;0;0
@@ -304,38 +304,38 @@ Aston Martin;DB5;DB5;1;1963;1965;avant 1980;0;0
 Aston Martin;DB6;DB6;1;1965;1970;avant 1980;0;0
 Aston Martin;DB7;DB7;1;1994;1999;1980-1999;0;0
 Aston Martin;DB7;DB7;2;1999;2003;1980-1999;0;0
-Aston Martin;DB9;VH;1;2004;2012;2000 et après;0;0
-Aston Martin;DB9;VH;2;2012;2016;2000 et après;0;0
+Aston Martin;DB9;VH;1;2004;2012;2000 et après;24;24
+Aston Martin;DB9;VH;2;2012;2016;2000 et après;15;15
 Aston Martin;DBR1;DBR1;1;1956;1959;avant 1980;0;0
 Aston Martin;DBR4;DBR4;1;1959;1960;avant 1980;0;0
 Aston Martin;DBR9;DBR9;1;2005;2010;2000 et après;0;0
 Aston Martin;DBS;DBS;1;1967;1972;avant 1980;0;0
-Aston Martin;DBS;VH;1;2007;2012;2000 et après;0;0
-Aston Martin;DBS Superleggera;DBS;1;2018;2023;2000 et après;0;0
+Aston Martin;DBS;VH;1;2007;2012;2000 et après;24;24
+Aston Martin;DBS Superleggera;DBS;1;2018;2023;2000 et après;15;15
 Aston Martin;DBX;DBX;1;2020;2024;2000 et après;0;0
 Aston Martin;DBX;DBX;2;2024;;2000 et après;0;0
 Aston Martin;Lagonda;Lagonda;1;1976;1990;avant 1980;0;0
 Aston Martin;Lola-Aston B09/60;DBR1-2;1;2009;2011;2000 et après;0;0
-Aston Martin;One-77;One-77;1;2009;2012;2000 et après;0;0
-Aston Martin;Rapide;VH;1;2010;2020;2000 et après;0;0
-Aston Martin;V12 Vanquish;V12 Vanquish;1;2001;2007;2000 et après;0;0
-Aston Martin;V12 Vantage;VH;1;2009;2018;2000 et après;0;0
+Aston Martin;One-77;One-77;1;2009;2012;2000 et après;24;24
+Aston Martin;Rapide;VH;1;2010;2020;2000 et après;24;24
+Aston Martin;V12 Vanquish;V12 Vanquish;1;2001;2007;2000 et après;16;16
+Aston Martin;V12 Vantage;VH;1;2009;2018;2000 et après;24;24
 Aston Martin;V8;AM V8;1;1972;1989;avant 1980;0;0
-Aston Martin;V8 Vantage;VH;1;2005;2008;2000 et après;0;0
-Aston Martin;V8 Vantage;VH;2;2008;2017;2000 et après;0;0
+Aston Martin;V8 Vantage;VH;1;2005;2008;2000 et après;16;16
+Aston Martin;V8 Vantage;VH;2;2008;2017;2000 et après;24;24
 Aston Martin;Valhalla;Valhalla;1;2025;;2000 et après;0;0
 Aston Martin;Valkyrie;Valkyrie;1;2021;2024;2000 et après;0;0
 Aston Martin;Valkyrie AMR Pro;Valkyrie;C;2021;;2000 et après;0;0
 Aston Martin;Valkyrie Hypercar;Valkyrie LMH;1;2025;;2000 et après;0;0
-Aston Martin;Vanquish;VH;1;2012;2018;2000 et après;0;0
+Aston Martin;Vanquish;VH;1;2012;2018;2000 et après;15;15
 Aston Martin;Vanquish;Vanquish III;1;2024;;2000 et après;0;0
-Aston Martin;Vantage;VH5;1;2018;2024;2000 et après;0;0
+Aston Martin;Vantage;VH5;1;2018;2024;2000 et après;15;15
 Aston Martin;Vantage;VH5;2;2024;;2000 et après;0;0
 Aston Martin;Vantage GT3;GT3;1;2019;;2000 et après;0;0
 Aston Martin;Vantage GT4;GT4;1;2018;;2000 et après;0;0
 Aston Martin;Vantage GTE;GTE;1;2012;2023;2000 et après;0;0
 Aston Martin;Virage;Virage;1;1989;2000;1980-1999;0;0
-Aston Martin;Vulcan;Vulcan;1;2015;2016;2000 et après;0;0
+Aston Martin;Vulcan;Vulcan;1;2015;2016;2000 et après;15;15
 Auburn;6-40;6-40;1;1916;1919;avant 1980;0;0
 Auburn;8-120;8-120;1;1928;1929;avant 1980;0;0
 Auburn;8-88;8-88;1;1925;1927;avant 1980;0;0
@@ -608,7 +608,7 @@ BMW;M8 GTE;F92;C;2018;2021;2000 et après;0;0
 BMW;Neue Klasse;115-121;1;1962;1972;avant 1980;0;0
 BMW;Série 1;E87;1;2004;2007;2000 et après;0;0
 BMW;Série 1;E87;2;2007;2011;2000 et après;12;0
-BMW;Série 1;E82;1;2007;2013;2000 et après;0;0
+BMW;Série 1;E82;1;2007;2013;2000 et après;14;14
 BMW;Série 1;F20;1;2011;2015;2000 et après;0;0
 BMW;Série 1;F20;2;2015;2019;2000 et après;13;0
 BMW;Série 1;F40;1;2019;2024;2000 et après;0;0
@@ -627,7 +627,7 @@ BMW;Série 3;E36;1;1990;1995;1980-1999;34;34
 BMW;Série 3;E36;2;1995;2000;1980-1999;53;53
 BMW;Série 3;E46;1;1998;2001;1980-1999;60;60
 BMW;Série 3;E46;2;2001;2006;2000 et après;0;0
-BMW;Série 3;E90;1;2005;2008;2000 et après;0;0
+BMW;Série 3;E90;1;2005;2008;2000 et après;15;15
 BMW;Série 3;E90;2;2008;2012;2000 et après;17;0
 BMW;Série 3;F30;1;2012;2015;2000 et après;18;0
 BMW;Série 3;F30;2;2015;2019;2000 et après;0;0
@@ -644,22 +644,22 @@ BMW;Série 5;E39;1;1995;2000;1980-1999;28;28
 BMW;Série 5;E39;2;2000;2004;2000 et après;0;0
 BMW;Série 5;E60;1;2003;2007;2000 et après;0;0
 BMW;Série 5;E60;2;2007;2010;2000 et après;19;0
-BMW;Série 5;F10;1;2010;2013;2000 et après;0;0
+BMW;Série 5;F10;1;2010;2013;2000 et après;14;14
 BMW;Série 5;F10;2;2013;2017;2000 et après;17;0
 BMW;Série 5;G30;1;2017;2020;2000 et après;13;0
 BMW;Série 5;G30;2;2020;2023;2000 et après;0;0
 BMW;Série 5;G60;1;2023;;2000 et après;16;1
 BMW;Série 6;E24;1;1976;1989;avant 1980;0;0
-BMW;Série 6;E63;1;2003;2010;2000 et après;0;0
-BMW;Série 6;F12;1;2011;2018;2000 et après;0;0
+BMW;Série 6;E63;1;2003;2010;2000 et après;12;12
+BMW;Série 6;F12;1;2011;2018;2000 et après;14;14
 BMW;Série 6;G32;1;2017;2023;2000 et après;0;0
 BMW;Série 7;E23;1;1977;1986;avant 1980;0;0
 BMW;Série 7;E32;1;1986;1994;1980-1999;13;13
 BMW;Série 7;E38;1;1994;2001;1980-1999;41;41
-BMW;Série 7;E65;1;2001;2005;2000 et après;0;0
+BMW;Série 7;E65;1;2001;2005;2000 et après;14;14
 BMW;Série 7;E65;2;2005;2008;2000 et après;0;0
-BMW;Série 7;F01;1;2008;2012;2000 et après;0;0
-BMW;Série 7;F01;2;2012;2015;2000 et après;0;0
+BMW;Série 7;F01;1;2008;2012;2000 et après;14;14
+BMW;Série 7;F01;2;2012;2015;2000 et après;14;14
 BMW;Série 7;G11;1;2015;2019;2000 et après;0;0
 BMW;Série 7;G11;2;2019;2022;2000 et après;13;0
 BMW;Série 7;G70;1;2022;2023;2000 et après;0;0
@@ -667,15 +667,15 @@ BMW;Série 8;E31;1;1989;1999;1980-1999;20;20
 BMW;Série 8;G15;1;2018;2025;2000 et après;0;0
 BMW;V12 LMR;V12 LMR;1;1998;2000;1980-1999;0;0
 BMW;X1;E84;1;2009;2012;2000 et après;12;0
-BMW;X1;E84;2;2012;2015;2000 et après;0;0
+BMW;X1;E84;2;2012;2015;2000 et après;13;13
 BMW;X1;F48;1;2015;2019;2000 et après;0;0
 BMW;X1;F48;2;2019;2022;2000 et après;0;0
 BMW;X1;U11;1;2022;;2000 et après;13;0
 BMW;X2;F39;1;2018;2023;2000 et après;0;0
 BMW;X2;U10;1;2024;;2000 et après;13;0
-BMW;X3;E83;1;2003;2006;2000 et après;0;0
+BMW;X3;E83;1;2003;2006;2000 et après;11;11
 BMW;X3;E83;2;2006;2010;2000 et après;13;0
-BMW;X3;F25;1;2010;2014;2000 et après;0;0
+BMW;X3;F25;1;2010;2014;2000 et après;11;11
 BMW;X3;F25;2;2014;2017;2000 et après;11;0
 BMW;X3;G01;1;2017;2021;2000 et après;10;0
 BMW;X3;G01;2;2021;2024;2000 et après;0;0
@@ -685,13 +685,13 @@ BMW;X4;G02;1;2018;2021;2000 et après;0;0
 BMW;X4;G02;2;2021;2025;2000 et après;13;0
 BMW;X5;E53;1;1999;2003;1980-1999;30;30
 BMW;X5;E53;2;2003;2006;2000 et après;0;0
-BMW;X5;E70;1;2007;2010;2000 et après;0;0
-BMW;X5;E70;2;2010;2013;2000 et après;0;0
+BMW;X5;E70;1;2007;2010;2000 et après;12;12
+BMW;X5;E70;2;2010;2013;2000 et après;14;14
 BMW;X5;F15;1;2013;2018;2000 et après;15;0
 BMW;X5;G05;1;2018;2023;2000 et après;0;0
 BMW;X5;G05;2;2023;2026;2000 et après;0;0
 BMW;X5;G65;1;2026;;2000 et après;11;0
-BMW;X6;E71;1;2008;2014;2000 et après;0;0
+BMW;X6;E71;1;2008;2014;2000 et après;12;12
 BMW;X6;F16;1;2014;2019;2000 et après;15;0
 BMW;X6;G06;1;2019;2023;2000 et après;0;0
 BMW;X6;G06;2;2023;;2000 et après;14;0
@@ -700,10 +700,10 @@ BMW;X7;G07;2;2022;;2000 et après;14;0
 BMW;Z1;E30/Z;1;1989;1991;1980-1999;6;6
 BMW;Z3;E36/7;1;1995;1999;1980-1999;24;24
 BMW;Z3;E36/7;2;1999;2002;1980-1999;0;0
-BMW;Z4;E85;1;2002;2006;2000 et après;0;0
+BMW;Z4;E85;1;2002;2006;2000 et après;11;11
 BMW;Z4;E85;2;2006;2008;2000 et après;0;0
 BMW;Z4;E89;1;2009;2013;2000 et après;11;0
-BMW;Z4;E89;2;2013;2016;2000 et après;0;0
+BMW;Z4;E89;2;2013;2016;2000 et après;11;11
 BMW;Z4;G29;1;2018;2026;2000 et après;9;0
 BMW;Z4 GT3;E89;C;2010;2015;2000 et après;0;0
 BMW;Z8;E52;1;2000;2003;2000 et après;0;0
@@ -750,16 +750,16 @@ BMW M;M5;F10;1;2011;2016;2000 et après;16;0
 BMW M;M5;F90;1;2018;2020;2000 et après;13;13
 BMW M;M5;F90;2;2020;2023;2000 et après;13;13
 BMW M;M5;G90;1;2024;;2000 et après;16;16
-BMW M;M6;E63;1;2005;2010;2000 et après;0;0
-BMW M;M6;F12;1;2012;2018;2000 et après;0;0
+BMW M;M6;E63;1;2005;2010;2000 et après;12;12
+BMW M;M6;F12;1;2012;2018;2000 et après;14;14
 BMW M;M635CSi;E24;1;1984;1989;1980-1999;37;37
 BMW M;M8;F92;1;2019;2025;2000 et après;0;0
 BMW M;X3 M;F97;1;2019;2024;2000 et après;10;10
 BMW M;X4 M;F98;1;2019;2025;2000 et après;13;13
-BMW M;X5 M;E70;1;2009;2013;2000 et après;0;0
+BMW M;X5 M;E70;1;2009;2013;2000 et après;26;26
 BMW M;X5 M;F85;1;2014;2018;2000 et après;15;15
 BMW M;X5 M;F95;1;2020;2023;2000 et après;0;0
-BMW M;X6 M;E71;1;2009;2014;2000 et après;0;0
+BMW M;X6 M;E71;1;2009;2014;2000 et après;12;12
 BMW M;X6 M;F86;1;2014;2019;2000 et après;15;15
 BMW M;X6 M;F96;1;2020;2023;2000 et après;0;0
 BMW M;XM;G09;1;2022;;2000 et après;0;0
@@ -1067,7 +1067,7 @@ Cadillac;Calais;1971;1;1971;1976;avant 1980;0;0
 Cadillac;Catera;V-body;1;1997;2001;1980-1999;9;9
 Cadillac;Celestiq;BEV3;C;2025;;2000 et après;0;0
 Cadillac;Cimarron;J-body;1;1981;1988;1980-1999;0;0
-Cadillac;DTS;G-body;2;2006;2011;2000 et après;0;0
+Cadillac;DTS;G-body;2;2006;2011;2000 et après;13;13
 Cadillac;DeVille;1959;1;1959;1964;avant 1980;0;0
 Cadillac;DeVille;1965;1;1965;1970;avant 1980;0;0
 Cadillac;DeVille;1971;1;1971;1976;avant 1980;0;0
@@ -1085,7 +1085,7 @@ Cadillac;Eldorado;E-body 1986;1;1986;1991;1980-1999;0;0
 Cadillac;Eldorado;E-body;1;1992;2002;1980-1999;0;0
 Cadillac;Eldorado Brougham;1957;1;1957;1960;avant 1980;0;0
 Cadillac;Escalade;GMT400;1;1999;2000;1980-1999;0;0
-Cadillac;Escalade;GMT800;1;2002;2006;2000 et après;0;0
+Cadillac;Escalade;GMT800;1;2002;2006;2000 et après;8;8
 Cadillac;Escalade;GMT900;1;2007;2014;2000 et après;7;0
 Cadillac;Escalade;K2XL;1;2015;2020;2000 et après;0;0
 Cadillac;Escalade;T1XX;1;2021;;2000 et après;8;0
@@ -1097,9 +1097,9 @@ Cadillac;Model 30;Model 30;1;1909;1914;avant 1980;0;0
 Cadillac;Northstar LMP;LMP;1;2000;2002;2000 et après;0;0
 Cadillac;Optiq;BEV3;O;2025;;2000 et après;0;0
 Cadillac;Runabout;Single;1;1903;1908;avant 1980;0;0
-Cadillac;SRX;Sigma;X;2004;2009;2000 et après;0;0
+Cadillac;SRX;Sigma;X;2004;2009;2000 et après;16;16
 Cadillac;SRX;Theta;1;2010;2016;2000 et après;0;0
-Cadillac;STS;Sigma;S;2005;2011;2000 et après;0;0
+Cadillac;STS;Sigma;S;2005;2011;2000 et après;15;15
 Cadillac;Series 314;314;1;1926;1927;avant 1980;0;0
 Cadillac;Series 341;341;1;1928;1929;avant 1980;0;0
 Cadillac;Series 353;353;1;1930;1930;avant 1980;0;0
@@ -1136,7 +1136,7 @@ Cadillac;Type 51;Type 51;1;1914;1919;avant 1980;0;0
 Cadillac;Type 59;Type 59;1;1920;1923;avant 1980;0;0
 Cadillac;V-63;V-63;1;1923;1925;avant 1980;0;0
 Cadillac;Vistiq;BEV3;V;2025;;2000 et après;0;0
-Cadillac;XLR;Y-body;1;2004;2009;2000 et après;0;0
+Cadillac;XLR;Y-body;1;2004;2009;2000 et après;7;7
 Cadillac;XT4;E2XX;1;2019;2025;2000 et après;0;0
 Cadillac;XT5;C1XX;1;2017;;2000 et après;0;0
 Cadillac;XT6;C1XX;6;2020;2025;2000 et après;0;0
@@ -1281,7 +1281,7 @@ Chevrolet;International;AC-AE;1;1929;1931;avant 1980;0;0
 Chevrolet;Lacetti;J200;1;2005;2011;2000 et après;0;0
 Chevrolet;Lumina;W-body;1;1989;2001;1980-1999;16;16
 Chevrolet;Malibu;G-body 1978;1;1977;1983;avant 1980;0;0
-Chevrolet;Malibu;V300;1;2012;2015;2000 et après;0;0
+Chevrolet;Malibu;V300;1;2012;2015;2000 et après;13;13
 Chevrolet;Malibu;9e gén.;1;2016;2024;2000 et après;0;0
 Chevrolet;Master;1933;1;1933;1936;avant 1980;0;0
 Chevrolet;Master Deluxe;1937;1;1937;1940;avant 1980;0;0
@@ -1610,7 +1610,7 @@ Dacia;Sandero;B90;1;2008;2012;2000 et après;0;0
 Dacia;Sandero;B52;1;2012;2016;2000 et après;0;0
 Dacia;Sandero;B52;2;2016;2020;2000 et après;0;0
 Dacia;Sandero;BJI;1;2020;2025;2000 et après;8;0
-Dacia;Sandero;BJI;2;2025;;2000 et après;0;0
+Dacia;Sandero;BJI;2;2025;;2000 et après;6;0
 Dacia;Solenza;SupeRNova;1;2000;2005;2000 et après;0;0
 Dacia;Spring;BBG;1;2021;2024;2000 et après;0;0
 Dacia;Spring;BBG;2;2024;2025;2000 et après;6;0
@@ -1919,7 +1919,7 @@ Ferrari;156 F1;156 F1;1;1961;1964;avant 1980;0;0
 Ferrari;158 F1;158 F1;1;1964;1965;avant 1980;0;0
 Ferrari;166 Inter;166;1;1948;1951;avant 1980;0;0
 Ferrari;166 MM;166 MM;1;1948;1953;avant 1980;0;0
-Ferrari;208;F106;208;1980;1985;1980-1999;0;0
+Ferrari;208;F106;208;1980;1985;1980-1999;16;16
 Ferrari;208;F106;1;1980;1982;1980-1999;0;0
 Ferrari;212 Inter;212;1;1951;1953;avant 1980;0;0
 Ferrari;250 Europa;250 Europa;1;1953;1954;avant 1980;0;0
@@ -1928,9 +1928,9 @@ Ferrari;250 GTO;250 GTO;1;1962;1964;avant 1980;0;0
 Ferrari;250 LM;250 LM;1;1963;1965;avant 1980;0;0
 Ferrari;250 Testa Rossa;250 TR;1;1957;1961;avant 1980;0;0
 Ferrari;275;275;1;1964;1968;avant 1980;0;0
-Ferrari;288 GTO;F114;1;1984;1987;1980-1999;0;0
+Ferrari;288 GTO;F114;1;1984;1987;1980-1999;16;16
 Ferrari;288 GTO Evoluzione;Groupe B;1;1986;1986;1980-1999;0;0
-Ferrari;296;F171;1;2022;;2000 et après;0;0
+Ferrari;296;F171;1;2022;;2000 et après;15;15
 Ferrari;296 GT3;F171;C;2023;;2000 et après;0;0
 Ferrari;308;F106;2;1975;1985;avant 1980;0;0
 Ferrari;308 GTB Groupe B;Michelotto;1;1982;1986;1980-1999;0;0
@@ -1938,14 +1938,14 @@ Ferrari;312 B;312 B;1;1970;1975;avant 1980;0;0
 Ferrari;312 F1;312 F1;1;1966;1969;avant 1980;0;0
 Ferrari;312 PB;312 PB;1;1971;1973;avant 1980;0;0
 Ferrari;312 T;312 T;1;1975;1980;avant 1980;0;0
-Ferrari;328;F106;3;1985;1989;1980-1999;0;0
+Ferrari;328;F106;3;1985;1989;1980-1999;16;16
 Ferrari;330;330;1;1964;1968;avant 1980;0;0
 Ferrari;330 P4;330 P4;1;1967;1967;avant 1980;0;0
 Ferrari;333 SP;333 SP;1;1994;2003;1980-1999;0;0
 Ferrari;340 America;340;1;1950;1952;avant 1980;0;0
 Ferrari;342 America;342;1;1952;1953;avant 1980;0;0
-Ferrari;348;F119;1;1989;1995;1980-1999;0;0
-Ferrari;360;F131;1;1999;2005;1980-1999;0;0
+Ferrari;348;F119;1;1989;1995;1980-1999;16;16
+Ferrari;360;F131;1;1999;2005;1980-1999;21;21
 Ferrari;365;365;1;1967;1976;avant 1980;0;0
 Ferrari;365 GT4 BB;BB;1;1973;1976;avant 1980;0;0
 Ferrari;375 America;375;1;1953;1955;avant 1980;0;0
@@ -1953,11 +1953,11 @@ Ferrari;375 F1;375 F1;1;1950;1951;avant 1980;0;0
 Ferrari;400;400;1;1976;1985;avant 1980;0;0
 Ferrari;400 Superamerica;400;1;1960;1964;avant 1980;0;0
 Ferrari;410 Superamerica;410;1;1955;1959;avant 1980;0;0
-Ferrari;412;412;1;1985;1989;1980-1999;0;0
+Ferrari;412;412;1;1985;1989;1980-1999;16;16
 Ferrari;412 T;412 T1 / T2;1;1994;1995;1980-1999;0;0
-Ferrari;456;F116;1;1992;2003;1980-1999;0;0
-Ferrari;458;F142;1;2009;2015;2000 et après;0;0
-Ferrari;488;F142M;1;2015;2019;2000 et après;0;0
+Ferrari;456;F116;1;1992;2003;1980-1999;33;33
+Ferrari;458;F142;1;2009;2015;2000 et après;18;18
+Ferrari;488;F142M;1;2015;2019;2000 et après;16;16
 Ferrari;488 GT3 / GTE;F142M;C;2016;2022;2000 et après;0;0
 Ferrari;499P;499P;1;2023;;2000 et après;0;0
 Ferrari;500 F2;500 F2;1;1952;1953;avant 1980;0;0
@@ -1965,55 +1965,55 @@ Ferrari;500 F2 / 625 / 553 / 555;4 cylindres 2,5 litres;1;1954;1955;avant 1980;0
 Ferrari;500 Superfast;500;1;1964;1966;avant 1980;0;0
 Ferrari;512 BB;BB;2;1976;1984;avant 1980;0;0
 Ferrari;512 S;512;1;1970;1971;avant 1980;0;0
-Ferrari;550;F133;1;1996;2001;1980-1999;0;0
-Ferrari;575M;F133;2;2002;2006;2000 et après;0;0
-Ferrari;599;F141;1;2006;2012;2000 et après;0;0
+Ferrari;550;F133;1;1996;2001;1980-1999;29;29
+Ferrari;575M;F133;2;2002;2006;2000 et après;21;21
+Ferrari;599;F141;1;2006;2012;2000 et après;21;21
 Ferrari;599XX;F141;C;2009;2011;2000 et après;0;0
-Ferrari;612 Scaglietti;F137;1;2004;2011;2000 et après;0;0
+Ferrari;612 Scaglietti;F137;1;2004;2011;2000 et après;21;21
 Ferrari;641;640 / 641;1;1989;1990;1980-1999;0;0
 Ferrari;642 / F93A;V12 3,5 litres;1;1991;1993;1980-1999;0;0
 Ferrari;801;801;1;1957;1957;avant 1980;0;0
-Ferrari;812;F152M;1;2017;2023;2000 et après;0;0
+Ferrari;812;F152M;1;2017;2023;2000 et après;16;16
 Ferrari;815;AAC 815;1;1940;1940;avant 1980;0;0
 Ferrari;849 Testarossa;F173M;1;2025;;2000 et après;0;0
 Ferrari;Amalfi;F169M;1;2025;;2000 et après;0;0
-Ferrari;California;F149;1;2008;2014;2000 et après;0;0
-Ferrari;California;F149M;1;2014;2017;2000 et après;0;0
+Ferrari;California;F149;1;2008;2014;2000 et après;18;18
+Ferrari;California;F149M;1;2014;2017;2000 et après;16;16
 Ferrari;D50;D50;1;1956;1957;avant 1980;0;0
-Ferrari;Daytona SP3;F176-SP3;1;2022;2024;2000 et après;0;0
+Ferrari;Daytona SP3;F176-SP3;1;2022;2024;2000 et après;15;15
 Ferrari;Dino;Dino;1;1967;1974;avant 1980;0;0
 Ferrari;Dino 246 F1;246 F1;1;1958;1960;avant 1980;0;0
 Ferrari;Dino 308 GT4;F106;1;1973;1980;avant 1980;0;0
-Ferrari;Enzo;F140;1;2002;2004;2000 et après;0;0
-Ferrari;F12;F152;1;2012;2017;2000 et après;0;0
+Ferrari;Enzo;F140;1;2002;2004;2000 et après;21;21
+Ferrari;F12;F152;1;2012;2017;2000 et après;18;18
 Ferrari;F2004;V10;1;1996;2005;1980-1999;0;0
 Ferrari;F2008;V8;1;2006;2013;2000 et après;0;0
-Ferrari;F355;F129;1;1994;1999;1980-1999;0;0
-Ferrari;F40;F120;1;1987;1992;1980-1999;0;0
+Ferrari;F355;F129;1;1994;1999;1980-1999;29;29
+Ferrari;F40;F120;1;1987;1992;1980-1999;16;16
 Ferrari;F40 LM;F120;C;1989;1996;1980-1999;0;0
-Ferrari;F430;F131 EVO;1;2004;2009;2000 et après;0;0
-Ferrari;F50;F130;1;1995;1997;1980-1999;0;0
+Ferrari;F430;F131 EVO;1;2004;2009;2000 et après;21;21
+Ferrari;F50;F130;1;1995;1997;1980-1999;16;16
 Ferrari;F50 GT;F130;C;1996;1996;1980-1999;0;0
-Ferrari;F8;F142MFL;1;2019;2023;2000 et après;0;0
+Ferrari;F8;F142MFL;1;2019;2023;2000 et après;15;15
 Ferrari;F80;F250;1;2025;;2000 et après;0;0
-Ferrari;FF;F151;1;2011;2016;2000 et après;0;0
+Ferrari;FF;F151;1;2011;2016;2000 et après;18;18
 Ferrari;FXX;F140;C;2005;2007;2000 et après;0;0
 Ferrari;FXX K;F150;C;2015;2017;2000 et après;0;0
-Ferrari;GTB Turbo;F106;T;1986;1989;1980-1999;0;0
-Ferrari;GTC4Lusso;F151M;1;2016;2020;2000 et après;0;0
-Ferrari;LaFerrari;F150;1;2013;2018;2000 et après;0;0
+Ferrari;GTB Turbo;F106;T;1986;1989;1980-1999;16;16
+Ferrari;GTC4Lusso;F151M;1;2016;2020;2000 et après;16;16
+Ferrari;LaFerrari;F150;1;2013;2018;2000 et après;16;16
 Ferrari;Luce;F244;1;2026;;2000 et après;0;0
-Ferrari;Mondial;Mondial;1;1980;1993;1980-1999;0;0
-Ferrari;Mondial;F108;1;1980;1993;1980-1999;0;0
-Ferrari;Monza;F176;1;2019;2021;2000 et après;0;0
-Ferrari;Portofino;F164;1;2017;2023;2000 et après;0;0
+Ferrari;Mondial;Mondial;1;1980;1993;1980-1999;21;21
+Ferrari;Mondial;F108;1;1980;1993;1980-1999;21;21
+Ferrari;Monza;F176;1;2019;2021;2000 et après;15;15
+Ferrari;Portofino;F164;1;2017;2023;2000 et après;16;16
 Ferrari;Purosangue;F175;1;2023;;2000 et après;0;0
-Ferrari;Roma;F169;1;2020;2025;2000 et après;0;0
+Ferrari;Roma;F169;1;2020;2025;2000 et après;15;15
 Ferrari;SF-24;V6 hybride;1;2014;2025;2000 et après;0;0
 Ferrari;SF-26;2026;1;2026;;2000 et après;0;0
-Ferrari;SF90;F173;1;2019;2025;2000 et après;0;0
-Ferrari;Testarossa;F110;1;1984;1991;1980-1999;0;0
-Ferrari;Testarossa;F110;2;1992;1996;1980-1999;0;0
+Ferrari;SF90;F173;1;2019;2025;2000 et après;15;15
+Ferrari;Testarossa;F110;1;1984;1991;1980-1999;16;16
+Ferrari;Testarossa;F110;2;1992;1996;1980-1999;16;16
 Fiat;1100;103;1;1953;1969;avant 1980;0;0
 Fiat;124;124;1;1966;1974;avant 1980;0;0
 Fiat;124 Abarth Rally;124 Spider;1;1972;1975;avant 1980;0;0
@@ -2075,7 +2075,7 @@ Fiat;Croma;194;1;2005;2011;2000 et après;0;0
 Fiat;Dino;135;1;1966;1973;avant 1980;0;0
 Fiat;Doblò;119;1;2001;2009;2000 et après;0;0
 Fiat;Doblò;263;1;2010;2022;2000 et après;0;0
-Fiat;Doblò;K9;1;2022;;2000 et après;0;0
+Fiat;Doblò;K9;1;2022;;2000 et après;4;0
 Fiat;Ducato;280;1;1981;1993;1980-1999;0;0
 Fiat;Fiorino;147;1;1977;1988;avant 1980;0;0
 Fiat;Freemont;JC;1;2011;2016;2000 et après;0;0
@@ -2250,22 +2250,22 @@ Ford USA;E-Transit;V363 EV;1;2021;2024;2000 et après;0;0
 Ford USA;Econoline;1961;1;1960;1967;avant 1980;0;0
 Ford USA;Econoline;1968;1;1967;1974;avant 1980;0;0
 Ford USA;Econoline;1975;1;1974;1991;avant 1980;0;0
-Ford USA;Edge;CD3;1;2006;2014;2000 et après;0;0
-Ford USA;Escape;ZA / ZB;1;2000;2007;2000 et après;0;0
-Ford USA;Escape;ZC / ZD;1;2007;2012;2000 et après;0;0
-Ford USA;Escape;C520;1;2012;2016;2000 et après;0;0
+Ford USA;Edge;CD3;1;2006;2014;2000 et après;8;8
+Ford USA;Escape;ZA / ZB;1;2000;2007;2000 et après;8;8
+Ford USA;Escape;ZC / ZD;1;2007;2012;2000 et après;11;11
+Ford USA;Escape;C520;1;2012;2016;2000 et après;9;9
 Ford USA;Escape;C520;2;2016;2019;2000 et après;0;0
-Ford USA;Escape;C482;1;2019;2025;2000 et après;0;0
+Ford USA;Escape;C482;1;2019;2025;2000 et après;11;11
 Ford USA;Escort;NA;1;1980;1990;1980-1999;0;0
 Ford USA;Escort;NA;2;1990;2002;1980-1999;11;11
 Ford USA;Excursion;Excursion;1;1999;2005;1980-1999;0;0
 Ford USA;Expedition;UN93;1;1996;2002;1980-1999;16;16
-Ford USA;Expedition;U222;1;2002;2006;2000 et après;0;0
-Ford USA;Expedition;U324;1;2006;2017;2000 et après;0;0
+Ford USA;Expedition;U222;1;2002;2006;2000 et après;10;10
+Ford USA;Expedition;U324;1;2006;2017;2000 et après;8;8
 Ford USA;Expedition;U553;1;2017;;2000 et après;0;0
 Ford USA;Explorer;UN46;1;1990;2001;1980-1999;16;16
-Ford USA;Explorer;U152;1;2001;2010;2000 et après;0;0
-Ford USA;Explorer;U502;1;2010;2019;2000 et après;0;0
+Ford USA;Explorer;U152;1;2001;2010;2000 et après;12;12
+Ford USA;Explorer;U502;1;2010;2019;2000 et après;11;11
 Ford USA;Explorer;U625;1;2019;2023;2000 et après;0;0
 Ford USA;Explorer Sport Trac;Sport Trac;1;2000;2010;2000 et après;0;0
 Ford USA;F-1;1948;1;1947;1952;avant 1980;0;0
@@ -2306,11 +2306,11 @@ Ford USA;Fairlane;1962;1;1962;1970;avant 1980;0;0
 Ford USA;Fairmont;Fox;1;1978;1983;avant 1980;0;0
 Ford USA;Falcon;1960;1;1959;1970;avant 1980;0;0
 Ford USA;Five Hundred;D3;1;2004;2007;2000 et après;0;0
-Ford USA;Flex;D4;1;2008;2019;2000 et après;0;0
+Ford USA;Flex;D4;1;2008;2019;2000 et après;8;8
 Ford USA;Freestar;Windstar;2;2003;2007;2000 et après;0;0
 Ford USA;Freestyle;D3;1;2004;2009;2000 et après;0;0
-Ford USA;Fusion;CD3;1;2005;2012;2000 et après;0;0
-Ford USA;Fusion;CD4;1;2012;2020;2000 et après;0;0
+Ford USA;Fusion;CD3;1;2005;2012;2000 et après;9;9
+Ford USA;Fusion;CD4;1;2012;2020;2000 et après;10;10
 Ford USA;Galaxie;1959;1;1959;1974;avant 1980;0;0
 Ford USA;Granada;1975;1;1975;1982;avant 1980;0;0
 Ford USA;LTD;1965;1;1965;1978;avant 1980;0;0
@@ -2325,7 +2325,7 @@ Ford USA;Mustang;1964;1;1964;1973;avant 1980;0;0
 Ford USA;Mustang;Mustang II;1;1973;1978;avant 1980;0;0
 Ford USA;Mustang;Fox;1;1978;1993;avant 1980;0;0
 Ford USA;Mustang;SN95;1;1993;2004;1980-1999;10;10
-Ford USA;Mustang;S197;1;2004;2014;2000 et après;0;0
+Ford USA;Mustang;S197;1;2004;2014;2000 et après;15;15
 Ford USA;Mustang Boss 302 Trans-Am;1969;C;1969;1970;avant 1980;0;0
 Ford USA;Mustang Cobra Jet;S197 / S550;D;2008;;2000 et après;0;0
 Ford USA;NASCAR Cup;Cup;1;1955;;avant 1980;0;0
@@ -2341,7 +2341,7 @@ Ford USA;Super Deluxe;1941;1;1941;1948;avant 1980;0;0
 Ford USA;Taurus;1986;1;1985;1995;1980-1999;0;0
 Ford USA;Taurus;1996;1;1995;2007;1980-1999;9;9
 Ford USA;Taurus;D3;1;2007;2009;2000 et après;0;0
-Ford USA;Taurus;D3;2;2009;2019;2000 et après;0;0
+Ford USA;Taurus;D3;2;2009;2019;2000 et après;9;9
 Ford USA;Tempo;Tempo;1;1983;1994;1980-1999;4;4
 Ford USA;Thunderbird;1955;1;1955;1957;avant 1980;0;0
 Ford USA;Thunderbird;1958;1;1958;1966;avant 1980;0;0
@@ -2351,7 +2351,7 @@ Ford USA;Thunderbird;MN12;1;1989;1997;1980-1999;12;12
 Ford USA;Thunderbird;DEW98;1;2001;2005;2000 et après;0;0
 Ford USA;Torino;1968;1;1968;1976;avant 1980;0;0
 Ford USA;Torino Talladega;1969;T;1969;1969;avant 1980;0;0
-Ford USA;Transit;V363;1;2014;2019;2000 et après;0;0
+Ford USA;Transit;V363;1;2014;2019;2000 et après;12;12
 Ford USA;Transit;V363;2;2019;;2000 et après;0;0
 Ford USA;V8;Model 18;1;1932;1940;avant 1980;0;0
 Ford USA;Windstar;Windstar;1;1994;2003;1980-1999;11;11
@@ -2385,14 +2385,14 @@ GAZ;Volga M24;M24;1;1970;1992;avant 1980;0;0
 GEM;e2;e2;1;1998;;1980-1999;0;0
 GEM;e4;e4;1;1998;;1980-1999;0;0
 GEM;e6;e6;1;2012;;2000 et après;0;0
-GMC;Acadia;Lambda;1;2007;2016;2000 et après;0;0
+GMC;Acadia;Lambda;1;2007;2016;2000 et après;12;12
 GMC;Acadia;C1XX;1;2017;2023;2000 et après;0;0
 GMC;Acadia;C1XX;2;2024;;2000 et après;0;0
 GMC;Caballero;G-body;1;1977;1987;avant 1980;0;0
 GMC;Canyon;GMT355;1;2007;2012;2000 et après;0;0
 GMC;Canyon;GMT700;2;2015;2022;2000 et après;0;0
 GMC;Canyon;31XX;1;2023;;2000 et après;0;0
-GMC;Envoy;GMT360;1;2002;2009;2000 et après;0;0
+GMC;Envoy;GMT360;1;2002;2009;2000 et après;9;9
 GMC;Hummer EV;BT1;H;2022;;2000 et après;0;0
 GMC;Jimmy;K5;1;1969;1991;avant 1980;0;0
 GMC;Jimmy;S-15;1;1982;2005;1980-1999;12;12
@@ -2419,7 +2419,7 @@ GMC;Terrain;Theta;1;2010;2017;2000 et après;0;0
 GMC;Terrain;D2XX;1;2018;2024;2000 et après;8;0
 GMC;Terrain;D2UX;1;2024;;2000 et après;0;0
 GMC;Typhoon;GMT325;T;1992;1993;1980-1999;0;0
-GMC;Yukon;GMT900;1;2007;2014;2000 et après;0;0
+GMC;Yukon;GMT900;1;2007;2014;2000 et après;11;11
 GMC;Yukon;K2XL;1;2015;2020;2000 et après;0;0
 GMC;Yukon;T1XX;Y;2021;;2000 et après;0;0
 Gardner;Model 136;136;1;1929;1931;avant 1980;0;0
@@ -2704,10 +2704,10 @@ Honda;Beat;PP1;1;1991;1996;1980-1999;0;0
 Honda;CR-V;RD1;1;1997;2001;1980-1999;7;7
 Honda;CR-V;RD4;1;2002;2006;2000 et après;7;7
 Honda;CR-V;RE;1;2007;2012;2000 et après;8;0
-Honda;CR-V;RM;1;2012;2018;2000 et après;0;0
-Honda;CR-V;RW;1;2018;2023;2000 et après;0;0
+Honda;CR-V;RM;1;2012;2018;2000 et après;14;14
+Honda;CR-V;RW;1;2018;2023;2000 et après;10;10
 Honda;CR-V;RS;1;2023;;2000 et après;0;0
-Honda;CR-Z;ZF1;1;2010;2016;2000 et après;0;0
+Honda;CR-Z;ZF1;1;2010;2016;2000 et après;5;5
 Honda;CRX;AS;1;1983;1987;1980-1999;0;0
 Honda;CRX;EF;1;1987;1991;1980-1999;0;0
 Honda;City;AA;1;1981;1986;1980-1999;0;0
@@ -2721,7 +2721,7 @@ Honda;Civic;EP;1;2001;2005;2000 et après;27;15
 Honda;Civic;FK;1;2006;2011;2000 et après;8;0
 Honda;Civic;FK2;1;2012;2014;2000 et après;0;0
 Honda;Civic;FK2;2;2015;2016;2000 et après;0;0
-Honda;Civic;FK7;1;2017;2022;2000 et après;0;0
+Honda;Civic;FK7;1;2017;2022;2000 et après;14;14
 Honda;Civic;FL;1;2022;2025;2000 et après;0;0
 Honda;Civic;FL;2;2025;;2000 et après;0;0
 Honda;Civic Type R TCR;FK8 / FL5;C;2018;;2000 et après;0;0
@@ -2731,15 +2731,15 @@ Honda;Concerto;HW / MA;1;1988;1994;1980-1999;0;0
 Honda;Element;YH;1;2002;2011;2000 et après;9;9
 Honda;FR-V;BE;1;2004;2009;2000 et après;0;0
 Honda;HR-V;GH;1;1999;2006;1980-1999;0;0
-Honda;HR-V;RU;1;2015;2021;2000 et après;0;0
+Honda;HR-V;RU;1;2015;2021;2000 et après;10;10
 Honda;HR-V;RV;1;2021;2024;2000 et après;0;0
 Honda;HR-V;RV;2;2024;;2000 et après;0;0
 Honda;Honda e;ZC7;1;2020;2024;2000 et après;0;0
-Honda;Insight;ZE2;1;2009;2014;2000 et après;0;0
+Honda;Insight;ZE2;1;2009;2014;2000 et après;7;7
 Honda;Integra;AV;1;1985;1989;1980-1999;0;0
 Honda;Jazz;GD;1;2002;2008;2000 et après;10;0
 Honda;Jazz;GE;1;2008;2015;2000 et après;10;0
-Honda;Jazz;GK;1;2015;2020;2000 et après;0;0
+Honda;Jazz;GK;1;2015;2020;2000 et après;8;8
 Honda;Jazz;GR;1;2020;2023;2000 et après;0;0
 Honda;Jazz;GR;2;2023;;2000 et après;0;0
 Honda;Legend;KA;1;1986;1990;1980-1999;12;12
@@ -2765,7 +2765,7 @@ Honda;RA271;RA271;1;1964;1964;avant 1980;0;0
 Honda;RA272;RA272;1;1965;1965;avant 1980;0;0
 Honda;RA300;RA273 / RA300 / RA301;1;1966;1968;avant 1980;0;0
 Honda;RA302;RA302;1;1968;1968;avant 1980;0;0
-Honda;Ridgeline;YK;1;2005;2014;2000 et après;0;0
+Honda;Ridgeline;YK;1;2005;2014;2000 et après;6;6
 Honda;S500;AS280;1;1963;1964;avant 1980;0;0
 Honda;S600;AS285;1;1964;1966;avant 1980;0;0
 Honda;S800;AS800;1;1966;1970;avant 1980;0;0
@@ -3350,22 +3350,22 @@ Lagonda;V12;V12;1;1938;1940;avant 1980;0;0
 Lamborghini;291;291;1;1991;1991;1980-1999;0;0
 Lamborghini;350 GT;350 GT;1;1964;1966;avant 1980;0;0
 Lamborghini;400 GT;400 GT;1;1966;1968;avant 1980;0;0
-Lamborghini;Aventador;LB834;1;2011;2016;2000 et après;0;0
-Lamborghini;Aventador;LB834;2;2017;2022;2000 et après;0;0
+Lamborghini;Aventador;LB834;1;2011;2016;2000 et après;17;17
+Lamborghini;Aventador;LB834;2;2017;2022;2000 et après;9;9
 Lamborghini;Centenario;LB834;C;2016;2017;2000 et après;0;0
 Lamborghini;Countach;Countach;1;1974;1990;avant 1980;0;0
-Lamborghini;Countach LPI 800-4;LB834;1;2022;2023;2000 et après;0;0
+Lamborghini;Countach LPI 800-4;LB834;1;2022;2023;2000 et après;8;8
 Lamborghini;Diablo;Diablo;1;1990;1998;1980-1999;0;0
 Lamborghini;Diablo;Diablo;2;1999;2001;1980-1999;0;0
 Lamborghini;Diablo GTR;Diablo;C;1996;2001;1980-1999;0;0
 Lamborghini;Espada;Espada;1;1968;1978;avant 1980;0;0
-Lamborghini;Essenza SCV12;LB834;1;2020;2021;2000 et après;0;0
+Lamborghini;Essenza SCV12;LB834;1;2020;2021;2000 et après;8;8
 Lamborghini;Fenomeno;LB744;1;2026;;2000 et après;0;0
-Lamborghini;Gallardo;Gallardo;1;2003;2008;2000 et après;0;0
-Lamborghini;Gallardo;Gallardo;2;2008;2013;2000 et après;0;0
+Lamborghini;Gallardo;Gallardo;1;2003;2008;2000 et après;15;15
+Lamborghini;Gallardo;Gallardo;2;2008;2013;2000 et après;17;17
 Lamborghini;Gallardo Super Trofeo / GT3;Gallardo;C;2009;2013;2000 et après;0;0
-Lamborghini;Huracán;LB724;1;2014;2019;2000 et après;0;0
-Lamborghini;Huracán;LB724;2;2019;2024;2000 et après;0;0
+Lamborghini;Huracán;LB724;1;2014;2019;2000 et après;9;9
+Lamborghini;Huracán;LB724;2;2019;2024;2000 et après;8;8
 Lamborghini;Huracán GT3;Huracán;C;2015;2025;2000 et après;0;0
 Lamborghini;Huracán Super Trofeo;Huracán;S;2014;;2000 et après;0;0
 Lamborghini;Islero;Islero;1;1968;1969;avant 1980;0;0
@@ -3373,22 +3373,22 @@ Lamborghini;Jalpa;Jalpa;1;1981;1988;1980-1999;0;0
 Lamborghini;Jarama;Jarama;1;1970;1976;avant 1980;0;0
 Lamborghini;LM002;LM002;1;1986;1993;1980-1999;0;0
 Lamborghini;Miura;Miura;1;1966;1973;avant 1980;0;0
-Lamborghini;Murciélago;Murciélago;1;2001;2006;2000 et après;0;0
-Lamborghini;Murciélago;Murciélago;2;2006;2010;2000 et après;0;0
+Lamborghini;Murciélago;Murciélago;1;2001;2006;2000 et après;15;15
+Lamborghini;Murciélago;Murciélago;2;2006;2010;2000 et après;15;15
 Lamborghini;Murciélago R-GT;Murciélago;C;2004;2008;2000 et après;0;0
-Lamborghini;Reventón;Murciélago;1;2008;2010;2000 et après;0;0
-Lamborghini;Revuelto;LB744;1;2023;;2000 et après;0;0
+Lamborghini;Reventón;Murciélago;1;2008;2010;2000 et après;15;15
+Lamborghini;Revuelto;LB744;1;2023;;2000 et après;8;8
 Lamborghini;SC63;LMDh;1;2024;2025;2000 et après;0;0
-Lamborghini;Sesto Elemento;Sesto Elemento;1;2010;2011;2000 et après;0;0
-Lamborghini;Sian;LB834;1;2020;2021;2000 et après;0;0
+Lamborghini;Sesto Elemento;Sesto Elemento;1;2010;2011;2000 et après;15;15
+Lamborghini;Sian;LB834;1;2020;2021;2000 et après;8;8
 Lamborghini;Silhouette;P300;1;1976;1979;avant 1980;0;0
 Lamborghini;Temerario;LB634;1;2025;;2000 et après;0;0
 Lamborghini;Temerario GT3;Temerario;C;2026;;2000 et après;0;0
 Lamborghini;Urraco;Urraco;1;1973;1979;avant 1980;0;0
-Lamborghini;Urus;Urus;1;2018;2022;2000 et après;0;0
-Lamborghini;Urus;Urus;2;2022;2024;2000 et après;0;0
-Lamborghini;Urus;Urus;3;2024;;2000 et après;0;0
-Lamborghini;Veneno;LB834;1;2013;2014;2000 et après;0;0
+Lamborghini;Urus;Urus;1;2018;2022;2000 et après;9;9
+Lamborghini;Urus;Urus;2;2022;2024;2000 et après;8;8
+Lamborghini;Urus;Urus;3;2024;;2000 et après;8;8
+Lamborghini;Veneno;LB834;1;2013;2014;2000 et après;6;6
 Lancia;037 Rally;Groupe B;1;1982;1985;1980-1999;0;0
 Lancia;Alpha;Alpha;1;1908;1909;avant 1980;0;0
 Lancia;Appia;Appia;1;1953;1963;avant 1980;0;0
@@ -3984,16 +3984,16 @@ Mercedes-AMG;A 45;W176;1;2013;2015;2000 et après;10;10
 Mercedes-AMG;A 45;W176;2;2015;2018;2000 et après;10;10
 Mercedes-AMG;A 45;W177;1;2019;;2000 et après;18;18
 Mercedes-AMG;AMG GT3;C190 / C192;C;2016;;2000 et après;0;0
-Mercedes-AMG;C 30 CDI;W203;1;2002;2004;2000 et après;0;0
-Mercedes-AMG;C 32;W203;1;2001;2004;2000 et après;0;0
+Mercedes-AMG;C 30 CDI;W203;1;2002;2004;2000 et après;15;15
+Mercedes-AMG;C 32;W203;1;2001;2004;2000 et après;15;15
 Mercedes-AMG;C 36;W202;1;1993;1997;1980-1999;15;15
 Mercedes-AMG;C 43;W202;2;1997;2000;1980-1999;8;8
 Mercedes-AMG;C 43;W205;1;2015;2018;2000 et après;8;8
 Mercedes-AMG;C 43;W205;2;2018;2021;2000 et après;19;19
 Mercedes-AMG;C 43;W206;1;2022;;2000 et après;24;24
-Mercedes-AMG;C 55;W203;2;2004;2007;2000 et après;0;0
-Mercedes-AMG;C 63;W204;1;2007;2011;2000 et après;0;0
-Mercedes-AMG;C 63;W204;2;2011;2014;2000 et après;12;12
+Mercedes-AMG;C 55;W203;2;2004;2007;2000 et après;15;15
+Mercedes-AMG;C 63;W204;1;2007;2011;2000 et après;13;13
+Mercedes-AMG;C 63;W204;2;2011;2014;2000 et après;25;25
 Mercedes-AMG;C 63;W205;1;2014;2018;2000 et après;5;0
 Mercedes-AMG;C 63;W205;2;2018;2021;2000 et après;0;0
 Mercedes-AMG;C 63;W206;1;2023;;2000 et après;24;24
@@ -4002,18 +4002,18 @@ Mercedes-AMG;CL 63;C216;1;2007;2014;2000 et après;11;11
 Mercedes-AMG;CL 65;C215;1;2003;2006;2000 et après;14;14
 Mercedes-AMG;CL 65;C216;1;2007;2014;2000 et après;11;11
 Mercedes-AMG;CLA 35;C118;1;2019;2025;2000 et après;11;11
-Mercedes-AMG;CLA 45;C117;1;2013;2016;2000 et après;7;7
-Mercedes-AMG;CLA 45;C117;2;2016;2019;2000 et après;7;7
+Mercedes-AMG;CLA 45;C117;1;2013;2016;2000 et après;17;17
+Mercedes-AMG;CLA 45;C117;2;2016;2019;2000 et après;17;17
 Mercedes-AMG;CLA 45;C118;1;2019;2025;2000 et après;11;11
 Mercedes-AMG;CLE 53;C236;1;2024;;2000 et après;12;12
 Mercedes-AMG;CLK 55;C208;1;1998;2002;1980-1999;14;14
-Mercedes-AMG;CLK 55;C209;1;2002;2006;2000 et après;0;0
-Mercedes-AMG;CLK 63;C209;2;2006;2010;2000 et après;0;0
-Mercedes-AMG;CLK DTM;C209;1;2004;2006;2000 et après;0;0
+Mercedes-AMG;CLK 55;C209;1;2002;2006;2000 et après;13;13
+Mercedes-AMG;CLK 63;C209;2;2006;2010;2000 et après;13;13
+Mercedes-AMG;CLK DTM;C209;1;2004;2006;2000 et après;13;13
 Mercedes-AMG;CLK GTR;C297;1;1998;1999;1980-1999;0;0
 Mercedes-AMG;CLS 53;C257;1;2018;2023;2000 et après;0;0
 Mercedes-AMG;CLS 55;C219;1;2005;2006;2000 et après;0;0
-Mercedes-AMG;CLS 63;C219;1;2006;2010;2000 et après;0;0
+Mercedes-AMG;CLS 63;C219;1;2006;2010;2000 et après;14;14
 Mercedes-AMG;CLS 63;C218;1;2011;2014;2000 et après;10;10
 Mercedes-AMG;CLS 63;C218;2;2014;2018;2000 et après;10;10
 Mercedes-AMG;E 36;W124;2;1993;1996;1980-1999;13;13
@@ -4023,20 +4023,20 @@ Mercedes-AMG;E 53;W213;1;2018;2020;2000 et après;9;9
 Mercedes-AMG;E 53;W213;2;2020;2023;2000 et après;21;21
 Mercedes-AMG;E 53;W214;1;2024;;2000 et après;12;12
 Mercedes-AMG;E 55;W210;1;1997;2003;1980-1999;15;15
-Mercedes-AMG;E 55;W211;1;2002;2006;2000 et après;0;0
+Mercedes-AMG;E 55;W211;1;2002;2006;2000 et après;13;13
 Mercedes-AMG;E 60;W124;2;1993;1995;1980-1999;13;13
-Mercedes-AMG;E 63;W211;2;2006;2009;2000 et après;0;0
-Mercedes-AMG;E 63;W212;1;2009;2013;2000 et après;11;11
-Mercedes-AMG;E 63;W212;2;2013;2016;2000 et après;11;11
+Mercedes-AMG;E 63;W211;2;2006;2009;2000 et après;13;13
+Mercedes-AMG;E 63;W212;1;2009;2013;2000 et après;27;27
+Mercedes-AMG;E 63;W212;2;2013;2016;2000 et après;27;27
 Mercedes-AMG;E 63;W213;1;2016;2020;2000 et après;9;9
 Mercedes-AMG;E 63;W213;2;2020;2023;2000 et après;21;21
 Mercedes-AMG;EQE 53;V295;1;2022;;2000 et après;11;11
 Mercedes-AMG;EQS 53;V297;1;2022;;2000 et après;29;29
-Mercedes-AMG;G 55;W463;2;2000;2012;2000 et après;20;20
-Mercedes-AMG;G 63;W463;3;2012;2018;2000 et après;20;20
+Mercedes-AMG;G 55;W463;2;2000;2012;2000 et après;36;36
+Mercedes-AMG;G 63;W463;3;2012;2018;2000 et après;36;36
 Mercedes-AMG;G 63;W463A;1;2018;2024;2000 et après;0;0
 Mercedes-AMG;G 63;W463A;2;2024;;2000 et après;42;42
-Mercedes-AMG;G 65;W463;3;2012;2018;2000 et après;20;20
+Mercedes-AMG;G 65;W463;3;2012;2018;2000 et après;36;36
 Mercedes-AMG;GL 63;X166;1;2012;2015;2000 et après;0;0
 Mercedes-AMG;GLA 35;H247;1;2020;;2000 et après;18;18
 Mercedes-AMG;GLA 45;X156;1;2014;2017;2000 et après;10;10
@@ -4062,34 +4062,34 @@ Mercedes-AMG;GT 4 portes;X290;1;2018;2024;2000 et après;0;0
 Mercedes-AMG;GT 4 portes;AMG.EA;1;2026;;2000 et après;0;0
 Mercedes-AMG;Hammer;W124;1;1986;1990;1980-1999;0;0
 Mercedes-AMG;ML 55;W163;1;2000;2003;2000 et après;12;12
-Mercedes-AMG;ML 63;W164;1;2006;2011;2000 et après;0;0
+Mercedes-AMG;ML 63;W164;1;2006;2011;2000 et après;11;11
 Mercedes-AMG;ML 63;W166;1;2012;2015;2000 et après;10;10
 Mercedes-AMG;ONE;C298;1;2022;;2000 et après;0;0
 Mercedes-AMG;S 55;W220;1;1999;2002;1980-1999;16;16
 Mercedes-AMG;S 55;W220;2;2002;2005;2000 et après;0;0
-Mercedes-AMG;S 63;W221;1;2006;2010;2000 et après;0;0
+Mercedes-AMG;S 63;W221;1;2006;2010;2000 et après;15;15
 Mercedes-AMG;S 63;W221;2;2010;2013;2000 et après;0;0
-Mercedes-AMG;S 63;W222;1;2013;2017;2000 et après;0;0
-Mercedes-AMG;S 63;W222;2;2017;2020;2000 et après;0;0
+Mercedes-AMG;S 63;W222;1;2013;2017;2000 et après;14;14
+Mercedes-AMG;S 63;W222;2;2017;2020;2000 et après;14;14
 Mercedes-AMG;S 63;W223;1;2023;;2000 et après;15;15
 Mercedes-AMG;S 65;W220;2;2004;2005;2000 et après;16;16
-Mercedes-AMG;S 65;W221;1;2006;2013;2000 et après;0;0
-Mercedes-AMG;S 65;W222;1;2014;2020;2000 et après;0;0
+Mercedes-AMG;S 65;W221;1;2006;2013;2000 et après;15;15
+Mercedes-AMG;S 65;W222;1;2014;2020;2000 et après;14;14
 Mercedes-AMG;SL 43;R232;1;2022;;2000 et après;0;0
 Mercedes-AMG;SL 55;R129;2;1999;2001;1980-1999;18;18
-Mercedes-AMG;SL 55;R230;1;2001;2008;2000 et après;0;0
+Mercedes-AMG;SL 55;R230;1;2001;2008;2000 et après;13;13
 Mercedes-AMG;SL 55;R232;1;2022;;2000 et après;0;0
 Mercedes-AMG;SL 60;R129;1;1993;1998;1980-1999;34;34
-Mercedes-AMG;SL 63;R230;2;2008;2012;2000 et après;0;0
+Mercedes-AMG;SL 63;R230;2;2008;2012;2000 et après;13;13
 Mercedes-AMG;SL 63;R231;1;2012;2016;2000 et après;12;12
 Mercedes-AMG;SL 63;R231;2;2016;2020;2000 et après;12;12
 Mercedes-AMG;SL 63;R232;1;2022;;2000 et après;0;0
-Mercedes-AMG;SL 65;R230;1;2004;2012;2000 et après;0;0
+Mercedes-AMG;SL 65;R230;1;2004;2012;2000 et après;13;13
 Mercedes-AMG;SL 65;R231;1;2012;2018;2000 et après;12;12
 Mercedes-AMG;SL 73;R129;2;1999;2001;1980-1999;18;18
 Mercedes-AMG;SLC 43;R172;2;2016;2020;2000 et après;0;0
 Mercedes-AMG;SLK 32;R170;2;2001;2004;2000 et après;9;9
-Mercedes-AMG;SLK 55;R171;1;2004;2011;2000 et après;0;0
+Mercedes-AMG;SLK 55;R171;1;2004;2011;2000 et après;13;13
 Mercedes-AMG;SLK 55;R172;1;2012;2016;2000 et après;0;0
 Mercedes-AMG;SLS;C197;1;2010;2014;2000 et après;4;0
 Mercedes-AMG;SLS AMG GT3;C197;C;2011;2015;2000 et après;0;0
@@ -4123,7 +4123,7 @@ Mercedes-Benz;600;W100;1;1963;1981;avant 1980;0;0
 Mercedes-Benz;770 Grand Mercedes;W07 / W150;1;1930;1943;avant 1980;0;0
 Mercedes-Benz;CL;C215;1;1999;2006;1980-1999;14;14
 Mercedes-Benz;CL;C216;1;2006;2014;2000 et après;11;0
-Mercedes-Benz;CLA;C117;1;2013;2016;2000 et après;0;0
+Mercedes-Benz;CLA;C117;1;2013;2016;2000 et après;10;10
 Mercedes-Benz;CLA;C117;2;2016;2019;2000 et après;7;0
 Mercedes-Benz;CLA;C118;1;2019;2025;2000 et après;11;0
 Mercedes-Benz;CLA;C174;1;2025;;2000 et après;7;0
@@ -4131,11 +4131,11 @@ Mercedes-Benz;CLC;CL203;1;2008;2011;2000 et après;0;0
 Mercedes-Benz;CLE;C236;1;2023;;2000 et après;12;0
 Mercedes-Benz;CLK;C208;1;1997;2002;1980-1999;14;14
 Mercedes-Benz;CLK;C209;1;2002;2005;2000 et après;0;0
-Mercedes-Benz;CLK;C209;2;2005;2010;2000 et après;0;0
+Mercedes-Benz;CLK;C209;2;2005;2010;2000 et après;13;13
 Mercedes-Benz;CLK-LM;CLK-LM;1;1998;1998;1980-1999;0;0
 Mercedes-Benz;CLR;CLR;1;1999;1999;1980-1999;0;0
 Mercedes-Benz;CLS;C219;1;2004;2008;2000 et après;0;0
-Mercedes-Benz;CLS;C219;2;2008;2010;2000 et après;0;0
+Mercedes-Benz;CLS;C219;2;2008;2010;2000 et après;14;14
 Mercedes-Benz;CLS;C218;1;2011;2014;2000 et après;10;0
 Mercedes-Benz;CLS;C218;2;2014;2018;2000 et après;0;0
 Mercedes-Benz;CLS;C257;1;2018;2023;2000 et après;0;0
@@ -4148,16 +4148,16 @@ Mercedes-Benz;Classe A;W176;2;2015;2018;2000 et après;0;0
 Mercedes-Benz;Classe A;W177;1;2018;2022;2000 et après;11;0
 Mercedes-Benz;Classe A;W177;2;2023;;2000 et après;7;0
 Mercedes-Benz;Classe B;W245;1;2005;2008;2000 et après;0;0
-Mercedes-Benz;Classe B;W245;2;2008;2011;2000 et après;0;0
+Mercedes-Benz;Classe B;W245;2;2008;2011;2000 et après;10;10
 Mercedes-Benz;Classe B;W246;1;2011;2014;2000 et après;0;0
 Mercedes-Benz;Classe B;W246;2;2014;2018;2000 et après;0;0
 Mercedes-Benz;Classe B;W247;1;2018;2022;2000 et après;10;0
 Mercedes-Benz;Classe B;W247;2;2023;;2000 et après;7;0
 Mercedes-Benz;Classe C;W202;1;1993;1997;1980-1999;15;15
 Mercedes-Benz;Classe C;W202;2;1997;2000;1980-1999;8;8
-Mercedes-Benz;Classe C;W203;1;2000;2004;2000 et après;0;0
+Mercedes-Benz;Classe C;W203;1;2000;2004;2000 et après;15;15
 Mercedes-Benz;Classe C;W203;2;2004;2007;2000 et après;0;0
-Mercedes-Benz;Classe C;W204;1;2007;2011;2000 et après;0;0
+Mercedes-Benz;Classe C;W204;1;2007;2011;2000 et après;13;13
 Mercedes-Benz;Classe C;W204;2;2011;2014;2000 et après;12;0
 Mercedes-Benz;Classe C;W205;1;2014;2018;2000 et après;8;0
 Mercedes-Benz;Classe C;W205;2;2018;2021;2000 et après;11;0
@@ -4173,27 +4173,27 @@ Mercedes-Benz;Classe E;W124;3;1993;1996;1980-1999;13;13
 Mercedes-Benz;Classe E;W210;1;1995;1999;1980-1999;15;15
 Mercedes-Benz;Classe E;W210;2;1999;2003;1980-1999;14;14
 Mercedes-Benz;Classe E;W211;1;2002;2006;2000 et après;0;0
-Mercedes-Benz;Classe E;W211;2;2006;2009;2000 et après;0;0
-Mercedes-Benz;Classe E;W212;1;2009;2013;2000 et après;0;0
+Mercedes-Benz;Classe E;W211;2;2006;2009;2000 et après;13;13
+Mercedes-Benz;Classe E;W212;1;2009;2013;2000 et après;16;16
 Mercedes-Benz;Classe E;W212;2;2013;2016;2000 et après;11;0
 Mercedes-Benz;Classe E;W213;1;2016;2020;2000 et après;9;0
 Mercedes-Benz;Classe E;W213;2;2020;2023;2000 et après;12;0
 Mercedes-Benz;Classe E;W214;1;2023;;2000 et après;12;0
 Mercedes-Benz;Classe G;W460;1;1979;1991;avant 1980;0;0
 Mercedes-Benz;Classe G;W463;1;1990;2000;1980-1999;20;20
-Mercedes-Benz;Classe G;W463;2;2000;2012;2000 et après;0;0
+Mercedes-Benz;Classe G;W463;2;2000;2012;2000 et après;16;16
 Mercedes-Benz;Classe G;W463;3;2012;2018;2000 et après;0;0
 Mercedes-Benz;Classe G;W463A;1;2018;2024;2000 et après;0;0
 Mercedes-Benz;Classe G;W463A;2;2024;;2000 et après;42;0
-Mercedes-Benz;Classe GL;X164;1;2006;2009;2000 et après;0;0
+Mercedes-Benz;Classe GL;X164;1;2006;2009;2000 et après;11;11
 Mercedes-Benz;Classe GL;X164;2;2009;2012;2000 et après;0;0
 Mercedes-Benz;Classe GL;X166;1;2012;2015;2000 et après;0;0
 Mercedes-Benz;Classe M;W163;1;1997;2001;1980-1999;12;12
 Mercedes-Benz;Classe M;W163;2;2001;2005;2000 et après;0;0
 Mercedes-Benz;Classe M;W164;1;2005;2008;2000 et après;0;0
-Mercedes-Benz;Classe M;W164;2;2008;2011;2000 et après;0;0
+Mercedes-Benz;Classe M;W164;2;2008;2011;2000 et après;11;11
 Mercedes-Benz;Classe M;W166;1;2011;2015;2000 et après;10;0
-Mercedes-Benz;Classe R;W251;1;2006;2010;2000 et après;0;0
+Mercedes-Benz;Classe R;W251;1;2006;2010;2000 et après;11;11
 Mercedes-Benz;Classe R;W251;2;2010;2013;2000 et après;11;0
 Mercedes-Benz;Classe S;W108;1;1965;1972;avant 1980;0;0
 Mercedes-Benz;Classe S;W116;1;1972;1980;avant 1980;0;0
@@ -4203,9 +4203,9 @@ Mercedes-Benz;Classe S;W140;1;1991;1995;1980-1999;37;37
 Mercedes-Benz;Classe S;W140;2;1995;1998;1980-1999;23;23
 Mercedes-Benz;Classe S;W220;1;1998;2002;1980-1999;16;16
 Mercedes-Benz;Classe S;W220;2;2002;2005;2000 et après;0;0
-Mercedes-Benz;Classe S;W221;1;2005;2009;2000 et après;0;0
+Mercedes-Benz;Classe S;W221;1;2005;2009;2000 et après;15;15
 Mercedes-Benz;Classe S;W221;2;2009;2013;2000 et après;0;0
-Mercedes-Benz;Classe S;W222;1;2013;2017;2000 et après;0;0
+Mercedes-Benz;Classe S;W222;1;2013;2017;2000 et après;14;14
 Mercedes-Benz;Classe S;W222;2;2017;2020;2000 et après;0;0
 Mercedes-Benz;Classe S;W223;1;2020;2026;2000 et après;0;0
 Mercedes-Benz;Classe S;W223;2;2026;;2000 et après;15;0
@@ -4242,7 +4242,7 @@ Mercedes-Benz;GLE;W166;2;2015;2019;2000 et après;9;0
 Mercedes-Benz;GLE;V167;1;2019;2023;2000 et après;10;0
 Mercedes-Benz;GLE;V167;2;2023;2026;2000 et après;0;0
 Mercedes-Benz;GLE;V167;3;2026;;2000 et après;15;0
-Mercedes-Benz;GLK;X204;1;2008;2012;2000 et après;0;0
+Mercedes-Benz;GLK;X204;1;2008;2012;2000 et après;10;10
 Mercedes-Benz;GLK;X204;2;2012;2015;2000 et après;0;0
 Mercedes-Benz;GLS;X166;2;2015;2019;2000 et après;11;0
 Mercedes-Benz;GLS;X167;1;2019;2023;2000 et après;0;0
@@ -4261,7 +4261,7 @@ Mercedes-Benz;SL;R107;2;1980;1989;1980-1999;15;15
 Mercedes-Benz;SL;R129;1;1989;1995;1980-1999;35;35
 Mercedes-Benz;SL;R129;2;1995;2001;1980-1999;27;27
 Mercedes-Benz;SL;R230;1;2001;2008;2000 et après;0;0
-Mercedes-Benz;SL;R230;2;2008;2012;2000 et après;0;0
+Mercedes-Benz;SL;R230;2;2008;2012;2000 et après;13;13
 Mercedes-Benz;SL;R231;1;2012;2016;2000 et après;12;0
 Mercedes-Benz;SL;R231;2;2016;2020;2000 et après;0;0
 Mercedes-Benz;SLC;C107;1;1971;1981;avant 1980;0;0
@@ -4269,7 +4269,7 @@ Mercedes-Benz;SLC;R172;2;2016;2020;2000 et après;0;0
 Mercedes-Benz;SLK;R170;1;1996;2000;1980-1999;9;9
 Mercedes-Benz;SLK;R170;2;2000;2004;2000 et après;0;0
 Mercedes-Benz;SLK;R171;1;2004;2008;2000 et après;0;0
-Mercedes-Benz;SLK;R171;2;2008;2011;2000 et après;0;0
+Mercedes-Benz;SLK;R171;2;2008;2011;2000 et après;13;13
 Mercedes-Benz;SLK;R172;1;2011;2016;2000 et après;0;0
 Mercedes-Benz;SLR McLaren;C199;1;2004;2009;2000 et après;0;0
 Mercedes-Benz;SSK;W06;1;1928;1932;avant 1980;0;0
@@ -4418,7 +4418,7 @@ Mitsubishi;Colt;Z30;2;2008;2012;2000 et après;0;0
 Mitsubishi;Colt;BF;1;2023;;2000 et après;0;0
 Mitsubishi;Colt 800;A7;1;1965;1971;avant 1980;0;0
 Mitsubishi;Eclipse;D2;1;1995;1999;1980-1999;8;8
-Mitsubishi;Eclipse Cross;GK;1;2017;2021;2000 et après;0;0
+Mitsubishi;Eclipse Cross;GK;1;2017;2021;2000 et après;7;7
 Mitsubishi;Eclipse Cross;GK;2;2021;2024;2000 et après;0;0
 Mitsubishi;Eclipse Cross;RHN;1;2025;;2000 et après;0;0
 Mitsubishi;Galant;A112;1;1976;1980;avant 1980;0;0
@@ -4438,14 +4438,14 @@ Mitsubishi;Lancer;A70;1;1973;1979;avant 1980;0;0
 Mitsubishi;Lancer;A170;1;1979;1987;avant 1980;0;0
 Mitsubishi;Lancer;C10;1;1983;1988;1980-1999;0;0
 Mitsubishi;Lancer;CB/CD;1;1992;1996;1980-1999;0;0
-Mitsubishi;Lancer;CS;1;2003;2007;2000 et après;0;0
-Mitsubishi;Lancer;CY;1;2008;2017;2000 et après;0;0
+Mitsubishi;Lancer;CS;1;2003;2007;2000 et après;12;12
+Mitsubishi;Lancer;CY;1;2008;2017;2000 et après;6;6
 Mitsubishi;Lancer 2000 Turbo;Groupe 4 / B;1;1981;1983;1980-1999;0;0
 Mitsubishi;Lancer Evolution Groupe A;Evo I-VI;R;1993;2001;1980-1999;0;0
 Mitsubishi;Lancer WRC;WRC;R;2001;2005;2000 et après;0;0
-Mitsubishi;Outlander;CU;1;2003;2006;2000 et après;0;0
-Mitsubishi;Outlander;CW;1;2007;2012;2000 et après;0;0
-Mitsubishi;Outlander;GF;1;2012;2021;2000 et après;0;0
+Mitsubishi;Outlander;CU;1;2003;2006;2000 et après;8;8
+Mitsubishi;Outlander;CW;1;2007;2012;2000 et après;8;8
+Mitsubishi;Outlander;GF;1;2012;2021;2000 et après;11;11
 Mitsubishi;Outlander PHEV;GG;1;2013;2018;2000 et après;0;0
 Mitsubishi;Outlander PHEV;GG;2;2018;2021;2000 et après;0;0
 Mitsubishi;Outlander PHEV;GN;1;2024;2025;2000 et après;0;0
@@ -4608,12 +4608,12 @@ Nissan;240Z rallye;S30;R;1970;1973;avant 1980;0;0
 Nissan;280ZX;S130;1;1978;1983;avant 1980;0;0
 Nissan;300ZX;Z31;1;1983;1989;1980-1999;9;9
 Nissan;300ZX;Z32;1;1990;1996;1980-1999;11;11
-Nissan;350Z;Z33;1;2003;2009;2000 et après;0;0
-Nissan;370Z;Z34;1;2009;2020;2000 et après;0;0
+Nissan;350Z;Z33;1;2003;2009;2000 et après;8;8
+Nissan;370Z;Z34;1;2009;2020;2000 et après;7;7
 Nissan;Almera;N15;1;1995;2000;1980-1999;0;0
 Nissan;Almera;N16;1;2000;2006;2000 et après;0;0
 Nissan;Ariya;FE0;1;2022;;2000 et après;4;0
-Nissan;Armada;TA60 / Y62;1;2003;2024;2000 et après;0;0
+Nissan;Armada;TA60 / Y62;1;2003;2024;2000 et après;8;8
 Nissan;Bluebird;510;1;1967;1973;avant 1980;0;0
 Nissan;Bluebird;610;1;1971;1976;avant 1980;0;0
 Nissan;Bluebird;810;1;1976;1979;avant 1980;0;0
@@ -4623,21 +4623,21 @@ Nissan;Cherry;E10;1;1970;1974;avant 1980;0;0
 Nissan;Cherry;F10;1;1974;1978;avant 1980;0;0
 Nissan;Cherry;N10;1;1978;1982;avant 1980;0;0
 Nissan;Cherry;N12;1;1982;1986;1980-1999;0;0
-Nissan;Cube;Z12;1;2008;2010;2000 et après;0;0
+Nissan;Cube;Z12;1;2008;2010;2000 et après;8;8
 Nissan;Fairlady Z;S30;1;1969;1978;avant 1980;0;0
 Nissan;Figaro;FK10;1;1991;1992;1980-1999;0;0
 Nissan;Formule E;e.dams;1;2018;;2000 et après;0;0
-Nissan;GT-R;R35;1;2008;2025;2000 et après;0;0
+Nissan;GT-R;R35;1;2008;2025;2000 et après;5;5
 Nissan;GT-R GT500;R35;C;2008;;2000 et après;0;0
 Nissan;GT-R LM Nismo;LMP1;1;2015;2015;2000 et après;0;0
 Nissan;GT-R Nismo GT3;R35;R;2012;;2000 et après;0;0
 Nissan;Juke;F15;1;2010;2014;2000 et après;0;0
-Nissan;Juke;F15;2;2014;2019;2000 et après;0;0
+Nissan;Juke;F15;2;2014;2019;2000 et après;12;12
 Nissan;Juke;F16;1;2019;2024;2000 et après;0;0
 Nissan;Juke;F16;2;2024;;2000 et après;8;0
 Nissan;Laurel;C31;1;1980;1984;1980-1999;0;0
 Nissan;Laurel;C32;1;1984;1989;1980-1999;0;0
-Nissan;Leaf;ZE0;1;2011;2017;2000 et après;0;0
+Nissan;Leaf;ZE0;1;2011;2017;2000 et après;8;8
 Nissan;Leaf;ZE1;1;2018;2024;2000 et après;6;0
 Nissan;Leaf;ZE2;1;2025;;2000 et après;0;0
 Nissan;Maxima QX;A32 / A33;1;1995;2003;1980-1999;8;8
@@ -4647,14 +4647,14 @@ Nissan;Micra;K12;1;2003;2010;2000 et après;11;0
 Nissan;Micra;K13;1;2010;2017;2000 et après;10;0
 Nissan;Micra;K14;1;2017;2023;2000 et après;0;0
 Nissan;Micra;AmpR Small;1;2025;;2000 et après;6;0
-Nissan;Murano;Z50;1;2003;2008;2000 et après;0;0
-Nissan;Murano;Z51;1;2009;2014;2000 et après;0;0
+Nissan;Murano;Z50;1;2003;2008;2000 et après;9;9
+Nissan;Murano;Z51;1;2009;2014;2000 et après;8;8
 Nissan;Navara;D22;1;1997;2005;1980-1999;0;0
 Nissan;Navara;D40;1;2005;2015;2000 et après;0;0
 Nissan;Navara;D23;1;2015;2021;2000 et après;0;0
 Nissan;Note;E11;1;2006;2013;2000 et après;9;0
 Nissan;Note;E12;1;2013;2017;2000 et après;0;0
-Nissan;Pathfinder;R51;1;2005;2014;2000 et après;0;0
+Nissan;Pathfinder;R51;1;2005;2014;2000 et après;10;10
 Nissan;Patrol;160;1;1980;1989;1980-1999;0;0
 Nissan;Patrol;Y60;1;1987;1997;1980-1999;0;0
 Nissan;Patrol;Y61;1;1997;2010;1980-1999;0;0
@@ -4689,8 +4689,8 @@ Nissan;Sunny;B12;1;1986;1991;1980-1999;0;0
 Nissan;Sunny;N14;1;1990;1995;1980-1999;13;13
 Nissan;Sunny / Almera Kit Car;N14 / N15;1;1994;1999;1980-1999;0;0
 Nissan;Terrano II;R20;1;1993;2006;1980-1999;0;0
-Nissan;Tiida;C11;1;2007;2012;2000 et après;0;0
-Nissan;Titan;A60 / A61;1;2003;2024;2000 et après;0;0
+Nissan;Tiida;C11;1;2007;2012;2000 et après;11;11
+Nissan;Titan;A60 / A61;1;2003;2024;2000 et après;7;7
 Nissan;X-Trail;T30;1;2001;2007;2000 et après;8;0
 Nissan;X-Trail;T31;1;2007;2014;2000 et après;8;0
 Nissan;X-Trail;T32;1;2014;2022;2000 et après;8;0
@@ -6656,9 +6656,9 @@ Voisin;C5;C5;1;1923;1928;avant 1980;0;0
 Volkswagen;Amarok;2H;1;2010;2016;2000 et après;0;0
 Volkswagen;Amarok;2H;2;2016;2020;2000 et après;6;0
 Volkswagen;Amarok;AMK2;1;2022;;2000 et après;0;0
-Volkswagen;Arteon;3H;1;2017;2020;2000 et après;0;0
+Volkswagen;Arteon;3H;1;2017;2020;2000 et après;10;10
 Volkswagen;Arteon;3H;2;2020;2024;2000 et après;7;0
-Volkswagen;Atlas;CA1;1;2017;2023;2000 et après;0;0
+Volkswagen;Atlas;CA1;1;2017;2023;2000 et après;9;9
 Volkswagen;Beetle;5C;1;2011;2019;2000 et après;12;0
 Volkswagen;Bora;1J2;1;1998;2005;1980-1999;11;11
 Volkswagen;Caddy;14;1;1979;1992;avant 1980;0;0
@@ -6709,7 +6709,7 @@ Volkswagen;ID.R;ID.R;1;2018;2019;2000 et après;0;0
 Volkswagen;Iltis;183;1;1978;1988;avant 1980;0;0
 Volkswagen;Jetta;A1;1;1979;1984;avant 1980;0;0
 Volkswagen;Jetta;A2;1;1984;1992;1980-1999;14;14
-Volkswagen;Jetta;1K2;1;2005;2010;2000 et après;0;0
+Volkswagen;Jetta;1K2;1;2005;2010;2000 et après;14;14
 Volkswagen;Jetta;16;1;2010;2018;2000 et après;0;0
 Volkswagen;K 70;K 70;1;1970;1975;avant 1980;0;0
 Volkswagen;Karmann Ghia;Type 14;1;1955;1974;avant 1980;0;0
@@ -6768,11 +6768,11 @@ Volkswagen;Taro;Taro;1;1989;1997;1980-1999;0;0
 Volkswagen;Tayron;CT2;1;2024;;2000 et après;0;0
 Volkswagen;Tiguan;5N;1;2007;2011;2000 et après;5;0
 Volkswagen;Tiguan;5N;2;2011;2016;2000 et après;13;0
-Volkswagen;Tiguan;AD1;1;2016;2020;2000 et après;0;0
+Volkswagen;Tiguan;AD1;1;2016;2020;2000 et après;13;13
 Volkswagen;Tiguan;AD1;2;2020;2023;2000 et après;6;0
 Volkswagen;Tiguan;CT1;1;2024;;2000 et après;9;0
-Volkswagen;Touareg;7L;1;2002;2010;2000 et après;0;0
-Volkswagen;Touareg;7P;1;2010;2014;2000 et après;0;0
+Volkswagen;Touareg;7L;1;2002;2010;2000 et après;11;11
+Volkswagen;Touareg;7P;1;2010;2014;2000 et après;12;12
 Volkswagen;Touareg;7P;2;2014;2018;2000 et après;6;0
 Volkswagen;Touareg;CR;1;2018;2023;2000 et après;6;0
 Volkswagen;Touareg;CR;2;2023;;2000 et après;0;0

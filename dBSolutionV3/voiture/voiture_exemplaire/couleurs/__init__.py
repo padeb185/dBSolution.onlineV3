@@ -151,8 +151,15 @@ def chercher(modele):
     return sorted(res, key=lambda c: (ordre.index(c.teinte) if c.teinte in ordre else 99, c.nom))
 
 
-def en_json(c):
-    return {"marque": c.marque, "code": c.code, "nom": c.nom, "autres_noms": c.autres_noms,
+def nom_traduit(c, langue=None):
+    """Nom dans la langue de l'interface, vide s'il est identique au nom officiel."""
+    from django.utils.translation import get_language
+    from .traduction import traduction_utile
+    return traduction_utile(c.nom, langue or get_language())
+
+
+def en_json(c, langue=None):
+    return {"marque": c.marque, "code": c.code, "nom": c.nom, "nom_traduit": nom_traduit(c, langue), "autres_noms": c.autres_noms,
             "teinte": c.teinte, "teinte_libelle": str(c.teinte_libelle), "apercu": c.apercu,
             "finition": c.finition, "finition_libelle": str(c.finition_libelle),
             "annees": list(c.annees), "remarques": c.remarques, "a_verifier": list(c.a_verifier), "source": c.source}

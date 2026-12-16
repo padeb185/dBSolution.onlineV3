@@ -27,6 +27,7 @@
         aucune: "{% trans 'Aucune couleur d’origine dans le référentiel pour ce modèle.' %}",
         erreur: "{% trans 'Impossible de charger les couleurs d’origine.' %}",
         choisie: "{% trans 'Couleur reprise : vérifiez le code sur l’étiquette du véhicule.' %}",
+        officiel: "{% trans 'Nom officiel' %}",
         cliquez: "{% trans 'Cliquez sur une couleur pour remplir la teinte, le nom officiel et le code.' %}"
     };
     const msg = document.getElementById("msg-couleurs-origine");
@@ -60,9 +61,9 @@
                     const b = document.createElement("button");
                     b.type = "button";
                     b.className = "flex items-center gap-2 border rounded px-2 py-1 bg-white hover:bg-blue-50 text-left text-sm";
-                    b.title = c.teinte_libelle + " – " + c.finition_libelle + (c.remarques ? " – " + c.remarques : "");
+                    b.title = (c.nom_traduit ? T.officiel + " : " + c.nom + " – " : "") + c.teinte_libelle + " – " + c.finition_libelle + (c.remarques ? " – " + c.remarques : "");
                     b.innerHTML = '<span class="pastille-teinte" style="display:inline-block;width:20px;height:20px;border-radius:4px;border:1px solid #9ca3af;background:'
-                        + esc(c.apercu) + '"></span><span>' + (c.code ? '<strong class="font-mono">' + esc(c.code) + "</strong> " : "") + esc(c.nom) + "</span>";
+                        + esc(c.apercu) + '"></span><span>' + (c.code ? '<strong class="font-mono">' + esc(c.code) + "</strong> " : "") + esc(c.nom_traduit || c.nom) + (c.nom_traduit ? ' <span class="text-xs text-gray-500">(' + esc(c.nom) + ")</span>" : "") + "</span>";
                     b.addEventListener("click", () => remplir(c));
                     zone.appendChild(b);
                 });

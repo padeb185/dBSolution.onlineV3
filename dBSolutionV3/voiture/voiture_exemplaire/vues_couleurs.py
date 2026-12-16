@@ -3,6 +3,7 @@
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.translation import get_language
 
 from voiture.voiture_modele.models import VoitureModele
 
@@ -32,6 +33,7 @@ def couleurs_origine_view(request):
     teinte = (request.GET.get("teinte") or "").strip()
     q = (request.GET.get("q") or "").strip().lower()
     toutes = ref._toutes()
+    langue = get_language()
     lignes = []
     for c in toutes:
         if marque and c.marque.lower() != marque.lower():
@@ -40,9 +42,9 @@ def couleurs_origine_view(request):
             continue
         if teinte and c.teinte != teinte:
             continue
-        if q and q not in " ".join((c.code, c.nom, c.autres_noms)).lower():
+        if q and q not in " ".join((c.code, c.nom, c.autres_noms, ref.nom_traduit(c, langue))).lower():
             continue
-        lignes.append({"c": c, "cibles": _cibles_texte(c)})
+        lignes.append({"c": c, "cibles": _cibles_texte(c), "traduit": ref.nom_traduit(c, langue)})
     ordre = list(ref.TEINTES)
     lignes.sort(key=lambda l: (l["c"].marque, l["cibles"], ordre.index(l["c"].teinte), l["c"].nom))
     modeles = sorted({t.modele for c in toutes if not marque or c.marque.lower() == marque.lower() for t in c.cibles})

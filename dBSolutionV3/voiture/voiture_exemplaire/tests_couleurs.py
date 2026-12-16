@@ -363,3 +363,19 @@ class CouleursVolkswagenTests(SimpleTestCase):
         self.assertTrue(troc["9709"].a_verifier)
         a2 = couleurs.chercher(modele("Volkswagen", "T-Roc", "A2", "1", "1.5 eTSI 150", 2025, None))
         self.assertFalse([c for c in a2 if c.code == "9709"])
+
+
+class TraductionNomCouleurTests(SimpleTestCase):
+    def test_traduction(self):
+        from .couleurs.traduction import traduire, traduction_utile
+        self.assertEqual(traduire("Nero Daytona", "fr"), "Noir Daytona")
+        self.assertEqual(traduire("Nero Daytona", "en"), "Daytona Black")
+        self.assertEqual(traduire("Saphirschwarz metallic", "fr"), "Noir Saphir métallisé")
+        self.assertEqual(traduire("Dark Blue Mica Pearl Metallic", "it"), "Blu scuro perlato metallizzato")
+        # nom déjà dans la langue choisie : pas de seconde version
+        self.assertEqual(traduction_utile("Black Opal Pearl", "en"), "")
+        self.assertEqual(traduction_utile("Rosso Corsa", "it"), "")
+        self.assertEqual(traduction_utile("Mythosschwarz Metallic", "de"), "")
+        # sans mot de couleur reconnu, le nom officiel est gardé
+        self.assertEqual(traduire("Champagne", "fr"), "Champagne")
+        self.assertIn("nom_traduit", couleurs.en_json(couleurs._toutes()[0], "fr"))

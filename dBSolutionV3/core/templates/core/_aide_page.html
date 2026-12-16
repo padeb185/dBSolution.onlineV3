@@ -1,0 +1,53 @@
+{% load i18n %}
+{# Bouton d'aide de la page : ce que fait la page, comment l'utiliser, le formulaire champ par champ #}
+<button type="button" id="cc-aide-bouton" aria-haspopup="dialog" aria-controls="cc-aide"
+        title="{% trans 'Aide de cette page' %}"
+        class="fixed bottom-4 left-4 z-40 w-11 h-11 rounded-full bg-blue-700 text-white text-xl font-bold shadow-lg hover:bg-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-300 print:hidden">?</button>
+<dialog id="cc-aide" aria-labelledby="cc-aide-titre"
+        class="rounded-lg shadow-xl p-0 w-[min(640px,92vw)] max-h-[85vh] backdrop:bg-black/40">
+    <div class="flex items-center justify-between border-b px-5 py-3 bg-blue-700 text-white">
+        <h2 id="cc-aide-titre" class="text-lg font-semibold">{% trans "Aide de cette page" %}</h2>
+        <button type="button" id="cc-aide-fermer" class="text-2xl leading-none px-2" aria-label="{% trans 'Fermer' %}">&times;</button>
+    </div>
+    <div class="px-5 py-4 overflow-y-auto text-sm text-gray-800 space-y-4" style="max-height:calc(85vh - 56px)">
+        <section>
+            <h3 class="font-semibold text-blue-800 mb-1">{% trans "À quoi sert cette page" %}</h3>
+            <p>{{ aide_but }}</p>
+        </section>
+        <section>
+            <h3 class="font-semibold text-blue-800 mb-1">{% trans "Comment l'utiliser" %}</h3>
+            <ol class="list-decimal pl-5 space-y-1">{% for e in aide_etapes %}<li>{{ e }}</li>{% endfor %}</ol>
+        </section>
+        {% if aide_champs %}
+        <section>
+            <h3 class="font-semibold text-blue-800 mb-1">{% trans "Le formulaire" %}</h3>
+            <p class="text-xs text-gray-600 mb-2">{% trans "Les champs marqués * sont obligatoires ; les autres peuvent rester vides." %}</p>
+            <table class="w-full text-left border-collapse">
+                <thead><tr class="bg-gray-100"><th class="p-2">{% trans "Champ" %}</th><th class="p-2">{% trans "Type" %}</th><th class="p-2">{% trans "Explication" %}</th></tr></thead>
+                <tbody>
+                {% for c in aide_champs %}
+                    <tr class="border-t align-top">
+                        <td class="p-2 font-semibold">{{ c.nom }}{% if c.obligatoire %} <span class="text-red-700" title="{% trans 'Obligatoire' %}">*</span>{% endif %}</td>
+                        <td class="p-2 whitespace-nowrap">{{ c.type }}</td>
+                        <td class="p-2">{{ c.aide|default:"—" }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+    </div>
+</dialog>
+<script>
+(function () {
+    const d = document.getElementById("cc-aide"), b = document.getElementById("cc-aide-bouton");
+    if (!d || !b || typeof d.showModal !== "function") { if (b) b.hidden = true; return; }
+    b.addEventListener("click", () => d.showModal());
+    document.getElementById("cc-aide-fermer").addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+    d.addEventListener("close", () => b.focus());
+    document.addEventListener("keydown", (e) => {   // F1 ouvre l'aide
+        if (e.key === "F1") { e.preventDefault(); d.open ? d.close() : d.showModal(); }
+    });
+})();
+</script>
