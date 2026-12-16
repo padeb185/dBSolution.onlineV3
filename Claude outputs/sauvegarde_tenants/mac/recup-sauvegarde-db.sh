@@ -1,6 +1,6 @@
 #!/bin/bash
 # Récupère sur le Mac le dépôt restic des sauvegardes PostgreSQL de srv1 (un snapshot par tenant).
-#   Copie miroir : ~/backups/carscosts-db-restic   (+ copie sur le NAS si le partage est monté)
+#   Copie miroir : ~/backups/carscosts-db-restic   + copie sur le NAS (partage monté automatiquement)
 #   Journal      : ~/backups/logs/recup-sauvegarde-db.log
 # Lancé chaque jour par launchd (com.carscosts.recup-db), ou à la main.
 set -euo pipefail
@@ -10,7 +10,8 @@ SSH_HOTE="padeb@187.77.163.177"
 SSH_PORT=2222
 DEPOT_DISTANT="/var/backups/restic/"
 DEPOT_LOCAL="$HOME/backups/carscosts-db-restic"
-NAS="/Volumes/home/backups/carscosts-db-restic"      # partage « home » du NAS, s'il est monté
+NAS_URL="smb://10.150.200.4/home"                    # NAS Synology, partage « home »
+NAS="/Volumes/home/backups/carscosts-db-restic"
 TROUSSEAU="carscosts-restic"                         # mot de passe du dépôt dans le Trousseau macOS
 LOG="$HOME/backups/logs/recup-sauvegarde-db.log"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
@@ -40,10 +41,17 @@ log "dernière sauvegarde serveur : $DERNIER"
 # 3) Le dimanche : vérification complète de la structure du dépôt local
 [ "$(date +%u)" = 7 ] && { restic check >>"$LOG" 2>&1 && log "vérification OK" || echec "restic check"; }
 
-# 4) Copie sur le NAS si le partage est monté
-if [ -d "$(dirname "$NAS")" ]; then
-  rsync -a --delete "$DEPOT_LOCAL/" "$NAS/" >>"$LOG" 2>&1 && log "NAS OK" || echec "copie NAS"
+# 4) Copie sur le NAS : monte le partage « home » s'il ne l'est pas (identifiants du Trousseau, enregistrés par le Finder)
+MONTE_ICI=0
+if [ ! -d "/Volumes/home" ]; then
+  osascript -e "mount volume \"$NAS_URL\"" >>"$LOG" 2>&1 && MONTE_ICI=1 || true
+  for _ in 1 2 3 4 5 6 7 8 9 10; do [ -d "/Volumes/home" ] && break; sleep 2; done
+fi
+if [ -d "/Volumes/home" ]; then
+  mkdir -p "$NAS"
+  rsync -a --delete "$DEPOT_LOCAL/" "$NAS/" >>"$LOG" 2>&1 && log "NAS OK ($(du -sh "$NAS" | cut -f1))" || echec "copie NAS"
+  [ "$MONTE_ICI" = 1 ] && diskutil unmount "/Volumes/home" >>"$LOG" 2>&1 || true
 else
-  log "NAS non monté : copie NAS sautée"
+  echec "NAS injoignable ($NAS_URL) : copie NAS non faite"
 fi
 log "terminé"
