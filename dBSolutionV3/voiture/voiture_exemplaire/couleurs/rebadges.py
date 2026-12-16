@@ -1,0 +1,157 @@
+# -*- coding: utf-8 -*-
+"""
+Couleurs des modèles rebaptisés : déduites automatiquement des couleurs du modèle d'origine.
+
+Vauxhall : depuis 1975-1980, les Vauxhall sont des Opel rebaptisées ; le référentiel des générations le décrit dans
+voiture_modele/data/detail/vauxhall.py (table REPRISES : génération Opel → modèle et génération Vauxhall). Chaque couleur
+Opel est reprise pour la génération Vauxhall correspondante (même code, même nom, même source), avec une remarque et une
+mention « à vérifier » : Vauxhall a parfois commercialisé une teinte Opel sous un autre nom, ou pas du tout au Royaume-Uni.
+"""
+from dataclasses import replace
+
+from . import Cible
+
+_NOTE_VX = ("Teinte reprise de l'Opel jumelle (Vauxhall = Opel rebaptisée) : disponibilité et nom au Royaume-Uni "
+            "à vérifier.")
+
+
+def _norm(x):
+    return " ".join(str(x or "").split()).casefold()
+
+
+def vauxhall(couleurs):
+    try:
+        from voiture.voiture_modele.data.detail.vauxhall import REPRISES
+    except Exception:  # référentiel indisponible : pas de reprise
+        return []
+    out = []
+    for c in couleurs:
+        if _norm(c.marque) != "opel":
+            continue
+        cibles = []
+        for t in c.cibles:
+            cible = REPRISES.get((t.modele, t.generation))
+            if cible:
+                cibles.append(Cible(cible[0], cible[1], t.phase, t.variantes, t.exclure))
+        if cibles:
+            rem = (c.remarques + " " if c.remarques else "") + "Reprise Opel → Vauxhall."
+            out.append(replace(c, marque="Vauxhall", cibles=cibles, remarques=rem,
+                               a_verifier=list(c.a_verifier) + [_NOTE_VX]))
+    return out
+
+
+# Holden : modèles Opel importés ou assemblés en Australie (génération Opel → modèle et génération Holden du référentiel).
+# Les palettes australiennes portaient souvent d'autres noms : hypothèse plus fragile que pour Vauxhall.
+HOLDEN = {
+    ("Astra", "Astra F"): ("Astra", "TR"),
+    ("Astra", "Astra G"): ("Astra", "TS"),
+    ("Astra", "Astra H"): ("Astra", "AH"),
+    ("Astra", "Astra K"): ("Astra", "BK"),
+    ("Corsa", "Corsa B"): ("Barina", "SB"),
+    ("Corsa", "Corsa C"): ("Barina", "XC"),
+    ("Calibra", "Calibra"): ("Calibra", "YE"),
+    ("Vectra", "Vectra B"): ("Vectra", "JR / JS"),
+    ("Vectra", "Vectra C"): ("Vectra", "ZC"),
+    ("Insignia", "Insignia B"): ("Commodore", "ZB"),
+}
+_NOTE_HO = ("Teinte reprise de l'Opel jumelle (modèle Opel vendu sous la marque Holden) : la palette australienne "
+            "pouvait différer (autres noms, autres teintes) ; à vérifier.")
+
+
+def holden(couleurs):
+    out = []
+    for c in couleurs:
+        if _norm(c.marque) != "opel":
+            continue
+        cibles = []
+        for t in c.cibles:
+            cible = HOLDEN.get((t.modele, t.generation))
+            if cible:
+                cibles.append(Cible(cible[0], cible[1], "", t.variantes, t.exclure))
+        if cibles:
+            rem = (c.remarques + " " if c.remarques else "") + "Reprise Opel → Holden."
+            out.append(replace(c, marque="Holden", cibles=cibles, remarques=rem,
+                               a_verifier=list(c.a_verifier) + [_NOTE_HO]))
+    return out
+
+
+# Versions sportives (Mercedes-AMG, BMW M, Audi S) : palette de la génération de série correspondante.
+# Modèle sportif → modèle de série ; génération sportive → génération de série quand les codes diffèrent.
+SPORT = {
+    "Mercedes-AMG": ("Mercedes-Benz", {
+        "A": ("Classe A", {}), "B": ("Classe B", {}), "C": ("Classe C", {}), "E": ("Classe E", {}), "G": ("Classe G", {}),
+        "S": ("Classe S", {}), "ML": ("Classe M", {}), "GL": ("GLS", {}), "CL": ("CL", {}), "CLA": ("CLA", {}),
+        "CLE": ("CLE", {}), "CLK": ("CLK", {}), "CLS": ("CLS", {}), "GLA": ("GLA", {}), "GLB": ("GLB", {}),
+        "GLC": ("GLC", {}), "GLE": ("GLE", {}), "GLS": ("GLS", {}), "SL": ("SL", {}), "SLK": ("SLK", {}),
+        "SLC": ("SLK", {}), "EQE": ("EQE", {}), "EQS": ("EQS", {}),
+    }),
+    "BMW M": ("BMW", {
+        "1M": ("Série 1", {"E82": "E87"}), "M2": ("Série 2", {"F87": "F22", "G87": "G42"}),
+        "M3": ("Série 3", {"G80": "G20"}), "M3 CS Touring": ("Série 3", {"G81": "G20"}),
+        "M4": ("Série 4", {"F82": "F32", "G82": "G22"}), "M5": ("Série 5", {"F90": "G30", "G90": "G60"}),
+        "M6": ("Série 6", {}), "M8": ("Série 8", {"F92": "G15"}), "X3 M": ("X3", {"F97": "G01"}),
+        "X4 M": ("X4", {"F98": "G02"}), "X5 M": ("X5", {"F85": "F15", "F95": "G05"}),
+        "X6 M": ("X6", {"F86": "F16", "F96": "G06"}), "M Coupé": ("Z3", {"E36/8": "E36/7"}),
+        "M Roadster": ("Z3", {}), "Z4 M": ("Z4", {}),
+    }),
+    "Audi S": ("Audi", {
+        "S3": ("A3", {}), "S4": ("A4", {}), "S5": ("A5", {}), "S6": ("A6", {}), "S7": ("A7", {}), "S8": ("A8", {}),
+        "SQ5": ("Q5", {}), "SQ7": ("Q7", {}), "SQ8": ("Q8", {}),
+    }),
+}
+_NOTE_SP = ("Teinte du modèle de série de même génération, appliquée à la version sportive (hypothèse) : les versions "
+            "sportives avaient en plus des teintes exclusives et pouvaient ne pas proposer toutes les teintes de série ; à vérifier.")
+_CACHE = {}
+
+
+def _base_de(marque, modele, generation):
+    regle = SPORT.get(marque)
+    if not regle:
+        return None
+    base_marque, table = regle
+    cle = modele if modele in table else modele.split()[0] if modele.split() else modele
+    if cle not in table:
+        return None
+    base_modele, gens = table[cle]
+    return base_marque, base_modele, gens.get(generation, generation)
+
+
+def _generations_sportives():
+    if "gen" not in _CACHE:
+        try:
+            from voiture.voiture_modele.data.detail import detail
+            ref = detail()
+        except Exception:
+            ref = {}
+        gens = {}
+        for marque in SPORT:
+            for l in ref.get(marque, []):
+                gens.setdefault((marque, l["modele"], l["generation"]), set()).add(l.get("phase", ""))
+        _CACHE["gen"] = gens
+    return _CACHE["gen"]
+
+
+def sportives(couleurs):
+    """Pour chaque génération sportive sans couleur propre, reprend les couleurs de la génération de série."""
+    deja = {(_norm(c.marque), _norm(t.modele), _norm(t.generation)) for c in couleurs for t in c.cibles}
+    par_base = {}
+    for (marque, modele, gen), _phases in _generations_sportives().items():
+        if (_norm(marque), _norm(modele), _norm(gen)) in deja:
+            continue
+        b = _base_de(marque, modele, gen)
+        if b:
+            par_base.setdefault((_norm(b[0]), _norm(b[1]), _norm(b[2])), []).append((marque, modele, gen))
+    out = []
+    for c in couleurs:
+        cibles_par_marque = {}
+        for t in c.cibles:
+            if t.variantes:
+                continue
+            for marque, modele, gen in par_base.get((_norm(c.marque), _norm(t.modele), _norm(t.generation)), []):
+                cibles_par_marque.setdefault(marque, []).append(Cible(modele, gen, ""))
+        for marque, cibles in cibles_par_marque.items():
+            uniques = list({(x.modele, x.generation): x for x in cibles}.values())
+            rem = (c.remarques + " " if c.remarques else "") + f"Reprise {c.marque} → {marque} (même génération)."
+            out.append(replace(c, marque=marque, cibles=uniques, remarques=rem,
+                               a_verifier=list(c.a_verifier) + [_NOTE_SP]))
+    return out
