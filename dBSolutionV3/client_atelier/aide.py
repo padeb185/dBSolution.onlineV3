@@ -2,9 +2,9 @@
 """Aide des pages Clients atelier (bouton « ? » ; voir core/aide.py)."""
 from django.utils.translation import gettext_lazy as _
 
-from core.aide import registre
+from core.aide import registre_crud
 
-AIDE = registre("client_atelier", _("Clients atelier"), _("Client atelier"),
+AIDE = registre_crud("client_atelier", _("Clients atelier"), _("Client atelier"),
                 _("coordonnées, adresse, informations bancaires et véhicules confiés à l'atelier"),
                 {"liste": "client_atelier_list", "saisie": "client_atelier_form", "modif": "modifier_client_atelier",
                  "fiche": "client_atelier_detail", "suppr": "delete_client_atelier"})

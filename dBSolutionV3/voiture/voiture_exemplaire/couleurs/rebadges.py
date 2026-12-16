@@ -100,6 +100,13 @@ SPORT = {
         "GLC": ("GLC", {}), "GLE": ("GLE", {}), "GLS": ("GLS", {}), "SL": ("SL", {}), "SLK": ("SLK", {}),
         "SLC": ("SLK", {}), "EQE": ("EQE", {}), "EQS": ("EQS", {}),
     }),
+    "Alpina": ("BMW", {
+        "B3": ("Série 3", {}), "D3": ("Série 3", {}), "D3 S": ("Série 3", {}),
+        "B4": ("Série 4", {}), "D4": ("Série 4", {}), "B4 Gran Coupé": ("Série 4", {"G26": "G22"}),
+        "B5": ("Série 5", {}), "D5": ("Série 5", {}), "B6": ("Série 6", {}), "B7": ("Série 7", {}),
+        "B8 Gran Coupé": ("Série 8", {"G16": "G15"}), "XB7": ("X7", {}), "XD3": ("X3", {}), "XD4": ("X4", {}),
+        "Roadster": ("Z4", {}), "Roadster S": ("Z4", {"E85 Z4": "E85"}),
+    }),
     "BMW M": ("BMW", {
         "1M": ("Série 1", {"E82": "E87"}), "M2": ("Série 2", {"F87": "F22", "G87": "G42"}),
         "M3": ("Série 3", {"G80": "G20"}), "M3 CS Touring": ("Série 3", {"G81": "G20"}),
@@ -148,7 +155,16 @@ _NOTE_SP = ("Teinte du modèle de série de même génération, appliquée à la
 _CACHE = {}
 
 
+# Brabus : préparations Mercedes ; la base se lit dans la génération (« W463A G 63 » → Classe G W463A).
+_BRABUS = (("W463A", "Classe G", "W463A"), ("W465", "Classe G", "W465"), ("W222", "Classe S", "W222"))
+
+
 def _base_de(marque, modele, generation):
+    if marque == "Brabus":
+        for motif, base_modele, base_gen in _BRABUS:
+            if str(generation).startswith(motif):
+                return "Mercedes-Benz", base_modele, base_gen
+        return None
     if marque in SPORT_REGLES:
         base_marque, fm, fg = SPORT_REGLES[marque]
         return base_marque, fm(modele), fg(generation)
@@ -171,7 +187,7 @@ def _generations_sportives():
         except Exception:
             ref = {}
         gens = {}
-        for marque in list(SPORT) + list(SPORT_REGLES):
+        for marque in list(SPORT) + list(SPORT_REGLES) + ["Brabus"]:
             for l in ref.get(marque, []):
                 gens.setdefault((marque, l["modele"], l["generation"]), set()).add(l.get("phase", ""))
         _CACHE["gen"] = gens

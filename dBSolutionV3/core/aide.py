@@ -251,7 +251,7 @@ def registre_tdb(nom):
             "etapes": [_l("Cliquez sur un bloc pour ouvrir la liste correspondante.")]}
 
 
-def registre(prefixe, noms, nom, quoi, cles):
+def registre_crud(prefixe, noms, nom, quoi, cles):
     """Construit les aides d'un registre. cles : dict type -> nom d'URL (liste, saisie, modif, fiche, suppr, tdb)."""
     f = {"liste": lambda: registre_liste(noms), "saisie": lambda: registre_saisie(nom, quoi),
          "modif": lambda: registre_saisie(nom, quoi), "fiche": lambda: registre_fiche(nom, quoi),
