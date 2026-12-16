@@ -103,7 +103,10 @@ def _toutes():
             *jeep_gladiator_gc.COULEURS, *brochures_us.COULEURS,
             *bmw.COULEURS, *mini.COULEURS, *volkswagen.COULEURS, *audi.COULEURS, *skoda.COULEURS, *seat_cupra.COULEURS, *mercedes.COULEURS, *peugeot.COULEURS, *renault.COULEURS, *citroen.COULEURS, *dacia.COULEURS, *fiat.COULEURS, *opel.COULEURS, *volvo.COULEURS, *nissan.COULEURS, *suzuki.COULEURS, *us_2000.COULEURS, *allemandes_2000.COULEURS, *allemandes_1980.COULEURS, *autres_1980.COULEURS, *autres_2000.COULEURS]
     from . import rebadges
-    return base + rebadges.vauxhall(base) + rebadges.holden(base) + rebadges.sportives(base)
+    sport = rebadges.sportives(base)
+    opc = [c for c in sport if _norm(c.marque) == "opel opc"]  # OPC dérivées → VXR/GSi Vauxhall
+    tout = base + rebadges.vauxhall(base + opc) + rebadges.holden(base) + sport
+    return tout + rebadges.phases_voisines(tout)
 
 
 def _norm(x):

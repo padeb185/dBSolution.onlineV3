@@ -26,7 +26,7 @@ def vauxhall(couleurs):
         return []
     out = []
     for c in couleurs:
-        if _norm(c.marque) != "opel":
+        if _norm(c.marque) not in ("opel", _norm("Opel OPC")):
             continue
         cibles = []
         for t in c.cibles:
@@ -54,22 +54,37 @@ HOLDEN = {
     ("Vectra", "Vectra C"): ("Vectra", "ZC"),
     ("Insignia", "Insignia B"): ("Commodore", "ZB"),
 }
-_NOTE_HO = ("Teinte reprise de l'Opel jumelle (modèle Opel vendu sous la marque Holden) : la palette australienne "
+# Holden : jumelles Chevrolet / Daewoo (GM Korea) — (marque, modèle, génération) source → (modèle, génération) Holden.
+HOLDEN_GM = {
+    ("chevrolet", "Captiva", "C100"): ("Captiva", "CG"),
+    ("chevrolet", "Captiva", "C140"): ("Captiva", "CG"),
+    ("chevrolet", "Epica", "V250"): ("Epica", "EP"),
+    ("chevrolet", "Cruze", "J300"): ("Cruze", "JG / JH"),
+    ("chevrolet", "Aveo", "T250"): ("Barina", "TK"),
+    ("chevrolet", "Aveo", "T300"): ("Barina", "TM"),
+    ("chevrolet", "Sonic", "Gamma II"): ("Barina", "TM"),
+    ("chevrolet", "Trax", "Gamma II"): ("Trax", "TJ"),
+    ("chevrolet", "Malibu", "V300"): ("Malibu", "EM"),
+    ("chevrolet", "Lacetti", "J200"): ("Viva", "JF"),
+    ("daewoo", "Lacetti", "J200"): ("Viva", "JF"),
+}
+_NOTE_HO = ("Teinte reprise de la jumelle Opel, Chevrolet ou Daewoo (modèle GM vendu sous la marque Holden) : la palette australienne "
             "pouvait différer (autres noms, autres teintes) ; à vérifier.")
 
 
 def holden(couleurs):
     out = []
     for c in couleurs:
-        if _norm(c.marque) != "opel":
+        mq = _norm(c.marque)
+        if mq not in ("opel", "chevrolet", "daewoo"):
             continue
         cibles = []
         for t in c.cibles:
-            cible = HOLDEN.get((t.modele, t.generation))
+            cible = HOLDEN.get((t.modele, t.generation)) if mq == "opel" else HOLDEN_GM.get((mq, t.modele, t.generation))
             if cible:
                 cibles.append(Cible(cible[0], cible[1], "", t.variantes, t.exclure))
         if cibles:
-            rem = (c.remarques + " " if c.remarques else "") + "Reprise Opel → Holden."
+            rem = (c.remarques + " " if c.remarques else "") + ("Reprise Opel → Holden." if mq == "opel" else f"Reprise {c.marque} → Holden.")
             out.append(replace(c, marque="Holden", cibles=cibles, remarques=rem,
                                a_verifier=list(c.a_verifier) + [_NOTE_HO]))
     return out
@@ -186,4 +201,59 @@ def sportives(couleurs):
             rem = (c.remarques + " " if c.remarques else "") + f"Reprise {c.marque} → {marque} (même génération)."
             out.append(replace(c, marque=marque, cibles=uniques, remarques=rem,
                                a_verifier=list(c.a_verifier) + [_NOTE_SP]))
+    return out
+
+
+# Phases restylées sans couleur : reprise des teintes d'une autre phase de la même génération, seulement si les
+# années de disponibilité connues de la teinte recouvrent celles de la phase vide (teinte proposée de part et d'autre
+# du restylage). Sans années connues, aucune reprise.
+_NOTE_PH = ("Teinte reprise d'une autre phase de la même génération (années de disponibilité communes) : "
+            "palette de la phase restylée à vérifier.")
+
+
+def phases_voisines(couleurs):
+    try:
+        from voiture.voiture_modele.data.detail import detail
+    except Exception:
+        return []
+    phases = {}
+    for marque, lignes in detail().items():
+        for l in lignes:
+            ph = str(l.get("phase") or "")
+            if not ph:
+                continue
+            k = (_norm(marque), l["modele"], l["generation"])
+            d, f = l.get("annee_debut"), l.get("annee_fin")
+            o = phases.setdefault(k, {}).setdefault(ph, [d, f])
+            if d and (not o[0] or d < o[0]): o[0] = d
+            if f and (not o[1] or f > o[1]): o[1] = f
+    phases = {k: v for k, v in phases.items() if len(v) > 1}
+    if not phases:
+        return []
+
+    def recouvre(c, d, f):
+        a, b = c.annees
+        return a is not None and b is not None and d is not None and a <= (f or 9999) and b >= d
+
+    par_gen = {}
+    for c in couleurs:
+        mq = _norm(c.marque)
+        for t in c.cibles:
+            k = (mq, t.modele, t.generation)
+            if k in phases:
+                par_gen.setdefault(k, []).append((c, t))
+    out = []
+    for k, lst in par_gen.items():
+        for ph, (d, f) in phases[k].items():
+            couverte = any((not t.phase or t.phase == ph) and (c.annees[0] is None or recouvre(c, d, f)) for c, t in lst)
+            if couverte:
+                continue
+            vus = set()
+            for c, t in lst:
+                if not t.phase or t.phase == ph or c.code in vus or not recouvre(c, d, f):
+                    continue
+                vus.add(c.code)
+                rem = (c.remarques + " " if c.remarques else "") + f"Reprise de la phase {t.phase} (années communes)."
+                out.append(replace(c, cibles=[Cible(t.modele, t.generation, ph, t.variantes, t.exclure)], remarques=rem,
+                                   a_verifier=list(c.a_verifier) + [_NOTE_PH]))
     return out
