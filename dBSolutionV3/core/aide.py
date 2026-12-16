@@ -215,3 +215,49 @@ def aide_page(context):
         "aide_redigee": bool(redige),
         "aide_cle": cle,
     }
+
+
+# ---------------------------------------------------------------------------
+# Aides types pour les registres (clients, fournisseurs, catalogues…)
+# ---------------------------------------------------------------------------
+from django.utils.text import format_lazy as _fl  # noqa: E402
+from django.utils.translation import gettext_lazy as _l  # noqa: E402
+
+
+def registre_liste(noms):
+    return {"but": _fl(_l("Liste des fiches « {noms} » : cliquez sur une ligne pour ouvrir la fiche."), noms=noms),
+            "etapes": [_l("Le bouton d'ajout en haut de page crée une nouvelle fiche."),
+                       _l("Utilisez la recherche ou les filtres quand la page en propose.")]}
+
+
+def registre_saisie(nom, quoi):
+    return {"but": _fl(_l("Création ou modification d'une fiche « {nom} » : {quoi}."), nom=nom, quoi=quoi),
+            "etapes": [_l("Remplissez les champs ; les champs obligatoires sont listés dans la partie « Le formulaire » ci-dessous."),
+                       _l("Cliquez sur « Enregistrer », ou sur « Annuler » pour revenir sans rien changer.")]}
+
+
+def registre_fiche(nom, quoi):
+    return {"but": _fl(_l("Fiche « {nom} » : {quoi}."), nom=nom, quoi=quoi),
+            "etapes": [_l("« Modifier » corrige la fiche ; « Supprimer » la retire si elle n'est plus utilisée.")]}
+
+
+def registre_suppr(nom):
+    return {"but": _fl(_l("Suppression d'une fiche « {nom} »."), nom=nom),
+            "etapes": [_l("La page indique ce qui empêche la suppression et ce qui serait supprimé ou délié ; confirmez ou annulez.")]}
+
+
+def registre_tdb(nom):
+    return {"but": _fl(_l("Tableau de bord « {nom} » : nombre de fiches et accès rapides."), nom=nom),
+            "etapes": [_l("Cliquez sur un bloc pour ouvrir la liste correspondante.")]}
+
+
+def registre(prefixe, noms, nom, quoi, cles):
+    """Construit les aides d'un registre. cles : dict type -> nom d'URL (liste, saisie, modif, fiche, suppr, tdb)."""
+    f = {"liste": lambda: registre_liste(noms), "saisie": lambda: registre_saisie(nom, quoi),
+         "modif": lambda: registre_saisie(nom, quoi), "fiche": lambda: registre_fiche(nom, quoi),
+         "suppr": lambda: registre_suppr(nom), "tdb": lambda: registre_tdb(noms)}
+    res = {}
+    for t, urls in cles.items():
+        for u in ([urls] if isinstance(urls, str) else urls):
+            res[f"{prefixe}:{u}"] = f[t]()
+    return res

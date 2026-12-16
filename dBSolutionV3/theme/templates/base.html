@@ -659,6 +659,6 @@
 <script src="{% static 'js/multi_mecaniciens.js' %}?v=1"></script>
 {% endif %}{% endif %}
 {% include "partials/cookies_banniere.html" %}
-{% if user.is_authenticated %}{% load aide_page %}{% aide_page %}{% endif %}
+{% if user.is_authenticated %}{% aide_page %}{% endif %}
 </body>
 </html>

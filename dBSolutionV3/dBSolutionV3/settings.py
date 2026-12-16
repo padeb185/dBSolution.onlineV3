@@ -531,7 +531,8 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             # Filtre « milliers » disponible dans tous les gabarits (séparateur des milliers)
-            'builtins': ['templatetags.milliers'],
+            # Bouton d'aide « ? » de chaque page (core/aide.py), utilisé dans base.html
+            'builtins': ['templatetags.milliers', 'core.templatetags.aide_page'],
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
