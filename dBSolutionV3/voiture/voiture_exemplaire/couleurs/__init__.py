@@ -106,7 +106,8 @@ def _toutes():
     sport = rebadges.sportives(base)
     opc = [c for c in sport if _norm(c.marque) == "opel opc"]  # OPC dérivées → VXR/GSi Vauxhall
     tout = base + rebadges.vauxhall(base + opc) + rebadges.holden(base) + sport
-    return tout + rebadges.phases_voisines(tout)
+    tout = tout + rebadges.jumelles(tout)
+    return _dedoublonner(tout + rebadges.phases_voisines(tout))
 
 
 def _norm(x):
@@ -166,3 +167,35 @@ def en_json(c, langue=None):
             "teinte": c.teinte, "teinte_libelle": str(c.teinte_libelle), "apercu": c.apercu,
             "finition": c.finition, "finition_libelle": str(c.finition_libelle),
             "annees": list(c.annees), "remarques": c.remarques, "a_verifier": list(c.a_verifier), "source": c.source}
+
+
+def _dedoublonner(couleurs):
+    """Retire les doublons : même marque, modèle, génération, phase et code (ou nom sans code), années qui se recouvrent.
+    La teinte gardée est celle de la source la plus sûre (sans « à vérifier »), puis la première rencontrée."""
+    from dataclasses import replace
+    def cle_teinte(c):
+        code = (c.code or "").strip().upper()
+        return code if code else _norm(c.nom)
+    def recouvre(a, b):
+        a0, a1 = (a or (None, None)); b0, b1 = (b or (None, None))
+        return (a0 is None or b1 is None or a0 <= b1) and (b0 is None or a1 is None or b0 <= a1)
+    ordre = sorted(range(len(couleurs)), key=lambda i: (1 if couleurs[i].a_verifier else 0, i))
+    vus = {}
+    retirer = {}
+    for i in ordre:
+        c = couleurs[i]
+        for t in c.cibles:
+            k = (_norm(c.marque), _norm(t.modele), _norm(t.generation), t.phase or "", cle_teinte(c))
+            if any(recouvre(c.annees, a) for a in vus.get(k, ())):
+                retirer.setdefault(i, set()).add(id(t))
+            else:
+                vus.setdefault(k, []).append(c.annees)
+    out = []
+    for i, c in enumerate(couleurs):
+        if i in retirer:
+            cibles = [t for t in c.cibles if id(t) not in retirer[i]]
+            if not cibles:
+                continue
+            c = replace(c, cibles=cibles)
+        out.append(c)
+    return out

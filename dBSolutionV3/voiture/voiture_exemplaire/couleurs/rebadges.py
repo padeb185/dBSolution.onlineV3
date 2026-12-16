@@ -66,6 +66,8 @@ HOLDEN_GM = {
     ("chevrolet", "Trax", "Gamma II"): ("Trax", "TJ"),
     ("chevrolet", "Malibu", "V300"): ("Malibu", "EM"),
     ("chevrolet", "Lacetti", "J200"): ("Viva", "JF"),
+    ("chevrolet", "SS", "VF"): ("Commodore", "VF"),
+    ("chevrolet", "Equinox", "D2XX"): ("Equinox", "EQ"),
     ("daewoo", "Lacetti", "J200"): ("Viva", "JF"),
 }
 _NOTE_HO = ("Teinte reprise de la jumelle Opel, Chevrolet ou Daewoo (modèle GM vendu sous la marque Holden) : la palette australienne "
@@ -95,10 +97,10 @@ def holden(couleurs):
 SPORT = {
     "Mercedes-AMG": ("Mercedes-Benz", {
         "A": ("Classe A", {}), "B": ("Classe B", {}), "C": ("Classe C", {}), "E": ("Classe E", {}), "G": ("Classe G", {}),
-        "S": ("Classe S", {}), "ML": ("Classe M", {}), "GL": ("GLS", {}), "CL": ("CL", {}), "CLA": ("CLA", {}),
+        "S": ("Classe S", {}), "ML": ("Classe M", {}), "GL": ("Classe GL", {}), "CL": ("CL", {}), "CLA": ("CLA", {}),
         "CLE": ("CLE", {}), "CLK": ("CLK", {}), "CLS": ("CLS", {}), "GLA": ("GLA", {}), "GLB": ("GLB", {}),
         "GLC": ("GLC", {}), "GLE": ("GLE", {}), "GLS": ("GLS", {}), "SL": ("SL", {}), "SLK": ("SLK", {}),
-        "SLC": ("SLK", {}), "EQE": ("EQE", {}), "EQS": ("EQS", {}),
+        "SLC": ("SLC", {}), "EQE": ("EQE", {}), "EQS": ("EQS", {}),
     }),
     "Alpina": ("BMW", {
         "B3": ("Série 3", {}), "D3": ("Série 3", {}), "D3 S": ("Série 3", {}),
@@ -114,7 +116,19 @@ SPORT = {
         "M6": ("Série 6", {}), "M8": ("Série 8", {"F92": "G15"}), "X3 M": ("X3", {"F97": "G01"}),
         "X4 M": ("X4", {"F98": "G02"}), "X5 M": ("X5", {"F85": "F15", "F95": "G05"}),
         "X6 M": ("X6", {"F86": "F16", "F96": "G06"}), "M Coupé": ("Z3", {"E36/8": "E36/7"}),
-        "M Roadster": ("Z3", {}), "Z4 M": ("Z4", {}),
+        "M Roadster": ("Z3", {}), "Z4 M": ("Z4", {"E85 / E86": "E85"}),
+    }),
+    "Maybach": ("Mercedes-Benz", {
+        "Mercedes-Maybach Classe S": ("Classe S", {"X222": "W222", "Z223": "W223"}),
+        "Mercedes-Maybach Pullman": ("Classe S", {"V222": "W222"}),
+        "Mercedes-Maybach GLS": ("GLS", {}), "Mercedes-Maybach EQS SUV": ("EQS SUV", {}),
+    }),
+    "Abarth": ("Fiat", {
+        "124 Spider": ("124 Spider", {}), "500 / 595 / 695": ("500", {}), "Grande Punto": ("Grande Punto", {}),
+    }),
+    "Audi RS": ("Audi", {
+        "RS3": ("A3", {}), "RS4": ("A4", {}), "RS5": ("A5", {}), "RS6": ("A6", {}), "RS7": ("A7", {}),
+        "RS Q3": ("Q3", {}), "RS Q8": ("Q8", {}), "TT RS": ("TT", {}), "RS e-tron GT": ("e-tron GT", {}),
     }),
     "Audi S": ("Audi", {
         "S3": ("A3", {}), "S4": ("A4", {}), "S5": ("A5", {}), "S6": ("A6", {}), "S7": ("A7", {}), "S8": ("A8", {}),
@@ -139,6 +153,7 @@ _RS_GEN = {"Clio II": "B/C/S", "Clio III": "R", "Clio IV": "X98", "Mégane II": 
            "Twingo II": "CN0"}
 SPORT_REGLES = {
     "Cadillac V-Series": ("Cadillac", _sans("-V"), lambda g: g),
+    "Chevrolet Camaro ZL1": ("Chevrolet", lambda m: "Camaro", lambda g: g),
     "Dodge SRT": ("Dodge", lambda m: _re.sub(r"\s+SRT.*$", "", m), lambda g: g),
     "Kia GT": ("Kia", lambda m: {"K5": "K5 / Optima"}.get(_sans(" GT")(m), _sans(" GT")(m)), lambda g: g),
     "Hyundai N": ("Hyundai", _sans(" N"), lambda g: {"PDe": "PD"}.get(_sans(" N")(g), _sans(" N")(g))),
@@ -272,4 +287,31 @@ def phases_voisines(couleurs):
                 rem = (c.remarques + " " if c.remarques else "") + f"Reprise de la phase {t.phase} (années communes)."
                 out.append(replace(c, cibles=[Cible(t.modele, t.generation, ph, t.variantes, t.exclure)], remarques=rem,
                                    a_verifier=list(c.a_verifier) + [_NOTE_PH]))
+    return out
+
+
+# Jumelles GM et autres rebadges ponctuels : (marque, modèle, génération) source → (marque, modèle, génération) cible.
+JUMELLES = {
+    ("pontiac", "Solstice", "Kappa"): ("Saturn", "Sky", "Sky"),
+    ("opel", "Astra", "Astra H"): ("Saturn", "Astra", "Astra"),
+    ("gmc", "Acadia", "Lambda"): ("Saturn", "Outlook", "Outlook"),
+    ("gmc", "Acadia", "C1XX"): ("Holden", "Acadia", "AC"),
+    ("dodge", "Grand Caravan", "RT"): [("Chrysler", "Grand Voyager", "RT"), ("Chrysler", "Town & Country", "RT")],
+    ("chrysler", "Pacifica", "RU"): ("Chrysler", "Voyager", "RU"),
+}
+_NOTE_JU = ("Teinte reprise du modèle jumeau d'une autre marque du même groupe (même plateforme et même usine) : "
+            "nom et disponibilité propres à la marque à vérifier.")
+
+
+def jumelles(couleurs):
+    out = []
+    for c in couleurs:
+        par_marque = {}
+        for t in c.cibles:
+            cible = JUMELLES.get((_norm(c.marque), t.modele, t.generation))
+            for cb in (cible if isinstance(cible, list) else [cible] if cible else []):
+                par_marque.setdefault(cb[0], []).append(Cible(cb[1], cb[2], "", t.variantes, t.exclure))
+        for marque, cibles in par_marque.items():
+            rem = (c.remarques + " " if c.remarques else "") + f"Reprise {c.marque} → {marque} (modèle jumeau)."
+            out.append(replace(c, marque=marque, cibles=cibles, remarques=rem, a_verifier=list(c.a_verifier) + [_NOTE_JU]))
     return out

@@ -1,0 +1,592 @@
+marque;modele;generation;phase;annee_debut;annee_fin
+AM General;HMMWV;M998;1;1984;
+Acura;ADX;RV;1;2024;
+Acura;ARX-05;ARX-05;1;2018;2022
+Acura;ARX-06;ARX-06;1;2023;
+Acura;CDX;TC;1;2016;2022
+Acura;ZDX;BEV3;1;2024;2025
+Aiways;U5;MAS;1;2020;2021
+Aiways;U5;MAS;2;2021;2025
+Aixam;City;City;1;2008;
+Aixam;Coupé;Coupé;1;2014;
+Aixam;Crossline;Crossline;1;2008;
+Aixam;Crossover;Crossover;1;2015;
+Aixam;Minauto;Minauto;1;2016;
+Alfa Romeo;33 Stradale;33S;1;2024;2026
+Alfa Romeo;C43;Alfa Romeo Racing;1;2019;2023
+Alpina;B4 Gran Coupé;G26;1;2022;2025
+Alpine;A110;AS1;1;2017;2021
+Alpine;A110;AS1;2;2022;2026
+Alpine;A290;AmpR Small;1;2025;
+Alpine;A390;AmpR Medium;1;2026;
+Alpine;A424;A424;1;2024;
+Alpine;A480;A470 / A480;1;2016;2023
+Apollo;EVO;EVO;1;2026;
+Apollo;Intensa Emozione;IE;1;2018;2021
+Aptera;Aptera;Launch Edition;1;2026;
+Artega;Karo;Karo-Isetta;1;2020;2022
+Aston Martin;DBX;DBX;2;2024;
+Aston Martin;Valhalla;Valhalla;1;2025;
+Aston Martin;Valkyrie;Valkyrie;1;2021;2024
+Aston Martin;Vanquish;Vanquish III;1;2024;
+Aston Martin;Vantage;VH5;2;2024;
+Audi;A2 e-tron;MEB+;1;2026;
+Audi;Q4 e-tron;FZ;2;2026;
+Audi;Q8 e-tron;GE;2;2023;2025
+Autocar;ACX;ACX;1;2006;
+Autocar;Xpeditor;Xpeditor;1;1993;
+BAC Mono;Mono;Mono;1;2011;2022
+BAC Mono;Mono;Mono II;1;2023;
+BAC Mono;Mono R;Mono R;1;2019;
+BMW;Série 2;F45;2;2018;2021
+BMW;i3;NA0;1;2026;
+BMW M;M2;F87;2;2018;2021
+BMW M;M4;G82;1;2021;2024
+BMW M;XM;G09;1;2022;
+BYD;Atto 2 DM-i;DM-i 5.0;1;2026;
+BYD;Atto 3;EA1;2;2026;
+BYD;Dolphin G DM-i;DM-i 5.0;1;2026;
+BYD;Han;EV;1;2022;2024
+BYD;Seal 6 DM-i;DM-i 5.0;1;2025;
+BYD;Seal U DM-i;DM-i 5.0;1;2024;
+BYD;Sealion 5 DM-i;DM-i 5.0;1;2026;
+BYD;Tang;EV;1;2021;
+Bentley;Bacalar;3S;4;2021;2022
+Bentley;Batur;3S;4;2023;2025
+Bollinger;B4;B4;1;2024;2025
+Borgward;BX5;BX5;1;2017;2021
+Borgward;BX7;BX7;1;2016;2021
+Borgward;BX7 TS;BX7;1;2016;2021
+Borgward;BXi7;BXi7;1;2019;2021
+Brabham;BT62;BT62;1;2018;2021
+Brabham;BT63;BT63;1;2021;2022
+Brabus;800;Mercedes-AMG 4.0 V8;1;2017;2023
+Brabus;800;W465 G 63;1;2024;
+Brabus;900;Bentley Continental GT Speed;1;2025;
+Brabus;900;Lamborghini Urus SE;1;2026;
+Brabus;900 Rocket Edition;W465 G 63;1;2026;
+Brabus;930;AMG E Performance;1;2023;2025
+Brabus;Rocket 1000;X290 AMG GT 63 S E Performance;1;2023;2024
+Brabus;Rocket 900;X290 AMG GT 63 S;1;2021;2022
+Bugatti;Bolide;Chiron;Bolide;2024;2025
+Bugatti;Brouillard;Chiron;Brouillard;2026;2026
+Bugatti;Centodieci;Chiron;Centodieci;2021;2022
+Bugatti;Chiron;Chiron;1;2016;2024
+Bugatti;Divo;Chiron;Divo;2019;2021
+Bugatti;La Voiture Noire;Chiron;Voiture Noire;2021;2021
+Bugatti;Tourbillon;Tourbillon;1;2026;
+Bugatti;W16 Mistral;Chiron;Mistral;2024;2025
+Buick;Encore GX;GEM;1;2020;
+Buick;Envista;GEM;E;2023;
+Cadillac;Escalade IQ;BT1;1;2024;
+Cadillac;Vistiq;BEV3;V;2025;
+Cadillac V-Series;DPi-V.R;DPi;1;2017;2022
+Cadillac V-Series;Escalade-V;T1XX;1;2023;
+Canoo;Lifestyle Vehicle;LV;1;2023;2025
+Caterham;Seven;S3;4;2015;2022
+Caterham;Seven;S3;5;2022;
+Chatenet;CH46;CH46;1;2016;2021
+Chery;Tiggo 4;Tiggo 4;1;2025;
+Chery;Tiggo 7;Tiggo 7;1;2025;
+Chery;Tiggo 8;Tiggo 8;1;2025;
+Chevrolet;Blazer EV;BEV3;B;2024;
+Chevrolet;Bolt;BEV2;2;2026;2027
+Chevrolet;Equinox EV;BEV3;E;2024;
+Chevrolet;Silverado EV;BT1;1;2024;
+Chrysler;300;LD;1;2011;2023
+Citroën;Ami;AMI;1;2020;
+Citroën;Jumper;250;2;2014;
+Citroën;Jumpy;K0;1;2016;2024
+Citroën;Jumpy;K0;2;2024;
+Citroën;SpaceTourer;K0;1;2016;2024
+Citroën;SpaceTourer;K0;2;2024;
+Cupra;Ateca;KH7;1;2018;2024
+Czinger;21C;21C;1;2023;
+DS Automobiles;N°4;D41;2;2025;
+DS Automobiles;N°7;STLA-M;1;2026;
+DS Automobiles;N°8;STLA-M;1;2025;
+Dacia;Logan;LJI;1;2020;2026
+Dacia;Logan;LJI;2;2026;
+Dacia;Striker;CMF-B;1;2026;
+Dallara;DW12;DW12;IR18;2018;2023
+Dallara;DW12;DW12;HYB;2024;
+Dallara;F2;F2 2018;1;2018;2023
+Dallara;F2;F2 2024;1;2024;
+Dallara;F3;F3 2019;1;2019;2024
+Dallara;F3;F3 2025;1;2025;
+Dallara;P217;P217;1;2017;
+Dallara;Stradale;Stradale;1;2017;
+Dangel;Partner 4x4;K9;1;2018;
+De Tomaso;P72;P72;1;2024;
+Dodge;Hornet;GT;1;2023;
+Dodge SRT;Ram 1500 TRX;DT;1;2021;2024
+Equus;Bass 770;Bass 770;1;2014;
+Faraday Future;FF 91;FF 91 2.0;1;2023;
+Ferrari;499P;499P;1;2023;
+Ferrari;F80;F250;1;2025;
+Ferrari;Luce;F244;1;2026;
+Ferrari;SF-24;V6 hybride;1;2014;2025
+Ferrari;SF-26;2026;1;2026;
+Fiat;Panda;319;2;2024;
+Force India;RP19 / RP20;Racing Point;1;2019;2020
+Ford;GT;2017;1;2017;2022
+Ford;Ranger;T6;2;2016;2022
+Ford;Raptor T1+;T1+;1;2024;
+Ford;Tourneo Connect;V408;1;2014;2021
+Ford;Tourneo Courier;B460;1;2014;2023
+Ford;Tourneo Custom;V362;1;2012;2023
+Ford;Tourneo Custom;V710;1;2023;
+Ford USA;E-Transit;V363 EV;1;2021;
+Ford USA;Mustang Cobra Jet;S197 / S550;D;2008;
+Freightliner;Cascadia;Cascadia;1;2007;
+Freightliner;Coronado;Coronado;1;2001;2020
+Freightliner;M2;M2;1;2002;
+Freightliner;eCascadia;eCascadia;1;2022;
+GAZ;GAZelle Next;Next;1;2013;
+GAZ;Sobol;2217;1;1998;
+GAZ;Tigr;GAZ-2330;1;2005;
+GEM;e2;e2;1;1998;
+GEM;e4;e4;1;1998;
+GEM;e6;e6;1;2012;
+GMC;Sierra EV;BT1;S;2024;
+GMC;Sierra HD;T1XX;H;2020;
+Geely;EX5;EX5;1;2025;
+Geely;Starray EM-i;Starray;1;2026;
+Gemballa;Marsien;992;1;2023;
+Genesis;G80 Electrified;RG3 EV;1;2022;2025
+Genesis;G80 Electrified;RG3 EV;2;2025;
+Genesis;GV70;JK1 EV;1;2022;2025
+Genesis;GV70;JK1 EV;2;2025;
+Genesis G70 Sport;G70;IK;1;2018;2021
+Genesis G70 Sport;G70;IK;2;2021;2023
+Genesis G70 Sport;G70;IK;3;2024;
+Gillet;Vertigo .5;Vertigo .5;2;2010;
+Ginetta;Akula;Akula;1;2024;
+Ginetta;G55;G55;1;2011;2020
+Ginetta;G56;G56;1;2021;
+Gordon Murray Automotive;Le Mans GTR;Le Mans GTR;1;2026;
+Gordon Murray Automotive;S1;S1;1;2026;
+Gordon Murray Automotive;S1 LM;S1 LM;1;2026;
+Gordon Murray Automotive;T.33;T.33;1;2026;
+Gordon Murray Automotive;T.33 Spider;T.33 Spider;1;2026;
+Gordon Murray Automotive;T.50;T.50;1;2023;2025
+Gordon Murray Automotive;T.50s Niki Lauda;T.50s;1;2025;
+Great Wall;Ora 03;Funky Cat;1;2022;2026
+Great Wall;Ora 07;Lightning Cat;1;2023;
+Great Wall;Wey 03;Coffee 02;1;2023;
+Great Wall;Wey 05;Coffee 01;1;2022;2024
+Gruau;Microbus;Microbus;1;1980;
+Haas;VF-16 / VF-21;V6 hybride;1;2016;2021
+Haas;VF-22 / VF-25;Effet de sol;1;2022;2025
+Haas;VF-26;2026;1;2026;
+Haval;H6;H6 (3e gén.);1;2026;
+Haval;Jolion Pro;Jolion Pro;1;2025;
+Hennessey;Venom F5;Venom F5;1;2021;
+Heuliez;GX 337;GX 337;1;2013;
+Hispano-Suiza;Carmen;Carmen;1;2020;2021
+Hispano-Suiza;Carmen Boulogne;Carmen;B;2022;
+Hispano-Suiza;Carmen Sagrera;Carmen;S;2024;
+Honda;ZR-V;RZ;1;2023;
+Honda;e:Ny1;RS;1;2023;
+Hongqi;E-HS9;E-HS9;1;2022;2026
+Hongqi;EH7;EH7;1;2025;
+Hongqi;EHS7;EHS7;1;2025;
+Hyundai;Ioniq 3;SX3;1;2026;
+Hyundai;Ioniq 9;ME;1;2025;
+Hyundai;Nexo;NH2;1;2025;
+Hyundai;Palisade;LX3;1;2025;
+Hyundai N;Elantra N;CN7 N;1;2021;2023
+Hyundai N;Elantra N;CN7 N;2;2023;
+Hyundai N;Veloster N;JS N;1;2018;2022
+International;LT Series;LT;1;2017;
+International;LoneStar;LoneStar;1;2008;2023
+Iran Khodro;Arisun;Arisun;1;2008;
+Iran Khodro;Dena;Dena;1;2011;2021
+Iran Khodro;Dena+;Dena;2;2015;
+Iran Khodro;Dena+ Turbo;Dena;T;2017;
+Iran Khodro;Peugeot 405;405;1;1993;2020
+Iran Khodro;Peugeot Pars;Pars;1;1999;
+Iran Khodro;Reera;Reera;1;2023;
+Iran Khodro;Runna;Runna;1;2010;2020
+Iran Khodro;Runna+;Runna;2;2020;
+Iran Khodro;Samand;Samand;1;2002;2021
+Iran Khodro;Samand Soren;Samand;S;2007;
+Iran Khodro;Tara;Tara;1;2019;
+Isuzu;MU-X;RJ;1;2021;
+Jaecoo;8;J8;1;2026;
+Jaguar;Type 01;Type 01;1;2026;
+Jeep;Cherokee;KM;1;2026;
+Jeep;Compass;J4U;1;2025;
+Jeep;Recon;KR;1;2026;
+Jeep;Wagoneer S;KM;1;2024;
+Karma;GS-6;Revero;3;2021;2025
+Karma;GSe-6;Revero;E;2021;2022
+Karma;Gyesera;Gyesera;1;2025;
+Karma;Revero;Revero;2;2020;2020
+Kenworth;C500;C500;1;1987;
+Kenworth;T680;T680;1;2012;
+Kenworth;T880;T880;1;2013;
+Kenworth;W900;W900;1;1961;
+Kia;EV2;SY1;1;2026;
+Kia;Seltos;SP3;1;2026;
+Kia GT;Forte GT;BD;1;2019;2024
+Koenigsegg;CC850;CC850;1;2023;
+Koenigsegg;Gemera;Gemera HV8;1;2026;
+Koenigsegg;Jesko;Jesko;1;2021;2025
+Koenigsegg;Jesko Absolut;Jesko;1;2022;2025
+Koenigsegg;Regera;Regera;1;2016;2022
+Koenigsegg;Sadair's Spear;Jesko;1;2026;
+Kässbohrer;PistenBully;PistenBully 600;1;2000;
+Lada;Granta;Granta;1;2011;
+Lada;Granta Liftback;Granta;L;2014;
+Lada;Largus;Largus;1;2012;
+Lada;Niva 5 portes;2131;1;1995;
+Lada;Urban Niva;2121;U;2014;2021
+Lada;Vesta;Vesta;1;2015;
+Lada;Vesta SW;Vesta;S;2017;
+Lada;X-Ray;X-Ray;1;2015;2022
+Lamborghini;Fenomeno;LB744;1;2026;
+Lamborghini;Huracán Super Trofeo;Huracán;S;2014;
+Lamborghini;Temerario;LB634;1;2025;
+Lancia;Gamma;STLA M;1;2026;
+Lancia;Ypsilon;V5;1;2024;
+Lancia HF;Gamma HF Integrale;STLA M;1;2026;
+Lancia HF;Ypsilon HF;V5;1;2025;
+Leapmotor;B03X;B03X;1;2026;
+Leapmotor;B05;B05;1;2026;
+Lexus;ES;ES (2026);1;2026;
+Li Auto;Li L6;L6;1;2024;
+Li Auto;Li L7;L7;1;2023;
+Li Auto;Li L8;L8;1;2022;
+Li Auto;Li L9;L9;1;2022;
+Li Auto;Li MEGA;MEGA;1;2024;
+Li Auto;Li ONE;ONE;1;2019;2022
+Li Auto;Li i8;i8;1;2025;
+Ligier;JS P217;JS P217;1;2017;
+Ligier;JS P320;JS P3;1;2015;
+Ligier;JS P4;JS P4;1;2018;
+Ligier;JS2 R;JS2 R;1;2015;
+Ligier;JS50;JS50;1;2013;2024
+Ligier;JS50;JS50 (2024);1;2024;
+Ligier;JS50L;JS50;1;2014;2024
+Ligier;JS60;JS60;1;2026;
+Ligier;Myli;Myli;1;2023;
+Lincoln;Zephyr (nouvelle génération);CD533;1;2012;2020
+Lordstown;Endurance;Endurance;1;2022;2023
+Lotus;Eletre;Type 132;1;2023;
+Lotus;Emeya;Type 133;1;2024;
+Lotus;Evija;Type 130;1;2024;
+Lotus Exige;Exige;S3;2;2016;2021
+Lucid;Air;Air;1;2021;
+Lucid;Gravity;Gravity;1;2025;
+Lynk & Co;02;SEA;1;2024;
+Lynk & Co;08;08;1;2025;
+MG;MG HS PHEV;HS;1;2020;2024
+MG;MG ZS EV;ZS EV;1;2019;2021
+MG;MG ZS EV;ZS EV;2;2021;2024
+MG;MG3;MG3;1;2013;2023
+MG;MG4 EV;EH32;2;2026;
+MG;MG4 Urban;Urban;1;2026;
+MG;MG5;MG5 EV;1;2020;2024
+MG;MGS5 EV;S5;1;2025;
+MG;MGS6 EV;S6;1;2026;
+Mack;Anthem;Anthem;1;2018;
+Mack;Granite;Granite;1;2001;
+Mack;LR;LR;1;2015;
+Mack;Pinnacle;Pinnacle;1;2006;
+Mahindra;BE6;BE 6;1;2025;
+Mahindra;Bolero Classic;Bolero;1;2000;2020
+Mahindra;Bolero Neo;Bolero Neo;1;2021;
+Mahindra;Scorpio-N;Scorpio-N;1;2022;
+Mahindra;TUV300;TUV300;1;2015;2020
+Mahindra;Thar ROXX;Thar ROXX;1;2024;
+Mahindra;XEV 9S;XEV 9S;1;2025;
+Mahindra;XUV 3XO;XUV 3XO;1;2024;
+Mahindra;XUV 7XO;XUV 7XO;1;2026;
+Maserati;GT2 Stradale;M240;1;2024;
+Maserati;GranCabrio;M189;1;2024;
+Maserati;GranTurismo;M189;1;2023;
+Maserati;MCPura;M240;2;2025;
+Maserati;MCPura Cielo;M240;2;2025;
+Maxus;Deliver 7;Deliver 7;1;2025;
+Maxus;Deliver 9;V90;1;2020;
+Maxus;Euniq 6;Euniq 6;1;2022;2024
+Maxus;MIFA 9;MIFA 9;1;2023;
+Maxus;T60 Max;T60;1;2023;
+Maxus;T90 EV;T90;1;2022;
+Maxus;eDeliver 3;EV30;1;2020;
+Maxus;eDeliver 5;eDeliver 5;1;2025;
+Maxus;eDeliver 7;eDeliver 7;1;2024;
+Maxus;eDeliver 9;EV90;1;2021;
+Maxus;eTerron 9;eTerron 9;1;2024;
+Maybach;Mercedes-Maybach Classe S;X222;1;2015;2020
+Maybach;Mercedes-Maybach Classe S;Z223;1;2021;
+Maybach;Mercedes-Maybach EQS SUV;X296;1;2023;
+Maybach;Mercedes-Maybach GLS;X167;1;2020;
+Maybach;Mercedes-Maybach Pullman;V222;1;2015;2020
+Maybach;Mercedes-Maybach SL;R232;1;2025;
+Mazda;Mazda 6e;EZ-6;1;2025;
+Mazda;Mazda CX-5;KG;1;2026;
+Mazda;Mazda CX-6e;EZ-60;1;2026;
+Mazda;Mazda2;XP21;1;2022;
+Mazda;RT24-P;DPi;1;2017;2021
+Mazzanti;Evantra 771;Evantra;2;2017;2020
+Mazzanti;Evantra 781;Evantra;3;2020;2023
+Mazzanti;Evantra Pura;Pura;1;2021;2023
+McLaren;570S;P13;1;2015;2021
+McLaren;720S;P14;1;2017;2023
+McLaren;720S Spider;P14;1;2019;2023
+McLaren;750S;P14;3;2023;
+McLaren;765LT;P14;2;2020;2022
+McLaren;765LT Spider;P14;2;2021;2022
+McLaren;Artura;P16 Artura;1;2022;2024
+McLaren;Artura;P16 Artura;2;2025;
+McLaren;Elva;P17;1;2020;2021
+McLaren;GT;P16;1;2019;2023
+McLaren;GT;P16;2;2023;
+McLaren;MCL38;V6 hybride;1;2014;2025
+McLaren;MCL40;2026;1;2026;
+McLaren;McLaren Sabre;Sabre;1;2021;2021
+McLaren;McLaren Solus;Solus GT;1;2023;2024
+McLaren;Speedtail;BP23;1;2020;2021
+McLaren;W1;P18;1;2025;
+Mercedes-AMG;C 63;W205;2;2018;2021
+Mercedes-AMG;CLS 53;C257;1;2018;2023
+Mercedes-AMG;GT;C190;2;2017;2021
+Mercedes-AMG;GT;C192;1;2023;
+Mercedes-AMG;GT 4 portes;X290;1;2018;2024
+Mercedes-AMG;GT 4 portes;AMG.EA;1;2026;
+Mercedes-AMG;ONE;C298;1;2022;
+Mercedes-AMG;SL 43;R232;1;2022;
+Mercedes-AMG;SL 55;R232;1;2022;
+Mercedes-AMG;SL 63;R232;1;2022;
+Mercedes-AMG;SLC 43;R172;2;2016;2020
+Mercedes-Benz;CLS;C257;1;2018;2023
+Mercedes-Benz;Classe C électrique;MB.EA;1;2026;
+Mercedes-Benz;EQV;W447;2;2020;2024
+Mercedes-Benz;EQV;W447;3;2024;2026
+Mercedes-Benz;GLA;MMA;1;2026;
+Mercedes-Benz;GLS;X167;2;2023;2026
+Mercedes-Benz;W11;V6 hybride;1;2014;2025
+Mercedes-Benz;W17;2026;1;2026;
+Mitsubishi;ASX;HJB;1;2023;2025
+Mitsubishi;ASX;HJB;2;2025;
+Mitsubishi;Colt;BF;1;2023;
+Mitsubishi;Eclipse Cross;RHN;1;2025;
+Mitsubishi;Grandis;Symbioz;1;2025;
+Mitsubishi;Outlander PHEV;GN;1;2024;2025
+Mitsubishi;Outlander PHEV;GN;2;2025;
+Morgan;3 Wheeler;3 Wheeler;1;2011;2021
+Morgan;Midsummer;CX;1;2024;2025
+Morgan;Plus 4;Plus 4 (2005);1;2005;2020
+Morgan;Plus Four;CX;1;2020;2025
+Morgan;Plus Four;CX;2;2025;
+Morgan;Plus Six;CX;1;2019;2025
+Morgan;Super 3;Super 3;1;2022;
+Morgan;Supersport;CXV;1;2025;
+Moskvitch;Moskvitch 3;3;1;2022;
+Moskvitch;Moskvitch 3e;3;E;2022;
+Moskvitch;Moskvitch 5;5;1;2024;
+Moskvitch;Moskvitch 6;6;1;2023;
+Moskvitch;Moskvitch 8;8;1;2024;
+Multicar;Fumo;Fumo;1;2005;
+Multicar;Tremo;Tremo;1;2010;
+NIO;EL6;EL6;1;2023;
+NIO;EL7;EL7;1;2022;
+NIO;EL8;EL8;1;2024;
+NIO;ES8;ES8;1;2021;2022
+NIO;ET5;ET5;1;2022;
+NIO;ET5 Touring;ET5;T;2023;
+NIO;ET7;ET7;1;2022;
+NIO;Firefly;Firefly;1;2025;
+Nissan;Leaf;ZE2;1;2025;
+Nissan Nismo;370Z Nismo;Z34;1;2013;2020
+Nissan Nismo;Ariya Nismo;FE0;1;2024;
+Nissan Nismo;GT-R Nismo;R35;1;2014;2025
+Noble;M500;M500;1;2023;
+Omoda;5;C5;1;2024;
+Omoda;7;C7;1;2025;
+Omoda;9;C9;1;2025;
+Omoda;E5;C5;E;2024;
+Opel;Ampera-e;Ampera-e;1;2017;2020
+Osella;PA30;PA30;1;2010;
+Oshkosh;HEMTT;HEMTT;1;1982;
+Oshkosh;L-ATV;JLTV;1;2015;
+Oshkosh;M-ATV;M-ATV;1;2009;
+Oshkosh;NGDV;NGDV;1;2024;
+Oshkosh;Striker;Striker;1;2002;
+Pagani;Huayra;Huayra Roadster;1;2017;2022
+Pagani;Huayra R;Huayra R;1;2021;
+Pagani;Utopia;Utopia;1;2023;
+Peterbilt;389;389;1;2007;
+Peterbilt;520;520;1;2014;
+Peterbilt;567;567;1;2013;
+Peterbilt;579;579;1;2012;
+Peugeot;Boxer;250;2;2014;
+Peugeot;Partner;K9;1;2018;2024
+Peugeot;Partner;K9;2;2024;
+Peugeot Sport;208 T16;A9;2;2014;2020
+Peugeot Sport;9X8;9X8;1;2022;
+Pininfarina Battista;B95;Battista;B;2025;2025
+Pininfarina Battista;Battista;Battista;1;2020;2025
+Pininfarina Battista;Battista Anniversario;Battista;A;2020;2022
+Pininfarina Battista;Battista Targamerica;Battista;T;2024;2025
+Polestar;Polestar 1;Polestar 1;1;2019;2021
+Polestar;Polestar 4;Polestar 4;1;2024;
+Polestar;Polestar 5;Polestar 5;1;2026;
+Porsche;911 RSR;RSR;1;2004;2023
+Porsche;963;963;1;2023;
+Porsche;Cayenne;PPE;1;2026;
+Porsche;Macan Electric;XAB;1;2024;
+Radical;SR1;SR1 (2017);1;2017;
+Radical;SR10;SR10;1;2017;
+Radical;SR3;SR3 XX;1;2020;
+Ram;1500 Classic;DS;2;2019;2024
+Ram;2500;DJ;2;2019;
+Ram;3500;D2;2;2019;
+Range Rover;Range Rover;L460;1;2022;
+Range Rover;Range Rover Evoque;L551;1;2019;
+Range Rover;Range Rover Sport;L494;1;2013;2022
+Range Rover;Range Rover Sport;L461;1;2022;
+Red Bull Racing;RB15 / RB16B;Honda hybride;1;2019;2021
+Red Bull Racing;RB18 / RB21;Effet de sol;1;2022;2025
+Red Bull Racing;RB22;2026;1;2026;
+Renault;Master;X62;2;2019;2024
+Renault;Master;X90;1;2024;
+Renault;Mégane E-Tech;BCB;1;2022;
+Renault;R.S.18;V6 hybride;1;2016;2020
+Rezvani;Arsenal;Arsenal;1;2024;
+Rezvani;Beast;Beast;2;2024;
+Rezvani;Hercules;Hercules 6x6;1;2020;
+Rezvani;Tank;Tank;2;2019;
+Rezvani;Vengeance;Vengeance;1;2022;
+Rimac;Nevera;Nevera;1;2021;
+Rivian;EDV;EDV;1;2021;
+Rivian;R1S;R1S Gen 1;1;2021;2024
+Rivian;R1S;R1S Gen 2;1;2024;
+Rivian;R1T;R1T Gen 1;1;2021;2024
+Rivian;R1T;R1T Gen 2;1;2024;
+Rivian;R2;R2;1;2026;
+Rolls-Royce;Cullinan;Cullinan;1;2018;2024
+Rolls-Royce;Cullinan;Cullinan;2;2024;
+Rolls-Royce;Ghost;Ghost II;2;2024;
+Rolls-Royce;Spectre;Spectre;1;2023;
+Ruf;CTR;CTR Anniversary;1;2017;2022
+Ruf;SCR;SCR;1;2018;
+SAIC;Roewe RX5;RX5;1;2016;2022
+SAIC;Roewe i6;i6;1;2017;2023
+SAIPA;SAIPA 151;Pride;1;2000;2020
+SAIPA;SAIPA Aria;Aria;1;2023;
+SAIPA;SAIPA Pride;Pride;1;1993;2020
+SAIPA;SAIPA Quick;Quick;1;2017;
+SAIPA;SAIPA Saina;Saina;1;2016;2023
+SAIPA;SAIPA Shahin;Shahin;1;2020;
+SAIPA;SAIPA Tiba;Tiba;1;2009;2022
+SSC;Tuatara;Tuatara;1;2020;
+SSC;Tuatara Aggressor;Tuatara;Aggressor;2024;
+Saleen;S1;S1;1;2019;2021
+Saroléa;SP7;SP7;1;2017;
+Sauber;C38 / C43;Alfa Romeo;1;2019;2023
+Sauber;C44 / C45;Stake / Kick Sauber;1;2024;2025
+Scania;Série R;NTG;1;2016;
+Scania;Série S;NTG;1;2016;
+Setra;S 515 HD;Série 500;1;2012;
+Shelby;Super Snake;S550 / S650;1;2017;
+Skoda;Citigo;AA;2;2019;2020
+Skoda;Fabia;NJ;2;2018;2021
+Smart;#5;HY11;1;2025;
+Spania GTA;GTA Spano;Spano II;1;2015;
+SsangYong;Actyon;J120;1;2024;
+SsangYong;Musso;EV;1;2025;
+SsangYong;Rexton;Y400;2;2021;
+SsangYong;Torres;J100;1;2023;
+StreetScooter;Work;Work;1;2014;2022
+StreetScooter;Work L;Work L;1;2016;2022
+StreetScooter;Work XL;Work XL;1;2018;2022
+Tata;Curvv EV;Curvv;EV;2024;
+Tata;Harrier EV;Harrier;EV;2025;
+Tata;Hexa;Hexa;1;2017;2020
+Tata;Tiago EV;Tiago;EV;2022;
+Tata;Tigor;Tigor;1;2017;
+Tatra;Tatra Phoenix;Phoenix;1;2011;
+Tatra;Tatra T815;T815;1;1983;
+Tesla;Cybertruck;Cybertruck;1;2023;
+Toro Rosso;AT01 / AT04;AlphaTauri;1;2020;2023
+Toro Rosso;VCARB 01 / 02;Racing Bulls;1;2024;2025
+Toro Rosso;VCARB 03;2026;1;2026;
+Toyota;C-HR+;C-HR+;1;2026;
+Toyota;Hilux;AN220;1;2026;
+Toyota;Land Cruiser;J250;1;2024;
+Toyota;Land Cruiser V8;J200;1;2008;2021
+Toyota;RAV4;XA60;1;2026;
+Toyota;TS050 Hybrid;TS030 / TS050;1;2012;2020
+Toyota;Urban Cruiser;eVitara;1;2025;
+Toyota;bZ4X;XEAM10;2;2025;
+Toyota;bZ4X Touring;XEAM10;1;2026;
+Toyota GR;GR86;ZN8;1;2022;2024
+Toyota GR;Supra GR;A90;1;2019;
+Toyota GR;Supra GR Sport;A90;1;2020;2024
+Toyota USA;C-HR;C-HR BEV;1;2026;
+Toyota USA;Crown;Crown (S235);1;2022;
+Toyota USA;Crown Signia;Crown Signia;1;2024;
+Toyota USA;GR Corolla;GR Corolla;1;2022;2024
+Toyota USA;GR Corolla;GR Corolla;2;2024;
+Toyota USA;Yaris iA;DJ;1;2016;2020
+Toyota USA;bZ;XEAM10;2;2025;
+Toyota USA;bZ Woodland;XEAM10;1;2026;
+UAZ;UAZ 452;452;1;1965;
+UAZ;UAZ Hunter;Hunter;1;2003;2024
+UAZ;UAZ Patriot;Patriot;1;2005;
+UAZ;UAZ Pickup;Pickup;1;2008;
+UAZ;UAZ Profi;Profi;1;2017;
+Ultima Sports;RS;RS;1;2019;
+Unimog;U 423;UGE;1;2013;
+Unimog;U 5023;UHE;1;2013;
+Van Hool;A330;A330;1;1987;2024
+Van Hool;CX;CX;1;2014;2024
+Van Hool;Exqui.City;Exqui.City;1;2011;2024
+Van Hool;TX;TX;1;2008;2024
+VinFast;Fadil;Fadil;1;2019;2022
+VinFast;Lux A2.0;Lux A2.0;1;2019;2022
+VinFast;Lux SA2.0;Lux SA2.0;1;2019;2022
+VinFast;VF 5;VF 5;1;2023;
+VinFast;VF 9;VF 9;1;2023;
+VinFast;VF e34;VF e34;1;2021;
+Volkswagen;Amarok;AMK2;1;2022;
+Volkswagen;ID. Buzz;EB;1;2022;
+Volkswagen;ID. Cross;MEB+;1;2026;
+Volkswagen;ID. Polo;MEB+;1;2026;
+Volkswagen;ID.7;ED;1;2023;
+Volkswagen;Multivan;ST7;1;2022;
+Volkswagen;T-Roc;A2;1;2025;
+Volkswagen;Tayron;CT2;1;2024;
+Western Star;47X;47X;1;2021;
+Western Star;4900;4900;1;1991;2020
+Western Star;49X;49X;1;2020;
+Western Star;5700XE;5700XE;1;2014;2022
+Western Star;57X;57X;1;2022;
+Williams;FW36 / FW43;V6 hybride;1;2014;2021
+Williams;FW44 / FW47;Effet de sol;1;2022;2025
+Williams;FW48;2026;1;2026;
+Workhorse;C1000;C1000;1;2019;2021
+Workhorse;W4 CC;W4 CC;1;2023;
+Workhorse;W56;W56;1;2024;
+Workhorse;W750;W750;1;2024;
+Wuling;Baojun 510;510;1;2016;2021
+Wuling;Hongguang;Hongguang;1;2010;
+Wuling;Hongguang Mini EV;Mini EV;1;2020;
+Wuling;Hongguang S;Hongguang S;1;2013;
+Wuling;Rongguang;Rongguang;1;2008;
+Wuling;Victory;Victory;1;2020;
+XPeng;G3;G3;1;2018;2023
+XPeng;G9;G9;1;2022;2025
+XPeng;G9;G9;2;2025;
+XPeng;Mona M03;Mona M03;1;2024;
+XPeng;P5;P5;1;2021;2023
+XPeng;P7;P7;1;2020;2023
+XPeng;P7+;P7+;1;2024;
+XPeng;X9;X9;1;2024;
+Zeekr;001;001;1;2023;2025
+Zeekr;001;001;2;2026;
+Zeekr;7GT;7GT;1;2026;
+Zeekr;X;X;1;2023;
