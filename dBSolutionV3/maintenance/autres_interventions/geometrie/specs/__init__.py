@@ -74,8 +74,8 @@ class Spec:
 
 
 def _toutes():
-    from . import audi, bmw, citroen, ford, hyundai, infiniti, kia, land_rover, mini, mitsubishi, nissan, opel, peugeot, porsche, saab, skoda, tesla, volkswagen
-    return [*tesla.SPECS, *kia.SPECS, *hyundai.SPECS, *porsche.SPECS, *infiniti.SPECS, *nissan.SPECS, *mitsubishi.SPECS, *volkswagen.SPECS, *audi.SPECS, *skoda.SPECS, *ford.SPECS, *opel.SPECS, *citroen.SPECS, *peugeot.SPECS, *land_rover.SPECS, *mini.SPECS, *saab.SPECS, *bmw.SPECS]
+    from . import audi, bmw, citroen, ford, hyundai, infiniti, jaguar, kia, land_rover, mazda, mini, mitsubishi, nissan, opel, peugeot, porsche, saab, skoda, tesla, volkswagen
+    return [*tesla.SPECS, *kia.SPECS, *hyundai.SPECS, *porsche.SPECS, *infiniti.SPECS, *nissan.SPECS, *mitsubishi.SPECS, *volkswagen.SPECS, *audi.SPECS, *skoda.SPECS, *ford.SPECS, *opel.SPECS, *citroen.SPECS, *peugeot.SPECS, *land_rover.SPECS, *mini.SPECS, *saab.SPECS, *bmw.SPECS, *jaguar.SPECS, *mazda.SPECS]
 
 
 def _norm(x):
