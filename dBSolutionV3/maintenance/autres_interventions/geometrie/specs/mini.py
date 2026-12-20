@@ -61,3 +61,18 @@ SPECS = [
     *_m("Convertible", "R52", "cooper_s_(r53)/l4-1.6l_sc_(w11)" + SPEC + "inspection_conditions/page_10102/",
         "Cooper S (tableau commun R53 / R52)", 18, 5, 25, 24, 8, 20, 10, phases=("1",), variantes="Cooper S", verif=[FIXE]),
 ]
+
+# ---------------- John Cooper Works (R55 / R56), manuel JCW Clubman 2011
+JCW = "cooper_jcw_clubman_(r55)/l4-1.6l_turbo_(n18)" + SPEC + "normal_position/"
+JCW_NOTE = ("Valeurs de réglage plus serrées : pincement total avant 12' ± 4', carrossage ± 5'. Tableau commun R55 / R56 "
+            "John Cooper Works (manuel JCW Clubman) ; GP non couverte.")
+for _modele in ("Clubman", "Cooper"):
+    _gen = "R55" if _modele == "Clubman" else "R56"
+    SPECS += _m(_modele, _gen, JCW + "page_869/", "John Cooper Works, suspension de série", 12, 12, 25, 24, 12, 25, 12,
+                variantes="John Cooper Works", verif=[JCW_NOTE])
+    for _s in _m(_modele, _gen, JCW + "page_870/", "John Cooper Works, suspension sport surbaissée", 12, 12, 25, 24, 12, 25,
+                 12, variantes="John Cooper Works", verif=[JCW_NOTE]):
+        object.__setattr__(_s, "carrossage_av", a(mn(0, -35), 25))
+        object.__setattr__(_s, "carrossage_ar", a(mn(-2, 0), 25))
+        SPECS.append(_s)
+
