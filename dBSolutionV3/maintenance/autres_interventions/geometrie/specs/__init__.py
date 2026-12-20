@@ -74,8 +74,8 @@ class Spec:
 
 
 def _toutes():
-    from . import audi, bmw, chrysler, citroen, dodge, ford, honda, hyundai, infiniti, jaguar, jeep, kia, land_rover, mazda, mini, mitsubishi, nissan, opel, peugeot, porsche, saab, skoda, subaru, tesla, volkswagen
-    return [*tesla.SPECS, *kia.SPECS, *hyundai.SPECS, *porsche.SPECS, *infiniti.SPECS, *nissan.SPECS, *mitsubishi.SPECS, *volkswagen.SPECS, *audi.SPECS, *skoda.SPECS, *ford.SPECS, *opel.SPECS, *citroen.SPECS, *peugeot.SPECS, *land_rover.SPECS, *mini.SPECS, *saab.SPECS, *bmw.SPECS, *jaguar.SPECS, *mazda.SPECS, *honda.SPECS, *subaru.SPECS, *jeep.SPECS, *dodge.SPECS, *chrysler.SPECS]
+    from . import alfa_romeo, audi, bmw, chrysler, cadillac, chevrolet, citroen, daewoo, dodge, ford, ford_usa, gm_usa, honda, hyundai, infiniti, jaguar, jeep, kia, lancia, land_rover, lexus, mazda, mg, mercedes, mini, mitsubishi, nissan, opel, peugeot, plymouth, porsche, rover, saab, skoda, subaru, suzuki, tesla, toyota, volkswagen, volvo
+    return [*tesla.SPECS, *kia.SPECS, *hyundai.SPECS, *porsche.SPECS, *infiniti.SPECS, *nissan.SPECS, *mitsubishi.SPECS, *volkswagen.SPECS, *audi.SPECS, *skoda.SPECS, *ford.SPECS, *opel.SPECS, *citroen.SPECS, *peugeot.SPECS, *land_rover.SPECS, *mini.SPECS, *saab.SPECS, *bmw.SPECS, *jaguar.SPECS, *mazda.SPECS, *honda.SPECS, *subaru.SPECS, *jeep.SPECS, *dodge.SPECS, *chrysler.SPECS, *volvo.SPECS, *mercedes.SPECS, *alfa_romeo.SPECS, *lancia.SPECS, *rover.SPECS, *mg.SPECS, *toyota.SPECS, *lexus.SPECS, *suzuki.SPECS, *daewoo.SPECS, *chevrolet.SPECS, *cadillac.SPECS, *ford_usa.SPECS, *gm_usa.SPECS, *plymouth.SPECS]
 
 
 def _norm(x):
