@@ -144,4 +144,40 @@ SPECS = [
         10, 10, mn(0, -12), 20, 18, 10, mn(-2, 0), 20, 12,
         verif=["Une valeur « 1°54' ± 30' » figure dans la fiche sans libellé sûr (probablement la différence de braquage) : "
                "non reprise comme chasse."]),
+
+    # ================= compléments (suspensions sport, mauvaises routes) =================
+    *[s for carrosserie, pinc in (("berline E60", 8),)
+      for s in _b("Série 5", "E60", ("1", "2"), E60 + "4_td__wheel_alignment_e60___rough-road_package/",
+                  f"{carrosserie}, pack mauvaises routes", pinc, 10, mn(0, -12), 20, 18, 10, mn(-2, 0), 20, 12)],
+    *_b("Série 7", "E38", ("1",), "7_series_e38/730d_m57_sal/3_technical_data/32__steering_and_wheel_alignment/"
+        "0__electronic_chassis_alignment/3_td__wheel_alignment_e38_low-slung_sports_suspension/", "suspension sport surbaissée",
+        14, 10, mn(0, -36), 30, 18, 10, mn(-1, 30), 20, 12, chasse=mn(6, 12), verif=[C20.format(v="6°20'")]),
+    *_b("Série 5", "E39", ("1", "2"), E39 + "5_td__wheel_alignment_e39___m47_m51_m52_m52tu_m54_m57___sal___m-sport_suspension/",
+        "berline 4 et 6 cylindres, châssis sport M", 5, 10, mn(0, -36), 30, 16, 12, mn(-2, 10), 25, 12, chasse=mn(6, 41),
+        verif=[C20.format(v="6°55'")]),
+    *_b("Série 5", "E39", ("1", "2"), E39 + "3_td__wheel_alignment_e39___m47_m51_m52_m52tu_m54_m57___sal___air_suspension/",
+        "berline 4 et 6 cylindres, suspension pneumatique", 5, 10, mn(0, -13), 30, 16, 12, mn(-2, 10), 25, 12, chasse=mn(6, 28),
+        verif=[C20.format(v="6°42'")]),
+    *_b("Série 3", "E36", ("1",), E36 + "1_td__front_axle_wheel_alignment_e36___convertible_coupe_sal_tour___low-slung_sport/",
+        "suspension sport surbaissée", 18, 8, mn(0, -58), 30, 24, 6, mn(-2, 0), 15, 3, chasse=mn(3, 50), verif=[C20.format(v="3°57'")]),
+    *_b("Série 3", "E36", ("2",), E36 + "1_td__front_axle_wheel_alignment_e36___convertible_coupe_sal_tour___low-slung_sport/",
+        "suspension sport surbaissée (à partir de l'année-modèle 1995)", 18, 8, mn(0, -51), 30, 24, 6, mn(-2, 0), 15, 3,
+        chasse=mn(3, 50), verif=[C20.format(v="3°57'")]),
+    *_b("Série 5", "E34", ("1", "2"), "5_series_e34/525i_m50_sal/3_technical_data/32__steering_and_wheel_alignment/"
+        "0__electronic_chassis_alignment/1_td__front_axle_wheel_alignment_e34___low-slung_sports_suspension/",
+        "berline, suspension sport surbaissée", 18, 5, mn(0, -30), 30, 28, 7, mn(-2, 35), 30, 15, chasse=mn(8, 8),
+        verif=[C20.format(v="8°26'")]),
+
+    # ---------------- X5 E70, ressorts acier
+    *_b("X5", "E70", ("1", "2"), "x_series_e70/x5_3.0d_m57t2_offrd/3_technical_data/32__steering_and_wheel_alignment/"
+        "0__electronic_chassis_alignment/4_td__wheel_alignment_e70___steel_spring/", "ressorts acier", 10, 6, mn(0, -20), 20,
+        10, 6, mn(-1, 30), 15, 4,
+        verif=["Signe du carrossage arrière absent dans l'extraction du texte : négatif supposé.",
+               "Une valeur « 2°06' ± 30' » figure sans libellé sûr : non reprise comme chasse. Suspension pneumatique et "
+               "suspension sport : fiches distinctes, non relevées."]),
+    # ---------------- Série 1 E82 coupé (hors 135i)
+    *_b("Série 1", "E82", ("1",), "1_series_e82/120d_n47_coupe/3_technical_data/32__steering_and_wheel_alignment/"
+        "00__electronic_chassis_alignment/2_td__wheel_alignment_e82___series_except_135is/", "suspension de série (hors 135i)",
+        16, 10, mn(0, -12), 25, 18, 6, mn(-1, 30), 15, 4, exclure="135",
+        verif=["135i et suspension sport surbaissée : fiche distincte, non relevée."]),
 ]
