@@ -435,3 +435,100 @@ _uno([("Racing Red", "112", "rouge", "unie"), ("Corfu White", "224", "blanc", "u
       ("Quartz Grey", "639", "gris", "metallisee"), ("Slate Grey", "681", "gris_anthracite", "metallisee"),
       ("Grey", "683", "gris", "metallisee")],
      [Cible("Uno", "146", variantes="(?i)turbo")], (None, None), "Liste « Turbo Uno Colours ».")
+
+# --- Peugeot 405 ph1 : nuancier Peugeot 1989 (marchés Australie / USA) d'uniquecarsandparts ---
+_P89_SRC = "https://uniquecarsandparts.com.au/colour_swatch_peugeot_1989"
+for _nom, _code, _te, _fin, _a in [
+        ("Sahara Beige Poly", "M1CJ", "beige", "metallisee", (1987, 1989)),
+        ("Rouge Plaisir Poly", "M1JP", "rouge_fonce", "metallisee", (1989, 1989)),
+        ("Glacier Blue Poly", "M1LG", "bleu_clair", "metallisee", (1987, 1989)),
+        ("Delft Blue Poly", "M1PK", "bleu", "metallisee", (1987, 1989)),
+        ("Gray Poly", "M1TA", "gris", "metallisee", (1989, 1989)),
+        ("Silver Poly", "M1TQ", "argent", "metallisee", (1987, 1989)),
+        ("White", "P0WT", "blanc", "unie", (1987, 1989)),
+        ("Andalou Red", "P3JZ", "rouge", "unie", (1988, 1989)),
+        ("Vallelunga Red", "P3KB", "rouge", "metallisee", (1988, 1989)),
+        ("Blue Calypso", "P3MU", "bleu", "unie", (1988, 1989)),
+        ("Black", "P3XY", "noir", "unie", (1987, 1989))]:
+    COULEURS.append(Couleur(marque="Peugeot", code=_code, nom=_nom, teinte=_te, finition=_fin,
+                            cibles=[Cible("405", "15B", "1")], source=_P89_SRC, annees=_a,
+                            remarques="Nuancier Peugeot 1989 pour l'Australie / les USA (sans modèle indiqué ; 405 et 505 au catalogue). Vallelunga appelé « Poly » dans le 2e tableau.",
+                            a_verifier=[_VERIF, "nuancier de marché export, modèle non précisé"]))
+_at("Alfa Romeo", [Cible("164", "164")], 1991, _AT.format("alfa-romeo", 1991, "164"),
+    "Bianco Freddo|025;Alfa Red|130;Bordeaux Metallic|146;Arctic White|024;Midnight Jade Green Metallic|364;Dark Blue Metallic|477;Argento Silver Metallic|676;Anthracite Gray Metallic|776;Mediterranean Blue Metallic|945")
+_at("Alfa Romeo", [Cible("164", "164")], 1995, _AT.format("alfa-romeo", 1995, "164"),
+    "Nero|601;Grigio Lothar Metallic|642;Grigio Dakar Metallic|643;Grigio Nuvola Metallic|644")
+_at("Nissan", [Cible("Micra", "K10")], 1988, _AT.format("nissan", 1988, "micra"),
+    "Mint White|002;Silver Metallic|006;Regatta Red|013;Blue Mist Metallic|106;Super White|326;Dark Red Metallic|329;Thunder Black|505;Hot Red|526;Vail White|531;Black Granite Metallic|532;Silver Frost Metallic|549;Black Blue Metallic|826")
+_at("Nissan", [Cible("Cherry", "N12")], 1985, _AT.format("nissan", 1985, "pulsar"),
+    "Blue Mist Metallic|106;Cadet Blue Metallic|109;Mint White|002;Medium Pewter Metallic|215;Yellow Beige Metallic|226;Super White|326;Bright Blue Metallic|426;Thunder Black|505")
+_at("Mazda", [Cible("Mazda 121", "DA")], 1990, _AT.format("ford", 1990, "festiva"),
+    "Black|YC;Spring Violet Pearl|459;Bright Blue Metallic|424;Pop Yellow|A4;Hot Red|E5;Surf Blue|M4;White|Y8")
+_at("Hyundai", [Cible("Pony", "X2")], 1986, _AT.format("hyundai", 1986, "pony"),
+    "Ambassador Blue|AB;Astro Grey Metallic|AG;Dark Red Metallic|DR;Galaxy Blue Metallic|GB;Ginger Copper Metallic|GC;Platinum Metallic|GT;Ivory Yellow|IY;Jamaica Blue|JB;Jade Mist|JM;Light Blue Metallic|LB;Light Gray|LG;White|LT;Ocean Blue Metallic|OB;Silver Metallic|PS;Beige Metallic|QG;Red|RR")
+_at("Nissan", [Cible("Prairie", "M10")], 1986, _AT.format("nissan", 1986, "stanza"),
+    "Mint White|002;French Beige Metallic|029;Blue Mist Metallic|106;Cadet Blue Metallic|109;Light Pewter Metallic|210;Light Blue Metallic|229;Dark Blue Metallic|232;Super White|326;Blue Gray Metallic|327;Dark Red Metallic|329;Dark Gray Metallic|463;Bright Red|465;Thunder Black|505;Vail White|531")
+_at("Lotus", [Cible("Elan", "M100")], 1991, _AT.format("lotus", 1991, "elan"),
+    "Steel Blue Metallic|A59;Norfolk Mustard|A64;Pacific Blue Metallic|A68;New British Racing Green|B04;New British Racing Green Metallic|B37")
+
+# --- Sources européennes diverses (club / vendeur), via un helper générique ---
+def _src(marque, cibles, url, verif, lignes, annees=(None, None), rem=""):
+    """lignes : 'Nom|code|finition' séparés par ';' (finition : unie/metallisee/nacree)."""
+    vus = set()
+    for l in lignes.split(";"):
+        nom, code, fin = (l.split("|") + ["", ""])[:3]
+        if code in vus:
+            continue
+        vus.add(code)
+        COULEURS.append(Couleur(marque=marque, code=code, nom=nom, teinte=_t(nom) or "autre",
+                                finition=fin or "non_precisee", cibles=cibles, source=url, annees=annees,
+                                remarques=rem, a_verifier=[_VERIF, verif]))
+
+# MGF : liste du MGF Register (club), sans années ; on écarte les teintes « Monogram » (programme de personnalisation des années 2000).
+_src("MG", [Cible("MG TF", "MGF")], "https://www.mgfregister.org/paint%20codes.pdf",
+     "liste de club MGF/TF sans années ni distinction MGF/TF",
+     "Raven Black|AAD|unie;Crystal White|BAB|nacree;Frost White|BAD|unie;Storm Grey|CAA|metallisee;Platinum Silver|CAF|metallisee;"
+     "Graphite Grey|CAJ|metallisee;Nightfire Red|CAQ|nacree;Mulberry|CDM|nacree;Copper Leaf Red|CDX|nacree;Firefrost Red|CEF|nacree;"
+     "Solar Red|CMU|unie;Morello|CMV|nacree;Flame Red|COF|unie;Intense Blue|DAC|metallisee;Oceana Blue|DAG|metallisee;"
+     "Volcano|EAC|nacree;Scorched Red|EAF|unie;Trophy Yellow|FAR|unie;Racing Green|GAE|metallisee;Calypso Gold|GDH|nacree;"
+     "Sienna Gold|GUF|nacree;British Racing Green (metallic)|HAM|metallisee;British Racing Green (pearl)|HFF|nacree;"
+     "Alumina Green|HFH|metallisee;Le Mans Green|HFN|metallisee;Goodwood Green|HQM|nacree;Wedgewood Blue|JBH|nacree;"
+     "Hawaiian Blue|JFK|metallisee;Royal Blue|JFM|nacree;Bermuda Blue|JFR|metallisee;Trophy Blue|JFV|nacree;Tahiti Blue|JRJ|nacree;"
+     "Amaranth|KMN|nacree;Anthracite|LQW|metallisee;Starlight Silver|MBB|metallisee;White Diamond|NAL|unie;Old English White|NNX|unie;Black|PAK|unie",
+     rem="Liste MGF/TF confondues (1995-2011) : certaines teintes peuvent ne concerner que la TF.")
+# Rover 800 (R17, 1992-99) : teintes vendues en retouche « All models » par Rimmer Bros.
+_src("Rover", [Cible("800", "R17")], "https://rimmerbros.com/ItemList--Rover-800-Touch-Up-Paint--m-29915",
+     "liste de vendeur de retouche « All models », sans années",
+     "White Gold|GMK|metallisee;Oxford Blue|JSJ|unie;White Gold 2|GMN|metallisee;Zircon Silver|MUM|metallisee;Midnight Blue|JQW|nacree;"
+     "British Racing Green|HNA|metallisee;Tahiti Blue|JRJ|nacree;Flame Red|COF|unie")
+
+# Twingo I (collection 1, 1993) : quatre teintes de lancement, sans blanc ; codes non trouvés.
+for _nom, _te in [("Bleu Outremer", "bleu"), ("Rouge Corail", "rouge"), ("Vert Coriandre", "vert"), ("Jaune Indien", "jaune")]:
+    COULEURS.append(Couleur(marque="Renault", code="", nom=_nom, teinte=_te, finition="unie",
+                            cibles=[Cible("Twingo", "C06", "1")],
+                            source="https://www.largus.fr/actualite-automobile/renault-les-debuts-des-couleurs-et-matieres-10601405.html ; https://en.wikipedia.org/wiki/Renault_Twingo",
+                            annees=(1993, 1994),
+                            remarques="Teintes de lancement de la Twingo (1993) ; la gamme s'est élargie ensuite (collection 2 : teintes métallisées).",
+                            a_verifier=["code peinture non trouvé", "finition supposée unie (teintes pastel de lancement)"]))
+
+# --- Audi Sport quattro (1984-85, 214 ex.) : 4 teintes catalogue + noir (2 ex. sur commande) ---
+_SQ_SRC = ("https://supercarnostalgia.com/blog/audi-quattro-sport ; https://curbsideclassic.com/auto-biography/classic-drive-1984-audi-sport-quattro-i-drove-my-hero ; "
+           "https://www.zwischengas.com/en/news/30-Jahre-Sport-quattro-Sonderausstellung-im-Audi-museum-mobile.html ; "
+           "codes : https://www.paintscratch.com/touch_up_paint/Audi/1985-Audi-Quattro.html , https://paintscratch.com/touch_up_paint/Audi/1984-Audi-Quattro.html")
+for _nom, _code, _te, _rem in [
+        ("Tornadorot / Tornado Red", "LY3D", "rouge", "128 exemplaires."),
+        ("Alpinweiss / Alpine White", "L90E", "blanc", "48 exemplaires."),
+        ("Kopenhagenblau / Copenhagen Blue", "", "bleu", "21 exemplaires ; code non trouvé."),
+        ("Malachitgrün / Malachite Green", "LY6A", "vert_bouteille", "15 exemplaires."),
+        ("Schwarz / Black", "", "noir", "2 exemplaires seulement (commande spéciale : F. Piëch et W. Röhrl) ; code non précisé.")]:
+    COULEURS.append(Couleur(marque="Audi", code=_code, nom=_nom, teinte=_te, finition="unie",
+                            cibles=[Cible("Sport quattro", "Sport quattro")], source=_SQ_SRC, annees=(1984, 1985),
+                            remarques="Teintes du Sport quattro de série (homologation Groupe B). " + _rem,
+                            a_verifier=["codes repris de listes de vendeurs de retouche pour l'Audi quattro de la même époque"]))
+_src("Rover", [Cible("600", "RH")], "https://rimmerbros.com/ItemList--Rover-600-Paint--m-2227",
+     "liste de vendeur de retouche (incomplète, sans années)",
+     "Zircon Silver|MUM|metallisee;Midnight Blue|JQW|nacree;Oxford Blue|JSJ|unie;White Gold 2|GMN|metallisee;British Racing Green|HNA|metallisee;"
+     "Flame Red|COF|unie;Kinversand|EAB|metallisee;Midnight Blue (JVW)|JVW|nacree")
+_src("Rover", [Cible("200", "R8"), Cible("400", "R8")], "https://rimmerbros.com/ItemList--Rover-200-400-to-95-Paint--m-2044",
+     "liste de vendeur de retouche « Rover 200/400 jusqu'à 1995 » (incomplète, sans années)",
+     "British Racing Green|HNA|metallisee;White Gold 2|GMN|metallisee;Tahiti Blue|JRJ|nacree;Polynesian Blue|UMG|metallisee;Ocean Blue|JRN|nacree;Flame Red|COF|unie")
