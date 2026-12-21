@@ -233,3 +233,72 @@ class LectureTicketBinariseTests(SimpleTestCase):
             with self.subTest(lecture=h):
                 r = analyser_texte(LECTURES_BINARISEES[h])
                 self.assertEqual((r["quantite"], r["prix_unitaire"], r["prix_total"]), (10.53, 1.901, 20.02))
+
+
+# Esso Huldange : article « (COL. 2; 32.62 ℓ * € 1.651/ℓ) » sous « *Super plus », tabac et boutique sur le même ticket
+LECTURES_ESSO_ARTICLES = {
+ "e_art2000": "4 T.C. BREVER Sarl Ë\n“A ESSO SHOP as\nA RTE DE STAVELOT 7 =\n“oy L-9964: HULDANGE >\nA TEL< 00352/99.85.64.36 Be\n4 esso.stationébrever. lu S\neo TICKET CLIENT iE\nLE Approuvé =\n21 ARTICLE TVA MONTANT É\nS224 *Super plus 4 € 53.36 £\nA (COL. 2, 32.62 2¥€ 1.651/£) * :\n24 LUCKY STRIKE 0 € 146.40 £\nA (4,00 * € 36.60)\n7-4 MASCOTTE ORIG HULSEN 4 € 10.20\nes tee\nA TOTAL € 210.485 À\nMastercard € 210.46\n224 MASTERCARD: 534907##k#t1561 OT |\n52 Numéro d'ordre PAN: 00\nZA Carte: Paiement sans contact |\n224 Autorisation: En ligne\n224 Nérification ODCVM propriétaire carte ,\nA STAN: 007156 |\nZA Code d'autor.: 858358\n\n4 ACCEPTÉ\n\n224 Td. commerc. : 4kHKKK 19180\n\nSEA NID: 10000000041010\n\n24 AC: 439A68DE 12088117\n\nSFA VENTE\n\nà Veuillez garder cette copie\n\n24 MASTERCARD\n\neae\nSEA TA type 4 Net Montant TVA\nRS, 4 17.00 € 54,75 € 9,31\nGE 28-11-2026 15:09:56 125 SYUR 0444130109\n.\n",
+ "e_art2600": "4 T.C. BREVER Sarl Ë\n=) ESSO SHOP S\n51 RTE DE STAVELOT 7 oS\n“A L-9964- HULDANGE >\nA TEL< 00352/99,65.64.36 os\n4 esso.stat ionébrever. lu 4\na TICKET CLIENT “2\nIE Approuve =\n521 ARTICLE TVA MONTANT «ES\n<2] *Super plus 4 € 53.36 =\nA (COL. 2; 32.62 2 * € 1.651/2) * 2\nx] LUCKY STRIKE 0 € 146.40 |\nZEA (4,00 * € 36.60) £\n54 MASCOTTE ORIG HÜLSEN 4 € 10.20 z\n274 (3.00 * € 3.40) :\nA TOTAL € 210.46 EE\nLE Mastercard € 210.46\nLÀ MASTERCARD: 534997#kktek1561 DT À\n“4 Numéro d'ordre PAN: 00 7\nzee Carte: Paiement sans contact |\nA Autorisation: En ligne :\nze, Nérification ODCVM propriétaire carte\n274 STAN: 007156  !\naes Code d'autor.: 858358\n“4a ACCEPTÉ\n\n224 Td. commerc. : *kHKKE 19180 Ç\nSEA AID: A0000000041010\nPA AC: 439AG8DE 12088117\nESA NENTE\n\n521 Veuillez garder cette copie\n\n2, MASTERCARD\n\neGR WA type _# Net Montant TVA\nGA 4 11.00 € 54,75 € 9,31\nSee) 28-11-2026 18:09:56 125 SYUR 0444130108\naN 13-002709- 18379015\n\nHE Parmer\n"
+}
+
+
+# Même ticket, photo recadrée sur le papier par le navigateur (« ℓ » lu « £ », « 8 » ou « 2 », « * » lu « + »)
+LECTURES_ESSO_ARTICLES.update({
+ "e_art_nav3200": "{550               Æ\nWe're drivers too.                     £\nT.C. BREVER Sarl                       Z\nESSO SHOP                                  =;\nRTE DE STAVELOT 7                            £\nL-9964 HULDANGE                              5\n TEL+ 00352/99.,85 .64.36                       >\nesso.stationtbrever.Iu      =\nTICKET CLIENT           E\nApprouvé\nARTICLE              TVA       MONTANT     :\n*xSuper plus             4        € 53.36     :\n(COL. 2; 32.62 £ * € 1.651/2) *\nLUCKY STRIKE           0       € 146.40     |\n(4.00 * € 36.60)                             |\n| MASCOTTE ORIG HÜLSEN 4        € 10.20\nÀ (3.00 * € 3.40)\n                            PES\n1 TOTAL            € 210.46\nÀ Mastercard          7           € 210.46\nÀ MASTERCARD:          534997+*++kkk1561 OT\n4 Numéro d'ordre PAN:                   00\n3 Carte:             Paiement sans contact\n4 Autorisation:                   En ligne\n4 Vérification ODCWM propriétaire carte ”\n4 STAN:                            … 007156\n4 Code d'autor.:                +\" 858368\nà Accepté\n4 Id. commerc.:                kebkk19139\nÀ AID:                      A0000000041010\n24 AC:                      439A68DE 12088117     |\nÀ VENTE\n7 Veuillez garder cette copie\nÀ MASTERCARD\nÿ\n4 TVA type           Net Montant TVA\n51     4 17.00      € 54,75       € 9.31\n#\n23 28-11-2026 15:09:56 125 SYUR 0444130109\nÀ 13-002709-18379015\n",
+ "e_art_c2600": "               ssc)                   E\nWe're drivers too.                         =\n=\nT.C. BREVER Sarl                        a\nESSQ SHOP                                x\nRTE DE STAVELOT 7                         g\nL-9964 HULDANGE\nTEL< 00352/99.65 64.36                                ;\nesso.stat ion@brever. lu                                 .             =\nTICKET CLIENT      Æ\nApprouvé\nARTICLE             TVA      MONTANT\nxSuper plus            4        € 53.96      :\n(COL. 2; 32.62 8 * € 1.651/L) *          :\nLUCKY STRIKE          0      € 146.40      |\n(4.00 *+ € 36.60)\nMASCOTTE ORIG HÜLSEN 4       € 10,20      (\n(3,00 * € 3.40)\n                            PR\nTOTAL      € 210.46\nMastercard           L            € 210.46\nÀ MASTERCARD:         534997#k+kkkk1561 OT\n4 Numéro d'ordre PAN:                 00\n2 Carte:           Paiement sans contact\n4 Autorisation:                 En ligne\n4 Vérification ODCVM propriétaire carte 7\n4 STAN:                        007156\n3 Code d'autor.:               7 858368\nà hccepté\n4 Id. commerc.:              kkkkrr19139\nÀ AID:                    A0000000041010\nÀ AC:                   439A68DE 12088117     |\nÀ VENTE\nL  Veuillez garder cette copie\n4 MASTERCARD\nÿ\n;A WA type     Net Montant TVA\n      4 17.00      € 54,75       € 9.31\nFA 28-11-2026 15:09:56 125 SYUR 0444130109\nfe -13-002709-18379015\n",
+ "e_art_grand": "{£sso)               Æ\nWe're drivers too.                         a\nD TLC. BREVER Sarl                           à\nESSQ SHOP                                    É\nRTE DE STAVELOT 7                            2\nà L-9964 HULDANGE                              È\n| 7EL- 00352/99.85.64.36                       s\n1 esso.stat ionêbrever.lu                .      =\n      TICKET CLIENT          L:\n4                 Approuvé\n4 ARTICLE              TVA      MONTANT     :\n4 +Super plus             4        € 53.36     :\nÀ (COL. 2: 32.62 £ * € 1.651/2) *\n4 LUCKY STRIKE           0       € 146.40     |\n4 (4.00 + € 36.60)                             |\n4  MASCOTTE ORIG HÜLSEN 4        € 10.20     ;\nÀ (3.00 * € 3.40)\n7 nes\n4 TOTAL .        € 210.465\nÀ Mastercard          L           € 210.46\nÀ MASTERCARD:          534907+ktkr 1561 OT\n“4 Numéro d'ordre PAN:                   00\n“2 Carte:             Paiement sans contact\nÆ Autorisation:                   En ligne\n2% Vérification ODCWM propriétaire carte\nZ4 STAN:                         _… 007156\n‘4 Code d'autor.:                +\" 858368\n4 Accepté\n4 Id. commerc.:                kkkkt10139\n£A AID:                      A0000000041010\nZA AC:                      439A68DE 12088117\nÀ VENTE                                    |\nCA Veuillez garder cette copie\n‘À MASTERCARD\nSA TVA type  %           Net Montant TVA\nLA     4 17.00      € 54,75       € 9.31\nMA 28-11-2026 15:09:56 125 SYUR 0444130109\nHA 13-002709-18379015\n"
+})
+
+
+class LectureTicketEssoArticlesTests(SimpleTestCase):
+    def test_carburant_seul(self):
+        for h, texte in LECTURES_ESSO_ARTICLES.items():
+            with self.subTest(lecture=h):
+                r = analyser_texte(texte)
+                self.assertEqual((r["quantite"], r["prix_unitaire"], r["prix_total"]), (32.62, 1.651, 53.86))
+                self.assertEqual((r["total_ticket"], r["carburant"], r["station"], r["pays"], r["date"]),
+                                 (210.46, "ESSENCE98", "Esso", "LU", "2026-11-28"))
+                self.assertAlmostEqual(r["autres_montant"], 156.6, delta=0.03)
+
+
+class LectureAfficheurDechetsTests(SimpleTestCase):
+    def test_vmin_pas_une_quantite(self):
+        r = analyser_texte("EuroSuper95\nL Vmin=5L\nRTE ae 10780 ae Mes")
+        self.assertIsNone(r["quantite"])
+        self.assertEqual(r["adresse"], "")
+
+
+class LectureClaudeTests(SimpleTestCase):
+    """Lecture par l'API Claude (activée par ANTHROPIC_API_KEY) : l'appel réseau est simulé."""
+
+    def _lire(self, reponse_json, type_plein="fuel"):
+        import json
+        from unittest import mock
+        from . import lecture_ticket
+        faux = mock.Mock()
+        faux.json.return_value = {"content": [{"type": "text", "text": "```json\n" + json.dumps(reponse_json) + "\n```"}]}
+        with mock.patch("requests.post", return_value=faux) as post, \
+                mock.patch.object(lecture_ticket, "cle_api", return_value="cle-de-test"):
+            res = lecture_ticket.lire_avec_claude(b"image", "image/jpeg", type_plein)
+        envoi = post.call_args.kwargs
+        self.assertEqual(envoi["headers"]["x-api-key"], "cle-de-test")
+        self.assertEqual(envoi["json"]["messages"][0]["content"][0]["type"], "image")
+        return res
+
+    def test_afficheur_de_pompe(self):
+        r = self._lire({"date": "", "quantite": 7.83, "prix_unitaire": 1.899, "prix_total": 14.87, "total_ticket": None,
+                        "adblue": None, "autres_montant": None, "carburant": "ESSENCE98", "station": "",
+                        "adresse": "", "pays": "", "texte": "14,87 EUR 7,83 L 1,899 EUR/L SuperPlus98"})
+        self.assertEqual((r["quantite"], r["prix_unitaire"], r["prix_total"], r["carburant"], r["moteur"]),
+                         (7.83, 1.899, 14.87, "ESSENCE98", "claude"))
+
+    def test_ticket_avec_tabac(self):
+        r = self._lire({"date": "2026-11-28", "quantite": 32.62, "prix_unitaire": 1.651, "prix_total": 53.86,
+                        "total_ticket": 210.46, "adblue": None, "autres_montant": 156.6, "carburant": "ESSENCE98",
+                        "station": "Esso", "adresse": "Rte de Stavelot 7, L-9964 Huldange", "pays": "LU", "texte": "ESSO SHOP"})
+        self.assertEqual((r["quantite"], r["prix_total"], r["total_ticket"], r["autres_montant"]), (32.62, 53.86, 210.46, 156.6))
+        self.assertEqual((r["station"], r["pays"], r["date"]), ("Esso", "LU", "2026-11-28"))
+
+    def test_quantite_calculee(self):
+        r = self._lire({"quantite": None, "prix_unitaire": 1.899, "prix_total": 14.87})
+        self.assertEqual(r["quantite"], 7.83)

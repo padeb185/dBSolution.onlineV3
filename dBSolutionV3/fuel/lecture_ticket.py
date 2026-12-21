@@ -83,7 +83,7 @@ def station_connue(texte, type_plein):
 CARBURANTS = [
     ("DIESELPLUS", r"(diesel|gazole|gasoil|b7)\s*(\+|plus|premium|ultimate|excellium|v-?power)"),
     ("DIESEL", r"\b(diesel|gazole|gasoil|b7|b10|hvo)\b"),
-    ("ESSENCE98", r"\b(98|sp\s*98|super\s*98|e5\s*98|super\s*plus|v-?power|ultimate\s*102|excellium\s*98)\b|super\s*\+|hiq\s*super"),
+    ("ESSENCE98", r"\b(98|sp\s*98|super\s*98|e5\s*98|super\s*plus|v-?power|ultimate\s*102|excellium\s*98)\b|super\s*\+|hiq\s*super|super\s*plus"),
     ("ESSENCE95", r"\b(95|sp\s*95|e10|e5|euro\s*95|super\s*95|sans\s*plomb)\b"),
     ("LPG", r"\b(lpg|gpl|autogas)\b"),
     ("CNG", r"\b(cng|gnv|erdgas)\b"),
@@ -181,6 +181,8 @@ def _quantites_et_prix(bas, type_plein="fuel", total_impose=None):
         valeurs = [_nombre(x) for x in re.findall(motif, bas)]
         # un total a des centimes : « 5470 » (virgule perdue) n'en est pas un
         valeurs = [v for v in valeurs if v and v not in prix_unitaires and v.as_tuple().exponent < 0]
+        # « 210.485 » (déchet collé au montant) : un total a 2 décimales, sinon on essaie le motif suivant
+        valeurs = [v for v in valeurs if v.as_tuple().exponent == -2]
         if valeurs:
             tous = Counter(_nombre(x) for x in re.findall(NB_LIGNE, bas))
             repetes = [v for v in valeurs if tous[v] >= 2]
@@ -251,9 +253,9 @@ def _quantites_et_prix(bas, type_plein="fuel", total_impose=None):
 # ----------------------------------------------------------------------
 MOTS_ADBLUE = r"(?:ad\s?-?\s?blue|arla\s?32|\bdef\b|urea|uree)"
 MOTS_RECHARGE = r"(?:kwh|recharge|charging|laden|ladestrom|borne|charge\b)"
-# « 41,37 L x 1,759 EUR/L 72,77 » ; « 41,37 L 1,759 €/L 72,77 » ; « 2 x 1,50 2,00 »
+# « 41,37 L x 1,759 EUR/L 72,77 » ; « 41,37 L 1,759 €/L 72,77 » ; « 2 x 1,50 2,00 » ; « 32.62 ℓ * € 1.651/ℓ » (Esso)
 LIGNE_ARTICLE = re.compile(
-    NB_LIGNE + r"[ \t]*(l|lt|ltr|litres?|kwh)?[ \t]*(?:[x\*@][ \t]*)?" + NB_LIGNE
+    NB_LIGNE + r"[ \t]*(l|lt|ltr|litres?|kwh)?[ \t]*(?:[x\*@][ \t]*(?:(?:eur|€)[ \t]*)?)?" + NB_LIGNE
     + r"[ \t]*(?:eur|€)?[ \t]*(/[ \t]*(?:l|lt|ltr|litre|kwh)\b)?(?:[^0-9\n]{0,12}?" + NB_LIGNE + r")?")
 
 
@@ -355,7 +357,9 @@ def adresse_du_texte(lignes_orig, lignes_bas):
     for i, l in enumerate(lignes_bas):
         if cp is None and CODE_POSTAL.search(l) and not re.search(r"\d+[.,]\d{2}", l):
             cp = i
-        if rue is None and re.search(MOTS_RUE, l) and re.search(r"\d", l) and not re.search(r"\d+[.,]\d{2}\b", l):
+        # un n° de maison a 4 chiffres au plus (« RTE ae 10780 » : déchet de lecture, pas une adresse)
+        if rue is None and re.search(MOTS_RUE, l) and re.search(r"(?<!\d)\d{1,4}[a-z]?(?![\da-z])", l) \
+                and not re.search(r"\d+[.,]\d{2}\b", l):
             rue = i
     if rue is None and cp:
         precedente = lignes_bas[cp - 1]
@@ -392,12 +396,19 @@ def normaliser_ocr(texte):
     for l in (texte or "").replace("ℓ", "l").splitlines():
         if MOTS_MONTANTS.search(l) and not MOTS_HEURE.search(l) and not re.search(r"\d{1,2}:\d{2}:\d{2}", l):
             l = re.sub(r"(?<![\d:])(\d{1,4}):(\d{2,3})(?![\d]|:\d)", r"\1.\2", l)
-        l = re.sub(r"(\d[.,]\d{1,3})\s*/\s*(?:[2£&$|1]\b|\?)", r"\1/l", l)
+        l = l.replace("¥", "*")                                                      # « * » lu « ¥ »
+        l = re.sub(r"(?i)\bv\s?m(?:in|ax)\s*[=:]?\s*\d+[.,]?\d*\s*l(?:itres?)?\b", " ", l)  # « Vmin=5L » : plaque de la pompe, pas une quantité
+        # « 32.62 ℓ * € 1.651/ℓ » lu « 32.62 8 * € 1.651/L », « 32.62 2 + € 1.651/2 » : litres × prix à 3 décimales par litre
+        l = re.sub(r"(?i)(\d[.,]\d{2})[ \t]+\S[ \t]*[x\*+@][ \t]*((?:€|eur)[ \t]*\d[.,]\d{3})[ \t]*/[ \t]*[^\s)]",
+                   r"\1 l * \2/l", l)
+        l = re.sub(r"(\d[.,]\d{1,3})\s*/\s*(?:[2£&$|1](?![0-9A-Za-z])|\?)", r"\1/l", l)
         l = re.sub(r"(\d[.,]?\d{2,3})\s*[:;]?\s*[£&$?](?=\s|$)", r"\1 l", l)
         l = re.sub(r"€\s*[:;]\s*(?=\d)", "€ ", l)
         l = re.sub(r"(?i)\b(eur|€)\s*/\s*[1|i!](?=\s|$|\W)", r"\1/l", l)             # « EUR/1 », « EUR/! » → EUR/l
         l = re.sub(r"(?<![\d.,])(\d{1,3}[.,]\d)[)\]|](?=\s|$)", r"\g<1>1", l)        # « 21,1) » → 21,11
         l = re.sub(r"(\d[.,]\d{2})[ \t]+[1|][ \t]+(?=\d)", r"\1 l ", l)              # « 21,11 1 1,728 » → 21,11 l 1,728
+        l = re.sub(r"(\d[.,]\d{2})[ \t]+[2£&|1][ \t]*(?=[x\*@][ \t]*(?:€|eur)?[ \t]*\d)", r"\1 l ", l,
+                   flags=re.I)                                                     # « 32.62 2 * € 1.651 » → 32.62 l * € 1.651
         lignes.append(l)
     return "\n".join(lignes)
 
@@ -546,6 +557,8 @@ def analyser_texte(texte, type_plein="fuel"):
     res["station"] = station_connue(t, type_plein)
     res["adresse"] = adresse_du_texte(lignes_orig, lignes)
     res["pays"] = pays_du_texte(bas)
+    if not any(res[k] for k in ("quantite", "prix_total", "date", "station", "pays")):
+        res["adresse"] = ""   # rien d'autre de lisible : une « adresse » seule est un déchet de lecture
     return _nettoyer(res)
 
 
@@ -560,7 +573,11 @@ def _nettoyer(res):
 # API Claude (vision)
 # ======================================================================
 CONSIGNE = (
-    "Tu lis une photo de {objet}. Le ticket peut contenir d'autres articles (AdBlue, boutique, lavage…). "
+    "Tu lis une photo de {objet}. Le ticket peut contenir d'autres articles (AdBlue, boutique, tabac, lavage…). "
+    "Sur un afficheur de pompe ou de borne : le grand écran donne le montant en euros et la quantité, le petit écran "
+    "le prix unitaire ; les étiquettes de prix des autres carburants ne font pas partie du plein, et le carburant "
+    "servi est celui dont l'étiquette porte le même prix que le prix unitaire affiché. Ignore les zéros de tête "
+    "(« 0014,87 » = 14.87) et les mentions fixes comme « Vmin=5L ». "
     "Réponds uniquement par un objet JSON, sans texte autour, avec les clés : "
     '"date" (AAAA-MM-JJ ou ""), "quantite" (nombre de {unite} de la ligne {ligne} ou null), '
     '"prix_unitaire" (euros par {unite_courte} de cette ligne ou null), '

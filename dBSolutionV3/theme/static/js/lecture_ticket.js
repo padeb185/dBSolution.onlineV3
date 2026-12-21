@@ -70,17 +70,84 @@
         ctx.putImageData(img, 0, 0);
     }
 
+    // Cadre du ticket dans la photo (papier clair sur fond plus sombre : siège, table, tableau de bord) :
+    // sans ce recadrage, la texture du fond est lue comme du texte et le ticket, trop petit, devient illisible.
+    // Vignette 240 px, seuil d'Otsu, plus longue bande de colonnes claires puis de lignes claires.
+    // Renvoie {x, y, w, h} en fraction de l'image, ou null (ticket plein cadre, fond clair…).
+    function cadreTicket(img) {
+        var r = 240 / Math.max(img.width, img.height), w = Math.max(1, Math.round(img.width * r)),
+            h = Math.max(1, Math.round(img.height * r));
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        var ctx = c.getContext("2d", {willReadFrequently: true});
+        ctx.drawImage(img, 0, 0, w, h);
+        var d = ctx.getImageData(0, 0, w, h).data, n = w * h, gris = new Uint8Array(n), hist = new Float64Array(256), i, x, y, t;
+        for (i = 0; i < n; i++) {
+            gris[i] = (d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000; hist[gris[i]]++;
+        }
+        var somme = 0; for (t = 0; t < 256; t++) { somme += t * hist[t]; }
+        var sb = 0, wb = 0, meilleur = -1, seuil = 127;
+        for (t = 0; t < 256; t++) {
+            wb += hist[t];
+            if (!wb || wb === n) { continue; }
+            sb += t * hist[t];
+            var ecart = sb / wb - (somme - sb) / (n - wb), v = wb * (n - wb) * ecart * ecart;
+            if (v > meilleur) { meilleur = v; seuil = t; }
+        }
+        function bande(nb, part) {   // plus longue suite d'indices dont plus de la moitié des points sont clairs
+            var debut = -1, b0 = 0, b1 = 0;
+            for (var k = 0; k <= nb; k++) {
+                var ok = k < nb && part(k) > 0.5;
+                if (ok && debut < 0) { debut = k; }
+                if (!ok && debut >= 0) { if (k - debut > b1 - b0) { b0 = debut; b1 = k; } debut = -1; }
+            }
+            return [b0, b1];
+        }
+        var cols = bande(w, function (cx) {
+            var s = 0; for (var yy = 0; yy < h; yy++) { if (gris[yy * w + cx] > seuil) { s++; } } return s / h;
+        });
+        var x0 = cols[0], x1 = cols[1];
+        if (x1 - x0 < w * 0.12) { return null; }
+        var ligs = bande(h, function (cy) {
+            var s = 0; for (var xx = x0; xx < x1; xx++) { if (gris[cy * w + xx] > seuil) { s++; } } return s / (x1 - x0);
+        });
+        var y0 = ligs[0], y1 = ligs[1];
+        if (y1 - y0 < h * 0.12 || (x1 - x0) * (y1 - y0) > 0.8 * n) { return null; }
+        // Un ticket est une bande de papier en hauteur, plus étroite que la photo et nettement plus claire que le
+        // fond : sinon (afficheur de pompe, plafond clair, ticket plein cadre) la photo est lue en entier.
+        if (x1 - x0 > w * 0.8 || y1 - y0 < (x1 - x0) * 1.2) { return null; }
+        var dedans = 0, nbDedans = 0, dehors = 0, nbDehors = 0, clairs = 0;
+        for (y = 0; y < h; y++) {
+            for (x = 0; x < w; x++) {
+                var g = gris[y * w + x];
+                if (x >= x0 && x < x1 && y >= y0 && y < y1) { dedans += g; nbDedans++; if (g > seuil) { clairs++; } }
+                else { dehors += g; nbDehors++; }
+            }
+        }
+        if (!nbDehors || clairs / nbDedans < 0.75 || dedans / nbDedans - dehors / nbDehors < 40) { return null; }
+        var m = Math.max(1, Math.round((x1 - x0) * 0.02));
+        x0 = Math.max(0, x0 - m); x1 = Math.min(w, x1 + m); y0 = Math.max(0, y0 - m); y1 = Math.min(h, y1 + m);
+        return {x: x0 / w, y: y0 / h, w: (x1 - x0) / w, h: (y1 - y0) / h};
+    }
+
     // Photo réduite (1600 px max, JPEG) : envoi rapide et sous la limite de l'API ;
     // niveaux de gris pour la lecture dans le navigateur (plus rapide et plus net)
     function reduire(fichier, gris) {
         return new Promise(function (ok) {
             var img = new Image();
             img.onload = function () {
-                var r = Math.min(1, (gris ? 2600 : 1600) / Math.max(img.width, img.height));
+                var sx = 0, sy = 0, sw = img.width, sh = img.height, maxi = gris ? 2600 : 1600, cadre = null;
+                if (gris) { try { cadre = cadreTicket(img); } catch (e) { cadre = null; } }
+                if (cadre) {
+                    // ticket recadré : il occupe toute l'image, en plus grand (3200 px, léger agrandissement permis)
+                    sx = Math.round(cadre.x * img.width); sy = Math.round(cadre.y * img.height);
+                    sw = Math.round(cadre.w * img.width); sh = Math.round(cadre.h * img.height); maxi = 3200;
+                }
+                var r = Math.min(cadre ? 1.5 : 1, maxi / Math.max(sw, sh));
                 var c = document.createElement("canvas");
-                c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+                c.width = Math.round(sw * r); c.height = Math.round(sh * r);
                 var ctx = c.getContext("2d");
-                ctx.drawImage(img, 0, 0, c.width, c.height);
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
                 if (gris) {
                     try { binariser(ctx, c.width, c.height); } catch (e) { /* navigateur ancien : photo en couleur */ }
                     c.toBlob(function (b) { ok(b || fichier); }, "image/png");
@@ -201,6 +268,25 @@
             }
         }
 
+        function lectureLocale(fichier) {
+            message(T.lecture_locale);
+            progression.actif = function (m) {
+                var p = Math.round((m.progress || 0) * 100);
+                if (m.status === "recognizing text") { message((T.lecture_texte || T.lecture).replace("{p}", p)); }
+                else if (/load|download/i.test(m.status || "") && p > 0 && p < 100) {
+                    message((T.telechargement || T.lecture_locale).replace("{p}", p));
+                }
+            };
+            return Promise.all([preparerTravailleur(langue, progression), reduire(fichier, true)])
+                .then(function (res) { return res[0].recognize(res[1]); })
+                .then(function (r) {
+                    var texteLu = (r && r.data && r.data.text) || "";
+                    if (window.console) { console.info("Lecture ticket — texte lu :\n" + texteLu); }
+                    var d = new FormData(); d.append("texte", texteLu);
+                    return envoyer(d);
+                });
+        }
+
         input.addEventListener("change", function () {
             var fichier = input.files && input.files[0];
             if (!fichier) { return; }
@@ -208,27 +294,14 @@
             info()
                 .then(function (info) {
                     if (info.claude) {
+                        // Service de lecture en panne (réseau, crédit épuisé…) : lecture dans le navigateur à la place
                         return reduire(fichier).then(function (img) {
                             var d = new FormData(); d.append("image", img, "ticket.jpg");
                             return envoyer(d);
-                        });
+                        }).then(function (res) { return res && res.panne ? lectureLocale(fichier) : res; },
+                                function () { return lectureLocale(fichier); });
                     }
-                    message(T.lecture_locale);
-                    progression.actif = function (m) {
-                        var p = Math.round((m.progress || 0) * 100);
-                        if (m.status === "recognizing text") { message((T.lecture_texte || T.lecture).replace("{p}", p)); }
-                        else if (/load|download/i.test(m.status || "") && p > 0 && p < 100) {
-                            message((T.telechargement || T.lecture_locale).replace("{p}", p));
-                        }
-                    };
-                    return Promise.all([preparerTravailleur(langue, progression), reduire(fichier, true)])
-                        .then(function (res) { return res[0].recognize(res[1]); })
-                        .then(function (r) {
-                        var texteLu = (r && r.data && r.data.text) || "";
-                        if (window.console) { console.info("Lecture ticket — texte lu :\n" + texteLu); }
-                        var d = new FormData(); d.append("texte", texteLu);
-                        return envoyer(d);
-                        });
+                    return lectureLocale(fichier);
                 })
                 .then(appliquer)
                 .catch(function (e) {
@@ -239,6 +312,7 @@
         });
     }
 
+    window.lectureTicketReduire = reduire;   // essais (console) : image envoyée à la lecture optique
     function demarrer() { document.querySelectorAll(".lecture-ticket").forEach(init); }
     if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", demarrer); } else { demarrer(); }
 })();

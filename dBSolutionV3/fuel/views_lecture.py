@@ -32,8 +32,9 @@ def lire_ticket(request):
             return JsonResponse({"ok": False, "erreur": _("Aucune photo ni texte à lire.")}, status=400)
     except Exception:
         log.exception("Lecture du ticket impossible")
-        return JsonResponse({"ok": False, "erreur": _("Lecture impossible : réessayez avec une photo plus nette.")},
-                            status=502)
+        # « panne » : le navigateur relit alors la photo lui-même (Tesseract.js) quand c'est l'API Claude qui a échoué
+        return JsonResponse({"ok": False, "panne": not texte.strip(),
+                             "erreur": _("Lecture impossible : réessayez avec une photo plus nette.")}, status=502)
     trouve = any(res.get(k) for k in ("quantite", "prix_total", "date", "station"))
     return JsonResponse({"ok": trouve, **res,
                          "erreur": "" if trouve else _("Aucune valeur reconnue sur la photo.")})
