@@ -188,3 +188,42 @@ COULEURS.append(Couleur("Volkswagen", "", "Ice Silver", "argent", "metallisee", 
     "https://xr793.com/wp-content/uploads/2022/12/2008-VW-Polo-UK.pdf", annees=(2008, None),
     remarques="Brochure Volkswagen Polo UK, édition du 1er novembre 2008 (copie publiée par xr793.com) ; BlueMotion seulement ; code lu « 9020 », non repris.",
     a_verifier=["code"]))
+
+# --- Listino prezzi Gamma Volkswagen MY26 (volkswagen.it, recueil de tous les listini) et listino ID. Polo AM 2027 ---
+_GAMMA = URL.format(f="Listino-prezzi-Gamma-Volkswagen_MY26")
+LISTES_GAMMA = [
+    # (cibles, source, modèle et validité dans le listino, année, [(code, désignation, teinte)], remarque commune)
+    ([Cible("T-Roc", "A2", "1")], _GAMMA, "Nuovo T-Roc, Anno Modello 2026, validità 02.12.2025", 2025, [
+        ("U3U3", "Canary Yellow pastello", "jaune"), ("0Q0Q", "Pure White pastello", "blanc"),
+        ("H5H5", "Flame Red met. (metallizzato premium)", "rouge"), ("7X7X", "Celestial Blue met.", "bleu"),
+        ("A6A6", "Wolf Grey met.", "gris"), ("0E0E", "Grenadill Black met.", "noir"),
+    ], "Toit noir à contraste (A1) de série sur Style, non disponible avec Grenadill Black ; Life et R-Line : toit couleur caisse."),
+    ([Cible("ID.7", "ED", "1")], _GAMMA, "ID.7 et ID.7 Tourer, Anno Modello 2026, validità 10.07.2025", 2025, [
+        ("C2", "Moonstone Grey pastello", "gris"), ("2Y", "Glacier White metallizzato", "blanc"),
+        ("1T", "Scale Silver metallizzato", "argent"), ("5Y", "Stonewashed Blue metallizzato", "bleu"),
+        ("0E0E", "Grenadill Black metallizzato", "noir"), ("8H", "Aquamarine Blue metallizzato", "turquoise"),
+        ("P8", "Kings Red metallizzato", "rouge"),
+    ], "Listino : seuls les deux premiers caractères du code sont donnés (« ** » = couleur du toit) ; toit noir à contraste "
+       "avec le pack PA5 ou sur GTX Plus."),
+    ([Cible("Tayron", "CT2", "1")], _GAMMA, "Tayron, Anno Modello 2026, validità 20.11.2025 / 01.12.2025", 2025, [
+        ("5K5K", "Urano Grey pastello", "gris"), ("0Q0Q", "Pure White pastello", "blanc"),
+        ("V2V2", "Nightshade Blue metallizzato", "bleu_fonce"), ("B0B0", "Dolphin Grey metallizzato", "gris"),
+        ("F0F0", "Dolomite Silver metallizzato", "argent"), ("D4D4", "Velvet Green metallizzato", "vert"),
+        ("Z6Z6", "Ultraviolet metallizzato", "violet"), ("0E0E", "Grenadill Black metallizzato", "noir"),
+        ("0R0R", "Oryx White perlato", "blanc_nacre"),
+    ], "Nuancier commun avec la Tiguan dans le listino (la Tayron a l'Ultraviolet à la place du Persimmon Red)."),
+    ([Cible("ID. Polo", "MEB+", "1")], URL.format(f="Listino-prezzi-Volkswagen-ID-Polo"),
+     "ID. Polo, Anno Modello 2027, validità 31.10.2026", 2026, [
+        ("R1R1", "Python Yellow metallizzato", "jaune"), ("B4B4", "Candy White", "blanc"),
+        ("7X7X", "Celestial Blue metallizzato", "bleu"), ("0E0E", "Grenadill Black metallizzato", "noir"),
+        ("F0F0", "Dolomite Silver metallizzato", "argent"), ("S7S7", "Magnetic Grey metallizzato", "gris"),
+        ("G2G2", "Tornado Red", "rouge"),
+    ], "Pas de toit à contraste au listino."),
+]
+COULEURS += [
+    Couleur("Volkswagen", code, nom, teinte, finition(nom), cibles, src, annees=(annee, None),
+            remarques=" ".join(x for x in (f"Listino prezzi Volkswagen Italia : {libelle}.", rem,
+                                            "Finition non indiquée au listino (indiquée « metallizzato » dans le tableau des prix, pas dans la légende)."
+                                            if code == "G2G2" else "") if x))
+    for cibles, src, libelle, annee, lignes, rem in LISTES_GAMMA for code, nom, teinte in lignes
+]

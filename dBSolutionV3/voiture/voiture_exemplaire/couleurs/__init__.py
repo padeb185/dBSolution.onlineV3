@@ -95,13 +95,13 @@ class Couleur:
 
 
 def _toutes():
-    from . import audi, suzuki, nissan, volvo, opel, fiat, dacia, citroen, renault, peugeot, mercedes, skoda, seat_cupra, bmw, brochures_us, mini, volkswagen, camaro_charger, jeep_gladiator_gc, coreennes_mazda, corvette_jeep, ford, honda, lexus, porsche, porsche_brochures, porsche_configurateur, subaru, tesla, toyota, us_2000, allemandes_2000, allemandes_1980, autres_1980, autres_2000, avant_1980, avant_1980_marques
+    from . import audi, suzuki, nissan, volvo, opel, fiat, dacia, citroen, renault, peugeot, mercedes, skoda, seat_cupra, bmw, brochures_us, mini, volkswagen, camaro_charger, jeep_gladiator_gc, coreennes_mazda, corvette_jeep, ford, honda, lexus, porsche, porsche_brochures, porsche_configurateur, subaru, tesla, toyota, us_2000, allemandes_2000, allemandes_1980, autres_1980, autres_2000, avant_1980, avant_1980_marques, avant_1950, avant_1950_gm, annees_1950_1979, annees_1980_2000
     base = [*tesla.COULEURS, *subaru.COULEURS, *porsche.COULEURS, *porsche_brochures.COULEURS,
             *porsche_configurateur.COULEURS, *toyota.COULEURS, *honda.COULEURS, *lexus.COULEURS,
             *coreennes_mazda.COULEURS, *ford.COULEURS,
             *corvette_jeep.COULEURS, *camaro_charger.COULEURS,
             *jeep_gladiator_gc.COULEURS, *brochures_us.COULEURS,
-            *bmw.COULEURS, *mini.COULEURS, *volkswagen.COULEURS, *audi.COULEURS, *skoda.COULEURS, *seat_cupra.COULEURS, *mercedes.COULEURS, *peugeot.COULEURS, *renault.COULEURS, *citroen.COULEURS, *dacia.COULEURS, *fiat.COULEURS, *opel.COULEURS, *volvo.COULEURS, *nissan.COULEURS, *suzuki.COULEURS, *us_2000.COULEURS, *allemandes_2000.COULEURS, *allemandes_1980.COULEURS, *autres_1980.COULEURS, *autres_2000.COULEURS, *avant_1980.COULEURS, *avant_1980_marques.COULEURS]
+            *bmw.COULEURS, *mini.COULEURS, *volkswagen.COULEURS, *audi.COULEURS, *skoda.COULEURS, *seat_cupra.COULEURS, *mercedes.COULEURS, *peugeot.COULEURS, *renault.COULEURS, *citroen.COULEURS, *dacia.COULEURS, *fiat.COULEURS, *opel.COULEURS, *volvo.COULEURS, *nissan.COULEURS, *suzuki.COULEURS, *us_2000.COULEURS, *allemandes_2000.COULEURS, *allemandes_1980.COULEURS, *autres_1980.COULEURS, *autres_2000.COULEURS, *avant_1980.COULEURS, *avant_1980_marques.COULEURS, *avant_1950.COULEURS, *avant_1950_gm.COULEURS, *annees_1950_1979.COULEURS, *annees_1980_2000.COULEURS]
     from . import rebadges
     sport = rebadges.sportives(base)
     opc = [c for c in sport if _norm(c.marque) == "opel opc"]  # OPC dérivées → VXR/GSi Vauxhall

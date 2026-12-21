@@ -434,3 +434,25 @@ COULEURS += [
             remarques=" ".join(x for x in (f"{libelle} (copie publiée par xr793.com) ; noms anglais.", rem) if x))
     for cle, (cibles, fichier, libelle, annee, lignes) in LISTES_MB_UK.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- CLS Coupé C257 restylé : tarif Mercedes-Benz Suisse au 17 mai 2022 (copie publiée par le concessionnaire Merbag) ---
+_CLS = "https://www.merbag.ch/media/vzibbho4/c257-cls-coupe-fl-price-list-fr.pdf"
+_CLS_L = [("149", "Blanc polaire", "blanc", "U", "Sans supplément."), ("040", "Noir", "noir", "U", ""),
+          ("197", "Noir obsidienne", "noir", "M", ""), ("831", "Gris graphite", "gris_anthracite", "M", ""),
+          ("859", "Argent mojave", "argent", "M", ""), ("922", "Argent high-tech", "argent", "M", ""),
+          ("970", "Bleu spectral", "bleu", "M", ""), ("992", "Gris sélénite", "gris", "M", ""),
+          ("589", "Rouge jupiter", "rouge", "U", ""), ("124", "Gris classique MANUFAKTUR", "gris", "U", ""),
+          ("032", "Bleu mystique MANUFAKTUR", "bleu_fonce", "M", ""), ("041", "Graphite MANUFAKTUR", "gris_anthracite", "M", ""),
+          ("385", "Bleu clair Côte d'Azur MANUFAKTUR", "bleu_clair", "M", ""), ("773", "Gris Teide clair MANUFAKTUR", "gris_clair", "M", ""),
+          ("989", "Vert émeraude", "vert_bouteille", "M", ""), ("996", "Rouge jacinthe MANUFAKTUR", "rouge_fonce", "M", ""),
+          ("799", "Blanc diamant bright MANUFAKTUR", "blanc_nacre", "N", ""), ("297", "Gris sélénite magno MANUFAKTUR", "gris", "X", "Aussi avec l'édition limitée P97."),
+          ("049", "Blanc cachemire magno MANUFAKTUR", "blanc", "X", "Aussi avec l'édition limitée P97.")]
+COULEURS += [
+    Couleur("Mercedes-Benz", code, nom, teinte, {**FIN, "N": "nacree"}[f], [Cible("CLS", "C257", "1")], _CLS, annees=(2021, None),
+            remarques=" ".join(x for x in ("Tarif CLS Coupé (restylé) Mercedes-Benz Suisse au 17 mai 2022 (copie publiée par le "
+                                            "concessionnaire Merbag) ; codes imprimés avec le suffixe « U » ; teintes aussi proposées sur le "
+                                            "Mercedes-AMG CLS 53.", rem) if x),
+            a_verifier=(["Catégorie (unie / métallisée / MANUFAKTUR) mal lisible dans la mise en page du tarif : à vérifier."]
+                        if code in ("124", "032", "041", "385", "773") else []))
+    for code, nom, teinte, f, rem in _CLS_L
+]

@@ -223,3 +223,18 @@ COULEURS += [
             remarques=" ".join(x for x in (f"{libelle} (Toyota GB ; copie publiée par xr793.com) ; noms anglais.", rem) if x))
     for cle, (cibles, fichier, libelle, annee, lignes) in LISTES_TO_UK.items() for code, nom, teinte, f, rem in lignes
 ]
+
+# --- Verso-S P120 : e-brochure Toyota UK, janvier 2011 (édition GBNGV-0111B-VS ; copie publiée par xr793.com) ---
+_VS = "https://xr793.com/wp-content/uploads/2022/12/2011-Toyota-Verso-UK.pdf"
+COULEURS += [
+    Couleur("Toyota", code, nom, teinte, fin, [Cible("Verso-S", "P120", "1")], _VS, annees=(2011, None),
+            remarques="E-brochure Toyota Verso-S UK, janvier 2011, édition GBNGV-0111B-VS (copie publiée par xr793.com)."
+                      + (" Finition non signalée dans la brochure (sans astérisque : probablement unie)." if fin == "non_precisee" else ""))
+    for code, nom, teinte, fin in [
+        ("070", "White Pearl", "blanc_nacre", "nacree"), ("1G3", "Decuma Grey", "gris", "metallisee"),
+        ("209", "Eclipse Black", "noir", "metallisee"), ("040", "Pure White", "blanc", "non_precisee"),
+        ("8S7", "Sintra Blue", "bleu", "metallisee"), ("8V9", "Satin Blue", "bleu_clair", "metallisee"),
+        ("9AH", "Deep Amethyst", "violet", "metallisee"), ("1F7", "Tyrol Silver", "argent", "metallisee"),
+        ("3P0", "Chilli Red", "rouge", "non_precisee"),
+    ]
+]
