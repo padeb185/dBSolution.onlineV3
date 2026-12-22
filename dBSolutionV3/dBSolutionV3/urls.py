@@ -11,6 +11,7 @@ from utilisateurs.views import connexion_globale_view
 from utilisateurs.views_connexion import verifier_identifiants
 from utilisateurs import views_mot_de_passe as mdp
 from licence.views import webhook as licence_webhook
+from core.views_simulateur_achat import simulateur_achat, simulateur_achat_modeles
 
 
 # Handler 404 personnalisé
@@ -303,6 +304,10 @@ urlpatterns += i18n_patterns(
     path('parking/', include(('parking.urls', 'parking'), namespace='parking')),
 
     path('vtc/', include(('vtc.urls', 'vtc'), namespace='vtc')),
+
+    # Simulateur d'achat d'un véhicule (espace Direction)
+    path('simulateur-achat/', simulateur_achat, name='simulateur_achat'),
+    path('simulateur-achat/modeles/', simulateur_achat_modeles, name='simulateur_achat_modeles'),
 
     path("remplacement_moteur/",include(("maintenance.autres_interventions.moteur.remplacement_moteur.urls", "remplacement_moteur"), namespace="remplacement_moteur")),
 

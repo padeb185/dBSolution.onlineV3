@@ -82,7 +82,7 @@ def _initial_depuis_get(request):
     if g.get("depuis"):
         ref = VoitureModele.objects.filter(pk=g["depuis"], societe=request.user.societe).first()
         if ref is not None:
-            for champ in ("nombre_portes", "nbre_places", "taille_reservoir", "capacite_batterie"):
+            for champ in ("nombre_portes", "nbre_places", "taille_reservoir", "capacite_batterie", "poids_kg", "co2_g_km"):
                 initial.setdefault(champ, getattr(ref, champ))
             if g.get("phase") is not None and g.get("generation") is not None and g.get("variante") == "1":
                 # nouvelle variante d'une phase : même début de production par défaut

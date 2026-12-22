@@ -295,7 +295,7 @@
                 <tr class="font-semibold"><td class="border px-3 py-1">= {% trans "Litres non encodés" %}</td>
                     <td class="border px-3 py-1 text-right">{{ c.litres|floatformat:"2g" }} L</td></tr>
                 <tr><td class="border px-3 py-1">× {% trans "Prix approximatif du carburant" %}
-                        <span class="text-gray-500 text-xs">({% if c.source_prix == "saisie" %}{% trans "saisi" %}{% elif c.source_prix == "pleins" %}{% trans "prix moyen des pleins encodés" %}{% else %}{% trans "valeur par défaut" %}{% endif %})</span></td>
+                        <span class="text-gray-500 text-xs">({% if c.source_prix == "saisie" %}{% trans "saisi" %}{% elif c.source_prix == "historique" %}{% trans "moyenne des prix mensuels historiques" %}{% elif c.source_prix == "pleins" %}{% trans "prix moyen des pleins encodés" %}{% else %}{% trans "valeur par défaut" %}{% endif %})</span></td>
                     <td class="border px-3 py-1 text-right">{{ c.prix|floatformat:"3g" }} €/L</td></tr>
                 <tr class="font-bold"><td class="border px-3 py-1">= {% trans "Coût estimé TVAC" %}</td>
                     <td class="border px-3 py-1 text-right">{{ c.ttc|floatformat:"2g" }} €</td></tr>
@@ -303,6 +303,30 @@
                     <td class="border px-3 py-1 text-right">{{ c.ht|floatformat:"2g" }} €</td></tr>
             </tbody>
         </table>
+        {% with h=c.historique %}
+        {% if h.disponible %}
+        <div class="mb-2">
+            <p class="font-semibold">{% trans "Prix historiques du carburant" %}
+                <span class="font-normal text-gray-600">– {% if h.carburant == "DSL" %}{% trans "Diesel" %}{% elif h.carburant == "LPG" %}{% trans "GPL" %}{% else %}{% trans "Essence" %}{% endif %}, {{ h.pays }}</span></p>
+            <p>{% blocktrans with debut=h.debut|date:"m/Y" fin=h.fin|date:"m/Y" mois=h.mois annees=h.annees|floatformat:"-1" prix=h.prix|floatformat:"3g" %}Moyenne des prix mensuels à la pompe de {{ debut }} à {{ fin }} : {{ mois }} mois ({{ annees }} ans), soit {{ prix }} €/L TVAC.{% endblocktrans %}
+               {% blocktrans with mini=h.mini|floatformat:"3g" maxi=h.maxi|floatformat:"3g" %}Mois le moins cher : {{ mini }} €/L ; le plus cher : {{ maxi }} €/L.{% endblocktrans %}</p>
+            <table class="table-auto border-collapse text-xs my-2 bg-white">
+                <thead><tr><th class="border px-2 py-1 text-left">{% trans "Année" %}</th><th class="border px-2 py-1 text-right">{% trans "Mois comptés" %}</th><th class="border px-2 py-1 text-right">{% trans "Prix moyen (€/L TVAC)" %}</th></tr></thead>
+                <tbody>
+                    {% for a in h.par_annee %}
+                    <tr><td class="border px-2 py-1">{{ a.annee }}</td><td class="border px-2 py-1 text-right">{{ a.mois }}</td><td class="border px-2 py-1 text-right">{{ a.prix|floatformat:"3g" }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if h.partiel %}<p style="color:#92400e">{% blocktrans with mois=h.mois periode=h.mois_periode %}Période couverte en partie : {{ mois }} mois avec relevé sur {{ periode }} (les relevés commencent en janvier 2005).{% endblocktrans %}</p>{% endif %}
+            {% if c.source_prix == "saisie" %}<p class="text-gray-600">{% trans "Un prix saisi dans les données financières remplace cette moyenne. Videz le champ pour l'utiliser." %}</p>{% endif %}
+            <p class="text-xs text-gray-500">{% trans "Source : Commission européenne, Bulletin pétrolier hebdomadaire (prix à la pompe taxes comprises, moyenne par mois). Valeurs indicatives." %}</p>
+        </div>
+        {% elif c.source_prix != "saisie" %}
+            {% if h.raison == "date_achat" %}<p style="color:#1e40af">{% trans "Indiquez la date d'achat dans les données financières pour utiliser les prix historiques du carburant." %}</p>
+            {% elif h.raison == "pays" %}<p class="text-gray-600">{% trans "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)." %}</p>{% endif %}
+        {% endif %}
+        {% endwith %}
         {% elif c.km_achat is None %}
             <p style="color:#1e40af">{% trans "Complétez le kilométrage de départ (achat) pour estimer le carburant non encodé." %}</p>
         {% elif c.consommation and not c.km %}

@@ -73,6 +73,14 @@
                 <strong>{% trans "Batterie" %} :</strong>
                 {{ voiture_modele.capacite_batterie|default_if_none:0 }} kWh
             </p>
+            <p>
+                <strong>{% trans "Poids" %} :</strong>
+                {% if voiture_modele.poids_kg %}{{ voiture_modele.poids_kg }} kg{% else %}—{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "CO2" %} :</strong>
+                {% if voiture_modele.co2_g_km is not None %}{{ voiture_modele.co2_g_km }} g/km{% else %}—{% endif %}
+            </p>
 
 
         </div>

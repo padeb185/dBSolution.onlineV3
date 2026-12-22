@@ -52,6 +52,8 @@ class VoitureModeleForm(forms.ModelForm):
             "nbre_places",
             "taille_reservoir",
             "capacite_batterie",
+            "poids_kg",
+            "co2_g_km",
             "mois_debut",
             "annee_debut",
             "mois_fin",
@@ -68,6 +70,8 @@ class VoitureModeleForm(forms.ModelForm):
             "nbre_places": gettext_lazy("Nombre de places"),
             "taille_reservoir": gettext_lazy("Taille du réservoir en litres"),
             "capacite_batterie": gettext_lazy("Capacité de la batterie en kWh"),
+            "poids_kg": gettext_lazy("Poids (kg)"),
+            "co2_g_km": gettext_lazy("Émissions CO2 (g/km, WLTP)"),
         }
         help_texts = {
             "generation": gettext_lazy("Code génération / châssis (ex. R50, E46, Mk2)"),
@@ -86,6 +90,8 @@ class VoitureModeleForm(forms.ModelForm):
             "nbre_places": forms.NumberInput(attrs={"class": "form-control", "min": 1}),
             "taille_reservoir": forms.NumberInput(attrs={"class": "form-control", "step": "0.01"}),
             "capacite_batterie": forms.NumberInput(attrs={"class": "form-control", "min": 0}),
+            "poids_kg": forms.NumberInput(attrs={"class": "form-control", "min": 0}),
+            "co2_g_km": forms.NumberInput(attrs={"class": "form-control", "min": 0, "max": 1000}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -107,6 +113,8 @@ class VoitureModeleForm(forms.ModelForm):
 
         # Batterie optionnelle
         self.fields["capacite_batterie"].required = False
+        self.fields["poids_kg"].required = False
+        self.fields["co2_g_km"].required = False
 
         # Marque obligatoire
         self.fields["voiture_marque"].required = True

@@ -322,6 +322,10 @@ def simuler(d):
             l["montant"], l["force"] = r2(force), True
     if d.get("force_annuel") not in (None, ""):
         annuel = r2(d["force_annuel"])
+    # Total des taxes d'achat saisi à la main (pays sans barème, ou montant connu) : remplace le détail
+    if d.get("force_taxes_achat") not in (None, ""):
+        lignes_achat = [{"code": "taxes_achat", "libelle": _("Taxes et immatriculation (montant saisi)"),
+                         "montant": r2(d["force_taxes_achat"]), "force": True}]
     taxes_achat = r2(sum((l["montant"] for l in lignes_achat), D(0)))
 
     # ---------------- Prêt

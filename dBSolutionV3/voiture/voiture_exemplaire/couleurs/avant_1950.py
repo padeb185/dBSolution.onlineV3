@@ -1088,15 +1088,16 @@ for _l in [
 ]:
     _carr35(*_l)
 _IT, _FR, _GB = "Couleur nationale de course de l'Italie.", "Couleur nationale de course de la France.", "Couleur nationale de course du Royaume-Uni."
+# (Auto Union Type C 1936-1937 et Delahaye Type 145 1937-1938 retirées : l'utilisateur garde les couleurs nationales pour 1939-1959)
 _RACE3 = [
     ("Alfa Romeo", [("158 / 159", "1950-1951")], "Rosso corsa", "rouge", "unie", _IT),
     ("Ferrari", [("125 F1", "125 F1"), ("125 S", "125 S"), ("375 F1", "375 F1"), ("815", "AAC 815")], "Rosso corsa", "rouge", "unie", _IT),
     ("Maserati", [("4CL / 4CLT", "4CL"), ("8CTF", "8CTF"), ("A6GCS", "A6GCS")], "Rosso corsa", "rouge", "unie", _IT),
     ("Cisitalia", [("360 Grand Prix", "Type 360"), ("D46", "D46")], "Rosso corsa", "rouge", "unie", _IT),
     ("OSCA", [("MT4", "MT4")], "Rosso corsa", "rouge", "unie", _IT),
-    ("Auto Union", [("Type C", "Typ C"), ("Type D", "Typ D")], "Argent (aluminium)", "argent", "speciale",
+    ("Auto Union", [("Type D", "Typ D")], "Argent (aluminium)", "argent", "speciale",
      "« Flèches d'argent » : argent à la place du blanc national allemand."),
-    ("Delahaye", [("135 CS", "Type 135"), ("Type 145", "145")], "Bleu de France", "bleu", "unie", _FR),
+    ("Delahaye", [("135 CS", "Type 135")], "Bleu de France", "bleu", "unie", _FR),
     ("Talbot-Lago", [("T26C", "Grand Prix")], "Bleu de France", "bleu", "unie", _FR),
     ("Gordini", [("T11 / T15", "Simca-Gordini")], "Bleu de France", "bleu", "unie", _FR),
     ("Simca", [("Simca-Gordini T15", "T15")], "Bleu de France", "bleu", "unie", _FR),
@@ -1207,3 +1208,19 @@ for _n, _t, _a in [("Black", "noir", (1949, 1964)), ("Midnight Blue", "bleu_fonc
            "liste incomplète (une P4 75 de 1953 est certifiée sortie d'usine en Ivory).")
 _usine("Rover", "P4", "P4", "1", (1953, 1953), "Ivory (n° 5)", "creme", "https://electronixandmore.com/resources/automobiles/roverp4/201909b.html",
        "Teinte d'origine d'une P4 75 de 1953 selon le certificat d'usine du British Motor Museum cité par son propriétaire ; absente de la liste classiccarhub.")
+
+# --- 1935-1950 : entrée générique « flotte » pour camions, bus, utilitaires et véhicules militaires ---
+#     Décision utilisateur (« oui » à la question « appliquer le générique flotte aux camions 1935-1950, comme pour 1950-1970 »).
+_FLOTTE35 = "Véhicule utilitaire, industriel ou militaire livré dans la teinte demandée par le client ou l'administration (pas de palette fixe publiée)"
+for _f in [
+    ("American Bantam", "BRC-40", "BRC", "1", 1941), ("Berliet", "GLR", "GLR", "1", 1949), ("Brossel", "BL 55", "BL 55", "1", 1949),
+    ("Citroën", "Type H", "H", "1", 1947), ("Citroën", "U23", "U23", "1", 1935), ("Diamond T", "Model 201", "201", "1", 1937),
+    ("Diamond T", "Model 968", "968", "1", 1941), ("Diamond T", "Model 980", "980", "1", 1940), ("FWD", "HAR-1", "HAR-1", "1", 1941),
+    ("Faun", "L 900", "L 900", "1", 1936), ("Federal", "Model 604", "604", "1", 1942), ("Federal", "Model 94", "94", "1", 1942),
+    ("GAZ", "GAZ-51", "GAZ-51", "1", 1946), ("Gillet Herstal", "720 RL", "720", "1", 1938), ("Horch", "901", "901", "1", 1937),
+    ("Jowett", "Bradford", "Bradford", "1", 1946), ("NSU", "Kettenkrad", "HK 101", "1", 1940), ("Studebaker", "M-series", "M", "1", 1941),
+    ("Studebaker", "US6", "US6", "1", 1941), ("Tempo", "G1200", "G1200", "1", 1936), ("Tempo", "Hanseat", "Hanseat", "1", 1949),
+    ("Unimog", "70200", "70200", "1", 1948), ("White", "M3 Scout Car", "M3", "1", 1938), ("White", "WC", "WC", "1", 1949)]:
+    COULEURS.append(Couleur(_f[0], "", "Couleur de flotte à la demande", "autre", "speciale", [Cible(_f[1], _f[2], _f[3])], _FLOTTE35, annees=(_f[4], _f[4]),
+                            remarques="Entrée générique : pas de teinte d'usine sourcée ; les véhicules militaires sortaient dans la teinte réglementaire de leur armée.",
+                            a_verifier=["entrée générique, aucune teinte d'usine vérifiée"]))

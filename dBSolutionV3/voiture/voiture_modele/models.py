@@ -46,6 +46,14 @@ class VoitureModele(models.Model):
     nbre_places = models.PositiveSmallIntegerField()
     taille_reservoir = models.DecimalField(max_digits=5, decimal_places=2, help_text=_("En litres"))
     capacite_batterie = models.PositiveIntegerField(null=True, blank=True, help_text=_("Capacité batterie en kWh"))
+    poids_kg = models.PositiveIntegerField(
+        _("Poids (kg)"), null=True, blank=True,
+        help_text=_("Masse en ordre de marche de la variante ; sert au calcul des taxes (simulateur d'achat).")
+    )
+    co2_g_km = models.PositiveSmallIntegerField(
+        _("Émissions CO2 (g/km, WLTP)"), null=True, blank=True,
+        help_text=_("Taux de CO2 de la variante ; sert au calcul des taxes (simulateur d'achat).")
+    )
 
     annee_debut = models.IntegerField(null=True, blank=True)
     annee_fin = models.IntegerField(null=True, blank=True)

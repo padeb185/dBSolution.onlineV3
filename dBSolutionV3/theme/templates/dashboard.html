@@ -1142,6 +1142,16 @@
              class="w-[60px] h-[60px] mr-[10px]">
     </a>
 
+    <!-- Simulateur d'achat d'un véhicule : taxes, prêt, amortissement, entretien et freins, dévaluation, coût au km -->
+    <a href="{% url 'simulateur_achat' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Simulateur d'achat" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Amortissement, coût au kilomètre, entretien et freins, dévaluation et valeur de revente" %}</p>
+        </div>
+        <img src="{% static 'icons/simulateur_achat.svg' %}" alt="{% trans "Simulateur d'achat" %}" class="w-[60px] h-[60px]">
+    </a>
+
     {% if modules.vtc %}
     <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
     <a href="{% url 'vtc:accueil' %}"

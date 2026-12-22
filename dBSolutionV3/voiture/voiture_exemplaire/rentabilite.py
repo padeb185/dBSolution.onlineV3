@@ -114,6 +114,35 @@ def km_reference_carburant(ex):
     return km, "historique"
 
 
+def prix_historique_vehicule(ex, pays):
+    """
+    Prix historique du carburant pour la période « achat → création de la fiche » du véhicule :
+    moyenne des prix moyens mensuels à la pompe (constantes de core/prix_carburant_data) pour le pays
+    de la société et le carburant du moteur.
+    Retourne le dict de core.prix_carburant_historique.prix_moyen_periode complété de "disponible": True,
+    ou {"disponible": False, "raison": ...} avec raison = "carburant" (électrique, gaz naturel, hydrogène,
+    moteur inconnu), "pays" (hors Union européenne), "date_achat" (date d'achat non renseignée)
+    ou "periode" (aucun relevé sur la période, dates incohérentes).
+    """
+    from core import prix_carburant_historique as historique
+
+    moteur = getattr(ex, "voiture_moteur", None)
+    serie = historique.serie_carburant(getattr(moteur, "carburant", "")) if moteur is not None else None
+    if not serie:
+        return {"disponible": False, "raison": "carburant"}
+    if historique.code_pays(pays) not in historique.PRIX:
+        return {"disponible": False, "raison": "pays"}
+    debut = getattr(ex, "date_achat", None)
+    if not debut:
+        return {"disponible": False, "raison": "date_achat"}
+    fin = getattr(ex, "created_at", None) or timezone.now()
+    res = historique.prix_moyen_periode(pays, serie, debut, fin)
+    if not res:
+        return {"disponible": False, "raison": "periode"}
+    res["disponible"] = True
+    return res
+
+
 def carburant_estime(ex, en, km=None):
     """
     Carburant non encodé (estimation statique) : période entre l'achat et la création du véhicule
@@ -124,7 +153,9 @@ def carburant_estime(ex, en, km=None):
         coût TVAC = litres × prix approximatif ; HTVA = TVAC ÷ (1 + TVA carburant)
     Calcul figé : il ne dépend pas du kilométrage actuel.
     Consommation : saisie dans les données financières, sinon moyenne des pleins encodés.
-    Prix : saisi, sinon prix moyen des pleins encodés, sinon 1,850 €/L.
+    Prix : saisi, sinon moyenne des prix mensuels historiques du pays de la société et du carburant
+    du véhicule entre la date d'achat et la création de la fiche (core/prix_carburant_historique),
+    sinon prix moyen des pleins encodés, sinon 1,850 €/L.
     """
     from django.db.models import Sum
     from fuel.models import Fuel
@@ -140,16 +171,20 @@ def carburant_estime(ex, en, km=None):
         moyenne = Fuel.consommation_moyenne_all(ex)
         conso, source_conso = (moyenne, "pleins") if moyenne and moyenne > 0 else (None, None)
 
+    pays = pays_societe(getattr(ex, "societe", None))
+    historique = prix_historique_vehicule(ex, pays)
     prix, source_prix = ex.prix_carburant_estime, "saisie"
     if not prix:
-        if carburant["quantite"] > 0:
+        if historique.get("prix"):
+            prix, source_prix = historique["prix"], "historique"
+        elif carburant["quantite"] > 0:
             prix, source_prix = (carburant["ttc"] / carburant["quantite"]).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP), "pleins"
         else:
             prix, source_prix = PRIX_CARBURANT_DEFAUT, "defaut"
 
     res = {"km": km, "km_achat": km_achat, "km_creation": km_fin, "source_km": source_km,
            "consommation": conso, "source_consommation": source_conso,
-           "prix": prix, "source_prix": source_prix, "litres_encodes": ZERO,
+           "prix": prix, "source_prix": source_prix, "historique": historique, "litres_encodes": ZERO,
            "litres_total": ZERO, "litres": ZERO, "ttc": ZERO, "ht": ZERO, "taux_tva": None, "calculable": False}
     if km_achat is None or not conso or not km:
         return res
@@ -157,7 +192,7 @@ def carburant_estime(ex, en, km=None):
     # Pleins éventuellement encodés sur la période achat → création (évite de les compter deux fois)
     encodes = Fuel.objects.filter(voiture_exemplaire=ex, kilometrage_fuel__gt=int(km_achat),
                                   kilometrage_fuel__lte=km_fin).aggregate(t=Sum("litres"))["t"] or ZERO
-    taux = Decimal(str(Fuel.TVA_CARBURANT.get(pays_societe(getattr(ex, "societe", None)), 21)))
+    taux = Decimal(str(Fuel.TVA_CARBURANT.get(pays, 21)))
     litres_total = r2(Decimal(km) * Decimal(conso) / Decimal("100"))
     litres = max(r2(litres_total - Decimal(encodes)), ZERO)
     ttc = r2(litres * Decimal(prix))

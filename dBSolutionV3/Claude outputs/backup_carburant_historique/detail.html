@@ -1,0 +1,583 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<br>
+<div class="max-w-5xl mx-auto p-6 bg-white rounded shadow">
+
+    <h1 class="text-2xl font-bold mb-4 flex items-center gap-4">
+        {% include "voiture_exemplaire/finances/_icone.html" with classe="w-20 h-20" %}
+        {% trans "Données financières" %}
+    <sup class="asterisque-indicative" style="color:#dc2626" title="{% trans 'Chiffres indicatifs : à faire vérifier par un comptable' %}">*</sup></h1>
+
+    {% include "voiture_exemplaire/finances/_messages.html" %}
+
+    <div class="mb-4 flex flex-wrap items-center gap-4">
+        {% include "maintenance/partials/plaque.html" with exemplaire=exemplaire taille="grande" %}
+        <a href="{% url 'voiture_exemplaire:cout_km_vehicule' exemplaire.id %}"
+           class="bg-purple-700 hover:bg-purple-500 text-white px-5 py-3 rounded font-semibold">
+            {% trans "Coût au kilomètre par poste" %}
+        </a>
+        <a href="{% url 'voiture_exemplaire:prevision_entretien' exemplaire.id %}"
+           class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">
+            {% trans "Prévision d'entretien" %}
+        </a>
+    </div>
+
+    <!-- Données présentes du véhicule (lecture seule) -->
+    <h2 class="text-lg font-semibold mb-2">{% trans "Véhicule" %}</h2>
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm mb-6">
+        <dt class="text-gray-600">{% trans "Marque / modèle" %}</dt>
+        <dd>{{ exemplaire.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }} {{ exemplaire.voiture_modele.nom_variante|default:"" }}</dd>
+        <dt class="text-gray-600">{% trans "VIN" %}</dt>
+        <dd class="font-mono">{{ exemplaire.numero_vin }}</dd>
+        <dt class="text-gray-600">{% trans "Année de production" %}</dt>
+        <dd>{{ exemplaire.annee_production|default:"—" }}{% if exemplaire.mois_production %}/{{ exemplaire.mois_production }}{% endif %}</dd>
+        <dt class="text-gray-600">{% trans "Mise en circulation" %}</dt>
+        <dd>{{ exemplaire.date_mise_en_circulation|date:"d/m/Y"|default:"—" }}</dd>
+        <dt class="text-gray-600">{% trans "Type d'utilisation" %}</dt>
+        <dd>{{ exemplaire.get_type_utilisation_display }}</dd>
+        <dt class="text-gray-600">{% trans "Kilométrage châssis" %}</dt>
+        <dd>{{ exemplaire.kilometres_chassis|default:0|milliers }} km</dd>
+        {% if exemplaire.client %}
+        <dt class="text-gray-600">{% trans "Client" %}</dt>
+        <dd>{{ exemplaire.client }}</dd>
+        {% endif %}
+    </dl>
+
+    <!-- Données financières -->
+    <h2 class="text-lg font-semibold mb-2">{% trans "Finances" %}</h2>
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm mb-4">
+        {% for c in champs %}
+            <dt class="text-gray-600">{{ c.label }}</dt>
+            <dd>
+                {% if c.valeur is None %}
+                    <span class="px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 text-xs font-semibold">{% trans "Manquant" %}</span>
+                {% else %}
+                    {{ c.valeur }}
+                {% endif %}
+            </dd>
+        {% endfor %}
+    </dl>
+
+
+
+    <!-- ================= FINANCEMENT ================= -->
+    <div id="financement" class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+            <h2 class="text-lg font-semibold">{% trans "Financement" %}</h2>
+            <a href="{% url 'voiture_exemplaire:finances_financement' exemplaire.id %}" class="bg-blue-700 hover:bg-blue-500 text-white px-3 py-1 rounded text-sm font-semibold">{% if rent.financement %}{% trans "Modifier" %}{% else %}{% trans "Ajouter un financement" %}{% endif %}</a>
+        </div>
+        {% with f=rent.financement %}
+        {% if f %}
+            {% with fv=f.objet s=f.resume %}
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2 text-sm mb-3">
+                <dt class="text-gray-600">{% trans "Mode" %}</dt><dd>{{ fv.get_mode_display }}</dd>
+                <dt class="text-gray-600">{% trans "Usage" %}</dt><dd>{{ fv.usage_display }}{% if not fv.comptabilise %} ({% trans "non comptabilisé" %}){% endif %}</dd>
+                {% if fv.organisme %}<dt class="text-gray-600">{% trans "Organisme" %}</dt><dd>{{ fv.organisme }}</dd>{% endif %}
+                <dt class="text-gray-600">{% trans "Début" %}</dt><dd>{{ fv.date_debut|date:"d/m/Y" }}{% if s.fin %} → {{ s.fin|date:"d/m/Y" }}{% endif %}</dd>
+                {% if fv.valeur_htva %}<dt class="text-gray-600">{% trans "Valeur HTVA" %}</dt><dd>{{ fv.valeur_htva|floatformat:"2g" }} €</dd>{% endif %}
+                <dt class="text-gray-600">{% trans "TVA déductible" %}</dt><dd>{{ fv.tva_deductible_effective|floatformat:"0" }} %</dd>
+                {% if s.nb_echeances %}<dt class="text-gray-600">{% trans "Mensualité" %}</dt><dd>{{ s.mensualite|floatformat:"2g" }} € × {{ s.nb_echeances }}</dd>{% endif %}
+                {% if s.capital_finance %}<dt class="text-gray-600">{% trans "Capital financé" %}</dt><dd>{{ s.capital_finance|floatformat:"2g" }} €</dd>{% endif %}
+                {% if s.total_interets %}<dt class="text-gray-600">{% trans "Intérêts (total / échus)" %}</dt><dd>{{ s.total_interets|floatformat:"2g" }} € / {{ s.interets_payes|floatformat:"2g" }} €</dd>{% endif %}
+                {% if s.nb_echeances %}<dt class="text-gray-600">{% trans "Payé à ce jour" %}</dt><dd>{{ s.paye|floatformat:"2g" }} €</dd>
+                <dt class="text-gray-600">{% trans "Capital restant dû" %}</dt><dd>{{ s.capital_restant|floatformat:"2g" }} €</dd>{% endif %}
+                {% if f.amortissement_annuel %}<dt class="text-gray-600">{% trans "Amortissement annuel" %}</dt><dd>{{ f.amortissement_annuel|floatformat:"2g" }} € ({{ fv.duree_amortissement_annees }} {% trans "ans" %})</dd>{% endif %}
+                {% if fv.immobilisation %}<dt class="text-gray-600">{% trans "Immobilisation comptable" %}</dt><dd>{{ fv.immobilisation.get_categorie_display }}</dd>{% endif %}
+            </dl>
+            {% if s.echeancier %}
+            <details class="mb-2">
+                <summary class="cursor-pointer text-sm text-blue-700 font-semibold">{% trans "Échéancier" %} ({{ s.echeancier|length }})</summary>
+                <div class="overflow-x-auto mt-2">
+                <table class="min-w-full text-sm border">
+                    <thead><tr class="bg-gray-100">
+                        <th class="border px-2 py-1">#</th><th class="border px-2 py-1">{% trans "Date" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Montant" %}</th><th class="border px-2 py-1 text-right">{% trans "Intérêts" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Capital" %}</th><th class="border px-2 py-1 text-right">{% trans "TVA" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Solde" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for l in s.echeancier %}
+                        <tr class="{% if l.option %}bg-yellow-50{% endif %}">
+                            <td class="border px-2 py-1">{% if l.option %}{% trans "Option" %}{% else %}{{ l.num }}{% endif %}</td>
+                            <td class="border px-2 py-1">{{ l.date|date:"d/m/Y" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.mensualite|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.interet|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.capital|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.tva|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ l.solde|floatformat:"2g" }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </details>
+            {% endif %}
+            {% endwith %}
+        {% else %}
+            <p class="text-sm text-gray-500">{% trans "Aucun financement encodé : le prix d'achat de la fiche est utilisé comme coût d'acquisition." %}</p>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+
+    <!-- ================= AMORTISSEMENT ================= -->
+    <div id="amortissement" class="mb-6">
+        <h2 class="text-lg font-semibold mb-2">{% trans "Amortissement du véhicule" %}</h2>
+        {% with a=amortissement %}
+        {% if a.indisponible %}
+            <p class="text-sm text-gray-500">{{ a.indisponible }}</p>
+        {% else %}
+            <p class="text-xs text-gray-500 mb-2">{{ a.libelle_methode }}</p>
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-2 text-sm mb-3">
+                <dt class="text-gray-600">{% trans "Valeur de départ" %}</dt><dd>{{ a.valeur_depart|floatformat:"2g" }} € ({{ a.debut|date:"m/Y" }})</dd>
+                <dt class="text-gray-600">{% trans "Durée" %}</dt><dd>{{ a.duree }} {% trans "ans" %}</dd>
+                <dt class="text-gray-600">{% trans "Amortissement annuel" %}</dt><dd>{{ a.dotation_annuelle|floatformat:"2g" }} €</dd>
+                <dt class="text-gray-600">{% trans "Valeur résiduelle" %}</dt><dd>{{ a.valeur_residuelle|floatformat:"2g" }} €</dd>
+                <dt class="text-gray-600">{% if a.vente %}{% trans "Valeur nette à la vente" %}{% else %}{% trans "Valeur nette aujourd'hui" %}{% endif %}</dt>
+                <dd class="font-semibold">{{ a.vnc_aujourdhui|floatformat:"2g" }} € ({{ a.date_reference|date:"d/m/Y" }})</dd>
+                {% if a.vente %}<dt class="text-gray-600">{% trans "Prix de revente HTVA" %}</dt><dd>{{ a.vente.prix_htva|floatformat:"2g" }} €</dd>{% endif %}
+            </dl>
+            <div class="bg-white border rounded p-3 mb-2" style="position:relative; height:320px;">
+                <canvas id="graphique-amortissement"></canvas>
+            </div>
+            <details>
+                <summary class="cursor-pointer text-sm text-blue-700 font-semibold">{% trans "Tableau d'amortissement" %} ({{ a.plan|length }})</summary>
+                <div class="overflow-x-auto mt-2">
+                <table class="min-w-full text-sm border">
+                    <thead><tr class="bg-gray-100">
+                        <th class="border px-2 py-1">{% trans "Année" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Amortissement" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Cumul" %}</th>
+                        <th class="border px-2 py-1 text-right">{% trans "Valeur nette au 31/12" %}</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for p in a.plan %}
+                        <tr>
+                            <td class="border px-2 py-1">{{ p.annee }}</td>
+                            <td class="border px-2 py-1 text-right">{{ p.dotation|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ p.cumul|floatformat:"2g" }}</td>
+                            <td class="border px-2 py-1 text-right">{{ p.vnc|floatformat:"2g" }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </details>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    {% if modules.revente %}
+    <!-- ================= REVENTE ================= -->
+    <style>
+        .vv-btn-revente { display: inline-block; background: #059669; color: #fff; padding: 4px 12px; border-radius: 4px; font-size: .875rem; font-weight: 600; text-decoration: none; transition: background-color .15s; }
+        .vv-btn-revente:hover { background: #047857; color: #fff; }
+    </style>
+    <div id="revente" class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded border px-4 py-3"
+         style="{% if vente_active.est_emise %}border-color:#86efac;background:#f0fdf4{% else %}border-color:#e5e7eb;background:#f9fafb{% endif %}">
+        <div class="text-sm">
+            <span class="font-semibold">{% trans "Revente" %}</span> –
+            {% if vente_active %}
+                {% if vente_active.est_emise %}{% blocktrans with n=vente_active.numero d=vente_active.date_vente|date:"d/m/Y" m=vente_active.prix_tvac|floatformat:"2g" %}vendu le {{ d }} (facture {{ n }}, {{ m }} €){% endblocktrans %}
+                {% else %}{% trans "vente en préparation (brouillon)" %}{% endif %}
+            {% else %}{% trans "véhicule non vendu" %}{% endif %}
+        </div>
+        {% if vente_active %}
+            <a href="{% url 'voiture_vente:detail' vente_active.pk %}" class="vv-btn-revente">{% trans "Voir la vente et le bilan" %}</a>
+        {% elif not exemplaire.client %}
+            <a href="{% url 'voiture_vente:nouvelle' %}?exemplaire={{ exemplaire.id }}" class="vv-btn-revente">{% trans "Vendre ce véhicule" %}</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% with r=rent %}
+    <!-- ================= SYNTHÈSE ================= -->
+    <h2 class="text-lg font-semibold mb-2">{% trans "Rentabilité du véhicule" %}</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
+        <div class="bg-blue-50 rounded p-4">
+            <p class="text-gray-600 text-sm">{% trans "Coût d'acquisition" %}</p>
+            <p class="text-xl font-bold">{{ r.acquisition.total|floatformat:"2g" }} €</p>
+        </div>
+        <div class="bg-yellow-50 rounded p-4">
+            <p class="text-gray-600 text-sm">{% trans "Coûts d'utilisation" %}</p>
+            <p class="text-xl font-bold">{{ r.utilisation|floatformat:"2g" }} €</p>
+        </div>
+        <div class="bg-green-50 rounded p-4">
+            <p class="text-gray-600 text-sm">{% trans "Revenus des locations (HTVA)" %}</p>
+            <p class="text-xl font-bold text-green-700">{{ r.locations.htva|floatformat:"2g" }} €</p>
+        </div>
+        <div class="{% if r.resultat < 0 %}bg-red-50{% else %}bg-green-100{% endif %} rounded p-4">
+            <p class="text-gray-600 text-sm">{% trans "Résultat net du véhicule" %}</p>
+            <p class="text-xl font-bold {% if r.resultat < 0 %}text-red-700{% else %}text-green-800{% endif %}">{{ r.resultat|floatformat:"2g" }} €</p>
+        </div>
+    </div>
+    <p class="text-xs text-gray-500 mb-6">{% trans "Montants HTVA (énergie, maintenances, locations). Résultat net = revenus des locations + valeur de revente − coût d'acquisition − coûts d'utilisation." %}{% if r.vente %} {% blocktrans with date=r.vente.date|date:"d/m/Y" %}Véhicule vendu le {{ date }} : prix de vente réel, frais de vente déduits, coûts annuels arrêtés à la date de vente{% endblocktrans %}{% if r.vente.km %} {% blocktrans with km=r.vente.km %}et kilomètres arrêtés à {{ km }} km{% endblocktrans %}{% endif %}.{% endif %}</p>
+
+    <!-- ================= GRAPHIQUES 3D ================= -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 my-6">
+        {% for g in graphiques_json %}
+        <div class="bg-white shadow-md rounded-lg p-5">
+            <h3 class="font-semibold mb-2">{{ g.titre }}</h3>
+            <div data-camembert3d="{{ forloop.counter0 }}"></div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- ================= TABLEAU DE CALCUL ================= -->
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm mb-6">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left">{% trans "Poste" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Montant" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Par km" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="bg-blue-50 font-semibold"><td class="border px-2 py-1" colspan="3">{% trans "Acquisition" %}</td></tr>
+            <tr><td class="border px-2 py-1 pl-6">{% trans "Prix d'achat" %}</td><td class="border px-2 py-1 text-right">{{ r.acquisition.prix_achat|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>
+            <tr><td class="border px-2 py-1 pl-6">{% trans "Taxe de mise en circulation" %}</td><td class="border px-2 py-1 text-right">{{ r.acquisition.taxe_mise_en_circulation|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>
+            <tr><td class="border px-2 py-1 pl-6">{% trans "Autres frais d'achat" %}</td><td class="border px-2 py-1 text-right">{{ r.acquisition.frais_achat|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>
+            {% if r.acquisition.loyers %}<tr><td class="border px-2 py-1 pl-6">{% trans "Loyers de leasing / renting échus (HTVA + TVA non déductible)" %}</td><td class="border px-2 py-1 text-right">{{ r.acquisition.loyers|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>{% endif %}
+            {% if r.acquisition.interets %}<tr><td class="border px-2 py-1 pl-6">{% trans "Intérêts échus (crédit / leasing)" %}</td><td class="border px-2 py-1 text-right">{{ r.acquisition.interets|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>{% endif %}
+            <tr class="font-semibold"><td class="border px-2 py-1">{% trans "Coût d'acquisition" %}</td><td class="border px-2 py-1 text-right">{{ r.acquisition.total|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>
+
+            <tr class="bg-yellow-50 font-semibold"><td class="border px-2 py-1" colspan="3">{% trans "Utilisation" %}</td></tr>
+            {% for cle, e in r.energie.items %}
+            <tr>
+                <td class="border px-2 py-1 pl-6">{% if e.estimation %}<a href="#carburant-estime" class="hover:underline" style="color:#1d4ed8">{{ e.label }}</a> <span class="text-gray-400 text-xs">(≈ {{ e.quantite|floatformat:"-2g" }} {{ e.unite }})</span>{% else %}{{ e.label }} <span class="text-gray-400 text-xs">({{ e.nb }} – {{ e.quantite|floatformat:"-2g" }} {{ e.unite }})</span>{% endif %}</td>
+                <td class="border px-2 py-1 text-right">{{ e.ht|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td>
+            </tr>
+            {% endfor %}
+            <tr><td class="border px-2 py-1 pl-6 font-semibold">{% trans "Énergie" %}</td><td class="border px-2 py-1 text-right font-semibold">{{ r.total_energie|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.energie is not None %}{{ r.par_km.energie|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr><td class="border px-2 py-1 pl-6">{% trans "Maintenances" %} <span class="text-gray-400 text-xs">({% trans "internes" %} {{ r.maintenances.total_internes|floatformat:"2g" }} € + {% trans "garages" %} {{ r.maintenances.total_externes|floatformat:"2g" }} €)</span></td><td class="border px-2 py-1 text-right">{{ r.maintenances.total|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.maintenances is not None %}{{ r.par_km.maintenances|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr><td class="border px-2 py-1 pl-6">{% trans "Assurance, taxes, vignettes…" %}</td><td class="border px-2 py-1 text-right">{{ r.couts_annuels.total|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.annuels is not None %}{{ r.par_km.annuels|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr class="font-semibold"><td class="border px-2 py-1">{% trans "Coûts d'utilisation" %}</td><td class="border px-2 py-1 text-right">{{ r.utilisation|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.utilisation is not None %}{{ r.par_km.utilisation|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+
+            {% if r.vente %}
+            <tr><td class="border px-2 py-1">{% trans "Frais de vente" %} <span class="text-gray-400 text-xs">({% trans "commission, annonce, nettoyage…" %})</span></td><td class="border px-2 py-1 text-right">{{ r.frais_vente|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>
+            {% endif %}
+            <tr class="bg-gray-100 font-bold"><td class="border px-2 py-1">{% if r.vente %}{% trans "Coût total (acquisition + utilisation + frais de vente)" %}{% else %}{% trans "Coût total (acquisition + utilisation)" %}{% endif %}</td><td class="border px-2 py-1 text-right">{{ r.cout_total|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.total is not None %}{{ r.par_km.total|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr class="text-green-800"><td class="border px-2 py-1">− {% if r.vente %}<a href="{% url 'voiture_vente:detail' r.vente.objet.pk %}" class="hover:underline">{% blocktrans with numero=r.vente.numero date=r.vente.date|date:"d/m/Y" %}Prix de vente {{ numero }} du {{ date }}{% endblocktrans %}</a>{% elif r.revente_auto %}{% blocktrans with d=r.revente_auto.decote_pct|floatformat:"1" %}Valeur de revente (estimation automatique, décote {{ d }} %){% endblocktrans %}{% else %}{% trans "Valeur de revente (estimation)" %}{% endif %}</td><td class="border px-2 py-1 text-right">{{ r.valeur_revente|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.revente is not None %}{{ r.par_km.revente|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr class="font-semibold"><td class="border px-2 py-1">{% trans "Coût net (après revente)" %}</td><td class="border px-2 py-1 text-right">{{ r.cout_net|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.cout_net is not None %}{{ r.par_km.cout_net|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr class="text-green-800"><td class="border px-2 py-1">− {% trans "Revenus des locations (HTVA)" %} <span class="text-gray-400 text-xs">({{ r.locations.nb }} {% trans "location(s)" %})</span></td><td class="border px-2 py-1 text-right">{{ r.locations.htva|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.revenus is not None %}{{ r.par_km.revenus|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+            <tr class="font-bold {% if r.resultat < 0 %}bg-red-50 text-red-700{% else %}bg-green-100 text-green-800{% endif %}"><td class="border px-2 py-1">{% trans "Résultat net" %}</td><td class="border px-2 py-1 text-right">{{ r.resultat|floatformat:"2g" }} €</td><td class="border px-2 py-1 text-right">{% if r.par_km.net is not None %}{{ r.par_km.net|floatformat:"3g" }} €{% else %}—{% endif %}</td></tr>
+        </tbody>
+    </table>
+    <p class="text-sm text-gray-600 mb-6">
+        {% trans "Kilomètres parcourus depuis l'achat" %} : <strong>{{ r.km|milliers }} km</strong>
+        ({% trans "km châssis" %} {{ exemplaire.kilometres_chassis|default:0 }} − {% trans "km de départ" %} {{ r.km_depart }}).
+        {% if not r.km %}<span class="text-red-700">{% trans "Coût au kilomètre indisponible : complétez le kilométrage de départ." %}</span>{% endif %}
+    </p>
+
+    {% include "voiture_exemplaire/finances/_seuil.html" %}
+
+    <!-- ================= CARBURANT NON ENCODÉ (ESTIMATION) ================= -->
+    {% with c=r.carburant_estime %}
+    <div id="carburant-estime" class="rounded p-4 mb-6 text-sm" style="background:#eff6ff;border:1px solid #bfdbfe">
+        <h2 class="text-lg font-semibold mb-2">{% trans "Carburant non encodé (estimation)" %}</h2>
+        {% if c.calculable %}
+        <table class="table-auto border-collapse text-sm mb-2 bg-white">
+            <tbody>
+                <tr><td class="border px-3 py-1">{% trans "Kilomètres entre l'achat et la création du véhicule" %}
+                        <span class="text-gray-500 text-xs">({% if c.source_km == "creation" %}{% trans "kilométrage à la création" %}{% else %}{% trans "premier kilométrage connu" %}{% endif %})</span></td>
+                    <td class="border px-3 py-1 text-right">{{ c.km_creation }} − {{ c.km_achat }} = <strong>{{ c.km|milliers }} km</strong></td></tr>
+                <tr><td class="border px-3 py-1">× {% trans "Consommation moyenne" %}
+                        <span class="text-gray-500 text-xs">({% if c.source_consommation == "saisie" %}{% trans "saisie" %}{% else %}{% trans "moyenne des pleins encodés" %}{% endif %})</span></td>
+                    <td class="border px-3 py-1 text-right">{{ c.consommation|floatformat:"2g" }} L/100 km</td></tr>
+                <tr><td class="border px-3 py-1">{% trans "Litres nécessaires" %} <span class="text-gray-500 text-xs">(km × L/100 ÷ 100)</span></td>
+                    <td class="border px-3 py-1 text-right">{{ c.litres_total|floatformat:"2g" }} L</td></tr>
+                {% if c.litres_encodes %}
+                <tr><td class="border px-3 py-1">− {% trans "Litres des pleins encodés sur cette période" %}</td>
+                    <td class="border px-3 py-1 text-right">{{ c.litres_encodes|floatformat:"2g" }} L</td></tr>
+                {% endif %}
+                <tr class="font-semibold"><td class="border px-3 py-1">= {% trans "Litres non encodés" %}</td>
+                    <td class="border px-3 py-1 text-right">{{ c.litres|floatformat:"2g" }} L</td></tr>
+                <tr><td class="border px-3 py-1">× {% trans "Prix approximatif du carburant" %}
+                        <span class="text-gray-500 text-xs">({% if c.source_prix == "saisie" %}{% trans "saisi" %}{% elif c.source_prix == "pleins" %}{% trans "prix moyen des pleins encodés" %}{% else %}{% trans "valeur par défaut" %}{% endif %})</span></td>
+                    <td class="border px-3 py-1 text-right">{{ c.prix|floatformat:"3g" }} €/L</td></tr>
+                <tr class="font-bold"><td class="border px-3 py-1">= {% trans "Coût estimé TVAC" %}</td>
+                    <td class="border px-3 py-1 text-right">{{ c.ttc|floatformat:"2g" }} €</td></tr>
+                <tr><td class="border px-3 py-1">{% trans "Coût estimé HTVA (repris dans la rentabilité)" %} <span class="text-gray-500 text-xs">({% trans "TVA" %} {{ c.taux_tva|floatformat:"-2g" }} %)</span></td>
+                    <td class="border px-3 py-1 text-right">{{ c.ht|floatformat:"2g" }} €</td></tr>
+            </tbody>
+        </table>
+        {% elif c.km_achat is None %}
+            <p style="color:#1e40af">{% trans "Complétez le kilométrage de départ (achat) pour estimer le carburant non encodé." %}</p>
+        {% elif c.consommation and not c.km %}
+            <p style="color:#1e40af">{% blocktrans with achat=c.km_achat|milliers creation=c.km_creation|milliers %}Aucun kilomètre entre l'achat ({{ achat }} km) et la création du véhicule ({{ creation }} km).{% endblocktrans %}</p>
+        {% else %}
+            <p style="color:#1e40af">{% trans "Indiquez une consommation moyenne (L/100 km) dans les données financières pour estimer le carburant non encodé." %}</p>
+        {% endif %}
+        <p class="text-xs text-gray-600 mt-2">
+            {% trans "Approximation : consommation et prix modifiables dans les données financières." %}
+            <a href="{% url 'voiture_exemplaire:finances_modifier' exemplaire.id %}" class="text-blue-700 underline">{% trans "Modifier" %}</a>
+        </p>
+    </div>
+    {% endwith %}
+
+    <!-- ================= COÛTS ANNUELS ================= -->
+    <div id="couts-annuels" class="bg-blue-50 rounded p-4 mb-6">
+        <h2 class="text-lg font-semibold mb-1">{% trans "Assurance, taxe de circulation et vignettes par année" %}</h2>
+        <p class="text-xs text-gray-600 mb-3">
+            {% trans "Depuis le" %} {{ r.couts_annuels.debut|date:"d/m/Y" }}.
+            {% trans "Sans montant saisi pour une année, l'assurance et la taxe de circulation reprennent le montant annuel par défaut, au prorata des mois de détention. Saisissez une ligne pour le remplacer." %}
+        </p>
+
+        {% for a in r.couts_annuels.annees %}
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm mb-3 bg-white">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-1 text-left w-24">{{ a.annee }}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Détail" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Montant" %}</th>
+                    <th class="border px-2 py-1 text-center w-64"></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for l in a.lignes %}
+                <tr class="{% if l.defaut %}text-gray-500 italic{% endif %}">
+                    <td class="border px-2 py-1">{{ l.libelle }}</td>
+                    <td class="border px-2 py-1">{{ l.detail|default:"" }}</td>
+                    <td class="border px-2 py-1 text-right">{{ l.montant|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1">
+                        {% if l.defaut %}
+                            <form method="post" action="{% url 'voiture_exemplaire:finances_cout_annuel' exemplaire.id %}" class="flex items-center gap-1 justify-end not-italic">
+                                {% csrf_token %}
+                                <input type="hidden" name="annee" value="{{ a.annee }}">
+                                <input type="hidden" name="type_cout" value="{{ l.type }}">
+                                <input type="number" step="0.01" min="0" name="montant" value="{{ l.montant|stringformat:'s' }}" class="border rounded px-2 py-1 w-24 text-right">
+                                <button type="submit" class="bg-blue-700 text-white px-2 py-1 rounded text-xs hover:bg-blue-400">{% trans "Fixer" %}</button>
+                            </form>
+                        {% else %}
+                            <form method="post" action="{% url 'voiture_exemplaire:finances_cout_annuel' exemplaire.id %}" class="flex items-center gap-1 justify-end">
+                                {% csrf_token %}
+                                <input type="hidden" name="cout_id" value="{{ l.objet.pk }}">
+                                <input type="hidden" name="annee" value="{{ l.objet.annee }}">
+                                <input type="hidden" name="type_cout" value="{{ l.objet.type_cout }}">
+                                <input type="hidden" name="pays" value="{{ l.objet.pays }}">
+                                <input type="hidden" name="libelle" value="{{ l.objet.libelle }}">
+                                <input type="hidden" name="date" value="{{ l.objet.date|date:'Y-m-d' }}">
+                                <input type="number" step="0.01" min="0" name="montant" value="{{ l.objet.montant|stringformat:'s' }}" class="border rounded px-2 py-1 w-24 text-right">
+                                <button type="submit" class="bg-blue-700 text-white px-2 py-1 rounded text-xs hover:bg-blue-400">{% trans "Modifier" %}</button>
+                                <button type="submit" name="action" value="supprimer" class="bg-red-700 text-white px-2 py-1 rounded text-xs hover:bg-red-400">{% trans "Supprimer" %}</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4" class="border px-2 py-1 text-gray-400">—</td></tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="font-semibold"><td class="border px-2 py-1" colspan="2">{% trans "Total" %} {{ a.annee }}</td><td class="border px-2 py-1 text-right">{{ a.total|floatformat:"2g" }} €</td><td class="border px-2 py-1"></td></tr>
+            </tfoot>
+        </table>
+        {% endfor %}
+
+        <!-- Ajouter un coût (vignette Allemagne, contrôle technique…) -->
+        <form method="post" action="{% url 'voiture_exemplaire:finances_cout_annuel' exemplaire.id %}" class="bg-white rounded p-3 border flex flex-wrap items-end gap-2 text-sm">
+            {% csrf_token %}
+            <div><label class="block text-xs text-gray-600">{{ form_cout.annee.label }}</label>{{ form_cout.annee }}</div>
+            <div><label class="block text-xs text-gray-600">{{ form_cout.type_cout.label }}</label>{{ form_cout.type_cout }}</div>
+            <div><label class="block text-xs text-gray-600">{{ form_cout.pays.label }}</label>{{ form_cout.pays }}</div>
+            <div class="flex-1 min-w-[10rem]"><label class="block text-xs text-gray-600">{{ form_cout.libelle.label }}</label>{{ form_cout.libelle }}</div>
+            <div><label class="block text-xs text-gray-600">{{ form_cout.montant.label }}</label>{{ form_cout.montant }}</div>
+            <div><label class="block text-xs text-gray-600">{{ form_cout.date.label }}</label>{{ form_cout.date }}</div>
+            <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Ajouter" %}</button>
+        </form>
+        {% if police %}
+        <p class="text-xs text-gray-600 mt-2">
+            {% trans "Police d'assurance active" %} : {{ police.numero_contrat }}
+            {% if police.prime_annuelle is not None %}— {% trans "prime annuelle" %} {{ police.prime_annuelle|floatformat:"2g" }} €{% endif %}
+        </p>
+        {% endif %}
+    </div>
+
+    <!-- ================= MAINTENANCES ================= -->
+    <div id="maintenances" class="bg-yellow-50 rounded p-4 mb-6">
+        <h2 class="text-lg font-semibold mb-1">{% trans "Maintenances" %} – {{ r.maintenances.total|floatformat:"2g" }} €</h2>
+        <p class="text-xs text-gray-600 mb-2">{% trans "Entretien interne au coût de revient HTVA (pièces au prix d'achat + main-d'œuvre) et factures des garages externes HTVA." %}</p>
+        {% if page_mt.object_list %}
+        <div class="overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm bg-white">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-1 text-left">{% trans "Date" %}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Pièce" %}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Origine" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Pièces HTVA" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Main-d'œuvre HTVA" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Total" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for l in page_mt.object_list %}
+                <tr>
+                    <td class="border px-2 py-1 whitespace-nowrap">{{ l.date|date:"d/m/Y" }}</td>
+                    <td class="border px-2 py-1">
+                        {% if l.facture %}<a href="{% url 'facture:detail' l.facture.pk %}" class="text-blue-700 hover:underline">{{ l.piece }}</a>
+                        {% else %}{{ l.piece }}{% if l.type %} <span class="text-gray-400 text-xs">({{ l.type }})</span>{% endif %}{% endif %}
+                    </td>
+                    <td class="border px-2 py-1">
+                        {% if l.origine == "facture" %}{% trans "Entretien interne" %}
+                        {% elif l.origine == "atelier" %}{% trans "Maintenance interne" %} <span class="text-gray-400 text-xs">({% trans "non facturée" %})</span>
+                        {% elif l.origine == "carrosserie" %}{% trans "Carrosserie externe" %} – {{ l.garage }}{% if l.assurance %} <span class="text-gray-400 text-xs">({% trans "reste à charge après assurance" %})</span>{% endif %}
+                        {% else %}{{ l.garage|default:_("Garage externe") }}{% endif %}
+                    </td>
+                    <td class="border px-2 py-1 text-right whitespace-nowrap">{{ l.pieces|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right whitespace-nowrap">{{ l.main_oeuvre|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right font-semibold whitespace-nowrap">{{ l.total|floatformat:"2g" }} €</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+
+        <!-- Navigation -->
+        {% if page_mt.paginator.num_pages > 1 %}
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3 text-sm">
+            <span class="text-gray-600">
+                {% blocktrans with debut=page_mt.start_index fin=page_mt.end_index total=page_mt.paginator.count %}{{ debut }} à {{ fin }} sur {{ total }} maintenances{% endblocktrans %}
+            </span>
+            <nav class="flex flex-wrap items-center gap-1">
+                {% if page_mt.has_previous %}
+                    <a href="?page_mt=1#maintenances" class="px-2 py-1 rounded border bg-white hover:bg-blue-50">«</a>
+                    <a href="?page_mt={{ page_mt.previous_page_number }}#maintenances" class="px-2 py-1 rounded border bg-white hover:bg-blue-50">‹ {% trans "Précédent" %}</a>
+                {% endif %}
+                {% for n in page_mt.paginator.page_range %}
+                    {% if n == page_mt.number %}
+                        <span class="px-3 py-1 rounded border border-blue-600 bg-blue-600 text-white font-semibold">{{ n }}</span>
+                    {% elif n >= page_mt.number|add:"-2" and n <= page_mt.number|add:"2" %}
+                        <a href="?page_mt={{ n }}#maintenances" class="px-3 py-1 rounded border bg-white hover:bg-blue-50">{{ n }}</a>
+                    {% endif %}
+                {% endfor %}
+                {% if page_mt.has_next %}
+                    <a href="?page_mt={{ page_mt.next_page_number }}#maintenances" class="px-2 py-1 rounded border bg-white hover:bg-blue-50">{% trans "Suivant" %} ›</a>
+                    <a href="?page_mt={{ page_mt.paginator.num_pages }}#maintenances" class="px-2 py-1 rounded border bg-white hover:bg-blue-50">»</a>
+                {% endif %}
+            </nav>
+        </div>
+        {% endif %}
+
+        <!-- Totaux des maintenances (toutes les pages) -->
+        <div class="mt-4 grid grid-cols-2 md:grid-cols-5 gap-2 text-center text-sm">
+            <div class="bg-white rounded border p-2">
+                <span class="block text-xs text-gray-500">{% trans "Entretien interne" %}</span>
+                <span class="block font-bold">{{ r.maintenances.total_factures_internes|floatformat:"2g" }} €</span>
+            </div>
+            <div class="bg-white rounded border p-2">
+                <span class="block text-xs text-gray-500">{% trans "Maintenance interne" %} ({% trans "non facturée" %})</span>
+                <span class="block font-bold">{{ r.maintenances.total_atelier|floatformat:"2g" }} €</span>
+            </div>
+            <div class="bg-white rounded border p-2">
+                <span class="block text-xs text-gray-500">{% trans "Garages externes" %}</span>
+                <span class="block font-bold">{{ r.maintenances.total_externes|floatformat:"2g" }} €</span>
+            </div>
+            <div class="bg-white rounded border p-2">
+                <span class="block text-xs text-gray-500">{% trans "Pièces HTVA" %} / {% trans "Main-d'œuvre HTVA" %}</span>
+                <span class="block font-bold">{{ r.maintenances.total_pieces|floatformat:"2g" }} € / {{ r.maintenances.total_main_oeuvre|floatformat:"2g" }} €</span>
+            </div>
+            <div class="bg-yellow-200 rounded border border-yellow-400 p-2 col-span-2 md:col-span-1">
+                <span class="block text-xs text-gray-700">{% trans "Total maintenances HTVA" %} ({{ r.maintenances.nb }})</span>
+                <span class="block text-lg font-bold">{{ r.maintenances.total|floatformat:"2g" }} €</span>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-sm text-gray-500">{% trans "Aucune maintenance chiffrée pour ce véhicule." %}</p>
+        {% endif %}
+    </div>
+
+    <!-- ================= LOCATIONS ================= -->
+    <div class="bg-green-50 rounded p-4 mb-6">
+        <h2 class="text-lg font-semibold mb-2">{% trans "Locations" %} – {{ r.locations.htva|floatformat:"2g" }} € {% trans "HTVA" %}</h2>
+        {% if r.locations.liste %}
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm bg-white">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-2 py-1 text-left">{% trans "Date" %}</th>
+                    <th class="border px-2 py-1 text-left">{% trans "Circuit / route" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "Kilométrage" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "HTVA" %}</th>
+                    <th class="border px-2 py-1 text-right">{% trans "TVAC" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for l in r.locations.liste %}
+                <tr>
+                    <td class="border px-2 py-1">{{ l.date_debut|date:"d/m/Y" }}</td>
+                    <td class="border px-2 py-1">{{ l.lieu|default:"—" }}</td>
+                    <td class="border px-2 py-1 text-right">{{ l.kilometrage|default:"—" }}</td>
+                    <td class="border px-2 py-1 text-right">{{ l.prix_htva|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-right">{{ l.prix_tvac|floatformat:"2g" }} €</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-sm text-gray-500">{% trans "Aucune location pour ce véhicule." %}</p>
+        {% endif %}
+    </div>
+    {% endwith %}
+
+    <div class="flex flex-wrap gap-3">
+        <a href="{% url 'voiture_exemplaire:finances_modifier' exemplaire_id=exemplaire.id %}"
+           class="flex-1 bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold text-center">
+            {% if manquants %}{% trans "Compléter" %}{% else %}{% trans "Modifier" %}{% endif %}
+        </a>
+        <a href="{% url 'voiture_exemplaire:finances_supprimer' exemplaire_id=exemplaire.id %}"
+           class="flex-1 bg-red-700 text-white px-5 py-4 rounded hover:bg-red-400 font-semibold text-center">
+            {% trans "Supprimer" %}
+        </a>
+        <a href="{% url 'voiture_exemplaire:finances_liste' %}"
+           class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+            {% trans "Retour" %}
+        </a>
+    </div>
+</div>
+{{ graphiques_json|json_script:"finances-graphiques" }}
+<script src="{% static 'js/camembert3d.js' %}?v=4"></script>
+<script>
+(function () {
+    var graphiques = JSON.parse(document.getElementById("finances-graphiques").textContent);
+    document.querySelectorAll("[data-camembert3d]").forEach(function (el) {
+        var g = graphiques[parseInt(el.dataset.camembert3d, 10)];
+        if (g) Camembert3D.dessiner(el, g.parts, {couleurs: ["#2563eb", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b", "#0f766e", "#1e3a8a"], titre: g.titre, vide: "{% trans 'Aucune donnée' as v %}{{ v|escapejs }}"});
+    });
+})();
+</script>
+{% if amortissement_graphique %}
+{{ amortissement_graphique|json_script:"amortissement-graphique" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+    var g = JSON.parse(document.getElementById("amortissement-graphique").textContent);
+    var el = document.getElementById("graphique-amortissement");
+    if (!el || typeof Chart === "undefined") return;
+    var euro = function (v) { return v == null ? "" : v.toLocaleString("fr-BE", {maximumFractionDigits: 0}) + " €"; };
+    var ds = [
+        {type: "line", label: g.textes.vnc, data: g.vnc, borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,.12)",
+         fill: true, tension: 0.15, pointRadius: 3, spanGaps: true, yAxisID: "y", order: 1},
+        {type: "bar", label: g.textes.dotation, data: g.dotations, backgroundColor: "rgba(234,88,12,.55)", yAxisID: "y", order: 3},
+        {type: "line", label: g.textes.residuel, data: g.residuel, borderColor: "#6b7280", borderDash: [6, 4],
+         pointRadius: 0, fill: false, yAxisID: "y", order: 2}
+    ];
+    if (g.revente.some(function (v) { return v != null; })) {
+        ds.push({type: "line", label: g.textes.revente, data: g.revente, borderColor: "#059669", backgroundColor: "#059669",
+                 showLine: false, pointRadius: 7, pointStyle: "rectRot", yAxisID: "y", order: 0});
+    }
+    new Chart(el, {
+        data: {labels: g.labels, datasets: ds},
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: {mode: "index", intersect: false},
+            plugins: {tooltip: {callbacks: {label: function (c) { return c.raw == null ? null : c.dataset.label + " : " + euro(c.raw); }}}},
+            scales: {y: {beginAtZero: true, ticks: {callback: function (v) { return euro(v); }}}}
+        }
+    });
+})();
+</script>
+{% endif %}
+{% include "core/_mention_indicative.html" %}
+{% endblock %}

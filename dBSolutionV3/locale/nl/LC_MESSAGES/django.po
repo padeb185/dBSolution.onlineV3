@@ -114893,3 +114893,455 @@ msgstr "Dashboard „{nom}”: aantal fiches en snelle toegang."
 
 #~ msgid "sur"
 #~ msgstr "op"
+
+# Simulateur d'achat d'un véhicule (espace Direction)
+
+#: core/simulateur_achat.py
+msgid "économique"
+msgstr "budget"
+
+#: core/simulateur_achat.py
+msgid "généraliste"
+msgstr "volumemerk"
+
+#: core/simulateur_achat.py
+msgid "premium"
+msgstr "premium"
+
+#: core/simulateur_achat.py
+msgid "sport"
+msgstr "sport"
+
+#: core/simulateur_achat.py
+msgid "exception"
+msgstr "exclusief"
+
+#: core/simulateur_achat.py
+msgid "moyenne (marque non classée)"
+msgstr "gemiddeld (merk niet ingedeeld)"
+
+#: core/simulateur_achat.py
+msgid "Dévaluation (prix d'achat − valeur de revente)"
+msgstr "Waardeverlies (aankoopprijs − restwaarde)"
+
+#: core/forms_simulateur_achat.py
+msgid "Autre pays (sans calcul des taxes)"
+msgstr "Ander land (zonder belastingberekening)"
+
+#: core/forms_simulateur_achat.py
+msgid "Âge du véhicule à l'achat (années)"
+msgstr "Leeftijd van het voertuig bij aankoop (jaren)"
+
+#: core/forms_simulateur_achat.py
+msgid "CO2 (g/km, WLTP)"
+msgstr "CO2 (g/km, WLTP)"
+
+#: core/forms_simulateur_achat.py
+msgid "Puissance (kW)"
+msgstr "Vermogen (kW)"
+
+#: core/forms_simulateur_achat.py
+msgid "Masse en ordre de marche (kg)"
+msgstr "Massa rijklaar (kg)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée de détention (années)"
+msgstr "Bezitsduur (jaren)"
+
+#: core/forms_simulateur_achat.py
+msgid "Consommation (L ou kWh / 100 km)"
+msgstr "Verbruik (L of kWh / 100 km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Prix de l'énergie (par L ou kWh)"
+msgstr "Energieprijs (per L of kWh)"
+
+#: core/forms_simulateur_achat.py
+msgid "Assurance par an"
+msgstr "Verzekering per jaar"
+
+#: core/forms_simulateur_achat.py
+msgid "Intervalle d'entretien (km)"
+msgstr "Onderhoudsinterval (km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée du prêt (mois)"
+msgstr "Looptijd van de lening (maanden)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée d'amortissement comptable (années)"
+msgstr "Boekhoudkundige afschrijvingsduur (jaren)"
+
+#: core/forms_simulateur_achat.py
+msgid "Valeur de revente imposée"
+msgstr "Opgelegde restwaarde"
+
+#: core/forms_simulateur_achat.py
+msgid "Entretien par an imposé"
+msgstr "Opgelegd onderhoud per jaar"
+
+#: core/forms_simulateur_achat.py
+msgid "Chevaux fiscaux (France)"
+msgstr "Fiscale pk (Frankrijk)"
+
+#: core/forms_simulateur_achat.py
+msgid "Financement et amortissement"
+msgstr "Financiering en afschrijving"
+
+#: core/forms_simulateur_achat.py
+msgid "Fixe le coefficient de décote et le coefficient de prix d'entretien."
+msgstr "Bepaalt de waardeverliescoëfficiënt en de prijscoëfficiënt voor het onderhoud."
+
+#: core/forms_simulateur_achat.py
+msgid "Montant réellement à la charge de la société (HTVA si la TVA est récupérée)."
+msgstr "Bedrag dat werkelijk ten laste van de onderneming is (excl. btw als de btw wordt teruggevorderd)."
+
+#: core/forms_simulateur_achat.py
+msgid "0 pour un véhicule neuf."
+msgstr "0 voor een nieuw voertuig."
+
+#: core/forms_simulateur_achat.py
+msgid "Petit entretien ; le gros entretien revient un intervalle sur deux."
+msgstr "Klein onderhoud; het groot onderhoud komt om het andere interval."
+
+#: core/forms_simulateur_achat.py
+msgid "Moteur à courroie de distribution"
+msgstr "Motor met distributieriem"
+
+#: core/forms_simulateur_achat.py
+msgid "0 : achat comptant."
+msgstr "0: contante aankoop."
+
+#: core/forms_simulateur_achat.py
+msgid "Amortissement linéaire."
+msgstr "Lineaire afschrijving."
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : valeur estimée (âge, kilométrage, coefficient de la marque)."
+msgstr "Leeg: geschatte waarde (leeftijd, kilometerstand, merkcoëfficiënt)."
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : entretien et freins estimés (coefficient de la marque)."
+msgstr "Leeg: onderhoud en remmen geschat (merkcoëfficiënt)."
+
+#: core/forms_simulateur_achat.py
+msgid "Région (Belgique, France)"
+msgstr "Gewest / regio (België, Frankrijk)"
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : calculés d'après le CO2 et les kW."
+msgstr "Leeg: berekend op basis van CO2 en kW."
+
+#: core/forms_simulateur_achat.py
+msgid "Wallonie"
+msgstr "Wallonië"
+
+#: core/forms_simulateur_achat.py
+msgid "Bruxelles"
+msgstr "Brussel"
+
+#: core/forms_simulateur_achat.py
+msgid "Flandre"
+msgstr "Vlaanderen"
+
+#: dBSolutionV3/aide.py
+msgid "Simulateur d'achat d'un véhicule pour la société : taxes et immatriculation, prêt, amortissement comptable, entretien et freins, dévaluation et valeur de revente espérée, coût au kilomètre."
+msgstr "Aankoopsimulator voor een voertuig van de onderneming: belastingen en inschrijving, lening, boekhoudkundige afschrijving, onderhoud en remmen, waardeverlies en verwachte restwaarde, kostprijs per kilometer."
+
+#: dBSolutionV3/aide.py
+msgid "Saisissez la marque (elle fixe le coefficient de décote et le coefficient de prix d'entretien), l'énergie, le prix et l'utilisation prévue."
+msgstr "Vul het merk in (het bepaalt de waardeverliescoëfficiënt en de prijscoëfficiënt voor het onderhoud), de energie, de prijs en het geplande gebruik."
+
+#: dBSolutionV3/aide.py
+msgid "Cliquez sur « Calculer » : la synthèse donne le coût net par mois et au kilomètre, puis le détail poste par poste."
+msgstr "Klik op “Berekenen”: de samenvatting geeft de nettokost per maand en per kilometer, daarna het detail per post."
+
+#: dBSolutionV3/aide.py
+msgid "Vous connaissez la valeur de revente ou le budget d'entretien ? Saisissez-les : ils remplacent les estimations."
+msgstr "Kent u de restwaarde of het onderhoudsbudget? Vul ze in: ze vervangen de schattingen."
+
+#: core/templates/core/simulateur_achat.html
+msgid "Simulateur d'achat d'un véhicule"
+msgstr "Aankoopsimulator voor een voertuig"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Hypothèses"
+msgstr "Hypothesen"
+
+#: core/templates/core/simulateur_achat.html
+msgid "À payer à l'achat"
+msgstr "Te betalen bij aankoop"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Mensualité du prêt"
+msgstr "Maandelijkse aflossing van de lening"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Budget mensuel"
+msgstr "Maandbudget"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Valeur de revente espérée"
+msgstr "Verwachte restwaarde"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Dévaluation et valeur de revente espérée"
+msgstr "Waardeverlies en verwachte restwaarde"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Marque absente de l'étude de décote : coefficient 1 (moyenne du marché)."
+msgstr "Merk niet opgenomen in de waardeverliesstudie: coëfficiënt 1 (marktgemiddelde)."
+
+#: core/templates/core/simulateur_achat.html
+msgid "Fin d'année"
+msgstr "Einde van het jaar"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Perte de l'année"
+msgstr "Verlies van het jaar"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Décote cumulée"
+msgstr "Gecumuleerd waardeverlies"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Entretien et freins"
+msgstr "Onderhoud en remmen"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Tous les (km)"
+msgstr "Om de (km)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Coût unitaire"
+msgstr "Eenheidskost"
+
+#: core/templates/core/simulateur_achat.html
+msgid "dont freins (disques et plaquettes)"
+msgstr "waarvan remmen (schijven en blokken)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Montant imposé retenu dans le coût (par an)"
+msgstr "Opgelegd bedrag dat in de kost is opgenomen (per jaar)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Valeur de marché estimée"
+msgstr "Geschatte marktwaarde"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Plus ou moins-value si revente"
+msgstr "Meer- of minderwaarde bij verkoop"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxes, immatriculation et prêt"
+msgstr "Belastingen, inschrijving en lening"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxes et immatriculation à l'achat"
+msgstr "Belastingen en inschrijving bij aankoop"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxe de circulation annuelle"
+msgstr "Jaarlijkse verkeersbelasting"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Carburant / énergie par an"
+msgstr "Brandstof / energie per jaar"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Prêt"
+msgstr "Lening"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Total remboursé"
+msgstr "Totaal terugbetaald"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Dévaluation : courbe de décote par âge et par énergie, coefficient de la marque et correction kilométrique (étude de marché sur des annonces de véhicules de 1 à 10 ans). Entretien et freins : prix indicatifs d'un véhicule moyen multipliés par le coefficient de gamme de la marque, véhicule supposé entretenu aux échéances. Estimations : état, options, finition et marché local ne sont pas pris en compte."
+msgstr "Waardeverlies: waardeverliescurve per leeftijd en per energie, merkcoëfficiënt en kilometercorrectie (marktstudie van advertenties voor voertuigen van 1 tot 10 jaar). Onderhoud en remmen: richtprijzen van een gemiddeld voertuig vermenigvuldigd met de segmentcoëfficiënt van het merk; het voertuig wordt verondersteld op tijd onderhouden te zijn. Schattingen: staat, opties, uitvoering en lokale markt worden niet in aanmerking genomen."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Sur %(a)s ans et %(km)s km."
+msgstr "Over %(a)s jaar en %(km)s km."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Coefficient de décote de la marque %(m)s : %(c)s (1 = moyenne du marché ; moins de 1 = décote plus lente)."
+msgstr "Waardeverliescoëfficiënt van het merk %(m)s: %(c)s (1 = marktgemiddelde; minder dan 1 = trager waardeverlies)."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Kilométrage de référence : %(k)s km par an."
+msgstr "Referentiekilometerstand: %(k)s km per jaar."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Gamme de la marque : %(g)s, coefficient de prix %(c)s. De %(a)s à %(b)s km."
+msgstr "Segment van het merk: %(g)s, prijscoëfficiënt %(c)s. Van %(a)s tot %(b)s km."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Linéaire sur %(d)s ans (%(t)s %% par an) : %(m)s par an."
+msgstr "Lineair over %(d)s jaar (%(t)s %% per jaar): %(m)s per jaar."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Mensualité (%(n)s mois à %(t)s %%)"
+msgstr "Maandelijkse aflossing (%(n)s maanden aan %(t)s %%)"
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Capital restant dû après %(n)s mois"
+msgstr "Resterend kapitaal na %(n)s maanden"
+
+#: theme/templates/dashboard.html
+msgid "Simulateur d'achat"
+msgstr "Aankoopsimulator"
+
+#: theme/templates/dashboard.html
+msgid "Amortissement, coût au kilomètre, entretien et freins, dévaluation et valeur de revente"
+msgstr "Afschrijving, kostprijs per kilometer, onderhoud en remmen, waardeverlies en restwaarde"
+
+#: core/forms_simulateur_achat.py
+msgid "Autre marque (coefficients moyens)"
+msgstr "Ander merk (gemiddelde coëfficiënten)"
+
+#: core/forms_simulateur_achat.py
+msgid "Freins avant : disques et plaquettes tous les (km)"
+msgstr "Remmen voor: schijven en blokken om de (km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Freins arrière : disques et plaquettes tous les (km)"
+msgstr "Remmen achter: schijven en blokken om de (km)"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Masse en ordre de marche de la variante ; sert au calcul des taxes (simulateur d'achat)."
+msgstr "Massa rijklaar van de variant; dient voor de berekening van de belastingen (aankoopsimulator)."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids"
+msgstr "Gewicht"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Reprend le poids de la variante, et le moteur s'il est unique."
+msgstr "Neemt het gewicht van de variant over, en de motor als er maar één is."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids de la variante choisie ; sert au calcul des taxes."
+msgstr "Gewicht van de gekozen variant; dient voor de berekening van de belastingen."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids repris du référentiel :"
+msgstr "Gewicht overgenomen uit de referentiegegevens:"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids non renseigné pour cette variante : saisissez la masse."
+msgstr "Gewicht niet ingevuld voor deze variant: vul de massa in."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Moteur :"
+msgstr "Motor:"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Plusieurs moteurs pour cette variante : complétez énergie, puissance et cylindrée."
+msgstr "Meerdere motoren voor deze variant: vul energie, vermogen en cilinderinhoud aan."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Taux de CO2 de la variante ; sert au calcul des taxes (simulateur d'achat)."
+msgstr "CO2-uitstoot van de variant; dient voor de berekening van de belastingen (aankoopsimulator)."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Taux de CO2 de la variante choisie ; sert au calcul des taxes."
+msgstr "CO2-uitstoot van de gekozen variant; dient voor de berekening van de belastingen."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Reprend le poids et le taux de CO2 de la variante, et le moteur s'il est unique."
+msgstr "Neemt het gewicht en de CO2-uitstoot van de variant over, en de motor als er maar één is."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2 repris du référentiel :"
+msgstr "CO2 overgenomen uit de referentiegegevens:"
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2 non renseigné pour cette variante : saisissez le taux."
+msgstr "CO2 niet ingevuld voor deze variant: vul de waarde in."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2"
+msgstr "CO2"
+
+#: core/simulateur_achat (pays)
+msgid "Taxes et immatriculation (montant saisi)"
+msgstr "Belastingen en inschrijving (ingevuld bedrag)"
+
+#: core/simulateur_achat (pays)
+msgid "Taxes calculées pour la Belgique, la France, le Luxembourg, les Pays-Bas et l'Allemagne ; pour les autres pays, saisissez les montants ci-dessous."
+msgstr "Belastingen worden berekend voor België, Frankrijk, Luxemburg, Nederland en Duitsland; vul voor andere landen de bedragen hieronder in."
+
+#: core/simulateur_achat (pays)
+msgid "Taxes et immatriculation à l'achat imposées"
+msgstr "Opgelegde belastingen en inschrijving bij aankoop"
+
+#: core/simulateur_achat (pays)
+msgid "Vide : montant calculé quand le pays a un barème."
+msgstr "Leeg: berekend bedrag wanneer het land een barema heeft."
+
+#: core/simulateur_achat (pays)
+msgid "Taxe annuelle imposée"
+msgstr "Opgelegde jaarlijkse belasting"
+
+#: core/simulateur_achat (pays)
+msgid "Ce pays n'a pas de barème dans le simulateur : les taxes d'achat et la taxe annuelle ne sont pas comptées. Saisissez-les dans « Taxes et immatriculation » pour les inclure dans le coût."
+msgstr "Dit land heeft geen barema in de simulator: de aankoopbelastingen en de jaarlijkse belasting worden niet meegeteld. Vul ze in onder “Belastingen en inschrijving” om ze in de kost op te nemen."
+
+#: carburant historique
+msgid "Pour estimer le carburant non encodé. Vide : moyenne des prix mensuels historiques du pays et du carburant entre l'achat et la création du véhicule, sinon prix moyen des pleins encodés, sinon 1,850 €/L."
+msgstr "Om de niet-ingevoerde brandstof te schatten. Leeg: gemiddelde van de historische maandprijzen voor het land en de brandstof tussen de aankoop en het aanmaken van het voertuig, anders gemiddelde prijs van de ingevoerde tankbeurten, anders € 1,850/L."
+
+#: carburant historique
+msgid "moyenne des prix mensuels historiques"
+msgstr "gemiddelde van de historische maandprijzen"
+
+#: carburant historique
+msgid "Prix historiques du carburant"
+msgstr "Historische brandstofprijzen"
+
+#: carburant historique
+#, python-format
+msgid "Moyenne des prix mensuels à la pompe de %(debut)s à %(fin)s : %(mois)s mois (%(annees)s ans), soit %(prix)s €/L TVAC."
+msgstr "Gemiddelde van de maandelijkse pompprijzen van %(debut)s tot %(fin)s: %(mois)s maanden (%(annees)s jaar), dus %(prix)s €/L incl. btw."
+
+#: carburant historique
+#, python-format
+msgid "Mois le moins cher : %(mini)s €/L ; le plus cher : %(maxi)s €/L."
+msgstr "Goedkoopste maand: %(mini)s €/L; duurste: %(maxi)s €/L."
+
+#: carburant historique
+msgid "Mois comptés"
+msgstr "Getelde maanden"
+
+#: carburant historique
+msgid "Prix moyen (€/L TVAC)"
+msgstr "Gemiddelde prijs (€/L incl. btw)"
+
+#: carburant historique
+#, python-format
+msgid "Période couverte en partie : %(mois)s mois avec relevé sur %(periode)s (les relevés commencent en janvier 2005)."
+msgstr "Periode slechts gedeeltelijk gedekt: %(mois)s maanden met gegevens op %(periode)s (de gegevens beginnen in januari 2005)."
+
+#: carburant historique
+msgid "Un prix saisi dans les données financières remplace cette moyenne. Videz le champ pour l'utiliser."
+msgstr "Een prijs die in de financiële gegevens is ingevoerd, vervangt dit gemiddelde. Maak het veld leeg om het te gebruiken."
+
+#: carburant historique
+msgid "Source : Commission européenne, Bulletin pétrolier hebdomadaire (prix à la pompe taxes comprises, moyenne par mois). Valeurs indicatives."
+msgstr "Bron: Europese Commissie, Wekelijks oliebulletin (pompprijzen inclusief belastingen, maandgemiddelde). Indicatieve waarden."
+
+#: carburant historique
+msgid "Indiquez la date d'achat dans les données financières pour utiliser les prix historiques du carburant."
+msgstr "Vul de aankoopdatum in de financiële gegevens in om de historische brandstofprijzen te gebruiken."
+
+#: carburant historique
+msgid "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)."
+msgstr "Historische brandstofprijzen zijn niet beschikbaar voor dit land (alleen gegevens van de Europese Unie)."

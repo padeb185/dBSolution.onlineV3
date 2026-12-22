@@ -532,3 +532,548 @@ _src("Rover", [Cible("600", "RH")], "https://rimmerbros.com/ItemList--Rover-600-
 _src("Rover", [Cible("200", "R8"), Cible("400", "R8")], "https://rimmerbros.com/ItemList--Rover-200-400-to-95-Paint--m-2044",
      "liste de vendeur de retouche « Rover 200/400 jusqu'à 1995 » (incomplète, sans années)",
      "British Racing Green|HNA|metallisee;White Gold 2|GMN|metallisee;Tahiti Blue|JRJ|nacree;Polynesian Blue|UMG|metallisee;Ocean Blue|JRN|nacree;Flame Red|COF|unie")
+
+# --- 1981-1990, lot 1 : entrées génériques (flotte, peinture à la demande), mêmes conventions que 1950-1980 ; aucune livrée de course (retirées à la demande) ---
+_FLOTTE80 = "Véhicule utilitaire, industriel ou militaire livré dans la teinte demandée par le client ou l'administration (pas de palette fixe publiée)"
+_LUXE80 = "Voiture de très petite série ou de préparateur peinte à la demande du client (pas de palette fixe retrouvée)"
+for _f in [
+    ("AM General", "HMMWV", "M998", "1", 1984), ("Barkas", "B 1000", "B 1000-1", "1", 1989), ("Citroën", "C25", "280", "1", 1981), ("Fiat", "Ducato", "280", "1", 1981),
+    ("Freightliner", "FLD", "FLD", "1", 1989), ("Heuliez", "GX 107", "GX 107", "1", 1984), ("IFA", "L60", "L60", "1", 1987),
+    ("International", "9000 Series", "9000", "1", 1988), ("Jonckheere", "Monaco", "Monaco", "1", 1990), ("Kenworth", "C500", "C500", "1", 1987),
+    ("Kenworth", "T600", "T600", "1", 1985), ("LAG", "Galaxy", "Galaxy", "1", 1982), ("LAG", "Panoramic", "Panoramic", "1", 1983), ("MAN", "F90", "", "", 1986),
+    ("Mercedes-Benz", "MB 100", "MB 100", "1", 1988), ("Mitsubishi", "L300", "P10-P20", "1", 1986), ("Oshkosh", "HEMTT", "HEMTT", "1", 1982),
+    ("Peterbilt", "379", "379", "1", 1987), ("Peugeot", "J5", "280", "1", 1981), ("Peugeot", "J9", "J9", "1", 1981), ("Renault", "Trafic", "T1", "2", 1989),
+    ("Renault Trucks", "Magnum", "", "", 1990), ("Scania", "Série 3", "Série 3", "1", 1988), ("Talbot", "Express", "Express", "1", 1982),
+    ("Tatra", "Tatra T815", "T815", "1", 1983), ("Van Hool", "A330", "A330", "1", 1987), ("Van Hool", "Alizée", "Alizée", "1", 1981),
+    ("Van Hool", "Astron", "Astron", "1", 1986)]:
+    COULEURS.append(Couleur(_f[0], "", "Couleur de flotte à la demande", "autre", "speciale", [Cible(_f[1], _f[2], _f[3]) if _f[2] else Cible(_f[1], "")], _FLOTTE80,
+                            annees=(_f[4], _f[4]),
+                            remarques="Entrée générique : camions, bus, utilitaires et véhicules militaires sont peints à la teinte de flotte du client ; "
+                                      "les teintes de catalogue, quand elles existent, sont ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _l in [
+    ("Excalibur", "Series V", "Series V", "1", 1985), ("Zimmer", "Quicksilver", "Quicksilver", "1", 1984), ("Isdera", "Imperator 108i", "Imperator", "1", 1984),
+    ("Isdera", "Spyder 033", "Spyder", "1", 1983), ("Gemballa", "Avalanche", "930", "1", 1985), ("Ruf", "BTR", "930", "1", 1983), ("Ruf", "CTR", "CTR Yellowbird", "1", 1987),
+    ("Vector", "W8", "W8", "1", 1989), ("Bristol", "Britannia", "603", "2", 1982), ("Avanti", "Avanti II", "Avanti II", "2", 1983),
+    ("Avanti", "Avanti Convertible", "Convertible", "1", 1985), ("Apal", "Speedster 356", "Speedster 356", "1", 1981)]:
+    COULEURS.append(Couleur(_l[0], "", "Peinture à la demande", "autre", "speciale", [Cible(_l[1], _l[2], _l[3])], _LUXE80, annees=(_l[4], _l[4]),
+                            remarques="Entrée générique : voiture de très petite série ou de préparateur dont la teinte était choisie par le client ; "
+                                      "aucune palette constructeur retrouvée, les teintes d'usine documentées seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+
+# --- 1981-1990, lot 2 : Mini Mk6-7 (1984-2000), section « Austin Rover and Rover Group (1980-2000) » du guide classiccarhub.co.uk — blancs et rouges lus ---
+_MINI_U = "https://classiccarhub.co.uk/?p=1164"
+for _n, _c, _a, _b, _t2, _f in [
+        ("Ermine White (Leyland White)", "NME / BLVC 243", 1984, 1984, "blanc", "unie"), ("Arum White", "NMF / BLVC 449", 1984, 1987, "blanc", "unie"),
+        ("Diamond White", "NMN / BLVC 655", 1985, 1996, "blanc", "unie"), ("White Diamond 2", "NAL / BLVC 1218", 1990, 1999, "blanc", "unie"),
+        ("Old English White", "NNX / BLVC 1205", 1998, 2000, "creme", "unie"), ("Cinnabar Red", "CMT / BLVC 399", 1984, 1984, "rouge", "unie"),
+        ("Oporto", "CMP / BLVC 425", 1984, 1985, "rouge_fonce", "non_precisee"), ("Volcano Metallic", "EAC / BLVC 1230", 1998, 1998, "orange", "metallisee")]:
+    COULEURS.append(Couleur("Mini", _c, _n, _t2, _f, [Cible("Mini", "ADO15", "Mk6-7")], _MINI_U, annees=(_a, _b),
+                            remarques="Teinte de la section « Austin Rover and Rover Group (1980-2000) » du guide Mini de classiccarhub.co.uk (codes à trois lettres et BLVC ; "
+                                      "années de la source, bornées à la phase) ; seule une partie de la section a été lue (blancs et rouges) : liste partielle.",
+                            a_verifier=[_VERIF, "liste partielle"]))
+
+# --- 1981-1990, lot 3 : Land Rover Ninety / One Ten, teintes des brochures LR335 (1984) et LR335E recopiées par des membres du forum defender2.net ---
+_LR90_U = "https://www.defender2.net/forum/post733197.html"
+for _n, _t2, _a, _b, _r in [
+        ("Stratos Blue", "bleu", 1984, 1990, "brochures LR335 (1984) et LR335E"), ("Trident Green", "vert", 1984, 1990, "brochures LR335 (1984) et LR335E"),
+        ("Slate Grey", "gris", 1984, 1990, "brochures LR335 (1984) et LR335E"), ("Ivory White", "creme", 1984, 1990, "brochures LR335 (1984) et LR335E"),
+        ("Marine Blue", "bleu_fonce", 1984, 1990, "brochures LR335 (1984) et LR335E"), ("Bronze Green", "vert_bouteille", 1984, 1990, "brochures LR335 (1984) et LR335E"),
+        ("Masai Red", "rouge", 1984, 1984, "première brochure LR335 (1984) seulement, remplacé par Venetian Red dans la LR335E"),
+        ("Roan Brown", "marron", 1984, 1984, "première brochure LR335 (1984) seulement"),
+        ("Venetian Red", "rouge", 1985, 1990, "brochure LR335E (édition suivante, non datée), absent de la LR335"),
+        ("Arizona Tan", "beige", 1985, 1990, "brochure LR335E (édition suivante, non datée), absent de la LR335")]:
+    COULEURS.append(Couleur("Land Rover", "", _n, _t2, "unie", [Cible("Defender", "Ninety/One Ten", "1")], _LR90_U, annees=(_a, _b),
+                            remarques="Teinte Land Rover Ninety / One Ten citée d'après la " + _r + " par des membres du forum defender2.net ; aucun code donné ; "
+                                      "fin de disponibilité non documentée (années écrites jusqu'à la fin de la phase, à préciser) ; conversions spéciales en blanc seulement.",
+                            a_verifier=[_VERIF, "code", "années"]))
+
+# --- 1981-1990, lot 4 : nord-américaines, catalogue AutomotiveTouchup par modèle (listes souvent très courtes) ---
+def _at2(marque, cible, an, url, liste, rem):
+    """Comme _at, avec une remarque propre (liste partielle, page « tous modèles », etc.)."""
+    for item in liste.split(";"):
+        nom, code = item.split("|")
+        f = "nacree" if ("Pearl" in nom or "Mica" in nom) else ("metallisee" if "Metallic" in nom else "unie")
+        t = ("rouge_fonce" if any(k in nom for k in ("Wine", "Maroon", "Burgundy", "Dark Red", "Claret", "Cabernet", "Cherry", "Garnet", "Cordovan", "Mahogany"))
+             else _t(nom)) or "autre"
+        COULEURS.append(Couleur(marque, code, nom, t, f, [cible], url, annees=(an, an),
+                                remarques=f"Teinte relevée sur la liste {an} d'un vendeur de peinture de retouche (marché US). " + rem,
+                                a_verifier=[_VERIF, _AT_VERIF]))
+
+
+_at2("Buick", Cible("Reatta", "E-body 1988", "1"), 1989, _AT.format("buick", 1989, "reatta"), "Silver Metallic|13S;Black|41;Bright Red|81",
+     "Page propre à la Reatta, mais 3 teintes seulement : liste partielle.")
+_at2("Ford USA", Cible("Taurus", "1986", "1"), 1987, _AT.format("ford", 1987, "taurus"), "Black|1C;Diamond White|94;Oxford White|YO",
+     "Page propre à la Taurus, mais 3 teintes seulement : liste partielle (aucune teinte métallisée).")
+_at2("Cadillac", Cible("Fleetwood", "C-body", "1"), 1987, _AT.format("cadillac", 1987, "fleetwood"), "White|40;Black|41",
+     "Page propre à la Fleetwood, mais 2 teintes seulement : liste partielle.")
+_at2("Chrysler", Cible("LeBaron", "J-body", "1"), 1988, _AT.format("chrysler", 1988, "lebaron"),
+     "Light Blue Metallic|BC2;Formal Blue Metallic|CC7;Dark Mahogany Metallic|JH8;Jet Black|FX7;Medium Blue Metallic|B71;Coral Blue Metallic|B80;Flash Red|PR3;"
+     "Crimson Red|PM6;Black Crystal|PX8;Dark Cordovan|EE7;Light Cream|PT1;Golden Bronze Metallic|PT5;Light Cream (EY2)|EY2;Royal Cabernet Metallic|PM8;Arctic White|PW4;"
+     "Warm Gray|GD7;Claret Red Metallic|PM4;Warm Silver Metallic|GS4;Bright Silver Metallic|H43;Medium Gray Metallic|HAA;Exotic Red|PR1;Twilight Blue Metallic|PC7;"
+     "Smoke Quartz Metallic|PE6;Dark Cordovan Metallic|PE9;Dark Forest Green Metallic|PG7;Medium Suede Metallic|PK4;Dark Suede Metallic|PK9;Light Pewter Metallic|PL2;"
+     "Black Cherry Metallic|PM9;Garnet Red Metallic|PR9;Charcoal Metallic|PS8;Bright White|PW7;Black|PX7;Light Yellow|PY4;Dark Red Metallic|R88;"
+     "Shetland Beige Metallic|S83;San Marino Yellow|Y59",
+     "La page couvre TOUS les modèles Chrysler 1988 (y compris des importations), sans dire lesquelles de ces 37 teintes valent pour la LeBaron : modèle à confirmer.")
+
+# --- 1981-1990, lot 5 : catalogue PaintScratch par modèle (Ford Ranger 1985, Toyota 4Runner 1986) ---
+_PSM = "https://www.paintscratch.com/touch_up_paint/{0}/{1}-{0}-{2}.html"
+_at2("Ford USA", Cible("Ranger", "NA", "1"), 1985, _PSM.format("Ford", 1985, "Ranger"),
+     "Light Desert Tan|8Q;Light Canyon Red Metallic|2E;Bright Regatta Blue Metallic|7H;Medium Dark Fire Red|51;Black|1C;Silver Metallic|1E;Dark Blue Metallic|3L;White|9A;"
+     "Desert Tan Metallic|9N;Light Charcoal Metallic|9V;Dark Charcoal Metallic|9W;Medium Walnut Metallic|9Y;Light Blue|34;Candy Apple Red|2K;Bright Copper Metallic|9C",
+     "Catalogue PaintScratch par modèle (15 teintes) ; autres millésimes 1982-1992 non lus.")
+_at2("Toyota USA", Cible("4Runner", "N60", "1"), 1986, _PSM.format("Toyota", 1986, "4Runner"),
+     "White|033;Silver Metallic|147;Blue|8A1;Slate Gray Metallic|138",
+     "Catalogue PaintScratch par modèle (4 teintes seulement : liste probablement partielle) ; autres millésimes non lus.")
+
+# --- 1981-1990, lot 6 : catalogue PaintScratch par modèle (Acura Integra 1987, Isuzu Trooper 1986, Isuzu Impulse 1985) ---
+_at2("Honda", Cible("Integra", "AV", "1"), 1987, _PSM.format("Acura", 1987, "Integra"),
+     "Avignon Blue Metallic|B-26M;Sonic Blue Metallic|B-33MZ;Riviera Blue Metallic|B-39M;Gothic Gray Metallic|NH-92M;Quartz Silver Metallic|NH-94M;Polar White|NH-512;"
+     "Lisbon Red Metallic|R-57M;Rio Red|R-63;Champagne Beige Metallic|YR-60M",
+     "Catalogue PaintScratch par modèle, Acura Integra (nom nord-américain de la Honda Integra, équivalence non dite par la source) ; 9 teintes ; autres millésimes non lus.")
+_at2("Isuzu", Cible("Trooper", "UBS", "1"), 1986, _PSM.format("Isuzu", 1986, "Trooper"),
+     "Dark Fire Opal Metallic|885;Sash Black|001;Cavalier Blue|803;Cameo White|808;Matterhorn Silver Metallic|821;Sky Blue Metallic|823;Silver Beige Metallic|824;"
+     "Light Topaz Metallic|831;Dark Beige|860;Claret Red|865;Hyper Silver Metallic|867",
+     "Catalogue PaintScratch par modèle (11 teintes) ; autres millésimes 1981-1991 non lus.")
+_at2("Isuzu", Cible("Piazza", "JR", "1"), 1985, _PSM.format("Isuzu", 1985, "Impulse"),
+     "Dark Fire Opal Metallic|885;Vivid Red|861;Sash Black|001;Cavalier Blue|803;Cameo White|808;Medium Dark Royal Blue Metallic|813;Matterhorn Silver Metallic|821;"
+     "Ebony Black|826;Light Topaz Metallic|831;Charcoal Metallic|840;Claret Red|865;Vivid Yellow|2186",
+     "Catalogue PaintScratch par modèle, Isuzu Impulse (nom nord-américain de la Piazza, équivalence non dite par la source) ; 12 teintes ; autres millésimes non lus.")
+
+
+# --- 1981-1990, lot 9 : catalogues PaintScratch « All Models » (marché nord-américain) ---
+_PSA = "https://www.paintscratch.com/touch_up_paint/{0}/{1}-{0}-All-Models.html"
+_at2("Alfa Romeo", Cible("75", "162B", "1"), 1987, _PSA.format("Alfa-Romeo", 1987),
+     "Stellar Blue Metallic|370;Silver Pearl Metallic|022;Mediterranean Blue Metallic|375;"
+     "Bordeaux Red Metallic|552;Silver Metallic|767;Almond (Light Yellow)|856;Jet Black|914;"
+     "Blu Chiaro Metallic|945",
+     "Catalogue PaintScratch Alfa Romeo 1987 All Models (marché nord-américain : Milano = 75, Spider, GTV6) ; "
+     "pas de répartition par modèle : modèle à confirmer.")
+_at2("Saab", Cible("9000", "9000", "1"), 1987, _PSA.format("Saab", 1987),
+     "Cherry Red|127H;Cirrus White|153B;Bronze Metallic|201H;Black|170B;Ant Grey (matt) Metallic|176;"
+     "Florentine Yellow|188B;Embassay Blue|198G;Silver Metallic|200H;Rose Quartz Metallic|202H;"
+     "Platinum Blue Metallic|203H;Edwardian Gray Metallic|204;Malachite Green Metallic|205G;"
+     "Carmosine Red Metallic|206G;Odoardo Grey Metallic|223",
+     "Catalogue PaintScratch Saab 1987 All Models (marché nord-américain : 900 et 9000) ; "
+     "pas de répartition par modèle : modèle à confirmer. Noms recopiés tels qu'écrits par la source.")
+_at2("Ford", Cible("Sierra", "Mk1", "1"), 1986, _PSA.format("Merkur", 1986),
+     "Diamond White|OB;Regency Red Metallic|04;Mineral Blue Metallic|05;Nimbus Gray Metallic|07;"
+     "Black|OA;Rosso Red|OR;Azure Blue Metallic|OT;Strato Silver Metallic|OY",
+     "Catalogue PaintScratch Merkur 1986 (XR4Ti = Ford Sierra XR4i vendue en Amérique du Nord, "
+     "équivalence non dite par la source) ; palette d'une seule version : liste partielle pour la gamme Sierra. "
+     "La source donne aussi une référence XSC par teinte.")
+
+
+# --- 1981-1990, lot 10 : sportives et petites séries ---
+_at2("Lotus", Cible("Esprit", "X180", "1"), 1989, _PSA.format("Lotus", 1989),
+     "Calypso Red|A23;Black|A02;Monaco White|A21;Lemon|A22;Monaco White|A25",
+     "Catalogue PaintScratch Lotus 1989 All Models (marché nord-américain) ; modèle à confirmer. "
+     "La source donne « Monaco White » sous deux codes (A21 et A25) : à contrôler.")
+for _c in (Cible("Turbo R", "SZ", "2"), Cible("Eight", "SZ", "1")):
+    _at2("Bentley", _c, 1988, _PSA.format("Bentley", 1988), "Racing Green|9561028",
+         "Catalogue PaintScratch Bentley 1988 All Models : une seule teinte recensée, liste très partielle ; "
+         "modèle à confirmer.")
+COULEURS.append(Couleur("DeLorean", "", "Acier inoxydable brossé (non peint)", "argent", "speciale",
+                        [Cible("DMC-12", "DMC-12", "1")], "https://automobile.fandom.com/wiki/DeLorean_DMC-12",
+                        annees=(1981, 1983),
+                        remarques="Carrosserie en panneaux d'acier inoxydable brossé laissés sans peinture d'usine "
+                                  "(source : wiki communautaire). Ce n'est pas une teinte de peinture.",
+                        a_verifier=[_VERIF]))
+
+
+# --- 1991-2000, lot 1 : entrées génériques (flotte, peinture à la demande), mêmes conventions que 1981-1990 ; aucune livrée de course ---
+for _f in [
+    ("Autocar", "Xpeditor", "Xpeditor", "1", 1993), ("Citroën", "Jumper", "230", "1", 1994), ("Freightliner", "Century Class", "Century", "1", 1995),
+    ("GAZ", "GAZelle", "3302", "1", 1994), ("GAZ", "Sobol", "2217", "1", 1998), ("Heuliez", "GX 317", "GX 317", "1", 1994),
+    ("Jonckheere", "Mistral", "Mistral", "1", 1993), ("Kässbohrer", "PistenBully", "PistenBully 600", "1", 2000),
+    ("MAN", "F2000", "", "", 1994), ("MAN", "Lion's City", "", "", 1996), ("MAN", "Lion's Coach", "", "", 1996), ("MAN", "TGA", "", "", 2000),
+    ("Multicar", "M26", "M26", "1", 1992), ("Renault Trucks", "Kerax", "", "", 1997), ("Renault Trucks", "Midlum", "", "", 2000),
+    ("Renault Trucks", "Premium", "", "", 1996), ("Scania", "Série 4", "Série 4", "1", 1995), ("Setra", "S 315 HD", "Série 300", "1", 1991),
+    ("Sterling", "A-Line", "A-Line", "1", 1997), ("Sterling", "Acterra", "Acterra", "1", 2000), ("Sterling", "L-Line", "L-Line", "1", 1997),
+    ("Western Star", "4900", "4900", "1", 1991)]:
+    COULEURS.append(Couleur(_f[0], "", "Couleur de flotte à la demande", "autre", "speciale", [Cible(_f[1], _f[2], _f[3]) if _f[2] else Cible(_f[1], "")], _FLOTTE80,
+                            annees=(_f[4], _f[4]),
+                            remarques="Entrée générique : véhicule utilitaire ou industriel livré dans la teinte de flotte du client ; "
+                                      "pas de palette fixe publiée, les teintes d'usine documentées seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _l in [
+    ("Callaway", "C12", "C12", "1", 1998), ("De Tomaso", "Guarà", "Guarà", "1", 1993), ("De la Chapelle", "Roadster", "Roadster", "1", 1999),
+    ("Gillet", "Vertigo", "Vertigo", "1", 1992), ("Gillet", "Vertigo", "Vertigo", "2", 1998), ("Hommell", "Barquette", "Barquette", "1", 2000),
+    ("Hommell", "Berlinette RS", "Berlinette", "2", 1999), ("Hommell", "Berlinette Échappement", "Berlinette", "1", 1994),
+    ("Isdera", "Commendatore 112i", "Commendatore", "1", 1993), ("Lotec", "Sirius", "Sirius", "1", 2000), ("Marcos", "Mantara", "Mantara", "1", 1993),
+    ("Mega", "Track", "Track", "1", 1992), ("Mega", "Monte Carlo", "Monte Carlo", "1", 1996), ("Mosler", "Raptor", "Raptor", "1", 1993),
+    ("Noble", "M10", "M10", "1", 1999), ("Pagani", "Zonda", "C12", "1", 1999), ("Ruf", "CTR2", "993", "1", 1995), ("Ruf", "RGT", "996", "1", 2000),
+    ("Ruf", "Turbo R", "993", "2", 1998), ("Ultima Sports", "GTR", "GTR", "1", 1999), ("Ultima Sports", "Sport", "Sport", "1", 1992),
+    ("Ultima Sports", "Spyder", "Spyder", "1", 1993), ("Vector", "M12", "M12", "1", 1996), ("Wiesmann", "Roadster MF3", "MF30 / MF3", "1", 1993),
+    ("McLaren", "F1", "F1", "1", 1993), ("McLaren", "F1 LM", "F1", "1", 1995), ("McLaren", "F1 GTR Road Version", "F1", "1", 1997),
+    ("Caterham", "Seven", "S3", "2", 1991), ("Caterham", "21", "21", "1", 1994), ("Morgan", "4/4", "1800", "1", 1993),
+    ("PGO", "Cévennes", "Cévennes", "1", 1998), ("PGO", "Speedster II", "Speedster II", "1", 2000), ("Saleen", "S7", "S7", "1", 2000)]:
+    COULEURS.append(Couleur(_l[0], "", "Peinture à la demande", "autre", "speciale", [Cible(_l[1], _l[2], _l[3])], _LUXE80, annees=(_l[4], _l[4]),
+                            remarques="Entrée générique : voiture de très petite série ou de préparateur dont la teinte était choisie par le client ; "
+                                      "aucune palette constructeur retrouvée, les teintes d'usine documentées seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+
+
+# --- 1991-2000, lot 2 ---
+_at2("Isuzu", Cible("Amigo", "UBS", "2"), 1998, _PSM.format("Isuzu", 1998, "Amigo"),
+     "Cream White|752;Radiant Red|756;Spruce Green Metallic|833;Caprice Blue Metallic|836;Copper Orange Pearl|838",
+     "Catalogue PaintScratch Isuzu Amigo 1998 (marché nord-américain) ; la source donne aussi un second code par teinte "
+     "(W101, R103, G711, B807, U805).")
+
+
+# --- 1991-2000, lot 3 ---
+for _c in (Cible("F-250", "1999", "1"), Cible("F-350", "1999", "1")):
+    _at2("Ford USA", _c, 1999, "https://www.paintscratch.com/touch_up_paint/Ford/1999-Ford-F-Series.html",
+         "Oxford White|YZ;Vermillion|E4;Toreador Red Pearl Metallic|FL;Black Ebony|UA;Royal Blue Metallic|LE;"
+         "Performance White|WB;Deep Wedgewood Blue Metallic|KQ;Dark Tourmaline Metallic|NB;Light Prairie Tan Metallic|BM;"
+         "Dark Toreador Red Pearl|JL;Deep Wedgewood Blue Metallic|LL;Amazon Green Metallic|SU;Oxford White (B9791)|Z1;"
+         "Silver Metallic|Z3;Harvest Gold Metallic|B2",
+         "Catalogue PaintScratch Ford F-Series 1999 : couvre toute la série F (F-150 compris), pas de répartition "
+         "Super Duty : modèle à confirmer. Liste partielle : 15 teintes relevées sur 32 annoncées (première page seulement).")
+for _mq, _mo in (("AM General", "Hummer H1"), ("Hummer", "H1")):
+    _at2(_mq, Cible(_mo, "H1", "1"), 1996, _PSA.format("Hummer", 1996),
+         "Poppy Red|R7;Whimbleton White|W8;Semi Gloss Black|B2;Black|B9;Green Metallic|G10;Medium Blue Metallic|L16;"
+         "Bright Burgandy Metallic|P17;Silver Metallic|S15;Tan|T11;Bright White|W14",
+         "Catalogue PaintScratch Hummer 1996 All Models (seul le H1 existait en 1996). Noms recopiés tels qu'écrits par la source.")
+
+
+# --- 1991-2000, lot 4 : catalogues PaintScratch « All Models » (gamme nord-américaine) ---
+_RAM = " All Models (gamme nord-américaine de la marque) ; pas de répartition par modèle : modèle à confirmer."
+_at2("Saab", Cible("900", "900 NG", "1"), 1995, _PSA.format("Saab", 1995),
+     "Black|170;Cirrus White|153;Citrin Beige Metallic|227;Le Mans Blue Metallic|229;Scarabe Green Metallic|230;Imola Red|240;"
+     "Ant Grey (matt) Metallic|176;Iridium Blue Metallic|220;Platana Grey Metallic|228;Monte Carlo Yellow|231;"
+     "Eucalyptus Green Metallic|235;Aubergine Pearl|241;Rubin Red Metallic|242;Silver Metallic|247;Nova Black Metallic|248",
+     "Catalogue PaintScratch Saab 1995" + _RAM + " (900 et 9000.)")
+_at2("Jaguar", Cible("XJ-S", "XJS", "1"), 1993, _PSA.format("Jaguar", 1993),
+     "Brooklands Green|753;Black|333;Diamond Blue Metallic|743;Bright Red/Signal Red|748;Silver Frost Metallic|750;Flamenco Pearl|765;"
+     "Morocco Red Pearl|778;Westminster Blue|712;Solent Blue Metallic|715;Regency Red Pearl Metallic|734;Jade Green Pearl|735;"
+     "Meteor Red|736;Gunmetal Metallic|740;New Glacier White|742;Oyster Metallic|751",
+     "Catalogue PaintScratch Jaguar 1993" + _RAM + " (XJS et berlines XJ.) Liste partielle : 15 teintes relevées sur 24 annoncées "
+     "(première page seulement). La source donne aussi un code à trois lettres par teinte (HFB, PDH, JFN…).")
+_at2("Range Rover", Cible("Range Rover", "P38A", "1"), 1996, _PSA.format("Land-Rover", 1996),
+     "Alpine White|LRC456;Portofino Red|LRC390;Beluga Black|LRC416;Epsom Green Metallic|LRC961;Willow Green Pearl|LRC970;"
+     "Attai Silver Metallic|LRC567;Niagara Metallic|LRC574;Avalon Blue Pearl|LRC575;Rioja Red Metallic|LRC601;Oxford Blue Pearl|LRC602",
+     "Catalogue PaintScratch Land Rover 1996" + _RAM + " (Range Rover, Discovery, Defender.) "
+     "La source donne aussi un code à trois lettres par teinte (NUC, CUF, PUE…). Noms recopiés tels qu'écrits par la source.")
+_at2("Aston Martin", Cible("DB7", "DB7", "1"), 1997, _PSA.format("Aston-Martin", 1997), "Stornoway Silver|1143",
+     "Catalogue PaintScratch Aston Martin 1997 All Models : une seule teinte recensée, liste très partielle ; modèle à confirmer.")
+
+
+# --- 1991-2000, lot 5 ---
+_at2("Aston Martin", Cible("DB7", "DB7", "2"), 2000, _PSA.format("Aston-Martin", 2000),
+     "Stornoway Silver|1143;Racing Green Metallic|AST5019D",
+     "Catalogue PaintScratch Aston Martin 2000 All Models : deux teintes seulement recensées, liste très partielle ; modèle à confirmer.")
+for _c in (Cible("Azure", "SZ", "2"), Cible("Brooklands", "SZ", "2"), Cible("Continental R", "SZ", "2")):
+    _at2("Bentley", _c, 1996, _PSA.format("Bentley", 1996), "Racing Green|9561028",
+         "Catalogue PaintScratch Bentley 1996 All Models : une seule teinte recensée, liste très partielle ; modèle à confirmer.")
+_at2("Rolls-Royce", Cible("Silver Seraph", "Silver Seraph", "1"), 1999, _PSA.format("Rolls-Royce", 1999),
+     "Acrylic White|95.10.235;Walnut Metallic|95.10.261;Redwood Metallic|95.10.443;Royal Blue Metallic|95.10.457;Dove Grey|95.10.474;"
+     "Ivory|95.20.092;Acrylic White|95.20.128;Cobalt Blue Metallic|95.31.015;Chestnut Metallic|95.10.315;Oxford Blue|95.10.392;"
+     "Brewster Green|95.10.393;Honey Metallic|95.10.398;Claret|95.10.408;Magnolia|95.10.418;Horse Chestnut Metallic|95.10.426;"
+     "Cotswold Beige Metallic|95.10.431",
+     "Catalogue PaintScratch Rolls-Royce 1999" + _RAM + " Liste partielle : 16 teintes relevées sur 53 annoncées (première page seulement). "
+     "« Acrylic White » figure sous deux codes.")
+
+
+# --- 1991-2000, lot 6 : Holden 1997 (uniquecarsandparts), TVR (générique sourcé) ---
+_H97 = "https://www.uniquecarsandparts.com.au/colour_swatch_holden_1997"
+for _n in ["Bermuda Mica", "Botanica Mica", "Capricorn Mica", "Granada Mica", "Heron", "Morocco Sand Frost", "Orion Frost",
+           "Raven Mica", "Rubens Mica", "Tundra Mica", "Valencia Mica"]:
+    COULEURS.append(Couleur("Holden", "", _n, _t(_n) or "autre", "nacree" if "Mica" in _n else ("metallisee" if "Frost" in _n else "unie"),
+                            [Cible("Commodore", "VS", "1"), Cible("Commodore", "VT", "1")], _H97, annees=(1997, 1997),
+                            remarques="Nuancier Holden 1997 (Commodore, Calais, Ute) d'un site d'amateurs, sans codes ; le millésime 1997 "
+                                      "couvre la fin de la VS et le début de la VT : série à confirmer.",
+                            a_verifier=[_VERIF, "code", "série VS ou VT"]))
+_TVRC = "https://www.tvr-car-club.co.uk/tvr-colours.html"
+for _mo, _ge, _an in [("Chimaera", "Chimaera", 1992), ("Griffith", "Griffith (1991)", 1991), ("Cerbera", "Cerbera", 1996), ("Tuscan", "Tuscan (1999)", 1999)]:
+    COULEURS.append(Couleur("TVR", "", "Peinture à la demande", "autre", "speciale", [Cible(_mo, _ge, "1")], _TVRC, annees=(_an, _an),
+                            remarques="Entrée générique : selon le TVR Car Club, l'usine peignait les voitures neuves dans n'importe quelle "
+                                      "teinte demandée ; les teintes TVR documentées par modèle seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+
+
+# --- 1991-2000, lot 7 ---
+_at2("BMW", Cible("Z3", "E36/7", "2"), 2000, "https://www.paintscratch.com/touch_up_paint/BMW/2000-BMW-z3-roadster.html",
+     "Alpine White III|300;Jet Black|668;Titan Silver Metallic|354;Topaz Blue Metallic|364;Imola Red II|405;Bright Red|314;"
+     "Oxford Green Metallic|430;Cosmos Black Pearl Metallic|303;Atlanta Blue Metallic|306;Dakar Yellow II|337;"
+     "Siena Red II Metallic|362;Steel Gray Metallic|400;Bright Red II|415;Impala Brown Metallic|418;Apricot Metallic|433;"
+     "Pistachio Green Metallic|468",
+     "Catalogue PaintScratch BMW Z3 Roadster 2000 (marché nord-américain, 16 teintes).")
+
+
+# --- 1991-2000, lot 8 : MG RV8 (V8 Register), Toyota Land Cruiser 100 ---
+_RV8 = "https://v8register.net/subpages/RV8NOTE300.htm"
+for _n, _c, _te, _f, _opt in [
+        ("Black", "BLVC 0644", "noir", "unie", False), ("British Racing Green", "BLVC 0617", "vert_bouteille", "metallisee", False),
+        ("Caribbean Blue", "BLVC 0911", "bleu", "nacree", False), ("Flame Red", "BLVC 0818", "rouge", "unie", False),
+        ("Nightfire Red", "BLVC 0916", "rouge_fonce", "nacree", False), ("White Gold", "BLVC 0933", "or", "metallisee", False),
+        ("Le Mans Green", "BLVC 1202", "vert", "nacree", True), ("Old English White", "BLVC 1205", "creme", "unie", True),
+        ("Oxford Blue", "BLVC 1203", "bleu_fonce", "nacree", True), ("Woodcote Green", "BLVC 1204", "vert_bouteille", "nacree", True)]:
+    COULEURS.append(Couleur("MG", _c, _n, _te, _f, [Cible("RV8", "RV8", "1")], _RV8, annees=(1993, 1995),
+                            remarques=("Teinte en option avec supplément" if _opt else "Teinte de série")
+                                      + " selon les notes d'atelier du V8 Register (club MG), qui donnent les codes BLVC.",
+                            a_verifier=[_VERIF]))
+_at2("Toyota", Cible("Land Cruiser V8", "J100", "1"), 1999, "https://paintscratch.com/touch_up_paint/Toyota/1999-Toyota-Landcruiser.html",
+     "Black|202;White|056;Dark Green Pearl|6Q7;Warm Silver Metallic|1B1;Gray Mica Pearl Metallic|1C3;Dark Blue Pearl|8L4;"
+     "Red Mica Pearl|3N2;Brown Metallic|4P3;Medium Gray|K04",
+     "Catalogue PaintScratch Toyota Land Cruiser 1999 (marché nord-américain) ; noms génériques du vendeur ; "
+     "trois teintes de bas de caisse (cladding) exclues ; « Medium Gray » K04 pourrait aussi être une teinte de garniture.")
+
+
+# --- Reprise 1981-2000, lot R1 : pages PaintScratch par modèle (forme d'URL corrigée) ---
+_at2("Chevrolet", Cible("C/K", "GMT400", "1"), 1990, "https://www.paintscratch.com/touch_up_paint/Chevrolet/1990-Chevrolet-full-size-pickup.html",
+     "White|WA8624;Medium Blue Metallic|WA9086;Red|WA8832;Light Blue Metallic|WA9264;Light Sandstone Metallic|WA8865;"
+     "Lt. French Blue Poly|WA9624;Gold Metallic|WA9008;Medium Red Metallic|WA9088;Silver Metallic|WA8867;Black|WA8555;"
+     "Wheatland Yellow|WA9014;Wheatland Yellow|WA9418;Tangier Orange|WA9417",
+     "Catalogue PaintScratch Chevrolet Full Size Pickup 1990 (13 teintes ; codes WA, la source donne aussi un code court à deux chiffres). "
+     "Wheatland Yellow (deux codes) et Tangier Orange sont probablement des teintes de flotte.")
+_at2("Toyota USA", Cible("Pickup", "N50/N60/N70", "1"), 1986, "https://www.paintscratch.com/touch_up_paint/Toyota/1986-Toyota-Truck.html",
+     "Black|202;Creme|557;White|033;Silver Metallic|147;Wine|3B2;Red|3D7;Blue|8A1;Dark Blue Metallic|8D7;Slate Gray Metallic|138;"
+     "Bright Gold Metallic|3D8;Deep Maroon|3E8;Brown Metallic|4A7;Light Blue Metallic|8C4",
+     "Catalogue PaintScratch Toyota Truck 1986 (13 teintes ; noms génériques du vendeur).")
+_at2("Toyota USA", Cible("Pickup", "N80/N90/N100", "1"), 1991, "https://www.paintscratch.com/touch_up_paint/Toyota/1991-Toyota-Truck.html",
+     "Black|202;White|045;Red Pearl|3H4;Red Pearl|3K4;Silver Metallic|147;Blue Gray Metallic|179;Red|3H7;Forest Green Metallic|6J7;"
+     "Light Blue Metallic|8D8;Blue Pearl Metallic|8E3;Midam Blue Metallic|8H8;Slate Gray Metallic|138;Warm Gray Metallic|S10M;"
+     "Medium Dark Gray (matt)|T17S",
+     "Catalogue PaintScratch Toyota Truck 1991 (14 teintes ; noms génériques du vendeur, recopiés tels quels) ; "
+     "S10M et T17S pourraient être des teintes de garniture.")
+
+
+# --- Reprise 1981-2000, lot R2 ---
+_at2("GMC", Cible("Sierra 1500", "GMT400", "1"), 1990, "https://paintscratch.com/touch_up_paint/GMC/1990-GMC-Sierra.html",
+     "White|WA8624;Medium Red Metallic|WA9088;Light Blue Metallic|WA9264;Dark Huron Blue Metallic|WA8861;Medium Blue Metallic|WA9086;"
+     "Gold Metallic|WA9008;Dark Saddle Metallic|WA9212;Black|WA8555;Light Sandstone Metallic|WA8865;Red|WA8832;"
+     "Wheatland Yellow|WA9418;Tangier Orange|WA9417;Silver Metallic|WA8867",
+     "Catalogue PaintScratch GMC Sierra 1990 (13 teintes ; codes WA, la source donne aussi un code court à deux chiffres). "
+     "Wheatland Yellow et Tangier Orange sont probablement des teintes de flotte.")
+_at2("Audi", Cible("V8", "D11", "1"), 1990, "https://paintscratch.com/touch_up_paint/Audi/1990-Audi-All-Models.html",
+     "Brilliant Black|LY9B;Pearl White Metallic Tri-Coat|LOA9;Alpine White|L90E;Ginster Yellow|LY1A;Bambus Metallic|LY1Z;"
+     "Tornado Red|LY3D;Glacier Blue Metallic|LY5U;Aquamarine Metallic|LY6T;Papyrus Metallic|LY6U;Lago Metallic|LY6Z;"
+     "Titanium Gray Metallic|LY7P;Crystal Silver Metallic|LY7T;Panther Black Metallic|LY9Z;Zyclam Red Pearl|LZ3T;"
+     "Cayenne Mica Metallic|LZ3Z;Indigo Pearl|LZ5U",
+     "Catalogue PaintScratch Audi 1990" + _RAM + " (80, 90, 100, 200, Coupé, V8.) La source donne aussi un code court par teinte.")
+
+
+# --- 2001-2009, lot 1 : entrées génériques (flotte, peinture à la demande), mêmes conventions que 1981-2000 ; aucune livrée de course ---
+for _f in [
+    ("Autocar", "ACX", "ACX", "1", 2006), ("Freightliner", "Cascadia", "Cascadia", "1", 2007), ("Freightliner", "Columbia", "Columbia", "1", 2001),
+    ("Freightliner", "Coronado", "Coronado", "1", 2001), ("Freightliner", "M2", "M2", "1", 2002), ("GAZ", "Tigr", "GAZ-2330", "1", 2005),
+    ("Heuliez", "GX 327", "GX 327", "1", 2005), ("International", "CXT", "CXT", "1", 2004), ("International", "DuraStar", "DuraStar", "1", 2001),
+    ("International", "LoneStar", "LoneStar", "1", 2008), ("Jonckheere", "Arc", "Arc", "1", 2005), ("MAN", "TGL", "", "", 2005),
+    ("MAN", "TGM", "", "", 2005), ("MAN", "TGS", "", "", 2007), ("MAN", "TGX", "", "", 2007), ("Mack", "Granite", "Granite", "1", 2001),
+    ("Mack", "Pinnacle", "Pinnacle", "1", 2006), ("Multicar", "Fumo", "Fumo", "1", 2005), ("Navistar", "MXT", "MXT", "1", 2006),
+    ("Neoplan", "Tourliner", "", "", 2004), ("Oshkosh", "M-ATV", "M-ATV", "1", 2009), ("Oshkosh", "Striker", "Striker", "1", 2002),
+    ("Peterbilt", "389", "389", "1", 2007), ("Peugeot", "Boxer", "250", "1", 2006), ("Scania", "Série R", "PGR", "1", 2004),
+    ("Setra", "S 415 HD", "Série 400", "1", 2001), ("Sterling", "Bullet", "Bullet", "1", 2007), ("Van Hool", "TX", "TX", "1", 2008),
+    ("Mega", "e-Worker", "e-Worker", "1", 2009)]:
+    COULEURS.append(Couleur(_f[0], "", "Couleur de flotte à la demande", "autre", "speciale", [Cible(_f[1], _f[2], _f[3]) if _f[2] else Cible(_f[1], "")], _FLOTTE80,
+                            annees=(_f[4], _f[4]),
+                            remarques="Entrée générique : véhicule utilitaire, industriel ou militaire livré dans la teinte de flotte du client ; "
+                                      "pas de palette fixe publiée, les teintes d'usine documentées seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _l in [
+    ("9ff", "GT9", "997", "1", 2007), ("Anteros", "Coupé", "XTM", "1", 2005), ("Bugatti", "Veyron", "16.4", "1", 2005),
+    ("Bugatti", "Veyron", "16.4", "Grand Sport", 2009), ("Callaway", "C16", "C16", "1", 2007), ("Caparo", "T1", "T1", "1", 2007),
+    ("Caterham", "Seven", "S3", "3", 2008), ("Caterham", "Seven CSR", "CSR", "1", 2005), ("Gemballa", "Mirage GT", "980", "1", 2007),
+    ("Gillet", "Vertigo", "Streiff", "1", 2002), ("Gumpert", "Apollo", "Apollo", "1", 2005), ("Koenigsegg", "CC8S", "CC8S", "1", 2002),
+    ("Koenigsegg", "CCR", "CCR", "1", 2004), ("Koenigsegg", "CCX", "CCX", "1", 2006), ("Koenigsegg", "CCXR", "CCX", "1", 2007),
+    ("Marcos", "GTS", "TSO", "1", 2004), ("Melkus", "RS 2000", "RS 2000", "1", 2009), ("Morgan", "4/4", "1800", "2", 2004),
+    ("Morgan", "Aero 8", "Aero 8", "1", 2001), ("Morgan", "AeroMax", "Aero 8", "M", 2008), ("Morgan", "Roadster", "Roadster", "1", 2004),
+    ("Morgan Aero", "Aero 8", "Series I", "1", 2001), ("Morgan Aero", "Aero 8", "Series II-III", "1", 2004),
+    ("Morgan Aero", "Aero 8", "Series IV", "1", 2007), ("Morgan Aero", "AeroMax", "AeroMax", "1", 2008), ("Mosler", "MT900", "MT900", "1", 2001),
+    ("Noble", "M12", "GTO-3", "1", 2002), ("Noble", "M12", "GTO-3R", "1", 2003), ("Noble", "M400", "M12", "1", 2004),
+    ("PGO", "Hemera", "Hemera", "1", 2007), ("Pagani", "Zonda", "F", "1", 2005), ("Pagani", "Zonda", "S", "1", 2002),
+    ("Rossion", "Q1", "Q1", "1", 2008), ("Ruf", "CTR3", "CTR3", "1", 2007), ("Ruf", "Rt 12", "997", "1", 2004), ("SSC", "Aero", "Aero", "1", 2004),
+    ("SSC", "Ultimate Aero", "Ultimate Aero", "1", 2006), ("Saleen", "S7", "S7 Twin Turbo", "1", 2005), ("Veritas", "RS III", "RS III", "1", 2009),
+    ("Venturi", "Fétish", "Fétish", "1", 2006), ("Wiesmann", "GT MF5", "MF5", "1", 2008), ("Wiesmann", "Roadster MF3", "MF30 / MF3", "2", 2003),
+    ("Wiesmann", "Roadster MF4", "MF4", "1", 2009)]:
+    COULEURS.append(Couleur(_l[0], "", "Peinture à la demande", "autre", "speciale", [Cible(_l[1], _l[2], _l[3])], _LUXE80, annees=(_l[4], _l[4]),
+                            remarques="Entrée générique : voiture de très petite série ou de préparateur dont la teinte était choisie par le client ; "
+                                      "aucune palette constructeur retrouvée, les teintes d'usine documentées seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _mo, _an in [("Sagaris", 2005), ("T350", 2003), ("Tamora", 2002)]:
+    COULEURS.append(Couleur("TVR", "", "Peinture à la demande", "autre", "speciale", [Cible(_mo, _mo, "1")], _TVRC, annees=(_an, _an),
+                            remarques="Entrée générique : selon le TVR Car Club, l'usine peignait les voitures neuves dans n'importe quelle "
+                                      "teinte demandée ; les teintes TVR documentées par modèle seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+
+
+# --- 2001-2009, lot 2 : Maserati MC12, Mercedes-Benz SLR McLaren ---
+COULEURS.append(Couleur("Maserati", "", "Bianco Fuji (accents bleus)", "blanc_nacre", "nacree", [Cible("MC12", "MC12", "1")],
+                        "https://www.sothebys.com/ma24", annees=(2004, 2005),
+                        remarques="Selon Sotheby's, les 50 MC12 de route ont été livrées par l'usine en bicolore blanc Fuji et bleu, "
+                                  "à l'exception d'une voiture entièrement noire ; code et finition exacte non donnés par la source.",
+                        a_verifier=[_VERIF, "code", "finition"]))
+_SLR = "https://mbworld.org/forums/slr-mclaren-c199/129717-blue-slr.html"
+for _n, _te, _f, _a1 in [
+        ("Crystal Laurite Silver", "argent", "metallisee", 2004), ("Crystal Galaxite Black", "noir", "metallisee", 2004),
+        ("Pure Black", "noir", "unie", 2006), ("Crystal Picotite Black", "noir", "metallisee", 2006),
+        ("Crystal Cassiterite Black", "noir", "metallisee", 2006), ("Crystal Coronadite Gray", "gris", "metallisee", 2006),
+        ("Crystal Antimon Gray", "gris", "metallisee", 2006), ("Crystal Osmium Gray", "gris", "metallisee", 2006),
+        ("Crystal Palladium Gray", "gris", "metallisee", 2006), ("Crystal Fayalite Green", "vert", "metallisee", 2006),
+        ("Crystal Amazonite Blue", "bleu", "metallisee", 2006), ("Crystal Digenite Blue", "bleu", "metallisee", 2006),
+        ("Crystal Covelline Blue", "bleu_fonce", "metallisee", 2006)]:
+    COULEURS.append(Couleur("Mercedes-Benz", "", _n, _te, _f, [Cible("SLR McLaren", "C199", "1")], _SLR, annees=(_a1, 2009),
+                            remarques=("Une des deux teintes proposées au lancement." if _a1 == 2004 else
+                                       "Une des onze teintes ajoutées pour le millésime 2006.")
+                                      + " Liste relevée sur un forum de propriétaires (mbworld.org), sans codes ; nuance des gris et bleus à confirmer.",
+                            a_verifier=[_VERIF, "code", "teinte"]))
+
+
+# --- 2001-2009, lot 3 : Saturn Vue, Honda S2000 AP2 ---
+_at2("Saturn", Cible("Vue", "Vue", "1"), 2004, "https://www.paintscratch.com/touch_up_paint/Saturn/2004-Saturn-Vue.html",
+     "Bright Silver Metallic|WA9566;Black|WA8555;Olympic White|WA8624;Cobalt Blue Metallic|WA885K;Victory Red|WA9260;"
+     "Bright Silver Pri Metallic|WA519F;Eden Green Metallic|WA884K;Beige Metallic|WA5333;Fine Sublime Metallic|WA930L",
+     "Catalogue PaintScratch Saturn Vue 2004 (9 teintes ; codes WA, la source donne aussi un code court à deux chiffres). "
+     "Noms recopiés tels qu'écrits par la source.")
+_at2("Honda S2000", Cible("S2000", "AP2", "1"), 2006, "https://www.paintscratch.com/touch_up_paint/Honda/2006-Honda-S2000.html",
+     "Suzuka Blue Metallic|B-513M;Silver Stone Metallic|NH-630M;New Formula Red|R-510;Sebring Silver Metallic|NH-552M;"
+     "Laguna Blue Pearl|B-545P;Berlina Black|NH-547;Grand Prix White|NH-565;Rio Yellow Pearl Tricoat|Y-65P;"
+     "Moonrock Gray Metallic|NH-676M;Brown Metallic|YR-564M",
+     "Catalogue PaintScratch Honda S2000 2006 (10 teintes, marché nord-américain) ; « Brown Metallic » YR-564M est inhabituel "
+     "pour ce modèle et pourrait être une teinte d'intérieur ou de capote : à contrôler.")
+
+
+# --- 2001-2009, lot 4 : Dodge Ram DR, Lancer Evolution IX, Impreza (WRX STI GDB), Oldsmobile Aurora ---
+_at2("Dodge", Cible("Ram 1500", "DR", "1"), 2005, "https://paintscratch.com/touch_up_paint/Dodge/2005-Dodge-Ram-Pick-up.html",
+     "Bright Silver Metallic|WS2;Flame Red|PR4;Bright White|GW7;Atlantic Blue Pearl Metallic|ZBJ;Black Crystal|DX8;Solar Yellow|VYH;"
+     "Patriot Blue Pearl|WB7;Patriot Blue Pearl|WBT;Mineral Gray Metallic|CDM;Deep Molten Red Pearl|BR8;"
+     "Inferno Red Crystal Pearl|ARJ;Bright Silver Pri Metallic|WSB;Orange|G8839;Light Almond Pearl Metallic|ZKJ",
+     "Catalogue PaintScratch Dodge Ram Pick-up 2005 (toute la gamme Ram, 1500 à 3500). Liste partielle : 14 teintes de carrosserie "
+     "relevées, 18 annoncées dont 2 de roues (première page seulement). « Orange » G8839 est probablement une teinte de flotte.")
+_at2("Mitsubishi Evo", Cible("Lancer Evolution", "IX", "1"), 2006, "https://www.paintscratch.com/touch_up_paint/Mitsubishi/2006-Mitsubishi-Lancer-Evolution.html",
+     "Labrador Black Pearl|X42;Cool Silver Metallic|A31;Effect Gray Pearl Metallic|A39;Innsbruck White|W37;Thunder Gray Metallic|A02;"
+     "Phoenix Red Metallic|P23;Ruri Blue Pearl|T70",
+     "Catalogue PaintScratch Mitsubishi Lancer Evolution 2006 (7 teintes, marché nord-américain ; noms du vendeur).")
+_at2("Subaru STI", Cible("Impreza WRX STI", "GDB", "1"), 2005, "https://www.paintscratch.com/touch_up_paint/Subaru/2005-Subaru-Impreza.html",
+     "Platinum Silver Metallic|01G;W R Blue Pearl|02C;Obsidian Black Pearl Metallic|32J;Titanium Pearl|89N;Crystal Gray Metallic|48W;"
+     "Pure or Aspen White|51E;Blue Ridge Pearl Metallic|95H;Savanna Green Metallic|07V;Graystone Metallic|09V;Sonic Yellow|13V;"
+     "Java Black Metallic|18L;San Remo Red|22G;Steel Gray Metallic|26D;Woodland Green Pearl Metallic|29W;Regal Blue Pearl|35J;"
+     "Sedona Red Pearl|94H",
+     "Catalogue PaintScratch Subaru Impreza 2005 : page de la gamme Impreza entière (WRX STI comprise), pas de répartition : "
+     "modèle à confirmer. Liste partielle : 16 teintes relevées sur 20 annoncées (première page seulement).")
+_at2("Oldsmobile", Cible("Aurora", "G-body 2001", "1"), 2002, "https://www.paintscratch.com/touch_up_paint/Oldsmobile/2002-Oldsmobile-Aurora.html",
+     "Light Bronze Mist Metallic|WA534F;Galaxy Silver Metallic|WA519F;Silver Leaf Pri Metallic|WA609H;Dark Ming Blue Pri Metallic|WA722J;"
+     "White|WA8554;Black|WA8555;Dark Chestnut Pri Metallic|WA613H;Medium Red Metallic|WA408G;Granite Gray Pri Metallic|WA900J;"
+     "Polo Green Metallic|WA9529;White Diamond Pri Metallic Tri-coat|WA800J;Pewter|705J",
+     "Catalogue PaintScratch Oldsmobile Aurora 2002 (12 teintes de carrosserie ; une teinte d'intérieur et une de roue exclues ; "
+     "« Pewter » 705J pourrait être une teinte de garniture). Noms recopiés tels qu'écrits par la source.")
+
+
+# --- 2001-2009, lot 5 : Lancer Evolution X, Impreza (WRX STI GRB) ---
+_at2("Mitsubishi Evo", Cible("Lancer Evolution", "X", "1"), 2010, "https://www.paintscratch.com/touch_up_paint/Mitsubishi/2010-Mitsubishi-Lancer-Evolution.html",
+     "Rally Red Metallic|P26;Innsbruck White|W37;Cool Silver Metallic|A31;Effect Gray Pearl Metallic|A39;Octane Blue Pearl|D06;"
+     "Phantom Black Pearl|U02;Rotor Glow Metallic|M08",
+     "Catalogue PaintScratch Mitsubishi Lancer Evolution 2010 (7 teintes, marché nord-américain ; noms du vendeur).")
+_at2("Subaru STI", Cible("Impreza WRX STI", "GRB", "1"), 2010, "https://www.paintscratch.com/touch_up_paint/Subaru/2010-Subaru-Impreza.html",
+     "Dark Gray Metallic|61K;Satin White Pearl Tricoat|37J;Spark Silver Metallic|C3S;Newport Blue Pearl|64Z;W R Blue Pearl|02C;"
+     "Obsidian Black Pearl Metallic|32J;Green Gray Metallic|C1F;Camellia Red Pearl|69Z;Lt Gray Metallic|C6Z;Paprika Red Pearl|D2T;"
+     "San Remo Red|C7P",
+     "Catalogue PaintScratch Subaru Impreza 2010 : page de la gamme Impreza entière (WRX STI comprise), pas de répartition : "
+     "modèle à confirmer. 11 teintes de carrosserie, une teinte de roue exclue.")
+
+
+# --- 2001-2009, lot 6 : Lancer Evolution VIII, Oldsmobile Bravada, Saturn Relay, Saturn Astra ---
+_at2("Mitsubishi Evo", Cible("Lancer Evolution", "VIII", "1"), 2005, "https://www.paintscratch.com/touch_up_paint/Mitsubishi/2005-Mitsubishi-Lancer-Evolution.html",
+     "Innsbruck White|W37;Labrador Black Pearl|X42;Cool Silver Metallic|A31;Effect Gray Pearl Metallic|A39;Phoenix Red Metallic|P23;"
+     "Ruri Blue Pearl|T70;Yellow Metallic|Y12",
+     "Catalogue PaintScratch Mitsubishi Lancer Evolution 2005 (7 teintes) ; le millésime 2005 nord-américain correspond à l'Evolution VIII, "
+     "ce que la source ne dit pas : génération à confirmer.")
+_at2("Oldsmobile", Cible("Bravada", "GMT360", "1"), 2003, "https://www.paintscratch.com/touch_up_paint/Oldsmobile/2003-Oldsmobile-Bravada.html",
+     "Pewter Metallic|WA382E;Indigo Metallic|WA9792;Black|WA8555;Yellow|WA5456;Medium Red Metallic|WA408G;"
+     "Medium Green Pri Metallic|WA9539;White|WA8624;Sandalwood Pri Metallic|WA711J;Dark Spiral Gray Metallic|WA805K;Red|WA9260;"
+     "Red Pearl Tricoat|WA379E",
+     "Catalogue PaintScratch Oldsmobile Bravada 2003. Liste partielle : première page seulement (31 teintes annoncées), "
+     "4 teintes de flotte « Canadian color » et une teinte d'intérieur exclues ; la liste paraît mêler des teintes de flotte "
+     "(« Yellow ») : à contrôler.")
+_at2("Saturn", Cible("Relay", "Relay", "1"), 2006, "https://www.paintscratch.com/touch_up_paint/Saturn/2006-Saturn-Relay.html",
+     "Dark Ming Blue Metallic|WA722J;Olympic White|WA8624;Light Tarnished Silver Metallic|WA994L;Cashmere Metallic|WA929L;"
+     "Emerald Jewel Metallic|WA215M;Stealth Grey Metallic|WA928L;Bordeaux Red Metallic|WA204M;Antique Bronze Metallic|WA317N",
+     "Catalogue PaintScratch Saturn Relay 2006 (8 teintes).")
+_at2("Saturn", Cible("Astra", "Astra", "1"), 2008, "https://www.paintscratch.com/touch_up_paint/Saturn/2008-Saturn-Astra.html",
+     "Black Sapphire Pearl|WA784J;Ultra Blue Pearl|WA923K;Power Red|WA270M;Star Silver III Metallic|WA782J;"
+     "Pannacotta Beige Metallic|WA250M;Casablanca White|WA590F",
+     "Catalogue PaintScratch Saturn Astra 2008 (6 teintes ; la source donne aussi les codes Opel correspondants).")
+
+
+# --- 2001-2009, lot 7 : Saturn Ion, Dodge Ram DS, Mazda3 MPS BK, Ford GT, Tesla Roadster ---
+_at2("Saturn", Cible("Ion", "Ion", "1"), 2004, "https://www.paintscratch.com/touch_up_paint/Saturn/2004-Saturn-Ion-Sedan.html",
+     "Bright Silver Metallic|WA9566;Black|WA8555;Olympic White|WA8624;Cobalt Blue Metallic|WA885K;Medium Spiral Gray Metallic|WA812K;"
+     "Eden Green Metallic|WA884K;Beige Metallic|WA5333;Cream White|WA8554;Sport Red Metallic|WA817K",
+     "Catalogue PaintScratch Saturn Ion Sedan 2004 (9 teintes ; le coupé a sa propre page, non relevée).")
+_at2("Dodge", Cible("Ram 1500", "DS", "1"), 2009, "https://www.paintscratch.com/touch_up_paint/Dodge/2009-Dodge-Ram-Truck.html",
+     "Bright Silver Metallic|WS2;Flame Red|PR4;Bright White|GW7;Jet Black (matt)|RXF;Deep Water Blue Pearl|GBS;Stone White|SW1;"
+     "Brilliant Black Pearl|AXR;Electric Blue Pearl|AB5;Inferno Red Crystal Pearl|PRJ;Patriot Blue Pearl|WB7;"
+     "Light Greystone Effect|EDA;Mineral Gray Metallic|CDM;Light Khaki Metallic|AJC;Austin Tan Pearl|FKL;Sunburst Orange Metallic|PV6",
+     "Catalogue PaintScratch Dodge Ram Truck 2009 (toute la gamme Ram, 1500 à 3500). Liste partielle : 15 teintes relevées sur "
+     "24 annoncées (première page seulement, une teinte d'intérieur exclue) ; « Jet Black (matt) » RXF est probablement une teinte de garniture.")
+_at2("Mazda Speed", Cible("Mazda3 MPS", "BK", "1"), 2008, "https://www.paintscratch.com/touch_up_paint/Mazda/2008-Mazda-Mazdaspeed3.html",
+     "Crystal White Pearl Tricoat|34K;True Red|A4A;Black Pearl|16W;Cosmic Blue Pearl|34M",
+     "Catalogue PaintScratch Mazda Mazdaspeed3 2008 (4 teintes ; Mazdaspeed3 = Mazda3 MPS en Europe, équivalence non dite par la source).")
+_FGT = "https://hagerty.com/media/?p=124469"
+for _n, _te, _f, _a, _b, _r in [
+        ("Centennial White", "blanc", "unie", 2005, 2006, ""), ("Mark II Black", "noir", "unie", 2005, 2006, ""),
+        ("Mark IV Red", "rouge", "unie", 2005, 2006, ""), ("Midnight Blue Metallic", "bleu_fonce", "metallisee", 2005, 2006, ""),
+        ("Speed Yellow", "jaune", "unie", 2005, 2006, ""),
+        ("Quick Silver Metallic", "argent", "metallisee", 2005, 2005, " Teinte du seul millésime 2005."),
+        ("Tungsten Grey Metallic", "gris", "metallisee", 2006, 2006, " Ajoutée pour 2006 à la place de l'argent (code T8 selon le guide de commande Ford 2006)."),
+        ("Heritage Blue", "bleu_clair", "unie", 2006, 2006, " Réservée à la livrée Heritage (Gulf) de 2006 (code GL selon le guide de commande Ford 2006).")]:
+    COULEURS.append(Couleur("Ford", "", _n, _te, _f, [Cible("GT", "2005", "1")], _FGT, annees=(_a, _b),
+                            remarques="Teinte citée par le guide d'achat Hagerty de la Ford GT 2005-2006." + _r,
+                            a_verifier=[_VERIF, "code"]))
+_TSL = "https://www.edmunds.com/tesla/roadster/2010/features-specs"
+for _n, _c, _te, _f in [
+        ("Racing Green", "1GN00", "vert_bouteille", "non_precisee"), ("Brilliant Yellow", "", "jaune", "non_precisee"),
+        ("Twilight Blue", "2BU01", "bleu_fonce", "non_precisee"), ("Sterling Silver", "2SV00", "argent", "metallisee"),
+        ("Radiant Red", "2RD00", "rouge", "non_precisee"), ("Glacier Blue", "", "bleu_clair", "non_precisee"),
+        ("Arctic White", "", "blanc", "non_precisee"), ("Electric Blue", "3BU00", "bleu", "metallisee"),
+        ("Very Orange", "3OG00", "orange", "non_precisee"), ("Obsidian Black", "2BK00", "noir", "metallisee"),
+        ("Jet Black", "3BK00", "noir", "unie"), ("Thunder Gray", "3GY00", "gris", "metallisee"), ("Fusion Red", "1RD00", "rouge", "unie")]:
+    COULEURS.append(Couleur("Tesla", _c, _n, _te, _f, [Cible("Roadster", "Roadster", "1")], _TSL, annees=(2010, 2010),
+                            remarques="Teinte de la fiche Edmunds de la Tesla Roadster 2010 (13 teintes) ; code, quand il est donné, relevé "
+                                      "sur un vendeur de peinture de retouche (automotivetouchup.com) ; la palette a évolué entre 2008 et 2012.",
+                            a_verifier=[_VERIF, "code", "finition"]))
+
+
+# --- 2001-2009, lot 8 : Mazda3 MPS BL, Smart Roadster / Fortwo 450 / Forfour (evilution.co.uk), Abarth 500 ---
+_at2("Mazda Speed", Cible("Mazda3 MPS", "BL", "1"), 2010, "https://www.paintscratch.com/touch_up_paint/Mazda/2010-Mazda-Mazdaspeed3.html",
+     "Crystal White Pearl Tricoat|34K;Aluminum Metallic|38P;Velocity Red Mica Tricoat|27A;Black Pearl|16W;Celestial Blue Metallic|38J",
+     "Catalogue PaintScratch Mazda Mazdaspeed3 2010 (5 teintes ; Mazdaspeed3 = Mazda3 MPS en Europe, équivalence non dite par la source).")
+_EVI = "https://evilution.co.uk/?p=1005"
+def _smart(cible, liste, quoi):
+    for _n, _c, _te, _a, _b in liste:
+        _f = "nacree" if "Pearlescent" in _n else ("metallisee" if "Metallic" in _n else "unie")
+        COULEURS.append(Couleur("Smart", _c, _n, _te, _f, [cible], _EVI, annees=(_a, _b),
+                                remarques="Teinte des panneaux de carrosserie relevée sur un site d'amateurs (evilution.co.uk, " + quoi + ") ; "
+                                          "code smart suivi du code peinture ; la source prévient que ses tableaux peuvent contenir des erreurs. "
+                                          "Teintes de cellule Tridion non reprises.",
+                                a_verifier=[_VERIF, "années"]))
+_smart(Cible("Roadster", "452", "1"), [
+    ("Star Blue Metallic", "EAF / C99L", "bleu", 2003, 2005), ("Speed Silver Metallic", "EAT / CA0L", "argent", 2003, 2005),
+    ("Spice Red", "EAH / C56L", "rouge", 2003, 2005), ("Glance Grey Metallic", "EAI / C59L", "gris", 2003, 2005),
+    ("Champagne Remix Metallic", "EAJ / C58L", "beige", 2003, 2005), ("Champagne", "EAK / C88L", "beige", 2003, 2005),
+    ("Shine Yellow", "EAL / C57L", "jaune", 2003, 2005), ("Jet Black", "EA4 / C55L", "noir", 2003, 2005)],
+    "tableau unique Roadster 2003-2006, sans détail par année")
+_smart(Cible("Fortwo", "450", "2"), [
+    ("Lite White", "EA2 / C04L", "blanc", 2003, 2007), ("Hello Yellow", "EA3 / C05L", "jaune", 2003, 2003),
+    ("Jack Black", "EA4 / C21L", "noir", 2003, 2007), ("True Blue", "EA6 / C22L", "bleu", 2003, 2003),
+    ("Phat Red", "EA8 / C36L", "rouge", 2003, 2007), ("Stream Green", "EA9 / C43L", "vert", 2003, 2007),
+    ("Numeric Blue", "EAA / C54L", "bleu", 2003, 2004), ("Bay Grey Metallic", "EAC / C44L", "gris", 2003, 2007),
+    ("Riversilver Metallic", "EAD / C50L", "argent", 2003, 2007), ("Star Blue Pearlescent", "EAF / C85L", "bleu", 2003, 2007),
+    ("Champagne Metallic", "EAK / C88L", "beige", 2003, 2003), ("Speed Silver Metallic", "EAT / CA0L", "argent", 2004, 2007),
+    ("Ruby Red Pearlescent", "EAV / C72L", "rouge_fonce", 2004, 2007), ("Black Fury Metallic", "EAU / C70L", "noir", 2005, 2007)],
+    "tableaux Fortwo 2003, 2004 et « 2005 et après » ; fin 2007 déduite de la fin de la série 450")
+_smart(Cible("Forfour", "454", "1"), [
+    ("Jet Black", "EA4 / C55L", "noir", 2004, 2006), ("Phat Red", "EA8 / C67L", "rouge", 2004, 2006),
+    ("Graphite Blue", "EAO / C68L", "bleu_fonce", 2004, 2006), ("Ice White", "EAN / C69L", "blanc", 2004, 2006),
+    ("Bay Grey Metallic", "EAC / C44L", "gris", 2004, 2006), ("Starlight Silver Metallic", "EAS / C80L", "argent", 2004, 2006),
+    ("Star Blue Pearlescent", "EAF / C85L", "bleu", 2004, 2006), ("Flame Red Metallic", "EAP / C91L", "rouge", 2004, 2006),
+    ("Melon Metallic", "EAR / C92L", "orange", 2004, 2006), ("Deep Green Pearlescent", "EAQ / C93L", "vert_bouteille", 2004, 2006),
+    ("Speed Silver Metallic", "EAT / CA0L", "argent", 2004, 2006)],
+    "tableau Forfour 454 sans années : années = celles de la phase ; quatre teintes sans code smart non reprises")
+_AB = "https://automotivetouchup.com/touch-up-paint/fiat/2008/500-abarth"
+for _n, _c, _te, _f in [("Grigio Campovolo", "676", "gris", "unie"), ("Grigio Nuvolari Metallic", "672", "gris", "metallisee")]:
+    COULEURS.append(Couleur("Abarth", _c, _n, _te, _f, [Cible("500 / 595 / 695", "312", "1")], _AB, annees=(2008, 2008),
+                            remarques="Teinte relevée sur la liste 2008 « Fiat 500 Abarth » d'un vendeur de peinture de retouche "
+                                      "(Grigio Campovolo y est aussi appelé Grigio Cenere). Liste très partielle : deux teintes seulement.",
+                            a_verifier=[_VERIF, "liste partielle"]))

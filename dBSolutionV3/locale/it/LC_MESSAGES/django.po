@@ -114739,3 +114739,455 @@ msgstr "Dashboard «{nom}»: numero di schede e accessi rapidi."
 
 #~ msgid "sur"
 #~ msgstr "su"
+
+# Simulateur d'achat d'un véhicule (espace Direction)
+
+#: core/simulateur_achat.py
+msgid "économique"
+msgstr "economica"
+
+#: core/simulateur_achat.py
+msgid "généraliste"
+msgstr "generalista"
+
+#: core/simulateur_achat.py
+msgid "premium"
+msgstr "premium"
+
+#: core/simulateur_achat.py
+msgid "sport"
+msgstr "sportiva"
+
+#: core/simulateur_achat.py
+msgid "exception"
+msgstr "eccezionale"
+
+#: core/simulateur_achat.py
+msgid "moyenne (marque non classée)"
+msgstr "media (marca non classificata)"
+
+#: core/simulateur_achat.py
+msgid "Dévaluation (prix d'achat − valeur de revente)"
+msgstr "Svalutazione (prezzo di acquisto − valore di rivendita)"
+
+#: core/forms_simulateur_achat.py
+msgid "Autre pays (sans calcul des taxes)"
+msgstr "Altro paese (senza calcolo delle tasse)"
+
+#: core/forms_simulateur_achat.py
+msgid "Âge du véhicule à l'achat (années)"
+msgstr "Età del veicolo all'acquisto (anni)"
+
+#: core/forms_simulateur_achat.py
+msgid "CO2 (g/km, WLTP)"
+msgstr "CO2 (g/km, WLTP)"
+
+#: core/forms_simulateur_achat.py
+msgid "Puissance (kW)"
+msgstr "Potenza (kW)"
+
+#: core/forms_simulateur_achat.py
+msgid "Masse en ordre de marche (kg)"
+msgstr "Massa in ordine di marcia (kg)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée de détention (années)"
+msgstr "Periodo di possesso (anni)"
+
+#: core/forms_simulateur_achat.py
+msgid "Consommation (L ou kWh / 100 km)"
+msgstr "Consumo (L o kWh / 100 km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Prix de l'énergie (par L ou kWh)"
+msgstr "Prezzo dell'energia (per L o kWh)"
+
+#: core/forms_simulateur_achat.py
+msgid "Assurance par an"
+msgstr "Assicurazione all'anno"
+
+#: core/forms_simulateur_achat.py
+msgid "Intervalle d'entretien (km)"
+msgstr "Intervallo di manutenzione (km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée du prêt (mois)"
+msgstr "Durata del prestito (mesi)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée d'amortissement comptable (années)"
+msgstr "Durata dell'ammortamento contabile (anni)"
+
+#: core/forms_simulateur_achat.py
+msgid "Valeur de revente imposée"
+msgstr "Valore di rivendita imposto"
+
+#: core/forms_simulateur_achat.py
+msgid "Entretien par an imposé"
+msgstr "Manutenzione all'anno imposta"
+
+#: core/forms_simulateur_achat.py
+msgid "Chevaux fiscaux (France)"
+msgstr "Cavalli fiscali (Francia)"
+
+#: core/forms_simulateur_achat.py
+msgid "Financement et amortissement"
+msgstr "Finanziamento e ammortamento"
+
+#: core/forms_simulateur_achat.py
+msgid "Fixe le coefficient de décote et le coefficient de prix d'entretien."
+msgstr "Determina il coefficiente di svalutazione e il coefficiente di prezzo della manutenzione."
+
+#: core/forms_simulateur_achat.py
+msgid "Montant réellement à la charge de la société (HTVA si la TVA est récupérée)."
+msgstr "Importo effettivamente a carico della società (IVA esclusa se l'IVA è recuperata)."
+
+#: core/forms_simulateur_achat.py
+msgid "0 pour un véhicule neuf."
+msgstr "0 per un veicolo nuovo."
+
+#: core/forms_simulateur_achat.py
+msgid "Petit entretien ; le gros entretien revient un intervalle sur deux."
+msgstr "Tagliando piccolo; il tagliando grande ricorre a intervalli alterni."
+
+#: core/forms_simulateur_achat.py
+msgid "Moteur à courroie de distribution"
+msgstr "Motore con cinghia di distribuzione"
+
+#: core/forms_simulateur_achat.py
+msgid "0 : achat comptant."
+msgstr "0: acquisto in contanti."
+
+#: core/forms_simulateur_achat.py
+msgid "Amortissement linéaire."
+msgstr "Ammortamento lineare."
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : valeur estimée (âge, kilométrage, coefficient de la marque)."
+msgstr "Vuoto: valore stimato (età, chilometraggio, coefficiente della marca)."
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : entretien et freins estimés (coefficient de la marque)."
+msgstr "Vuoto: manutenzione e freni stimati (coefficiente della marca)."
+
+#: core/forms_simulateur_achat.py
+msgid "Région (Belgique, France)"
+msgstr "Regione (Belgio, Francia)"
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : calculés d'après le CO2 et les kW."
+msgstr "Vuoto: calcolati in base alla CO2 e ai kW."
+
+#: core/forms_simulateur_achat.py
+msgid "Wallonie"
+msgstr "Vallonia"
+
+#: core/forms_simulateur_achat.py
+msgid "Bruxelles"
+msgstr "Bruxelles"
+
+#: core/forms_simulateur_achat.py
+msgid "Flandre"
+msgstr "Fiandre"
+
+#: dBSolutionV3/aide.py
+msgid "Simulateur d'achat d'un véhicule pour la société : taxes et immatriculation, prêt, amortissement comptable, entretien et freins, dévaluation et valeur de revente espérée, coût au kilomètre."
+msgstr "Simulatore di acquisto di un veicolo per la società: tasse e immatricolazione, prestito, ammortamento contabile, manutenzione e freni, svalutazione e valore di rivendita atteso, costo al chilometro."
+
+#: dBSolutionV3/aide.py
+msgid "Saisissez la marque (elle fixe le coefficient de décote et le coefficient de prix d'entretien), l'énergie, le prix et l'utilisation prévue."
+msgstr "Inserite la marca (determina il coefficiente di svalutazione e il coefficiente di prezzo della manutenzione), l'energia, il prezzo e l'utilizzo previsto."
+
+#: dBSolutionV3/aide.py
+msgid "Cliquez sur « Calculer » : la synthèse donne le coût net par mois et au kilomètre, puis le détail poste par poste."
+msgstr "Fate clic su «Calcola»: il riepilogo indica il costo netto al mese e al chilometro, poi il dettaglio voce per voce."
+
+#: dBSolutionV3/aide.py
+msgid "Vous connaissez la valeur de revente ou le budget d'entretien ? Saisissez-les : ils remplacent les estimations."
+msgstr "Conoscete il valore di rivendita o il budget di manutenzione? Inseriteli: sostituiscono le stime."
+
+#: core/templates/core/simulateur_achat.html
+msgid "Simulateur d'achat d'un véhicule"
+msgstr "Simulatore di acquisto di un veicolo"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Hypothèses"
+msgstr "Ipotesi"
+
+#: core/templates/core/simulateur_achat.html
+msgid "À payer à l'achat"
+msgstr "Da pagare all'acquisto"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Mensualité du prêt"
+msgstr "Rata del prestito"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Budget mensuel"
+msgstr "Budget mensile"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Valeur de revente espérée"
+msgstr "Valore di rivendita atteso"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Dévaluation et valeur de revente espérée"
+msgstr "Svalutazione e valore di rivendita atteso"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Marque absente de l'étude de décote : coefficient 1 (moyenne du marché)."
+msgstr "Marca assente dallo studio sulla svalutazione: coefficiente 1 (media del mercato)."
+
+#: core/templates/core/simulateur_achat.html
+msgid "Fin d'année"
+msgstr "Fine anno"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Perte de l'année"
+msgstr "Perdita dell'anno"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Décote cumulée"
+msgstr "Svalutazione cumulata"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Entretien et freins"
+msgstr "Manutenzione e freni"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Tous les (km)"
+msgstr "Ogni (km)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Coût unitaire"
+msgstr "Costo unitario"
+
+#: core/templates/core/simulateur_achat.html
+msgid "dont freins (disques et plaquettes)"
+msgstr "di cui freni (dischi e pastiglie)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Montant imposé retenu dans le coût (par an)"
+msgstr "Importo imposto considerato nel costo (all'anno)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Valeur de marché estimée"
+msgstr "Valore di mercato stimato"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Plus ou moins-value si revente"
+msgstr "Plusvalenza o minusvalenza in caso di rivendita"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxes, immatriculation et prêt"
+msgstr "Tasse, immatricolazione e prestito"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxes et immatriculation à l'achat"
+msgstr "Tasse e immatricolazione all'acquisto"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxe de circulation annuelle"
+msgstr "Tassa di circolazione annuale"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Carburant / énergie par an"
+msgstr "Carburante / energia all'anno"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Prêt"
+msgstr "Prestito"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Total remboursé"
+msgstr "Totale rimborsato"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Dévaluation : courbe de décote par âge et par énergie, coefficient de la marque et correction kilométrique (étude de marché sur des annonces de véhicules de 1 à 10 ans). Entretien et freins : prix indicatifs d'un véhicule moyen multipliés par le coefficient de gamme de la marque, véhicule supposé entretenu aux échéances. Estimations : état, options, finition et marché local ne sont pas pris en compte."
+msgstr "Svalutazione: curva di svalutazione per età e per energia, coefficiente della marca e correzione chilometrica (studio di mercato su annunci di veicoli da 1 a 10 anni). Manutenzione e freni: prezzi indicativi di un veicolo medio moltiplicati per il coefficiente di gamma della marca, con il veicolo considerato in regola con le scadenze. Stime: stato, optional, allestimento e mercato locale non sono presi in considerazione."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Sur %(a)s ans et %(km)s km."
+msgstr "Su %(a)s anni e %(km)s km."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Coefficient de décote de la marque %(m)s : %(c)s (1 = moyenne du marché ; moins de 1 = décote plus lente)."
+msgstr "Coefficiente di svalutazione della marca %(m)s: %(c)s (1 = media del mercato; meno di 1 = svalutazione più lenta)."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Kilométrage de référence : %(k)s km par an."
+msgstr "Chilometraggio di riferimento: %(k)s km all'anno."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Gamme de la marque : %(g)s, coefficient de prix %(c)s. De %(a)s à %(b)s km."
+msgstr "Gamma della marca: %(g)s, coefficiente di prezzo %(c)s. Da %(a)s a %(b)s km."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Linéaire sur %(d)s ans (%(t)s %% par an) : %(m)s par an."
+msgstr "Lineare su %(d)s anni (%(t)s %% all'anno): %(m)s all'anno."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Mensualité (%(n)s mois à %(t)s %%)"
+msgstr "Rata (%(n)s mesi al %(t)s %%)"
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Capital restant dû après %(n)s mois"
+msgstr "Capitale residuo dopo %(n)s mesi"
+
+#: theme/templates/dashboard.html
+msgid "Simulateur d'achat"
+msgstr "Simulatore di acquisto"
+
+#: theme/templates/dashboard.html
+msgid "Amortissement, coût au kilomètre, entretien et freins, dévaluation et valeur de revente"
+msgstr "Ammortamento, costo al chilometro, manutenzione e freni, svalutazione e valore di rivendita"
+
+#: core/forms_simulateur_achat.py
+msgid "Autre marque (coefficients moyens)"
+msgstr "Altra marca (coefficienti medi)"
+
+#: core/forms_simulateur_achat.py
+msgid "Freins avant : disques et plaquettes tous les (km)"
+msgstr "Freni anteriori: dischi e pastiglie ogni (km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Freins arrière : disques et plaquettes tous les (km)"
+msgstr "Freni posteriori: dischi e pastiglie ogni (km)"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Masse en ordre de marche de la variante ; sert au calcul des taxes (simulateur d'achat)."
+msgstr "Massa in ordine di marcia della variante; serve per il calcolo delle tasse (simulatore di acquisto)."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids"
+msgstr "Peso"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Reprend le poids de la variante, et le moteur s'il est unique."
+msgstr "Riprende il peso della variante, e il motore se è unico."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids de la variante choisie ; sert au calcul des taxes."
+msgstr "Peso della variante scelta; serve per il calcolo delle tasse."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids repris du référentiel :"
+msgstr "Peso ripreso dai dati di riferimento:"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids non renseigné pour cette variante : saisissez la masse."
+msgstr "Peso non indicato per questa variante: inserite la massa."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Moteur :"
+msgstr "Motore:"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Plusieurs moteurs pour cette variante : complétez énergie, puissance et cylindrée."
+msgstr "Più motori per questa variante: completate energia, potenza e cilindrata."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Taux de CO2 de la variante ; sert au calcul des taxes (simulateur d'achat)."
+msgstr "Tasso di CO2 della variante; serve per il calcolo delle tasse (simulatore di acquisto)."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Taux de CO2 de la variante choisie ; sert au calcul des taxes."
+msgstr "Tasso di CO2 della variante scelta; serve per il calcolo delle tasse."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Reprend le poids et le taux de CO2 de la variante, et le moteur s'il est unique."
+msgstr "Riprende il peso e il tasso di CO2 della variante, e il motore se è unico."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2 repris du référentiel :"
+msgstr "CO2 ripresa dai dati di riferimento:"
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2 non renseigné pour cette variante : saisissez le taux."
+msgstr "CO2 non indicata per questa variante: inserite il tasso."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2"
+msgstr "CO2"
+
+#: core/simulateur_achat (pays)
+msgid "Taxes et immatriculation (montant saisi)"
+msgstr "Tasse e immatricolazione (importo inserito)"
+
+#: core/simulateur_achat (pays)
+msgid "Taxes calculées pour la Belgique, la France, le Luxembourg, les Pays-Bas et l'Allemagne ; pour les autres pays, saisissez les montants ci-dessous."
+msgstr "Le tasse sono calcolate per Belgio, Francia, Lussemburgo, Paesi Bassi e Germania; per gli altri paesi, inserite gli importi qui sotto."
+
+#: core/simulateur_achat (pays)
+msgid "Taxes et immatriculation à l'achat imposées"
+msgstr "Tasse e immatricolazione all'acquisto imposte"
+
+#: core/simulateur_achat (pays)
+msgid "Vide : montant calculé quand le pays a un barème."
+msgstr "Vuoto: importo calcolato quando il paese ha una tariffa."
+
+#: core/simulateur_achat (pays)
+msgid "Taxe annuelle imposée"
+msgstr "Tassa annuale imposta"
+
+#: core/simulateur_achat (pays)
+msgid "Ce pays n'a pas de barème dans le simulateur : les taxes d'achat et la taxe annuelle ne sont pas comptées. Saisissez-les dans « Taxes et immatriculation » pour les inclure dans le coût."
+msgstr "Questo paese non ha una tariffa nel simulatore: le tasse di acquisto e la tassa annuale non sono conteggiate. Inseritele in «Tasse e immatricolazione» per includerle nel costo."
+
+#: carburant historique
+msgid "Pour estimer le carburant non encodé. Vide : moyenne des prix mensuels historiques du pays et du carburant entre l'achat et la création du véhicule, sinon prix moyen des pleins encodés, sinon 1,850 €/L."
+msgstr "Per stimare il carburante non registrato. Vuoto: media dei prezzi mensili storici del paese e del carburante tra l'acquisto e la creazione del veicolo, altrimenti prezzo medio dei rifornimenti registrati, altrimenti 1,850 €/L."
+
+#: carburant historique
+msgid "moyenne des prix mensuels historiques"
+msgstr "media dei prezzi mensili storici"
+
+#: carburant historique
+msgid "Prix historiques du carburant"
+msgstr "Prezzi storici del carburante"
+
+#: carburant historique
+#, python-format
+msgid "Moyenne des prix mensuels à la pompe de %(debut)s à %(fin)s : %(mois)s mois (%(annees)s ans), soit %(prix)s €/L TVAC."
+msgstr "Media dei prezzi mensili alla pompa da %(debut)s a %(fin)s: %(mois)s mesi (%(annees)s anni), cioè %(prix)s €/L IVA incl."
+
+#: carburant historique
+#, python-format
+msgid "Mois le moins cher : %(mini)s €/L ; le plus cher : %(maxi)s €/L."
+msgstr "Mese più economico: %(mini)s €/L; più caro: %(maxi)s €/L."
+
+#: carburant historique
+msgid "Mois comptés"
+msgstr "Mesi contati"
+
+#: carburant historique
+msgid "Prix moyen (€/L TVAC)"
+msgstr "Prezzo medio (€/L IVA incl.)"
+
+#: carburant historique
+#, python-format
+msgid "Période couverte en partie : %(mois)s mois avec relevé sur %(periode)s (les relevés commencent en janvier 2005)."
+msgstr "Periodo coperto solo in parte: %(mois)s mesi con dati su %(periode)s (i dati iniziano a gennaio 2005)."
+
+#: carburant historique
+msgid "Un prix saisi dans les données financières remplace cette moyenne. Videz le champ pour l'utiliser."
+msgstr "Un prezzo inserito nei dati finanziari sostituisce questa media. Svuotare il campo per utilizzarla."
+
+#: carburant historique
+msgid "Source : Commission européenne, Bulletin pétrolier hebdomadaire (prix à la pompe taxes comprises, moyenne par mois). Valeurs indicatives."
+msgstr "Fonte: Commissione europea, Bollettino petrolifero settimanale (prezzi alla pompa tasse incluse, media mensile). Valori indicativi."
+
+#: carburant historique
+msgid "Indiquez la date d'achat dans les données financières pour utiliser les prix historiques du carburant."
+msgstr "Indicare la data di acquisto nei dati finanziari per utilizzare i prezzi storici del carburante."
+
+#: carburant historique
+msgid "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)."
+msgstr "I prezzi storici del carburante non sono disponibili per questo paese (solo dati dell'Unione europea)."

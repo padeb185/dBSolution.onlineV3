@@ -114865,3 +114865,455 @@ msgstr "Πίνακας «{nom}»: αριθμός καρτελών και γρή�
 
 #~ msgid "sur"
 #~ msgstr "από"
+
+# Simulateur d'achat d'un véhicule (espace Direction)
+
+#: core/simulateur_achat.py
+msgid "économique"
+msgstr "οικονομική"
+
+#: core/simulateur_achat.py
+msgid "généraliste"
+msgstr "γενικής κατηγορίας"
+
+#: core/simulateur_achat.py
+msgid "premium"
+msgstr "premium"
+
+#: core/simulateur_achat.py
+msgid "sport"
+msgstr "σπορ"
+
+#: core/simulateur_achat.py
+msgid "exception"
+msgstr "εξαιρετική"
+
+#: core/simulateur_achat.py
+msgid "moyenne (marque non classée)"
+msgstr "μέση (μάρκα χωρίς κατάταξη)"
+
+#: core/simulateur_achat.py
+msgid "Dévaluation (prix d'achat − valeur de revente)"
+msgstr "Απαξίωση (τιμή αγοράς − αξία μεταπώλησης)"
+
+#: core/forms_simulateur_achat.py
+msgid "Autre pays (sans calcul des taxes)"
+msgstr "Άλλη χώρα (χωρίς υπολογισμό φόρων)"
+
+#: core/forms_simulateur_achat.py
+msgid "Âge du véhicule à l'achat (années)"
+msgstr "Ηλικία του οχήματος κατά την αγορά (έτη)"
+
+#: core/forms_simulateur_achat.py
+msgid "CO2 (g/km, WLTP)"
+msgstr "CO2 (g/km, WLTP)"
+
+#: core/forms_simulateur_achat.py
+msgid "Puissance (kW)"
+msgstr "Ισχύς (kW)"
+
+#: core/forms_simulateur_achat.py
+msgid "Masse en ordre de marche (kg)"
+msgstr "Μάζα σε ετοιμότητα κίνησης (kg)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée de détention (années)"
+msgstr "Διάρκεια κατοχής (έτη)"
+
+#: core/forms_simulateur_achat.py
+msgid "Consommation (L ou kWh / 100 km)"
+msgstr "Κατανάλωση (L ή kWh / 100 km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Prix de l'énergie (par L ou kWh)"
+msgstr "Τιμή ενέργειας (ανά L ή kWh)"
+
+#: core/forms_simulateur_achat.py
+msgid "Assurance par an"
+msgstr "Ασφάλιση ανά έτος"
+
+#: core/forms_simulateur_achat.py
+msgid "Intervalle d'entretien (km)"
+msgstr "Διάστημα συντήρησης (km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée du prêt (mois)"
+msgstr "Διάρκεια δανείου (μήνες)"
+
+#: core/forms_simulateur_achat.py
+msgid "Durée d'amortissement comptable (années)"
+msgstr "Διάρκεια λογιστικής απόσβεσης (έτη)"
+
+#: core/forms_simulateur_achat.py
+msgid "Valeur de revente imposée"
+msgstr "Επιβαλλόμενη αξία μεταπώλησης"
+
+#: core/forms_simulateur_achat.py
+msgid "Entretien par an imposé"
+msgstr "Επιβαλλόμενη συντήρηση ανά έτος"
+
+#: core/forms_simulateur_achat.py
+msgid "Chevaux fiscaux (France)"
+msgstr "Φορολογήσιμοι ίπποι (Γαλλία)"
+
+#: core/forms_simulateur_achat.py
+msgid "Financement et amortissement"
+msgstr "Χρηματοδότηση και απόσβεση"
+
+#: core/forms_simulateur_achat.py
+msgid "Fixe le coefficient de décote et le coefficient de prix d'entretien."
+msgstr "Καθορίζει τον συντελεστή απαξίωσης και τον συντελεστή τιμής συντήρησης."
+
+#: core/forms_simulateur_achat.py
+msgid "Montant réellement à la charge de la société (HTVA si la TVA est récupérée)."
+msgstr "Ποσό που βαρύνει πραγματικά την εταιρεία (χωρίς ΦΠΑ αν ο ΦΠΑ ανακτάται)."
+
+#: core/forms_simulateur_achat.py
+msgid "0 pour un véhicule neuf."
+msgstr "0 για καινούργιο όχημα."
+
+#: core/forms_simulateur_achat.py
+msgid "Petit entretien ; le gros entretien revient un intervalle sur deux."
+msgstr "Μικρή συντήρηση· η μεγάλη συντήρηση γίνεται κάθε δεύτερο διάστημα."
+
+#: core/forms_simulateur_achat.py
+msgid "Moteur à courroie de distribution"
+msgstr "Κινητήρας με ιμάντα χρονισμού"
+
+#: core/forms_simulateur_achat.py
+msgid "0 : achat comptant."
+msgstr "0: αγορά τοις μετρητοίς."
+
+#: core/forms_simulateur_achat.py
+msgid "Amortissement linéaire."
+msgstr "Γραμμική απόσβεση."
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : valeur estimée (âge, kilométrage, coefficient de la marque)."
+msgstr "Κενό: εκτιμώμενη αξία (ηλικία, χιλιόμετρα, συντελεστής μάρκας)."
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : entretien et freins estimés (coefficient de la marque)."
+msgstr "Κενό: εκτίμηση συντήρησης και φρένων (συντελεστής μάρκας)."
+
+#: core/forms_simulateur_achat.py
+msgid "Région (Belgique, France)"
+msgstr "Περιφέρεια (Βέλγιο, Γαλλία)"
+
+#: core/forms_simulateur_achat.py
+msgid "Vide : calculés d'après le CO2 et les kW."
+msgstr "Κενό: υπολογίζονται από το CO2 και τα kW."
+
+#: core/forms_simulateur_achat.py
+msgid "Wallonie"
+msgstr "Βαλλονία"
+
+#: core/forms_simulateur_achat.py
+msgid "Bruxelles"
+msgstr "Βρυξέλλες"
+
+#: core/forms_simulateur_achat.py
+msgid "Flandre"
+msgstr "Φλάνδρα"
+
+#: dBSolutionV3/aide.py
+msgid "Simulateur d'achat d'un véhicule pour la société : taxes et immatriculation, prêt, amortissement comptable, entretien et freins, dévaluation et valeur de revente espérée, coût au kilomètre."
+msgstr "Προσομοιωτής αγοράς οχήματος για την εταιρεία: φόροι και ταξινόμηση, δάνειο, λογιστική απόσβεση, συντήρηση και φρένα, απαξίωση και αναμενόμενη αξία μεταπώλησης, κόστος ανά χιλιόμετρο."
+
+#: dBSolutionV3/aide.py
+msgid "Saisissez la marque (elle fixe le coefficient de décote et le coefficient de prix d'entretien), l'énergie, le prix et l'utilisation prévue."
+msgstr "Εισαγάγετε τη μάρκα (καθορίζει τον συντελεστή απαξίωσης και τον συντελεστή τιμής συντήρησης), την ενέργεια, την τιμή και την προβλεπόμενη χρήση."
+
+#: dBSolutionV3/aide.py
+msgid "Cliquez sur « Calculer » : la synthèse donne le coût net par mois et au kilomètre, puis le détail poste par poste."
+msgstr "Κάντε κλικ στο «Υπολογισμός»: η σύνοψη δίνει το καθαρό κόστος ανά μήνα και ανά χιλιόμετρο και έπειτα την ανάλυση ανά κονδύλι."
+
+#: dBSolutionV3/aide.py
+msgid "Vous connaissez la valeur de revente ou le budget d'entretien ? Saisissez-les : ils remplacent les estimations."
+msgstr "Γνωρίζετε την αξία μεταπώλησης ή τον προϋπολογισμό συντήρησης; Εισαγάγετέ τα: αντικαθιστούν τις εκτιμήσεις."
+
+#: core/templates/core/simulateur_achat.html
+msgid "Simulateur d'achat d'un véhicule"
+msgstr "Προσομοιωτής αγοράς οχήματος"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Hypothèses"
+msgstr "Υποθέσεις"
+
+#: core/templates/core/simulateur_achat.html
+msgid "À payer à l'achat"
+msgstr "Πληρωτέο κατά την αγορά"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Mensualité du prêt"
+msgstr "Δόση δανείου"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Budget mensuel"
+msgstr "Μηνιαίος προϋπολογισμός"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Valeur de revente espérée"
+msgstr "Αναμενόμενη αξία μεταπώλησης"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Dévaluation et valeur de revente espérée"
+msgstr "Απαξίωση και αναμενόμενη αξία μεταπώλησης"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Marque absente de l'étude de décote : coefficient 1 (moyenne du marché)."
+msgstr "Η μάρκα δεν περιλαμβάνεται στη μελέτη απαξίωσης: συντελεστής 1 (μέσος όρος της αγοράς)."
+
+#: core/templates/core/simulateur_achat.html
+msgid "Fin d'année"
+msgstr "Τέλος έτους"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Perte de l'année"
+msgstr "Απώλεια του έτους"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Décote cumulée"
+msgstr "Σωρευτική απαξίωση"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Entretien et freins"
+msgstr "Συντήρηση και φρένα"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Tous les (km)"
+msgstr "Κάθε (km)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Coût unitaire"
+msgstr "Κόστος μονάδας"
+
+#: core/templates/core/simulateur_achat.html
+msgid "dont freins (disques et plaquettes)"
+msgstr "εκ των οποίων φρένα (δίσκοι και τακάκια)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Montant imposé retenu dans le coût (par an)"
+msgstr "Επιβαλλόμενο ποσό που λαμβάνεται υπόψη στο κόστος (ανά έτος)"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Valeur de marché estimée"
+msgstr "Εκτιμώμενη αγοραία αξία"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Plus ou moins-value si revente"
+msgstr "Υπεραξία ή ζημία σε περίπτωση μεταπώλησης"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxes, immatriculation et prêt"
+msgstr "Φόροι, ταξινόμηση και δάνειο"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxes et immatriculation à l'achat"
+msgstr "Φόροι και ταξινόμηση κατά την αγορά"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Taxe de circulation annuelle"
+msgstr "Ετήσια τέλη κυκλοφορίας"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Carburant / énergie par an"
+msgstr "Καύσιμο / ενέργεια ανά έτος"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Prêt"
+msgstr "Δάνειο"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Total remboursé"
+msgstr "Σύνολο αποπληρωμής"
+
+#: core/templates/core/simulateur_achat.html
+msgid "Dévaluation : courbe de décote par âge et par énergie, coefficient de la marque et correction kilométrique (étude de marché sur des annonces de véhicules de 1 à 10 ans). Entretien et freins : prix indicatifs d'un véhicule moyen multipliés par le coefficient de gamme de la marque, véhicule supposé entretenu aux échéances. Estimations : état, options, finition et marché local ne sont pas pris en compte."
+msgstr "Απαξίωση: καμπύλη απαξίωσης ανά ηλικία και ανά ενέργεια, συντελεστής μάρκας και διόρθωση χιλιομέτρων (μελέτη αγοράς σε αγγελίες οχημάτων ηλικίας 1 έως 10 ετών). Συντήρηση και φρένα: ενδεικτικές τιμές ενός μέσου οχήματος πολλαπλασιασμένες με τον συντελεστή κατηγορίας της μάρκας, με την παραδοχή ότι το όχημα συντηρείται στις προθεσμίες. Εκτιμήσεις: η κατάσταση, ο προαιρετικός εξοπλισμός, η έκδοση και η τοπική αγορά δεν λαμβάνονται υπόψη."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Sur %(a)s ans et %(km)s km."
+msgstr "Σε %(a)s έτη και %(km)s km."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Coefficient de décote de la marque %(m)s : %(c)s (1 = moyenne du marché ; moins de 1 = décote plus lente)."
+msgstr "Συντελεστής απαξίωσης της μάρκας %(m)s: %(c)s (1 = μέσος όρος της αγοράς· κάτω από 1 = πιο αργή απαξίωση)."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Kilométrage de référence : %(k)s km par an."
+msgstr "Χιλιόμετρα αναφοράς: %(k)s km ανά έτος."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Gamme de la marque : %(g)s, coefficient de prix %(c)s. De %(a)s à %(b)s km."
+msgstr "Κατηγορία της μάρκας: %(g)s, συντελεστής τιμής %(c)s. Από %(a)s έως %(b)s km."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Linéaire sur %(d)s ans (%(t)s %% par an) : %(m)s par an."
+msgstr "Γραμμική σε %(d)s έτη (%(t)s %% ανά έτος): %(m)s ανά έτος."
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Mensualité (%(n)s mois à %(t)s %%)"
+msgstr "Δόση (%(n)s μήνες με %(t)s %%)"
+
+#: core/templates/core/simulateur_achat.html
+#, python-format
+msgid "Capital restant dû après %(n)s mois"
+msgstr "Υπόλοιπο κεφαλαίου μετά από %(n)s μήνες"
+
+#: theme/templates/dashboard.html
+msgid "Simulateur d'achat"
+msgstr "Προσομοιωτής αγοράς"
+
+#: theme/templates/dashboard.html
+msgid "Amortissement, coût au kilomètre, entretien et freins, dévaluation et valeur de revente"
+msgstr "Απόσβεση, κόστος ανά χιλιόμετρο, συντήρηση και φρένα, απαξίωση και αξία μεταπώλησης"
+
+#: core/forms_simulateur_achat.py
+msgid "Autre marque (coefficients moyens)"
+msgstr "Άλλη μάρκα (μέσοι συντελεστές)"
+
+#: core/forms_simulateur_achat.py
+msgid "Freins avant : disques et plaquettes tous les (km)"
+msgstr "Εμπρός φρένα: δίσκοι και τακάκια κάθε (km)"
+
+#: core/forms_simulateur_achat.py
+msgid "Freins arrière : disques et plaquettes tous les (km)"
+msgstr "Πίσω φρένα: δίσκοι και τακάκια κάθε (km)"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Masse en ordre de marche de la variante ; sert au calcul des taxes (simulateur d'achat)."
+msgstr "Μάζα της παραλλαγής σε ετοιμότητα κίνησης· χρησιμεύει στον υπολογισμό των φόρων (προσομοιωτής αγοράς)."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids"
+msgstr "Βάρος"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Reprend le poids de la variante, et le moteur s'il est unique."
+msgstr "Παίρνει το βάρος της παραλλαγής, καθώς και τον κινητήρα αν είναι μοναδικός."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids de la variante choisie ; sert au calcul des taxes."
+msgstr "Βάρος της επιλεγμένης παραλλαγής· χρησιμεύει στον υπολογισμό των φόρων."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids repris du référentiel :"
+msgstr "Βάρος από τα δεδομένα αναφοράς:"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Poids non renseigné pour cette variante : saisissez la masse."
+msgstr "Δεν έχει καταχωριστεί βάρος για αυτή την παραλλαγή: εισαγάγετε τη μάζα."
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Moteur :"
+msgstr "Κινητήρας:"
+
+#: core/simulateur_achat (poids, modèle, variante)
+msgid "Plusieurs moteurs pour cette variante : complétez énergie, puissance et cylindrée."
+msgstr "Πολλοί κινητήρες για αυτή την παραλλαγή: συμπληρώστε ενέργεια, ισχύ και κυβισμό."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Taux de CO2 de la variante ; sert au calcul des taxes (simulateur d'achat)."
+msgstr "Τιμή CO2 της παραλλαγής· χρησιμεύει στον υπολογισμό των φόρων (προσομοιωτής αγοράς)."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Taux de CO2 de la variante choisie ; sert au calcul des taxes."
+msgstr "Τιμή CO2 της επιλεγμένης παραλλαγής· χρησιμεύει στον υπολογισμό των φόρων."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "Reprend le poids et le taux de CO2 de la variante, et le moteur s'il est unique."
+msgstr "Παίρνει το βάρος και την τιμή CO2 της παραλλαγής, καθώς και τον κινητήρα αν είναι μοναδικός."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2 repris du référentiel :"
+msgstr "CO2 από τα δεδομένα αναφοράς:"
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2 non renseigné pour cette variante : saisissez le taux."
+msgstr "Δεν έχει καταχωριστεί CO2 για αυτή την παραλλαγή: εισαγάγετε την τιμή."
+
+#: core/simulateur_achat (CO2 de la variante)
+msgid "CO2"
+msgstr "CO2"
+
+#: core/simulateur_achat (pays)
+msgid "Taxes et immatriculation (montant saisi)"
+msgstr "Φόροι και ταξινόμηση (καταχωρισμένο ποσό)"
+
+#: core/simulateur_achat (pays)
+msgid "Taxes calculées pour la Belgique, la France, le Luxembourg, les Pays-Bas et l'Allemagne ; pour les autres pays, saisissez les montants ci-dessous."
+msgstr "Οι φόροι υπολογίζονται για το Βέλγιο, τη Γαλλία, το Λουξεμβούργο, την Ολλανδία και τη Γερμανία· για τις άλλες χώρες, εισαγάγετε τα ποσά παρακάτω."
+
+#: core/simulateur_achat (pays)
+msgid "Taxes et immatriculation à l'achat imposées"
+msgstr "Επιβαλλόμενοι φόροι και ταξινόμηση κατά την αγορά"
+
+#: core/simulateur_achat (pays)
+msgid "Vide : montant calculé quand le pays a un barème."
+msgstr "Κενό: υπολογιζόμενο ποσό όταν η χώρα διαθέτει κλίμακα."
+
+#: core/simulateur_achat (pays)
+msgid "Taxe annuelle imposée"
+msgstr "Επιβαλλόμενος ετήσιος φόρος"
+
+#: core/simulateur_achat (pays)
+msgid "Ce pays n'a pas de barème dans le simulateur : les taxes d'achat et la taxe annuelle ne sont pas comptées. Saisissez-les dans « Taxes et immatriculation » pour les inclure dans le coût."
+msgstr "Η χώρα αυτή δεν διαθέτει κλίμακα στον προσομοιωτή: οι φόροι αγοράς και ο ετήσιος φόρος δεν υπολογίζονται. Εισαγάγετέ τους στο «Φόροι και ταξινόμηση» για να συμπεριληφθούν στο κόστος."
+
+#: carburant historique
+msgid "Pour estimer le carburant non encodé. Vide : moyenne des prix mensuels historiques du pays et du carburant entre l'achat et la création du véhicule, sinon prix moyen des pleins encodés, sinon 1,850 €/L."
+msgstr "Για την εκτίμηση του μη καταχωρημένου καυσίμου. Κενό: μέσος όρος των ιστορικών μηνιαίων τιμών της χώρας και του καυσίμου από την αγορά έως τη δημιουργία του οχήματος, διαφορετικά μέση τιμή των καταχωρημένων ανεφοδιασμών, διαφορετικά 1,850 €/L."
+
+#: carburant historique
+msgid "moyenne des prix mensuels historiques"
+msgstr "μέσος όρος των ιστορικών μηνιαίων τιμών"
+
+#: carburant historique
+msgid "Prix historiques du carburant"
+msgstr "Ιστορικές τιμές καυσίμου"
+
+#: carburant historique
+#, python-format
+msgid "Moyenne des prix mensuels à la pompe de %(debut)s à %(fin)s : %(mois)s mois (%(annees)s ans), soit %(prix)s €/L TVAC."
+msgstr "Μέσος όρος των μηνιαίων τιμών αντλίας από %(debut)s έως %(fin)s: %(mois)s μήνες (%(annees)s έτη), δηλαδή %(prix)s €/L με ΦΠΑ."
+
+#: carburant historique
+#, python-format
+msgid "Mois le moins cher : %(mini)s €/L ; le plus cher : %(maxi)s €/L."
+msgstr "Φθηνότερος μήνας: %(mini)s €/L· ακριβότερος: %(maxi)s €/L."
+
+#: carburant historique
+msgid "Mois comptés"
+msgstr "Μήνες που μετρήθηκαν"
+
+#: carburant historique
+msgid "Prix moyen (€/L TVAC)"
+msgstr "Μέση τιμή (€/L με ΦΠΑ)"
+
+#: carburant historique
+#, python-format
+msgid "Période couverte en partie : %(mois)s mois avec relevé sur %(periode)s (les relevés commencent en janvier 2005)."
+msgstr "Η περίοδος καλύπτεται μόνο εν μέρει: %(mois)s μήνες με στοιχεία από %(periode)s (τα στοιχεία ξεκινούν τον Ιανουάριο 2005)."
+
+#: carburant historique
+msgid "Un prix saisi dans les données financières remplace cette moyenne. Videz le champ pour l'utiliser."
+msgstr "Μια τιμή που έχει καταχωρηθεί στα οικονομικά στοιχεία αντικαθιστά αυτόν τον μέσο όρο. Αδειάστε το πεδίο για να τον χρησιμοποιήσετε."
+
+#: carburant historique
+msgid "Source : Commission européenne, Bulletin pétrolier hebdomadaire (prix à la pompe taxes comprises, moyenne par mois). Valeurs indicatives."
+msgstr "Πηγή: Ευρωπαϊκή Επιτροπή, Εβδομαδιαίο Δελτίο Πετρελαιοειδών (τιμές αντλίας με φόρους, μηνιαίος μέσος όρος). Ενδεικτικές τιμές."
+
+#: carburant historique
+msgid "Indiquez la date d'achat dans les données financières pour utiliser les prix historiques du carburant."
+msgstr "Συμπληρώστε την ημερομηνία αγοράς στα οικονομικά στοιχεία για να χρησιμοποιηθούν οι ιστορικές τιμές καυσίμου."
+
+#: carburant historique
+msgid "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)."
+msgstr "Οι ιστορικές τιμές καυσίμου δεν είναι διαθέσιμες για αυτή τη χώρα (μόνο στοιχεία της Ευρωπαϊκής Ένωσης)."

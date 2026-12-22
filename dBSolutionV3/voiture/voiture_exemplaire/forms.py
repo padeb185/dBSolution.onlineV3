@@ -546,7 +546,7 @@ class VoitureExemplaireFinanceForm(forms.ModelForm):
         help_texts = {
             "kilometrage_creation": _("Premier kilométrage introduit pour le véhicule : fin de la période sans pleins encodés (depuis l'achat). Vide : premier kilométrage connu (pleins, maintenances)."),
             "consommation_estimee": _("Pour estimer le carburant non encodé. Vide : moyenne calculée sur les pleins encodés."),
-            "prix_carburant_estime": _("Pour estimer le carburant non encodé. Vide : prix moyen des pleins encodés, sinon 1,850 €/L."),
+            "prix_carburant_estime": _("Pour estimer le carburant non encodé. Vide : moyenne des prix mensuels historiques du pays et du carburant entre l'achat et la création du véhicule, sinon prix moyen des pleins encodés, sinon 1,850 €/L."),
             "kilometrage_achat": _("Neuf : 0 km. Occasion : kilométrage du véhicule au moment de l'achat."),
             "valeur_revente": _("Valeur estimée ou prix de revente réel, déduit du coût total. 0 par défaut."),
         }
