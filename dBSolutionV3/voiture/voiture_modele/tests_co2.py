@@ -39,3 +39,19 @@ class Co2VarianteTests(SimpleTestCase):
             self.assertIsNone(co2.co2_variante("Marque test", {**d, "generation": "G2"}))
         finally:
             co2.CO2.clear(); co2.CO2.update(ancien); co2._INDEX = ancien_index
+
+
+class PoidsVarianteTests(SimpleTestCase):
+    def test_valeurs_sourcees_coherentes(self):
+        from voiture.voiture_modele.data import poids
+        for marque, lignes in poids.POIDS.items():
+            for ligne in lignes:
+                self.assertEqual(len(ligne), 6, (marque, ligne))
+                self.assertTrue(400 <= ligne[4] <= 4500, (marque, ligne))
+                self.assertIn(ligne[5], poids.SOURCES, (marque, ligne))
+
+    def test_poids_d_une_variante(self):
+        from voiture.voiture_modele.data import poids
+        d = {"modele": "RAV4", "generation": "XA60", "phase": "1", "variante": "2.5 Hybrid 185"}
+        self.assertEqual(poids.poids_variante("Toyota", d), 1709)
+        self.assertIsNone(poids.poids_variante("Toyota", {**d, "variante": "2.5 Hybrid 999"}))

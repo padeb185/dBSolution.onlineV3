@@ -53,6 +53,15 @@ def T(diam, maxi=None, rem=""):
     }
 
 
+def MEC(rem, court="sabots ou ruban, avant 1900"):
+    """Frein mécanique d'avant le tambour à mâchoires (sabots sur les bandages, ruban extérieur sur une
+    poulie ou un moyeu) : aucune cote publiée, le diamètre reste vide et la remarque décrit le système.
+    Rangé avec les tambours, seul type sans disque du modèle de données ; `court` nomme la fiche
+    (« Frein mécanique AR – … ») pour que deux systèmes différents ne partagent pas la même."""
+    return {"type_frein": "TAMBOUR", "diametre_tambour": None, "diametre_max_tambour": None,
+            "remarques": rem, "libelle": court}
+
+
 VW = {"volkswagen", "vw"}
 PEUGEOT = {"peugeot"}
 RENAULT = {"renault"}
@@ -73,14 +82,596 @@ HYUNDAI = {"hyundai"}
 MINI = {"mini"}
 VOLVO = {"volvo"}
 
+# Sources du bloc « 1870-1899 » :
+#   [MB]   archives publiques Mercedes-Benz, fiche Benz « Victoria », « Vis-à-Vis » (6 hp) :
+#          mercedes-benz-publicarchive.com/marsClassic/en/instance/ko/Benz-Victoria-Vis--Vis-6-hp.xhtml?oid=4407
+#   [PMW]  Benz Patent-Motorwagen, descriptif Daimler repris par supercars.net (1886 Benz Patent Motor Car)
+#          et myautoworld.com/mercedes/history/cars1886 (Typ I : levier sur la poulie du renvoi ; Typ III : sabots)
+#   [LOUW] Louwman Museum, « The brakes of the automobile » (26/06/2015) : sabot de bois, puis ruban sur
+#          tambour ou jante arrière (Daimler, 1889) ; tambour à mâchoires conçu par Maybach en 1901
+#   [MS]   Motor Sport, « Historical Notes: Brakes » (juin 1953) : sabots ou patins en secours du frein à ruban,
+#          levier à main sur les roues arrière et pédale sur la transmission
+_AVANT_1900 = ("Avant 1900 : pas de frein sur les roues avant ; freinage par sabots sur les bandages arrière "
+               "et / ou par frein à ruban sur la transmission ou les moyeux arrière ; aucune cote publiée "
+               "[Louwman Museum ; Motor Sport 06/1953] – système propre à ce modèle à vérifier")
+
+_1900_1909 = ("1900-1909 : pas de frein sur les roues avant ; frein à main sur les roues arrière (ruban extérieur "
+              "ou mâchoires intérieures) et frein à pied sur la transmission ; aucune cote publiée "
+              "[Motor Sport 06/1953 ; Louwman Museum] – système propre à ce modèle à vérifier")
+_C1900 = "freins arrière et frein de transmission, 1900-1909"
+
+_1910_1919 = ("1910-1919 : à l'origine pas de frein sur les roues avant ; freins sur les roues arrière (pédale et/ou "
+              "levier) et souvent frein de transmission ; avant 1914 seuls Argyll et Crossley freinaient les quatre "
+              "roues en série [Motor Sport 09/2001] ; des freins avant ont pu être ajoutés sur les modèles encore "
+              "produits après 1923 ; aucune cote publiée – système propre à ce modèle à vérifier")
+_C1910 = "freins arrière sans frein avant, 1910-1919"
+
+_PAS_DE_DISQUE = ("Tambours sur les quatre roues : le frein à disque n'apparaît en course qu'en 1953 (Jaguar au Mans) "
+                  "[Wikipedia « Drum brake »] ; les disques saisis auparavant étaient une valeur fictive ; "
+                  "aucune cote publiée – à vérifier")
+
 REGLES = [
+    # ───────────── 1870-1899 : avant le tambour à mâchoires (lot « Freins ++ » par décennie) ─────────────
+    ({"benz"}, r"^Patent-Motorwagen$", None, None, r"^Nr\. 1",
+     [],
+     [MEC("Frein à main seulement : levier agissant sur la poulie du renvoi de transmission ; pas de frein "
+          "sur les roues ni de pédale [Daimler, descriptif du Patent-Motorwagen]", "levier sur la poulie du renvoi")]),
+    ({"benz"}, r"^Patent-Motorwagen$", None, None, None,
+     [],
+     [MEC("Typ III : frein à main à sabots garnis de cuir agissant directement sur les roues arrière "
+          "[descriptif du Patent-Motorwagen]", "sabots garnis de cuir sur les roues")]),
+    ({"benz"}, r"^Victoria$", None, None, None,
+     [],
+     [MEC("Frein à pied : frein à ruban extérieur sur les roues arrière (depuis 1896) ; frein à main : patins "
+          "de bois sur les bandages arrière [archives Mercedes-Benz, fiche Victoria / Vis-à-Vis]", "ruban extérieur et patins de bois")]),
+    ({"benz"}, r"^(Velo|Ideal)$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"bollée"}, r"^(L'Obéissante|La Mancelle|Voiturette)$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"columbia"}, r"^Electric Runabout$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"daimler"}, r"^(Stahlradwagen|Riemenwagen)$", None, None, None,
+     [],
+     [MEC("Frein à ruban sur tambour ou jante arrière, introduit par Daimler en 1889 [Louwman Museum] ; "
+          "aucune cote publiée – détail propre à ce modèle à vérifier", "ruban sur tambour ou jante (Daimler)")]),
+    ({"decauville"}, r"^Voiturelle$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"delahaye"}, r"^Type 0$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"delin", "pieper", "vivinus"}, r"^Voiturette$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"duryea"}, r"^Motor Wagon$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"georges richard", "mors"}, r"^Type C$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"germain"}, r"^Daimler-Belge$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"haynes-apperson"}, r"^Runabout$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"jenatzy"}, r"^La Jamais Contente$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"locomobile"}, r"^Steam Runabout$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"miesse"}, r"^Vapeur$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"packard"}, r"^Model A$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"panhard"}, r"^(Phénix|Type A)$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"peugeot"}, r"^Type 3$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"renault"}, r"^Voiturette Type A$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"riker"}, r"^Electric Victoria$", None, None, None, [], [MEC(_AVANT_1900)]),
+    ({"winton"}, r"^Motor Carriage$", None, None, None, [], [MEC(_AVANT_1900)]),
+    # ───────────── 1900-1909 : freins arrière et frein de transmission, pas de frein avant ─────────────
+    # [T]    Ford Model T : brevet US1607839 (description des freins d'origine) ; forum MTFCA ; catalogue de pièces
+    #        Model T (petits tambours « 8 pouces », 8 1/4 po. extérieur, 1909-1925 ; 11 pouces à partir de 1926)
+    # [SIM]  Mercedes-Simplex 40 PS : Mercedes-Benz Classic repris par MBCA The Star et myautoworld ; supercars.net
+    # [RR]   Rolls-Royce 40/50 HP : Wikipedia « Rolls-Royce Silver Ghost » ; conceptcarz ; Motor Sport 12/1946
+    ({"ford usa"}, r"^Model T$", None, None, None,
+     [],
+     [T(203, rem="Frein de service : bande sur le tambour de la transmission (pédale) ; frein de secours et de "
+                 "stationnement : mâchoires à expansion interne, métal sur métal, dans de petits tambours arrière "
+                 "dits de 8 pouces (levier à main) ; tambours de 11 pouces à partir de 1926 ; pas de frein avant "
+                 "[brevet US1607839 ; MTFCA ; catalogue de pièces Model T]")]),
+    ({"daimler", "mercedes-benz"}, r"^(Mercedes Simplex|Simplex 40 PS)$", None, None, None,
+     [],
+     [MEC("Frein à main principal : tambours sur les roues arrière ; frein à pied : frein à ruban sur l'arbre "
+          "intermédiaire de la transmission à chaînes ; refroidissement des freins par arrosage d'eau ; pas de "
+          "frein avant [Mercedes-Benz Classic ; supercars.net] – aucune cote publiée",
+          "tambours arrière et ruban sur l'arbre intermédiaire (Simplex)")]),
+    ({"rolls-royce"}, r"^Silver Ghost$", {"40/50 HP"}, None, None,
+     [],
+     [MEC("Freins sur les roues arrière seulement, commandés par levier à main ; frein de transmission à pédale "
+          "sur l'arbre de transmission ; freins sur les quatre roues en option à partir de 1923 "
+          "[Wikipedia ; conceptcarz ; Motor Sport 12/1946] – aucune cote publiée",
+          "tambours arrière au levier et frein de transmission (40/50 HP)")]),
+    ({'adler'}, '^(Vis\\-à\\-vis)$', {'Vis-à-vis'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'apperson'}, '^(Jack\\ Rabbit)$', {'Jack Rabbit'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'auto-mixte'}, '^(Camion\\ Mixte|Pieper)$', {'Mixte', 'Pieper'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'baker electric'}, '^(Torpedo|Victoria)$', {'Torpedo', 'Victoria'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'belgica'}, '^(Type\\ 16/20\\ HP)$', {'16/20 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'benz'}, '^(Blitzen\\-Benz|Parsifal)$', {'Blitzen', 'Parsifal'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'berliet'}, '^(Type\\ B)$', {'Type B'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'brasier'}, '^(Type\\ TB)$', {'TB'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'brush'}, '^(Runabout)$', {'Runabout'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'cartercar'}, '^(Model\\ R)$', {'R'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'charron'}, '^(CGV\\ 30\\ HP)$', {'CGV'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'clément-bayard'}, '^(4M|AC4)$', {'4M', 'AC4'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'cole'}, '^(Model\\ 30)$', {'30'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'columbia'}, '^(Mark\\ XLVI)$', {'Mark XLVI'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'daimler'}, '^(Mercedes\\ 35\\ PS)$', {'35 PS'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'darracq'}, '^(200\\ HP|Flying\\ Fifteen|Type\\ L)$', {'200 HP', 'Flying Fifteen', 'L'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'dasse'}, '^(Type\\ B)$', {'B'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'de dion-bouton'}, '^(Populaire|Type\\ AL|Type\\ Q|Vis\\-à\\-vis)$', {'AL', 'Populaire', 'Q', 'Vis-à-vis'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'decauville'}, '^(Type\\ 10\\ HP)$', {'10 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'delage'}, '^(Type\\ A)$', {'A'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'delaunay-belleville'}, '^(HB4|SMT)$', {'HB4', 'SMT'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'duryea'}, '^(Phaeton)$', {'Phaeton'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'elmore'}, '^(Model\\ 30)$', {'30'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'fn'}, '^(Type\\ 1900)$', {'1900'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'fondu'}, '^(Type\\ 1)$', {'1'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'ford usa'}, '^(Model\\ A\\ \\(1903\\)|Model\\ N)$', {'Model A', 'Model N'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'franklin'}, '^(Model\\ A)$', {'A'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'georges richard'}, '^(Poney)$', {'Poney'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'germain'}, '^(Chainless|Standard\\ 18\\ HP)$', {'18 HP', 'Chainless'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'gobron-brillié'}, '^(Gobron\\-Nagant|Record)$', {'Gobron-Nagant', 'Record'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'haynes-apperson'}, '^(Surrey)$', {'Surrey'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'hermes'}, '^(Type\\ HP)$', {'Type HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'holsman'}, '^(High\\ Wheeler)$', {'High Wheeler'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'horch'}, '^(10\\-16\\ PS)$', {'10-16 PS'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'hudson'}, '^(Model\\ 20)$', {'Model 20'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'hupmobile'}, '^(Model\\ 20)$', {'Model 20'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'imperia'}, '^(Type\\ 4/5\\ CV)$', {'4/5 CV'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'international harvester'}, '^(Auto\\ Buggy)$', {'Auto Buggy'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'jenatzy'}, '^(Pétroléo\\-électrique)$', {'Pétroléo-électrique'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'knox'}, '^(Waterless)$', {'Waterless'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'lancia'}, '^(Alpha|Beta\\ 15/20\\ HP)$', {'Alpha', 'Beta 1909'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'le zèbre'}, '^(Type\\ A)$', {'Type A'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'linon'}, '^(Voiturette)$', {'Voiturette'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'locomobile'}, '^(Old\\ 16)$', {'Old 16'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'lozier'}, '^(Model\\ H)$', {''}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'matheson'}, '^(Model\\ 50)$', {'50'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'maxwell'}, '^(Model\\ LC)$', {'LC'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'miesse'}, '^(Type\\ 10/12\\ HP)$', {'10/12 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'minerva'}, '^(Minervette)$', {'Minervette'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'moon'}, '^(Model\\ 30)$', {'30'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'mors'}, '^(14/19\\ HP|Dauphin)$', {'14/19', 'Dauphin'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'métallurgique'}, '^(12\\ HP|26/60\\ HP)$', {'12 HP', '26/60'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'nagant'}, '^(Gobron\\-Nagant)$', {'Gobron-Nagant'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'oakland'}, '^(Model\\ K)$', {'K'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'oldsmobile'}, '^(Curved\\ Dash|Model\\ 20)$', {'Curved Dash', 'Model 20'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'packard'}, '^(Model\\ 30)$', {'Model 30'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'peerless'}, '^(Green\\ Dragon)$', {'Green Dragon'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'pieper'}, '^(Auto\\-Mixte)$', {'Pieper'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'pierce-arrow'}, '^(Great\\ Arrow)$', {'Great Arrow'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'pipe'}, '^(Type\\ 15/20\\ HP|Type\\ 60\\ HP)$', {'15/20', '60 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'pope'}, '^(Pope\\-Hartford\\ Model\\ 27|Pope\\-Toledo|Pope\\-Waverley)$', {'Hartford', 'Toledo', 'Waverley'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'porsche'}, '^(Lohner\\-Porsche)$', {'Lohner-Porsche'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'protos'}, '^(Typ\\ E1)$', {'E1'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'rambler'}, '^(Model\\ 63)$', {''}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'renault'}, '^(Type\\ AG|Type\\ AK\\ 90\\ CV|Type\\ AX)$', {'AG', 'AK', 'AX'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'reo'}, '^(Runabout)$', {'Model A'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'riker'}, '^(Electric\\ Torpedo)$', {'Torpedo'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'simplex'}, '^(50\\ HP)$', {'50 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'sizaire-naudin'}, '^(Type\\ F1)$', {'F1'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'springuel'}, '^(Type\\ 10/12\\ HP)$', {'10/12 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'stanley'}, '^(Model\\ EX|Rocket)$', {'Model EX', 'Rocket'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'stevens-duryea'}, '^(Big\\ Six|Model\\ L)$', {'Big Six', 'Model L'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'stoewer'}, '^(Typ\\ P5)$', {'P5'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'studebaker'}, '^(Electric)$', {'Electric'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'thomas'}, '^(Flyer|Model\\ 35)$', {'Flyer', 'Model 35'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'unic'}, '^(Taxi\\ Type\\ A)$', {'Type A'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'vauxhall'}, '^(5\\ HP)$', {'5 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'vivinus'}, '^(Type\\ 18/22\\ HP)$', {'18/22 HP'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'white'}, '^(Steam\\ Car)$', {'Steam Car'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    ({'winton'}, '^(Bullet|Model\\ K|Six)$', {'Bullet', 'Model K', 'Six'}, None, None, [], [MEC(_1900_1909, _C1900)]),
+    # ───────────── 1910-1919 : freins arrière (et transmission) ; premiers freins avant en 1914 et 1919 ─────────────
+    # [H6]   Hispano-Suiza H6 : Motor Sport 09/2001 « Arresting development » (tambours de 15 1/2 pouces sur les quatre
+    #        roues, servo mécanique entraîné par la boîte) ; Wikipedia ; conceptcarz
+    # [L45]  Peugeot GP : Wikipedia « 1914 French Grand Prix » ; conceptcarz (L45) ; supercars.net (L76)
+    # [CO]   Delage CO : Wikipedia « Delage » ; postwarclassic.com        [BAL] Ballot 1919 : Motor Sport 12/1939
+    # [A]    Citroën Type A : annonce carandclassic.com (voiture de 1919 restaurée)
+    ({"hispano-suiza"}, r"^H6B$", None, None, None,
+     [T(394, rem="Tambours en alliage léger chemisés acier, ailetés, de 15 1/2 pouces sur les quatre roues ; servo "
+                 "mécanique entraîné par la boîte de vitesses [Motor Sport 09/2001 ; Wikipedia]")],
+     [T(394, rem="Tambours en alliage léger chemisés acier, ailetés, de 15 1/2 pouces sur les quatre roues ; servo "
+                 "mécanique entraîné par la boîte ; le frein à main agit sur l'arrière seul [Motor Sport 09/2001]")]),
+    ({"peugeot sport"}, r"^L76$", None, None, r"^L45",
+     [MEC("Freins sur les quatre roues au Grand Prix de l'ACF 1914 [Wikipedia ; conceptcarz] – aucune cote publiée",
+          "tambours sur les quatre roues (Peugeot L45, 1914)")],
+     [MEC("Freins sur les quatre roues au Grand Prix de l'ACF 1914 [Wikipedia ; conceptcarz] – aucune cote publiée",
+          "tambours sur les quatre roues (Peugeot L45, 1914)")]),
+    ({"peugeot sport"}, r"^L76$", None, None, None,
+     [],
+     [T(457, rem="Tambours sur les roues arrière seulement, pas de frein avant ; diamètre 457 mm (18 pouces) selon "
+                 "une seule source [supercars.net] – à vérifier")]),
+    ({"delage"}, r"^CO$", None, None, None,
+     [MEC("Freins sur les quatre roues dès le lancement en 1919 [Wikipedia ; postwarclassic.com] – aucune cote publiée",
+          "tambours sur les quatre roues (Delage CO)")],
+     [MEC("Freins sur les quatre roues dès le lancement en 1919 [Wikipedia ; postwarclassic.com] – aucune cote publiée",
+          "tambours sur les quatre roues (Delage CO)")]),
+    ({"ballot"}, r"^Indianapolis$", None, None, r"^4\.9 L8 140$",
+     [],
+     [MEC("À l'origine freins sur les roues arrière seulement et frein de transmission derrière la boîte ; freins "
+          "avant montés pour la Targa Florio 1919 [Motor Sport 12/1939 et 10/1927] – aucune cote publiée",
+          "tambours arrière et frein de transmission (Ballot 1919)")]),
+    ({"citroën"}, r"^Type A$", None, None, None,
+     [],
+     [MEC("Freins sur les roues arrière seulement, commandés par le levier à main ; la pédale agit sur un frein de "
+          "transmission ; pas de frein avant [annonce carandclassic.com] – aucune cote publiée",
+          "tambours arrière au levier et frein de transmission (Citroën Type A)")]),
+    ({'alfa romeo'}, '^12\\ HP$', {'12 HP'}, None, '^(2\\.4\\ 22)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'alfa romeo'}, '^15\\ HP$', {'15 HP'}, None, '^(2\\.4\\ 25)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'alfa romeo'}, '^20\\-30\\ HP$', {'20-30 HP'}, None, '^(4\\.2\\ 49)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'alfa romeo'}, '^24\\ HP$', {'24 HP'}, None, '^(4\\.1\\ 42)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'alfa romeo'}, '^40\\-60\\ HP$', {'40-60 HP'}, None, '^(6\\.1\\ 70)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'apperson'}, '^Eight$', {'Eight'}, None, '^(5\\.4\\ V8\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'auburn'}, '^6\\-40$', {'6-40'}, None, '^(3\\.7\\ L6\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'audi'}, '^Type\\ A$', {'Type A'}, None, '^(2\\.6\\ 22)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'audi'}, '^Type\\ B$', {'Type B'}, None, '^(2\\.1\\ 28)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'audi'}, '^Type\\ C$', {'Type C'}, None, '^(3\\.6\\ 35)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'audi'}, '^Type\\ D$', {'Type D'}, None, '^(4\\.7\\ 45)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'audi'}, '^Type\\ E$', {'Type E'}, None, '^(5\\.7\\ 55)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'audi'}, '^Type\\ G$', {'Type G'}, None, '^(2\\.1\\ 22)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'austin'}, '^Twenty$', {'Twenty'}, None, '^(3\\.6\\ 45)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'baker electric'}, '^Model\\ V$', {'Model V'}, None, '^(Électrique\\ 4)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'benz'}, '^8/20\\ PS$', {'8/20'}, None, '^(8/20\\ PS\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'brennabor'}, '^Typ\\ P$', {'P'}, None, '^(2\\.1\\ 24)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'bugatti'}, '^Type\\ 13$', {'Brescia'}, None, '^(Type\\ 13\\ Brescia\\ 1\\.5\\ 40)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'buick'}, '^Six$', {'1916'}, None, '^(3\\.9\\ L6\\ 46)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'cartercar'}, '^Model\\ 5$', {'5'}, None, '^(4\\.5\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'case'}, '^Model\\ 40$', {'40'}, None, '^(5\\.4\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'chalmers'}, '^Model\\ 30$', {'30'}, None, '^(3\\.7\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'chalmers'}, '^Six\\-30$', {'Six-30'}, None, '^(3\\.6\\ L6\\ 46)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'chandler'}, '^Six$', {'Six'}, None, '^(4\\.7\\ L6\\ 46)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'clément-bayard'}, '^8\\ HP$', {'8 HP'}, None, '^(1\\.1\\ 8)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'cole'}, '^Aero\\ Eight$', {'Aero Eight'}, None, '^(5\\.8\\ V8\\ 81)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'columbia'}, '^Six$', {'Six'}, None, '^(3\\.7\\ L6\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'cottin & desgouttes'}, '^Type\\ M$', {'M'}, None, '^(3\\.2\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'cunningham'}, '^V8\\ Model\\ 1$', {'V8'}, None, '^(7\\.2\\ V8\\ 91)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'daimler'}, '^Mercedes\\ 28/95\\ PS$', {'28/95'}, None, '^(7\\.3\\ L6\\ 95)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'darracq'}, '^Type\\ V$', {'V'}, None, '^(2\\.4\\ 16)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'de dion-bouton'}, '^Type\\ BS$', {'BS'}, None, '^(2\\.0\\ 18)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'detroit electric'}, '^Model\\ 27$', {'27'}, None, '^(Électrique\\ 4)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'detroit electric'}, '^Model\\ 47$', {'47'}, None, '^(Électrique\\ 4)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'detroit electric'}, '^Model\\ 90$', {'90'}, None, '^(Électrique\\ 5)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'dixi'}, '^S6$', {'S6'}, None, '^(1\\.6\\ 16)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'dodge'}, '^Model\\ 30$', {'Model 30'}, None, '^(3\\.5\\ L4\\ 35)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'dort'}, '^Model\\ 11$', {'11'}, None, '^(3\\.0\\ 28)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'dort'}, '^Model\\ 5$', {'5'}, None, '^(3\\.0\\ 28)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'dürkopp'}, '^P\\ 12$', {'P 12'}, None, '^(3\\.1\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'dürkopp'}, '^P\\ 8$', {'P 8'}, None, '^(2\\.1\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'elmore'}, '^Model\\ 46$', {'46'}, None, '^(5\\.4\\ 2T\\ 47)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'essex'}, '^Four$', {'Four'}, None, '^(2\\.9\\ 56)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'excelsior'}, '^Type\\ D$', {'D'}, None, '^(3\\.0\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'fiat'}, '^501$', {'501'}, None, '^(1\\.5\\ 23)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'fiat'}, '^Zero$', {'Zero'}, None, '^(1\\.8\\ 19)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'hispano-suiza'}, '^Alfonso\\ XIII$', {'T45'}, None, '^(3\\.6\\ 64)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'hudson'}, '^Super\\ Six$', {'Super Six'}, None, '^(4\\.7\\ L6\\ 77)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'hupmobile'}, '^Model\\ R$', {'Model R'}, None, '^(3\\.1\\ 35)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'jeffery'}, '^Model\\ 93$', {'Model 93'}, None, '^(3\\.2\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'jeffery'}, '^Six$', {'Six'}, None, '^(4\\.3\\ L6\\ 49)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'jordan'}, '^Playboy$', {'Playboy'}, None, '^(3\\.7\\ L6\\ 56)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'kissel'}, '^Gold\\ Bug$', {'Gold Bug'}, None, '^(4\\.3\\ L6\\ 62)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'kissel'}, '^Kissel\\ Kar\\ 6\\-60$', {'6-60'}, None, '^(6\\.4\\ L6\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'knox'}, '^Model\\ 40$', {'Model 40'}, None, '^(6\\.0\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'komnick'}, '^Typ\\ G\\ 6/18\\ PS$', {'Typ G'}, None, '^(1\\.6\\ 18)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lancia'}, '^Gamma\\ 20\\ HP$', {'Gamma 1910'}, None, '^(3\\.5\\ 40)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lancia'}, '^Kappa$', {'Kappa'}, None, '^(4\\.9\\ 70)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lancia'}, '^Theta$', {'Theta'}, None, '^(4\\.9\\ 70)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'le zèbre'}, '^Type\\ D$', {'Type D'}, None, '^(1\\.0\\ 12)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'locomobile'}, '^Model\\ 48$', {'Model 48'}, None, '^(8\\.6\\ L6\\ 96)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lorraine-dietrich'}, '^Type\\ A1\\-6$', {'A1-6'}, None, '^(3\\.4\\ L6\\ 60)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lorraine-dietrich'}, '^Type\\ B2\\-6$', {'B2-6'}, None, '^(3\\.4\\ L6\\ 60)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lorraine-dietrich'}, '^Type\\ D2\\-6$', {'D2-6'}, None, '^(6\\.1\\ L6\\ 75)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'lozier'}, '^Model\\ 77$', {''}, None, '^(Torpedo)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'mack'}, '^AC\\ Bulldog$', {'AC'}, None, '^(7\\.0\\ 75)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'marmon'}, '^Model\\ 34$', {'34'}, None, '^(5\\.6\\ L6\\ 75)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'marmon'}, '^Wasp$', {'Wasp'}, None, '^(7\\.8\\ L6\\ 112)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'matheson'}, '^Silent\\ Six$', {'Silent Six'}, None, '^(8\\.0\\ L6\\ 49)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'mathis'}, '^Babylette$', {'Babylette'}, None, '^(0\\.9\\ 10)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'maxwell'}, '^Model\\ 25$', {'25'}, None, '^(3\\.0\\ 25)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'mercer'}, '^Raceabout\\ Type\\ 35$', {'35'}, None, '^(4\\.9\\ 59)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'mercer'}, '^Series\\ 22$', {'22'}, None, '^(4\\.9\\ 71)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'minerva'}, '^Type\\ CC$', {'CC'}, None, '^(4\\.1\\ Knight\\ 50)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'moon'}, '^Victory$', {'Victory'}, None, '^(3\\.9\\ L6\\ 51)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'mors'}, '^Sans\\-soupapes$', {'Knight'}, None, '^(4\\.4\\ Knight\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'nagant'}, '^Type\\ C$', {'Type C'}, None, '^(2\\.1\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'nash'}, '^Model\\ 681$', {'681'}, None, '^(4\\.3\\ L6\\ 56)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'national'}, '^Highway\\ Six$', {'Highway Six'}, None, '^(5\\.4\\ L6\\ 56)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'national'}, '^Model\\ 40$', {'40'}, None, '^(7\\.5\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'oakland'}, '^Model\\ 34$', {'34'}, None, '^(2\\.9\\ L6\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'oldsmobile'}, '^Light\\ Eight$', {'Model 45'}, None, '^(4\\.0\\ V8\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'overland'}, '^Model\\ 4$', {''}, None, '^(Torpedo)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'overland'}, '^Model\\ 69$', {''}, None, '^(Torpedo)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'overland'}, '^Model\\ 83$', {''}, None, '^(Torpedo)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'overland'}, '^Model\\ 90$', {''}, None, '^(Torpedo)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'owen magnetic'}, '^Model\\ 60$', {'60'}, None, '^(Hybride\\ 6\\.0\\ L6\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'owen magnetic'}, '^Model\\ O$', {'O'}, None, '^(Hybride\\ 6\\.0\\ L6\\ 47)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'packard'}, '^Twin\\ Six$', {'Twin Six'}, None, '^(7\\.0\\ V12\\ 89)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'paige'}, '^Model\\ 25$', {'25'}, None, '^(3\\.2\\ 25)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'panhard'}, '^X17$', {'X17'}, None, '^(2\\.1\\ Knight\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'panhard'}, '^X19$', {'X19'}, None, '^(2\\.6\\ Knight\\ 25)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'peerless'}, '^Model\\ 38\\-Six$', {'38-Six'}, None, '^(7\\.0\\ L6\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'pierce-arrow'}, '^Model\\ 66$', {'66'}, None, '^(13\\.5\\ L6\\ 67)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'premier'}, '^Model\\ 6\\-60$', {'6-60'}, None, '^(9\\.6\\ L6\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'premier'}, '^Model\\ 6\\-D$', {'6-D'}, None, '^(4\\.7\\ L6\\ 56)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'rambler'}, '^Cross\\ Country$', {''}, None, '^(Torpedo)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'regal'}, '^Model\\ T$', {'Model T'}, None, '^(3\\.3\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'regal'}, '^Underslung$', {'Underslung'}, None, '^(4\\.1\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'reo'}, '^Fifth$', {'Fifth'}, None, '^(3\\.7\\ 35)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'reo'}, '^Speed\\ Wagon$', {'Speed Wagon'}, None, '^(3\\.7\\ 30)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'rochet-schneider'}, '^15\\ HP$', {'15 HP'}, None, '^(2\\.6\\ 15)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'saxon'}, '^Model\\ A$', {'Model A'}, None, '^(1\\.6\\ 12)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'saxon'}, '^Six$', {'Six'}, None, '^(2\\.9\\ L6\\ 28)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'scripps-booth'}, '^Model\\ C$', {'Model C'}, None, '^(1\\.6\\ 18)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'scripps-booth'}, '^Model\\ G$', {'Model G'}, None, '^(2\\.3\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'scripps-booth'}, '^Rocket$', {'Rocket'}, None, '^(1\\.0\\ V2\\ 9)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'simplex'}, '^Crane\\-Simplex\\ Model\\ 5$', {'Model 5'}, None, '^(9\\.2\\ L6\\ 112)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'sizaire-naudin'}, '^Type\\ C$', {'C'}, None, '^(1\\.6\\ 12)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'stanley'}, '^Model\\ 735$', {'Model 735'}, None, '^(Vapeur\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'stanley'}, '^Model\\ 740$', {'Model 740'}, None, '^(Vapeur\\ 20)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'stevens-duryea'}, '^Model\\ E$', {'Model E'}, None, '^(7\\.7\\ L6\\ 81)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'stoewer'}, '^D3$', {'D3'}, None, '^(2\\.1\\ 24)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'studebaker'}, '^Big\\ Six$', {'Big Six'}, None, '^(5\\.8\\ L6\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'stutz'}, '^Bearcat$', {'Bearcat'}, None, '^(6\\.4\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'turcat-méry'}, '^Type\\ MJ$', {'MJ'}, None, '^(2\\.6\\ 18)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'vauxhall'}, '^30\\-98$', {'30-98'}, None, '^(E\\ 4\\.5\\ 91)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'vauxhall'}, '^D\\-Type$', {'D-Type'}, None, '^(4\\.0\\ 61)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'vauxhall'}, '^Prince\\ Henry$', {'C-Type'}, None, '^(3\\.0\\ 61|4\\.0\\ 76)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'velie'}, '^Model\\ 38$', {'Model 38'}, None, '^(4\\.7\\ L6\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'vinot-deguingand'}, '^Type\\ BL$', {'BL'}, None, '^(2\\.1\\ 14)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'voisin'}, '^C1$', {'C1'}, None, '^(4\\.0\\ 80)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'wanderer'}, '^W1\\ Puppchen$', {'W1'}, None, '^(1\\.1\\ 12)$', [], [MEC(_1910_1919, _C1910)]),
+    ({'white'}, '^Model\\ 40$', {'Model 40'}, None, '^(6\\.4\\ 41)$', [], [MEC(_1910_1919, _C1910)]),
+    # ───────────── 1920-1924 : modèle par modèle (pas de règle d'époque) ─────────────
+    # [CIT] traction-owners.co.uk « Rear Wheel Drive »   [BEN] Wikipedia « Bentley 3 Litre » ; vintagebentleys.org ;
+    # dovepublishing.co.uk (15,75 po.)   [DUE] Wikipedia « Duesenberg Model A » ; ASME landmark 284
+    # [RR20] Wikipedia « Rolls-Royce Twenty » ; conceptcarz   [MEF] oldmachinepress.com ; ultimatecarpage ; Revs Institute
+    ({"citroën"}, r"^B2$", {"B2"}, None, r"^1\.45 20$",
+     [],
+     [T(254, rem="Pas de frein avant : frein à main sur les roues arrière, pédale sur un tambour en sortie de boîte "
+                 "[traction-owners.co.uk] ; diamètre à vérifier (valeur usuelle constructeur)")]),
+    ({"citroën"}, r"^5 CV$", {"Type C"}, None, r"^0\.86 11$",
+     [],
+     [T(200, rem="Pas de frein avant : frein à main sur les roues arrière, pédale sur un tambour en sortie de boîte "
+                 "[traction-owners.co.uk] ; diamètre à vérifier (valeur usuelle constructeur)")]),
+    ({"bentley"}, r"^3 Litre$", {"3 Litre"}, None, r"^3 Litre 70$",
+     [T(400, rem="Freins avant (commande Perrot) seulement à partir de fin 1923 / 1924 ; avant cela, freins arrière "
+                 "seuls [Wikipedia ; vintagebentleys.org] ; tambours de 15,75 pouces selon une seule source "
+                 "[dovepublishing.co.uk] – à vérifier")],
+     [T(400, rem="Freins arrière seuls jusqu'en 1923, quatre roues ensuite [Wikipedia ; vintagebentleys.org] ; "
+                 "tambours de 15,75 pouces selon une seule source [dovepublishing.co.uk] – à vérifier")]),
+    ({"duesenberg"}, r"^Model A$", {"A"}, None, r"^4\.3 L8 101$",
+     [T(406, rem="Freins hydrauliques sur les quatre roues, premiers en série ; tambours avant ailetés de 16 pouces "
+                 "[Wikipedia ; ASME]")],
+     [T(254, rem="Freins hydrauliques sur les quatre roues [Wikipedia ; ASME] ; diamètre arrière à vérifier "
+                 "(valeur usuelle constructeur)")]),
+    ({"rolls-royce"}, r"^20 HP$", {"20 HP"}, None, r"^3\.1 L6 54$",
+     [T(286, rem="Freins avant seulement à partir de 1925 (quatre roues avec servo mécanique) ; arrière seul de 1922 "
+                 "à 1925 [Wikipedia ; conceptcarz] ; diamètre à vérifier (valeur usuelle constructeur)")],
+     [T(286, rem="Arrière seul de 1922 à 1925, quatre roues avec servo mécanique ensuite [Wikipedia ; conceptcarz] ; "
+                 "diamètre à vérifier (valeur usuelle constructeur)")]),
+    ({"fiat"}, r"^Mefistofele$", None, None, None,
+     [],
+     [MEC("Châssis Fiat SB4 de 1908 à transmission par chaînes : pédale sur un frein de boîte, levier sur un frein "
+          "de l'arbre de différentiel ; aucun frein avant [oldmachinepress.com ; ultimatecarpage ; Revs Institute] – "
+          "aucune cote publiée",
+          "frein de boîte et frein sur l'arbre des chaînes (Fiat SB4 / Mefistofele)")]),
+    # ───────────── 1925-1929 : modèle par modèle (pas de règle d'époque) ─────────────
+    # [FA] Ford Model A : macsautoparts.com (spécifications) ; fordgarage.com   [DJ] Duesenberg J : conceptcarz
+    # [CW] Chenard-Walcker : Motor Sport 09/2001 ; uniquecarsandparts.com.au    [C6] citroenorigins (C6 = C4 six cylindres)
+    ({"ford usa"}, r"^Model A \(1927\)$", None, None, r"^3\.3 41$",
+     [T(279, rem="Freins mécaniques sur les quatre roues ; tambours de 11 pouces de diamètre intérieur "
+                 "[macsautoparts.com ; fordgarage.com]")],
+     [T(279, rem="Freins mécaniques sur les quatre roues ; tambours de 11 pouces de diamètre intérieur "
+                 "[macsautoparts.com ; fordgarage.com]")]),
+    ({"duesenberg"}, r"^Model J$", {"J"}, None, r"^6\.9 L8 269$",
+     [T(381, rem="Freins hydrauliques sur les quatre roues, tambours de 15 pouces [conceptcarz ; une autre page "
+                 "du même site indique 16 pouces] ; assistance à dépression ensuite")],
+     [T(381, rem="Freins hydrauliques sur les quatre roues, tambours de 15 pouces [conceptcarz ; une autre page "
+                 "du même site indique 16 pouces] ; assistance à dépression ensuite")]),
+    ({"chenard-walcker"}, r"^Tank$", None, None, r"^1\.1 55$",
+     [MEC("Chenard-Walcker ne freinait alors que les roues avant (système Perrot) avec un servo Hallot "
+          "[Motor Sport 09/2001 ; uniquecarsandparts.com.au] – à vérifier pour le Tank 1100 ; aucune cote publiée",
+          "tambours avant seuls à servo Hallot (Chenard-Walcker)")],
+     []),
+    ({"citroën"}, r"^C6$", {"C6"}, None, r"^2\.4 L6 45$",
+     [T(254, rem="Aligné sur la C4, dont la C6 est la version six cylindres [citroenorigins] ; l'ancienne valeur "
+                 "(disque arrière 302×22, pas de frein avant) était une erreur de reprise ; diamètre à vérifier")],
+     [T(254, rem="Aligné sur la C4, dont la C6 est la version six cylindres [citroenorigins] ; l'ancienne valeur "
+                 "(disque arrière 302×22, pas de frein avant) était une erreur de reprise ; diamètre à vérifier")]),
+    ({"chevrolet"}, r"^Capitol / National$", {"AA-AB"}, None, r"^2\.8 L4 26$",
+     [],
+     [T(254, rem="Série AA 1927 : freins arrière seulement, les freins avant arrivent avec la série AB de 1928 ; "
+                 "diamètre à vérifier (valeur usuelle constructeur)")]),
+    # ───────────── 1930-1934 : modèle par modèle ─────────────
+    # [FV8] fordgarage.com « 1932 to 1948 Ford Brake Drums »   [T57] bugatti-trust.co.uk   [TA] mecatechnic.com (pièces)
+    ({"ford usa"}, r"^V8$", {"Model 18"}, None, r"^(3\.6 V8 66|B 3\.3 51|3\.6 V8 86)$",
+     [T(305, rem="Tambours de 12 pouces sur les quatre roues de 1932 à 1939 (11 pouces sur le Model A) ; commande "
+                 "mécanique [fordgarage.com]")],
+     [T(305, rem="Tambours de 12 pouces sur les quatre roues de 1932 à 1939 (11 pouces sur le Model A) ; commande "
+                 "mécanique [fordgarage.com]")]),
+    ({"bugatti"}, r"^Type 57$", {"Type 57"}, None, r"^Type 57 3\.3 135$",
+     [T(350, rem="Tambours de 350 mm sur les quatre roues ; commande par câbles de 1934 à 1937, hydraulique "
+                 "de 1938 à 1940 [Bugatti Trust]")],
+     [T(350, rem="Tambours de 350 mm sur les quatre roues ; commande par câbles de 1934 à 1937, hydraulique "
+                 "de 1938 à 1940 [Bugatti Trust]")]),
+    ({"citroën"}, r"^Traction Avant$", {"11"}, None, r"^11 CV 1\.9 46$",
+     [T(305, rem="Freins hydrauliques ; tambour avant de 12 pouces (305 mm) d'après les pièces de la 11 CV "
+                 "d'après-guerre [mecatechnic.com] – à confirmer pour les voitures d'avant 1946")],
+     [T(254, rem="Freins hydrauliques ; garnitures arrière de 10 pouces d'après les pièces de la 11 CV "
+                 "d'après-guerre [mecatechnic.com] – à confirmer pour les voitures d'avant 1946")]),
+    ({"duesenberg"}, r"^Model SJ$", {"SJ"}, None, r"^Supercharged 6\.9 L8 324$",
+     [T(381, rem="Châssis du Model J : freins hydrauliques, tambours de 15 pouces [conceptcarz, Model J] – "
+                 "à vérifier pour la SJ")],
+     [T(381, rem="Châssis du Model J : freins hydrauliques, tambours de 15 pouces [conceptcarz, Model J] – "
+                 "à vérifier pour la SJ")]),
+    # ───────────── 1935-1939 : modèle par modèle ─────────────
+    # [328] Wikipedia « BMW 328 » ; ultimatespecs ; myautoworld   [135] Wikipedia « Delahaye 135 » ; goldenera.fi (145)
+    ({"bmw"}, r'^328$', {"328"}, None, r'^2\.0 L6 80$',
+     [T(280, rem="Freins hydrauliques, tambours de 280 mm sur les quatre roues [Wikipedia ; ultimatespecs]")],
+     [T(280, rem="Freins hydrauliques, tambours de 280 mm sur les quatre roues [Wikipedia ; ultimatespecs]")]),
+    ({"bmw"}, r'^326$', {"326"}, None, r'^2\.0 L6 50$',
+     [T(280, rem="Freins hydrauliques ; la 328 reprend les freins de la 326, tambours de 280 mm [Wikipedia « BMW 328 »] – à vérifier pour la 326")],
+     [T(280, rem="Freins hydrauliques ; la 328 reprend les freins de la 326, tambours de 280 mm [Wikipedia « BMW 328 »] – à vérifier pour la 326")]),
+    ({"bugatti"}, r'^Type 57$', {"Type 57"}, None, r'^Type 57C 3\.3 160$',
+     [T(350, rem="Tambours de 350 mm sur les quatre roues ; câbles jusqu'en 1937, hydraulique de 1938 à 1940 [Bugatti Trust, Type 57 / 57C]")],
+     [T(350, rem="Tambours de 350 mm sur les quatre roues ; câbles jusqu'en 1937, hydraulique de 1938 à 1940 [Bugatti Trust, Type 57 / 57C]")]),
+    ({"duesenberg"}, r'^Model SSJ$', {"SSJ"}, None, r'^Supercharged 6\.9 L8 406$',
+     [T(381, rem="Châssis raccourci du Model J : freins hydrauliques, tambours de 15 pouces [conceptcarz, Model J] – à vérifier pour la SSJ")],
+     [T(381, rem="Châssis raccourci du Model J : freins hydrauliques, tambours de 15 pouces [conceptcarz, Model J] – à vérifier pour la SSJ")]),
+    ({"delahaye"}, r'^135 CS$', {"Type 135"}, None, r'^3\.6 L6 160$',
+     [MEC("Tambours Bendix à commande par câbles sur les quatre roues, comme la 135 [Wikipedia « Delahaye 135 »] ; pas de disque – aucune cote publiée", "tambours Bendix à câbles (Delahaye 135)")],
+     [MEC("Tambours Bendix à commande par câbles sur les quatre roues, comme la 135 [Wikipedia « Delahaye 135 »] ; pas de disque – aucune cote publiée", "tambours Bendix à câbles (Delahaye 135)")]),
+    ({"delahaye"}, r'^Type 145$', {"145"}, None, r'^4\.5 V12 245$',
+     [MEC("Tambours à commande par câbles sur les quatre roues [goldenera.fi] ; pas de disque – aucune cote publiée", "tambours à câbles (Delahaye 145)")],
+     [MEC("Tambours à commande par câbles sur les quatre roues [goldenera.fi] ; pas de disque – aucune cote publiée", "tambours à câbles (Delahaye 145)")]),
+    ({"alfa romeo"}, r'^308 / 316$', {"Formule 3 litres"}, None, r'^(3\.0 L8 compresseur 295|316 3\.0 V16 compresseur 350)$',
+     [MEC("Tambours sur les quatre roues : le frein à disque n'apparaît en course qu'en 1953 [Wikipedia « Drum brake »] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote publiée – à vérifier", "tambours de course, avant 1940")],
+     [MEC("Tambours sur les quatre roues : le frein à disque n'apparaît en course qu'en 1953 [Wikipedia « Drum brake »] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote publiée – à vérifier", "tambours de course, avant 1940")]),
+    ({"porsche"}, r'^Type 64$', {"Type 64"}, None, r'^1\.1 Flat-4 40$',
+     [MEC("Tambours sur les quatre roues : le frein à disque n'apparaît en course qu'en 1953 [Wikipedia « Drum brake »] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote publiée – à vérifier", "tambours de course, avant 1940")],
+     [MEC("Tambours sur les quatre roues : le frein à disque n'apparaît en course qu'en 1953 [Wikipedia « Drum brake »] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote publiée – à vérifier", "tambours de course, avant 1940")]),
+    # ───────────── 1940-1949 : modèle par modèle ─────────────
+    # [VW] catalogues de pièces (autopartspro, paruzzi) ; thesamba.com   [CRO] crosleyautoclub.com
+    ({"volkswagen", "vw"}, r"^Coccinelle$", {"Type 1"}, None, r"^1\.1 25$",
+     [T(230, rem="Tambours de 230 mm sur les quatre roues [catalogues de pièces] ; commande par câbles, puis "
+                 "hydraulique sur les modèles export à partir de 1950 [thesamba.com] ; l'ancienne valeur (disque "
+                 "avant 278×9,5, pas de frein arrière) était une erreur de reprise")],
+     [T(230, rem="Tambours de 230 mm sur les quatre roues [catalogues de pièces] ; commande par câbles, puis "
+                 "hydraulique sur les modèles export à partir de 1950 [thesamba.com]")]),
+    ({"crosley"}, r"^CC$", {"CC"}, None, r"^COBRA 0\.7 27$",
+     [T(152, rem="Freins mécaniques à tambours de 6 pouces jusqu'au printemps 1949 ; les disques Goodyear-Hawley "
+                 "n'arrivent qu'à la mi-1949 [crosleyautoclub.com]")],
+     [T(152, rem="Freins mécaniques à tambours de 6 pouces jusqu'au printemps 1949 ; les disques Goodyear-Hawley "
+                 "n'arrivent qu'à la mi-1949 [crosleyautoclub.com]")]),
+    ({"bmw"}, r"^328 Mille Miglia$", {"328"}, None, r"^2\.0 L6 135$",
+     [T(280, rem="Tambours hydrauliques de 280 mm de la 328 [Wikipedia « BMW 328 »] ; pas de disque – à vérifier "
+                 "pour les voitures des Mille Miglia")],
+     [T(280, rem="Tambours hydrauliques de 280 mm de la 328 [Wikipedia « BMW 328 »] ; pas de disque – à vérifier "
+                 "pour les voitures des Mille Miglia")]),
+    ({"cisitalia", "cooper", "ferrari", "gordini", "simca", "maserati", "osca", "oldsmobile"},
+     r"^(D46|500 Mk|125 S|166 MM|T11 / T15|Simca-Gordini T15|A6GCS|MT4|Rocket 88 NASCAR)$", None, None,
+     r"^(1\.1 L4 Fiat 60|0\.5 monocylindre JAP / Norton 50|1\.5 V12 118|2\.0 V12 140|1\.5 L4 105|1\.5 L4 140|2\.0 L6 170|1\.1 L4 72|5\.0 V8 Rocket 160)$",
+     [MEC(_PAS_DE_DISQUE, "tambours de course, 1940-1955")],
+     [MEC(_PAS_DE_DISQUE, "tambours de course, 1940-1955")]),
+    # ───────────── 1950-1952 : disques fictifs retirés (aucun disque en course avant 1953) ─────────────
+    ({"cadillac", "connaught", "cunningham", "ferrari", "gordini", "hwm", "hudson", "maserati", "osca"},
+     r"^(Series 61 Le Mans|A-Type|C-3|C-4R|C-2R|166 MM|375 F1|T16|HWM 51 / 52 / 53|Hornet NASCAR|A6GCM|MT4|4500G / 20)$", None, None,
+     r"^(5\.4 V8 160|2\.0 L4 Lea-Francis 150|5\.4 V8 223|5\.4 V8 330|5\.4 V8 Hemi 270|2\.0 V12 160|4\.5 V12 350|2\.0 L6 155|2\.0 L4 Alta 150|5\.0 L6 Twin H 210|2\.0 L6 165|1\.5 L4 110|4\.5 V12 300|20 2\.0 L6 160)$",
+     [MEC(_PAS_DE_DISQUE, "tambours de course, 1940-1955")],
+     [MEC(_PAS_DE_DISQUE, "tambours de course, 1940-1955")]),
+    ({"morgan"}, r"^Plus 4$", {"Plus 4"}, None, r"^Vanguard 2\.1 68$",
+     [MEC("Tambours à l'avant sur la Plus 4 à moteur Vanguard (1950-1958) ; le disque avant saisi auparavant "
+          "était anachronique ; aucune cote sourcée – à vérifier", "tambours avant (Morgan Plus 4 Vanguard)")],
+     [T(229, rem="à vérifier (valeur usuelle constructeur)")]),
+    # ───────────── 1953-1955 : disques anachroniques sur des modèles encore à tambours ─────────────
+    # [TR3] Wikipedia « Triumph TR3 » ; TR Register   [MK1] Wikipedia « Jaguar Mark 1 »   [541] Wikipedia « Jensen 541 »
+    # [FV] classicandsportscar.com (Facel Vega FV)    [VW] catalogues de pièces (voir bloc 1940-1949)
+    ({"triumph"}, r"^TR3$", {"TR3"}, None, r"^2\.0 95$",
+     [T(254, rem="Tambours de 10 pouces sur les quatre roues pour les 4 408 premières TR3 (1955-1956) ; disques "
+                 "avant de 11 pouces à partir d'octobre 1956 [Wikipedia ; TR Register]")],
+     [T(254, rem="Tambours de 10 pouces sur les quatre roues pour les 4 408 premières TR3 (1955-1956) "
+                 "[Wikipedia ; TR Register]")]),
+    ({"jaguar"}, r"^Mk 2$", {"Mk 1"}, None, r"^2\.4 113$",
+     [T(283, rem="Tambours de 11,125 pouces au lancement ; disques Dunlop sur les quatre roues en option à partir "
+                 "de fin 1957 [Wikipedia « Jaguar Mark 1 »]")],
+     [T(283, rem="Tambours de 11,125 pouces au lancement ; disques Dunlop sur les quatre roues en option à partir "
+                 "de fin 1957 [Wikipedia « Jaguar Mark 1 »]")]),
+    ({"jensen"}, r"^541$", {"541"}, None, r"^4\.0 L6 132$",
+     [T(279, rem="Tambours de 11 pouces assistés ; disques Dunlop sur les quatre roues réservés à la 541 Deluxe "
+                 "de 1956 [Wikipedia « Jensen 541 » ; Jensen Owners' Club]")],
+     [T(279, rem="Tambours de 11 pouces assistés ; disques Dunlop sur les quatre roues réservés à la 541 Deluxe "
+                 "de 1956 [Wikipedia « Jensen 541 » ; Jensen Owners' Club]")]),
+    ({"facel vega"}, r"^FV$", {"FV"}, None, r"^(FV 4\.5 V8 182|FV2 4\.8 V8 203)$",
+     [MEC("Tambours hydrauliques seulement sur les FV, assistés sur les dernières [classicandsportscar.com] ; "
+          "aucune cote sourcée", "tambours hydrauliques (Facel Vega FV)")],
+     [MEC("Tambours hydrauliques seulement sur les FV, assistés sur les dernières [classicandsportscar.com] ; "
+          "aucune cote sourcée", "tambours hydrauliques (Facel Vega FV)")]),
+    ({"volkswagen", "vw"}, r"^Coccinelle$", {"Type 1"}, None, r"^1\.2 30$",
+     [T(230, rem="Tambours hydrauliques de 230 mm sur les quatre roues [catalogues de pièces] ; l'ancienne valeur "
+                 "(disque avant 278×9,5, pas de frein arrière) était une erreur de reprise")],
+     [T(230, rem="Tambours hydrauliques de 230 mm sur les quatre roues [catalogues de pièces]")]),
+    ({"morgan"}, r"^(4/4|Plus 4)$", {"Series II-V", "Plus 4"}, None, r"^(1\.2 36|TR2 2\.0 90)$",
+     [MEC("Tambours à l'avant sur les Morgan des années 1950 ; le disque avant saisi auparavant était "
+          "anachronique ; aucune cote sourcée – à vérifier", "tambours avant (Morgan, années 1950)")],
+     [T(229, rem="à vérifier (valeur usuelle constructeur)")]),
+    ({"maserati", "lancia", "cunningham", "chrysler"}, r"^(300S|A6GCM|D24|C-5R|C-300 NASCAR)$", None, None,
+     r"^(3\.0 L6 260|2\.0 L6 190|3\.3 V6 265|5\.4 V8 Hemi 314|5\.4 V8 Hemi 304)$",
+     [MEC("Tambours : ce constructeur courait encore sur tambours à cette date ; les disques saisis auparavant "
+          "étaient une valeur fictive ; pas de source propre au modèle – à vérifier",
+          "tambours de course, années 1950")],
+     [MEC("Tambours : ce constructeur courait encore sur tambours à cette date ; les disques saisis auparavant "
+          "étaient une valeur fictive ; pas de source propre au modèle – à vérifier",
+          "tambours de course, années 1950")]),
+    # ───────────── 1956-1957 ─────────────
+    # [AMZ] volvocars.com (fiche historique P1200/P120 Amazon)   [718] forums.autosport.com (Porsche, dernier à courir
+    # sur tambours)   [FV] classicandsportscar.com
+    ({"volvo"}, r"^Amazon$", {"120"}, None, r"^121 1\.6 60$",
+     [MEC("Tambours hydrauliques sur les quatre roues ; disques avant sur les versions S en 1961, sur toutes en "
+          "1964 [volvocars.com] ; le disque avant saisi auparavant était anachronique ; aucune cote sourcée",
+          "tambours hydrauliques avant (Volvo Amazon 121, 1956-1961)")],
+     [T(230, rem="Tambours hydrauliques sur les quatre roues [volvocars.com] ; diamètre à vérifier "
+                 "(valeur usuelle constructeur)")]),
+    ({"facel vega"}, r"^FV$", {"FV"}, None, r"^FV3/FV4 5\.4 V8 253$",
+     [MEC("Tambours hydrauliques seulement sur les FV, assistés sur les dernières [classicandsportscar.com] ; "
+          "aucune cote sourcée", "tambours hydrauliques (Facel Vega FV)")],
+     [MEC("Tambours hydrauliques seulement sur les FV, assistés sur les dernières [classicandsportscar.com] ; "
+          "aucune cote sourcée", "tambours hydrauliques (Facel Vega FV)")]),
+    ({"porsche"}, r"^718 RSK$", {"718"}, None, r"^1\.5 Flat-4 148$",
+     [MEC("Tambours : Porsche a couru sur tambours jusqu'au début des années 1960, 718 comprises "
+          "[forums.autosport.com] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote sourcée "
+          "– à vérifier", "tambours de course, années 1950")],
+     [MEC("Tambours : Porsche a couru sur tambours jusqu'au début des années 1960, 718 comprises "
+          "[forums.autosport.com] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote sourcée "
+          "– à vérifier", "tambours de course, années 1950")]),
+    ({"maserati"}, r"^450S$", {"450S"}, None, r"^4\.5 V8 400$",
+     [MEC("Tambours : ce constructeur courait encore sur tambours à cette date ; les disques saisis auparavant "
+          "étaient une valeur fictive ; pas de source propre au modèle – à vérifier",
+          "tambours de course, années 1950")],
+     [MEC("Tambours : ce constructeur courait encore sur tambours à cette date ; les disques saisis auparavant "
+          "étaient une valeur fictive ; pas de source propre au modèle – à vérifier",
+          "tambours de course, années 1950")]),
     # ───────────── Chevrolet Camaro 5e / 6e gén. : catalogue Brembo (bremboparts.com, déc. 2026) ─────────────
     ({"chevrolet"}, r"^Camaro$", {"5e gén."}, None, r"^SS",
      [D(355, 32, 30, etrier="Brembo", pistons=4, rem="Brembo (Camaro SS 2010-2015)")],
      [D(365, 28, 26, etrier="Brembo", pistons=4, rem="Brembo (Camaro SS / ZL1 2010-2015) – épaisseur mini à vérifier")]),
+    # ───────────── 1958-1959 ─────────────
+    # [MINI] uniquecarsandparts.com.au (fiche technique Mini 850) ; Motor Sport 11/1975   [FLO] autotitre.com ; provence7.com
+    ({"mini", "austin", "morris"}, r"^Mini$", {"ADO15"}, None, r"^850 34$",
+     [T(178, rem="Tambours Lockheed de 7 pouces à l'avant et à l'arrière ; les disques avant sont réservés aux "
+                 "Cooper et Cooper S [uniquecarsandparts.com.au ; Motor Sport 11/1975] ; l'ancienne valeur "
+                 "(disque avant 213×9,5, pas de frein arrière) était erronée")],
+     [T(178, rem="Tambours Lockheed de 7 pouces à l'avant et à l'arrière "
+                 "[uniquecarsandparts.com.au ; Motor Sport 11/1975]")]),
+    ({"renault"}, r"^Floride$", {"R1092"}, None, r"^845 40$",
+     [MEC("Tambours hydrauliques à l'avant et à l'arrière sur la Floride 845 cm3 ; les quatre disques arrivent "
+          "avec la Floride S et la Caravelle en 1962 [autotitre.com ; provence7.com] ; aucune cote sourcée",
+          "tambours hydrauliques (Renault Floride 845)")],
+     [MEC("Tambours hydrauliques à l'avant et à l'arrière sur la Floride 845 cm3 ; les quatre disques arrivent "
+          "avec la Floride S et la Caravelle en 1962 [autotitre.com ; provence7.com] ; aucune cote sourcée",
+          "tambours hydrauliques (Renault Floride 845)")]),
+    ({"volvo"}, r"^Amazon$", {"120"}, None, r"^122 S 1\.6 85$",
+     [MEC("Tambours hydrauliques sur les quatre roues ; disques avant sur les versions S en 1961 seulement, avec "
+          "le moteur B18 [volvocars.com] ; le disque avant saisi auparavant était anachronique ; aucune cote sourcée",
+          "tambours hydrauliques avant (Volvo Amazon 122 S 1.6, 1958-1961)")],
+     [T(230, rem="Tambours hydrauliques sur les quatre roues [volvocars.com] ; diamètre à vérifier "
+                 "(valeur usuelle constructeur)")]),
+    ({"porsche"}, r"^718 F2$", {"718 F2"}, None, r"^1\.5 Flat-4 150$",
+     [MEC("Tambours : Porsche a couru sur tambours jusqu'au début des années 1960, 718 comprises "
+          "[forums.autosport.com] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote sourcée "
+          "– à vérifier", "tambours de course, années 1950")],
+     [MEC("Tambours : Porsche a couru sur tambours jusqu'au début des années 1960, 718 comprises "
+          "[forums.autosport.com] ; les disques saisis auparavant étaient une valeur fictive ; aucune cote sourcée "
+          "– à vérifier", "tambours de course, années 1950")]),
     ({"chevrolet"}, r"^Camaro$", {"5e gén."}, None, None,
      [D(321, 30, 27, rem="Brembo (Camaro 3.6 2009-2015)")],
      [D(315, 23, 21.5, rem="Brembo (Camaro 3.6 2009-2015)")]),
+    # ───────────── 1960-1969 : anomalies (essieu arrière manquant, reprises erronées) ─────────────
+    ({'volkswagen'}, '^Coccinelle$', {'Type 1'}, None, '^(1\\.3\\ 40|1\\.5\\ 44)$',
+     [{'type_frein': 'DISQUE', 'type_disques': 'MONOBLOC_PLEIN', 'diametre': 278, 'epaisseur': 9.5, 'epaisseur_min': 8, 'marque_etrier': '', 'nombre_pistons': None, 'remarques': 'Si freins à disque AV (à partir de 08/1966 selon version, sinon tambours)', 'matiere': 'ACIER', 'nombre_trous': 4, 'entraxe': 130, 'alesage': 57.1}],
+     [T(230, rem='Tambours arrière de 230 mm [catalogues de pièces VW, voir bloc 1940-1949] ; essieu arrière absent de la fiche auparavant')]),
+    ({'volkswagen'}, '^Karmann\\ Ghia$', {'Type 14'}, None, '^(1\\.3\\ 40|1\\.5\\ 44)$',
+     [{'type_frein': 'DISQUE', 'type_disques': 'MONOBLOC_PLEIN', 'diametre': 278, 'epaisseur': 9.5, 'epaisseur_min': 8, 'marque_etrier': '', 'nombre_pistons': None, 'remarques': 'Si freins à disque AV (à partir de 08/1966 selon version, sinon tambours)', 'matiere': 'ACIER', 'nombre_trous': 4, 'entraxe': 130, 'alesage': 57.1}],
+     [T(230, rem='Tambours arrière de 230 mm [catalogues de pièces VW, voir bloc 1940-1949] ; essieu arrière absent de la fiche auparavant')]),
+    ({'mini'}, '^Mini$', {'ADO15'}, None, '^(1275\\ GT\\ 59|Cooper\\ 997\\ 55|Cooper\\ 998\\ 55|Cooper\\ S\\ 1071\\ 70|Cooper\\ S\\ 1275\\ 76)$',
+     [{'type_frein': 'DISQUE', 'type_disques': 'MONOBLOC_PLEIN', 'diametre': 213, 'epaisseur': 9.5, 'epaisseur_min': 8.6, 'marque_etrier': '', 'nombre_pistons': None, 'remarques': 'Disques AV sur Cooper S et modèles à partir de 1984 (tambours avant sur les versions antérieures)', 'matiere': 'ACIER', 'nombre_trous': 4, 'entraxe': 101.6, 'alesage': 57.1}],
+     [T(178, rem='Tambours arrière Lockheed de 7 pouces sur toutes les Mini [uniquecarsandparts.com.au ; catalogues de pièces] ; essieu arrière absent de la fiche auparavant')]),
+    ({"volkswagen", "vw"}, r"^Coccinelle$", {"Type 1"}, None, r"^1\.2 34$",
+     [T(230, rem="Tambours hydrauliques de 230 mm sur les quatre roues [catalogues de pièces] ; l'ancienne valeur "
+                 "(disque avant 278×9,5, pas de frein arrière) était une erreur de reprise : pas de disque sur la 1200")],
+     [T(230, rem="Tambours hydrauliques de 230 mm sur les quatre roues [catalogues de pièces]")]),
+    ({"mini", "austin", "morris"}, r"^Mini$", {"ADO15"}, None, r"^1000 38$",
+     [T(178, rem="Tambours Lockheed de 7 pouces à l'avant et à l'arrière, comme la 850 : les disques avant sont "
+                 "réservés aux Cooper, Cooper S et 1275 GT [minimania.com ; Motor Sport 11/1975] ; l'ancienne valeur "
+                 "(disque avant 213×9,5, pas de frein arrière) était erronée")],
+     [T(178, rem="Tambours Lockheed de 7 pouces à l'avant et à l'arrière [minimania.com ; Motor Sport 11/1975]")]),
     ({"chevrolet"}, r"^Camaro$", {"6e gén."}, None, r"^SS",
      [D(345, 30, 27, etrier="Brembo", pistons=4, rem="Brembo (Camaro SS 6.2 2016-)"),
       D(370, 34, 32, etrier="Brembo", pistons=6, rem="Brembo – pack 1LE (RPO J6M)")],
@@ -12993,6 +13584,8 @@ def freins_pour(marque, modele, generation, phase, variante):
 
 def designation(spec, essieu):
     """Libellé court et stable, utilisé comme clé de dédoublonnage."""
+    if spec["type_frein"] == "TAMBOUR" and spec.get("libelle"):
+        return (f"Frein mécanique {essieu} – {spec['libelle']}" + _suffixe_percage(spec))[:120]
     if spec["type_frein"] == "TAMBOUR":
         txt = f"Tambours {essieu}"
         if spec.get("diametre_tambour"):

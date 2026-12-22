@@ -28,6 +28,7 @@ from societe.models import Societe
 from voiture.voiture_marque.models import VoitureMarque
 from voiture.voiture_modele.data.marques import MARQUES
 from voiture.voiture_modele.data.co2 import co2_variante
+from voiture.voiture_modele.data.poids import poids_variante
 from voiture.voiture_modele.data.modeles import MODELES
 from voiture.voiture_modele.models import VoitureModele
 from voiture.voiture_moteur.models import MoteurVoiture
@@ -280,6 +281,10 @@ class Command(BaseCommand):
         co2 = co2_variante(marque.nom_marque, d)
         if co2 is not None:
             valeurs["co2_g_km"], valeurs["co2_norme"] = co2
+        # Poids (kg) : voiture_modele/data/poids.py
+        poids = poids_variante(marque.nom_marque, d)
+        if poids is not None:
+            valeurs["poids_kg"] = poids
         if obj is None:
             obj = VoitureModele(
                 voiture_marque=marque, societe=tenant, nom_modele=d["modele"],
