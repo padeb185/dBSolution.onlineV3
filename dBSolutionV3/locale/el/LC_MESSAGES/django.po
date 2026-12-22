@@ -115317,3 +115317,11 @@ msgstr "Συμπληρώστε την ημερομηνία αγοράς στα �
 #: carburant historique
 msgid "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)."
 msgstr "Οι ιστορικές τιμές καυσίμου δεν είναι διαθέσιμες για αυτή τη χώρα (μόνο στοιχεία της Ευρωπαϊκής Ένωσης)."
+
+#: voiture_modele (co2)
+msgid "Norme du CO2"
+msgstr "Πρότυπο CO2"
+
+#: voiture_modele (co2)
+msgid "Cycle de mesure de la valeur de CO2 : WLTP (depuis 2018) ou NEDC (avant)."
+msgstr "Κύκλος μέτρησης της τιμής CO2: WLTP (από το 2018) ή NEDC (πριν)."

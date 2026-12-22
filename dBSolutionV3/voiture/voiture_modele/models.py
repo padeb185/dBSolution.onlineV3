@@ -51,8 +51,13 @@ class VoitureModele(models.Model):
         help_text=_("Masse en ordre de marche de la variante ; sert au calcul des taxes (simulateur d'achat).")
     )
     co2_g_km = models.PositiveSmallIntegerField(
-        _("Émissions CO2 (g/km, WLTP)"), null=True, blank=True,
+        _("Émissions CO2 (g/km)"), null=True, blank=True,
         help_text=_("Taux de CO2 de la variante ; sert au calcul des taxes (simulateur d'achat).")
+    )
+    co2_norme = models.CharField(
+        _("Norme du CO2"), max_length=4, blank=True, default="",
+        choices=[("WLTP", "WLTP"), ("NEDC", "NEDC")],
+        help_text=_("Cycle de mesure de la valeur de CO2 : WLTP (depuis 2018) ou NEDC (avant).")
     )
 
     annee_debut = models.IntegerField(null=True, blank=True)

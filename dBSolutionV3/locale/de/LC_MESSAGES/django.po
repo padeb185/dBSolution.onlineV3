@@ -115448,3 +115448,11 @@ msgstr "Geben Sie das Kaufdatum in den Finanzdaten an, um die historischen Kraft
 #: carburant historique
 msgid "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)."
 msgstr "Für dieses Land sind keine historischen Kraftstoffpreise verfügbar (nur Daten der Europäischen Union)."
+
+#: voiture_modele (co2)
+msgid "Norme du CO2"
+msgstr "CO2-Norm"
+
+#: voiture_modele (co2)
+msgid "Cycle de mesure de la valeur de CO2 : WLTP (depuis 2018) ou NEDC (avant)."
+msgstr "Messzyklus des CO2-Werts: WLTP (seit 2018) oder NEFZ (davor)."

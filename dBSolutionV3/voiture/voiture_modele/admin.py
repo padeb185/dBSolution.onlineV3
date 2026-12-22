@@ -64,6 +64,7 @@ class VoitureModeleAdmin(admin.ModelAdmin):
                 "taille_reservoir",
                 "poids_kg",
                 "co2_g_km",
+                "co2_norme",
             )
         }),
         (_("Audit"), {

@@ -142,10 +142,20 @@
 
         <!-- Taux de CO2 (g/km, WLTP) : calcul des taxes du simulateur d'achat -->
         <div class="flex flex-col">
-            <label for="{{ form.co2_g_km.id_for_label }}" class="mb-1 font-medium">{% trans "Émissions CO2 (g/km, WLTP)" %}</label>
+            <label for="{{ form.co2_g_km.id_for_label }}" class="mb-1 font-medium">{% trans "Émissions CO2 (g/km)" %}</label>
             {{ form.co2_g_km|add_class:"border border-gray-300 rounded px-4 py-2 w-full" }}
             <span class="text-xs text-gray-500 mt-1">{{ form.co2_g_km.help_text }}</span>
             {% for error in form.co2_g_km.errors %}
+                <span class="text-red-600 text-sm mt-1">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <!-- Norme de mesure du CO2 (WLTP ou NEDC) -->
+        <div class="flex flex-col">
+            <label for="{{ form.co2_norme.id_for_label }}" class="mb-1 font-medium">{% trans "Norme du CO2" %}</label>
+            {{ form.co2_norme|add_class:"border border-gray-300 rounded px-4 py-2 w-full" }}
+            <span class="text-xs text-gray-500 mt-1">{{ form.co2_norme.help_text }}</span>
+            {% for error in form.co2_norme.errors %}
                 <span class="text-red-600 text-sm mt-1">{{ error }}</span>
             {% endfor %}
         </div>

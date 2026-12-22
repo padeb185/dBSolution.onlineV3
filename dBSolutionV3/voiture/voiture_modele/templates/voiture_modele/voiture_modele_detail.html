@@ -79,7 +79,7 @@
             </p>
             <p>
                 <strong>{% trans "CO2" %} :</strong>
-                {% if voiture_modele.co2_g_km is not None %}{{ voiture_modele.co2_g_km }} g/km{% else %}—{% endif %}
+                {% if voiture_modele.co2_g_km is not None %}{{ voiture_modele.co2_g_km }} g/km{% if voiture_modele.co2_norme %} ({{ voiture_modele.co2_norme }}){% endif %}{% else %}—{% endif %}
             </p>
 
 

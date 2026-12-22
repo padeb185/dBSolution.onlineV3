@@ -27,6 +27,7 @@ from django_tenants.utils import get_public_schema_name, tenant_context
 from societe.models import Societe
 from voiture.voiture_marque.models import VoitureMarque
 from voiture.voiture_modele.data.marques import MARQUES
+from voiture.voiture_modele.data.co2 import co2_variante
 from voiture.voiture_modele.data.modeles import MODELES
 from voiture.voiture_modele.models import VoitureModele
 from voiture.voiture_moteur.models import MoteurVoiture
@@ -275,6 +276,10 @@ class Command(BaseCommand):
         obj = qs.first()
 
         valeurs = {champ: d[cle] for cle, champ in CHAMPS.items() if d.get(cle) is not None}
+        # Taux de CO2 (g/km) et norme (WLTP / NEDC) : voiture_modele/data/co2.py
+        co2 = co2_variante(marque.nom_marque, d)
+        if co2 is not None:
+            valeurs["co2_g_km"], valeurs["co2_norme"] = co2
         if obj is None:
             obj = VoitureModele(
                 voiture_marque=marque, societe=tenant, nom_modele=d["modele"],

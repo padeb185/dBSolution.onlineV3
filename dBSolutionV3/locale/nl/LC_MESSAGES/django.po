@@ -115345,3 +115345,11 @@ msgstr "Vul de aankoopdatum in de financiële gegevens in om de historische bran
 #: carburant historique
 msgid "Prix historiques du carburant indisponibles pour ce pays (relevés de l'Union européenne uniquement)."
 msgstr "Historische brandstofprijzen zijn niet beschikbaar voor dit land (alleen gegevens van de Europese Unie)."
+
+#: voiture_modele (co2)
+msgid "Norme du CO2"
+msgstr "CO2-norm"
+
+#: voiture_modele (co2)
+msgid "Cycle de mesure de la valeur de CO2 : WLTP (depuis 2018) ou NEDC (avant)."
+msgstr "Meetcyclus van de CO2-waarde: WLTP (sinds 2018) of NEDC (daarvoor)."
