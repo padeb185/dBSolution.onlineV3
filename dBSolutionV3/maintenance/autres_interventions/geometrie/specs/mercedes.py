@@ -301,4 +301,24 @@ SPECS += [
                   "(± 30') : +4,00° → -0°38' ; +2,75° → -0°49' ; +1,50° → -1°00' ; +0,25° → -1°13' ; -1,00° → -1°28'. "
                   "Valeurs arrière non relevées.",
         verif=("Valeurs arrière absentes de la partie lisible de la source.",)),
+    # --- W123 300 D (fiche nord-américaine 300D Turbodiesel 123.133, 1984) : valeurs fixes « prêt à rouler », avant seulement
+    Spec("Mercedes-Benz", "Classe E", "W123", WM + "300d_(123.133)/l5-3.0l_dsl_turbo_(617.952)/maintenance/alignment/"
+         "system_information/specifications/", libelle="300 D / 300 TD (fiche 123.133)", variantes=r"300 T?D",
+         remarques="Mesure « prêt à rouler » (hauteur normale, charge passagers simulée). Pincement total avant 0°30' ± 10' "
+                   "(roues écartées à l'avant, 90 à 110 Nm selon la source), divisé par deux dans la fiche. Différence de braquage à 20° : "
+                   "-1°10' ± 40'. Pas de valeurs arrière dans la source.",
+         carrossage_av=dm(0, -10, 10), chasse=dm(8, 45, 30), pincement_av=total(30, 10),
+         ecart_carrossage_av="0.33", ecart_chasse="0.50",
+         a_verifier=[VERIF, "Fiche de la 300D Turbodiesel 123.133 (1984, États-Unis) appliquée aux 300 D / 300 TD de la série : "
+                            "à confirmer pour les autres carrosseries et millésimes."]),
+    # --- W126 300 SE (fiche nord-américaine 300SE / 300SEL 126.024 / 126.025, 1988), suspension acier
+    Spec("Mercedes-Benz", "Classe S", "W126", WM + "300se_(126.024)/l6-3.0l_(103.981)/maintenance/alignment/system_information/"
+         "specifications/", phase="2", libelle="300 SE, suspension acier", variantes=r"^300 SE",
+         remarques="Niveau du véhicule : avant +31 mm (-15 / +10), arrière avec correcteur +37 ± 10 mm. Pincement total avant "
+                   "0°25' ± 10', arrière 0°25' (-15' / +10'), divisés par deux dans la fiche. Carrossage arrière non réglable, "
+                   "selon le niveau arrière (± 30') : +60 mm → +1°15' ; +50 → +0°45' ; +40 → +0°15' ; +30 → -0°15' ; "
+                   "+20 → -0°45' ; +10 → -1°15' ; 0 → -1°45'.",
+         carrossage_av=dm(0, 0, 20), chasse=dm(10, 15, 30), pincement_av=total(25, 10),
+         pincement_ar=(mn(5), mn(12.5), mn(17.5)),
+         a_verifier=[VERIF, "Fiche des 300SE / 300SEL nord-américaines (1988) : autres moteurs de la W126 non couverts."]),
 ]

@@ -33,6 +33,47 @@ VERIF_ELSA = ("Source secondaire : impression d'une fiche ElsaPro « Wheel align
               "A4 B8 (8K) de workshop-manuals.com, complétées par la RS 4 : rattachée à la B8, à contrôler sur ElsaPro. "
               "Chasse non publiée.")
 
+WM_A4_B5 = ("https://workshop-manuals.com/audi/a4_mk1/running_gear_front-wheel_drive_and_four-wheel_drive/wheels_tyres._axle_align/"
+            "wheel_alignment/wheel_alignment_specifications_(front-wheel_drive_vehicles)/")
+VERIF_B5 = ("Source secondaire : copie du manuel d'atelier Audi « A4 Mk1 » (workshop-manuals.com), page des tractions sans "
+            "support en aluminium ; génération B5 déduite des mêmes intitulés de trains sur les pages A4 1998 du site. "
+            "Pages « support en aluminium », quattro et trains 1BV / 1BQ / 1BD non lues : à contrôler sur ElsaPro. Chasse non publiée.")
+
+WM_A3_8L = ("https://workshop-manuals.com/audi/a3_mk1/running_gear_front-wheel_drive_and_four-wheel_drive/wheels_tyres._axle_align/"
+            "wheel_alignment/wheel_alignment_specifications_audi_a3_with_front-wheel_drive/")
+WM_S3_8L = ("https://workshop-manuals.com/audi/a3_mk1/running_gear_front-wheel_drive_and_four-wheel_drive/wheels_tyres._axle_align/"
+            "wheel_alignment/wheel_alignment_specifications_audi_s3/")
+VERIF_8L = ("Source secondaire : copie du manuel d'atelier Audi « A3 Mk1 » (workshop-manuals.com), sans années ni codes moteur ; "
+            "à contrôler sur ElsaPro. La chasse est publiée sans tolérance (voir remarques).")
+
+WM_TT_8N = ("https://workshop-manuals.com/audi/tt_coupe/l4-1.8l_turbo_(atc)/maintenance/alignment/system_information/"
+            "specifications/front_axle/")
+VERIF_TT = ("Source secondaire : manuel d'atelier nord-américain du TT Coupé 2001 (workshop-manuals.com) ; tolérance de carrossage "
+            "avant imprimée « +30' » (lue ± 30'), chasse publiée sans tolérance : à contrôler sur ElsaPro.")
+WM_A8_D2 = ("https://workshop-manuals.com/audi/a8_quattro_sedan/v8-4.2l_(aux)/maintenance/alignment/system_information/"
+            "specifications/alignment_specifications/")
+VERIF_D2 = ("Source secondaire : manuel d'atelier nord-américain de l'A8 quattro 2001 (workshop-manuals.com) ; les tractions "
+            "européennes ne sont pas nommées par la source ; chasse non publiée : à contrôler sur ElsaPro selon le numéro PR.")
+
+WM_A6_C5 = ("https://workshop-manuals.com/audi/a6_sedan/v6-2.8l_(aha)/steering_and_suspension/alignment/system_information/"
+            "specifications/alignment_specifications/")
+WM_A6_C5_Q = ("https://workshop-manuals.com/audi/a6_quattro_wagon/v6-3.0l_(avk)/steering_and_suspension/alignment/"
+              "system_information/specifications/")
+VERIF_C5 = ("Source secondaire : manuel d'atelier nord-américain de l'A6 1998 (workshop-manuals.com), recoupé avec la page A6 3.0 "
+            "de 2002 ; chasse non publiée : à contrôler sur ElsaPro selon le numéro PR.")
+
+B6_CST = "+9' ± 2' (berline jusqu'au VIN 8E_2_025687) ou +14' ± 2' (berline ensuite, Avant et cabriolet)"
+WM_A4_B6 = ("https://workshop-manuals.com/audi/a4/v6-3.0l_(avk)/maintenance/alignment/system_information/specifications/"
+            "front_axle/")
+VERIF_B6 = ("Source secondaire : manuel d'atelier nord-américain de l'A4 2004 (workshop-manuals.com) ; chasse non publiée ; "
+            "essieu arrière lu sur la page « Rear Axle All » du même chapitre : à contrôler sur ElsaPro selon le numéro PR.")
+
+WM_A8_D3 = ("https://workshop-manuals.com/audi/a8l/v8-4.2l_(bfm)/steering_and_suspension/alignment/system_information/"
+            "specifications/alignment_specifications/")
+WM_A6_C6 = "https://workshop-manuals.com/audi/a6_sedan/v6-3.2l_(bkh)/steering_and_suspension/alignment/system_information/specifications/"
+VERIF_IMG = ("Source secondaire : tableau en IMAGE d'un manuel d'atelier Audi nord-américain ({m}, workshop-manuals.com), relevé "
+             "par lecture d'écran ; chasse non publiée ; à contrôler sur ElsaPro selon le numéro PR.")
+
 
 def mn(degres=0, minutes=0):
     signe = -1 if (degres < 0 or (degres == 0 and minutes < 0)) else 1
@@ -208,4 +249,137 @@ SPECS = [
          carrossage_av=a(mn(-1, 14), mn(0, 23)), pincement_av=a(mn(0, 10), mn(0, 7)),
          carrossage_ar=a(mn(-1, 20), mn(0, 25)), pincement_ar=a(mn(0, 10), mn(0, 5)), poussee=poussee(10),
          ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_ELSA]),
+    # ---------------- A4 B5, traction (sans support en aluminium) : manuel « A4 Mk1 », tous moteurs
+    *[Spec("Audi", "A4", "B5", WM_A4_B5, libelle=lib,
+           remarques=f"Traction, tous moteurs. Pincement par roue avant : +10' ± 2' au réglage, +10' ± 5' au contrôle (constante "
+                     f"de pincement +12' ± 2'). Braquage à 20° : -1°20' ± 30'. Pincement total arrière +{par}' (+15' / -10'). "
+                     "Déviation maximale de l'essieu arrière : 15'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, 10), mn(0, 5)),
+           carrossage_ar=a(mn(-1, 30), mn(0, 20)),
+           pincement_ar=(mn(0, par / 2) - mn(0, 5), mn(0, par / 2), mn(0, par / 2) + mn(0, 7.5)), poussee=poussee(15),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_B5])
+      for lib, carr, par in (("train standard (1BA / 1BC) et renforcé 1BP", mn(0, -25), 20),
+                             ("train sport (1BE)", mn(0, -40), 28),
+                             ("train renforcé (1BB)", mn(0, -15), 14),
+                             ("train renforcé (1BT)", mn(0, -30), 14))],
+
+    # ---------------- A3 8L, traction : manuel « A3 Mk1 », tous moteurs
+    *[Spec("Audi", "A3", "8L", WM_A3_8L, libelle=lib,
+           remarques=f"Traction, tous moteurs. Chasse (non réglable) : {ch}, écart gauche / droite 30' maxi. Carrossage avant "
+                     f"non réglable (correction de 10' à 15' par déplacement du berceau). Braquage à 20° : {br} ± 20'. "
+                     f"Pincement total arrière (non réglable) : {par[0]}' +{par[1]}' / -{par[2]}'. Déviation maximale de "
+                     "l'essieu arrière : 20'. Quattro : avant identique, pincement total arrière 15' et carrossage arrière "
+                     "selon la hauteur de caisse (page dédiée du manuel).",
+           carrossage_av=a(carr, mn(0, 30)), pincement_av=a(mn(0, 0), mn(0, 5)),
+           carrossage_ar=a(mn(-1, 27), mn(0, 20)),
+           pincement_ar=(mn(0, (par[0] - par[2]) / 2), mn(0, par[0] / 2), mn(0, (par[0] + par[1]) / 2)), poussee=poussee(20),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_8L])
+      for lib, carr, ch, br, par in (("train standard", mn(0, -30), "7°40'", "1°30'", (20, 10, 10)),
+                                     ("train sport", mn(0, -33), "7°50'", "1°31'", (25, 10, 10)),
+                                     ("train renforcé", mn(0, -16), "7°15'", "1°27'", (10, 10, 7)))],
+
+    # ---------------- S3 8L (quattro) : page « Audi S3 » du même manuel
+    *[Spec("Audi S", "S3", "8L", WM_S3_8L, libelle=lib,
+           remarques=f"Chasse (non réglable) : {ch}, écart 30' maxi. Pincement par roue avant : 4' ± 2' au réglage, 4' ± 3,5' "
+                     "au contrôle. Braquage à 20° : 1°31' ± 20'. Carrossage arrière selon la hauteur centre de roue / bord "
+                     f"d'aile : {car}. Déviation maximale de l'essieu arrière : 20'.",
+           carrossage_av=a(carr, mn(0, 30)), pincement_av=a(mn(0, 4), mn(0, 3.5)),
+           pincement_ar=(mn(0, 2.5), mn(0, 7.5), mn(0, 15)), poussee=poussee(20),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.33",
+           a_verifier=[VERIF_8L, "Carrossage arrière non saisi (dépend de la hauteur de caisse) : voir remarques."])
+      for lib, carr, ch, car in (("train standard", mn(0, -45), "7°58'", "de -2°17' à 340 mm à -17' à 400 mm (-1°30' à 363,5 mm, 10' par 5 mm)"),
+                                 ("train sport", mn(0, -58), "8°15'", "-2°08' à 340 mm, -1°55' à 350 mm"))],
+
+    # ---------------- TT 8N : manuel nord-américain 2001 (avant commun traction / quattro, arrière des tractions)
+    *[Spec("Audi", "TT", "8N", WM_TT_8N, libelle=f"{lib}, traction, {quand}", exclure=r"quattro|3\.2",
+           remarques=f"Chasse (non réglable) : 7°58', écart 30' maxi. Pincement total avant 8' ± 7'. Braquage à 20° : 1°31' ± 20'. "
+                     f"Arrière non réglable : pincement total +{2 * par}' ± 10', déviation maximale 15'.",
+           carrossage_av=a(carr, mn(0, 30)), pincement_av=a(mn(0, 4), mn(0, 3.5)),
+           carrossage_ar=a(mn(-2, 0), mn(0, 20)), pincement_ar=a(mn(0, par), mn(0, 5)), poussee=poussee(15),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_TT])
+      for lib, carr in (("train standard", mn(0, -45)), ("train sport (PQZ)", mn(0, -58)))
+      for quand, par in (("avant le châssis 8N Y1 060001", 14), ("à partir du châssis 8N Y1 060001", 19.5))],
+    *[Spec("Audi", "TT", "8N", WM_TT_8N, libelle=f"{lib}, quattro (essieu avant)", variantes=r"quattro|3\.2",
+           remarques="Chasse (non réglable) : 7°58', écart 30' maxi. Pincement total avant 8' ± 7'. Braquage à 20° : 1°31' ± 20'. "
+                     "Valeurs arrière quattro non lues (révisées par le bulletin 44-02-01 de mars 2002).",
+           carrossage_av=a(carr, mn(0, 30)), pincement_av=a(mn(0, 4), mn(0, 3.5)),
+           ecart_carrossage_av="0.50", a_verifier=[VERIF_TT, "Essieu arrière quattro non saisi."])
+      for lib, carr in (("train standard", mn(0, -45)), ("train sport (PQZ)", mn(0, -58)))],
+
+    # ---------------- A8 D2 : manuel nord-américain 2001 (carrossage avant modifié au millésime 2000)
+    *[Spec("Audi", "A8", "D2", WM_A8_D2, libelle=f"{lib}, {quand}", exclure=r"W12",
+           remarques="Pincement par roue avant : 10' ± 2' au réglage, 10' ± 5' au contrôle (constante de pincement 20' ± 2'). "
+                     "Braquage à 20° : -1°25' ± 30'. Arrière : mêmes valeurs pour tous les trains, déviation maximale 10'.",
+           carrossage_av=a(mn(0, carr - (20 if quand.startswith("à") else 0)), mn(0, 30)), pincement_av=a(mn(0, 10), mn(0, 5)),
+           carrossage_ar=a(mn(0, -40), mn(0, 30)), pincement_ar=a(mn(0, 6), mn(0, 5)), poussee=poussee(10),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_D2])
+      for lib, carr in (("train standard (1BA / 1BM / 1BG / 1BN)", -30), ("train sport (1BE / 1BD)", -45),
+                        ("train 1BT (« off road » selon la source)", -25))
+      for quand in ("jusqu'au millésime 1999", "à partir du millésime 2000")],
+
+    # ---------------- A6 C5, traction : manuel nord-américain 1998 (cinq trains)
+    *[Spec("Audi", "A6", "C5", WM_A6_C5, libelle=f"{lib}, traction", exclure=r"2\.7|4\.2",
+           remarques="Traction. Pincement par roue avant : 10' ± 2' au réglage, 10' ± 5' au contrôle (constante de pincement "
+                     f"7' ± 2'). Braquage à 20° : 1°30' ± 30'. Pincement total arrière +{par}' (+15' / -10'). Déviation maximale "
+                     "de l'essieu arrière : 15'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, 10), mn(0, 5)),
+           carrossage_ar=a(mn(-1, 30), mn(0, 30)),
+           pincement_ar=(mn(0, par / 2) - mn(0, 5), mn(0, par / 2), mn(0, par / 2) + mn(0, 7.5)), poussee=poussee(15),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_C5])
+      for lib, carr, par in (("train standard (1BA / 1BH / 1BP / 1BC)", mn(0, -50), 20),
+                             ("train sport (1BE)", mn(-1, 5), 28),
+                             ("train mauvaises routes (1BB)", mn(0, -35), 14),
+                             ("train mauvaises routes (1BT)", mn(0, -45), 17),
+                             ("correcteur d'assiette (1BG)", mn(0, -50), 26))],
+    *[Spec("Audi", "A6", "C5", WM_A6_C5_Q, libelle=f"{lib}, quattro", exclure=r"4\.2",
+           remarques="Quattro. Avant : mêmes valeurs que la traction (pincement par roue 10' ± 5' au contrôle). Arrière : "
+                     "pincement par roue +8' ± 5'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, 10), mn(0, 5)),
+           carrossage_ar=a(mn(0, -40), mn(0, 30)), pincement_ar=a(mn(0, 8), mn(0, 5)),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50",
+           a_verifier=[VERIF_C5, "Essieu arrière quattro lu sur un extrait de la page A6 quattro Avant 3.0 (2002), tableau "
+                                 "partiellement lisible : à contrôler. La 4.2 V8 (voies élargies) n'est pas couverte."])
+      for lib, carr in (("train standard (1BA / 1BH / 1BP / 1BC)", mn(0, -50)), ("train sport (1BE)", mn(-1, 5)))],
+
+    # ---------------- A4 B6 : manuel nord-américain 2004 (cinq trains, arrière commun)
+    *[Spec("Audi", "A4", "B6", WM_A4_B6, libelle=lib,
+           remarques="Pincement par roue avant : +10' ± 2' au réglage, +10' ± 5' au contrôle. Constante de pincement par roue : "
+                     f"{cst}. Braquage à 20° : 1°30' ± 30'. Arrière (tous trains) : pincement total +30' ± 10', déviation "
+                     "maximale 10'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, 10), mn(0, 5)),
+           carrossage_ar=a(mn(-1, 10), mn(0, 30)), pincement_ar=a(mn(0, 15), mn(0, 5)), poussee=poussee(10),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_B6])
+      for lib, carr, cst in (
+          ("train standard (1BA)", mn(0, -30), B6_CST), ("train sport (1BE)", mn(0, -47), B6_CST),
+          ("train sport quattro GmbH (1BV)", mn(0, -47), B6_CST), ("train sport (1BD)", mn(0, -47), "+20' ± 2'"),
+          ("train confort / mauvaises routes (1BR)", mn(0, -21), B6_CST))],
+
+    # ---------------- A8 D3 : tableau en image du manuel nord-américain A8 L 2004 (suspension pneumatique)
+    *[Spec("Audi", "A8", "D3", WM_A8_D3, libelle=lib,
+           remarques="Pincement par roue avant : +8' ± 4' (réglage et contrôle, position initiale) ; constante de pincement "
+                     "-5' ± 6'. Braquage à 20° : 1°6' ± 30'. Arrière : pincement par roue +12' ± 5', déviation maximale 10'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, 8), mn(0, 4)),
+           carrossage_ar=a(mn(-1, 15), mn(0, 20)), pincement_ar=a(mn(0, 12), mn(0, 5)), poussee=poussee(10),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.33",
+           a_verifier=[VERIF_IMG.format(m="A8 L 4.2 2004"), *extra])
+      for lib, carr, extra in (
+          ("train standard (1BK)", mn(-1, 0), []),
+          ("train sport (2MA)", mn(-1, 15), ["Tolérance du carrossage avant sport imprimée « + 25' » : lue ± 25'."]))],
+
+    # ---------------- A6 C6 : tableau en image du manuel nord-américain A6 2007 (toutes motorisations)
+    *[Spec("Audi", "A6", "C6", WM_A6_C6, libelle=lib,
+           remarques=f"Traction et quattro, tous moteurs. Pincement par roue avant (à vide) : +{pav}' ± 4' au réglage, "
+                     f"+{pav}' ± 6' au contrôle ; constante de pincement {cst} ; écart 8' maxi. Braquage à 20° : {br} ± 30'. "
+                     "Arrière : pincement par roue +9' ± 5', déviation maximale 10'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, pav), mn(0, 6)),
+           carrossage_ar=a(mn(0, -50), mn(0, 20)) if car else None, pincement_ar=a(mn(0, 9), mn(0, 5)), poussee=poussee(10),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.42",
+           a_verifier=[VERIF_IMG.format(m="A6 3.2 2007"), *extra])
+      for lib, carr, pav, cst, br, car, extra in (
+          ("train standard (1BA) / urbain (1BB)", mn(0, -52), 9, "+25' ± 4'", "1°12'", True, []),
+          ("train sport (1BE)", mn(0, -67), 10, "+25' ± 4'", "1°20'", True, []),
+          ("train renforcé (1BR)", mn(0, -44), 9, "+25' ± 4'", "1°6'", True, []),
+          ("train sport quattro GmbH (1BV)", mn(0, -74), 10, "+25' ± 4'", "1°33'", True, []),
+          ("suspension pneumatique (1BK) / allroad (1BY)", mn(0, -52), 11, "+13' ± 4'", "1°", False,
+           ["Carrossage arrière de la suspension pneumatique peu lisible (environ -75' ± 20') : non saisi."]))],
 ]

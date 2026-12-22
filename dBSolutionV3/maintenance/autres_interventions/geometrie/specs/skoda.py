@@ -17,6 +17,23 @@ WM_ROOMSTER = "https://workshop-manuals.com/skoda/roomster/steering/chassis/nomi
 VERIF = ("Source secondaire : copie du manuel d'atelier Škoda (workshop-manuals.com, édition 09.2011) ; à contrôler sur "
          "la documentation Škoda selon le numéro PR du train roulant.")
 
+WM_OCTAVIA2 = ("https://workshop-manuals.com/skoda/octavia-mk2/axles_steering/wheels_tyres._axle_align/"
+               "chassis_specified_values_of_steering_geometry/front_axle_specified_values_of_steering_geometry/")
+VERIF_O2 = ("Source secondaire : copie du manuel d'atelier Škoda Octavia II (workshop-manuals.com), pages « Specified values of "
+            "steering geometry » (PR 2UA / 2UC / 2UB, dates 2005-2006), distinctes des pages « Nominal values » mal classées ; "
+            "édition non datée : à contrôler pour la phase 2, selon le numéro PR.")
+O2_AR = "Carrossage arrière : -1°45' ± 30' jusqu'à 01.2005, -1°20' ± 30' à partir de 02.2005 (valeur saisie)."
+
+WM_SUPERB1 = "https://workshop-manuals.com/skoda/superb/chassis/chassis/technical_data/chassis/nominal_values_front_axle/"
+VERIF_S1 = ("Source secondaire : copie du manuel d'atelier Škoda « Superb » (workshop-manuals.com), sans génération ni années ; "
+            "rattachée à la Superb I (3U) par recoupement : essieu avant à quatre bras, numéros PR 1BA / 1BB / 1BE et valeurs "
+            "identiques à celles de la VW Passat B5 (même plate-forme). Chasse non publiée ; à contrôler selon le numéro PR.")
+
+WM_OCTAVIA1 = "https://workshop-manuals.com/skoda/octavia-mk1/chassis/technical_data/technical_data/chassis_specified_values/"
+VERIF_O1 = ("Source secondaire : copie du manuel d'atelier Škoda Octavia I (workshop-manuals.com) ; tableau à renvois multiples, "
+            "lu partiellement : carrossage arrière sans signe lisible (saisi négatif), valeurs propres à certains modèles "
+            "(Service Mobil, 4x4) non reprises ; à contrôler sur la documentation Škoda selon le numéro PR du train roulant.")
+
 
 def mn(degres=0, minutes=0):
     signe = -1 if (degres < 0 or (degres == 0 and minutes < 0)) else 1
@@ -88,4 +105,50 @@ SPECS = [
           ("châssis sport (1GD, G04)", mn(0, -39), mn(4, 42), 13),
           ("suspension mauvaises routes (1GB, G03, G06), direction électro-hydraulique", mn(0, -15), mn(4, 14), 8),
           ("suspension mauvaises routes, direction mécanique", mn(0, -15), mn(2, 42), 8))],
+    # ---------------- Octavia I (1U), traction : trains standard, sport (aussi RS) et mauvaises routes
+    *[Spec("Skoda", "Octavia", "1U", WM_OCTAVIA1, phase=ph, libelle=lib, variantes=var, exclure=exc,
+           remarques=f"Traction. Voie totale avant 0° ± 10' (réglable) ; arrière {par}' ± 10', non réglable. Écart de braquage "
+                     f"à 20° : {braq} ± 20'. Désalignement maximal de l'essieu arrière : 20'."
+                     + (" Chasse : tolérance +30' / -60' à partir du millésime 2001." if ph == "2" else ""),
+           carrossage_av=a(carr, mn(0, 30)),
+           chasse=(chasse - mn(0, 60), chasse, chasse + mn(0, 30)) if ph == "2" else a(chasse, mn(0, 30)),
+           pincement_av=a(mn(0, 0), mn(0, 5)),
+           carrossage_ar=a(mn(-1, 27), mn(0, 20)), pincement_ar=a(mn(0, par / 2), mn(0, 5)),
+           poussee=(-mn(0, 20), Decimal("0"), mn(0, 20)),
+           ecart_carrossage_av=None, ecart_chasse="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_O1])
+      for ph in ("1", "2")
+      for lib, var, exc, carr, chasse, par, braq in (
+          ("châssis standard", "", r"\bRS\b", mn(0, -30), mn(7, 40), 20, "1°30'"),
+          ("châssis sport (aussi RS)", "", "", mn(0, -33), mn(7, 50), 30, "1°31'"),
+          ("suspension mauvaises routes", "", r"\bRS\b", mn(0, -16), mn(7, 15), 15, "1°27'"),
+      )],
+    # ---------------- Octavia II (1Z), phases 1 et 2 : pages « Specified values of steering geometry » (PR 2UA / 2UC / 2UB)
+    *[Spec("Skoda", "Octavia", "1Z", WM_OCTAVIA2, phase=ph, libelle=lib, variantes=var, exclure=exc,
+           remarques="Tous moteurs, traction et 4x4, selon le numéro PR du train. Véhicule à vide en ordre de marche, réservoir "
+                     f"plein. Voie totale avant 10' ± 10' ; arrière +10' ± 10'. Braquage à 20° : {br} ± 20'. Déviation "
+                     f"maximale de l'essieu arrière : 20'. {note}",
+           carrossage_av=a(carr, mn(0, 30)), chasse=a(chasse, mn(0, 30)), pincement_av=a(mn(0, 5), mn(0, 5)),
+           carrossage_ar=a(car, mn(0, 30)), pincement_ar=a(mn(0, 5), mn(0, 5)),
+           poussee=(-mn(0, 20), Decimal("0"), mn(0, 20)),
+           ecart_carrossage_av="0.50", ecart_chasse="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_O2])
+      for ph in ("1", "2")
+      for lib, var, exc, carr, chasse, br, car, note in (
+          ("suspension standard (2UA)", "", r"\bRS\b", mn(0, -30), mn(7, 34), "1°38'", mn(-1, 20), O2_AR),
+          ("châssis sport (2UC)", "", r"\bRS\b", mn(0, -41), mn(7, 47), "1°40'", mn(-1, 20), O2_AR),
+          ("suspension mauvaises routes (2UB)", "", r"\bRS\b", mn(0, -8), mn(7, 14), "1°20'", mn(-1, 20), O2_AR),
+          ("RS (2UC)", r"\bRS\b", "", mn(0, -41), mn(7, 47), "1°40'", mn(-1, 45), ""))],
+    # ---------------- Superb I (3U) : pages « Nominal values front / rear axle » du manuel « Superb »
+    *[Spec("Skoda", "Superb", "3U", WM_SUPERB1, libelle=lib,
+           remarques="Tous moteurs. Véhicule à vide en ordre de marche, réservoir plein. Pincement par roue avant : +10' ± 2' au "
+                     "réglage, +10' ± 5' au contrôle (voie totale 20' ± 10') ; constante de pincement +9' ± 2', écart 10' maxi. "
+                     f"Braquage à 20° : 1°20' ± 30'. Voie totale arrière +{par}' (+15' / -10'). Déviation maximale de l'essieu "
+                     "arrière : 15'.",
+           carrossage_av=a(carr, mn(0, 25)), pincement_av=a(mn(0, 10), mn(0, 5)),
+           carrossage_ar=a(mn(-1, 30), mn(0, 20)),
+           pincement_ar=(mn(0, par / 2) - mn(0, 5), mn(0, par / 2), mn(0, par / 2) + mn(0, 7.5)),
+           poussee=(-mn(0, 15), Decimal("0"), mn(0, 15)),
+           ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_S1])
+      for lib, carr, par in (("suspension standard (1BA)", mn(0, -35), 20),
+                             ("suspension mauvaises routes (1BB)", mn(0, -20), 14),
+                             ("châssis sport (1BE)", mn(0, -50), 28))],
 ]

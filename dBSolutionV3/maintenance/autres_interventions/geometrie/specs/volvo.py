@@ -115,3 +115,51 @@ SPECS += [
        **{**_P3, "pav": 0.24, "tol_pav": 0.15, "par": 0.30, "ecart_chasse": "0.7"}, notes=_P3N,
        verif=("Valeurs publiées pour la S60 ; V60 supposée identique.",)),
 ]
+
+
+# ---------------- 850 et S70 / V70 (P80) : sources nord-américaines distinctes du bulletin 19674
+SRC_S70 = "https://workshop-manuals.com/volvo/s70/l5-2.4l_vin_55_b5254s/maintenance/alignment/system_information/specifications/"
+SRC_850 = "https://www.volvoclub.org.uk/tech/service/850/WheelAlignmentSpecificationsProcedures.pdf"
+_P80_TOTAL = ("Pincements publiés sans préciser total ou par roue : traités comme totaux (cohérent avec les 2,9 mm du manuel "
+              "du propriétaire) et divisés par deux ; à confirmer dans VIDA.")
+SPECS += [
+    Spec("Volvo", "S70 / V70", "P80", SRC_S70, libelle="traction", exclure=r"^R\b",
+         remarques="Pincement total avant 0,33° ± 0,1° ; arrière 0,1° ± 0,2°. Écart gauche / droite : chasse 1,0°.",
+         carrossage_av=a(0, 1.0), chasse=a(3.35, 1.0), pincement_av=pinc(0.33, 0.1),
+         carrossage_ar=a(-1, 0.5), pincement_ar=pinc(0.1, 0.2), poussee=a(0, 0.25), ecart_chasse="1.0",
+         a_verifier=["Source secondaire : manuel d'atelier nord-américain de la S70 1998 (workshop-manuals.com).", _P80_TOTAL]),
+    Spec("Volvo", "S70 / V70", "P80", SRC_S70, libelle="AWD",
+         remarques="Pincement total avant 0,33° ± 0,1°. Pincement arrière AWD non publié sur la page lue.",
+         carrossage_av=a(0, 1.0), chasse=a(3.35, 1.0), pincement_av=pinc(0.33, 0.1),
+         carrossage_ar=a(-0.45, 0.75), poussee=a(0, 0.25), ecart_chasse="1.0",
+         a_verifier=["Source secondaire : manuel d'atelier nord-américain de la S70 1998 (workshop-manuals.com).", _P80_TOTAL,
+                     "Angle de poussée publié sans distinction traction / AWD."]),
+    Spec("Volvo", "850", "850", SRC_850, libelle="toutes versions (données 1995-1996)",
+         remarques="Pincement total avant 0,33° (0,23° à 0,43°) ; arrière 0,07° (-0,10° à 0,23°).",
+         carrossage_av=a(0, 1), chasse=a(3.33, 1), pincement_av=pinc(0.33, 0.1),
+         carrossage_ar=a(-1.0, 0.5), pincement_ar=(Decimal("-0.05"), Decimal("0.035"), Decimal("0.115")),
+         a_verifier=["Source secondaire : fiche « Wheel alignment specifications & procedures » 1995-96 (données d'un éditeur "
+                     "tiers nord-américain, hébergée par le Volvo Owners Club) ; millésimes antérieurs à 1995 non nommés.",
+                     _P80_TOTAL]),
+]
+
+
+# ---------------- S40 / V40 première génération (1995-2004) : tableau en image du bulletin « Wheel camber, specifications »
+SRC_S40_1 = ("https://workshop-manuals.com/volvo/s40/l4-1.9l_turbo_vin_29_b4204t3/maintenance/alignment/system_information/"
+             "technical_service_bulletins/page_2092/")
+_S40_1 = ("Source secondaire : tableau en IMAGE d'un bulletin du manuel d'atelier nord-américain de la S40 2001 "
+          "(workshop-manuals.com), relevé par lecture d'écran ; colonnes Japon, USA 2002 et châssis à correcteur d'assiette non "
+          "reprises ; à contrôler dans VIDA selon le type de châssis.")
+SPECS += [
+    Spec("Volvo", "S40 / V40", "P1", SRC_S40_1, libelle=lib,
+         remarques=f"Pincement par roue : avant 0,15° ± 0,05° (9' ± 3'), arrière 0,15° ± 0,05°. Inclinaison de pivot {kpi} ± 1°. "
+                   "Écart gauche / droite maxi : 0,68° (40').",
+         carrossage_av=a(carr, tol), chasse=a(ch, 1), pincement_av=a(0.15, 0.05),
+         carrossage_ar=a(car, 0.25), pincement_ar=a(0.15, 0.05),
+         ecart_carrossage_av="0.68", ecart_chasse="0.68", a_verifier=[_S40_1])
+    for lib, carr, tol, ch, kpi, car in (
+        ("jusqu'au millésime 1997", 0, 1, 2.2, "12,68°", -0.67),
+        ("millésimes 1998 à 2000", 0, 1, 3.2, "12,68°", -0.67),
+        ("à partir du millésime 2001, hors châssis sport", -0.16, 0.5, 4, "13,68°", -0.67),
+        ("à partir du millésime 2001, châssis sport", -0.33, 0.5, 4.15, "14,07°", -0.90))
+]
