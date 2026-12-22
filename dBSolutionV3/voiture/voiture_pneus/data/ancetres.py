@@ -24,6 +24,13 @@ Sources consultées en décembre 2026 :
 - VW Coccinelle 1200 / 1300 / 1500 et Karmann Ghia : 5.60-15 diagonal ; option radiale 155 SR 15 à partir de 1971
   (Vintage Tyres), Michelin X 155 TR 15 monté en usine sur certaines voitures (Longstone Tyres). Super Beetle
   175/70 R 15 Cinturato CN36 : voir la ligne Pirelli Collezione.
+- Michelin Classic, site officiel (michelin.co.uk/classic, fiches de gamme consultées le 22/12/2026) : gammes absentes
+  du Databook 2021-2022 (XAS FF, MXV3-A, X M+S 244, Pilot Sport, Pilot Sport PS2, Primacy 3 et Pilot Exalto PE2
+  « DT ») avec dimension et indices tels que publiés ; véhicules indiqués par Michelin dans la fiche de gamme
+  (Dodge Viper 1992-2002 et Corvette C4 pour le Pilot Sport PS2, Ferrari Testarossa pour le Pilot Sport, Alpine A310 V6 /
+  GTA pour le MXW, BMW 635 CSi pour le TRX GT-B, Jaguar XK 150 pour le Pilote X) : applications indiquées par Michelin,
+  pas forcément une monte d'usine. Non repris faute d'indices publiés : Pilot SX MXX3 205/55 ZR 16 et 245/45 ZR 16
+  (Porsche 964, 993, 930), Pilot Sport 275/35 ZR 18, 345/35 ZR 18 et 235/45 ZR 17.
 Les données anciennes sont indicatives : à vérifier sur la plaque ou la notice du véhicule.
 
 Format : "<véhicules> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
@@ -163,6 +170,37 @@ BMW M3 (E30) ; BMW Z1 | PIRELLI | P700-Z | 225/45 R 16 89 Y | ete | PC
  | MICHELIN | DR | 6,50/7,00-20 | ete | MC
  | MICHELIN | DR | 5,50/6,00-21 | ete | MC
  | MICHELIN | DR | 7,00-21 | ete | MC
+
+Dodge Viper (1992-2002) ; Chevrolet Corvette C4 | MICHELIN | Pilot Sport PS2 | 275/40 ZR 17 98 Y | ete | MC
+Dodge Viper (1992-2002) | MICHELIN | Pilot Sport PS2 | 335/35 ZR 17 106 Y | ete | MC
+Ferrari Testarossa | MICHELIN | Pilot Sport | 225/50 ZR 16 92 Y | ete | MC
+Ferrari Testarossa | MICHELIN | Pilot Sport | 255/50 ZR 16 99 Y | ete | MC
+Alpine A310 V6 (arrière) ; Alpine GTA V6 (arrière) ; Alpine GTA V6 Turbo (arrière) | MICHELIN | MXW | 255/45 R 15 93 W | ete | MC
+BMW 635 CSi | MICHELIN | TRX GT-B | 240/45 R 415 94 W | ete | MC
+Jaguar XK 150 | MICHELIN | Pilote X | 6,00 R 16 88 W | ete | MC
+ | MICHELIN | XAS FF | 145 R 13 74 H | ete | MC
+ | MICHELIN | XAS FF | 155 R 13 78 H | ete | MC
+ | MICHELIN | XAS FF | 165 R 13 82 H | ete | MC
+ | MICHELIN | XAS FF | 185 R 13 88 H | ete | MC
+ | MICHELIN | XAS FF | 155 R 15 82 H | ete | MC
+ | MICHELIN | MXV3-A | 195/60 R 14 86 V | ete | MC
+ | MICHELIN | MXV3-A | 195/65 R 14 89 V | ete | MC
+ | MICHELIN | X M+S 244 | 205 R 16 104 T REINF | 4saisons | MC
+ | MICHELIN | Primacy 3 | 195/60 R 15 88 V DT | ete | MC
+ | MICHELIN | Primacy 3 | 205/60 R 15 91 W DT | ete | MC
+ | MICHELIN | Primacy 3 | 235/60 R 16 100 W DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 175/60 R 13 77 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 175/65 R 13 80 T DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/60 R 13 80 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 195/55 R 13 80 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 165/60 R 14 75 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 175/60 R 14 79 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/55 R 14 80 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/60 R 14 82 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/55 R 15 82 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 195/50 R 15 82 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 195/55 R 15 85 V DT | ete | MC
+
 """
 
 # 185/70 R 15 89 W N5 | 215/50 ZR 15 88 Y AO | 190/65 R 390 89 H (TRX, jante en mm)

@@ -4,11 +4,15 @@ comme create_moteur / create_boite_vitesse.
 
 Données : voiture/voiture_pneus/data/<manufacturier>.py (michelin.py, pirelli.py : gamme, dimension,
 indice de charge, indice de vitesse, marquages, homologations constructeur), complétables par CSV.
+Tous les fichiers de data/ enregistrés dans tous_les_pneus() sont chargés, y compris les pneus de collection
+(ancetres.py) et les applications par véhicule du sélecteur Michelin Classic (michelin_classic.py) : les véhicules
+indiqués sont ajoutés aux remarques de la fiche pneu (« Monte d'origine : … »).
 
 Exemples :
     python manage.py create_pneus --all
     python manage.py create_pneus --tenant carscosts --gamme "Pilot Sport 5" --dry-run
     python manage.py create_pneus --all --manufacturier PIRELLI
+    python manage.py create_pneus --all --manufacturier MICHELIN --gamme XAS --dry-run   (Michelin Classic)
     python manage.py create_pneus --all --csv pneus.csv
         CSV (séparateur ; ou ,) : manufacturier;gamme;type;dimension
         ex. MICHELIN;Pilot Sport 5;ete;245/40R19 98Y XL
