@@ -14498,6 +14498,185 @@ P5x130 = (5, 130, 71.6)
 
 PERCAGES = [
     # Passe perçage 1960-1979 (relevé décembre 2026)
+    # Bugatti Veyron 16.4 et Chiron : 5 × 130, alésage 71,6 (tirewheelguide.com, koleso.ee, cararac.com, threepiece.us)
+    ({"bugatti"}, r"^(Veyron|Chiron)$", {"16.4", "Chiron"}, None, (5, 130, 71.6)),
+    # Omoda 7 (Europe) : 5 × 108, alésage 65,1 (tirewheelguide.com – une seule source)
+    ({"omoda"}, r"^7$", {"C7"}, None, (5, 108, 65.1)),
+    # Nissan Bluebird T12 (1985-1992) : 4 × 114,3, alésage 66,1 (tirewheelguide.com, koleso.ee)
+    ({"nissan"}, r"^Bluebird$", {"T12"}, None, (4, 114.3, 66.1)),
+    # Lexus LBX : 5 × 114,3, alésage 60,1 (tirewheelguide.com, spurverbreiterung.de AV = AR, koleso.ee)
+    ({"lexus"}, r"^LBX$", {"MAYH10"}, None, (5, 114.3, 60.1)),
+    # BYD Atto 2 DM-i (Europe) : 5 × 114,3, alésage 60,1 (tirewheelguide.com, autostw.com.au)
+    ({"byd"}, r"^Atto 2 DM-i$", {"DM-i 5.0"}, None, (5, 114.3, 60.1)),
+    # BYD Sealion 5 DM-i (Europe) : 5 × 120, alésage 64,1 (tirewheelguide.com – une seule source)
+    ({"byd"}, r"^Sealion 5 DM-i$", {"DM-i 5.0"}, None, (5, 120, 64.1)),
+    # Honda e ZC7 : 5 × 114,3, alésage 64,1 (tirewheelguide.com, spurverbreiterung.de AV = AR, koleso.ee)
+    ({"honda"}, r"^Honda e$", {"ZC7"}, None, (5, 114.3, 64.1)),
+    # Porsche Cayenne Electric (PPE) : 5 × 130 (tirewheelguide.com – une seule source) ; alésage 71,6 ou 66,5 selon la version, non retenu
+    ({"porsche"}, r"^Cayenne$", {"PPE"}, None, (5, 130, None)),
+    # Lexus LS XF10 (1989-1994) : 5 × 114,3, alésage 60,1 (tirewheelguide.com, koleso.ee, threepiece.us)
+    ({"lexus"}, r"^LS$", {"XF10"}, None, (5, 114.3, 60.1)),
+    # Ford GT 2005 et 2017 : 5 × 114,3, alésage 70,5 (tirewheelguide.com, wheelfitment.eu)
+    ({"ford"}, r"^GT$", {"2005", "2017"}, None, (5, 114.3, 70.5)),
+    # MG3 (2011-2024) et MG3 Hybrid+ version Europe : 4 × 100, alésage 56,1 (tirewheelguide.com, spurverbreiterung.de ; 5 × 112 au Mexique)
+    ({"mg"}, r"^MG3$", {"MG3", "MG3 Hybrid+"}, None, (4, 100, 56.1)),
+    # Nissan Figaro : 4 × 100, alésage 59,1 (figaroownersclub.com)
+    ({"nissan"}, r"^Figaro$", {"FK10"}, None, (4, 100, 59.1)),
+    # Suzuki Cappuccino : 4 × 114,3 (tirewheelguide.com, cararac.com), alésage d'une seule source non retenu
+    ({"suzuki"}, r"^Cappuccino$", {"EA11R / EA21R"}, None, (4, 114.3, None)),
+    # Subaru Justy KA (1984-1994) et Vivio : 4 × 100, alésage 59,1 (wheelfitment.eu, tirewheelguide.com, spurverbreiterung.de)
+    ({"subaru"}, r"^(Justy|Vivio)$", {"KA", "KK"}, None, (4, 100, 59.1)),
+    # Subaru XT / Alcyone 4 cylindres : 4 × 140 (autostw.com.au – à vérifier), comme la Leone ; XT6 non renseignée (5 trous probables)
+    ({"subaru"}, r"^XT$", {"XT / Alcyone"}, r"^1\.8", (4, 140, None)),
+    # Honda Prelude 2026 : 5 × 120, alésage 64,1 (tirewheelguide.com, threepiece.us)
+    ({"honda"}, r"^Prelude$", {"BF1"}, None, (5, 120, 64.1)),
+    # Honda Prelude AB (1982-1987) : 4 × 100, alésage 56,1 (spurverbreiterung.de)
+    ({"honda"}, r"^Prelude$", {"AB"}, None, (4, 100, 56.1)),
+    # Honda City AA (1981-1986) : 4 × 100 (cararac.com), alésage non publié
+    ({"honda"}, r"^City$", {"AA"}, None, (4, 100, None)),
+    # Chevrolet Nova E80 : 4 × 100, d'après la Toyota Corolla E80 traction (même voiture, à confirmer)
+    ({"chevrolet"}, r"^Nova$", {"E80"}, None, (4, 100, None)),
+    # Chevrolet Sprint SA : 4 × 114,3, d'après la Suzuki Swift 1984-2003 (même voiture, wheelfitment.eu)
+    ({"chevrolet"}, r"^Sprint$", {"SA"}, None, (4, 114.3, None)),
+    # AM General HMMWV : 8 × 165,1 soit 8 × 6,5 pouces (steelsoldiers.com, ford-trucks.com), alésage non publié
+    ({"am general"}, r"^HMMWV$", {"M998"}, None, (8, 165.1, None)),
+    # International Harvester pick-up série légère 1969-1975 : 5 × 139,7 (wheelsetgo.com – à vérifier)
+    ({"international harvester"}, r"^Light Line Pickup$", {"D-1000 / 1100"}, None, (5, 139.7, None)),
+    # Mitsubishi L300 1986-1999 : 5 × 114,3, alésage 67,1 (spurverbreiterung.de, koleso.ee, tirewheelguide.com)
+    ({"mitsubishi"}, r"^L300$", {"P10-P20"}, None, (5, 114.3, 67.1)),
+    # MG XPower SV : 5 × 108, alésage 67,1 (tirewheelguide.com, cararac.com)
+    ({"mg"}, r"^MG XPower SV$", {"SV"}, None, (5, 108, 67.1)),
+    # Lancia Fulvia HF : 4 × 130 (d'après Fulvia 818, cararac.com – à vérifier)
+    ({"lancia hf"}, r"^Fulvia HF$", {"Fulvia"}, None, (4, 130, None)),
+    # GAZ GAZelle 3302 : 6 × 170, alésage 130 (tirewheelguide.com)
+    ({"gaz"}, r"^GAZelle$", {"3302"}, None, (6, 170, 130.0)),
+    # GAZ Sobol 2217 : 5 × 139,7, alésage 108,5 (tirewheelguide.com)
+    ({"gaz"}, r"^Sobol$", {"2217"}, None, (5, 139.7, 108.5)),
+    # Matra Bagheera : 4 × 98 (scparts.co.uk, certificat TÜV maxilite-wheels.com), alésage non retenu
+    ({"matra"}, r"^Matra Bagheera$", {"Bagheera"}, None, (4, 98, None)),
+    # Lotus Elan M100 : 4 × 100, alésage 56,6 (koleso.ee, tirewheelguide.com)
+    ({"lotus"}, r"^Elan$", {"M100"}, None, (4, 100, 56.6)),
+    # Lamborghini Urraco : 5 × 120, alésage 72,6 (threepiece.us, martiniworks.com)
+    ({"lamborghini"}, r"^Urraco$", {"Urraco"}, None, (5, 120, 72.6)),
+    # MG Maestro / Montego : 4 × 95,25 (listes forum triumphdolomite.co.uk, tr7triumph.com), comme les Austin
+    ({"mg"}, r"^Maestro / Montego$", {"LM10 / LM11"}, None, (4, 95.25, None)),
+    # GMC Pickup 1947-1959 (jumeaux des Chevrolet 3100) : 6 × 139,7 (d'après Chevrolet 3100, stovebolt.com – à vérifier)
+    ({"gmc"}, r"^Pickup$", {"New Design", "Blue Chip"}, None, (6, 139.7, None)),
+    # Hudson Commodore et Wasp « Step-down » : 5 × 114,3 (forum du club Hudson openforum.hetclub.org)
+    ({"hudson"}, r"^(Commodore|Wasp)$", {"Step-down", "Wasp"}, None, (5, 114.3, None)),
+    # Maserati Quattroporte III AM330 : 5 × 106 (spurverbreiterung.de, tirewheelguide.com) ; alésage 58,5 ou 58,6 selon les sources, non retenu
+    ({"maserati"}, r"^Quattroporte III$", {"AM330"}, None, (5, 106, None)),
+    # Cadillac Seville 1975-1985 : 5 × 120,65, alésage 70,3 (koleso.ee, tirewheelguide.com, threepiece.us)
+    ({"cadillac"}, r"^Seville$", {"K-body 1975", "K-body 1980"}, None, (5, 120.65, 70.3)),
+    # Dodge Coronet 1949, Dodge D-series 1961 et DeSoto Custom : 5 × 114,3 (liste shell-4000-rally.org « Dodge / DeSoto full size », roadkillcustoms.com)
+    ({"dodge"}, r"^Coronet$", {"1949"}, None, (5, 114.3, None)),
+    ({"dodge"}, r"^D-series$", {"1961"}, None, (5, 114.3, None)),
+    ({"desoto"}, r"^Custom$", {"S-series"}, None, (5, 114.3, None)),
+    # Dodge Lancer 1961 (jumelle de la Plymouth Valiant) : 5 × 101,6 soit 5 × 4 pouces (roadkillcustoms.com – d'après Valiant, à vérifier)
+    ({"dodge"}, r"^Lancer$", {"1961"}, None, (5, 101.6, None)),
+    # Land Rover Series I / II : 5 × 165,1 (spurverbreiterung.de, 4x4tyres.co.uk) ; alésage 113,1 ou 114,3 selon les sources, non retenu
+    ({"land rover"}, r"^Series (I|II)$", {"Series I", "Series II"}, None, (5, 165.1, None)),
+    # Oldsmobile 88 1949-1953 : 5 × 127, alésage 78,3 (koleso.ee, tirewheelguide.com)
+    ({"oldsmobile"}, r"^88$", {"1949"}, None, (5, 127, 78.3)),
+    # Oldsmobile 88 1954 et 98 1949 : 5 × 127 (classicoldsmobile.com, cokertire.com), alésage non publié
+    ({"oldsmobile"}, r"^88$", {"1954"}, None, (5, 127, None)),
+    ({"oldsmobile"}, r"^98$", {"1949"}, None, (5, 127, None)),
+    # Pontiac grandes séries années 1950 : 5 × 127 (classicoldsmobile.com, cokertire.com – à vérifier)
+    ({"pontiac"}, r"^(Chieftain|Star Chief)$", {"Chieftain", "Star Chief"}, None, (5, 127, None)),
+    ({"pontiac"}, r"^Catalina$", {"1950"}, None, (5, 127, None)),
+    # Cadillac 1936-1953 (Series 62, Sixty Special, Series 75) : 5 × 127 (opgi.com, cokertire.com)
+    ({"cadillac"}, r"^Series 62$", {"1940", "1949"}, None, (5, 127, None)),
+    ({"cadillac"}, r"^Sixty Special$", {"1938", "1949"}, None, (5, 127, None)),
+    ({"cadillac"}, r"^Series 75$", {"1936"}, None, (5, 127, None)),
+    # Buick Wildcat 1963 (grande série) : 5 × 127 (liste shell-4000-rally.org)
+    ({"buick"}, r"^Wildcat$", {"1963"}, None, (5, 127, None)),
+    # Chevrolet Styleline 1949 et El Camino 1959-1960 : 5 × 120,65 (liste shell-4000-rally.org « Chevrolet 1949-1989 »)
+    ({"chevrolet"}, r"^Styleline$", {"1949"}, None, (5, 120.65, None)),
+    ({"chevrolet"}, r"^El Camino$", {"El Camino I"}, None, (5, 120.65, None)),
+    # Ford F-1 1948-1952 et F-100 1973-1979 : 5 × 139,7 (ford-trucks.com, tirewheelguide.com)
+    ({"ford usa"}, r"^F-1$", {"1948"}, None, (5, 139.7, None)),
+    ({"ford usa"}, r"^F-100$", {"1973"}, None, (5, 139.7, None)),
+    # Triumph TR3 : 4 × 114,3 (britishcarforum.com, jantes cerchiepoca TR2-TR6)
+    ({"triumph"}, r"^TR3$", {"TR3"}, None, (4, 114.3, None)),
+    # Jaguar Mk 1 (roues tôle boulonnées) : 5 × 120,65 (scparts.co.uk)
+    ({"jaguar"}, r"^Mk 2$", {"Mk 1"}, None, (5, 120.65, None)),
+    # Lancia Aurelia : 4 × 145, alésage de jante 98,1 (jantes Tecnomagnesio alfagiulia.eu – à vérifier)
+    ({"lancia"}, r"^Aurelia$", {"B10-B20"}, None, (4, 145, 98.1)),
+    # Buick Roadmaster (1936-1958) et Riviera 1963-1970 : 5 × 127 soit 5 × 5 pouces (liste shell-4000-rally.org, jalopyjournal.com), alésage Buick plus grand que les autres GM, non chiffré
+    ({"buick"}, r"^Roadmaster$", {"1936", "1946", "1949", "1954"}, None, (5, 127, None)),
+    ({"buick"}, r"^Riviera$", {"1963", "1966"}, None, (5, 127, None)),
+    # Chevrolet Biscayne 1958 : 5 × 120,65, alésage 70,3 (tirewheelguide.com)
+    ({"chevrolet"}, r"^Biscayne$", {"1958"}, None, (5, 120.65, 70.3)),
+    # Chevrolet 3100 (1947-1959) et C10 / Suburban 1960-1966 demi-tonne : 6 × 139,7 (performanceplustire.com, stovebolt.com – Suburban d'après C10, à vérifier)
+    ({"chevrolet"}, r"^3100$", {"Advance Design", "Task Force"}, None, (6, 139.7, None)),
+    ({"chevrolet"}, r"^C/K$", {"C/K 1960"}, None, (6, 139.7, None)),
+    ({"chevrolet"}, r"^Suburban$", {"1960"}, None, (6, 139.7, None)),
+    # Ford F-100 1953-1960 : 5 × 139,7 soit 5 × 5,5 pouces (tirewheelguide.com, ford-trucks.com)
+    ({"ford usa"}, r"^F-100$", {"1953", "1957"}, None, (5, 139.7, None)),
+    # Hudson Hornet « Step-down » (1951-1954) : 5 × 114,3 (forum du club Hudson openforum.hetclub.org)
+    ({"hudson"}, r"^Hornet$", {"Step-down"}, None, (5, 114.3, None)),
+    # Cadillac années 1950 (Series 62, Series 75, Sixty Special, Eldorado 1953) : 5 × 127 soit 5 × 5 pouces (tirewheelguide.com, cararac.com, opgi.com), alésage non retenu
+    ({"cadillac"}, r"^Eldorado$", {"1953"}, None, (5, 127, None)),
+    ({"cadillac"}, r"^Series 75$", {"1950"}, None, (5, 127, None)),
+    ({"cadillac"}, r"^(Series 62|Sixty Special)$", {"1954"}, None, (5, 127, None)),
+    # Alfa Romeo Giulietta 750 / 101 et Giulia Sprint GTA (série 105) : 4 × 108 (scparts.co.uk, cerchiepoca.com, koleso.ee), alésage non retenu
+    ({"alfa romeo"}, r"^Giulietta$", {"750"}, None, (4, 108, None)),
+    ({"alfa romeo"}, r"^Giulia Sprint GTA$", {"GTA"}, None, (4, 108, None)),
+    # Buick Special / Skylark et Oldsmobile F-85 Y-body (1961-1963) : 4 × 114,3 (liste shell-4000-rally.org, pro-touring.com – à vérifier)
+    ({"buick"}, r"^Skylark$", {"Y-body"}, None, (4, 114.3, None)),
+    ({"oldsmobile"}, r"^F-85$", {"Y-body"}, None, (4, 114.3, None)),
+    # Lotus Europa : 4 × 95,25 soit 3,75 pouces (listes shell-4000-rally.org, forum triumphdolomite.co.uk)
+    ({"lotus"}, r"^Europa$", {"Type 46"}, None, (4, 95.25, None)),
+    # Austin Cambridge A55 Mk II / A60 et Morris Oxford V-VI : 4 × 114,3 (forum mmoc.org.uk – à vérifier)
+    ({"austin"}, r"^Cambridge$", {"A55 Mk II / A60"}, None, (4, 114.3, None)),
+    ({"morris"}, r"^Oxford$", {"Series V-VI"}, None, (4, 114.3, None)),
+    # Jaguar Mk 2 (roues tôle boulonnées) : 5 × 120,65 (scparts.co.uk), alésage non retenu
+    ({"jaguar"}, r"^Mk 2$", {"Mk 2"}, None, (5, 120.65, None)),
+    # Holden Torana HB / LC 4 cylindres : 4 × 100, alésage 56,6 (autostw.com.au)
+    ({"holden"}, r"^Torana$", {"HB"}, None, (4, 100, 56.6)),
+    ({"holden"}, r"^Torana$", {"LC"}, r"^1\.2", (4, 100, 56.6)),
+    # Holden Torana LC / LJ 6 cylindres : 5 × 4,25 pouces soit 5 × 108 (forum gmh-torana.com.au – à vérifier), alésage non publié
+    ({"holden"}, r"^Torana$", {"LC", "LJ"}, r"L6", (5, 108, None)),
+    # Lamborghini Countach (1974-1990) : 5 × 120 (threepiece.us, martiniworks.com) ; alésage 70,3 ou 70,1 selon les sources, non retenu
+    ({"lamborghini"}, r"^Countach$", {"Countach"}, None, (5, 120, None)),
+    # Lotus Esprit avant 1981, 2.0 atmosphérique : 4 × 100 (motor-car.net) ; 2.2 et Turbo non renseignées (4 × 100 ou 5 × 120)
+    ({"lotus"}, r"^Esprit$", {"S1-S3"}, r"^2\.0", (4, 100, None)),
+    # Nissan Patrol 160 / 260 : 6 × 139,7 (spurverbreiterung.de) ; alésage 108,6 d'une seule source non retenu
+    ({"nissan"}, r"^Patrol$", {"160"}, None, (6, 139.7, None)),
+    # Austin-Healey Sprite : 4 × 101,6 (scparts.co.uk, liste hyperdrive citée sur mmoc.org.uk), alésage non publié
+    ({"austin-healey"}, r"^Sprite$", {"AN5", "Mk II-IV"}, None, (4, 101.6, None)),
+    # Sunbeam Alpine / Tiger : 4 × 108 (jante LAT70 sportsandclassics.com – à vérifier), alésage non retenu
+    ({"sunbeam"}, r"^(Alpine|Tiger)$", {"Series I-V", "Tiger"}, None, (4, 108, None)),
+    # Alfa Romeo Arna 920 (1983-1987) : 4 × 98 (cararac.com), alésage non publié
+    ({"alfa romeo"}, r"^Arna$", {"920"}, None, (4, 98, None)),
+    # Citroën SM : 5 × 160 (jante de remplacement cerchiepoca.com – à vérifier), alésage non retenu
+    ({"citroën", "citroen"}, r"^SM$", {"S"}, None, (5, 160, None)),
+    # Dodge Diplomat M-body : 5 × 114,3 (threepiece.us) ; Chrysler LeBaron / Fifth Avenue M-body jumelles – à vérifier
+    ({"dodge"}, r"^Diplomat$", {"M-body"}, None, (5, 114.3, None)),
+    ({"chrysler"}, r"^(LeBaron|Fifth Avenue)$", {"M-body"}, None, (5, 114.3, None)),
+    # Austin Maxi : 4 × 114,3 (forums oldclassiccar.co.uk, locostbuilders.co.uk – à vérifier)
+    ({"austin"}, r"^Maxi$", {"ADO14"}, None, (4, 114.3, None)),
+    # Austin Princess (1975-1981) : 4 × 114,3 (liste hyperdrive citée sur mmoc.org.uk) ; Ambassador d'après Princess – à vérifier
+    ({"austin"}, r"^Princess$", {"ADO71"}, None, (4, 114.3, None)),
+    ({"austin"}, r"^Ambassador$", {"ADO71 A"}, None, (4, 114.3, None)),
+    # Cadillac Allanté (1987-1993) : 5 × 115 (cararac.com), alésage non publié
+    ({"cadillac"}, r"^Allanté$", {"Allanté"}, None, (5, 115, None)),
+    # Cadillac Brougham D-body (1987-1992) : 5 × 127 (cararac.com), alésage non publié
+    ({"cadillac"}, r"^Brougham$", {"D-body 1987"}, None, (5, 127, None)),
+    # Eagle Premier (1987-1991) : 5 × 108 (cararac.com, tirewheelguide.com) ; alésage 71,6 ou 67,1 selon les sources, non retenu
+    ({"eagle"}, r"^Premier$", {"Premier"}, None, (5, 108, None)),
+    # Eagle Summit berline (1989-1996) : 4 × 114,3, alésage 67,1 (koleso.ee, tirewheelguide.com, cararac.com) ; Wagon 2.4 exclu
+    ({"eagle"}, r"^Summit$", {"Summit"}, r"^1\.", (4, 114.3, 67.1)),
+    # Fiat Dino (1966-1973) : 5 × 108, alésage 67,1 (spurverbreiterung.de)
+    ({"fiat"}, r"^Dino$", {"135"}, None, (5, 108, 67.1)),
+    # Lancia Flaminia (1957-1970) : 4 × 145, alésage de jante 98,1 (scparts.co.uk – à vérifier)
+    ({"lancia"}, r"^Flaminia$", {"Flaminia"}, None, (4, 145, 98.1)),
+    # Lancia Flavia (1960-1971) : 4 × 130, alésage 75,1 (tirewheelguide.com)
+    ({"lancia"}, r"^Flavia$", {"Flavia"}, None, (4, 130, 75.1)),
+    # Lancia Gamma 830 (1976-1984) : 5 × 108 (cararac.com), alésage non publié
+    ({"lancia"}, r"^Gamma$", {"830"}, None, (5, 108, None)),
+    # Oldsmobile Toronado 1966-1970 : 5 × 127 (tirewheelguide.com) ; alésage 78,3 d'une seule source non retenu
+    ({"oldsmobile"}, r"^Toronado$", {"E-body 1966"}, None, (5, 127, None)),
     # Nissan Laurel C32 (1984-1989) : 4 × 114,3, alésage 66,1 (koleso.ee, tirewheelguide.com, spurverbreiterung.de)
     ({"nissan"}, r"^Laurel$", {"C32"}, None, (4, 114.3, 66.1)),
     # Nissan Laurel C31 (1981-1985) : 4 × 114,3 (tirewheelguide.com), alésage 73,1 d'une seule source non retenu
