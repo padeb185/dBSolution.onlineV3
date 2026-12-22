@@ -27,6 +27,12 @@ VERIF_WM = ("Source secondaire : copie du manuel d'atelier Audi (workshop-manual
 VERIF = ("Livret officiel Audi of America (marché nord-américain, millésime 2014) : à contrôler sur ElsaPro selon le "
          "numéro PR du train roulant de la version européenne. Chasse non publiée par le livret.")
 
+A4_ELSA = "https://www.audiclub.fi/audifinns/filedata/fetch?id=1974682"     # fiche ElsaPro « Wheel alignment specifications - Audi A4 », imprimée le 4.7.2024
+VERIF_ELSA = ("Source secondaire : impression d'une fiche ElsaPro « Wheel alignment specifications - Audi A4 » (2024) "
+              "publiée par un club (audiclub.fi). La fiche ne nomme pas la génération ; ses colonnes sont celles du manuel "
+              "A4 B8 (8K) de workshop-manuals.com, complétées par la RS 4 : rattachée à la B8, à contrôler sur ElsaPro. "
+              "Chasse non publiée.")
+
 
 def mn(degres=0, minutes=0):
     signe = -1 if (degres < 0 or (degres == 0 and minutes < 0)) else 1
@@ -195,4 +201,11 @@ SPECS = [
            ecart_carrossage_av="0.50", ecart_chasse="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_WM])
       for lib, carr, chasse in (("train standard (G05, G11, G12, G14, G15) et amortissement piloté (G43)", mn(0, -36), mn(7, 44)),
                                 ("train sport S line (G09 / G13)", mn(0, -52), mn(8, 7)))],
+
+    # ---------------- RS 4 B8 : fiche ElsaPro 2024 (copie club), colonne « RS 4 standard (2MS) »
+    Spec("Audi RS", "RS4", "B8", A4_ELSA, libelle="train RS standard (2MS)",
+         remarques=PINC + " Train à amortissement variable DRC (2MC) : pas de valeur dans la fiche.",
+         carrossage_av=a(mn(-1, 14), mn(0, 23)), pincement_av=a(mn(0, 10), mn(0, 7)),
+         carrossage_ar=a(mn(-1, 20), mn(0, 25)), pincement_ar=a(mn(0, 10), mn(0, 5)), poussee=poussee(10),
+         ecart_carrossage_av="0.50", ecart_carrossage_ar="0.50", a_verifier=[VERIF_ELSA]),
 ]
