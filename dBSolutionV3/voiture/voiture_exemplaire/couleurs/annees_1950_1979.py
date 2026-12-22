@@ -701,3 +701,303 @@ for code, nom, t, f, a, b in _BL7x:
     for marque, cib in [("Austin", Cible("Princess", "ADO71")), ("Vanden Plas", Cible("1500", "Allegro"))]:
         COULEURS.append(Couleur(marque, code, nom, t, f, [cib], _BL76 if a == 1976 else _BL75, annees=(a, b),
                                 remarques="Nuancier British Leyland (Austin-Morris) ; pas d'affectation par modèle dans la source.", a_verifier=[_VERIF]))
+
+# --- 1950-1960, lot 1 : nuanciers DuPont / R-M recopiés par uniquecarsandparts.com.au ---
+_UCP = "https://uniquecarsandparts.com.au/colour_swatch_{}"
+
+
+def _ucp(marque, cibles, an, slug, liste, note=""):
+    """liste = [(code usine, nom, n° de stock peinture)] ; teinte déduite du nom."""
+    for code, nom, stock in liste:
+        n = nom.lower()
+        COULEURS.append(Couleur(marque, code, nom, _teinte(nom),
+                                "metallisee" if ("metalli" in n or "iridescent" in n or "poly" in n) else "non_precisee",
+                                [Cible(m, g) for m, g in cibles], _UCP.format(slug), annees=(an, an),
+                                remarques=f"Teinte {marque} {an} d'après le nuancier recopié par uniquecarsandparts.com.au ; code = code de combinaison "
+                                          f"de la plaque, n° de stock peinture {stock} ; famille de teinte déduite du nom." + note,
+                                a_verifier=[_VERIF]))
+
+
+_BU54 = [("Century", "1954"), ("Roadmaster", "1954"), ("Special", "1954")]
+_ucp("Buick", _BU54, 1954, "gm_1954", [
+    ("54-02", "Arctic White", "1755"), ("54-03", "Casino Beige", "1751"), ("54-05", "Gull Gray Metallic", "1754-H"), ("54-06", "Jordan Grey", "1570"),
+    ("54-08", "Cavalier Blue Metallic", "1757"), ("54-09", "Ranier Blue Metallic", "1756"), ("54-10", "Marlin Blue", "1750"),
+    ("54-11", "Malibu Blue", "1869"), ("54-12", "Baffin Green Metallic", "1760-H"), ("54-13", "Willow Green", "1759"),
+    ("54-14", "Ocean Mist Green", "1758"), ("54-15", "Aztec Green Metallic", "1761"), ("54-16", "Lido Green", "1868"),
+    ("54-17", "Titian Red Metallic", "1753-H"), ("54-18", "Matador Red", "1574-H"), ("54-20", "Condor Yellow", "1752")],
+    note=" Noir (54-01) absent de la liste lue.")
+_ucp("Buick", _BU54, 1955, "buick_1955", [
+    ("55-D", "Windsor Gray Metallic", "1977"), ("55-E", "Temple Gray", "1976"), ("55-H", "Cascade Blue", "1974"), ("55-L", "Belfast Green Metallic", "1975-H"),
+    ("55-M", "Willow Green", "1759"), ("55-R", "Titian Red Metallic", "1753-H"), ("55-T", "Gulf Turquoise", "1929"), ("55-U", "Condor Yellow", "1752")],
+    note=" Liste partielle : 8 teintes lues sur la page, la palette 1955 en compte davantage (Carlsbad Black, Dover White, Cameo Beige…).")
+_ucp("Buick", [("Century", "1954"), ("Roadmaster", "1954")], 1957, "buick_1957A", [
+    ("57-B", "Castle Gray Metalli-Chrome", "260-59209-H"), ("57-C", "Dover White", "246-58162"), ("57-E", "Biscay Blue Metallic", "202-90650"),
+    ("57-G", "Dresden Blue", "246-90697"), ("57-K", "Mint Green", "246-90669"), ("57-M", "Seminole Red", "246-58785-H"),
+    ("57-P", "Shell Beige", "246-56251"), ("57-R", "Antique Ivory", "246-90590-H")],
+    note=" Liste partielle : 8 teintes lues sur la page.")
+_ucp("DeSoto", [("Firedome", "S-16"), ("Fireflite", "S-21"), ("Adventurer", "S-24")], 1959, "desoto_1959", [
+    ("BBB", "Bahama Blue", "59Y21"), ("CCC", "Caribbean Blue Iridescent", "59Y22"), ("DDD", "Heather Blue Iridescent", "59D21"),
+    ("EEE", "Surf Green", "59D32"), ("FFF", "Forest Green Iridescent", "59D31"), ("KKK", "Capri Turquoise Iridescent", "59Y11"),
+    ("LLL", "Aztec Silver Iridescent", "1189"), ("MMM", "French Gray Iridescent", "1156"), ("PPP", "Bimini Coral", "59D71"),
+    ("RRR", "Castillian Red", "1081R"), ("SSS", "Spring Rose", "58D73"), ("UUU", "Canyon Beige", "59D81"),
+    ("WWW", "Golden Tan Iridescent", "59D82"), ("XXX", "Pearl White", "912"), ("YYY", "Aspen Yellow", "59Y72")],
+    note=" Nuancier Rinshed-Mason ; « Spring Rose » porte un astérisque non expliqué par la source ; les teintes Firesweep (codes à deux lettres) ne sont pas reprises.")
+
+# --- 1950-1960, lot 2 ---
+def _ps(marque, cibles, an, url, liste, note=""):
+    """Catalogue de retouche PaintScratch : liste = [(code, nom)]."""
+    for code, nom in liste:
+        COULEURS.append(Couleur(marque, code, nom, _teinte(nom), "metallisee" if "metal" in nom.lower() or "poly" in nom.lower() else "non_precisee",
+                                [Cible(m, g) for m, g in cibles], url, annees=(an, an),
+                                remarques=f"Teinte {marque} {an} d'après le catalogue de retouche PaintScratch (toutes carrosseries de la marque) ; "
+                                          "famille de teinte déduite du nom." + note, a_verifier=[_VERIF]))
+
+
+_ps("Oldsmobile", [("88", "1954")], 1955, "https://www.paintscratch.com/touch_up_paint/Oldsmobile/1955-Oldsmobile-All-Models.html", [
+    ("10", "Black"), ("20", "Burlingame Red"), ("21", "Regal Maroon"), ("30", "Mint Green"), ("31", "Glen Green Poly"),
+    ("32", "Grove Green Metalli-Chrome"), ("40", "Twilight Blue"), ("41", "Panama Blue Poly"), ("42", "Bimini Blue Poly"), ("43", "Frost Blue"),
+    ("60", "White"), ("61", "Caspian Cream"), ("62", "Coral"), ("63", "Bronze Metallic Poly"), ("64", "Chartreuse"), ("70", "Medium Aqua")],
+    note=" 16 des 17 teintes du catalogue (la dernière est sur une page non lue).")
+_ps("Pontiac", [("Star Chief", "Star Chief")], 1955, "https://paintscratch.com/touch_up_paint/Pontiac/1955-Pontiac-All-Models.html", [
+    ("1727", "Avalon Yellow"), ("1864", "Marietta Blue"), ("1955", "Turquoise Blue Metallic"), ("1956", "Castle Gray"),
+    ("1957", "Beaumont Blue Metallic"), ("1960", "Falcon Gray Metallic"), ("1961-H", "Bolero Red"), ("1962-Z", "Firegold Metali-Chrome"),
+    ("1963", "Corsair Tan"), ("1964-H", "Persian Maroon Metallic"), ("1984", "White Mist"), ("1986", "Nautilus Blue"), ("5512", "Turquoise Blue")],
+    note=" Les codes sont des numéros de peinture DuPont, pas les codes de la plaque ; liste sans le noir, probablement partielle.")
+_ucp("Packard", [("Caribbean", "Caribbean"), ("Patrician", "Patrician")], 1956, "packard_1956", [
+    ("A", "Shannon Green", "8126"), ("B", "Tahitian Jade Metallic", "8127"), ("L", "Persian Aqua", "8136"), ("M", "Dover White", "8137"),
+    ("N", "Maltese Gray Metallic", "8138"), ("P", "Jamaican Yellow", "8139"), ("R", "Mojave Tan", "8140"), ("S", "Roman Copper Metallic", "8141-SA")],
+    note=" Liste partielle (8 teintes lues, lettres C à K absentes) ; colonnes du tableau source ambiguës : la lettre est prise comme code de combinaison.")
+_ucp("Hudson", [("Hornet", "Nash"), ("Wasp", "Wasp")], 1955, "nash_hudson_1955", [
+    ("P1", "Black", "246-2048"), ("P44", "Caribbean Blue", "246-57104-H"), ("P61", "Midshipman Blue", "246-58641-H"), ("P62", "Island Green", "246-58642"),
+    ("P64", "Rio Red", "246-58643-H"), ("P65", "Coral Red", "246-58644"), ("P66", "Sunburst Yellow", "246-58645-H"), ("P67", "Bermuda Green", "246-58646"),
+    ("P68", "Mist Blue", "246-58647"), ("P69", "Snowberry White", "246-58648"), ("P71", "Palomino Brown", "246-58649")],
+    note=" Nuancier commun Nash-Hudson 1955, sans distinction de marque ni de modèle ; deux-tons non repris.")
+_ucp("Nash", [("Ambassador", "1950"), ("Statesman", "1950")], 1955, "nash_hudson_1955", [
+    ("P1", "Black", "246-2048"), ("P44", "Caribbean Blue", "246-57104-H"), ("P61", "Midshipman Blue", "246-58641-H"), ("P62", "Island Green", "246-58642"),
+    ("P64", "Rio Red", "246-58643-H"), ("P65", "Coral Red", "246-58644"), ("P66", "Sunburst Yellow", "246-58645-H"), ("P67", "Bermuda Green", "246-58646"),
+    ("P68", "Mist Blue", "246-58647"), ("P69", "Snowberry White", "246-58648"), ("P71", "Palomino Brown", "246-58649")],
+    note=" Nuancier commun Nash-Hudson 1955, sans distinction de marque ni de modèle ; deux-tons non repris.")
+
+# --- 1950-1960, lot 3 ---
+_ucp("DeSoto", [("Firedome", "S-16")], 1954, "desoto_1954", [
+    ("305", "Huron Blue", "7545"), ("306", "Azure Blue Metallic", "7546-G"), ("307", "Ensign Blue Metallic", "7547"), ("315", "Kerry Green", "7548"),
+    ("316", "Forest Green Metallic", "7443-G"), ("317", "Pinehurst Green Metallic", "7549-G"), ("330", "Colonial Gray", "7550"),
+    ("331", "Slate Gray Metallic", "7445"), ("340", "Arizona Beige", "7047"), ("341", "Burma Tan Metallic", "7551-G"),
+    ("350", "Cherokee Red", "7553-A"), ("355", "Aztec Yellow", "7552")],
+    note=" Liste sans noir ni blanc, peut-être partielle.")
+_ucp("Nash", [("Ambassador", "1950"), ("Statesman", "1950")], 1956, "nash_hudson_1956", [
+    ("P-1", "Black", "9000"), ("P-72", "Frost White", "8108"), ("P-73", "Willow Green", "41868"), ("P-74", "Crocus Yellow", "80797"),
+    ("P-75", "Polo Green", "41867"), ("P-76", "Golden Brown", "21221"), ("P-77", "Mint Green", "41819"), ("P-78", "Grenadier Red", "70642"),
+    ("P-80", "Boulevard Gray", "31331"), ("P-81", "Solitaire Blue", "1906"), ("P-82", "Pacific Blue", "11462"), ("P-83", "Ballerina Red", "70641")],
+    note=" Numéros de stock Ditzler ; la source donne 1906 puis 11206 pour Solitaire Blue ; teintes étiquetées Nash, non appliquées à Hudson.")
+_ucp("Imperial", [("Imperial", "Imperial 1955")], 1955, "chrysler_1955", [
+    ("7", "Crown Imperial Blue", "2118-H"), ("26", "Crown Imperial Maroon", "2124-H")],
+    note=" Liste très partielle : seules les deux teintes nommées « Crown Imperial » du nuancier Chrysler 1955 sont reprises ; la source n'a pas de section Imperial.")
+for _m in ("Ambassador", "American", "Six / Rebel"):
+    _ps("Rambler", [(_m, "")], 1958, "https://www.paintscratch.com/touch_up_paint/AMC/1958-AMC-All-Models.html", [
+        ("P-905", "Caribbean Blue"), ("P-913", "Mardi Gras Red"), ("P-97", "Light Aqua")],
+        note=" Liste très partielle : le catalogue ne propose que 3 teintes AMC pour 1958, sans préciser le modèle.")
+
+# --- 1950-1960, lot 5 : entrées génériques (utilitaires, voitures de luxe à la demande) et couleurs nationales de course ---
+#     Décision utilisateur « fait tout » : mêmes conventions que annees_2010_plus.py (flotte) et avant_1950.py (carrossier, course).
+_FLOTTE50 = "Véhicule utilitaire, industriel ou militaire livré dans la teinte demandée par le client ou l'administration (pas de palette fixe publiée)"
+_LUXE50 = "Voiture de luxe ou de carrossier peinte à la demande du client (pas de palette fixe retrouvée)"
+for _f in [
+    ("AM General", "M35", "M35A2", "1", 1950), ("Autocar", "DC", "DC", "1", 1950), ("Barkas", "V 901/2", "V 901/2", "1", 1954),
+    ("Berliet", "GBH", "GBH", "1", 1958), ("Bernard", "Type 110", "110", "1", 1950), ("Bernard", "Type 150", "150", "1", 1955),
+    ("Büssing", "8000", "8000", "1", 1950), ("Büssing", "Burglöwe", "Burglöwe", "1", 1955), ("Büssing", "Präfekt", "Präfekt", "1", 1960),
+    ("DKW", "Munga", "Munga", "1", 1956), ("Delahaye", "VLR", "VLR", "1", 1951), ("FN", "AS 24", "AS 24", "1", 1959),
+    ("Faun", "F 610", "F 610", "1", 1950), ("Henschel", "HS 140", "HS 140", "1", 1951), ("Hotchkiss", "M201", "M201", "1", 1955),
+    ("IFA", "H3A", "H3A", "1", 1952), ("Krupp", "Mustang", "Mustang", "1", 1950), ("Krupp", "Titan", "Titan", "1", 1950),
+    ("Kässbohrer", "Setra S 8", "S 8", "1", 1951), ("Mack", "B-Series", "B", "1", 1953), ("Magirus-Deutz", "Jupiter", "Jupiter", "1", 1955),
+    ("Magirus-Deutz", "Mercur", "Rundhauber", "1", 1952), ("Magirus-Deutz", "Saturn", "Rundhauber", "1", 1953), ("Magirus-Deutz", "Uranus", "Rundhauber", "1", 1953),
+    ("Minerva", "TT Land Rover", "Minerva-Land Rover", "1", 1951), ("Peterbilt", "351", "351", "1", 1954), ("Renault", "Estafette", "R2130", "1", 1959),
+    ("Renault", "Goélette", "R2060", "1", 1950), ("Setra", "S 6", "S 6", "1", 1955), ("Tempo", "Matador", "Matador", "2", 1952),
+    ("Tempo", "Wiking", "Wiking", "1", 1955), ("UAZ", "UAZ 450", "450", "1", 1958), ("Unic", "ZU", "ZU", "1", 1950),
+    ("Unimog", "U 401", "U 401", "1", 1953), ("Willème", "LD 610", "LD 610", "1", 1950), ("Willème", "TG 300", "TG 300", "1", 1958),
+    ("Willys", "M38", "M38", "1", 1950), ("Austin", "FX4", "FX4", "1", 1958), ("Checker", "Model A8", "A8", "1", 1956),
+    ("Goliath", "Goli", "Goli", "1", 1955),
+]:
+    COULEURS.append(Couleur(_f[0], "", "Couleur de flotte à la demande", "autre", "speciale", [Cible(_f[1], _f[2], _f[3])], _FLOTTE50, annees=(_f[4], _f[4]),
+                            remarques="Entrée générique : camions, bus, utilitaires, taxis et véhicules militaires sont peints à la teinte de flotte du client ; "
+                                      "les teintes de catalogue, quand elles existent, sont ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _l in [
+    ("Bentley", "R Type", "R Type", "1", 1952, 1955), ("Bentley", "S1", "S", "1", 1955, 1959), ("Bentley", "S2", "S", "2", 1959, 1962),
+    ("Rolls-Royce", "Silver Cloud", "Silver Cloud I", "1", 1955, 1959), ("Facel Vega", "Excellence", "EX", "1", 1958, 1964), ("Facel Vega", "FV", "FV", "1", 1954, 1958),
+    ("Facel Vega", "Facellia", "F2", "1", 1959, 1963), ("Facel Vega", "HK500", "HK500", "1", 1958, 1961), ("Talbot-Lago", "Lago America", "America", "1", 1957, 1959),
+    ("Talbot-Lago", "T14 Lago Sport", "T14 LS", "1", 1955, 1957), ("Delahaye", "Type 235", "235", "1", 1951, 1954), ("Pegaso", "Z-102", "Z-102", "1", 1951, 1958),
+    ("Bugatti", "Type 101", "Type 101", "1", 1951, 1956), ("Cunningham", "C-3", "C-3", "1", 1952, 1955), ("Maserati", "5000 GT", "5000 GT", "1", 1959, 1965),
+    ("Aston Martin", "DB4 GT Zagato", "DB4 GT Zagato", "1", 1960, 1963),
+]:
+    COULEURS.append(Couleur(_l[0], "", "Peinture de carrossier à la demande", "autre", "speciale", [Cible(_l[1], _l[2], _l[3])], _LUXE50, annees=(_l[4], _l[5]),
+                            remarques="Entrée générique : voiture de luxe ou de carrossier dont la teinte était choisie par le client ; "
+                                      "aucune palette constructeur retrouvée, les teintes d'usine documentées seront ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _m, _cs, _n, _t, _r in [
+    ("BRM", [("P25", "P25", "1")], "British Racing Green", "vert_bouteille", "Couleur nationale de course du Royaume-Uni."),
+    ("Connaught", [("B-Type / C-Type", "B / C", "1")], "British Racing Green", "vert_bouteille", "Couleur nationale de course du Royaume-Uni."),
+    ("Cooper", [("T43 / T45", "Climax F2", "1"), ("T51 / T53", "Climax 2,5 litres", "1")], "British Racing Green (bandes blanches)", "vert_bouteille", "Couleur nationale de course du Royaume-Uni. Livrée de l'écurie d'usine Cooper."),
+    ("Vanwall", [("VW 5", "VW", "1")], "British Racing Green", "vert_bouteille", "Couleur nationale de course du Royaume-Uni."),
+    ("HWM", [("HWM 51 / 52 / 53", "F2", "1")], "British Racing Green", "vert_bouteille", "Couleur nationale de course du Royaume-Uni."),
+    ("Jaguar", [("C-Type", "XK120 C", "1"), ("D-Type", "D-Type", "1")], "British Racing Green", "vert_bouteille", "Couleur nationale de course du Royaume-Uni. Voitures d'usine au Mans ; les voitures clientes (Écurie Écosse en bleu, etc.) ont varié."),
+    ("Gordini", [("T16", "T16", "1"), ("T32", "T32", "1")], "Bleu de France", "bleu", "Couleur nationale de course de la France."),
+    ("Bugatti", [("Type 251", "Type 251", "1")], "Bleu de France", "bleu", "Couleur nationale de course de la France."),
+    ("OSCA", [("4500G / 20", "F1 / F2", "1")], "Rosso corsa", "rouge", "Couleur nationale de course de l'Italie."),
+    ("Cunningham", [("C-2R", "C-2R", "1"), ("C-4R", "C-4R", "1"), ("C-5R", "C-5R", "1"), ("C-6R", "C-6R", "1")], "Blanc à bandes bleues", "blanc", "Couleurs nationales de course des États-Unis, livrée de l'écurie Cunningham au Mans."),
+]:
+    COULEURS.append(Couleur(_m, "", _n, _t, "unie", [Cible(*c) for c in _cs], _RC2,
+                            remarques=_r + " Couleur déduite de la règle des couleurs nationales, pas d'une source propre à ce modèle ; les exemplaires privés ont pu varier.",
+                            a_verifier=[_VERIF, "code", "couleur déduite de la règle nationale"]))
+
+# --- 1950-1960, lot 6 ---
+_ED59 = "https://www.edsel.com/pages/edsel59.htm"
+for _c, _n, _t in [("A", "Jet Black", "noir"), ("B", "Moonrise Gray", "gris"), ("C", "Gold Metallic", "or"), ("D", "Redwood Metallic", "marron"),
+                   ("E", "Snow White", "blanc"), ("F", "President Red", "rouge"), ("G", "Talisman Red", "rose"), ("H", "Desert Tan", "beige"),
+                   ("J", "Velvet Maroon", "rouge_fonce"), ("K", "Platinum Gray Metallic", "gris"), ("L", "Star Blue Metallic", "bleu"),
+                   ("M", "Jet Stream Blue", "bleu_clair"), ("N", "Light Aqua", "turquoise"), ("P", "Dark Aqua", "turquoise"),
+                   ("Q", "Petal Yellow", "jaune"), ("R", "Mist Green", "vert_clair"), ("S", "Jadeglint Green Metallic", "vert")]:
+    COULEURS.append(Couleur("Edsel", _c, _n, _t, "metallisee" if "Metallic" in _n else "unie",
+                            [Cible(m, "1959") for m in ("Corsair", "Ranger", "Villager")], _ED59, annees=(1959, 1959),
+                            remarques="Teinte Edsel 1959 (production des États-Unis) avec la lettre de la plaque, d'après edsel.com ; « Talisman Red » y est décrit comme rose, "
+                                      "« Dark Aqua » comme turquoise ; la palette canadienne (codes à deux lettres) n'est pas reprise.",
+                            a_verifier=[_VERIF]))
+_ucp("Studebaker", [("Starliner", "Starliner")], 1953, "studebaker_1953", [
+    ("1116", "Maui Blue", "93-71555"), ("1312", "Nocturne Blue", "93-57068"), ("1321", "Tahoe Green", "93-71782"), ("1659", "Ivory Mist", "93-57519"),
+    ("1660-M", "Coral Red", "93-57519 (?)"), ("1661-M", "Manchester Maroon", "93-57521-M"), ("1662", "Monterey Beige", "93-57522"),
+    ("1663", "Olympic Gray", "93-57523"), ("1665", "Chippewa Green", "93-57524"), ("1666", "Lombard Green", "93-57525"),
+    ("1668", "Tacoma Gray", "93-57526"), ("1742-H", "Bombay Red", "1742-H")],
+    note=" Palette Studebaker 1953 tous modèles ; la source donne le même numéro pour Coral Red et Ivory Mist (erreur probable) ; Bombay Red ajouté mi-1953 ; "
+         "Salem White (haut de caisse des deux-tons seulement) non repris.")
+
+# --- 1950-1960, lot 7 ---
+_ED60 = "https://www.edsel.com/pages/edsel60.htm"
+for _n, _t in [("Black Velvet", "noir"), ("Turquoise", "turquoise"), ("Cadet Blue Metallic", "bleu"), ("Hawaiian Blue", "bleu"),
+               ("Alaskan Gold Metallic", "or"), ("Regal Red", "rouge"), ("Turquoise Metallic", "turquoise"), ("Polar White", "blanc"),
+               ("Sahara Beige", "beige"), ("Lilac Metallic", "violet"), ("Buttercup Yellow", "jaune"), ("Sherwood Green Metallic", "vert_bouteille"),
+               ("Bronze Rose Metallic", "bronze"), ("Seafoam Green", "vert_clair"), ("Cloud Silver Metallic", "argent")]:
+    COULEURS.append(Couleur("Edsel", "", _n, _t, "metallisee" if "Metallic" in _n else "unie", [Cible("Ranger", "1960"), Cible("Villager", "1960")],
+                            _ED60, annees=(1959, 1959),
+                            remarques="Une des 15 teintes unies du millésime 1960 (produit de septembre à novembre 1959) d'après edsel.com, qui ne donne pas les lettres de code ; "
+                                      "selon la source, ces teintes sont celles de Ford ou Mercury sous d'autres noms.",
+                            a_verifier=[_VERIF, "code"]))
+_AHPS57 = "https://autohistorypreservationsociety.org/1957-amc-models-described-in-detail/"
+for _c, _n, _t in [("P-1", "Black", "noir"), ("P-67", "Bermuda Green", "vert"), ("P-72", "Frost White", "blanc"), ("P-73", "Willow Green", "vert_clair"),
+                   ("P-84", "Glacier Blue", "bleu_clair"), ("P-85", "Lagoon Blue", "bleu"), ("P-86", "Plum", "violet"), ("P-87", "Berkshire Green", "vert"),
+                   ("P-88", "Oregon Green", "vert"), ("P-89", "Avocado", "vert_olive"), ("P-90", "Mardi Gras Red", "rouge"), ("P-92", "Mojave Yellow", "jaune"),
+                   ("P-93", "Sierra Peach", "orange"), ("P-94", "Cinnamon Bronze", "bronze"), ("P-95", "Gotham Gray", "gris"), ("P-96", "Rebel Silver", "argent")]:
+    COULEURS.append(Couleur("Nash", _c, _n, _t, "non_precisee", [Cible("Ambassador", "1950")], _AHPS57, annees=(1957, 1957),
+                            remarques="Teinte Nash 1957 avec son code P d'après l'Auto History Preservation Society ; famille de teinte déduite du nom.",
+                            a_verifier=[_VERIF]))
+
+# --- 1950-1960, lot 8 : Citroën DS 1956-1967, tableau général du « Nuancier DS » du Docteur Danche (nuancierds.fr) ---
+_NDS = "https://nuancierds.fr/couleurs.htm"
+_DS1 = [("AC 101", "Gris Anthracite", "gris_anthracite", 1962, 1965), ("AC 102", "Blanc Paros", "blanc", 1962, 1966), ("AC 104", "Gris Sable", "gris", 1963, 1963),
+        ("AC 105", "Gris Ardoise", "gris_anthracite", 1963, 1963), ("AC 106", "Gris Été", "gris_clair", 1964, 1965), ("AC 108", "Gris Palladium", "gris", 1965, 1967),
+        ("AC 119", "Gris Cyclone", "gris", 1966, 1967), ("AC 120", "Gris Ciel Lourd", "gris", 1966, 1966), ("AC 133", "Gris Kandahar", "gris", 1967, 1967),
+        ("AC 134", "Champagne", "beige", 1956, 1959), ("AC 136", "Gris Rosé", "gris_clair", 1956, 1960), ("AC 143", "Marron Glacé", "marron", 1959, 1961),
+        ("AC 144", "Blanc Carrare", "blanc", 1961, 1967), ("AC 146", "Gris Mouette", "gris_clair", 1961, 1961), ("AC 147", "Gris Typhon", "gris", 1961, 1961),
+        ("AC 200", "Noir", "noir", 1956, 1967), ("AC 305", "Jonquille", "jaune", 1958, 1959), ("AC 306", "Écaille Blonde", "beige", 1959, 1960),
+        ("AC 307", "Jaune Panama", "jaune", 1960, 1960), ("AC 308", "Ambre Doré", "or", 1961, 1961), ("AC 309", "Beige Antillais", "beige", 1962, 1962),
+        ("AC 406", "Aubergine", "violet", 1956, 1957), ("AC 408", "Rouge Estérel", "rouge", 1960, 1962), ("AC 409", "Brun Palissandre", "marron", 1962, 1962),
+        ("AC 411", "Rouge Carmin", "rouge", 1963, 1965), ("AC 412", "Brun Aurochs", "marron", 1963, 1963), ("AC 414", "Brun Isard", "marron", 1964, 1965),
+        ("AC 419", "Rouge Cornaline", "rouge", 1966, 1967), ("AC 420", "Brun Sardoine", "marron", 1966, 1966), ("AC 421", "Bordeaux", "rouge_fonce", 1967, 1967),
+        ("AC 505", "Vert Printemps", "vert_clair", 1956, 1957), ("AC 507", "Vert Mélèze", "vert", 1960, 1961), ("AC 509", "Vert Jura", "vert", 1967, 1967),
+        ("AC 510", "Vert Olive", "vert_olive", 1962, 1963), ("AC 512", "Absinthe", "vert_clair", 1961, 1962), ("AC 515", "Vert Épicéa", "vert_bouteille", 1964, 1964),
+        ("AC 516", "Vert Tilleul", "vert_clair", 1964, 1964), ("AC 518", "Vert Hédéra", "vert", 1965, 1966), ("AC 603", "Bleu Delphinium", "bleu", 1959, 1959),
+        ("AC 604", "Bleu Nuage", "bleu_clair", 1959, 1959), ("AC 605", "Bleu Monte-Carlo", "bleu", 1959, 1961), ("AC 607", "Bleu Pacifique", "bleu", 1961, 1962),
+        ("AC 612", "Bleu de Provence", "bleu", 1963, 1964), ("AC 616", "Bleu d'Orient", "bleu_fonce", 1965, 1967)]
+for _c, _n, _t, _a, _b in _DS1:
+    COULEURS.append(Couleur("Citroën", _c, _n, _t, "non_precisee", [Cible("DS", "DS", "1")], _NDS, annees=(_a, _b),
+                            remarques="Teinte de caisse de la DS d'après le tableau général du Nuancier DS du Docteur Danche (colonne DS, années-modèles) ; "
+                                      "les teintes réservées à l'ID ne sont pas reprises ; années coupées à 1967 (fin de la phase) ; famille de teinte déduite du nom ; "
+                                      "AC 108 existe en deux nuances (a en 1965, b ensuite) et AC 605 revient en 1967.",
+                            a_verifier=[_VERIF]))
+
+# --- 1950-1960, lot 10 : allemandes (mobilverzeichnis.de, farben-schiessl.de) ---
+def _de(marque, modele, generation, url, liste, rem):
+    for nom, t, a, b in liste:
+        COULEURS.append(Couleur(marque, "", nom, t, "non_precisee", [Cible(modele, generation, "1")], url, annees=(a, b),
+                                remarques=rem + " Nom allemand tel que donné par la source, sans code ; famille de teinte déduite du nom.",
+                                a_verifier=[_VERIF, "code"]))
+
+
+_de("Borgward", "Isabella", "Isabella", "https://www.mobilverzeichnis.de/autokatalog/borgward/borgward-isabella/borgward-isabella-technische-daten",
+    [(n, t, 1954, 1961) for n, t in [("Dominoschwarz", "noir"), ("Graphitgrau", "gris_anthracite"), ("Fischsilber", "argent"), ("Elfenbein", "creme"),
+                                     ("Felsgrau", "gris"), ("Jadegrün", "vert"), ("Aeroblau", "bleu"), ("Shannongrün", "vert"), ("Islandblau", "bleu_clair"),
+                                     ("Flamingorot", "rouge"), ("Korallenrot", "rouge"), ("Derbymaron", "rouge_fonce")]],
+    "Une des « Serienmäßige Lackierungen » de la fiche technique Isabella de mobilverzeichnis.de, qui ne dit pas à quelle année elle correspond "
+    "(années écrites = toute la phase, à préciser) ; dix combinaisons deux-tons en option non reprises.")
+_SCH = "https://www.farben-schiessl.de/{}/"
+_de("Wartburg", "311", "311", _SCH.format("wartburg"),
+    [("Koralle", "rouge", 1956, 1965), ("Schwarz", "noir", 1956, 1965), ("Vergißmeinnichtblau", "bleu_clair", 1956, 1965), ("Seidengrün", "vert_clair", 1956, 1965),
+     ("Elfenbein", "creme", 1956, 1965), ("Horizontgrau", "gris", 1956, 1965), ("Dunkelblau", "bleu_fonce", 1956, 1965), ("Hellgrau", "gris_clair", 1956, 1965),
+     ("Türkis", "turquoise", 1960, 1960), ("Grauweiß", "blanc", 1960, 1960), ("Modegrau", "gris", 1960, 1960), ("Rot", "rouge", 1960, 1960)],
+    "Teinte unie de la Wartburg 311 d'après le tableau par variante de Farben Schiessl (limousines 311/0, 311/1, 311/8 ; Hellgrau pour le Kombi 311/9 ; "
+    "Türkis, Grauweiß, Modegrau et Rot viennent du prospectus 1960) ; la source ne date pas les autres teintes (années écrites = toute la phase) ; "
+    "nombreuses combinaisons deux-tons (avec Elfenbein, Altweiß, Creme…) et teintes des coupés / cabriolets non reprises.")
+_de("Trabant", "P50", "P50", _SCH.format("trabant"),
+    [("Aeroblau", "bleu", 1958, 1958), ("Bananengelb", "jaune", 1958, 1958), ("Blaugrau", "gris", 1958, 1959), ("Hellrot", "rouge", 1958, 1959),
+     ("Azurgrün", "vert", 1959, 1959), ("Azurblau", "bleu", 1959, 1960), ("Silbergrau", "argent", 1959, 1962), ("Lindgrün", "vert_clair", 1959, 1961),
+     ("Meergrün", "vert", 1959, 1960), ("Creme", "creme", 1959, 1961), ("Veneziarot", "rouge", 1959, 1960), ("Lidoblau", "bleu", 1959, 1960),
+     ("Lichtblau", "bleu_clair", 1960, 1961), ("Alabasterweiß", "blanc", 1960, 1961), ("Sonnenbeige", "beige", 1960, 1961),
+     ("Silbergrau hell", "gris_clair", 1960, 1961), ("Marmorweiß", "blanc", 1962, 1962), ("Damastgrün", "vert", 1962, 1962), ("Heliotrop", "violet", 1962, 1962),
+     ("Rosenbeige", "beige", 1962, 1962), ("Rohrgelb", "jaune", 1962, 1962)],
+    "Teinte unie du Trabant P50 d'après Farben Schiessl (P50/0 1958-1960, P50/1 1960-1961, P50/2 1962) ; combinaisons deux-tons "
+    "(Pastellgrau, Lichtelfenbein, Alabasterweiß, Marmorweiß avec une seconde teinte) non reprises.")
+_de("IFA", "P70", "P70", _SCH.format("trabant"),
+    [(n, t, 1955, 1959) for n, t in [("Lindgrün", "vert_clair"), ("Karminrot", "rouge"), ("Hellbeige", "beige"), ("Hellgrau", "gris_clair")]],
+    "Teinte de l'AWZ P70 (1955-1959) d'après Farben Schiessl, sans détail par année.")
+
+# --- 1950-1960, lot 11 : NSU Prinz, Messerschmitt (farben-schiessl.de) ---
+_de("NSU", "Prinz", "Prinz I-III", _SCH.format("nsu"),
+    [("Sambesigrün", "vert", 1958, 1958), ("Lavagrau", "gris_anthracite", 1958, 1958), ("Carraragrau", "gris_clair", 1958, 1958),
+     ("Saharabeige", "beige", 1958, 1958), ("Hederagrün", "vert", 1958, 1958), ("Indigoblau", "bleu_fonce", 1958, 1958), ("Schwarz", "noir", 1958, 1958),
+     ("Callaweiß", "blanc", 1958, 1958)],
+    "Teinte NSU Prinz 1958 d'après Farben Schiessl (Sambesigrün pour la Prinz 1, les autres pour la Prinz 2) ; rien pour la Prinz 3 ni la Prinz 30 ; "
+    "trois deux-tons non repris.")
+_de("NSU", "Sport Prinz", "Sport Prinz", _SCH.format("nsu"),
+    [("Gletscherweiß", "blanc", 1959, 1967), ("Alfarot", "rouge", 1959, 1967)],
+    "Teinte du Sport Prinz d'après Farben Schiessl, qui ne donne aucune année (années écrites = toute la phase) ; liste très partielle.")
+_de("Messerschmitt", "KR 175", "KR 175", _SCH.format("messerschmitt"),
+    [("Rot", "rouge", 1953, 1955), ("Grün", "vert", 1953, 1955), ("Blau", "bleu", 1953, 1955), ("Beige", "beige", 1953, 1955), ("Steingrau", "gris", 1953, 1955)],
+    "Teinte du KR 175 (1953-1955) d'après Farben Schiessl.")
+_de("Messerschmitt", "KR 200", "KR 200", _SCH.format("messerschmitt"),
+    [("Elfenbein", "creme", 1955, 1956), ("Grau", "gris", 1955, 1956), ("Rot", "rouge", 1955, 1956), ("Rubinrot", "rouge_fonce", 1956, 1958),
+     ("Roadsterrot", "rouge", 1956, 1958), ("Polarweiß", "blanc", 1958, 1964), ("Platingrau", "gris", 1958, 1964), ("Lichtblau", "bleu_clair", 1958, 1964),
+     ("Sonnengelb", "jaune", 1958, 1964), ("Türkisgrün", "turquoise", 1958, 1964), ("Rose", "rose", 1958, 1964), ("Korallenrot", "rouge", 1958, 1964),
+     ("Monzarot", "rouge", 1958, 1964)],
+    "Teinte du KR 200 d'après Farben Schiessl : KR 200 Standard 1955-1956, puis listes générales par période (1956-1958, 1958-1964) que la source ne rattache pas "
+    "à un modèle précis ; les paires ambiguës (Pastellgrün/Lindgrün, Sandfarben/Koralle, Platingrau/Polargrau, Hellblau/Capriblau), les deux-tons Export "
+    "et les métallisés non nommés ne sont pas repris.")
+
+# --- 1950-1960, lot 12 : Sunbeam Alpine Series I-V, codes Rootes (sunbeamalpine.org, d'après des nuanciers Rootes) ---
+_SAOC = "https://sunbeamalpine.org/?p=124"
+for _c, _n, _t in [("1", "Embassy Black", "noir"), ("11", "Thistle Grey", "gris"), ("19", "Moonstone", "blanc"), ("39", "Carnival Red", "rouge"),
+                   ("40", "Glen Green", "vert_bouteille"), ("52", "Lake Blue", "bleu"), ("53", "Wedgewood Blue", "bleu_clair"),
+                   ("61", "Quartz Blue Metallic", "bleu"), ("67", "Light Green Metallic", "vert_clair"), ("68", "Autumn Gold Metallic", "or"),
+                   ("76", "Balmoral Grey", "gris"), ("86", "Forest Green", "vert_bouteille"), ("92", "Arctic White", "blanc"),
+                   ("100", "Mediterranean Blue", "bleu"), ("102", "Oxford Blue", "bleu_fonce"), ("106", "Commodore Blue", "bleu_fonce"),
+                   ("107", "Holly Green", "vert_bouteille"), ("108", "Polar White", "blanc"), ("109", "Orchid Green", "vert_clair"),
+                   ("122", "Signal Red", "rouge"), ("127", "Turquoise Blue Metallic", "turquoise"), ("192", "Gunmetal Metallic", "gris_anthracite")]:
+    COULEURS.append(Couleur("Sunbeam", _c, _n, _t, "metallisee" if "Metallic" in _n else "non_precisee", [Cible("Alpine", "Series I-V", "1")], _SAOC,
+                            annees=(1959, 1968),
+                            remarques="Teinte d'usine de la Sunbeam Alpine avec son code Rootes, d'après la liste du Sunbeam Alpine Owners Club (tirée de nuanciers Rootes) ; "
+                                      "la liste ne répartit pas les teintes par série (années écrites = toute la phase, à préciser) ; famille de teinte déduite du nom.",
+                            a_verifier=[_VERIF, "années"]))
+
+# --- 1950-1960, lot 13 : Fiat 1956-1961, nuancier recopié par uniquecarsandparts.com.au (numéro de teinte Fiat + référence ICI) ---
+_FI56 = [("214", "Ivory", "creme", "IC-331"), ("155", "Red", "rouge", "IC-332"), ("449", "Medium Blue", "bleu", "IC-333"), ("672", "Grey", "gris", "IC-334"),
+         ("654", "Grey", "gris", "IC-335"), ("135", "Coral Red", "rouge", "IC-336"), ("403", "Medium Light Blue", "bleu_clair", "IC-337"),
+         ("456", "Blue (Dark)", "bleu_fonce", "IC-338"), ("252", "Dark Ivory", "creme", "IC-340"), ("361", "Light Green", "vert_clair", "IC-341"),
+         ("451", "Light Blue", "bleu_clair", "IC-342"), ("478", "Medium Blue", "bleu", "IC-343"), ("693", "Ash Grey", "gris_clair", "IC-344"),
+         ("457", "Dark Blue", "bleu_fonce", "IC-345"), ("56047AB", "Grey", "gris", "IC-346"), ("56046AB", "Blue", "bleu", "IC-347"),
+         ("363", "Blue", "bleu", "IC-348"), ("170", "Dark Red", "rouge_fonce", "IC-349"), ("372", "Light Green", "vert_clair", "IC-350"),
+         ("488", "Dark Blue", "bleu_fonce", "IC-351"), ("622", "Grey", "gris", "IC-352"), ("528", "Beige", "beige", "IC-353"),
+         ("156", "Dark Red", "rouge_fonce", "IC-354"), ("364", "Grey", "gris", "IC-355")]
+for _c, _n, _t, _ic in _FI56:
+    for _cib, _an in [(Cible("1100", "103", "1"), (1956, 1961)), (Cible("1900", "1900", "1"), (1956, 1959))]:
+        COULEURS.append(Couleur("Fiat", _c, _n, _t, "non_precisee", [_cib], _UCP.format("fiat_1956"), annees=_an,
+                                remarques=f"Nuancier Fiat 1956-1961 (marché d'exportation, noms anglais génériques, sans répartition par modèle) ; code = numéro de teinte Fiat, "
+                                          f"référence ICI {_ic} ; « Van Orange » (utilitaires) non repris.",
+                                a_verifier=[_VERIF, "modèles concernés", "nom commercial italien"]))

@@ -441,3 +441,769 @@ for phase, (lib, url, lignes) in _TOPO_L.items():
                 remarques=f"Code peinture Fiat d'époque ; {lib}.", a_verifier=[_VERIF])
         for code, nom in lignes
     ]
+
+
+# --- Phases 1870-1914 : pas de code peinture ni de palette fixe à cette époque ---
+_CARR_SRC = "Pratique de l'époque : caisse peinte et vernie à la demande par le constructeur ou le carrossier (pas de palette fixe publiée)"
+def _carrossier(marque, modele, generation, phase, debut, fin):
+    COULEURS.append(Couleur(marque, "", "Peinture de carrossier à la demande", "autre", "speciale", [Cible(modele, generation, phase)],
+                            _CARR_SRC, annees=(debut, fin),
+                            remarques="Entrée générique : avant 1914, la teinte était choisie par le client et appliquée au pinceau par le carrossier ; "
+                                      "les teintes d'usine documentées, quand elles existent, sont ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+_carrossier("Adler", "Vis-à-vis", "Vis-à-vis", "1", 1900, 1903)
+_carrossier("Alfa Romeo", "12 HP", "12 HP", "1", 1910, 1911)
+_carrossier("Alfa Romeo", "15 HP", "15 HP", "1", 1911, 1914)
+_carrossier("Alfa Romeo", "20-30 HP", "20-30 HP", "1", 1914, 1921)
+_carrossier("Alfa Romeo", "24 HP", "24 HP", "1", 1910, 1913)
+_carrossier("Alfa Romeo", "40-60 HP", "40-60 HP", "1", 1913, 1915)
+_carrossier("Apperson", "Jack Rabbit", "Jack Rabbit", "1", 1907, 1916)
+_carrossier("Audi", "Type A", "Type A", "1", 1910, 1912)
+_carrossier("Audi", "Type B", "Type B", "1", 1911, 1917)
+_carrossier("Audi", "Type C", "Type C", "1", 1912, 1921)
+_carrossier("Audi", "Type D", "Type D", "1", 1912, 1920)
+_carrossier("Audi", "Type E", "Type E", "1", 1913, 1924)
+_carrossier("Audi", "Type G", "Type G", "1", 1914, 1926)
+_carrossier("Auto-Mixte", "Camion Mixte", "Mixte", "1", 1907, 1912)
+_carrossier("Auto-Mixte", "Pieper", "Pieper", "1", 1906, 1912)
+_carrossier("Baker Electric", "Model V", "Model V", "1", 1910, 1915)
+_carrossier("Baker Electric", "Victoria", "Victoria", "1", 1906, 1910)
+_carrossier("Belgica", "Type 16/20 HP", "16/20 HP", "1", 1900, 1909)
+_carrossier("Benz", "8/20 PS", "8/20", "1", 1912, 1921)
+_carrossier("Benz", "Ideal", "Ideal", "1", 1898, 1902)
+_carrossier("Benz", "Parsifal", "Parsifal", "1", 1903, 1905)
+_carrossier("Benz", "Patent-Motorwagen", "Typ 1-3", "1", 1886, 1893)
+_carrossier("Benz", "Velo", "Velo", "1", 1894, 1902)
+_carrossier("Benz", "Victoria", "Victoria", "1", 1893, 1900)
+_carrossier("Berliet", "Type B", "Type B", "1", 1900, 1902)
+_carrossier("Bollée", "L'Obéissante", "L'Obéissante", "1", 1873, 1873)
+_carrossier("Bollée", "La Mancelle", "La Mancelle", "1", 1878, 1880)
+_carrossier("Bollée", "Voiturette", "Voiturette", "1", 1895, 1898)
+_carrossier("Brasier", "Type TB", "TB", "1", 1908, 1910)
+_carrossier("Brush", "Runabout", "Runabout", "1", 1907, 1911)
+_carrossier("Bugatti", "Type 13", "Brescia", "1", 1910, 1926)
+_carrossier("Bugatti", "Type 22", "Type 22", "1", 1913, 1926)
+_carrossier("Bugatti", "Type 23", "Type 23", "1", 1913, 1926)
+_carrossier("Buick", "Model 10", "Model 10", "1", 1908, 1910)
+_carrossier("Buick", "Model B", "Model B", "1", 1904, 1906)
+_carrossier("Cadillac", "Model 30", "Model 30", "1", 1909, 1914)
+_carrossier("Cadillac", "Runabout", "Single", "1", 1903, 1908)
+_carrossier("Cadillac", "Type 51", "Type 51", "1", 1914, 1919)
+_carrossier("Cartercar", "Model 5", "5", "1", 1912, 1915)
+_carrossier("Cartercar", "Model R", "R", "1", 1909, 1910)
+_carrossier("Case", "Model 40", "40", "1", 1911, 1916)
+_carrossier("Chalmers", "Model 30", "30", "1", 1910, 1913)
+_carrossier("Chandler", "Six", "Six", "1", 1913, 1925)
+_carrossier("Charron", "CGV 30 HP", "CGV", "1", 1901, 1906)
+_carrossier("Chevrolet", "Classic Six", "Series C", "1", 1911, 1914)
+_carrossier("Chevrolet", "Royal Mail", "Series H", "1", 1914, 1916)
+_carrossier("Clément-Bayard", "4M", "4M", "1", 1908, 1912)
+_carrossier("Clément-Bayard", "8 HP", "8 HP", "1", 1910, 1914)
+_carrossier("Clément-Bayard", "AC4", "AC4", "1", 1904, 1906)
+_carrossier("Cole", "Model 30", "30", "1", 1909, 1914)
+_carrossier("Columbia", "Electric Runabout", "Electric", "1", 1897, 1907)
+_carrossier("Columbia", "Mark XLVI", "Mark XLVI", "1", 1905, 1907)
+_carrossier("Cottin & Desgouttes", "Type M", "M", "1", 1912, 1922)
+_carrossier("Daimler", "Mercedes 28/95 PS", "28/95", "1", 1914, 1924)
+_carrossier("Daimler", "Mercedes 35 PS", "35 PS", "1", 1901, 1902)
+_carrossier("Daimler", "Mercedes Simplex", "Simplex", "1", 1902, 1909)
+_carrossier("Daimler", "Riemenwagen", "Riemenwagen", "1", 1895, 1899)
+_carrossier("Daimler", "Stahlradwagen", "Stahlradwagen", "1", 1889, 1890)
+_carrossier("Darracq", "Flying Fifteen", "Flying Fifteen", "1", 1904, 1906)
+_carrossier("Darracq", "Type L", "L", "1", 1905, 1907)
+_carrossier("Darracq", "Type V", "V", "1", 1912, 1914)
+_carrossier("Dasse", "Type B", "B", "1", 1905, 1914)
+_carrossier("De Dion-Bouton", "Populaire", "Populaire", "1", 1903, 1904)
+_carrossier("De Dion-Bouton", "Type AL", "AL", "1", 1906, 1907)
+_carrossier("De Dion-Bouton", "Type BS", "BS", "1", 1910, 1912)
+_carrossier("De Dion-Bouton", "Type Q", "Q", "1", 1903, 1904)
+_carrossier("De Dion-Bouton", "Vis-à-vis", "Vis-à-vis", "1", 1900, 1902)
+_carrossier("Decauville", "Type 10 HP", "10 HP", "1", 1902, 1905)
+_carrossier("Decauville", "Voiturelle", "Voiturelle", "1", 1898, 1902)
+_carrossier("Delage", "Type A", "A", "1", 1906, 1908)
+_carrossier("Delahaye", "Type 0", "0", "1", 1894, 1898)
+_carrossier("Delaunay-Belleville", "HB4", "HB4", "1", 1908, 1912)
+_carrossier("Delaunay-Belleville", "SMT", "SMT", "1", 1909, 1914)
+_carrossier("Delin", "Voiturette", "Voiturette", "1", 1899, 1901)
+_carrossier("Detroit Electric", "Model 27", "27", "1", 1911, 1912)
+_carrossier("Detroit Electric", "Model 47", "47", "1", 1914, 1916)
+_carrossier("Dixi", "S6", "S6", "1", 1910, 1914)
+_carrossier("Dodge", "Model 30", "Model 30", "1", 1914, 1922)
+_carrossier("Duryea", "Motor Wagon", "Motor Wagon", "1", 1893, 1896)
+_carrossier("Duryea", "Phaeton", "Phaeton", "1", 1900, 1913)
+_carrossier("Dürkopp", "P 8", "P 8", "1", 1910, 1914)
+_carrossier("Elmore", "Model 30", "30", "1", 1908, 1912)
+_carrossier("Elmore", "Model 46", "46", "1", 1910, 1912)
+_carrossier("Excelsior", "Type D", "D", "1", 1910, 1914)
+_carrossier("FN", "Type 1900", "1900", "1", 1900, 1902)
+_carrossier("FWD", "Model B", "B", "1", 1912, 1919)
+_carrossier("Fiat", "Zero", "Zero", "1", 1912, 1915)
+_carrossier("Fondu", "Type 1", "1", "1", 1906, 1912)
+_carrossier("Ford USA", "Model A (1903)", "Model A", "1", 1903, 1904)
+_carrossier("Ford USA", "Model N", "Model N", "1", 1906, 1908)
+_carrossier("Franklin", "Model A", "A", "1", 1902, 1904)
+_carrossier("Georges Richard", "Poney", "Poney", "1", 1901, 1903)
+_carrossier("Georges Richard", "Type C", "C", "1", 1899, 1902)
+_carrossier("Germain", "Chainless", "Chainless", "1", 1906, 1914)
+_carrossier("Germain", "Daimler-Belge", "Daimler-Belge", "1", 1898, 1901)
+_carrossier("Germain", "Standard 18 HP", "18 HP", "1", 1904, 1909)
+_carrossier("Gobron-Brillié", "Gobron-Nagant", "Gobron-Nagant", "1", 1900, 1903)
+_carrossier("Haynes-Apperson", "Runabout", "Runabout", "1", 1898, 1904)
+_carrossier("Haynes-Apperson", "Surrey", "Surrey", "1", 1901, 1904)
+_carrossier("Hermes", "Type HP", "Type HP", "1", 1906, 1909)
+_carrossier("Hispano-Suiza", "Alfonso XIII", "T45", "1", 1911, 1914)
+_carrossier("Holsman", "High Wheeler", "High Wheeler", "1", 1902, 1910)
+_carrossier("Horch", "10-16 PS", "10-16 PS", "1", 1902, 1904)
+_carrossier("Hudson", "Model 20", "Model 20", "1", 1909, 1910)
+_carrossier("Hupmobile", "Model 20", "Model 20", "1", 1909, 1913)
+_carrossier("Imperia", "Type 4/5 CV", "4/5 CV", "1", 1906, 1910)
+_carrossier("International Harvester", "Auto Buggy", "Auto Buggy", "1", 1907, 1911)
+_carrossier("Jeffery", "Model 93", "Model 93", "1", 1914, 1916)
+_carrossier("Jeffery", "Quad", "Quad", "1", 1913, 1917)
+_carrossier("Jeffery", "Six", "Six", "1", 1914, 1917)
+_carrossier("Jenatzy", "Pétroléo-électrique", "Pétroléo-électrique", "1", 1902, 1905)
+_carrossier("Kissel", "Kissel Kar 6-60", "6-60", "1", 1913, 1917)
+_carrossier("Knox", "Model 40", "Model 40", "1", 1910, 1914)
+_carrossier("Knox", "Waterless", "Waterless", "1", 1900, 1904)
+_carrossier("Komnick", "Typ G 6/18 PS", "Typ G", "1", 1913, 1918)
+_carrossier("Lancia", "Alpha", "Alpha", "1", 1908, 1909)
+_carrossier("Lancia", "Beta 15/20 HP", "Beta 1909", "1", 1909, 1910)
+_carrossier("Lancia", "Gamma 20 HP", "Gamma 1910", "1", 1910, 1911)
+_carrossier("Lancia", "Theta", "Theta", "1", 1913, 1918)
+_carrossier("Le Zèbre", "Type A", "Type A", "1", 1909, 1912)
+_carrossier("Le Zèbre", "Type D", "Type D", "1", 1914, 1920)
+_carrossier("Linon", "Voiturette", "Voiturette", "1", 1900, 1914)
+_carrossier("Locomobile", "Model 48", "Model 48", "1", 1911, 1929)
+_carrossier("Locomobile", "Steam Runabout", "Steam", "1", 1899, 1903)
+_carrossier("Lozier", "Model 77", "", "", 1913, 1915)
+_carrossier("Lozier", "Model H", "", "", 1907, 1912)
+_carrossier("Matheson", "Model 50", "50", "1", 1906, 1909)
+_carrossier("Matheson", "Silent Six", "Silent Six", "1", 1910, 1912)
+_carrossier("Mathis", "Babylette", "Babylette", "1", 1913, 1914)
+_carrossier("Maxwell", "Model 25", "25", "1", 1914, 1922)
+_carrossier("Maxwell", "Model LC", "LC", "1", 1904, 1906)
+_carrossier("Mercedes-Benz", "Simplex 40 PS", "Simplex", "1", 1902, 1909)
+_carrossier("Mercer", "Raceabout Type 35", "35", "1", 1911, 1914)
+_carrossier("Miesse", "Type 10/12 HP", "10/12 HP", "1", 1904, 1914)
+_carrossier("Miesse", "Vapeur", "Vapeur", "1", 1896, 1904)
+_carrossier("Minerva", "Minervette", "Minervette", "1", 1904, 1906)
+_carrossier("Minerva", "Type CC", "CC", "1", 1911, 1914)
+_carrossier("Moon", "Model 30", "30", "1", 1906, 1910)
+_carrossier("Mors", "14/19 HP", "14/19", "1", 1908, 1912)
+_carrossier("Mors", "Dauphin", "Dauphin", "1", 1902, 1902)
+_carrossier("Mors", "Sans-soupapes", "Knight", "1", 1912, 1925)
+_carrossier("Mors", "Type C", "Type C", "1", 1899, 1901)
+_carrossier("Métallurgique", "12 HP", "12 HP", "1", 1903, 1906)
+_carrossier("Métallurgique", "26/60 HP", "26/60", "1", 1907, 1914)
+_carrossier("Nagant", "Gobron-Nagant", "Gobron-Nagant", "1", 1900, 1903)
+_carrossier("Nagant", "Type C", "Type C", "1", 1910, 1914)
+_carrossier("National", "Model 40", "40", "1", 1911, 1913)
+_carrossier("Oakland", "Model K", "K", "1", 1909, 1910)
+_carrossier("Oldsmobile", "Curved Dash", "Curved Dash", "1", 1901, 1907)
+_carrossier("Oldsmobile", "Model 20", "Model 20", "1", 1909, 1910)
+_carrossier("Overland", "Model 69", "", "", 1910, 1913)
+_carrossier("Packard", "Model 30", "Model 30", "1", 1907, 1912)
+_carrossier("Packard", "Model A", "Model A", "1", 1899, 1900)
+_carrossier("Paige", "Model 25", "25", "1", 1910, 1915)
+_carrossier("Panhard", "Phénix", "Phénix", "1", 1895, 1902)
+_carrossier("Panhard", "Type A", "Type A", "1", 1891, 1895)
+_carrossier("Panhard", "Types 7 à 15 CV", "Soupapes", "1", 1902, 1910)
+_carrossier("Panhard", "X17", "X17", "1", 1911, 1914)
+_carrossier("Panhard", "X19", "X19", "1", 1912, 1920)
+_carrossier("Peerless", "Model 38-Six", "38-Six", "1", 1911, 1915)
+_carrossier("Peugeot", "Bébé", "BP1", "1", 1913, 1916)
+_carrossier("Peugeot", "Type 153", "153", "1", 1913, 1926)
+_carrossier("Peugeot", "Type 3", "Type 3", "1", 1891, 1894)
+_carrossier("Pieper", "Auto-Mixte", "Pieper", "1", 1906, 1912)
+_carrossier("Pieper", "Voiturette", "Voiturette", "1", 1899, 1903)
+_carrossier("Pierce-Arrow", "Great Arrow", "Great Arrow", "1", 1904, 1909)
+_carrossier("Pierce-Arrow", "Model 66", "66", "1", 1910, 1918)
+_carrossier("Pipe", "Type 15/20 HP", "15/20", "1", 1904, 1907)
+_carrossier("Pipe", "Type 60 HP", "60 HP", "1", 1907, 1912)
+_carrossier("Pope", "Pope-Hartford Model 27", "Hartford", "1", 1903, 1914)
+_carrossier("Pope", "Pope-Toledo", "Toledo", "1", 1903, 1909)
+_carrossier("Pope", "Pope-Waverley", "Waverley", "1", 1903, 1908)
+_carrossier("Porsche", "Lohner-Porsche", "Lohner-Porsche", "1", 1900, 1905)
+_carrossier("Premier", "Model 6-60", "6-60", "1", 1910, 1915)
+_carrossier("Protos", "Typ E1", "E1", "1", 1908, 1912)
+_carrossier("Rambler", "Cross Country", "", "", 1910, 1913)
+_carrossier("Rambler", "Model 63", "", "", 1902, 1903)
+_carrossier("Regal", "Model T", "Model T", "1", 1912, 1918)
+_carrossier("Regal", "Underslung", "Underslung", "1", 1910, 1914)
+_carrossier("Renault", "Type AG", "AG", "1", 1905, 1910)
+_carrossier("Renault", "Type AX", "AX", "1", 1908, 1914)
+_carrossier("Renault", "Voiturette Type A", "Type A", "1", 1898, 1899)
+_carrossier("Renault", "Voiturette Types B à E", "Type B", "1", 1900, 1903)
+_carrossier("Reo", "Fifth", "Fifth", "1", 1912, 1915)
+_carrossier("Reo", "Runabout", "Model A", "1", 1905, 1907)
+_carrossier("Riker", "Electric Victoria", "Victoria", "1", 1897, 1900)
+_carrossier("Rochet-Schneider", "15 HP", "15 HP", "1", 1910, 1914)
+_carrossier("Rolls-Royce", "Silver Ghost", "40/50 HP", "1", 1906, 1926)
+_carrossier("Saxon", "Model A", "Model A", "1", 1914, 1915)
+_carrossier("Scripps-Booth", "Rocket", "Rocket", "1", 1913, 1914)
+_carrossier("Simplex", "50 HP", "50 HP", "1", 1907, 1914)
+_carrossier("Sizaire-Naudin", "Type C", "C", "1", 1910, 1913)
+_carrossier("Sizaire-Naudin", "Type F1", "F1", "1", 1906, 1910)
+_carrossier("Springuel", "Type 10/12 HP", "10/12 HP", "1", 1907, 1912)
+_carrossier("Stanley", "Model EX", "Model EX", "1", 1906, 1908)
+_carrossier("Stevens-Duryea", "Big Six", "Big Six", "1", 1907, 1915)
+_carrossier("Stevens-Duryea", "Model L", "Model L", "1", 1902, 1905)
+_carrossier("Stoewer", "Typ P5", "P5", "1", 1908, 1910)
+_carrossier("Studebaker", "Electric", "Electric", "1", 1902, 1912)
+_carrossier("Stutz", "Bearcat", "Bearcat", "1", 1912, 1925)
+_carrossier("Thomas", "Flyer", "Flyer", "1", 1903, 1919)
+_carrossier("Thomas", "Model 35", "Model 35", "1", 1907, 1909)
+_carrossier("Turcat-Méry", "Type MJ", "MJ", "1", 1910, 1914)
+_carrossier("Unic", "Taxi Type A", "Type A", "1", 1908, 1914)
+_carrossier("Vauxhall", "30-98", "30-98", "1", 1913, 1927)
+_carrossier("Vauxhall", "5 HP", "5 HP", "1", 1903, 1904)
+_carrossier("Vauxhall", "D-Type", "D-Type", "1", 1912, 1922)
+_carrossier("Vauxhall", "Prince Henry", "C-Type", "1", 1911, 1914)
+_carrossier("Vinot-Deguingand", "Type BL", "BL", "1", 1912, 1916)
+_carrossier("Vivinus", "Type 18/22 HP", "18/22 HP", "1", 1905, 1912)
+_carrossier("Vivinus", "Voiturette", "Voiturette", "1", 1899, 1904)
+_carrossier("Wanderer", "W1 Puppchen", "W1", "1", 1913, 1914)
+_carrossier("White", "Model 40", "Model 40", "1", 1911, 1918)
+_carrossier("White", "Steam Car", "Steam Car", "1", 1900, 1910)
+_carrossier("Winton", "Model K", "Model K", "1", 1904, 1905)
+_carrossier("Winton", "Motor Carriage", "Motor Carriage", "1", 1897, 1899)
+_carrossier("Winton", "Six", "Six", "1", 1908, 1924)
+
+# --- Voitures de course et de record 1870-1914 : couleur historique documentée de la voiture ---
+def _record(marque, modele, generation, phase, annees, nom, teinte, url, rem):
+    COULEURS.append(Couleur(marque, "", nom, teinte, "unie", [Cible(modele, generation, phase)], url, annees=annees,
+                            remarques="Couleur historique de la voiture de course ou de record, pas une teinte de catalogue. " + rem,
+                            a_verifier=[_VERIF, "code"]))
+
+_record("Marmon", "Wasp", "Wasp", "1", (1911, 1911), "Jaune et noir (Wasp)", "jaune",
+        "https://www.indianapolismotorspeedway.com/news-multimedia/news/2020/02/06/1911-secrets-of-the-marmon-wasp",
+        "Caisse jaune à pointe arrière et détails noirs, couleurs de course Marmon qui ont valu à la voiture son surnom (Indianapolis Motor Speedway, The Henry Ford).")
+_record("Benz", "Blitzen-Benz", "Blitzen", "1", (1909, 1913), "Blanc (couleur nationale allemande)", "blanc",
+        "https://starmagazine.mbca.org/node/7148085",
+        "Benz 200 PS peinte en blanc pour les records d'Hémery à Brooklands en novembre 1909 (The Star, MBCA) ; les exemplaires vendus aux États-Unis ont porté d'autres livrées.")
+_record("Locomobile", "Old 16", "Old 16", "1", (1906, 1906), "Gris (peinture d'origine)", "gris",
+        "https://www.thehenryford.org/collections/explore/artifact/20463",
+        "Voiture conservée au Henry Ford Museum, jamais restaurée et portant encore sa peinture d'origine ; la fiche du musée indique gris, noir et rouge.")
+_record("Jenatzy", "La Jamais Contente", "La Jamais Contente", "1", (1899, 1899), "Gris bleuté", "gris",
+        "https://www.autrique.be/images/PDF/DossierPresseJenatzy/dossier_presse_Jenatzy.pdf",
+        "Caisse en partinium peinte en gris bleuté (dossier de presse de la Maison Autrique) ; surnommée aussi « le Diable rouge » pour ses éléments rouges.")
+_record("Peerless", "Green Dragon", "Green Dragon", "1", (1904, 1904), "Vert (Green Dragon)", "vert",
+        "https://www.thehenryford.org/collections/explore/artifact/362944",
+        "Couleur déduite du nom de la voiture, pilotée par Barney Oldfield de 1904 à 1908 (The Henry Ford) ; nuance exacte non documentée, plusieurs voitures successives ont porté ce nom.")
+_record("Peugeot Sport", "L76", "L76 / L45", "1", (1912, 1914), "Bleu de France", "bleu", _RC,
+        "Couleur nationale de course de la France, portée par les Peugeot de Grand Prix (vainqueur du GP de l'ACF 1912 avec Boillot) ; nuance exacte non documentée.")
+
+# --- Teintes d'usine documentées 1870-1914 (en plus de l'entrée générique) ---
+def _usine(marque, modele, generation, phase, annees, nom, teinte, url, rem):
+    COULEURS.append(Couleur(marque, "", nom, teinte, "unie", [Cible(modele, generation, phase)], url, annees=annees,
+                            remarques=rem + " Pas de code peinture à cette époque.", a_verifier=[_VERIF, "code"]))
+
+_usine("Ford USA", "Model A (1903)", "Model A", "1", (1903, 1904), "Red", "rouge", "https://en.wikipedia.org/wiki/Ford_Model_A_(1903%E2%80%9304)",
+       "Seule teinte livrée par l'usine pour le Model A de 1903-1904 selon Wikipedia ; certains exemplaires ont été repeints ensuite.")
+_usine("Ford USA", "Model N", "Model N", "1", (1906, 1908), "Maroon", "rouge_fonce", "https://en.wikipedia.org/wiki/Ford_Model_N",
+       "Seule teinte d'usine du Model N selon Wikipedia ; conceptcarz cite aussi Brewster Green et des journaux de 1907 mentionnent des voitures rouges et vertes (forum MTFCA).")
+_usine("Ford USA", "Model N", "Model N", "1", (1906, 1908), "Brewster Green", "vert_bouteille", "https://www.conceptcarz.com/w7400/ford-model-n.aspx",
+       "Seconde teinte citée par conceptcarz (Maroon ou Brewster Green) ; contredit par Wikipedia, qui ne retient que Maroon.")
+_usine("Buick", "Model 10", "Model 10", "1", (1908, 1910), "Buick Gray (blanc cassé)", "creme", "https://rmsothebys.com/auctions/gc19/lots/r0003-1908-buick-model-10-runabout/",
+       "Teinte blanc cassé de série du Model 10, à l'origine du surnom « White Streak » (RM Sotheby's, conceptcarz, Ingenium) ; aussi appelée « Buick White ».")
+_usine("Mercer", "Raceabout Type 35", "35", "1", (1911, 1914), "Canary Yellow", "jaune", "https://www.motorsportmagazine.com/archive/article/march-1995/60/the-mercer/",
+       "Jaune canari caractéristique du Raceabout, souvent avec filets noirs (Motor Sport 1995, catalogue Christie's) ; d'autres teintes ont existé.")
+_usine("Rolls-Royce", "Silver Ghost", "40/50 HP", "1", (1907, 1907), "Silver (peinture aluminium, AX 201)", "argent", "https://www.motorsportmagazine.com/archive/article/march-1977/64/another-ghost-story/",
+       "Teinte du seul exemplaire AX 201 (châssis 60551, carrosserie Barker), peint à la peinture aluminium avec accessoires argentés, qui a donné son nom au modèle ; les autres 40/50 HP étaient peintes à la demande par le carrossier.")
+_usine("Dodge", "Model 30", "Model 30", "1", (1914, 1916), "Black (roues Dodge Blue)", "noir", "https://autotour.blogspot.com/2018/02/1915-dodge-brothers-model-30-35-touring.html",
+       "Toutes les Dodge Brothers de 1915 étaient noires avec les rayons de roues bleus (« Dodge Blue », cité aussi par Barn Finds) ; source secondaire, années suivantes à vérifier.")
+_usine("Cadillac", "Runabout", "Single", "1", (1903, 1904), "Maroon (moulures noires)", "rouge_fonce", "https://www.conceptcarz.com/w7396/cadillac-model-b.aspx",
+       "Teinte d'usine d'origine citée pour les Cadillac Runabout / Tonneau de 1903 (conceptcarz) ; l'exemplaire du Henry Ford Museum est lui aussi bordeaux et noir.")
+for _n, _t in [("Vermilion", "rouge"), ("Monitor Gray", "gris"), ("Mercedes Red", "rouge_fonce"), ("Yellow", "jaune")]:
+    _usine("Stutz", "Bearcat", "Bearcat", "1", (1914, 1916), _n, _t, "https://en.wikipedia.org/wiki/Stutz_Bearcat",
+           "Teintes du catalogue Stutz pour la Bearcat Series E (Vermilion, Monitor Gray, Mercedes Red selon Wikipedia ; Yellow ajouté par les catalogues de ventes aux enchères) ; la Series H de 1919 a reçu Yellow, Royal Red et Elephant Gray.")
+_usine("Thomas", "Model 35", "Model 35", "1", (1907, 1908), "Grey (voiture du New York-Paris 1908)", "gris", "https://driversfoundation.org/register/14",
+       "Teinte de l'exemplaire vainqueur du New York-Paris 1908 (National Historic Vehicle Register : extérieur gris, intérieur bordeaux), conservé au National Automobile Museum de Reno ; les autres Thomas étaient peintes à la demande.")
+_usine("Packard", "Model 30", "Model 30", "1", (1911, 1912), "Packard Blue (filets gris)", "bleu", "https://www.conceptcarz.com/vehicle/z10139/Packard-Model-30.aspx",
+       "Schéma de peinture standard des Packard 1911 selon conceptcarz : caisse Packard Blue à filets gris ; châssis, capot, radiateur, ailes et moulures noirs ; trains roulants gris à filets noirs sur les carrosseries ouvertes. Nuance exacte du bleu non précisée par la source ; teintes des millésimes 1907-1910 non documentées.")
+_record("Renault", "Type AK 90 CV", "AK", "1", (1906, 1906), "Rouge (Grand Prix de l'ACF 1906)", "rouge",
+        "https://www.motorsportmagazine.com/archive/article/july-1982/57/clip-past",
+        "Les trois Renault du Grand Prix de l'ACF 1906 (3A Szisz, 3B Edmond, 3C Richez) étaient peintes en rouge selon Motor Sport et supercars.net : les couleurs nationales n'étaient pas imposées, d'où une voiture française rouge et non bleue.")
+_record("Riker", "Electric Torpedo", "Torpedo", "1", (1901, 1901), "Noir", "noir",
+        "https://www.thehenryford.org/collections/explore/artifact/225977",
+        "Exemplaire unique (record de vitesse électrique, Coney Island 1901) conservé par The Henry Ford, dont la fiche indique la couleur noire ; rien ne prouve que la peinture actuelle soit celle de 1901.")
+for _n, _t in [("Black (panneaux bleus)", "bleu"), ("Black (panneaux verts)", "vert"), ("Black (panneaux bordeaux)", "rouge_fonce")]:
+    _usine("Baker Electric", "Model V", "Model V", "1", (1910, 1911), _n, _t, "https://en.wikipedia.org/wiki/Baker_Motor_Vehicle",
+           "Selon Wikipedia (d'après une publicité de fin 1910), la Baker Electric quatre places était peinte en noir avec des panneaux bleus, verts ou bordeaux au choix ; la teinte classée ici est celle des panneaux, les nuances exactes ne sont pas précisées.")
+_usine("Chevrolet", "Classic Six", "Series C", "1", (1912, 1914), "Chevrolet Blue (filets gris clair)", "bleu", "https://en.wikipedia.org/wiki/Chevrolet_Series_C_Classic_Six",
+       "Seule teinte de série selon Wikipedia : caisse, châssis et roues en Chevrolet Blue, capot, ailes et bavolets noirs, filets gris clair sur la caisse et les roues ; Old Cars Weekly évoque aussi des teintes d'origine bleue, grise et noire. Nuance exacte du bleu non précisée.")
+_usine("Cadillac", "Model 30", "Model 30", "1", (1911, 1913), "Blue (filets clairs)", "bleu", "https://newcadillacdatabase.org/static/CDB/Dbas_txt/Pho_13.htm",
+       "Teinte standard 1913 de toutes les carrosseries ouvertes selon la Cadillac Database (bleu à fins filets clairs, ailes noires) ; une fiche de fabrication Cadillac de 1911 citée par RM Sotheby's indique déjà une caisse bleue à roues crème. Nuance exacte non précisée.")
+_usine("Cadillac", "Model 30", "Model 30", "1", (1913, 1913), "Steel Gray (Torpedo)", "gris", "https://newcadillacdatabase.org/static/CDB/Dbas_txt/Pho_13.htm",
+       "Teinte standard 1913 de la carrosserie Torpedo selon la Cadillac Database : gris acier avec moulures, capot et ailes noirs.")
+_usine("Overland", "Model 69", "", "", (1912, 1913), "Overland Blue (roues Battleship Gray)", "bleu_fonce", "https://gahistoricnewspapers.galileo.usg.edu/lccn/sn89053729/1912-10-12/ed-3/seq-27/",
+       "Publicités Willys-Overland d'août et octobre 1912 pour la Model 69 du millésime 1913 : caisse « dark Overland blue », roues gris « battleship ». La Model 79 qui lui succède en 1914 est annoncée en Brewster green à filets vert clair.")
+_usine("Reo", "Fifth", "Fifth", "1", (1915, 1915), "Cobalt Blue (trains roulants noirs)", "bleu", "https://historicnewspapers.sc.edu/lccn/sn86063789/1915-04-08/ed-1/seq-8/",
+       "Publicité d'un concessionnaire Reo d'avril 1915 donnant les caractéristiques de la Reo the Fifth 1915 : « Finish: Body, Cobalt blue; running gear, black ». Une publicité du millésime 1916 annonce la teinte Golden Olive ; teintes 1912-1914 non documentées.")
+_usine("Jeffery", "Model 93", "Model 93", "1", (1914, 1914), "Brewster Green", "vert_bouteille", "https://panewsarchive.psu.edu/lccn/sn85038411/1914-05-23/ed-1/seq-7/ocr/",
+       "Publicité Jeffery du Harrisburg Telegraph du 23 mai 1914 (caractéristiques de la Jeffery Four) : « Color: Brewster green » (texte OCR dégradé, à relire sur le fac-similé). Une publicité de janvier 1916 annonce une finition « light Brewster green ».")
+
+# --- 1914-1935 : châssis de luxe carrossés à la demande (entrée générique) ---
+_carrossier("Alfa Romeo", "6C 1500", "6C 1500", "1", 1927, 1929)
+_carrossier("Alfa Romeo", "6C 1750", "6C 1750", "1", 1929, 1933)
+_carrossier("Alfa Romeo", "6C 2300", "6C 2300", "1", 1934, 1939)
+_carrossier("Alfa Romeo", "8C 2300", "8C 2300", "1", 1931, 1934)
+_carrossier("Alfa Romeo", "RL", "RL", "1", 1922, 1927)
+_carrossier("Alfa Romeo", "RM", "RM", "1", 1923, 1925)
+_carrossier("Alvis", "3½ Litre", "SA 25.63", "1", 1935, 1936)
+_carrossier("Alvis", "Speed 20", "SA/SB", "1", 1932, 1934)
+_carrossier("Ballot", "2 LS", "2 LS", "1", 1922, 1925)
+_carrossier("Ballot", "2 LT", "2 LT", "1", 1923, 1928)
+_carrossier("Ballot", "RH", "RH", "1", 1928, 1932)
+_carrossier("Bentley", "3 Litre", "3 Litre", "1", 1921, 1929)
+_carrossier("Bentley", "3½ Litre", "Derby", "1", 1933, 1937)
+_carrossier("Bentley", "4½ Litre", "4½ Litre", "1", 1927, 1931)
+_carrossier("Bentley", "4½ Litre Blower", "4½ Litre", "C", 1929, 1931)
+_carrossier("Bentley", "6½ Litre", "6½ Litre", "1", 1926, 1930)
+_carrossier("Bentley", "8 Litre", "8 Litre", "1", 1930, 1932)
+_carrossier("Bentley", "Speed Six", "6½ Litre", "C", 1929, 1930)
+_carrossier("Bugatti", "Type 30", "Type 30", "1", 1922, 1926)
+_carrossier("Bugatti", "Type 38", "Type 38", "1", 1926, 1927)
+_carrossier("Bugatti", "Type 40", "Type 40", "1", 1926, 1930)
+_carrossier("Bugatti", "Type 41 Royale", "Type 41", "1", 1929, 1933)
+_carrossier("Bugatti", "Type 43", "Type 43", "1", 1927, 1931)
+_carrossier("Bugatti", "Type 44", "Type 44", "1", 1927, 1930)
+_carrossier("Bugatti", "Type 46", "Type 46", "1", 1929, 1936)
+_carrossier("Bugatti", "Type 49", "Type 49", "1", 1930, 1934)
+_carrossier("Bugatti", "Type 50", "Type 50", "1", 1930, 1934)
+_carrossier("Bugatti", "Type 55", "Type 55", "1", 1932, 1935)
+_carrossier("Bugatti", "Type 57", "Type 57", "1", 1934, 1940)
+_carrossier("Cunningham", "V8 Model 1", "V8", "1", 1916, 1931)
+_carrossier("Delage", "CO", "CO", "1", 1918, 1922)
+_carrossier("Delage", "D6", "D6", "1", 1930, 1933)
+_carrossier("Delage", "D6", "D6-11", "1", 1932, 1934)
+_carrossier("Delage", "D6", "D6-60", "1", 1935, 1937)
+_carrossier("Delage", "D6", "D6-65", "1", 1934, 1935)
+_carrossier("Delage", "D6", "D6-80", "1", 1935, 1937)
+_carrossier("Delage", "D8", "D8", "1", 1929, 1934)
+_carrossier("Delage", "D8", "D8-85", "1", 1934, 1935)
+_carrossier("Delage", "DE", "DE", "1", 1923, 1928)
+_carrossier("Delage", "DI", "DI", "1", 1923, 1928)
+_carrossier("Delage", "DM", "DM", "1", 1926, 1930)
+_carrossier("Delage", "DR", "DR", "1", 1927, 1932)
+_carrossier("Delahaye", "Type 134", "134", "1", 1933, 1946)
+_carrossier("Delahaye", "Type 135", "135", "1", 1935, 1954)
+_carrossier("Delahaye", "Type 138", "138", "1", 1933, 1935)
+_carrossier("Delaunay-Belleville", "VL8", "VL8", "1", 1931, 1936)
+_carrossier("Doble", "Model D", "", "", 1922, 1923)
+_carrossier("Doble", "Model E", "", "", 1923, 1931)
+_carrossier("Duesenberg", "Model A", "A", "1", 1921, 1926)
+_carrossier("Duesenberg", "Model J", "J", "1", 1928, 1937)
+_carrossier("Duesenberg", "Model SJ", "SJ", "1", 1932, 1937)
+_carrossier("Duesenberg", "Model SSJ", "SSJ", "1", 1935, 1935)
+_carrossier("Duesenberg", "Model X", "X", "1", 1927, 1927)
+_carrossier("Excelsior", "Adex", "Adex", "1", 1920, 1926)
+_carrossier("Excelsior", "Albert I", "Albert I", "1", 1923, 1929)
+_carrossier("Hispano-Suiza", "H6B", "H6 / H6B", "1", 1919, 1933)
+_carrossier("Hispano-Suiza", "H6C", "H6C Boulogne", "1", 1924, 1934)
+_carrossier("Hispano-Suiza", "J12", "J12", "1", 1931, 1938)
+_carrossier("Hispano-Suiza", "K6", "K6", "1", 1934, 1937)
+_carrossier("Hispano-Suiza", "T49", "T49", "1", 1924, 1930)
+_carrossier("Horch", "670 V12", "670", "1", 1931, 1934)
+_carrossier("Invicta", "4½ Litre S-Type", "S-Type", "1", 1930, 1933)
+_carrossier("Isotta Fraschini", "Tipo 8A", "8A", "1", 1924, 1931)
+_carrossier("Lagonda", "M45", "M45", "1", 1933, 1935)
+_carrossier("Lancia", "Astura", "Astura", "1", 1931, 1939)
+_carrossier("Lancia", "Dilambda", "Dilambda", "1", 1929, 1935)
+_carrossier("Maybach", "Maybach DS7 Zeppelin", "DS7", "1", 1929, 1933)
+_carrossier("Maybach", "Maybach DS8 Zeppelin", "DS8", "1", 1930, 1939)
+_carrossier("Mercedes-Benz", "380", "W22", "1", 1933, 1934)
+_carrossier("Mercedes-Benz", "500 K", "W29", "500", 1934, 1936)
+_carrossier("Mercedes-Benz", "770 Grand Mercedes", "W07 / W150", "1", 1930, 1943)
+_carrossier("Mercedes-Benz", "SSK", "W06", "1", 1928, 1932)
+_carrossier("Minerva", "20 CV", "20 CV", "1", 1920, 1923)
+_carrossier("Minerva", "AC", "AC", "1", 1925, 1927)
+_carrossier("Minerva", "AK", "AK", "1", 1927, 1937)
+_carrossier("Minerva", "AL", "AL", "1", 1930, 1937)
+_carrossier("Rolls-Royce", "20 HP", "20 HP", "1", 1922, 1929)
+_carrossier("Rolls-Royce", "20/25", "20/25", "1", 1929, 1936)
+_carrossier("Rolls-Royce", "Phantom", "Phantom I", "1", 1925, 1929)
+_carrossier("Rolls-Royce", "Phantom", "Phantom II", "1", 1929, 1935)
+_carrossier("Simplex", "Crane-Simplex Model 5", "Model 5", "1", 1915, 1917)
+
+# --- 1914-1935 : teintes d'usine documentées ---
+COULEURS += [
+    Couleur("Pontiac", "", nom, teinte, "non_precisee", [Cible("Deluxe", "1935")], _UC.format("pontiac_1936"), annees=(1936, 1936),
+            remarques="Teinte Pontiac 1936 d'après le nuancier recopié par uniquecarsandparts.com.au (six teintes, sans numéro de combinaison ni de retouche ; liste sans doute partielle).",
+            a_verifier=[_VERIF, "code", "liste partielle"])
+    for nom, teinte in [("Martini Brown", "marron"), ("Sand Dune Cream", "creme"), ("Santa Fe Beige", "beige"),
+                        ("Harbor Mist Gray", "gris"), ("Pontiac Blue", "bleu"), ("Dusty Gray", "gris")]
+]
+
+# --- 1914-1935 : voitures de Grand Prix, couleurs nationales de course (même règle que _RACE ci-dessus) ---
+_RACE2 = [
+    ("Auto Union", [("Type A", "Typ A"), ("Type B", "Typ B")], "Argent (aluminium)", "argent", "speciale",
+     "« Flèches d'argent » : argent à la place du blanc national allemand."),
+    ("Maserati", [("Tipo 26", "Tipo 26"), ("8CM", "8CM"), ("V8RI", "V8RI")], "Rosso corsa", "rouge", "unie",
+     "Couleur nationale de course de l'Italie."),
+    ("Bugatti", [("Type 37", "Type 37")], "Bleu de France", "bleu", "unie", "Couleur nationale de course de la France."),
+    ("Delage", [("15 S8", "15 S8"), ("2 LCV", "2 LCV")], "Bleu de France", "bleu", "unie", "Couleur nationale de course de la France."),
+    ("Ballot", [("3 Litre Grand Prix", "3/8 LC"), ("Indianapolis", "5/8 LC")], "Bleu de France", "bleu", "unie",
+     "Couleur nationale de course de la France."),
+    ("Salmson", [("GP", "Grand Prix")], "Bleu de France", "bleu", "unie", "Couleur nationale de course de la France."),
+    ("Amilcar", [("C6", "C6")], "Bleu de France", "bleu", "unie", "Couleur nationale de course de la France."),
+    ("Duesenberg", [("Grand Prix", "183")], "Blanc (couleur nationale des États-Unis)", "blanc", "unie",
+     "Couleur nationale de course des États-Unis (blanc, châssis ou bandes bleus) ; voitures du Grand Prix de l'ACF 1921."),
+]
+for marque, cibles, nom, teinte, fin, rem in _RACE2:
+    COULEURS.append(Couleur(marque, "", nom, teinte, fin, [Cible(m, g) for m, g in cibles], _RC,
+                            remarques=rem + " Couleur déduite de la règle des couleurs nationales, pas d'une source propre à ce modèle ; les exemplaires privés ou de record ont pu varier.",
+                            a_verifier=[_VERIF, "code", "couleur déduite de la règle nationale"]))
+_DS34 = [("246-30295", "New State Blue", "bleu"), ("246-30405", "Asbury Blue", "bleu"), ("246-30407", "Skylark Gray", "gris"),
+         ("246-30434", "Cascade Gray", "gris"), ("246-30527", "Cheruit Blue", "bleu"), ("246-30698", "Carotte", "orange"),
+         ("246-30715", "Explorer Blue", "bleu"), ("246-30716", "Palm Beach Gray", "gris"), ("246-30717", "Baden Green", "vert"),
+         ("246-30718", "Star Blue", "bleu"), ("246-30721", "Fisherman Blue", "bleu"), ("246-30723", "Blue Green", "turquoise"),
+         ("246-30724", "Purple Blue", "bleu"), ("", "Cedarbird Polychromatic", "autre"), ("", "Dorset Gray Polychromatic", "gris"),
+         ("", "Dusty Gray Polychromatic", "gris"), ("", "Eel Gray Polychromatic", "gris"),
+         ("", "Gunmetal Medium Polychromatic", "gris_anthracite"), ("", "Lochinvar Gray Polychromatic", "gris")]
+COULEURS += [
+    Couleur("DeSoto", code, nom, teinte, "metallisee" if "Polychromatic" in nom else "non_precisee", [Cible("Airflow", "SE")],
+            _UC.format("desoto_1934"), annees=(1934, 1934),
+            remarques="Teinte De Soto 1934 d'après le nuancier DuPont recopié par uniquecarsandparts.com.au ; "
+                      + ("code = numéro de retouche DuPont DUCO, pas un code usine." if code else "teinte « Polychromatic » sans numéro de retouche.")
+                      + " Famille de teinte déduite du nom.",
+            a_verifier=[_VERIF] + ([] if code else ["code"]))
+    for code, nom, teinte in _DS34
+]
+_AU35_SRC = "https://www.acdclub.org/forum/auburn-acd-forums/2896-red-paint-for-auburn-speedster"
+_AU35 = [("LE-30VV", "Black", "noir"), ("IM-1383", "Desdemona Blue", "bleu"), ("IM-510", "Storm King Green", "vert"),
+         ("IM-608", "Swiss Green", "vert"), ("IM-798", "Empress Beige", "beige"), ("IM-1152", "Burnt Rust", "marron"),
+         ("IM-1053", "Palm Beach Tan", "beige"), ("IM-61", "Neptune Blue", "bleu"), ("IM-1454", "Delray Grey", "gris"),
+         ("IM-488", "Caramel Beige", "beige"), ("IM-876", "Sandeen", "autre"), ("IM-749", "Britannica Beige", "beige")]
+COULEURS += [
+    Couleur("Auburn", code, nom, teinte, "non_precisee", [Cible("851", "851")], _AU35_SRC, annees=(1935, 1935),
+            remarques="Teinte Auburn 1935 d'après le « Auburn-Cord Color schedule, Ditz-Lac Intermix System » recopié sur le forum de l'ACD Club ; "
+                      "code = numéro de retouche Ditzler, pas un code usine. Le Cigarette Cream souvent cité pour les Speedster 851 figure "
+                      "dans la liste 1936 de ce barème, pas dans celle de 1935. Famille de teinte déduite du nom.",
+            a_verifier=[_VERIF, "copie de forum"])
+    for code, nom, teinte in _AU35
+]
+_VCCA32 = "https://vccachat.org/ubbthreads.php/topics/180912/re-1932-coupe-blue-color-code.html"
+COULEURS += [
+    Couleur("Chevrolet", "", nom, "bleu", "nacree" if "opalescent" in nom else "non_precisee", [Cible("Confederate", "BA")], _VCCA32,
+            annees=(1932, 1932),
+            remarques="Selon un conseiller technique du forum du Vintage Chevrolet Club of America, seuls ces quatre bleus ont été utilisés sur "
+                      "les Chevrolet 1932 construites aux États-Unis ; les autres teintes 1932 (verts, gris, beiges, noir…) ne sont pas listées ici.",
+            a_verifier=[_VERIF, "code", "liste partielle", "copie de forum"])
+    for nom in ("Serge Blue", "Blue Bell Blue", "Manganese Blue", "Dagestan Blue (opalescent)")
+]
+_VCCA28 = "https://vccachat.org/ubbthreads.php/topics/90048/paint-colors-1928-sedan.html"
+COULEURS += [
+    Couleur("Chevrolet", "", nom, teinte, "non_precisee", [Cible("Capitol / National", "AA-AB")], _VCCA28, annees=(1928, 1928),
+            remarques="Teinte Chevrolet 1928 citée sur le forum du Vintage Chevrolet Club of America d'après les « Chevrolet Duco Specifications » : "
+                      + rem + " Liste partielle.",
+            a_verifier=[_VERIF, "code", "liste partielle", "copie de forum"])
+    for nom, teinte, rem in [("Faunce Green", "vert", "caisse des conduites intérieures du début 1928."),
+                             ("Dunsmuir Gray", "gris", "teinte associée au Faunce Green (deux tons)."),
+                             ("Genesee Blue", "bleu", "seul bleu de la liste, réservé à l'Imperial."),
+                             ("Romany Red", "rouge", "réservé au Convertible Sport Cabriolet.")]
+]
+_VCCA = "https://vccachat.org/ubbthreads.php/topics/{}"
+def _chevy_forum(modele, generation, annees, url, liste, rem):
+    for nom, teinte in liste:
+        COULEURS.append(Couleur("Chevrolet", "", nom, teinte, "non_precisee", [Cible(modele, generation)], url, annees=annees,
+                                remarques=rem + " Teinte citée sur le forum du Vintage Chevrolet Club of America d'après les « Chevrolet Duco "
+                                          "Specifications » ; teinte principale de caisse d'une combinaison souvent bicolore (ailes noires) ; liste partielle.",
+                                a_verifier=[_VERIF, "code", "liste partielle", "copie de forum"]))
+
+_chevy_forum("Superior", "Superior", (1925, 1925), _VCCA.format("311694/v91.html"),
+             [("Cobalt Blue", "bleu"), ("Buckingham Gray", "gris")],
+             "Les deux combinaisons des Superior Touring et Roadster 1925 (la grise avec filet bleu).")
+_chevy_forum("International", "AC-AE", (1929, 1929), _VCCA.format("405197/paint-color-questions-1929-coupe.html"),
+             [("Coolie Blue", "bleu"), ("Driftwood Smoke", "gris"), ("Bennington Blue", "bleu"), ("Paris Gray", "gris"),
+              ("Aiken Green", "vert"), ("Russian Brown", "marron"), ("English Gray", "gris"), ("Black", "noir")],
+             "Teintes des Coupe et Sport Coupe 1929 construits aux États-Unis (associées selon le cas à Lindbergh Blue, Kremlin Maroon, Pioneer Green ou Green Gray).")
+_chevy_forum("International", "AC-AE", (1929, 1929), _VCCA.format("499/original-motor.html"),
+             [("Crockett Brown", "marron"), ("Sagamore Green", "vert"), ("Boulevard Maroon", "rouge_fonce")],
+             "Combinaisons de l'Imperial Sedan de janvier 1929 (Crockett Brown avec Mistino Gray ; n° 12 noir et Sagamore Green ; n° 24 Boulevard Maroon et noir).")
+_chevy_forum("International", "AC-AE", (1930, 1930), _VCCA.format("ubb/printthread/Board/1/main/358/type/thread.html"),
+             [("Classic Blue", "bleu")], "Coach 1930 : bas de caisse et roues Classic Blue, haut noir, filets Tusk Ivory.")
+_chevy_forum("International", "AC-AE", (1931, 1931), _VCCA.format("180730/harrys31coach.html"),
+             [("Serge Blue", "bleu")], "Combinaison n° 72 des modèles 1931 (retouche Ditzler IM-934).")
+_chevy_forum("Master", "1933", (1933, 1934), _VCCA.format("358370/35pete.html"),
+             [("Regent Maroon", "rouge_fonce"), ("Admiral Blue", "bleu_fonce"), ("Arcadian Green", "vert"), ("Pueblo Brown", "marron"),
+              ("Black", "noir"), ("Penguin Gray", "gris"), ("Oxblood Red", "rouge_fonce"), ("Scarab Green", "vert"),
+              ("Malay Brown Light", "marron"), ("Kingswood Gray", "gris")],
+             "Liste tirée des bulletins Duco n° 8 et 9 ; millésime exact (1933 ou 1934) à vérifier ; une plaque de Master 1933 citée ailleurs porte « Paint No 139 Regent Maroon ».")
+_chevy_forum("Master", "1933", (1935, 1935), _VCCA.format("426017/tonyw.html"),
+             [("Pinehurst Green", "vert_bouteille")], "Seul vert (foncé) du millésime 1935 selon le conseiller technique du club.")
+_PLY_SRC = "https://www.uniquecarsandparts.com.au/manufacturer_color_plymouth"
+def _plymouth(modele, generation, an, familles):
+    for teinte, noms in familles:
+        for nom in noms:
+            COULEURS.append(Couleur("Plymouth", "", nom, teinte, "non_precisee", [Cible(modele, generation)], _PLY_SRC, annees=(an, an),
+                                    remarques=f"Teinte Plymouth {an} d'après la table de référence par année et par famille de couleur de "
+                                              "uniquecarsandparts.com.au (aucun code usine indiqué pour ces années) ; famille de teinte = rubrique de la source.",
+                                    a_verifier=[_VERIF, "code"]))
+
+_plymouth("Model U", "Model U", 1929, [
+    ("noir", ["Black"]), ("bleu", ["Marine Blue", "Marquette Blue", "Mexican Turquoise Blue", "Top Gallant Blue"]),
+    ("marron", ["Thorne Brown"]), ("gris", ["Buckingham Gray", "Dundee Gray", "Norman Gray"])])
+_plymouth("PA", "PA", 1931, [
+    ("bleu", ["Templar Blue", "Salamanca Blue", "Packard Blue", "Marquette Blue", "Gettysburg Blue Dark", "Ching Blue", "Byram Blue"]),
+    ("marron", ["Trooper Tan", "Thorne Brown", "Sahara Tan", "Imperial Champagne Tan", "Haverhill Brown", "Desert Sand (Nassau Tan)",
+                "Copra Drab", "Chicle Drab", "Boone Brown"]),
+    ("gris", ["Lockhaven Gray", "Hanover Gray", "Granada Jade Gray", "Dustproof Gray Light", "Cloud Gray", "Cigarette", "Auto Gray Deep"]),
+    ("vert", ["Valencia Green", "Spruce Green", "Pine Ridge Green", "Gulfweed Green", "Fennimore Green", "Crescendo Green", "Bamboo Green"]),
+    ("rouge_fonce", ["Crown Maroon", "De Luxe Maroon Dark", "De Luxe Maroon Light", "March Bloodstone Red", "State Maroon"])])
+_plymouth("PA", "PA", 1932, [
+    ("noir", ["Black"]), ("bleu", ["Hathor Blue", "Limousine Blue", "Pilot Blue"]),
+    ("beige", ["Tuscan Tan", "Merrimac Beige", "Biscay Sand", "Aurora Sand"]), ("gris", ["Uhlan Gray", "Phantom Gray"]),
+    ("vert", ["Myll Green", "Gascony Green"]), ("rouge_fonce", ["State Maroon", "De Luxe Maroon Light", "De Luxe Maroon Deep"])])
+
+for _n, _t, _r in [("Sage Green (filets Faerie Red)", "vert_clair", "teinte de lancement du Coach (ailes noires) ; conceptcarz l'attribue au Coupe."),
+                   ("Arizona Grey", "gris", "teinte de lancement du Coupe selon Wikipedia (ailes noires)."),
+                   ("Blue", "bleu", "ajouté en août 1926 : Coupe bleu à filet rouge, Coach bleu ou gris à filet orange ; nom exact non donné.")]:
+    _usine("Pontiac", "Series 6-27", "1926", "1", (1926, 1926), _n, _t, "https://en.wikipedia.org/wiki/Pontiac_6",
+           "Pontiac Six 1926 : " + _r)
+for _n, _t, _r in [("Cadillac Green", "vert", "toutes les carrosseries ouvertes, pièces standard en émail noir."),
+                   ("Brewster Green (haut de caisse noir)", "vert_bouteille", "carrosseries fermées : panneaux inférieurs Brewster green, panneaux supérieurs noirs.")]:
+    _usine("Cadillac", "Type 59", "Type 59", "1", (1922, 1923), _n, _t, "https://www.newcadillacdatabase.org/static/CDB/Dbas_txt/Cad22-31.htm",
+           "Finition standard décrite par la Cadillac Database pour le début des années 1920 (page 1922-1931 ; le type exact, 59 ou 61, est à vérifier) : " + _r)
+
+# --- 1914-1935, Europe : teintes d'usine documentées ---
+_A7_SRC = "https://austinsevenfriends.co.uk/Bruce/Austin_colours.htm"
+_A7 = [("Black", "noir", (1923, 1936), "Chummy 1923-1930, sports Nippy et Speed 1933-1936."),
+       ("Pale Blue", "bleu_clair", (1923, 1930), "Chummy 1923-1930."),
+       ("Royal Blue", "bleu", (1923, 1929), "Chummy 1923-1925 ; teinte standard de tous les modèles en 1929 selon le forum du club."),
+       ("Maroon", "rouge_fonce", (1923, 1930), "Chummy 1923-1930 ; teinte standard de tous les modèles en 1929 selon le forum du club."),
+       ("Kingfisher Blue", "bleu", (1924, 1924), "Sports d'usine 1924."),
+       ("Primrose", "jaune", (1926, 1936), "Saloon tôlée d'octobre 1926 (Primrose et noir) ; sports Nippy et Speed 1933-1936."),
+       ("Oxford Blue", "bleu_fonce", (1926, 1930), "Chummy 1926-1930."),
+       ("Red", "rouge", (1926, 1930), "Chummy 1926-1930."),
+       ("Dove Grey", "gris_clair", (1926, 1930), "Chummy 1926-1930."),
+       ("Dark Green", "vert_bouteille", (1926, 1930), "Chummy 1926-1930."),
+       ("Battleship Grey", "gris", (1929, 1929), "Tourers 1929, selon le forum du club (austinsevenfriends, fil « Paint question »)."),
+       ("Dual Brown Grey", "gris", (1929, 1929), "Saloons 1929, selon le forum du club ; teinte classée grise d'après le nom."),
+       ("Turquoise Blue", "turquoise", (1933, 1936), "Sports Nippy et Speed 1933-1936."),
+       ("Cherry Red", "rouge", (1933, 1936), "Sports Nippy et Speed 1933-1936.")]
+COULEURS += [
+    Couleur("Austin", "", nom, teinte, "unie", [Cible("Seven", "Seven")], _A7_SRC, annees=annees,
+            remarques="Teinte d'usine de l'Austin Seven selon la page « What colour is that Seven? » du site Austin Seven Friends : " + rem
+                      + " Sauf mention contraire, ailes, marchepieds et capote noirs ; les carrossiers (Gordon England, Swallow…) avaient leurs propres teintes, non reprises ici. Pas de code peinture.",
+            a_verifier=[_VERIF, "code"])
+    for nom, teinte, annees, rem in _A7
+]
+for _n, _t in [("Grau (Kotflügel schwarz)", "gris"), ("Dunkelblau (Kotflügel schwarz)", "bleu_fonce")]:
+    _usine("Opel", "P4", "P4", "1", (1935, 1937), _n, _t, "https://de.motor1.com/news/487736/opel-p4-1935-oldtimer-historie/",
+           "Selon motor1.com (rétrospective Opel P4) et classic-trader, la P4 n'était livrable au lancement qu'en deux teintes, gris et bleu foncé, toujours avec ailes noires ; nuances exactes et évolutions ultérieures non précisées.")
+
+# --- 1935-1950 : nuanciers DuPont recopiés par uniquecarsandparts.com.au (code = numéro de retouche DUCO) ---
+def _duco(marque, cibles, an, slug, liste, note=""):
+    for code, nom, comb in liste:
+        COULEURS.append(Couleur(marque, code, nom, _t_us(nom.replace("Carlsbad ", "")),
+                                "metallisee" if ("Metallic" in nom or "Metalli-Chrome" in nom) else "non_precisee",
+                                [Cible(m, g) for m, g in cibles], _UC.format(slug), annees=(an, an),
+                                remarques=f"Teinte {marque} {an} ; combinaison(s) usine n° {comb} ((U) = haut de caisse, (L) = bas de caisse des deux tons) ; "
+                                          "le code est le numéro de retouche DuPont DUCO, pas un code usine." + note,
+                                a_verifier=[_VERIF]))
+
+_CAD = [("Series 62", "1940"), ("Sixty Special", "1938"), ("Series 75", "1936")]
+_duco("Cadillac", _CAD, 1941, "cadillac_1941", [
+    ("202-33069-MM", "Valcour Maroon Metallic", "59"), ("202-34407", "Oceano Blue Metallic", "63 (L)"),
+    ("202-34408", "Gunmetal Gray Metallic", "54, 62 (L)"), ("202-34409-G", "El Centro Green Metallic", "55, 61 (L)"),
+    ("246-34411", "Rivermist Gray", "60 (U)"), ("202-34412", "Berkshire Green Metallic", "64 (U)"),
+    ("202-34413", "Fairoaks Green Metallic", "61 (U)"), ("202-34414", "Crystal Blue Metallic", "63 (U)"),
+    ("202-34415-G", "Cimarron Green Metallic", "64 (L)"), ("202-34416", "Berkley Gray Metallic", "62 (U)"),
+    ("202-34418", "Managua Beige Metallic", "56"), ("202-34419", "Monica Blue Metallic", "57"),
+    ("202-34421", "McKinley Gray Metallic", "58"), ("246-52906", "Antoinette Blue", "52"),
+    ("246-53364", "Cavern Green", "53"), ("246-53904", "Dusty Gray", "60 (L)")])
+_duco("Cadillac", _CAD, 1946, "cadillac_1946", [
+    ("202-33094-M", "Madeira Maroon Metallic", "9"), ("202-34408", "Gunmetal Gray Metallic", "4, 13 (L)"),
+    ("202-34851-G", "Ivy Green Dark Metallic", "5, 12 (L)"), ("202-34854", "Sussex Gray Metallic", "8"),
+    ("202-34861-G", "Asbury Green Metallic", "12 (U)"), ("246-52906", "Antoinette Blue", "2"), ("246-53364", "Cavern Green", "3"),
+    ("246-54619", "London Gray", "120, 15 (L), 19 (L), 20 (L), 21 (U)"), ("246-54621", "Richmond Gray", "15 (U)"),
+    ("202-54622", "Berkley Gray Metallic", "13 (U)"), ("202-54623", "Seine Blue Metallic", "121, 19 (U), 21 (L)"),
+    ("202-54624-G", "Burbank Green Metallic", "20 (U)"), ("202-54625", "Honey Beige Metallic", "16"),
+    ("202-54626", "Beldon Blue Metallic", "17")])
+_duco("Cadillac", _CAD, 1948, "cadillac_1948", [
+    ("246-2048", "Black", "1"), ("202-33094-M", "Madeira Maroon Metallic", "9"), ("202-34780-G", "Lucerne Green Metallic", "16, 19 (L)"),
+    ("202-51568", "Amherst Blue Metallic", "2"), ("246-53364", "Cavern Green", "3"), ("202-54626", "Beldon Blue Metallic", "17, 20 (L)"),
+    ("202-54885", "El Paso Beige Metallic", "6"), ("202-54888", "Vista Gray Metallic", "15 (U)"),
+    ("246-70397", "French Gray", "10, 15 (L), 19 (U)"), ("202-81200-G", "Cypress Green Metallic", "5, 12 (L)"),
+    ("202-81201", "Kingswood Gray Metallic", "8, 13 (U)"), ("202-81202", "Tyrolian Gray Metallic", "4, 13 (L)"),
+    ("202-81203", "Ardsley Green Metallic", "12 (U)"), ("246-81204", "Horizon Blue", "7, 20 (U)")],
+    note=" La source imprime aussi 202-34626 pour Beldon Blue.")
+_duco("Buick", [("Roadmaster", "1949"), ("Special", "1949")], 1949, "gm_1949", [
+    ("246-2048", "Carlsbad Black", "49-01, 49-23 (L)"), ("260-55254", "Bahama Blue Metalli-Chrome", "49-02"),
+    ("260-55245", "Sunmist Gray Metalli-Chrome", "49-03, 49-25 (L)"), ("246-51252", "Verde Green", "49-04, 49-26 (L)"),
+    ("202-55317", "Elan Blue Metallic", "49-05"), ("246-52881", "Sequoia Cream", "49-07"), ("246-55066", "Cumulus Gray", "49-08"),
+    ("202-39286", "Regency Blue Metallic", "49-09, 49-24 (L)"), ("202-36721", "Allendale Green Metallic", "49-10, 49-27 (L), 49-28 (L)"),
+    ("260-55261", "Gala Green Metalli-Chrome", "49-11"), ("202-55104-M", "Royal Maroon Metallic", "49-12, 49-28 (L)"),
+    ("202-55346", "Cirrus Green Metallic", "49-13, 49-20 (L)"), ("246-50145", "Old Ivory", "49-14"),
+    ("202-36313", "Calvert Blue Metallic", "49-15, 49-22 (L)"), ("202-55457", "Mariner Blue Metallic", "49-16, 49-21 (L)"),
+    ("202-39111", "Nickel Gray Metallic", "49-17, 49-29 (L)"), ("202-55454", "Sand Gray Metallic", "49-20 à 49-29 (U)")])
+_duco("Oldsmobile", [("76", "1949"), ("88", "1949"), ("98", "1949")], 1949, "gm_1949", [
+    ("246-39805", "Almond Green", "41C"), ("202-55104-M", "Garnet Maroon Metallic", "42"), ("246-54869-M", "Chariot Red", "42C"),
+    ("246-39865", "Tawnee Buff", "43, 43A (L)"), ("246-5265", "Nankeen Cream", "43C"), ("246-39843", "Crest Blue", "44, 44A (L)"),
+    ("202-39258", "Serge Blue Metallic", "45, 44A (U)"), ("202-51572", "Praline Brown Metallic", "46, 43A (U)"),
+    ("246-55277", "Silver Gray", "47, 47A (L)"), ("202-55324", "Metal Gray Metallic", "48, 47A (U)"),
+    ("202-34851-G", "Ivy Green Metallic", "49, 49B (U)"), ("202-31680-G", "Sea Foam Green Metallic", "49C, 49B (L)")])
+
+# Cadillac 1951 et 1952 (phases 1949-1953 / 1950-1958) : palettes 1949-1950 non trouvées en texte
+_CAD49 = [("Series 62", "1949"), ("Sixty Special", "1949"), ("Series 75", "1950")]
+_duco("Cadillac", _CAD49, 1951, "cadillac_1951", [
+    ("759", "Fiesta Ivory", "22, 23 (L)"), ("760", "Corinth Blue", "7, 20 (L)"), ("932", "Savoy Gray Metallic", "8, 15 (U)"),
+    ("1133-H", "Exeter Green Metalli-Chrome", "3, 16 (L), 18 (U)"), ("1134", "Mist Gray", "10, 15 (L)"), ("1135", "Capri Green", "4"),
+    ("1136", "Cadet Blue", "5, 17 (L)"), ("1137", "Argent Metallic", "17 (U)"), ("1138", "Tucson Beige Metallic", "6"),
+    ("1139", "Chester Green Metallic", "12, 16 (U), 18 (L)"), ("1140", "Empress Blue Metallic", "2, 20 (U)"),
+    ("1228-M", "Bolero Maroon Metallic", "9")],
+    note=" Liste sans le noir ; palettes 1949 et 1950 non trouvées.")
+_duco("Cadillac", _CAD49, 1952, "cadillac_1952", [
+    ("1332", "Aleutian Green Metallic", "4, 17 (U)"), ("1333", "Hillcrest Green Metallic", "12, 16 (U), 18 (L)"),
+    ("1334", "Phoenix Beige Metallic", "6"), ("1335", "Olympic Blue", "7, 20 (L)"), ("1336", "Polar Green", "13, 17 (L)"),
+    ("1337", "Sarasota Green", "22, 23 (L)"), ("1338-M", "Burgundy Maroon Metallic", "9"), ("1339-H", "Nassau Blue Metallic", "5, 20 (U)"),
+    ("1331-H", "Inverness Green Metalli-Chrome", "3, 16 (L), 18 (U), 23 (U)"), ("932", "Savoy Gray Metallic", "8, 15 (U)"),
+    ("1134", "Mist Gray", "10, 15 (L)"), ("1140", "Empress Blue Metallic", "2")],
+    note=" Liste sans le noir.")
+
+# --- 1935-1950 : châssis de luxe carrossés (générique) et voitures de course (couleur nationale) ---
+def _carr35(marque, modele, generation, phase, debut, fin):
+    COULEURS.append(Couleur(marque, "", "Peinture de carrossier à la demande", "autre", "speciale", [Cible(modele, generation, phase)],
+                            _CARR_SRC, annees=(debut, fin),
+                            remarques="Entrée générique : châssis de luxe habillé par un carrossier, teinte choisie par le client ; "
+                                      "les teintes d'usine documentées, quand elles existent, sont ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+for _l in [
+    ("Alfa Romeo", "6C 2500", "6C 2500", "1", 1939, 1953), ("Alfa Romeo", "8C 2900", "8C 2900", "1", 1936, 1939),
+    ("Alvis", "4.3 Litre", "4.3 Litre", "1", 1936, 1940), ("Alvis", "Speed 25", "SB/SC", "1", 1936, 1940),
+    ("Bentley", "4¼ Litre", "Derby", "2", 1936, 1939),
+    ("Rolls-Royce", "25/30", "25/30", "1", 1936, 1938), ("Rolls-Royce", "Phantom", "Phantom III", "1", 1936, 1939),
+    ("Rolls-Royce", "Phantom", "Phantom IV", "1", 1950, 1956), ("Rolls-Royce", "Silver Wraith", "Silver Wraith", "1", 1946, 1959),
+    ("Delage", "D6", "D6-3L", "1", 1946, 1954), ("Delage", "D6", "D6-70", "1", 1937, 1938), ("Delage", "D6", "D6-75", "1", 1939, 1940),
+    ("Delage", "D8", "D8-100", "1", 1936, 1940), ("Delage", "D8-120", "D8-120", "1", 1937, 1940),
+    ("Delahaye", "Type 148", "148", "1", 1936, 1953), ("Delahaye", "Type 165", "165", "1", 1938, 1939),
+    ("Delahaye", "Type 175", "175", "1", 1948, 1951),
+    ("Lagonda", "LG45", "LG45", "1", 1936, 1937), ("Lagonda", "V12", "V12", "1", 1938, 1940),
+    ("Mercedes-Benz", "540 K", "W29", "1", 1936, 1940),
+    ("Talbot-Lago", "T150 C-SS", "T150 C-SS", "1", 1937, 1939), ("Talbot-Lago", "T26 Grand Sport", "T26", "GS", 1947, 1953),
+    ("Maserati", "A6 1500", "A6", "1", 1947, 1950), ("Maserati", "A6G 2000", "A6G", "1", 1950, 1957),
+    ("Ferrari", "166 Inter", "166", "1", 1948, 1951), ("Ferrari", "340 America", "340", "1", 1950, 1952),
+    ("Cisitalia", "202", "202", "1", 1947, 1952),
+]:
+    _carr35(*_l)
+_IT, _FR, _GB = "Couleur nationale de course de l'Italie.", "Couleur nationale de course de la France.", "Couleur nationale de course du Royaume-Uni."
+_RACE3 = [
+    ("Alfa Romeo", [("158 / 159", "1950-1951")], "Rosso corsa", "rouge", "unie", _IT),
+    ("Ferrari", [("125 F1", "125 F1"), ("125 S", "125 S"), ("375 F1", "375 F1"), ("815", "AAC 815")], "Rosso corsa", "rouge", "unie", _IT),
+    ("Maserati", [("4CL / 4CLT", "4CL"), ("8CTF", "8CTF"), ("A6GCS", "A6GCS")], "Rosso corsa", "rouge", "unie", _IT),
+    ("Cisitalia", [("360 Grand Prix", "Type 360"), ("D46", "D46")], "Rosso corsa", "rouge", "unie", _IT),
+    ("OSCA", [("MT4", "MT4")], "Rosso corsa", "rouge", "unie", _IT),
+    ("Auto Union", [("Type C", "Typ C"), ("Type D", "Typ D")], "Argent (aluminium)", "argent", "speciale",
+     "« Flèches d'argent » : argent à la place du blanc national allemand."),
+    ("Delahaye", [("135 CS", "Type 135"), ("Type 145", "145")], "Bleu de France", "bleu", "unie", _FR),
+    ("Talbot-Lago", [("T26C", "Grand Prix")], "Bleu de France", "bleu", "unie", _FR),
+    ("Gordini", [("T11 / T15", "Simca-Gordini")], "Bleu de France", "bleu", "unie", _FR),
+    ("Simca", [("Simca-Gordini T15", "T15")], "Bleu de France", "bleu", "unie", _FR),
+    ("BRM", [("Type 15", "V16")], "British Racing Green", "vert_bouteille", "unie", _GB),
+    ("Connaught", [("A-Type", "A-Type")], "British Racing Green", "vert_bouteille", "unie", _GB),
+    ("Cadillac", [("Series 61 Le Mans", "Le Monstre")], "Blanc (couleur nationale des États-Unis)", "blanc", "unie",
+     "Couleur nationale de course des États-Unis (blanc, bandes bleues) ; voitures engagées au Mans 1950."),
+]
+for marque, cibles, nom, teinte, fin, rem in _RACE3:
+    COULEURS.append(Couleur(marque, "", nom, teinte, fin, [Cible(m, g) for m, g in cibles], _RC,
+                            remarques=rem + " Couleur déduite de la règle des couleurs nationales, pas d'une source propre à ce modèle ; les exemplaires privés ont pu varier.",
+                            a_verifier=[_VERIF, "code", "couleur déduite de la règle nationale"]))
+
+# Alfa Romeo 6C 2500 Freccia d'Oro (carrosserie d'usine) : teintes attestées par des certificats / archives Alfa Romeo
+_usine("Alfa Romeo", "6C 2500", "6C 2500", "1", (1947, 1951), "Blu Scuro AM03", "bleu_fonce",
+       "https://www.gruppopromotor.com/portfolio/alfa-romeo-6c-2500-sport-freccia-doro/",
+       "Teinte d'origine d'une Freccia d'Oro de 1948 (annonce citant le certificat d'origine Alfa Romeo) ; liste très partielle, "
+       "AM03 est la référence donnée par l'annonce.")
+_usine("Alfa Romeo", "6C 2500", "6C 2500", "1", (1947, 1951), "Grigio chiaro perla", "gris_clair",
+       "https://www.alfabb.com/threads/help-for-the-history-of-my-6c-2500-freccia-doro.171663/",
+       "Teinte d'origine d'une Freccia d'Oro selon une lettre de l'Archivio Storico Alfa Romeo citée par son propriétaire (forum) ; "
+       "correspondance avec un nuancier inconnue ; liste très partielle.")
+
+# Cord 810 / 812 : listes d'usine recopiées sur le forum de l'ACD Club
+_CORD = "https://www.acdclub.org/forum/cord-810-812-acd-forums/3575-cord-colors"
+for _n, _t in [("Cadet Grey", "gris"), ("Palm Beach Tan", "beige"), ("Ganges Green", "vert"), ("Black", "noir"), ("Rich Maroon", "rouge_fonce")]:
+    _usine("Cord", "810", "810", "1", (1936, 1936), _n, _t, _CORD,
+           "Teinte 810 berlines et phaétons selon la liste d'usine du 19/12/1935 recopiée sur le forum ACD Club ; cabriolet non listé à cette date.")
+    _usine("Cord", "812", "812", "1", (1937, 1937), _n, _t, _CORD,
+           "Teinte 812 Beverly selon la liste d'usine du 16/10/1936 recopiée sur le forum ACD Club ; listes ultérieures de 1937 non reprises.")
+for _n, _t, _r in [("Geneva Blue", "bleu", "berlines / Berline"), ("Thrush Brown Light / Thrush Brown Dark", "marron", "Beverly, deux tons"),
+                   ("Ivory", "creme", "cabriolets et phaétons à compresseur"), ("Cigarette Cream", "creme", "cabriolets et phaétons à compresseur")]:
+    _usine("Cord", "812", "812", "1", (1937, 1937), _n, _t, _CORD,
+           f"Teinte 812 ({_r}) selon la liste d'usine du 16/10/1936 recopiée sur le forum ACD Club ; listes ultérieures de 1937 non reprises.")
+# Saab 92 : Wikipedia
+_SAAB = "https://en.wikipedia.org/wiki/Saab_92"
+for _n, _t, _a in [("Vert bouteille (bottle green)", "vert_bouteille", (1949, 1953)), ("Gris", "gris", (1953, 1955)), ("Gris-bleu", "gris", (1953, 1953)),
+                   ("Noir", "noir", (1953, 1953)), ("Bordeaux (maroon)", "rouge_fonce", (1954, 1955)), ("Vert mousse (moss green)", "vert", (1955, 1955)),
+                   ("Gris-vert", "gris", (1956, 1956)), ("Beige", "beige", (1956, 1956))]:
+    _usine("Saab", "92", "92", "1", _a, _n, _t, _SAAB,
+           "Teinte Saab 92 par année-modèle selon Wikipedia (noms génériques, pas les noms commerciaux Saab) ; années approximatives.")
+
+# MG TD : gamme d'usine selon MG Owners' Club Spares ; Holden 48-215 : uniquecarsandparts
+_MGTD = "https://www.mgocspares.co.uk/parts/mg/mg-td-tf/engine/lubrication-paint"
+for _n, _t, _a, _r in [("Black", "noir", (1950, 1953), "gamme de lancement"), ("MG Red", "rouge", (1950, 1953), "gamme de lancement"),
+                       ("Almond Green", "vert_clair", (1950, 1953), "gamme de lancement"), ("Ivory", "creme", (1950, 1953), "gamme de lancement"),
+                       ("Clipper Blue", "bleu", (1950, 1953), "gamme de lancement"),
+                       ("Autumn Red", "rouge_fonce", (1951, 1952), "ajoutée en cours de production, années exactes non données par la source"),
+                       ("Sun Bronze", "bronze", (1951, 1952), "métallisée, ajoutée en cours de production, années exactes non données par la source")]:
+    _usine("MG", "MG TD", "TD", "1", _a, _n, _t, _MGTD,
+           f"Teinte MG TD ({_r}) selon MG Owners' Club Spares : 5 teintes au lancement, 7 ensuite, puis de nouveau 5 pour 1952-1953 "
+           "(la source ne dit pas lesquelles) ; d'autres listes citent aussi Woodland Green et Silver Streak Grey.")
+_HOLD = "https://uniquecarsandparts.com.au/holden_production_fx_fj"
+for _n, _t, _a, _r in [("Black", "noir", (1948, 1953), "une des quatre teintes de lancement"), ("Seine Blue", "bleu", (1948, 1953), "une des quatre teintes de lancement"),
+                       ("Convoy Grey", "gris", (1948, 1953), "une des quatre teintes de lancement ; écrit « Convey Grey » dans le tableau source"),
+                       ("Gawler Cream", "creme", (1948, 1953), "une des quatre teintes de lancement"),
+                       ("Narkeen", "autre", (1949, 1949), "ajout daté 1949 dans le tableau source ; orthographe de la source, famille de teinte inconnue"),
+                       ("Calvert Blue", "bleu", (1949, 1949), "ajout daté 1949 dans le tableau source"),
+                       ("Cumulus Grey", "gris", (1949, 1949), "ajout daté 1949 dans le tableau source"),
+                       ("Serge Blue", "bleu", (1951, 1951), "ajout daté juin 1951 dans le tableau source"),
+                       ("Barton Grey", "gris", (1951, 1951), "ajout daté juin 1951 dans le tableau source")]:
+    _usine("Holden", "Holden", "48-215 (FX)", "1", _a, _n, _t, _HOLD,
+           f"Teinte Holden 48-215 ({_r}) ; tableau lu partiellement, liste incomplète et années de fin inconnues.")
+
+# Chevrolet 1937-1940 : tableau « Passenger Car Paint Combinations » recopié par chevsofthe40s.com
+_CH40 = "https://www.chevsofthe40s.com/pages/carvehicleinfo.lasso"
+_CHEV3740 = {
+    1937: [("210", "Black", "noir"), ("211", "Regent Maroon", "rouge_fonce"), ("212", "Regatta Red", "rouge"), ("213", "Danube Dusk", "autre"),
+           ("214", "Gunmetal", "gris_anthracite"), ("215", "Gazelle Brown", "marron"), ("216", "Beryl Green", "vert"), ("217", "Toronto Blue", "bleu"),
+           ("218", "Swan Grey", "gris_clair"), ("219", "Brookhaven Blue", "bleu")],
+    1938: [("223 / 235", "Regency Blue", "bleu"), ("224", "Yorkshire Maroon", "rouge_fonce"), ("225", "Terrace Green", "vert"), ("226", "Spruce Green", "vert"),
+           ("227", "Storm Gray", "gris"), ("228", "Brookwood Beige", "beige"), ("229", "Woodleaf Brown", "marron"), ("230", "Gunmetal", "gris_anthracite"),
+           ("231 / 240", "Mayland Black", "noir"), ("232 / 233", "Indian Suntan", "beige"), ("234", "Silver Grey Green", "gris"),
+           ("236", "Venetian Maroon", "rouge_fonce"), ("237", "Kashan Green", "vert"), ("238", "Alpine Green", "vert"), ("239", "Interlaken Blue", "bleu"),
+           ("241", "Pennant Blue", "bleu")],
+    1939: [("245", "Mars Grey", "gris"), ("246", "Ridge Green", "vert"), ("247 / 254", "Wood Ash Brown", "marron"), ("248", "Cloisonne Maroon", "rouge_fonce"),
+           ("249", "Sun Beige", "beige"), ("250", "Regency Blue", "bleu"), ("251 / 252", "Mayland Black", "noir"), ("253 / 255", "Four Leaf Green", "vert"),
+           ("256", "Tusk Ivory", "creme"), ("257", "Yosemite Green", "vert"), ("258 / 260", "Granville Grey", "gris"), ("259", "Shoreham Beige", "beige"),
+           ("261", "Italian Cream", "creme")],
+    1940: [("265", "Ridge Green Metallic", "vert"), ("266", "Harbor Blue", "bleu"), ("267", "Streamline Grey", "gris"), ("270", "Arden Beige", "beige"),
+           ("271", "Battleship Grey", "gris"), ("272", "Gulf Blue", "bleu"), ("273 / 274", "Mayland Black", "noir"), ("275 / 279", "Kingston Grey", "gris"),
+           ("276", "Maple Brown", "marron"), ("277", "Traverse Green", "vert"), ("278", "Ruby Maroon", "rouge_fonce"), ("280", "California Beige", "beige"),
+           ("281", "Alameda Green", "vert"), ("282", "Beach Ivory", "creme")],
+}
+for _an, _liste in _CHEV3740.items():
+    for _code, _nom, _t in _liste:
+        COULEURS.append(Couleur("Chevrolet", _code, _nom, _t, "metallisee" if "Metallic" in _nom else "non_precisee",
+                                [Cible("Master Deluxe", "1937")], _CH40, annees=(_an, _an),
+                                remarques=f"Combinaison de peinture n° {_code} du tableau Chevrolet voitures de tourisme {_an} recopié par chevsofthe40s.com "
+                                          "(valable pour toute la gamme tourisme, pas seulement la Master Deluxe) ; les trois teintes Dulux en tête de chaque année "
+                                          "(Swift's Red, Export Blue, Brewster Green) n'ont pas été reprises ; deux-tons 1940 non repris ; famille de teinte déduite du nom.",
+                                a_verifier=[_VERIF]))
+
+# Austin A40 Devon / Dorset : dépliant d'usine « Austin car colours » (réf. 389/B, 1947-1948) transcrit par oldclassiccar.co.uk
+for _n, _t in [("Burgundy", "rouge_fonce"), ("Portland Grey", "gris"), ("Royal Blue", "bleu_fonce"), ("Mist Green", "vert_clair"), ("Black", "noir")]:
+    _usine("Austin", "A40 Devon / Dorset", "A40", "1", (1947, 1948), _n, _t, "https://www.oldclassiccar.co.uk/austin-a40-colours.htm",
+           "Une des cinq teintes du dépliant d'usine A40 Devon / Dorset de 1947-1948 transcrit par oldclassiccar.co.uk ; "
+           "la gamme des années suivantes (1949-1952) n'est pas connue.")
+
+# Rover P4 : liste classiccarhub.co.uk (d'après les archives du Rover P4 Drivers Guild), années approximatives
+_RP4 = "https://classiccarhub.co.uk/?p=1153"
+for _n, _t, _a in [("Black", "noir", (1949, 1964)), ("Midnight Blue", "bleu_fonce", (1953, 1959)), ("Connaught Green", "vert_bouteille", (1949, 1959)),
+                   ("Stratford Green", "vert", (1956, 1962)), ("Conifer Green", "vert", (1960, 1964)), ("Smoke Grey", "gris", (1953, 1964)),
+                   ("Embassy Grey", "gris", (1956, 1962)), ("Maroon", "rouge_fonce", (1949, 1959)), ("Sequoia Red", "rouge", (1960, 1964)),
+                   ("Beige", "beige", (1949, 1959)), ("Cotswold Cream", "creme", (1958, 1964))]:
+    _usine("Rover", "P4", "P4", "1", _a, _n, _t, _RP4,
+           "Teinte Rover P4 selon classiccarhub.co.uk, qui cite les archives du Rover P4 Drivers Guild ; nom seul, années de catalogue approximatives ; "
+           "liste incomplète (une P4 75 de 1953 est certifiée sortie d'usine en Ivory).")
+_usine("Rover", "P4", "P4", "1", (1953, 1953), "Ivory (n° 5)", "creme", "https://electronixandmore.com/resources/automobiles/roverp4/201909b.html",
+       "Teinte d'origine d'une P4 75 de 1953 selon le certificat d'usine du British Motor Museum cité par son propriétaire ; absente de la liste classiccarhub.")

@@ -660,3 +660,547 @@ _ap("Jaecoo", [Cible("8", "J8")], 2026, "https://www.carwow.co.uk/jaecoo/8/colou
 _ap("Isuzu", [Cible("MU-X", "RJ")], 2026, "https://www.carsguide.com.au/isuzu/mu-x/colours",
     "Basalt Black|noir|nacree;Magnetic Red|rouge|nacree;Mercury Silver|argent|metallisee;Mineral White|blanc|unie;Moonstone White|blanc_nacre|nacree;Neptune Blue|bleu|nacree;Obsidian Grey|gris_anthracite|nacree;Slate Grey|gris|metallisee",
     rem="Liste australienne 2026 (CarsGuide) ; palette du lancement 2021 pouvant différer.")
+_ap("Omoda", [Cible("7", "C7")], 2026, "https://www.arnoldclark.com/omoda/7",
+    "Selenite White|blanc|unie;Obsidian Black|noir|metallisee;Chromite Silver|argent|metallisee;Larimar Green|vert|metallisee;Iced Moonstone|gris_clair|non_precisee",
+    rem="Liste UK (Arnold Clark / Vertu) ; finitions à vérifier.")
+_ap("Lancia", [Cible("Ypsilon", "V5")], 2024, "https://www.lautomobile.aci.it/?p=8842",
+    "Grigio Granito|gris|non_precisee;Nero Ardesia|noir|non_precisee;Bianco Marmo|blanc|non_precisee;Blu Lancia|bleu|non_precisee;Verde Giada|vert_clair|non_precisee;Oro|or|non_precisee",
+    rem="Gamme italienne à l'ouverture des commandes (avril 2024, ACI) ; la série Cassina n'existait qu'en Blu Lancia. Finitions et noms exacts à vérifier.")
+_ap("Haval", [Cible("H6", "H6 (3e gén.)")], 2026, "https://www.carsguide.com.au/gwm/haval-h6/wheel-size",
+    "Hamilton White|blanc|unie;Ayers Grey|gris|non_precisee;Golden Black|noir|non_precisee;Astral Pearl|blanc_nacre|nacree",
+    rem="Liste australienne 2026 (CarsGuide, H6 restylé) ; deux teintes de plus annoncées. Correspondance avec la phase de la base à vérifier.")
+_ap("MG", [Cible("MG6", "MG6")], 2012, "https://www.mgownersclub.co.uk/node/148",
+    "Burnt Orange|orange|non_precisee;Pitch Black|noir|unie;Regal Red|rouge|unie;Union Blue|bleu|metallisee;Granite Grey|gris|metallisee;Platinum Silver|argent|metallisee;Arctic White|blanc|unie;Champagne Gold (Magnette)|or|metallisee",
+    rem="Gamme UK 2011-2016 (MG Owners Club, Parkers) ; Champagne Gold réservé à la Magnette selon le MGCC.")
+_ap("Haval", [Cible("Jolion Pro", "Jolion Pro")], 2025, "https://www.gwm.co.za/content/dam/gwm/pages/za/en/models/jolion-pro/gwm_jolion_pro_new2025.pdf",
+    "Hamilton White|blanc|unie;Sun Black|noir|non_precisee;Light Ayers Grey|gris|non_precisee;HD Blue|bleu|non_precisee",
+    rem="Fiche GWM Afrique du Sud (octobre 2025) ; la liste UK compterait 5 teintes. Finitions à vérifier.")
+_ap("Ford", [Cible("Tourneo Courier", "B460")], 2018, "https://www.parkers.co.uk/ford/transit-courier-kombi/mpv-2018/15-tdci-6dr-[6-speed]-6d/specs",
+    "Frozen White|blanc|unie;Race Red|rouge|unie;Blazer Blue|bleu|unie;Chrome Blue|bleu|metallisee;Deep Impact Blue|bleu_fonce|metallisee;Diffused Silver|argent|metallisee;Moondust Silver|argent|metallisee;Magnetic|gris_anthracite|metallisee",
+    rem="Liste UK du Transit Courier Kombi 2018 (Parkers), jumeau utilitaire ; palette du Tourneo Courier à vérifier.")
+_ap("Lotus Exige", [Cible("Exige", "S3", "2")], 2019, "https://www.carwow.co.uk/lotus/exige/colours",
+    "Grey|gris|metallisee;Black|noir|metallisee;Orange|orange|metallisee;White|blanc|metallisee;Fire Red|rouge|metallisee;Motorsport Black|noir|metallisee;Signature Orange|orange|speciale;Signature Blue|bleu|speciale;Signature Silver|argent|speciale;Racing Green|vert_bouteille|speciale;Nightfall Blue|bleu_fonce|speciale;Calypso Red|rouge|speciale",
+    rem="Liste UK carwow (dernières années) ; nombreuses teintes Exclusive en option non reprises.")
+_ap("Morgan", [Cible("Plus 8", "Plus 8 (2012)")], 2012, "https://issuu.com/morgan-motor.co.uk/docs/2012_classic_range_pricelist_rhd",
+    "Sport Black|noir|unie;Sport Green|vert|unie;Sport Blue|bleu|unie;Sport Teal|turquoise|unie;Sport Grey|gris|unie;Sport White|blanc|unie;Sport Sand|beige|unie;Sport Yellow|jaune|unie;Sport Orange|orange|unie;Sport Red|rouge|unie",
+    rem="Tarif officiel Morgan « Classic range » 2012 (UK), qui inclut la Plus 8 : 10 teintes Sport ; teintes spéciales, métallisées et bicolores en option. Application à la Plus 8 à vérifier.")
+_ap("Ford", [Cible("Ranger", "T6", "1")], 2014, "https://paultan.org/research/ford/ranger/t6/xlt-2.2l-4x4-(a)-2014/",
+    "Aurora Blue|bleu|metallisee;Black Mica|noir|nacree;Cool White|blanc|metallisee;Gunmetal Blue|bleu_fonce|metallisee;Highlight Silver|argent|metallisee;Metropolitan Grey|gris|metallisee;True Red|rouge|metallisee",
+    rem="Liste Malaisie 2014 (paultan.org) ; palette européenne pouvant différer.")
+_ap("Lada", [Cible("Granta", "Granta"), Cible("Granta Liftback", "Granta", "L"), Cible("Granta Cross", "Granta", "C")], 2019, "https://www.zr.ru/content/news/961417-lada-granta-poluchila-novyj-tsve/",
+    "Aurum (Аурум)|bronze|non_precisee;Serdolik (Сердолик)|rouge|non_precisee;Beloe Oblako (Белое облако)|blanc|non_precisee;Golubaya Planeta (Голубая планета)|bleu_clair|non_precisee;Risling (Рислинг)|beige|non_precisee;Tekhno (Техно)|gris|non_precisee;Bulat (Булат)|gris|non_precisee;Borneo (Борнео)|marron|non_precisee;Pantera (Пантера)|noir|non_precisee;Koriandr (Кориандр)|marron|non_precisee",
+    rem="Gamme Granta 2018-2019 citée par Za Rulem ; teintes et finitions déduites des noms, à vérifier. Le Granta Cross n'est apparu qu'en 2019.")
+_ap("Mercedes-AMG", [Cible("GT 4 portes", "X290")], 2024, "https://gateway2lease.com/cars/mercedes/amg-gt-4-door-coupe/28719/4.0-63-s-premium-plus-auto-4matic+",
+    "High-Tech Silver|argent|metallisee;Graphite Grey|gris_anthracite|metallisee;Obsidian Black|noir|metallisee;Spectral Blue|bleu|metallisee;MANUFAKTUR Olive|vert_olive|metallisee;MANUFAKTUR Vintage Blue|bleu_clair|unie;MANUFAKTUR Rubellite Red|rouge_fonce|metallisee;MANUFAKTUR Yellowstone|jaune|unie;MANUFAKTUR Classic Grey|gris|unie;MANUFAKTUR Patagonia Red|rouge|speciale;MANUFAKTUR Cote d'Azur Light Blue|bleu_clair|metallisee",
+    rem="Liste UK 2024 de loueurs (Gateway2Lease) ; teintes MANUFAKTUR et magno en option, palette de lancement 2018 pouvant différer.")
+_ap("Mercedes-AMG", [Cible("GT 4 portes", "AMG.EA")], 2026, "https://www.carwow.co.uk/mercedes/amg-gt-four-door-electric/colours",
+    "Sheer Blue|bleu|metallisee;Obsidian Black|noir|metallisee;Lavender Silver|argent|metallisee;High-Tech Silver|argent|metallisee;Graphite Grey|gris_anthracite|metallisee;MANUFAKTUR Opalite White Bright|blanc_nacre|speciale;MANUFAKTUR Alpine Grey|gris|unie;MANUFAKTUR Silicon Grey|gris_clair|unie;MANUFAKTUR Olive|vert_olive|metallisee;MANUFAKTUR Orange Flame|orange|metallisee;MANUFAKTUR Rubellite Red|rouge_fonce|metallisee;MANUFAKTUR Solar Beam|jaune|metallisee;MANUFAKTUR Night Black magno|noir|mate;MANUFAKTUR Miami Silver magno|argent|mate;MANUFAKTUR Opalite White magno|blanc|mate;MANUFAKTUR Sunny Lime magno|vert_clair|mate;MANUFAKTUR High-Tech Silver magno|argent|mate;MANUFAKTUR Graphite Grey magno|gris_anthracite|mate;MANUFAKTUR Angel Blue magno|bleu_clair|mate",
+    rem="Liste UK carwow (AMG GT Four-door Electric) ; selon finition.")
+_ap("Mercedes-AMG", [Cible("GT", "C192")], 2024, "https://www.carwow.co.uk/mercedes/amg-gt-coupe/colours",
+    "Sun Yellow|jaune|unie;Spectral Blue|bleu|metallisee;Selenite Grey|gris|metallisee;Polar White|blanc|metallisee;Obsidian Black|noir|metallisee;High-Tech Silver|argent|metallisee;Graphite Grey|gris_anthracite|metallisee;MANUFAKTUR Vintage Blue|bleu_clair|unie;MANUFAKTUR Yellowstone|jaune|unie;MANUFAKTUR Alpine Grey|gris|unie;MANUFAKTUR Patagonia Red Bright|rouge|speciale;MANUFAKTUR Opalite White Bright|blanc_nacre|speciale;MANUFAKTUR Cote d'Azur Light Blue|bleu_clair|metallisee;MANUFAKTUR Olive|vert_olive|metallisee;MANUFAKTUR Rubellite Red|rouge_fonce|metallisee;MANUFAKTUR Spectral Blue magno|bleu|mate;MANUFAKTUR Selenite Grey magno|gris|mate;MANUFAKTUR Kalahari Gold magno|or|mate;MANUFAKTUR Graphite Grey magno|gris_anthracite|mate;MANUFAKTUR Copper Orange magno|orange|mate;MANUFAKTUR Opalite White magno|blanc|mate;MANUFAKTUR Hyper Blue magno|bleu|mate;MANUFAKTUR Green Hell magno|vert|mate",
+    rem="Liste UK carwow (AMG GT Coupé, fiche « 2024 ») ; selon finition.")
+_ap("Jeep", [Cible("Compass", "J4U")], 2026, "https://www.carwow.co.uk/jeep/compass/colours",
+    "Hawaii Green|vert|metallisee;Amazonia Green|vert_bouteille|metallisee;Pacific Blue|bleu|metallisee;Vulcano Black|noir|metallisee;Yosemite Grey|gris|metallisee;Antarctica White|blanc|metallisee",
+    rem="Liste UK carwow (fiche « compass-2026 ») ; toit noir en option sur la plupart des teintes. Génération à vérifier.")
+_ap("Mercedes-Benz", [Cible("Classe C électrique", "MB.EA")], 2026, "https://www.carwow.co.uk/mercedes/c-class-electric/colours",
+    "Polar White|blanc|unie;High-Tech Silver|argent|metallisee;Lavender Silver|argent|metallisee;Obsidian Black|noir|metallisee;Sapphire Blue|bleu|metallisee;Sodalite Blue|bleu_fonce|metallisee;MANUFAKTUR Opalite White Bright|blanc_nacre|metallisee;MANUFAKTUR Patagonia Red Bright|rouge|metallisee;MANUFAKTUR Alpine Grey|gris|unie",
+    rem="Liste UK carwow (fiche « c-class-electric-2026 ») ; selon finition.")
+_ap("McLaren", [Cible("Artura", "P16 Artura", "2")], 2025, "https://www.carwow.co.uk/mclaren/artura/colours",
+    "Silica White|blanc|metallisee;Onyx Black|noir|metallisee;McLaren Orange|orange|metallisee;Aurora Blue|bleu|metallisee;Anthracite|gris_anthracite|metallisee;Viridian|vert|speciale;Ventura Orange|orange|speciale;Vega Blue|bleu|speciale;Tanzanite Blue|bleu_fonce|speciale;Supernova Silver|argent|speciale;Namaka Blue|bleu|speciale;Mantis Green|vert_clair|speciale;Ice White|blanc|speciale;Amaranth Red|rouge_fonce|speciale;Belize Blue|bleu|speciale;Blade Silver|argent|speciale;Flux Green II|vert|speciale;Glacier White|blanc|speciale;Ice Silver|argent|speciale;Cosmos|noir|speciale;Ember Orange|orange|speciale;Plateaux Grey|gris|speciale;Saros|gris|speciale;Serpentine|vert|speciale",
+    rem="Liste UK carwow : 5 métallisées de série et teintes Elite ; teintes MSO et Heritage non reprises. La page ne distingue pas les phases.")
+_ap("Aston Martin", [Cible("Vantage", "VH5", "2")], 2024, "https://www.carwow.co.uk/aston-martin/vantage/colours",
+    "China Grey|gris_clair|unie;Jet Black|noir|unie;Lunar White|blanc|unie;Liquid Crimson|rouge_fonce|metallisee;Lightning Silver|argent|metallisee;Hyper Red|rouge|metallisee;Aluminite Silver|argent|metallisee;Storm Purple|violet|metallisee;Ultramarine Black|noir|metallisee;Xenon Grey|gris|metallisee;Zenith White|blanc|metallisee;Magneto Bronze|bronze|metallisee;Minotaur Green|vert_bouteille|metallisee;Onyx Black|noir|metallisee;Plasma Blue|bleu|metallisee;Magnetic Silver|argent|metallisee;Golden Saffron|jaune|metallisee;Iridescent Emerald|vert|metallisee;Royal Indigo|bleu_fonce|metallisee;Solar Bronze|bronze|metallisee",
+    rem="Liste UK carwow (fiche « vantage-2018 », qui mêle les deux phases) : teintes unies et « Signature metallic » seulement ; nombreuses teintes Q non reprises.")
+_ap("Maxus", [Cible("eTerron 9", "eTerron 9")], 2025, "https://www.gateway2lease.com/pickups/maxus/eterron-9-pick-up/151/double-cab-325kw-102kwh-premium-auto",
+    "Desert Yellow|jaune|metallisee;Metal Black|noir|metallisee;Spruce Green|vert_bouteille|metallisee;Pearl Lustre White|blanc_nacre|nacree;Concrete Grey|gris|metallisee",
+    rem="Liste UK de loueurs (Gateway2Lease).")
+_ap("Maxus", [Cible("eDeliver 5", "eDeliver 5")], 2025, "https://gateway2lease.com/index.php/vans/maxus/edeliver-5/119/panel-l1h2-120kw-64kwh",
+    "White|blanc|unie;Grey|gris|metallisee;Obsidian Black|noir|metallisee",
+    rem="Liste UK (Gateway2Lease, What Car?) : blanc uni de série, gris et noir métallisés en option ; nom commercial du blanc non précisé.")
+_ap("Alpina", [Cible("B4 Gran Coupé", "G26")], 2022, "https://www.autoevolution.com/pdf/news_attachements/2023-alpina-b4-gran-coupe-debuts-with-more-torque-than-bmw-m4-competition-185238.pdf",
+    "ALPINA Blue|bleu|metallisee;ALPINA Green|vert_bouteille|metallisee",
+    rem="Communiqué Alpina : les deux teintes exclusives ALPINA ; s'y ajoutent toutes les teintes BMW et BMW Individual de la Série 4 Gran Coupé, non listées ici.")
+
+
+# --- Hypercars et artisans : peinture à la carte (demande de l'utilisateur, 21/12/2026) ---
+_CARTE_SRC = "Programme de personnalisation du constructeur (pas de palette fixe publiée)"
+
+
+def _carte(marque, modele, generation, phase, an):
+    COULEURS.append(Couleur(marque, "", "Peinture à la carte", "autre", "speciale", [Cible(modele, generation, phase)],
+                            _CARTE_SRC, annees=(an, an),
+                            remarques="Entrée générique : teinte au choix du client, pas de palette de série publiée.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+
+
+def _doc(marque, cibles, an, url, liste, rem):
+    for item in liste.split(";"):
+        nom, te, fin = item.split("|")
+        COULEURS.append(Couleur(marque, "", nom, te, fin, cibles, url, annees=(an, an),
+                                remarques="Liste partielle (teintes documentées). " + rem,
+                                a_verifier=[_VERIF, "liste partielle"]))
+
+
+_carte('Apollo', 'EVO', 'EVO', '1', 2026)
+_carte('Apollo', 'Intensa Emozione', 'IE', '1', 2018)
+_carte('Apollo', 'N', 'N', '1', 2016)
+_carte('Aston Martin', 'Valhalla', 'Valhalla', '1', 2025)
+_carte('Aston Martin', 'Valkyrie', 'Valkyrie', '1', 2021)
+_carte('Bentley', 'Batur', '3S', '4', 2023)
+_carte('Brabham', 'BT62', 'BT62', '1', 2018)
+_carte('Bugatti', 'Brouillard', 'Chiron', 'Brouillard', 2026)
+_carte('Bugatti', 'Centodieci', 'Chiron', 'Centodieci', 2021)
+_carte('Bugatti', 'Chiron', 'Chiron', '1', 2016)
+_carte('Bugatti', 'Divo', 'Chiron', 'Divo', 2019)
+_carte('Bugatti', 'La Voiture Noire', 'Chiron', 'Voiture Noire', 2021)
+_carte('Bugatti', 'Tourbillon', 'Tourbillon', '1', 2026)
+_carte('Bugatti', 'W16 Mistral', 'Chiron', 'Mistral', 2024)
+_carte('Czinger', '21C', '21C', '1', 2023)
+_carte('Dallara', 'Stradale', 'Stradale', '1', 2017)
+_carte('De Tomaso', 'P72', 'P72', '1', 2024)
+_carte('Equus', 'Bass 770', 'Bass 770', '1', 2014)
+_carte('Falcon', 'F7', 'F7', '1', 2012)
+_carte('Ferrari', 'F80', 'F250', '1', 2025)
+_carte('Gemballa', 'Marsien', '992', '1', 2023)
+_carte('Gordon Murray Automotive', 'Le Mans GTR', 'Le Mans GTR', '1', 2026)
+_carte('Gordon Murray Automotive', 'S1', 'S1', '1', 2026)
+_carte('Gordon Murray Automotive', 'S1 LM', 'S1 LM', '1', 2026)
+_carte('Gordon Murray Automotive', 'T.33', 'T.33', '1', 2026)
+_carte('Gordon Murray Automotive', 'T.33 Spider', 'T.33 Spider', '1', 2026)
+_carte('Gordon Murray Automotive', 'T.50', 'T.50', '1', 2023)
+_carte('Gumpert', 'Tornante', 'Tornante', '1', 2011)
+_carte('Hennessey', 'Venom F5', 'Venom F5', '1', 2021)
+_carte('Hennessey', 'Venom F5 Roadster', 'Venom F5', 'R', 2022)
+_carte('Hennessey', 'Venom GT', 'Venom GT', '1', 2011)
+_carte('Hispano-Suiza', 'Carmen', 'Carmen', '1', 2020)
+_carte('Hispano-Suiza', 'Carmen Boulogne', 'Carmen', 'B', 2022)
+_carte('Hispano-Suiza', 'Carmen Sagrera', 'Carmen', 'S', 2024)
+_carte('Koenigsegg', 'Agera', 'Agera', '1', 2011)
+_carte('Koenigsegg', 'Agera R', 'Agera', '1', 2011)
+_carte('Koenigsegg', 'Agera RS', 'Agera', '1', 2015)
+_carte('Koenigsegg', 'CC850', 'CC850', '1', 2023)
+_carte('Koenigsegg', 'Gemera', 'Gemera HV8', '1', 2026)
+_carte('Koenigsegg', 'Jesko', 'Jesko', '1', 2021)
+_carte('Koenigsegg', 'Jesko Absolut', 'Jesko', '1', 2022)
+_carte('Koenigsegg', 'One:1', 'Agera', '1', 2014)
+_carte('Koenigsegg', 'Regera', 'Regera', '1', 2016)
+_carte('Koenigsegg', "Sadair's Spear", 'Jesko', '1', 2026)
+_carte('Lamborghini', 'Centenario', 'LB834', 'C', 2016)
+_carte('Lamborghini', 'Fenomeno', 'LB744', '1', 2026)
+_carte('Lotus', 'Evija', 'Type 130', '1', 2024)
+_carte('McLaren', 'Elva', 'P17', '1', 2020)
+_carte('McLaren', 'McLaren Sabre', 'Sabre', '1', 2021)
+_carte('McLaren', 'P1', 'P12', '1', 2013)
+_carte('McLaren', 'Senna', 'P15', '1', 2018)
+_carte('McLaren', 'Speedtail', 'BP23', '1', 2020)
+_carte('McLaren', 'W1', 'P18', '1', 2025)
+_carte('Mercedes-AMG', 'ONE', 'C298', '1', 2022)
+_carte('Noble', 'M500', 'M500', '1', 2023)
+_carte('Pagani', 'Huayra', 'Huayra', '1', 2012)
+_carte('Pagani', 'Huayra', 'Huayra Roadster', '1', 2017)
+_carte('Pagani', 'Utopia', 'Utopia', '1', 2023)
+_carte('Panoz', 'Abruzzi', 'Abruzzi', '1', 2011)
+_carte('Pininfarina Battista', 'B95', 'Battista', 'B', 2025)
+_carte('Pininfarina Battista', 'Battista', 'Battista', '1', 2020)
+_carte('Pininfarina Battista', 'Battista Anniversario', 'Battista', 'A', 2020)
+_carte('Pininfarina Battista', 'Battista Targamerica', 'Battista', 'T', 2024)
+_carte('Rimac', 'Concept One', 'Concept One', '1', 2013)
+_carte('Rimac', 'Concept S', 'Concept S', '1', 2016)
+_carte('Rimac', 'Nevera', 'Nevera', '1', 2021)
+_carte('Rossion', 'Q1', 'Q1', '1R', 2012)
+_carte('Ruf', 'CTR', 'CTR Anniversary', '1', 2017)
+_carte('Ruf', 'SCR', 'SCR', '1', 2018)
+_carte('SSC', 'Tuatara', 'Tuatara', '1', 2020)
+_carte('Saleen', '302', 'S550', '1', 2015)
+_carte('Saleen', 'S1', 'S1', '1', 2019)
+
+_doc("McLaren", [Cible("P1", "P12")], 2013, "https://amalgamcollection.com/products/mclaren-p1",
+     "Volcano Yellow|jaune|tricouche;Volcano Orange|orange|tricouche;Volcano Red|rouge|tricouche",
+     "Les trois teintes « Volcano » les plus répandues sur la P1.")
+_doc("Lotus", [Cible("Evija", "Type 130", "1")], 2024, "https://carscoops.com/?p=2045393",
+     "Solar Flare|orange|speciale;Liquid Gold|or|speciale;Solaris Yellow|jaune|speciale;Lapis Blue|bleu|speciale;Atomic Red|rouge|speciale;Ardent Green|vert|speciale;Mercurial Silver|argent|non_precisee;Arctic White|blanc|non_precisee;Vanadium Grey|gris|non_precisee;Carbon Black|noir|non_precisee",
+     "Teintes du configurateur Lotus (Carscoops) ; toute autre teinte sur demande.")
+_doc("Pininfarina Battista", [Cible("Battista Anniversario", "Battista", "A")], 2020, "https://www.automobili-pininfarina.com/battista-anniversario",
+     "Bianco Sestriere|blanc|non_precisee;Grigio Antonelliano|gris|non_precisee;Iconica Blu|bleu|non_precisee",
+     "Les trois teintes de la livrée tricolore peinte à la main (5 exemplaires).")
+_doc("Bugatti", [Cible("Divo", "Chiron", "Divo")], 2019, "https://www.autoexpress.co.uk/bugatti/104024/new-5-million-bugatti-divo-hypercar-revealed",
+     "Titanium Liquid Silver|argent|non_precisee;Divo Racing Blue|bleu|non_precisee;French Racing Blue Matt|bleu|mate;Divo Titanium Silver Matt|argent|mate;EB 110 LM Blue|bleu_clair|non_precisee",
+     "Teintes de présentation et de quelques exemplaires clients (Auto Express, Bugatti Newsroom).")
+_doc("Bugatti", [Cible("Centodieci", "Chiron", "Centodieci")], 2022, "https://newsroom.bugatti.com/press-releases/bugatti-delivers-the-tenth-and-final-centodieci-hyper-sports-car",
+     "EB110 Blue (Bugatti Blue)|bleu|non_precisee;Quartz White|blanc|non_precisee",
+     "Teintes du premier et du dixième exemplaire (Bugatti Newsroom).")
+_doc("Bugatti", [Cible("La Voiture Noire", "Chiron", "Voiture Noire")], 2021, "https://newsroom.bugatti.com/api/en/press-releases/pdf/bugatti-celebrates-110th-anniversary-with-two-world-premieres-at-geneva-motor-show",
+     "Noir (carbone)|noir|speciale",
+     "Exemplaire unique, noir ; nom de teinte officiel non précisé.")
+_doc("McLaren", [Cible("W1", "P18", "1")], 2025, "https://www.amalgamcollection.com/products/mclaren-w1",
+     "Papaya Spark|orange|speciale",
+     "Teinte de la voiture de lancement (octobre 2024).")
+_doc("Bugatti", [Cible("W16 Mistral", "Chiron", "Mistral")], 2024, "https://newsroom.bugatti.com/press-releases/the-final-w16-era-milestone",
+     "Black Carbon|noir|speciale;White Glacier|blanc|non_precisee",
+     "Teintes des deux premiers exemplaires livrés ; la voiture de lancement était noire à reflets bruns avec touches jaunes (nom non précisé).")
+_doc("Koenigsegg", [Cible("Jesko", "Jesko", "1")], 2024, "https://eggregistry.com/blog/koenigsegg-fall-2024-update",
+     "Crystal White|blanc|non_precisee",
+     "Teinte d'un exemplaire client (châssis 7266, bandes Draco Red).")
+
+# --- Modèles de piste : entrée générique (réponse de l'utilisateur, 21/12/2026) ---
+_carte("Aston Martin", "Valkyrie AMR Pro", "Valkyrie", "C", 2021)
+_carte("Brabham", "BT63", "BT63", "1", 2021)
+_carte("Bugatti", "Bolide", "Chiron", "Bolide", 2024)
+_carte("Gordon Murray Automotive", "T.50s Niki Lauda", "T.50s", "1", 2025)
+_carte("McLaren", "McLaren Solus", "Solus GT", "1", 2023)
+_carte("McLaren", "P1 GTR", "P1", "C", 2015)
+_carte("McLaren", "Senna GTR", "Senna", "C", 2019)
+_carte("Pagani", "Huayra R", "Huayra R", "1", 2021)
+_carte("SSC", "Tuatara Aggressor", "Tuatara", "Aggressor", 2024)
+
+
+# --- Audi de course : couleur de base de la livrée d'usine (réponse de l'utilisateur, 21/12/2026) ---
+def _livree(modele, generation, phase, an, nom, teinte, rem):
+    COULEURS.append(Couleur("Audi", "", nom, teinte, "non_precisee", [Cible(modele, generation, phase)],
+                            "Livrée d'usine Audi Sport (connaissance générale, sans source en ligne vérifiée)", annees=(an, an),
+                            remarques="Couleur de base de la livrée d'usine, pas une teinte de catalogue. " + rem,
+                            a_verifier=["couleur de livrée de course, non sourcée", "nom de teinte non officiel"]))
+
+
+_livree("quattro Groupe 4", "quattro", "1", 1981, "Blanc (livrée Audi Sport)", "blanc", "Bandes rouge, grise et noire.")
+_livree("quattro A2", "quattro Groupe B", "1", 1983, "Blanc et jaune (livrée HB)", "blanc", "Livrée HB Audi Team jaune et blanche.")
+_livree("Sport quattro S1", "S1", "1", 1985, "Blanc et jaune (livrée HB)", "blanc", "Livrée HB Audi Team jaune et blanche.")
+_livree("Sport quattro RS 002", "Groupe S", "1", 1986, "Blanc", "blanc", "Prototype Groupe S, exemplaire unique.")
+_livree("Sport quattro S1 Pikes Peak", "S1 E2", "1", 1987, "Blanc (livrée Audi Sport)", "blanc", "Voiture de Walter Röhrl à Pikes Peak 1987.")
+_livree("200 Trans-Am", "200 quattro", "C", 1988, "Blanc (livrée Audi Sport)", "blanc", "Championnat Trans-Am 1988.")
+_livree("90 IMSA GTO", "90 quattro", "C", 1989, "Blanc (livrée Audi Sport)", "blanc", "Championnat IMSA GTO 1989.")
+_livree("R8 LMP", "R8 (LMP900)", "1", 2000, "Argent (livrée Audi Sport)", "argent", "Argent avec touches rouges ; livrées différentes pour les équipes clientes.")
+_livree("R10 TDI", "R10", "1", 2006, "Argent (livrée Audi Sport)", "argent", "Argent avec touches rouges.")
+_livree("R15 TDI", "R15", "1", 2009, "Argent (livrée Audi Sport)", "argent", "Argent, noir et rouge.")
+_livree("R18", "R18", "1", 2012, "Argent (livrée Audi Sport)", "argent", "La R18 TDI de 2011 était gris foncé mat ; argent/blanc/rouge ensuite, noir/blanc/rouge en 2016.")
+_livree("R26", "F1", "1", 2026, "Titane (livrée Audi F1)", "argent", "Livrée 2026 titane, noir carbone et rouge Audi.")
+_livree("RS Q e-tron", "Dakar", "1", 2022, "Gris (livrée Audi Sport)", "gris", "Gris avec rouge et blanc ; livrée modifiée chaque année.")
+_ap("Tesla", [Cible("Cybertruck", "Cybertruck")], 2024, "https://www.autoweb.com/tesla/cybertruck/2024",
+    "Stainless Steel|argent|speciale",
+    rem="Carrosserie en acier inoxydable non peinte : seule finition d'usine.")
+_ap("Nissan Nismo", [Cible("GT-R Nismo", "R35")], 2020, "https://www.autoweb.com/nissan/gt-r/2020",
+    "Jet Black|noir|nacree;Solid Red|rouge|unie;Super Silver|argent|quadricouche;Pearl White|blanc_nacre|tricouche",
+    rem="Liste US 2020 de la GT-R (Autoweb) ; teintes proposées sur la NISMO à vérifier.")
+_ap("Toyota GR", [Cible("GR86", "ZN8", "1")], 2022, "https://www.carwow.co.uk/toyota/gr86/colours",
+    "Crystal Black|noir|unie;Ice Silver|argent|metallisee;Magnetite Grey|gris_anthracite|metallisee;Electric Blue|bleu|nacree;Ignition Red|rouge|nacree;Pearl White|blanc_nacre|nacree;Sapphire Blue|bleu_fonce|nacree",
+    rem="Liste UK (carwow).")
+_ap("Skoda", [Cible("Fabia", "NJ", "2")], 2019, "https://www.parkers.co.uk/skoda/fabia/hatchback-2015/s-10-tsi-95ps-(092018-on)-5d/specs/",
+    "Energy Blue|bleu|unie;Candy White|blanc|unie;Corrida Red|rouge|unie;Brilliant Silver|argent|metallisee;Cappuccino Beige|beige|metallisee;Denim Blue|bleu|metallisee;Maple Brown|marron|metallisee;Moon White|blanc|metallisee;Petrol Blue|bleu_fonce|metallisee;Quartz Grey|gris|metallisee;Race Blue|bleu|metallisee;Rallye Green|vert|metallisee;Titan Blue|bleu|metallisee;Black Magic|noir|nacree;Crystal Black|noir|metallisee;Velvet Red|rouge_fonce|speciale;Laser White|blanc|unie;Meteor Grey|gris|unie",
+    rem="Liste UK Parkers (versions vendues à partir de 09/2018) ; Laser White et Meteor Grey réservées à la Monte Carlo. Toutes les teintes n'ont pas été proposées en même temps.")
+_ap("Vauxhall", [Cible("VXR8", "VF")], 2017, "https://www.parkers.co.uk/vauxhall/vxr8/saloon-2011/gtsr-62i-v8-(599ps)-auto-4d/specs/",
+    "Heron White|blanc|unie;Sting Red|rouge|unie;Nitrate Silver|argent|metallisee;Perfect Blue|bleu|metallisee;Phantom Black|noir|metallisee;Prussian Steel|gris|metallisee;Regal Peacock|vert_bouteille|metallisee;Some Like It Hot|rouge_fonce|metallisee",
+    rem="Liste UK Parkers de la VXR8 GTS-R 2017 (extrait, liste peut-être incomplète) ; palette des GTS 2013-2016 différente.")
+_ap("Toyota GR", [Cible("Supra GR", "A90", "1"), Cible("Supra GR Sport", "A90", "1")], 2021, "https://www.carwow.co.uk/toyota/supra/colours",
+    "Prominence Red|rouge|unie;Horizon Blue|bleu|metallisee;Black|noir|metallisee;Deep Blue|bleu_fonce|metallisee;Ice Grey|gris_clair|metallisee;Silver|argent|metallisee;White|blanc|metallisee;Dawn Blue|bleu|metallisee;Moareki Grey|gris|metallisee;Matte Storm Grey|gris|mate;Matt Mineral White|blanc|mate",
+    rem="Liste UK carwow (toutes années confondues) ; noms tels que publiés, teintes mates en série limitée.")
+_ap("Skoda", [Cible("Citigo", "AA", "2")], 2019, "https://www.parkers.co.uk/skoda/citigo/hatchback-2012/se-10-mpi-60ps-greentech-5d/specs/",
+    "Candy White|blanc|unie;Kiwi Green|vert_clair|unie;Sunflower Yellow|jaune|unie;Tornado Red|rouge|unie;Deep Black|noir|nacree;Crystal Blue|bleu|metallisee;Tungsten Silver|argent|metallisee;Dark Sapphire Blue|bleu_fonce|metallisee",
+    rem="Liste UK Parkers des Citigo vendues en 2018-2019 ; correspondance avec la phase 2019-2020 à vérifier.")
+_ap("BMW", [Cible("Série 2", "F45", "2")], 2018, "https://www.parkers.co.uk/bmw/2-series/gran-tourer-2015/218i-luxury-dual-clutch-auto-(042018-on)-5d/specs/",
+    "Alpine White|blanc|unie;Jet Black|noir|unie;Black Sapphire|noir|metallisee;Glacier Silver|argent|metallisee;Mineral Grey|gris|metallisee;Mineral White|blanc|metallisee;Atlantic Grey|gris|metallisee;Mediterranean Blue|bleu_fonce|metallisee;Phytonic Blue|bleu|metallisee;Sparkling Brown|marron|metallisee;Sunset Orange|orange|metallisee;Jucaro Beige|beige|metallisee;Estoril Blue|bleu|metallisee",
+    rem="Restylage 2018 : 13 teintes selon BMW (2 unies, 11 métallisées) ; noms repris des fiches Parkers du Gran Tourer jumeau, Estoril Blue réservé à M Sport.")
+_ap("Mercedes-AMG", [Cible("C 63", "W205", "2")], 2020, "https://www.edmunds.com/mercedes-benz/c-class/2020/amg-c-63-s/features-specs",
+    "Polar White|blanc|unie;Iridium Silver|argent|metallisee;Obsidian Black|noir|metallisee;Selenite Grey|gris|metallisee;Brilliant Blue|bleu|metallisee;designo Diamond White|blanc_nacre|metallisee;designo Graphite Grey Magno|gris_anthracite|mate;designo Selenite Grey Magno|gris|mate",
+    rem="Liste US 2020 (Edmunds) ; palette européenne plus large.")
+_ap("Cadillac V-Series", [Cible("ATS-V", "Alpha", "A")], 2017, "https://www.edmunds.com/cadillac/ats-v/2017/features-specs/",
+    "Black Raven|noir|unie;Velocity Red|rouge|unie;Phantom Gray|gris_anthracite|metallisee;Vector Blue|bleu|metallisee;Radiant Silver|argent|metallisee;Red Obsession|rouge_fonce|metallisee;Crystal White|blanc_nacre|tricouche",
+    rem="Liste US 2017 (Edmunds).")
+_ap("Cadillac V-Series", [Cible("CTS-V", "Alpha", "1")], 2017, "https://www.edmunds.com/cadillac/cts-v/2017/features-specs/",
+    "Black Raven|noir|unie;Stellar Black|noir|metallisee;Phantom Gray|gris_anthracite|metallisee;Radiant Silver|argent|metallisee;Red Obsession|rouge_fonce|metallisee;Crystal White|blanc_nacre|tricouche",
+    rem="Liste US 2017 (Edmunds).")
+_ap("Fisker", [Cible("Karma", "")], 2012, "https://www.edmunds.com/fisker/karma/2012/features-specs/",
+    "Inferno|rouge|non_precisee;White Sand|blanc|non_precisee;Eclipse|noir|non_precisee;Shadow Diamond Dust|gris_anthracite|speciale;Laguna|bleu|non_precisee;Deep Ocean Diamond Dust|bleu_fonce|speciale",
+    rem="Liste US 2012 (Edmunds) ; teintes déduites des noms.")
+_ap("Lexus F", [Cible("LFA", "LFA", "1")], 2012, "https://www.edmunds.com/lexus/lfa/2012/features-specs/",
+    "Whitest White|blanc|unie;Pearl White|blanc_nacre|nacree;Metallic Silver|argent|metallisee;Mint Green|vert_clair|non_precisee;Aqua|turquoise|non_precisee;Black|noir|unie;Ivory White Pearl|blanc_nacre|nacree;Gray Pearl|gris|nacree;Brown Pearl|marron|nacree;Red|rouge|unie;Red Pearl|rouge|nacree;Blue Pearl|bleu|nacree;Yellow|jaune|unie;Moss Green|vert_olive|non_precisee;Slate Blue|bleu|non_precisee;Steel Blue|bleu|non_precisee;Sky Blue|bleu_clair|non_precisee;Lime Green|vert_clair|non_precisee;Lavender|violet|non_precisee;Passionate Pink|rose|non_precisee;Sunset Orange|orange|non_precisee;Fresh Green|vert|non_precisee;Orange|orange|unie;Steel Gray|gris|non_precisee;Lapis Lazuli|bleu_fonce|non_precisee;Crystal Gold|or|non_precisee;Brown Stone|marron|non_precisee;Matte Black|noir|mate;Black Amethyst|violet|non_precisee;Starlight Black|noir|metallisee",
+    rem="Liste US 2012 (Edmunds) : 30 teintes ; la page donne les noms accolés, découpage à vérifier.")
+_ap("Fisker", [Cible("Ocean", "")], 2023, "https://www.edmunds.com/fisker/ocean/2023/features-specs/",
+    "Night Drive|noir|unie;Great White|blanc|unie;Red Planet|rouge|unie;Blue Planet|bleu|metallisee;Mariana|bleu_fonce|metallisee;Silver Lining|argent|metallisee;Horizon Gray|gris|metallisee;Black Pearl|noir|metallisee;Sun Soaked|orange|metallisee;Sea Grass|vert|metallisee;Big Sur Blue|bleu|mate;Stealth Green|vert_olive|mate",
+    rem="Liste US 2023 (Edmunds) ; teintes déduites des noms.")
+_ap("Nissan Nismo", [Cible("370Z Nismo", "Z34", "1")], 2019, "https://www.edmunds.com/nissan/370z/2019/features-specs/",
+    "Pearl White|blanc_nacre|nacree;Deep Blue Pearl|bleu_fonce|nacree;Brilliant Silver|argent|metallisee;Magnetic Black|noir|metallisee;Gun Metallic|gris_anthracite|metallisee;Passion Red|rouge|nacree",
+    rem="Liste US 2019 de la 370Z (Edmunds), NISMO incluse dans la gamme ; teintes exactes de la NISMO à vérifier.")
+_ap("Karma", [Cible("GS-6", "Revero", "3"), Cible("GSe-6", "Revero", "E")], 2021, "https://www.edmunds.com/karma/gs-6/2021/features-specs/",
+    "Pacifico Grey|gris|non_precisee;Borrego Black|noir|non_precisee;Balboa Blue|bleu|non_precisee;Imperial Copper|bronze|non_precisee;Saguaro Green|vert|non_precisee;Benito Blue|bleu_fonce|non_precisee;Horizon Orange|orange|non_precisee;Bodega Bay Blue|bleu_clair|non_precisee;Nappa Red|rouge|non_precisee;Silver Fog|argent|non_precisee;Surf White|blanc|non_precisee",
+    rem="Liste US 2021 de la GS-6 (Edmunds), appliquée aussi à la GSe-6 électrique (à vérifier) ; teintes déduites des noms.")
+_ap("McLaren", [Cible("750S", "P14", "3")], 2024, "https://www.edmunds.com/mclaren/750s/2024/features-specs/",
+    "Silica White|blanc|metallisee;Onyx Black|noir|metallisee;McLaren Orange|orange|metallisee;Aurora Blue|bleu|metallisee;Anthracite|gris_anthracite|metallisee;Ice White|blanc|speciale;Ice Silver|argent|speciale;Blade Silver|argent|speciale;Supernova Silver|argent|speciale;Saros|gris|speciale;Cosmos|noir|speciale;Plateaux|gris|speciale;Serpentine|vert|speciale;Viridian|vert|speciale;Mantis Green|vert_clair|speciale;Flux Green II|vert|speciale;Ember Orange|orange|speciale;Ventura Orange|orange|speciale;Amaranth Red|rouge_fonce|speciale;Belize Blue|bleu|speciale;Namaka Blue|bleu|speciale;Tanzanite Blue|bleu_fonce|speciale;Tokyo Cyan|turquoise|speciale;Lantana Purple|violet|speciale;Helios Orange|orange|speciale;Cirrus Grey|gris_clair|speciale;Abyss Black|noir|speciale;Volcano Yellow|jaune|speciale;Ludus Blue|bleu|speciale;Papaya Spark|orange|speciale;Amethyst Black|noir|speciale;Ceramic Grey|gris_clair|speciale;Paris Blue|bleu|speciale;Burton Blue|bleu_fonce|speciale;Volcano Blue|bleu|speciale;Borealis|vert_bouteille|speciale;Lava Grey|gris_anthracite|speciale;Monaco White (60th Anniversary)|blanc|speciale;Le Mans Grey (60th Anniversary)|gris|speciale;Indy Orange (60th Anniversary)|orange|speciale",
+    rem="Liste US 2024 (Edmunds) : métallisées de série, Elite et MSO ; noms accolés sur la page, découpage à vérifier.")
+_ap("Jeep", [Cible("Recon", "KR", "1")], 2026, "https://www.edmunds.com/jeep/recon/2026/features-specs/",
+    "Bright White|blanc|unie;Silver Zynith|argent|metallisee;Diamond Black Crystal|noir|nacree;Fathom Blue|bleu_fonce|nacree;Hydro Blue|bleu|nacree;Red Hot|rouge|nacree;Ceramic Grey|gris_clair|unie;Copper Shino|bronze|metallisee;Joose|orange|unie;'41|vert_olive|unie",
+    rem="Liste US 2026 (Edmunds, finition Moab) ; chaque teinte existe aussi avec toit noir. Teintes de Joose et '41 déduites, à vérifier.")
+_ap("McLaren", [Cible("Senna", "P15", "1")], 2019, "https://www.edmunds.com/mclaren/senna/2019/features-specs/",
+    "Amethyst Black|noir|speciale;Paris Blue|bleu|speciale;Papaya Spark|orange|speciale;Mauvine Blue|violet|speciale;Sarthe Grey|gris|speciale;Polaris Blue|bleu_clair|speciale;Zenith Black|noir|speciale;Lunar White|blanc|speciale;Fistral Blue|bleu|speciale;Laurel Green|vert|speciale;Solar Yellow|jaune|speciale;Trophy Kyanos Blue|bleu|speciale;Stealth Cosmos Black|noir|speciale;Caliber Black|noir|speciale;Vision Pure White|blanc|speciale;Trophy Mira Orange|orange|speciale;Vision Victory Grey|gris|speciale;Ceramic Grey|gris_clair|speciale;Lantana Purple|violet|speciale;Abyss Black|noir|speciale;Muriwai White|blanc|speciale;Burton Blue|bleu_fonce|speciale",
+    rem="Liste US 2019 (Edmunds) ; s'ajoute à l'entrée générique « Peinture à la carte ».")
+_ap("Mercedes-Benz", [Cible("Viano", "W639", "2")], 2011, "https://www.parkers.co.uk/mercedes-benz/viano/estate-2004/22-cdi-ambiente-(ex-long)-(2010)-5d-tip-auto/specs/",
+    "Arctic White|blanc|unie;Aqua Green|vert|unie;Atlantis Blue|bleu|unie;Flame Red|rouge|unie;Hibiscus Red|rouge|unie;Pebble Grey|gris_clair|unie;Velvet Red|rouge_fonce|unie;Brilliant Silver|argent|metallisee;Cubanite Silver|argent|metallisee;Dolomite Brown|marron|metallisee;Flint Grey|gris|metallisee;Jasper Blue|bleu|metallisee;Obsidian Black|noir|metallisee;Rock Crystal White|blanc|metallisee;Sanidine Beige|beige|metallisee",
+    rem="Liste UK Parkers des Viano restylés (10/2010-12/2013).")
+_ap("DS Automobiles", [Cible("DS4 Crossback", "B75", "2")], 2016, "https://www.parkers.co.uk/ds/4/hatchback-2015/12-puretech-dsign-5d/specs",
+    "Polar White|blanc|unie;Arctic Steel|gris_clair|metallisee;Bourrasque Blue|bleu|metallisee;Hickory Brown|marron|metallisee;Perla Nera Black|noir|metallisee;Platinum Grey|gris|metallisee;Ruby Red|rouge_fonce|metallisee;Whisper Purple|violet|metallisee;Cumulus Grey|gris|metallisee;Ultimate Red|rouge|metallisee",
+    rem="Liste UK Parkers de la DS 4 2015-2018 (berline) ; disponibilité sur la Crossback et teintes bi-ton à vérifier.")
+_ap("Smart", [Cible("#5", "HY11", "1")], 2025, "https://paultan.org/research/smart/-5/hy11/brabus-2026/",
+    "Digital White|blanc|metallisee;Meta Black|noir|metallisee;Laser Red|rouge|metallisee;Atom Grey|gris|mate",
+    rem="Teintes de la #5 Brabus (paultan.org, loueurs UK) ; la gamme complète compterait 7 teintes, liste partielle.")
+_ap("Ford", [Cible("GT", "2017", "1")], 2017, "https://thenewswheel.com/the-2017-ford-gt-configurator-is-probably-the-closest-youre-getting-to-owning-one",
+    "Frozen White|blanc|unie;Shadow Black|noir|unie;Ingot Silver|argent|metallisee;Liquid Grey|gris|metallisee;Liquid Blue|bleu|metallisee;Liquid Red|rouge|metallisee;Triple Yellow|jaune|tricouche;Matte Black|noir|mate",
+    rem="Les 8 teintes du configurateur Ford GT 2017 ; bandes de course en option, palette étendue les années suivantes.")
+_ap("McLaren", [Cible("675LT", "P11", "3"), Cible("675LT Spider", "P11", "3")], 2016, "https://www.cargurus.com/research/2016-McLaren-675LT-c25376",
+    "Silica White|blanc|speciale;Chicane Grey|gris|speciale;Napier Green|vert_clair|speciale;Delta Red|rouge|speciale;McLaren Orange|orange|speciale;Storm Grey|gris_anthracite|speciale;Titanium Silver|argent|metallisee;Onyx Black|noir|metallisee",
+    rem="5 teintes de série et 3 teintes du pack Club Sport Professional (CarGurus, km77) ; autres teintes McLaren et MSO sur demande.")
+_ap("Morgan", [Cible("3 Wheeler", "3 Wheeler", "1")], 2012, "https://issuu.com/morgan-motor.co.uk/docs/2012morgan3wheelerbrochure",
+    "Sport Black|noir|unie;Sport Green|vert|unie;Sport Blue|bleu|unie;Sport Teal|turquoise|unie;Sport Grey|gris|unie;Sport White|blanc|unie;Sport Sand|beige|unie;Sport Yellow|jaune|unie;Sport Orange|orange|unie;Sport Red|rouge|unie",
+    rem="La brochure 2012 annonce « 10 Sport colours » sans les nommer : noms repris du tarif Morgan Classic 2012, à vérifier ; teintes spéciales en option, gammes Classic et Metallic ajoutées ensuite.")
+_ap("Maserati", [Cible("MCPura", "M240", "2"), Cible("MCPura Cielo", "M240", "2")], 2025, "https://www.forbes.com.au/life/cars/maserati-unveils-new-621-hp-mcpura-at-goodwood/",
+    "Devil Orange|orange|metallisee;Grigio Incognito|gris_anthracite|non_precisee;Grigio Mistero|gris|metallisee;Nero Essenza|noir|unie;Bianco Audace|blanc|non_precisee;Blu Infinito|bleu|metallisee;Rosso Vincente|rouge|non_precisee;Giallo Genio|jaune|metallisee;Verde Royale|vert_bouteille|metallisee;Night Interaction|bleu_fonce|metallisee;Ai Aqua Rainbow (Fuoriserie)|turquoise|tricouche",
+    rem="Palette de série de 10 teintes au lancement (juillet 2025) et teinte de présentation Ai Aqua Rainbow (Fuoriserie, mate sur le coupé) ; plus de 30 teintes Fuoriserie en option.")
+_ap("Alfa Romeo", [Cible("33 Stradale", "33S", "1")], 2024, "https://www.carscoops.com/2024/03/alfa-romeo-33-stradale-supercar-shines-in-blu-reale/",
+    "Rosso Alfa|rouge|unie;Rosso Villa d'Este|rouge_fonce|speciale;Blu Reale|bleu|non_precisee",
+    rem="Les trois teintes d'usine officielles (33 exemplaires) ; livrée blanche et rouge et teintes sur mesure sur demande.")
+_ap("Wuling", [Cible("Hongguang Mini EV", "Mini EV", "1")], 2021, "https://www.automotiveworld.com/news-releases/wuling-launches-hong-guang-mini-ev-macaron",
+    "Avocado Green|vert_clair|unie;Lemon Yellow|jaune|unie;White Peach Pink|rose|unie",
+    rem="Teintes Pantone de la version Macaron (avril 2021) ; liste partielle, teintes de la version de base non reprises.")
+_ap("Tata", [Cible("Tigor", "Tigor", "1")], 2018, "https://www.cardekho.com/tata/tigor-2017-2020/colors",
+    "Roman Silver|argent|metallisee;Berry Red|rouge|non_precisee;Pearlescent White|blanc_nacre|nacree;Espresso Brown|marron|non_precisee;Egyptian Blue|bleu|non_precisee;Titanium Grey|gris|non_precisee;Platinum Silver|argent|metallisee;Copper Dazzle|bronze|non_precisee;Striker Blue|bleu|non_precisee",
+    rem="Liste indienne 2017-2020 (CarDekho) ; Copper Dazzle et Striker Blue retirées en 2018.")
+_ap("NIO", [Cible("EL7", "EL7", "1")], 2023, "https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_EL7_Preisliste_DE_2304.pdf",
+    "Deep Black|noir|non_precisee;Star Grey|gris|non_precisee;Cloud White|blanc|non_precisee;Airspace Blue|bleu|non_precisee;Southern Star Blue|bleu_fonce|non_precisee;Arctic Green|vert|non_precisee;Luminous Orange|orange|non_precisee",
+    rem="Tarif officiel NIO Allemagne (avril 2023) : 3 teintes sans supplément, 4 en option.")
+_ap("XPeng", [Cible("P7", "P7", "1")], 2022, "https://www.xpeng.com/p7",
+    "Arctic White|blanc|non_precisee;Jet Black|noir|non_precisee;Space Grey|gris|non_precisee;Silver Frost|argent|metallisee;Kaitoke Green|vert_bouteille|non_precisee",
+    rem="Teintes du site officiel XPeng (marchés européens) ; palette chinoise différente.")
+_ap("XPeng", [Cible("P7+", "P7+", "1")], 2025, "https://www.carwow.es/xpeng/p7-plus/colores",
+    "Arctic White|blanc|unie;Graphite Gray|gris_anthracite|metallisee;Midnight Black|noir|metallisee;Silver Frost|argent|metallisee;Stellar Purple|violet|metallisee",
+    rem="Liste espagnole (carwow.es) ; palette chinoise différente.")
+_ap("Li Auto", [Cible("Li L9", "L9", "1")], 2022, "https://carnewschina.com/2022/06/21/li-auto-l9-erev-suv-launched-in-china-for-68700-usd/",
+    "Gold|or|metallisee;Silver|argent|metallisee;Grey|gris|metallisee;Black|noir|metallisee;Green|vert_bouteille|nacree;Tech Blue|bleu_clair|speciale;Purple|violet|nacree",
+    rem="Lancement chinois (juin 2022) : 4 métallisées de série, 3 teintes spéciales en option ; noms traduits, appellations officielles chinoises à vérifier.")
+_ap("Hongqi", [Cible("EHS7", "EHS7", "1")], 2025, "https://www.motor1.com/reviews/737961/hongqi-ehs7-suv-test-engines-price/",
+    "Hyacinth Violet|violet|non_precisee;Enchanted Night|noir|non_precisee;Sculpturesque Grey|gris|non_precisee;Selene Blue|bleu|non_precisee;Nival Line|blanc|non_precisee",
+    rem="Les 5 teintes européennes citées par Motor1 ; teintes déduites des noms (Nival = blanc présumé), à vérifier.")
+_ap("NIO", [Cible("Firefly", "Firefly", "1")], 2025, "https://www.firefly.world/news/20250423006",
+    "Lime|vert_clair|non_precisee;Lavender|violet|non_precisee;Marble|blanc|non_precisee;Graphite|gris_anthracite|non_precisee;Sand|beige|non_precisee;Lava Stone|gris|non_precisee;Plum|violet|non_precisee",
+    rem="Communiqué officiel firefly (avril 2025) : 6 teintes mondiales ; Plum annoncée pour la Chine ; édition Haven en Calm Green non reprise. Teintes déduites des noms.")
+_ap("Toyota", [Cible("Hilux", "AN220", "1")], 2026, "https://www.whichcar.com.au/news/2026-toyota-hilux-australian-pricing-specifications-revealed",
+    "Glacier White|blanc|unie;Frosted White|blanc_nacre|nacree;Stunning Silver|argent|metallisee;Eclipse Black|noir|non_precisee;Feverish Red|rouge|non_precisee;Ash Slate|gris|non_precisee;Sunglow|jaune|non_precisee",
+    rem="Marché australien (WhichCar, carsales, CarsGuide) : 7 teintes, Ash Slate et Sunglow nouvelles. Teinte de Sunglow déduite du nom.")
+_ap("Rivian", [Cible("R2", "R2", "1")], 2026, "https://rivian.com/stories/r2-color-palette-paint-finishes-2026",
+    "Esker Silver|argent|metallisee;Glacier White|blanc|non_precisee;Half Moon Grey|gris|non_precisee;Forest Green|vert_bouteille|metallisee;Midnight|noir|non_precisee;Catalina Cove|bleu|metallisee;Launch Green|vert|non_precisee;Borealis|violet|non_precisee",
+    rem="Rivian + Electrek/InsideEVs : 8 teintes ; Launch Green réservée au Launch Package, Borealis réservée à la version Performance (annoncée pour 2027), Forest Green arrivée plus tard en 2026.")
+_ap("Dacia", [Cible("Logan", "LJI", "1")], 2021, "https://www.fanatik.ro/culorile-disponibile-pentru-noul-dacia-logan-cat-trebuie-sa-platesti-pentru-varianta-preferata-19747875",
+    "Blanc Glacier|blanc|unie;Blue Navy|bleu_fonce|non_precisee;Gris Moonstone|gris|non_precisee;Gris Highland|gris_clair|non_precisee;Gris Comete|gris_anthracite|non_precisee;Brun Vison|marron|non_precisee;Noire Nacre|noir|nacree",
+    rem="Marché roumain (Fanatik, septembre 2021) : 7 teintes, seule Blanc Glacier sans supplément. Noms repris tels que cités par la source ; nuances de gris déduites.")
+_ap("Ferrari", [Cible("Luce", "F244", "1")], 2026, "https://www.motor1.com/news/796918/ferrari-luce-ev-colors-configurator/",
+    "Grigio Scuro|gris_anthracite|metallisee;Rosso Corsa|rouge|unie;Giallo Modena|jaune|unie;Nero|noir|unie;Rosso Scuderia|rouge|unie;Blu Pozzi|bleu_fonce|non_precisee;Bianco Avus|blanc|unie;Rosso Mugello|rouge_fonce|non_precisee;"
+    "Blu Scozia|bleu_fonce|non_precisee;Rosso Dino|rouge|non_precisee;Bianco Cervino|blanc|non_precisee;Canna Di Fucile|gris|metallisee;Blu Swaters|bleu_fonce|metallisee;Verde British Racing|vert_bouteille|non_precisee;"
+    "Blu Corsa|bleu|metallisee;Blu Roma|bleu_fonce|metallisee;Blu Tour De France|bleu_fonce|metallisee;Argento Nürburgring|argent|metallisee;Grigio Titanio Metall|gris|metallisee;Nero Daytona|noir|metallisee;Grigio Alloy|gris_clair|metallisee;Grigio Silverstone|gris_anthracite|metallisee;Rosso Imola|rouge|non_precisee;Nero Purosangue|noir|non_precisee;Rosso Fiammante|rouge|metallisee;Celeste Trevi|bleu_clair|non_precisee;Bianco Artico|blanc|non_precisee;Verde Toscana|vert|non_precisee;Verde Costiera|vert|non_precisee;Verde Nürburgring|vert|non_precisee;Giallo Ambra|jaune|non_precisee;Grigio Squalo|gris|non_precisee;Rosso Tramonto|rouge|non_precisee;"
+    "Azzurro La Plata|bleu_clair|non_precisee;Giallo Luce|jaune|non_precisee",
+    rem="Configurateur Ferrari relevé par Motor1 (mai 2026) : 35 teintes en 4 familles (Standard, Historical, Classic, Special). Teintes et finitions déduites des noms.")
+_ap("MG", [Cible("MG4 EV", "EH32", "2")], 2026, "https://www.completecar.ie/car-reviews/article/MG/4/4_EV_(2026)/2667/14704/2026-MG-4-EV-(2026)-review.html",
+    "Arctic White|blanc|unie;Cosmic Silver|argent|metallisee;Urban Grey|gris|non_precisee;Black Pearl|noir|nacree;Ocean Blue|bleu|non_precisee;Dynamic Red|rouge|non_precisee;Piccadilly Blue|bleu|non_precisee",
+    rem="Marché UK/Irlande (CompleteCar, février 2026) : 6 teintes plus un nouveau bleu, identifié comme Piccadilly Blue par un forum (mgevs.com), à confirmer.")
+_doc("Ferrari", [Cible("12Cilindri", "F167", "1")], 2025, "https://www.ferrarilakeforest.com/2025-ferrari-12cilindri-exterior/",
+     "Bianco Artico|blanc|non_precisee;Grigio Scuro|gris_anthracite|metallisee;Rosso Corsa|rouge|unie;Giallo Modena|jaune|unie;Nero|noir|unie;Rosso Scuderia|rouge|unie;Blu Pozzi|bleu_fonce|non_precisee;Bianco Avus|blanc|unie;Giallo Montecarlo|jaune|non_precisee;Verde Toscana|vert|non_precisee;Argento Nürburgring|argent|metallisee;Blu Corsa|bleu|metallisee;Celeste Trevi|bleu_clair|non_precisee;Rosso Imola|rouge|non_precisee",
+     "Teintes standard et spéciales citées par un concessionnaire (Ferrari Lake Forest) et par Autocar India ; la palette complète du configurateur est plus large.")
+_doc("Ferrari", [Cible("Amalfi", "F169M", "1")], 2025, "https://www.autocarindia.com/cars/ferrari/amalfi/colours",
+     "Grigio Scuro|gris_anthracite|metallisee;Bianco Avus|blanc|unie;Nero|noir|unie;Blu Pozzi|bleu_fonce|non_precisee;Rosso Corsa|rouge|unie;Rosso Scuderia|rouge|unie;Rosso Mugello|rouge_fonce|non_precisee;Rosso Tramonto|rouge|non_precisee;Verde Costiera|vert|non_precisee;Azzurro La Plata|bleu_clair|non_precisee;Blu Elettrico|bleu|non_precisee;Giallo Montecarlo|jaune|non_precisee;Grigio Silverstone|gris_anthracite|metallisee;Verde Nürburgring|vert|non_precisee",
+     "Teintes citées par Autocar India et 91wheels (Inde) ; Verde Costiera est la teinte de lancement. La palette du configurateur est plus large.")
+_doc("Ferrari", [Cible("849 Testarossa", "F173M", "1")], 2025, "https://www.autocarindia.com/cars/ferrari/849-testarossa/colours",
+     "Bianco Avus|blanc|unie;Blu Pozzi|bleu_fonce|non_precisee;Grigio Scuro|gris_anthracite|metallisee;Nero|noir|unie;Rosso Corsa|rouge|unie;Rosso Mugello|rouge_fonce|non_precisee;Rosso Fiammante|rouge|metallisee;Giallo Ambra|jaune|non_precisee;Grigio Titanio|gris|metallisee",
+     "Teintes citées par Autocar India et 91wheels (Inde). La palette du configurateur est plus large.")
+_doc("Aston Martin", [Cible("Vanquish", "Vanquish III", "1")], 2025, "https://www.cardekho.com/aston-martin/vanquish/colors",
+     "Plasma Blue|bleu|non_precisee;Concours Blue|bleu_fonce|metallisee;Elwood Blue|bleu|non_precisee;Satin Ion Blue|bleu|mate;Satin Cetus Blue|bleu|mate;Casino Royale|gris|metallisee;Titanium Grey|gris|metallisee;Satin Titanium Grey|gris|mate;China Grey|gris_clair|non_precisee;Apex Grey|gris|non_precisee;Quantum Silver|argent|metallisee;Jet Black|noir|unie;Onyx Black|noir|metallisee;Satin Onyx Black|noir|mate;Volans Black|noir|non_precisee;Black Pearl|noir|nacree;Buckinghamshire Green|vert|non_precisee;Iridescent Emerald|vert|non_precisee;Lime Essence|vert_clair|non_precisee;Hyper Red|rouge|non_precisee;Liquid Crimson|rouge_fonce|non_precisee;Storm Purple|violet|non_precisee;Synapse Orange|orange|non_precisee",
+     "Teintes citées par CarDekho (Inde), qui annonce 35 teintes sans toutes les nommer ; palette Aston Martin complète (Q by Aston Martin) bien plus large.")
+_ap("Maserati", [Cible("GT2 Stradale", "M240", "1")], 2025, "https://www.km77.com/coches/maserati/gt2/informacion",
+    "Nero Essenza|noir|non_precisee;Blu Infinito|bleu|metallisee;Giallo Genio|jaune|non_precisee;Bianco Audace Matte|blanc|mate;Grigio Lamiera Matte|gris|mate;Digital Mint Matte|vert_clair|mate;Nero Cometa Textured|noir|speciale;Powder Nude Textured|beige|speciale;Blu Corse|bleu|non_precisee;Azzurro Astro Matte|bleu_clair|mate;Military Teal Matte|turquoise|mate",
+    rem="km77 et communiqué Maserati UK : 4 teintes de catalogue (Nero Essenza de série) et 7 teintes du programme Fuoriserie (le communiqué UK en annonce 8).")
+_ap("Lordstown", [Cible("Endurance", "Endurance", "1")], 2023, "https://topelectricsuv.com/news/lordstown/lordstown-endurance-launch-price/",
+    "Electric White|blanc|non_precisee",
+    rem="Une seule teinte proposée selon TopElectricSUV (environ 450 exemplaires produits en 2022-2023).")
+_doc("McLaren", [Cible("GT", "P16", "2")], 2024, "https://hagerty.co.uk/articles/news-articles/lighter-faster-gts-joins-mclaren-family",
+     "Mantis Green|vert|non_precisee;Tanzanite Blue|bleu_fonce|non_precisee;Ice White|blanc|non_precisee;Lava Grey|gris|non_precisee;McLaren Orange|orange|unie;Belize Blue|bleu|non_precisee",
+     "McLaren GTS : quatre nouvelles teintes annoncées au lancement (Lava Grey propre au modèle), plus McLaren Orange (brochure) et Belize Blue (Edmunds). Le reste de la palette de la GT (teintes Elite, MSO) n'est pas repris.")
+_ap("Shelby", [Cible("GT500", "S550", "2")], 2020, "https://www.edmunds.com/ford/shelby-gt500/2020/features-specs/",
+    "Velocity Blue Metallic|bleu|metallisee;Oxford White|blanc|unie;Race Red|rouge|unie;Grabber Lime|vert_clair|unie;Twister Orange Tri-Coat|orange|tricouche;Iconic Silver Metallic|argent|metallisee;Kona Blue Metallic|bleu_fonce|metallisee;Shadow Black|noir|non_precisee;Magnetic Metallic|gris_anthracite|metallisee;Rapid Red Metallic Tinted Clearcoat|rouge_fonce|metallisee;Ford Performance Blue Metallic|bleu|metallisee",
+    rem="Ford Mustang Shelby GT500 millésime 2020 (Edmunds).")
+_ap("VinFast", [Cible("VF e34", "VF e34", "1")], 2025, "https://vinfastauto.com/vn_en/cau-hoi-thuong-gap/cau-hoi-xe-o-to/san-pham/vf-nerio-green",
+    "VinFast Blue|bleu|non_precisee;Deep Ocean|bleu_fonce|non_precisee;Brahminy White|blanc|non_precisee;Desat Silver|argent|non_precisee;Neptune Grey|gris|non_precisee;Crimson Red|rouge|non_precisee;Sunset Orange|orange|non_precisee;Jet Black|noir|non_precisee",
+    rem="Marché vietnamien, FAQ officielle VinFast : 8 teintes du VF Nerio Green (nouveau nom du VF e34 depuis janvier 2025) ; la presse annonçait déjà 8 teintes au lancement en 2021.")
+_ap("Shelby", [Cible("GT350", "S550", "1")], 2017, "https://www.edmunds.com/ford/shelby-gt350/2017/features-specs/",
+    "Oxford White|blanc|unie;Triple Yellow Tri-Coat|jaune|tricouche;Lightning Blue Metallic|bleu|metallisee;Ruby Red Metallic Tinted Clearcoat|rouge_fonce|metallisee;Grabber Blue|bleu|unie;Magnetic Metallic|gris_anthracite|metallisee;Avalanche Gray|gris_clair|unie;Shadow Black|noir|non_precisee;Race Red|rouge|unie",
+    rem="Ford Mustang Shelby GT350 millésime 2017 (Edmunds) ; la palette a varié selon les millésimes 2015-2020.")
+_ap("Haval", [Cible("H2", "H2", "1")], 2017, "https://www.carsguide.com.au/haval/h2",
+    "Blue Sapphire|bleu|non_precisee;Onyx|noir|non_precisee;Pewter|gris|non_precisee;Scarlet|rouge|non_precisee;Sepia|marron|non_precisee;White Silk|blanc|non_precisee",
+    rem="Marché australien (CarsGuide) : 6 teintes ; teintes déduites des noms.")
+_carte("9ff", "GT9", "997", "CS", 2011)
+_carte("9ff", "GT9", "997", "Vmax", 2012)
+_carte("9ff", "GTurbo", "997 GT3", "1", 2010)
+_carte("BAC Mono", "Mono", "Mono", "1", 2011)
+_carte("BAC Mono", "Mono", "Mono II", "1", 2023)
+_carte("BAC Mono", "Mono R", "Mono R", "1", 2019)
+_carte("Bentley", "Bacalar", "3S", "4", 2021)
+_carte("Detroit Electric", "SP:01", "SP:01", "1", 2016)
+_carte("Drako", "GTE", "GTE", "1", 2020)
+_carte("Gemballa", "Mistrale", "970", "1", 2010)
+_carte("Gillet", "Vertigo .5", "Vertigo .5", "2", 2010)
+_carte("Ginetta", "Akula", "Akula", "1", 2024)
+_carte("Ginetta", "G60", "G60", "1", 2012)
+_carte("Mazzanti", "Evantra", "Evantra", "1", 2013)
+_carte("Mazzanti", "Evantra 771", "Evantra", "2", 2017)
+_carte("Mazzanti", "Evantra 781", "Evantra", "3", 2020)
+_carte("Mazzanti", "Evantra Millecavalli", "Millecavalli", "1", 2016)
+_carte("Mazzanti", "Evantra Pura", "Pura", "1", 2021)
+_carte("Morgan", "Aero SuperSports", "Aero 8", "S", 2010)
+_carte("Morgan", "Midsummer", "CX", "1", 2024)
+_carte("Morgan Aero", "Aero 8", "Series V", "1", 2015)
+_carte("Morgan Aero", "Aero Coupe", "Aero Coupe", "1", 2012)
+_carte("Morgan Aero", "Aero GT", "Aero GT", "1", 2018)
+_carte("Morgan Aero", "Aero SuperSports", "SuperSports", "1", 2010)
+_carte("Noble", "M600", "M600", "1", 2010)
+_carte("Rezvani", "Arsenal", "Arsenal", "1", 2024)
+_carte("Rezvani", "Beast", "Beast", "1", 2014)
+_carte("Rezvani", "Beast", "Beast", "2", 2024)
+_carte("Rezvani", "Hercules", "Hercules 6x6", "1", 2020)
+_carte("Rezvani", "Tank", "Tank", "1", 2017)
+_carte("Rezvani", "Tank", "Tank", "2", 2019)
+_carte("Rezvani", "Vengeance", "Vengeance", "1", 2022)
+_carte("Ruf", "RGT-8", "997", "2", 2010)
+_carte("Saleen", "S302", "S197", "2", 2010)
+_carte("Spania GTA", "GTA Spano", "Spano I", "1", 2013)
+_carte("Spania GTA", "GTA Spano", "Spano II", "1", 2015)
+_carte("Ultima Sports", "Evolution", "Evolution", "1", 2015)
+_carte("Ultima Sports", "RS", "RS", "1", 2019)
+_carte("Wiesmann", "GT MF4", "MF4", "CS", 2011)
+_carte("Wiesmann", "Roadster MF5", "MF5", "1", 2010)
+_ap("Saab", [Cible("9-4X", "9-4X", "1")], 2011, "https://www.cars.com/research/saab-9_4x-2011/specs/",
+    "Zodiac Black Metallic|noir|metallisee;Silver Metallic|argent|metallisee;Atlantic Blue Metallic|bleu|metallisee;Moorland Bronze Metallic|bronze|metallisee;Ice Pearl Metallic|blanc_nacre|nacree;Midnight Metallic|bleu_fonce|metallisee;Diamond Silver Metallic|argent|metallisee;Birch White|blanc|unie;Black|noir|unie",
+    rem="Millésime 2011 (cars.com) ; teintes de Midnight et Ice Pearl déduites des noms.")
+_doc("Holden", [Cible("Caprice", "WN", "1"), Cible("Statesman", "WN", "1")], 2013, "https://australiancar.reviews/_pdfs/Holden_Caprice_WN_Brochure_201306.pdf",
+     "Heron White|blanc|unie;Nitrate|argent|metallisee;Prussian Steel|gris_anthracite|metallisee;Phantom Black|noir|metallisee",
+     "Teintes nommées dans la brochure Holden Caprice WN (juin 2013) et par un propriétaire (Shannons Club) ; la palette complète n'est pas listée.")
+_ap("Aixam", [Cible("Crossover", "Crossover", "1")], 2026, "https://www.aixam.com/en/licence-free-car-crossover/premium",
+    "Black|noir|non_precisee;Mallard Blue|bleu_fonce|non_precisee;Pearly White|blanc_nacre|nacree;Red|rouge|non_precisee;Sapphire Blue|bleu|non_precisee;Silver Grey|argent|non_precisee;Titanium Grey|gris|metallisee",
+    rem="Site officiel Aixam (version anglaise), Crossover Premium : 7 coloris du catalogue actuel ; les coloris des millésimes antérieurs (depuis 2015) ont pu différer.")
+_doc("Lada", [Cible("Vesta", "Vesta", "1"), Cible("Vesta Cross", "Vesta", "C"), Cible("Vesta SW", "Vesta", "S")], 2017, "https://www.kolesa.ru/news/palitra-cvetov-dlja-lada-stanet-bogache-na-chetyre-varianta-2016-04-29",
+     "Лайм (Lime)|vert_clair|metallisee;Плутон (Pluton)|gris|metallisee;Сердолик (Serdolik)|rouge|metallisee;Карфаген (Carthage)|beige|metallisee",
+     "Noms d'usine AvtoVAZ cités par Kolesa.ru (2016) et Za Rulem (Карфаген, gris-beige métallisé, retiré depuis) ; la palette complète (blanc, noir, argent, bleu…) n'est pas reprise.")
+_ap("Ligier", [Cible("JS50", "JS50", "1"), Cible("JS50L", "JS50", "1")], 2020, "https://www.ligier.fr/fileadmin/ligier/2020/FICHIERS_PDF_LOA/LIGIER_JS50_CHIC.pdf",
+    "Blanc Glacier|blanc|unie;Blanc Nacré|blanc_nacre|nacree;Gris Graphite|gris_anthracite|metallisee;Noir Intense|noir|unie;Rouge Tolédo|rouge|metallisee;Bleu Reef|bleu|metallisee;Gris Asphalt|gris|non_precisee",
+    rem="Fiche d'équipement officielle Ligier JS50 / JS50L (2020) : teintes selon finition, toit Noir Intense en option (Colorline). Palette de 2020, les millésimes antérieurs ont pu différer.")
+_ap("Ligier", [Cible("Myli", "Myli", "1")], 2024, "https://www.ligier.fr/wp-content/uploads/2024/04/FICHE_ÉQUIP.LIGIER_MYLI_L7_P2-2024.pdf",
+    "Blanc Glacier|blanc|unie;Blanc Nacré Métal|blanc_nacre|nacree;Bleu Reef Métal|bleu|metallisee;Gris Graphite Métal|gris_anthracite|metallisee;Gris Asphalt Métal|gris|metallisee;Noir Intense|noir|unie;Rouge Toledo Métal|rouge|metallisee;Vert Velvet Métal|vert|metallisee",
+    rem="Fiches d'équipement officielles Ligier Myli (2023-2024) : teintes selon finition, toit Noir Intense en option (Colorline).")
+_doc("Ligier", [Cible("JS50", "JS50 (2024)", "1")], 2025, "https://bg-automobiles.ligier.fr/wp-content/uploads/sites/96/2025/02/FICHE-EQUIP.-JS50-P1-2025.pdf",
+     "Blanc Glacier|blanc|unie;Blanc Nacré|blanc_nacre|nacree;Bleu Reef|bleu|metallisee",
+     "Extrait de la fiche d'équipement Nouvelle JS50 (février 2025) ; les autres teintes de la fiche n'ont pas pu être lues.")
+_ap("Aixam", [Cible("Minauto", "Minauto", "1")], 2026, "https://aixam.com/en/minauto/access",
+    "White|blanc|unie;Titanium Grey|gris|metallisee;Jade|vert|non_precisee",
+    rem="Site officiel Aixam, Minauto Access : 3 coloris du catalogue actuel (blanc de série) ; les millésimes antérieurs ont pu différer.")
+_ap("Aixam", [Cible("Coupé", "Coupé", "1")], 2026, "https://www.aixam.com/en/licence-free-car-coupe/gti",
+    "Black|noir|non_precisee;Mallard Blue|bleu_fonce|non_precisee;Pearly White|blanc_nacre|nacree;Red|rouge|non_precisee;Sapphire Blue|bleu|non_precisee;Satin Grey|gris|mate;Satin Steel|gris_clair|mate;Titanium Grey|gris|metallisee",
+    rem="Site officiel Aixam, Coupé GTI et Coupé Sport : coloris du catalogue actuel (Black et Satin Steel sur GTI seulement, Titanium Grey sur Sport seulement) ; les millésimes antérieurs (depuis 2014) ont pu différer.")
+_ap("Aptera", [Cible("Aptera", "Launch Edition", "1")], 2026, "https://aptera.us/?p=2158",
+    "Luna|argent|speciale;Sol|blanc|speciale;Noir|noir|speciale",
+    rem="Configurateur officiel Aptera : 3 teintes (Luna argent, Sol blanc, Noir) ; il s'agit d'un film de covering sur la carrosserie composite et non d'une peinture ; la Launch Edition est annoncée en Luna.")
+_doc("Jaguar", [Cible("Type 01", "Type 01", "1")], 2026, "https://www.creativeboom.com/news/jaguar-type-01-is-here-and-this-coventry-kid-is-rooting-for-it/",
+     "Visionary Silver Satin|argent|mate;Modernist Blue|bleu|mate;Mesmerising Copper|bronze|mate",
+     "Trois teintes satinées nommées à la révélation (octobre 2026) : Visionary Silver Satin (version Design Vision, selon Select Car Leasing), Modernist Blue et Mesmerising Copper ; la palette comprend aussi des argents, gris, noir et bleu brillants non nommés.")
+
+_FLOTTE_SRC = "Véhicule utilitaire ou industriel livré dans la teinte demandée par le client (pas de palette fixe publiée)"
+def _flotte(marque, modele, generation, phase, an):
+    COULEURS.append(Couleur(marque, "", "Couleur de flotte à la demande", "autre", "speciale", [Cible(modele, generation, phase)],
+                            _FLOTTE_SRC, annees=(an, an),
+                            remarques="Entrée générique : camions, bus et utilitaires sont peints à la teinte de flotte du client ; les teintes de catalogue, quand elles existent, sont ajoutées séparément.",
+                            a_verifier=["entrée générique, pas une teinte réelle"]))
+_flotte("Bollinger", "B4", "B4", "1", 2024)
+_flotte("Dangel", "Partner 4x4", "K9", "1", 2018)
+_flotte("Freightliner", "eCascadia", "eCascadia", "1", 2022)
+_flotte("GAZ", "GAZelle Next", "Next", "1", 2013)
+_flotte("GEM", "e6", "e6", "1", 2012)
+_flotte("Gruau", "Electron", "Electron", "1", 2011)
+_flotte("Heuliez", "GX 337", "GX 337", "1", 2013)
+_flotte("International", "LT Series", "LT", "1", 2017)
+_flotte("Kenworth", "T680", "T680", "1", 2012)
+_flotte("Kenworth", "T880", "T880", "1", 2013)
+_flotte("MAN", "TGE", "", "", 2017)
+_flotte("Mack", "Anthem", "Anthem", "1", 2018)
+_flotte("Mack", "LR", "LR", "1", 2015)
+_flotte("Multicar", "Tremo", "Tremo", "1", 2010)
+_flotte("Nikola", "Tre BEV", "", "", 2022)
+_flotte("Nikola", "Tre FCEV", "", "", 2023)
+_flotte("Oshkosh", "L-ATV", "JLTV", "1", 2015)
+_flotte("Oshkosh", "NGDV", "NGDV", "1", 2024)
+_flotte("Peterbilt", "520", "520", "1", 2014)
+_flotte("Peterbilt", "567", "567", "1", 2013)
+_flotte("Peterbilt", "579", "579", "1", 2012)
+_flotte("Renault Trucks", "C", "", "", 2013)
+_flotte("Renault Trucks", "D", "", "", 2013)
+_flotte("Renault Trucks", "E-Tech D", "", "", 2020)
+_flotte("Renault Trucks", "K", "", "", 2013)
+_flotte("Renault Trucks", "T", "", "", 2013)
+_flotte("Rivian", "EDV", "EDV", "1", 2021)
+_flotte("Scania", "Série R", "NTG", "1", 2016)
+_flotte("Scania", "Série S", "NTG", "1", 2016)
+_flotte("Setra", "S 515 HD", "Série 500", "1", 2012)
+_flotte("StreetScooter", "Work", "Work", "1", 2014)
+_flotte("StreetScooter", "Work L", "Work L", "1", 2016)
+_flotte("StreetScooter", "Work XL", "Work XL", "1", 2018)
+_flotte("Tatra", "Tatra Phoenix", "Phoenix", "1", 2011)
+_flotte("UAZ", "UAZ Profi", "Profi", "1", 2017)
+_flotte("Unimog", "U 423", "UGE", "1", 2013)
+_flotte("Unimog", "U 5023", "UHE", "1", 2013)
+_flotte("Van Hool", "CX", "CX", "1", 2014)
+_flotte("Van Hool", "Exqui.City", "Exqui.City", "1", 2011)
+_flotte("Western Star", "47X", "47X", "1", 2021)
+_flotte("Western Star", "49X", "49X", "1", 2020)
+_flotte("Western Star", "5700XE", "5700XE", "1", 2014)
+_flotte("Western Star", "57X", "57X", "1", 2022)
+_flotte("Workhorse", "C1000", "C1000", "1", 2019)
+_flotte("Workhorse", "W4 CC", "W4 CC", "1", 2023)
+_flotte("Workhorse", "W56", "W56", "1", 2024)
+_flotte("Workhorse", "W750", "W750", "1", 2024)
+_flotte("e.GO Mobile", "e.GO Mover", "", "", 2019)
+_carte("Cadillac", "Celestiq", "BEV3", "C", 2025)
+_ap("UAZ", [Cible("UAZ Profi", "Profi", "1")], 2024, "https://iz.ru/1756742/2024-09-10/uaz-rasshiril-tcvetovuiu-gammu-svoikh-modelei",
+    "Белый (blanc)|blanc|unie;Светло-серый (gris clair)|gris_clair|non_precisee;Тёмно-серый (gris foncé)|gris_anthracite|non_precisee",
+    rem="Marché russe, gamme d'usine UAZ annoncée en septembre 2024 (Izvestia, 1prime) : 3 teintes pour le Profi, désignées par leur couleur et non par un nom commercial.")
+_ap("MAN", [Cible("TGE", "")], 2024, "https://www.man.eu/ntg_media/media/content_medien/doc/bw_denmark/van_4/Kundeprisliste_april_2024.pdf",
+    "Candy White|blanc|unie;Bright Orange|orange|unie;Ontario Green|vert|unie;Deep Ocean Blue|bleu_fonce|unie;Cherry Red|rouge|unie;Reflex Silver|argent|metallisee;Indium Gray|gris_anthracite|metallisee;Deep Black|noir|nacree;Starlight Blue|bleu_fonce|metallisee",
+    rem="Liste de prix MAN Danemark (avril 2024) : 9 teintes standard (5 sans supplément, 4 avec supplément) ; plus de 70 teintes spéciales RAL / flotte en option, non reprises. Finitions déduites (teintes communes au VW Crafter).")
+_ap("GEM", [Cible("e6", "e6", "1")], 2021, "https://www.polaris.com/en-us/news/product/polaris-launches-new-gems-with-premium-style/",
+    "White|blanc|unie;Black|noir|unie;Sunset Red|rouge|non_precisee;Navy Blue|bleu_fonce|non_precisee;Titanium Metallic Gray|gris|metallisee;Bronson Rock|gris|non_precisee;Orange Rust|orange|non_precisee;Radiant Green|vert|non_precisee",
+    rem="Communiqué Polaris (avril 2021) : blanc et noir, plus 6 teintes proposées en brillant ou en mat (Radiant Green en brillant seulement) ; avant 2021 : rouge, blanc, bleu ou noir (fiche 2018).")
+_doc("e.GO Mobile", [Cible("e.GO Life", "")], 2021, "https://www.elektroauto-news.net/news/e-go-life-next-ab-16990-euro-auslieferung-juli",
+     "Bordeauxrot Metallic|rouge_fonce|metallisee;Atlasgrau Metallic|gris|metallisee",
+     "Teintes de l'édition e.GO Life Next (2021) ; la gamme comptait quatre teintes selon la presse, les deux autres ne sont pas nommées.")
+_ap("Caterham", [Cible("Seven", "S3", "5")], 2023, "https://caribbean.caterhamcars.com/assets/Documents/Price-Lists/UK/S-Range-UK-Retail-V1-6-Oct-23.pdf",
+    "Gravity Black|noir|unie;Exocet Red|rouge|unie;Vintage Green|vert_bouteille|unie;Firecracker Yellow|jaune|unie;"
+    "Gulf Blue|bleu_clair|non_precisee;Hyper Green|vert_clair|non_precisee;Black Grey|gris_anthracite|non_precisee;Polar White|blanc|non_precisee;Ultraviolet|violet|non_precisee;Ballistic Orange|orange|non_precisee;Peppermint Green|vert_clair|non_precisee;"
+    "Viper Blue|bleu|non_precisee;Dark Silver|argent|metallisee;Riviera Blue|bleu|non_precisee;Volcano Red|rouge_fonce|non_precisee;Arancio Argos|orange|non_precisee;Detonator Yellow|jaune|non_precisee;Crystaline White|blanc_nacre|non_precisee;Nardo Grey|gris|unie;Acid Green|vert_clair|non_precisee",
+    rem="Tarif officiel Caterham UK (octobre 2023), gammes S et R : 4 teintes standard, 7 Premium, 9 Exclusive ; carrosserie aluminium nu ou peinture sur mesure (tout code constructeur) aussi proposées. En 2026, Poppy Red et Blacksmith remplacent Exocet Red et Gravity Black.")
+_doc("Lada", [Cible("Largus", "Largus", "1")], 2025, "https://www1.ru/news/2025/03/27/avtovaz-nacal-vypusk-neobycnyx-lada-largus.html",
+     "Ледниковый (Lednikovy)|blanc|unie;Кориандр (Koriandr)|marron|metallisee;Борнео (Borneo)|gris_anthracite|metallisee;Капитан (Kapitan)|bleu|metallisee;Платина (Platina)|argent|metallisee",
+     "Noms d'usine AvtoVAZ : quatre teintes métallisées ajoutées au Largus en mars 2025 (www1.ru), plus le blanc Ледниковый vu chez un concessionnaire (AvtoGermes) ; palette de 2025, non valable pour les premières années.")
+_doc("Moskvitch", [Cible("Moskvitch 3", "3", "1"), Cible("Moskvitch 3e", "3", "E")], 2025, "https://www.avtogermes.ru/sale/new/moskvich/seryj/",
+     "Белый металлик (blanc)|blanc|metallisee;Балтийский серый (gris Baltique)|gris|non_precisee;Уральский серый (gris Oural)|gris_anthracite|non_precisee;Голубой металлик (bleu clair)|bleu_clair|metallisee;Красный (rouge)|rouge|non_precisee",
+     "Désignations relevées chez un concessionnaire russe (AvtoGermes) et dans le communiqué de l'usine de septembre 2024 (blanc, gris, rouge, bleu, toit noir en option bicolore).")
+_ap("Dangel", [Cible("Partner 4x4", "K9", "1")], 2025, "https://www.peugeot.fr/content/dam/peugeot/france/brochure/ct-partner.pdf",
+    "Blanc Icy|blanc|unie;Gris Acier|gris|non_precisee;Bleu Libeccio|bleu|non_precisee;Noir Perla Nera|noir|non_precisee;Gris Aluminium|argent|non_precisee;Rouge Ardent|rouge|non_precisee;Bleu Impérial|bleu_fonce|non_precisee",
+    rem="Tarif Peugeot Partner (septembre 2025), base du Dangel : Blanc Icy de série ; teintes de flotte (Bleu EDF, rouges RAL/pompier/poste) et teintes spéciales en plus, non reprises. Finitions non précisées (catégories du tarif mal lisibles).")
+_doc("Moskvitch", [Cible("Moskvitch 6", "6", "1")], 2025, "https://www.avtogermes.ru/sale/moskvich/moskvich-6/",
+     "Белый металлик (blanc)|blanc|metallisee;Серый металлик (gris)|gris|metallisee",
+     "Deux désignations relevées chez un concessionnaire russe (AvtoGermes) ; palette complète non trouvée.")
+_doc("Lada", [Cible("X-Ray", "X-Ray", "1"), Cible("X-Ray Cross", "X-Ray", "C")], 2019, "https://www.kolesa.ru/news/lada-xray-poluchit-originalnyj-cvet-puma-2015-11-07",
+     "Пума (Puma)|gris|metallisee;Ледниковый (Lednikovy)|blanc|unie",
+     "Пума : teinte d'usine présentée comme exclusive au XRAY (Kolesa.ru, 2015), couleur exacte à vérifier ; Ледниковый : blanc vu chez un concessionnaire (AvtoGermes) pour le XRAY Cross. La gamme comptait sept teintes au lancement, les autres ne sont pas nommées.")
+_carte("Brabus", "800", "Mercedes-AMG 4.0 V8", "1", 2017)
+_carte("Brabus", "800", "W465 G 63", "1", 2024)
+_carte("Brabus", "900", "Bentley Continental GT Speed", "1", 2025)
+_carte("Brabus", "900", "Lamborghini Urus SE", "1", 2026)
+_carte("Brabus", "900 Rocket Edition", "W465 G 63", "1", 2026)
+_carte("Brabus", "930", "AMG E Performance", "1", 2023)
+_carte("Brabus", "Rocket 1000", "X290 AMG GT 63 S E Performance", "1", 2023)
+_carte("Brabus", "Rocket 900", "X290 AMG GT 63 S", "1", 2021)
+_carte("Shelby", "Super Snake", "S550 / S650", "1", 2017)
+_ap("Opel", [Cible("Ampera-e", "Ampera-e", "1")], 2017, "https://www.edmunds.com/chevrolet/bolt-ev/2017/features-specs/",
+    "Summit White|blanc|unie;Silver Ice Metallic|argent|metallisee;Nightfall Gray Metallic|gris_anthracite|metallisee;Mosaic Black Metallic|noir|metallisee;Kinetic Blue Metallic|bleu|metallisee;Arctic Blue Metallic|bleu_clair|metallisee;Cajun Red Tintcoat|rouge_fonce|tricouche;Orange Burst Metallic|orange|metallisee",
+    rem="ATTENTION : teintes et noms de la Chevrolet Bolt EV 2017 (Edmunds), jumelle de l'Ampera-e produite dans la même usine ; les noms commerciaux Opel et la disponibilité de chaque teinte en Europe ne sont pas confirmés.")
