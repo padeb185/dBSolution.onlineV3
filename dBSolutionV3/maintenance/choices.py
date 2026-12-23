@@ -772,6 +772,7 @@ class FabricantPneus(models.TextChoices):
     MAXXIS = "MAXXIS", _("Maxxis")
     MICHELIN = "MICHELIN", _("Michelin")
     MICKEY_THOMPSON = "MICKEY_THOMPSON", _("Mickey Thompson")
+    MILESTAR = "MILESTAR", _("Milestar")
     MILESTONE = "MILESTONE", _("Milestone")
     MINERVA = "MINERVA", _("Minerva")
     MITAS = "MITAS", _("Mitas")
