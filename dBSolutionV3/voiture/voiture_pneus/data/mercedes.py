@@ -16,6 +16,11 @@ Sources consultées en décembre 2026 (communiqués de presse des manufacturiers
 - Continental, 19/11/2026 : Mercedes-AMG CLA électrique, SportContact 7 MO1 / MO1A (6 tailles, ContiSilent).
 - Michelin (page partenariat Mercedes-AMG) : Mercedes-AMG GT 63 Coupé (C192), Pilot Sport S 5 MO1,
   avant 295/30 ZR 21 (102Y) XL, arrière HL 305/30 ZR 21 (107Y) XL.
+- Hankook, 12/04/2022 (« Hankook tires as original equipment for the luxury class of a premium car manufacturer ») :
+  Classe S (W223), Ventus S1 evo 3 (K127) MO 255/50 R18 106Y XL, 255/45 R19 104Y XL, 285/40 R19 107Y XL (essieu arrière
+  seulement) ; Winter i*cept evo 2 (W320) MO 255/50 R18 106V XL et 255/45 R19 104V XL. Non repris : versions runflat MOE
+  (K127B, W320B), les deux tailles été 255/50 R18 et 255/45 R19 déjà présentes au catalogue Hankook du référentiel
+  avec leur marquage MO (une ligne ici créerait un doublon), et Ventus S1 noble 2 toutes saisons (Amérique du Nord seulement).
 Le marquage MO n'est indiqué que lorsque le communiqué le cite ; sinon l'homologation est « Monte d'origine ».
 
 Format d'une ligne : "<modèle> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <homologation>"
@@ -80,6 +85,9 @@ Mercedes-AMG CLA électrique (2026) | CONTINENTAL | SportContact 7 | 255/35 ZR 2
 Mercedes-AMG CLA électrique (2026) | CONTINENTAL | SportContact 7 | HL 275/35 ZR 20 104 Y XL ContiSilent | ete | MO1
 Mercedes-AMG GT 63 Coupé (C192) (avant) | MICHELIN | Pilot Sport S 5 | 295/30 ZR 21 102 Y XL | ete | MO1
 Mercedes-AMG GT 63 Coupé (C192) (arrière) | MICHELIN | Pilot Sport S 5 | HL 305/30 ZR 21 107 Y XL | ete | MO1
+Mercedes-Benz Classe S (W223) (arrière) | HANKOOK | Ventus S1 evo3 K127 | 285/40 R 19 107 Y XL | ete | MO
+Mercedes-Benz Classe S (W223) | HANKOOK | Winter i*cept evo2 W320 | 255/50 R 18 106 V XL | hiver | MO
+Mercedes-Benz Classe S (W223) | HANKOOK | Winter i*cept evo2 W320 | 255/45 R 19 104 V XL | hiver | MO
 """
 
 RE_PNEU = re.compile(r"^(HL\s+)?(\d{3})/(\d{2})\s*(Z?)R\s*(\d{2})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")

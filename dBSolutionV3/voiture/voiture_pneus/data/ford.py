@@ -23,6 +23,13 @@ Dynapro HT / AT-m, dimensions non publiées), F-150 et F-150 Lightning (pneu ou 
 manufacturier).
 
 Format : "<modèle> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
+Repassage du 23/12/2026 :
+- Focus RS (2016) : communiqué Michelin du 18/01/2016 (« The new Ford Focus RS is equipped exclusively with Michelin
+  tyres ») : Pilot Super Sport 235/35 R19 de série, Pilot Sport Cup 2 en option dans la même taille ; indices (91Y) XL
+  d'après le catalogue Michelin par véhicule (michelinman.com, 2016 Ford Focus RS). Le Pilot Sport Cup 2 235/35 ZR19
+  (91Y) XL est déjà au catalogue du référentiel : pas de ligne ici (doublon).
+- Communiqué Continental du 25/01/2023 (pneus hiver du programme de roues complètes hiver Ford) : WinterContact TS 870 et
+  TS 870 P pour Explorer, Fiesta, Focus, Mustang et Puma.
 """
 from ._monte_origine import construire
 
@@ -45,6 +52,15 @@ Ford Mustang Dark Horse Handling Package (arrière) | PIRELLI | P Zero Trofeo RS
 Ford USA Explorer (U625, 2020-) | HANKOOK | Kinergy GT (H436) | 255/65 R 18 111 H | 4saisons |
 Ford USA Bronco Sport | PIRELLI | Scorpion ATR | 225/65 R 17 102 H | 4saisons |
 Ford USA Maverick | PIRELLI | Scorpion ATR | 225/65 R 17 102 H | 4saisons |
+Ford Focus RS (2016-2018) | MICHELIN | Pilot Super Sport | 235/35 ZR 19 91 Y XL | ete |
+Ford Focus (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 | 195/65 R 16 92 H | hiver |
+Ford Focus (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 P | 205/60 R 16 92 H | hiver |
+Ford Focus (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 P | 215/50 R 17 95 H XL | hiver |
+Ford Fiesta (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 | 195/60 R 15 88 T | hiver |
+Ford Fiesta (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 P | 205/45 R 17 88 V XL | hiver |
+Ford Puma (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 | 205/65 R 16 95 H | hiver |
+Ford Mustang (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 P | 255/40 R 19 100 V XL | hiver |
+Ford Explorer (roues hiver Ford, 2023) | CONTINENTAL | WinterContact TS 870 P | 255/55 R 20 110 V XL | hiver |
 """
 
 

@@ -645,7 +645,6 @@ Chevrolet;Styleline;2;1949;1952
 Chevrolet;Suburban;19;1959;2026
 Chevrolet;Superior;1;1923;1926
 Chevrolet;Tahoe;3;2021;2026
-Chevrolet;Traverse;3;2018;2026
 Chevrolet;Trax;4;2013;2026
 Chevrolet;Volt;2;2011;2019
 Chevrolet Camaro ZL1;Camaro ZL1;3;2012;2023
@@ -1131,7 +1130,6 @@ Ford;Fiesta R5 / Rally2;1;2013;2026
 Ford;Fiesta Rally3;1;2021;2026
 Ford;Fiesta S1600;1;2004;2007
 Ford;Fiesta WRC;2;2011;2021
-Ford;Focus;68;1998;2025
 Ford;Focus RS WRC;1;1999;2010
 Ford;Formula Ford;5;1967;2026
 Ford;Formule 4 Ford;1;2015;2021
@@ -2290,7 +2288,6 @@ Mercedes-Benz;Classe C électrique;2;2026;2026
 Mercedes-Benz;Classe GL;11;2006;2015
 Mercedes-Benz;Classe M;25;1997;2015
 Mercedes-Benz;Classe R;9;2006;2013
-Mercedes-Benz;Classe S;90;1965;2026
 Mercedes-Benz;Classe V;15;1996;2026
 Mercedes-Benz;EQ Silver Arrow;1;2019;2022
 Mercedes-Benz;EQC;1;2019;2024
@@ -2570,7 +2567,6 @@ Opel;Astra Kit Car;1;1995;1998
 Opel;Astra V8 Coupé DTM;1;2000;2005
 Opel;Calibra V6 4x4 ITC;1;1994;1996
 Opel;Cascada;6;2013;2019
-Opel;Commodore;2;1967;1982
 Opel;Corsa;54;1982;2026
 Opel;Corsa Rally4;1;2020;2026
 Opel;Corsa S1600;1;2001;2004
@@ -2663,9 +2659,7 @@ Peterbilt;579;2;2012;2026
 Peugeot;1007;5;2005;2009
 Peugeot;107;5;2005;2014
 Peugeot;108;3;2014;2021
-Peugeot;204;4;1965;1976
 Peugeot;207;16;2006;2014
-Peugeot;304;2;1969;1980
 Peugeot;306;17;1993;2002
 Peugeot;307;19;2001;2008
 Peugeot;4007;2;2007;2012
@@ -2856,7 +2850,6 @@ Reliant;Robin;2;1973;1981
 Reliant;Scimitar SS1;2;1984;1990
 Renault;11;11;1983;1989
 Renault;11 Turbo Groupe A;1;1985;1987
-Renault;18;6;1978;1986
 Renault;3;1;1961;1962
 Renault;4 E-Tech;2;2025;2026
 Renault;40 CV;1;1921;1928
@@ -3501,10 +3494,8 @@ Volkswagen;Fox;3;2005;2011
 Volkswagen;Golf GTI Groupe A;1;1986;1990
 Volkswagen;Golf GTI TCR;1;2016;2021
 Volkswagen;Golf Kit Car;1;1995;1998
-Volkswagen;ID. Buzz;3;2022;2026
 Volkswagen;ID.3;13;2020;2026
 Volkswagen;ID.5;5;2022;2026
-Volkswagen;ID.7;3;2023;2026
 Volkswagen;ID.R;1;2018;2019
 Volkswagen;Iltis;2;1978;1988
 Volkswagen;KdF-Wagen;1;1938;1944
@@ -3519,7 +3510,6 @@ Volkswagen;Polo R WRC;1;2013;2016
 Volkswagen;Race Touareg;1;2005;2011
 Volkswagen;Santana;2;1981;1985
 Volkswagen;Schwimmwagen;1;1942;1944
-Volkswagen;Scirocco;25;1974;2017
 Volkswagen;Sharan;21;1995;2022
 Volkswagen;T-Cross;7;2019;2026
 Volkswagen;Taigo;3;2021;2026
@@ -3531,7 +3521,6 @@ Volkswagen;Transporter;52;1979;2024
 Volkswagen;Type 147 Fridolin;1;1964;1974
 Volkswagen;Type 181;2;1969;1983
 Volkswagen;Type 2;9;1950;1979
-Volkswagen;Type 4;3;1968;1974
 Volkswagen;Vento;10;1992;1998
 Volkswagen;XL1;1;2014;2016
 Volkswagen;up!;9;2011;2023

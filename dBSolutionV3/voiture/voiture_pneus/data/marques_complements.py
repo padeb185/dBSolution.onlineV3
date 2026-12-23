@@ -102,6 +102,9 @@ Sources consultées en décembre 2026 :
   29/05/2019), Hankook (BMW X3 G01, 31/05/2018). Marquages constructeur (*, MO) non indiqués par les communiqués.
 - 2020-2026, communiqués Yokohama (y-yokohama.com/release) : Mercedes-AMG CLE 53 Coupé (29/03/2024), BMW iX3 G08
   (05/04/2021, étoile), Mazda CX-90 (27/07/2023), Mazda CX-60 (06/10/2022), Lexus RX (02/12/2022).
+Repassage Volkswagen (23/12/2026) : communiqué Continental du 27/02/2025 (ID.7, EcoContact 7 S ContiSeal en 21") ; communiqué
+Continental du 11/07/2022 repris par Tyrepress (ID. Buzz, EcoContact 6 Q, 4 tailles) ; communiqué Hankook du 15/02/2023
+(ID. Buzz, Ventus S1 evo 3 ev HL en 21", avant / arrière, hors Cargo ; taille 18" non lue : non reprise).
 Non repris faute d'indices : autres montes Hankook du catalogue 2025 (Porsche Boxster, Cayenne, Macan, Taycan, Panamera
 19 et 20" : gammes absentes des tableaux de dimensions ; Tesla Model 3 Kinergy GT 235/45R18 : 94V ou 94H selon la ligne) ; Hankook Ventus evo SUV des VW Tiguan / Tayron ; Nexen Kia Seltos, Sorento Hybrid 2027,
 Hyundai Grandeur.
@@ -1024,6 +1027,14 @@ Mazda CX-60 (2022-) | YOKOHAMA | Advan V61 | 235/60 R 18 103 V | ete |
 Mazda CX-60 (2022-) | YOKOHAMA | Advan V61 | 235/60 R 18 107 V | ete |
 Mazda CX-60 (2022-) | YOKOHAMA | Geolandar X-CV | 235/60 R 18 103 H | ete |
 Lexus RX (5e gén., 2022-, hors Japon) | YOKOHAMA | Advan V61 | 235/60 R 19 103 V | ete |
+Volkswagen ID.7 (2023-, jantes 21") | CONTINENTAL | EcoContact 7 S | 235/40 R 21 98 H XL | ete |
+Volkswagen ID.7 (2023-, jantes 21") | CONTINENTAL | EcoContact 7 S | 265/35 R 21 101 H XL | ete |
+Volkswagen ID. Buzz (2022-) | CONTINENTAL | EcoContact 6 Q | 235/55 R 19 105 T XL | ete |
+Volkswagen ID. Buzz (2022-) | CONTINENTAL | EcoContact 6 Q | 255/50 R 19 107 T XL | ete |
+Volkswagen ID. Buzz (2022-) | CONTINENTAL | EcoContact 6 Q | 235/50 R 20 104 T XL | ete |
+Volkswagen ID. Buzz (2022-) | CONTINENTAL | EcoContact 6 Q | 265/45 R 20 108 T XL | ete |
+Volkswagen ID. Buzz (2022-, avant, jantes 21", hors Cargo) | HANKOOK | Ventus S1 evo 3 ev | HL 235/45 R 21 104 T XL | ete |
+Volkswagen ID. Buzz (2022-, arrière, jantes 21", hors Cargo) | HANKOOK | Ventus S1 evo 3 ev | HL 265/40 R 21 108 T XL | ete |
 """
 
 

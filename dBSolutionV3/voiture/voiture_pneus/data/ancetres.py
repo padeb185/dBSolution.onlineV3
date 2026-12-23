@@ -245,6 +245,18 @@ Sources consultées en décembre 2026 :
 - Années 1970-1980, lot 1 (fiches produit Vintage Tyres et Longstone, 23/12/2026) : Pirelli Cinturato CN36 (185/70 R 14,
   205/70 R 14, 215/60 R 15), CN12 (215/70 R 15, 255/60 R 15), P7 (15 et 16 pouces), P5 (215/70 R 15, 225/65 R 15),
   Michelin XWX 205/70 R 14 et 205 R 14, TRX-B 240/55 R 415.
+- Repassage États-Unis, General Motors (23/12/2026) : page Longstone « Cadillac DeVille » : Michelin XVS 235/70 HR 15 comme
+  équivalent radial du 8.00-15 (1963-1964). Eldorado (235/70 R 15 sans pneu nommé) et Sixty Special 1938-1941
+  (7.50 x 16 Firestone sans gamme) : non repris.
+- Repassage Opel / Vauxhall (23/12/2026) : page Longstone « Opel Commodore » : Pirelli Cinturato CA67 165 HR 14 avant 1972,
+  Michelin XAS 175 HR 14 après 1972.
+- Repassage Renault (23/12/2026) : page Longstone « Renault 18 » : monte standard 155 R 13 (Michelin XAS FF conseillé) ;
+  montes 165 R 13 (XAS FF) et 175/70 R 13 (Pirelli Cinturato CN36) signalées comme fréquentes.
+- Repassage Volkswagen (23/12/2026) : pages Longstone « Volkswagen Scirocco » (155 R 13 de 1975 à 1982 : Michelin XAS FF ;
+  175/70 R 13 de 1983 à 1985 : Pirelli Cinturato CN36) et « Volkswagen Type 4 » (155 HR 15 Cinturato CA67 ; break : 165 SR 15
+  Michelin XZX). Pirelli CA67 155 R 13 absent du référentiel : non repris.
+- Repassage Peugeot (23/12/2026) : pages Longstone « Peugeot 204 » et « Peugeot 304 » : Pirelli Cinturato CA67 145 HR 14
+  conseillé pour les deux (la 204 berline montait d'origine du 135 R 14 Michelin X, plus fabriqué : non repris).
 - Années 1970-1980, lot 2 (Vintage Tyres, Longstone, Michelin Classic, 23/12/2026) : Pirelli Cinturato CA67 145 R 13,
   145 R 14, 185 R 16 (rattaché au pneu existant 93 V ; Vintage Tyres l'annonce 92V), Michelin XVS, XDX 185/70 R 13,
   MX 145 R 12, Dunlop Sport Classic 185 R 15, 195/70 R 14, 205/70 R 15, Avon Turbosteel 235/70 R 15, Avon Textile
@@ -1113,6 +1125,17 @@ Porsche Boxster 986 (arrière) | PIRELLI | P Zero Rosso Asimmetrico | 225/50 R 1
 
 Ferrari 550 Maranello (arrière) ; Ferrari 575M Maranello (arrière) | PIRELLI | P Zero Rosso | 295/35 R 18 99 Y | ete | REP
 
+Peugeot 204 (1965-1976) ; Peugeot 304 (1969-1980) | PIRELLI | Cinturato CA67 | 145 R 14 76 H | ete | REP
+Volkswagen Scirocco (1975-1982) | MICHELIN | XAS FF | 155 R 13 78 H | ete | REP
+Volkswagen Scirocco (1983-1985) | PIRELLI | Cinturato CN36 | 175/70 R 13 82 V | ete | REP
+Volkswagen Type 4 (411 / 412) | PIRELLI | Cinturato CA67 | 155 R 15 82 H | ete | REP
+Volkswagen Type 4 (411 / 412 Variant) | MICHELIN | XZX | 165 R 15 86 S | ete | REP
+Renault 18 (1978-1986) | MICHELIN | XAS FF | 155 R 13 78 H | ete | REP
+Renault 18 (1978-1986, monte 165 R 13) | MICHELIN | XAS FF | 165 R 13 82 H | ete | REP
+Renault 18 (1978-1986, monte 175/70 R 13) | PIRELLI | Cinturato CN36 | 175/70 R 13 82 V | ete | REP
+Opel Commodore (1967-1971) | PIRELLI | Cinturato CA67 | 165 R 14 84 H | ete | REP
+Opel Commodore (1972-1982) | MICHELIN | XAS | 175 R 14 88 H | ete | REP
+Cadillac DeVille (1963-1964, équivalent radial du 8.00-15) | MICHELIN | XVS | 235/70 R 15 101 H | ete | REP
 """
 
 # 185/70 R 15 89 W N5 | 215/50 ZR 15 88 Y AO | 190/65 R 390 89 H (TRX, jante en mm)
