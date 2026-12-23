@@ -12,7 +12,9 @@ https://a.storyblok.com/f/332646/x/2aa6f6dc6e/pm_pneupaket_sommer26.pdf), lignes
 indice de vitesse, gamme, marquages), consultée le 23 décembre 2026. Format identique à michelin.py.
 « E Primacy » = e.Primacy ; « (Y) » = indice au-delà de 300 km/h (ZR) ; LR = Land Rover ; MO1 = Mercedes-AMG ;
 N4 = Porsche. Type repris de la rubrique de la source (tourisme été ; 4x4 « été et toutes saisons » : CrossClimate
-en 4 saisons, les autres en été — À vérifier pour LTX Trail et Primacy A/S).
+en 4 saisons, les autres en été).
+LTX Trail et Primacy A/S passés en 4 saisons le 23/12/2026 : classés « All-Season » par Michelin Canada
+(michelin.ca/en/auto/tires/michelin-ltx-trail, …/michelin-primacy-a-s) ; le site Michelin Moyen-Orient classe le LTX Trail en été.
 Les autres dimensions manquantes (13 pouces anciens, tailles nord-américaines 70 / 75, etc.) n'ont pas de ligne
 Michelin dans cette source : non saisies.
 
@@ -34,7 +36,7 @@ GAMMES = {
     "Pilot Sport 4": ("ete", """
 255/45R17 (98Y)
 """),
-    "Primacy A/S": ("ete", """
+    "Primacy A/S": ("4saisons", """
 275/55R20 117W LR (Land Rover) XL
 """),
     "Pilot Sport 3": ("ete", """
@@ -50,7 +52,7 @@ GAMMES = {
 225/75R15 102T
 255/70R15 108H
 """),
-    "LTX Trail": ("ete", """
+    "LTX Trail": ("4saisons", """
 265/70R18 116S
 """),
     "Defender LTX M/S 2": ("4saisons", """
