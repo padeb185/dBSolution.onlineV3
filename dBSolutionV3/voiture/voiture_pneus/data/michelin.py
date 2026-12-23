@@ -386,6 +386,9 @@ RE_LIGNE = re.compile(r"^(\d{3})/(\d{2})\s*Z?R\s*(\d{2})\s+(\d{2,3})\s*([A-Z])\b
 RE_MOTORSPORT = re.compile(r"^(\d{3})/(\d{3})\s*(?:R|-)\s*(\d{2})\b\s*(.*)$")  # 300/680R18 ou 300/680-18 (Pirelli)
 RE_SANS_INDICE = re.compile(r"^(\d{3})/(\d{2})\s*(Z?)R\s*(\d{2})\s*$")  # pneu de compétition DOT sans indice publié
 RE_MOTORSPORT_CM = re.compile(r"^(\d{2})/(\d{2})\s*-\s*(\d{2})\b\s*(.*)$")  # Michelin 30/65-18 : en cm
+# double indice de charge des pneus utilitaires / camionnette : « 235/85R16 120/116R » = 120 en monte simple,
+# 116 en monte jumelée. L'indice de charge retenu est celui de la monte simple ; le couple est gardé en marquage.
+RE_DOUBLE_INDICE = re.compile(r"(?<=\d)(\s+)(\d{2,3})/(\d{2,3})(\s*[A-Z]\b)")
 RE_ZR = re.compile(r"\s\((\d{2,3})\s*([WY])\)|\s(\d{2,3})\s*\(([WY])\)")
 RE_OE = re.compile(r"(?<!\S)(\*|\+|[A-Z][A-Z0-9*\-]{0,7})\s*\(([^)]+)\)")
 NORMALISATION = (("RUNFLAT (R/F)", "R-F"), ("Runflat (R/F)", "R-F"), ("Runflat (ZP)", "ZP"), ("Seal Inside", "S-I"),
@@ -403,6 +406,10 @@ def analyser(ligne):
     m_zr = RE_ZR.search(ligne)
     if m_zr:
         ligne = ligne[:m_zr.start()] + f" {m_zr.group(1) or m_zr.group(3)}{m_zr.group(2) or m_zr.group(4)} " + ligne[m_zr.end():]
+    m_double = RE_DOUBLE_INDICE.search(ligne)
+    if m_double:
+        ligne = (ligne[:m_double.start()] + f"{m_double.group(1)}{m_double.group(2)}{m_double.group(4)}"
+                 + ligne[m_double.end():] + f" {m_double.group(2)}/{m_double.group(3)}")
     m = RE_LIGNE.match(ligne)
     if not m:
         # taille routière SANS indice (pneus de compétition DOT dont le fabricant ne publie pas d'indice) :
