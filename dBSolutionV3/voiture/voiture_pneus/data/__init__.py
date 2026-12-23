@@ -95,4 +95,78 @@ def tous_les_pneus():
             if nouveaux:
                 i = res.index(garde)
                 garde = res[i] = vus[cle] = {**garde, "vehicules": " ; ".join(deja + nouveaux)}
+    return _meme_dimension(res)
+
+
+# Rang des indices de vitesse (du plus lent au plus rapide) pour comparer deux pneus de même dimension
+_RANG_VITESSE = {v: i for i, v in enumerate(
+    ["L", "M", "N", "P", "Q", "R", "S", "T", "U", "H", "V", "ZR", "W", "ZR W", "Y", "ZR Y"])}
+_TYPES_ROUTE = {"ete", "hiver", "4saisons", "4_saisons", "toutes_saisons"}
+LIMITE_VEHICULES_DIMENSION = 30
+
+
+def _charge(indice):
+    import re
+    m = re.match(r"\s*(\d+)", str(indice or ""))
+    return int(m.group(1)) if m else None
+
+
+def _de_route(d):
+    nom = d["nom_type"].casefold()
+    return ("racing" not in nom and "slick" not in nom
+            and str(d.get("type_pneus", "")).casefold() not in ("slick", "semi_slick", "pluie"))
+
+
+def _cle_dimension(d):
+    """Dimension comparable : un radial métrique sans série (165 R 15) vaut la série 80 (165/80 R 15)."""
+    diagonal = "DIAGONAL" in (d.get("marquages") or "")
+    hauteur = d["pneus_hauteur"]
+    if not hauteur and not diagonal and d["pneus_largeur"].isdigit() and int(d["pneus_largeur"]) >= 100:
+        hauteur = "80"
+    return d["pneus_largeur"], hauteur, d["pneus_jante"], diagonal
+
+
+def _convient(cible, source):
+    """La cible peut remplacer la source : indices de charge et de vitesse au moins égaux (quand ils sont connus)."""
+    cc, cs = _charge(cible["indice_charge"]), _charge(source["indice_charge"])
+    if cc is not None and cs is not None and cc < cs:
+        return False
+    vc, vs = _RANG_VITESSE.get(cible["indice_vitesse"]), _RANG_VITESSE.get(source["indice_vitesse"])
+    return not (vc is not None and vs is not None and vc < vs)
+
+
+def _meme_dimension(pneus):
+    """
+    Un véhicule cité pour un pneu doit pouvoir monter le même pneu chez un autre manufacturier (ou dans une autre
+    gamme) : chaque pneu reçoit dans « vehicules_dimension » les véhicules des AUTRES pneus de même dimension
+    (largeur, hauteur, jante), de même construction (diagonal / radial) et d'indices au moins égaux.
+    « vehicules » (monte citée par la source) n'est pas modifié. Pneus de course et slicks exclus des deux côtés.
+    """
+    groupes = {}
+    for d in pneus:
+        if d.get("vehicules") and _de_route(d):
+            cle = _cle_dimension(d)
+            groupes.setdefault(cle, []).append(d)
+    res = []
+    for d in pneus:
+        cle = _cle_dimension(d)
+        sources = groupes.get(cle)
+        if not sources or not _de_route(d):
+            res.append(d)
+            continue
+        propres = {v for v in (d.get("vehicules") or "").split(" ; ") if v}
+        autres = []
+        for s in sources:
+            if s is d or (s["manufacturier"], s["nom_type"].casefold()) == (d["manufacturier"], d["nom_type"].casefold()):
+                continue
+            if not _convient(d, s):
+                continue
+            for v in s["vehicules"].split(" ; "):
+                if v and v not in propres and v not in autres:
+                    autres.append(v)
+        if autres:
+            reste = len(autres) - LIMITE_VEHICULES_DIMENSION
+            texte = " ; ".join(autres[:LIMITE_VEHICULES_DIMENSION]) + (f" ; … (+{reste})" if reste > 0 else "")
+            d = {**d, "vehicules_dimension": texte}
+        res.append(d)
     return res

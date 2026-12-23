@@ -409,3 +409,30 @@ class TailleMotorsportTests(_SimpleTestCase):
         pneus = pneus_pluie()
         self.assertTrue(pneus)
         self.assertTrue(all(p["type_pneus"] == "pluie" and int(p["pneus_hauteur"]) >= 500 for p in pneus))
+
+
+
+class MemeDimensionAutresManufacturiersTests(_SimpleTestCase):
+    """Un véhicule cité pour un pneu reçoit aussi les pneus de même dimension des autres manufacturiers."""
+
+    def test_convient_aussi(self):
+        from .data import _meme_dimension
+        base = dict(type_pneus="ete", pneus_largeur="165", pneus_hauteur="", pneus_jante="15", marquages="",
+                    numero_oem="", homologation="")
+        pneus = [
+            {**base, "manufacturier": "PIRELLI", "nom_type": "Cinturato CA67", "indice_charge": "86",
+             "indice_vitesse": "H", "vehicules": "Porsche 356 B"},
+            {**base, "manufacturier": "MICHELIN", "nom_type": "XAS", "indice_charge": "86", "indice_vitesse": "V"},
+            {**base, "manufacturier": "MICHELIN", "nom_type": "XZX", "indice_charge": "86", "indice_vitesse": "S"},
+            {**base, "manufacturier": "PIRELLI", "nom_type": "Cinturato CN36", "pneus_hauteur": "80",
+             "indice_charge": "87", "indice_vitesse": "V"},
+            {**base, "manufacturier": "AVON", "nom_type": "Diagonal", "marquages": "DIAGONAL", "indice_charge": "",
+             "indice_vitesse": ""},
+        ]
+        res = {(d["manufacturier"], d["nom_type"]): d for d in _meme_dimension(pneus)}
+        self.assertEqual(res[("MICHELIN", "XAS")]["vehicules_dimension"], "Porsche 356 B")       # indices suffisants
+        self.assertNotIn("vehicules_dimension", res[("MICHELIN", "XZX")])                       # S < H : exclu
+        self.assertEqual(res[("PIRELLI", "Cinturato CN36")]["vehicules_dimension"], "Porsche 356 B")  # 165 R 15 = 165/80
+        self.assertNotIn("vehicules_dimension", res[("AVON", "Diagonal")])                      # construction différente
+        self.assertNotIn("vehicules_dimension", res[("PIRELLI", "Cinturato CA67")])             # monte citée inchangée
+        self.assertEqual(res[("PIRELLI", "Cinturato CA67")]["vehicules"], "Porsche 356 B")

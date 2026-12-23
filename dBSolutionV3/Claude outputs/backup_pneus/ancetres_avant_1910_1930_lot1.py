@@ -1,0 +1,282 @@
+# -*- coding: utf-8 -*-
+"""
+Pneus des véhicules anciens (« ancêtres », années 1930-1990), y compris les tailles que les listes modernes ne savent
+pas écrire (voir voiture_pneus/dimension.py) :
+  - radial sans série : « 125 R 15 », « 5,50 R 16 » (hauteur vide) ;
+  - jante métrique : « 125 R 400 », « 165 R 400 » (jante en mm) ; TRX « 190/65 R 390 » ;
+  - diagonal : « 6.00-16 », « 5,50-18 », « 130/140-40 » (hauteur et indices vides : tables de charge).
+  - à talons (beaded edge / clincher) : « 895 x 135 », « 30 x 3 1/2 » (diamètre extérieur x section).
+
+Sources consultées en décembre 2026 :
+- Pirelli Collezione (gamme Pirelli des pneus d'époque, véhicules 1930-2000) : brochure « Pirelli Tyre Range for
+  Classic & Vintage cars » (2019, diffusée par Longstone Tyres) et communiqués Pirelli. La brochure associe à chaque
+  dimension les véhicules d'époque concernés (CODE « PC ») ; ce sont les applications indiquées par Pirelli, pas
+  forcément une monte d'usine. Lignes dont l'association dimension / véhicules est ambiguë dans la brochure : non
+  reprises (165R400 / 175R400 hors Alfa Romeo 2600 SZ, liste commune 145R13 / 145R14 / 165R14, 185R15 / 185R16 hors
+  Aston Martin).
+- Michelin Classic : « Classic Tyres 2021-2022 Collection Databook » (Michelin) pour les dimensions et indices
+  (CODE « MC », sans véhicule : le catalogue ne donne pas d'application) ; montes d'origine Citroën, Porsche, De Tomaso
+  et Maserati d'après le spécialiste Longstone Tyres et Design911 (CODE « ORI »).
+- Porsche 356 (pré-A 5.00/5.25-16 ; 356 A / B / C et Speedster 1600 en 5.60-15 diagonal, Firestone, Metzeler,
+  Continental ou Dunlop selon les voitures, option radiale Pirelli Cinturato CA67 165 HR 15 ; 356 A Carrera 1956 en
+  Continental Record 5.90-15) : Longstone Tyres (page Porsche 356). Marque non précisée : manufacturier « Autre ».
+- Porsche 550 Spyder : Dunlop diagonaux 5.00/5.25-16 (ressource « All things Original 550 Spyder », citée par
+  Speedster Owners) ; gamme d'époque non nommée.
+- VW Coccinelle 1200 / 1300 / 1500 et Karmann Ghia : 5.60-15 diagonal ; option radiale 155 SR 15 à partir de 1971
+  (Vintage Tyres), Michelin X 155 TR 15 monté en usine sur certaines voitures (Longstone Tyres). Super Beetle
+  175/70 R 15 Cinturato CN36 : voir la ligne Pirelli Collezione.
+- Michelin Classic, site officiel (michelin.co.uk/classic, fiches de gamme consultées le 22/12/2026) : gammes absentes
+  du Databook 2021-2022 (XAS FF, MXV3-A, X M+S 244, Pilot Sport, Pilot Sport PS2, Primacy 3 et Pilot Exalto PE2
+  « DT ») avec dimension et indices tels que publiés ; véhicules indiqués par Michelin dans la fiche de gamme
+  (Dodge Viper 1992-2002 et Corvette C4 pour le Pilot Sport PS2, Ferrari Testarossa pour le Pilot Sport, Alpine A310 V6 /
+  GTA pour le MXW, BMW 635 CSi pour le TRX GT-B, Jaguar XK 150 pour le Pilote X) : applications indiquées par Michelin,
+  pas forcément une monte d'usine. Non repris faute d'indices publiés : Pilot SX MXX3 205/55 ZR 16 et 245/45 ZR 16
+  (Porsche 964, 993, 930), Pilot Sport 275/35 ZR 18, 345/35 ZR 18 et 235/45 ZR 17.
+- Véhicules d'avant 1915 à pneus à talons (CODE « REP ») : la dimension est celle d'époque, le pneu cité est une
+  reproduction conseillée aujourd'hui par un spécialiste, pas la marque montée à l'époque. Longstone Tyres (pages
+  Ford Model T, Rolls-Royce Silver Ghost, 26 - 3, Bugatti Type 13 ; consultées le 23/12/2026) : Model T 30 x 3 avant et
+  30 x 3 1/2 arrière (Wards Riverside), Silver Ghost 895 x 135 (Ensign Chevron Cord), De Dion-Bouton Vis-à-vis 26 x 3
+  (Ensign), Bugatti Brescia Type 13 / 23 de 1920-1926 710 x 90 (Ensign Chevron Cord). Coker Tire (fiches produit relayées
+  par JEGS et SHDP) : Firestone Non Skid 28 x 3 pour Buick 1904, Cadillac 1903-1906, Ford 1904 ; Excelsior 28 x 3 pour
+  Cadillac Model A 1904 et Model K 1906, Ford Model AC et Model C 1904 ; Firestone Non Skid 34 x 4 pour Buick 1908-1918 et
+  Cadillac 1908-1911 (applications données par marque et année, pas par modèle : à vérifier).
+  Même source : Excelsior 28 x 3 aussi pour Oldsmobile Model 6C 1904 et Model B 1905-1906 ; Firestone Clincher
+  Smooth 30 x 3 pour Ford Model T 1909-1925.
+Les données anciennes sont indicatives : à vérifier sur la plaque ou la notice du véhicule.
+
+Format : "<véhicules> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
+"""
+import re
+
+HOMOLOGATIONS = {
+    "ORI": "Monte d'origine (véhicule d'époque)",
+    "PC": "Pirelli Collezione (application d'époque)",
+    "MC": "Michelin Classic (catalogue)",
+    "REP": "Dimension d'époque, pneu de reproduction conseillé (spécialiste)",
+}
+
+LISTE = """
+Citroën 2CV (1949-1960) | MICHELIN | X | 125 R 400 69 S | ete | ORI
+Citroën 2CV (1960-1990) ; Citroën Ami 6 ; Citroën Dyane | MICHELIN | X | 125 R 15 68 S | ete | ORI
+Citroën DS / ID (1955-1965) (avant) | MICHELIN | X | 165 R 400 87 S | ete | ORI
+Citroën DS / ID (1955-1965) (arrière) | MICHELIN | X | 155 R 400 83 S | ete | ORI
+Citroën DS19 (1965-1969) (avant) ; Citroën DS Pallas (avant, jusqu'en 1973) | MICHELIN | XAS | 180 R 15 89 H | ete | ORI
+Citroën DS19 (1965-1969) (arrière) | MICHELIN | XAS | 155 R 15 82 H | ete | ORI
+Citroën DS Pallas (1973-1975) | MICHELIN | XVS-P | 185 R 15 93 H | ete | ORI
+Citroën GS | MICHELIN | XZX | 145 R 15 78 S | ete | ORI
+Citroën SM | MICHELIN | XWX | 205/70 R 15 90 W | ete | ORI
+Porsche 911 (1968-) ; Porsche 924 ; De Tomaso Pantera (avant) ; Maserati Merak (avant) | MICHELIN | XWX | 185/70 R 15 89 V | ete | ORI
+Porsche 550 Spyder | DUNLOP | Diagonal (époque) | 5.00/5.25-16 | ete | ORI
+Porsche 356 (pré-A, 1948-1955) ; Porsche 356 Speedster 1500 (pré-A) | AUTRE | Diagonal (époque) | 5.00-16 | ete | ORI
+Porsche 356 (pré-A, 1948-1955) | AUTRE | Diagonal (époque) | 5.25-16 | ete | ORI
+Porsche 356 A (1956-1959) ; Porsche 356 B (1959-1963) ; Porsche 356 C (1964-1965) ; Porsche 356 Speedster 1600 (1956-1958) ; VW Coccinelle 1200 / 1300 / 1500 ; VW Karmann Ghia | AUTRE | Diagonal (époque) | 5.60-15 | ete | ORI
+Porsche 356 A Carrera (1956) | CONTINENTAL | Record | 5.90-15 | ete | ORI
+Porsche 356 A (option radiale) ; Porsche 356 B (option radiale) ; Porsche 356 C (option radiale) ; Porsche 356 Speedster 1600 (option radiale) | PIRELLI | Cinturato CA67 | 165 R 15 86 H | ete | ORI
+VW Coccinelle (option radiale à partir de 1971 ; Michelin X monté en usine sur certaines) | MICHELIN | X | 155 R 15 82 T | ete | ORI
+
+Alfa Romeo 1900 ; Alfa Romeo 2000 ; Alfa Romeo 2600 ; Aston Martin DB2 ; Citroën Traction Avant ; Ferrari 250 GT ; Lancia Aurelia ; Lancia Flaminia | PIRELLI | Cinturato CA67 | 165 R 400 87 H | ete | PC
+Alfa Romeo 2600 SZ | PIRELLI | Cinturato CA67 | 175 R 400 89 H | ete | PC
+Austin-Healey Sprite | PIRELLI | Cinturato CA67 | 145 R 13 74 H | ete | PC
+Fiat 1500 | PIRELLI | Cinturato CA67 | 145 R 14 76 H | ete | PC
+Alfa Romeo Alfetta ; Alfa Romeo Giulia ; Alfa Romeo Spider | PIRELLI | Cinturato CA67 | 165 R 14 84 H | ete | PC
+Alfa Romeo Duetto ; Alfa Romeo Giulia ; Alfa Romeo Giulietta ; Lancia Appia ; Lancia Flavia ; Lotus Elite ; MG MGA ; Morgan 4/4 ; Peugeot 403 ; Peugeot 404 ; Porsche 914 ; Triumph TR2 ; Triumph TR3 ; VW Coccinelle (Beetle) ; VW Karmann Ghia | PIRELLI | Cinturato CA67 | 155 R 15 82 H | ete | PC
+Alfa Romeo Giulietta ; Daimler SP 250 ; Ferrari 166 ; Ferrari 212 ; Lancia Flavia ; MG MGA ; MG MGC ; Morgan Plus 4 ; Porsche 356 ; Porsche 911 ; Porsche 912 ; Triumph TR4 ; Triumph TR5 ; Triumph TR6 ; Volvo Amazon ; Volvo P1800 | PIRELLI | Cinturato CA67 | 165 R 15 86 H | ete | PC
+Aston Martin DB4 ; Aston Martin DB5 ; Aston Martin DB6 | PIRELLI | Cinturato CA67 | 185 R 15 91 V | ete | PC
+Aston Martin DB2 ; Aston Martin DB4 | PIRELLI | Cinturato CA67 | 185 R 16 93 V | ete | PC
+Aston Martin DB6 MK2 ; Aston Martin DBS ; Bentley T1 ; Ferrari 330 ; Ferrari 365 ; Ferrari 500 Superfast ; Iso Rivolta Grifo ; Lamborghini 350 GT ; Lamborghini 400 GT ; Lamborghini Espada ; Lamborghini Islero ; Lamborghini Miura P400 ; Maserati Quattroporte 4200 ; Maserati 5000 GT ; Maserati Ghibli ; Maserati Mexico ; Maserati Mistral ; Maserati Sebring ; Rolls-Royce Silver Shadow I | PIRELLI | Cinturato CN72 | 205 R 15 97 V | ete | PC
+Ford Capri ; Ford Cortina ; Ford Escort ; Lotus Elan ; Triumph Dolomite Sprint ; Triumph Spitfire ; Triumph TR7 | PIRELLI | Cinturato CN36 | 175/70 R 13 82 V | ete | PC
+Alfa Romeo Giulietta 1800 ; Ford Capri ; Ford Cortina ; Ford Escort ; Lancia Beta Montecarlo ; Lotus Eclat ; Opel Manta | PIRELLI | Cinturato CN36 | 185/70 R 13 86 V | ete | PC
+Alfa Romeo Alfetta ; Alfa Romeo Alfetta GTV ; Alfa Romeo Giulia ; Alfa Romeo GT Junior ; Alfa Romeo GTV ; Alfa Romeo Spider ; Lancia Gamma ; Lancia Gamma Coupé | PIRELLI | Cinturato CN36 | 185/70 R 14 86 V | ete | PC
+Ferrari 208 ; Ferrari 308 ; Ferrari Dino 246 ; Ferrari Dino 308 ; Fiat Dino ; Lamborghini Urraco ; Mercedes-Benz 280 ; Mercedes-Benz 300 ; Mercedes-Benz 350 ; Mercedes-Benz 380 ; Mercedes-Benz 450 ; Mercedes-Benz 500 | PIRELLI | Cinturato CN36 | 205/70 R 14 89 W | ete | PC
+Alfa Romeo Giulietta ; Daimler SP 250 ; Fiat 2300 Coupé ; Lancia Flavia ; MG MGA ; MG MGC ; Porsche 356 ; Porsche 911 ; Porsche 912 ; Porsche 914 ; Triumph TR4 ; Triumph TR5 ; Triumph TR6 ; Volvo Amazon ; Volvo P1800 | PIRELLI | Cinturato CN36 | 165/80 R 15 87 V N5 | ete | PC
+VW Coccinelle (Beetle) | PIRELLI | Cinturato CN36 | 175/70 R 15 86 W | ete | PC
+MG MGC ; Porsche 356 ; Porsche 911 ; Porsche 912 ; Porsche 914 ; Porsche 924 ; Porsche 944 ; Triumph TR4 ; Triumph TR5 ; Triumph TR6 ; Volvo P1800 | PIRELLI | Cinturato CN36 | 185/70 R 15 89 W N5 | ete | PC
+Porsche 911 ; Porsche 914 ; Porsche 924 ; Porsche 944 | PIRELLI | Cinturato CN36 | 215/60 R 15 94 W N5 | ete | PC
+Aston Martin DB4 ; Aston Martin DB5 ; Aston Martin DB6 ; Citroën SM ; Jaguar E-Type Série 3 ; Jaguar Mark X ; Jaguar XJ6 ; Jaguar XJ12 ; Jaguar XJS ; Jensen Interceptor | PIRELLI | Cinturato CN12 | 205/70 R 15 90 W | ete | PC
+Ferrari 365 ; Ferrari 400 ; Ferrari 512 ; Jaguar XJS V12 ; Jaguar XJ V12 ; Lamborghini 350 GT ; Lamborghini 400 GT ; Lamborghini Espada ; Lamborghini Islero ; Lamborghini Jarama ; Lamborghini Miura P400S ; Lamborghini Miura SV ; Maserati Bora ; Maserati Ghibli ; Maserati Indy | PIRELLI | Cinturato CN12 | 215/70 R 15 98 W | ete | PC
+Aston Martin Vantage ; Lamborghini Miura SV | PIRELLI | Cinturato CN12 | 255/60 R 15 102 W | ete | PC
+Alfa Romeo 1900 ; Aston Martin DB2 ; Aston Martin DB4 ; Aston Martin DB Mk III ; Ferrari 250 GT ; Ferrari 340 ; Jaguar Mark VII ; Jaguar Mark VIII ; Jaguar XK120 ; Jaguar XK140 ; Jaguar XK150 ; Maserati 300S ; Maserati A6 | PIRELLI | Stella Bianca | 6.00-16 | ete | PC
+Ferrari 250 GTO | PIRELLI | Stelvio Corsa | 215/70 R 15 98 W | ete | PC
+Ferrari 250 GTO | PIRELLI | Stelvio Corsa | 225/70 R 15 100 W | ete | PC
+Jaguar E-Type ; Jaguar XJ6 ; Jaguar XJ12 ; Jaguar XJS | PIRELLI | P5 | 205/70 R 15 96 W J | ete | PC
+Jaguar XJ12 ; Jaguar XJS V12 | PIRELLI | P5 | 215/70 R 15 98 W J | ete | PC
+Jaguar XJ40 | PIRELLI | P5 | 225/65 R 15 99 W J | ete | PC
+Lamborghini Countach ; Porsche 930 | PIRELLI | Cinturato P7 | 205/50 R 15 86 Y | ete | PC
+Lamborghini Countach ; Lancia Stratos ; Porsche 930 | PIRELLI | Cinturato P7 | 225/50 R 15 91 Y | ete | PC
+De Tomaso Pantera ; Lancia Stratos ; Porsche 911 | PIRELLI | Cinturato P7 | 285/40 R 15 92 Y | ete | PC
+De Tomaso Pantera ; Lamborghini Countach ; Lancia Stratos | PIRELLI | Cinturato P7 | 345/35 R 15 95 Y | ete | PC
+Ferrari 208 Turbo ; Ferrari 308 ; Ferrari 328 ; Ferrari Mondial ; Porsche 911 ; Porsche 924 ; Porsche 944 | PIRELLI | Cinturato P7 | 205/55 R 16 91 Y N4 | ete | PC
+Ferrari 208 Turbo ; Ferrari 308 ; Ferrari 328 ; Ferrari Mondial ; Porsche 911 ; Porsche 928 ; Porsche 944 | PIRELLI | Cinturato P7 | 225/50 R 16 92 Y N4 | ete | PC
+Porsche 911 ; Porsche 928 ; Porsche 944 | PIRELLI | Cinturato P7 | 245/45 R 16 94 Y N4 | ete | PC
+Audi Quattro | PIRELLI | P700-Z | 215/50 ZR 15 88 Y AO | ete | PC
+Audi Sport Quattro | PIRELLI | P700-Z | 235/45 ZR 15 88 Y AO | ete | PC
+BMW M3 (E30) ; BMW Z1 | PIRELLI | P700-Z | 225/45 R 16 89 Y | ete | PC
+
+ | MICHELIN | X | 125 R 12 62 S | ete | MC
+ | MICHELIN | MX | 145 R 12 72 S | ete | MC
+ | MICHELIN | XZX | 145/70 R 12 69 S | ete | MC
+ | MICHELIN | ZX | 6,40 R 13 87 S | ete | MC
+ | MICHELIN | X | 7,25 R 13 90 S | ete | MC
+ | MICHELIN | X | 155 R 14 80 T | ete | MC
+ | MICHELIN | X | 125 R 15 68 S | ete | MC
+ | MICHELIN | ZX | 135 R 15 72 S | ete | MC
+ | MICHELIN | M+S 89 | 135 R 15 72 Q | 4saisons | MC
+ | MICHELIN | XZX | 145 R 15 78 S | ete | MC
+ | MICHELIN | X | 155 R 15 82 T | ete | MC
+ | MICHELIN | XZX | 165 R 15 86 S | ete | MC
+ | MICHELIN | X | 125 R 400 69 S | ete | MC
+ | MICHELIN | X | 135 R 400 73 S | ete | MC
+ | MICHELIN | X | 145 R 400 79 S | ete | MC
+ | MICHELIN | X | 155 R 400 83 S | ete | MC
+ | MICHELIN | X | 165 R 400 87 S | ete | MC
+ | MICHELIN | X | 185 R 400 91 S | ete | MC
+ | MICHELIN | X | 5,50 R 16 84 H | ete | MC
+ | MICHELIN | X | 185 R 16 92 S | ete | MC
+ | MICHELIN | Pilote X | 6,00 R 16 88 W | ete | MC
+ | MICHELIN | XAS | 145 R 13 74 H | ete | MC
+ | MICHELIN | XAS | 155 R 13 78 H | ete | MC
+ | MICHELIN | XAS | 165 R 13 82 H | ete | MC
+ | MICHELIN | XAS | 185 R 13 88 H | ete | MC
+ | MICHELIN | XAS | 165 R 14 84 H | ete | MC
+ | MICHELIN | XAS | 175 R 14 88 H | ete | MC
+ | MICHELIN | MXV-P | 185 R 14 90 H | ete | MC
+ | MICHELIN | XAS | 185/70 R 14 88 V | ete | MC
+ | MICHELIN | XAS | 155 R 15 82 H | ete | MC
+ | MICHELIN | XAS | 165 R 15 86 V | ete | MC
+ | MICHELIN | XAS | 180 R 15 89 H | ete | MC
+ | MICHELIN | XVS-P | 185 R 15 93 H | ete | MC
+ | MICHELIN | XVS | 185 R 15 93 V | ete | MC
+ | MICHELIN | XVS | 235/70 R 15 101 H | ete | MC
+ | MICHELIN | XWX | 205 R 14 89 W | ete | MC
+ | MICHELIN | XWX | 205/70 R 14 89 W | ete | MC
+ | MICHELIN | XWX | 215/70 R 14 92 W | ete | MC
+ | MICHELIN | XWX | 185/70 R 15 89 V | ete | MC
+ | MICHELIN | XWX | 205/70 R 15 90 W | ete | MC
+ | MICHELIN | XWX | 215/70 R 15 90 W | ete | MC
+ | MICHELIN | XWX | 225/70 R 15 92 W | ete | MC
+ | MICHELIN | MXW | 255/45 R 15 93 W | ete | MC
+ | MICHELIN | XDX-B | 185/70 R 13 86 V | ete | MC
+ | MICHELIN | XDX-B | 205/70 R 13 91 V | ete | MC
+ | MICHELIN | TRX-B | 190/55 R 340 81 V | ete | MC
+ | MICHELIN | TRX-B | 220/55 R 365 92 V | ete | MC
+ | MICHELIN | TRX-B | 190/65 R 390 89 H | ete | MC
+ | MICHELIN | TRX-B | 210/55 R 390 91 V | ete | MC
+ | MICHELIN | TRX-B | 220/55 R 390 88 W | ete | MC
+ | MICHELIN | TRX-B | 200/60 R 390 90 V | ete | MC
+ | MICHELIN | TRX-B | 240/55 R 390 89 W | ete | MC
+ | MICHELIN | TRX GT-B | 240/45 R 415 94 W | ete | MC
+ | MICHELIN | TRX-B | 240/55 R 415 94 W | ete | MC
+ | MICHELIN | SCSS | 130/140-40 | ete | MC
+ | MICHELIN | SCSS | 150/140-40 | ete | MC
+ | MICHELIN | DR | 6,50/7,00-17 | ete | MC
+ | MICHELIN | DR | 12-45 | ete | MC
+ | MICHELIN | DR | 13-45 | ete | MC
+ | MICHELIN | DR | 14-45 | ete | MC
+ | MICHELIN | DR | 15/16-45 | ete | MC
+ | MICHELIN | DR | 4,75/5,25-18 | ete | MC
+ | MICHELIN | DR | 5,50-18 | ete | MC
+ | MICHELIN | DR | 6,00/6,50-18 | ete | MC
+ | MICHELIN | DR | 4,00/4,50-19 | ete | MC
+ | MICHELIN | DR | 4,75/5,00-19 | ete | MC
+ | MICHELIN | DR | 5,25/6,00-19 | ete | MC
+ | MICHELIN | DR | 6,50/7,00-20 | ete | MC
+ | MICHELIN | DR | 5,50/6,00-21 | ete | MC
+ | MICHELIN | DR | 7,00-21 | ete | MC
+
+Dodge Viper (1992-2002) ; Chevrolet Corvette C4 | MICHELIN | Pilot Sport PS2 | 275/40 ZR 17 98 Y | ete | MC
+Dodge Viper (1992-2002) | MICHELIN | Pilot Sport PS2 | 335/35 ZR 17 106 Y | ete | MC
+Ferrari Testarossa | MICHELIN | Pilot Sport | 225/50 ZR 16 92 Y | ete | MC
+Ferrari Testarossa | MICHELIN | Pilot Sport | 255/50 ZR 16 99 Y | ete | MC
+Alpine A310 V6 (arrière) ; Alpine GTA V6 (arrière) ; Alpine GTA V6 Turbo (arrière) | MICHELIN | MXW | 255/45 R 15 93 W | ete | MC
+BMW 635 CSi | MICHELIN | TRX GT-B | 240/45 R 415 94 W | ete | MC
+Jaguar XK 150 | MICHELIN | Pilote X | 6,00 R 16 88 W | ete | MC
+ | MICHELIN | XAS FF | 145 R 13 74 H | ete | MC
+ | MICHELIN | XAS FF | 155 R 13 78 H | ete | MC
+ | MICHELIN | XAS FF | 165 R 13 82 H | ete | MC
+ | MICHELIN | XAS FF | 185 R 13 88 H | ete | MC
+ | MICHELIN | XAS FF | 155 R 15 82 H | ete | MC
+ | MICHELIN | MXV3-A | 195/60 R 14 86 V | ete | MC
+ | MICHELIN | MXV3-A | 195/65 R 14 89 V | ete | MC
+ | MICHELIN | X M+S 244 | 205 R 16 104 T REINF | 4saisons | MC
+ | MICHELIN | Primacy 3 | 195/60 R 15 88 V DT | ete | MC
+ | MICHELIN | Primacy 3 | 205/60 R 15 91 W DT | ete | MC
+ | MICHELIN | Primacy 3 | 235/60 R 16 100 W DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 175/60 R 13 77 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 175/65 R 13 80 T DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/60 R 13 80 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 195/55 R 13 80 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 165/60 R 14 75 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 175/60 R 14 79 H DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/55 R 14 80 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/60 R 14 82 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 185/55 R 15 82 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 195/50 R 15 82 V DT | ete | MC
+ | MICHELIN | Pilot Exalto PE2 | 195/55 R 15 85 V DT | ete | MC
+
+Ford Model T (1908-1927) (avant) | WARDS_RIVERSIDE | Clincher | 30 x 3 | ete | REP
+Ford Model T (1908-1927) (arrière) | WARDS_RIVERSIDE | Clincher | 30 x 3 1/2 | ete | REP
+Rolls-Royce Silver Ghost | ENSIGN | Chevron Cord | 895 x 135 | ete | REP
+Bugatti Type 13 Brescia (1920-1926) ; Bugatti Type 23 (1920-1926) | ENSIGN | Chevron Cord | 710 x 90 | ete | REP
+De Dion-Bouton Vis-à-vis | ENSIGN | Beaded Edge | 26 x 3 | ete | REP
+Buick (1904) ; Cadillac (1903-1906) ; Ford (1904) | FIRESTONE | Non Skid | 28 x 3 | ete | REP
+Cadillac Model A (1904) ; Cadillac Model K (1906) ; Ford Model AC (1904) ; Ford Model C (1904) ; Oldsmobile Model 6C (1904) ; Oldsmobile Model B (1905-1906) | EXCELSIOR | Beaded Edge | 28 x 3 | ete | REP
+Ford Model T (1909-1925) | FIRESTONE | Clincher Smooth | 30 x 3 | ete | REP
+Buick (1908-1918) ; Cadillac (1908-1911) | FIRESTONE | Non Skid | 34 x 4 | ete | REP
+
+"""
+
+# 185/70 R 15 89 W N5 | 215/50 ZR 15 88 Y AO | 190/65 R 390 89 H (TRX, jante en mm)
+RE_SERIE = re.compile(r"^(\d{3})/(\d{2})\s*(Z?)R\s*(\d{2,3})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
+# 125 R 15 68 S | 165 R 400 87 S | 5,50 R 16 84 H (radial sans série)
+RE_SANS_SERIE = re.compile(r"^(\d{3}|\d[.,]\d\d)\s*R\s*(\d{2,3})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
+# 895 x 135 | 30 x 3 1/2 (à talons : diamètre extérieur x section ; largeur = section, jante = diamètre extérieur)
+RE_TALON = re.compile(r"^(\d{2,3})\s*[x×]\s*(\d{1,3}(?:\s\d/\d)?)\s*(.*)$")
+# 6.00-16 | 4,75/5,25-18 | 12-45 (diagonal, tables de charge)
+RE_DIAGONAL = re.compile(r"^([\d.,/]+)-(\d{2,3})\s*(.*)$")
+
+
+def analyser_ancien(dimension):
+    texte = dimension.strip()
+    m = RE_SERIE.match(texte)
+    if m:
+        l, h, zr, j, charge, vitesse, reste = m.groups()
+        return {"pneus_largeur": l, "pneus_hauteur": h, "pneus_jante": j, "indice_charge": charge,
+                "indice_vitesse": vitesse, "marquages": " ".join(reste.split() + (["ZR"] if zr else []))}
+    m = RE_SANS_SERIE.match(texte)
+    if m:
+        l, j, charge, vitesse, reste = m.groups()
+        return {"pneus_largeur": l.replace(",", "."), "pneus_hauteur": "", "pneus_jante": j, "indice_charge": charge,
+                "indice_vitesse": vitesse, "marquages": " ".join(reste.split())}
+    m = RE_TALON.match(texte)
+    if m:
+        diametre, section, reste = m.groups()
+        return {"pneus_largeur": section, "pneus_hauteur": "", "pneus_jante": diametre, "indice_charge": "",
+                "indice_vitesse": "", "marquages": " ".join(["DIAGONAL", "TALONS"] + reste.split())}
+    m = RE_DIAGONAL.match(texte)
+    if m:
+        l, j, reste = m.groups()
+        return {"pneus_largeur": l.replace(",", "."), "pneus_hauteur": "", "pneus_jante": j, "indice_charge": "",
+                "indice_vitesse": "", "marquages": " ".join(["DIAGONAL"] + reste.split())}
+    return None
+
+
+def pneus_ancetres():
+    res = {}
+    for ligne in LISTE.strip().splitlines():
+        champs = [c.strip() for c in ligne.split("|")]
+        if len(champs) != 6:
+            continue
+        vehicules, manufacturier, gamme, dimension, saison, code = champs
+        d = analyser_ancien(dimension)
+        if not d:
+            continue
+        cle = (manufacturier, gamme, d["pneus_largeur"], d["pneus_hauteur"], d["pneus_jante"],
+               d["indice_charge"], d["indice_vitesse"], code)
+        liste = [v.strip() for v in vehicules.split(";") if v.strip()]
+        if cle in res:
+            deja = res[cle]["vehicules"].split(" ; ") if res[cle]["vehicules"] else []
+            res[cle]["vehicules"] = " ; ".join(deja + [v for v in liste if v not in deja])
+            continue
+        res[cle] = {"manufacturier": manufacturier, "nom_type": gamme, "type_pneus": saison, **d,
+                    "numero_oem": "", "homologation": HOMOLOGATIONS[code], "vehicules": " ; ".join(liste)}
+    return list(res.values())

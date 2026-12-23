@@ -693,6 +693,7 @@ class FabricantRoulement(models.TextChoices):
 
 class FabricantPneus(models.TextChoices):
     CHOISIR = "CHOISIR", _("Choisir un fabricant")
+    BEDFORD = "BEDFORD", _("Bedford")
     CONSTRUCTEUR = "CONSTRUCTEUR", _("Constructeur OEM")
 
     ACCELERA = "ACCELERA", _("Accelera")
@@ -761,6 +762,8 @@ class FabricantPneus(models.TextChoices):
     LEAO = "LEAO", _("Leao")
     LEXANI = "LEXANI", _("Lexani")
     LINGLONG = "LINGLONG", _("Linglong")
+    LONGSTONE = "LONGSTONE", _("Longstone")
+    LUCAS = "LUCAS", _("Lucas")
     MABOR = "MABOR", _("Mabor")
     MARSHAL = "MARSHAL", _("Marshal")
     MASTERCRAFT = "MASTERCRAFT", _("Mastercraft")
@@ -810,6 +813,7 @@ class FabricantPneus(models.TextChoices):
     VREDESTEIN = "VREDESTEIN", _("Vredestein")
     WANLI = "WANLI", _("Wanli")
     WARDS_RIVERSIDE = "WARDS_RIVERSIDE", _("Wards Riverside")
+    WAYMASTER = "WAYMASTER", _("Waymaster")
     WESTLAKE = "WESTLAKE", _("Westlake")
     WINDFORCE = "WINDFORCE", _("Windforce")
     YOKOHAMA = "YOKOHAMA", _("Yokohama")

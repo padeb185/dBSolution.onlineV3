@@ -77,6 +77,7 @@ def suggestions(marque_vehicule, largeur, hauteur, jante, type_pneus=None, limit
             "indice_charge": d["indice_charge"], "indice_vitesse": d["indice_vitesse"],
             "marquages": d.get("marquages", ""), "numero_oem": d.get("numero_oem", ""),
             "homologation": d.get("homologation", ""), "vehicules": d.get("vehicules", ""),
+            "vehicules_dimension": d.get("vehicules_dimension", ""),
             "homologue": homologue_pour(d.get("homologation", ""), marque_vehicule),
             "prix": str(prix["prix"]) if prix else None,
             "prix_mode": prix["mode"] if prix else None,

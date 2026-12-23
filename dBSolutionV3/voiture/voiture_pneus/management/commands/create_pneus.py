@@ -51,6 +51,9 @@ def _remarques(d):
         parties.append(f"Homologation : {d['homologation']}")
     if d.get("vehicules"):
         parties.append(f"Monte d'origine : {d['vehicules']}")
+    if d.get("vehicules_dimension"):
+        # même dimension et indices au moins égaux chez un autre manufacturier ou dans une autre gamme
+        parties.append(f"Convient aussi (même dimension que la monte de) : {d['vehicules_dimension']}")
     parties.append("Référentiel catalogue (données indicatives)")
     return " · ".join(parties)
 
