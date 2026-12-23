@@ -62,16 +62,30 @@ Carrera GT | Pilot Sport Cup 2 | 335/30ZR20 | 108Y | N0 | o
 911 (997) Carrera, S, 4S | Pilot Sport PS2 | 295/30ZR19 | 100Y | N2 | n
 911 (997) Carrera, S, 4S | Pilot Sport PS2 | 305/30ZR19 | 102Y | N2 | o
 911 (997) Targa 4 | Pilot Sport PS2 | 295/35ZR18 | 99Y | N4 | n
+911 (997) Carrera 4, Cabriolet 4 (2006–2008, arrière) | Pilot Sport PS2 | 295/35ZR18 | 99Y | N4 | n
+Boxster / Cayman (987, 2005–2008, arrière) | Pilot Sport PS2 | 265/40ZR18 | 101Y | N4 | o
+Boxster / Cayman (987, 2005–2008, arrière) | Pilot Sport PS2 | 235/50ZR17 | 96Y | N1 | n
 911 (964), 968, 928, 944, 924 | Pilot Sport PS2 | 225/40ZR18 | 92Y | N3 | o
 911 (964, 993) Turbo | Pilot Sport PS2 | 265/35ZR18 | 97Y | N3 | o
 911 (993) Carrera | Pilot Sport PS2 | 285/30ZR18 | 93Y | N3 | n
 911 (964), 968, 928, 944 | Pilot Sport PS2 | 225/45ZR17 | 94Y | N3 | o
 911 (964), 968, 928, 944 | Pilot Sport PS2 | 255/40ZR17 | 94Y | N3 | n
+911 (996) Carrera, Carrera 4, Targa (avant) | Pilot Sport PS2 | 225/40ZR18 | 92Y | N3 | o
+911 (996) Carrera, Carrera 4, Targa (jusqu'à 2001, arrière) | Pilot Sport PS2 | 265/35ZR18 | 97Y | N3 | o
+911 (996) Carrera, Carrera 4, Targa (dès 2002, arrière) | Pilot Sport PS2 | 285/30ZR18 | 93Y | N3 | n
+911 (996) Carrera, Carrera 4, Targa (arrière, 17 pouces) | Pilot Sport PS2 | 255/40ZR17 | 94Y | N3 | n
+Boxster / Boxster S (986) (arrière, 17 pouces) | Pilot Sport PS2 | 255/40ZR17 | 94Y | N3 | n
+911 (996) Turbo, Turbo S (2001–2005, avant) | Pilot Sport PS2 | 225/40ZR18 | 92Y | N3 | o
+911 (996) GT3, GT3 RS (2004–2005, avant) | Pilot Sport PS2 | 235/40ZR18 | 95Y | N4 | o
+Cayman, Cayman S, Cayman R (987, dès 2009, arrière) | Pilot Sport PS2 | 265/40ZR18 | 101Y | N4 | o
+Cayman (987, dès 2009, arrière) | Pilot Sport PS2 | 235/50ZR17 | 96Y | N1 | n
 Boxster (981) | Pilot Sport PS2 | 205/55ZR17 | 95Y | N1 | o
 Cayman (981) | Pilot Sport PS2 | 235/50ZR17 | 96Y | N1 | n
 Boxster / Cayman (987) | Pilot Sport PS2 | 265/35ZR19 | 94Y | N2 | n
 911 classique (1969–1994), 964 Carrera 2/4 | Pilot Exalto 2 | 205/55ZR16 | 91Y | N0 | n
 911 classique (1969–1994), 964 Carrera 2/4 | Pilot Exalto 2 | 225/50ZR16 | 92Y | N0 | n
+Boxster (986), sauf Boxster S (avant) | Pilot Exalto 2 | 205/55ZR16 | 91Y | N0 | n
+Boxster (986), sauf Boxster S (arrière) | Pilot Exalto 2 | 225/50ZR16 | 92Y | N0 | n
 Panamera (971) Turbo, 4S, GTS, Turbo S | Pilot Sport 4 Acoustic | 275/40ZR20 | 106Y | N0 | o
 Panamera (971) Turbo, Sport Turismo | Pilot Sport 4 Acoustic | 315/35ZR20 | 110Y | N0 | o
 Panamera (971) Turbo Executive, 4S Executive | Pilot Sport 4 Acoustic | 275/35ZR21 | 103Y | N0 | o

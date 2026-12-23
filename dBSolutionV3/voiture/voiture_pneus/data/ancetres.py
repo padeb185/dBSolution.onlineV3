@@ -223,6 +223,54 @@ Sources consultées en décembre 2026 :
   A125 / A135, Bentley Mark VI / R Type, Jaguar Mark V / VII (Dunlop RS5 670-16 d'origine selon Longstone), Rolls-Royce
   Silver Wraith, Sunbeam-Talbot 90, Morris Oxford, Renault 4CV. « (remplacement radial) » = radial conseillé à la
   place du diagonal d'origine.
+- Années 1940-1950, lot 2 (Vintage Tyres et Longstone, 23/12/2026) : Camac BC110 560-15, Avon Turbospeed 600-16,
+  Michelin Pilote X 600 R 16 88 W et Michelin X 185 R 16 92 S (radiaux de remplacement), pneus de Land Rover Series I,
+  Excelsior 400/425-15 (Fiat Topolino).
+- Années 1940-1950, lot 3 (fiches produit Vintage Tyres et pages modèle Longstone, 23/12/2026) : Camac BC110 520-13,
+  560-13, 590-13, 640-13 ; Avon Turbospeed 590-15, 670-15, 670-16 ; Michelin X 155 R 400 83 S, 185 R 400 91 S,
+  5,50 R 16 84 H, 155 R 15, 165 R 400, 185 R 16 (listes « fits cars including »).
+- Années 1950-1960, lot 6 (fiches produit Vintage Tyres et pages Longstone, 23/12/2026) : Michelin X 125 R 400,
+  145 R 400, 155 R 400, 125 R 15, 155 R 14, 155 R 15 ; Waymaster Premium 640-15 et 500/520-14 ; Avon Turbospeed 820-15
+  (monte d'origine Rolls-Royce / Bentley) et 890-15 ; Camac BC110 520-10 et 550-12.
+- Années 1950-1960, lot 7 (fiches produit Vintage Tyres, 23/12/2026) : Michelin XAS / XAS FF / XZX / XWX, Pirelli
+  Cinturato CA67 155 R 15, 165 R 15, 165 R 14, Dunlop SP Sport Aquajet 185 R 15 91 V, Avon Turbosteel 185 R 15 93 V et
+  185 R 16 93 V (indices lus dans les titres des fiches).
+- Années 1960-1970, lot 1 (fiches produit Vintage Tyres et Longstone, 23/12/2026) : Michelin XAS 180 R 15, XAS FF
+  165 R 13, XZX 145/70 R 12, XVS-P, XWX 185/70 R 15, 205/70 R 15, 225/70 R 15 ; Pirelli Cinturato CN36 175/70 R 13,
+  185/70 R 13, 175/70 R 15, 185/70 R 15, CN12 205/70 R 15, CN72 205 R 15.
+- Années 1960-1970, lot 2 (fiches produit Vintage Tyres, 23/12/2026) : Michelin TRX 190/55 R 340 et TRX-B (190/65,
+  200/60, 220/55, 240/55 R 390), Dunlop SP Sport Aquajet 155 R 13, 185/70 R 13, 165/70 R 10, Dunlop Sport Classic
+  185/70 R 13. Le Cinturato CN72 205 R 15 saisi « 97 W » au lot 1 est ramené à « 97 V » (pneu déjà présent ; les
+  revendeurs britanniques l'annoncent 97W).
+- Années 1970-1980, lot 1 (fiches produit Vintage Tyres et Longstone, 23/12/2026) : Pirelli Cinturato CN36 (185/70 R 14,
+  205/70 R 14, 215/60 R 15), CN12 (215/70 R 15, 255/60 R 15), P7 (15 et 16 pouces), P5 (215/70 R 15, 225/65 R 15),
+  Michelin XWX 205/70 R 14 et 205 R 14, TRX-B 240/55 R 415.
+- Années 1970-1980, lot 2 (Vintage Tyres, Longstone, Michelin Classic, 23/12/2026) : Pirelli Cinturato CA67 145 R 13,
+  145 R 14, 185 R 16 (rattaché au pneu existant 93 V ; Vintage Tyres l'annonce 92V), Michelin XVS, XDX 185/70 R 13,
+  MX 145 R 12, Dunlop Sport Classic 185 R 15, 195/70 R 14, 205/70 R 15, Avon Turbosteel 235/70 R 15, Avon Textile
+  205 R 15.
+- Années 1980-1990, lot 1 (Vintage Tyres, Longstone, Borrani, Michelin Classic, Coker, Stuckey, 23/12/2026) :
+  Pirelli P700-Z (Audi Quattro, Sport Quattro, BMW Z1, M3 E30), Michelin MXW, MXV3-A, Pilot SX MXX3 245/45 R 16,
+  Dunlop Sport Classic 215/70 R 15, 215/60 R 15, 205/60 R 13, 185/70 R 15, 205/70 R 14.
+- Années 1980-1990, lot 2 (Longstone, Vintage Tyres, Coker, 23/12/2026) : Avon Turbospeed CR27 255/60 R 16,
+  Pirelli P Zero 225/50 R 16 et P Zero Asimmetrico 255/50 R 16 (Ferrari), Dunlop Sport Classic 175 R 14, 185 R 14,
+  185/70 R 14, Michelin TRX-B 220/55 R 390.
+- Années 1980-1990, lot 3 (Vintage Tyres, Longstone, 23/12/2026) : Avon Turbospeed CR27 255/65 R 15,
+  Michelin TRX 210/55 R 390 (Citroën CX 25 GTi Turbo), Michelin Pilot Exalto PE2
+  (185/60 R 14, 185/55 R 14, 185/55 R 15, 195/50 R 15), Vredestein Sprint Classic 185/70 R 14 et 185 R 14.
+- Années 1980-1990, lot 4 (Vintage Tyres, Longstone, 23/12/2026) : Vredestein Sprint Classic 195/70 R 14,
+  205/70 R 14, 175 R 14, 165 R 14 ; Michelin Pilot Exalto PE2 195/55 R 15.
+- Années 1980-1990, lot 5 (Vintage Tyres, Antique Tyres, 23/12/2026) : Vredestein Sprint Classic 205/70 R 15,
+  215/70 R 15, 185 R 15, 185/70 R 15, 205/60 R 13.
+- Années 1980-1990, lot 6 (Longstone, Vintage Tyres, Coker, 23/12/2026) : Avon Turbospeed CR27 195/55 R 13
+  (Renault 5 GT Turbo), Avon CR227 235/65 R 16 (Bentley Brooklands), Michelin TRX GT-B 240/45 R 415, Pilot Exalto
+  PE2 175/60 R 14.
+- Années 1980-1990, lot 7 (Yokohama Europe, Kwik Fit, 23/12/2026) : Yokohama A008P 205/55 R 16 et 245/45 R 16
+  (Porsche 911 Turbo 930).
+- Années 1990-2000, lot 1 (brochure Pirelli Collezione Porsche, bulletin Porsche pneus homologués, 23/12/2026) :
+  Pirelli P Zero Rosso Asimmetrico 225/50 R 16 (N5). Fin de l'enchaînement par décennie.
+- Années 2000-2010, lot 1 (Discount Tire, Tyrepower, bulletin Lotus, Tiresize, 23/12/2026) : Yokohama Advan
+  Neova AD07 (Lotus Elise / Exige Série 2), Bridgestone Potenza S-02 205/55 et 225/50 R 16 (Honda S2000 AP1).
 Les données anciennes sont indicatives : à vérifier sur la plaque ou la notice du véhicule.
 
 Format : "<véhicules> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
@@ -887,6 +935,179 @@ Morris Oxford Series III / IV (1957-1959) | FIRESTONE | Firestone | 5,60-15 | et
 Morris Oxford MO à Series IV (remplacement radial) | VREDESTEIN | Sprint Classic | 155 R 15 82 S | ete | REP
 Morris Oxford MO à Series IV (remplacement radial) | VREDESTEIN | Sprint Classic | 165 R 15 86 H | ete | REP
 Renault 4CV (roues métriques) ; Citroën 2CV (premiers modèles) | MICHELIN | X | 135 R 400 73 S | ete | REP
+
+MGA ; Morgan Plus 4 ; Morgan 4/4 ; Porsche 356 A ; Porsche 356 B ; Volkswagen Coccinelle ; Volkswagen Karmann Ghia ; Austin A40 Cambridge ; Austin A55 Cambridge ; Lancia Appia ; Saab 95 ; Singer Gazelle ; Vauxhall Wyvern ; Wolseley 15/50 ; Morris Oxford Series III / IV (1957-1959) | CAMAC | BC110 | 5,60-15 | ete | REP
+Jaguar XK120 ; Jaguar XK140 ; Jaguar XK150 ; Aston Martin DB2/4 ; Aston Martin DB4 ; Bristol 401 ; Bristol 403 ; Bristol 405 ; Bristol 406 ; Bristol 407 ; Bristol 408 ; Bristol 409 ; BMW 507 ; Ferrari 275 ; Ferrari 375 ; Maserati 300S ; Maserati Mistral ; Maserati Sebring ; Standard Vanguard I et II | AVON | Turbospeed | 6,00-16 | ete | REP
+Standard Vanguard I et II ; Triumph Renown | PIRELLI | Stella Bianca | 6,00-16 | ete | REP
+Jaguar XK120 ; Jaguar XK140 ; Jaguar XK150 (remplacement radial) ; Standard Vanguard I et II (remplacement radial) ; Ford Pilot (remplacement radial) ; Aston Martin DB2 (remplacement radial) ; Maserati 3500 GT (remplacement radial) | MICHELIN | Pilote X | 6,00 R 16 88 W | ete | REP
+Jaguar XK120 (remplacement radial) | MICHELIN | X | 185 R 16 92 S | ete | REP
+Hillman Minx Phase III à VII (1948-1953, roues de 16 pouces) | EXCELSIOR | Excelsior | 5,00/5,25-16 | ete | REP
+Land Rover Series I 86 | AVON | Traction Mileage | 6,00-16 | ete | REP
+Land Rover Series I 86 | FIRESTONE | NDT Military | 6,00-16 | ete | REP
+Land Rover Series I 109 (1957-1958) | FIRESTONE | NDT Military | 7,50-16 | ete | REP
+Fiat 500 Topolino A / B / C | EXCELSIOR | Excelsior | 4,00/4,25-15 | ete | REP
+Fiat 500 Topolino A / B / C | WAYMASTER | BL100 | 4,00/4,25/4,40-15 | ete | REP
+
+Austin A55 Cambridge ; Simca 1300 ; Simca 1500 ; Simca 1301 ; Simca 1501 ; Sunbeam Alpine | CAMAC | BC110 | 5,90-13 | ete | REP
+Austin A30 ; Austin A35 ; Austin A40 Farina ; Austin-Healey Sprite ; Ford Anglia 100E ; Ford Anglia 105E ; Ford Anglia 123E ; Ford Prefect 100E ; Ford Prefect 107E ; Ford Cortina Mk1 ; Ford Cortina Mk2 ; MG Midget ; Triumph Herald ; Triumph Spitfire ; Standard 8 | CAMAC | BC110 | 5,20-13 | ete | REP
+Austin A30 Countryman ; Austin A35 Countryman ; Ford Anglia break ; Ford Cortina Mk1 Super ; Ford Cortina Mk1 GT ; Ford Cortina Mk2 1600 ; Sunbeam Alpine Mk1 ; Triumph Vitesse ; Singer Gazelle ; Singer Vogue ; Standard 10 ; Standard Pennant | CAMAC | BC110 | 5,60-13 | ete | REP
+Simca Vedette ; Vauxhall Velox ; Mercedes-Benz 190 | CAMAC | BC110 | 6,40-13 | ete | REP
+Aston Martin DB5 ; Aston Martin DB6 ; Jensen Interceptor Mk1 ; Jensen FF Mk1 ; Jensen C-V8 ; Rover P5B ; Bristol 410 ; Bristol 411 ; Riley 2.6 ; Simca Vedette | AVON | Turbospeed | 6,70-15 | ete | REP
+Rolls-Royce Silver Dawn ; Armstrong Siddeley Sapphire 346 ; Armstrong Siddeley Star Sapphire ; AC 2 Litre ; Austin A110 ; Austin A120 ; Bentley Mark VI ; Jaguar Mark VIIM ; Maserati 3500 GT ; Daimler Regency ; Daimler One-O-Four ; Daimler Majestic ; Riley Pathfinder ; AC Ace (option occasionnelle) ; AC Aceca (option occasionnelle) | AVON | Turbospeed | 6,70-16 | ete | REP
+Austin-Healey 100 ; Austin-Healey 100/6 ; Daimler SP250 ; MGA ; MG TF ; MG Magnette ZA ; MG Magnette ZB ; Porsche 356 ; Triumph TR2 ; Triumph TR3 ; Triumph TR3A ; Triumph TR4 ; Volvo Amazon ; Morgan Plus 4 Plus ; Standard Vanguard III ; Standard Sportsman ; Standard Vanguard Luxury Six ; Simca Aronde ; Wolseley 4/44 | AVON | Turbospeed | 5,90-15 | ete | REP
+Alfa Romeo 1900 ; Alfa Romeo 2000 ; Citroën Traction Avant (à partir de 1946) ; Citroën DS (jusqu'en 1965) ; Citroën ID (jusqu'en 1965) ; Lancia Flaminia | MICHELIN | X | 165 R 400 87 S | ete | REP
+Alfa Romeo Giulia (jusqu'en 1966) ; Volkswagen Coccinelle ; Singer Gazelle | MICHELIN | X | 155 R 15 82 T | ete | REP
+Renault Juvaquatre | MICHELIN | X | 155 R 400 83 S | ete | REP
+Citroën Traction 15 Six | MICHELIN | X | 185 R 400 91 S | ete | REP
+Jaguar XK140 ; Jaguar XK150 ; Aston Martin DB2/4 ; Aston Martin DB4 ; Bristol 405 ; Bristol 406 ; Bristol 407 ; Bristol 409 ; Maserati 3500 GT | MICHELIN | X | 185 R 16 92 S | ete | REP
+AC Ace (remplacement radial) ; Sunbeam Alpine (1953, remplacement radial) ; Triumph Roadster (remplacement radial) | MICHELIN | X | 5,50 R 16 84 H | ete | REP
+Vauxhall Wyvern (1949-1951) | AVON | Tourist | 5,00/5,25-16 | ete | REP
+Vauxhall Wyvern (1950-1957) | FIRESTONE | Firestone | 5,60-15 | ete | REP
+
+Rosengart LR | MICHELIN | X | 145 R 400 79 S | ete | REP
+Peugeot 203 (jusqu'en 1954) | MICHELIN | X | 155 R 400 83 S | ete | REP
+Peugeot 203 (à partir de 1955) | MICHELIN | X | 155 R 15 82 T | ete | REP
+Simca Aronde | MICHELIN | X | 155 R 14 80 T | ete | REP
+Morris Minor Traveller | WAYMASTER | Premium | 5,00/5,20-14 | ete | REP
+Rolls-Royce Phantom (roues de 15 pouces) | AVON | Turbospeed | 8,90-15 | ete | REP
+Bentley S2 ; Bentley S3 ; Bentley Continental S | AVON | Turbospeed | 8,20-15 | ete | ORI
+Mini ; Riley Elf ; Wolseley Hornet (1961-1969) ; BMW Isetta 600 | CAMAC | BC110 | 5,20-10 | ete | REP
+Ford Escort Mk1 (tout premiers modèles) ; Hillman Imp ; Singer Chamois ; Austin 1100 ; Austin 1300 ; Vauxhall Viva HA | CAMAC | BC110 | 5,50-12 | ete | REP
+
+Porsche 356 ; Porsche 901 ; Porsche 912 ; Porsche 914 ; Porsche 914/6 | MICHELIN | XAS | 165 R 15 86 V | ete | REP
+Lotus Elite ; Porsche 356 ; Volvo P1800 (premiers modèles) ; Alfa Romeo Giulia ; Alfa Romeo Giulietta ; Porsche 914 ; Citroën DS 19 (arrière) ; Citroën ID 19 (arrière) ; MGA ; Peugeot 403 ; Peugeot 404 | MICHELIN | XAS FF | 155 R 15 82 H | ete | REP
+NSU Ro 80 ; Volvo 244 ; Peugeot 504 coupé ; Peugeot 504 cabriolet ; Peugeot 505 ; Citroën CX ; Triumph Stag ; BMW 2000 ; BMW 2500 ; BMW 3.0 CS ; Fiat 1400 ; Fiat 1900 ; Fiat 2300 ; Mercedes-Benz 230 ; Mercedes-Benz 240 ; Mercedes-Benz 250 ; Mercedes-Benz 300 D ; Datsun 240Z ; Datsun 260Z | MICHELIN | XAS | 175 R 14 88 H | ete | REP
+BMW 1800 ; BMW 2000 ; Lancia Fulvia | MICHELIN | XAS | 165 R 14 84 H | ete | REP
+Panhard 24 ; Panhard PL 17 ; Panhard Dyna ; Renault 8 ; Renault 10 ; Renault Ondine ; Renault Dauphine ; Alpine A110 | MICHELIN | XZX | 145 R 15 78 S | ete | REP
+Porsche 356 ; Porsche 912 ; Alfa Romeo Giulietta ; Daimler SP250 ; Lancia Flavia ; MGC ; Morgan 4/4 ; Morgan Plus 4 ; Reliant Sabre Six ; Reliant Scimitar GT ; Triumph TR4A ; Triumph TR5 ; Triumph TR6 ; TVR Vixen ; TVR Grantura ; Volvo Amazon ; Volvo P1800 ; Austin-Healey 100 (remplacement radial) ; Austin-Healey 100/6 (remplacement radial) ; Austin-Healey 3000 (remplacement radial) ; MGA (remplacement radial) ; MG TD (remplacement radial) ; MG TF (remplacement radial) ; Triumph TR2 (remplacement radial) ; Triumph TR3 (remplacement radial) ; Triumph TR4 (remplacement radial) ; Renault Frégate (remplacement radial) ; Peugeot 403 (remplacement radial) ; Peugeot 404 (remplacement radial) | MICHELIN | XZX | 165 R 15 86 S | ete | REP
+Porsche 911 (premiers modèles) | PIRELLI | Cinturato CA67 | 165 R 15 86 H | ete | REP
+Porsche 356 ; Volkswagen Karmann Ghia ; Peugeot 203 ; Saab 96 ; Volkswagen Coccinelle ; Volvo P1800 (premiers modèles) | PIRELLI | Cinturato CA67 | 155 R 15 82 H | ete | REP
+Lancia Fulvia ; MGB ; BMW 1500 ; BMW 1600 ; BMW 1800 ; BMW 2000 | PIRELLI | Cinturato CA67 | 165 R 14 84 H | ete | REP
+Jaguar Type E Série 1 ; Jaguar Type E Série 2 | DUNLOP | SP Sport Aquajet | 185 R 15 91 V | ete | ORI
+Jaguar Mk1 ; Jaguar Mk2 ; AC Cobra 289 ; Bristol 410 ; Bristol 411 ; Rover P4 ; Morgan Plus 8 ; TVR Tuscan ; Aston Martin DB5 ; Aston Martin DB6 ; Citroën DS 21 ; Citroën DS 23 ; BMW 2600 ; BMW 3200 ; Ferrari 250 GT | DUNLOP | SP Sport Aquajet | 185 R 15 91 V | ete | REP
+AC Cobra 289 ; Jaguar Type E Série 1 ; Jaguar Type E Série 1.5 ; Jaguar Type E Série 2 ; Morgan Plus 8 ; Bristol 410 ; Bristol 411 ; TVR Tuscan (1967-1971) ; Alvis TE21 ; Alvis TF21 ; Jaguar Mk2 ; Jensen C-V8 ; Jensen Interceptor Mk1 ; Rover P5B | AVON | Turbosteel | 185 R 15 93 V | ete | REP
+Jaguar XK120 (remplacement radial) ; Jaguar XK140 (remplacement radial) ; Jaguar XK150 (remplacement radial) ; Bristol 401 (remplacement radial) ; Bristol 403 (remplacement radial) ; Bristol 405 (remplacement radial) ; Bristol 406 (remplacement radial) ; Bristol 407 (remplacement radial) ; Bristol 408 (remplacement radial) ; Aston Martin DB2 (remplacement radial) ; Aston Martin DB2/4 (remplacement radial) ; Aston Martin DB Mk III (remplacement radial) ; Aston Martin DB4 (remplacement radial) | AVON | Turbosteel | 185 R 16 93 V | ete | REP
+Mercedes-Benz 450 SEL ; Lamborghini Countach (arrière) | MICHELIN | XWX | 215/70 R 14 92 W | ete | REP
+
+Citroën DS (après 1965) ; Citroën ID (après 1965) | MICHELIN | XAS | 180 R 15 89 H | ete | REP
+Mini 1275 ; Innocenti 90 ; Innocenti 650 ; Suzuki Alto | MICHELIN | XZX | 145/70 R 12 69 S | ete | REP
+Aston Martin V8 ; Maserati Indy 4900 | MICHELIN | XWX | 225/70 R 15 92 W | ete | REP
+Porsche 911 | MICHELIN | XWX | 185/70 R 15 89 V | ete | ORI
+Jaguar XJ6 ; Jaguar XJ-S ; Jaguar Type E Série 3 V12 ; Maserati Merak (arrière) | MICHELIN | XWX | 205/70 R 15 90 W | ete | REP
+BMW 2600 ; BMW 3200 ; Citroën DS ; Citroën ID | MICHELIN | XVS-P | 185 R 15 93 H | ete | REP
+Ford Capri ; Ford Corsair ; Lotus Elan +2 ; Vauxhall Victor ; Vauxhall Ventora | MICHELIN | XAS FF | 165 R 13 82 H | ete | REP
+Lotus Europa (avant) ; Volkswagen Golf GTI Mk1 ; Panther Lima | PIRELLI | Cinturato CN36 | 175/70 R 13 82 V | ete | REP
+Porsche 911 | PIRELLI | Cinturato CN36 | 185/70 R 15 89 W | ete | REP
+BMW série 02 ; BMW 2002 Turbo | PIRELLI | Cinturato CN36 | 185/70 R 13 86 V | ete | REP
+Saab 99 ; Saab 900 | PIRELLI | Cinturato CN36 | 175/70 R 15 86 W | ete | REP
+Jaguar XJ6 (1979-1987) ; Jaguar XJ12 (1972-1981) ; Jaguar XJ-S (1975-1981) ; Jensen Interceptor Mk3 ; Jensen SP ; Jensen FF Mk3 ; Maserati Mexico ; Maserati Merak ; Maserati Kyalami ; Triumph TR6 (taille en option) | PIRELLI | Cinturato CN12 | 205/70 R 15 90 W | ete | REP
+AC Cobra 427 (1966-1967) ; AC 428 (1965-1973) ; Aston Martin DB6 Mk2 ; Aston Martin DBS ; Bentley T1 ; Bristol 412 ; Bristol 603 ; Daimler DS420 ; Ferrari 330 ; Ferrari 365 ; Ferrari 500 Superfast ; Lamborghini 350 GT ; Lamborghini 400 GT ; Lamborghini Espada | PIRELLI | Cinturato CN72 | 205 R 15 97 V | ete | REP
+
+Alpine A310 (avant) ; Renault 5 Turbo (avant) ; Renault 5 Turbo 2 (avant) ; Alfa Romeo Alfasud Ti | MICHELIN | TRX | 190/55 R 340 81 V | ete | REP
+BMW 525 ; BMW 528 ; BMW 535 ; BMW 635 CSi ; BMW 728 ; BMW 735i ; Ferrari 208 ; Ferrari 308 ; Ferrari Mondial 3.2 (avant) | MICHELIN | TRX-B | 220/55 R 390 93 W | ete | REP
+BMW 518 ; BMW 520 ; BMW 525 ; BMW 528 ; BMW 728 ; Mercedes-Benz 200 ; Mercedes-Benz 220 ; Mercedes-Benz 240 ; Mercedes-Benz 300 | MICHELIN | TRX-B | 200/60 R 390 90 V | ete | REP
+Ferrari Mondial 3.2 (arrière) ; Ferrari Mondial 8 ; Ferrari Mondial Cabriolet | MICHELIN | TRX-B | 240/55 R 390 89 W | ete | REP
+Citroën CX ; Ford Granada ; Mercedes-Benz 200 ; Mercedes-Benz 220 ; Mercedes-Benz 240 ; Peugeot 504 coupé ; Renault 30 TX | MICHELIN | TRX-B | 190/65 R 390 89 H | ete | REP
+Mini ; Mini Cooper ; Mini Cooper S ; Mini 1275 GT (jusqu'en 1973) ; Riley Elf ; Wolseley Hornet (1961-1969) | DUNLOP | SP Sport Aquajet | 165/70 R 10 72 S | ete | REP
+Triumph TR7 ; Triumph TR8 ; Jensen-Healey ; Ford Cortina ; Lotus Eclat ; Mazda RX-7 ; BMW 1602 ; BMW 2002 ; Talbot Sunbeam Lotus ; Opel Manta B | DUNLOP | SP Sport Aquajet | 185/70 R 13 82 V | ete | REP
+Lotus Elan Sprint | DUNLOP | SP Sport Aquajet | 155 R 13 78 H | ete | REP
+Triumph TR7 ; Triumph TR8 ; Jensen-Healey ; Lotus Eclat ; Mazda RX-7 ; BMW 1602 ; BMW 2002 ; Opel Manta B | DUNLOP | Sport Classic | 185/70 R 13 86 V | ete | REP
+Porsche 911 Turbo (930) (avant) | PIRELLI | Cinturato P7 | 205/50 R 15 86 Y | ete | REP
+Porsche 911 Turbo (930) (arrière) ; Lamborghini Countach 5000 QV (avant) | PIRELLI | Cinturato P7 | 225/50 R 15 91 Y | ete | REP
+Citroën SM ; Jaguar XJ6 ; Jaguar XJ12 ; Jaguar Type E ; Maserati Merak (arrière) | PIRELLI | P5 | 205/70 R 15 96 W | ete | REP
+
+Porsche 924 ; Alfa Romeo Spider (option) ; Alfa Romeo GT Junior (option) ; Alfa Romeo Sprint (option) ; MGB (option) ; Rover P6 (option) ; Lancia Fulvia S2 (option) ; Lancia Fulvia S3 (option) ; Renault 16 (option) ; Audi 100 (option) | PIRELLI | Cinturato CN36 | 185/70 R 14 86 V | ete | REP
+Ferrari 308 GT4 ; Ferrari 308 GTB ; Ferrari 308 GTS | PIRELLI | Cinturato CN36 | 205/70 R 14 89 W | ete | REP
+Porsche 911 Carrera RS 2.7 (arrière) ; Porsche 911 Carrera 3.2 (arrière) ; Porsche 924 (option) ; Porsche 944 (option) | PIRELLI | Cinturato CN36 | 215/60 R 15 94 W | ete | REP
+Lamborghini Miura ; Jaguar XJ12 ; Jaguar XJ-S | PIRELLI | Cinturato CN12 | 215/70 R 15 98 W | ete | REP
+Lamborghini Miura SV (arrière) ; Aston Martin V8 Vantage | PIRELLI | Cinturato CN12 | 255/60 R 15 102 W | ete | ORI
+De Tomaso Pantera (arrière) | PIRELLI | Cinturato CN12 | 255/60 R 15 102 W | ete | REP
+Lamborghini Countach LP500 S (arrière) ; Lamborghini Countach 5000 QV (arrière) ; Lancia Stratos Groupe 4 (arrière) ; De Tomaso Pantera GT5 (arrière) ; De Tomaso Pantera GT5-S (arrière) | PIRELLI | Cinturato P7 | 345/35 R 15 95 Y | ete | REP
+Maserati Karif (arrière) ; TVR 390 ; TVR 400 ; TVR 420 ; De Tomaso Pantera GTS (avant) | PIRELLI | Cinturato P7 | 225/50 R 15 91 Y | ete | REP
+De Tomaso Pantera GT5 (avant) | PIRELLI | Cinturato P7 | 285/40 R 15 92 Y | ete | ORI
+Porsche 911 Turbo (1986, avant) ; Porsche 924 S (option) ; Porsche 944 (avant) ; Ferrari 328 (avant) | PIRELLI | Cinturato P7 | 205/55 R 16 91 Y | ete | REP
+Porsche 911 Turbo (930) (arrière) ; Porsche 911 Carrera 2 (arrière) ; Porsche 911 Carrera 4 (arrière) ; Porsche 968 (arrière) ; Porsche 944 (arrière) ; Porsche 928 (avant) ; Ferrari 328 (arrière) | PIRELLI | Cinturato P7 | 225/50 R 16 92 Y | ete | REP
+Porsche 911 Turbo (1986, arrière) ; Porsche 928 (arrière) | PIRELLI | Cinturato P7 | 245/45 R 16 94 Y | ete | REP
+Lamborghini Miura ; Lamborghini Jarama ; Maserati Bora ; Maserati Ghibli ; Jaguar XJ12 ; Jaguar XJ-S V12 | PIRELLI | P5 | 215/70 R 15 98 W | ete | REP
+Jaguar XJ40 (roues de 15 pouces) | PIRELLI | P5 | 225/65 R 15 99 W | ete | ORI
+BMW 730 ; BMW 733i ; Mercedes-Benz 280 ; Mercedes-Benz 300 ; Mercedes-Benz 350 ; Mercedes-Benz 450 ; Ferrari Dino 206 ; Ferrari Dino 246 ; Ferrari 308 ; Lamborghini Countach (avant) | MICHELIN | XWX | 205/70 R 14 89 W | ete | REP
+Ferrari 275 GTB/4 ; Ferrari 330 GTC ; Ferrari 330 GTS ; Maserati Indy 4200 ; Maserati Indy 4700 ; Jaguar Mk X | MICHELIN | XWX | 205 R 14 89 W | ete | REP
+Ferrari 400i ; Ferrari 512 BB ; Ferrari 412 | MICHELIN | TRX-B | 240/55 R 415 94 W | ete | REP
+
+Bristol 401 ; Bristol 403 ; Bristol 405 ; Bristol 406 ; Bristol 407 ; Bristol 408 ; Bristol 409 ; Ferrari 250 ; Maserati Mistral ; Maserati 5000 GT ; Jaguar XK120 ; Jaguar XK140 ; Jaguar XK150 ; Jaguar Mark IX | PIRELLI | Cinturato CA67 | 185 R 16 93 V | ete | REP
+Lotus Elan ; Lotus Seven ; MG Midget ; Triumph Spitfire | PIRELLI | Cinturato CA67 | 145 R 13 74 H | ete | REP
+Lancia Fulvia ; Riley 1.5 ; Morris Minor | PIRELLI | Cinturato CA67 | 145 R 14 76 H | ete | REP
+Ferrari 250 GT ; Jaguar Type E ; Aston Martin DB5 ; Aston Martin DB6 ; Jensen C-V8 ; Jensen Interceptor Mk1 ; Jensen FF ; Citroën DS | MICHELIN | XVS | 185 R 15 93 V | ete | REP
+Bentley Mulsanne ; Rolls-Royce Camargue ; Rolls-Royce Corniche ; Rolls-Royce Silver Shadow | MICHELIN | XVS | 235/70 R 15 101 H | ete | REP
+Aston Martin DB4 ; Aston Martin DB5 ; Aston Martin DB6 ; Jaguar Type E Série 1 ; Jaguar Type E Série 2 ; Rover P4 ; Wolseley 6/90 | DUNLOP | Sport Classic | 185 R 15 93 W | ete | REP
+Alfa Romeo Montreal ; BMW 3.0 CSL ; BMW série 6 ; Datsun 260Z ; Datsun 280Z ; Morgan Plus 8 | DUNLOP | Sport Classic | 195/70 R 14 91 V | ete | REP
+Citroën SM ; Daimler Double Six ; Jensen Interceptor ; Jaguar Type E Série 3 | DUNLOP | Sport Classic | 205/70 R 15 96 W | ete | REP
+Rolls-Royce Silver Shadow ; Rolls-Royce Silver Spirit ; Rolls-Royce Silver Spur ; Rolls-Royce Corniche ; Bentley T1 ; Bentley T2 ; Bentley Eight ; Bentley Mulsanne ; Bentley Mulsanne S ; Aston Martin Lagonda ; Aston Martin V8 ; Panther De Ville | AVON | Turbosteel | 235/70 R 15 101 V | ete | REP
+Rolls-Royce Silver Shadow I (option radiale) ; Aston Martin DBS (option radiale) | AVON | Textile | 205 R 15 97 V | ete | ORI
+AC Cobra 427 (1966-1967) ; AC 428 (1965-1973) ; Aston Martin DBS V8 ; Bentley T1 ; Bristol 412 ; Bristol 603 ; Daimler DS420 ; Lamborghini Espada | AVON | Textile | 205 R 15 97 V | ete | REP
+Alpine A310 (avant) ; BMW 2002 tii ; Fiat 124 Spider ; Opel Ascona ; Opel Manta | MICHELIN | XDX | 185/70 R 13 86 V | ete | REP
+Fiat 600 ; Seat 600 ; BMW 700 ; Simca 1000 ; Ford Fiesta | MICHELIN | MX | 145 R 12 72 S | ete | REP
+
+Audi Quattro | PIRELLI | P700-Z | 215/50 R 15 88 Y | ete | ORI
+Lotus Excel | PIRELLI | P700-Z | 215/50 R 15 88 Y | ete | REP
+Audi Sport Quattro | PIRELLI | P700-Z | 235/45 R 15 88 Y | ete | ORI
+BMW M3 E30 ; Ford Escort RS Cosworth | PIRELLI | P700-Z | 225/45 R 16 89 Y | ete | REP
+Alpine V6 GT (arrière) ; Alpine V6 Turbo (arrière) | MICHELIN | MXW | 255/45 R 15 93 W | ete | ORI
+Alfa Romeo 75 Twin Spark ; Alfa Romeo 75 V6 ; Alfa Romeo 75 1.8 Turbo ; Audi 80 ; Audi 90 ; Citroën BX GTI 16 S ; Fiat Croma ; Opel Ascona ; Opel Astra GSi ; Opel Calibra ; Opel Manta B ; Opel Vectra ; Peugeot 405 Mi16 | MICHELIN | MXV3-A | 195/60 R 14 86 V | ete | REP
+Renault Espace 2 ; Renault Nevada ; Toyota Picnic 2.0 | MICHELIN | MXV3-A | 195/65 R 14 89 V | ete | REP
+Porsche 911 Carrera (arrière) ; Porsche 911 SC (arrière) ; Porsche 930 (arrière) ; Porsche 911 Turbo (arrière) ; Porsche 944 S2 (arrière) ; Porsche 944 Turbo (arrière) | MICHELIN | Pilot SX MXX3 | 245/45 R 16 94 Y | ete | REP
+Jaguar XJ-S ; Jaguar XJ12 ; Lamborghini Espada ; Lamborghini Jarama S ; Maserati Ghibli ; Maserati Khamsin ; Maserati Merak ; Maserati Bora ; Panther De Ville ; Daimler Sovereign ; Daimler Double Six | DUNLOP | Sport Classic | 215/70 R 15 98 W | ete | REP
+Porsche 911 Carrera 3.2 (arrière) ; Porsche 928 | DUNLOP | Sport Classic | 215/60 R 15 94 V | ete | REP
+Ford Capri 2.8i | DUNLOP | Sport Classic | 205/60 R 13 86 V | ete | REP
+Porsche 911E (1968-1977) ; Porsche 911S (1968-1977) ; Porsche 911 Carrera RS 2.7 (avant) ; Porsche 911 Carrera 1974-1975 (avant) ; Porsche 911 Carrera 3.0 1976-1977 (avant) ; Porsche 911 SC 3.0 (avant) | DUNLOP | Sport Classic | 185/70 R 15 89 V | ete | REP
+Bitter CD ; Ferrari Dino ; Ferrari 308 ; Fiat Dino ; Opel Diplomat ; Mercedes-Benz SL R107 | DUNLOP | Sport Classic | 205/70 R 14 95 W | ete | REP
+
+Bentley Continental R ; Bentley Turbo R | AVON | Turbospeed CR27 | 255/60 R 16 103 W | ete | ORI
+Aston Martin Lagonda Série 4 ; Jaguar XJ40 V12 (option) | AVON | Turbospeed CR27 | 255/60 R 16 103 W | ete | REP
+Ferrari Testarossa (arrière, jantes 16) ; Ferrari 512 TR (arrière) ; Ferrari 288 GTO (arrière) ; Ferrari 512 M (arrière) | PIRELLI | P Zero Asimmetrico | 255/50 R 16 99 Y | ete | REP
+Ferrari Testarossa (avant, jantes 16) ; Ferrari 512 TR (avant) ; Ferrari 288 GTO (avant) ; Ferrari 512 M (avant) | PIRELLI | P Zero | 225/50 R 16 92 Y | ete | REP
+BMW 2000 C ; BMW série 5 ; Mercedes-Benz 230 ; NSU Ro 80 ; Triumph Stag ; Opel Monza | DUNLOP | Sport Classic | 175 R 14 88 H | ete | REP
+Ford Granada ; Mercedes-Benz 280 ; Mercedes-Benz 300 ; Ferrari Dino 206 ; Fiat 130 | DUNLOP | Sport Classic | 185 R 14 91 H | ete | REP
+BMW 1800 ; BMW 2000 ; Fiat Dino | DUNLOP | Sport Classic | 185/70 R 14 88 H | ete | REP
+
+Bentley Turbo R (1985-1993) ; Bentley Continental Turbo ; Rolls-Royce Silver Spur ; Rolls-Royce Corniche S | AVON | Turbospeed CR27 | 255/65 R 15 106 V | ete | REP
+Citroën CX 25 GTi Turbo | MICHELIN | TRX-B | 210/55 R 390 91 V | ete | ORI
+Peugeot 205 GTI 1.6 ; Peugeot 205 CTI 1.6 ; Peugeot 205 CTI 1.9 ; Lancia Dedra ; Lancia Delta HF 4WD ; Mazda 323 ; Mazda MX-5 ; Nissan Sunny | MICHELIN | Pilot Exalto PE2 | 185/60 R 14 82 V | ete | REP
+Ford Escort RS1600i ; Ford Escort RS Turbo ; Ford Puma ; Ford Capri 280 Brooklands ; Mazda MX-5 ; Alpine GTA V6 (avant) ; Alpine GTA V6 Turbo (avant) ; Volkswagen Golf III GTI ; Volkswagen Corrado ; Volkswagen Golf II G60 ; Volkswagen Golf GTI 16S ; Alfa Romeo 145 ; Alfa Romeo 146 ; Fiat Tipo 16V | MICHELIN | Pilot Exalto PE2 | 195/50 R 15 82 V | ete | REP
+Lotus Elise S1 ; MG F ; MG TF ; Peugeot 205 GTI 1.9 ; Peugeot 309 GTI ; Peugeot 206 GTI ; Peugeot 206 S16 ; Renault Clio RSi 16V ; Renault Clio Williams ; Renault Clio RS 172 ; Renault Clio RS 182 ; Smart Roadster ; Volkswagen Corrado G60 ; Volkswagen Golf G60 | MICHELIN | Pilot Exalto PE2 | 185/55 R 15 82 V | ete | REP
+Citroën Saxo VTS ; Citroën Saxo VTR ; Fiat Punto GT Turbo ; Ford Fiesta III RS Turbo ; Lancia Delta I HF Turbo ; Peugeot 106 S16 ; Seat Arosa ; Volkswagen Lupo GTI | MICHELIN | Pilot Exalto PE2 | 185/55 R 14 80 V | ete | REP
+Alfa Romeo Giulia ; Alfa Romeo 90 ; Volvo 240 ; Citroën CX ; Audi 100 Coupé ; Datsun Bluebird ; Datsun Silvia ; Datsun Skyline ; Datsun Laurel ; Peugeot 505 ; Porsche 924 ; Wolseley 18/22 | VREDESTEIN | Sprint Classic | 185/70 R 14 88 V | ete | REP
+Mercedes-Benz 230 SL ; Mercedes-Benz 280 SL (Pagode) ; Mercedes-Benz 280 SL R107 ; Rover P6 V8 ; Rover SD1 V8 ; Triumph Stag ; Reliant Scimitar GTE ; TVR 1600M ; TVR 2500M ; TVR 3000M ; Peugeot 604 ; Porsche 914/6 ; Renault 30 | VREDESTEIN | Sprint Classic | 185 R 14 90 H | ete | REP
+
+BMW 628 CSi ; BMW 630 CS ; BMW 633 CSi ; BMW 635 CSi ; BMW 3.0 CSL ; Mercedes-Benz 280 SL R107 ; Morgan Plus 8 ; Alfa Romeo Montreal ; Alfa Romeo GTV6 ; TVR 3000M Turbo ; TVR Taimar Turbo ; Vauxhall Royale ; Datsun 240Z (option) ; MGB GT V8 (option) ; Rover SD1 V8 (option) ; Triumph Stag (option) ; Peugeot 504 (option) | VREDESTEIN | Sprint Classic | 195/70 R 14 91 V | ete | REP
+Ferrari Dino 246 ; Ferrari 308 GT4 ; Ferrari 308 GTB ; Ferrari 308 GTS | VREDESTEIN | Sprint Classic | 205/70 R 14 95 V | ete | REP
+Datsun 240Z ; MGB GT V8 ; Rover SD1 ; Triumph Stag ; Lancia Fulvia Coupé HF ; NSU Ro 80 ; Peugeot 504 ; Peugeot 505 ; Peugeot 604 ; Renault 30 ; BMW 2000 ; BMW 2500 ; BMW 3.0 CS ; Fiat 1400 ; Fiat 1900 ; Fiat 2300 ; Mercedes-Benz 230 ; Toyota Celica ; Toyota Corona | VREDESTEIN | Sprint Classic | 175 R 14 88 H | ete | REP
+Alfa Romeo Spider ; Alfa Romeo Giulia ; Lancia Fulvia ; MGB ; Wolseley 16/60 ; Riley 4/68 ; Riley 4/72 | VREDESTEIN | Sprint Classic | 165 R 14 84 H | ete | REP
+Alfa Romeo 75 ; Alfa Romeo 145 ; Alfa Romeo 146 ; Alfa Romeo 155 ; Citroën Xantia 2.0 16V ; Citroën Xsara 16V ; Citroën ZX 16V ; Fiat Barchetta ; Fiat Coupé ; Fiat Bravo 20V ; Fiat Marea ; Ford Sierra RS Cosworth | MICHELIN | Pilot Exalto PE2 | 195/55 R 15 85 V | ete | REP
+
+Jaguar XJ6 (1979-1987) ; Jaguar XJ12 (1972-1981) ; Jaguar XJ-S (1975-1981) ; Jensen Interceptor Mk3 ; Jensen SP ; Jensen FF Mk3 ; Maserati Mexico ; Maserati Kyalami ; Triumph TR6 (option) ; Citroën SM ; Jaguar XJ6 (1968-1979, remplace ER70 VR 15) ; Jaguar Type E Série 3 (remplace ER70 VR 15) ; Panther J72 (remplace ER70 VR 15) | VREDESTEIN | Sprint Classic | 205/70 R 15 96 W | ete | REP
+Jaguar XJ-S ; Jaguar XJ12 ; Lamborghini Espada ; Lamborghini Jarama S ; Maserati Ghibli ; Maserati Khamsin ; Maserati Merak ; Maserati Bora ; Panther De Ville ; Daimler Sovereign ; Daimler Double Six | VREDESTEIN | Sprint Classic | 215/70 R 15 98 W | ete | REP
+AC Ace ; AC Aceca ; AC Greyhound ; Jensen 541 ; Jensen C-V8 ; AC Cobra 289 ; Jaguar Type E Série 1.5 ; Jaguar Type E Série 2 ; Morgan Plus 8 ; Bristol 410 ; Bristol 411 ; Jensen Interceptor Mk1 ; TVR Tuscan (première) | VREDESTEIN | Sprint Classic | 185 R 15 91 V | ete | REP
+Porsche 911E (1968-1977) ; Porsche 911S (1968-1977) ; Porsche 911 Carrera RS 2.7 (avant) ; Porsche 911 Carrera 1974-1975 (avant) ; Porsche 911 Carrera 3.0 1976-1977 (avant) ; Porsche 911 SC 3.0 (avant) ; Volvo P1800 ; Volvo P1800S ; Volvo P1800ES ; Maserati Merak (avant) ; Porsche 924 Turbo ; Porsche 912E | VREDESTEIN | Sprint Classic | 185/70 R 15 89 H | ete | REP
+Ford Capri 2.8i ; Vauxhall Chevette HS | VREDESTEIN | Sprint Classic | 205/60 R 13 86 V | ete | REP
+
+Renault 5 GT Turbo | AVON | Turbospeed CR27 | 195/55 R 13 80 V | ete | ORI
+Bentley Brooklands (1996-1998) | AVON | CR227 | 235/65 R 16 103 V | ete | ORI
+Ferrari Testarossa (1984-1986, avant) | MICHELIN | TRX GT-B | 240/45 R 415 94 W | ete | ORI
+BMW M635 CSi ; Ferrari 512 BB | MICHELIN | TRX GT-B | 240/45 R 415 94 W | ete | REP
+Peugeot 106 Rallye ; Peugeot 106 XSi ; Renault Clio RSi ; Renault Clio II 16V ; Mazda 121 ; Skoda Felicia ; Toyota Starlet ; Daihatsu Charade | MICHELIN | Pilot Exalto PE2 | 175/60 R 14 79 H | ete | REP
+
+Porsche 911 Turbo (930) (avant) | YOKOHAMA | A008P | 205/55 R 16 91 W | ete | ORI
+Porsche 911 Turbo (930) (arrière) | YOKOHAMA | A008P | 245/45 R 16 94 W | ete | ORI
+
+Porsche 911 Turbo 3.3 (1978-1985) ; Porsche 964 Carrera 2 (arrière, version étroite) ; Porsche 964 Carrera 4 (arrière, version étroite) | PIRELLI | P Zero Rosso Asimmetrico | 225/50 R 16 92 Y | ete | REP
+
+Lotus Elise Série 2 (avant) ; Lotus Exige Série 2 (avant) | YOKOHAMA | Advan Neova AD07 | 175/55 R 16 80 W | ete | ORI
+Lotus Elise Série 2 (arrière) ; Lotus Exige Série 2 (arrière) | YOKOHAMA | Advan Neova AD07 | 225/45 R 17 91 W | ete | ORI
+Honda S2000 AP1 (avant) | BRIDGESTONE | Potenza S-02 | 205/55 R 16 91 W | ete | REP
+Honda S2000 AP1 (arrière) | BRIDGESTONE | Potenza S-02 | 225/50 R 16 92 W | ete | REP
+
+Porsche Boxster 986 (arrière) | PIRELLI | P Zero Rosso Asimmetrico | 225/50 R 16 92 Y | ete | REP
 
 """
 

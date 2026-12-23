@@ -694,6 +694,7 @@ class FabricantRoulement(models.TextChoices):
 class FabricantPneus(models.TextChoices):
     CHOISIR = "CHOISIR", _("Choisir un fabricant")
     BEDFORD = "BEDFORD", _("Bedford")
+    CAMAC = "CAMAC", _("Camac")
     CONSTRUCTEUR = "CONSTRUCTEUR", _("Constructeur OEM")
 
     ACCELERA = "ACCELERA", _("Accelera")

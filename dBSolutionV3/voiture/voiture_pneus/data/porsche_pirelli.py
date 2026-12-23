@@ -174,6 +174,16 @@ Cayenne (2003–2006) | P Zero Rosso | 255/55R18 | 109Y | N0 | o
 Cayenne (2003–2010) | P Zero Rosso | 275/45R19 | 108Y | N1 | o
 Cayenne (2003–2010) | P Zero Rosso | 275/40R20 | 106Y | N1 | o
 Cayenne (2003–2010) | P Zero Rosso | 295/35R21 | 107Y | N0 | o
+911 (996) Carrera, Carrera 4, Targa (avant) | P Zero Rosso | 225/40ZR18 | 88Y | N4 | n
+Boxster (986) dès 1998, Boxster S (986) (avant) | P Zero Rosso | 225/40ZR18 | 88Y | N4 | n
+911 (996) Turbo, Turbo S (2001–2005, avant) | P Zero Rosso | 225/40ZR18 | 88Y | N4 | n
+Boxster (986) (avant) | P Zero Rosso Asimmetrico | 205/55ZR16 | 91Y | N5 | n
+911 Carrera « Turbo-Look » (1984–1989) | P Zero Rosso Asimmetrico | 205/55ZR16 | 91Y | N5 | n
+911 (964) Carrera 2 / Carrera 4 version étroite (avant) | P Zero Rosso Asimmetrico | 205/55ZR16 | 91Y | N5 | n
+911 (996) Carrera, Carrera 4, Targa (jusqu'à 2001, avant) | P Zero Trofeo R | 225/40ZR18 | 92Y | N0 | o
+Boxster (986) dès 1998, Boxster S (986) (avant) | P Zero Trofeo R | 225/40ZR18 | 92Y | N0 | o
+911 (996) Carrera, Carrera 4, Targa (jusqu'à 2001, arrière) | P Zero Trofeo R | 265/35ZR18 | 93Y | N0 | n
+Boxster (986) dès 1998, Boxster S (986) (arrière) | P Zero Trofeo R | 265/35ZR18 | 93Y | N0 | n
 356 C, 911 / 912, 914, 924, 944 | P6000 | 185/70R15 | 89W | N3 | n
 911 / 912, 914, 924, 944 | P6000 | 195/65R15 | 91W | N3 | n
 911 / 912, 914, 924, 944 | P6000 | 215/60R15 | 94W | N3 | n
