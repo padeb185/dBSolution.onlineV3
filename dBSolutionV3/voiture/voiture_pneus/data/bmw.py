@@ -14,6 +14,9 @@ Modèles : Série 1 à 7, X1 à X7, XM, électriques (i3 Berline, i4, i5, i7, iX
 (M2, M3 Berline / Touring, M4 Coupé / Cabriolet, M5 Berline, X6 M). Une ligne i3 au manufacturier « LL »
 (non identifié) n'est pas reprise.
 Les doublons de la page (même pneu, même manufacturier, autre référence EPREL) sont fusionnés.
+Générations 2020-2026 absentes de la page actuelle : listes BMW AG au même format (PDF « <code>-reifenliste.pdf »,
+bmw.rs/assets/common/topics/fascination-bmw/bmw-efficientdynamics-2020/tyre-labels/) ; section « <modèle> (<code>) » :
+Série 8 Gran Coupé (G16), Série 2 Cabriolet (F23), X5 M (F95 : code lu dans le nom du fichier, la page ne l'imprime pas).
 
 Format d'une ligne : "<jante> | <A tous / F avant / R arrière> | <dimension et indices> | <manufacturier>",
 précédée de « ## <modèle> ».
@@ -1176,6 +1179,65 @@ LISTE = """
 21|R|295/35 R 21 107 V XL M+S|Michelin
 21|F|295/35 ZR 21 107 Y XL|Michelin
 21|F|295/35 ZR 21 107 Y XL|Pirelli
+21|R|315/35 ZR 21 111 Y XL|Pirelli
+22|R|315/30 ZR 22 107 Y XL|Michelin
+22|R|315/30 ZR 22 107 Y XL|Pirelli
+## Série 8 Gran Coupé (G16)
+19|A|245/40 R 19 98 H XL M+S RSC|Pirelli
+19|F|245/40 R 19 98 Y XL RSC|Bridgestone
+19|F|245/40 R 19 98 Y XL RSC|Goodyear
+19|F|245/40 R 19 98 Y XL RSC|Michelin
+19|R|275/35 R 19 100 Y XL RSC|Bridgestone
+19|R|275/35 R 19 100 Y XL RSC|Goodyear
+19|R|275/35 R 19 100 Y XL RSC|Michelin
+19|F|245/40 R 19 98 V XL M+S RSC|Pirelli
+19|R|275/35 R 19 100 V XL M+S RSC|Pirelli
+20|F|245/35 R 20 95 Y XL HP|Bridgestone
+20|F|245/35 R 20 95 Y XL HP|Michelin
+20|R|275/30 R 20 97 Y XL HP|Bridgestone
+20|R|275/30 R 20 97 Y XL HP|Michelin
+20|F|245/35 R 20 95 Y XL RSC|Goodyear
+20|F|245/35 R 20 95 Y XL RSC|Pirelli
+20|R|275/30 R 20 97 Y XL RSC|Goodyear
+20|R|275/30 R 20 97 Y XL RSC|Pirelli
+## Série 2 Cabriolet (F23)
+16|A|205/55 R 16 91 W|Bridgestone
+16|A|205/55 R 16 91 W|Dunlop
+16|A|205/55 R 16 91 W|Michelin
+16|A|205/55 R 16 91 W RSC|Bridgestone
+16|A|205/55 R 16 91 W RSC|Goodyear
+16|A|205/55 R 16 91 W RSC|Pirelli
+16|A|205/55 R 16 91 H M+S RSC|Bridgestone
+16|A|205/55 R 16 91 H M+S RSC|Continental
+16|A|205/55 R 16 91 H M+S RSC|Goodyear
+17|A|205/50 R 17 89 Y|Bridgestone
+17|A|205/50 R 17 89 Y|Michelin
+17|A|205/50 R 17 89 W RSC|Bridgestone
+17|A|205/50 R 17 89 W RSC|Continental
+17|A|205/50 R 17 89 W RSC|Goodyear
+17|A|205/50 R 17 89 W RSC|Pirelli
+17|A|205/50 R 17 89 Y RSC|Bridgestone
+17|A|205/50 R 17 89 Y RSC|Continental
+17|A|205/50 R 17 89 Y RSC|Goodyear
+17|A|205/50 R 17 89 Y RSC|Pirelli
+17|A|205/50 R 17 89 H M+S RSC|Continental
+17|A|205/50 R 17 89 H M+S RSC|Goodyear
+17|A|225/45 R 17 91 W RSC|Bridgestone
+17|A|225/45 R 17 91 W RSC|Continental
+17|A|225/45 R 17 91 W RSC|Dunlop
+17|F|225/45 R 17 91 W RSC|Bridgestone
+17|F|225/45 R 17 91 W RSC|Dunlop
+17|R|245/40 R 17 91 W RSC|Bridgestone
+17|R|245/40 R 17 91 W RSC|Dunlop
+18|F|225/40 ZR 18 88 Y|Michelin
+18|R|245/35 ZR 18 92 Y XL|Michelin
+18|F|225/40 R 18 92 Y XL RSC|Bridgestone
+18|R|245/35 R 18 92 Y XL RSC|Bridgestone
+## X5 M (F95)
+21|F|295/35 R 21 107 V XL M+S|Michelin
+21|R|295/35 R 21 107 V XL M+S|Michelin
+21|F|295/35 ZR 21 107 Y XL|Pirelli
+21|F|295/35 ZR 21 107 Y XL|Michelin
 21|R|315/35 ZR 21 111 Y XL|Pirelli
 22|R|315/30 ZR 22 107 Y XL|Michelin
 22|R|315/30 ZR 22 107 Y XL|Pirelli

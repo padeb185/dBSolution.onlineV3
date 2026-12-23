@@ -1,0 +1,294 @@
+# -*- coding: utf-8 -*-
+"""
+Pneus de monte d'origine, second passage (toutes marques) : communiqués récents des manufacturiers japonais
+(Yokohama, Toyo, Dunlop/Sumitomo) citant manufacturier, gamme et dimension avec indices, absents des autres fichiers.
+Sources consultées en décembre 2026 :
+- Mazda CX-5 (2026) : Yokohama Advan V61 225/65R17 102V (Japon, Europe) et Geolandar X-CV 225/65R17 102H
+  (Amérique du Nord) (communiqué Yokohama, Rubber World) ; Toyo Open Country H/T 225/55R19 99V (Amérique du Nord,
+  communiqué Toyo, Tire Review).
+- Nissan Fairlady Z restylée (Japon, août 2026) : Yokohama Advan Sport V107 245/45R18 100W (Tire Review).
+- Toyota Wildlander (GAC Toyota, Chine, novembre 2025) : Yokohama Advan V61 235/60R18 103H (AutoTechInsight).
+- Toyota bZ (Amérique du Nord, MY2026) : Yokohama Geolandar X-CV 235/50R20 100V (communiqué Yokohama).
+- BMW iX3 (2026) : Yokohama Advan Sport V107 255/40R21 102Y avant, 275/40R21 107Y arrière (communiqué Yokohama).
+- Toyota GR Yaris (Moyen-Orient, décembre 2025) : Yokohama Advan Sport ZPS 225/40RF18 88Y (communiqué Yokohama).
+- Subaru Trailseeker : Yokohama Advan V61 235/60R18 103H (Japon, Europe), Geolandar X-CV 235/50R20 100V
+  (Amérique du Nord) (Tyre Trends).
+- Toyota Sienta (2022) : Dunlop Enasave EC300+ 185/65R15 88S (communiqué Sumitomo Rubber, MarkLines).
+- Lexus RX (4e génération, 2015) : Dunlop SP Sport Maxx 050 235/65R18 106V et 235/55R20 102V (communiqué Sumitomo
+  Rubber, AutoTechInsight).
+- Porsche Panamera (972, 2026) : Hankook Ventus S1 evo Z 275/35 ZR21 (103Y) XL avant et 325/30 ZR21 (108Y) XL
+  arrière, marquage ND0 (communiqué Hankook, The Tire Lab).
+- BMW i3 (NA0, 2026) : Continental EcoContact 7, SportContact 7, ProContact GX (États-Unis) et WinterContact 8 S
+  (recommandé par BMW pour l'hiver), dix dimensions marquées * (communiqué Continental, 09/12/2026).
+- McLaren : catalogue Pirelli Royaume-Uni par dimension filtré « mclaren » (pirelli.com/tyres/en-gb/car/catalogue/size/…),
+  pneus marqués MC / MC1 avec indices. Pirelli n'indique pas le modèle : il est déduit de la dimension de monte d'origine
+  (245/35R19 + 305/30R20 : 720S, 765LT, 750S ; 225/35R20 + 295/30R21 : GT ; 225/35R19 + 285/35R20 : 570S, 600LT ;
+  305/30ZR20 99Y MC1 non XL : 12C / 650S). 235/35ZR19 MC1 et 295/35ZR20 MC-C : déjà dans marques_diverses.py.
+- Maserati : même catalogue filtré « maserati », pneus marqués MGT / MGT1 / MGT2 ; modèles déduits de la dimension
+  (245/40R20 + 285/35R20 : Ghibli, Quattroporte ; 265/40R21 + 295/35R21 : Levante) ; 245/35ZR20 MGT sans modèle
+  identifiable. Rien de marqué Maserati en 305/30R20 (MC20).
+- Jaguar, Alfa Romeo, Land Rover : même catalogue filtré par marque, marquages J / JRS, AR, LR ; modèles déduits de
+  la dimension (255/35R20 + 295/30R20 : F-Type ; 255/45R20 + 285/40R20 : Stelvio ; 285/40R23, 275/45R21, 275/40R22,
+  285/45R22 : Range Rover, Range Rover Sport, Discovery). Pirelli liste deux Scorpion Verde All Season LR identiques
+  en 275/45R21 (variantes non distinguées) : saisis une fois par indice.
+- Tesla, Volvo, Lotus, Ford : même catalogue filtré par marque, marquages T0, VOL, LTS, FR ; modèles déduits de la
+  dimension (265/35R22 + 285/35R22 : Model X ; 275/35R22, 275/40R21 : XC90 ; 255/40R21 : XC60 ; 275/40R22 +
+  315/35R22 : Eletre). Les autres Pirelli T0 / T1 / T2 (Model S, Y) sont déjà dans tesla.py (liste Tesla, sans
+  marquage) ; FR 305/30ZR20 et 315/30ZR20 sans modèle Ford identifiable.
+- Hyundai N, Lucid, Polestar, Alpina : même catalogue (marquages HN, LM2, POL, ALP ; le code ALPINA est utilisé ici pour
+  ne pas confondre avec ALP d'Alpine dans marques_a.py). 245/35R21 + 265/35R21 LM2 : Lucid Air ; 275/35R21 HN :
+  IONIQ 5 N (le P Zero est déjà dans marques_diverses.py, 235/35R19 HN dans pirelli.py).
+- Hankook (catalogue produits Amérique du Nord 2025, tableau « OE Supply » + tableaux de dimensions de chaque gamme,
+  qui donnent l'indice et le véhicule d'origine) : Tesla Model Y 2023-2024 iON evo AS SUV 255/35R21 98W XL /
+  275/35R21 103W XL ; Tesla Model 3 2021- Ventus S1 AS 235/45R18 98V XL ; Porsche Cayenne 2023- Winter i*cept evo3 X
+  255/55R20 110V XL (indice du tableau de la gamme ; le 295/45R20 arrière n'y figure pas).
+- Falken (Data Book Falken Amérique du Nord 2023, section « Original Equipment » : dimension, indice, véhicule) :
+  Sincera SN250A A/S (VW Jetta, Golf Alltrack, Passat, Nissan Altima, Rogue Sport, Mitsubishi Eclipse Cross) ; Porsche
+  Macan 2019 : la ligne porte « Ziex ZE914A Ecorun / Azenis FK510A SUV », saisie en Azenis FK510A SUV (gamme que Falken
+  donne comme monte d'origine du Macan). Non repris : lignes dont la gamme est ambiguë dans la mise en page (Wildpeak
+  H/T ou Ziex pour Nissan Rogue, Mazda 6, Subaru Ascent / Crosstrek / Forester ; Ziex ZE001 / CT50 pour VW Tiguan et
+  Audi Q3 ; Jeep Renegade / Compass, Chrysler Pacifica, Mazda CX-9, RAM 1500, Mercedes Classe G, Toyota RAV4 TRD sans
+  gamme) et pneus LT à double indice (Wildpeak M/T et A/T3W des Jeep Wrangler / Gladiator Rubicon).
+- Maserati Quattroporte (2004-2013) et GranTurismo / GranCabrio (2007-) : brochure d'homologation Maserati Suisse /
+  Pirelli (2019, maserati.com), gamme été ; indices imprimés entre parenthèses (saisis ZR), pneus sans marquage dans la
+  brochure. Non repris : 295/30R20 arrière (se confondrait avec le P Zero J Jaguar), P Zero Corsa 255/35 et 295/35R20
+  (renvoi *A incertain).
+- BMW Série 3 E90/E91/E92/E93 : « Reifenübersicht » BMW AG, Sommerbereifung, Stand 06/13 (myair-bdr.bmwgroup.com,
+  e9xso.pdf) : dimension, indices et fabrications homologuées (étoile). Run Flat (RFT, SSR, ZP, DSST, RSC) noté
+  « Run Flat » + R-F ; la liste ne donne pas la position avant / arrière. Pneus standard 205/55 R 16 : E90 / E91 seulement.
+Non repris faute d'indices : autres montes Hankook du catalogue 2025 (Porsche Boxster, Cayenne, Macan, Taycan, Panamera
+19 et 20" : gammes absentes des tableaux de dimensions ; Tesla Model 3 Kinergy GT 235/45R18 : 94V ou 94H selon la ligne) ; Hankook Ventus evo SUV des VW Tiguan / Tayron ; Nexen Kia Seltos, Sorento Hybrid 2027,
+Hyundai Grandeur.
+Non repris faute de dimension publiée : Honda Super-ONE (Advan Fleva V701), Subaru Uncharted (Dunlop SP Sport Maxx 060
+et e. Sport Maxx), Toyota Hilux Travo (Grandtrek A/T31, dimension tronquée), Lexus LX (Grandtrek H/T31), Toyota Crown
+(SP Sport Maxx 055), Nissan Serena e-POWER (Enasave EC350+), Subaru Outback 2025 (Grandtrek PT20).
+
+Format : "<modèle> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
+"""
+from ._monte_origine import construire
+
+HOMOLOGATIONS = {"": "Monte d'origine", "ND0": "Monte d'origine Porsche ND0", "*": "* (BMW)", "MC": "MC (McLaren)", "MC1": "MC1 (McLaren)", "MGT": "MGT (Maserati)",
+                 "MGT1": "MGT1 (Maserati)", "MGT2": "MGT2 (Maserati)",
+                 "J": "J (Jaguar)", "JRS": "JRS (Jaguar)", "AR": "AR (Alfa Romeo)", "LR": "LR (Land Rover)",
+                 "T0": "T0 (Tesla)", "VOL": "VOL (Volvo)", "LTS": "LTS (Lotus)", "FR": "FR (Ford)",
+                 "HN": "HN (Hyundai N)", "LM2": "LM2 (Lucid)", "POL": "POL (Polestar)", "ALPINA": "ALP (Alpina)"}
+
+LISTE = """
+Mazda CX-5 (2026-, Japon et Europe) | YOKOHAMA | Advan V61 | 225/65 R 17 102 V | ete |
+Mazda CX-5 (2026-, Amérique du Nord) | YOKOHAMA | Geolandar X-CV | 225/65 R 17 102 H | ete |
+Mazda CX-5 (2026-, Amérique du Nord) | TOYO | Open Country H/T | 225/55 R 19 99 V | ete |
+Nissan Fairlady Z (restylée 2026, Japon) | YOKOHAMA | Advan Sport V107 | 245/45 R 18 100 W XL | ete |
+Toyota Wildlander (Chine, 2025-) | YOKOHAMA | Advan V61 | 235/60 R 18 103 H | ete |
+Toyota bZ (2026, Amérique du Nord) | YOKOHAMA | Geolandar X-CV | 235/50 R 20 100 V | ete |
+BMW iX3 (2026-, avant) | YOKOHAMA | Advan Sport V107 | 255/40 R 21 102 Y XL | ete |
+BMW iX3 (2026-, arrière) | YOKOHAMA | Advan Sport V107 | 275/40 R 21 107 Y XL | ete |
+Toyota GR Yaris (Moyen-Orient, 2025-) | YOKOHAMA | Advan Sport ZPS | 225/40 R 18 88 Y RF | ete |
+Subaru Trailseeker (Japon et Europe) | YOKOHAMA | Advan V61 | 235/60 R 18 103 H | ete |
+Subaru Trailseeker (Amérique du Nord) | YOKOHAMA | Geolandar X-CV | 235/50 R 20 100 V | ete |
+Toyota Sienta (2022-) | DUNLOP | Enasave EC300+ | 185/65 R 15 88 S | ete |
+Lexus RX (4e gén., 2015-) | DUNLOP | SP Sport Maxx 050 | 235/65 R 18 106 V | ete |
+Lexus RX (4e gén., 2015-) | DUNLOP | SP Sport Maxx 050 | 235/55 R 20 102 V | ete |
+Porsche Panamera (972, 2026, avant, jantes 21") | HANKOOK | Ventus S1 evo Z | 275/35 ZR 21 103 Y XL | ete | ND0
+Porsche Panamera (972, 2026, arrière, jantes 21") | HANKOOK | Ventus S1 evo Z | 325/30 ZR 21 108 Y XL | ete | ND0
+McLaren 720S / 765LT / 750S (avant, pneu marqué MC) | PIRELLI | P Zero (PZ4) | 245/35 ZR 19 93 Y XL | ete | MC
+McLaren 720S / 765LT / 750S (avant, pneu marqué MC) | PIRELLI | P Zero Corsa (PZC4) | 245/35 ZR 19 93 Y XL | ete | MC
+McLaren 720S / 765LT / 750S (avant, pneu marqué MC) | PIRELLI | Winter Sottozero Serie II | 245/35 R 19 93 W XL | hiver | MC
+McLaren 720S / 765LT / 750S (arrière, pneu marqué MC) | PIRELLI | P Zero (PZ4) | 305/30 ZR 20 103 Y XL | ete | MC
+McLaren 720S / 765LT / 750S (arrière, pneu marqué MC) | PIRELLI | P Zero Corsa (PZC4) | 305/30 ZR 20 103 Y XL | ete | MC
+McLaren 720S / 765LT / 750S (arrière, pneu marqué MC) | PIRELLI | Winter Sottozero Serie II | 305/30 R 20 103 W XL | hiver | MC
+McLaren 12C / 650S (arrière, pneu marqué MC1) | PIRELLI | P Zero | 305/30 ZR 20 99 Y | ete | MC1
+McLaren GT / GTS (avant, pneu marqué MC) | PIRELLI | P Zero (PZ4) | 225/35 ZR 20 90 Y XL | ete | MC
+McLaren GT / GTS (avant, pneu marqué MC) | PIRELLI | P Zero Winter | 225/35 R 20 90 W XL | hiver | MC
+McLaren GT / GTS (arrière, pneu marqué MC) | PIRELLI | P Zero (PZ4) | 295/30 ZR 21 102 Y XL | ete | MC
+McLaren GT / GTS (arrière, pneu marqué MC) | PIRELLI | P Zero Winter | 295/30 R 21 102 W XL | hiver | MC
+McLaren 570S / 600LT (avant, pneu marqué MC) | PIRELLI | P Zero Corsa (PZC4) | 225/35 ZR 19 88 Y XL | ete | MC
+McLaren 570S / 600LT (arrière, pneu marqué MC) | PIRELLI | P Zero Corsa (PZC4) | 285/35 ZR 20 104 Y XL | ete | MC
+Maserati (pneu marqué MGT, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 20 95 Y XL | ete | MGT
+Maserati Ghibli / Quattroporte (avant, jantes 20") | PIRELLI | P Zero (PZ4) | 245/40 ZR 20 99 Y XL | ete | MGT
+Maserati Ghibli / Quattroporte (avant, jantes 20") | PIRELLI | Winter Sottozero 3 | 245/40 R 20 99 W XL | hiver | MGT
+Maserati Ghibli / Quattroporte (arrière, jantes 20") | PIRELLI | P Zero (PZ4) | 285/35 ZR 20 104 Y XL | ete | MGT
+Maserati Ghibli / Quattroporte (arrière, jantes 20") | PIRELLI | P Zero (PZ4) | 285/35 ZR 20 100 Y | ete | MGT
+Maserati Ghibli / Quattroporte (arrière, jantes 20") | PIRELLI | Winter Sottozero 3 | 285/35 R 20 100 W | hiver | MGT
+Maserati Levante (avant, jantes 21") | PIRELLI | P Zero (PZ4) | 265/40 ZR 21 105 Y XL | ete | MGT1
+Maserati Levante (avant, jantes 21") | PIRELLI | Scorpion Verde All Season | 265/40 R 21 105 W XL | 4saisons | MGT
+Maserati Levante (avant, jantes 21") | PIRELLI | Scorpion Winter | 265/40 R 21 105 V XL | hiver | MGT
+Maserati Levante (arrière, jantes 21") | PIRELLI | P Zero (PZ4) | 295/35 ZR 21 107 Y XL | ete | MGT1
+Maserati Levante (arrière, jantes 21") | PIRELLI | P Zero (PZ4) | 295/35 R 21 107 W XL | ete | MGT
+Maserati Levante (arrière, jantes 21") | PIRELLI | P Zero (PZ4) | 295/35 R 21 107 W XL | ete | MGT2
+Maserati Levante (arrière, jantes 21") | PIRELLI | Scorpion Verde All Season | 295/35 R 21 107 W XL | 4saisons | MGT
+Maserati Levante (arrière, jantes 21") | PIRELLI | Scorpion Winter | 295/35 R 21 107 V XL | hiver | MGT
+Jaguar F-Type (avant, jantes 20") | PIRELLI | P Zero (PZ4) | 255/35 R 20 97 Y XL | ete | J
+Jaguar F-Type (avant, jantes 20") | PIRELLI | P Zero | 255/35 ZR 20 97 Y XL | ete | J
+Jaguar F-Type (avant, jantes 20", pneu marqué JRS) | PIRELLI | P Zero | 255/35 ZR 20 97 Y XL | ete | JRS
+Jaguar F-Type (avant, jantes 20") | PIRELLI | Winter Sottozero 3 | 255/35 R 20 97 W XL | hiver | J
+Jaguar F-Type (arrière, jantes 20") | PIRELLI | P Zero | 295/30 ZR 20 101 Y XL | ete | J
+Jaguar F-Type (arrière, jantes 20") | PIRELLI | Winter Sottozero 3 | 295/30 R 20 101 W XL | hiver | J
+Alfa Romeo Stelvio (avant, jantes 20") | PIRELLI | P Zero (PZ4) | 255/45 R 20 101 Y | ete | AR
+Alfa Romeo Stelvio (avant, jantes 20") | PIRELLI | Scorpion Zero All Season | 255/45 R 20 105 Y XL | 4saisons | AR
+Alfa Romeo Stelvio (avant, jantes 20") | PIRELLI | Scorpion Winter | 255/45 R 20 101 W | hiver | AR
+Alfa Romeo Stelvio (arrière, jantes 20") | PIRELLI | P Zero (PZ4) | 285/40 R 20 104 Y | ete | AR
+Alfa Romeo Stelvio (arrière, jantes 20") | PIRELLI | Scorpion Zero All Season | 285/40 R 20 108 Y XL | 4saisons | AR
+Alfa Romeo Stelvio (arrière, jantes 20") | PIRELLI | Scorpion Winter | 285/40 R 20 104 W | hiver | AR
+Range Rover / Range Rover Sport (jantes 23") | PIRELLI | Scorpion MS | 285/40 R 23 115 Y XL | 4saisons | LR
+Range Rover / Range Rover Sport (jantes 23") | PIRELLI | Scorpion Zero All Season | 285/40 R 23 111 Y XL | 4saisons | LR
+Range Rover / Range Rover Sport (jantes 23") | PIRELLI | Scorpion Winter 2 | 285/40 R 23 115 V XL | hiver | LR
+Range Rover / Discovery (jantes 21") | PIRELLI | Scorpion Zero All Season | 275/45 R 21 110 W XL | 4saisons | LR
+Range Rover / Discovery (jantes 21") | PIRELLI | Scorpion Zero All Season | 275/45 R 21 110 Y XL | 4saisons | LR
+Range Rover / Discovery (jantes 21") | PIRELLI | Scorpion Verde All Season | 275/45 R 21 110 W XL | 4saisons | LR
+Range Rover / Discovery (jantes 21") | PIRELLI | Scorpion Verde All Season | 275/45 R 21 110 Y XL | 4saisons | LR
+Range Rover Sport (L494, jantes 22") | PIRELLI | P Zero | 275/40 R 22 108 Y XL | ete | LR
+Range Rover Sport (L494, jantes 22") | PIRELLI | Scorpion Zero All Season | 275/40 R 22 108 Y XL | 4saisons | LR
+Range Rover Sport (L494, jantes 22") | PIRELLI | Scorpion Verde All Season | 275/40 R 22 108 Y XL | 4saisons | LR
+Range Rover (jantes 22") | PIRELLI | P Zero (PZ4) | 285/45 R 22 114 Y XL | ete | LR
+Range Rover (jantes 22") | PIRELLI | Scorpion Zero All Season | 285/45 R 22 114 Y XL | 4saisons | LR
+Range Rover (jantes 22") | PIRELLI | Scorpion Winter | 285/45 R 22 114 V XL | hiver | LR
+Tesla Model X (avant, jantes 22") | PIRELLI | Scorpion Zero All Season | 265/35 R 22 102 Y XL | 4saisons | T0
+Tesla Model X (arrière, jantes 22") | PIRELLI | Scorpion Zero All Season | 285/35 R 22 106 Y XL | 4saisons | T0
+Volvo XC90 (jantes 22") | PIRELLI | P Zero (PZ4) | 275/35 R 22 104 W XL | ete | VOL
+Volvo XC90 (jantes 22") | PIRELLI | Scorpion Verde | 275/35 R 22 104 W XL | ete | VOL
+Volvo XC90 (jantes 21") | PIRELLI | Scorpion Verde All Season | 275/40 R 21 107 V XL | 4saisons | VOL
+Volvo XC90 (jantes 21") | PIRELLI | Cinturato All Season SF2 | 275/40 R 21 107 V XL | 4saisons | VOL
+Volvo XC60 (jantes 21") | PIRELLI | P Zero (PZ4) | 255/40 R 21 102 V XL | ete | VOL
+Lotus Eletre (avant, jantes 22") | PIRELLI | P Zero (PZ4) | 275/40 R 22 107 Y XL | ete | LTS
+Lotus Eletre (avant, jantes 22") | PIRELLI | P Zero E | 275/40 R 22 107 Y XL | ete | LTS
+Lotus Eletre (avant, jantes 22") | PIRELLI | P Zero Corsa (PZC4) | 275/40 R 22 107 Y XL | ete | LTS
+Lotus Eletre (avant, jantes 22") | PIRELLI | Scorpion Winter | 275/40 R 22 107 V XL | hiver | LTS
+Lotus Eletre (arrière, jantes 22") | PIRELLI | P Zero (PZ4) | 315/35 R 22 111 Y XL | ete | LTS
+Lotus Eletre (arrière, jantes 22") | PIRELLI | P Zero E | 315/35 R 22 111 Y XL | ete | LTS
+Lotus Eletre (arrière, jantes 22") | PIRELLI | P Zero Corsa (PZC4) | 315/35 R 22 111 Y XL | ete | LTS
+Lotus Eletre (arrière, jantes 22") | PIRELLI | Scorpion Winter | 315/35 R 22 111 V XL | hiver | LTS
+Ford (avant, pneu marqué FR, modèle non précisé par Pirelli) | PIRELLI | P Zero R | 305/30 ZR 20 103 Y XL | ete | FR
+Ford (arrière, pneu marqué FR, modèle non précisé par Pirelli) | PIRELLI | P Zero R | 315/30 ZR 20 104 Y XL | ete | FR
+Hyundai IONIQ 5 N | PIRELLI | P Zero Corsa (PZC4) | 275/35 ZR 21 103 Y XL | ete | HN
+Hyundai IONIQ 5 N | PIRELLI | Winter Sottozero 3 | 275/35 R 21 103 V XL | hiver | HN
+Lucid Air (avant, jantes 21") | PIRELLI | P Zero (PZ4) | 245/35 R 21 99 Y XL | ete | LM2
+Lucid Air (arrière, jantes 21") | PIRELLI | P Zero (PZ4) | 265/35 R 21 103 Y XL | ete | LM2
+Polestar (pneu marqué POL, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 21 99 Y XL | ete | POL
+Volvo (pneu marqué VOL, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 R 21 96 Y XL | ete | VOL
+Maserati (pneu marqué MGT, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 21 96 Y XL | ete | MGT
+Maserati (pneu marqué MGT, modèle non précisé par Pirelli) | PIRELLI | Winter Sottozero 3 | 245/35 R 21 96 W XL | hiver | MGT
+BMW Alpina (pneu marqué ALP, modèle non précisé par Pirelli) | PIRELLI | P Zero (PZ4) | 245/35 ZR 21 96 Y XL | ete | ALPINA
+Tesla Model Y (2023-2024, avant, jantes 21") | HANKOOK | iON evo AS SUV | 255/35 R 21 98 W XL | 4saisons |
+Tesla Model Y (2023-2024, arrière, jantes 21") | HANKOOK | iON evo AS SUV | 275/35 R 21 103 W XL | 4saisons |
+Tesla Model 3 (2021-, jantes 18") | HANKOOK | Ventus S1 AS | 235/45 R 18 98 V XL | 4saisons |
+Porsche Cayenne (2023-, jantes 20", avant) | HANKOOK | Winter i*cept evo3 X | 255/55 R 20 110 V XL | hiver |
+Volkswagen Jetta (2019-) | FALKEN | Sincera SN250A A/S | 205/60 R 16 92 H | 4saisons |
+Volkswagen Jetta (2019-) | FALKEN | Sincera SN250A A/S | 205/55 R 17 91 H | 4saisons |
+Volkswagen Golf Alltrack (2017-) | FALKEN | Sincera SN250A A/S | 205/55 R 17 95 H XL | 4saisons |
+Nissan Altima (2019-) | FALKEN | Sincera SN250A A/S | 215/60 R 16 95 H | 4saisons |
+Mitsubishi Eclipse Cross (2018-) | FALKEN | Sincera SN250A A/S | 215/70 R 16 99 H | 4saisons |
+Nissan Rogue Sport (2017-) | FALKEN | Sincera SN250A A/S | 215/60 R 17 96 H | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 215/60 R 16 95 T | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 215/55 R 17 94 H | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 235/45 R 18 94 H | 4saisons |
+Volkswagen Passat (2019-) | FALKEN | Sincera SN250A A/S | 235/40 R 19 92 H | 4saisons |
+Porsche Macan (2019-, avant, Amérique du Nord) | FALKEN | Azenis FK510A SUV | 235/60 R 18 103 W | ete |
+Porsche Macan (2019-, arrière, Amérique du Nord) | FALKEN | Azenis FK510A SUV | 255/55 R 18 105 W | ete |
+BMW i3 (NA0, 2026-) | CONTINENTAL | EcoContact 7 | 245/45 R 19 102 W XL | ete | *
+BMW i3 (NA0, 2026-, arrière en monte décalée) | CONTINENTAL | EcoContact 7 | 255/45 R 19 104 W XL | ete | *
+BMW i3 (NA0, 2026-) | CONTINENTAL | EcoContact 7 | 245/45 R 19 102 Y XL | ete | *
+BMW i3 (NA0, 2026-, avant) | CONTINENTAL | SportContact 7 | 245/40 R 20 99 Y XL | ete | *
+BMW i3 (NA0, 2026-, arrière) | CONTINENTAL | SportContact 7 | 265/40 R 20 104 Y XL | ete | *
+BMW i3 (NA0, 2026-, États-Unis) | CONTINENTAL | ProContact GX | 245/45 R 19 102 H XL | 4saisons | *
+BMW i3 (NA0, 2026-, États-Unis) | CONTINENTAL | ProContact GX | 245/40 R 20 99 H XL | 4saisons | *
+BMW i3 (NA0, 2026-) | CONTINENTAL | WinterContact 8 S | 245/45 R 19 102 H XL | hiver | *
+BMW i3 (NA0, 2026-, arrière en monte décalée) | CONTINENTAL | WinterContact 8 S | 255/45 R 19 104 H XL | hiver | *
+BMW i3 (NA0, 2026-) | CONTINENTAL | WinterContact 8 S | 245/40 R 20 99 H XL | hiver | *
+Maserati Quattroporte (2004–2013, avant, jantes 18") | PIRELLI | P Zero Rosso Direzionale | 245/45 ZR 18 100 Y XL | ete |
+Maserati Quattroporte (2004–2013, arrière, jantes 18") | PIRELLI | P Zero Rosso | 285/40 ZR 18 101 Y | ete |
+Maserati Quattroporte (2004–2013, avant, jantes 19") | PIRELLI | P Zero Rosso Direzionale | 245/40 ZR 19 98 Y XL | ete |
+Maserati Quattroporte (2004–2013, arrière, jantes 19") | PIRELLI | P Zero Rosso | 285/35 ZR 19 99 Y | ete |
+Maserati Quattroporte (2004–2013, avant, jantes 20") | PIRELLI | P Zero | 245/35 ZR 20 95 Y XL | ete |
+Maserati Quattroporte (2004–2013, arrière, jantes 20") | PIRELLI | P Zero | 285/30 ZR 20 99 Y XL | ete |
+Maserati GranTurismo / GranCabrio (2007–, avant, jantes 19") | PIRELLI | P Zero | 245/40 ZR 19 94 Y | ete |
+Maserati GranTurismo / GranCabrio (2007–, arrière, jantes 19") | PIRELLI | P Zero | 285/40 ZR 19 103 Y | ete |
+Maserati GranTurismo / GranCabrio (2007–, avant, jantes 20") | PIRELLI | P Zero | 245/35 ZR 20 95 Y XL | ete |
+Maserati GranTurismo / GranCabrio (2007–, arrière, jantes 20") | PIRELLI | P Zero | 285/35 ZR 20 100 Y | ete |
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Turanza ER300 Run Flat | 205/55 R 16 91 H R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiPremiumContact Run Flat | 205/55 R 16 91 H R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiPremiumContact 2 Run Flat | 205/55 R 16 91 H R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Primacy Run Flat | 205/55 R 16 91 H R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Primacy HP Run Flat | 205/55 R 16 91 H R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Turanza ER300 I Run Flat | 205/55 R 16 91 H R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Turanza ER300 Run Flat | 205/55 R 16 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiPremiumContact Run Flat | 205/55 R 16 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiPremiumContact 2 Run Flat | 205/55 R 16 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Primacy Run Flat | 205/55 R 16 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Primacy HP Run Flat | 205/55 R 16 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Turanza ER300 I Run Flat | 205/55 R 16 91 V R-F | ete | *
+BMW Série 3 (E90/E91) | BRIDGESTONE | Turanza ER300 | 205/55 R 16 91 V | ete | *
+BMW Série 3 (E90/E91) | CONTINENTAL | ContiPremiumContact 2 | 205/55 R 16 91 V | ete | *
+BMW Série 3 (E90/E91) | MICHELIN | Energy Saver | 205/55 R 16 91 V | ete | *
+BMW Série 3 (E90/E91) | PIRELLI | Cinturato P7 | 205/55 R 16 91 V | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Turanza ER300 Run Flat | 205/55 R 16 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiPremiumContact Run Flat | 205/55 R 16 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiPremiumContact 2 Run Flat | 205/55 R 16 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Primacy Run Flat | 205/55 R 16 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Primacy HP Run Flat | 205/55 R 16 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Turanza ER300 I Run Flat | 205/55 R 16 91 W R-F | ete | *
+BMW Série 3 (E90/E91) | BRIDGESTONE | Turanza ER300 | 205/55 R 16 91 W | ete | *
+BMW Série 3 (E90/E91) | MICHELIN | Energy Saver | 205/55 R 16 91 W | ete | *
+BMW Série 3 (E90/E91) | PIRELLI | Cinturato P7 | 205/55 R 16 91 W | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050 Run Flat | 225/50 R 16 92 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050 I Run Flat | 225/50 R 16 92 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Cinturato P7 | 225/50 R 16 92 V | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050 I Run Flat | 225/50 R 16 92 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Cinturato P7 | 225/50 R 16 92 W | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A II Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Eufori@ Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 2 Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Ecopia Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 3 E Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | DUNLOP | SP Sport 01A Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Cinturato P7 Run Flat | 225/45 R 17 91 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A II Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Eufori@ Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 2 Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Ecopia Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 3 E Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | DUNLOP | SP Sport 01A Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Cinturato P7 Run Flat | 225/45 R 17 91 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A II Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Eufori@ Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Ecopia Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 3 E Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | DUNLOP | SP Sport 01A Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Cinturato P7 Run Flat | 225/45 R 17 91 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A II Run Flat | 255/40 R 17 94 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 255/40 R 17 94 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Eufori@ Run Flat | 255/40 R 17 94 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 255/40 R 17 94 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 2 Run Flat | 255/40 R 17 94 V R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A II Run Flat | 255/40 R 17 94 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 255/40 R 17 94 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | Eufori@ Run Flat | 255/40 R 17 94 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 255/40 R 17 94 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | CONTINENTAL | ContiSportContact 2 Run Flat | 255/40 R 17 94 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Run Flat | 225/40 R 18 88 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 225/40 R 18 88 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Sport PS2 Run Flat | 225/40 R 18 88 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 225/40 R 18 88 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Sport PS2 Run Flat | 225/40 R 18 88 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Run Flat | 255/35 R 18 90 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 255/35 R 18 90 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Sport PS2 Run Flat | 255/35 R 18 90 W R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A I Run Flat | 255/35 R 18 90 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | MICHELIN | Pilot Sport PS2 Run Flat | 255/35 R 18 90 Y R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Run Flat | 225/35 R 19 88 Y XL R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 225/35 R 19 88 Y XL R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | BRIDGESTONE | Potenza RE050A Run Flat | 255/30 R 19 91 Y XL R-F | ete | *
+BMW Série 3 (E90/E91/E92/E93) | PIRELLI | P Zero Run Flat | 255/30 R 19 91 Y XL R-F | ete | *
+"""
+
+
+def pneus_marques_complements():
+    res = construire(LISTE, HOMOLOGATIONS)
+    for d in res:  # marquage réel sur le flanc : ALP (code interne ALPINA, distinct d'Alpine)
+        d["marquages"] = " ".join("ALP" if m == "ALPINA" else m for m in d["marquages"].split())
+    return res

@@ -18,6 +18,12 @@ Sources consultées en décembre 2026 :
   supplément ; Michelin Pilot Sport 4 S 215/40 ZR18 (89Y) XL (fiche EPREL 1850113), Hankook Ventus S1 evo3 K127
   215/40 R18 89Y XL (catalogue Hankook, réf. 1035240). Les Michelin Pilot Sport Cup 2 annoncés à la présentation de
   juin 2025 ne sont pas repris : les communiqués de commercialisation citent le Pilot Sport 4S.
+- Peugeot 308 GTi 270 by Peugeot Sport (2015) : communiqué Stellantis Media « 308 GTi by PEUGEOT SPORT, the ultimate
+  hot hatch » : jantes 19" Carbone et Michelin Pilot Super Sport 235/35 R19 ; indices 91Y d'après le catalogue
+  Michelin par véhicule (michelin.com.au, 308 GTi 235/35R19 91Y, dimension XL). Consulté le 23/12/2026.
+- Peugeot 208 GTi 30th (2014) : communiqué Stellantis Media « 208 GTi 30th anniversary special edition » : Michelin
+  Pilot Super Sport 205/40 ZR 18 ; indices 86Y XL d'après le catalogue Michelin par véhicule (michelin.co.uk,
+  208 GTi 1.6 THP 208, 205/40 R 18 86Y). Consulté le 23/12/2026.
 Les autres Peugeot ne sont pas repris tant qu'une source ne nomme pas le pneu d'origine.
 
 Format d'une ligne : "<modèle> | <manufacturier> | <gamme> | <dimension et indices> | <saison>"
@@ -35,6 +41,8 @@ Peugeot 3008 / E-3008 (2024) | MICHELIN | CrossClimate 2 SUV | 235/55 R 19 105 V
 Peugeot 508 / 508 SW PSE | MICHELIN | Pilot Sport 4 S | 245/35 ZR 20 95 Y XL | ete
 Peugeot E-208 GTi (2026) | MICHELIN | Pilot Sport 4 S | 215/40 ZR 18 89 Y XL | ete
 Peugeot E-208 GTi (2026, option) | HANKOOK | Ventus S1 evo3 | 215/40 R 18 89 Y XL | ete
+Peugeot 308 GTi 270 by Peugeot Sport (2015-2020) | MICHELIN | Pilot Super Sport | 235/35 ZR 19 91 Y XL | ete
+Peugeot 208 GTi 30th (2014) | MICHELIN | Pilot Super Sport | 205/40 ZR 18 86 Y XL | ete
 """
 
 

@@ -55,6 +55,8 @@ Carrera GT | Pilot Sport Cup 2 | 335/30ZR20 | 108Y | N0 | o
 718 Boxster / Cayman (982, 981) | Pilot Sport 4S | 235/35ZR20 | 92Y | N0 | o
 718 Boxster T / Cayman T | Pilot Sport 4S | 265/35ZR20 | 99Y | N0 | o
 718 Boxster S / Cayman S | Pilot Sport 4S | 245/35ZR20 | 95Y | N0 | o
+718 Boxster GTS, GTS 4.0, T, 25 ans / Cayman GTS, GTS 4.0, T (982, dès 2017, avant) | Pilot Sport 4S | 235/35ZR20 | 92Y | N0 | o
+718 Boxster GTS, GTS 4.0, T, 25 ans / Cayman GTS, GTS 4.0, T (982, dès 2017, arrière) | Pilot Sport 4S | 265/35ZR20 | 99Y | N0 | o
 718 Boxster S / Cayman S | Pilot Sport 4S | 295/30ZR20 | 101Y | N0 | o
 911 (997) Carrera, S, 4S, Turbo ; Boxster (981) | Pilot Sport PS2 | 235/40ZR18 | 95Y | N4 | o
 911 (997) Carrera ; Boxster (981) | Pilot Sport PS2 | 265/40ZR18 | 101Y | N4 | o

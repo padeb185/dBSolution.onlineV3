@@ -271,6 +271,8 @@ Sources consultées en décembre 2026 :
   Pirelli P Zero Rosso Asimmetrico 225/50 R 16 (N5). Fin de l'enchaînement par décennie.
 - Années 2000-2010, lot 1 (Discount Tire, Tyrepower, bulletin Lotus, Tiresize, 23/12/2026) : Yokohama Advan
   Neova AD07 (Lotus Elise / Exige Série 2), Bridgestone Potenza S-02 205/55 et 225/50 R 16 (Honda S2000 AP1).
+- Années 2000-2010, Ferrari (Pirelli Collezione et catalogue Pirelli par dimension, 23/12/2026) : P Zero Rosso
+  295/35 R 18 (550 et 575M Maranello, arrière).
 Les données anciennes sont indicatives : à vérifier sur la plaque ou la notice du véhicule.
 
 Format : "<véhicules> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
@@ -1108,6 +1110,8 @@ Honda S2000 AP1 (avant) | BRIDGESTONE | Potenza S-02 | 205/55 R 16 91 W | ete | 
 Honda S2000 AP1 (arrière) | BRIDGESTONE | Potenza S-02 | 225/50 R 16 92 W | ete | REP
 
 Porsche Boxster 986 (arrière) | PIRELLI | P Zero Rosso Asimmetrico | 225/50 R 16 92 Y | ete | REP
+
+Ferrari 550 Maranello (arrière) ; Ferrari 575M Maranello (arrière) | PIRELLI | P Zero Rosso | 295/35 R 18 99 Y | ete | REP
 
 """
 

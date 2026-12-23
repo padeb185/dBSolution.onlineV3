@@ -62,6 +62,8 @@ LIGNES = """
 * | P Zero (PZ4) | 295/35ZR20 | 105Y | NA2 | o
 * | P Zero | 305/30ZR20 | 103Y | N0 | o
 * | P Zero | 305/30ZR20 | 103Y | N1 | o
+911 Carrera, Carrera S (991, 2012–2016, avant) | P Zero | 245/35ZR20 | 91Y | N0 | n
+911 Carrera, Carrera S (991, 2012–2016, arrière) | P Zero | 305/30ZR20 | 103Y | N0 | o
 * | P Zero (PZ4) | 235/35ZR20 | 88Y | N1 | n
 * | P Zero (PZ4) | 265/35ZR20 | 95Y | N1 | n
 911 (992) GT3 RS | P Zero Corsa (PZC4) | 275/35ZR20 | 102Y | N0 | o

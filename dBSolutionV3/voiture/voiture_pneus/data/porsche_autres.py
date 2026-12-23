@@ -32,6 +32,8 @@ Cayman, Cayman S, Cayman R (987, dès 2009, avant) | GOODYEAR | Eagle F1 Asymmet
 911 (997) Carrera (arrière) ; Boxster (987) (arrière) ; Cayman (987) (arrière) | BRIDGESTONE | Potenza RE050A | 265/40ZR18 | 101Y | N1 | o
 Boxster (987) (arrière) ; Cayman (987) (arrière) | BRIDGESTONE | Potenza RE050A | 265/35ZR19 | 94Y | N1 | n
 911 (997) Carrera 4, Targa 4 (avant) | YOKOHAMA | Advan Sport V103S | 235/40ZR18 | 91Y | N1 | n
+Taycan (dès 2020, avant) | HANKOOK | Ventus S1 evo 3 ev | 225/55R19 | 103Y | NF0 | o
+Taycan (dès 2020, arrière) | HANKOOK | Ventus S1 evo 3 ev | 275/45R19 | 108Y | NF0 | o
 """
 
 
