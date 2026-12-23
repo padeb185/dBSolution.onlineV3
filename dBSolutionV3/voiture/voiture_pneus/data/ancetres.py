@@ -5,6 +5,7 @@ pas écrire (voir voiture_pneus/dimension.py) :
   - radial sans série : « 125 R 15 », « 5,50 R 16 » (hauteur vide) ;
   - jante métrique : « 125 R 400 », « 165 R 400 » (jante en mm) ; TRX « 190/65 R 390 » ;
   - diagonal : « 6.00-16 », « 5,50-18 », « 130/140-40 » (hauteur et indices vides : tables de charge).
+  - à talons (beaded edge / clincher) : « 895 x 135 », « 30 x 3 1/2 » (diamètre extérieur x section).
 
 Sources consultées en décembre 2026 :
 - Pirelli Collezione (gamme Pirelli des pneus d'époque, véhicules 1930-2000) : brochure « Pirelli Tyre Range for
@@ -31,6 +32,16 @@ Sources consultées en décembre 2026 :
   GTA pour le MXW, BMW 635 CSi pour le TRX GT-B, Jaguar XK 150 pour le Pilote X) : applications indiquées par Michelin,
   pas forcément une monte d'usine. Non repris faute d'indices publiés : Pilot SX MXX3 205/55 ZR 16 et 245/45 ZR 16
   (Porsche 964, 993, 930), Pilot Sport 275/35 ZR 18, 345/35 ZR 18 et 235/45 ZR 17.
+- Véhicules d'avant 1915 à pneus à talons (CODE « REP ») : la dimension est celle d'époque, le pneu cité est une
+  reproduction conseillée aujourd'hui par un spécialiste, pas la marque montée à l'époque. Longstone Tyres (pages
+  Ford Model T, Rolls-Royce Silver Ghost, 26 - 3, Bugatti Type 13 ; consultées le 23/12/2026) : Model T 30 x 3 avant et
+  30 x 3 1/2 arrière (Wards Riverside), Silver Ghost 895 x 135 (Ensign Chevron Cord), De Dion-Bouton Vis-à-vis 26 x 3
+  (Ensign), Bugatti Brescia Type 13 / 23 de 1920-1926 710 x 90 (Ensign Chevron Cord). Coker Tire (fiches produit relayées
+  par JEGS et SHDP) : Firestone Non Skid 28 x 3 pour Buick 1904, Cadillac 1903-1906, Ford 1904 ; Excelsior 28 x 3 pour
+  Cadillac Model A 1904 et Model K 1906, Ford Model AC et Model C 1904 ; Firestone Non Skid 34 x 4 pour Buick 1908-1918 et
+  Cadillac 1908-1911 (applications données par marque et année, pas par modèle : à vérifier).
+  Même source : Excelsior 28 x 3 aussi pour Oldsmobile Model 6C 1904 et Model B 1905-1906 ; Firestone Clincher
+  Smooth 30 x 3 pour Ford Model T 1909-1925.
 Les données anciennes sont indicatives : à vérifier sur la plaque ou la notice du véhicule.
 
 Format : "<véhicules> | <manufacturier> | <gamme> | <dimension et indices> | <saison> | <code>"
@@ -41,6 +52,7 @@ HOMOLOGATIONS = {
     "ORI": "Monte d'origine (véhicule d'époque)",
     "PC": "Pirelli Collezione (application d'époque)",
     "MC": "Michelin Classic (catalogue)",
+    "REP": "Dimension d'époque, pneu de reproduction conseillé (spécialiste)",
 }
 
 LISTE = """
@@ -201,12 +213,24 @@ Jaguar XK 150 | MICHELIN | Pilote X | 6,00 R 16 88 W | ete | MC
  | MICHELIN | Pilot Exalto PE2 | 195/50 R 15 82 V DT | ete | MC
  | MICHELIN | Pilot Exalto PE2 | 195/55 R 15 85 V DT | ete | MC
 
+Ford Model T (1908-1927) (avant) | WARDS_RIVERSIDE | Clincher | 30 x 3 | ete | REP
+Ford Model T (1908-1927) (arrière) | WARDS_RIVERSIDE | Clincher | 30 x 3 1/2 | ete | REP
+Rolls-Royce Silver Ghost | ENSIGN | Chevron Cord | 895 x 135 | ete | REP
+Bugatti Type 13 Brescia (1920-1926) ; Bugatti Type 23 (1920-1926) | ENSIGN | Chevron Cord | 710 x 90 | ete | REP
+De Dion-Bouton Vis-à-vis | ENSIGN | Beaded Edge | 26 x 3 | ete | REP
+Buick (1904) ; Cadillac (1903-1906) ; Ford (1904) | FIRESTONE | Non Skid | 28 x 3 | ete | REP
+Cadillac Model A (1904) ; Cadillac Model K (1906) ; Ford Model AC (1904) ; Ford Model C (1904) ; Oldsmobile Model 6C (1904) ; Oldsmobile Model B (1905-1906) | EXCELSIOR | Beaded Edge | 28 x 3 | ete | REP
+Ford Model T (1909-1925) | FIRESTONE | Clincher Smooth | 30 x 3 | ete | REP
+Buick (1908-1918) ; Cadillac (1908-1911) | FIRESTONE | Non Skid | 34 x 4 | ete | REP
+
 """
 
 # 185/70 R 15 89 W N5 | 215/50 ZR 15 88 Y AO | 190/65 R 390 89 H (TRX, jante en mm)
 RE_SERIE = re.compile(r"^(\d{3})/(\d{2})\s*(Z?)R\s*(\d{2,3})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
 # 125 R 15 68 S | 165 R 400 87 S | 5,50 R 16 84 H (radial sans série)
 RE_SANS_SERIE = re.compile(r"^(\d{3}|\d[.,]\d\d)\s*R\s*(\d{2,3})\s+(\d{2,3})\s*([A-Z])\b\s*(.*)$")
+# 895 x 135 | 30 x 3 1/2 (à talons : diamètre extérieur x section ; largeur = section, jante = diamètre extérieur)
+RE_TALON = re.compile(r"^(\d{2,3})\s*[x×]\s*(\d{1,3}(?:\s\d/\d)?)\s*(.*)$")
 # 6.00-16 | 4,75/5,25-18 | 12-45 (diagonal, tables de charge)
 RE_DIAGONAL = re.compile(r"^([\d.,/]+)-(\d{2,3})\s*(.*)$")
 
@@ -223,6 +247,11 @@ def analyser_ancien(dimension):
         l, j, charge, vitesse, reste = m.groups()
         return {"pneus_largeur": l.replace(",", "."), "pneus_hauteur": "", "pneus_jante": j, "indice_charge": charge,
                 "indice_vitesse": vitesse, "marquages": " ".join(reste.split())}
+    m = RE_TALON.match(texte)
+    if m:
+        diametre, section, reste = m.groups()
+        return {"pneus_largeur": section, "pneus_hauteur": "", "pneus_jante": diametre, "indice_charge": "",
+                "indice_vitesse": "", "marquages": " ".join(["DIAGONAL", "TALONS"] + reste.split())}
     m = RE_DIAGONAL.match(texte)
     if m:
         l, j, reste = m.groups()
