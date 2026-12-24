@@ -10,6 +10,8 @@
     {% trans "Statistiques des recharges électriques par véhicule" %}
 </h1>
 
+{% url "recharge:export_csv" as export_url %}{% include "fuel/partials/export_csv.html" with export_vehicule=exemplaire.pk %}
+
 
 <!-- 🚗 Info sur l'exemplaire -->
 <div class="bg-gray-100 p-4 rounded mb-6 flex items-center gap-4">
@@ -231,7 +233,7 @@
     <div class="bg-green-100 p-2 rounded w-48">
         <div class="text-xs text-gray-500">{% trans "Globale (kWh/100 km)" %}</div>
         <div class="text-lg font-bold">{{ global.conso_moyenne|floatformat:"2g" }}</div>
-        {% if methode_conso %}<div class="text-xs text-green-800 mt-1">{% blocktrans count n=recharges_100 %}Recharge à 100 % en recharge à 100 % ({{ n }} recharge à 100 %){% plural %}Recharge à 100 % en recharge à 100 % ({{ n }} recharges à 100 %){% endblocktrans %}</div>{% endif %}
+        {% if methode_conso %}<div class="text-xs text-green-800 mt-1">{% trans "Dernière recharge non comptée ; kWh restants pris en compte quand la capacité de la batterie est connue" %}</div>{% endif %}
     </div>
     <!-- Depuis l'achat -->
     {% if conso_achat %}

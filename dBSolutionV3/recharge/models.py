@@ -239,12 +239,29 @@ class Electricite(models.Model):
         blank=True
     )
 
+    @property
+    def capacite_batterie_kwh(self):
+        """Capacité de la batterie (kWh) : celle saisie à la recharge, sinon celle du modèle ; None si inconnue."""
+        if self.taille_batterie and self.taille_batterie > 0:
+            return self.taille_batterie
+        modele = getattr(self.voiture_exemplaire, "voiture_modele", None) if self.voiture_exemplaire_id else None
+        cap = getattr(modele, "capacite_batterie", None)
+        return cap if cap and cap > 0 else None
+
+    @property
+    def kwh_restants(self):
+        """kWh qui restaient avant la recharge (niveau saisi, ou batterie − kWh si recharge à 100 %) ; None si inconnu."""
+        from core.plein_a_plein import restant_avant
+        return restant_avant(self.kW, self.recharge_complete, self.niveau_restant, self.capacite_batterie_kwh)
+
     @classmethod
     def releves_consommation(cls, qs):
         """Recharges au format de core.plein_a_plein (ordre chronologique) : complète = recharge à 100 %."""
-        return [{"km": e.kilometrage_electricite, "quantite": e.kW, "complet": e.recharge_complete,
+        qs = qs.select_related("voiture_exemplaire__voiture_modele").order_by("date", "kilometrage_electricite")
+        return [{"ref": e.pk, "km": e.kilometrage_electricite, "quantite": e.kW, "complet": e.recharge_complete,
+                 "niveau": e.niveau_restant, "capacite": e.capacite_batterie_kwh,
                  "cout": e.prix_recharge, "date": e.date_recharge or e.date}
-                for e in qs.order_by("date", "kilometrage_electricite")]
+                for e in qs]
 
     class Meta:
         verbose_name = _("Electricite")

@@ -430,12 +430,29 @@ class Fuel(models.Model):
         return qs.aggregate(total=Sum('montant_tva'))['total'] or Decimal('0.00')
 
 
+    @staticmethod
+    def capacite_reservoir(exemplaire):
+        """Taille du réservoir du modèle (litres), ou None."""
+        modele = getattr(exemplaire, "voiture_modele", None) if exemplaire else None
+        taille = getattr(modele, "taille_reservoir", None)
+        return taille if taille and taille > 0 else None
+
+    @property
+    def litres_restants(self):
+        """Litres qui restaient avant le plein (niveau saisi, ou réservoir − litres si plein complet) ; None si inconnu."""
+        from core.plein_a_plein import restant_avant
+        return restant_avant(self.litres, self.plein_complet, self.niveau_restant,
+                             self.capacite_reservoir(self.voiture_exemplaire))
+
     @classmethod
     def releves_consommation(cls, qs):
         """Pleins au format de core.plein_a_plein (ordre chronologique)."""
-        return [{"km": f.kilometrage_fuel, "quantite": f.litres, "complet": f.plein_complet,
-                 "cout": f.prix_refuelling, "date": f.date}
-                for f in qs.order_by("date", "kilometrage_fuel")]
+        qs = qs.select_related("voiture_exemplaire__voiture_modele").order_by("date", "kilometrage_fuel")
+        return [{"ref": f.pk, "km": f.kilometrage_fuel, "quantite": f.litres, "complet": f.plein_complet,
+                 "niveau": f.niveau_restant, "capacite": cls.capacite_reservoir(f.voiture_exemplaire),
+                 "cout": f.prix_refuelling,
+                 "date": timezone.localtime(f.date) if f.date and timezone.is_aware(f.date) else f.date}
+                for f in qs]
 
     @classmethod
     def _consommation(cls, qs):
@@ -444,17 +461,27 @@ class Fuel(models.Model):
         return conso.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP) if conso else Decimal('0.0')
 
     @classmethod
+    def _consommation_periode(cls, exemplaire, debut=None, fin=None):
+        from core.plein_a_plein import bilan_periode, troncons
+        tr, _methode = troncons(cls.releves_consommation(cls.objects.filter(voiture_exemplaire=exemplaire)))
+        return bilan_periode(tr, debut, fin)["conso"].quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+    @classmethod
     def consommation_moyenne_all(cls, exemplaire):
-        """L/100 km de plein complet à plein complet (sinon de plein à plein)."""
+        """L/100 km ; le dernier plein n'est pas compté (core.plein_a_plein)."""
         return cls._consommation(cls.objects.filter(voiture_exemplaire=exemplaire))
 
     @classmethod
     def consommation_moyenne_mois(cls, vehicule, year, month):
-        return cls._consommation(cls.objects.filter(voiture_exemplaire=vehicule, date__year=year, date__month=month))
+        import calendar
+        from datetime import date
+        return cls._consommation_periode(vehicule, date(year, month, 1),
+                                         date(year, month, calendar.monthrange(year, month)[1]))
 
     @classmethod
     def consommation_moyenne_an(cls, vehicule, year):
-        return cls._consommation(cls.objects.filter(voiture_exemplaire=vehicule, date__year=year))
+        from datetime import date
+        return cls._consommation_periode(vehicule, date(year, 1, 1), date(year, 12, 31))
 
 # ======================================================================
 # CARTES CARBURANT / RECHARGE (TotalEnergies, Shell, DKV, Q8, Ionity…)

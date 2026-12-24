@@ -12,6 +12,7 @@ from utilisateurs.views_connexion import verifier_identifiants
 from utilisateurs import views_mot_de_passe as mdp
 from licence.views import webhook as licence_webhook
 from core.views_simulateur_achat import simulateur_achat, simulateur_achat_modeles
+from investissements import views_commandes
 
 
 # Handler 404 personnalisé
@@ -308,6 +309,15 @@ urlpatterns += i18n_patterns(
     # Simulateur d'achat d'un véhicule (espace Direction)
     path('simulateur-achat/', simulateur_achat, name='simulateur_achat'),
     path('simulateur-achat/modeles/', simulateur_achat_modeles, name='simulateur_achat_modeles'),
+    # Commandes de véhicules neufs (espace Direction) : simulation → commande passée → véhicule livré
+    path('commandes-vehicules/', views_commandes.commandes_liste, name='commandes_vehicules'),
+    path('commandes-vehicules/nouvelle/', views_commandes.commande_creer, name='commande_vehicule_creer'),
+    path('commandes-vehicules/<int:pk>/', views_commandes.commande_detail, name='commande_vehicule_detail'),
+    path('commandes-vehicules/<int:pk>/modifier/', views_commandes.commande_modifier, name='commande_vehicule_modifier'),
+    path('commandes-vehicules/<int:pk>/passer/', views_commandes.commande_passer, name='commande_vehicule_passer'),
+    path('commandes-vehicules/<int:pk>/livrer/', views_commandes.commande_livrer, name='commande_vehicule_livrer'),
+    path('commandes-vehicules/<int:pk>/annuler/', views_commandes.commande_annuler, name='commande_vehicule_annuler'),
+    path('commandes-vehicules/<int:pk>/supprimer/', views_commandes.commande_supprimer, name='commande_vehicule_supprimer'),
 
     path("remplacement_moteur/",include(("maintenance.autres_interventions.moteur.remplacement_moteur.urls", "remplacement_moteur"), namespace="remplacement_moteur")),
 

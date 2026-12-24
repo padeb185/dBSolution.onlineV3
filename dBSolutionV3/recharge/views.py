@@ -1,5 +1,5 @@
 from django.core.exceptions import ValidationError
-from core.plein_a_plein import troncons
+from core.plein_a_plein import bilan, bilan_mois, troncons
 from django.db import transaction
 
 from django.http import JsonResponse
@@ -1073,6 +1073,30 @@ class ElectriciteStatView(TemplateView):
         context["par_an"] = par_an
 
         # ==========================================================
+        # RÈGLE « DERNIÈRE RECHARGE NON COMPTÉE » (core.plein_a_plein)
+        # Chaque recharge est consommée jusqu'à la suivante ; niveaux restants pris en compte s'ils sont connus.
+        # ==========================================================
+        _troncons_voiture = {}
+        for _vid in (electricites.exclude(voiture_exemplaire_id__isnull=True)
+                     .values_list("voiture_exemplaire_id", flat=True).distinct()):
+            _troncons_voiture[_vid] = troncons(
+                Electricite.releves_consommation(electricites.filter(voiture_exemplaire_id=_vid)))[0]
+        _troncons_flotte = [t for _liste in _troncons_voiture.values() for t in _liste]
+        _bilan = bilan(_troncons_flotte)
+        context["global"]["conso_moyenne"] = context["conso_moyenne"] = _bilan["conso"]
+        context["global"]["cout_km"] = _bilan["cout_km"]
+        context["vehicules_100"] = sum(1 for _liste in _troncons_voiture.values() if _liste)
+        for _v in par_voiture:
+            _b = bilan(_troncons_voiture.get(_v["voiture_exemplaire__id"], []))
+            _v["conso_moyenne"], _v["cout_km"] = _b["conso"], _b["cout_km"]
+        for _l in par_mois:
+            _b = bilan_mois(_troncons_flotte, _l["mois"].year, _l["mois"].month)
+            _l["conso_moyenne"], _l["cout_km"] = _b["conso"], _b["cout_km"]
+        for _l in par_an:
+            _b = bilan_mois(_troncons_flotte, _l["an"].year)
+            _l["conso_moyenne"], _l["cout_km"] = _b["conso"], _b["cout_km"]
+
+        # ==========================================================
         # DONNÉES DES GRAPHIQUES (Chart.js)
         # ==========================================================
         context["graphiques"] = {
@@ -1473,6 +1497,21 @@ class ElectriciteExemplaireStatView(
                     ),
                 }
             )
+
+        # ==========================================================
+        # RÈGLE « DERNIÈRE RECHARGE NON COMPTÉE » (core.plein_a_plein)
+        # ==========================================================
+        _troncons, methode_conso = troncons(Electricite.releves_consommation(recharges))
+        _bilan = bilan(_troncons)
+        context["methode_conso"] = methode_conso
+        context["global"]["conso_moyenne"], context["global"]["cout_km"] = _bilan["conso"], _bilan["cout_km"]
+        for _l in context["par_mois"]:
+            _b = bilan_mois(_troncons, _l["mois"].year, _l["mois"].month)
+            _l["conso_moyenne"], _l["cout_km"] = _b["conso"], _b["cout_km"]
+        for _l in context["par_an"]:
+            _b = bilan_mois(_troncons, _l["an"].year)
+            _l["conso_moyenne"], _l["cout_km"] = _b["conso"], _b["cout_km"]
+            _l["km_parcourus"] = _b["km"] if _b["km"] > 0 else None
 
         # ==========================================================
         # DONNÉES DES GRAPHIQUES (Chart.js)

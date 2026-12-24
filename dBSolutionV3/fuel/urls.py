@@ -3,6 +3,7 @@ from . import views
 from . import views_totaux
 from . import views_cartes
 from . import views_lecture
+from . import views_export
 from .views import ajouter_fuel_all, fuel_delete,  modifier_fuel, FuelStatView, FuelExemplaireStatView, FuelListView
 
 app_name = "fuel"
@@ -40,6 +41,9 @@ urlpatterns = [
     path("cartes/<int:pk>/utiliser/", views_cartes.carte_utiliser, name="carte_utiliser"),
     path("cartes/<int:pk>/", views_cartes.carte_detail, name="carte_detail"),
     path("cartes/<int:pk>/modifier/", views_cartes.carte_modifier, name="carte_modifier"),
+
+    # Export CSV des pleins (un véhicule ou tous ; mois, trimestre, année ou tout)
+    path("export.csv", views_export.export_carburant_csv, name="export_csv"),
 
     path("totaux/", views_totaux.energie_totaux, name="energie_totaux"),
     path("totaux/pdf/", views_totaux.energie_totaux_pdf, name="energie_totaux_pdf"),

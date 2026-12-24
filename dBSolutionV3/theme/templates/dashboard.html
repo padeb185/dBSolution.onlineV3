@@ -1152,6 +1152,16 @@
         <img src="{% static 'icons/simulateur_achat.svg' %}" alt="{% trans "Simulateur d'achat" %}" class="w-[60px] h-[60px]">
     </a>
 
+    <!-- Commandes de véhicules neufs : simulation (modèle, variante, moteur, boîte, couleur, options), commande passée, livraison, acompte -->
+    <a href="{% url 'commandes_vehicules' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Commandes de véhicules" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Simuler une commande (variante, moteur, boîte, couleur, options) puis la concrétiser : date, livraison, acompte, prix total" %}</p>
+        </div>
+        <img src="{% static 'icons/commande_vehicule.svg' %}" alt="{% trans "Commandes de véhicules" %}" class="w-[60px] h-[60px]">
+    </a>
+
     {% if modules.vtc %}
     <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
     <a href="{% url 'vtc:accueil' %}"

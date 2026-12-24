@@ -27,6 +27,7 @@ from django.db.models import Avg, Count, Max, Min, Sum, Q
 from django.db.models.functions import ExtractYear, TruncMonth
 from django.views.generic import TemplateView
 from .models import AdBlue
+from core.plein_a_plein import bilan, bilan_mois, troncons
 
 
 
@@ -955,59 +956,21 @@ class AdBlueStatView(LoginRequiredMixin, TemplateView):
             .distinct()
         )
 
+        # Règle « dernier plein non compté » (core.plein_a_plein) : chaque plein est consommé jusqu'au suivant
         for vehicule_id in vehicule_ids:
-            adblues_vehicule = (
-                adblues
-                .filter(
-                    voiture_exemplaire_id=vehicule_id,
-                )
-                .order_by(
-                    "date",
-                    "kilometrage_adblue",
-                )
-            )
-
-            ancien_km = None
-
-            for adblue in adblues_vehicule:
-                if adblue.kilometrage_adblue is None:
-                    continue
-
-                km_actuel = Decimal(
-                    str(adblue.kilometrage_adblue)
-                )
-
-                litres = Decimal(
-                    str(adblue.litres or 0)
-                )
-
-                if ancien_km is not None:
-                    km_parcourus = (
-                        km_actuel - ancien_km
-                    )
-
-                    if km_parcourus > 0:
-                        total_litres_consommation += litres
-                        total_km += km_parcourus
-
-                        if adblue.date:
-                            mois = adblue.date.replace(
-                                day=1,
-                                hour=0,
-                                minute=0,
-                                second=0,
-                                microsecond=0,
-                            )
-
-                            annee = adblue.date.year
-
-                            stats_mois[mois]["litres"] += litres
-                            stats_mois[mois]["km"] += km_parcourus
-
-                            stats_an[annee]["litres"] += litres
-                            stats_an[annee]["km"] += km_parcourus
-
-                ancien_km = km_actuel
+            troncons_vehicule, _methode = troncons(
+                AdBlue.releves_consommation(adblues.filter(voiture_exemplaire_id=vehicule_id)))
+            for troncon in troncons_vehicule:
+                litres, km_parcourus = troncon["quantite"], troncon["km"]
+                total_litres_consommation += litres
+                total_km += km_parcourus
+                date_fin = troncon["date"]
+                if date_fin:
+                    mois = date_fin.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+                    stats_mois[mois]["litres"] += litres
+                    stats_mois[mois]["km"] += km_parcourus
+                    stats_an[date_fin.year]["litres"] += litres
+                    stats_an[date_fin.year]["km"] += km_parcourus
 
         context["conso_moyenne"] = (
             total_litres_consommation
@@ -1134,6 +1097,11 @@ class AdBlueExemplaireStatView(LoginRequiredMixin, TemplateView):
             if km_total > 0
             else Decimal("0.0")
         )
+
+        # Règle « dernier plein non compté » (core.plein_a_plein)
+        troncons_vehicule, _methode = troncons(AdBlue.releves_consommation(adblues))
+        _bilan = bilan(troncons_vehicule)
+        conso_moyenne, cout_km = _bilan["conso"], _bilan["cout_km"]
 
         context["global"] = {
             "total_pleins": adblues.count(),
@@ -1283,6 +1251,9 @@ class AdBlueExemplaireStatView(LoginRequiredMixin, TemplateView):
                 else Decimal("0.0")
             )
 
+            _bilan = bilan_mois(troncons_vehicule, mois.year, mois.month)
+            consommation_mois, cout_km_mois = _bilan["conso"], _bilan["cout_km"]
+
             par_mois.append(
                 {
                     "mois": mois,
@@ -1367,6 +1338,8 @@ class AdBlueExemplaireStatView(LoginRequiredMixin, TemplateView):
                 if total_km_annee > 0
                 else Decimal("0.0")
             )
+
+            consommation_annee = bilan_mois(troncons_vehicule, annee.year)["conso"]
 
             par_an.append(
                 {

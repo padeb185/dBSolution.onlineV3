@@ -26,7 +26,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Avg, Count, Max, Min, Sum, Q
 from django.db.models.functions import ExtractYear, TruncMonth
 from django.views.generic import TemplateView
-from core.plein_a_plein import troncons
+from core.plein_a_plein import bilan, bilan_mois, troncons
 from .models import Fuel
 
 
@@ -1145,6 +1145,9 @@ class FuelExemplaireStatView(LoginRequiredMixin, TemplateView):
             else Decimal("0.0")
         )
 
+        # Coût au kilomètre : le dernier plein, pas encore consommé, n'est pas compté (core.plein_a_plein)
+        cout_km = bilan(troncons_vehicule)["cout_km"]
+
         context["global"] = {
             "total_pleins": fuels.count(),
             "total_litres": agregats_globaux["total_litres"]
@@ -1327,6 +1330,10 @@ class FuelExemplaireStatView(LoginRequiredMixin, TemplateView):
                 else Decimal("0.0")
             )
 
+            # Règle « dernier plein non compté » : tronçons clôturés dans le mois (core.plein_a_plein)
+            _bilan = bilan_mois(troncons_vehicule, mois.year, mois.month)
+            consommation_mois, cout_km_mois = _bilan["conso"], _bilan["cout_km"]
+
             par_mois.append(
                 {
                     "mois": mois,
@@ -1436,6 +1443,9 @@ class FuelExemplaireStatView(LoginRequiredMixin, TemplateView):
                 if km_annee > 0
                 else Decimal("0.0")
             )
+
+            _bilan = bilan_mois(troncons_vehicule, annee.year)
+            consommation_annee, cout_km_annee = _bilan["conso"], _bilan["cout_km"]
 
             par_an.append(
                 {

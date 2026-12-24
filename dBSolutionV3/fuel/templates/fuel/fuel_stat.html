@@ -9,6 +9,8 @@
              alt="{% trans 'Carburant' %}">
     {% trans "Statistiques carburant" %}
 </h1>
+
+{% url "fuel:export_csv" as export_url %}{% include "fuel/partials/export_csv.html" %}
 <!-- 📊 Global + TVA sur une seule ligne -->
 <div class="flex flex-wrap justify-start gap-4 mb-8 text-center">
 
@@ -314,7 +316,7 @@
     <div class="bg-green-100 p-2 rounded w-48">
         <div class="text-xs text-gray-500">{% trans "Globale (L/100 km)" %}</div>
         <div class="text-lg font-bold">{{ conso_moyenne|floatformat:"2g" }}</div>
-        {% if methodes_conso.plein_a_plein %}<div class="text-xs text-green-800 mt-1">{% blocktrans count n=methodes_conso.plein_a_plein %}Plein complet à plein complet ({{ n }} véhicule){% plural %}Plein complet à plein complet ({{ n }} véhicules){% endblocktrans %}</div>{% endif %}
+        <div class="text-xs text-green-800 mt-1">{% trans "Dernier plein non compté ; litres restants pris en compte quand la taille du réservoir est connue" %}</div>
     </div>
 
     <!-- Par mois -->

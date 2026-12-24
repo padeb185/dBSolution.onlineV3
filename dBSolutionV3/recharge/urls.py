@@ -3,9 +3,13 @@ from .views import ElectriciteListView, ajouter_recharge_all, electricite_detail
     ElectriciteStatView, \
     ElectriciteExemplaireStatView, electricite_delete, autocomplete_immatriculation
 
+from fuel.views_export import export_recharge_csv as _export_csv
+
 app_name = "recharge"
 
 urlpatterns = [
+    # Export CSV (un véhicule ou tous ; mois, trimestre, année ou tout)
+    path("export.csv", _export_csv, name="export_csv"),
 
     path("stats/", ElectriciteStatView.as_view(), name="electricite_stat"),
 

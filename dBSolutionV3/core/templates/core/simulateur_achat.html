@@ -30,6 +30,8 @@
         {% endfor %}
         </div>
         <button type="submit" name="calculer" value="1" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">{% trans "Calculer" %}</button>
+        <button type="submit" formaction="{% url 'commande_vehicule_creer' %}" class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded font-semibold ml-2">{% trans "Préparer une commande avec ce véhicule" %}</button>
+        <a href="{% url 'commandes_vehicules' %}" class="ml-2 text-blue-700 hover:underline">{% trans "Commandes de véhicules" %}</a>
     </form>
 
     {% if sim %}

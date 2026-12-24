@@ -9,6 +9,8 @@
              alt="{% trans 'AdBlue' %}">
     {% trans "Statistiques AdBlue" %}
 </h1>
+
+{% url "adblue:export_csv" as export_url %}{% include "fuel/partials/export_csv.html" %}
 <!-- 📊 Global + TVA sur une seule ligne -->
 <div class="flex flex-wrap justify-start gap-4 mb-8 text-center">
 

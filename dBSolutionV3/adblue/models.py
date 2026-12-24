@@ -418,47 +418,31 @@ class AdBlue(models.Model):
 
 
     @classmethod
+    def releves_consommation(cls, qs):
+        """Pleins d'AdBlue au format de core.plein_a_plein (ordre chronologique). Pas de niveau ni de capacité connus."""
+        return [{"ref": a.pk, "km": a.kilometrage_adblue, "quantite": a.litres, "cout": a.prix_adblue,
+                 "date": timezone.localtime(a.date) if a.date and timezone.is_aware(a.date) else a.date}
+                for a in qs.order_by("date", "kilometrage_adblue")]
+
+    @classmethod
+    def _consommation_periode(cls, exemplaire, debut=None, fin=None):
+        from core.plein_a_plein import bilan_periode, troncons
+        tr, _methode = troncons(cls.releves_consommation(cls.objects.filter(voiture_exemplaire=exemplaire)))
+        return bilan_periode(tr, debut, fin)["conso"].quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+
+    @classmethod
     def consommation_moyenne_all(cls, exemplaire):
-        qs = cls.objects.filter(voiture_exemplaire=exemplaire).order_by('date')
-        if qs.count() < 2:
-            return Decimal('0.0')
-
-        total_distance = qs.last().kilometrage_adblue - qs.first().kilometrage_adblue
-        total_litres = sum(f.litres for f in list(qs)[:-1])
-
-        if total_distance == 0:
-            return Decimal('0.0')
-
-        consommation = (Decimal(total_litres) / Decimal(total_distance)) * 100
-        return consommation.quantize(Decimal('0.01'))
-
-
+        """L/100 km ; le dernier plein n'est pas compté (core.plein_a_plein)."""
+        return cls._consommation_periode(exemplaire)
 
     @classmethod
     def consommation_moyenne_mois(cls, vehicule, year, month):
-        qs = cls.objects.filter(voiture_exemplaire=vehicule, date__year=year, date__month=month).order_by('date')
-        if qs.count() < 2:
-            return Decimal('0.0')  # pas assez de données
-
-        total_distance = qs.last().kilometrage_adblue - qs.first().kilometrage_adblue
-        total_litres = sum(f.litres for f in list(qs)[:-1])  # on ignore le dernier plein
-        if total_distance == 0:
-            return Decimal('0.0')
-
-        consommation = (Decimal(total_litres) / Decimal(total_distance)) * 100
-        return consommation.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-
+        import calendar
+        from datetime import date
+        return cls._consommation_periode(vehicule, date(year, month, 1),
+                                         date(year, month, calendar.monthrange(year, month)[1]))
 
     @classmethod
     def consommation_moyenne_an(cls, vehicule, year):
-        qs = cls.objects.filter(voiture_exemplaire=vehicule, date__year=year).order_by('date')
-        if qs.count() < 2:
-            return Decimal('0.0')  # pas assez de données
-
-        total_distance = qs.last().kilometrage_adblue - qs.first().kilometrage_adblue
-        total_litres = sum(f.litres for f in list(qs)[:-1])  # on ignore le dernier plein
-        if total_distance == 0:
-            return Decimal('0.0')
-
-        consommation = (Decimal(total_litres) / Decimal(total_distance)) * 100
-        return consommation.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        from datetime import date
+        return cls._consommation_periode(vehicule, date(year, 1, 1), date(year, 12, 31))

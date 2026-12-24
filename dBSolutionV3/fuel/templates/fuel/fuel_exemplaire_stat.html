@@ -11,6 +11,8 @@
 
 </h1>
 
+{% url "fuel:export_csv" as export_url %}{% include "fuel/partials/export_csv.html" with export_vehicule=exemplaire.pk %}
+
 {% if exemplaire %}
 <!-- 🚗 Info sur l'exemplaire -->
 <div class="bg-gray-100 p-4 rounded mb-6 flex items-center gap-4">
@@ -180,7 +182,7 @@
     <div class="bg-green-100 p-2 rounded w-48">
         <div class="text-xs text-gray-500">{% trans "Globale (L/100 km)" %}</div>
         <div class="text-lg font-bold">{{ conso_moyenne|floatformat:"2g" }}</div>
-        <div class="text-xs text-green-800 mt-1">{% if methode_conso == "plein_a_plein" %}{% blocktrans count n=pleins_complets %}Plein complet à plein complet ({{ n }} plein complet){% plural %}Plein complet à plein complet ({{ n }} pleins complets){% endblocktrans %}{% elif methode_conso %}{% trans "De plein à plein (moins de deux pleins complets)" %}{% endif %}</div>
+        <div class="text-xs text-green-800 mt-1">{% if methode_conso == "niveaux" %}{% trans "Dernier plein non compté ; litres restants calculés avec la taille du réservoir" %}{% elif methode_conso == "mixte" %}{% trans "Dernier plein non compté ; litres restants pris en compte quand ils sont connus" %}{% elif methode_conso %}{% trans "Dernier plein non compté : chaque plein est consommé jusqu'au suivant" %}{% endif %}</div>
     </div>
     <!-- Depuis l'achat -->
     {% if conso_achat %}

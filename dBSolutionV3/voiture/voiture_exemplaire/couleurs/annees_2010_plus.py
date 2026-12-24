@@ -1352,3 +1352,156 @@ _doc("Nissan", [Cible("Figaro", "FK10", "1")], 1991, "https://www.nissan-global.
 _doc("Jaguar", [Cible("XJ220", "XJ220", "1")], 1993, "https://supercarnostalgia.com/blog/jaguar-xj220",
      "Spa Silver|argent|non_precisee;Le Mans Blue|bleu_fonce|non_precisee;Silverstone Green|vert|non_precisee;Monza Red|rouge|non_precisee;Daytona Black|noir|non_precisee",
      "Presse spécialisée : cinq teintes extérieures proposées sur la XJ220 de série.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 9 : 1980-1999 (vendeurs de retouche, importateur spécialisé, agrégateur) ---
+# Feroza F300 = « Daihatsu Rocky » sur le marché US (page 1990 du vendeur).
+_at("Daihatsu", [Cible("Feroza", "F300", "1")], 1990, _AT.format("daihatsu", 1990, "rocky"),
+    "White|045;Gray Metallic|168;Black|202;Red|3E7;Red Mica|3H1;Black Metallic|6A5;Dark Blue Metallic|8G4;Green|G05")
+# Santana B2 = « Volkswagen Quantum » sur le marché US (liste 1984 de PaintScratch, codes en remarque).
+_doc("Volkswagen", [Cible("Santana", "B2", "1")], 1984, "https://www.paintscratch.com/touch_up_paint/Volkswagen/Quantum.html",
+     "Gambia Red|rouge|non_precisee;Stratos Blue Metallic|bleu|metallisee;Bronze Gray Metallic|gris|metallisee;Nevada Beige|beige|non_precisee;"
+     "Umbra Brown Metallic|marron|metallisee;Port Rose Metallic|rose|metallisee;Oceanic Blue Metallic|bleu|metallisee;"
+     "Zermatt Silver Metallic|argent|metallisee;Meteor Metallic|autre|metallisee",
+     "Vendeur de retouche, Volkswagen Quantum 1984 (nom américain de la Santana, marché US). Codes : LA3B, LA5Z, LA8Y, LA1N, LB8V, LY4Y, LY6V, LY7Y, LY7Z.")
+_doc("Honda", [Cible("Beat", "PP1", "1")], 1992, "https://www.pakwheels.com/new-cars/honda/beat/pp1",
+     "Festival Red|rouge|non_precisee;Crete White|blanc|non_precisee;Carnival Yellow|jaune|non_precisee;Blade Silver Metallic|argent|metallisee;"
+     "Aztec Green Pearl|vert|nacree;Captiva Blue Pearl|bleu|nacree;Everglade Green Metallic|vert|metallisee",
+     "Agrégateur : quatre teintes de base. Aztec Green Pearl (Version F, 1992), Captiva Blue Pearl (Version C, 1992) et Everglade Green Metallic (Version Z, 1993) : séries limitées, d'après Wikipédia.")
+# Skyline : palettes documentées pour la seule GT-R.
+_doc("Nissan", [Cible("Skyline", "R32", "1", variantes="GT-R")], 1992,
+     "https://www.importavehicle.com/blog/colors-paint-codes-what-paint-colors-were-original-on-nissan-skyline-gt-r-r32",
+     "Gun Grey Metallic|gris_anthracite|metallisee;Jet Silver Metallic|argent|metallisee;Spark Silver Metallic|argent|metallisee;Dark Blue Pearl|bleu_fonce|nacree;"
+     "Crystal White|blanc|non_precisee;Red Pearl Metallic|rouge|nacree;Black Pearl Metallic|noir|nacree;Greyish Blue Pearl|bleu|nacree",
+     "Importateur spécialisé, Skyline GT-R R32 : huit teintes. Codes : KH2, KG1, KL0, TH1, 326, AH3, 732, BL0 (Greyish Blue Pearl sur commande spéciale).")
+_doc("Nissan", [Cible("Skyline", "R34", "1", variantes="GT-R")], 2000,
+     "https://www.importavehicle.com/blog/nissan-skyline-gt-r-r34-buyers-guide-1999-2002",
+     "Bayside Blue|bleu|non_precisee;White|blanc|non_precisee;Sonic Silver|argent|non_precisee;Athlete Silver|argent|non_precisee;Black Pearl|noir|nacree;"
+     "Active Red|rouge|non_precisee;Lightning Yellow|jaune|non_precisee;Midnight Purple II|violet|non_precisee;Midnight Purple III|violet|non_precisee",
+     "Importateur spécialisé, Skyline GT-R R34. Codes : TV2, QM1, KR4, KV2, GV1, AR2, EV1, LV4, LX0. Midnight Purple II et III : séries limitées.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 10 : 1980-1999 (vendeurs de retouche, modèles vendus sous un autre nom aux USA) ---
+_at("Daihatsu", [Cible("Charade", "G11", "1")], 1986, _AT.format("daihatsu", 1986, "charade"),
+    "Beige Metallic|5T03;White|5W05;Dark Blue Metallic|8B4;Daihatsu Red|R06;Gun Metallic|S04")
+# Page « Mazda Xedos » 1994 du vendeur : gamme Xedos sans distinction 6 / 9.
+_at("Mazda", [Cible("Xedos 6", "CA", "1")], 1994, _AT.format("mazda", 1994, "xedos"),
+    "Silver Stone Metallic|11V;Brilliant Black|24S;Champagne Silver Mica|30V;Caribbean Blue Metallic|4Y;Coral Silver Mica|F6")
+# Space Runner N10 = « Mitsubishi Expo LRV » aux USA ; la page « Expo » 1992 couvre Expo et Expo LRV.
+_at("Mitsubishi", [Cible("Space Runner", "N10", "1")], 1992, _AT.format("mitsubishi", 1992, "expo"),
+    "Barbados Blue Metallic|B42;Somerset Blue Metallic|B45;Acapulco Green|B60;Light Sierra Silver Metallic|BV;Summit White|CZ;Norfolk Green|G49;"
+    "Ascot Silver Metallic|H84;Mojave Brown Metallic|NG;Baja Red|PT;Morocco Red Mica|QW;Nairobi Beige Metallic|S22;Albany Black Mica|X02;Lamp Black|X63;Sable Black|X94")
+_doc("Nissan", [Cible("Bluebird", "T12", "1")], 1987, "https://www.paintscratch.com/touch_up_paint/Nissan/1987-Nissan-Stanza.html",
+     "Blue Mist Metallic|bleu_clair|metallisee;Light Pewter Metallic|gris_clair|metallisee;Beige Metallic|beige|metallisee;Dark Blue Metallic|bleu_fonce|metallisee;"
+     "Super White|blanc|non_precisee;Dark Red Metallic|rouge_fonce|metallisee;Dark Pewter Metallic|gris|metallisee;Mauve Brown Metallic|marron|metallisee;"
+     "Dark Green Metallic|vert_bouteille|metallisee;Blue Sage Metallic|bleu|metallisee;Sienna Brown Metallic|marron|metallisee",
+     "Vendeur de retouche, Nissan Stanza 1987 (nom américain supposé de la Bluebird T12, marché US). Codes : 106, 210, 225, 232, 326, 329, 418, 420, 423, 514, 733.")
+_doc("Suzuki", [Cible("Swift", "SA", "1")], 1986, "https://www.paintscratch.com/touch_up_paint/Chevrolet/1986-Chevrolet-Sprint.html",
+     "Red|rouge|non_precisee;White|blanc|non_precisee;Crystal Silver Metallic|argent|metallisee;Light Brown Metallic|marron|metallisee;Medium Royal Blue Metallic|bleu|metallisee",
+     "Vendeur de retouche, Chevrolet Sprint 1986 (nom américain supposé de la Swift SA, marché US). Codes : 16V, 17A, 18J, 19R, 39Z.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 11 : 1980-1999 (vendeurs de retouche, pages des modèles) ---
+_at("Mazda", [Cible("Mazda 121", "DB", "1")], 1993, _AT.format("mazda", 1993, "121"),
+    "Hunter Green Mica|5S;Aege Blue|GW;Blaze Red|SQ;Clear White|UF;Canarian Blue Metallic|Z2")
+_at("Mazda", [Cible("Mazda 121", "JASM", "1")], 1998, _AT.format("mazda", 1998, "121"),
+    "Pepper Red Mica|1;Tourmallard Green Metallic|17U;Wistaria Purple Mica|1V;Pacific Green Metallic|2;Innocent Blue Mica|20P;Melina Blue Metallic|21Y;"
+    "Maya Green Metallic|4S;Hunter Green Mica|5S;Diamond White|A2C;Radiant Red|A2D;Thistle Metallic|EW;State Blue Metallic|F;Light Nordic Green Metallic|IW;"
+    "Laser Red Metallic|NX;Grace Green Mica|P6;Bright Blue|QS;Nouveau Red Metallic|XS")
+_doc("Mazda", [Cible("Premacy", "CP", "1")], 2000, "https://www.paintscratch.com/touch_up_paint/Mazda/2000-Mazda-Premacy.html",
+     "Classic Red|rouge|non_precisee;Chaste White|blanc|non_precisee;Black Pearl|noir|nacree;Highlight Silver Metallic|argent|metallisee;Grace Green Pearl|vert|nacree;"
+     "Champagne Silver Pearl|argent|nacree;Seychelles Metallic|autre|metallisee;Black|noir|non_precisee",
+     "Vendeur de retouche, Mazda Premacy 2000 : 8 des 10 teintes annoncées lues. Codes : SU, PT, 16W, 18G, 18J, 4F, 20Q, 20Y.")
+# Page « Charade » 1998 du vendeur : liste très large (catalogue Daihatsu), un nom par code.
+_at("Daihatsu", [Cible("Charade", "G200", "1")], 1998, _AT.format("daihatsu", 1998, "charade"),
+    "Black|202;Yellow|5Y03;Black Metallic|6A5;Grayish Green Metallic|6M3;Dark Blue Metallic|8B4;Light Blue Metallic|B16;Dark Blue|B17;Light Blue Metallic|B20;"
+    "Turquoise Metallic|B21;Blue Mica|B23;Peacock Blue Metallic|B30;Deep Turquoise Metallic|B36;Purplish Blue Mica|B38;Dark Blue Mica Metallic|B40;Dark Blue Metallic|B42;"
+    "Sea Sapphire Blue Mica Metallic|B44;Green|G07;Green Metallic|G08;Light Turquoise Metallic|G16;Bright Jade Metallic|G23;Jade Green Metallic|G31;Black Mica|N05;"
+    "Silver Metallic|NK2;Maple Red Metallic|NK6;Daihatsu Red|R06;Pure Red|R19;Maple Red Mica Metallic|R27;Gun Metallic|S04;Grey Graphite Mica|S11;Silver Metallic|S12;"
+    "Greenish Gray Mica|S14;Purplish Silver Metallic|S18;Beige Metallic|T03;Gold Metallic|T09;Charade White|W05;White|W09;White Pearl|W16;Yellow|Y04")
+_at("Nissan", [Cible("Patrol", "Y60", "1")], 1992, _AT.format("nissan", 1992, "patrol"),
+    "Mint White|002;Super White|326;Dark Gray Metallic|463;Vail White|531;Silver Frost Metallic|549;Champagne Pearl|656;Aztec Red|AG2;Cherry Red Pearl|AH3;"
+    "Light Brown Metallic|CK0;Safari Green Metallic|DH6;Black Emerald Metallic|DJ2;Dark Green Metallic|DK1;Blue Green|DK6;Grayish Green Pearl|DL0;Black|G05;"
+    "Blue Silver Metallic|KG1;Charcoal Pearl|KH2;Black Obsidian|KH3;Beige Pearl|KJ1;Dark Sapphire Blue Pearl|TH1;Black Metallic|Z11")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 12 : 1980-1999 (vendeur de retouche, pages des modèles) ---
+_at("Nissan", [Cible("Patrol", "160", "1")], 1985, _AT.format("nissan", 1985, "patrol"),
+    "Mint White|002;Light Pewter Metallic|210;Super White|326;Thunder Black|505;Vail White|531")
+_at("Nissan", [Cible("Almera", "N15", "1")], 1998, _AT.format("nissan", 1998, "almera"),
+    "Black Pearl Metallic|21A;Super White|326;Orange|419;Active Red|AJ4;Classic Red|AR2;Red Metallic|AT4;Dark Blue|BN6;Blue Metallic|BP0;Ocean Blue Pearl Metallic II|BS2;"
+    "Harbor Blue Metallic|BS3;Blue Pearl Metallic|BS7;Blue Metallic|BT3;Intense Blue Metallic|BV4;Green Metallic|DP1;Green Iron Oxide Pearl|DS2;Medium Yellow|ES3;"
+    "Beige Metallic|EV0;Yellow Green|JP1;Yellowish Green Metallic|JT3;Blue Silver Metallic|KG1;Black Obsidian|KH3;Anthracite Gray Metallic|KK0;Platinum Metallic|KL0;"
+    "Gray Metallic|KR2;Dark Gray Metallic|KT4;Cloud White|QM1;Aspen White Pearl|WK0;Black Metallic|Z11")
+_at("Mitsubishi", [Cible("Space Wagon", "D00", "1")], 1988, _AT.format("mitsubishi", 1988, "space-wagon"),
+    "Dark Blue|AC10757;Light Blue|AC10826;Fargo Brown Metallic|CJ;Sophia White|CZ;Arctic Blue Metallic|FS;Ascot Silver Metallic|H84")
+_at("Mitsubishi", [Cible("Lancer", "CB/CD", "1")], 1994, _AT.format("mitsubishi", 1994, "lancer"),
+    "Dark Blue|AC10757;Sant-Amor Green Metallic|AR;Monaco Red|BA;Emerald Green Pearl|BL;Marble White|CS;Sophia White|CZ;Baltic Blue Metallic|FJ;Arctic Blue Metallic|FS;"
+    "Brisbane Green Mica|GC;Springs Silver Metallic|H81;Ascot Silver Metallic|H84;Sandstone Gray Metallic|H89;Palermo Gray Metallic|L83;Astoria Green Metallic|LA;"
+    "Coronado Silver Metallic|ME;Ivory Coast Orange|O81;Aruba Red Mica|PMC;Baja Red|PT;Kalapana Black|PX8;Bordeaux Red Metallic|PY;Morocco Red Metallic|QW;Pamir Red|R42;"
+    "Cosmos Black Pearl|SM;Balboa Blue Mica|T88;Lamp Black|X63;Cairo Yellow Mica|Y96")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 13 : marques européennes 1980-1999 (vendeur de retouche) ---
+_at("Fiat", [Cible("Punto", "176", "1")], 1996, _AT.format("fiat", 1996, "punto"),
+    "Rosso Bright Metallic|132;Bordeaux Metallic|139;Rosso Alpino|178;Bianco Freddo|210;Giallo Exploit Metallic|237;Bianco Banchisa|249;Giallo Ginestra|258;"
+    "Verde Stelvio|312B;Verde Champion Metallic|329A;Green Valley Metallic|350;Verde Leonardo Metallic|384A;Blue Midnight Metallic|426A;Blue Capri|451A;Blue Sprint|462A;"
+    "Black Metallic|5DP;Preto Etna|601;Grigio Trend Metallic|645;Grigio Steel Metallic|647;Grigio Carbon Metallic|653;Nero Seta Metallic|803A")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 15 : reste de 2000-2009 (constructeur, presse) ---
+_doc("Koenigsegg", [Cible("CCXR Trevita", "CCX", "1")], 2010, "https://www.koenigsegg.com/model/ccxr-trevita",
+     "Koenigsegg Proprietary Diamond Weave|blanc|speciale",
+     "Site Koenigsegg : carrosserie en carbone apparent blanc argenté (fibres enrobées), finition unique de la Trevita.")
+_doc("Lotus", [Cible("2-Eleven", "2-Eleven", "1")], 2007, "https://www.autocar.co.uk/car-news/motor-shows/lotus-track-day-car-here-last",
+     "Launch Edition|autre|speciale",
+     "Presse : au lancement, seule la livrée Launch Edition tricolore Lotus Sport (noir, jaune, argent d'après une annonce) ; palette Lotus complète proposée ensuite, non détaillée ici.")
+_doc("Holden", [Cible("Caprice", "WM", "1")], 2011, "https://www.goauto.com.au/research-cars-by-brand/holden/caprice/range.html",
+     "Alto Grey|gris|non_precisee;Mirage Glow|beige|non_precisee;Sizzle|rouge|metallisee",
+     "GoAuto : trois teintes nouvelles de la WM Series II (2010) sur sept au total ; les quatre autres ne sont pas nommées.")
+_LADA_2011 = ("Белое облако|blanc|non_precisee;Кварц|gris|non_precisee;Снежная королева|argent|non_precisee;"
+              "Сочи|turquoise|non_precisee;Портвейн|rouge_fonce|non_precisee")
+for _m, _g in (("Priora", "Priora"), ("Kalina", "Kalina")):
+    _doc("Lada", [Cible(_m, _g, "1")], 2011, "https://www.e1.ru/text/auto/2011/07/11/53808121/", _LADA_2011,
+         "Presse russe (juillet 2011) : teintes appliquées à tous les modèles Lada, liste lue incomplète ; nouvelles teintes métallisées non nommées ici.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 16 : Lotus 340R, Holden HZ (presse) ---
+_doc("Lotus", [Cible("340R", "340R", "1")], 2000, "https://www.topspeed.com//cars/lotus/2000-lotus-340r-ar173326.html",
+     "Silver and Black|argent|metallisee",
+     "Presse : les 340 exemplaires sont sortis dans la même livrée bicolore argent et noir (seule option de teinte).")
+_doc("Holden", [Cible("Kingswood", "HZ", "1")], 1978, "https://carsguide.com.au/holden/hz",
+     "Ashley Grey|gris|non_precisee;Atlantis Blue|bleu|non_precisee;Aztec Silver|argent|non_precisee",
+     "CarsGuide, teintes de la Holden HZ : début de liste seulement (trois noms lus).")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 17 : Jensen (Jensen Museum), Dacia Solenza (partiel) ---
+_JENSEN_URL = "https://www.jensenmuseum.org/jensen-paint-codes-1967-1976/"
+_JENSEN_AV73 = (
+    "Beluga|autre|non_precisee;Berkley Brown|marron|non_precisee;Black|noir|non_precisee;Brazilia|autre|non_precisee;"
+    "California Sage|vert|non_precisee;Cassis|violet|non_precisee;Cerise|rouge|non_precisee;Charcoal|gris_anthracite|non_precisee;"
+    "Claret|rouge_fonce|non_precisee;Colorado Yellow|jaune|non_precisee;Conifer Green|vert|non_precisee;Crimson|rouge|non_precisee;"
+    "Crystal Blue|bleu|non_precisee;Fawn|beige|non_precisee;Flag Red|rouge|non_precisee;Frisco Blue|bleu|non_precisee;"
+    "Garnet|rouge_fonce|non_precisee;Mango|orange|non_precisee;Metallic Fawn|beige|metallisee;Metallic Peat|marron|metallisee;"
+    "Metallic Quartz|autre|metallisee;Mist Grey|gris|non_precisee;Moorland Peat|marron|non_precisee;Mustard|jaune|non_precisee;"
+    "Nugget Gold|or|non_precisee;Oakland Green|vert|non_precisee;Pimpernel|autre|non_precisee;Pistachio|vert_clair|non_precisee;"
+    "Positano Yellow|jaune|non_precisee;Quartz|autre|non_precisee;Reef Blue|bleu|non_precisee;Regal Red|rouge|non_precisee;"
+    "Royal Blue|bleu|non_precisee;Royal Flag Blue|bleu|non_precisee;Seychelles Blue|bleu|non_precisee;Silver Grey|argent|non_precisee;"
+    "Spring Gold|or|non_precisee;Stratosphere Blue|bleu|non_precisee;Tangerine|orange|non_precisee;Thunder Grey|gris|non_precisee;"
+    "White|blanc|non_precisee;Yellow|jaune|non_precisee;Yellow Gold|or|non_precisee")
+_JENSEN_AP73 = (
+    "Aruba Red|rouge|non_precisee;Black|noir|non_precisee;Blue Pacific|bleu|non_precisee;Brienz Blue|bleu|non_precisee;"
+    "Buttercup Yellow|jaune|non_precisee;Cerise|rouge|non_precisee;Cheviot Brown|marron|non_precisee;Copper|bronze|non_precisee;"
+    "Cricket White|blanc|non_precisee;Havana|marron|non_precisee;Malaga Blue|bleu|non_precisee;Moss Green|vert|non_precisee;"
+    "Mustard|jaune|non_precisee;Nevis Blue|bleu|non_precisee;Oakland Green|vert|non_precisee;Oatmeal|beige|non_precisee;"
+    "Old English White|blanc|non_precisee;Pacific Blue|bleu|non_precisee;Pine Green|vert|non_precisee;Red (Carmine)|rouge|non_precisee;"
+    "Royal Blue|bleu|non_precisee;Saba Blue|bleu|non_precisee;Saturn Gold|or|non_precisee;Sebring Silver|argent|non_precisee;"
+    "Silver Grey|argent|non_precisee;Tangerine|orange|non_precisee;White|blanc|non_precisee;Yellow|jaune|non_precisee")
+_JENSEN_REM = "Jensen Museum, teintes standard Jensen Motors 1967-1976 (tableau commun FF / Interceptor / Healey, {}) ; codes I.C.I. / Carrs sur la page."
+_doc("Jensen", [Cible("Interceptor", "Interceptor", "1"), Cible("FF", "FF", "1")], 1970, _JENSEN_URL, _JENSEN_AV73, _JENSEN_REM.format("avant 1973"))
+_doc("Jensen", [Cible("Interceptor", "Interceptor", "1")], 1974, _JENSEN_URL, _JENSEN_AP73, _JENSEN_REM.format("après 1973"))
+_doc("Jensen", [Cible("Jensen-Healey", "Jensen-Healey", "1")], 1972, _JENSEN_URL, _JENSEN_AV73, _JENSEN_REM.format("avant 1973"))
+_doc("Jensen", [Cible("Jensen-Healey", "Jensen-Healey", "1")], 1974, _JENSEN_URL, _JENSEN_AP73, _JENSEN_REM.format("après 1973"))
+_doc("Dacia", [Cible("Solenza", "SupeRNova", "1", variantes="Solenza")], 2004, "https://touchuppaintfactory.co.uk/pages/dacia-solenza",
+     "Alb Artika White|blanc|non_precisee;Rosu Toreador Pearl|rouge|nacree;Bleu Marine|bleu_fonce|non_precisee;Verde Ceylan Met|vert|metallisee",
+     "Vendeur de retouche (page Dacia Solenza) : quatre premières teintes seulement, la suite n'était pas affichée.")

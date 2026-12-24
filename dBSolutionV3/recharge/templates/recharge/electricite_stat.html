@@ -11,6 +11,8 @@
              alt="{% trans 'Recharges électriques' %}">
     {% trans "Statistiques des recharges électriques" %}
 </h1>
+
+{% url "recharge:export_csv" as export_url %}{% include "fuel/partials/export_csv.html" %}
 <!-- 📊 Global + TVA sur une seule ligne -->
 <div class="flex flex-wrap justify-start gap-4 mb-8 text-center">
 

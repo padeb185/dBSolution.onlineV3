@@ -118,6 +118,25 @@ CO2 = {
     ],
 }
 
+# --- Green NCAP (programme environnemental d'Euro NCAP) : « Published CO2 » = valeur déclarée par le constructeur
+# pour la voiture testée, lue sur la fiche technique de chaque essai. Le cycle n'est pas écrit sur la fiche :
+# WLTP supposé pour les publications de 2021 (voitures Euro 6d / 6d-Temp) – à vérifier.
+# Rattaché seulement quand la fiche donne la même motorisation (carburant, cylindrée, puissance) que la variante.
+SOURCES.update({
+    "greenncap_2021_02": ("Green NCAP, fiches techniques des essais publiés en 02/2021 (« Published CO2 ») – cycle à vérifier",
+                          "https://movilidad.racc.es/wp-content/uploads/importfichas/fichasFundacion/Multimedia/1428327286681/blob/GreenNCAP_Datasheet_2021.pdf"),
+    "greenncap_2021_09": ("Green NCAP, fiches techniques des essais publiés en 09/2021 (« Published CO2 ») – cycle à vérifier",
+                          "https://movilidad.racc.es/wp-content/uploads/2021/10/GreenNCAP_oct2021_fichas.pdf"),
+})
+for _marque, _lignes in {
+    "Audi": [("A3", "8Y", "1", "35 TFSI S tronic 150", 140, "WLTP", "greenncap_2021_02")],      # A3 Sportback 1.5 TSI 110 kW auto
+    "BMW": [("Série 1", "F40", "1", "118i 140", 136, "WLTP", "greenncap_2021_02")],            # 118i 103 kW manuelle
+    "Honda": [("Civic", "FK7", "1", "1.0 VTEC Turbo 126", 135, "WLTP", "greenncap_2021_02")],  # 1.0 Turbo 93 kW manuelle
+    "Volkswagen": [("Golf", "Mk8", "1", "1.5 TSI 130", 122, "WLTP", "greenncap_2021_02")],     # 1.5 TSI 96 kW manuelle
+    "Mazda": [("Mazda2", "DJ", "2", "1.5 e-Skyactiv-G 75", 121, "WLTP", "greenncap_2021_09")], # Skyactiv-G 55 kW manuelle
+}.items():
+    CO2.setdefault(_marque, []).extend(_lignes)
+
 # Valeurs rapprochées des fichiers VCA (fichier généré) : ajoutées après les valeurs saisies ci-dessus,
 # qui priment en cas de doublon.
 from voiture.voiture_modele.data.co2_vca import CO2_VCA, SOURCES_VCA  # noqa: E402

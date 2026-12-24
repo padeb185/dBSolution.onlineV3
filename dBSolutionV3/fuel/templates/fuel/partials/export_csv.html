@@ -1,0 +1,37 @@
+{% load i18n %}
+{# Export CSV des pleins / recharges. Paramètres : export_url (obligatoire), export_vehicule (id du véhicule, facultatif). #}
+{% now "Y" as export_annee %}{% now "n" as export_mois %}
+<form method="get" action="{{ export_url }}"
+      class="bg-gray-100 p-3 rounded mb-6 flex flex-wrap items-end gap-3 text-sm">
+    {% if export_vehicule %}<input type="hidden" name="vehicule" value="{{ export_vehicule }}">{% endif %}
+    <div class="font-semibold self-center">{% trans "Export CSV" %}{% if not export_vehicule %} — {% trans "tous les véhicules" %}{% endif %}</div>
+    <label class="flex flex-col">
+        <span class="text-xs text-gray-500">{% trans "Période" %}</span>
+        <select name="periode" class="border rounded px-2 py-1"
+                onchange="var f=this.form,p=this.value;f.querySelector('[data-export=mois]').style.display=(p=='mois')?'':'none';f.querySelector('[data-export=trimestre]').style.display=(p=='trimestre')?'':'none';f.querySelector('[data-export=annee]').style.display=(p=='all')?'none':'';">
+            <option value="mois">{% trans "Mois" %}</option>
+            <option value="trimestre">{% trans "Trimestre" %}</option>
+            <option value="annee">{% trans "Année" %}</option>
+            <option value="all">{% trans "Tout" %}</option>
+        </select>
+    </label>
+    <label class="flex flex-col" data-export="mois">
+        <span class="text-xs text-gray-500">{% trans "Mois" %}</span>
+        <select name="mois" class="border rounded px-2 py-1">
+            {% for m in "123456789abc" %}<option value="{{ forloop.counter }}"{% if forloop.counter|stringformat:"s" == export_mois %} selected{% endif %}>{{ forloop.counter|stringformat:"02d" }}</option>{% endfor %}
+        </select>
+    </label>
+    <label class="flex flex-col" data-export="trimestre" style="display:none">
+        <span class="text-xs text-gray-500">{% trans "Trimestre" %}</span>
+        <select name="trimestre" class="border rounded px-2 py-1">
+            <option value="1">T1</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option>
+        </select>
+    </label>
+    <label class="flex flex-col" data-export="annee">
+        <span class="text-xs text-gray-500">{% trans "Année" %}</span>
+        <input type="number" name="annee" value="{{ export_annee }}" min="1990" max="2100" class="border rounded px-2 py-1 w-24">
+    </label>
+    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded font-semibold">
+        {% trans "Télécharger le CSV" %}
+    </button>
+</form>

@@ -11,6 +11,8 @@
 
 </h1>
 
+{% url "adblue:export_csv" as export_url %}{% include "fuel/partials/export_csv.html" with export_vehicule=exemplaire.pk %}
+
 {% if exemplaire %}
 <!-- 🚗 Info sur l'exemplaire -->
 <div class="bg-gray-100 p-4 rounded mb-6 flex items-center gap-4">

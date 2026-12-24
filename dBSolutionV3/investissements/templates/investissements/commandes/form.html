@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% if commande %}{% trans "Modifier la commande" %}{% else %}{% trans "Nouvelle simulation de commande" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full space-y-6">
+    <h1 class="text-2xl font-bold flex items-center gap-4">
+        <img src="{% static 'icons/commande_vehicule.svg' %}" alt="" class="w-16 h-16">
+        <span>{% if commande %}{% trans "Modifier" %} : {{ commande.libelle_vehicule }}{% else %}{% trans "Nouvelle simulation de commande" %}{% endif %}</span>
+    </h1>
+    {% include "partials/messages.html" %}
+
+    <form method="post" class="bg-white shadow-md rounded-lg p-6" id="form-commande"
+          data-url-modeles="{% url 'simulateur_achat_modeles' %}"
+          data-url-couleurs="{% url 'voiture_exemplaire:couleurs_modele_json' modele_id='00000000-0000-0000-0000-000000000000' %}">
+        {% csrf_token %}
+        {{ form.variante }}
+        {% for e in form.non_field_errors %}<p class="text-sm text-red-700 mb-3">{{ e }}</p>{% endfor %}
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <fieldset>
+                <legend class="font-bold mb-2">{% trans "Véhicule" %}</legend>
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="choix-marque">{% trans "Marque" %}</label>
+                    <select id="choix-marque" class="border rounded px-2 py-1 w-full" data-valeur="{{ valeurs.marque }}">
+                        <option value="">{% trans "— choisir —" %}</option>
+                        {% for m in marques %}<option value="{{ m }}"{% if m == valeurs.marque %} selected{% endif %}>{{ m }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="choix-modele">{% trans "Modèle du référentiel" %}</label>
+                    <select id="choix-modele" class="border rounded px-2 py-1 w-full" data-valeur="{{ valeurs.modele }}"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="choix-generation">{% trans "Génération" %}</label>
+                    <select id="choix-generation" class="border rounded px-2 py-1 w-full" data-valeur="{{ valeurs.generation }}"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="choix-variante">{% trans "Variante" %}</label>
+                    <select id="choix-variante" class="border rounded px-2 py-1 w-full" data-valeur="{{ valeurs.variante }}"></select>
+                    <p class="text-xs text-gray-500">{% trans "Le choix d'une variante remplit le moteur, la puissance et les couleurs proposées. Tout reste modifiable ci-dessous." %}</p>
+                </div>
+                {% for f in champs_vehicule %}
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+                    {% for e in f.errors %}<p class="text-xs text-red-700">{{ e }}</p>{% endfor %}
+                </div>
+                {% endfor %}
+            </fieldset>
+
+            <fieldset>
+                <legend class="font-bold mb-2">{% trans "Configuration" %}</legend>
+                {% for f in champs_configuration %}
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+                    {% if f.help_text %}<p class="text-xs text-gray-500">{{ f.help_text }}</p>{% endif %}
+                    {% for e in f.errors %}<p class="text-xs text-red-700">{{ e }}</p>{% endfor %}
+                </div>
+                {% endfor %}
+                <datalist id="liste-couleurs"></datalist>
+            </fieldset>
+
+            <fieldset>
+                <legend class="font-bold mb-2">{% trans "Prix et vendeur" %}</legend>
+                {% for f in champs_prix %}
+                <div class="mb-3">
+                    <label class="block text-sm font-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+                    {% for e in f.errors %}<p class="text-xs text-red-700">{{ e }}</p>{% endfor %}
+                </div>
+                {% endfor %}
+                <div class="bg-gray-100 rounded p-3 text-sm">
+                    <div>{% trans "Options" %} : <strong id="total-options">0,00</strong> €</div>
+                    <div class="text-lg">{% trans "Prix total TTC" %} : <strong id="total-prix">0,00</strong> €</div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+            <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% if commande %}{% url 'commande_vehicule_detail' pk=commande.pk %}{% else %}{% url 'commandes_vehicules' %}{% endif %}" class="bg-gray-200 hover:bg-gray-300 px-5 py-3 rounded font-semibold">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+<script>
+(function () {
+    var form = document.getElementById("form-commande");
+    function el(id) { return document.getElementById(id); }
+    var sMarque = el("choix-marque"), sModele = el("choix-modele"), sGen = el("choix-generation"), sVar = el("choix-variante");
+    var donnees = [];
+    function remplir(select, valeurs, choisi) {
+        select.innerHTML = "";
+        var vide = document.createElement("option"); vide.value = ""; vide.textContent = "—"; select.appendChild(vide);
+        valeurs.forEach(function (v) {
+            var o = document.createElement("option"); o.value = v[0]; o.textContent = v[1];
+            if (String(v[0]) === String(choisi)) { o.selected = true; }
+            select.appendChild(o);
+        });
+    }
+    function uniques(liste) { var vus = {}, res = []; liste.forEach(function (x) { if (x && !vus[x]) { vus[x] = 1; res.push(x); } }); return res.sort(); }
+    function cleGen(d) { return d.generation + (d.phase ? " – " + d.phase : ""); }
+    function majModeles(v) {
+        remplir(sModele, uniques(donnees.map(function (d) { return d.modele; })).map(function (m) { return [m, m]; }), v.modele);
+        majGenerations(v);
+    }
+    function majGenerations(v) {
+        var lignes = donnees.filter(function (d) { return d.modele === sModele.value; });
+        var choisi = "";
+        lignes.forEach(function (d) {
+            if (v.variante && d.id === v.variante) { choisi = cleGen(d); }
+            else if (!choisi && !v.variante && v.generation && d.generation === v.generation) { choisi = cleGen(d); }
+        });
+        remplir(sGen, uniques(lignes.map(cleGen)).map(function (g) { return [g, g]; }), choisi);
+        majVariantes(v);
+    }
+    function majVariantes(v) {
+        var lignes = donnees.filter(function (d) { return d.modele === sModele.value && cleGen(d) === sGen.value; });
+        remplir(sVar, lignes.map(function (d) { return [d.id, d.variante || "—"]; }), v.variante);
+    }
+    function poser(id, valeur) { var c = el(id); if (c && valeur !== null && valeur !== undefined && valeur !== "") { c.value = valeur; } }
+    function chargerCouleurs(id) {
+        var liste = el("liste-couleurs"); liste.innerHTML = "";
+        if (!id) { return; }
+        fetch(form.dataset.urlCouleurs.replace("00000000-0000-0000-0000-000000000000", id), {credentials: "same-origin"})
+            .then(function (r) { return r.ok ? r.json() : {couleurs: []}; })
+            .then(function (d) {
+                (d.couleurs || []).forEach(function (c) {
+                    var o = document.createElement("option"); o.value = c.nom; o.label = c.code || ""; o.dataset.code = c.code || "";
+                    liste.appendChild(o);
+                });
+            }).catch(function () {});
+    }
+    function choisirVariante() {
+        var v = null; donnees.forEach(function (d) { if (d.id === sVar.value) { v = d; } });
+        el("id_variante").value = v ? v.id : "";
+        if (!v) { return; }
+        el("id_marque").value = sMarque.value;
+        el("id_modele").value = v.modele; el("id_generation").value = v.generation; el("id_variante_libelle").value = v.variante;
+        poser("id_moteur", v.moteur);
+        if (v.kw) { poser("id_puissance_ch", Math.round(v.kw / 0.7355)); }
+        poser("id_energie", {essence: "ESSENCE", diesel: "DIESEL", electrique: "ELECTRIQUE", gpl: "GPL"}[v.energie]);
+        chargerCouleurs(v.id);
+    }
+    function charger(v) {
+        if (!sMarque.value) { donnees = []; majModeles(v); return; }
+        fetch(form.dataset.urlModeles + "?marque=" + encodeURIComponent(sMarque.value), {credentials: "same-origin"})
+            .then(function (r) { return r.ok ? r.json() : {modeles: []}; })
+            .then(function (d) { donnees = d.modeles || []; majModeles(v); if (v.variante) { chargerCouleurs(v.variante); } })
+            .catch(function () { donnees = []; majModeles(v); });
+    }
+    var vide = {modele: "", generation: "", variante: ""};
+    sMarque.addEventListener("change", function () { el("id_marque").value = sMarque.value; charger(vide); });
+    sModele.addEventListener("change", function () { el("id_modele").value = sModele.value; majGenerations(vide); });
+    sGen.addEventListener("change", function () { majVariantes(vide); });
+    sVar.addEventListener("change", choisirVariante);
+    // Une couleur choisie dans la liste remplit son code
+    el("id_couleur").addEventListener("change", function () {
+        var opts = el("liste-couleurs").options;
+        for (var i = 0; i < opts.length; i++) { if (opts[i].value === this.value && opts[i].dataset.code) { el("id_code_couleur").value = opts[i].dataset.code; } }
+    });
+    // Totaux affichés pendant la saisie (le calcul enregistré est fait par le serveur)
+    function nombre(t) { var n = parseFloat(String(t || "").replace(/[€\s\u00a0\u202f]/g, "").replace(",", ".")); return isNaN(n) || n < 0 ? 0 : n; }
+    function fmt(n) { return n.toFixed(2).replace(".", ","); }
+    function totaux() {
+        var options = 0;
+        el("id_options_texte").value.split("\n").forEach(function (l) {
+            var i = l.lastIndexOf(";"); if (i >= 0) { options += nombre(l.slice(i + 1)); }
+        });
+        var total = Math.max(nombre(el("id_prix_base").value) + options - nombre(el("id_remise").value) + nombre(el("id_frais").value), 0);
+        el("total-options").textContent = fmt(options); el("total-prix").textContent = fmt(total);
+    }
+    ["id_options_texte", "id_prix_base", "id_remise", "id_frais"].forEach(function (id) { el(id).addEventListener("input", totaux); });
+    totaux();
+    charger({modele: sModele.dataset.valeur || "", generation: sGen.dataset.valeur || "", variante: sVar.dataset.valeur || ""});
+})();
+</script>
+{% endblock %}

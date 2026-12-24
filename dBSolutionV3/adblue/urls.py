@@ -2,9 +2,13 @@ from django.urls import path
 from . import views
 from .views import ajouter_adblue_all, adblue_delete,  modifier_adblue, AdBlueStatView, AdBlueExemplaireStatView, AdBlueListView
 
+from fuel.views_export import export_adblue_csv as _export_csv
+
 app_name = "adblue"
 
 urlpatterns = [
+    # Export CSV (un véhicule ou tous ; mois, trimestre, année ou tout)
+    path("export.csv", _export_csv, name="export_csv"),
     # Liste des adblues
     path(
         "",
