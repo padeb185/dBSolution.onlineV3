@@ -12,7 +12,7 @@ from utilisateurs.views_connexion import verifier_identifiants
 from utilisateurs import views_mot_de_passe as mdp
 from licence.views import webhook as licence_webhook
 from core.views_simulateur_achat import simulateur_achat, simulateur_achat_modeles
-from investissements import views_commandes
+from investissements import views_commandes, views_simulations
 
 
 # Handler 404 personnalisé
@@ -310,6 +310,11 @@ urlpatterns += i18n_patterns(
     # Simulateur d'achat d'un véhicule (espace Direction)
     path('simulateur-achat/', simulateur_achat, name='simulateur_achat'),
     path('simulateur-achat/modeles/', simulateur_achat_modeles, name='simulateur_achat_modeles'),
+    # Simulations enregistrées : liste, enregistrement, ouverture, suppression
+    path('simulateur-achat/simulations/', views_simulations.simulations_liste, name='simulations_achat'),
+    path('simulateur-achat/simulations/enregistrer/', views_simulations.simulation_enregistrer, name='simulation_achat_enregistrer'),
+    path('simulateur-achat/simulations/<int:pk>/', views_simulations.simulation_ouvrir, name='simulation_achat_ouvrir'),
+    path('simulateur-achat/simulations/<int:pk>/supprimer/', views_simulations.simulation_supprimer, name='simulation_achat_supprimer'),
     # Commandes de véhicules neufs (espace Direction) : simulation → commande passée → véhicule livré
     path('commandes-vehicules/', views_commandes.commandes_liste, name='commandes_vehicules'),
     path('commandes-vehicules/nouvelle/', views_commandes.commande_creer, name='commande_vehicule_creer'),

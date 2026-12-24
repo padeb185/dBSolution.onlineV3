@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Simulations d'achat enregistrées" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full space-y-6">
+    <div class="flex flex-wrap justify-between items-center gap-4">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            <img src="{% static 'icons/simulateur_achat.svg' %}" alt="" class="w-16 h-16">
+            <span>{% trans "Simulations d'achat enregistrées" %}</span>
+        </h1>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'commandes_vehicules' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Commandes de véhicules" %}</a>
+            <a href="{% url 'simulateur_achat' %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Nouvelle simulation" %}</a>
+        </div>
+    </div>
+    {% include "partials/messages.html" %}
+
+    <form method="get" class="flex items-end gap-2 text-sm">
+        <label class="flex flex-col">
+            <span class="text-xs text-gray-500">{% trans "Trier par" %}</span>
+            <select name="tri" class="border rounded px-2 py-1" onchange="this.form.submit()">
+                {% for code, libelle in tris %}<option value="{{ code }}"{% if code == tri %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+            </select>
+        </label>
+    </form>
+
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Simulation" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Prix d'achat" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "À payer à l'achat" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Mensualité" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Revente espérée" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coût net par mois" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coût au km" %}</th>
+                <th class="border px-3 py-2 text-center">{% trans "Durée" %}</th>
+                <th class="border px-3 py-2 text-center">{% trans "Enregistrée" %}</th>
+                <th class="border px-3 py-2"></th>
+            </tr></thead>
+            <tbody>
+            {% for s in simulations %}
+            <tr{% if s.moins_cher %} style="background:#f0fdf4"{% endif %}>
+                <td class="border px-3 py-2 font-semibold"><a class="text-blue-700 hover:underline" href="{{ s.adresse }}">{{ s.nom }}</a>{% if s.moins_cher %} <span class="text-xs font-normal" style="color:#15803d">{% trans "coût au km le plus bas" %}</span>{% endif %}</td>
+                <td class="border px-3 py-2">{{ s.vehicule|default:"—" }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ s.prix|floatformat:"2g" }} {{ devise_tenant }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ s.a_payer_achat|floatformat:"2g" }} {{ devise_tenant }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{% if s.mensualite is not None %}{{ s.mensualite|floatformat:"2g" }} {{ devise_tenant }}{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ s.valeur_revente|floatformat:"2g" }} {{ devise_tenant }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ s.cout_mois|floatformat:"2g" }} {{ devise_tenant }}</td>
+                <td class="border px-3 py-2 text-right tabular-nums font-semibold">{{ s.cout_km|floatformat:"3g" }} {{ devise_tenant }}</td>
+                <td class="border px-3 py-2 text-center">{% blocktrans with a=s.annees km=s.km_an|floatformat:"0g" %}{{ a }} ans · {{ km }} km/an{% endblocktrans %}</td>
+                <td class="border px-3 py-2 text-center">{{ s.updated_at|date:"d/m/Y" }}{% if s.cree_par %}<div class="text-xs text-gray-500">{{ s.cree_par.prenom }} {{ s.cree_par.nom }}</div>{% endif %}</td>
+                <td class="border px-3 py-2 text-center whitespace-nowrap">
+                    <a class="text-blue-700 hover:underline" href="{{ s.adresse }}">{% trans "Ouvrir" %}</a>
+                    <form method="post" action="{% url 'simulation_achat_supprimer' pk=s.pk %}" class="inline" onsubmit="return confirm('{% trans "Supprimer cette simulation ?" %}')">{% csrf_token %}<button type="submit" class="text-red-700 hover:underline ml-2">{% trans "Supprimer" %}</button></form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="11" class="border px-3 py-6 text-center text-gray-500">{% trans "Aucune simulation enregistrée. Calculez une simulation puis cliquez sur « Enregistrer la simulation »." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500">{% trans "Les chiffres de la liste sont ceux du jour de l'enregistrement. À l'ouverture, la simulation est recalculée avec les barèmes actuels." %}</p>
+</div>
+{% endblock %}

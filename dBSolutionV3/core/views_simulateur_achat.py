@@ -37,8 +37,15 @@ def simulateur_achat(request):
     vehicule = ""
     if sim:
         vehicule = _libelle_vehicule(form.cleaned_data)
+    # Simulation enregistrée ouverte (investissements.SimulationAchat) : proposée à la mise à jour
+    simulation = None
+    if (request.GET.get("simulation") or "").isdigit():
+        from investissements.models import SimulationAchat
+        simulation = SimulationAchat.objects.filter(societe=getattr(request.user, "societe", None),
+                                                    pk=int(request.GET["simulation"])).first()
     return render(request, "core/simulateur_achat.html", {"form": form, "sim": sim, "submitted": calculer,
-                                                          "vehicule": vehicule})
+                                                          "vehicule": vehicule, "simulation": simulation,
+                                                          "requete": request.GET.urlencode()})
 
 
 def _libelle_vehicule(d):

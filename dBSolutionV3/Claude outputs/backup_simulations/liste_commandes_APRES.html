@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Commandes de véhicules" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full space-y-6">
+    <div class="flex flex-wrap justify-between items-center gap-4">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            <img src="{% static 'icons/commande_vehicule.svg' %}" alt="" class="w-16 h-16">
+            <span>{% trans "Commandes de véhicules" %}</span>
+        </h1>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'simulateur_achat' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Simulateur d'achat" %}</a>
+            <a href="{% url 'simulations_achat' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Simulations enregistrées" %}</a>
+            <a href="{% url 'commande_vehicule_creer' %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Nouvelle simulation" %}</a>
+        </div>
+    </div>
+    {% include "partials/messages.html" %}
+
+    <div class="flex flex-wrap gap-4 text-center">
+        <div class="bg-gray-100 p-3 rounded w-48">
+            <div class="text-xs text-gray-500">{% trans "Commandes en cours" %}</div>
+            <div class="text-lg font-bold">{{ en_cours.total|floatformat:"2g" }} €</div>
+        </div>
+        <div class="bg-gray-100 p-3 rounded w-48">
+            <div class="text-xs text-gray-500">{% trans "Acomptes versés" %}</div>
+            <div class="text-lg font-bold">{{ en_cours.acomptes|floatformat:"2g" }} €</div>
+        </div>
+        <div class="bg-gray-100 p-3 rounded w-48">
+            <div class="text-xs text-gray-500">{% trans "Reste à payer" %}</div>
+            <div class="text-lg font-bold">{{ en_cours.solde|floatformat:"2g" }} €</div>
+        </div>
+    </div>
+
+    <form method="get" class="flex items-end gap-2 text-sm">
+        <label class="flex flex-col">
+            <span class="text-xs text-gray-500">{% trans "Statut" %}</span>
+            <select name="statut" class="border rounded px-2 py-1" onchange="this.form.submit()">
+                <option value="">{% trans "Tous" %}</option>
+                {% for code, libelle in statuts %}<option value="{{ code }}"{% if code == statut %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+            </select>
+        </label>
+    </form>
+
+    <div class="bg-white shadow-md rounded-lg p-4 overflow-x-auto">
+        <table class="min-w-full text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Moteur / boîte" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Couleur" %}</th>
+                <th class="border px-3 py-2">{% trans "Statut" %}</th>
+                <th class="border px-3 py-2">{% trans "Commande" %}</th>
+                <th class="border px-3 py-2">{% trans "Livraison" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Prix total" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Acompte" %}</th>
+                <th class="border px-3 py-2"></th>
+            </tr></thead>
+            <tbody>
+            {% for c in commandes %}
+            <tr>
+                <td class="border px-3 py-2 font-semibold">{{ c.libelle_vehicule }}</td>
+                <td class="border px-3 py-2">{{ c.moteur }}{% if c.puissance_ch %} {{ c.puissance_ch }} ch{% endif %}{% if c.boite %} · {{ c.get_boite_display }}{% endif %}</td>
+                <td class="border px-3 py-2">{{ c.couleur|default:"—" }}</td>
+                <td class="border px-3 py-2 text-center">{{ c.get_statut_display }}</td>
+                <td class="border px-3 py-2 text-center">{{ c.date_commande|date:"d/m/Y"|default:"—" }}</td>
+                <td class="border px-3 py-2 text-center">{% if c.date_livraison %}{{ c.date_livraison|date:"d/m/Y" }}{% elif c.date_livraison_prevue %}{{ c.date_livraison_prevue|date:"d/m/Y" }} <span class="text-xs text-gray-500">({% trans "prévue" %})</span>{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 text-right">{{ c.prix_total|floatformat:"2g" }} €</td>
+                <td class="border px-3 py-2 text-right">{% if c.acompte %}{{ c.acompte|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 text-center"><a class="text-blue-700 hover:underline" href="{% url 'commande_vehicule_detail' pk=c.pk %}">{% trans "Voir" %}</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="9" class="border px-3 py-6 text-center text-gray-500">{% trans "Aucune simulation ni commande pour l'instant." %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -32,11 +32,30 @@
         <button type="submit" name="calculer" value="1" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">{% trans "Calculer" %}</button>
         <button type="submit" formaction="{% url 'commande_vehicule_creer' %}" class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded font-semibold ml-2">{% trans "Préparer une commande avec ce véhicule" %}</button>
         <a href="{% url 'commandes_vehicules' %}" class="ml-2 text-blue-700 hover:underline">{% trans "Commandes de véhicules" %}</a>
+        <a href="{% url 'simulations_achat' %}" class="ml-2 text-blue-700 hover:underline">{% trans "Simulations enregistrées" %}</a>
+        {% if simulation %}<input type="hidden" name="simulation" value="{{ simulation.pk }}">{% endif %}
     </form>
 
     {% if sim %}
     {% with r=sim.rapport h=sim.hypotheses ck=sim.cout_km dv=sim.devaluation en=sim.entretien am=sim.amortissement %}
     {% if vehicule %}<h2 class="text-xl font-semibold">{{ vehicule }}</h2>{% endif %}
+    <!-- Enregistrer la simulation (hypothèses de l'adresse) pour la retrouver dans la liste -->
+    <form method="post" action="{% url 'simulation_achat_enregistrer' %}" class="bg-white shadow-md rounded-lg p-4 flex flex-wrap items-end gap-3">
+        {% csrf_token %}
+        <input type="hidden" name="qs" value="{{ requete }}">
+        {% if simulation %}<input type="hidden" name="simulation" value="{{ simulation.pk }}">{% endif %}
+        <label class="flex flex-col" style="flex:1 1 260px">
+            <span class="text-xs text-gray-500">{% if simulation %}{% blocktrans with date=simulation.updated_at|date:"d/m/Y" %}Simulation enregistrée le {{ date }}{% endblocktrans %}{% else %}{% trans "Nom de la simulation" %}{% endif %}</span>
+            <input type="text" name="nom" maxlength="150" value="{% if simulation %}{{ simulation.nom }}{% else %}{{ vehicule }}{% endif %}" class="border rounded px-3 py-2 w-full">
+        </label>
+        {% if simulation %}
+        <button type="submit" name="mode" value="maj" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">{% trans "Mettre à jour la simulation" %}</button>
+        <button type="submit" name="mode" value="nouvelle" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Enregistrer comme nouvelle" %}</button>
+        {% else %}
+        <button type="submit" name="mode" value="nouvelle" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">{% trans "Enregistrer la simulation" %}</button>
+        {% endif %}
+        <a href="{% url 'simulations_achat' %}" class="text-blue-700 hover:underline py-2">{% trans "Simulations enregistrées" %}</a>
+    </form>
     {% if sim.pays.sans_bareme and not sim.pays.taxes_saisies %}
     <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-4 text-sm">{% trans "Ce pays n'a pas de barème dans le simulateur : les taxes d'achat et la taxe annuelle ne sont pas comptées. Saisissez-les dans « Taxes et immatriculation » pour les inclure dans le coût." %}</div>
     {% endif %}

@@ -183,3 +183,40 @@ class CommandeVehicule(models.Model):
         from .commande_calcul import prix_total
         self.prix_total = prix_total(self.prix_base, self.options, self.remise, self.frais)
         super().save(*args, **kwargs)
+
+
+class SimulationAchat(models.Model):
+    """
+    Simulation du simulateur d'achat (espace Direction) enregistrée pour être rouverte et comparée.
+    `parametres` reprend les hypothèses saisies (champs du formulaire) : la simulation est recalculée à
+    l'ouverture ; les chiffres clés sont figés à l'enregistrement pour la liste.
+    """
+    societe = models.ForeignKey("societe.Societe", on_delete=models.CASCADE, related_name="simulations_achat",
+                                null=True, blank=True)
+    cree_par = models.ForeignKey("utilisateurs.Utilisateur", on_delete=models.SET_NULL, null=True, blank=True,
+                                 related_name="simulations_achat", verbose_name=_("Créé par"))
+    nom = models.CharField(_("Nom de la simulation"), max_length=150)
+    vehicule = models.CharField(_("Véhicule"), max_length=250, blank=True)
+    parametres = models.JSONField(_("Hypothèses"), default=dict, blank=True)
+
+    # Chiffres clés figés à l'enregistrement
+    prix = models.DecimalField(_("Prix d'achat"), max_digits=12, decimal_places=2, default=0)
+    a_payer_achat = models.DecimalField(_("À payer à l'achat"), max_digits=12, decimal_places=2, default=0)
+    mensualite = models.DecimalField(_("Mensualité du prêt"), max_digits=12, decimal_places=2, null=True, blank=True)
+    budget_mensuel = models.DecimalField(_("Budget mensuel"), max_digits=12, decimal_places=2, default=0)
+    valeur_revente = models.DecimalField(_("Valeur de revente espérée"), max_digits=12, decimal_places=2, default=0)
+    cout_mois = models.DecimalField(_("Coût net par mois"), max_digits=12, decimal_places=2, default=0)
+    cout_km = models.DecimalField(_("Coût au kilomètre"), max_digits=10, decimal_places=3, default=0)
+    annees = models.PositiveSmallIntegerField(_("Durée de détention (années)"), default=0)
+    km_an = models.PositiveIntegerField(_("Kilomètres par an"), default=0)
+
+    created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Simulation d'achat")
+        verbose_name_plural = _("Simulations d'achat")
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return self.nom
