@@ -22,8 +22,23 @@ from .. import securite
 from ..securite import AuthentificationAppareil
 from .base import ROLE_PARTICULIER, LimiteUtilisateur, noter_activite, schema_particuliers
 
-# Rôles limités à leurs propres données sur le site : pas d'accès aux véhicules de la société par l'application
-ROLES_EXCLUS = (ROLE_PARTICULIER, "chauffeur_vtc", "instructeur externe")
+# Rôles sans accès à l'espace société de l'application
+ROLES_EXCLUS = (ROLE_PARTICULIER, "instructeur externe")
+# Chauffeur VTC : ses courses, et seulement les véhicules VTC de la société (pleins compris) — voir pro_vtc.py
+ROLE_CHAUFFEUR_VTC = "chauffeur_vtc"
+
+
+def est_chauffeur_vtc(user):
+    return getattr(user, "role", None) == ROLE_CHAUFFEUR_VTC
+
+
+def module_vtc(societe):
+    """Module VTC activé pour la société (lu sur la société : aucune requête dans le schéma du tenant)."""
+    try:
+        from societe.modules import ModulesActifs
+        return "vtc" in ModulesActifs(societe).codes
+    except Exception:
+        return False
 
 
 def est_pro(user):
@@ -50,6 +65,8 @@ def profil(user):
         "espace": "pro", "role": user.role, "role_libelle": str(user.get_role_display()),
         "societe": {"nom": str(getattr(societe, "nom", "") or societe), "schema": societe.schema_name},
         "lecture_seule": lecture_seule(societe),
+        # Onglet « Courses » de l'application : module VTC actif (les droits précis sont donnés par pro/vtc/)
+        "vtc": {"actif": module_vtc(societe), "chauffeur": est_chauffeur_vtc(user)},
     }
 
 
@@ -78,8 +95,11 @@ class EspaceSocieteMixin:
 
     def vehicules(self):
         from voiture.voiture_exemplaire.models import VoitureExemplaire
-        return VoitureExemplaire.objects.filter(
+        qs = VoitureExemplaire.objects.filter(
             Q(client__societe=self.societe) | Q(client__isnull=True, societe=self.societe))
+        if est_chauffeur_vtc(self.request.user):        # chauffeur VTC : véhicules VTC en service seulement
+            qs = qs.filter(vtc__societe=self.societe, vtc__actif=True)
+        return qs
 
 
 class MoiProView(EspaceSocieteMixin, APIView):
@@ -142,7 +162,8 @@ class VehiculesProView(EspaceSocieteMixin, APIView):
         if q:
             qs = qs.filter(Q(immatriculation__icontains=q) | Q(voiture_marque__nom_marque__icontains=q)
                            | Q(voiture_modele__nom_modele__icontains=q))
-        derniers = dict(Fuel.objects.filter(societe=self.societe).order_by().values_list("voiture_exemplaire")
+        derniers = dict(Fuel.objects.filter(societe=self.societe, voiture_exemplaire__in=qs).order_by()
+                        .values_list("voiture_exemplaire")
                         .annotate(d=Max("date")).values_list("voiture_exemplaire", "d"))
         liste = [_vehicule(v, derniers.get(v.pk))
                  for v in qs.order_by("voiture_marque__nom_marque", "voiture_modele__nom_modele", "immatriculation")]
@@ -182,6 +203,8 @@ class PleinsProView(EspaceSocieteMixin, APIView):
         from fuel.models import Fuel, TypeCarburant
         from recharge.models import NiveauReservoir
         qs = Fuel.objects.filter(societe=self.societe).select_related("utilisateur")
+        if est_chauffeur_vtc(request.user):
+            qs = qs.filter(voiture_exemplaire__in=self.vehicules())
         vehicule = request.query_params.get("vehicule")
         if vehicule:
             v = self.vehicules().filter(pk=vehicule).first() if _uuid(vehicule) else None

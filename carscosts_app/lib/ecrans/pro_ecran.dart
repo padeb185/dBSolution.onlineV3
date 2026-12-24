@@ -7,6 +7,7 @@ import '../l10n/langue.dart';
 import '../widgets/champ_pays.dart';
 import '../widgets/format.dart';
 import '../widgets/plaque.dart';
+import 'pro_vtc_ecran.dart';
 
 /// Espace société : compte d'un utilisateur d'une société de dBSolution (tenant).
 /// Véhicules et pleins de la société (API `pro/…`), saisie d'un plein depuis le téléphone.
@@ -26,6 +27,9 @@ class _ProAccueilEcranState extends State<ProAccueilEcran> {
   @override
   void initState() {
     super.initState();
+    // Chauffeur VTC : l'application s'ouvre sur ses courses
+    final vtc = context.read<Session>().utilisateur?['vtc'] as Map?;
+    if (vtc?['actif'] == true && vtc?['chauffeur'] == true) _onglet = 2;
     _charger();
   }
 
@@ -72,6 +76,9 @@ class _ProAccueilEcranState extends State<ProAccueilEcran> {
   Widget build(BuildContext context) {
     final session = context.watch<Session>();
     final societe = (session.utilisateur?['societe'] as Map?)?['nom'] as String? ?? 'CarsCosts';
+    // Onglet « Courses » : module VTC actif pour la société (les rapports restent sur le site)
+    final vtc = (session.utilisateur?['vtc'] as Map?)?['actif'] == true;
+    if (!vtc && _onglet > 1) _onglet = 0;
     return Scaffold(
       appBar: AppBar(
         title: Text(societe),
@@ -85,17 +92,20 @@ class _ProAccueilEcranState extends State<ProAccueilEcran> {
         destinations: [
           NavigationDestination(icon: const Icon(Icons.directions_car_outlined), label: t('Véhicules')),
           NavigationDestination(icon: const Icon(Icons.local_gas_station_outlined), label: t('Carburant')),
+          if (vtc) NavigationDestination(icon: const Icon(Icons.local_taxi_outlined), label: t('Courses')),
         ],
       ),
-      body: RefreshIndicator(
+      body: _onglet == 2
+          ? const ProVtcCourses()
+          : RefreshIndicator(
         onRefresh: () async {
           setState(_charger);
           try {
             await (_onglet == 0 ? _vehicules : _pleins);
           } catch (_) {}
         },
-        child: _onglet == 0 ? _ongletVehicules() : _ongletPleins(),
-      ),
+              child: _onglet == 0 ? _ongletVehicules() : _ongletPleins(),
+            ),
     );
   }
 

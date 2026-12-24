@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
-from . import pro, views
+from . import pro, pro_vtc, views
 
 app_name = "api_particulier"
 
@@ -54,5 +54,8 @@ urlpatterns = [
     path("pro/vehicules/", pro.VehiculesProView.as_view(), name="pro_vehicules"),
     path("pro/vehicules/<uuid:pk>/", pro.VehiculesProView.as_view(), name="pro_vehicule"),
     path("pro/pleins/", pro.PleinsProView.as_view(), name="pro_pleins"),
+    # VTC : courses (relevés) depuis le téléphone ; les rapports restent sur le site
+    path("pro/vtc/", pro_vtc.ContexteVtcView.as_view(), name="pro_vtc"),
+    path("pro/vtc/courses/", pro_vtc.CoursesVtcView.as_view(), name="pro_vtc_courses"),
     path("", include(routeur.urls)),
 ]
