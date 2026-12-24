@@ -1,0 +1,3291 @@
+﻿marque;modele;generation;phase;variante;debut;fin
+AC;3000ME;3000ME;1;3.0 V6 140;1979;1984
+AC;428;428;1;7.0 V8 350;1966;1973
+AC;Ace;Ace;1;Bristol 2.0 L6 127;1953;1963
+AC;Ace;Ace;1;2.0 L6 86;1953;1963
+AC;Cobra;Cobra;1;289 4.7 V8 275;1962;1967
+AC;Cobra;Cobra;1;427 7.0 V8 431;1962;1967
+AC;Cobra;Cobra;1;260 4.3 V8 264;1962;1967
+ADK;Mk 2;Mk 2;1;1.6 84;1978;1985
+Abarth;1000 Bialbero;1000 Bialbero;1;GT 1.0 104;1960;1963
+Abarth;1000 Bialbero;1000 Bialbero;1;1.0 91;1960;1963
+Abarth;124 Abarth Rally;124 Sport Spider;1;124 Rally 128;1972;1975
+Abarth;131 Abarth Rally;131;1;131 Abarth 140;1976;1978
+Abarth;204 A;204 A;1;1.1 83;1949;1950
+Abarth;207 A;207 A;1;1.1 66;1955;1956
+Abarth;2300 S;2300 S;1;2.3 L6 150;1961;1965
+Abarth;595 / 695;Fiat 500 (110F);1;595 SS 32;1963;1971
+Abarth;595 / 695;Fiat 500 (110F);1;695 SS 38;1963;1971
+Abarth;595 / 695;Fiat 500 (110F);1;595 27;1963;1971
+Abarth;595 / 695;Fiat 500 (110F);1;695 30;1963;1971
+Abarth;750 GT Zagato;750;1;Record Monza 0.75 57;1956;1960
+Abarth;750 GT Zagato;750;1;0.75 47;1956;1960
+Abarth;850 / 1000 TC;Fiat 600 (100);1;850 TC 52;1961;1970
+Abarth;850 / 1000 TC;Fiat 600 (100);1;850 TC SS 55;1961;1970
+Abarth;850 / 1000 TC;Fiat 600 (100);1;1000 TC 60;1961;1970
+Abarth;Grande Punto;199;2;Punto Evo 1.4 MultiAir 165;2010;2012
+Abarth;Grande Punto;199;2;Punto Evo esseesse 180;2010;2012
+Abarth;Grande Punto;199;3;Punto Supersport 180;2012;2014
+Abarth;Grande Punto;199;3;Punto 1.4 T-Jet 165;2012;2014
+Abarth;OT;OT;1;OT 1600 1.6 155;1964;1968
+Abarth;OT;OT;1;OT 1000 1.0 60;1964;1968
+Abarth;OT;OT;1;OT 1300 1.3 147;1964;1968
+Abarth;Ritmo Abarth;138;1;Ritmo 125 TC 125;1981;1987
+Abarth;Ritmo Abarth;138;1;Ritmo 130 TC 130;1981;1987
+Abarth;Scorpione;Scorpione;1;SS 1.3 100;1968;1971
+Abarth;Scorpione;Scorpione;1;1.3 75;1968;1971
+Abarth;Simca-Abarth;1300 / 2000;1;2000 GT 2.0 202;1962;1965
+Abarth;Simca-Abarth;1300 / 2000;1;1300 GT 1.3 125;1962;1965
+Acura;ARX-05;ARX-05;1;3.5 V6 Biturbo 600;2018;2022
+Acura;ARX-06;ARX-06;1;2.4 V6 Biturbo Hybride 680;2023;
+Acura;CDX;TC;1;1.5 Turbo 185;2016;2022
+Acura;NSX GT3;NC1;C;3.5 V6 Biturbo 550;2017;2022
+Adler;2,5 Liter Autobahn;Typ 10;1;2.5 L6 58;1937;1940
+Adler;Diplomat;Diplomat;1;3.0 L6 60;1934;1938
+Adler;Favorit;Favorit;1;1.9 35;1929;1933
+Adler;Primus;Primus;1;1.5 32;1932;1937
+Adler;Standard 6;Standard 6;1;2.5 L6 45;1927;1934
+Adler;Trumpf;Trumpf;1;1.5 32;1932;1936
+Adler;Trumpf;Trumpf;1;1.7 38;1932;1936
+Adler;Trumpf Junior;Trumpf Junior;1;1.0 25;1934;1941
+Aiways;U5;MAS;1;Premium 204;2020;2021
+Aiways;U5;MAS;1;Standard 204;2020;2021
+Aiways;U5;MAS;2;Premium 204;2021;2025
+Aiways;U5;MAS;2;Standard 204;2021;2025
+Aiways;U6;MAS;C;U6 218;2022;2025
+Aixam;500;400 / 500;1;500 Diesel 0.5 7;1996;2005
+Aixam;500;400 / 500;1;400 Diesel 0.4 5;1996;2005
+Aixam;City;City;1;Diesel 0.5 7;2008;
+Aixam;City;City;1;e-City 8;2008;
+Aixam;Crossline;Crossline;1;Diesel 0.5 7;2008;
+Aixam;e-Aixam;e-Aixam;1;Électrique 8;2015;2019
+Alfa Romeo;155;167;1;2.0 Twin Spark 143;1992;1997
+Alfa Romeo;155;167;1;1.8 Twin Spark 126;1992;1997
+Alfa Romeo;155;167;1;2.0 TS 16V 150;1992;1997
+Alfa Romeo;155;167;1;2.5 V6 165;1992;1997
+Alfa Romeo;155;167;1;1.8 TS 16V 140;1992;1997
+Alfa Romeo;155;167;1;2.5 TD 125;1992;1997
+Alfa Romeo;155;167;1;Q4 2.0 Turbo 190;1992;1997
+Alfa Romeo;155;167;1;1.9 TD 90;1992;1997
+Alfa Romeo;155 V6 TI;155 DTM;1;2.5 V6 490;1993;1996
+Alfa Romeo;155 V6 TI;155 DTM;1;2.5 V6 420;1993;1996
+Alfa Romeo;156 Super 2000;156 ETCC;1;2.0 285;2000;2004
+Alfa Romeo;183T / 185T;F1 turbo;1;1.5 V8 Turbo 640;1983;1985
+Alfa Romeo;1900;1900;1;Super Sprint 1.9 115;1950;1959
+Alfa Romeo;1900;1900;1;TI 1.9 100;1950;1959
+Alfa Romeo;1900;1900;1;Super 1.9 90;1950;1959
+Alfa Romeo;1900;1900;1;1.9 80;1950;1959
+Alfa Romeo;2000;2000;1;Sprint 2.0 115;1958;1962
+Alfa Romeo;2000;2000;1;Spider 2.0 115;1958;1962
+Alfa Romeo;2000;2000;1;Berlina 2.0 105;1958;1962
+Alfa Romeo;33;905;1;1.5 95;1983;1989
+Alfa Romeo;33;905;1;1.5 4x4 105;1983;1989
+Alfa Romeo;33;905;1;1.3 79;1983;1989
+Alfa Romeo;33;905;1;1.7 118;1983;1989
+Alfa Romeo;33;905;1;1.8 TD 73;1983;1989
+Alfa Romeo;33;907;1;1.8 TD 84;1990;1994
+Alfa Romeo;33;907;1;1.5 IE 98;1990;1994
+Alfa Romeo;33;907;1;16V 1.7 137;1990;1994
+Alfa Romeo;33;907;1;1.3 IE 88;1990;1994
+Alfa Romeo;33;907;1;1.7 IE 110;1990;1994
+Alfa Romeo;90;162;1;1.8 120;1984;1987
+Alfa Romeo;90;162;1;2.4 TD 110;1984;1987
+Alfa Romeo;90;162;1;2.0 128;1984;1987
+Alfa Romeo;90;162;1;2.5 V6 156;1984;1987
+Alfa Romeo;Arna;920;1;1.2 63;1983;1987
+Alfa Romeo;Arna;920;1;ti 1.3 86;1983;1987
+Alfa Romeo;C43;Alfa Romeo Racing;1;1.6 V6 Turbo Hybride Ferrari 1000;2019;2023
+Alfa Romeo;Giulia TZ;TZ;1;TZ2 1.6 170;1963;1967
+Alfa Romeo;Giulia TZ;TZ;1;1.6 112;1963;1967
+Alfa Romeo;Osella-Alfa;V8 turbo client;1;1.5 V8 Turbo Alfa 890T 670;1984;1988
+Alfa Romeo;SZ;ES-30;1;3.0 V6 210;1989;1993
+Allard;K1 / L / M;K1;1;3.6 V8 86;1946;1950
+Allard;P1;P1;1;3.6 V8 86;1949;1952
+Allstate;Allstate;Henry J;1;2.2 69;1952;1953
+Allstate;Allstate;Henry J;1;2.6 L6 81;1952;1953
+Alpina;B6;E21;1;B6 2.8 200;1978;1982
+Alpina;B7 Turbo;E12;1;B7 Turbo 3.0 300;1978;1981
+Alpine;A106;A106;1;A106 0.75 21;1955;1961
+Alpine;A106;A106;1;A106 Mille Miles 0.75 43;1955;1961
+Alpine;A108;A108;1;A108 Gordini 0.9 55;1958;1965
+Alpine;A108;A108;1;A108 0.85 37;1958;1965
+Alpine;A108;A108;1;A108 1.0 70;1958;1965
+Alpine;A110;A110 Berlinette;1;A110 1600 SC 140;1962;1977
+Alpine;A110;A110 Berlinette;1;A110 1300 G 120;1962;1977
+Alpine;A110;A110 Berlinette;1;A110 1100 95;1962;1977
+Alpine;A110;A110 Berlinette;1;A110 1600 S 138;1962;1977
+Alpine;A110;A110 Berlinette;1;A110 956 51;1962;1977
+Alpine;A110;A110 Berlinette;1;A110 1100 66;1962;1977
+Alpine;A110 Cup / Rally / GT4;A110 (2017);C;GT4 Evo 1.8 Turbo 345;2018;2019
+Alpine;A110 Cup / Rally / GT4;A110 (2017);C;1.8 Turbo 270;2018;2019
+Alpine;A110 Cup / Rally / GT4;A110 (2017);C;Rally 1.8 Turbo 300;2018;2019
+Alpine;A210;A210;1;1.0 Gordini 120;1966;1969
+Alpine;A220;A220;1;3.0 V8 310;1968;1969
+Alpine;A310;A310;1;A310 1600 127;1971;1976
+Alpine;A310;A310;2;A310 V6 150;1976;1984
+Alpine;A424;A424;1;3.4 V6 Turbo Hybride 707;2024;
+Alpine;A442;A442;1;2.0 V6 Turbo 500;1975;1978
+Alpine;A480;A470 / A480;1;4.2 V8 600;2016;2023
+Alpine;A524;F1;1;2026 1.6 V6 Turbo Hybride Mercedes 1000;2021;2025
+Alpine;A524;F1;1;1.6 V6 Turbo Hybride Renault 1000;2021;2025
+Alpine;A610;D502;1;A610 Turbo 250;1991;1995
+Alpine;V6 GT / V6 Turbo;D501;1;V6 Turbo 200;1985;1991
+Alpine;V6 GT / V6 Turbo;D501;1;V6 GT 160;1985;1991
+Alpine;V6 GT / V6 Turbo;D501;1;V6 Turbo catalysé 185;1985;1991
+Alvis;12/50;12/50;1.5 litre;1.5 50;1923;1929
+American Bantam;60;60;1;0.75 20;1938;1941
+American Bantam;60;60;1;65 0.75 22;1938;1941
+Amilcar;C4;C4;1;1.0 22;1922;1929
+Amilcar;CC;CC;1;0.9 18;1921;1922
+Amilcar;CGS;CGS;1;1.1 30;1924;1927
+Amilcar;CGSS;CGSS;1;1.1 35;1926;1929
+Amilcar;CS;CS;1;1.0 24;1922;1925
+Amilcar;Compound;Compound;1;1.2 34;1938;1939
+Amilcar;M;M;1;1.2 28;1928;1935
+Amilcar;Pégase;Pégase;1;2.0 55;1934;1937
+Amilcar;Pégase;Pégase;1;2.5 70;1934;1937
+Amphicar;770;770;1;1.15 38;1961;1968
+Apal;Buggy;Buggy;1;1.6 50;1968;1992
+Apal;Buggy;Buggy;1;1.3 44;1968;1992
+Apal;Corsaire;Corsaire;1;1.6 50;1975;1985
+Apal;Coupé GT;Coupé GT;1;1.3 40;1964;1972
+Apal;Coupé GT;Coupé GT;1;1.5 44;1964;1972
+Apal;Coupé GT;Coupé GT;1;1.2 34;1964;1972
+Apal;Speedster;Speedster;1;1.2 34;1961;1964
+Apperson;Eight;Eight;1;5.4 V8 61;1916;1926
+Armstrong Siddeley;234 / 236;Sapphire;1;234 2.3 L4 122;1955;1958
+Armstrong Siddeley;234 / 236;Sapphire;1;236 2.3 L6 86;1955;1958
+Armstrong Siddeley;Lancaster / Hurricane / Whitley;16 / 18 HP;1;18 HP 2.3 L6 76;1945;1953
+Armstrong Siddeley;Lancaster / Hurricane / Whitley;16 / 18 HP;1;16 HP 2.0 L6 71;1945;1953
+Armstrong Siddeley;Sapphire 346;346;1;3.4 L6 127;1952;1958
+Armstrong Siddeley;Sapphire 346;346;1;3.4 L6 152;1952;1958
+Armstrong Siddeley;Star Sapphire;Star Sapphire;1;4.0 L6 167;1958;1960
+Aro;24;24;1;2.5 83;1972;2006
+Aro;24;24;1;3.1 D 68;1972;2006
+Arrows;A10 / A11;Megatron / Cosworth;1;3.5 V8 DFR 620;1987;1990
+Arrows;A10 / A11;Megatron / Cosworth;1;1.5 L4 Turbo Megatron 900;1987;1990
+Arrows;A18 / A23;1997-2002;1;3.0 V10 Arrows / Hart 720;1997;2002
+Arrows;A18 / A23;1997-2002;1;3.0 V10 Yamaha 730;1997;2002
+Arrows;A18 / A23;1997-2002;1;3.0 V10 Asiatech 800;1997;2002
+Arrows;A18 / A23;1997-2002;1;3.0 V10 Cosworth 830;1997;2002
+Arrows;A18 / A23;1997-2002;1;3.0 V10 Supertec 780;1997;2002
+Arrows;A7 / A9;BMW turbo;1;1.5 L4 Turbo BMW 850;1984;1986
+Arrows;FA1 / A6;Cosworth DFV;1;3.0 V8 DFV 480;1978;1983
+Arrows;Footwork FA12 / FA17;Footwork;1;3.5 V10 Mugen-Honda 700;1991;1996
+Arrows;Footwork FA12 / FA17;Footwork;1;3.5 V12 Porsche 650;1991;1996
+Arrows;Footwork FA12 / FA17;Footwork;1;3.5 V8 Ford HB 680;1991;1996
+Arrows;Footwork FA12 / FA17;Footwork;1;3.0 V10 Hart 650;1991;1996
+Artega;GT;GT;1;3.6 VR6 300;2009;2012
+Artega;Karo;Karo-Isetta;1;Électrique 14.4 kWh 20;2020;2022
+Artega;Karo;Karo-Isetta;1;Électrique 8 kWh 20;2020;2022
+Aston Martin;AMR1;AMR1;1;6.0 V8 700;1989;1989
+Aston Martin;AMR23;F1;1;2026 1.6 V6 Turbo Hybride Honda 1000;2021;2025
+Aston Martin;AMR23;F1;1;1.6 V6 Turbo Hybride Mercedes 1000;2021;2025
+Aston Martin;DB Mark III;DB Mk III;1;DB Mk III 2.9 162;1957;1959
+Aston Martin;DB2;DB2;1;DB2 2.6 105;1950;1953
+Aston Martin;DB2;DB2;1;DB2 Vantage 2.6 125;1950;1953
+Aston Martin;DB2/4;DB2/4;1;DB2/4 2.6 125;1953;1957
+Aston Martin;DB2/4;DB2/4;1;DB2/4 2.9 140;1953;1957
+Aston Martin;DBR9;DBR9;1;6.0 V12 600;2005;2010
+Aston Martin;Lagonda;Lagonda;1;Lagonda 5.3 280;1976;1990
+Aston Martin;Lola-Aston B09/60;DBR1-2;1;6.0 V12 650;2009;2011
+Aston Martin;Valkyrie Hypercar;Valkyrie LMH;1;6.5 V12 680;2025;
+Aston Martin;Vantage GT3;GT3;1;4.0 V8 Biturbo 535;2019;
+Aston Martin;Vantage GT4;GT4;1;4.0 V8 Biturbo 476;2018;
+Aston Martin;Vantage GTE;GTE;1;4.0 V8 Biturbo 510;2012;2023
+Aston Martin;Vantage GTE;GTE;1;4.5 V8 470;2012;2023
+Aston Martin;Virage;Virage;1;V8 Vantage V600 600;1989;2000
+Aston Martin;Virage;Virage;1;V8 Coupé 5.3 355;1989;2000
+Aston Martin;Virage;Virage;1;V8 Vantage 5.3 550;1989;2000
+Aston Martin;Virage;Virage;1;Virage 5.3 330;1989;2000
+Aston Martin Vantage;V8 Vantage S;;;Coupe;;
+Aston Martin Vantage;V8 Vantage S;;;Roadster;;
+Aston Martin Vantage;Vantage AMR;;;Coupe;;
+Aston Martin Vantage;Vantage AMR;;;Roadster;;
+Aston Martin Vantage;Vantage GT8;;;Edition Limitée;;
+Aston Martin Vantage;Vantage V12;;;Coupe;;
+Aston Martin Vantage;Vantage V12;;;Roadster;;
+Aston Martin Vantage;Vantage V8;;;Coupe;;
+Aston Martin Vantage;Vantage V8;;;Roadster;;
+Auburn;6-40;6-40;1;3.7 L6 41;1916;1919
+Auburn;8-120;8-120;1;4.9 L8 117;1928;1929
+Auburn;8-88;8-88;1;4.4 L8 69;1925;1927
+Auburn;8-98;8-98;1;4.4 L8 99;1931;1933
+Auburn;852;852;1;Supercharged 4.6 L8 152;1936;1936
+Auburn;852;852;1;4.6 L8 117;1936;1936
+Auburn;V12;V12;1;6.4 V12 162;1932;1934
+Audi;920;920;1;3.3 L6 75;1938;1940
+Audi;A4 DTM;DTM 2004;1;A5 DTM 4.0 V8 490;2004;2018
+Audi;A4 DTM;DTM 2004;1;4.0 V8 460;2004;2018
+Audi;A4 Supertouring;A4 STW;1;2.0 300;1995;1999
+Audi;Front UW;Front;1;225 2.3 L6 50;1933;1938
+Audi;Front UW;Front;1;2.0 L6 40;1933;1938
+Audi;R8 LMS;GT3;1;5.2 V10 585;2009;2014
+Audi;R8 LMS;GT3;1;5.2 V10 500;2009;2014
+Audi;RS 5 Turbo DTM;DTM Class One;1;2.0 Turbo 610;2019;2020
+Audi;Type K;Type K;1;3.6 50;1922;1925
+Audi;Type M;Type M;1;4.7 L6 70;1924;1928
+Audi;Type R Imperator;Type R;1;4.9 L8 100;1927;1929
+Audi;Type SS Zwickau;Type SS;1;5.1 L8 100;1929;1932
+Audi;V8 quattro DTM;V8 DTM;1;3.6 V8 460;1990;1992
+Audi RS;RS2;B4;1;RS2 Avant 315;1994;1995
+Audi S;S2;B3;1;S2 230;1991;1995
+Audi S;S2;B3;1;S2 220;1991;1995
+Austin;A40 Somerset;A40 Somerset;1;1.2 42;1952;1954
+Austin;A90 Atlantic;A90;1;2.7 89;1948;1952
+Austin;Ambassador;ADO71 A;1;1.7 84;1982;1984
+Austin;Ambassador;ADO71 A;1;HL 2.0 101;1982;1984
+Austin;Ambassador;ADO71 A;1;2.0 93;1982;1984
+Austin;Maestro;LM10;1;1.3 65;1983;1994
+Austin;Maestro;LM10;1;2.0 D 60;1983;1994
+Austin;Maestro;LM10;1;1.6 82;1983;1994
+Austin;Montego;LM11;1;1.6 87;1984;1994
+Austin;Montego;LM11;1;1.3 69;1984;1994
+Austin;Montego;LM11;1;2.0 103;1984;1994
+Austin;Montego;LM11;1;2.0 TD 82;1984;1994
+Austin;Ten;Ten;1;1.1 21;1932;1947
+Austin;Twelve;Twelve;1;1.9 27;1921;1935
+Austin;Twelve;Twelve;1;1.7 20;1921;1935
+Austin;Twenty;Twenty;1;3.6 45;1919;1930
+Austin;Westminster;A90 / A95 / A105;1;A95 2.6 L6 93;1954;1959
+Austin;Westminster;A90 / A95 / A105;1;A90 2.6 L6 86;1954;1959
+Austin;Westminster;A90 / A95 / A105;1;A105 2.6 L6 103;1954;1959
+Auto Union;1000;1000;1;1000 S 50;1958;1963
+Auto Union;1000;1000;1;1000 44;1958;1963
+Auto Union;1000 Sp;1000 Sp;1;1000 Sp 55;1958;1965
+Auto Union;1000 Universal;1000;U;Universal 44;1959;1962
+Auto Union;Type C;Typ C;1;Typ C 6.0 V16 Compresseur 520;1936;1937
+Autobianchi;A111;A111;1;1.4 70;1969;1972
+Autobianchi;A112;A112;1;Abarth 1.0 58;1969;1986
+Autobianchi;A112;A112;1;Elegant 0.97 48;1969;1986
+Autobianchi;A112;A112;1;Abarth 1.05 70;1969;1986
+Autobianchi;A112;A112;1;0.9 44;1969;1986
+Autobianchi;Bianchina;110B;1;Special 0.5 21;1957;1969
+Autobianchi;Bianchina;110B;1;0.5 15;1957;1969
+Autobianchi;Bianchina;110B;1;0.5 17;1957;1969
+Autobianchi;Primula;Primula;1;Coupé S 1.4 75;1964;1970
+Autobianchi;Primula;Primula;1;65 C 1.2 65;1964;1970
+Autobianchi;Primula;Primula;1;1.2 59;1964;1970
+Avanti;Avanti II;Avanti II;1;5.0 V8 157;1965;1982
+Avanti;Avanti II;Avanti II;1;6.6 V8 183;1965;1982
+Avanti;Avanti II;Avanti II;1;5.7 V8 304;1965;1982
+Avanti;Avanti II;Avanti II;1;5.7 V8 183;1965;1982
+Avanti;Avanti II;Avanti II;1;5.4 V8 304;1965;1982
+BAR;01 / 007;BAR;1;3.0 V10 Honda 800;1999;2005
+BAR;01 / 007;BAR;1;3.0 V10 Honda 950;1999;2005
+BAR;01 / 007;BAR;1;3.0 V10 Supertec 780;1999;2005
+BMW;3.0 CSL Groupe 2;E9;C;3.5 L6 24V 430;1973;1979
+BMW;3/15;DA;1;0.75 15;1929;1932
+BMW;3/20;AM;1;0.8 20;1932;1934
+BMW;303;303;1;1.2 L6 30;1933;1934
+BMW;309;309;1;0.85 22;1934;1936
+BMW;315;315;1;315/1 1.5 L6 40;1934;1937
+BMW;315;315;1;1.5 L6 34;1934;1937
+BMW;319;319;1;319/1 1.9 L6 55;1935;1937
+BMW;319;319;1;1.9 L6 45;1935;1937
+BMW;320 / 321;320;1;2.0 L6 45;1937;1941
+BMW;320i Groupe 5;E21;C;2.0 Turbo 300;1977;1979
+BMW;326;326;1;2.0 L6 50;1936;1941
+BMW;327;327;1;327/28 2.0 L6 80;1937;1941
+BMW;327;327;1;2.0 L6 55;1937;1941
+BMW;328;328;1;2.0 L6 80;1936;1940
+BMW;328 Mille Miglia;328;C;2.0 L6 135;1940;1940
+BMW;335;335;1;3.5 L6 90;1939;1941
+BMW;501;501;1;2.0 L6 72;1952;1958
+BMW;501;501;1;2.0 L6 65;1952;1958
+BMW;BMW Sauber F1;F1.06 / F1.09;1;2.4 V8 750;2006;2009
+BMW;M Hybrid V8;LMDh;1;4.0 V8 Biturbo Hybride 680;2023;
+BMW;M1 Procar;E26;C;3.5 L6 470;1979;1981
+BMW;M3 GTR;E46;C;4.0 V8 450;2001;2005
+BMW;M3 Groupe A;E30;C;2.5 Evo 370;1987;1992
+BMW;M3 Groupe A;E30;C;2.3 300;1987;1992
+BMW;M4 DTM;F82;C;Class One 2.0 Turbo 610;2014;2020
+BMW;M4 DTM;F82;C;4.0 V8 500;2014;2020
+BMW;M4 GT3;G82;C;3.0 L6 Biturbo 590;2022;
+BMW;M6 GT3;F13;C;4.4 V8 Biturbo 585;2016;2021
+BMW;M8 GTE;F92;C;4.0 V8 Biturbo 510;2018;2021
+BMW;V12 LMR;V12 LMR;1;6.0 V12 580;1998;2000
+BMW;Z4 GT3;E89;C;4.4 V8 515;2010;2015
+BMW;iFE;Formule E;1;Électrique 340;2018;2021
+BMW M;M Roadster;E36/7;2;M Roadster 325;2001;2002
+BRM;P133 / P201;V12;1;3.0 V12 440;1968;1977
+BRM;P133 / P201;V12;1;P201 3.0 V12 470;1968;1977
+BRM;P57 / P261;V8 1,5 litre;1;1.5 V8 190;1962;1966
+BRM;P57 / P261;V8 1,5 litre;1;P261 1.5 V8 210;1962;1966
+BRM;P83;H16;1;3.0 H16 400;1966;1967
+Baker Electric;Torpedo;Torpedo;1;Record électrique 14;1902;1902
+Bellier;Divane;Divane;1;Diesel 0.5 5;2009;2014
+Bellier;Docker;Docker;1;Diesel 0.5 5;2005;2012
+Bellier;Opale;Opale;1;Diesel 0.5 5;2001;2007
+Benetton;B186;BMW turbo;1;1.5 L4 Turbo BMW M12/13 900;1986;1986
+Benetton;B187;Ford turbo;1;1.5 V6 Turbo Ford TC 850;1987;1987
+Benetton;B188 / B193;Ford V8 3,5 litres;1;3.5 V8 Ford HB 650;1988;1993
+Benetton;B188 / B193;Ford V8 3,5 litres;1;3.5 V8 DFR 620;1988;1993
+Benetton;B188 / B193;Ford V8 3,5 litres;1;3.5 V8 Ford HB 730;1988;1993
+Benetton;B194;B194;1;3.5 V8 Ford Zetec-R 740;1994;1994
+Benetton;B195 / B201;Renault V10;1;3.0 V10 Playlife 760;1995;2001
+Benetton;B195 / B201;Renault V10;1;3.0 V10 Renault RS21 800;1995;2001
+Benetton;B195 / B201;Renault V10;1;3.0 V10 Renault RS7 690;1995;2001
+Benetton;Toleman TG181 / TG185;Toleman;1;1.5 L4 Turbo Hart 415T 750;1981;1985
+Benetton;Toleman TG181 / TG185;Toleman;1;1.5 L4 Turbo Hart 415T 600;1981;1985
+Bentley;Arnage;RBS;1;Arnage T 6.75 457;1998;2009
+Bentley;Arnage;RBS;1;Arnage R 6.75 405;1998;2009
+Bentley;Arnage;RBS;1;Arnage T 6.75 507;1998;2009
+Bentley;Arnage;RBS;1;Arnage RL 6.75 405;1998;2009
+Bentley;Arnage;RBS;1;Arnage Green Label 4.4 354;1998;2009
+Bentley;Arnage;RBS;1;Arnage Red Label 6.75 405;1998;2009
+Bentley;Continental GT3;3W / 3S;C;4.0 V8 Biturbo 600;2013;2022
+Bentley;Mark VI;Mark VI;1;Mark VI 4.6 150;1946;1952
+Bentley;Mark VI;Mark VI;1;Mark VI 4.25 135;1946;1952
+Bentley;Mulsanne;SZ;1;Mulsanne Turbo 6.75 300;1980;1992
+Bentley;Mulsanne;SZ;1;Mulsanne 6.75 220;1980;1992
+Bentley;Mulsanne;SZ;1;Mulsanne S 6.75 220;1980;1992
+Bentley;Speed 8;EXP Speed 8;1;4.0 V8 Biturbo 600;2001;2003
+Benz;10/30 PS;10/30;1;10/30 PS 30;1921;1926
+Benz;Tropfenwagen;RH;1;2.0 L6 90;1923;1924
+Berliet;Dauphine;Dauphine;1;2.0 50;1934;1939
+Berliet;VB;VB;1;3.3 22;1920;1925
+Bignan;Sport 2 L;Sport 2 L;1;2.0 70;1923;1926
+Bignan;Type 11 HP;11 HP;1;1.9 25;1920;1924
+Bluecar;Bluecar;Bluecar;1;Électrique 30 kWh 68;2011;2018
+Bluecar;Bluesummer;Bluesummer;1;Électrique 30 kWh 48;2016;2019
+Borgward;BX5;BX5;1;1.4 TGDI 150;2017;2021
+Borgward;BX5;BX5;1;2.0 TGDI 224;2017;2021
+Borgward;BX7;BX7;1;2.0 TGDI 224;2016;2021
+Borgward;BX7 TS;BX7;1;TS 2.0 TGDI 224;2016;2021
+Borgward;BXi7;BXi7;1;Électrique 82 kWh 272;2019;2021
+Borgward;Hansa 1500;Hansa 1500;1;1.5 48;1949;1952
+Borgward;Hansa 1800;Hansa 1800;1;1.8 60;1952;1954
+Borgward;Hansa 1800;Hansa 1800;1;1.8 Diesel 42;1952;1954
+Borgward;P100;P100;1;2.2 L6 100;1959;1961
+Brabham;BT14;BT14;1;BT14 Climax 2.5 240;1965;1966
+Brabham;BT17;BT17;1;BT17 Oldsmobile 4.4 V8 300;1965;1966
+Brabham;BT18;BT18;1;BT18 Honda 1.0 150;1966;1966
+Brabham;BT26 / BT33;1968-1970;1;3.0 V8 Repco 860 330;1968;1970
+Brabham;BT26 / BT33;1968-1970;1;3.0 V8 DFV 440;1968;1970
+Brabham;BT3 / BT11;Climax;1;1.5 V8 Climax FWMV 190;1962;1965
+Brabham;BT34;BT34;1;BT34 Cosworth DFV 3.0 V8 440;1971;1972
+Brabham;BT37 / BT42;Ecclestone;1;3.0 V8 DFV 465;1972;1974
+Brabham;BT44;BT44;1;BT44 Cosworth DFV 3.0 V8 465;1974;1975
+Brabham;BT45;BT45;1;BT45 Alfa Romeo 3.0 Flat-12 520;1976;1977
+Brabham;BT46 / BT48;Alfa Romeo;1;3.0 V12 Alfa 525;1978;1979
+Brabham;BT46 / BT48;Alfa Romeo;1;3.0 Flat-12 Alfa 520;1978;1979
+Brabham;BT49;BT49;1;BT49 Cosworth DFV 3.0 V8 490;1979;1982
+Brabham;BT50;BT50;1;BT50 BMW 1.5 Turbo 570;1982;1982
+Brabham;BT52;BT52;1;BT52 BMW 1.5 Turbo 640;1983;1983
+Brabham;BT53 / BT55;BMW turbo;1;BT55 1.5 L4 Turbo BMW 900;1984;1986
+Brabham;BT53 / BT55;BMW turbo;1;1.5 L4 Turbo BMW 850;1984;1986
+Brabham;BT56;BT56;1;BT56 BMW 1.5 Turbo 850;1987;1987
+Brabham;BT58 / BT59;Judd;1;3.5 V8 Judd 600;1989;1990
+Brabham;BT60;BT60;1;BT60B Judd 3.5 V10 680;1991;1992
+Brabham;BT60;BT60;1;BT60Y Yamaha 3.5 V12 660;1991;1992
+Brasier;TC4;TC4;1;2.1 30;1920;1926
+Brawn GP;BGP 001;BGP 001;1;2.4 V8 Mercedes 750;2009;2009
+Brennabor;Ideal;Ideal;1;2.5 L6 45;1931;1933
+Brennabor;Juwel;Juwel;1;Juwel 8 3.4 L8 70;1928;1933
+Brennabor;Juwel;Juwel;1;Juwel 6 3.1 L6 55;1928;1933
+Brennabor;Typ P;P;1;2.1 24;1919;1925
+Brennabor;Typ R;R;1;1.6 25;1925;1928
+Bristol;400;400;1;2.0 L6 81;1947;1950
+Bristol;401 / 403;401;1;403 2.0 L6 101;1948;1955
+Bristol;401 / 403;401;1;401 2.0 L6 86;1948;1955
+Bristol;405;405;1;2.0 L6 107;1954;1958
+Bristol;406;406;1;2.2 L6 107;1958;1961
+Bristol;407-410;407;1;5.2 V8 253;1961;1969
+Bristol;411;411;1;6.3 V8 340;1969;1976
+Brossel;Camion;Camion;1;6.5 Diesel 100;1933;1967
+Brossel;Camion;Camion;1;9.8 Diesel 125;1933;1967
+Bugatti;EB110;EB110;1;EB110 GT 560;1991;1995
+Bugatti;EB110;EB110;1;EB110 SS 612;1991;1995
+Bugatti;EB110 LM;EB110;C;3.5 V12 Quadriturbo 600;1994;1996
+Buick;Master Six;1925;1;4.7 L6 76;1925;1930
+Buick;Master Six;1925;1;5.5 L6 100;1925;1930
+Buick;Series 50;1931;1;3.6 L8 78;1931;1935
+Buick;Series 50;1931;1;4.1 L8 94;1931;1935
+Buick;Series 90;1931;1;5.6 L8 106;1931;1935
+Buick;Six;1916;1;3.9 L6 46;1916;1924
+Buick;Standard Six;1925;1;3.4 L6 64;1925;1930
+Buick;Standard Six;1925;1;3.1 L6 51;1925;1930
+Büssing;NAG 500;500;1;7.4 Diesel 90;1932;1940
+CG;1000;Spider;1;0.9 52;1966;1968
+CG;1200 S;1200 S;1;1.2 85;1968;1972
+CG;1200 S;1200 S;1;1.2 80;1968;1972
+CG;1300;1300;1;1.3 103;1971;1974
+CG;1300;1300;1;1.3 82;1971;1974
+Cadillac;BLS;Epsilon;1;2.0 Turbo 210;2006;2010
+Cadillac;BLS;Epsilon;1;2.8 V6 Turbo 255;2006;2010
+Cadillac;BLS;Epsilon;1;1.9 TiD 180;2006;2010
+Cadillac;BLS;Epsilon;1;2.0 Turbo 175;2006;2010
+Cadillac;BLS;Epsilon;1;1.8 Turbo 150;2006;2010
+Cadillac;BLS;Epsilon;1;1.9 TiD 150;2006;2010
+Cadillac;Cadillac F1;2026;1;1.6 V6 Turbo Hybride Ferrari 1000;2026;
+Cadillac;Northstar LMP;LMP;1;4.0 V8 Biturbo 650;2000;2002
+Cadillac;Series 314;314;1;5.1 V8 88;1926;1927
+Cadillac;Series 341;341;1;5.6 V8 91;1928;1929
+Cadillac;Series 353;353;1;5.8 V8 96;1930;1930
+Cadillac;Series 355;355;1;5.8 V8 96;1931;1935
+Cadillac;Series 355;355;1;5.8 V8 117;1931;1935
+Cadillac;Series 355;355;1;5.8 V8 132;1931;1935
+Cadillac;Series 370;370;1;6.0 V12 137;1931;1937
+Cadillac;Series 370;370;1;6.0 V12 152;1931;1937
+Cadillac;Series 452;452;1;7.4 V16 188;1930;1937
+Cadillac;Series 452;452;1;7.4 V16 167;1930;1937
+Cadillac;Series 60;60;1;5.3 V8 127;1936;1938
+Cadillac;Series 90;90;1;7.1 V16 188;1938;1940
+Cadillac;V-63;V-63;1;5.1 V8 84;1923;1925
+Cadillac V-Series;ATS-V.R;ATS-V.R;1;3.6 V6 Biturbo 600;2015;2017
+Cadillac V-Series;CTS-V.R;CTS-V.R;1;6.0 V8 500;2004;2013
+Cadillac V-Series;CTS-V.R;CTS-V.R;1;2011 3.6 V6 Biturbo 600;2004;2013
+Cadillac V-Series;DPi-V.R;DPi;1;5.5 V8 600;2017;2022
+Cadillac V-Series;V-Series.R;LMDh;1;5.5 V8 Hybride 680;2023;
+Callaway;Sledgehammer;Sledgehammer;1;5.7 V8 TT 911;1988;1988
+Callaway;Twin Turbo;B2K;1;5.7 V8 TT 409;1987;1991
+Callaway;Twin Turbo;B2K;1;5.7 V8 TT 350;1987;1991
+Canoo;Lifestyle Vehicle;LV;1;Électrique 80 kWh 304;2023;2025
+Case;Model V;V;1;4.2 L6 51;1922;1927
+Caterham;CT03;Caterham F1;1;2.4 V8 Renault 750;2012;2013
+Caterham;CT05;Caterham F1;2;1.6 V6 Turbo Hybride Renault 750;2014;2014
+Caterham;SP/300.R;SP/300.R;1;2.0 Turbo 300;2014;2019
+Caterham;Seven;S3;1;Kent 1.6 GT 110;1973;1990
+Caterham;Seven;S3;1;Kent 1.6 84;1973;1990
+Caterham;Seven;S3;1;Lotus Twin Cam 1.6 126;1973;1990
+Caterham;Seven;S3;4;170 0.66 Turbo 85;2015;2022
+Caterham;Seven;S3;4;360 2.0 180;2015;2022
+Caterham;Seven;S3;4;Super Seven 1600 1.6 135;2015;2022
+Caterham;Seven;S3;4;270 1.6 135;2015;2022
+Caterham;Seven;S3;4;160 0.66 Turbo 80;2015;2022
+Caterham;Seven;S3;4;485 2.0 240;2015;2022
+Caterham;Seven;S3;4;310 1.6 152;2015;2022
+Caterham;Seven;S3;4;420 2.0 210;2015;2022
+Caterham;Seven;S3;4;620 2.0 Compresseur 310;2015;2022
+Chalmers;Six;Six;1;3.6 L6 46;1920;1923
+Chalmers;Six-30;Six-30;1;3.6 L6 46;1916;1919
+Chandler;Big Six;Big Six;1;4.8 L6 86;1925;1928
+Chandler;Royal Eight;Royal Eight;1;4.9 L8 96;1928;1929
+Charron;Charronette;Charronette;1;1.0 10;1920;1925
+Chatenet;CH26;CH26;1;Diesel 0.5 5;2008;2016
+Chatenet;CH46;CH46;1;Diesel 0.5 7;2016;2021
+Checker;Model A;A;1;3.7 22;1922;1927
+Chenard-Walcker;Aigle 8;Aigle 8;1;3.6 V8 90;1934;1936
+Chenard-Walcker;Tank;Tank;1;1.1 55;1925;1926
+Chenard-Walcker;U3;U3;1;3.0 40;1920;1923
+Chenard-Walcker;Y7;Y7;1;1.5 35;1930;1932
+Chevrolet;490;490;1;2.8 L4 26;1915;1922
+Chevrolet;Camaro GT4.R;Camaro VI;C;6.2 V8 455;2017;2023
+Chevrolet;Camaro Z/28 Trans-Am;Camaro I;C;5.0 V8 450;1967;1970
+Chevrolet;Cruze WTCC;J300;C;1.6 Turbo 380;2009;2012
+Chevrolet;Series FB;FB;1;3.7 L4 38;1918;1922
+Chevrolet Corvette;Corvette C5-R;C5;C;7.0 V8 610;1999;2004
+Chevrolet Corvette;Corvette C6.R;C6;C;GT1 7.0 V8 600;2005;2013
+Chevrolet Corvette;Corvette C6.R;C6;C;GT2 5.5 V8 470;2005;2013
+Chevrolet Corvette;Corvette C7.R;C7;C;5.5 V8 500;2014;2019
+Chevrolet Corvette;Corvette C8.R;C8;C;5.5 V8 500;2020;2023
+Chevrolet Corvette;Corvette Grand Sport;C2;C;6.2 V8 558;1963;1964
+Chevrolet Corvette;Corvette Z06 GT3.R;C8;R;5.5 V8 600;2024;
+Chrysler;Airflow;CU;1;4.9 L8 124;1934;1937
+Chrysler;C-300 NASCAR;C-300;C;5.4 V8 Hemi 304;1955;1956
+Chrysler;Chrysler LMP;LMP900;1;6.0 V8 650;2000;2001
+Chrysler;Six;B-70;1;3.3 L6 69;1924;1925
+Chrysler;Viper GTS-R;Viper GTS-R;1;8.0 V10 750;1996;2005
+Citroën;B10;B10;1;1.45 22;1924;1925
+Citroën;B12 / B14;B12;1;B12 1.45 22;1925;1928
+Citroën;B12 / B14;B12;1;B14 1.5 22;1925;1928
+Citroën;B2;B2;1;1.45 20;1921;1926
+Citroën;C4;C4;1;1.6 30;1928;1932
+Citroën;GS;G;2;1.3 65;1979;1986
+Citroën;GS;G;2;1.1 57;1979;1986
+Citroën;GS;G;2;1.2 65;1979;1986
+Citroën;LNA;LN;1;602 32;1976;1986
+Citroën;LNA;LN;1;1.1 50;1976;1986
+Citroën;LNA;LN;1;652 36;1976;1986
+Citroën;Rosalie;Rosalie;1;8 CV 1.45 32;1932;1938
+Citroën;Rosalie;Rosalie;1;15 CV 2.65 L6 56;1932;1938
+Citroën;Rosalie;Rosalie;1;10 CV 1.8 36;1932;1938
+Citroën;Type A;Type A;1;1.3 18;1919;1921
+Citroën Sport;BX 4TC;BX;4TC;4TC Groupe B 2.1 Turbo 380;1986;1986
+Citroën Sport;BX 4TC;BX;4TC;4TC route 2.1 Turbo 200;1986;1986
+Citroën Sport;C-Elysée WTCC;DD;WTCC;WTCC 1.6 Turbo 380;2014;2016
+Citroën Sport;C2 R2;C2;1;R2 Max 1.6 16V 190;2006;2012
+Citroën Sport;C2 R2;C2;1;R2 1.6 16V 175;2006;2012
+Citroën Sport;C2 S1600;C2;1;1.6 16V 215;2003;2007
+Citroën Sport;C3 R5;B618;R5;R5 1.6 Turbo 282;2019;2021
+Citroën Sport;C3 Rally2;B618;RL2;Rally2 1.6 Turbo 289;2021;
+Citroën Sport;C3 WRC;B618;WRC;WRC 1.6 Turbo 380;2017;2019
+Citroën Sport;C4 WRC;LA;WRC;WRC 2.0 Turbo 320;2007;2010
+Citroën Sport;C4 WRC Edition;LA;ED;By Loeb 2.0 16V 180;2008;2008
+Citroën Sport;DS Rallye;DS;R;DS 21 2.2 130;1959;1974
+Citroën Sport;DS Rallye;DS;R;1.9 75;1959;1974
+Citroën Sport;DS3 R3;A55;R3;R3T 1.6 THP 210;2010;2016
+Citroën Sport;DS3 WRC;A55;WRC;WRC 1.6 Turbo 315;2011;2016
+Citroën Sport;SM Rallye;SM;R;2.7 V6 Maserati 220;1971;1972
+Citroën Sport;Saxo Kit Car;Saxo;R;1.6 16V 195;1996;2004
+Citroën Sport;Saxo Kit Car;Saxo;R;S1600 1.6 16V 215;1996;2004
+Citroën Sport;Saxo S1600;Saxo;1;1.6 16V 205;2001;2003
+Citroën Sport;Visa 1000 Pistes;Visa;1000P;1000 Pistes 1.4 112;1984;1985
+Citroën Sport;Xsara Kit Car;N6;KC;Kit Car 2.0 16V 290;1998;2000
+Citroën Sport;Xsara WRC;N6;WRC;WRC 2.0 Turbo 300;2001;2006
+Citroën Sport;ZX Rallye-Raid;ZX;R;2.0 Turbo 300;1990;1997
+Cole;Aero Eight;Aero Eight;1;5.8 V8 81;1916;1925
+Columbia;Six;Six;1;3.7 L6 41;1916;1924
+Continental;Mark II;Mark II;1;6.0 V8 304;1955;1957
+Continental;Mark II;Mark II;1;6.0 V8 289;1955;1957
+Continental;Mark III;Mark III;1;7.0 V8 380;1957;1958
+Cooper;500 Mk;Formule 3 500;1;0.5 monocylindre JAP / Norton 50;1946;1959
+Cooper;T55 / T77;Climax 1,5 litre;1;1.5 V8 Climax FWMV 190;1961;1965
+Cooper;T81 / T86;Maserati V12;1;3.0 V12 Maserati 360;1966;1968
+Cord;L-29;L-29;1;4.9 L8 127;1929;1932
+Cottin & Desgouttes;Sans Secousses;Sans Secousses;1;2.6 50;1927;1931
+Crosley;CB-41;CB;1;0.6 13;1939;1942
+Crosley;CC;CC;1;COBRA 0.7 27;1946;1949
+Crosley;CC;CC;1;CIBA 0.7 27;1946;1949
+Crosley;Farm-O-Road;Farm-O-Road;1;CIBA 0.7 27;1950;1952
+Crosley;Hotshot;Hotshot;1;CIBA 0.7 27;1949;1952
+Crosley;Super Sports;Hotshot;2;CIBA 0.7 27;1950;1952
+D'Ieteren;Coach Springfield;Springfield;1;7.7 L6 101;1920;1939
+D'Ieteren;Coccinelle Cabriolet;Type 1;1;1.1 25;1950;1960
+D'Ieteren;Coccinelle Cabriolet;Type 1;1;1.2 30;1950;1960
+DB;Coach Panhard;Coach;1;0.75 40;1952;1954
+DB;Coach Panhard;Coach;1;0.85 42;1952;1954
+DB;HBR5;HBR5;1;0.85 42;1954;1961
+DB;HBR5;HBR5;1;Super 0.85 50;1954;1961
+DB;Le Mans;Le Mans;1;Tigre 0.85 60;1959;1964
+DB;Le Mans;Le Mans;1;0.85 50;1959;1964
+DKW;F1;F1;1;0.5 15;1931;1932
+DKW;F102;F102;1;1.2 60;1963;1966
+DKW;F12;F12;1;0.9 45;1963;1965
+DKW;F12;F12;1;0.9 40;1963;1965
+DKW;F5;F5;1;0.7 20;1935;1937
+DKW;F5;F5;1;0.6 18;1935;1937
+DKW;F7;F7;1;0.7 20;1937;1938
+DKW;F7;F7;1;0.6 18;1937;1938
+DKW;F8;F8;1;0.7 20;1939;1942
+DKW;F8;F8;1;0.6 18;1939;1942
+DKW;F89 Meisterklasse;F89;1;0.7 23;1950;1954
+DKW;F91 Sonderklasse;F91;1;0.9 34;1953;1955
+DKW;F93;F93;1;0.9 40;1955;1957
+DKW;F93;F93;1;0.9 38;1955;1957
+DKW;Junior;Junior;1;0.75 34;1959;1963
+DKW;Junior;Junior;1;de Luxe 0.8 34;1959;1963
+DKW;Sonderklasse;Sonderklasse;1;1.05 V4 32;1937;1940
+DS Automobiles;DS E-Tense FE;Formule E;1;Électrique 476;2015;
+Dacia;1300;1300;1;1300 54;1969;1979
+Dacia;1300;1300;2;1310 1.3 56;1979;2004
+Dacia;1300;1300;2;1410 1.4 63;1979;2004
+Dacia;Logan;LJI;2;TCe 100;2026;
+Dacia;Logan;LJI;2;ECO-G 120;2026;
+Dacia;Solenza;SupeRNova;1;SupeRNova 1.4 75;2000;2005
+Dacia;Solenza;SupeRNova;1;Solenza 1.4 75;2000;2005
+Dacia;Solenza;SupeRNova;1;Solenza 1.9 D 63;2000;2005
+Dacia;Striker;CMF-B;1;Mild Hybrid-G 140;2026;
+Dacia;Striker;CMF-B;1;Hybrid-G 4x4 150;2026;
+Dacia;Striker;CMF-B;1;Hybrid 155;2026;
+Daewoo;Espero;KLEJ;1;1.8 95;1995;1999
+Daewoo;Espero;KLEJ;1;2.0 105;1995;1999
+Daewoo;Espero;KLEJ;1;1.5 16V 90;1995;1999
+Daewoo;Korando;KJ;1;2.9 TD 120;1997;2002
+Daewoo;Korando;KJ;1;2.3 150;1997;2002
+Daewoo;Matiz;M100;1;0.8 51;1998;2000
+Daewoo;Musso;FJ;1;2.9 TD 120;1998;2002
+Daewoo;Musso;FJ;1;3.2 220;1998;2002
+Daewoo;Musso;FJ;1;2.3 150;1998;2002
+Daewoo;Nexia;KLETN;1;1.5 75;1995;1997
+Daewoo;Nexia;KLETN;1;1.5 16V 90;1995;1997
+Daihatsu;Applause;A101;1;1.6 16V 105;1989;2000
+Daihatsu;Applause;A101;1;1.6 16V 90;1989;2000
+Daihatsu;Charade;G10;1;1.0 50;1977;1983
+Daihatsu;Charade;G11;1;1.0 TD 50;1983;1987
+Daihatsu;Charade;G11;1;1.0 52;1983;1987
+Daihatsu;Charade;G11;1;Turbo 1.0 68;1983;1987
+Daihatsu;Charade;G200;1;1.3 16V 84;1993;2000
+Daihatsu;Charade;G200;1;GTti 1.6 105;1993;2000
+Daihatsu;Charade;G200;1;1.5 16V 90;1993;2000
+Daihatsu;Charade 926R;Groupe B;1;0.9 Turbo 120;1985;1985
+Daihatsu;Cuore;L201;1;0.85 42;1990;1995
+Daihatsu;Cuore;L501;1;0.85 42;1995;1998
+Daihatsu;Cuore;L55;1;0.55 31;1980;1985
+Daihatsu;Cuore;L80;1;0.85 41;1985;1990
+Daihatsu;Feroza;F300;1;1.6 95;1989;1998
+Daihatsu;Gran Move;G303;1;1.5 90;1996;2002
+Daihatsu;Gran Move;G303;1;1.6 91;1996;2002
+Daihatsu;Move;L601;1;0.85 42;1995;1998
+Daimler;Mercedes 6/25/40 PS;6/25/40;1;1.6 Kompressor 40;1923;1926
+Dallara;DW12;DW12;1;DW12 2.2 V6 Biturbo 700;2012;2017
+Dallara;DW12;DW12;HYB;IR-18 Hybrid 2.2 V6 Biturbo 800;2024;
+Dallara;DW12;DW12;IR18;IR-18 2.2 V6 Biturbo 700;2018;2023
+Dallara;F2;F2 2018;1;F2 2018 3.4 V6 Turbo 620;2018;2023
+Dallara;F2;F2 2024;1;F2 2024 3.4 V6 Turbo 620;2024;
+Dallara;F3;F3 2019;1;F3 2019 3.4 V6 380;2019;2024
+Dallara;F3;F3 2025;1;F3 2025 3.4 V6 380;2025;
+Dallara;GP2;GP2;1;GP2 4.0 V8 612;2005;2017
+Dallara;P217;P217;1;P217 4.2 V8 600;2017;
+Dallara;Super Formula;SF19;1;SF19 2.0 Turbo 550;2019;2022
+Dallara;Super Formula;SF23;1;SF23 2.0 Turbo 550;2023;
+Dangel;Partner 4x4;B9;1;1.6 HDi 110;2008;2018
+Dangel;Partner 4x4;B9;1;1.6 HDi 90;2008;2018
+Dangel;Partner 4x4;B9;1;1.6 BlueHDi 120;2008;2018
+Dangel;Partner 4x4;M59;1;2.0 HDi 90;1999;2008
+Dangel;Partner 4x4;M59;1;1.9 D 70;1999;2008
+Dangel;Peugeot 504 4x4;504;1;2.5 D 76;1981;1990
+Dangel;Peugeot 504 4x4;504;1;2.0 96;1981;1990
+Dangel;Peugeot 505 4x4;505;1;2.0 110;1986;1992
+Dangel;Peugeot 505 4x4;505;1;2.5 D 76;1986;1992
+Dangel;Peugeot 505 4x4;505;1;2.5 TD 110;1986;1992
+Darracq;200 HP;200 HP;1;25.4 V8 200;1905;1905
+Dasse;Type 12/14 CV;12/14 CV;1;2.6 30;1920;1924
+De Dion-Bouton;Type IW;IW;1;1.8 25;1923;1925
+De Tomaso;505;505;1;3.0 V8 Cosworth DFV 430;1970;1970
+De Tomaso;Deauville;Deauville;1;Deauville 5.8 V8 330;1970;1985
+De Tomaso;Longchamp;Longchamp;1;Longchamp 5.8 V8 330;1972;1989
+De Tomaso;Longchamp;Longchamp;1;Longchamp Spyder 5.8 V8 300;1972;1989
+De Tomaso;Mangusta;Mangusta;1;Mangusta 4.7 V8 310;1967;1971
+De Tomaso;Mangusta;Mangusta;1;Mangusta USA 5.0 V8 233;1967;1971
+De Tomaso;Pantera;Pantera;2;Pantera 90 Si 5.0 V8 305;1990;1993
+De Tomaso;Pantera Groupe 4;Pantera;C;5.8 V8 470;1972;1976
+De Tomaso;Vallelunga;Vallelunga;1;Vallelunga 1.5 104;1964;1968
+DeSoto;Series K;K;1;Series K Six 56;1928;1930
+Delahaye;Type 145;145;1;4.5 V12 245;1937;1938
+Detroit Electric;Model 90;90;1;Électrique 5;1919;1928
+Dixi;3/15 PS DA-1;DA-1;1;0.75 15;1927;1929
+Dixi;G1;G1;1;1.6 20;1920;1925
+Dodge;Challenger T/A Trans-Am;E-body;C;5.0 V8 440;1970;1970
+Dodge;Charger Daytona NASCAR;B-body;C;7.0 Hemi 600;1969;1970
+Dodge;Charger NASCAR;Cup;1;5.86 V8 800;2001;2012
+Dodge;Lancer;H-body;1;2.5 101;1985;1989
+Dodge;Lancer;H-body;1;2.2 Turbo 148;1985;1989
+Dodge;Lancer;H-body;1;2.2 97;1985;1989
+Dodge;Viper Competition Coupe;ZB;C;8.3 V10 527;2003;2010
+Dodge;Viper GTS-R (VX);VX;C;8.0 V10 500;2012;2014
+Donnet;Donnet 5 CV;5 CV;1;0.8 15;1932;1934
+Donnet;Donnet-Zédel Type G;G;1;1.1 20;1924;1926
+Donnet;Type 7;7;1;1.1 22;1926;1930
+Dort;Model 11;11;1;3.0 28;1918;1921
+Dort;Model 27;27;1;3.2 L6 46;1921;1924
+Dort;Model 5;5;1;3.0 28;1915;1918
+Duesenberg;Indianapolis;122 / 91;1;2.0 L8 Compresseur 160;1924;1929
+Duesenberg;Indianapolis;122 / 91;1;91 1.5 L8 Compresseur 160;1924;1929
+Durant;Model 40;40;1;3.0 L6 41;1926;1928
+Durant;Model 65;65;1;3.4 L6 66;1928;1929
+Durant;Model A-22;A-22;1;4.2 L6 71;1922;1926
+Dürkopp;P 12;P 12;1;3.1 30;1919;1923
+EMW;327;327;1;2.0 L6 55;1952;1955
+EMW;340;340;1;2.0 L6 55;1949;1955
+ERA;E-Type / G-Type;E / G;1;G-Type 2.0 L6 Bristol 150;1939;1952
+ERA;E-Type / G-Type;E / G;1;1.5 L6 compresseur 260;1939;1952
+ERA;R1A / R14B;Voiturette;1;1.5 L6 compresseur 225;1934;1952
+ERA;R1A / R14B;Voiturette;1;1.5 L6 compresseur 180;1934;1952
+Eagle;Medallion;Medallion;1;2.2 104;1988;1989
+Eagle;Vista;Vista;1;1.5 82;1989;1991
+Eagle;Vista;Vista;1;2.0 97;1989;1991
+Edran;Hippo;Hippo;1;1.6 75;1979;1983
+Edran;Ranger;Ranger;1;1.6 75;1984;1989
+Erskine;Model 50;50;1;2.6 L6 41;1927;1929
+Erskine;Model 51;51;1;3.4 L6 71;1929;1930
+Essex;Coach;Coach;1;2.1 L6 30;1922;1926
+Essex;Coach;Coach;1;2.9 56;1922;1926
+Essex;Four;Four;1;2.9 56;1919;1923
+Essex;Super Six;Super Six;1;2.6 L6 56;1927;1932
+Essex;Terraplane;Terraplane;1;3.2 L6 71;1932;1933
+Excalibur;Series I;Series I;1;5.4 V8 304;1965;1969
+Excalibur;Series II;Series II;1;5.7 V8 304;1970;1974
+FN;1625;1625;1;1.6 35;1928;1932
+FN;Baudouin 8;Baudouin 8;1;3.3 L8 75;1934;1935
+FN;Prince Baudouin;Prince Baudouin;1;3.3 L8 75;1934;1935
+FN;Type 1300;1300;1;1.3 22;1923;1925
+FSO;Polonez;Polonez;1;1.6 87;1978;1991
+FSO;Polonez;Polonez;1;2000 2.0 112;1978;1991
+FSO;Polonez;Polonez;1;1.5 75;1978;1991
+FSO;Syrena;Syrena;1;0.75 27;1957;1983
+FSO;Syrena;Syrena;1;104 0.84 40;1957;1983
+FSO;Warszawa;M20;1;223 / 224 2.1 70;1951;1973
+FSO;Warszawa;M20;1;2.1 50;1951;1973
+Faraday Future;FF 91;FF 91 2.0;1;Électrique 142 kWh 1065;2023;
+Ferrari;126 C;126 C;1;1.5 V6 Turbo Qualifs 900;1981;1988
+Ferrari;126 C;126 C;1;1.5 V6 Turbo 600;1981;1988
+Ferrari;208;F106;1;GTB 2.0 V8 155;1980;1982
+Ferrari;288 GTO Evoluzione;Groupe B;1;2.9 V8 Biturbo 650;1986;1986
+Ferrari;296 GT3;F171;C;3.0 V6 Biturbo 600;2023;
+Ferrari;308 GTB Groupe B;Michelotto;1;3.0 V8 300;1982;1986
+Ferrari;333 SP;333 SP;1;4.0 V12 650;1994;2003
+Ferrari;412 T;412 T1 / T2;1;412 T2 3.0 V12 690;1994;1995
+Ferrari;412 T;412 T1 / T2;1;3.5 V12 830;1994;1995
+Ferrari;488 GT3 / GTE;F142M;C;GTE 3.9 V8 Biturbo 670;2016;2022
+Ferrari;488 GT3 / GTE;F142M;C;GT3 3.9 V8 Biturbo 600;2016;2022
+Ferrari;499P;499P;1;3.0 V6 Biturbo Hybrid 680;2023;
+Ferrari;599XX;F141;C;6.0 V12 730;2009;2011
+Ferrari;641;640 / 641;1;3.5 V12 680;1989;1990
+Ferrari;642 / F93A;V12 3,5 litres;1;3.5 V12 725;1991;1993
+Ferrari;642 / F93A;V12 3,5 litres;1;F93A 3.5 V12 760;1991;1993
+Ferrari;642 / F93A;V12 3,5 litres;1;F92A 3.5 V12 735;1991;1993
+Ferrari;F2004;V10;1;3.0 V10 925;1996;2005
+Ferrari;F2008;V8;1;2.4 V8 780;2006;2013
+Ferrari;F40 LM;F120;C;2.9 V8 Biturbo 720;1989;1996
+Ferrari;F50 GT;F130;C;4.7 V12 750;1996;1996
+Ferrari;FXX;F140;C;6.3 V12 800;2005;2007
+Ferrari;FXX K;F150;C;6.3 V12 Hybrid 1050;2015;2017
+Ferrari;SF-24;V6 hybride;1;1.6 V6 Turbo Hybride 1000;2014;2025
+Ferrari;SF-26;2026;1;1.6 V6 Turbo Hybride 1000;2026;
+Fiat;1500;1500;1;1.5 45;1935;1950
+Fiat;1500;1500;1;1.5 E 47;1935;1950
+Fiat;501;501;1;1.5 SS 30;1919;1926
+Fiat;501;501;1;1.5 S 27;1919;1926
+Fiat;501;501;1;1.5 23;1919;1926
+Fiat;508 Balilla;508;A;1.0 20;1932;1934
+Fiat;508 Balilla;508;B;1.0 20;1934;1937
+Fiat;508 C Balilla 1100;508 C;1;1.1 32;1937;1948
+Fiat;509;509;1;1.0 22;1925;1929
+Fiat;509;509;1;1.0 S 27;1925;1929
+Fiat;514;514;1;1.4 28;1929;1932
+Fiat;518 Ardita;518;1;2.0 45;1933;1938
+Fiat;518 Ardita;518;1;1.8 40;1933;1938
+Fiat;520;520;1;2.2 46;1927;1929
+Fiat;522;522;1;2.5 52;1931;1933
+Fiat;805;805;1;2.0 L8 Compresseur 146;1922;1925
+Fiat;8V;8V;1;2.0 V8 105;1952;1954
+Fiat;Argenta;132A;1;2.0 113;1981;1985
+Fiat;Argenta;132A;1;1.6 98;1981;1985
+Fiat;Argenta;132A;1;2.5 D 75;1981;1985
+Fiat;Argenta;132A;1;2.0 i.e. 122;1981;1985
+Fiat;Cinquecento;170;1;Sporting 1.1 54;1991;1998
+Fiat;Cinquecento;170;1;0.9 41;1991;1998
+Fiat;Coupé;175;1;2.0 16V 139;1993;2000
+Fiat;Coupé;175;1;2.0 16V Turbo 190;1993;2000
+Fiat;Coupé;175;1;1.8 16V 131;1993;2000
+Fiat;Coupé;175;1;2.0 20V 147;1993;2000
+Fiat;Coupé;175;1;2.0 20V Turbo 220;1993;2000
+Fiat;Croma;154;1;2.0 i.e. 120;1985;1996
+Fiat;Croma;154;1;2.5 TD 115;1985;1996
+Fiat;Croma;154;1;2.0 Turbo i.e. 155;1985;1996
+Fiat;Grande Punto S2000;Grande Punto;R;2.0 270;2006;2010
+Fiat;Mefistofele;Mefistofele;1;21.7 L6 320;1924;1924
+Fiat;Panda;141;1;30 0.65 30;1980;1986
+Fiat;Panda;141;1;45 0.9 45;1980;1986
+Fiat;Punto;176;1;1.7 TD 70;1993;1999
+Fiat;Punto;176;1;GT 1.4 Turbo 133;1993;1999
+Fiat;Punto;176;1;55 1.1 54;1993;1999
+Fiat;Punto;176;1;60 1.2 60;1993;1999
+Fiat;Punto;176;1;75 1.2 73;1993;1999
+Fiat;Punto Kit Car;Punto I;1;Kit Car 1.6 16V 215;1997;2000
+Fiat;Punto S1600;Punto II;R;1.6 215;2001;2005
+Fiat;Regata;138 R;1;85 1.5 82;1983;1990
+Fiat;Regata;138 R;1;70 1.3 65;1983;1990
+Fiat;Regata;138 R;1;D 1.7 60;1983;1990
+Fiat;Regata;138 R;1;100 S 1.6 100;1983;1990
+Fiat;Regata;138 R;1;Turbo D 1.9 80;1983;1990
+Fiat;Regata;138 R;1;D 1.9 65;1983;1990
+Fiat;Tempra;159;1;2.0 i.e. 113;1990;1996
+Fiat;Tempra;159;1;1.6 i.e. 78;1990;1996
+Fiat;Tempra;159;1;1.9 TD 90;1990;1996
+Fiat;Tipo;160;1;1.9 TD 92;1988;1995
+Fiat;Tipo;160;1;1.6 i.e. 90;1988;1995
+Fiat;Tipo;160;1;2.0 16V 148;1988;1995
+Fiat;Tipo;160;1;1.4 i.e. 72;1988;1995
+Fiat;Tipo;160;1;1.7 D 58;1988;1995
+Fiat;Uno;146;2;1.7 D 60;1989;1995
+Fiat;Uno;146;2;1.0 Fire 45;1989;1995
+Fiat;Uno;146;2;1.1 i.e. 54;1989;1995
+Fiat;Uno;146;2;1.4 i.e. 70;1989;1995
+Fisker;Fisker Project Ronin;;;Coupé Electrique;;
+Flint;Model 40;;;Torpedo;1923;1924
+Flint;Model 55;;;Berline;1924;1926
+Flint;Model 80;;;Berline;1926;1927
+Force India;M16 / F8-VII;Midland / Spyker;1;2.4 V8 Ferrari 750;2006;2007
+Force India;M16 / F8-VII;Midland / Spyker;1;2.4 V8 Toyota 740;2006;2007
+Force India;RP19 / RP20;Racing Point;1;1.6 V6 Turbo Hybride Mercedes 1000;2019;2020
+Force India;VJM01 / VJM06;V8;1;2.4 V8 Mercedes 750;2008;2013
+Force India;VJM01 / VJM06;V8;1;2.4 V8 Ferrari 750;2008;2013
+Force India;VJM07 / VJM11;V6 hybride;1;1.6 V6 Turbo Hybride Mercedes 900;2014;2018
+Force India;VJM07 / VJM11;V6 hybride;1;1.6 V6 Turbo Hybride Mercedes 950;2014;2018
+Ford;17M / 20M / 26M;P7;1;26M 2.6 V6 125;1967;1971
+Ford;17M / 20M / 26M;P7;1;17M 1.7 V4 75;1967;1971
+Ford;17M / 20M / 26M;P7;1;20M 2.3 V6 108;1967;1971
+Ford;17M / 20M / 26M;P7;1;20M 2.0 V6 90;1967;1971
+Ford;C100;C100;1;3.9 V8 Cosworth DFL 540;1982;1983
+Ford;Escort;CE14;1;1.3 60;1990;1995
+Ford;Escort;CE14;1;1.8 16V 105;1990;1995
+Ford;Escort;CE14;1;1.4 75;1990;1995
+Ford;Escort;CE14;1;1.6 16V 90;1990;1995
+Ford;Escort;CE14;1;RS Cosworth 220;1990;1995
+Ford;Escort;CE14;1;1.8 TD 90;1990;1995
+Ford;Escort;CE14;1;XR3i 1.8 16V 130;1990;1995
+Ford;Escort;CE14;1;1.8 D 60;1990;1995
+Ford;Escort;CE14;2;1.3 60;1995;2000
+Ford;Escort;CE14;2;1.6 16V 90;1995;2000
+Ford;Escort;CE14;2;1.4 75;1995;2000
+Ford;Escort;CE14;2;1.8 TD 90;1995;2000
+Ford;Escort;CE14;2;1.8 D 60;1995;2000
+Ford;Escort;CE14;2;1.8 16V 115;1995;2000
+Ford;Escort;Erika;1;1.6 D 54;1980;1986
+Ford;Escort;Erika;1;1.3 69;1980;1986
+Ford;Escort;Erika;1;RS Turbo 1.6 132;1980;1986
+Ford;Escort;Erika;1;1.6 79;1980;1986
+Ford;Escort;Erika;1;1.1 55;1980;1986
+Ford;Escort;Erika;1;XR3i 1.6 105;1980;1986
+Ford;Escort;Erika;2;1.6 D 54;1986;1990
+Ford;Escort;Erika;2;1.1 50;1986;1990
+Ford;Escort;Erika;2;RS Turbo 1.6 132;1986;1990
+Ford;Escort;Erika;2;1.3 63;1986;1990
+Ford;Escort;Erika;2;1.4 75;1986;1990
+Ford;Escort;Erika;2;XR3i 1.6 105;1986;1990
+Ford;Escort;Erika;2;1.6 90;1986;1990
+Ford;Escort RS Cosworth;Escort Cosworth;R;2.0 Turbo 300;1993;1998
+Ford;Escort RS rallye;Mk1 / Mk2;R;Mk1 Twin Cam / BDA 1.8 200;1968;1981
+Ford;Escort RS rallye;Mk1 / Mk2;R;RS1800 Mk2 2.0 BDA 250;1968;1981
+Ford;Escort RS1700T;Groupe B;1;1.8 BDT Turbo 350;1981;1983
+Ford;Fiesta;Mk2;1;1.6 D 54;1983;1989
+Ford;Fiesta;Mk2;1;1.0 45;1983;1989
+Ford;Fiesta;Mk2;1;XR2 1.6 96;1983;1989
+Ford;Fiesta;Mk2;1;1.1 50;1983;1989
+Ford;Fiesta;Mk2;1;1.4 73;1983;1989
+Ford;Fiesta;Mk3;1;1.0 45;1989;1995
+Ford;Fiesta;Mk3;1;1.3 60;1989;1995
+Ford;Fiesta;Mk3;1;1.1 55;1989;1995
+Ford;Fiesta;Mk3;1;XR2i 1.6 110;1989;1995
+Ford;Fiesta;Mk3;1;1.8 D 60;1989;1995
+Ford;Fiesta;Mk3;1;1.4 73;1989;1995
+Ford;Fiesta;Mk3;1;RS Turbo 1.6 133;1989;1995
+Ford;Fiesta R2 / Rally4;Fiesta VI / VII;1;Rally4 1.0 EcoBoost 210;2009;2018
+Ford;Fiesta R2 / Rally4;Fiesta VI / VII;1;R2 1.6 Ti-VCT 180;2009;2018
+Ford;Fiesta R5 / Rally2;Fiesta VI / VII;1;1.6 EcoBoost Turbo 290;2013;
+Ford;Fiesta Rally3;Fiesta VII;1;1.5 EcoBoost Turbo 290;2021;
+Ford;Fiesta S1600;Fiesta V;1;1.6 16V 210;2004;2007
+Ford;Fiesta WRC;Fiesta WRC;1;WRC 1.6 Turbo 380;2011;2021
+Ford;Fiesta WRC;Fiesta WRC;1;RS WRC 1.6 Turbo 310;2011;2021
+Ford;Focus RS WRC;Focus WRC;1;2.0 Turbo 300;1999;2010
+Ford;Formula Ford;1600 Kent;1;1.6 Kent 105;1967;
+Ford;Formula Ford;2000 Pinto;1;2.0 Pinto 150;1975;1994
+Ford;Formula Ford;Duratec 1.6;1;1.6 Duratec 155;2006;2011
+Ford;Formula Ford;EcoBoost 1.6;1;1.6 EcoBoost Turbo 165;2012;2014
+Ford;Formula Ford;Zetec 1.8;1;1.8 Zetec 145;1993;2005
+Ford;Formule 4 Ford;Mygale M14-F4;1;1.6 EcoBoost Turbo 160;2015;2021
+Ford;GT LM GTE;GT (2017);C;3.5 V6 Biturbo 510;2016;2019
+Ford;GT40;Mk III;1;GT40 Mk III 4.7 V8 306;1967;1969
+Ford;GT40 Mk II / Mk IV;GT40;C;7.0 V8 485;1965;1967
+Ford;Mondeo;CDW27;1;2.5 V6 170;1993;1996
+Ford;Mondeo;CDW27;1;1.8 TD 90;1993;1996
+Ford;Mondeo;CDW27;1;1.6 16V 90;1993;1996
+Ford;Mondeo;CDW27;1;2.0 16V 136;1993;1996
+Ford;Mondeo;CDW27;1;1.8 16V 115;1993;1996
+Ford;Mustang GT3;S650;C;5.4 V8 600;2024;
+Ford;Orion;Orion;1;1.3 69;1983;1993
+Ford;Orion;Orion;1;1.6i 105;1983;1993
+Ford;Orion;Orion;1;1.6 90;1983;1993
+Ford;Puma Kit Car;Puma;1;1.7 Zetec-SE 200;1998;2001
+Ford;Puma Rally1;Puma Rally1;1;1.6 Turbo Hybride 500;2022;
+Ford;RS200;RS200;1;1.8 Turbo 250;1985;1986
+Ford;RS200 E2;RS200;R;2.1 Turbo 600;1986;1986
+Ford;Raptor T1+;T1+;1;5.0 V8 400;2024;
+Ford;Scorpio;Scorpio;1;Cosworth 2.9 V6 24V 195;1985;1998
+Ford;Scorpio;Scorpio;1;2.0 115;1985;1998
+Ford;Scorpio;Scorpio;1;2.9 V6 150;1985;1998
+Ford;Sierra RS Cosworth Groupe A;Sierra;C;2.0 Turbo 360;1987;1992
+Ford;Taunus;G93A;1;1.2 34;1948;1952
+Ford;Taunus 12M;G13;1;15M 1.5 55;1952;1962
+Ford;Taunus 12M;G13;1;12M 1.2 38;1952;1962
+Ford;Taunus 12M;P4;1;1.5 V4 50;1962;1966
+Ford;Taunus 12M;P4;1;1.2 V4 40;1962;1966
+Ford;Taunus 12M;P4;1;TS 1.5 V4 65;1962;1966
+Ford;Taunus 12M / 15M;P6;1;12M 1.3 V4 50;1966;1970
+Ford;Taunus 12M / 15M;P6;1;15M 1.5 V4 55;1966;1970
+Ford;Taunus 12M / 15M;P6;1;15M RS 1.7 V4 70;1966;1970
+Ford;Taunus 17M;P2;1;1.7 60;1957;1960
+Ford;Taunus 17M;P3;1;TS 1.8 70;1960;1964
+Ford;Taunus 17M;P3;1;1.7 60;1960;1964
+Ford;Taunus 17M;P3;1;1.5 55;1960;1964
+Ford;Taunus 17M / 20M;P5;1;20M 2.0 V6 85;1964;1967
+Ford;Taunus 17M / 20M;P5;1;1.7 V4 70;1964;1967
+Ford;Taunus 17M / 20M;P5;1;20M TS 2.0 V6 90;1964;1967
+Ford;Taunus 17M / 20M;P5;1;1.5 V4 60;1964;1967
+Ford USA;Escort;NA;1;1.6 70;1980;1990
+Ford USA;Escort;NA;1;GT 1.9 112;1980;1990
+Ford USA;Escort;NA;1;1.9 88;1980;1990
+Ford USA;Mustang Boss 302 Trans-Am;1969;C;5.0 V8 470;1969;1970
+Ford USA;Mustang Cobra Jet;S197 / S550;D;5.2 V8 Compresseur 800;2008;
+Franklin;Airman;Airman;1;4.4 L6 96;1928;1932
+Franklin;Olympic;Olympic;1;4.4 L6 101;1933;1934
+Franklin;Series 9;9;1;3.3 L6 32;1925;1927
+Franklin;V12;V12;1;6.8 V12 152;1932;1934
+Frazer;Manhattan;Frazer;2;Supersonic 3.7 L6 114;1946;1951
+Frazer;Manhattan;Frazer;2;3.7 L6 101;1946;1951
+Frazer;Standard;Frazer;1;Supersonic 3.7 L6 114;1946;1951
+Frazer;Standard;Frazer;1;3.7 L6 101;1946;1951
+Frazer;Vagabond;Frazer;3;Supersonic 3.7 L6 114;1949;1951
+GAZ;Chaika GAZ-13;GAZ-13;1;5.5 V8 195;1959;1981
+GAZ;Chaika GAZ-14;GAZ-14;1;5.5 V8 220;1977;1988
+GAZ;M20 Pobeda;M20;1;2.1 52;1946;1958
+GAZ;Volga 3102;3102;1;2.3 16V 131;1982;2008
+GAZ;Volga 3102;3102;1;2.4 100;1982;2008
+GAZ;Volga M21;M21;1;2.4 70;1956;1970
+GAZ;Volga M21;M21;1;2.4 75;1956;1970
+GAZ;Volga M24;M24;1;24-10 2.4 100;1970;1992
+GAZ;Volga M24;M24;1;2.4 95;1970;1992
+GEM;e2;e2;1;Électrique 7;1998;
+GEM;e4;e4;1;Électrique 7;1998;
+GMC;Syclone;GMT325;S;Syclone 4.3 V6 Turbo 284;1991;1991
+GMC;Typhoon;GMT325;T;Typhoon 4.3 V6 Turbo 284;1992;1993
+Gardner;Model 136;136;1;4.4 L8 86;1929;1931
+Gardner;Model 5;5;1;3.2 36;1920;1924
+Gardner;Model 8-80;8-80;1;4.4 L8 66;1925;1926
+Genesis;GMR-001;LMDh;1;3.2 V8 Biturbo Hybride 680;2026;
+Geo;Spectrum;R;1;1.5 71;1989;1989
+Gillet Herstal;Super Sport 500;Super Sport;1;0.5 22;1926;1932
+Ginetta;G15;G15;1;Imp 0.9 55;1967;1974
+Ginetta;G21;G21;1;1.7 79;1970;1978
+Ginetta;G21;G21;1;1.7 S 93;1970;1978
+Ginetta;G21;G21;1;3.0 V6 128;1970;1978
+Ginetta;G32;G32;1;1.6 110;1989;1992
+Ginetta;G32;G32;1;1.9 115;1989;1992
+Ginetta;G33;G33;1;3.9 V8 198;1990;1993
+Ginetta;G4;G4;1;Ford 105E 1.0 40;1961;1969
+Ginetta;G4;G4;1;Ford 1.5 Cortina GT 85;1961;1969
+Ginetta;G40;G40R;1;1.8 Zetec 137;2010;2018
+Ginetta;G50;G50;1;3.5 V6 300;2008;2012
+Ginetta;G55;G55;1;3.7 V6 GT4 360;2011;2020
+Ginetta;G56;G56;1;GTA 3.7 V6 274;2021;
+Ginetta;G56;G56;1;GT4 6.2 V8 507;2021;
+Glas;1004;1004;1;1.0 42;1962;1967
+Glas;1004;1004;1;TS 1.0 64;1962;1967
+Glas;1300 GT;GT;1;1.3 85;1964;1967
+Glas;1300 GT;GT;1;1.3 75;1964;1967
+Glas;1700;1700;1;TS 1.7 100;1964;1967
+Glas;1700;1700;1;1.7 80;1964;1967
+Glas;2600 V8;V8;1;3000 3.0 V8 160;1966;1968
+Glas;2600 V8;V8;1;2.6 V8 140;1966;1968
+Glas;Goggomobil T 250;T;1;300 2T 15;1955;1969
+Glas;Goggomobil T 250;T;1;400 2T 20;1955;1969
+Glas;Goggomobil T 250;T;1;250 2T 14;1955;1969
+Glas;Goggomobil TS;TS;1;300 2T 15;1957;1969
+Glas;Goggomobil TS;TS;1;400 2T 20;1957;1969
+Glas;Goggomobil TS;TS;1;250 2T 14;1957;1969
+Glas;Isar;T;1;T 600 0.6 20;1958;1965
+Glas;Isar;T;1;T 700 0.7 30;1958;1965
+Gobron-Brillié;Record;Record;1;13.5 110;1903;1904
+Goliath;1100;1100;1;TS 1.1 55;1957;1958
+Goliath;1100;1100;1;1.1 40;1957;1958
+Goliath;GP 700;GP 700;1;E 0.7 2T 29;1950;1957
+Goliath;GP 700;GP 700;1;0.7 2T 24;1950;1957
+Goliath;GP 900;GP 900;1;0.9 2T 40;1955;1957
+Goliath;Pionier;Pionier;1;0.2 2T 6;1931;1934
+Graham;Blue Streak;Blue Streak;1;4.0 L8 96;1932;1934
+Graham;Hollywood;Hollywood;1;3.6 L6 94;1940;1941
+Graham;Hollywood;Hollywood;1;3.6 L6 Supercharged 126;1940;1941
+Graham;Spirit of Motion;Sharknose;1;3.6 L6 91;1938;1940
+Graham;Spirit of Motion;Sharknose;1;3.6 L6 Supercharged 118;1938;1940
+Graham;Supercharger;Supercharger;1;3.6 L6 Supercharged 114;1934;1937
+Graham;Supercharger;Supercharger;1;4.5 L8 Supercharged 137;1934;1937
+Graham-Paige;Model 610;610;1;3.3 L6 63;1928;1929
+Graham-Paige;Model 837;837;1;5.3 L8 122;1928;1929
+Great Wall;Wey 03;Coffee 02;1;Plug-in Hybrid 1.5 237;2023;
+Great Wall;Wey 05;Coffee 01;1;Plug-in Hybrid 1.5 476;2022;2024
+Gurgel;BR-800;BR-800;1;0.8 33;1988;1991
+Gurgel;Carajás;Carajás;1;1.8 90;1984;1989
+Gurgel;Supermini;Supermini;1;0.8 36;1992;1994
+Gurgel;Tocantins;Tocantins;1;1.6 50;1989;1993
+Gurgel;X-12;X-12;1;1.6 50;1975;1988
+Gurgel;X-15;X-15;1;1.6 50;1979;1990
+Gutbrod;Superior;Superior;1;Injection 0.66 2T 30;1950;1954
+Gutbrod;Superior;Superior;1;0.66 2T 20;1950;1954
+Haas;VF-16 / VF-21;V6 hybride;1;1.6 V6 Turbo Hybride Ferrari 950;2016;2021
+Haas;VF-22 / VF-25;Effet de sol;1;1.6 V6 Turbo Hybride Ferrari 1000;2022;2025
+Haas;VF-26;2026;1;1.6 V6 Turbo Hybride Ferrari 1000;2026;
+Hanomag;1,3 Liter;1,3 Liter;1;1.3 32;1938;1941
+Hanomag;2/10 PS Kommissbrot;2/10 PS;1;0.5 10;1925;1928
+Hanomag;3/16 PS;3/16 PS;1;0.75 16;1928;1931
+Hanomag;Garant;4/23 PS;1;1.1 23;1932;1938
+Hanomag;Kurier;4/23 PS;1;1.1 23;1934;1938
+Hanomag;Rekord;Diesel D 19;1;Diesel 1.9 35;1937;1940
+Hanomag;Rekord;Typ 15 K;1;1.5 35;1933;1938
+Hanomag;Rekord;Typ 15 K;1;1.5 32;1933;1938
+Hanomag;Sturm;Sturm;1;2.3 L6 50;1934;1939
+Hansa;1100;1100 (1934);1;1.1 28;1934;1939
+Hansa;1100;1100 (1958);1;TS 1.1 55;1958;1961
+Hansa;1100;1100 (1958);1;1.1 40;1958;1961
+Hansa;1700;1700;1;Sport 1.7 L6 50;1934;1939
+Hansa;1700;1700;1;1.7 L6 40;1934;1939
+Hansa;2000;2000;1;2.0 L6 50;1937;1939
+Hansa;3500 Privat;3500;1;3.5 L6 90;1936;1939
+Hansa;400;400 / 500;1;500 0.5 14;1933;1934
+Hansa;400;400 / 500;1;0.4 12;1933;1934
+Heinkel;Kabine;Typ 153;1;0.17 9;1956;1958
+Heinkel;Kabine;Typ 154;1;0.2 10;1957;1958
+Henry J;Corsair;Henry J;2;2.2 69;1952;1954
+Henry J;Corsair;Henry J;2;2.6 L6 81;1952;1954
+Henry J;Henry J;Henry J;1;2.2 69;1950;1951
+Henry J;Henry J;Henry J;1;2.6 L6 81;1950;1951
+Henry J;Vagabond;Henry J;1;2.2 69;1952;1952
+Henry J;Vagabond;Henry J;1;2.6 L6 81;1952;1952
+Henschel;33;Typ 33;1;G1 Diesel 10.7 L6 100;1934;1943
+Henschel;33;Typ 33;1;D1 10.9 L6 100;1934;1943
+Hillman;Minx;Mk I-VIII;1;1.3 38;1945;1956
+Hillman;Minx;Mk I-VIII;1;1.4 43;1945;1956
+Hillman;Minx;Mk I-VIII;1;1.2 35;1945;1956
+Hillman;Minx;Series I-VI;1;1.4 52;1956;1967
+Hillman;Minx;Series I-VI;1;1.5 54;1956;1967
+Hillman;Minx;Series I-VI;1;1.6 59;1956;1967
+Hillman;Super Minx;Super Minx;1;1.6 63;1961;1967
+Hillman;Super Minx;Super Minx;1;1.7 66;1961;1967
+Hindustan Motors;Ambassador;Mark I;1;1.5 55;1958;1962
+Hindustan Motors;Ambassador;Mark II;1;1.5 55;1962;1975
+Hindustan Motors;Ambassador;Mark III;1;1.5 D 37;1975;1979
+Hindustan Motors;Ambassador;Mark III;1;1.5 55;1975;1979
+Hindustan Motors;Ambassador;Mark IV;1;1.5 D 37;1979;1990
+Hindustan Motors;Ambassador;Mark IV;1;1.5 55;1979;1990
+Hindustan Motors;Ambassador;Nova / Classic;1;1.5 D 37;1990;2011
+Hindustan Motors;Ambassador;Nova / Classic;1;2.0 D 52;1990;2011
+Hindustan Motors;Ambassador;Nova / Classic;1;1.8 75;1990;2011
+Hindustan Motors;Ambassador;Nova / Classic;1;1.5 55;1990;2011
+Hindustan Motors;Ambassador Avigo;Avigo;1;2.0 D 52;2004;2011
+Hindustan Motors;Ambassador Avigo;Avigo;1;1.8 75;2004;2011
+Hindustan Motors;Ambassador Encore;Encore;1;1.5 D 50;2013;2014
+Hindustan Motors;Ambassador Grand;Grand;1;2.0 D 52;2003;2013
+Hindustan Motors;Ambassador Grand;Grand;1;1.8 75;2003;2013
+Hindustan Motors;Contessa;Contessa;1;1.5 50;1984;2002
+Hindustan Motors;Contessa;Contessa;1;2.0 D 55;1984;2002
+Hindustan Motors;Contessa;Contessa;1;1.8 85;1984;2002
+Hindustan Motors;Hindustan 10;Hindustan 10;1;1.1 30;1949;1953
+Hindustan Motors;Hindustan 14;Hindustan 14;1;1.5 41;1950;1954
+Hindustan Motors;Landmaster;Landmaster;1;1.5 41;1954;1958
+Holden;Camira;JB - JE;1;2.0 115;1982;1989
+Holden;Camira;JB - JE;1;1.8 115;1982;1989
+Holden;Camira;JB - JE;1;1.6 86;1982;1989
+Holden;Caprice;VQ;1;3.8 V6 170;1990;1994
+Holden;Caprice;VQ;1;5.0 V8 224;1990;1994
+Holden;Caprice;VR / VS;1;5.0 V8 228;1994;1999
+Holden;Caprice;VR / VS;1;3.8 V6 Compresseur 224;1994;1999
+Holden;Caprice;WH;1;5.7 V8 306;1999;2003
+Holden;Caprice;WH;1;3.8 V6 Compresseur 233;1999;2003
+Holden;Caprice;WK;1;5.7 V8 320;2003;2004
+Holden;Caprice;WK;1;3.8 V6 Compresseur 233;2003;2004
+Holden;Caprice;WL;1;6.0 V8 354;2004;2006
+Holden;Caprice;WL;1;3.6 V6 258;2004;2006
+Holden;Caprice;WL;1;5.7 V8 333;2004;2006
+Holden;Caprice;WM;1;3.6 V6 SIDI 286;2006;2013
+Holden;Caprice;WM;1;3.6 V6 265;2006;2013
+Holden;Caprice;WM;1;6.0 V8 354;2006;2013
+Holden;Commodore;VH;1;2.85 L6 102;1981;1984
+Holden;Commodore;VH;1;3.3 L6 116;1981;1984
+Holden;Commodore;VH;1;4.2 V8 129;1981;1984
+Holden;Commodore;VH;1;1.9 78;1981;1984
+Holden;Commodore;VH;1;SS 5.0 V8 171;1981;1984
+Holden;Commodore;VK;1;5.0 V8 167;1984;1986
+Holden;Commodore;VK;1;3.3 L6 117;1984;1986
+Holden;Commodore;VK;1;3.3 L6 EFI 144;1984;1986
+Holden;Commodore;VN;1;3.8 V6 170;1988;1991
+Holden;Commodore;VN;1;5.0 V8 224;1988;1991
+Holden;Commodore;VP;1;3.8 V6 173;1991;1993
+Holden;Commodore;VP;1;5.0 V8 224;1991;1993
+Holden;Commodore;VR;1;5.0 V8 224;1993;1995
+Holden;Commodore;VR;1;3.8 V6 177;1993;1995
+Holden;Commodore;VX;1;3.8 V6 207;2000;2002
+Holden;Commodore;VX;1;5.7 V8 306;2000;2002
+Holden;Commodore;VX;1;3.8 V6 Compresseur 233;2000;2002
+Holden;Commodore Groupe C / A;VB-VN;C;5.0 V8 450;1980;1992
+Holden;Commodore V8 Supercar;VP-ZB;C;5.0 V8 650;1993;2022
+Holden;Gemini;RB;1;1.5 73;1985;1987
+Holden;HSV Clubsport;E-Series;1;R8 6.2 V8 431;2006;2013
+Holden;HSV Clubsport;E-Series;1;R8 6.0 V8 417;2006;2013
+Holden;HSV Clubsport;E-Series;1;R8 6.2 V8 442;2006;2013
+Holden;HSV Clubsport;VN - VS;1;5.0 V8 252;1990;1997
+Holden;HSV Clubsport;VN - VS;1;5.0 V8 245;1990;1997
+Holden;HSV Clubsport;VT - VY;1;5.7 V8 340;1997;2004
+Holden;HSV Clubsport;VT - VY;1;5.7 V8 388;1997;2004
+Holden;HSV Clubsport;VT - VY;1;5.0 V8 260;1997;2004
+Holden;HSV Clubsport;VZ;1;6.0 V8 404;2004;2006
+Holden;HSV GTS;E-Series;1;6.2 V8 431;2006;2013
+Holden;HSV GTS;E-Series;1;6.0 V8 417;2006;2013
+Holden;HSV GTS;E-Series;1;6.2 V8 442;2006;2013
+Holden;HSV GTS;VP - VS;1;5.7 V8 292;1992;1997
+Holden;HSV GTS;VT - VY;1;5.7 V8 408;1998;2004
+Holden;HSV GTS;VT - VY;1;5.7 V8 347;1998;2004
+Holden;HSV GTS;VZ;1;6.0 V8 404;2004;2006
+Holden;Holden;FC;1;2.2 L6 73;1958;1960
+Holden;Holden;FE;1;2.2 L6 72;1956;1958
+Holden;Holden;FJ;1;2.2 L6 61;1953;1956
+Holden;Kingswood;HK;1;3.0 L6 S 162;1968;1969
+Holden;Kingswood;HK;1;2.6 L6 116;1968;1969
+Holden;Kingswood;HK;1;5.0 V8 213;1968;1969
+Holden;Kingswood;HK;1;3.0 L6 147;1968;1969
+Holden;Kingswood;HZ;1;4.2 V8 137;1977;1980
+Holden;Kingswood;HZ;1;3.3 L6 118;1977;1980
+Holden;Kingswood;HZ;1;5.0 V8 171;1977;1980
+Holden;Statesman;VQ;1;3.8 V6 170;1990;1994
+Holden;Statesman;VQ;1;5.0 V8 224;1990;1994
+Holden;Statesman;VR / VS;1;5.0 V8 228;1994;1999
+Holden;Statesman;VR / VS;1;3.8 V6 Compresseur 224;1994;1999
+Holden;Statesman;WH;1;5.7 V8 306;1999;2003
+Holden;Statesman;WH;1;3.8 V6 Compresseur 233;1999;2003
+Holden;Statesman;WK;1;5.7 V8 320;2003;2004
+Holden;Statesman;WK;1;3.8 V6 Compresseur 233;2003;2004
+Holden;Statesman;WL;1;6.0 V8 354;2004;2006
+Holden;Statesman;WL;1;3.6 V6 258;2004;2006
+Holden;Statesman;WL;1;5.7 V8 333;2004;2006
+Holden;Statesman;WM;1;3.6 V6 SIDI 286;2006;2013
+Holden;Statesman;WM;1;3.6 V6 265;2006;2013
+Holden;Statesman;WM;1;6.0 V8 354;2006;2013
+Holden;Torana;UC;1;3.3 L6 118;1978;1980
+Holden;Torana;UC;1;1.9 78;1978;1980
+Holden;Torana A9X;LX;C;5.0 V8 400;1977;1979
+Holden;Vectra;ZC;1;3.2 V6 211;2003;2006
+Holden;Vectra;ZC;1;2.2 155;2003;2006
+Honda;Beat;PP1;1;0.66 64;1991;1996
+Honda;City;AA;1;1.2 56;1981;1986
+Honda;Civic Type R TCR;FK8 / FL5;C;2.0 Turbo 340;2018;
+Honda;Civic Type R-GT;FL5;C;2.0 Turbo 650;2024;
+Honda;Civic WTCC;FK;C;1.6 Turbo 380;2012;2017
+Honda;Concerto;HW / MA;1;1.6 116;1988;1994
+Honda;Concerto;HW / MA;1;1.4 90;1988;1994
+Honda;NSX JGTC / Super GT;NA1 / NA2;C;3.5 V6 500;1997;2009
+Honda;NSX-GT;NC1;C;2.0 Turbo 650;2014;2023
+Honda;RA106 / RA108;Honda Racing F1;1;2.4 V8 750;2006;2008
+Honda;RA271;RA271;1;1.5 V12 220;1964;1964
+Honda;RA272;RA272;1;1.5 V12 230;1965;1965
+Honda;S500;AS280;1;0.53 44;1963;1964
+Honda;S600;AS285;1;0.6 57;1964;1966
+Honda Type R;Civic Type R;EP3;1;2.0 i-VTEC 200;2001;2005
+Honda Type R;Civic Type R;FN2;1;2.0 i-VTEC 201;2007;2011
+Hongqi;CA72;CA72;1;5.6 V8 200;1958;1965
+Hongqi;CA770;CA770;1;5.6 V8 220;1965;1981
+Hongqi;E-HS9;E-HS9;1;Électrique 99 kWh 435;2022;2026
+Hongqi;E-HS9;E-HS9;1;Électrique 120 kWh 551;2022;2026
+Hongqi;EH7;EH7;1;AWD Électrique 111 kWh 619;2025;
+Hongqi;EH7;EH7;1;Long Range Électrique 111 kWh 344;2025;
+Hongqi;EH7;EH7;1;Électrique 85 kWh 344;2025;
+Horch;350;350;1;4.0 L8 80;1928;1930
+Horch;450;450;1;4.5 L8 90;1930;1931
+Horch;8 Typ 303;Typ 303;1;3.1 L8 60;1926;1927
+Horch;830;830;1;3.0 V8 62;1933;1940
+Horch;830;830;1;3.5 V8 75;1933;1940
+Horch;853;853;1;4.9 L8 100;1935;1939
+Horch;853;853;1;853 A 4.9 L8 120;1935;1939
+Horch;P240;Sachsenring;1;2.4 L6 80;1956;1959
+Hotchkiss;411;411;1;2.3 55;1933;1934
+Hotchkiss;620;AM 80 S / 620;1;3.0 L6 100;1933;1935
+Hotchkiss;686;686;1;3.5 L6 100;1936;1954
+Hotchkiss;AM 2;AM 2;1;2.4 48;1926;1929
+Hotchkiss;AM 80;AM 80;1;3.0 L6 70;1929;1933
+Hotchkiss;Anjou;Anjou;1;2050 3.5 L6 100;1950;1954
+Hotchkiss;Anjou;Anjou;1;1350 2.3 70;1950;1954
+Hotchkiss;Grand Sport;686 GS;1;3.5 L6 115;1935;1940
+Hotchkiss;Grégoire;Grégoire;1;2.2 Flat-4 75;1951;1954
+Hudson;Commodore;Commodore;1;3.5 L6 103;1941;1947
+Hudson;Commodore;Commodore;1;4.2 L8 130;1941;1947
+Hudson;Commodore;Step-down;1;4.3 L6 123;1948;1952
+Hudson;Commodore;Step-down;1;4.2 L8 130;1948;1952
+Hudson;Greater Eight;Greater Eight;1;3.5 L8 81;1930;1932
+Hudson;Greater Eight;Greater Eight;1;4.2 L8 102;1930;1932
+Hudson;Hornet;Step-down;1;Twin H-Power 5.0 L6 172;1951;1954
+Hudson;Hornet;Step-down;1;Twin H-Power 5.0 L6 162;1951;1954
+Hudson;Hornet;Step-down;1;5.0 L6 147;1951;1954
+Hudson;Hornet NASCAR;Hornet;C;5.0 L6 Twin H 210;1951;1954
+Hudson;Italia;Italia;1;3.3 L6 116;1954;1955
+Hudson;Jet;Jet;1;3.3 L6 105;1953;1954
+Hudson;Jet;Jet;1;Super Jet Twin H 3.3 L6 116;1953;1954
+Hudson;Super Six;Super Six;1;4.7 L6 77;1916;1926
+Humber;Hawk;Mk I-VI;1;Mk VI 2.3 71;1945;1957
+Humber;Hawk;Mk I-VI;1;1.9 57;1945;1957
+Humber;Hawk;Series I-IV;1;2.3 79;1957;1967
+Humber;Imperial;Series V;1;3.0 L6 130;1964;1967
+Humber;Sceptre;Mk I-II;1;1.7 87;1963;1967
+Humber;Sceptre;Mk I-II;1;1.6 82;1963;1967
+Humber;Snipe;Snipe;1938;3.2 75;1937;1940
+Humber;Super Snipe;Mk I;1;4.1 100;1945;1948
+Humber;Super Snipe;Mk II;1;4.1 100;1948;1950
+Humber;Super Snipe;Mk III;1;4.1 100;1950;1952
+Humber;Super Snipe;Series I-V;1;2.7 L6 107;1958;1967
+Humber;Super Snipe;Series I-V;1;3.0 L6 123;1958;1967
+Humber;Super Snipe;Series I-V;1;3.0 L6 130;1958;1967
+Humber;Super Snipe;Super Snipe;1;4.1 100;1938;1940
+Hupmobile;Aerodynamic;Aerodynamic;1;4.0 L6 91;1934;1936
+Hupmobile;Aerodynamic;Aerodynamic;1;5.0 L8 122;1934;1936
+Hupmobile;Century Eight;Century;1;4.4 L8 101;1928;1931
+Hupmobile;Model R;Model R;1;3.1 35;1918;1925
+Hupmobile;Skylark;Skylark;1;4.0 L6 102;1939;1941
+Hyundai;Accent WRC;Accent;1;2.0 Turbo 300;2000;2003
+Hyundai;Coupé Evo2 Kit Car;Coupé RD;1;Kit Car 2.0 16V 260;1997;1999
+Hyundai;Elantra N TCR;CN7;C;2.0 Turbo 350;2021;
+Hyundai;Santa Fe;TM;2;Plug-in 4x4 265;2020;2023
+Hyundai;Santa Fe;TM;2;2.2 CRDi 202;2020;2023
+Hyundai;Veloster N ETCR;JS;C;Électrique 680;2021;2022
+Hyundai;i20 Coupé WRC;i20 Coupé WRC;1;1.6 Turbo 380;2017;2021
+Hyundai;i20 N Rally1;i20 N Rally1;1;1.6 Turbo Hybride 500;2022;
+Hyundai;i20 N Rally2;i20 R5 / N Rally2;1;1.6 Turbo 280;2016;
+Hyundai;i20 WRC;i20 WRC;1;1.6 Turbo 300;2014;2016
+Hyundai;i30 N TCR;PDe;C;2.0 Turbo 350;2018;
+IFA;F8;F8;1;0.7 20;1949;1955
+IFA;F9;F9;1;0.9 28;1950;1956
+IFA;F9;F9;1;0.9 30;1950;1956
+Imperia;11 CV;11 CV;1;1.8 35;1924;1928
+Imperia;Standard Vanguard;Vanguard;1;2.1 68;1948;1958
+Imperia;TA-11;TA;1;1.7 45;1937;1939
+Imperia;TA-8;TA;1;1.1 30;1934;1939
+Imperia;TA-9;TA;1;1.3 34;1936;1939
+Imperia;Type 9-11;9-11;1;1.1 28;1928;1934
+Imperia;Type 9-11;9-11;1;1.7 40;1928;1934
+Imperial;Crown;Imperial 1957;1;7.2 V8 355;1957;1971
+Imperial;Crown;Imperial 1957;1;6.4 V8 Hemi 330;1957;1971
+Imperial;Crown;Imperial 1957;1;6.8 V8 355;1957;1971
+Imperial;Custom;Imperial 1957;1;6.4 V8 Hemi 330;1957;1965
+Imperial;Custom;Imperial 1957;1;6.8 V8 355;1957;1965
+Imperial;Imperial;Imperial 1981;1;5.2 V8 EFI 142;1981;1983
+Imperial;Imperial;Y-body;1;3.8 V6 152;1990;1993
+Imperial;Imperial;Y-body;1;3.3 V6 149;1990;1993
+Imperial;LeBaron;Imperial 1957;1;7.2 V8 355;1957;1975
+Imperial;LeBaron;Imperial 1957;1;6.4 V8 Hemi 330;1957;1975
+Imperial;LeBaron;Imperial 1957;1;6.8 V8 355;1957;1975
+Imperial;LeBaron;Imperial 1957;1;7.2 V8 228;1957;1975
+Innocenti;950 Spider;Spider;1;0.95 43;1961;1968
+Innocenti;950 Spider;Spider;1;S 1.1 58;1961;1968
+Innocenti;A40;A40;1;0.95 43;1960;1967
+Innocenti;A40;A40;1;1.1 48;1960;1967
+Innocenti;Elba;Elba;1;1.4 72;1991;1996
+Innocenti;Elba;Elba;1;1.7 D 60;1991;1996
+Innocenti;IM3 / I4 / I5;ADO16;1;IM3 1.1 58;1963;1974
+Innocenti;IM3 / I4 / I5;ADO16;1;I5 1.3 60;1963;1974
+Innocenti;IM3 / I4 / I5;ADO16;1;I4 1.1 50;1963;1974
+Innocenti;IM3 / I4 / I5;ADO16;1;IM3S 1.1 66;1963;1974
+Innocenti;Koral;Koral;1;1.3 65;1991;1993
+Innocenti;Koral;Koral;1;1.1 55;1991;1993
+Innocenti;Mille;Mille;1;1.0 56;1993;1997
+Innocenti;Mini;ADO15;1;Minor 850 0.85 34;1965;1975
+Innocenti;Mini;ADO15;1;1000 1.0 42;1965;1975
+Innocenti;Mini 3 Cilindri;Mini 3 Cilindri;1;1.0 52;1982;1993
+Innocenti;Mini 3 Cilindri;Mini 3 Cilindri;1;Diesel 1.0 37;1982;1993
+Innocenti;Mini Bertone;90 / 120;1;90 1.0 49;1974;1982
+Innocenti;Mini Bertone;90 / 120;1;120 1.3 65;1974;1982
+Innocenti;Mini Cooper;ADO15;1;1300 1.3 71;1966;1975
+Innocenti;Mini Cooper;ADO15;1;Mk1 1.0 56;1966;1975
+Innocenti;Mini De Tomaso;De Tomaso;1;1.3 71;1976;1987
+Innocenti;Mini De Tomaso;De Tomaso;1;Turbo 1.0 72;1976;1987
+Innocenti;Regent;Regent;1;1.3 60;1974;1976
+Innocenti;Regent;Regent;1;1.5 69;1974;1976
+International Harvester;Light Line Pickup;D-1000 / 1100;1;5.6 V8 200;1969;1975
+International Harvester;Light Line Pickup;D-1000 / 1100;1;5.0 V8 196;1969;1975
+International Harvester;Scout 80;Scout 80;1;2.5 94;1961;1965
+International Harvester;Scout 800;Scout 800;1;3.2 113;1965;1971
+International Harvester;Scout 800;Scout 800;1;2.5 94;1965;1971
+International Harvester;Scout 800;Scout 800;1;5.0 V8 196;1965;1971
+International Harvester;Scout 800;Scout 800;1;4.4 V8 157;1965;1971
+International Harvester;Scout II;Scout II;1;Diesel 3.3 82;1971;1980
+International Harvester;Scout II;Scout II;1;5.6 V8 159;1971;1980
+International Harvester;Scout II;Scout II;1;Diesel Turbo 3.3 102;1971;1980
+International Harvester;Scout II;Scout II;1;5.0 V8 147;1971;1980
+International Harvester;Scout II;Scout II;1;3.2 87;1971;1980
+International Harvester;Travelall;Travelall;1;6.4 V8 238;1953;1975
+International Harvester;Travelall;Travelall;1;3.9 L6 142;1953;1975
+International Harvester;Travelall;Travelall;1;4.4 V8 157;1953;1975
+International Harvester;Travelall;Travelall;1;5.0 V8 196;1953;1975
+International Harvester;Travelall;Travelall;1;5.6 V8 200;1953;1975
+Iran Khodro;Arisun;Arisun;1;1.8 99;2008;
+Iran Khodro;Arisun;Arisun;1;1.7 113;2008;
+Iran Khodro;Dena;Dena;1;1.7 113;2011;2021
+Iran Khodro;Dena;Dena;1;1.6 16v 110;2011;2021
+Iran Khodro;Dena+;Dena;2;1.7 113;2015;
+Iran Khodro;Dena+ Turbo;Dena;T;Turbo 1.7 150;2017;
+Iran Khodro;Paykan;Paykan;1;1.7 72;1967;2005
+Iran Khodro;Paykan Pickup;Bardo;1;1.7 72;1970;2015
+Iran Khodro;Peugeot 405;405;1;1.8 99;1993;2020
+Iran Khodro;Peugeot Pars;Pars;1;1.8 99;1999;
+Iran Khodro;Peugeot Pars;Pars;1;1.6 16v 110;1999;
+Iran Khodro;Peugeot Pars;Pars;1;1.7 113;1999;
+Iran Khodro;Reera;Reera;1;Turbo 1.7 150;2023;
+Iran Khodro;Runna;Runna;1;1.6 16v 110;2010;2020
+Iran Khodro;Runna+;Runna;2;1.6 16v 110;2020;
+Iran Khodro;Samand;Samand;1;1.8 99;2002;2021
+Iran Khodro;Samand;Samand;1;1.7 113;2002;2021
+Iran Khodro;Samand Soren;Samand;S;Turbo 1.7 150;2007;
+Iran Khodro;Samand Soren;Samand;S;1.8 99;2007;
+Iran Khodro;Samand Soren;Samand;S;1.7 113;2007;
+Iran Khodro;Tara;Tara;1;1.6 16v 110;2019;
+Iso;Fidia;Fidia;1;5.8 V8 330;1967;1975
+Iso;Fidia;Fidia;1;5.4 V8 304;1967;1975
+Iso;Grifo;Grifo;1;5.4 V8 355;1965;1974
+Iso;Grifo;Grifo;1;5.8 V8 330;1965;1974
+Iso;Grifo;Grifo;1;5.4 V8 304;1965;1974
+Iso;Grifo;Grifo;1;7 Litri 7.0 V8 441;1965;1974
+Iso;Isetta;Isetta;1;0.24 9;1953;1956
+Iso;Lele;Lele;1;5.8 V8 330;1969;1974
+Iso;Lele;Lele;1;5.4 V8 304;1969;1974
+Iso;Rivolta IR 300;IR 300;1;5.4 V8 345;1962;1970
+Iso;Rivolta IR 300;IR 300;1;5.4 V8 304;1962;1970
+Isuzu;117 Coupé;PA;1;2.0 135;1968;1981
+Isuzu;117 Coupé;PA;1;1.8 115;1968;1981
+Isuzu;117 Coupé;PA;1;1.6 DOHC 120;1968;1981
+Isuzu;Bellett;PR;1;1600 GT 90;1963;1973
+Isuzu;Bellett;PR;1;1.5 68;1963;1973
+Isuzu;Gemini;JT;1;1.5 73;1985;1990
+Isuzu;Gemini;PF;1;1.6 100;1974;1987
+Isuzu;Gemini;PF;1;1.8 D 61;1974;1987
+Isuzu;Isuzu Florian;PA20;1;1.6 95;1967;1983
+Isuzu;Isuzu Florian;PA20;1;2.2 D 62;1967;1983
+Isuzu;Isuzu Florian;PA20;1;1.8 100;1967;1983
+Isuzu;MU-X;RF10;1;2.5 TD 136;2013;2021
+Isuzu;MU-X;RF10;1;3.0 TD 177;2013;2021
+Isuzu;Panther;TBR;1;2.5 D 80;1991;2017
+Isuzu;Rodeo;TFR;1;2.5 TD 101;2002;2007
+Isuzu;Rodeo;TFR;1;3.0 TD 130;2002;2007
+Jaguar;E-Type Lightweight;Series 1;C;3.8 L6 alu 320;1963;1964
+Jaguar;I-Type;Formule E;1;Électrique 476;2016;
+Jaguar;Mk VII;Mk VII;1;Mk IX 3.8 223;1951;1961
+Jaguar;Mk VII;Mk VII;1;Mk VII 3.4 162;1951;1961
+Jaguar;Mk VII;Mk VII;1;Mk VIII 3.4 213;1951;1961
+Jaguar;R1 / R5;Jaguar Racing;1;3.0 V10 Cosworth 850;2000;2004
+Jaguar;XJ-S Groupe A;XJ-S;C;5.3 V12 400;1982;1984
+Jaguar;XJ220;XJ220;1;3.5 V6 Biturbo 550;1992;1994
+Jaguar;XJ220C;XJ220;C;3.5 V6 Biturbo 600;1993;1993
+Jaguar;XJR-12;XJR-12;1;7.0 V12 730;1990;1991
+Jaguar;XJR-14;XJR-14;1;3.5 V8 Cosworth HB 650;1991;1992
+Jaguar;XJR-9;XJR-9;1;7.0 V12 750;1988;1989
+Jaguar;XKSS;D-Type;R;3.4 L6 250;1957;1957
+Jaguar R;XKR;X100;2;XKR 4.2 V8 SC 400;2002;2006
+Jeep;Jeepster;VJ;1;Go Devil 2.2 64;1948;1950
+Jensen;541;541;1;541 R 4.0 L6 152;1954;1963
+Jensen;541;541;1;4.0 L6 132;1954;1963
+Jensen;C-V8;C-V8;1;5.9 V8 309;1962;1966
+Jensen;C-V8;C-V8;1;Mk II / III 6.3 V8 335;1962;1966
+Jensen;FF;FF;1;6.3 V8 330;1966;1971
+Jensen;Interceptor;Interceptor;1;SP 7.2 V8 390;1966;1976
+Jensen;Interceptor;Interceptor;1;7.2 V8 335;1966;1976
+Jensen;Interceptor;Interceptor;1;6.3 V8 330;1966;1976
+Jensen;Jensen-Healey;Jensen-Healey;1;2.0 16V 146;1972;1976
+Jordan;Line Eight;Line Eight;1;4.4 L8 75;1925;1930
+Jordan;Playboy;Playboy;1;3.7 L6 56;1919;1930
+Jordan;Playboy;Playboy;1;4.4 L8 75;1919;1930
+Jordan;Speedway Ace;Speedway;1;5.3 L8 116;1930;1931
+Jordan Grand Prix;191;191;1;3.5 V8 Ford HB 650;1991;1991
+Jordan Grand Prix;192;192;1;3.5 V12 Yamaha 700;1992;1992
+Jordan Grand Prix;193 / 194;Hart V10;1;3.5 V10 Hart 720;1993;1994
+Jordan Grand Prix;195 / 197;Peugeot V10;1;3.0 V10 Peugeot 700;1995;1997
+Jordan Grand Prix;195 / 197;Peugeot V10;1;3.0 V10 Peugeot 750;1995;1997
+Jordan Grand Prix;198 / EJ12;Mugen-Honda / Honda;1;3.0 V10 Mugen-Honda 760;1998;2002
+Jordan Grand Prix;198 / EJ12;Mugen-Honda / Honda;1;3.0 V10 Honda 820;1998;2002
+Jordan Grand Prix;EJ13 / EJ15;2003-2005;1;3.0 V10 Ford Cosworth 850;2003;2005
+Jordan Grand Prix;EJ13 / EJ15;2003-2005;1;3.0 V10 Toyota 900;2003;2005
+Jowett;Javelin;Javelin;1;1.5 51;1947;1953
+Jowett;Jupiter;Jupiter;1;1.5 61;1950;1954
+Kaiser;Custom;Kaiser 1947;1;3.7 L6 114;1946;1950
+Kaiser;Darrin;Darrin;1;2.6 L6 91;1954;1954
+Kaiser;Deluxe;Kaiser 1951;1;3.7 L6 117;1949;1953
+Kaiser;Dragon;Kaiser 1951;1;3.7 L6 117;1951;1953
+Kaiser;Manhattan;Kaiser 1951;1;3.7 L6 117;1951;1955
+Kaiser;Manhattan;Kaiser 1951;1;3.7 L6 Compresseur 142;1951;1955
+Kaiser;Special;Kaiser 1947;1;3.7 L6 101;1946;1950
+Kaiser;Virginian;Kaiser 1947;1;3.7 L6 114;1949;1950
+Karma;Gyesera;Gyesera;1;EREV 574;2025;
+Kissel;Gold Bug;Gold Bug;1;4.9 L8 72;1919;1928
+Kissel;Gold Bug;Gold Bug;1;4.3 L6 62;1919;1928
+Kissel;White Eagle;White Eagle;1;4.9 L8 128;1929;1931
+Koenigsegg;CCXR Trevita;CCX;1;4.7 V8 Biturbo 1018;2009;2010
+Krupp;Protze;L2H43;1;3.3 Flat-4 60;1934;1941
+Kurtis;500S;500S;1;5.4 V8 213;1953;1955
+Kurtis;Sport Car;Sport Car;1;3.9 V8 101;1949;1950
+La Licorne;BO;BO;1;1.2 25;1928;1934
+La Licorne;L 760;L 760;1;1.6 35;1936;1939
+La Licorne;Type 14 CV;14 CV;1;1.9 46;1937;1940
+La Licorne;Type V8;V8;1;1.4 20;1920;1924
+LaSalle;Series 303;303;1;5.0 V8 76;1927;1928
+LaSalle;Series 340;340;1;5.6 V8 91;1929;1930
+LaSalle;Series 50;50;1;4.0 L8 96;1934;1937
+LaSalle;Series 50;50;1;5.3 V8 127;1934;1937
+LaSalle;Series 52;52;1;5.3 V8 132;1938;1940
+LaSalle;Series 52;52;1;5.3 V8 127;1938;1940
+Lada;2101;2101;1;1.2 64;1970;1988
+Lada;2102;2102;1;1.2 64;1972;1985
+Lada;2103;2103;1;1.5 75;1972;1984
+Lada;2104;2104;1;1.6 75;1984;2012
+Lada;2104;2104;1;1.3 69;1984;2012
+Lada;2104;2104;1;1.5 72;1984;2012
+Lada;2105;2105;1;1.3 69;1980;2010
+Lada;2105;2105;1;1.5 72;1980;2010
+Lada;2105 VFTS;VFTS;1;1.6 160;1982;1987
+Lada;2106;2106;1;1.6 80;1976;2006
+Lada;2106;2106;1;1.5 72;1976;2006
+Lada;2107;2107;1;1.6 75;1982;2012
+Lada;2107;2107;1;1.5 72;1982;2012
+Lada;Granta WTCC;Granta;C;1.6 Turbo 380;2014;2014
+Lada;Kalina;Kalina;1;1.4 16V 89;2004;2018
+Lada;Kalina;Kalina;1;1.6 16V 98;2004;2018
+Lada;Kalina;Kalina;1;1.6 81;2004;2018
+Lada;Niva 5 portes;2131;1;1.7 83;1995;2008
+Lada;Niva 5 portes;2131;1;1.7 80;1995;2008
+Lada;Priora;Priora;1;1.6 16V 98;2007;2018
+Lada;Priora;Priora;1;1.6 16V 106;2007;2018
+Lada;Samara Berline;21099;1;1.3 65;1990;2004
+Lada;Samara Berline;21099;1;1.5 73;1990;2004
+Lada;Samara Berline;21099;1;1.5i 78;1990;2004
+Lada;Samara Berline;21099;1;1.6i 82;1990;2004
+Lada;Samara T3;T3;1;3.0 V6 Turbo 350;1990;1991
+Lada;Urban Niva;2121;U;1.7 83;2014;2021
+Lada;Vesta WTCC;Vesta;C;1.6 Turbo 380;2015;2016
+Lafayette;Model 134;134;1;5.6 V8 101;1920;1923
+Lafayette;Nash Lafayette;Lafayette;1;3.8 L6 91;1934;1940
+Lafayette;Nash Lafayette;Lafayette;1;3.5 L6 76;1934;1940
+Lagonda;14/60;2 Litre;1;2.0 60;1925;1933
+Lamborghini;291;291;1;3.5 V12 680;1991;1991
+Lamborghini;350 GT;350 GT;1;3.5 V12 280;1964;1966
+Lamborghini;400 GT;400 GT;1;3.9 V12 320;1966;1968
+Lamborghini;Diablo;Diablo;1;SV 5.7 V12 510;1990;1998
+Lamborghini;Diablo;Diablo;1;5.7 V12 492;1990;1998
+Lamborghini;Diablo;Diablo;1;VT 5.7 V12 492;1990;1998
+Lamborghini;Diablo;Diablo;2;SV 5.7 V12 530;1999;2001
+Lamborghini;Diablo;Diablo;2;VT 5.7 V12 530;1999;2001
+Lamborghini;Diablo;Diablo;2;VT 6.0 V12 550;1999;2001
+Lamborghini;Diablo;Diablo;2;GT 6.0 V12 575;1999;2001
+Lamborghini;Diablo GTR;Diablo;C;GTR 6.0 V12 590;1996;2001
+Lamborghini;Diablo GTR;Diablo;C;SV-R 5.7 V12 540;1996;2001
+Lamborghini;Gallardo Super Trofeo / GT3;Gallardo;C;5.2 V10 570;2009;2013
+Lamborghini;Huracán GT3;Huracán;C;5.2 V10 585;2015;2025
+Lamborghini;Huracán Super Trofeo;Huracán;S;5.2 V10 620;2014;
+Lamborghini;Jalpa;Jalpa;1;3.5 V8 255;1981;1988
+Lamborghini;Jarama;Jarama;1;GTS 3.9 V12 365;1970;1976
+Lamborghini;Jarama;Jarama;1;GT 3.9 V12 350;1970;1976
+Lamborghini;LM002;LM002;1;5.2 V12 450;1986;1993
+Lamborghini;Murciélago R-GT;Murciélago;C;6.0 V12 600;2004;2008
+Lamborghini;SC63;LMDh;1;3.8 V8 Biturbo Hybride 680;2024;2025
+Lamborghini;Temerario GT3;Temerario;C;4.0 V8 Biturbo 600;2026;
+Lancia;037 Rally;Groupe B;1;Evo 1 2.0 Volumex 310;1982;1985
+Lancia;037 Rally;Groupe B;1;Evo 1 2.0 Volumex 265;1982;1985
+Lancia;037 Rally;Groupe B;1;Evo 2 2.1 Volumex 325;1982;1985
+Lancia;Aprilia;Aprilia;1;1.35 V4 48;1937;1949
+Lancia;Ardea;Ardea;1;0.9 V4 29;1939;1953
+Lancia;Artena;Artena;1;1.9 V4 55;1931;1936
+Lancia;Augusta;Augusta;1;1.2 V4 35;1933;1936
+Lancia;Aurelia;B10-B20;1;B10 2.0 V6 56;1950;1958
+Lancia;Aurelia;B10-B20;1;B20 GT 2.5 V6 118;1950;1958
+Lancia;Beta Montecarlo Turbo;Montecarlo;C;1.4 Turbo 440;1979;1981
+Lancia;Dedra;835;1;1.8 i.e. 105;1989;1999
+Lancia;Dedra;835;1;1.6 90;1989;1999
+Lancia;Dedra;835;1;2.0 Turbo 162;1989;1999
+Lancia;Dedra;835;1;2.0 i.e. 113;1989;1999
+Lancia;Dedra;835;1;1.9 TD 90;1989;1999
+Lancia;Delta;831;1;1.9 TD 80;1979;1994
+Lancia;Delta;831;1;1.6 GT 105;1979;1994
+Lancia;Delta;831;1;1.5 85;1979;1994
+Lancia;Delta;831;1;1.3 75;1979;1994
+Lancia;Delta;836;1;1.8 16V 113;1993;1999
+Lancia;Delta;836;1;1.6 75;1993;1999
+Lancia;Delta;836;1;1.9 TD 90;1993;1999
+Lancia;Delta;836;1;HF Turbo 2.0 186;1993;1999
+Lancia;Delta HF Integrale Groupe A;Delta;R;2.0 Turbo 330;1987;1993
+Lancia;Delta S4;Groupe B;1;1.8 Turbo-Compresseur 480;1985;1986
+Lancia;ECV;Groupe S;1;1.8 Triflux Biturbo 600;1986;1988
+Lancia;Flaminia;Flaminia;1;2.5 V6 102;1957;1970
+Lancia;Flaminia;Flaminia;1;2.8 V6 129;1957;1970
+Lancia;Flavia;Flavia;1;1.8 92;1961;1974
+Lancia;Flavia;Flavia;1;1.5 78;1961;1974
+Lancia;Flavia;Flavia;1;2.0 115;1961;1974
+Lancia;Gamma;830;1;2.5 140;1976;1984
+Lancia;Gamma;830;1;2.0 115;1976;1984
+Lancia;Gamma;STLA M;1;LX Elettrica 230;2026;
+Lancia;Gamma;STLA M;1;LX Hybrid 1.2 145;2026;
+Lancia;Hyena;Hyena;1;2.0 16V Turbo 250;1992;1993
+Lancia;Kappa;Kappa;1;Dikappa 4.9 87;1919;1922
+Lancia;Kappa;Kappa;1;4.9 70;1919;1922
+Lancia;LC1;LC1;1;1.4 Turbo 460;1982;1983
+Lancia;LC2;LC2;1;3.0 V8 Biturbo Ferrari 800;1983;1986
+Lancia;Lambda;Lambda;1;2.1 V4 50;1922;1931
+Lancia;Prisma;831 AB;1;1.9 TD 80;1982;1989
+Lancia;Prisma;831 AB;1;1.6 105;1982;1989
+Lancia;Prisma;831 AB;1;1.5 85;1982;1989
+Lancia;Prisma;831 AB;1;1.3 78;1982;1989
+Lancia;Thema;834;1;3.0 V6 175;1984;1994
+Lancia;Thema;834;1;2.0 i.e. 120;1984;1994
+Lancia;Thema;834;1;8.32 2.9 V8 215;1984;1994
+Lancia;Thema;834;1;2.0 Turbo 165;1984;1994
+Lancia;Thema;834;1;2.5 TD 118;1984;1994
+Lancia;Thema;834;1;2.8 V6 150;1984;1994
+Lancia;Trevi;828 T;1;2.0 115;1980;1984
+Lancia;Trevi;828 T;1;VX 2.0 Volumex 135;1980;1984
+Lancia;Trevi;828 T;1;1.6 100;1980;1984
+Lancia;Trevi;828 T;1;2.0 i.e. 122;1980;1984
+Lancia;Trikappa;Trikappa;1;4.6 V8 98;1922;1925
+Lancia;Y10;156;1;1.1 i.e. 56;1985;1995
+Lancia;Y10;156;1;Turbo 1.05 85;1985;1995
+Lancia;Y10;156;1;Fire 1.0 45;1985;1995
+Lancia;Y10;156;1;GT i.e. 1.3 78;1985;1995
+Lancia;Ypsilon Rally4 HF;Ypsilon (2024);R;1.2 Turbo 212;2024;
+Lancia HF;037 Rally;037;1;Stradale 2.0 Volumex 205;1982;1983
+Lancia HF;Delta HF 4WD;831;1;HF 4WD 2.0 Turbo 165;1986;1987
+Lancia HF;Delta HF Integrale;831;1;Integrale 8V 2.0 Turbo 185;1987;1989
+Lancia HF;Delta HF Integrale;831;2;Evoluzione II 2.0 16V Turbo 215;1991;1994
+Lancia HF;Delta HF Integrale;831;2;Evoluzione 2.0 16V Turbo 210;1991;1994
+Lancia HF;Delta HF Integrale 16V;831;1;Integrale 16V 2.0 Turbo 200;1989;1991
+Lancia HF;Delta HF Turbo;831;1;HF Turbo i.e. 1.6 140;1983;1992
+Lancia HF;Delta HF Turbo;831;1;HF Turbo 1.6 130;1983;1992
+Lancia HF;Delta S4;S4;1;Stradale 1.8 Turbo-Compresseur 250;1985;1986
+Lancia HF;Fulvia HF 1.6;Fulvia;1;HF 1.6 V4 115;1969;1972
+Lancia HF;Gamma HF Integrale;STLA M;1;HF Integrale AWD 375;2026;
+Lancia HF;Stratos HF Rally;Stratos;1;Rallye 2.4 V6 280;1974;1978
+Lancia HF;Ypsilon HF;V5;1;HF Elettrica 280;2025;
+Land Rover;Defender Dakar D7X-R;L663;R;4.4 V8 Biturbo 550;2026;
+Land Rover;Discovery;Series I;1;300Tdi 113;1989;1998
+Land Rover;Discovery;Series I;1;Mpi 2.0 136;1989;1998
+Land Rover;Discovery;Series I;1;3.5 V8 145;1989;1998
+Land Rover;Discovery;Series I;1;200Tdi 111;1989;1998
+Land Rover;Discovery;Series I;1;3.9 V8 182;1989;1998
+Land Rover;Range Rover Dakar;Classic;R;3.5 V8 200;1979;1981
+Le Zèbre;Type Z;Type Z;1;1.0 20;1924;1931
+Leapmotor;B03X;B03X;1;Électrique 163;2026;
+Lexus;LC 500 GT500;Z100;C;2.0 Turbo 650;2017;2019
+Lexus;LFA Nürburgring 24 h;LFA;C;4.8 V10 560;2008;2011
+Lexus;RC F GT3;XC10;R;5.4 V8 540;2017;
+Lexus;RC F GT500;XC10;C;2.0 Turbo 650;2014;2016
+Lexus;SC 430 GT500;Z40;C;4.5 V8 500;2006;2013
+Li Auto;Li L6;L6;1;EREV 51 kWh 408;2024;2026
+Li Auto;Li L6;L6;1;EREV 37 kWh 408;2024;2026
+Li Auto;Li L7;L7;1;EREV 52 kWh 449;2023;2025
+Li Auto;Li L7;L7;1;EREV 43 kWh 449;2023;2025
+Li Auto;Li L8;L8;1;EREV 52 kWh 449;2022;2025
+Li Auto;Li L8;L8;1;EREV 41 kWh 449;2022;2025
+Li Auto;Li MEGA;MEGA;1;Électrique 103 kWh 544;2024;2026
+Li Auto;Li MEGA;MEGA;1;Électrique 108 kWh 544;2024;2026
+Li Auto;Li ONE;ONE;1;EREV 41 kWh 333;2019;2022
+Li Auto;Li i8;i8;1;Électrique 98 kWh 544;2025;
+Ligier;BE;BE;1;Diesel 0.5 7;2001;2008
+Ligier;Ixo;Ixo;1;DCI 0.5 8;2013;2019
+Ligier;Ixo;Ixo;1;Électrique 8;2013;2019
+Ligier;JS P217;JS P217;1;4.2 V8 Gibson 600;2017;
+Ligier;JS P320;JS P3;1;5.6 V8 Nissan 460;2015;
+Ligier;JS P4;JS P4;1;3.7 V6 340;2018;
+Ligier;JS11;Cosworth DFV;1;3.0 V8 Cosworth DFV 490;1979;1980
+Ligier;JS17 / JS29;Matra puis turbo;1;1.5 V6 Turbo Renault 800;1981;1987
+Ligier;JS2;JS2;1;2.7 V6 170;1971;1975
+Ligier;JS2;JS2;1;3.0 V6 195;1971;1975
+Ligier;JS2 R;JS2 R;1;3.7 V6 340;2015;
+Ligier;JS31 / JS43;3,5 litres;1;3.5 V10 700;1988;1996
+Ligier;JS5 / JS9;Matra V12;1;3.0 V12 Matra 520;1976;1978
+Ligier;JS60;JS60;1;Électrique 8;2026;
+Ligier;JS60;JS60;1;Diesel REVO D+ 0.5 8;2026;
+Ligier;Optimax;Optimax;1;Diesel 0.5 7;2001;2008
+Ligier;Pulse 4;Pulse;1;Diesel 0.5 7;2010;2013
+Ligier;X-too RS;X-Too;1;Diesel 0.5 7;2006;2013
+Lincoln;Blackwood;Blackwood;1;5.4 V8 304;2001;2002
+Lincoln;Model L Series;Model L;1;5.9 V8 82;1920;1930
+Lloyd;Arabella;Arabella;1;de Luxe 0.9 45;1959;1963
+Lloyd;Arabella;Arabella;1;0.9 38;1959;1963
+Lloyd;LP 300;LP 300;1;0.3 10;1950;1952
+Lloyd;LP 400;LP 400;1;0.4 13;1953;1957
+Lloyd;LP 600 Alexander;LP 600;1;0.6 19;1955;1961
+Lloyd;LP 600 Alexander;LP 600;1;Alexander TS 0.6 25;1955;1961
+Locomobile;Junior Eight;Junior Eight;1;3.2 L8 67;1925;1929
+Lola;B05/40;B05/40;1;AER P07 2.0 Turbo 507;2005;2009
+Lola;B12/80;B12/80;1;Judd-BMW HK 3.6 V8 548;2012;2013
+Lola;B98/10;B98/10;1;Ford 6.0 V8 608;1998;2000
+Lola;LC87 / LC91;Larrousse;1;LC91 3.5 V8 DFR 620;1987;1991
+Lola;LC87 / LC91;Larrousse;1;3.5 V8 DFZ 575;1987;1991
+Lola;LC87 / LC91;Larrousse;1;LC89 3.5 V12 Lamborghini 650;1987;1991
+Lola;Mk4;Climax;1;1.5 V8 Climax FWMV 185;1962;1963
+Lola;T212;T210;1;Cosworth FVC 1.8 248;1970;1971
+Lola;T370;Embassy Hill;1;3.0 V8 DFV 470;1974;1975
+Lola;T70;T70;1;Chevrolet 5.0 V8 456;1965;1969
+Lola;T93/30 / T97/30;1993-1997;1;3.5 V12 Ferrari 720;1993;1997
+Lola;T93/30 / T97/30;1993-1997;1;T97/30 3.0 V8 Ford 600;1993;1997
+Lola;THL1 / THL2;Haas Lola;1;THL2 1.5 V6 Turbo Ford 850;1985;1986
+Lola;THL1 / THL2;Haas Lola;1;1.5 L4 Turbo Hart 750;1985;1986
+Lorraine-Dietrich;20 CV;310/311;1;4.1 L6 90;1931;1935
+Lorraine-Dietrich;Type 15 Sport;B3-6 Sport;1;3.4 L6 75;1924;1930
+Lorraine-Dietrich;Type A1-6;A1-6;1;3.4 L6 60;1919;1922
+Lorraine-Dietrich;Type A4;A4;1;2.3 L4 50;1923;1926
+Lorraine-Dietrich;Type B2-6;B2-6;1;3.4 L6 60;1919;1922
+Lorraine-Dietrich;Type B3-6;B3-6;1;3.4 L6 60;1922;1932
+Lorraine-Dietrich;Type D2-6;D2-6;1;6.1 L6 75;1919;1927
+Lotus;101 / 109;3,5 litres;1;3.5 V10 700;1989;1994
+Lotus;2-Eleven;2-Eleven;1;1.8 Compresseur 255;2007;2011
+Lotus;3-Eleven;3-Eleven;1;Race 3.5 V6 Compresseur 466;2016;2018
+Lotus;3-Eleven;3-Eleven;1;Road 3.5 V6 Compresseur 416;2016;2018
+Lotus;340R;340R;1;1.8 177;2000;2001
+Lotus;87 / 92;DFV 1981-1983;1;3.0 V8 DFV 500;1981;1983
+Lotus;93T / 95T;Renault turbo;1;1.5 V6 Turbo Renault 750;1983;1984
+Lotus;97T / 98T;Renault turbo;1;1.5 V6 Turbo Renault 850;1985;1986
+Lotus;99T / 100T;Honda turbo;1;1.5 V6 Turbo Honda 900;1987;1988
+Lotus;E20 / E23;Lotus F1 Team;1;2.4 V8 Renault 750;2012;2013
+Lotus;Eleven;Eleven;1;1.1 Climax 75;1956;1958
+Lotus;Elise;S1;1;1.8 120;1996;2001
+Lotus;Elise;S1;1;111S 1.8 145;1996;2001
+Lotus;Elite;Type 14;1;Climax 1.2 76;1957;1963
+Lotus;Elite;Type 14;1;SE Climax 1.2 84;1957;1963
+Lotus;Elite Type 14;Type 14;1;1.2 Climax 76;1957;1963
+Lotus;Seven;Series 1-4;1;1.1 Climax 75;1957;1973
+Lotus;Seven;Series 1-4;1;1.6 Kent 84;1957;1973
+Lotus;Seven;Series 1-4;1;Twin Cam SS 1.6 126;1957;1973
+Lotus;T127 / T128;Lotus Racing;1;2.4 V8 Renault 750;2010;2011
+Lotus;T127 / T128;Lotus Racing;1;2.4 V8 Cosworth 740;2010;2011
+Lotus Exige;Exige;S1;1;1.8 VHPD 177;2000;2001
+Lotus Exige;Exige;S2;1;Cup 260 1.8 Compresseur 260;2004;2011
+Lotus Exige;Exige;S2;1;S 240 1.8 Compresseur 243;2004;2011
+Lotus Exige;Exige;S2;1;S 1.8 Compresseur 221;2004;2011
+Lotus Exige;Exige;S2;1;1.8 192;2004;2011
+Lyons;LM2 Streamliner;;;Hypercar (prototype);2015;
+MG;Lola-MG EX257;EX257;1;2.0 Turbo 500;2001;2002
+MG;MG Metro;Metro;1;1.3 72;1982;1990
+MG;MG Metro;Metro;1;Turbo 1.3 93;1982;1990
+MG;MG XPower SV;SV;1;4.6 V8 320;2003;2005
+MG;MG XPower SV;SV;1;SV-R 5.0 V8 385;2003;2005
+MG;MG ZS BTCC;ZS;C;2.0 300;2001;2003
+MG;MG6 GT BTCC;MG6;C;2.0 Turbo 350;2012;2016
+MG;Maestro / Montego;LM10 / LM11;1;Montego Turbo 2.0 Turbo 150;1983;1991
+MG;Maestro / Montego;LM10 / LM11;1;2.0 115;1983;1991
+MG;Metro 6R4;6R4;1;3.0 V6 250;1985;1986
+MG;Metro 6R4 rallye;6R4;R;3.0 V6 410;1985;1987
+Mack;AC Bulldog;AC;1;7.0 75;1916;1938
+Mahindra;BE6 Formula E;BE 6;F;Électrique 79 kWh 286;2025;
+Mahindra;Bolero Classic;Bolero;1;Diesel 2.5 63;2000;2020
+March Engineering;701;701;1;3.0 V8 DFV 440;1970;1971
+March Engineering;711 / 731;DFV 1971-1973;1;3.0 V8 DFV 450;1971;1973
+March Engineering;712M;712M;1;1.6 BDA 220;1971;1972
+March Engineering;741 / 771;DFV 1974-1977;1;3.0 V8 DFV 470;1974;1977
+March Engineering;742 / 812;Formule 2 BMW;1;2.0 L4 BMW M12/7 300;1974;1982
+March Engineering;761;761;1;3.0 V8 DFV 465;1976;1977
+March Engineering;83G;83G;1;5.7 V8 650;1983;1985
+March Engineering;86C;86C;1;2.65 V8 Turbo DFX 720;1986;1987
+March Engineering;881 / CG911;Leyton House;1;CG891 3.5 V8 Judd EV 620;1988;1991
+March Engineering;881 / CG911;Leyton House;1;CG911 3.5 V10 Ilmor 680;1988;1991
+March Engineering;881 / CG911;Leyton House;1;3.5 V8 Judd 600;1988;1991
+Marcos;GT;1800;1;1600 Ford 1.6 88;1964;1972
+Marcos;GT;1800;1;3-Litre Volvo 3.0 130;1964;1972
+Marcos;GT;1800;1;1800 Volvo 1.8 115;1964;1972
+Marcos;GT;1800;1;1500 Ford 1.5 85;1964;1972
+Marcos;GT;1800;1;3-Litre Ford 3.0 V6 140;1964;1972
+Marcos;GT;Mantula;1;Mantula 3.9 V8 193;1983;1993
+Marcos;GT;Mantula;1;Mantula 3.5 V8 192;1983;1993
+Marcos;LM600;LM600;1;Chevrolet 5.7 V8 335;1997;2000
+Marmon;Model 34;34;1;5.6 L6 75;1916;1924
+Marmon;Roosevelt;Roosevelt;1;3.3 L8 73;1929;1930
+Marmon;Sixteen;Sixteen;1;8.0 V16 203;1931;1933
+Marquette;Series 30;30;1;3.5 L6 68;1929;1930
+Maserati;228;AM334;1;2.8 V6 Biturbo 250;1986;1991
+Maserati;3200 GT;M338;1;3.2 V8 Biturbo 370;1998;2002
+Maserati;3500 GT;3500 GT;1;3.5 I6 223;1957;1964
+Maserati;3500 GT;3500 GT;1;3500 GTi 3.5 I6 238;1957;1964
+Maserati;Biturbo;AM331;1;2.0 V6 Biturbo 180;1981;1994
+Maserati;Biturbo;AM331;1;2.5 V6 Biturbo 185;1981;1994
+Maserati;Biturbo;AM331;1;2.8 V6 Biturbo 225;1981;1994
+Maserati;GT2;MC20;C;3.0 V6 Biturbo 630;2023;
+Maserati;Ghibli I;AM115;1;4.7 V8 314;1967;1973
+Maserati;Ghibli I;AM115;1;SS 4.9 V8 340;1967;1973
+Maserati;Ghibli II;AM336;1;2.0 V6 Biturbo 306;1992;1997
+Maserati;Ghibli II;AM336;1;2.8 V6 Biturbo 284;1992;1997
+Maserati;Karif;AM337;1;2.8 V6 Biturbo 285;1988;1993
+Maserati;MC12 GT1;MC12;C;6.0 V12 600;2004;2010
+Maserati;Quattroporte I;AM107;1;4.7 V8 294;1963;1969
+Maserati;Quattroporte I;AM107;1;4.1 V8 264;1963;1969
+Maserati;Quattroporte IV;AM337;1;3.2 V8 Biturbo 336;1994;2001
+Maserati;Quattroporte IV;AM337;1;2.0 V6 Biturbo 287;1994;2001
+Maserati;Quattroporte IV;AM337;1;2.8 V6 Biturbo 284;1994;2001
+Maserati;Shamal;AM339;1;3.2 V8 Biturbo 326;1990;1996
+Maserati;Tipo 61 Birdcage;Tipo 61;1;2.9 L4 250;1959;1961
+Maserati;Tipo Folgore;Formule E;1;Électrique 476;2023;2025
+Matford;F82;F82;1;2.2 V8 60;1938;1939
+Matford;F92A;F92A;1;3.6 V8 90;1938;1940
+Matford;V8-48;V8-48;1;3.6 V8 90;1934;1936
+Matford;V8-62;V8-62;1;2.2 V8 60;1936;1937
+Mathis;333;333;1;0.7 Flat-twin 15;1946;1948
+Mathis;Emyquatre;Emy-4;1;1.2 28;1932;1934
+Mathis;SB;SB;1;1.1 18;1921;1923
+Matra;Matra Djet;Djet;1;VS 1.1 95;1965;1968
+Matra;Matra Djet;Djet;1;V 1.1 70;1965;1968
+Matra;Matra Murena;Murena;1;2.2 118;1980;1983
+Matra;Matra Murena;Murena;1;S 2.2 142;1980;1983
+Matra;Matra Murena;Murena;1;1.6 92;1980;1983
+Matra;Matra Rancho;Rancho;1;1.4 80;1977;1984
+Maxwell;Good Maxwell;Good Maxwell;1;3.0 34;1922;1925
+Mazda;323 4WD Groupe A;BF;R;1.6 Turbo 220;1987;1991
+Mazda;787B;767 / 787;1;2.6 Rotatif 4 rotors 700;1988;1991
+Mazda;Cosmo Sport;L10;1;10A Rotatif 110;1967;1972
+Mazda;Cosmo Sport;L10;1;10A Rotatif 128;1967;1972
+Mazda;MX-5 Cup;ND;C;2.0 181;2016;
+Mazda;Mazda 121;DB;1;1.3 73;1991;1996
+Mazda;Mazda 121;JASM;1;1.25 75;1996;2003
+Mazda;Premacy;CP;1;1.8 100;1999;2005
+Mazda;Premacy;CP;1;2.0 DiTD 90;1999;2005
+Mazda;RT24-P;DPi;1;2.0 Turbo 600;2017;2021
+Mazda;RX-7 Groupe B;SA;R;13B Rotatif 300;1984;1986
+Mazda;RX-7 IMSA;SA / FC;C;13B Rotatif 300;1979;1991
+Mazda;Xedos 6;CA;1;2.0 V6 144;1992;1999
+Mazda;Xedos 6;CA;1;1.6 107;1992;1999
+Mazda Speed;MX-5 Mazdaspeed;NB;1;1.8 Turbo 180;2004;2005
+Mazda Speed;Mazda6 MPS;GG;1;MPS 2.3 Turbo AWD 260;2005;2007
+Mazzanti;Evantra Millecavalli R;Millecavalli;R;7.4 V8 Biturbo 1121;2019;2023
+McLaren;720S GT3;720S;C;4.0 V8 Biturbo 550;2019;
+McLaren;Artura GT4;Artura;C;3.0 V6 Biturbo 500;2023;
+McLaren;F1 GTR;F1;C;6.1 V12 BMW 600;1995;1997
+McLaren;M14 / M19;DFV 1970-1973;1;3.0 V8 DFV 450;1970;1973
+McLaren;M16;M16;1;2.6 Offenhauser Turbo 800;1971;1979
+McLaren;M23;M23;1;3.0 V8 Cosworth DFV 470;1973;1977
+McLaren;M26;M26;1;3.0 V8 Cosworth DFV 480;1977;1979
+McLaren;M28 / M30;1979-1980;1;3.0 V8 DFV 490;1979;1980
+McLaren;M2B;M2B;1;3.0 V8 Ford 300;1966;1966
+McLaren;MCL38;V6 hybride;1;1.6 V6 Turbo Hybride 1000;2014;2025
+McLaren;MCL40;2026;1;1.6 V6 Turbo Hybride 1000;2026;
+McLaren;MP4-12C GT3;12C;C;3.8 V8 Biturbo 500;2011;2014
+McLaren;MP4-23;V8;1;2.4 V8 Mercedes 780;2006;2013
+McLaren;MP4/1;MP4/1;1;3.0 V8 Cosworth DFV 500;1981;1983
+McLaren;MP4/13;Mercedes V10;1;3.0 V10 Mercedes 850;1995;2005
+McLaren;MP4/2;TAG turbo;1;1.5 V6 Turbo TAG 850;1984;1987
+McLaren;MP4/4;Honda turbo;1;1.5 V6 Turbo Honda 650;1988;1988
+McLaren;MP4/5 / MP4/8;3,5 litres;1;3.5 V10 / V12 700;1989;1993
+McLaren;MP4/9;Peugeot V10;1;3.5 V10 Peugeot 760;1994;1994
+Mega;Club;Club;1;Diesel 0.5 7;1996;1999
+Melkus;RS 1000;RS 1000;1;1.0 70;1969;1979
+Mercedes-AMG;AMG GT3;C190 / C192;C;6.3 V8 550;2016;
+Mercedes-AMG;CLK GTR;C297;1;CLK GTR 612;1998;1999
+Mercedes-AMG;CLS 55;C219;1;CLS 55 476;2005;2006
+Mercedes-AMG;Hammer;W124;1;300 E 6.0 AMG 385;1986;1990
+Mercedes-AMG;Hammer;W124;1;300 E 5.6 AMG 360;1986;1990
+Mercedes-AMG;S 55;W220;2;S 55 500;2002;2005
+Mercedes-AMG;SLS AMG GT3;C197;C;6.3 V8 600;2011;2015
+Mercedes-Benz;130 H;W23;1;1.3 26;1934;1936
+Mercedes-Benz;150 H;W30;1;1.5 55;1935;1936
+Mercedes-Benz;170;W15;1;1.7 32;1931;1936
+Mercedes-Benz;170 H;W28;1;1.7 38;1936;1939
+Mercedes-Benz;190 E 2.5-16 Evolution DTM;W201;C;2.5 16V 373;1988;1993
+Mercedes-Benz;200;W21;1;2.0 40;1933;1936
+Mercedes-Benz;230;W143;1;2.2 55;1937;1941
+Mercedes-Benz;230;W153;1;2.2 55;1939;1943
+Mercedes-Benz;260 D;W138;1;2.6 D 45;1936;1940
+Mercedes-Benz;290;W18;1;2.9 68;1933;1937
+Mercedes-Benz;320;W142;1;3.4 80;1937;1942
+Mercedes-Benz;320;W142;1;3.2 78;1937;1942
+Mercedes-Benz;CLK-LM;CLK-LM;1;6.0 V8 600;1998;1998
+Mercedes-Benz;CLR;CLR;1;5.7 V8 600;1999;1999
+Mercedes-Benz;Classe A;W168;2;A 190 125;2001;2004
+Mercedes-Benz;Classe A;W168;2;A 210 Evolution 140;2001;2004
+Mercedes-Benz;Classe A;W168;2;A 160 102;2001;2004
+Mercedes-Benz;Classe A;W168;2;A 140 82;2001;2004
+Mercedes-Benz;Classe A;W168;2;A 170 CDI 95;2001;2004
+Mercedes-Benz;Classe A;W168;2;A 160 CDI 75;2001;2004
+Mercedes-Benz;Classe A;W169;1;A 150 95;2004;2008
+Mercedes-Benz;Classe A;W169;1;A 160 CDI 82;2004;2008
+Mercedes-Benz;Classe A;W169;1;A 170 116;2004;2008
+Mercedes-Benz;Classe A;W169;1;A 200 136;2004;2008
+Mercedes-Benz;Classe A;W169;1;A 200 Turbo 193;2004;2008
+Mercedes-Benz;Classe A;W169;1;A 180 CDI 109;2004;2008
+Mercedes-Benz;Classe A;W169;1;A 200 CDI 140;2004;2008
+Mercedes-Benz;Classe C DTM;W202-C205;C;4.0 V8 480;1994;2018
+Mercedes-Benz;Classe E;W123;2;280 E 185;1982;1986
+Mercedes-Benz;Classe E;W123;2;230 E 136;1982;1986
+Mercedes-Benz;Classe E;W123;2;200 109;1982;1986
+Mercedes-Benz;Classe E;W123;2;200 D 60;1982;1986
+Mercedes-Benz;Classe E;W123;2;240 D 72;1982;1986
+Mercedes-Benz;Classe E;W123;2;250 140;1982;1986
+Mercedes-Benz;Classe E;W123;2;300 TD Turbodiesel 125;1982;1986
+Mercedes-Benz;Classe E;W123;2;300 D 88;1982;1986
+Mercedes-Benz;Classe V;W638;1;V 230 143;1996;2003
+Mercedes-Benz;Classe V;W638;1;V 280 174;1996;2003
+Mercedes-Benz;Classe V;W638;1;V 230 TD 98;1996;2003
+Mercedes-Benz;Classe V;W638;1;V 200 CDI 102;1996;2003
+Mercedes-Benz;Classe V;W638;1;V 220 CDI 122;1996;2003
+Mercedes-Benz;EQ Silver Arrow;Formule E;1;Électrique 340;2019;2022
+Mercedes-Benz;GLA;MMA;1;GLA 350 4MATIC 354;2026;
+Mercedes-Benz;GLA;MMA;1;GLA 200 224;2026;
+Mercedes-Benz;GLA;MMA;1;GLA 250+ 272;2026;
+Mercedes-Benz;Mannheim;W10;1;3.7 75;1929;1934
+Mercedes-Benz;Sauber-Mercedes C9 / C11;C9 / C11;1;5.0 V8 Biturbo 720;1987;1991
+Mercedes-Benz;Stuttgart;W02;1;260 2.6 50;1926;1933
+Mercedes-Benz;Stuttgart;W02;1;200 2.0 38;1926;1933
+Mercedes-Benz;Viano;W639;1;Viano 3.5 258;2003;2010
+Mercedes-Benz;Viano;W639;1;Viano 2.2 CDI 150;2003;2010
+Mercedes-Benz;Viano;W639;1;Viano 3.2 218;2003;2010
+Mercedes-Benz;Viano;W639;1;Viano 3.0 CDI 204;2003;2010
+Mercedes-Benz;Viano;W639;1;Viano 2.0 CDI 109;2003;2010
+Mercedes-Benz;W04;V8;1;2.4 V8 750;2010;2013
+Mercedes-Benz;W11;V6 hybride;1;1.6 V6 Turbo Hybride 1000;2014;2025
+Mercedes-Benz;W17;2026;1;1.6 V6 Turbo Hybride 1000;2026;
+Mercer;Series 22;22;1;4.9 71;1915;1918
+Mercer;Series 6;6;1;4.9 L6 72;1923;1925
+Mercury;Lynx;Lynx;1;1.6 70;1981;1987
+Mercury;Lynx;Lynx;1;1.9 88;1981;1987
+Messerschmitt;Tg 500 Tiger;Tg 500;1;0.5 20;1958;1961
+Metropolitan;Metropolitan;Series I-II;1;1.2 43;1953;1956
+Metropolitan;Metropolitan;Series III-IV;1;1500 1.5 56;1956;1961
+Metropolitan;Metropolitan;Series III-IV;1;1500 1.5 53;1956;1961
+Mia Electric;Mia;Mia;1;Électrique 12 kWh 24;2011;2014
+Mia Electric;Mia;Mia;1;Électrique 8 kWh 24;2011;2014
+Mia Electric;Mia L;Mia;L;Électrique 12 kWh 24;2011;2014
+Microcar;Due;Due;1;Diesel 0.5 7;2010;2019
+Microcar;M.Go;M.Go;1;Diesel 0.5 7;2008;2014
+Microcar;MC1;MC;1;Diesel 0.5 7;2003;2009
+Microcar;Virgo;Virgo;1;Diesel 0.5 7;1995;2004
+Miesse;Camion;Camion;1;Diesel Gardner 8.4 L6 102;1920;1972
+Minardi;M01 / M02;Ford V10;1;3.0 V10 Ford / Fondmetal 750;1999;2000
+Minardi;M185 / M187;Motori Moderni;1;3.0 V8 DFV 500;1985;1987
+Minardi;M185 / M187;Motori Moderni;1;1.5 V6 Turbo Motori Moderni 750;1985;1987
+Minardi;M188 / M190;Cosworth 3,5 litres;1;3.5 V8 DFZ 590;1988;1990
+Minardi;M188 / M190;Cosworth 3,5 litres;1;3.5 V8 DFR 620;1988;1990
+Minardi;M191;Ferrari V12;1;3.5 V12 Ferrari 700;1991;1991
+Minardi;M191B / M192;Lamborghini V12;1;3.5 V12 Lamborghini 700;1992;1992
+Minardi;M193 / M198;Ford V8;1;3.5 V8 Ford HB 700;1993;1998
+Minardi;M193 / M198;Ford V8;1;3.0 V8 Ford ED 600;1993;1998
+Minardi;PS01 / PS05;Paul Stoddart;1;3.0 V10 European / Cosworth 780;2001;2005
+Minardi;PS01 / PS05;Paul Stoddart;1;3.0 V10 Cosworth 850;2001;2005
+Minardi;PS01 / PS05;Paul Stoddart;1;3.0 V10 Asiatech 800;2001;2005
+Minerva;M4;M4;1;2.0 Knight 45;1934;1937
+Mini;All4 Racing / JCW Rally;Dakar;R;3.0 D Biturbo 340;2011;2023
+Mini;Clubman;;;;;
+Mini;Clubman;;;One;;
+Mini;Clubman;;;John Cooper Works;;
+Mini;Clubman;;;S;;
+Mini;Convertible;;;;;
+Mini;Convertible;;;One;;
+Mini;Convertible;;;John Cooper Works;;
+Mini;Convertible;;;S;;
+Mini;Cooper;;;5 portes;;
+Mini;Cooper;;;SE;;
+Mini;Cooper;;;S 5 portes;;
+Mini;Cooper;;;S 3 portes;;
+Mini;Cooper;;;One 5 portes;;
+Mini;Cooper;;;3 portes;;
+Mini;Cooper;;;John Cooper Works 5 portes;;
+Mini;Cooper;;;John Cooper Works 3 portes;;
+Mini;Cooper;;;One 3 portes;;
+Mini;Cooper S rallye;Mk1;R;1.3 Cooper S 110;1963;1967
+Mini;Countryman;;;;;
+Mini;Countryman;;;One;;
+Mini;Countryman;;;John Cooper Works;;
+Mini;Countryman;;;S;;
+Mini;John Cooper Works WRC;R60;R;1.6 Turbo 300;2011;2012
+Mini;Paceman;;;;;
+Mini;Paceman;;;One;;
+Mini;Paceman;;;John Cooper Works;;
+Mini;Paceman;;;S;;
+Mitsubishi;500;A11;1;0.5 21;1960;1962
+Mitsubishi;Colt 800;A7;1;0.8 45;1965;1971
+Mitsubishi;Galant;A112;1;2.0 90;1976;1980
+Mitsubishi;Galant;A112;1;1.6 75;1976;1980
+Mitsubishi;Galant VR-4 Groupe A;E39A;R;2.0 Turbo 290;1988;1992
+Mitsubishi;Lancer;A170;1;2.0 Turbo 170;1979;1987
+Mitsubishi;Lancer;A170;1;1.6 85;1979;1987
+Mitsubishi;Lancer;A170;1;1.4 70;1979;1987
+Mitsubishi;Lancer;A70;1;1.2 55;1973;1979
+Mitsubishi;Lancer;A70;1;1.4 68;1973;1979
+Mitsubishi;Lancer;A70;1;GSR 1.6 100;1973;1979
+Mitsubishi;Lancer;C10;1;1.8 Turbo 135;1983;1988
+Mitsubishi;Lancer;C10;1;1.5 75;1983;1988
+Mitsubishi;Lancer;CB/CD;1;1.6 113;1992;1996
+Mitsubishi;Lancer;CB/CD;1;1.8 GLX 4x4 115;1992;1996
+Mitsubishi;Lancer;CB/CD;1;1.3 75;1992;1996
+Mitsubishi;Lancer 2000 Turbo;Groupe 4 / B;1;2.0 Turbo 280;1981;1983
+Mitsubishi;Lancer Evolution Groupe A;Evo I-VI;R;2.0 Turbo 300;1993;2001
+Mitsubishi;Lancer WRC;WRC;R;2.0 Turbo 300;2001;2005
+Mitsubishi;Pajero Dakar;Pajero;R;3.5 V6 280;1983;2007
+Mitsubishi;Racing Lancer;Dakar;R;3.0 V6 D 280;2009;2009
+Mitsubishi;Space Runner;N10;1;1.8 122;1991;1999
+Mitsubishi;Space Wagon;D00;1;1.8 TD 75;1983;1991
+Mitsubishi;Space Wagon;D00;1;1.8 90;1983;1991
+Mitsubishi;Space Wagon;D00;1;2.0 102;1983;1991
+Mitsubishi;Starion 4WD;Groupe B;1;2.1 Turbo 350;1984;1986
+Mitsubishi Evo;Lancer Evolution;I;1;2.0 Turbo 250;1992;1994
+Mitsubishi Evo;Lancer Evolution;II;1;2.0 Turbo 260;1994;1995
+Mitsubishi Evo;Lancer Evolution;III;1;2.0 Turbo 270;1995;1996
+Mitsubishi Evo;Lancer Evolution;IV;1;2.0 Turbo 280;1996;1998
+Mitsubishi Evo;Lancer Evolution;V;1;2.0 Turbo 280;1998;1999
+Mitsubishi Evo;Lancer Evolution;VI;1;2.0 Turbo 280;1999;2001
+Mitsubishi Evo;Lancer Evolution;VII;1;2.0 Turbo 280;2001;2003
+Moon;Aerotype Eight;Aerotype;1;4.4 L8 75;1928;1930
+Moon;Victory;Victory;1;3.9 L6 51;1918;1925
+Morgan;4/4;1600;1;1.6 96;1968;1982
+Morgan;4/4;1600;2;1.6 TC 98;1981;1993
+Morgan;4/4;1600;2;1.6 CVH 96;1981;1993
+Morgan;4/4;Series I;1;1.3 39;1936;1950
+Morgan;4/4;Series I;1;1.1 34;1936;1950
+Morgan;4/4;Series II-V;1;1.2 36;1955;1968
+Morgan;4/4;Series II-V;1;1.5 65;1955;1968
+Morgan;Plus 4;Plus 4;1;TR3/TR4 2.1 105;1950;1969
+Morgan;Plus 4;Plus 4;1;TR2 2.0 90;1950;1969
+Morgan;Plus 4;Plus 4;1;Vanguard 2.1 68;1950;1969
+Morgan;Plus 4;Plus 4 (1985);1;Rover M16 2.0 138;1985;2000
+Morgan;Plus 4;Plus 4 (1985);1;Fiat TC 2.0 122;1985;2000
+Morgan;Plus 4;Plus 4 (1985);1;Rover T16 2.0 134;1985;2000
+Morgan;Plus 4 Plus;Plus 4 Plus;1;TR4 2.1 105;1964;1967
+Morgan;Plus 8;Plus 8;1;3.5 V8 Injection 190;1968;2004
+Morgan;Plus 8;Plus 8;1;3.5 V8 155;1968;2004
+Morgan;Plus 8;Plus 8;1;3.5 V8 160;1968;2004
+Morgan;Plus 8;Plus 8;1;4.6 V8 220;1968;2004
+Morgan;Plus 8;Plus 8;1;3.9 V8 190;1968;2004
+Morris;Eight;Eight;1;0.9 24;1935;1948
+Morris;Isis;Isis;1;Series II 2.6 L6 92;1955;1958
+Morris;Isis;Isis;1;2.6 L6 87;1955;1958
+Morris;Oxford;Bullnose;14/28;1.8 28;1923;1926
+Morris;Oxford;MO;1;1.5 41;1948;1954
+Moskvitch;Moskvitch 2140;2140;1;1.5 75;1976;1988
+Moskvitch;Moskvitch 2141 Aleko;2141;1;1.7 85;1986;2001
+Moskvitch;Moskvitch 2141 Aleko;2141;1;1.5 72;1986;2001
+Moskvitch;Moskvitch 2141 Aleko;2141;1;2.0 145;1986;2001
+Moskvitch;Moskvitch 2142;2142;1;1.7 85;1998;2002
+Moskvitch;Moskvitch 2142;2142;1;2.0 145;1998;2002
+Moskvitch;Moskvitch 400/401;400;1;1.1 26;1946;1956
+Moskvitch;Moskvitch 400/401;400;1;1.1 23;1946;1956
+Moskvitch;Moskvitch 402/403;402;1;403 1.4 45;1956;1965
+Moskvitch;Moskvitch 402/403;402;1;1.2 35;1956;1965
+Moskvitch;Moskvitch 407;407;1;1.4 45;1958;1963
+Moskvitch;Moskvitch 408;408;1;1.4 50;1964;1976
+Moskvitch;Moskvitch 410;410;1;1.4 45;1957;1961
+Moskvitch;Moskvitch 410;410;1;1.2 35;1957;1961
+Moskvitch;Moskvitch 411;410;B;1.4 45;1958;1961
+Moskvitch;Moskvitch 412;412;1;1.5 75;1967;1976
+Moskvitch;Moskvitch 426;408;B;1.4 50;1966;1976
+Moskvitch;Moskvitch 5;5;1;1.5 Turbo 150;2024;
+Moskvitch;Moskvitch 8;8;1;1.5 Turbo 174;2024;
+Muntz;Jet;Jet;1;5.4 V8 162;1950;1954
+Muntz;Jet;Jet;1;5.5 V8 154;1950;1954
+Méan;Sonora;Sonora;1;1.3 Gordini 103;1966;1972
+Métallurgique;15/20 HP;15/20;1;2.6 35;1920;1927
+NAG;212;212;1;3.1 L6 60;1927;1929
+NAG;C4;C4;1;2.5 30;1920;1924
+NAG;D4;D4;1;2.6 35;1925;1927
+NEVS;9-3 EV;9-3;1;Électrique 177;2017;2019
+NIO;ES8;ES8;1;Électrique 100 kWh 544;2021;2022
+NSU;Prinz 1000;Prinz 1000;1;1.0 43;1964;1972
+NSU;Ro 80;Ro 80;1;Wankel 1.0 115;1967;1977
+NSU;TT;TT;1;TT 1.1 55;1965;1972
+NSU;TT;TT;1;TT 1.2 65;1965;1972
+NSU;TT;TT;1;TTS 1.0 70;1965;1972
+NSU;Typ 110;1200;1;1200 1.2 55;1967;1973
+NSU;Wankel Spider;Spider;1;Wankel 0.5 50;1964;1967
+Nagant;Nagant 10/12 HP;10/12;1;1.5 22;1920;1928
+Nash;600;600;1;2.8 L6 76;1941;1949
+Nash;600;600;1;2.8 L6 83;1941;1949
+Nash;Advanced Six;Advanced Six;1;4.1 L6 71;1925;1930
+Nash;Airflyte;Airflyte;1;3.8 L6 114;1949;1951
+Nash;Airflyte;Airflyte;1;3.0 L6 83;1949;1951
+Nash;Ambassador;1932;1;4.9 L8 101;1932;1949
+Nash;Ambassador;1932;1;3.8 L6 114;1932;1949
+Nash;Model 681;681;1;4.3 L6 56;1918;1921
+Nash;Rambler;1950;1;2.8 L6 83;1950;1955
+Nash;Rambler;1950;1;3.2 L6 91;1950;1955
+Nash-Healey;Le Mans Coupé;Roadster;C;4.1 L6 142;1953;1954
+Nash-Healey;Roadster;Roadster;1;3.8 L6 127;1951;1954
+Nash-Healey;Roadster;Roadster;1;4.1 L6 142;1951;1954
+National;Highway Six;Highway Six;1;5.4 L6 56;1915;1918
+National;Sextet;Sextet;1;4.9 L6 61;1920;1924
+Nissan;240RS;BS110;1;2.3 240;1983;1985
+Nissan;240Z rallye;S30;R;2.4 L6 210;1970;1973
+Nissan;Almera;N15;1;2.0 D 75;1995;2000
+Nissan;Almera;N15;1;1.4 87;1995;2000
+Nissan;Almera;N15;1;1.6 100;1995;2000
+Nissan;Almera;N15;1;2.0 GTi 143;1995;2000
+Nissan;Bluebird;T12;1;1.8 Turbo 135;1985;1990
+Nissan;Figaro;FK10;1;1.0 Turbo 76;1991;1992
+Nissan;Formule E;e.dams;1;Électrique 476;2018;
+Nissan;GT-R GT500;R35;C;2.0 Turbo 650;2008;
+Nissan;GT-R LM Nismo;LMP1;1;3.0 V6 Biturbo Hybride 1250;2015;2015
+Nissan;GT-R Nismo GT3;R35;R;3.8 V6 Biturbo 550;2012;
+Nissan;Laurel;C31;1;2.8 D L6 70;1980;1984
+Nissan;Laurel;C31;1;2.4 L6 115;1980;1984
+Nissan;Laurel;C32;1;2.4 L6 120;1984;1989
+Nissan;Laurel;C32;1;2.8 D L6 82;1984;1989
+Nissan;Patrol;160;1;2.8 L6 120;1980;1989
+Nissan;Patrol;160;1;3.3 D L6 95;1980;1989
+Nissan;Patrol;160;1;3.3 TD L6 110;1980;1989
+Nissan;Patrol;Y60;1;4.2 D 115;1987;1997
+Nissan;Patrol;Y60;1;2.8 TD 115;1987;1997
+Nissan;R390 GT1;R390;1;3.5 V8 Biturbo 650;1997;1998
+Nissan;R90CK;Groupe C;1;3.5 V8 Biturbo 800;1989;1992
+Nissan;Skyline;R30;1;RS 2.0 150;1981;1985
+Nissan;Skyline;R30;1;RS Turbo 2.0 Turbo 190;1981;1985
+Nissan;Skyline;R32;1;GT-R 2.6 L6 Biturbo 280;1989;1994
+Nissan;Skyline;R32;1;GTS-t 2.0 L6 Turbo 215;1989;1994
+Nissan;Skyline;R33;1;GT-R 2.6 L6 Biturbo 280;1993;1998
+Nissan;Skyline;R33;1;GTS25t 2.5 L6 Turbo 250;1993;1998
+Nissan;Skyline;R34;1;GT-t 2.5 L6 Turbo 280;1998;2002
+Nissan;Skyline;R34;1;GT-R 2.6 L6 Biturbo 280;1998;2002
+Nissan;Skyline GT-R Groupe A;R32;C;2.6 L6 Biturbo 600;1990;1993
+Nissan;Skyline GT-R JGTC;R33 / R34;C;2.6 L6 Biturbo 500;1993;2003
+Nissan;Sunny / Almera Kit Car;N14 / N15;1;Kit Car 2.0 16V 260;1994;1999
+Nissan Nismo;Ariya Nismo;FE0;1;Ariya Nismo 435;2024;
+Nissan Nismo;Juke Nismo;F15;1;Juke Nismo 200;2013;2014
+Nissan Nismo;Juke Nismo;F15;2;Juke Nismo RS 218;2014;2018
+Noble;M12;GTO;1;GTO 2.5 V6 Biturbo 310;2000;2002
+OSCA;1600 GT;1600;1;1.6 L4 105;1960;1963
+Oakland;Eight;Eight;1;4.1 V8 86;1930;1931
+Oakland;Model 34;34;1;2.9 L6 41;1916;1917
+Oakland;Six;Six;1;3.0 L6 61;1924;1929
+Oakland;Six;Six;1;3.0 L6 45;1924;1929
+Oldsmobile;442;G-body;1;5.0 V8 172;1985;1987
+Oldsmobile;98;C-body (1991);1;3.8 V6 208;1991;1996
+Oldsmobile;98;C-body (1991);1;3.8 V6 Supercharged 228;1991;1996
+Oldsmobile;98;C-body (1991);1;3.8 V6 172;1991;1996
+Oldsmobile;Aurora GTS-1;IMSA;1;4.0 V8 600;1995;1997
+Oldsmobile;Custom Cruiser;B-body 1991;1;5.7 V8 182;1991;1992
+Oldsmobile;Eight;1932;1;4.2 L8 112;1932;1940
+Oldsmobile;Eight;1932;1;4.2 L8 89;1932;1940
+Oldsmobile;Light Eight;Model 45;1;4.0 V8 41;1916;1923
+Oldsmobile;Model 30;1923;1;2.8 L6 41;1923;1927
+Oldsmobile;Rocket 88 NASCAR;88;C;5.0 V8 Rocket 160;1949;1952
+Oldsmobile;Six;1928;1;3.2 L6 56;1928;1940
+Oldsmobile;Six;1928;1;3.8 L6 96;1928;1940
+Oldsmobile;Six;1928;1;3.5 L6 75;1928;1940
+Opel;1.2 Liter;1.2 Liter;1;1.2 23;1931;1935
+Opel;Adam R2;Adam;1;1.6 16V 185;2013;2018
+Opel;Admiral;1937;1;3.6 75;1937;1939
+Opel;Admiral;Admiral A;1;5.4 V8 230;1964;1968
+Opel;Admiral;Admiral A;1;4.6 V8 190;1964;1968
+Opel;Admiral;Admiral A;1;2.6 100;1964;1968
+Opel;Ascona;Ascona C;1;1.8 E 115;1981;1988
+Opel;Ascona;Ascona C;1;1.6 D 54;1981;1988
+Opel;Ascona;Ascona C;1;2.0 115;1981;1988
+Opel;Ascona;Ascona C;1;1.3 75;1981;1988
+Opel;Ascona;Ascona C;1;1.6 75;1981;1988
+Opel;Ascona 400;Ascona B;R;2.4 16V 230;1979;1982
+Opel;Astra Kit Car;Astra F;1;Kit Car 2.0 16V 260;1995;1998
+Opel;Astra V8 Coupé DTM;DTM 2000;1;4.0 V8 460;2000;2005
+Opel;Calibra V6 4x4 ITC;Calibra;C;2.5 V6 500;1994;1996
+Opel;Corsa;Corsa A;1;1.0 45;1982;1993
+Opel;Corsa;Corsa A;1;1.2 55;1982;1993
+Opel;Corsa;Corsa A;1;1.5 TD 67;1982;1993
+Opel;Corsa;Corsa A;1;1.3 70;1982;1993
+Opel;Corsa;Corsa A;1;GSi 1.6 100;1982;1993
+Opel;Corsa;Corsa A;1;1.4 60;1982;1993
+Opel;Corsa Rally4;Corsa F;R;1.2 Turbo 212;2020;
+Opel;Corsa S1600;Corsa C;1;1.6 16V 215;2001;2004
+Opel;Corsa e-Rally;Corsa F;E;Électrique 136;2021;
+Opel;Diplomat;Diplomat A;1;5.4 V8 230;1964;1967
+Opel;Diplomat;Diplomat A;1;4.6 V8 190;1964;1967
+Opel;Frontera;Frontera A;1;2.4 125;1991;1998
+Opel;Frontera;Frontera A;1;2.8 TD 113;1991;1998
+Opel;Frontera;Frontera A;1;2.3 TD 100;1991;1998
+Opel;Frontera;Frontera A;1;2.0 115;1991;1998
+Opel;Kadett;Kadett (1936);1;1.1 23;1936;1940
+Opel;Kadett;Kadett A;1;1.0 S 48;1962;1965
+Opel;Kadett;Kadett A;1;1.0 40;1962;1965
+Opel;Kadett;Kadett D;1;GTE 1.8 115;1979;1984
+Opel;Kadett;Kadett D;1;1.6 D 54;1979;1984
+Opel;Kadett;Kadett D;1;1.2 53;1979;1984
+Opel;Kadett;Kadett D;1;1.3 75;1979;1984
+Opel;Kadett;Kadett E;1;1.2 55;1984;1991
+Opel;Kadett;Kadett E;1;1.7 D 57;1984;1991
+Opel;Kadett;Kadett E;1;1.3 75;1984;1991
+Opel;Kadett;Kadett E;1;GSi 16V 2.0 150;1984;1991
+Opel;Kadett;Kadett E;1;1.6 75;1984;1991
+Opel;Kadett;Kadett E;1;GSi 2.0 115;1984;1991
+Opel;Kadett GSi Groupe A;Kadett E;1;2.0 16V 230;1987;1991
+Opel;Kapitän;Kapitän;1;2.6 90;1938;1970
+Opel;Kapitän;Kapitän;1;2.5 55;1938;1970
+Opel;Manta 400;Manta B;R;2.4 16V 275;1983;1986
+Opel;Monza;Monza;1;2.5 136;1978;1986
+Opel;Monza;Monza;1;3.0 E 180;1978;1986
+Opel;Olympia;Olympia;1;1.3 24;1935;1953
+Opel;Olympia;Olympia;1;1.5 37;1935;1953
+Opel;Omega;Omega A;1;2.0 115;1986;1993
+Opel;Omega;Omega A;1;2.3 TD 100;1986;1993
+Opel;Omega;Omega A;1;3000 3.0 177;1986;1993
+Opel;Omega;Omega A;1;3000 24V 3.0 204;1986;1993
+Opel;Omega;Omega A;1;2.4 125;1986;1993
+Opel;Omega;Omega A;1;1.8 90;1986;1993
+Opel;Rekord;Rekord A-B;1;1.7 60;1963;1966
+Opel;Rekord;Rekord A-B;1;1.5 55;1963;1966
+Opel;Rekord;Rekord E;1;2.3 TD 86;1977;1986
+Opel;Rekord;Rekord E;1;2.3 D 65;1977;1986
+Opel;Rekord;Rekord E;1;2.0 E 110;1977;1986
+Opel;Rekord;Rekord E;1;1.8 90;1977;1986
+Opel;Rekord;Rekord E;1;2.0 100;1977;1986
+Opel;Senator;Senator A;1;2.5 136;1978;1987
+Opel;Senator;Senator A;1;2.8 140;1978;1987
+Opel;Senator;Senator A;1;3.0 E 180;1978;1987
+Opel;Senator;Senator B;1;3.0 177;1987;1993
+Opel;Senator;Senator B;1;3.0 24V 204;1987;1993
+Opel;Senator;Senator B;1;2.6 150;1987;1993
+Opel;Super 6;Super 6;1;2.5 55;1937;1938
+Opel;Vectra;Vectra A;1;1.8 90;1988;1995
+Opel;Vectra;Vectra A;1;2.0 115;1988;1995
+Opel;Vectra;Vectra A;1;2.5 V6 170;1988;1995
+Opel;Vectra;Vectra A;1;1.7 TD 82;1988;1995
+Opel;Vectra;Vectra A;1;1.6 75;1988;1995
+Opel;Vectra;Vectra A;1;Turbo 4x4 2.0 204;1988;1995
+Opel;Vectra;Vectra A;1;2000 16V 2.0 150;1988;1995
+Opel OPC;Zafira OPC;Zafira B OPC;1;2.0 Turbo 240;2005;2010
+Osella;FA1;FA1;1;3.0 V8 DFV 480;1980;1982
+Osella;FA1F;FA1F;1;1.5 V8 Turbo 650;1984;1985
+Osella;PA20 S;PA20;1;2.0 BMW 300;1993;2002
+Osella;PA30;PA30;1;3.0 V8 Zytek 520;2010;
+Overland;Model 4;;;Torpedo;1919;1922
+Overland;Model 83;;;Torpedo;1915;1916
+Overland;Model 90;;;Torpedo;1917;1920
+Overland;Model 91;;;Berline;1923;1926
+Owen Magnetic;Model 60;60;1;Hybride 6.0 L6 61;1917;1922
+Owen Magnetic;Model O;O;1;Hybride 6.0 L6 47;1915;1916
+Packard;Eight;Eight;1;Super 6.3 L8 107;1929;1936
+Packard;Eight;Eight;1;Super 6.3 L8 122;1929;1936
+Packard;Eight;Eight;1;Standard 5.2 L8 122;1929;1936
+Packard;Eight;Eight;1;Standard 5.2 L8 112;1929;1936
+Packard;Eight;Eight;1;Standard 5.2 L8 91;1929;1936
+Packard;Eight;Eight;1;Super 6.3 L8 132;1929;1936
+Packard;Hawk;Hawk;1;4.7 V8 Supercharged 279;1958;1958
+Packard;Single Eight;Single Eight;1;5.9 L8 86;1924;1926
+Packard;Twin Six;Twin Six;1;7.0 V12 89;1916;1923
+Pagani;Zonda R;Zonda;R;Revolución 6.0 V12 800;2009;2013
+Pagani;Zonda R;Zonda;R;6.0 V12 750;2009;2013
+Paige;Daytona;Daytona;1;5.4 L6 71;1921;1922
+Paige;Six-66;6-66;1;5.4 L6 71;1922;1926
+Panhard;10 CV;X47;1;1.5 Knight 25;1922;1930
+Panhard;24 BT;24;B;0.85 Flat-twin 50;1964;1967
+Panhard;24 BT;24;B;Tigre 0.85 Flat-twin 60;1964;1967
+Panhard;24 CT;24;1;0.85 Flat-twin 50;1963;1967
+Panhard;24 CT;24;1;Tigre 0.85 Flat-twin 60;1963;1967
+Panhard;6 CS;6 CS;1;2.3 L6 Knight 50;1927;1934
+Panhard;6 CS;6 CS Spécial;X69;2.5 L6 Knight 75;1930;1933
+Panhard;6 DS;6 DS;1;2.5 L6 Knight 70;1930;1937
+Panhard;CD;CD;1;0.85 Flat-twin 50;1963;1965
+Panhard;CD;CD;1;Rallye 0.85 Flat-twin 60;1963;1965
+Panhard;CD Le Mans;CD;C;0.7 Flat-twin 64;1962;1962
+Panhard;Dyna Junior;Dyna Junior;1;0.75 Flat-twin 33;1952;1956
+Panhard;Dyna Junior;Dyna Junior;1;0.85 Flat-twin 42;1952;1956
+Panhard;Dyna X;Dyna X;1;0.6 Flat-twin 24;1947;1953
+Panhard;Dyna X;Dyna X;1;0.75 Flat-twin 32;1947;1953
+Panhard;Dyna X;Dyna X;1;0.85 Flat-twin 40;1947;1953
+Panhard;Dyna Z;Dyna Z;1;0.85 Flat-twin 42;1953;1959
+Panhard;Dyna Z;Dyna Z;1;Sprint 0.85 Flat-twin 50;1953;1959
+Panhard;Dynamic;Dynamic;1;2.7 L6 Knight 75;1936;1940
+Panhard;LM64;LM64;1;0.85 Flat-twin Compresseur 75;1964;1964
+Panhard;PL 17;PL 17;1;0.85 Flat-twin 42;1959;1965
+Panhard;PL 17;PL 17;1;Tigre 0.85 Flat-twin 60;1959;1965
+Panhard;Panoramique;Panoramique;1;2.3 L6 Knight 60;1934;1937
+Panoz;Esperante;Esperante;1;4.6 V8 DOHC 309;2000;2007
+Panoz;Esperante;Esperante;1;GTLM 4.6 V8 Compresseur 426;2000;2007
+Panoz;Roadster;Roadster;1;5.0 V8 228;1989;1999
+Panoz;Roadster;Roadster;1;AIV 4.6 V8 DOHC 309;1989;1999
+Peerless;Master Eight;Master Eight;1;5.4 V8 91;1925;1931
+Peugeot;104;104;1;1.1 57;1972;1988
+Peugeot;104;104;1;954 46;1972;1988
+Peugeot;104;104;1;1.1 50;1972;1988
+Peugeot;104;104;1;1.4 ZS 80;1972;1988
+Peugeot;106;S1;1;1.0 45;1991;1996
+Peugeot;106;S1;1;1.1 60;1991;1996
+Peugeot;106;S1;1;1.4 75;1991;1996
+Peugeot;106;S1;1;1.5 D 57;1991;1996
+Peugeot;106;S1;1;XSi 1.4 100;1991;1996
+Peugeot;106;S1;1;Rallye 1.3 100;1991;1996
+Peugeot;201;201;1;1.1 23;1929;1931
+Peugeot;201;201;2;1.3 28;1932;1937
+Peugeot;201;201;2;1.1 23;1932;1937
+Peugeot;202;202;1;1.1 30;1938;1942
+Peugeot;202;202;2;1.1 30;1945;1949
+Peugeot;203;203;1;1.3 42;1948;1954
+Peugeot;205;205;1;1.0 45;1983;1998
+Peugeot;205;205;1;1.8 TD 78;1983;1998
+Peugeot;205;205;1;1.1 55;1983;1998
+Peugeot;205;205;1;1.4 75;1983;1998
+Peugeot;205;205;1;1.8 D 60;1983;1998
+Peugeot;208;;;Active;;
+Peugeot;301;301;1;1.5 35;1932;1936
+Peugeot;302;302;1;1.8 43;1936;1938
+Peugeot;304;304;1;1.3 65;1969;1980
+Peugeot;304;304;1;1.3 S 75;1969;1980
+Peugeot;305;581;1;1.3 65;1977;1982
+Peugeot;305;581;1;1.5 D 49;1977;1982
+Peugeot;305;581;1;1.5 85;1977;1982
+Peugeot;305;581;1;1.5 74;1977;1982
+Peugeot;305;581;2;1.9 D 65;1982;1989
+Peugeot;305;581;2;1.9 105;1982;1989
+Peugeot;305;581;2;1.6 94;1982;1989
+Peugeot;305;581;2;1.5 74;1982;1989
+Peugeot;306;N3;1;1.1 60;1993;1997
+Peugeot;306;N3;1;2.0 123;1993;1997
+Peugeot;306;N3;1;1.6 89;1993;1997
+Peugeot;306;N3;1;S16 2.0 16v 155;1993;1997
+Peugeot;306;N3;1;1.4 75;1993;1997
+Peugeot;306;N3;1;1.8 101;1993;1997
+Peugeot;306;N3;1;S16 2.0 16v 150;1993;1997
+Peugeot;306;N3;1;1.9 D 68;1993;1997
+Peugeot;306;N3;1;1.9 TD 90;1993;1997
+Peugeot;309;10C;1;1.9 D 65;1985;1989
+Peugeot;309;10C;1;1.6 92;1985;1989
+Peugeot;309;10C;1;1.1 55;1985;1989
+Peugeot;309;10C;1;1.6 80;1985;1989
+Peugeot;309;10C;1;1.8 D 60;1985;1989
+Peugeot;309;10C;1;1.3 64;1985;1989
+Peugeot;309;10C;1;GTI 1.9 130;1985;1989
+Peugeot;309;10C;2;1.9 D 65;1989;1993
+Peugeot;309;10C;2;1.1 60;1989;1993
+Peugeot;309;10C;2;GTI 16 1.9 160;1989;1993
+Peugeot;309;10C;2;1.8 TD 90;1989;1993
+Peugeot;309;10C;2;1.4 75;1989;1993
+Peugeot;309;10C;2;1.9 122;1989;1993
+Peugeot;309;10C;2;1.6 88;1989;1993
+Peugeot;309;10C;2;GTI 1.9 130;1989;1993
+Peugeot;401;401;1;1.7 44;1934;1935
+Peugeot;402;402;1;2.0 55;1935;1942
+Peugeot;402;402;1;Légère 2.1 60;1935;1942
+Peugeot;405;15B;2;2.0 16v 155;1992;1997
+Peugeot;405;15B;2;1.8 103;1992;1997
+Peugeot;405;15B;2;2.0 123;1992;1997
+Peugeot;405;15B;2;1.9 D 70;1992;1997
+Peugeot;405;15B;2;1.6 90;1992;1997
+Peugeot;405;15B;2;T16 2.0 Turbo 200;1992;1997
+Peugeot;405;15B;2;1.9 TD 90;1992;1997
+Peugeot;5 CV;172;1;0.72 L4 11;1924;1929
+Peugeot;504 Coupé / Cabriolet;504;C;V6 2.7 136;1969;1983
+Peugeot;504 Coupé / Cabriolet;504;C;Injection 2.0 106;1969;1983
+Peugeot;505;551A;1;2.0 110;1979;1992
+Peugeot;505;551A;1;2.5 TD 110;1979;1992
+Peugeot;505;551A;1;Turbo Injection 2.2 200;1979;1992
+Peugeot;505;551A;1;2.0 96;1979;1992
+Peugeot;505;551A;1;Turbo Injection 2.2 160;1979;1992
+Peugeot;505;551A;1;2.5 D 76;1979;1992
+Peugeot;505;551A;1;GTi 2.2 130;1979;1992
+Peugeot;508;;;Allure;;
+Peugeot;601;601;1;2.1 L6 60;1934;1935
+Peugeot;604;604;1;V6 2.7 136;1975;1985
+Peugeot;604;604;1;V6 2.7 144;1975;1985
+Peugeot;604;604;1;2.5 TD 95;1975;1985
+Peugeot;604;604;1;2.3 TD 80;1975;1985
+Peugeot;605;Z6;1;2.5 TD 129;1989;1994
+Peugeot;605;Z6;1;2.1 TD 110;1989;1994
+Peugeot;605;Z6;1;2.0 122;1989;1994
+Peugeot;605;Z6;1;3.0 V6 170;1989;1994
+Peugeot;605;Z6;1;3.0 V6 24v 200;1989;1994
+Peugeot;605;Z6;1;2.0 Turbo 147;1989;1994
+Peugeot;605;Z6;2;2.5 TD 129;1994;1999
+Peugeot;605;Z6;2;2.1 TD 110;1994;1999
+Peugeot;605;Z6;2;3.0 V6 190;1994;1999
+Peugeot;605;Z6;2;2.0 16v 135;1994;1999
+Peugeot;605;Z6;2;2.0 Turbo 147;1994;1999
+Peugeot;Quadrilette;161;1;0.67 L4 10;1920;1924
+Peugeot;Type 177;177;1;1.5 L4 26;1925;1929
+Peugeot;Type 183;183;1;2.0 L6 35;1928;1931
+Peugeot;Type 190;190;1;0.72 L4 14;1928;1931
+Peugeot Sport;106 Maxi;106;1;Kit Car 1.6 16V 200;1996;1999
+Peugeot Sport;2008 DKR;2008 DKR;1;DKR 3.0 V6 Biturbo Diesel 340;2015;2016
+Peugeot Sport;205 GTI Groupe A;205;1;1.9 175;1986;1991
+Peugeot Sport;205 Turbo 16;205 T16;1;Série 200 1.8 Turbo 200;1984;1986
+Peugeot Sport;205 Turbo 16;205 T16;1;Groupe B E1 1.8 Turbo 350;1984;1986
+Peugeot Sport;205 Turbo 16;205 T16;1;Groupe B E2 1.8 Turbo 450;1984;1986
+Peugeot Sport;206 S1600;206;2;S1600 1.6 16V 215;2003;2004
+Peugeot Sport;206 WRC;206;1;WRC 2.0 Turbo 300;1999;2003
+Peugeot Sport;207 S2000;A7;1;S2000 2.0 280;2007;2011
+Peugeot Sport;208 R2;A9;1;R2 1.6 185;2013;2019
+Peugeot Sport;208 Rally4;P21;1;Rally4 1.2 Turbo 212;2019;
+Peugeot Sport;208 T16;A9;2;R5 1.6 Turbo 280;2014;2020
+Peugeot Sport;208 T16 Pikes Peak;A9;PP;Pikes Peak 3.2 V6 Biturbo 875;2013;2013
+Peugeot Sport;3008 DKR;3008 DKR;1;DKR 3.0 V6 Biturbo Diesel 350;2017;2018
+Peugeot Sport;306 Maxi;306;1;Kit Car 2.0 16V 285;1996;1998
+Peugeot Sport;307 WRC;307;1;WRC 2.0 Turbo 300;2004;2005
+Peugeot Sport;308 TCR;308;1;TCR 1.6 Turbo 350;2018;2021
+Peugeot Sport;405 T16;405 T16 GR;1;Grand Raid 1.9 Turbo 360;1988;1990
+Peugeot Sport;406 Supertourisme;406;C;2.0 300;1996;2000
+Peugeot Sport;504 Coupé V6 rallye;504;R;2.7 V6 240;1975;1978
+Peugeot Sport;905;905;1;3.5 V10 650;1990;1993
+Peugeot Sport;908;908 (2011);1;HDi FAP 3.7 V8 Diesel 550;2011;2011
+Peugeot Sport;908;908 HDi FAP;1;HDi FAP 5.5 V12 Diesel 700;2007;2010
+Peugeot Sport;9X8;9X8;1;Hybride 2.6 V6 Biturbo 680;2022;
+Pierce-Arrow;Eight;Eight;1;6.0 L8 127;1929;1938
+Pierce-Arrow;Series 80;80;1;4.7 L6 71;1925;1928
+Pierce-Arrow;Silver Arrow;Silver Arrow;1;7.6 V12 177;1933;1933
+Pierce-Arrow;Twelve;Twelve;1;7.6 V12 177;1932;1938
+Pierce-Arrow;Twelve;Twelve;1;7.6 V12 152;1932;1938
+Pipe;Type 15;Camion;1;4.5 40;1920;1932
+Plymouth;AAR 'Cuda Trans-Am;E-body;C;5.0 V8 440;1970;1970
+Plymouth;Belvedere;1951;1;3.8 L6 98;1951;1954
+Plymouth;NASCAR Petty;B-body;C;7.0 Hemi 600;1964;1972
+Polski Fiat;125p;125p;1;1.5 70;1967;1991
+Polski Fiat;125p;125p;1;1.3 60;1967;1991
+Polski Fiat;126p;126p;1;0.6 23;1973;2000
+Polski Fiat;126p;126p;1;650 0.65 24;1973;2000
+Pontiac;Big Six;1930;1;3.3 L6 61;1930;1932
+Pontiac;Economy Eight;1933;1;3.7 L8 78;1933;1934
+Pontiac;Firebird Trans-Am;F-body;C;5.0 V8 460;1969;1990
+Pontiac;Trans Am;F-body 1982;1;GTA 5.7 V8 TPI 238;1985;1992
+Pontiac;Trans Am;F-body 1982;1;Turbo Trans Am 3.8 V6 Turbo 254;1985;1992
+Pontiac;Trans Am;F-body 1982;1;5.0 V8 TPI 218;1985;1992
+Porsche;356 Roadster;356/1;1;356/1 1.1 35;1948;1948
+Porsche;718 Boxster;982;1;718 Spyder RS Weissach 500;2016;2025
+Porsche;718 Boxster;982;1;718 Spyder RS 500;2016;2025
+Porsche;718 Cayman;982c;1;718 Cayman GT4 RS 500;2016;2025
+Porsche;718 Cayman;982c;1;718 Cayman GT4 RS Weissach 500;2016;2025
+Porsche;718 Cayman GT4 Clubsport;GT4;1;3.8 385;2016;2018
+Porsche;718 Cayman GT4 Clubsport;GT4;1;3.8 425;2016;2018
+Porsche;911;992;1;Carrera 4 GTS 480;2019;2024
+Porsche;911;992;1;S/T 525;2019;2024
+Porsche;911;992;1;Turbo S 650;2019;2024
+Porsche;911;992;1;Turbo 50 Years 650;2019;2024
+Porsche;911;992;1;Carrera S 450;2019;2024
+Porsche;911;992;1;Targa 4S 450;2019;2024
+Porsche;911;992;1;Carrera GTS 480;2019;2024
+Porsche;911;992;1;GT3 510;2019;2024
+Porsche;911;992;1;Carrera 4 385;2019;2024
+Porsche;911;992;1;Sport Classic 550;2019;2024
+Porsche;911;992;1;Targa 4S Heritage Design Edition 450;2019;2024
+Porsche;911;992;1;Targa 4 GTS 480;2019;2024
+Porsche;911;992;1;GT3 Touring 510;2019;2024
+Porsche;911;992;1;Targa 4 GTS Edition 50 Years Porsche Design 480;2019;2024
+Porsche;911;992;1;Carrera T 385;2019;2024
+Porsche;911;992;1;Carrera 4S 450;2019;2024
+Porsche;911;992;1;Carrera 385;2019;2024
+Porsche;911;992;1;Turbo 580;2019;2024
+Porsche;911;992;1;Dakar 480;2019;2024
+Porsche;911;992;1;Targa 4 385;2019;2024
+Porsche;911;992;2;Carrera 4S 480;2024;
+Porsche;911;992;2;Carrera T 394;2024;
+Porsche;911;992;2;GT3 Touring 510;2024;
+Porsche;911;992;2;GT3 510;2024;
+Porsche;911;992;2;Carrera S 480;2024;
+Porsche;911;992;2;Carrera 4 394;2024;
+Porsche;911;992;2;Carrera 394;2024;
+Porsche;911;992;2;Targa 4 394;2024;
+Porsche;911;992;2;GT3 S/C 510;2024;
+Porsche;911;996;1;Turbo 420;1997;2001
+Porsche;911;996;1;GT2 462;1997;2001
+Porsche;911;996;2;Turbo 420;2001;2005
+Porsche;911;996;2;Turbo S 450;2001;2005
+Porsche;911;996;2;GT2 483;2001;2005
+Porsche;911 GT1;993 GT1;1;Course 3.2 Flat-6 Biturbo 600;1996;1998
+Porsche;911 GT1;993 GT1;1;Strassenversion 3.2 Flat-6 Biturbo 544;1996;1998
+Porsche;911 GT3 Cup;Cup;1;3.6 360;1998;2020
+Porsche;911 GT3 Cup;Cup;1;4.0 485;1998;2020
+Porsche;911 GT3 Cup;Cup;1;4.0 510;1998;2020
+Porsche;911 GT3 Cup;Cup;1;3.8 450;1998;2020
+Porsche;911 GT3 R;GT3 R;1;4.0 500;2010;2022
+Porsche;911 GT3 R;GT3 R;1;4.2 565;2010;2022
+Porsche;911 Paris-Dakar;953;1;3.2 230;1984;1984
+Porsche;911 RSR;RSR;1;4.0 485;2004;2023
+Porsche;911 RSR;RSR;1;4.2 515;2004;2023
+Porsche;911 SC RS;954;1;3.0 255;1984;1985
+Porsche;919 Hybrid;919;1;2.0 V4 Turbo Hybrid 900;2014;2018
+Porsche;935 (2018);991 935;1;3.8 Flat-6 Biturbo 700;2018;2019
+Porsche;956;956;1;2.65 Flat-6 Biturbo 620;1982;1985
+Porsche;959 Paris-Dakar;959;R;2.85 Biturbo 400;1985;1986
+Porsche;961;961;1;2.85 Biturbo 640;1986;1987
+Porsche;962;962;1;2.8 Flat-6 Biturbo 680;1984;1994
+Porsche;963;963;1;4.6 V8 Biturbo Hybrid 680;2023;
+Porsche;99X Electric;Formule E;1;Électrique 476;2019;
+Porsche;RS Spyder;RS Spyder;1;3.4 V8 503;2005;2010
+Porsche;Type 64;Type 64;1;1.1 Flat-4 40;1939;1939
+Premier;Model 6-D;6-D;1;4.7 L6 56;1919;1922
+Presto;Typ D;D;1;2.4 30;1921;1925
+Presto;Typ F;F;1;2.4 40;1925;1927
+Prost;JS45 / AP04;Prost;1;3.0 V10 Acer (Ferrari) 800;1997;2001
+Prost;JS45 / AP04;Prost;1;3.0 V10 Mugen-Honda 720;1997;2001
+Prost;JS45 / AP04;Prost;1;3.0 V10 Peugeot 760;1997;2001
+Protos;Typ C;C;1;2.6 30;1920;1926
+Radical;RXC;RXC;1;Spyder 3.7 V6 385;2013;2018
+Radical;RXC;RXC;1;Turbo 600R 3.5 V6 Biturbo 608;2013;2018
+Radical;RXC;RXC;1;3.7 V6 385;2013;2018
+Radical;RXC;RXC;1;Turbo 3.5 V6 Biturbo 466;2013;2018
+Radical;SR1;SR1;1;1.3 175;2000;2005
+Radical;SR1;SR1 (2017);1;1.3 185;2017;
+Radical;SR10;SR10;1;2.3 Turbo 441;2017;
+Radical;SR3;SR3;1;1.3 230;2002;2008
+Radical;SR3;SR3;1;1.5 252;2002;2008
+Radical;SR3;SR3 RS;1;RS 1.5 264;2009;2011
+Radical;SR3;SR3 RSX;1;RSX 1.5 Supersport 230;2012;2019
+Radical;SR3;SR3 RSX;1;RSX 1.5 264;2012;2019
+Radical;SR3;SR3 SL;1;SL 2.0 Turbo 304;2010;2015
+Radical;SR3;SR3 XX;1;XXR 1.5 264;2020;
+Radical;SR3;SR3 XX;1;XX 1.5 236;2020;
+Radical;SR8;SR8;1;2.6 V8 368;2005;2015
+Radical;SR8;SR8;1;RX 2.8 V8 466;2005;2015
+Railton;Eight;Hudson Deluxe;1;4.2 L8 124;1937;1939
+Rambler;Rambler;;;Berline / Break;1950;1955
+Red Bull Racing;RB1 / RB4;2005-2008;1;2.4 V8 Renault 750;2005;2008
+Red Bull Racing;RB1 / RB4;2005-2008;1;2.4 V8 Ferrari 760;2005;2008
+Red Bull Racing;RB1 / RB4;2005-2008;1;3.0 V10 Cosworth 900;2005;2008
+Red Bull Racing;RB10 / RB14;Renault hybride;1;1.6 V6 Turbo Hybride Renault 900;2014;2018
+Red Bull Racing;RB15 / RB16B;Honda hybride;1;1.6 V6 Turbo Hybride Honda 950;2019;2021
+Red Bull Racing;RB15 / RB16B;Honda hybride;1;1.6 V6 Turbo Hybride Honda 1000;2019;2021
+Red Bull Racing;RB18 / RB21;Effet de sol;1;1.6 V6 Turbo Hybride Honda RBPT 1000;2022;2025
+Red Bull Racing;RB22;2026;1;1.6 V6 Turbo Hybride Red Bull Ford 1000;2026;
+Red Bull Racing;RB5 / RB9;Renault V8;1;2.4 V8 Renault 750;2009;2013
+Reliant;Kitten;Kitten;1;0.85 41;1975;1982
+Reliant;Regal;Regal;1;0.75 17;1953;1973
+Reliant;Regal;Regal;1;3/25 0.6 25;1953;1973
+Reliant;Rialto;Rialto;1;0.85 41;1981;1998
+Reliant;Robin;Robin;1;0.85 41;1973;1981
+Reliant;Robin;Robin;1;0.75 33;1973;1981
+Reliant;Scimitar GT;SE4;1;3.0 V6 146;1964;1970
+Reliant;Scimitar GTE;SE5 / SE6;1;3.0 V6 140;1968;1980
+Reliant;Scimitar GTE;SE6b / SE8b;1;2.8 V6 137;1980;1986
+Reliant;Scimitar SS1;SS1;1;1.3 70;1984;1990
+Reliant;Scimitar SS1;SS1;1;1.6 97;1984;1990
+Renault;11;B37;1;1.6 D 55;1983;1986
+Renault;11;B37;1;1.4 72;1983;1986
+Renault;11;B37;1;Turbo 1.4 105;1983;1986
+Renault;11;B37;1;1.1 48;1983;1986
+Renault;11;B37;1;1.4 60;1983;1986
+Renault;11;B37;2;1.7 90;1986;1989
+Renault;11;B37;2;1.6 D 55;1986;1989
+Renault;11;B37;2;1.4 68;1986;1989
+Renault;11;B37;2;1.7 82;1986;1989
+Renault;11;B37;2;Turbo 1.4 115;1986;1989
+Renault;11;B37;2;1.4 60;1986;1989
+Renault;11 Turbo Groupe A;R11;1;1.4 Turbo 180;1985;1987
+Renault;14;R1210;1;1.2 57;1976;1983
+Renault;14;R1210;1;TS 1.4 70;1976;1983
+Renault;19;B53;1;1.4 80;1988;1992
+Renault;19;B53;1;1.9 D 64;1988;1992
+Renault;19;B53;1;1.9 dT 90;1988;1992
+Renault;19;B53;1;1.7 73;1988;1992
+Renault;19;B53;1;1.7 92;1988;1992
+Renault;19;B53;1;1.4 60;1988;1992
+Renault;19;B53;1;16S 1.8 137;1988;1992
+Renault;19;B53;2;1.9 dTi 98;1992;1996
+Renault;19;B53;2;16V 1.8 135;1992;1996
+Renault;19;B53;2;1.9 D 64;1992;1996
+Renault;19;B53;2;1.9 dT 90;1992;1996
+Renault;19;B53;2;1.8 110;1992;1996
+Renault;19;B53;2;1.4 E 80;1992;1996
+Renault;19;B53;2;1.8 90;1992;1996
+Renault;20;R1270;1;2.1 D 66;1975;1984
+Renault;20;R1270;1;1.6 90;1975;1984
+Renault;20;R1270;1;2.0 104;1975;1984
+Renault;20;R1270;1;2.2 115;1975;1984
+Renault;21;L48;1;2.0 120;1986;1989
+Renault;21;L48;1;2.1 TD 88;1986;1989
+Renault;21;L48;1;1.7 90;1986;1989
+Renault;21;L48;1;2.1 D 67;1986;1989
+Renault;21;L48;1;1.7 76;1986;1989
+Renault;21;L48;1;2.0 Turbo 175;1986;1989
+Renault;21;L48;2;2.0 120;1989;1995
+Renault;21;L48;2;2.1 TD 88;1989;1995
+Renault;21;L48;2;2.1 D 67;1989;1995
+Renault;21;L48;2;1.7 76;1989;1995
+Renault;21;L48;2;1.8 94;1989;1995
+Renault;21;L48;2;2.0 Turbo 175;1989;1995
+Renault;25;B29;1;2.0 120;1984;1988
+Renault;25;B29;1;2.2 123;1984;1988
+Renault;25;B29;1;V6 2.7 144;1984;1988
+Renault;25;B29;1;2.1 TD 85;1984;1988
+Renault;25;B29;1;2.0 103;1984;1988
+Renault;25;B29;1;V6 Turbo 2.5 182;1984;1988
+Renault;25;B29;2;2.0 120;1988;1992
+Renault;25;B29;2;2.1 TD 88;1988;1992
+Renault;25;B29;2;V6 Turbo 2.5 205;1988;1992
+Renault;25;B29;2;V6 2.9 160;1988;1992
+Renault;25;B29;2;2.2 108;1988;1992
+Renault;25;B29;2;2.0 103;1988;1992
+Renault;3;R1121;1;603 23;1961;1962
+Renault;30;R1275;1;V6 2.7 144;1975;1984
+Renault;30;R1275;1;2.1 TD 85;1975;1984
+Renault;30;R1275;1;V6 2.7 128;1975;1984
+Renault;40 CV;40 CV;1;9.1 L6 140;1921;1928
+Renault;5 Alpine Groupe 2;R5;1;1.4 130;1977;1980
+Renault;7;R1228;1;1.0 46;1974;1984
+Renault;7;R1228;1;1.3 63;1974;1984
+Renault;9;L42;1;1.4 60;1981;1986
+Renault;9;L42;1;1.1 48;1981;1986
+Renault;9;L42;1;1.4 72;1981;1986
+Renault;9;L42;1;1.6 D 55;1981;1986
+Renault;9;L42;2;1.7 90;1986;1989
+Renault;9;L42;2;1.6 D 55;1986;1989
+Renault;9;L42;2;Turbo 1.4 105;1986;1989
+Renault;9;L42;2;1.4 68;1986;1989
+Renault;9;L42;2;1.7 82;1986;1989
+Renault;9;L42;2;1.4 60;1986;1989
+Renault;Celtaquatre;Celtaquatre;1;1.5 34;1934;1938
+Renault;Clio;;;Zen;;
+Renault;Clio;57;1;1.2 55;1990;1994
+Renault;Clio;57;1;1.4 80;1990;1994
+Renault;Clio;57;1;1.1 49;1990;1994
+Renault;Clio;57;1;1.9 D 64;1990;1994
+Renault;Clio;57;1;1.4 75;1990;1994
+Renault;Clio;57;1;1.7 92;1990;1994
+Renault;Clio;57;1;1.8 RT 110;1990;1994
+Renault;Clio;57;1;16S 1.8 137;1990;1994
+Renault;Clio;57;2;1.2 55;1994;1996
+Renault;Clio;57;2;1.9 D 64;1994;1996
+Renault;Clio;57;2;1.8 110;1994;1996
+Renault;Clio;57;2;1.4 75;1994;1996
+Renault;Clio;57;2;1.8 90;1994;1996
+Renault;Clio;57;2;Williams 2.0 150;1994;1996
+Renault;Clio;57;3;1.4 75;1996;1998
+Renault;Clio;57;3;1.9 D 65;1996;1998
+Renault;Clio;57;3;1.6 90;1996;1998
+Renault;Clio;57;3;1.2 60;1996;1998
+Renault;Clio Maxi;Clio I;1;Kit Car 2.0 16V 260;1994;1996
+Renault;Clio R3;Clio III;1;R3 2.0 16V 230;2006;2013
+Renault;Clio Rally4;Clio V;R;Rally3 1.3 Turbo 260;2020;
+Renault;Clio Rally4;Clio V;R;1.3 Turbo 210;2020;
+Renault;Clio S1600;Clio II;R;1.6 215;2003;2007
+Renault;Colorale;R2090;1;2.4 48;1950;1956
+Renault;Domaine;R2101;1;Étendard 2.1 70;1956;1960
+Renault;Espace;J11;1;2.0 120;1984;1991
+Renault;Espace;J11;1;2.1 TD 88;1984;1991
+Renault;Espace;J11;1;2.0 103;1984;1991
+Renault;Espace;J11;1;2.2 108;1984;1991
+Renault;Espace;J63;1;2.0 120;1991;1996
+Renault;Espace;J63;1;2.1 TD 88;1991;1996
+Renault;Espace;J63;1;V6 2.9 150;1991;1996
+Renault;Espace;J63;1;2.2 108;1991;1996
+Renault;Espace;J63;1;2.0 103;1991;1996
+Renault;Express;F40;1;1.4 60;1985;2000
+Renault;Express;F40;1;1.1 48;1985;2000
+Renault;Express;F40;1;1.6 D 55;1985;2000
+Renault;Express;F40;1;1.9 D 64;1985;2000
+Renault;Formula Regional by Alpine;Tatuus T-318;1;1.8 Turbo 270;2021;
+Renault;Formula Renault 3.5;V6 (Tatuus / Dallara);1;3.5 V6 485;2003;2011
+Renault;Formula Renault 3.5;V6 (Tatuus / Dallara);1;3.5 V6 425;2003;2011
+Renault;Formula Renault 3.5;V8 (Dallara T12);1;3.4 V8 530;2012;2015
+Renault;Formule E;e.dams;1;Électrique 270;2014;2018
+Renault;Formule Renault;1.6 Gordini;1;1.6 Gordini 130;1972;1981
+Renault;Formule Renault;1.6 Turbo;1;1.6 Turbo 160;1982;1988
+Renault;Formule Renault;1.7;1;1.7 150;1989;1994
+Renault;Formule Renault;2.0 (Barazi-Epsilon / Tatuus);1;2.0 16V 210;2010;2020
+Renault;Formule Renault;2.0 8V;1;2.0 8V 160;1995;1999
+Renault;Formule Renault;2000 (Tatuus);1;2.0 16V 185;2000;2009
+Renault;Formule Renault;2000 (Tatuus);1;2.0 16V 210;2000;2009
+Renault;Formule Renault;Formule France 1.3;1;1.3 Gordini 110;1968;1971
+Renault;Formule Renault 1.6;Campus / F4 Eurocup;1;1.6 16V 140;1993;2017
+Renault;Frégate;R1100;1;2.0 58;1951;1960
+Renault;Frégate;R1100;1;Étendard 2.1 77;1951;1960
+Renault;Juvaquatre;Juvaquatre;1;845 26;1937;1960
+Renault;Juvaquatre;Juvaquatre;1;1.0 24;1937;1960
+Renault;KJ;KJ;1;0.95 13;1922;1924
+Renault;KZ;KZ;1;2.1 35;1923;1931
+Renault;Laguna;B56;1;2.2 dT 113;1993;1998
+Renault;Laguna;B56;1;2.0 115;1993;1998
+Renault;Laguna;B56;1;2.2 D 83;1993;1998
+Renault;Laguna;B56;1;2.0 16V 140;1993;1998
+Renault;Laguna;B56;1;V6 3.0 167;1993;1998
+Renault;Laguna;B56;1;1.8 90;1993;1998
+Renault;Laguna;B56;2;1.9 dTi 98;1998;2001
+Renault;Laguna;B56;2;2.2 dT 113;1998;2001
+Renault;Laguna;B56;2;2.0 16v 140;1998;2001
+Renault;Laguna;B56;2;1.8 16v 120;1998;2001
+Renault;Laguna;B56;2;3.0 V6 190;1998;2001
+Renault;Laguna;B56;2;1.9 dCi 107;1998;2001
+Renault;Laguna;B56;2;1.6 16v 107;1998;2001
+Renault;Laguna BTCC;Laguna I;C;2.0 300;1994;1999
+Renault;Maxi 5 Turbo;R5 Turbo;R;Maxi 1.5 Turbo 350;1981;1986
+Renault;Maxi 5 Turbo;R5 Turbo;R;1.4 Turbo 250;1981;1986
+Renault;Megane;;;RS;;
+Renault;Monaquatre;Monaquatre;1;1.3 24;1931;1936
+Renault;Monasix;Monasix;1;1.5 L6 30;1927;1931
+Renault;Mégane;BA;1;2.0 16v 150;1995;1999
+Renault;Mégane;BA;1;1.9 D 65;1995;1999
+Renault;Mégane;BA;1;2.0 115;1995;1999
+Renault;Mégane;BA;1;1.9 dTi 80;1995;1999
+Renault;Mégane;BA;1;1.4 75;1995;1999
+Renault;Mégane;BA;1;1.6 90;1995;1999
+Renault;Mégane;BA;1;1.9 dTi 100;1995;1999
+Renault;Mégane Maxi;Mégane I;R;2.0 16V 260;1996;1999
+Renault;Mégane Scénic;JA;1;2.0 115;1996;1999
+Renault;Mégane Scénic;JA;1;1.9 D 64;1996;1999
+Renault;Mégane Scénic;JA;1;1.9 dT 94;1996;1999
+Renault;Mégane Scénic;JA;1;1.4 75;1996;1999
+Renault;Mégane Scénic;JA;1;1.6 90;1996;1999
+Renault;Mégane Trophy;Mégane Trophy;1;3.5 V6 360;2005;2013
+Renault;NN;NN;1;0.95 17;1924;1930
+Renault;Nervastella;Nervastella;1;4.8 L8 110;1930;1937
+Renault;Prairie;R2090;P;2.4 48;1950;1955
+Renault;Primaquatre;Primaquatre;1;2.1 46;1931;1941
+Renault;R.S.18;V6 hybride;1;1.6 V6 Turbo Hybride 950;2016;2020
+Renault;R25;V10;1;3.0 V10 900;2002;2005
+Renault;R26;V8;1;2.4 V8 750;2006;2011
+Renault;Reinastella;Reinastella;1;7.1 L8 100;1929;1933
+Renault;Safrane;B54;1;2.0 107;1992;1996
+Renault;Safrane;B54;1;2.1 TD 88;1992;1996
+Renault;Safrane;B54;1;Biturbo 3.0 262;1992;1996
+Renault;Safrane;B54;1;2.2 dT 113;1992;1996
+Renault;Safrane;B54;1;2.2 108;1992;1996
+Renault;Safrane;B54;1;V6 3.0 167;1992;1996
+Renault;Safrane;B54;1;2.2 137;1992;1996
+Renault;Safrane;B54;2;3.0 V6 190;1996;2000
+Renault;Safrane;B54;2;2.5 20V 165;1996;2000
+Renault;Safrane;B54;2;2.2 dT 113;1996;2000
+Renault;Safrane;B54;2;2.0 16V 140;1996;2000
+Renault;Super 5;B40;1;1.6 D 55;1984;1987
+Renault;Super 5;B40;1;956 42;1984;1987
+Renault;Super 5;B40;1;1.4 72;1984;1987
+Renault;Super 5;B40;1;1.1 47;1984;1987
+Renault;Super 5;B40;1;1.4 60;1984;1987
+Renault;Super 5;B40;2;1.7 90;1987;1996
+Renault;Super 5;B40;2;1.6 D 55;1987;1996
+Renault;Super 5;B40;2;1.4 72;1987;1996
+Renault;Super 5;B40;2;1.1 47;1987;1996
+Renault;Super 5;B40;2;1.4 60;1987;1996
+Renault;Talisman;;;Intens;;
+Renault;Viva Grand Sport;Viva Grand Sport;1;4.1 L6 85;1934;1939
+Renault;Vivaquatre;Vivaquatre;1;2.1 35;1932;1939
+Renault;Vivasix;Vivasix;1;3.2 L6 55;1927;1934
+Renault;Vivastella;Vivastella;1;3.2 L6 55;1929;1939
+Renault RS;RS 01;RS 01;1;3.8 V6 Biturbo 500;2014;2017
+Renault RS;Spider;EF0;1;2.0 150;1996;1999
+Reo;Flying Cloud;Flying Cloud;1;4.4 L6 66;1927;1930
+Reo;Flying Cloud;Flying Cloud;2;3.8 L6 86;1931;1936
+Reo;Royale;Royale;1;5.9 L8 127;1931;1934
+Reo;Speed Wagon;Speed Wagon;1;3.7 30;1915;1953
+Reo;Speed Wagon;Speed Wagon;1;5.4 L6 101;1915;1953
+Rickenbacker;Vertical Eight;Vertical Eight;1;4.4 L8 Super Sport 108;1925;1927
+Rickenbacker;Vertical Eight;Vertical Eight;1;4.4 L8 81;1925;1927
+Rickenbacker;Vertical Six;Vertical Six;1;3.6 L6 59;1922;1925
+Riley;2.6;2.6;1;2.6 L6 103;1957;1959
+Riley;Nine;Nine;1;1.1 28;1926;1938
+Riley;One-Point-Five;1.5;1;1.5 69;1957;1965
+Riley;Pathfinder;RMH;1;2.5 110;1953;1957
+Riley;RM;RMA / RME;1;1.5 55;1945;1955
+Riley;RM;RMB / RMF;1;2.5 100;1946;1953
+Riley;RM;RMB / RMF;1;2.5 90;1946;1953
+Rochet-Schneider;Type 14000;Type 14000;1;2.3 40;1925;1930
+Rockne;Model 65;Rockne;1;3.1 L6 67;1932;1933
+Rockne;Model 75;Rockne;1;3.4 L6 73;1932;1933
+Rolls-Royce;Corniche;Corniche V;1;6.75 V8 Turbo 325;2000;2002
+Rolls-Royce;Silver Dawn;Silver Dawn;1;4.6 L6 136;1949;1955
+Rolls-Royce;Silver Dawn;Silver Dawn;1;4.3 L6 126;1949;1955
+Rolls-Royce;Silver Spirit;SZ;1;Park Ward 6.75 V8 Turbo 300;1980;1999
+Rolls-Royce;Silver Spirit;SZ;1;6.75 V8 220;1980;1999
+Rolls-Royce;Silver Spirit;SZ;1;6.75 V8 240;1980;1999
+Rosengart;Ariette;Ariette;1;0.75 21;1951;1952
+Rosengart;LR2;LR2;1;0.75 15;1928;1934
+Rosengart;LR4;LR4;1;0.75 17;1932;1939
+Rosengart;Sagaie;Sagaie;1;0.75 21;1953;1955
+Rosengart;Supercinq;Supercinq;1;0.75 21;1938;1952
+Rosengart;Supertraction;Supertraction;1;1.9 46;1938;1939
+Rover;10;10;1;1.4 39;1927;1947
+Rover;14;14;1;1.6 L6 48;1924;1948
+Rover;200;R3;1;216 1.6 112;1995;1999
+Rover;200;R3;1;220 D 2.0 86;1995;1999
+Rover;200;R3;1;211 1.1 60;1995;1999
+Rover;200;R3;1;214 16V 1.4 103;1995;1999
+Rover;200;R3;1;220 SDi 2.0 105;1995;1999
+Rover;200;R3;1;214 1.4 75;1995;1999
+Rover;200;R3;1;218 VVC 1.8 145;1995;1999
+Rover;200;SD3;1;213 1.3 71;1984;1989
+Rover;200;SD3;1;216 1.6 86;1984;1989
+Rover;200;SD3;1;216 Vitesse 1.6 104;1984;1989
+Rover;400;HH-R;1;420 SDi 2.0 105;1995;1999
+Rover;400;HH-R;1;420 2.0 136;1995;1999
+Rover;400;HH-R;1;416 1.6 112;1995;1999
+Rover;400;HH-R;1;414 1.4 103;1995;1999
+Rover;400;HH-R;1;420 D 2.0 86;1995;1999
+Rover;800;XX;1;827 2.7 V6 177;1986;1991
+Rover;800;XX;1;825 SD 2.5 118;1986;1991
+Rover;800;XX;1;820 2.0 140;1986;1991
+Rover;800;XX;1;825 2.5 V6 173;1986;1991
+Rover;Rover-BRM;Turbine;1;Turbine 2S/150 150;1963;1965
+Rover;SD1 Vitesse Groupe A;SD1;C;3.5 V8 300;1983;1986
+SAIC;Roewe 350;350;1;1.5 106;2010;2015
+SAIC;Roewe 550;550;1;1.8 135;2008;2014
+SAIC;Roewe 550;550;1;1.8 Turbo 160;2008;2014
+SAIC;Roewe 750;750;1;2.5 V6 177;2006;2016
+SAIC;Roewe 750;750;1;1.8 Turbo 160;2006;2016
+SAIC;Roewe RX5;RX5;1;2.0 T-GDI 223;2016;2022
+SAIC;Roewe RX5;RX5;1;1.5 T-GDI 170;2016;2022
+SAIC;Roewe i6;i6;1;1.0 T-GDI 125;2017;2023
+SAIC;Roewe i6;i6;1;1.5 T-GDI 170;2017;2023
+SAIPA;SAIPA 132;Pride;1;1.3 63;2000;2010
+SAIPA;SAIPA 141;Pride;1;1.3 63;1994;2010
+SAIPA;SAIPA 151;Pride;1;1.3 63;2000;2020
+SAIPA;SAIPA Aria;Aria;1;1.6 115;2023;
+SAIPA;SAIPA Pride;Pride;1;1.3 63;1993;2020
+SAIPA;SAIPA Quick;Quick;1;1.5 88;2017;
+SAIPA;SAIPA Saina;Saina;1;1.5 88;2016;2023
+SAIPA;SAIPA Shahin;Shahin;1;1.5 Turbo 110;2020;
+SAIPA;SAIPA Tiba;Tiba;1;1.5 88;2009;2022
+SEAT;124;124;1;124 1430 70;1968;1980
+SEAT;124;124;1;124 Sport 1.6 90;1968;1980
+SEAT;124;124;1;124 1.2 60;1968;1980
+SEAT;127;127;1;127 0.9 43;1972;1982
+SEAT;131;131;1;131 1.6 85;1975;1982
+SEAT;131;131;1;131 1.4 75;1975;1982
+SEAT;131;131;1;131 2.0 100;1975;1982
+SEAT;600;600;1;600 19;1957;1973
+SEAT;600;600;1;600 D 25;1957;1973
+SEAT;600;600;1;600 E 25;1957;1973
+SEAT;850;850;1;850 37;1966;1974
+SEAT;Córdoba WRC;Córdoba I;R;2.0 Turbo 300;1998;2000
+SEAT;Ibiza;021A;1;1.2 63;1984;1993
+SEAT;Ibiza;021A;1;1.5 85;1984;1993
+SEAT;Ibiza;021A;1;1.5 i 100;1984;1993
+SEAT;Ibiza;021A;1;1.7 D 55;1984;1993
+SEAT;Ibiza Kit Car;Ibiza II;R;2.0 16V 270;1996;1998
+SEAT;Leon;1P;1;FR 2.0 TDI 170;2005;2009
+SEAT;Leon;1P;1;2.0 FSI 150;2005;2009
+SEAT;Leon;1P;1;Cupra 2.0 TFSI 240;2005;2009
+SEAT;Leon;1P;1;FR 2.0 TFSI 200;2005;2009
+SEAT;Leon;1P;1;1.9 TDI 105;2005;2009
+SEAT;Leon;1P;1;1.6 102;2005;2009
+SEAT;Leon;1P;1;1.4 85;2005;2009
+SEAT;Leon;1P;1;2.0 TDI 140;2005;2009
+SEAT;Leon Cupra TCR;Leon III / IV;C;2.0 Turbo 330;2015;
+SEAT;Leon WTCC;Leon II;C;TDI 2.0 TDI 280;2005;2010
+SEAT;Leon WTCC;Leon II;C;2.0 Turbo 280;2005;2010
+SEAT;Malaga;Malaga;1;1.2 63;1985;1991
+SEAT;Malaga;Malaga;1;1.5 85;1985;1991
+SEAT;Malaga;Malaga;1;1.7 D 55;1985;1991
+SEAT;Marbella;Marbella;1;0.9 40;1986;1998
+SEAT;Ronda;Ronda;1;1.6 95;1982;1986
+SEAT;Ronda;Ronda;1;1.2 63;1982;1986
+SEAT;Ronda;Ronda;1;1.7 D 55;1982;1986
+SEAT;Toledo;1L;1;1.9 TD 75;1991;1999
+SEAT;Toledo;1L;1;2.0 115;1991;1999
+SEAT;Toledo;1L;1;2.0 16V 150;1991;1999
+SEAT;Toledo;1L;1;1.9 TDI 90;1991;1999
+SEAT;Toledo;1L;1;1.6 75;1991;1999
+SEAT;Toledo;1L;1;1.8 90;1991;1999
+Saab;90;90;1;2.0 100;1984;1987
+Saab;96 rallye;96;R;V4 1.5 150;1960;1976
+Saab;96 rallye;96;R;2T 0.84 80;1960;1976
+Saab;99 Turbo rallye;99;R;2.0 Turbo 270;1979;1980
+Saab;Sonett I;Sonett I;1;2T 0.75 57;1956;1957
+Saleen;Mustang;Fox;1;SSC 5.0 V8 296;1984;1993
+Saleen;Mustang;Fox;1;5.0 V8 228;1984;1993
+Saleen;S281;S197;1;Extreme 4.6 V8 Compresseur 558;2005;2009
+Saleen;S281;S197;1;SC 4.6 V8 Compresseur 472;2005;2009
+Saleen;S281;S197;1;4.6 V8 330;2005;2009
+Saleen;S281;SN95;2;4.6 V8 289;1996;2004
+Saleen;S281;SN95;2;SC 4.6 V8 Compresseur 431;1996;2004
+Saleen;S351;SN95;1;5.8 V8 376;1994;1999
+Saleen;S7R;S7;C;7.0 V8 600;2001;2007
+Salmson;2300 S;2300 S;1;2.3 105;1953;1957
+Salmson;AL;AL;1;1.1 18;1921;1925
+Salmson;G72;Randonnée;1;2.2 70;1950;1952
+Salmson;S4;S4;1;1.3 32;1929;1934
+Salmson;S4-61;S4;2;1.7 50;1938;1952
+Salmson;S4E;S4E;1;2.3 70;1937;1951
+Saroléa;23 M;23 M;1;0.5 12;1923;1930
+Saroléa;SP7;SP7;1;Électrique 163;2017;
+Saroléa;Typhon;Typhon;1;0.35 18;1956;1960
+Sauber;BMW Sauber F1.06 / F1.09;BMW Sauber;1;2.4 V8 BMW 760;2006;2009
+Sauber;C12 / C13;Ilmor V10;1;3.5 V10 Ilmor / Mercedes 720;1993;1994
+Sauber;C14 / C15;Ford V8;1;3.0 V8 Ford Zetec-R 680;1995;1996
+Sauber;C16 / C24;Petronas;1;3.0 V10 Petronas (Ferrari) 750;1997;2005
+Sauber;C16 / C24;Petronas;1;3.0 V10 Petronas (Ferrari) 850;1997;2005
+Sauber;C29 / C32;Ferrari V8;1;2.4 V8 Ferrari 750;2010;2013
+Sauber;C33 / C37;V6 hybride;1;1.6 V6 Turbo Hybride Ferrari 900;2014;2018
+Sauber;C38 / C43;Alfa Romeo;1;1.6 V6 Turbo Hybride Ferrari 1000;2019;2023
+Sauber;C44 / C45;Stake / Kick Sauber;1;1.6 V6 Turbo Hybride Ferrari 1000;2024;2025
+Saxon;Six;Six;1;2.9 L6 28;1915;1922
+Scout Motors;Terra;;;Pick-up électrique (sortie annoncée 2027);;
+Scout Motors;Traveler;;;SUV électrique (sortie annoncée 2027);;
+Scripps-Booth;Model C;Model C;1;1.6 18;1915;1917
+Scripps-Booth;Model G;Model G;1;2.3 20;1917;1922
+Shelby;Cobra;Cobra 260 / 289;1;289 4.7 V8 276;1962;1965
+Shelby;Cobra;Cobra 260 / 289;1;260 4.3 V8 264;1962;1965
+Shelby;Cobra;Cobra 427;1;427 7.0 V8 431;1965;1967
+Shelby;Cobra;Cobra 427;1;427 S/C 7.0 V8 492;1965;1967
+Shelby;Daytona Coupe;Daytona;1;4.7 V8 390;1964;1965
+Shelby;GT500;S197;1;5.4 V8 Compresseur 507;2007;2014
+Shelby;GT500;S197;1;5.4 V8 Compresseur 558;2007;2014
+Shelby;GT500;S197;1;5.8 V8 Compresseur 671;2007;2014
+Shelby;Series 1;Series 1;1;4.0 V8 Compresseur 456;1999;2005
+Shelby;Series 1;Series 1;1;4.0 V8 325;1999;2005
+Shelby;Super Snake;S197;1;5.4 V8 Compresseur 735;2008;2014
+Shelby;Super Snake;S197;1;5.8 V8 Compresseur 862;2008;2014
+Simca;1200 S;1200 S;1;1.2 85;1967;1971
+Simca;1200 S;1200 S;1;1.2 80;1967;1971
+Simca;1307;1307 / 1308;1;1309 1.6 88;1975;1979
+Simca;1307;1307 / 1308;1;1307 1.3 68;1975;1979
+Simca;1307;1307 / 1308;1;1308 1.4 85;1975;1979
+Simca;1307;1307 / 1308;1;1307 S 1.3 82;1975;1979
+Simca;5;5;1;0.6 13;1936;1949
+Simca;6;6;1;0.6 16;1947;1950
+Simca;8;8;1;1.1 32;1937;1951
+Simca;8;8;1;1.2 40;1937;1951
+Simca;9 Sport;9 Sport;1;1.2 50;1950;1952
+Simca;Ariane;Ariane;1;2.35 V8 84;1957;1963
+Simca;Ariane;Ariane;1;1.3 48;1957;1963
+Simca;Aronde;9;1;1.2 45;1951;1955
+Simca;Aronde;90 A;1;Flash Spécial 1.3 57;1955;1958
+Simca;Aronde;90 A;1;Flash 1.3 48;1955;1958
+Simca;Aronde;P60;1;Rush 1.3 57;1958;1964
+Simca;Aronde;P60;1;Montlhéry 1.3 62;1958;1964
+Simca;Aronde;P60;1;Flash 1.3 48;1958;1964
+Simca;Horizon;Horizon;1;1.3 68;1977;1979
+Simca;Horizon;Horizon;1;1.5 83;1977;1979
+Simca;Horizon;Horizon;1;1.1 59;1977;1979
+Simca;Vedette;Vedette;1;2.35 V8 80;1955;1961
+Simca;Vedette;Vedette;1;2.35 V8 84;1955;1961
+Singer;Gazelle;Series I-VI;1;1.6 54;1956;1967
+Singer;Gazelle;Series I-VI;1;1.5 50;1956;1967
+Singer;Gazelle;Series I-VI;1;1.7 66;1956;1967
+Singer;Vogue;Series I-IV;1;1.7 86;1961;1966
+Singer;Vogue;Series I-IV;1;1.6 63;1961;1966
+Skoda;100;722;1;100 48;1969;1977
+Skoda;100;722;1;110 52;1969;1977
+Skoda;1000 MB;MB;1;1100 MB 52;1964;1969
+Skoda;1000 MB;MB;1;1000 MB 42;1964;1969
+Skoda;105;742;1;136 62;1976;1990
+Skoda;105;742;1;120 52;1976;1990
+Skoda;105;742;1;120 58;1976;1990
+Skoda;105;742;1;130 58;1976;1990
+Skoda;105;742;1;105 46;1976;1990
+Skoda;130 LR;Groupe B;1;1.3 130;1985;1986
+Skoda;130 RS;130 RS;1;1.3 140;1975;1980
+Skoda;Fabia RS Rally2;Fabia III / IV;R;1.6 Turbo 290;2015;
+Skoda;Fabia S2000;Fabia II;R;2.0 270;2009;2014
+Skoda;Fabia WRC;Fabia I;R;2.0 Turbo 300;2003;2007
+Skoda;Favorit;781;1;1.3 68;1987;1995
+Skoda;Favorit;781;1;1.3 62;1987;1995
+Skoda;Felicia;6U;1;1.3 54;1994;1998
+Skoda;Felicia;6U;1;1.9 D 64;1994;1998
+Skoda;Felicia;6U;1;1.3 68;1994;1998
+Skoda;Felicia;6U;1;1.6 75;1994;1998
+Skoda;Felicia;6U;2;1.3 54;1998;2001
+Skoda;Felicia;6U;2;1.9 D 64;1998;2001
+Skoda;Felicia;6U;2;1.3 68;1998;2001
+Skoda;Felicia;6U;2;1.6 75;1998;2001
+Skoda;Felicia;994;1;1.1 50;1959;1964
+Skoda;Felicia Kit Car;Felicia;1;1.5 150;1995;1998
+Skoda;Felicia Kit Car;Felicia;1;1.6 16V 175;1995;1998
+Skoda;Octavia;985;1;Super 1.1 50;1959;1971
+Skoda;Octavia;985;1;1.1 40;1959;1971
+Skoda;Octavia Kit Car;Octavia I;1;2.0 16V 260;1997;1998
+Skoda;Octavia WRC;Octavia I;R;2.0 Turbo 300;1999;2003
+Skoda;Rapid;743;1;Rapid 130 58;1981;1990
+Skoda;Rapid;743;1;Rapid 136 62;1981;1990
+Skoda;Rapid;743;1;Garde 1.2 54;1981;1990
+Sono Motors;Sion;;;Citadine électrique solaire (prototype);2019;2023
+Sovam;Sovam 1100;1100;1;1.1 48;1966;1968
+Sovam;Sovam 1300 GS;1300 GS;1;1.3 Gordini 103;1967;1969
+Sovam;Sovam 850;850;1;845 36;1965;1966
+Standard;Eight / Ten / Pennant;SC;1;Ten 0.95 33;1953;1960
+Standard;Eight / Ten / Pennant;SC;1;Pennant 0.95 38;1953;1960
+Standard;Eight / Ten / Pennant;SC;1;Eight 0.8 26;1953;1960
+Standard;Ensign;Ensign;1;1.7 61;1957;1963
+Standard;Vanguard;Phase I-III;1;2.1 69;1948;1961
+Standard;Vanguard Six;Phase III;1;2.0 L6 81;1960;1963
+Stanley;Model 735;Model 735;1;Vapeur 20;1915;1917
+Stanley;Model 740;Model 740;1;Vapeur 20;1918;1924
+Stanley;Rocket;Rocket;1;Vapeur Record 122;1906;1906
+Star;Model C;Model C;1;2.2 35;1924;1926
+Star;Model F;Model F;1;2.2 35;1922;1924
+Star;Model M;Model M;1;2.7 L6 41;1926;1928
+Stevens-Duryea;Model E;Model E;1;7.7 L6 81;1919;1927
+Stewart;SF01 / SF3;Stewart;1;3.0 V10 Ford Zetec-R 720;1997;1999
+Stewart;SF01 / SF3;Stewart;1;3.0 V10 Ford CR-1 790;1997;1999
+Stoewer;Arkona;Arkona;1;3.6 L6 80;1937;1939
+Stoewer;D3;D3;1;2.1 24;1919;1922
+Stoewer;Gigant;G14;1;4.0 L8 80;1928;1931
+Stoewer;Greif;Greif V8;1;2.5 V8 57;1936;1939
+Stoewer;Marschall;S8;1;3.0 L8 70;1928;1934
+Stout Scarab;Scarab;Scarab;1;3.6 V8 86;1935;1939
+Studebaker;Big Six;Big Six;1;5.8 L6 61;1918;1927
+Studebaker;Dictator;Dictator;1;3.6 L6 71;1927;1937
+Studebaker;Dictator;Dictator;1;4.1 L8 86;1927;1937
+Studebaker;Golden Hawk;Hawk;1;5.8 V8 279;1956;1958
+Studebaker;Golden Hawk;Hawk;1;4.7 V8 Supercharged 279;1956;1958
+Studebaker;President;President;1;4.1 L8 112;1927;1942
+Studebaker;President;President;1;5.5 L8 116;1927;1942
+Stutz;DV-32;DV-32;1;5.3 L8 DOHC 158;1931;1935
+Stutz;Vertical Eight AA;AA;1;4.7 L8 93;1926;1927
+Subaru;BRZ GT300;ZC6 / ZD8;C;2.0 Turbo 300;2012;
+Subaru;Impreza 555 Groupe A;GC;R;2.0 Turbo 300;1993;1996
+Subaru;Impreza WRC;GC / GD / GE;R;2.0 Turbo 300;1997;2008
+Subaru;Legacy RS Groupe A;BC;R;2.0 Turbo 300;1990;1993
+Subaru;Vivio;KK;1;0.66 Compresseur 64;1992;1998
+Subaru;WRX STI Nürburgring;VAB;C;2.0 Turbo 340;2009;
+Subaru STI;Impreza WRX STI;GC8;1;2.0 Turbo 280;1994;2000
+Subaru STI;Impreza WRX STI;GC8;1;22B 2.2 Turbo 280;1994;2000
+Sunbeam;Rapier;Series I-V;1;1.7 86;1955;1967
+Sunbeam;Rapier;Series I-V;1;1.6 79;1955;1967
+Sunbeam;Rapier;Series I-V;1;1.5 74;1955;1967
+Sunbeam;Rapier;Series I-V;1;1.4 64;1955;1967
+Sunbeam;Sunbeam-Talbot 90;90;1;Mk IIa / III 2.3 81;1948;1957
+Sunbeam;Sunbeam-Talbot 90;90;1;2.3 65;1948;1957
+Sunbeam;Sunbeam-Talbot 90;90;1;Mk II 2.3 71;1948;1957
+Sunbeam;Tiger;Tiger;1;Mk II 4.7 V8 203;1964;1967
+Sunbeam;Tiger;Tiger;1;4.3 V8 166;1964;1967
+Suzuki;Alto;SS80;1;0.8 40;1981;1984
+Suzuki;Cappuccino;EA11R / EA21R;1;0.66 Turbo 64;1991;1998
+Suzuki;Escudo Pikes Peak;Escudo;C;2.5 V6 Biturbo 910;1992;2011
+Suzuki;Ignis S1600;Ignis;1;1.6 16V 210;2001;2004
+Suzuki;Jimny;LJ;1;LJ80 0.8 41;1970;1981
+Suzuki;Jimny;LJ;1;LJ10 0.36 2T 25;1970;1981
+Suzuki;Jimny;LJ;1;LJ50 0.55 2T 33;1970;1981
+Suzuki;SX4 WRC;SX4;R;2.0 Turbo 320;2007;2008
+Suzuki;Swift;SA;1;1.0 50;1983;1989
+Suzuki;Swift;SA;1;1.3 68;1983;1989
+Suzuki;Swift;SA;1;GTi 1.3 101;1983;1989
+Suzuki;Swift Super 1600;Swift II;R;1.6 210;2004;2010
+TVR;Cerbera Speed 12;Speed 12;1;7.7 V12 800;1997;2003
+TVR;Grantura;Grantura;1;1.1 84;1958;1967
+TVR;Grantura;Grantura;1;1.8 96;1958;1967
+TVR;Grantura;Grantura;1;1.6 81;1958;1967
+TVR;Griffith;Griffith 200 / 400;1;4.7 V8 275;1963;1967
+TVR;M;M;1;Turbo 3.0 V6 Turbo 233;1972;1979
+TVR;M;M;1;1600M 1.6 88;1972;1979
+TVR;M;M;1;3000M 3.0 V6 140;1972;1979
+TVR;M;M;1;2500M 2.5 L6 107;1972;1979
+TVR;S;S;1;2.8 V6 162;1986;1994
+TVR;S;S;1;2.9 V6 172;1986;1994
+TVR;T400R;T400R;1;4.0 L6 Speed Six 500;2003;2005
+TVR;Tasmin;Tasmin;1;350i 3.5 V8 193;1980;1991
+TVR;Tasmin;Tasmin;1;280i 2.8 V6 162;1980;1991
+TVR;Tasmin;Tasmin;1;390SE 3.9 V8 279;1980;1991
+TVR;Tuscan;Tuscan (1967);1;V6 3.0 V6 130;1967;1971
+TVR;Tuscan;Tuscan (1967);1;V8 4.7 V8 275;1967;1971
+TVR;Tuscan Challenge;Tuscan Racer;1;4.5 V8 400;1989;2005
+TVR;Vixen;Vixen;1;1.6 88;1967;1973
+Talbot;1510;C6;1;1.6 90;1980;1986
+Talbot;1510;C6;1;1.3 68;1980;1986
+Talbot;1510;C6;1;1.5 85;1980;1986
+Talbot;Horizon;Horizon;2;1.3 68;1980;1986
+Talbot;Horizon;Horizon;2;1.5 83;1980;1986
+Talbot;Horizon;Horizon;2;1.1 59;1980;1986
+Talbot;Horizon;Horizon;2;1.9 D 65;1980;1986
+Talbot;Samba;Samba;1;1.0 45;1981;1986
+Talbot;Samba;Samba;1;Cabriolet 1.4 80;1981;1986
+Talbot;Samba;Samba;1;Rallye 1.3 90;1981;1986
+Talbot;Samba;Samba;1;1.4 72;1981;1986
+Talbot;Samba;Samba;1;1.1 50;1981;1986
+Talbot;Samba Rallye;Groupe B;1;1.3 125;1983;1985
+Talbot;Solara;C6;2;1.3 68;1980;1986
+Talbot;Solara;C6;2;SX 1.6 90;1980;1986
+Talbot;Solara;C6;2;1.5 85;1980;1986
+Talbot;Sunbeam;Sunbeam;1;Ti 1.6 100;1979;1981
+Talbot;Sunbeam;Sunbeam;1;1.6 69;1979;1981
+Talbot;Sunbeam;Sunbeam;1;1.0 42;1979;1981
+Talbot;Sunbeam;Sunbeam;1;1.3 59;1979;1981
+Talbot;Sunbeam;Sunbeam;1;Lotus 2.2 150;1979;1981
+Talbot;Sunbeam Lotus;Groupe 2;1;2.2 Lotus 250;1979;1981
+Talbot;Tagora;Tagora;1;2.2 115;1980;1983
+Talbot;Tagora;Tagora;1;2.3 TD 80;1980;1983
+Talbot;Tagora;Tagora;1;SX 2.7 V6 165;1980;1983
+Talbot-Lago;T15 Baby;T15;1;2.7 L4 110;1948;1951
+Talbot-Lago;T23;T23;1;4.0 L6 115;1937;1939
+Talbot-Lago;T26 Record;T26;1;4.5 L6 170;1946;1952
+Tata;Estate;Estate;1;2.0 Diesel 68;1992;2000
+Tata;Nano;Nano;1;0.6 35;2009;2018
+Tata;Nano;Nano;1;0.6 38;2009;2018
+Tata;Sierra;Sierra;1;2.0 Turbo Diesel 90;1991;2003
+Tata;Sierra;Sierra;1;2.0 Diesel 68;1991;2003
+Tata;Sumo;Sumo;1;3.0 DiCOR 85;1994;2019
+Tata;Sumo;Sumo;1;2.0 Diesel 68;1994;2019
+Tatra;Tatra 11;T11;1;1.1 Flat-2 12;1923;1927
+Tatra;Tatra 12;T12;1;1.1 Flat-2 14;1926;1933
+Tatra;Tatra 57;T57;1;1.2 Flat-4 18;1932;1949
+Tatra;Tatra 57;T57;1;57 B 1.3 Flat-4 20;1932;1949
+Tatra;Tatra 603;T603;1;2.5 V8 95;1956;1975
+Tatra;Tatra 603;T603;1;2.5 V8 105;1956;1975
+Tatra;Tatra 613;T613;1;3.5 V8 165;1974;1996
+Tatra;Tatra 700;T700;1;3.5 V8 201;1996;1999
+Tatra;Tatra 700;T700;1;4.4 V8 234;1996;1999
+Tatra;Tatra 77;T77;1;3.0 V8 60;1934;1938
+Tatra;Tatra 77;T77;1;77 A 3.4 V8 75;1934;1938
+Tatra;Tatra 87;T87;1;3.0 V8 75;1936;1950
+Tatra;Tatra 97;T97;1;1.8 Flat-4 40;1936;1939
+Tatra;Tatraplan;T600;1;2.0 Flat-4 52;1948;1952
+Terraplane;Deluxe Six;Terraplane;1;3.5 L6 89;1934;1937
+Terraplane;K;Essex-Terraplane;1;3.2 L6 71;1932;1933
+Terraplane;K;Essex-Terraplane;1;Eight 4.2 L8 96;1932;1933
+Terraplane;Super;Terraplane;1;3.5 L6 97;1936;1938
+Toro Rosso;AT01 / AT04;AlphaTauri;1;1.6 V6 Turbo Hybride Honda 1000;2020;2023
+Toro Rosso;STR1;STR1;1;3.0 V10 Cosworth bridé 700;2006;2006
+Toro Rosso;STR2 / STR8;Ferrari V8;1;2.4 V8 Ferrari 750;2007;2013
+Toro Rosso;STR9 / STR14;V6 hybride;1;1.6 V6 Turbo Hybride Honda 950;2014;2019
+Toro Rosso;STR9 / STR14;V6 hybride;1;1.6 V6 Turbo Hybride Renault 900;2014;2019
+Toro Rosso;STR9 / STR14;V6 hybride;1;1.6 V6 Turbo Hybride Renault 880;2014;2019
+Toro Rosso;STR9 / STR14;V6 hybride;1;1.6 V6 Turbo Hybride Ferrari 880;2014;2019
+Toro Rosso;VCARB 01 / 02;Racing Bulls;1;1.6 V6 Turbo Hybride Honda RBPT 1000;2024;2025
+Toro Rosso;VCARB 03;2026;1;1.6 V6 Turbo Hybride Red Bull Ford 1000;2026;
+Toyota;222D;Groupe S;1;2.1 Turbo 600;1985;1986
+Toyota;Carina;A60;1;1.6 75;1981;1984
+Toyota;Carina;A60;1;1.8 D 58;1981;1984
+Toyota;Carina E;T190;1;2.0 TD 83;1992;1997
+Toyota;Carina E;T190;1;2.0 GLi 133;1992;1997
+Toyota;Carina E;T190;1;2.0 GTi 175;1992;1997
+Toyota;Carina E;T190;1;2.0 D 73;1992;1997
+Toyota;Carina E;T190;1;1.6 XLi 107;1992;1997
+Toyota;Carina II;T150 / T170;1;2.0 128;1983;1992
+Toyota;Carina II;T150 / T170;1;1.6 107;1983;1992
+Toyota;Celica GT-Four Groupe A;ST165-ST205;R;2.0 Turbo 300;1988;1995
+Toyota;Celica Twin-Cam Turbo;TA64;1;2.1 Turbo 370;1983;1986
+Toyota;Corolla WRC;E110;R;2.0 Turbo 300;1997;1999
+Toyota;GR Supra GT4;A90;C;3.0 Turbo 430;2020;
+Toyota;GR Yaris Rally1;GR Yaris;R;1.6 Turbo Hybride 500;2022;
+Toyota;GR010 Hybrid;Hypercar;1;3.5 V6 Biturbo Hybride 680;2021;
+Toyota;Hilux Dakar;GR DKR Hilux;R;T1+ 3.5 V6 Biturbo 400;2012;2021
+Toyota;Hilux Dakar;GR DKR Hilux;R;5.0 V8 385;2012;2021
+Toyota;Land Cruiser;J70;1;LJ70 2.4 TD 86;1984;2006
+Toyota;Land Cruiser;J70;1;KZJ70 3.0 TD 125;1984;2006
+Toyota;Land Cruiser;J70;1;KDJ 3.0 D-4D 163;1984;2006
+Toyota;Land Cruiser;J70;1;BJ70 3.4 D 90;1984;2006
+Toyota;Land Cruiser;J90;1;KZJ90 3.0 TD 125;1996;2002
+Toyota;Land Cruiser;J90;1;VZJ90 3.4 V6 178;1996;2002
+Toyota;Picnic;XM10;1;2.0 129;1996;2001
+Toyota;Supra GT500;A80 / A90;C;2.0 Turbo 650;1995;
+Toyota;TF105;F1;1;3.0 V10 900;2002;2005
+Toyota;TS010;TS010;1;3.5 V10 700;1992;1993
+Toyota;TS020 GT-One;TS020;1;3.6 V8 Biturbo 600;1998;1999
+Toyota;TS050 Hybrid;TS030 / TS050;1;2.4 V6 Biturbo Hybride 1000;2012;2020
+Toyota;Yaris WRC;XP130;R;1.6 Turbo 380;2017;2021
+Trabant;1.1;1.1;1;1.1 40;1990;1991
+Tracta;Type A;Type A;1;1.1 35;1927;1930
+Tracta;Type E;Type E;1;1.6 45;1930;1932
+Triumph;Acclaim;Acclaim;1;1.3 70;1981;1984
+Triumph;Dolomite Sprint Groupe 1;Dolomite;C;2.0 16V 200;1973;1980
+Triumph;Mayflower;TDA / TDB;1;1.25 38;1949;1953
+Triumph;Renown;TDA;1;2.1 68;1949;1954
+Triumph;Roadster;18T / 20TD;1;1.8 63;1946;1949
+Triumph;Roadster;18T / 20TD;1;2.1 68;1946;1949
+Triumph;TR rallye / Le Mans;TR2-TR4;C;2.0 130;1954;1965
+Triumph;TR7 V8 rallye;TR7;R;3.5 V8 300;1978;1980
+Tucker;48 Torpedo;48;1;5.5 Flat-6 168;1947;1948
+Turcat-Méry;UG;UG;1;2.0 40;1924;1928
+Tyrrell;001 / 006;DFV 1970-1974;1;3.0 V8 DFV 450;1970;1974
+Tyrrell;007;007;1;3.0 V8 DFV 465;1974;1976
+Tyrrell;008 / 011;DFV 1978-1982;1;3.0 V8 DFV 480;1978;1983
+Tyrrell;012 / 014;1983-1986;1;1.5 V6 Turbo Renault 800;1983;1986
+Tyrrell;012 / 014;1983-1986;1;3.0 V8 DFY 520;1983;1986
+Tyrrell;017 / 019;3,5 litres Cosworth;1;3.5 V8 DFZ 575;1987;1990
+Tyrrell;017 / 019;3,5 litres Cosworth;1;3.5 V8 DFR 620;1987;1990
+Tyrrell;020;020;1;3.5 V10 Honda 680;1991;1992
+Tyrrell;020;020;1;3.5 V10 Ilmor 680;1991;1992
+Tyrrell;021 / 025;Yamaha;1;3.5 V10 Yamaha 700;1993;1997
+Tyrrell;021 / 025;Yamaha;1;3.0 V8 Ford ED 600;1993;1997
+Tyrrell;026;026;1;3.0 V10 Ford 730;1998;1998
+Tyrrell;P34;Six roues;1;3.0 V8 DFV 470;1976;1977
+UAZ;UAZ Hunter;Hunter;1;Diesel 2.2 114;2003;2024
+UAZ;UAZ Hunter;Hunter;1;2.7 128;2003;2024
+UAZ;UAZ Hunter;Hunter;1;2.9 104;2003;2024
+UAZ;UAZ Patriot;Patriot;1;2.7 135;2005;2018
+UAZ;UAZ Patriot;Patriot;1;2.7 150;2005;2018
+UAZ;UAZ Patriot;Patriot;1;Diesel 2.3 116;2005;2018
+UAZ;UAZ Patriot;Patriot;1;2.7 128;2005;2018
+UAZ;UAZ Patriot;Patriot;1;Diesel 2.2 114;2005;2018
+UAZ;UAZ Pickup;Pickup;1;2.7 150;2008;2018
+UAZ;UAZ Pickup;Pickup;1;2.7 135;2008;2018
+UAZ;UAZ Pickup;Pickup;1;Diesel 2.2 114;2008;2018
+UAZ;UAZ Pickup;Pickup;1;2.7 128;2008;2018
+Unic;L9;L9;1;2.0 30;1922;1927
+Unic;U4;U4;1;2.0 40;1931;1936
+Vanden Plas;Princess 3-Litre;Princess 3-Litre;1;2.9 L6 109;1959;1964
+Vanden Plas;Princess 3-Litre;Princess 3-Litre;1;2.9 L6 122;1959;1964
+Vanden Plas;Princess 4 Litre;Princess 4 Litre;1;4.0 L6 122;1957;1968
+Vanwall;Vandervell 680;Hypercar;1;4.5 V8 Gibson 680;2023;2023
+Vauxhall;10-4;H-Type;1;1.2 32;1937;1940
+Vauxhall;12-4;I-Type;1;1.4 35;1938;1940
+Vauxhall;14-6;J-Type;1;1.8 49;1938;1948
+Vauxhall;14/40;M-Type;1;2.3 41;1922;1927
+Vauxhall;20/60;R-Type;1;2.8 61;1927;1930
+Vauxhall;25;G-Type;1;3.2 81;1937;1940
+Vauxhall;Astra;Astra Mk1 (D);1;GTE 1.8 115;1980;1984
+Vauxhall;Astra;Astra Mk1 (D);1;1.6 D 54;1980;1984
+Vauxhall;Astra;Astra Mk1 (D);1;1.2 53;1980;1984
+Vauxhall;Astra;Astra Mk1 (D);1;1.3 75;1980;1984
+Vauxhall;Astra;Astra Mk2 (E);1;1.2 55;1984;1991
+Vauxhall;Astra;Astra Mk2 (E);1;1.7 D 57;1984;1991
+Vauxhall;Astra;Astra Mk2 (E);1;1.3 75;1984;1991
+Vauxhall;Astra;Astra Mk2 (E);1;GSi 16V 2.0 150;1984;1991
+Vauxhall;Astra;Astra Mk2 (E);1;1.6 75;1984;1991
+Vauxhall;Astra;Astra Mk2 (E);1;GSi 2.0 115;1984;1991
+Vauxhall;Cadet;VY / VX;1;17 HP 2.0 49;1930;1933
+Vauxhall;Cadet;VY / VX;1;26 HP 3.2 61;1930;1933
+Vauxhall;Carlton;Carlton Mk1;1;2.3 TD 86;1978;1986
+Vauxhall;Carlton;Carlton Mk1;1;2.3 D 65;1978;1986
+Vauxhall;Carlton;Carlton Mk1;1;2.0 E 110;1978;1986
+Vauxhall;Carlton;Carlton Mk1;1;1.8 90;1978;1986
+Vauxhall;Carlton;Carlton Mk1;1;2.0 100;1978;1986
+Vauxhall;Carlton;Carlton Mk2;1;2.0 115;1986;1993
+Vauxhall;Carlton;Carlton Mk2;1;2.3 TD 100;1986;1993
+Vauxhall;Carlton;Carlton Mk2;1;3000 3.0 177;1986;1993
+Vauxhall;Carlton;Carlton Mk2;1;3000 24V 3.0 204;1986;1993
+Vauxhall;Carlton;Carlton Mk2;1;2.4 125;1986;1993
+Vauxhall;Carlton;Carlton Mk2;1;1.8 90;1986;1993
+Vauxhall;Cavalier;Cavalier Mk2;1;1.8 E 115;1981;1988
+Vauxhall;Cavalier;Cavalier Mk2;1;1.6 D 54;1981;1988
+Vauxhall;Cavalier;Cavalier Mk2;1;2.0 115;1981;1988
+Vauxhall;Cavalier;Cavalier Mk2;1;1.3 75;1981;1988
+Vauxhall;Cavalier;Cavalier Mk2;1;1.6 75;1981;1988
+Vauxhall;Cavalier;Cavalier Mk3;1;1.8 90;1988;1995
+Vauxhall;Cavalier;Cavalier Mk3;1;2.0 115;1988;1995
+Vauxhall;Cavalier;Cavalier Mk3;1;2.5 V6 170;1988;1995
+Vauxhall;Cavalier;Cavalier Mk3;1;1.7 TD 82;1988;1995
+Vauxhall;Cavalier;Cavalier Mk3;1;1.6 75;1988;1995
+Vauxhall;Cavalier;Cavalier Mk3;1;Turbo 4x4 2.0 204;1988;1995
+Vauxhall;Cavalier;Cavalier Mk3;1;2000 16V 2.0 150;1988;1995
+Vauxhall;Chevette;Chevette;1;1.3 59;1975;1984
+Vauxhall;Chevette;Chevette;1;HS 2.3 16V 137;1975;1984
+Vauxhall;Cresta;E-Type;1;2.3 65;1954;1957
+Vauxhall;Cresta;PA;1;2.3 84;1957;1962
+Vauxhall;Cresta;PA;1;2.6 96;1957;1962
+Vauxhall;Cresta;PB;1;3.3 117;1962;1965
+Vauxhall;Cresta;PB;1;2.6 96;1962;1965
+Vauxhall;Cresta;PC;1;3.3 125;1965;1972
+Vauxhall;Firenza;HC;1;1.3 54;1971;1975
+Vauxhall;Firenza;HC;1;1.6 70;1971;1975
+Vauxhall;Firenza;HC;1;HP 2.3 133;1971;1975
+Vauxhall;Firenza;HC;1;1.8 78;1971;1975
+Vauxhall;Firenza;HC;1;2.3 110;1971;1975
+Vauxhall;Firenza;HC;1;2.0 96;1971;1975
+Vauxhall;Frontera;Frontera A;1;2.4 125;1991;1998
+Vauxhall;Frontera;Frontera A;1;2.8 TD 113;1991;1998
+Vauxhall;Frontera;Frontera A;1;2.3 TD 100;1991;1998
+Vauxhall;Frontera;Frontera A;1;2.0 115;1991;1998
+Vauxhall;Light Six;ASX / ASY;1;12 HP 1.5 42;1933;1938
+Vauxhall;Light Six;ASX / ASY;1;14 HP 1.8 49;1933;1938
+Vauxhall;Lotus Carlton;Carlton Mk2;L;3.6 Biturbo 382;1990;1992
+Vauxhall;Magnum;HC;1;1.8 78;1973;1978
+Vauxhall;Magnum;HC;1;2.3 110;1973;1978
+Vauxhall;Nova;Nova;1;1.0 45;1983;1993
+Vauxhall;Nova;Nova;1;1.2 55;1983;1993
+Vauxhall;Nova;Nova;1;1.5 TD 67;1983;1993
+Vauxhall;Nova;Nova;1;1.3 70;1983;1993
+Vauxhall;Nova;Nova;1;GSi 1.6 100;1983;1993
+Vauxhall;Nova;Nova;1;1.4 60;1983;1993
+Vauxhall;Royale Coupé;Royale Coupé;1;2.5 136;1978;1982
+Vauxhall;Royale Coupé;Royale Coupé;1;3.0 E 180;1978;1982
+Vauxhall;Senator;Royale / Senator A;1;2.5 136;1978;1987
+Vauxhall;Senator;Royale / Senator A;1;2.8 140;1978;1987
+Vauxhall;Senator;Royale / Senator A;1;3.0 E 180;1978;1987
+Vauxhall;Senator;Senator B;1;3.0 177;1987;1993
+Vauxhall;Senator;Senator B;1;3.0 24V 204;1987;1993
+Vauxhall;Senator;Senator B;1;2.6 150;1987;1993
+Vauxhall;Signum;Signum;1;2.8 V6 Turbo 230;2003;2008
+Vauxhall;Signum;Signum;1;2.2 155;2003;2008
+Vauxhall;Signum;Signum;1;1.9 CDTi 150;2003;2008
+Vauxhall;Signum;Signum;1;1.9 CDTi 120;2003;2008
+Vauxhall;Signum;Signum;1;1.8 122;2003;2008
+Vauxhall;Signum;Signum;1;3.2 V6 211;2003;2008
+Vauxhall;Velox;E-Type;1;2.3 56;1951;1957
+Vauxhall;Velox;E-Type;1;2.3 65;1951;1957
+Vauxhall;Velox;L-Type;1;2.3 55;1948;1951
+Vauxhall;Ventora;FD / FE;1;3.3 125;1968;1976
+Vauxhall;Viceroy;Viceroy;1;2.5 115;1980;1982
+Vauxhall;Victor;F;1;1.5 56;1957;1961
+Vauxhall;Victor;FB;1;1.5 57;1961;1964
+Vauxhall;Victor;FB;1;1.6 60;1961;1964
+Vauxhall;Victor;FB;1;VX4/90 1.5 72;1961;1964
+Vauxhall;Victor;FC 101;1;VX4/90 1.6 86;1964;1967
+Vauxhall;Victor;FC 101;1;1.6 71;1964;1967
+Vauxhall;Victor;FD;1;1.6 73;1967;1972
+Vauxhall;Victor;FD;1;2.0 105;1967;1972
+Vauxhall;Victor;FD;1;VX4/90 2.0 106;1967;1972
+Vauxhall;Victor;FE;1;VX4/90 2.3 112;1972;1978
+Vauxhall;Victor;FE;1;1.8 78;1972;1978
+Vauxhall;Victor;FE;1;2.3 110;1972;1978
+Vauxhall;Victor;FE;1;VX 2300 2.3 110;1972;1978
+Vauxhall;Viscount;PC;1;3.3 125;1966;1972
+Vauxhall;Viva;HA;1;1.1 45;1963;1966
+Vauxhall;Viva;HB;1;SL90 1.2 61;1966;1970
+Vauxhall;Viva;HB;1;1.2 48;1966;1970
+Vauxhall;Viva;HB;1;1.6 84;1966;1970
+Vauxhall;Viva;HC;1;1.3 54;1970;1979
+Vauxhall;Viva;HC;1;1800 1.8 78;1970;1979
+Vauxhall;Viva;HC;1;1.2 50;1970;1979
+Vauxhall;Wyvern;E-Type;1;1.5 41;1951;1957
+Vauxhall;Wyvern;L-Type;1;1.4 35;1948;1951
+Velie;Model 38;Model 38;1;4.7 L6 41;1915;1918
+Velie;Model 50;Model 50;1;3.1 L6 46;1926;1928
+Velie;Model 58;Model 58;1;3.4 L6 51;1922;1926
+Venturi;260;260;1;2.9 V6 Turbo 260;1989;1994
+Venturi;400 GT;400 GT;1;3.0 V6 Biturbo 408;1994;1996
+Venturi;Atlantique;Atlantique 300;1;210 3.0 V6 210;1996;2000
+Venturi;Atlantique;Atlantique 300;1;300 Biturbo 3.0 V6 310;1996;2000
+Venturi;Atlantique;Atlantique 300;1;300 3.0 V6 Turbo 281;1996;2000
+Venturi;Buckeye Bullet;VBB-2.5;1;Électrique Record 700;2010;2010
+Venturi;Coupé;Coupé;1;2.5 V6 Turbo 200;1987;1993
+Venturi;Coupé;Coupé;1;2.5 V6 Turbo 210;1987;1993
+Venturi;Transcup;Transcup;1;2.5 V6 Turbo 200;1988;1994
+Venturi;Transcup;Transcup;1;2.9 V6 Turbo 260;1988;1994
+Venturi;VBB-3;VBB-3;1;Électrique Record 3000;2016;2016
+Veritas;Dyna;Dyna-Veritas;1;0.75 32;1950;1952
+Veritas;RS;RS;1;2.0 Course 80;1947;1949
+Vespa;400;400;1;2T 0.4 14;1957;1961
+Viking;Model 8;Viking;1;4.3 V8 82;1929;1931
+Vinot-Deguingand;Type L;L;1;1.8 20;1920;1926
+Voisin;Biscooter;Biscooter;1;2T 0.2 9;1953;1958
+Voisin;C1;C1;1;4.0 80;1919;1922
+Voisin;C11;C11;1;2.3 L6 66;1926;1928
+Voisin;C12;C12;1;4.5 L6 105;1926;1933
+Voisin;C14;C14;1;2.3 L6 66;1927;1931
+Voisin;C23;C23;1;3.0 L6 80;1931;1936
+Voisin;C25 Aérodyne;C25;1;3.0 L6 103;1934;1935
+Voisin;C28;C28;1;3.0 L6 103;1935;1937
+Voisin;C5;C5;1;4.0 100;1923;1928
+Volkswagen;Golf;Mk1;3;1.8 98;1983;1993
+Volkswagen;Golf;Mk1;3;1.6 72;1983;1993
+Volkswagen;Golf;Mk1;3;1.8 90;1983;1993
+Volkswagen;Golf;Mk1;3;GTI 1.8 112;1983;1993
+Volkswagen;Golf GTI Groupe A;Golf II;R;1.8 16V 200;1986;1990
+Volkswagen;Golf GTI TCR;Golf VII;C;2.0 Turbo 350;2016;2021
+Volkswagen;Golf Kit Car;Golf III;1;Kit Car 2.0 16V 250;1995;1998
+Volkswagen;ID.R;ID.R;1;Électrique 680;2018;2019
+Volkswagen;Polo GTI R5;Polo VI;R;1.6 Turbo 272;2018;2021
+Volkswagen;Polo Kit Car / S1600;Polo III / IV;1;Kit Car 1.6 16V 200;1997;2006
+Volkswagen;Polo Kit Car / S1600;Polo III / IV;1;S1600 1.6 16V 215;1997;2006
+Volkswagen;Polo R WRC;Polo V;R;1.6 Turbo 318;2013;2016
+Volkswagen;Race Touareg;Touareg;R;2.5 TDI 5 cylindres 300;2005;2011
+Volkswagen;Santana;B2;1;1.9 5 cylindres 115;1981;1985
+Volkswagen;Santana;B2;1;1.6 75;1981;1985
+Volkswagen;Taro;Taro;1;2.4 D 83;1989;1997
+Volkswagen;XL1;XL1;1;0.8 TDI Hybride rechargeable 75;2014;2016
+Volvo;240 Turbo Groupe A;240;C;2.1 Turbo 300;1983;1986
+Volvo;850 BTCC;850;C;2.0 5 cylindres 290;1994;1996
+Volvo;PV444 / PV544;PV;1;PV544 1.6 66;1947;1965
+Volvo;PV444 / PV544;PV;1;PV444 1.4 40;1947;1965
+Volvo;PV444 / PV544;PV;1;PV444 1.6 60;1947;1965
+Volvo;PV444 / PV544;PV;1;PV544 1.8 75;1947;1965
+Volvo;PV444 / PV544;PV;1;PV544 1.8 Sport 95;1947;1965
+Volvo;PV544 rallye;PV544;R;1.8 110;1958;1966
+Volvo;S60 Polestar TC1;S60 II;C;1.6 Turbo 380;2014;2017
+Wanderer;W10;W10;1;1.5 30;1926;1932
+Wanderer;W11;W11;1;2.5 L6 50;1928;1932
+Wanderer;W21;W21;1;1.7 L6 35;1933;1935
+Wanderer;W22;W22;1;2.0 L6 40;1933;1935
+Wanderer;W23;W23;1;2.6 L6 62;1937;1940
+Wanderer;W24;W24;1;1.8 42;1937;1940
+Wanderer;W25K;W25K;1;2.0 L6 Compresseur 85;1936;1938
+Wartburg;1.3;1.3;1;1.3 58;1988;1991
+Williams;FW06 / FW08;DFV 1978-1983;1;FW07 3.0 V8 DFV 490;1978;1983
+Williams;FW06 / FW08;DFV 1978-1983;1;3.0 V8 DFV 480;1978;1983
+Williams;FW06 / FW08;DFV 1978-1983;1;FW08 3.0 V8 DFV 510;1978;1983
+Williams;FW09 / FW11;Honda turbo;1;1.5 V6 Turbo Honda 800;1983;1987
+Williams;FW09 / FW11;Honda turbo;1;FW11 1.5 V6 Turbo Honda 1000;1983;1987
+Williams;FW12 / FW13;1988-1990;1;3.5 V10 Renault 650;1988;1990
+Williams;FW12 / FW13;1988-1990;1;3.5 V8 Judd 600;1988;1990
+Williams;FW14 / FW15C;Renault V10 3.5;1;FW14B 3.5 V10 Renault 770;1991;1993
+Williams;FW14 / FW15C;Renault V10 3.5;1;3.5 V10 Renault RS3 750;1991;1993
+Williams;FW14 / FW15C;Renault V10 3.5;1;FW15C 3.5 V10 Renault 780;1991;1993
+Williams;FW16 / FW17;1994-1995;1;3.0 V10 Renault RS7 690;1994;1995
+Williams;FW16 / FW17;1994-1995;1;3.5 V10 Renault RS6 770;1994;1995
+Williams;FW18 / FW19;Renault V10 3.0;1;3.0 V10 Renault RS8 730;1996;1997
+Williams;FW18 / FW19;Renault V10 3.0;1;3.0 V10 Renault RS9 760;1996;1997
+Williams;FW20 / FW21;Mecachrome / Supertec;1;3.0 V10 Mecachrome 760;1998;1999
+Williams;FW22 / FW27;BMW V10;1;3.0 V10 BMW 900;2000;2005
+Williams;FW22 / FW27;BMW V10;1;3.0 V10 BMW 810;2000;2005
+Williams;FW28 / FW35;V8 2,4 litres;1;2.4 V8 Toyota 750;2006;2013
+Williams;FW28 / FW35;V8 2,4 litres;1;2.4 V8 Cosworth 750;2006;2013
+Williams;FW28 / FW35;V8 2,4 litres;1;2.4 V8 Renault 750;2006;2013
+Williams;FW28 / FW35;V8 2,4 litres;1;2.4 V8 Cosworth 740;2006;2013
+Williams;FW36 / FW43;V6 hybride;1;1.6 V6 Turbo Hybride Mercedes 900;2014;2021
+Williams;FW36 / FW43;V6 hybride;1;1.6 V6 Turbo Hybride Mercedes 1000;2014;2021
+Williams;FW44 / FW47;Effet de sol;1;1.6 V6 Turbo Hybride Mercedes 1000;2022;2025
+Williams;FW48;2026;1;1.6 V6 Turbo Hybride Mercedes 1000;2026;
+Wills Sainte Claire;A-68;A-68;1;4.4 V8 66;1921;1923
+Wills Sainte Claire;B-68;B-68;1;4.4 V8 68;1924;1925
+Wills Sainte Claire;T-6;T-6;1;4.4 L6 67;1925;1926
+Willys;Aero;Aero;1;2.6 L6 76;1952;1955
+Willys;Aero;Aero;1;2.6 L6 91;1952;1955
+Willys;Jeep Station Wagon;Station Wagon;1;2.2 64;1946;1965
+Willys;Jeep Station Wagon;Station Wagon;1;2.2 76;1946;1965
+Willys;Jeep Station Wagon;Station Wagon;1;2.6 L6 91;1946;1965
+Willys;Jeepster;VJ;1;2.2 64;1948;1950
+Willys;Model 77;Model 77;1;2.2 49;1933;1936
+Willys;Whippet;Model 96;1;2.2 30;1926;1931
+Willys;Whippet;Model 98;1;2.6 L6 41;1928;1931
+Willys;Willys-Knight Model 70;Model 70;1;3.2 L6 54;1925;1928
+Winton;Bullet;Bullet;1;17.0 Course 71;1902;1904
+Wolseley;1500;1500;1;1.5 51;1957;1965
+Wolseley;4/44 / 15/50;4/44;1;4/44 1.25 47;1952;1958
+Wolseley;4/44 / 15/50;4/44;1;15/50 1.5 51;1952;1958
+Wolseley;6/80;6/80;1;2.2 L6 73;1948;1954
+Wolseley;6/90;6/90;1;2.6 L6 96;1954;1959
+Wuling;Baojun 510;510;1;1.5 107;2016;2021
+Wuling;Hongguang;Hongguang;1;1.2 82;2010;
+Wuling;Hongguang;Hongguang;1;1.5 107;2010;
+Wuling;Hongguang S;Hongguang S;1;1.5 107;2013;
+Wuling;Rongguang;Rongguang;1;1.2 82;2008;
+Wuling;Rongguang;Rongguang;1;1.5 107;2008;
+Wuling;Victory;Victory;1;1.5 Turbo 147;2020;
+XPeng;G3;G3;1;Électrique 197;2018;2023
+XPeng;P5;P5;1;Électrique 211;2021;2023
+Yugo;45 / 55 / 65;Koral;1;55 1.1 55;1980;2008
+Yugo;45 / 55 / 65;Koral;1;65 1.3 65;1980;2008
+Yugo;45 / 55 / 65;Koral;1;45 0.9 45;1980;2008
+Yugo;Florida;Florida;1;1.3 65;1988;2008
+Yugo;Florida;Florida;1;1.1 60;1988;2008
+ZAZ;Tavria;1102;1;1.1 53;1987;1997
+ZAZ;Zaporojets 965;965;1;965A 0.9 30;1960;1969
+ZAZ;Zaporojets 965;965;1;0.75 23;1960;1969
+ZAZ;Zaporojets 966 / 968;966;1;966 0.9 30;1966;1994
+ZAZ;Zaporojets 966 / 968;966;1;968 1.2 41;1966;1994
+ZIL;ZIL-111;111;1;6.0 V8 200;1958;1967
+ZIL;ZIL-114;114;1;7.0 V8 300;1967;1978
+ZIL;ZIL-115;115;1;7.7 V8 315;1978;1985
+ZIL;ZIL-4104;4104;1;7.7 V8 315;1985;2002
+Zap;Xebra;Xebra;1;Électrique 7;2006;2009
+Zastava;101 / Skala;101;1;1.3 65;1971;2008
+Zastava;101 / Skala;101;1;1.1 55;1971;2008
+Zastava;1300 / 1500;116;1;1500 1.5 72;1961;1979
+Zastava;1300 / 1500;116;1;1300 1.3 60;1961;1979
+Zastava;600 / 750;100;1;750 0.8 25;1955;1985
+Zastava;600 / 750;100;1;600 0.6 22;1955;1985
+Zündapp;Janus;Janus;1;2T 0.25 14;1957;1958
