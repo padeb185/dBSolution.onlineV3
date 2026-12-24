@@ -1,0 +1,43 @@
+{% load i18n %}
+{# Règles de vente d'un véhicule d'occasion : pays de la société (ouvert) et autres pays (repliés). Voir regles.py #}
+{% if regles or regles_autres %}
+<div class="vv-carte mt-4">
+    <h2 class="vv-titre">{% trans "Règles de vente d'un véhicule d'occasion" %}{% if regles %} – {{ regles.titre }}{% endif %}</h2>
+    {% if regles %}
+        {% if regles.region %}
+        <p class="text-sm text-gray-600 mb-2">{% blocktrans with r=regles.region %}Acheteur situé en {{ r }} (d'après le code postal de son adresse) : la règle de cette Région est mise en évidence.{% endblocktrans %}</p>
+        {% endif %}
+        <ul class="text-sm space-y-2">
+        {% for r in regles.regles %}
+            <li class="{% if r.concerne %}border-l-4 border-sky-500 bg-sky-50 pl-3 py-1{% else %}pl-4{% endif %}">
+                <strong>{{ r.titre }}</strong> — {{ r.texte }}
+                <span class="text-xs text-gray-500">
+                    {% for s in r.sources %}<a href="{{ s.url }}" target="_blank" rel="noopener" class="underline">{{ s.libelle }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+                </span>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-sm text-gray-600">{% trans "Aucune règle documentée pour le pays de la société." %}</p>
+    {% endif %}
+    {% if regles_autres %}
+    <details class="mt-3 text-sm">
+        <summary class="cursor-pointer font-semibold">{% trans "Autres pays" %}</summary>
+        {% for p in regles_autres %}
+        <h3 class="font-semibold mt-3">{{ p.titre }}</h3>
+        <ul class="space-y-1 mt-1">
+            {% for r in p.regles %}
+            <li class="pl-4">
+                <strong>{{ r.titre }}</strong>{% if r.region %} ({{ r.region }}){% endif %} — {{ r.texte }}
+                <span class="text-xs text-gray-500">
+                    {% for s in r.sources %}<a href="{{ s.url }}" target="_blank" rel="noopener" class="underline">{{ s.libelle }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </details>
+    {% endif %}
+    <p class="text-xs text-gray-500 mt-3">{% trans "Aide-mémoire établi le 24/12/2026 d'après les sites cités : ce n'est pas un avis juridique, vérifiez les règles en vigueur avant la vente." %}</p>
+</div>
+{% endif %}

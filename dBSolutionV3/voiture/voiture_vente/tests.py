@@ -172,3 +172,100 @@ class ConditionsGeneralesVenteTests(SimpleTestCase):
         self.assertEqual(len(b), 8)
         self.assertTrue(b[0]["titre"].startswith("1. "))
         self.assertEqual(blocs(""), [])
+
+
+class ReglesVenteTests(SimpleTestCase):
+    """Règles de vente d'un véhicule d'occasion par pays et par Région belge (regles.py)."""
+
+    def _vente(self, **kw):
+        base = dict(type_acheteur="PARTICULIER", date_vente=date(2026, 12, 24), acheteur_pays="BE",
+                    acheteur_adresse="Rue Haute 1\n1000 Bruxelles", doc_car_pass=False, doc_controle_technique=False,
+                    exemplaire=SimpleNamespace(date_mise_en_circulation=date(2018, 5, 1)))
+        base.update(kw)
+        return SimpleNamespace(**base)
+
+    def test_region_par_code_postal(self):
+        from . import regles
+        self.assertEqual(regles.region_belge("1050"), regles.BRUXELLES)
+        self.assertEqual(regles.region_belge(1300), regles.WALLONIE)
+        self.assertEqual(regles.region_belge("9000"), regles.FLANDRE)
+        self.assertEqual(regles.region_belge("4000"), regles.WALLONIE)
+        self.assertIsNone(regles.region_belge("abc"))
+        self.assertEqual(regles.region_acheteur(self._vente(acheteur_adresse="Korenmarkt 12\n9000 Gent")), regles.FLANDRE)
+        self.assertIsNone(regles.region_acheteur(self._vente(acheteur_pays="FR", acheteur_adresse="75001 Paris")))
+
+    def test_belgique_avant_2027(self):
+        from . import regles
+        niveaux = [n for n, _m in regles.alertes_regles(self._vente(), "BE")]
+        self.assertEqual(niveaux, ["attention", "attention"])           # Car-Pass + contrôle occasion
+        self.assertEqual(regles.alertes_regles(self._vente(doc_car_pass=True, doc_controle_technique=True), "BE"), [])
+
+    def test_belgique_2027_selon_la_region_de_l_acheteur(self):
+        from . import regles
+        flandre = self._vente(date_vente=date(2027, 1, 15), doc_car_pass=True, acheteur_adresse="Korenmarkt 12\n9000 Gent")
+        self.assertEqual([n for n, _m in regles.alertes_regles(flandre, "BE")], ["info"])
+        wallonie = self._vente(date_vente=date(2027, 1, 15), doc_car_pass=True, acheteur_adresse="Rue Neuve 3\n5000 Namur")
+        self.assertEqual([n for n, _m in regles.alertes_regles(wallonie, "BE")], ["attention"])
+        bruxelles = self._vente(date_vente=date(2027, 1, 15), doc_car_pass=True)
+        self.assertEqual([n for n, _m in regles.alertes_regles(bruxelles, "BE")], ["attention"])
+
+    def test_professionnel_et_autres_pays(self):
+        from . import regles
+        pro = self._vente(type_acheteur="PROFESSIONNEL")
+        self.assertEqual([n for n, _m in regles.alertes_regles(pro, "BE")], ["info"])
+        fr = self._vente(acheteur_pays="FR")
+        self.assertEqual([n for n, _m in regles.alertes_regles(fr, "FR")], ["attention", "info"])
+        recent = self._vente(acheteur_pays="FR", exemplaire=SimpleNamespace(date_mise_en_circulation=date(2025, 1, 1)))
+        self.assertEqual([n for n, _m in regles.alertes_regles(recent, "FR")], ["info"])
+        self.assertEqual(regles.alertes_regles(self._vente(acheteur_pays="ES"), "ES"), [])
+
+    def test_fiches(self):
+        from . import regles
+        fiche = regles.regles_vente("BE", self._vente())
+        self.assertEqual(str(fiche["region"]), "Région de Bruxelles-Capitale")
+        self.assertEqual(sum(1 for r in fiche["regles"] if r["concerne"]), 1)
+        self.assertTrue(all(r["sources"] for r in fiche["regles"]))
+        self.assertIsNone(regles.regles_vente("SE"))
+        self.assertEqual([p["pays"] for p in regles.autres_pays("BE")],
+                         ["FR", "DE", "NL", "LU", "ES", "IT", "GB", "CH", "AT", "PT", "US", "CA"])
+
+    def test_pays_d_immatriculation_prioritaire(self):
+        from . import regles
+        # Société belge, véhicule immatriculé en France : règles et alertes françaises
+        vente = self._vente(acheteur_pays="FR", exemplaire=SimpleNamespace(pays="FR", date_mise_en_circulation=date(2018, 5, 1)))
+        self.assertEqual(regles.pays_immatriculation(vente), "FR")
+        self.assertEqual(regles.regles_vente("BE", vente)["pays"], "FR")
+        self.assertTrue(regles.regles_vente("BE", vente)["par_immatriculation"])
+        self.assertEqual([n for n, _m in regles.alertes_regles(vente, "BE")], ["attention", "info"])
+        self.assertNotIn("FR", [p["pays"] for p in regles.autres_pays("BE", vente)])
+        # Pays d'immatriculation inconnu : pays de la société
+        self.assertEqual(regles.regles_vente("BE", self._vente())["pays"], "BE")
+        self.assertFalse(regles.regles_vente("BE", self._vente())["par_immatriculation"])
+        # États-Unis et Canada : règles de l'État / de la province d'immatriculation
+        us = self._vente(acheteur_pays="US", exemplaire=SimpleNamespace(pays="US", etat_us="CA", region_plaque="",
+                                                                        date_mise_en_circulation=None))
+        fiche = regles.regles_vente("BE", us)
+        self.assertEqual((fiche["pays"], fiche["subdivision"], len(fiche["regles"])), ("US", "California", 2))
+        qc = self._vente(exemplaire=SimpleNamespace(pays="CA", etat_us="", region_plaque="QC", date_mise_en_circulation=None))
+        self.assertEqual(regles.regles_vente("BE", qc)["subdivision"], "Québec")
+        inconnu = self._vente(exemplaire=SimpleNamespace(pays="US", etat_us="IL", region_plaque="", date_mise_en_circulation=None))
+        fiche = regles.regles_vente("BE", inconnu)
+        self.assertEqual((fiche["subdivision_manquante"], fiche["regles"]), ("IL", []))
+        vide = self._vente(exemplaire=SimpleNamespace(pays="US", etat_us="", region_plaque="", date_mise_en_circulation=None))
+        self.assertIs(regles.regles_vente("BE", vide)["subdivision_manquante"], True)
+        tous = [p for p in regles.autres_pays("BE") if p["pays"] == "US"][0]
+        self.assertEqual({r["region"] for r in tous["regles"]}, {"California", "Texas", "Florida", "New York", "Pennsylvania", "Ohio", "Georgia", "North Carolina",
+                          "Michigan", "New Jersey", "Virginia", "Washington", "Arizona",
+                          "Massachusetts", "Tennessee", "Indiana", "Missouri", "Maryland", "Wisconsin",
+                          "Colorado", "Minnesota", "South Carolina", "Alabama", "Louisiana", "Kentucky",
+                          "Oregon", "Oklahoma", "Connecticut", "Utah", "Iowa", "Nevada",
+                          "Arkansas", "Mississippi", "Kansas", "New Mexico", "Nebraska", "Idaho",
+                          "West Virginia", "Hawaii", "New Hampshire", "Maine", "Montana", "Rhode Island",
+                          "Delaware", "South Dakota", "North Dakota", "Alaska", "Vermont", "Wyoming",
+                          "District of Columbia"})
+        canada = [p for p in regles.autres_pays("BE") if p["pays"] == "CA"][0]
+        self.assertEqual(len({r["region"] for r in canada["regles"]}), 8)
+        self.assertEqual(regles.alertes_regles(us, "BE"), [])
+        for code in ("ES", "IT", "GB", "CH", "AT", "PT"):
+            fiche = regles.regles_vente(code)
+            self.assertTrue(fiche["regles"] and all(r["sources"] for r in fiche["regles"]), code)

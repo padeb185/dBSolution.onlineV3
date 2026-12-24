@@ -167,6 +167,8 @@
         {% if vente.remarques %}<p class="text-sm mt-2"><strong>{% trans "Remarques" %} :</strong> {{ vente.remarques|linebreaksbr }}</p>{% endif %}
     </div>
 
+    {% include "voiture_vente/_regles.html" %}
+
     <!-- Annulation / suppression -->
     {% if vente.est_emise %}
     <details class="vv-carte">

@@ -154,7 +154,8 @@ def nouvelle(request):
     else:
         form = VenteVehiculeForm(instance=instance, societe=societe, exemplaire=exemplaire,
                                  initial=_valeurs_initiales(exemplaire))
-    return render(request, "voiture_vente/form.html", {"form": form, "exemplaire": exemplaire, "vente": None})
+    return render(request, "voiture_vente/form.html", {"form": form, "exemplaire": exemplaire, "vente": None,
+                                                       **_regles(instance)})
 
 
 @never_cache
@@ -177,7 +178,16 @@ def modifier(request, pk):
             return redirect("voiture_vente:detail", pk=vente.pk)
     else:
         form = VenteVehiculeForm(instance=vente, societe=request.user.societe, exemplaire=vente.exemplaire)
-    return render(request, "voiture_vente/form.html", {"form": form, "exemplaire": vente.exemplaire, "vente": vente})
+    return render(request, "voiture_vente/form.html", {"form": form, "exemplaire": vente.exemplaire, "vente": vente,
+                                                       **_regles(vente)})
+
+
+# ------------------------------------------------------------------
+# Règles de vente d'un véhicule d'occasion (pays de la société, Région de l'acheteur) : voir regles.py
+# ------------------------------------------------------------------
+def _regles(vente):
+    from . import regles
+    return {"regles": regles.regles_vente(vente.pays, vente), "regles_autres": regles.autres_pays(vente.pays, vente)}
 
 
 # ------------------------------------------------------------------
@@ -204,6 +214,7 @@ def detail(request, pk):
         "ex": vente.exemplaire,
         "prix": vente.calcul_prix(),
         "alertes": alertes,
+        **_regles(vente),
         "bloquant": any(n == "erreur" for n, _m in alertes),
         "bilan": calculs.bilan(vente),
         "ecritures": ecritures,

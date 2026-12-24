@@ -116,6 +116,8 @@
             <a href="{% if vente %}{% url 'voiture_vente:detail' vente.pk %}{% else %}{% url 'voiture_vente:liste' %}{% endif %}" class="vv-btn vv-btn-clair vv-btn-lg">{% trans "Annuler" %}</a>
         </div>
     </form>
+
+    {% include "voiture_vente/_regles.html" %}
 </div>
 
 {{ form.fiches_clients|json_script:"fiches-clients" }}

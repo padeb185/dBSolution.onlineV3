@@ -216,6 +216,9 @@ def alertes(vente, pays="BE"):
         A.append(("attention", _("Aucune immobilisation liée : la sortie de l'actif et la plus-value ne seront pas comptabilisées.")))
     if vente.type_acheteur == "PARTICULIER" and not vente.garantie_duree:
         A.append(("info", _("Vente à un consommateur : la garantie légale de conformité s'applique (au moins 1 an pour un bien d'occasion vendu par un professionnel).")))
+    # Documents exigés par le pays (Car-Pass, contrôle technique « occasion » selon la Région de l'acheteur…)
+    from .regles import alertes_regles
+    A.extend(alertes_regles(vente, pays))
     return A
 
 
