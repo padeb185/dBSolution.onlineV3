@@ -1,7 +1,9 @@
 {% load i18n %}
+{# special : style d'une plaque de professionnel (core/plaques_speciales.py : fond, texte, bordure, libelle, bande_droite) ; il remplace les couleurs par défaut. #}
 {# Paramètres : code, fond, texte, bordure, etoiles ("non" pour masquer les étoiles UE), drapeau ("suisse" : croix suisse à la place du drapeau européen ; "uk" : Union Jack au-dessus de « UK »), bande_droite ("oui" : bande bleue à droite, Italie ; "france" : bande bleue à droite avec le numéro du département), departement (numéro du département, France), bleu_bande (couleur des bandes, ex. "#2A6EBB" pour la France), taille ("petite" pour les listes, "grande" pour voiture_exemplaire) #}
 <div class="{% if taille == 'petite' %}h-8 w-[170px] max-w-[170px]{% elif taille == 'grande' %}mb-4 h-12 w-[240px] max-w-[240px]{% else %}mb-4 h-10 w-[200px] max-w-[200px]{% endif %} flex shrink-0 items-stretch overflow-hidden rounded-md border-2 {{ bordure|default:'border-black' }} {{ fond|default:'bg-white' }} font-[Arial] shadow-sm"
-     role="img" aria-label="{% trans 'Plaque d’immatriculation' %} {% firstof immat_plaque exemplaire.immatriculation %}">
+     {% if special %}style="background:{{ special.fond }}; border-color:{{ special.bordure }};" title="{{ special.libelle }}"{% endif %}
+     role="img" aria-label="{% trans 'Plaque d’immatriculation' %} {% firstof immat_plaque exemplaire.immatriculation %}{% if special %} – {{ special.libelle }}{% endif %}">
 
     {% if drapeau == "suisse" %}
     {# Croix suisse : carré rouge à croix blanche à la place de la bande européenne #}
@@ -44,7 +46,7 @@
     </div>
     {% endif %}
 
-    <span class="flex min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap px-1.5 {% if taille == 'petite' %}text-[19px]{% elif taille == 'grande' %}text-[28px]{% else %}text-[23px]{% endif %} font-bold uppercase leading-none tracking-wide {{ texte|default:'text-black' }} select-all">
+    <span class="flex min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap px-1.5 {% if taille == 'petite' %}text-[19px]{% elif taille == 'grande' %}text-[28px]{% else %}text-[23px]{% endif %} font-bold uppercase leading-none tracking-wide {{ texte|default:'text-black' }} select-all"{% if special %} style="color:{{ special.texte }};"{% endif %}>
         {% firstof immat_plaque exemplaire.immatriculation %}
     </span>
     {% if bande_droite == "france" %}
@@ -52,6 +54,9 @@
     <div style="background:{{ bleu_bande|default:'#2A6EBB' }}; width:{% if taille == 'petite' %}24px{% elif taille == 'grande' %}36px{% else %}28px{% endif %}; flex-shrink:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:{% if taille == 'petite' %}2px{% else %}4px{% endif %}; color:#FFFFFF;" aria-hidden="true">
         {% if departement %}<span style="font-size:{% if taille == 'petite' %}9px{% elif taille == 'grande' %}14px{% else %}11px{% endif %}; font-weight:700; line-height:1;">{{ departement }}</span>{% endif %}
     </div>
+    {% elif bande_droite == "speciale" %}
+    {# Allemagne, plaque de courte durée : champ jaune de la date de fin de validité #}
+    <div style="background:{{ special.bande_droite }}; width:{% if taille == 'petite' %}18px{% elif taille == 'grande' %}28px{% else %}22px{% endif %}; flex-shrink:0; border-left:1px solid #000000;" aria-hidden="true"></div>
     {% elif bande_droite == "oui" %}
     {# Italie : bande bleue à droite (année d'immatriculation et code de province facultatifs) #}
     <div class="flex {% if taille == 'petite' %}w-6{% elif taille == 'grande' %}w-9{% else %}w-7{% endif %} shrink-0 bg-[#003399]" style="background:#003399; width:{% if taille == 'petite' %}12px{% elif taille == 'grande' %}18px{% else %}14px{% endif %}; flex-shrink:0;" aria-hidden="true"></div>

@@ -43,6 +43,13 @@ def plaque_svg(numero, pays, hauteur=34, region="", comte=""):
         return _amerique(numero, code_pays, region, comte, hauteur)
     code, fond, texte, bordure, etoiles = STYLES.get(code_pays, (code_pays, BLANC, NOIR, NOIR, False))
     defaut = code_pays not in STYLES
+    # Plaque de professionnel (marchand, essai, W garage, plaque rouge…) : la couleur change, le format reste
+    from core.plaques_speciales import plaque_speciale
+    speciale = plaque_speciale(code_pays, numero)
+    if speciale:
+        fond, texte, bordure = speciale["fond"], speciale["texte"], speciale["bordure"]
+        if speciale["sans_euro"]:
+            code = ""
     h = float(hauteur)
     taille = h * 0.58
     largeur_car = taille * 0.68                       # Arial gras, majuscules et chiffres
@@ -51,6 +58,11 @@ def plaque_svg(numero, pays, hauteur=34, region="", comte=""):
     # Italie : bande bleue à droite ; France : bande bleue à droite avec le numéro du département
     droite = h * 0.32 if code_pays == "IT" else (h * 0.62 if code_pays == "FR" else 0)
     bleu = BLEU_FRANCE if code_pays == "FR" else BLEU_UE
+    couleur_droite = bleu
+    if speciale and speciale["bande_droite"] == "aucune":
+        droite = 0                                    # France, W garage / WW : pas d'identifiant territorial
+    elif speciale and speciale["bande_droite"]:
+        droite, couleur_droite = h * 0.5, speciale["bande_droite"]   # Allemagne, courte durée : champ jaune
     l = bande + zone + droite
     e = max(1.0, h * 0.06)
     r = h * 0.12
@@ -104,7 +116,7 @@ def plaque_svg(numero, pays, hauteur=34, region="", comte=""):
         x = bande + zone
         parties.append(f'<path d="M{x:.2f},{e / 2:.2f} H{l - e / 2 - r:.2f} Q{l - e / 2:.2f},{e / 2:.2f} {l - e / 2:.2f},{e / 2 + r:.2f} '
                        f'V{h - e / 2 - r:.2f} Q{l - e / 2:.2f},{h - e / 2:.2f} {l - e / 2 - r:.2f},{h - e / 2:.2f} H{x:.2f} Z" '
-                       f'fill="{bleu}"/>')
+                       f'fill="{couleur_droite}"/>')
         if code_pays == "FR" and region:
             parties.append(_texte(x + droite / 2, h * 0.82, h * 0.27 if len(region) < 3 else h * 0.22, "#FFFFFF",
                                   region.upper()))

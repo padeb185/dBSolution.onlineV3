@@ -1,13 +1,16 @@
 {# Optionnel : pays_plaque et immat_plaque remplacent exemplaire.pays / exemplaire.immatriculation #}
-{% firstof pays_plaque exemplaire.pays "" as p %}{% with tpl="components/plaque.html" %}
+{% load plaques_speciales %}{% firstof pays_plaque exemplaire.pays "" as p %}{% firstof immat_plaque exemplaire.immatriculation "" as numero_p %}{% plaque_speciale p numero_p as sp %}{% with tpl="components/plaque.html" %}
+{# sp : plaque de professionnel reconnue par son numéro (core/plaques_speciales.py) — la couleur change, le format reste #}
 {# ===== Benelux ===== #}
-{% if p == 'Belgique' %}{% include tpl with code="B" fond="bg-white" texte="text-[#8B0000]" bordure="border-[#8B0000]" %}
+{% if p == 'Belgique' %}{% include tpl with code="B" fond="bg-white" texte="text-[#8B0000]" bordure="border-[#8B0000]" special=sp %}
 {% elif p == 'Luxembourg' %}{% include tpl with code="L" fond="bg-[#FFEB3B]" texte="text-black" bordure="border-black" %}
 {% elif p == 'Pays-Bas' %}{% include tpl with code="NL" fond="bg-[#F7C600]" texte="text-black" bordure="border-black" %}
 
 {# ===== Europe de l'Ouest ===== #}
+{% elif p == 'France' and sp %}{% include tpl with code="F" fond="bg-white" texte="text-black" bordure="border-black" bleu_bande="#2A6EBB" special=sp %}
 {% elif p == 'France' %}{% firstof region_plaque_p exemplaire.region_plaque "" as d %}{% include tpl with code="F" fond="bg-white" texte="text-black" bordure="border-black" bande_droite="france" departement=d bleu_bande="#2A6EBB" %}
-{% elif p == 'Allemagne' %}{% include tpl with code="D" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Allemagne' and sp.sans_euro %}{% include tpl with fond="bg-white" texte="text-black" bordure="border-black" bande_droite="speciale" special=sp %}
+{% elif p == 'Allemagne' %}{% include tpl with code="D" fond="bg-white" texte="text-black" bordure="border-black" special=sp %}
 {% elif p == 'Autriche' %}{% include tpl with code="A" fond="bg-white" texte="text-black" bordure="border-[#C8102E]" %}
 {% elif p == 'Irlande' %}{% include tpl with code="IRL" fond="bg-white" texte="text-black" bordure="border-black" %}
 
