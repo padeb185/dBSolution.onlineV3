@@ -1,0 +1,21 @@
+{% load i18n %}<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>{% trans "Fournisseur créé" %}</title></head>
+<body style="font-family:sans-serif;padding:2rem;">
+<p>{% blocktrans with nom=fournisseur.nom %}Fournisseur « {{ nom }} » créé.{% endblocktrans %}</p>
+<p>{% trans "Vous pouvez fermer cette fenêtre et revenir au formulaire." %}</p>
+{{ donnees|json_script:"fournisseur-cree" }}
+<script>
+(function () {
+    var d = JSON.parse(document.getElementById("fournisseur-cree").textContent);
+    d.type = "fournisseur_cree";
+    try {
+        if (window.opener && !window.opener.closed) {
+            window.opener.postMessage(d, window.location.origin);
+            window.close();
+        }
+    } catch (e) {}
+})();
+</script>
+</body>
+</html>

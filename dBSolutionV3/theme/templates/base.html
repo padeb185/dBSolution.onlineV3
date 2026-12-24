@@ -603,6 +603,16 @@
     };
 </script>
 <script src="{% static 'js/erreurs_formulaire.js' %}?v=1"></script>
+{% url 'fournisseur:fournisseur_form' as url_ajout_fournisseur %}{% trans "Ajouter un fournisseur" as titre_ajout_fournisseur %}
+{% if url_ajout_fournisseur and request.user.is_authenticated and modules.achats %}
+<script>
+    window.AJOUT_FOURNISSEUR = {
+        url: "{{ url_ajout_fournisseur|escapejs }}",
+        titre: "{{ titre_ajout_fournisseur|escapejs }}"
+    };
+</script>
+<script src="{% static 'js/ajout_fournisseur.js' %}?v=1"></script>
+{% endif %}
 {% url 'piece:api_recherche' as api_pieces %}{% url 'piece:api_codes_intervention' as api_codes_pieces %}
 {% if api_pieces and request.user.is_authenticated %}
 <script>

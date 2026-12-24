@@ -97,20 +97,12 @@
                             </p>
                         </div>
 
-                        <img
+                        {% if marque.logo_static %}<img
                             src="{% static marque.logo_static %}"
-                            alt="{{ marque.nom_marque }}"
+                            alt=""
                             style="width:75px; margin-right:20px;"
-                            onerror="
-                                console.error(
-                                    'Logo introuvable :',
-                                    '{{ marque.nom_marque|escapejs }}',
-                                    this.src
-                                );
-                                this.onerror = null;
-                                this.src = '{% static 'images/marques/default.png' %}';
-                            "
-                        >
+                            onerror="this.remove()"
+                        >{% endif %}
 
                     </a>
 

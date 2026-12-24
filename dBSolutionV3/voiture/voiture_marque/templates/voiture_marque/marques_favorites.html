@@ -22,9 +22,9 @@
                     </div>
 
 
-                    <img src="{% static marque.logo_static %}"
+                    {% if marque.logo_static %}<img src="{% static marque.logo_static %}" alt=""
                          style="width:75px;"
-                         onerror="this.src='{% static 'images/marques/default.png' %}'">
+                         onerror="this.remove()">{% endif %}
                 </div>
             {% endfor %}
         </div>

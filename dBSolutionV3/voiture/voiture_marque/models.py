@@ -8,9 +8,6 @@ from django.contrib.staticfiles.storage import staticfiles_storage
 from societe.models import Societe
 
 
-LOGO_PAR_DEFAUT = "images/marques/default.png"
-
-
 @lru_cache(maxsize=None)
 def _logo_existe(chemin):
     """Vrai si le fichier statique existe (mis en cache jusqu'au redémarrage du serveur)."""
@@ -62,9 +59,9 @@ class VoitureMarque(models.Model):
 
     @property
     def logo_static(self):
-        """Chemin statique du logo, ou du logo par défaut s'il n'existe pas (évite les 404)."""
+        """Chemin statique du logo, ou "" s'il n'existe pas : rien n'est affiché (ni logo par défaut, ni texte)."""
         chemin = f"images/marques/{self.nom_fichier_logo}"
-        return chemin if _logo_existe(chemin) else LOGO_PAR_DEFAUT
+        return chemin if _logo_existe(chemin) else ""
 
 
 class MarqueFavorite(models.Model):

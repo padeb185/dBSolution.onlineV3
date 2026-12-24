@@ -9,8 +9,8 @@
        <h1 class="text-2xl font-bold flex items-center gap-4">
             {% with image_name=voiture_modele.nom_modele|slugify %}
                  <img src="{% static 'images/marques/' %}{{ voiture_modele.voiture_marque.nom_marque|lower }}.png"
-                 alt="{{ voiture_modele.voiture_marque.nom_marque }}" style="width:75px; margin-right:20px;"
-                 onerror="this.src='{% static 'images/marques/default.png' %}'">
+                 alt="" style="width:75px; margin-right:20px;"
+                 onerror="this.remove()">
 
             {% endwith %}
             <span>{% trans "Détails du modèle :" %}</span>

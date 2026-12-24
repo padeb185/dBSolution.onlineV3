@@ -118,6 +118,13 @@ def ajouter_fournisseur_all(request):
                         request,
                         _("Fournisseur '%(nom)s' créé avec succès !") % {"nom": fournisseur.nom})
 
+                    if request.GET.get("popup"):
+                        # Ouvert par le « + » d'un autre formulaire : le fournisseur y est ajouté et sélectionné
+                        return render(request, "fournisseur/fournisseur_cree_popup.html", {
+                            "fournisseur": fournisseur,
+                            "donnees": {"id": str(fournisseur.pk), "nom": str(fournisseur)},
+                        })
+
                     return redirect(
                         f"{reverse('fournisseur:fournisseur_list')}?saved=1"
                     )

@@ -6,8 +6,8 @@
 
     <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
         <h1 class="text-2xl font-bold flex items-center gap-4">
-            <img src="{% static marque.logo_static %}" alt="{{ marque.nom_marque }}" class="w-16 h-16 object-contain"
-                 onerror="this.onerror=null; this.src='{% static 'icons/voiture_marques.png' %}';">
+            {% if marque.logo_static %}<img src="{% static marque.logo_static %}" alt="" class="w-16 h-16 object-contain"
+                 onerror="this.remove()">{% endif %}
             {% blocktrans trimmed with nom_marque=marque.nom_marque %}Modèles de {{ nom_marque }}{% endblocktrans %}
         </h1>
         <div class="flex flex-wrap gap-2">
