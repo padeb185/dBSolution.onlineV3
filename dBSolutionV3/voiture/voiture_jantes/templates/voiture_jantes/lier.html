@@ -17,6 +17,9 @@
         {% include "maintenance/partials/plaque.html" %}
     </h1>
 
+    <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}"
+       class="inline-block mb-4 text-blue-700 hover:underline">&larr; {% trans "Retour au véhicule" %}</a>
+
     {% include "partials/messages.html" %}
 
     <div class="carte-jante mb-6">
