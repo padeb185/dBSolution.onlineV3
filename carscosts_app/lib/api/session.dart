@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../achats/notifications_push.dart';
 import '../l10n/langue.dart';
@@ -25,10 +26,32 @@ class Session extends ChangeNotifier {
 
   bool get connecte => api.connecte;
 
+  /// Espace du compte : « particulier » (application complète) ou « pro » (compte d'une société de
+  /// dBSolution : véhicules et pleins de la société). Mémorisé sur l'appareil pour le démarrage hors ligne.
+  static const FlutterSecureStorage _stockage = FlutterSecureStorage();
+  static const _cleEspace = 'espace_compte';
+  String _espace = 'particulier';
+
+  bool get pro => _espace == 'pro';
+
+  Future<void> _noterEspace(String espace) async {
+    _espace = espace == 'pro' ? 'pro' : 'particulier';
+    try {
+      if (pro) {
+        await _stockage.write(key: _cleEspace, value: 'pro');
+      } else {
+        await _stockage.delete(key: _cleEspace);
+      }
+    } catch (_) {}
+  }
+
   /// Démarrage : jetons déjà chargés par [ApiClient.charger] (main). Ancien jeton permanent converti en
   /// session par appareil ; biométrie déjà choisie : le jeton passe dans le coffre biométrique.
   Future<void> demarrer() async {
     api.surSessionExpiree = sessionExpiree;
+    try {
+      _espace = await _stockage.read(key: _cleEspace) == 'pro' ? 'pro' : 'particulier';
+    } catch (_) {}
     biometrie?.apresDeverrouillage = () => chargerUtilisateur();
     if (api.ancienJeton) await api.migrer();
     if (api.connecte && (biometrie?.active ?? false) && !api.renouvellementProtege) {
@@ -43,9 +66,9 @@ class Session extends ChangeNotifier {
   /// Profil du compte (après le démarrage ou un déverrouillage biométrique).
   Future<void> chargerUtilisateur() async {
     try {
-      utilisateur = Map<String, dynamic>.from(await api.get('moi/') as Map);
+      utilisateur = Map<String, dynamic>.from(await api.get(pro ? 'pro/moi/' : 'moi/') as Map);
       await _appliquerLangue();
-      push?.enregistrer();
+      if (!pro) push?.enregistrer();
       notifyListeners();
     } on ApiException catch (_) {
       // 401 : la session a été effacée par le client (retour à la connexion) ; réseau : réessayé plus tard
@@ -59,6 +82,7 @@ class Session extends ChangeNotifier {
       'email': email,
       'password': motDePasse,
       'appareil': await api.appareil(),
+      'pro': true,                 // cette version sait afficher l'espace société (comptes de dBSolution)
     }) as Map);
     if (r['verification'] != null) {
       return VerificationRequise(r['verification'] as String, '${r['email'] ?? ''}');
@@ -86,9 +110,10 @@ class Session extends ChangeNotifier {
     await api.ouvrirSession(reponse);
     connexionParMotDePasse = true;
     utilisateur = Map<String, dynamic>.from(reponse['utilisateur'] as Map);
+    await _noterEspace('${utilisateur?['espace'] ?? ''}');
     await _appliquerLangue();
     notifyListeners();
-    push?.enregistrer();
+    if (!pro) push?.enregistrer();
   }
 
   /// La langue du compte (choisie à l'inscription ou dans les réglages) s'applique sur cet appareil.
@@ -119,12 +144,13 @@ class Session extends ChangeNotifier {
   }
 
   Future<void> deconnexion() async {
-    await push?.desinscrire();
+    if (!pro) await push?.desinscrire();
     try {
-      await api.post('auth/deconnexion/');
+      await api.post(pro ? 'pro/deconnexion/' : 'auth/deconnexion/');
     } catch (_) {}
     await api.effacer();
     await biometrie?.reinitialiser();
+    await _noterEspace('particulier');
     utilisateur = null;
     notifyListeners();
   }
@@ -140,6 +166,7 @@ class Session extends ChangeNotifier {
   /// Session révoquée ou expirée (appareil déconnecté à distance, mot de passe changé ailleurs…).
   void sessionExpiree() {
     utilisateur = null;
+    _noterEspace('particulier');
     biometrie?.verrouille = false;
     notifyListeners();
   }

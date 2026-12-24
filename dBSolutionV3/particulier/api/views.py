@@ -31,8 +31,7 @@ def _reponse_connexion(user, request=None, statut=status.HTTP_200_OK):
     from .base import noter_activite
     noter_activite(user)
     appareil = securite.lire_appareil(request.data) if request is not None else None
-    with schema_context(schema_particuliers()):     # préférences (langue) : schéma des particuliers
-        utilisateur = S.UtilisateurSerializer(user).data
+    utilisateur = _utilisateur(user)                # particulier : préférences ; société : profil « pro »
     if appareil is not None:
         return Response({**securite.creer_session(user, appareil, request), "utilisateur": utilisateur}, status=statut)
     if not getattr(settings, "PARTICULIERS_JETONS_ANCIENS", True):
@@ -104,7 +103,10 @@ class ConnexionView(APIView):
                 securite.noter_echec(email, user if user is not None and user.is_active else None)
                 return _bloque(email) or erreur
             securite.effacer_echecs(email)
-            if user.role != ROLE_PARTICULIER:
+            from . import pro
+            espace_societe = bool(request.data.get("pro")) and pro.est_pro(user) \
+                and securite.lire_appareil(request.data) is not None
+            if user.role != ROLE_PARTICULIER and not espace_societe:
                 return Response({"detail": _("Ce compte est un compte professionnel : connectez-vous sur le site web.")},
                                 status=status.HTTP_403_FORBIDDEN)
             appareil = securite.lire_appareil(request.data)
@@ -134,6 +136,9 @@ class VerificationView(APIView):
 
 
 def _utilisateur(user):
+    if user.role != ROLE_PARTICULIER:               # compte d'une société (application, espace « pro »)
+        from . import pro
+        return pro.profil(user)
     with schema_context(schema_particuliers()):
         return S.UtilisateurSerializer(user).data
 

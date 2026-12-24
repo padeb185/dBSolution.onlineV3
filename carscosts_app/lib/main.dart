@@ -11,6 +11,7 @@ import 'api/biometrie.dart';
 import 'api/session.dart';
 import 'ecrans/accueil_ecran.dart';
 import 'ecrans/connexion_ecran.dart';
+import 'ecrans/pro_ecran.dart';
 import 'ecrans/verrou_ecran.dart';
 import 'l10n/langue.dart';
 
@@ -145,6 +146,7 @@ class _RacineState extends State<Racine> with WidgetsBindingObserver {
         if (mounted && session.connexionParMotDePasse) _proposerBiometrie();
       });
     }
+    if (session.pro) return const ProAccueilEcran();     // compte d'une société de dBSolution
     return const AccueilEcran();
   }
 }

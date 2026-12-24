@@ -1,7 +1,7 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
-from . import views
+from . import pro, views
 
 app_name = "api_particulier"
 
@@ -48,5 +48,11 @@ urlpatterns = [
     path("appareils/", views.AppareilsView.as_view(), name="appareils"),
     path("abonnement/notifications/apple/", views.NotificationAppleView.as_view(), name="notification_apple"),
     path("abonnement/notifications/google/", views.NotificationGoogleView.as_view(), name="notification_google"),
+    # Espace société : comptes des tenants de dBSolution (véhicules et pleins de la société)
+    path("pro/moi/", pro.MoiProView.as_view(), name="pro_moi"),
+    path("pro/deconnexion/", pro.DeconnexionProView.as_view(), name="pro_deconnexion"),
+    path("pro/vehicules/", pro.VehiculesProView.as_view(), name="pro_vehicules"),
+    path("pro/vehicules/<uuid:pk>/", pro.VehiculesProView.as_view(), name="pro_vehicule"),
+    path("pro/pleins/", pro.PleinsProView.as_view(), name="pro_pleins"),
     path("", include(routeur.urls)),
 ]
