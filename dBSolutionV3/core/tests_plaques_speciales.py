@@ -40,6 +40,21 @@ class PlaquesSpecialesTests(SimpleTestCase):
         for numero in ("B AB 1234", "M X 6", "HH AB 603"):
             self.assertIsNone(plaque_speciale("Allemagne", numero), numero)
 
+    def test_autres_pays_europeens(self):
+        cas = {("Pays-Bas", "HA-12-34"): "nl_marchand", ("Pays-Bas", "FH-12-34"): "nl_marchand",
+               ("Royaume-Uni", "12345"): "gb_trade", ("Pologne", "W 123456"): "pl_essai",
+               ("Slovaquie", "BA-M 123"): "sk_marchand", ("Slovaquie", "BA-MA123"): "sk_marchand",
+               ("Bulgarie", "123 B 456"): "bg_marchand", ("Finlande", "A-599"): "fi_essai",
+               ("Roumanie", "B 123 PROBE"): "ro_essai", ("RO", "CJ 101 PROBE"): "ro_essai"}
+        for (pays, numero), attendu in cas.items():
+            self.assertEqual(self._type(pays, numero), attendu, numero)
+        ordinaires = (("Pays-Bas", "AB-12-34"), ("Pays-Bas", "12-HA-34"), ("Royaume-Uni", "AB12 CDE"),
+                      ("Royaume-Uni", "A 1234"), ("Pologne", "WA 12345"), ("Slovaquie", "BA-123AB"),
+                      ("Bulgarie", "CA 1234 AB"), ("Finlande", "ABC-123"), ("Roumanie", "B 123 ABC"))
+        for pays, numero in ordinaires:
+            self.assertIsNone(plaque_speciale(pays, numero), numero)
+        self.assertEqual(plaque_speciale("Bulgarie", "123 B 456")["bande_droite"], ROUGE)
+
     def test_autres_pays_et_vide(self):
         self.assertIsNone(plaque_speciale("Luxembourg", "1234"))
         self.assertIsNone(plaque_speciale("Italie", "Z-ABC-123"))

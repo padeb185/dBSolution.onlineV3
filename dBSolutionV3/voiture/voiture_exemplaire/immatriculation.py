@@ -100,6 +100,7 @@ FORMATS = {
         (_("Irlande du Nord (ABZ 1234)"), _rx(r"(?=[A-Z]*[IZ])([A-Z]{2,3})" + S + r"(\d{1,4})"), "{0} {1}"),
         (_("Dateless (AB 1234)"), _rx(r"([A-Z]{1,3})" + S + r"(\d{1,4})"), "{0} {1}"),
         (_("Dateless (1234 AB)"), _rx(r"(\d{1,4})" + S + r"([A-Z]{1,3})"), "{0} {1}"),
+        (_("Trade plate (12345)"), _rx(r"(\d{5})"), "{0}"),
     ],
     # Grèce : 3 lettres communes aux alphabets grec et latin + 4 chiffres (les lettres grecques saisies sont converties)
     "Grèce": [
@@ -145,6 +146,7 @@ FORMATS = {
     ],
     "Finlande": [
         (_("Standard (ABC-123)"), _rx(r"([A-Z]{2,3})" + S + r"(\d{1,3})"), "{0}-{1}"),
+        (_("Essai (A-599)"), _rx(r"([A-Z])" + S + r"(\d{3})"), "{0}-{1}"),
     ],
     "Estonie": [
         (_("Standard (123 ABC)"), _rx(r"(\d{3})" + S + r"([A-Z]{3})"), "{0} {1}"),
@@ -157,12 +159,15 @@ FORMATS = {
     ],
     "Pologne": [
         (_("Standard (WA 12345, KR 1234A)"), _rx(r"([A-Z]{2,3})" + S + r"([0-9A-Z]{4,5})"), "{0} {1}"),
+        (_("Essai concessionnaire (W 123456)"), _rx(r"([A-Z])" + S + r"(\d{6})"), "{0} {1}"),
     ],
     "Tchéquie": [
         (_("Standard (1AB 2345)"), _rx(r"(\d[A-Z][A-Z0-9])" + S + r"(\d{4})"), "{0} {1}"),
     ],
     "Slovaquie": [
         (_("Standard (BA-123AB)"), _rx(r"([A-Z]{2})" + S + r"(\d{3})" + S + r"([A-Z]{2})"), "{0}-{1}{2}"),
+        (_("Marchand (BA-M 123)"), _rx(r"([A-Z]{2})" + S + r"(M)" + S + r"(\d{3})"), "{0}-{1} {2}"),
+        (_("Marchand (BA-MA123)"), _rx(r"([A-Z]{2})" + S + r"(M[A-Z])" + S + r"(\d{3})"), "{0}-{1}{2}"),
     ],
     "Hongrie": [
         (_("Actuel (AA AA-123)"), _rx(r"([A-Z]{2})" + S + r"([A-Z]{2})" + S + r"(\d{3})"), "{0} {1}-{2}"),
@@ -176,9 +181,11 @@ FORMATS = {
     ],
     "Roumanie": [
         (_("Standard (B 123 ABC, CJ 12 ABC)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{2,3})" + S + r"([A-Z]{3})"), "{0} {1} {2}"),
+        (_("Essai (B 123 PROBE)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{3})" + S + r"(PROBE)"), "{0} {1} {2}"),
     ],
     "Bulgarie": [
         (_("Standard (CA 1234 AB)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{4})" + S + r"([A-Z]{2})"), "{0} {1} {2}"),
+        (_("Marchand (123 B 456)"), _rx(r"(\d{3})" + S + r"(B)" + S + r"(\d{3})"), "{0} {1} {2}"),
     ],
     "Norvège": [
         (_("Standard (AB 12345)"), _rx(r"([A-Z]{2})" + S + r"(\d{4,5})"), "{0} {1}"),

@@ -4,7 +4,7 @@
 {# ===== Benelux ===== #}
 {% if p == 'Belgique' %}{% include tpl with code="B" fond="bg-white" texte="text-[#8B0000]" bordure="border-[#8B0000]" special=sp %}
 {% elif p == 'Luxembourg' %}{% include tpl with code="L" fond="bg-[#FFEB3B]" texte="text-black" bordure="border-black" %}
-{% elif p == 'Pays-Bas' %}{% include tpl with code="NL" fond="bg-[#F7C600]" texte="text-black" bordure="border-black" %}
+{% elif p == 'Pays-Bas' %}{% include tpl with code="NL" fond="bg-[#F7C600]" texte="text-black" bordure="border-black" special=sp %}
 
 {# ===== Europe de l'Ouest ===== #}
 {% elif p == 'France' and sp %}{% include tpl with code="F" fond="bg-white" texte="text-black" bordure="border-black" bleu_bande="#2A6EBB" special=sp %}
@@ -25,23 +25,24 @@
 {# ===== Europe du Nord ===== #}
 {% elif p == 'Danemark' %}{% include tpl with code="DK" fond="bg-white" texte="text-black" bordure="border-[#C8102E]" %}
 {% elif p == 'Suède' %}{% include tpl with code="S" fond="bg-white" texte="text-black" bordure="border-black" %}
-{% elif p == 'Finlande' %}{% include tpl with code="FIN" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Finlande' %}{% include tpl with code="FIN" fond="bg-white" texte="text-black" bordure="border-black" special=sp %}
 {% elif p == 'Estonie' %}{% include tpl with code="EST" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Lettonie' %}{% include tpl with code="LV" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Lituanie' %}{% include tpl with code="LT" fond="bg-white" texte="text-black" bordure="border-black" %}
 
 {# ===== Europe centrale et de l'Est ===== #}
-{% elif p == 'Pologne' %}{% include tpl with code="PL" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Pologne' %}{% include tpl with code="PL" fond="bg-white" texte="text-black" bordure="border-black" special=sp %}
 {% elif p == 'Tchéquie' %}{% include tpl with code="CZ" fond="bg-white" texte="text-black" bordure="border-black" %}
-{% elif p == 'Slovaquie' %}{% include tpl with code="SK" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Slovaquie' %}{% include tpl with code="SK" fond="bg-white" texte="text-black" bordure="border-black" special=sp %}
 {% elif p == 'Hongrie' %}{% include tpl with code="H" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Slovénie' %}{% include tpl with code="SLO" fond="bg-white" texte="text-black" bordure="border-[#00843D]" %}
 {% elif p == 'Croatie' %}{% include tpl with code="HR" fond="bg-white" texte="text-black" bordure="border-black" %}
-{% elif p == 'Roumanie' %}{% include tpl with code="RO" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Roumanie' %}{% include tpl with code="RO" fond="bg-white" texte="text-black" bordure="border-black" special=sp %}
+{% elif p == 'Bulgarie' and sp %}{% include tpl with code="BG" fond="bg-white" texte="text-black" bordure="border-black" bande_droite="speciale" special=sp %}
 {% elif p == 'Bulgarie' %}{% include tpl with code="BG" fond="bg-white" texte="text-black" bordure="border-black" %}
 
 {# ===== Hors UE ===== #}
-{% elif p == 'Royaume-Uni' %}{% include tpl with code="UK" drapeau="uk" fond="bg-white" texte="text-black" bordure="border-black" %}
+{% elif p == 'Royaume-Uni' %}{% include tpl with code="UK" drapeau="uk" fond="bg-white" texte="text-black" bordure="border-black" special=sp %}
 {% elif p == 'Norvège' %}{% include tpl with code="N" etoiles="non" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Suisse' %}{% include tpl with drapeau="suisse" fond="bg-white" texte="text-black" bordure="border-black" %}
 {% elif p == 'Monaco' %}{% include "components/plaque_monaco.html" %}

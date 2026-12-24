@@ -178,6 +178,13 @@ class SaisiePlaqueTests(_SimpleTestCase):
         self.assertEqual(v("B AB 1234", "Allemagne"), "B-AB 1234")
         with self.assertRaises(ValidationError):
             v("X-ABC-123", "Belgique")
+        cas = {("ha1234", "Pays-Bas"): "HA-12-34", ("12345", "Royaume-Uni"): "12345",
+               ("w123456", "Pologne"): "W 123456", ("bam123", "Slovaquie"): "BA-M 123",
+               ("BAMA123", "Slovaquie"): "BA-MA123", ("123b456", "Bulgarie"): "123 B 456",
+               ("a599", "Finlande"): "A-599", ("b123probe", "Roumanie"): "B 123 PROBE",
+               ("BA123AB", "Slovaquie"): "BA-123AB", ("WA12345", "Pologne"): "WA 12345"}
+        for (saisie, pays), attendu in cas.items():
+            self.assertEqual(v(saisie, pays), attendu, pays)
 
     def test_regles_transmises_au_navigateur(self):
         from .immatriculation import FORMATS, regles_par_pays
