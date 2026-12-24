@@ -54,6 +54,11 @@ FORMATS = {
         (_("Oldtimer / Youngtimer (O-ABC-123)"), _rx(r"(O)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
         (_("Taxi (T-ABC-123)"), _rx(r"(T)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
         (_("Remorque (Q-ABC-123)"), _rx(r"(Q)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
+        # Plaques commerciales (professionnels) : marchand Z, essai Y, professionnelle V, nationale U
+        (_("Marchand (Z-ABC-123)"), _rx(r"(Z)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
+        (_("Essai (Y-ABC-123)"), _rx(r"(Y)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
+        (_("Professionnelle (V-ABC-123)"), _rx(r"(V)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
+        (_("Nationale (U-ABC-123)"), _rx(r"(U)" + S + r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}-{2}"),
         (_("Ancien format (ABC-123)"), _rx(r"([A-Z]{3})" + S + r"(\d{3})"), "{0}-{1}"),
         (_("Ancien format (123-ABC)"), _rx(r"(\d{3})" + S + r"([A-Z]{3})"), "{0}-{1}"),
     ],
@@ -63,6 +68,7 @@ FORMATS = {
     ],
     "France": [
         (_("SIV (AB-123-CD)"), _rx(r"([A-Z]{2})" + S + r"(\d{3})" + S + r"([A-Z]{2})"), "{0}-{1}-{2}"),
+        (_("W garage / WW provisoire (W-123-AB)"), _rx(r"(WW?)" + S + r"(\d{3})" + S + r"([A-Z]{2})"), "{0}-{1}-{2}"),
         (_("FNI (123 ABC 45)"), _rx(r"(\d{1,4})" + S + r"([A-Z]{1,3})" + S + r"(\d{2,3}|2A|2B)"), "{0} {1} {2}"),
     ],
     "Allemagne": [
@@ -71,6 +77,8 @@ FORMATS = {
             _rx(r"([A-ZÄÖÜ]{1,3}) ([A-Z]{1,2})" + S + r"(\d{1,4})([EH]?)"),
             "{0}-{1} {2}{3}",
         ),
+        # Plaques rouges 05 / 06 / 07 et plaques de courte durée 03 / 04 : numéro tout en chiffres
+        (_("Plaque rouge ou courte durée (B 06123)"), _rx(r"([A-ZÄÖÜ]{1,3}) (0[3-7]\d{2,4})"), "{0} {1}"),
     ],
     "Pays-Bas": _sidecodes([
         "XX-99-99", "99-99-XX", "99-XX-99", "XX-99-XX", "XX-XX-99", "99-XX-XX",

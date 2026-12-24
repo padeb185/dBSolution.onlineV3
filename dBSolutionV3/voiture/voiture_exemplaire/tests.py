@@ -165,6 +165,20 @@ class SaisiePlaqueTests(_SimpleTestCase):
         with self.assertRaises(ValidationError):            # format inconnu sans la case « personnalisée »
             v("PAPA1", "France")
 
+    def test_plaques_de_professionnels(self):
+        from django.core.exceptions import ValidationError
+        from .immatriculation import valider_immatriculation as v
+        self.assertEqual(v("zabc123", "Belgique"), "Z-ABC-123")        # marchand
+        self.assertEqual(v("Y ABC 123", "Belgique"), "Y-ABC-123")      # essai
+        self.assertEqual(v("v-abc-123", "Belgique"), "V-ABC-123")      # professionnelle
+        self.assertEqual(v("ZZA123", "Belgique"), "ZZA-123")           # essai, ancien format
+        self.assertEqual(v("w123ab", "France"), "W-123-AB")
+        self.assertEqual(v("WW 123 AB", "France"), "WW-123-AB")
+        self.assertEqual(v("b 06123", "Allemagne"), "B 06123")
+        self.assertEqual(v("B AB 1234", "Allemagne"), "B-AB 1234")
+        with self.assertRaises(ValidationError):
+            v("X-ABC-123", "Belgique")
+
     def test_regles_transmises_au_navigateur(self):
         from .immatriculation import FORMATS, regles_par_pays
         r = regles_par_pays()
