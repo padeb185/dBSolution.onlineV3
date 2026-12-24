@@ -1204,3 +1204,151 @@ _carte("Shelby", "Super Snake", "S550 / S650", "1", 2017)
 _ap("Opel", [Cible("Ampera-e", "Ampera-e", "1")], 2017, "https://www.edmunds.com/chevrolet/bolt-ev/2017/features-specs/",
     "Summit White|blanc|unie;Silver Ice Metallic|argent|metallisee;Nightfall Gray Metallic|gris_anthracite|metallisee;Mosaic Black Metallic|noir|metallisee;Kinetic Blue Metallic|bleu|metallisee;Arctic Blue Metallic|bleu_clair|metallisee;Cajun Red Tintcoat|rouge_fonce|tricouche;Orange Burst Metallic|orange|metallisee",
     rem="ATTENTION : teintes et noms de la Chevrolet Bolt EV 2017 (Edmunds), jumelle de l'Ampera-e produite dans la même usine ; les noms commerciaux Opel et la disponibilité de chaque teinte en Europe ne sont pas confirmés.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 1 : communiqués constructeurs et tarifs de presse ---
+_doc("Nissan Nismo", [Cible("Juke Nismo", "F15", "1")], 2013, "https://uk.nissannews.com/en-GB/releases/accessible-performance-juke-nismo-from-19-995",
+     "Storm White|blanc|non_precisee;Pearl Black|noir|nacree;Blade Silver|argent|non_precisee",
+     "Communiqué Nissan UK : la Juke Nismo est proposée en trois teintes (noms du marché britannique). Aux États-Unis, les mêmes trois teintes s'appellent Pearl White, Sapphire Black et Brilliant Silver (dossier de presse Nissan USA 2013).")
+_doc("Nissan Nismo", [Cible("Juke Nismo", "F15", "2")], 2015, "https://europe.nissannews.com/releases/release-124829",
+     "White Pearl|blanc_nacre|nacree;Black Metallic|noir|metallisee;Silver Grey|argent|non_precisee",
+     "Communiqué Nissan Europe : la Juke Nismo RS est proposée en trois teintes extérieures.")
+_doc("Lancia HF", [Cible("Ypsilon HF", "V5", "1")], 2025, "https://www.automoto.it/elettrico/lancia-ypsilon-hf-arriva-in-estate-280-cv-ma-l-elefantino-e-elettrico.html",
+     "Bianco Quarzo|blanc|non_precisee;Arancio Lava|orange|metallisee;Nero Ardesia|noir|non_precisee",
+     "Trois teintes annoncées pour les Ypsilon HF / HF Line (Automoto.it, mai 2025), toit noir en option ; Arancio Lava figure comme vernis métallisé au tarif de la HF (alVolante).")
+_doc("Aiways", [Cible("U5", "MAS", "1")], 2020, "https://startupsmagazine.co.uk/?p=30238",
+     "Glacier White|blanc|non_precisee;Aubergine|violet|non_precisee;Electric Blue|bleu|non_precisee",
+     "Ouverture des commandes en Allemagne (2020) : Glacier White et Aubergine sur la version de base, Electric Blue en plus sur la Premium ; toit noir en option.")
+_doc("Volkswagen", [Cible("XL1", "XL1", "1")], 2014, "https://carscoops.com/?p=120775",
+     "Oryxweiß Perleffekt|blanc_nacre|nacree",
+     "Teinte du premier XL1 livré (juin 2014). Le tarif britannique annonçait quatre teintes extérieures (What Car?), les trois autres ne sont pas nommées.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 2 : presse et agrégateurs (noms de marché, à vérifier) ---
+_doc("Isuzu", [Cible("MU-X", "RF10", "1")], 2017, "https://www.carsguide.com.au/car-reviews/isuzu-mu-x-54835",
+     "Cosmic Black mica|noir|nacree;Obsidian Grey mica|gris_anthracite|nacree;Havana Brown mica|marron|nacree;Silky White pearl|blanc_nacre|nacree;Splash White|blanc|unie;Titanium Silver|argent|non_precisee",
+     "Palette australienne de l'année-modèle 2017 (essai CarsGuide) : six teintes ; Havana Brown est une nouveauté 2017 (Carsales). Les autres années et marchés (Thaïlande, Inde) ont des palettes différentes.")
+_doc("Li Auto", [Cible("Li L7", "L7", "1")], 2024, "https://www.zigwheels.ae/new-cars/li-auto/l7/colors",
+     "Silver Metallic|argent|metallisee;Gray Metallic|gris|metallisee;Black Metallic|noir|metallisee;Panda White - Pearl|blanc_nacre|nacree;Baby Blue|bleu_clair|non_precisee;Green Special Edition|vert|speciale",
+     "Liste d'un agrégateur (ZigWheels, Émirats) : six teintes. Au lancement chinois (2023), la presse cite quatre teintes de série (blanc, argent, gris, noir) et des teintes en édition spéciale.")
+_doc("Li Auto", [Cible("Li L6", "L6", "1")], 2024, "https://test01cnc.carnewschina.com/?p=182462",
+     "Gray|gris|non_precisee;Silver|argent|non_precisee;White|blanc|non_precisee;Black|noir|non_precisee;Green (special edition)|vert|speciale;Baby Elephant Gray (special edition)|gris_clair|speciale",
+     "Désignations de presse au lancement (CarNewsChina, avril 2024) : quatre teintes de série et deux en édition spéciale ; les noms commerciaux officiels ne sont pas donnés.")
+_doc("Li Auto", [Cible("Li MEGA", "MEGA", "1")], 2026, "https://carnewschina.com/?p=265528",
+     "Panda White|blanc|non_precisee;Grey|gris|non_precisee;Silver|argent|non_precisee;Amethyst Grey|gris|non_precisee;Elephant Grey|gris_clair|non_precisee",
+     "Palette du MEGA mis à jour (MEGA Home, septembre 2026, CarNewsChina) : cinq teintes, Amethyst Grey et Elephant Grey étant des ajouts (Gasgoo). La palette du lancement 2024 n'a pas été trouvée.")
+_doc("XPeng", [Cible("G3", "G3", "1")], 2022, "https://www.xpeng.com/news/01811e505fc2811cec352c9e28ca0016",
+     "Coral Green|vert|non_precisee",
+     "Une seule teinte nommée : Coral Green, nouveauté du G3i restylé (communiqué XPeng, lancement en Norvège, mai 2022), avec toit blanc possible. Palette complète non trouvée.")
+_doc("Great Wall", [Cible("Wey 05", "Coffee 01", "1")], 2023, "https://autoscout24.com/offers/wey-coffee-01-05-premium-electric-gasoline-grey-cd1b946a-24d7-476c-891f-75dc04c80e69",
+     "Snow White Metallic|blanc|metallisee",
+     "Une seule teinte relevée, sur une annonce de véhicule neuf en Allemagne (« Werks-Serienfarbe Snow White Metallic ») ; palette complète non trouvée.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 3 : dossiers de presse constructeurs, presse et agrégateurs ---
+_GAMMA_2026 = ("Bianco Quarzo|blanc|metallisee;Grigio Granito|gris|metallisee;Blu Lancia|bleu_fonce|metallisee;Nero Ardesia|noir|metallisee;"
+               "Grigio Ametista|gris|metallisee;Verde Agata|vert|metallisee")
+_doc("Lancia", [Cible("Gamma", "STLA M", "1")], 2026, "https://www.media.stellantis.com/uploads/it/news/nuovalanciagammaita-6ac7a8f3e7e12.pdf", _GAMMA_2026,
+     "Dossier de presse Stellantis de la Nouvelle Lancia Gamma (2026) : six teintes métallisées ; toit noir (bicolore) possible avec toutes sauf Nero Ardesia.")
+_doc("Lancia HF", [Cible("Gamma HF Integrale", "STLA M", "1")], 2026, "https://www.media.stellantis.com/uploads/it/news/nuovalanciagammaita-6ac7a8f3e7e12.pdf", _GAMMA_2026,
+     "Dossier de presse Stellantis de la Nouvelle Lancia Gamma (2026) : six teintes métallisées, sans restriction de version indiquée ; disponibilité sur la HF Integrale à confirmer au tarif.")
+_doc("Nissan Nismo", [Cible("Ariya Nismo", "FE0", "1")], 2025, "https://www.automotiveworld.com/news/ariya-nismo-a-new-reference-for-zero-emission-thrill-goes-on-sale/",
+     "Gun Grey|gris_anthracite|non_precisee;Pearl Black|noir|nacree;White Pearl|blanc_nacre|nacree;NISMO Stealth Grey|gris|non_precisee",
+     "Communiqué Nissan Europe (mise en vente) : quatre teintes ; White Pearl et Stealth Grey sont bicolores (toit noir). Au Japon, six teintes sont proposées (communiqué Nissan), non nommées dans les sources lues.")
+_doc("Leapmotor", [Cible("B03X", "B03X", "1")], 2026, "https://paultan.org/2026/04/25/leapmotor-a10-is-the-next-new-model-for-malaysia-b-segment-ev-suv-is-called-b03x-outside-of-china/",
+     "Seaweed Green|vert|non_precisee;Acorn Brown|marron|non_precisee;Berry Blue|bleu|non_precisee;Tundra Gray|gris|non_precisee;Galaxy Silver|argent|non_precisee;Morgan Pink|rose|non_precisee",
+     "Noms du marché chinois (Leapmotor A10, PaulTan, avril 2026). Le B03X d'exportation est annoncé en six teintes (Stellantis), dont les noms européens ne sont pas donnés par les sources lues.")
+_doc("Dacia", [Cible("Striker", "CMF-B", "1")], 2026, "https://www.automobile-propre.com/voitures/dacia-striker/",
+     "Frost Green|vert|non_precisee;Cosmic Blue|bleu|non_precisee;Diamond Black|noir|non_precisee",
+     "Sept teintes annoncées dès la finition Expression, dont deux inédites (Frost Green, Cosmic Blue) ; Diamond Black et un gris Schiste cités par MotorsActu. Les trois autres teintes ne sont pas nommées par les sources lues.")
+_doc("Li Auto", [Cible("Li L8", "L8", "1")], 2024, "https://www.zigwheels.ae/new-cars/li-auto/l8/colors",
+     "Gray Metallic|gris|metallisee;Black Metallic|noir|metallisee;Green Special Edition|vert|speciale",
+     "Liste d'un agrégateur (ZigWheels, Émirats) : trois teintes seulement ; palette chinoise complète non trouvée.")
+_doc("Li Auto", [Cible("Li i8", "i8", "1")], 2026, "https://english.news18a.com/news/english_283230.html",
+     "Black Metallic|noir|metallisee;Silver Metallic|argent|metallisee;White Pearl|blanc_nacre|nacree;Xiao Xiang Gray (special edition)|gris|speciale;Elephant Grey (special edition)|gris_clair|speciale;Sky Blue (special edition)|bleu_clair|speciale",
+     "Quatre premières teintes : annonce de la version propulsion grande autonomie (août 2026). Elephant Grey et Sky Blue : éditions spéciales en option sur la fiche de configuration du lancement (2025).")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 4 : presse (lancements) ; utilitaire léger en entrée générique ---
+_doc("Li Auto", [Cible("Li ONE", "ONE", "1")], 2021, "https://pandaily.com/?p=51698",
+     "Black|noir|non_precisee;White|blanc|non_precisee;Silver|argent|non_precisee;Grey|gris|non_precisee;Baby Blue (special edition)|bleu_clair|speciale;Deep Green (special edition)|vert_bouteille|speciale;Tech Blue (special edition)|bleu|speciale",
+     "Li ONE 2021 (lancement du 25 mai 2021) : sept teintes ; noir, blanc, argent et gris de série (désignations génériques de presse), Baby Blue, Deep Green et Tech Blue en éditions spéciales payantes (Gasgoo). Palette des millésimes 2019-2020 non trouvée.")
+_doc("Dacia", [Cible("Logan", "LJI", "2")], 2026, "https://www.actu-automobile.com/?p=139691",
+     "Amber Yellow|jaune|non_precisee;Sandstone|beige|non_precisee",
+     "Deux nouvelles teintes de la Logan restylée 2026 (Actu-Automobile ; « Jaune Ambre » et Sandstone chez MotorsActu). Le reste de la palette n'est pas nommé par les sources lues.")
+_flotte("Ligier", "Pulse 4", "Pulse", "1", 2012)
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 5 (2000-2009) : vendeur de retouche (codes), presse, communiqués ---
+_at("Shelby", [Cible("GT500", "S197", "1")], 2007, _AT.format("ford", 2007, "shelby-gt500"),
+    "Ebony|12;Silver Metallic|9Z;Colorado Red|C0;Redfire Metallic|G2;Alloy Pearl Metallic|G5;Vista Blue Metallic|G9;Hi Performance White|HP;"
+    "Sangria Red Metallic|JV;Windveil Blue Metallic|P3;Tungsten Gray Metallic|T8;Satin Silver Metallic|TL;Valencia|U3;Vapor Silver Metallic|ZY")
+_at("Lincoln", [Cible("Blackwood", "Blackwood", "1")], 2002, _AT.format("lincoln", 2002, "blackwood"),
+    "Arizona Beige Metallic|AQ;Dark Shadow Gray Metallic|CX;Vermilion Red|E4;Toreador Red Metallic|FL;True Blue Metallic|L2;Highland Green Metallic|PX;"
+    "Estate Green Metallic|ST;Ebony|UA;Blackout|YGY;Silver Metallic|YN;Oxford White|YZ")
+_at("Lotus Exige", [Cible("Exige", "S2", "1")], 2007, _AT.format("lotus", 2007, "exige"),
+    "Magnetic Blue Metallic|B100;Nightfall Blue Metallic|B105;Graphite Grey Mica|B108;Aspen White Mica|B113;Solar Yellow Pearl|B114;Arctic Silver Metallic|B115;"
+    "Canyon Red Pearl|B117;Storm Titanium Metallic|B121;Phantom Black|B123;Chrome Orange Pearl|B25;Racing Green Metallic|B86;Starlight Black Metallic|B93;Ardent Red|B94")
+_at("Cadillac", [Cible("BLS", "Epsilon", "1")], 2006, "https://automotivetouchup.com/touch-up-paint/cadillac/2006/bls",
+    "Black|170;Silver Metallic|268;Titan Grey Metallic|279;Nocturne Blue Metallic|290;Amethyst Mica|302")
+_doc("Tata", [Cible("Nano", "Nano", "1")], 2009, "https://www.cartrade.com/news/the-nano-attractions-110924.html",
+     "Racing Red|rouge|non_precisee;Ivory White|blanc|non_precisee;Summer Blue|bleu|non_precisee;Sunshine Yellow|jaune|non_precisee;Champagne Gold|or|non_precisee;Lunar Silver|argent|non_precisee",
+     "Palette de lancement (2009, CarTrade) : six teintes ; version de base en Racing Red, Ivory White et Summer Blue seulement, LX en Sunshine Yellow, Champagne Gold et Lunar Silver.")
+_doc("Tata", [Cible("Nano", "Nano", "1")], 2012, "https://carblogindia.com/?p=8991",
+     "Pearl White|blanc_nacre|nacree;Rouge Red|rouge|non_precisee;Aqua Blue|bleu_clair|non_precisee;Neon Rush|autre|non_precisee;Serene White|blanc|non_precisee;Meteor Silver|argent|non_precisee;Mojito Green|vert_clair|non_precisee;Papaya Orange|orange|non_precisee",
+     "Nano 2012 : dix teintes dont huit nouvelles (CarBlogIndia, CarWale) ; Sunshine Yellow et Champagne Gold sont reconduites. Teinte de « Neon Rush » non déduite du nom.")
+_doc("Honda Type R", [Cible("Civic Type R", "EP3", "1")], 2005, "https://www.evo.co.uk/honda/civic-type-r/6254/honda-civic-type-r-ep3-review-history-and-specs",
+     "Milano Red|rouge|non_precisee;Nighthawk Black|noir|non_precisee;Cosmic Grey|gris|non_precisee;Satin Silver|argent|non_precisee",
+     "Teintes de la Premier Edition britannique de 2005 (evo). Le Championship White n'était proposé que sur la version japonaise. Palette année par année non trouvée.")
+_doc("Honda Type R", [Cible("Civic Type R", "FN2", "1")], 2009, "https://global.honda/en/newsroom/news/2009/4091105eng-civic/image_download.html",
+     "Milano Red|rouge|non_precisee;Alabaster Silver Metallic|argent|metallisee;Championship White|blanc|non_precisee",
+     "Trois teintes nommées dans les légendes des photos officielles Honda de la Civic Type R Euro (2009, version importée au Japon) ; palette européenne complète non trouvée.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 6 : vendeur de retouche (codes) et site HSV (pages « classics ») ---
+_at("Mazda Speed", [Cible("Mazda6 MPS", "GG", "1")], 2006, _AT.format("mazda", 2006, "mazdaspeed6"),
+    "Black Mica|16W;Whitewater Pearl|25D;Velocity Red Mica|27A;Black Cherry Mica|28W;Titanium Gray II Metallic|29Y;Liquid Platinum Metallic|30S")
+_at("Mercedes-Benz", [Cible("Viano", "W639", "1")], 2005, _AT.format("mercedes-benz", 2005, "viano"),
+    "Obsidian Black Metallic|002;Arktikweiss|147;Carbon Black Metallic|154;Jasper Blue Metallic|345;Flint Gray Metallic|368;Atlantisblau|373;Dunkelviolett|513;"
+    "Blau|5329;Feuerrot|534;Amber Red Metallic|548;Velvetrot|583;Magma Red|586;Mars Red|590;Calipsorot|634;Pebble Gray|701;Cubanitsilber Metallic|723;"
+    "Luganograu Metallic|735;Brillantsilber Metallic|744;Aquagruen|830")
+_doc("Holden", [Cible("HSV Clubsport", "VT - VY", "1")], 2003, "https://www.hsv.com.au/classics/see/VY2/Clubsport",
+     "Heron White|blanc|non_precisee;Phantom|noir|non_precisee;Quicksilver|argent|non_precisee;Sting Red|rouge|non_precisee;Vesper Blue|bleu|non_precisee;HSV Racing Green|vert_bouteille|speciale;HSV Ultra Violet|violet|speciale",
+     "Site HSV, fiche de la ClubSport VY Série 2 (2003) : cinq teintes de série et deux teintes propres à HSV. Palette de la seule série VY 2 ; les séries VT, VX et VY 1 ne sont pas couvertes.")
+_doc("Holden", [Cible("HSV GTS", "VT - VY", "1")], 2003, "https://www.hsv.com.au/classics/see/VY2/GTS",
+     "Phantom Black|noir|non_precisee;Sting Red|rouge|non_precisee;HSV Racing Green|vert_bouteille|speciale;HSV Ultra Violet|violet|speciale",
+     "Site HSV, fiche de la GTS VY Série 2 (2003) : deux teintes de série et deux teintes propres à HSV. Les séries VT, VX et VY 1 ne sont pas couvertes.")
+_doc("Holden", [Cible("HSV GTS", "VP - VS", "1")], 1994, "https://www.hsv.com.au/classics/see/VR/GTS",
+     "Sherbrooke Green|vert|non_precisee;Diablo Red|rouge|non_precisee;Alaskan White|blanc|non_precisee",
+     "Site HSV, fiche de la GTS VR (1994) : trois teintes de carrosserie. Les séries VP et VS ne sont pas couvertes.")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 7 : site HSV (pages « classics ») et vendeur de retouche (codes) ---
+_doc("Holden", [Cible("HSV Clubsport", "VZ", "1")], 2005, "https://www.hsv.com.au/classics/see/vz/clubsport/",
+     "Heron White|blanc|non_precisee;Sting Red|rouge|non_precisee;Devil Yellow|jaune|non_precisee;Phantom|noir|non_precisee;Fusion|autre|non_precisee;Glaze|autre|non_precisee;Impulse|autre|non_precisee;Odyssey|autre|non_precisee;Turismo|autre|non_precisee;Quicksilver|argent|non_precisee",
+     "Site HSV, fiche de la ClubSport VZ : dix teintes (unies, métallisées ou mica, sans précision par teinte). Teinte de Fusion, Glaze, Impulse, Odyssey et Turismo non déduite du nom.")
+_doc("Holden", [Cible("HSV Clubsport", "VN - VS", "1")], 1996, "https://hsv.com.au/classics/?Model=Clubsport&Series=VS",
+     "Cherry Black|noir|non_precisee;Silver Mink|argent|non_precisee",
+     "Site HSV, fiche de la ClubSport VS : deux teintes introduites avec la série VS ; le reste de la palette n'est pas nommé (la VN reprenait toutes les teintes Holden après un premier lot en Asteroid Silver).")
+_at("Mercedes-AMG", [Cible("CLS 55", "C219", "1")], 2006, _AT.format("mercedes-benz", 2006, "cls-class"),
+    "Obsidian Black Metallic|002;Mystic White Pearl|038;Designo Mauritiusblau Metallic|039;Chablis Metallic|043;Designo Platinum Black Metallic|046;Black Opal Metallic|189;"
+    "Designo Black Metallic|25;Designo Silber Metallic|29;Jade Green Metallic|300;Designo Chromaflair Metallic|31;Mystic Blue Pearl|32;Designo Mocha Black Metallic|33;"
+    "Varicolor III Metallic|34;Capri Blue Metallic|359;Cashmere Metallic|36;Flint Gray Metallic|368;Designo Mystic Red Metallic|37;Deep Black|40;Designo Graphite Green Metallic|41;"
+    "Designo Bronze Metallic|42;Storm Red Metallic|541;Barolo Red Metallic|544;Bordeaux Red Metallic|567;Jupiterrot|589;Mars Red|590;Arctic White|650;Desert Silver Metallic|693;"
+    "Cubanitsilber Metallic|723;Brilliant Silver Metallic|744;Granite Gray Metallic|747;Steel Gray Metallic|755;Iridium Silver Metallic|775;Alabaster White|780;"
+    "Manganitgrau Metallic Matte|795;Andraditgruen Metallic|816;Indiumgrau Metallic|963;Alaska White|9780")
+
+
+# --- Revue des phases sans couleur (24/12/2026), lot 8 : 1980-1999 (vendeur de retouche avec codes, Nissan Heritage, presse) ---
+_at("Oldsmobile", [Cible("98", "C-body (1991)", "1")], 1992, _AT.format("oldsmobile", 1992, "98-regency"),
+    "Bright White|16;Dark Green Gray Metallic|18;Light Sapphire Metallic|22;Black Sapphire Metallic|28;White|40;Black|41;"
+    "Light Beige Metallic|57;Medium Garnet Red Metallic|72;Dark Garnet Metallic|76;Rootbeer Metallic|9799")
+# Golf Mk1 phase 3 (1983-1993) = Cabriolet : page « 1990 Volkswagen Cabriolet » du vendeur (marché US).
+_at("Volkswagen", [Cible("Golf", "Mk1", "3")], 1990, _AT.format("volkswagen", 1990, "cabriolet"),
+    "Schwarz|A1;Green Pearl|C6V;Nuggetgelb|K1B;Inca Blue Metallic|K5T;Mangrovengruen Metallic|K6P")
+_doc("Nissan", [Cible("Figaro", "FK10", "1")], 1991, "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/483_figaro.html",
+     "Emerald Green|vert|non_precisee;Pale Aqua|bleu_clair|non_precisee;Lapis Grey|gris|non_precisee;Topaz Mist|beige|non_precisee",
+     "Nissan Heritage Collection : quatre teintes de carrosserie, toit blanc. Noms complets d'après le Figaro Owners Club.")
+_doc("Jaguar", [Cible("XJ220", "XJ220", "1")], 1993, "https://supercarnostalgia.com/blog/jaguar-xj220",
+     "Spa Silver|argent|non_precisee;Le Mans Blue|bleu_fonce|non_precisee;Silverstone Green|vert|non_precisee;Monza Red|rouge|non_precisee;Daytona Black|noir|non_precisee",
+     "Presse spécialisée : cinq teintes extérieures proposées sur la XJ220 de série.")

@@ -28,6 +28,10 @@ Tailles sans aucun pneu, lot 5 (23/12/2026) : Continental WinterContact TS 860 1
 Tailles sans aucun pneu, lot 6 (23/12/2026) : Toyo Proxes TR1 205/45 R 15 81 V (été) ; Yokohama Geolandar A/T G015 225/70 R 17 108 T et 285/65 R 17 116 H (4 saisons) ; tableaux EPREL recopiés par tyrereviews.com.
 Tailles sans aucun pneu, lot 7 (23/12/2026) : Toyo Proxes CF2 SUV 225/65 R 18 103 H (été) ; Yokohama Geolandar A/T G015 215/80 R 15 102 S et Geolandar G039 235/80 R 16 109 S (4 saisons) ; tableaux EPREL recopiés par tyrereviews.com. Écartées car à double indice : 285/60 R 20, 235/85 R 16, 215/85 R 16, 235/80 R 17.
 Tailles sans aucun pneu, double indice (23/12/2026, format ajouté à michelin.analyser : « 120/116R » = indice 120 en monte simple, couple gardé en marquage) : Yokohama Geolandar A/T G015 235/85 R 16 120/116 R, 215/85 R 16 115/112 R, 235/80 R 17 120/117 R ; Atturo Trail Blade ATS 285/60 R 20 125/122 Q (4 saisons) ; tableaux EPREL recopiés par tyrereviews.com.
+Tailles sans aucun pneu, revendeurs lot 1 (23/12/2026, fiches de revendeurs américains, à vérifier) : Milestar MS775 175/80 R 13 86 S (tires-easy.com, « all-season passenger tire ») ; Maxxis MA-1 185/80 R 13 90 S (simpletire.com : motif toutes saisons ; prioritytire.com le dit « summer » : saison à vérifier).
+Tailles sans aucun pneu, revendeurs lot 2 (23/12/2026, fiches de revendeurs américains, à vérifier) : Falken Ziex ZE912 215/50 R 16 90 V (prioritytire.com, « All Season ») ; Kumho Solus TA31 235/55 R 16 98 V (prioritytire.com, « All Season »). Sans fiche exploitable : 235/50 R 16, 245/60 R 17.
+Tailles sans aucun pneu, revendeurs lot 3 (23/12/2026, fiche de revendeur américain, à vérifier) : Toyo Open Country A/T II LT285/75 R 18 129/126 S (tires-easy.com, « all season, all terrain », E/10 plis). Sans fiche exploitable : 265/35 R 17, 275/55 R 15, 265/55 R 18.
+Tailles sans aucun pneu, revendeurs lot 4 (23/12/2026, fiches de revendeurs américains, à vérifier) : Achilles ATR Sport 175/80 R 15 90 S (prioritytire.com, « Summer », fiche d'un stock DOT 2017) ; Achilles ATR-K Economist 175/55 R 17 88 V XL (prioritytire.com, « All Season »). Sans fiche exploitable : 170/65 R 14, 365/25 R 21.
 Apollo (23/12/2026, sur demande) : tableaux de dimensions du site du fabricant, apollotyres.com/en-gb/car-suv-tyres/products/862-ALNAC-4G-ALL-SEASON (4 saisons) et …/2316-ASPIRE-5/ (été) ; une ligne par dimension de monte d'origine. Alnac 4G non repris : saison donnée de façon contradictoire par le site.
 Revue des manufacturiers sans pneu, lot 1 (23/12/2026) : Atturo AZ810 et AZ850, tableaux de tiresize.com (tires/Atturo/AZ810.htm, AZ850.htm : « All Season - Ultra High Performance »), 4 saisons, lignes LT écartées. Source secondaire : À vérifier.
 Revue des manufacturiers, lot 3 (23/12/2026) : CEAT SecuraDrive et SportDrive SUV, tableaux du site du fabricant (ceat.com/tyres/car/product/securadrive, ceat.com/car-tyres/sportdrive-suv-tyres.html) ; pneus d'été selon Tyrepress (07/2022, « Ceat offering broad summer, all-season & winter line-up »). SportDrive non repris (saison non précisée).
@@ -1446,6 +1450,9 @@ MARQUES = {
 """),
     },
     "MILESTAR": {
+        "MS775": ("4saisons", """
+175/80R13 86S
+"""),
         "MS932 Sport": ("4saisons", """
 175/65R14 82T
 185/65R14 86H
@@ -2029,6 +2036,9 @@ MARQUES = {
 """),
     },
     "MAXXIS": {
+        "MA-1": ("4saisons", """
+185/80R13 90S
+"""),
         "Victra Sport 6 VS6": ("ete", """
 235/45R18 98Y
 245/40R18 97Y
@@ -3815,11 +3825,32 @@ MARQUES = {
 """),
     },
     "TOYO": {
+        "Open Country A/T II": ("4saisons", """
+285/75R18 129/126S
+"""),
         "Proxes CF2 SUV": ("ete", """
 225/65R18 103H
 """),
         "Proxes TR1": ("ete", """
 205/45R15 81V
+"""),
+    },
+    "FALKEN": {
+        "Ziex ZE912": ("4saisons", """
+215/50R16 90V
+"""),
+    },
+    "KUMHO": {
+        "Solus TA31": ("4saisons", """
+235/55R16 98V
+"""),
+    },
+    "ACHILLES": {
+        "ATR Sport": ("ete", """
+175/80R15 90S
+"""),
+        "ATR-K Economist": ("4saisons", """
+175/55R17 88V XL
 """),
     },
 }

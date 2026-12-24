@@ -1,0 +1,22 @@
+Chaoyang
+   1 candidat(s)
+Cordiant
+   limite de débit (429), pause 10 s
+   0 candidat(s)
+CST
+   8 candidat(s)
+Davanti
+   2 candidat(s)
+Dayton
+   limite de débit (429), pause 15 s
+   15 candidat(s)
+Delinte
+   0 candidat(s)
+Duraturn
+   0 candidat(s)
+Ensign
+   limite de débit (429), pause 20 s
+   limite de débit (429), pause 60 s
+Ensign
+   limite de débit (429), pause 60 s
+   limite de débit (429), pause 60 s
