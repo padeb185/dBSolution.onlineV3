@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Statistiques des véhicules d'occasion" %}{% endblock %}
+{% block content %}
+{% include "voiture_occasion/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:76rem">
+    <a href="{% url 'voiture_occasion:accueil' %}" class="text-sm text-blue-700 hover:underline">← {% trans "Véhicules d'occasion" %}</a>
+    <h1 class="text-2xl font-bold mt-2 mb-1">{% trans "Statistiques des véhicules d'occasion" %}{% if vendeur_nom %} – {{ vendeur_nom }}{% endif %}</h1>
+    <p class="text-gray-600 mb-4">{% trans "Ventes facturées (factures émises), stock actuel, vendeurs et garanties. Montants hors TVA." %}</p>
+
+    <form method="get" class="flex flex-wrap gap-3 mb-4">
+        <select name="annee" class="border border-gray-300 rounded-lg px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Toutes les années" %}</option>
+            {% for a in annees %}<option value="{{ a }}" {% if annee == a|stringformat:"s" %}selected{% endif %}>{{ a }}</option>{% endfor %}
+        </select>
+        <select name="vendeur" class="border border-gray-300 rounded-lg px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Tous les vendeurs" %}</option>
+            {% for id, nom in vendeurs %}<option value="{{ id }}" {% if vendeur == id %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+        </select>
+    </form>
+
+    <dl class="vv-kpi mb-4">
+        <div><dt>{% trans "Véhicules vendus" %}</dt><dd>{{ totaux.nb }}</dd></div>
+        <div><dt>{% trans "Chiffre d'affaires" %}</dt><dd>{{ totaux.ca|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Profit réalisé" %}</dt><dd class="{% if totaux.profit < 0 %}vv-neg{% else %}vv-pos{% endif %}">{{ totaux.profit|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Marge sur le chiffre d'affaires" %}</dt><dd>{% if totaux.marge_pct is not None %}{{ totaux.marge_pct|floatformat:"1g" }} %{% else %}—{% endif %}</dd></div>
+        <div><dt>{% trans "Profit moyen par véhicule" %}</dt><dd>{% if totaux.profit_moyen is not None %}{{ totaux.profit_moyen|floatformat:"2g" }} €{% else %}—{% endif %}</dd></div>
+        <div><dt>{% trans "Délai moyen de vente" %}</dt><dd>{% if totaux.jours_moyens is not None %}{{ totaux.jours_moyens }} {% trans "j" %}{% else %}—{% endif %}</dd></div>
+        <div><dt>{% trans "Stock actuel" %}</dt><dd>{{ stock.nb }} · {{ stock.cout|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Profit prévu sur le stock" %}</dt><dd class="{% if stock.profit_prevu < 0 %}vv-neg{% else %}vv-pos{% endif %}">{{ stock.profit_prevu|floatformat:"2g" }} €</dd></div>
+    </dl>
+
+    <div class="vv-carte overflow-x-auto">
+        <h2 class="vv-titre">{% trans "Par vendeur" %}</h2>
+        {% if par_vendeur %}
+        <table class="vv-table">
+            <thead><tr><th>{% trans "Vendeur" %}</th><th class="num">{% trans "Vendus" %}</th><th class="num">{% trans "Chiffre d'affaires" %}</th><th class="num">{% trans "Profit" %}</th><th class="num">{% trans "Profit moyen" %}</th><th class="num">{% trans "Marge" %}</th><th class="num">{% trans "Délai moyen" %}</th><th class="num">{% trans "Coût garantie" %}</th><th class="num">{% trans "En stock" %}</th><th class="num">{% trans "Profit prévu" %}</th></tr></thead>
+            <tbody>
+            {% for g in par_vendeur %}
+                <tr><td>{% if g.cle %}<a href="?vendeur={{ g.cle }}{% if annee %}&annee={{ annee }}{% endif %}" class="text-blue-700 hover:underline">{{ g.libelle }}</a>{% else %}<span class="text-gray-500">{% trans "Sans vendeur" %}</span>{% endif %}</td>
+                    <td class="num">{{ g.nb }}</td><td class="num">{{ g.ca|floatformat:"2g" }} €</td>
+                    <td class="num font-semibold {% if g.profit < 0 %}vv-neg{% else %}vv-pos{% endif %}">{{ g.profit|floatformat:"2g" }} €</td>
+                    <td class="num">{% if g.profit_moyen is not None %}{{ g.profit_moyen|floatformat:"2g" }} €{% else %}—{% endif %}</td>
+                    <td class="num">{% if g.marge_pct is not None %}{{ g.marge_pct|floatformat:"1g" }} %{% else %}—{% endif %}</td>
+                    <td class="num">{% if g.jours_moyens is not None %}{{ g.jours_moyens }} {% trans "j" %}{% else %}—{% endif %}</td>
+                    <td class="num">{{ g.garantie|floatformat:"2g" }} €</td>
+                    <td class="num">{{ g.stock_nb }}</td><td class="num">{{ g.stock_profit|floatformat:"2g" }} €</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="text-sm text-gray-500">{% trans "Aucune donnée." %}</p>{% endif %}
+    </div>
+
+    <div class="vv-grille">
+        <div class="vv-carte overflow-x-auto">
+            <h2 class="vv-titre">{% if annee %}{% trans "Par mois" %}{% else %}{% trans "Par année" %}{% endif %}</h2>
+            <table class="vv-table">
+                <thead><tr><th>{% trans "Période" %}</th><th class="num">{% trans "Vendus" %}</th><th class="num">{% trans "Chiffre d'affaires" %}</th><th class="num">{% trans "Profit" %}</th><th class="num">{% trans "Marge" %}</th></tr></thead>
+                <tbody>
+                {% for g in periodes %}
+                    <tr><td>{{ g.libelle }}</td><td class="num">{{ g.nb }}</td><td class="num">{{ g.ca|floatformat:"2g" }} €</td><td class="num {% if g.profit < 0 %}vv-neg{% endif %}">{{ g.profit|floatformat:"2g" }} €</td><td class="num">{% if g.marge_pct is not None %}{{ g.marge_pct|floatformat:"1g" }} %{% else %}—{% endif %}</td></tr>
+                {% empty %}<tr><td colspan="5" class="text-gray-500">{% trans "Aucune vente." %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="vv-carte overflow-x-auto">
+            <h2 class="vv-titre">{% trans "Par marque" %}</h2>
+            <table class="vv-table">
+                <thead><tr><th>{% trans "Marque" %}</th><th class="num">{% trans "Vendus" %}</th><th class="num">{% trans "Profit" %}</th><th class="num">{% trans "Profit moyen" %}</th><th class="num">{% trans "Délai moyen" %}</th><th class="num">{% trans "En stock" %}</th></tr></thead>
+                <tbody>
+                {% for g in par_marque %}
+                    <tr><td>{{ g.libelle|default:"—" }}</td><td class="num">{{ g.nb }}</td><td class="num {% if g.profit < 0 %}vv-neg{% endif %}">{{ g.profit|floatformat:"2g" }} €</td><td class="num">{% if g.profit_moyen is not None %}{{ g.profit_moyen|floatformat:"2g" }} €{% else %}—{% endif %}</td><td class="num">{% if g.jours_moyens is not None %}{{ g.jours_moyens }} {% trans "j" %}{% else %}—{% endif %}</td><td class="num">{{ g.stock_nb }}</td></tr>
+                {% empty %}<tr><td colspan="6" class="text-gray-500">{% trans "Aucune donnée." %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="vv-carte overflow-x-auto">
+        <h2 class="vv-titre">{% trans "Garanties" %} <span class="note">{{ garanties.en_cours }} {% trans "en cours" %} · {{ garanties.expirees }} {% trans "expirées" %} · {{ garanties.sans }} {% trans "sans garantie commerciale" %} · {% trans "coût après vente" %} {{ garanties.cout|floatformat:"2g" }} €</span></h2>
+        {% if garanties.liste %}
+        <table class="vv-table">
+            <thead><tr><th>{% trans "Véhicule" %}</th><th>{% trans "Vendu le" %}</th><th>{% trans "Vendeur" %}</th><th>{% trans "Garantie" %}</th><th class="num">{% trans "Coût après vente" %}</th></tr></thead>
+            <tbody>
+            {% for l in garanties.liste %}
+                <tr class="vv-ligne-clic" style="cursor:pointer" onclick="window.location='{% url 'voiture_occasion:detail' l.fiche.pk %}'"><td>{{ l.fiche.exemplaire.voiture_marque }} {{ l.fiche.exemplaire.voiture_modele.nom_modele }} {{ l.fiche.exemplaire.immatriculation|default:"" }}</td><td>{{ l.s.date_vente|date:"d/m/Y" }}</td><td>{{ l.vendeur|default:"—" }}</td><td class="text-xs">{% include "voiture_occasion/_garantie.html" with g=l.s.garantie %}</td><td class="num">{{ l.s.reel.garantie|floatformat:"2g" }} €</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="text-sm text-gray-500">{% trans "Aucune garantie en cours." %}</p>{% endif %}
+    </div>
+
+    <div class="vv-carte overflow-x-auto">
+        <h2 class="vv-titre">{% trans "Véhicules vendus" %}</h2>
+        {% if ventes %}
+        <table class="vv-table">
+            <thead><tr><th>{% trans "Vendu le" %}</th><th>{% trans "Véhicule" %}</th><th>{% trans "Vendeur" %}</th><th class="num">{% trans "Jours" %}</th><th class="num">{% trans "Coût de revient" %}</th><th class="num">{% trans "Prix hors TVA" %}</th><th class="num">{% trans "Profit" %}</th><th class="num">{% trans "Marge" %}</th></tr></thead>
+            <tbody>
+            {% for l in ventes %}
+                <tr class="vv-ligne-clic" style="cursor:pointer" onclick="window.location='{% url 'voiture_occasion:detail' l.fiche.pk %}'"><td>{{ l.s.date_vente|date:"d/m/Y" }}</td><td>{{ l.fiche.exemplaire.voiture_marque }} {{ l.fiche.exemplaire.voiture_modele.nom_modele }} {{ l.fiche.exemplaire.immatriculation|default:"" }}</td><td>{{ l.vendeur|default:"—" }}</td><td class="num">{{ l.s.jours_stock|default_if_none:"—" }}</td><td class="num">{{ l.s.cout_revient|floatformat:"2g" }} €</td><td class="num">{{ l.s.reel.prix_htva|floatformat:"2g" }} €</td><td class="num font-semibold {% if l.s.reel.profit < 0 %}vv-neg{% else %}vv-pos{% endif %}">{{ l.s.reel.profit|floatformat:"2g" }} €</td><td class="num">{% if l.s.reel.marge_pct is not None %}{{ l.s.reel.marge_pct|floatformat:"1g" }} %{% else %}—{% endif %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p class="text-sm text-gray-500">{% trans "Aucune vente sur la période." %}</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

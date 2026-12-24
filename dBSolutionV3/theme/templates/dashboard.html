@@ -1338,6 +1338,18 @@
     </a>
     {% endif %}
 
+    {% if modules.occasion %}
+    <!-- Véhicules d'occasion : achat-revente, profit, garantie, statistiques des vendeurs -->
+    <a href="{% url 'voiture_occasion:accueil' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Véhicules d'occasion" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Achat-revente : préparation, prix de vente, profit et garantie" %}</p>
+        </div>
+        {% include "voiture_occasion/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}
+    </a>
+    {% endif %}
+
     {% if modules.proprietaires %}
     <!-- Reversements aux propriétaires (locations de véhicules à plusieurs propriétaires) -->
     <a href="{% url 'voiture_location:reversements_liste' %}"

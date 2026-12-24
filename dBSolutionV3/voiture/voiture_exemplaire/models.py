@@ -21,6 +21,8 @@ class TypeUtilisation(models.TextChoices):
     INTERNE = "interne", _("Interne")
     UTILITAIRE = "utilitaire", _("Véhicule utilitaire (société)")
     VTC = "vtc", _("VTC / taxi")
+    # Véhicule acheté pour être revendu : bascule dans le module occasion (voiture_occasion)
+    REVENTE = "revente", _("Revente (véhicule d'occasion)")
 
 class NomPays(models.TextChoices):
     # Les valeurs doivent correspondre exactement à celles testées dans

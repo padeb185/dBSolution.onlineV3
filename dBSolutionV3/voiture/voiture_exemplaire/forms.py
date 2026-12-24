@@ -116,6 +116,7 @@ class VoitureExemplaireForm(forms.ModelForm):
         help_texts = {
             "type_utilisation": _("Location : véhicule loué (TVA déductible 100 %). Société / utilitaire / interne : "
                                   "véhicule de la société (TVA selon le pays). Privé / client : aucune écriture comptable. "
+                                  "Revente : véhicule d'occasion à revendre, suivi dans le module occasion. "
                                   "Le financement et l'immobilisation liée sont recalculés à l'enregistrement."),
             "kilometrage_achat": _("Neuf : 0 km. Occasion : kilométrage du véhicule au moment de l'achat."),
             "code_couleur": _("Sur l'étiquette constructeur (montant de porte, compartiment moteur ou carnet d'entretien)."),

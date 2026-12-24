@@ -117,6 +117,20 @@ def _valeurs_initiales(exemplaire):
         initial["immobilisation"] = fv.immobilisation_id
         if fv.mode != fv.Mode.RENTING and not fv.tva_deductible_effective:
             initial["regime_tva"] = VenteVehicule.RegimeTVA.EXONERE
+    # Véhicule d'occasion (module voiture_occasion) : prix affiché, régime de TVA et garantie prévus
+    try:
+        occasion = exemplaire.occasion
+    except Exception:
+        occasion = None
+    if occasion is not None:
+        if occasion.prix_affiche:
+            initial["montant_saisi"] = occasion.prix_affiche
+            initial["saisie_tvac"] = True
+        if occasion.regime_tva_prevu in (VenteVehicule.RegimeTVA.NORMAL, VenteVehicule.RegimeTVA.MARGE):
+            initial["regime_tva"] = occasion.regime_tva_prevu
+        if occasion.garantie_duree:
+            initial["garantie_duree"] = occasion.garantie_duree
+            initial["garantie_unite"] = occasion.garantie_unite
     return initial
 
 

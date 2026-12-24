@@ -74,6 +74,7 @@
            data-immatriculation="{{ ex.immatriculation|lower }}">
 
             {% include "voiture_exemplaire/partials/_bandeau_vendu.html" %}
+            {% include "voiture_exemplaire/partials/_bandeau_occasion.html" %}
 
             {% comment %} Gestion des plaques par pays {% endcomment %}
             {% include "maintenance/partials/plaque.html" with exemplaire=ex taille="grande" %}

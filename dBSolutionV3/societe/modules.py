@@ -59,6 +59,8 @@ MODULES = OrderedDict([
                             ["voiture/exemplaires/finances/"])),
     ("revente", (_("Revente de véhicules"), _("Facture de vente, cession et bilan des véhicules d'occasion."),
                  ["voiture/ventes/"])),
+    ("occasion", (_("Véhicules d'occasion"), _("Achat-revente : stock, préparation, prix de vente, profit, garantie et statistiques des vendeurs."),
+                  ["voiture/occasion/"])),
     ("vtc", (_("VTC"), _("Transport de personnes avec chauffeur : exploitant, chauffeurs, véhicules, documents à "
                           "échéance, plateformes, courses, redevances et rentabilité."),
              ["vtc/"])),
@@ -68,6 +70,7 @@ MODULES = OrderedDict([
 DEPENDANCES = {
     "proprietaires": ["location"],
     "revente": ["finances_vehicules"],
+    "occasion": ["finances_vehicules", "revente"],
     "paie": ["comptabilite"],
 }
 

@@ -281,6 +281,7 @@ TENANT_APPS = (
     'voiture.voiture_jantes',
     'voiture.voiture_remorque',
     'voiture.voiture_vente',
+    'voiture.voiture_occasion',
     'voiture.voiture_location',
     'voiture.voiture_diagnostic',
     'garage_officiel',
