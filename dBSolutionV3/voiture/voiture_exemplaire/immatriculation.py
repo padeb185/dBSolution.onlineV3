@@ -297,3 +297,80 @@ def valider_immatriculation(valeur, pays=None, perso=False):
             code="longueur",
         )
     return resultat
+
+
+# ======================================================================
+# REMORQUES : formats propres aux remorques, essayés avant ceux des véhicules
+# (une remorque légère porte la reproduction de la plaque du véhicule tracteur : formats des véhicules)
+# Sources : SPF Mobilité (BE), RDW (NL), Wikipedia « Vehicle registration plates of » Italy / Spain /
+# Portugal / Europe, DVLA INF291 (UK).
+# ======================================================================
+FORMATS_REMORQUE = {
+    # Pays-Bas : le premier groupe de lettres commence par W (aanhangwagen) ou O (oplegger)
+    "Pays-Bas": [(libelle, re.compile(r"^(?=[0-9 ]*[WO])" + regex.pattern[1:]), gabarit)
+                 for libelle, regex, gabarit in _sidecodes([
+                     "XX-99-99", "99-99-XX", "99-XX-99", "XX-99-XX", "XX-XX-99", "99-XX-XX",
+                     "99-XXX-9", "9-XXX-99", "XX-999-X", "X-999-XX", "XXX-99-X", "X-99-XXX"])],
+    # Italie : série réservée X depuis 2013 (XA 123 AB) ; avant 2013 : immatriculation propre AA 12345
+    "Italie": [
+        (_("Remorque depuis 2013 (XA 123 AB)"), _rx(r"(X[A-Z])" + S + r"(\d{3})" + S + r"([A-Z]{2})"), "{0} {1} {2}"),
+        (_("Remorque avant 2013 (AA 12345)"), _rx(r"([A-Z]{2})" + S + r"(\d{5})"), "{0} {1}"),
+    ],
+    # Espagne : plaque rouge R 1234 BCD (depuis 2000) ; ancienne M-012345-R
+    "Espagne": [
+        (_("Remorque (R 1234 BCD)"), _rx(r"(R)" + S + r"(\d{4})" + S + r"([A-Z]{3})"), "{0} {1} {2}"),
+        (_("Ancienne remorque (M-012345-R)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{5,6})" + S + r"(R)"), "{0}-{1}-{2}"),
+    ],
+    # Portugal : code du bureau régional (1 ou 2 lettres) + numéro jusqu'à 6 chiffres
+    "Portugal": [
+        (_("Remorque (L-123456)"), _rx(r"([A-Z]{1,2})" + S + r"(\d{1,6})"), "{0}-{1}"),
+    ],
+    # Danemark / Norvège : 2 lettres + 4 chiffres
+    "Danemark": [
+        (_("Remorque (AB 1234)"), _rx(r"([A-Z]{2})" + S + r"(\d{4})"), "{0} {1}"),
+    ],
+    # Royaume-Uni : immatriculation DVLA des remorques (1 lettre + 7 chiffres, sur deux lignes)
+    "Royaume-Uni": [
+        (_("Remorque DVLA (A1234567)"), _rx(r"([A-Z])" + S + r"(\d{7})"), "{0}{1}"),
+    ],
+}
+
+# Préfixe obligatoire au-delà de 750 kg de MMA (remorque avec sa propre immatriculation)
+PREFIXE_REMORQUE_LOURDE = {
+    "Belgique": (re.compile(r"^1?[ -]?Q"), _("Belgique : la plaque d'une remorque de plus de 750 kg commence par Q (Q-ABC-123).")),
+    "Pays-Bas": (re.compile(r"^[0-9 -]*[WO]"), _("Pays-Bas : le kenteken d'une remorque de plus de 750 kg commence par la lettre W (aanhangwagen) ou O (oplegger).")),
+    "Espagne": (re.compile(r"^(R |[A-Z]{1,2}-\d{5,6}-R$)"), _("Espagne : la plaque rouge d'une remorque de plus de 750 kg commence par R (R 1234 BCD).")),
+}
+
+
+def exemples_remorque(pays):
+    return [str(l) for l, _r, _g in FORMATS_REMORQUE.get(pays, [])] + exemples(pays)
+
+
+def valider_immatriculation_remorque(valeur, pays=None, mma_kg=None):
+    """
+    Plaque d'une remorque : formats propres aux remorques du pays, puis formats des véhicules (reproduction
+    de la plaque du tracteur, ou pays sans série propre). Au-delà de 750 kg : préfixe obligatoire (BE, NL, ES).
+    """
+    saisie = normaliser_saisie(valeur)
+    if not saisie:
+        raise ValidationError(_("Indiquez l'immatriculation."))
+    resultat = None
+    for _libelle, regex, gabarit in FORMATS_REMORQUE.get(pays, []):
+        m = regex.match(saisie)
+        if m:
+            resultat = gabarit.format(*m.groups())
+            break
+    if resultat is None:
+        try:
+            resultat = valider_immatriculation(valeur, pays)
+        except ValidationError as e:
+            if getattr(e, "code", "") != "format_pays":
+                raise
+            raise ValidationError(
+                _("Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s."),
+                params={"pays": pays, "formats": " ; ".join(exemples_remorque(pays))}, code="format_pays")
+    regle = PREFIXE_REMORQUE_LOURDE.get(pays)
+    if regle and mma_kg and mma_kg > 750 and not regle[0].match(resultat):
+        raise ValidationError(regle[1], code="prefixe_remorque")
+    return resultat

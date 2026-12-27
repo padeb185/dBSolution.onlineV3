@@ -4,7 +4,7 @@
 {% block content %}
 <br>
 <br>
-<div class="max-w-xl mx-auto p-6 bg-white rounded shadow">
+<div class="max-w-5xl mx-auto p-6 bg-white rounded shadow">
 
     <div class="mb-6">
         <h1 class="text-2xl font-bold">
@@ -60,6 +60,23 @@
 
     <br>
 
+    <style>
+    /* Formulaire sur deux colonnes (écrans moyens et plus) : un champ par colonne ; titres, tableaux,
+       blocs composés et remarques sur toute la largeur */
+    @media (min-width: 768px) {
+        #location-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+        #location-form > * { grid-column: 1 / -1; }
+        #location-form > * + * { margin-top: 0; }
+        #location-form > div[id^="bloc-"] { grid-column: auto; }
+        #location-form > #bloc-remarques, #location-form > #bloc-locataire { grid-column: 1 / -1; }
+        #location-form > br { display: none; }
+    }
+    /* Espace entre les sections : titre de section détaché du bloc précédent, avec un filet au-dessus */
+    #location-form > h2 { margin-top: 2.5rem !important; padding-top: 1.5rem; border-top: 2px solid #e5e7eb; }
+    #location-form > h2:first-of-type { margin-top: 0.5rem !important; padding-top: 0; border-top: 0; }
+    #location-form > h3 { margin-top: 1.75rem !important; }
+    #location-form > .flex:last-of-type { margin-top: 2.5rem !important; }
+    </style>
     <form method="POST" id="location-form" class="space-y-4">
         {% csrf_token %}
 
@@ -284,7 +301,7 @@
     </form>
 </div>
 
-<div class="max-w-xl mx-auto mt-4">
+<div class="max-w-5xl mx-auto mt-4">
     <a href="{% url 'voiture_location:location_liste' %}"
        class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
         {% trans "Retour à la liste des locations" %}
@@ -610,4 +627,5 @@ document.addEventListener("DOMContentLoaded", function () {
     appliquer(true);
 });
 </script>
+{% include "voiture_location/_cascade_circuit.html" %}
 {% endblock %}

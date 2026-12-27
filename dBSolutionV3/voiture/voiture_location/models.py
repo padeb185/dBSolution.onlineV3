@@ -36,6 +36,13 @@ class TypeLocation(models.TextChoices):
     ROUTE = "route", _("Route")
 
 
+def choix_circuits():
+    """Circuits du monde (continent – pays), mêmes codes que l'ancienne liste européenne : voir
+    maintenance/autres_interventions/geometrie_course/lieux.py (référentiel commun aux réglages course)."""
+    from maintenance.autres_interventions.geometrie_course.lieux import choix_circuits as _choix
+    return _choix()
+
+
 class CircuitEuropeen(models.TextChoices):
     # --- Belgique ---
     SPA = "spa_francorchamps", "Spa-Francorchamps (BE)"
@@ -202,7 +209,7 @@ class Location(models.Model):
     # Circuit (si type_location = circuit)
     circuit = models.CharField(
         max_length=40,
-        choices=CircuitEuropeen.choices,
+        choices=choix_circuits,
         null=True,
         blank=True,
         verbose_name=_("Circuit"),
@@ -1391,7 +1398,7 @@ class Trackday(models.Model):
     societe = models.ForeignKey("societe.Societe", on_delete=models.CASCADE, related_name="trackdays")
     nom = models.CharField(_("Nom de l'événement"), max_length=120, blank=True,
                            help_text=_("Facultatif, ex. : « Trackday d'automne »."))
-    circuit = models.CharField(_("Circuit"), max_length=40, choices=CircuitEuropeen.choices)
+    circuit = models.CharField(_("Circuit"), max_length=40, choices=choix_circuits)
     date_debut = models.DateField(_("Date"))
     date_fin = models.DateField(_("Date de fin"), null=True, blank=True, help_text=_("Vide : une seule journée."))
     organisateur = models.CharField(_("Organisateur"), max_length=120, blank=True)

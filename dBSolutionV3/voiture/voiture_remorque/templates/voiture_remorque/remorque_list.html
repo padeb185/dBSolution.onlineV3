@@ -60,7 +60,7 @@
     {% for r in remorques %}
         <tr style="{% if not r.actif %}opacity:.55{% endif %}">
             <td class="border px-4 py-2" data-search="{{ r.immatriculation }}">
-                {% include "maintenance/partials/plaque.html" with pays_plaque=r.pays immat_plaque=r.immatriculation taille="petite" %}
+                {% include "maintenance/partials/plaque.html" with pays_plaque=r.pays immat_plaque=r.immatriculation etat_plaque=r.etat_us comte_plaque=r.comte_us region_plaque_p=r.region_plaque taille="petite" %}
                 {% if r.nom %}<span class="block text-xs text-gray-500 mt-1">{{ r.nom }}</span>{% endif %}
                 {% if not r.actif %}<span class="block text-xs text-gray-500">{% trans "Hors service" %}</span>{% endif %}
             </td>

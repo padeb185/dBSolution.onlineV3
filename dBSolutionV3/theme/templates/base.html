@@ -469,7 +469,9 @@
 <!-- ================================================== -->
 <!-- BOÎTE DE CONFIRMATION (remplace confirm() du navigateur)
      Usage : data-confirm="Message" sur un bouton submit, un lien ou un <form>.
-     Optionnel : data-confirm-titre, data-confirm-ok, data-confirm-style="vert|bleu|rouge" -->
+     Optionnel : data-confirm-titre, data-confirm-ok, data-confirm-style="vert|bleu|rouge",
+     data-confirm-saisie="champ" + data-confirm-saisie-label (formulaire : texte saisi copié dans ce champ).
+     En JS : window.ccConfirmer(message, callback, options) et window.ccAlerte(message, options). -->
 <!-- ================================================== -->
 <div id="cc-confirm" class="cc-confirm" role="dialog" aria-modal="true" aria-labelledby="cc-confirm-titre" hidden>
     <div class="cc-confirm-fond" data-cc-annuler></div>
@@ -479,8 +481,10 @@
         </div>
         <h2 id="cc-confirm-titre" class="cc-confirm-titre">{% trans "Confirmation" %}</h2>
         <p id="cc-confirm-message" class="cc-confirm-message"></p>
+        <label id="cc-confirm-saisie-label" class="cc-confirm-saisie-label" for="cc-confirm-saisie" hidden></label>
+        <input id="cc-confirm-saisie" type="text" class="cc-confirm-saisie" hidden>
         <div class="cc-confirm-actions">
-            <button type="button" class="cc-btn cc-btn-annuler" data-cc-annuler>{% trans "Annuler" %}</button>
+            <button type="button" class="cc-btn cc-btn-annuler" id="cc-confirm-annuler" data-cc-annuler>{% trans "Annuler" %}</button>
             <button type="button" class="cc-btn cc-btn-bleu" id="cc-confirm-ok">{% trans "Confirmer" %}</button>
         </div>
     </div>
@@ -499,6 +503,9 @@
     .cc-confirm-titre { font-size: 1.125rem; font-weight: 700; color: #111827; margin: 0 0 8px; }
     .cc-confirm-message { color: #4b5563; margin: 0 0 20px; line-height: 1.5; white-space: pre-line; }
     .cc-confirm-actions { display: flex; gap: 12px; }
+    .cc-confirm-saisie-label { display: block; font-size: 0.875rem; color: #374151; margin: -8px 0 6px; }
+    .cc-confirm-saisie { width: 100%; border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 8px 10px; margin-bottom: 20px; }
+    .cc-confirm-saisie[hidden], .cc-confirm-saisie-label[hidden], .cc-btn[hidden] { display: none; }
     .cc-btn { flex: 1; padding: 10px 16px; border-radius: 0.25rem; font-weight: 600; border: 0; cursor: pointer; transition: background-color 0.3s; }
     .cc-btn-annuler { background: #d1d5db; color: #000; }
     .cc-btn-annuler:hover { background: #9ca3af; }
@@ -511,12 +518,16 @@
     @keyframes cc-apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 </style>
 
+{% trans "Information" as cc_titre_info %}{% trans "OK" as cc_ok %}
 <script>
 (function () {
     const boite = document.getElementById("cc-confirm");
     const titre = document.getElementById("cc-confirm-titre");
     const message = document.getElementById("cc-confirm-message");
     const ok = document.getElementById("cc-confirm-ok");
+    const saisie = document.getElementById("cc-confirm-saisie");
+    const saisieLabel = document.getElementById("cc-confirm-saisie-label");
+    const annuler = document.getElementById("cc-confirm-annuler");
     const titreDefaut = titre.textContent;
     const okDefaut = ok.textContent;
     let action = null;
@@ -528,7 +539,8 @@
         if (focusAvant) focusAvant.focus();
     }
 
-    // window.ccConfirmer(message, callback, {titre, ok, style})
+    // window.ccConfirmer(message, callback, {titre, ok, style, saisie: "libellé du champ", valeur, annuler: false})
+    // Avec saisie, callback reçoit le texte saisi (remplace prompt()).
     window.ccConfirmer = function (texte, callback, options) {
         options = options || {};
         focusAvant = document.activeElement;
@@ -536,15 +548,31 @@
         message.textContent = texte;
         ok.textContent = options.ok || okDefaut;
         ok.className = "cc-btn cc-btn-" + (options.style || "bleu");
+        annuler.hidden = options.annuler === false;
+        const avecSaisie = typeof options.saisie === "string";
+        saisie.hidden = saisieLabel.hidden = !avecSaisie;
+        saisieLabel.textContent = avecSaisie ? options.saisie : "";
+        saisie.value = options.valeur || "";
         action = callback;
         boite.hidden = false;
-        ok.focus();
+        (avecSaisie ? saisie : ok).focus();
+    };
+
+    // window.ccAlerte(message, {titre, callback}) : remplace alert()
+    window.ccAlerte = function (texte, options) {
+        options = options || {};
+        window.ccConfirmer(texte, options.callback || null,
+            { titre: options.titre || "{{ cc_titre_info|escapejs }}", ok: "{{ cc_ok|escapejs }}", annuler: false });
     };
 
     ok.addEventListener("click", function () {
         const a = action;
+        const valeur = saisie.hidden ? undefined : saisie.value;
         fermer();
-        if (a) a();
+        if (a) a(valeur);
+    });
+    saisie.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); ok.click(); }
     });
     boite.querySelectorAll("[data-cc-annuler]").forEach((el) => el.addEventListener("click", fermer));
     document.addEventListener("keydown", function (e) {
@@ -552,7 +580,8 @@
     });
 
     function options(el) {
-        return { titre: el.dataset.confirmTitre, ok: el.dataset.confirmOk, style: el.dataset.confirmStyle };
+        return { titre: el.dataset.confirmTitre, ok: el.dataset.confirmOk, style: el.dataset.confirmStyle,
+                 saisie: el.dataset.confirmSaisie ? (el.dataset.confirmSaisieLabel || "") : undefined };
     }
 
     // Boutons et liens avec data-confirm
@@ -577,7 +606,11 @@
         if (!form.matches("form[data-confirm]") || form.dataset.ccOk === "1") return;
         e.preventDefault();
         const bouton = e.submitter;
-        window.ccConfirmer(form.dataset.confirm, function () {
+        window.ccConfirmer(form.dataset.confirm, function (valeur) {
+            // data-confirm-saisie="nom_du_champ" : le texte saisi va dans ce champ du formulaire
+            if (form.dataset.confirmSaisie && form.elements[form.dataset.confirmSaisie]) {
+                form.elements[form.dataset.confirmSaisie].value = valeur || "";
+            }
             form.dataset.ccOk = "1";
             form.requestSubmit ? form.requestSubmit(bouton || undefined) : form.submit();
             delete form.dataset.ccOk;

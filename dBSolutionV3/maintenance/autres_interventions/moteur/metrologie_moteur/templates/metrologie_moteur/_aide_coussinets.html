@@ -1,0 +1,11 @@
+{% load i18n %}{% comment %}Aide : diamètre des portées et jeu des coussinets. Paramètre : piece ("maneton" | "tourillon").{% endcomment %}<details class="bg-blue-50 border border-blue-200 rounded p-3 my-3 text-sm" open>
+<summary class="font-semibold cursor-pointer text-blue-900">{% if piece == "tourillon" %}{% trans "Comment mesurer – tourillons et coussinets de palier" %}{% else %}{% trans "Comment mesurer – manetons et coussinets de bielle" %}{% endif %}</summary>
+<ul style="margin:8px 0 0; padding-left:18px; list-style:disc;">
+    <li><strong>{% if piece == "tourillon" %}{% trans "Tourillon" %}{% else %}{% trans "Maneton" %}{% endif %}</strong> : {% trans "micromètre d'extérieur, dans les sections 1 et 2 et sur les axes A et B (schéma ci-dessus) : 4 valeurs par portée." %}</li>
+    <li><strong>{% trans "Coussinets" %}</strong> : {% if piece == "tourillon" %}{% trans "demi-coussinets montés dans le bloc et le chapeau de palier, chapeau serré au couple constructeur (vilebrequin déposé)." %}{% else %}{% trans "demi-coussinets montés dans la bielle et son chapeau, chapeau serré au couple constructeur." %}{% endif %}
+        {% trans "Diamètre intérieur au comparateur d'alésage, à 90° du plan de joint (axe A), puis sur l'axe B." %}</li>
+    <li><strong>{% trans "Jeu de fonctionnement" %}</strong> = {% trans "Ø intérieur des coussinets (axe A) − Ø de la portée (même section)." %}</li>
+    <li><strong>{% trans "Autre méthode" %}</strong> : {% trans "fil calibré écrasable (Plastigage) posé sur la portée, chapeau serré au couple puis déposé : la largeur du fil écrasé, lue sur l'échelle, donne le jeu (ne pas tourner le vilebrequin pendant la mesure)." %}</li>
+    {% if piece == "tourillon" %}<li><strong>{% trans "Jeu axial" %}</strong> : {% trans "au comparateur, en poussant le vilebrequin d'avant en arrière (palier de butée)." %}</li>{% endif %}
+</ul>
+</details>

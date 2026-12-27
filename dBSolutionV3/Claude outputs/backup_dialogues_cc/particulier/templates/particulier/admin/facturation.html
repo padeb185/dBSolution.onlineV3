@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Facturation des abonnements" %}{% endblock %}
+{% block content %}
+{% include "particulier/admin/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:80rem">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+        <div>
+            <h1 class="text-2xl font-bold">{% trans "Facturation des abonnements" %}<sup style="color:#dc2626">*</sup></h1>
+            <p class="text-gray-600">{% trans "Application CarsCosts : abonnements vendus par l'App Store et Google Play" %}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'particulier_admin:tableau' %}" class="pa-btn pa-btn-clair">{% trans "Comptes" %}</a>
+            <a href="{% url 'particulier_admin:abonnements' %}" class="pa-btn pa-btn-clair">{% trans "Abonnements et notifications" %}</a>
+            <a href="{% url 'particulier_admin:tarifs' %}" class="pa-btn pa-btn-clair">{% trans "Tarifs" %}</a>
+        </div>
+    </div>
+    {% include "partials/messages.html" %}
+
+    <div class="border border-blue-300 bg-blue-50 text-blue-900 rounded-lg px-4 py-3 mb-4 text-sm">
+        {% trans "Apple et Google vendent l'abonnement en leur nom : ils encaissent le prix TVAC, reversent la TVA du pays du client, retiennent leur commission sur le prix hors TVA et versent le solde chaque mois. Enregistrez chaque versement reçu pour rapprocher les transactions de la période." %}
+    </div>
+
+    <!-- Licences en cours -->
+    <h2 class="text-lg font-semibold mb-2">{% trans "Licences en cours" %}</h2>
+    <dl class="pa-kpi">
+        <div><dt>{% trans "Abonnements payants actifs" %}</dt><dd>{{ licences.total }}</dd><small>{% blocktrans with n=licences.renouvellement_auto %}{{ n }} en renouvellement automatique{% endblocktrans %}</small></div>
+        {% for nom, n in licences.formules_lignes %}<div><dt>{{ nom }}</dt><dd>{{ n }}</dd></div>{% endfor %}
+    </dl>
+    <div class="pa-carte grid md:grid-cols-2 gap-4 text-sm">
+        <div><strong>{% trans "Par plateforme" %}</strong>
+            <table class="pa-table mt-1">{% for nom, n in licences.plateformes_lignes %}<tr><td>{{ nom }}</td><td class="num">{{ n }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div>
+        <div><strong>{% trans "Par période de facturation" %}</strong>
+            <table class="pa-table mt-1">{% for nom, n in licences.periodes_lignes %}<tr><td>{{ nom }}</td><td class="num">{{ n }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div>
+    </div>
+
+    <!-- Filtres -->
+    <form method="get" class="pa-carte flex flex-wrap items-end gap-3 text-sm">
+        <label>{% trans "Année" %}<br><select name="annee" class="pa-champ">{% for a in annees %}<option value="{{ a }}" {% if a == annee %}selected{% endif %}>{{ a }}</option>{% endfor %}</select></label>
+        <label>{% trans "Mois" %}<br><select name="mois" class="pa-champ"><option value="">{% trans "Toute l'année" %}</option>{% for i, n in noms_mois %}<option value="{{ i }}" {% if i == mois %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+        <label>{% trans "Plateforme" %}<br><select name="plateforme" class="pa-champ"><option value="">{% trans "Toutes" %}</option>{% for c, n in plateformes %}<option value="{{ c }}" {% if c == plateforme %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+        <label>{% trans "Statut" %}<br><select name="statut" class="pa-champ"><option value="">{% trans "Tous" %}</option>{% for c, n in statuts %}<option value="{{ c }}" {% if c == statut %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+        <label class="flex items-center gap-1"><input type="checkbox" name="tests" value="1" {% if tests %}checked{% endif %}> {% trans "Inclure les achats de test (Sandbox)" %}</label>
+        <button class="pa-btn pa-btn-bleu" type="submit">{% trans "Afficher" %}</button>
+        <a class="pa-btn pa-btn-vert" href="?annee={{ annee }}&mois={{ mois|default:'' }}&plateforme={{ plateforme }}&statut={{ statut }}{% if tests %}&tests=1{% endif %}&export=csv">CSV</a>
+    </form>
+
+    <!-- Totaux -->
+    <h2 class="text-lg font-semibold mb-2">{% blocktrans with d=debut|date:"d/m/Y" f=fin|date:"d/m/Y" %}Rapport du {{ d }} au {{ f }}{% endblocktrans %}</h2>
+    {% for t in totaux %}
+    <dl class="pa-kpi">
+        <div><dt>{% trans "Facturations" %} ({{ t.devise }})</dt><dd>{{ t.n }}</dd>{% if t.estimes %}<small>{% blocktrans with n=t.estimes %}dont {{ n }} au montant estimé{% endblocktrans %}</small>{% endif %}</div>
+        <div><dt>{% trans "Payé par les clients (TVAC)" %}</dt><dd>{{ t.ttc|floatformat:"2g" }}</dd><small>{% trans "TVA reversée par les stores" %} : {{ t.tva|floatformat:"2g" }}</small></div>
+        <div><dt>{% trans "Commission retenue par les stores" %}</dt><dd>{{ t.com|floatformat:"2g" }}</dd><small>{% trans "sur" %} {{ t.ht|floatformat:"2g" }} {% trans "HTVA" %}</small></div>
+        <div><dt>{% trans "Net pour CarsCosts" %}</dt><dd>{{ t.net|floatformat:"2g" }}</dd><small>{% trans "versé" %} {{ t.verse|floatformat:"2g" }} · {% trans "attendu" %} {{ t.attendu|floatformat:"2g" }}</small></div>
+    </dl>
+    {% if t.rembourse.n %}<p class="pa-aide mb-3">{% blocktrans with n=t.rembourse.n m=t.rembourse.ttc|floatformat:"2g" d=t.devise %}{{ n }} remboursement(s) : {{ m }} {{ d }} TVAC (non compris ci-dessus).{% endblocktrans %}</p>{% endif %}
+    {% empty %}
+    <div class="pa-carte text-gray-600">{% trans "Aucune facturation sur la période." %}</div>
+    {% endfor %}
+
+    {% if par_mois %}
+    <div class="pa-carte">
+        <h3 class="font-semibold mb-2">{% trans "Par mois" %}</h3>
+        <table class="pa-table"><thead><tr><th>{% trans "Mois" %}</th><th>{% trans "Devise" %}</th><th class="num">{% trans "Nombre" %}</th><th class="num">{% trans "TVAC" %}</th><th class="num">{% trans "TVA" %}</th><th class="num">{% trans "Commission" %}</th><th class="num">{% trans "Net" %}</th></tr></thead>
+        <tbody>{% for r in par_mois %}<tr><td>{{ r.nom }}</td><td>{{ r.devise }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.ttc|floatformat:"2g" }}</td><td class="num">{{ r.tva|floatformat:"2g" }}</td><td class="num">{{ r.com|floatformat:"2g" }}</td><td class="num">{{ r.net|floatformat:"2g" }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+    {% endif %}
+
+    <div class="grid md:grid-cols-2 gap-4">
+    {% with titre=_("Par plateforme") lignes=par_plateforme %}{% include "particulier/admin/_ventilation.html" %}{% endwith %}
+    {% with titre=_("Par formule") lignes=par_formule %}{% include "particulier/admin/_ventilation.html" %}{% endwith %}
+    {% with titre=_("Par période de facturation") lignes=par_periode %}{% include "particulier/admin/_ventilation.html" %}{% endwith %}
+    {% with titre=_("Par type") lignes=par_type %}{% include "particulier/admin/_ventilation.html" %}{% endwith %}
+    {% with titre=_("Par pays du client") lignes=par_pays %}{% include "particulier/admin/_ventilation.html" %}{% endwith %}
+    </div>
+
+    <!-- Versements -->
+    <div class="pa-carte">
+        <h3 class="font-semibold mb-2">{% trans "Versements des stores" %}</h3>
+        <table class="pa-table mb-3"><thead><tr><th>{% trans "Plateforme" %}</th><th>{% trans "Date" %}</th><th>{% trans "Période" %}</th><th class="num">{% trans "Montant" %}</th><th>{% trans "Référence" %}</th><th class="num">{% trans "Transactions" %}</th><th></th></tr></thead>
+        <tbody>{% for v in versements %}<tr><td>{{ v.get_plateforme_display }}</td><td>{{ v.date_versement|date:"d/m/Y" }}</td><td>{{ v.periode_debut|date:"d/m/Y" }} – {{ v.periode_fin|date:"d/m/Y" }}</td><td class="num">{{ v.montant|floatformat:"2g" }} {{ v.devise }}</td><td>{{ v.reference }}</td><td class="num">{{ v.nb }}</td>
+            <td><form method="post" action="{% url 'particulier_admin:facturation_versement_supprimer' v.pk %}" onsubmit="return confirm('{% trans "Supprimer ce versement ?" %}')">{% csrf_token %}<button class="pa-btn pa-btn-rouge" style="padding:2px 10px">✕</button></form></td></tr>
+        {% empty %}<tr><td colspan="7">{% trans "Aucun versement enregistré sur la période." %}</td></tr>{% endfor %}</tbody></table>
+        <form method="post" action="{% url 'particulier_admin:facturation_versement' %}" class="flex flex-wrap items-end gap-3 text-sm">
+            {% csrf_token %}
+            <label>{% trans "Plateforme" %}<br><select name="plateforme" class="pa-champ"><option value="apple">App Store</option><option value="google">Google Play</option></select></label>
+            <label>{% trans "Date du versement" %}<br><input type="date" name="date_versement" class="pa-champ" required></label>
+            <label>{% trans "Période du" %}<br><input type="date" name="periode_debut" value="{{ debut|date:'Y-m-d' }}" class="pa-champ" required></label>
+            <label>{% trans "au" %}<br><input type="date" name="periode_fin" value="{{ fin|date:'Y-m-d' }}" class="pa-champ" required></label>
+            <label>{% trans "Montant reçu" %}<br><input type="text" inputmode="decimal" name="montant" class="pa-champ" style="width:8rem" required></label>
+            <label>{% trans "Devise" %}<br><input type="text" name="devise" value="EUR" maxlength="3" class="pa-champ" style="width:5rem"></label>
+            <label>{% trans "Référence" %}<br><input type="text" name="reference" class="pa-champ"></label>
+            <button class="pa-btn pa-btn-vert" type="submit">{% trans "Enregistrer le versement" %}</button>
+        </form>
+        <p class="pa-aide mt-2">{% trans "Apple : rapport financier mensuel d'App Store Connect (paiement environ 33 jours après la fin du mois fiscal Apple). Google : rapport des revenus de la Play Console (virement mensuel). Les transactions encaissées de la période passent en « versé »." %}</p>
+    </div>
+
+    <!-- Transactions -->
+    <div class="pa-carte">
+        <h3 class="font-semibold mb-2">{% trans "Transactions" %}</h3>
+        <div class="overflow-x-auto">
+        <table class="pa-table"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Plateforme" %}</th><th>{% trans "Type" %}</th><th>{% trans "Compte" %}</th><th>{% trans "Formule" %}</th><th>{% trans "Pays" %}</th><th class="num">{% trans "TVAC" %}</th><th class="num">{% trans "TVA" %}</th><th class="num">{% trans "Commission" %}</th><th class="num">{% trans "Net" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+        <tbody>{% for t in page %}<tr>
+            <td>{{ t.date|date:"d/m/Y H:i" }}</td><td>{{ t.get_plateforme_display }}{% if t.environnement and t.environnement != "Production" %} <span class="pa-aide">({{ t.environnement }})</span>{% endif %}</td>
+            <td>{{ t.get_type_display }}</td>
+            <td>{% if t.utilisateur %}<a class="text-blue-700 underline" href="{% url 'particulier_admin:compte' t.utilisateur.pk %}">{{ t.utilisateur.email }}</a>{% else %}—{% endif %}</td>
+            <td><span class="pa-badge pa-f-{{ t.formule }}">{{ t.get_formule_display }}</span> <span class="pa-aide">{{ t.get_periode_display }}</span></td>
+            <td>{{ t.pays|default:"—" }}</td>
+            <td class="num">{{ t.montant_ttc|floatformat:"2g" }} {{ t.devise }}{% if t.montant_estime %} <span title="{% trans 'Montant estimé (tarif de la formule)' %}">≈</span>{% endif %}</td>
+            <td class="num">{{ t.montant_tva|floatformat:"2g" }}{% if t.taux_tva is not None %} <span class="pa-aide">({{ t.taux_tva|floatformat:"-2" }} %)</span>{% endif %}</td>
+            <td class="num">{{ t.commission|floatformat:"2g" }} <span class="pa-aide">({{ t.taux_commission|floatformat:"-2" }} %)</span></td>
+            <td class="num">{{ t.net|floatformat:"2g" }}</td>
+            <td>{% if t.statut == "verse" %}<span class="pa-badge pa-actif">{{ t.get_statut_display }}</span>{% elif t.statut == "rembourse" %}<span class="pa-badge pa-inactif">{{ t.get_statut_display }}</span>{% else %}<span class="pa-badge pa-f-gold">{{ t.get_statut_display }}</span>{% endif %}</td>
+        </tr>{% empty %}<tr><td colspan="11">{% trans "Aucune transaction." %}</td></tr>{% endfor %}</tbody></table>
+        </div>
+        {% if page.has_other_pages %}<div class="flex gap-2 mt-3 text-sm">
+            {% if page.has_previous %}<a class="pa-btn pa-btn-clair" href="?annee={{ annee }}&mois={{ mois|default:'' }}&plateforme={{ plateforme }}&statut={{ statut }}{% if tests %}&tests=1{% endif %}&page={{ page.previous_page_number }}">‹</a>{% endif %}
+            <span class="py-2">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}<a class="pa-btn pa-btn-clair" href="?annee={{ annee }}&mois={{ mois|default:'' }}&plateforme={{ plateforme }}&statut={{ statut }}{% if tests %}&tests=1{% endif %}&page={{ page.next_page_number }}">›</a>{% endif %}
+        </div>{% endif %}
+    </div>
+
+    <!-- Réglages des commissions -->
+    <details class="pa-carte">
+        <summary class="font-semibold cursor-pointer">{% trans "Taux de commission des stores" %}</summary>
+        <form method="post" action="{% url 'particulier_admin:facturation_reglages' %}" class="grid md:grid-cols-3 gap-3 mt-3 text-sm">
+            {% csrf_token %}
+            <label class="md:col-span-3 flex items-center gap-2"><input type="checkbox" name="apple_petite_entreprise" {% if reglages.apple_petite_entreprise %}checked{% endif %}> {% trans "Inscrit au App Store Small Business Program (15 % sur toutes les ventes)" %}</label>
+            <label>{% trans "Apple – taux standard, 1re année (%)" %}<br><input class="pa-champ" name="apple_taux_standard" value="{{ reglages.apple_taux_standard }}"></label>
+            <label>{% trans "Apple – taux standard Union européenne (%)" %}<br><input class="pa-champ" name="apple_taux_ue" value="{{ reglages.apple_taux_ue }}"></label>
+            <label>{% trans "Apple – taux UE à partir du" %}<br><input type="date" class="pa-champ" name="apple_date_ue" value="{{ reglages.apple_date_ue|date:'Y-m-d' }}"></label>
+            <label>{% trans "Apple – taux réduit, après un an ou petite entreprise (%)" %}<br><input class="pa-champ" name="apple_taux_reduit" value="{{ reglages.apple_taux_reduit }}"></label>
+            <label>{% trans "Google Play – abonnements (%)" %}<br><input class="pa-champ" name="google_taux" value="{{ reglages.google_taux }}"></label>
+            <div class="md:col-span-3"><button class="pa-btn pa-btn-bleu" type="submit">{% trans "Enregistrer" %}</button></div>
+        </form>
+        <p class="pa-aide mt-2">{% trans "Apple : 30 % la première année d'un abonnement puis 15 %, 15 % dès le début dans le Small Business Program, 26 % dans l'Union européenne (conditions du 18 août 2026). Google Play : 15 % sur les abonnements (10 % de frais de service + 5 % de frais de facturation depuis le 30 juin 2026). Commission calculée sur le prix hors TVA. Les nouveaux taux s'appliquent aux transactions enregistrées ensuite." %}</p>
+    </details>
+</div>
+{% include "core/_mention_indicative.html" %}
+{% endblock %}

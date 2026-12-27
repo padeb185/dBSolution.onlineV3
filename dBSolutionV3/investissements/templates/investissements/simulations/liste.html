@@ -54,7 +54,7 @@
                 <td class="border px-3 py-2 text-center">{{ s.updated_at|date:"d/m/Y" }}{% if s.cree_par %}<div class="text-xs text-gray-500">{{ s.cree_par.prenom }} {{ s.cree_par.nom }}</div>{% endif %}</td>
                 <td class="border px-3 py-2 text-center whitespace-nowrap">
                     <a class="text-blue-700 hover:underline" href="{{ s.adresse }}">{% trans "Ouvrir" %}</a>
-                    <form method="post" action="{% url 'simulation_achat_supprimer' pk=s.pk %}" class="inline" onsubmit="return confirm('{% trans "Supprimer cette simulation ?" %}')">{% csrf_token %}<button type="submit" class="text-red-700 hover:underline ml-2">{% trans "Supprimer" %}</button></form>
+                    <form method="post" action="{% url 'simulation_achat_supprimer' pk=s.pk %}" class="inline" data-confirm="{% trans "Supprimer cette simulation ?" %}" data-confirm-style="rouge">{% csrf_token %}<button type="submit" class="text-red-700 hover:underline ml-2">{% trans "Supprimer" %}</button></form>
                 </td>
             </tr>
             {% empty %}

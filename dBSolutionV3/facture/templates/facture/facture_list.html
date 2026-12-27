@@ -34,6 +34,7 @@
             <select id="search-type" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="">{% trans "Tous les types" %}</option>
                 {% for v, lib in types_facture %}<option value="{{ lib }}">{{ lib }}</option>{% endfor %}
+                {% if ventes %}<option value="{% trans 'Vente de véhicule' %}">{% trans "Vente de véhicule" %}</option>{% endif %}
             </select>
             <input id="search-client" type="text" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{% trans 'Client' %}">
             <input id="search-immatriculation" type="text" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{% trans 'Immatriculation' %}">
@@ -97,6 +98,58 @@
                     </a>
                 </td>
             </tr>
+        {% endfor %}
+
+        {# Ventes de véhicules : facture VH… et, si la vente est annulée, sa note de crédit VHNC… #}
+        {% for v in ventes %}
+            <tr>
+                <td class="border px-4 py-2 font-semibold">{{ v.numero|default:"—" }}</td>
+                <td class="border px-4 py-2" data-order="{{ v.date_vente|date:'Y-m-d' }}" data-search="{{ v.date_vente|date:'Y-m-d' }} {{ v.date_vente|date:'d/m/Y' }}">{{ v.date_vente|date:"d/m/Y" }}</td>
+                <td class="border px-4 py-2" data-search="{% trans 'Vente de véhicule' %}">
+                    {% trans "Vente de véhicule" %}
+                    {% if v.est_annulee %}<span class="badge-doc credit">{% trans "Annulée" %}</span>{% endif %}
+                </td>
+                <td class="border px-4 py-2">{{ v.acheteur_nom|default:"-" }}</td>
+                <td class="border px-4 py-2" data-search="{{ v.exemplaire.immatriculation|default:'' }}" data-order="{{ v.exemplaire.immatriculation|default:'' }}">
+                    {% include "maintenance/partials/plaque.html" with exemplaire=v.exemplaire taille="petite" %}
+                </td>
+                <td class="border px-4 py-2 text-right" data-order="{{ v.prix_tvac|stringformat:'.2f' }}" data-search="{{ v.prix_tvac|stringformat:'.2f' }} {{ v.prix_tvac|floatformat:2 }}">{{ v.prix_tvac|floatformat:"2g" }} €</td>
+                <td class="border px-4 py-2" data-search="{% if v.est_brouillon %}{% trans 'Brouillon' %}{% else %}{% trans 'Émise' %}{% endif %}">
+                    <span class="px-2 py-1 rounded text-sm font-semibold {% if v.est_brouillon %}bg-yellow-100 text-yellow-800{% else %}bg-green-100 text-green-800{% endif %}">
+                        {% if v.est_brouillon %}{% trans "Brouillon" %}{% else %}{% trans "Émise" %}{% endif %}
+                    </span>
+                </td>
+                <td class="border px-4 py-2" data-search="{% if not v.est_brouillon %}{% if v.est_payee %}{% trans 'Payé' %}{% else %}{% trans 'À payer' %}{% endif %}{% endif %}">
+                    {% if v.est_brouillon %}<span class="text-gray-400">—</span>
+                    {% elif v.est_payee %}<span class="px-2 py-1 rounded text-sm font-semibold bg-green-100 text-green-800">{% trans "Payé" %}</span>
+                    {% elif v.est_emise %}<a href="{% url 'voiture_vente:detail' v.pk %}?payer=1" title="{% trans 'Procéder au paiement' %}" class="px-2 py-1 rounded text-sm font-semibold bg-red-100 text-red-800 hover:bg-red-200">{% trans "À payer" %}</a>
+                    {% else %}<span class="text-gray-400">—</span>{% endif %}
+                </td>
+                <td class="border px-4 py-2 text-center">
+                    <a href="{% url 'voiture_vente:detail' v.pk %}" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">{% trans "Info" %}</a>
+                </td>
+            </tr>
+            {% if v.numero_note_credit %}
+            <tr>
+                <td class="border px-4 py-2 font-semibold">{{ v.numero_note_credit }}</td>
+                <td class="border px-4 py-2" data-order="{{ v.date_annulation|date:'Y-m-d' }}" data-search="{{ v.date_annulation|date:'Y-m-d' }} {{ v.date_annulation|date:'d/m/Y' }}">{{ v.date_annulation|date:"d/m/Y" }}</td>
+                <td class="border px-4 py-2" data-search="{% trans 'Vente de véhicule' %} {% trans 'Note de crédit' %}">
+                    {% trans "Vente de véhicule" %} <span class="badge-doc credit">{% trans "Note de crédit" %}</span>
+                </td>
+                <td class="border px-4 py-2">{{ v.acheteur_nom|default:"-" }}</td>
+                <td class="border px-4 py-2" data-search="{{ v.exemplaire.immatriculation|default:'' }}" data-order="{{ v.exemplaire.immatriculation|default:'' }}">
+                    {% include "maintenance/partials/plaque.html" with exemplaire=v.exemplaire taille="petite" %}
+                </td>
+                <td class="border px-4 py-2 text-right" data-order="-{{ v.prix_tvac|stringformat:'.2f' }}" data-search="{{ v.prix_tvac|stringformat:'.2f' }} {{ v.prix_tvac|floatformat:2 }}">− {{ v.prix_tvac|floatformat:"2g" }} €</td>
+                <td class="border px-4 py-2" data-search="{% trans 'Émise' %}">
+                    <span class="px-2 py-1 rounded text-sm font-semibold bg-green-100 text-green-800">{% trans "Émise" %}</span>
+                </td>
+                <td class="border px-4 py-2" data-search=""><span class="text-gray-400">—</span></td>
+                <td class="border px-4 py-2 text-center">
+                    <a href="{% url 'voiture_vente:detail' v.pk %}" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">{% trans "Info" %}</a>
+                </td>
+            </tr>
+            {% endif %}
         {% endfor %}
         </tbody>
     </table>

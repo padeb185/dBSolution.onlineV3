@@ -2960,7 +2960,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 event.preventDefault();
 
-                alert(
+                window.ccAlerte(
                     "Le kilométrage du checkup piste " +
                     "ne peut pas être inférieur à " +
                     kmReference.toLocaleString() +
@@ -3078,4 +3078,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
+{% include "voiture_location/_cascade_circuit.html" %}
 {% endblock %}

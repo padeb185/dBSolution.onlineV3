@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Alertes du référentiel" %}{% endblock %}
+
+{% block content %}
+<br>
+<div class="p-6">
+<div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+    <h1 class="text-3xl font-bold flex items-center">
+        <img src="{% static 'icons/ingenieur-logiciel.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
+        {% trans "Alertes du référentiel" %}
+        {% if non_lues %}<span class="ml-3 rounded-full bg-red-600 text-white text-base px-3 py-1">{{ non_lues }}</span>{% endif %}
+    </h1>
+    <a href="{% url 'monitoring:tableau' %}" class="text-blue-700 hover:underline">{% trans "Monitoring serveur" %}</a>
+</div>
+<p class="mb-4 text-sm text-gray-600">
+    {% trans "Créations des tenants dans le référentiel, couleurs absentes des couleurs d'origine et tolérances de métrologie saisies. Ces informations sont réservées aux administrateurs de la plateforme : le tenant ne les voit pas." %}
+</p>
+
+<form method="get" class="flex flex-wrap gap-3 items-end mb-4 bg-white shadow rounded-lg p-4">
+    <label class="text-sm">{% trans "Tenant" %}<br>
+        <select name="tenant" class="border rounded px-2 py-1">
+            <option value="">{% trans "Tous" %}</option>
+            {% for schema, nom in tenants %}<option value="{{ schema }}" {% if schema == f_tenant %}selected{% endif %}>{{ nom|default:schema }}</option>{% endfor %}
+        </select>
+    </label>
+    <label class="text-sm">{% trans "Type" %}<br>
+        <select name="type" class="border rounded px-2 py-1">
+            <option value="">{% trans "Tous" %}</option>
+            {% for v, l in types %}<option value="{{ v }}" {% if v == f_type %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+    </label>
+    <label class="text-sm">{% trans "Statut" %}<br>
+        <select name="statut" class="border rounded px-2 py-1">
+            <option value="a_lire" {% if f_statut == "a_lire" %}selected{% endif %}>{% trans "À lire" %}</option>
+            <option value="lues" {% if f_statut == "lues" %}selected{% endif %}>{% trans "Lues" %}</option>
+            <option value="toutes" {% if f_statut == "toutes" %}selected{% endif %}>{% trans "Toutes" %}</option>
+        </select>
+    </label>
+    <button class="bg-blue-600 text-white rounded px-4 py-1">{% trans "Filtrer" %}</button>
+</form>
+
+<form method="post" action="{% url 'monitoring:alertes_marquer' %}">
+    {% csrf_token %}
+    <input type="hidden" name="retour" value="{{ query }}">
+    <input type="hidden" name="tenant" value="{{ f_tenant }}">
+    <input type="hidden" name="type" value="{{ f_type }}">
+    <input type="hidden" name="statut" value="{{ f_statut }}">
+    <div class="flex flex-wrap gap-2 mb-3">
+        <button name="lu" value="1" class="bg-green-600 text-white rounded px-3 py-1 text-sm">{% trans "Marquer la sélection comme lue" %}</button>
+        <button name="lu" value="0" class="bg-gray-500 text-white rounded px-3 py-1 text-sm">{% trans "Marquer la sélection à lire" %}</button>
+        {% if f_statut != "lues" %}
+        <button name="toutes" value="1" class="bg-green-800 text-white rounded px-3 py-1 text-sm">{% trans "Tout marquer comme lu (filtre en cours)" %}</button>
+        {% endif %}
+    </div>
+
+    <div class="overflow-x-auto bg-white shadow rounded-lg">
+    <table class="min-w-full text-sm">
+        <thead class="bg-gray-100 text-left">
+            <tr>
+                <th class="px-3 py-2"><input type="checkbox" onclick="document.querySelectorAll('.ch-alerte').forEach(c => c.checked = this.checked)"></th>
+                <th class="px-3 py-2">{% trans "Date" %}</th>
+                <th class="px-3 py-2">{% trans "Tenant" %}</th>
+                <th class="px-3 py-2">{% trans "Type" %}</th>
+                <th class="px-3 py-2">{% trans "Objet" %}</th>
+                <th class="px-3 py-2">{% trans "Auteur" %}</th>
+                <th class="px-3 py-2">{% trans "Valeurs saisies" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for a in alertes %}
+            <tr class="border-t align-top {% if not a.lu %}bg-amber-50 font-semibold{% endif %}">
+                <td class="px-3 py-2"><input type="checkbox" class="ch-alerte" name="ids" value="{{ a.pk }}"></td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ a.cree_le|date:"d/m/Y H:i" }}</td>
+                <td class="px-3 py-2">{{ a.tenant_nom|default:a.schema_name }}<br><span class="text-xs text-gray-500 font-normal">{{ a.schema_name }}</span></td>
+                <td class="px-3 py-2">{{ a.get_type_display }}{% if a.action == "modification" %}<br><span class="text-xs text-gray-500 font-normal">{{ a.get_action_display }}</span>{% endif %}</td>
+                <td class="px-3 py-2">{{ a.objet }}</td>
+                <td class="px-3 py-2 font-normal">{{ a.auteur_nom }}<br><span class="text-xs text-gray-500">{{ a.auteur_email }}</span></td>
+                <td class="px-3 py-2 font-normal">
+                    {% if a.details %}
+                    <details><summary class="cursor-pointer text-blue-700">{% blocktrans count n=a.details|length %}{{ n }} valeur{% plural %}{{ n }} valeurs{% endblocktrans %}</summary>
+                        <ul class="mt-1">{% for l in a.details %}<li><span class="text-gray-500">{{ l.0 }} :</span> {{ l.1 }}</li>{% endfor %}</ul>
+                    </details>
+                    {% endif %}
+                    {% if a.lu %}<span class="text-xs text-gray-400">{% blocktrans with d=a.lu_le|date:"d/m/Y H:i" p=a.lu_par %}Lue le {{ d }} par {{ p }}{% endblocktrans %}</span>{% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="7" class="px-3 py-6 text-center text-gray-500">{% trans "Aucune alerte." %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</form>
+
+{% if page.has_other_pages %}
+<div class="mt-4 flex gap-3 text-sm">
+    {% if page.has_previous %}<a class="text-blue-700" href="?tenant={{ f_tenant }}&type={{ f_type }}&statut={{ f_statut }}&page={{ page.previous_page_number }}">« {% trans "Précédentes" %}</a>{% endif %}
+    <span>{% blocktrans with p=page.number n=page.paginator.num_pages %}Page {{ p }} sur {{ n }}{% endblocktrans %}</span>
+    {% if page.has_next %}<a class="text-blue-700" href="?tenant={{ f_tenant }}&type={{ f_type }}&statut={{ f_statut }}&page={{ page.next_page_number }}">{% trans "Suivantes" %} »</a>{% endif %}
+</div>
+{% endif %}
+</div>
+{% endblock %}

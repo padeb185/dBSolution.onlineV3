@@ -428,6 +428,34 @@
              class="w-[60px] h-[60px]">
     </a>
 
+    <!-- Créer un véhicule (marque → modèle → variante ; moteur, boîte et embrayage facultatifs) -->
+    <a href="{% url 'voiture_exemplaire:ajouter_exemplaire' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-green-50 border-l-4 border-green-600">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "+ Ajouter un véhicule" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Créer la fiche d'un véhicule" %}</p>
+        </div>
+        <img src="{% static 'icons/voiture-de-course.png' %}" alt="" class="w-[60px] h-[60px]">
+    </a>
+    <!-- Tous les véhicules de la flotte -->
+    <a href="{% url 'voiture_exemplaire:liste_exemplaires_all' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Tous les véhicules" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Flotte, véhicules vendus" %}</p>
+        </div>
+        <img src="{% static 'icons/voiture-de-course.png' %}" alt="" class="w-[60px] h-[60px]">
+    </a>
+    <!-- Référentiel des tolérances moteur (métrologie : standard, sport, rallye, compétition) -->
+    <a href="{% url 'voiture_moteur:tolerances_liste' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Tolérances moteur" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Jeux standard, sport, rallye, compétition" %}</p>
+        </div>
+        <img src="{% static 'icons/metrologie_moteur.png' %}" alt="" class="w-[60px] h-[60px]">
+    </a>
+
     {% if modules.remorques %}
     <!-- Remorques -->
     <a href="{% url 'voiture_remorque:remorque_list' %}"
@@ -695,6 +723,18 @@
         <img src="{% static 'icons/fournisseur.png' %}"
              alt="{% trans 'Fournisseur' %}"
              class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+    {% if modules.achats %}
+    <!-- Statistiques des fournisseurs -->
+    <a href="{% url 'stats_fournisseurs:statistiques' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Statistiques fournisseurs" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Achats par fournisseur et par année" %}</p>
+        </div>
+        <img src="{% static 'icons/mes_statistiques.png' %}" alt="" class="w-[60px] h-[60px]">
     </a>
     {% endif %}
 
@@ -1207,6 +1247,27 @@
         </div>
 
         {% include "voiture_exemplaire/finances/_icone.html" with classe="w-[60px] h-[60px]" %}
+    </a>
+    {% endif %}
+
+    {% if modules.finances_vehicules %}
+    <!-- Coût au km et rappels d'entretien de la flotte -->
+    <a href="{% url 'voiture_exemplaire:cout_km_flotte' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Coût au km de la flotte" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Coût par véhicule et par km" %}</p>
+        </div>
+        <img src="{% static 'icons/km.png' %}" alt="" class="w-[60px] h-[60px]">
+    </a>
+
+    <a href="{% url 'voiture_exemplaire:rappels_entretien_flotte' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Rappels d'entretien" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Entretiens à prévoir sur la flotte" %}</p>
+        </div>
+        <img src="{% static 'icons/stat_calculateur.png' %}" alt="" class="w-[60px] h-[60px]">
     </a>
     {% endif %}
 

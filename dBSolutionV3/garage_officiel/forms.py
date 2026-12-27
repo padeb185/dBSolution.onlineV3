@@ -15,7 +15,8 @@ class GarageOfficielForm(forms.ModelForm):
     boite = forms.CharField(label=_("Boite"), max_length=10, required=False)
     code_postal = forms.CharField(label=_("Code postal"), max_length=10)
     ville = forms.CharField(label=_("Ville"), max_length=100)
-    code_pays = forms.ChoiceField(label=_("Pays"), choices=TVAConfig.PAYS_CHOICES, initial=pays_tenant_defaut)
+    code_pays = forms.ChoiceField(label=_("Pays"), choices=lambda: __import__("core.pays", fromlist=["x"]).trier_choix_pays(TVAConfig.PAYS_CHOICES),
+                                  initial=pays_tenant_defaut)
 
     class Meta:
         model = GarageOfficiel

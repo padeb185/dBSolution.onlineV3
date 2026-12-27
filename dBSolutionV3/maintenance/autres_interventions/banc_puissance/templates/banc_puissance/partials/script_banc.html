@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
         input.addEventListener("change", function () {
             const f = input.files && input.files[0];
             if (f && f.size > 10 * 1024 * 1024) {
-                alert("{{ _('Le fichier dépasse la taille maximale de 10 Mo.')|escapejs }}");
+                window.ccAlerte("{{ _('Le fichier dépasse la taille maximale de 10 Mo.')|escapejs }}");
                 input.value = "";
             }
         });

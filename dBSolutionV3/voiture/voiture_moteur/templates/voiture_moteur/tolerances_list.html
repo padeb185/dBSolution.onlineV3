@@ -21,14 +21,105 @@
             <option value="">{% trans "Tous les constructeurs" %}</option>
             {% for m in motoristes %}<option value="{{ m }}" {% if m == motoriste %}selected{% endif %}>{{ m }}</option>{% endfor %}
         </select>
+        <select name="preparation" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Toutes les préparations" %}</option>
+            {% for v, lib in preparations %}<option value="{{ v }}" {% if v == preparation %}selected{% endif %}>{{ lib }}</option>{% endfor %}
+        </select>
     </form>
 </div>
 
+<!-- ===== Moteurs en base : constructeur → cylindrée → cylindres → puissance ===== -->
+<div class="bg-white shadow-md rounded-lg p-4 mb-6">
+    <h2 class="text-lg font-semibold mb-3">{% trans "Moteurs en base" %}</h2>
+    <form method="get" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+        {% if motoriste %}<input type="hidden" name="motoriste" value="{{ motoriste }}">{% endif %}
+        {% if preparation %}<input type="hidden" name="preparation" value="{{ preparation }}">{% endif %}
+        <label class="text-sm font-semibold">{% trans "Constructeur" %}
+            <select name="m_motoriste" class="border rounded px-3 py-2 w-full font-normal" onchange="vider(this); this.form.submit()">
+                <option value="">{% trans "— Tous —" %}</option>
+                {% for m in options_moteurs.motoristes_base %}<option value="{{ m }}" {% if m == filtres_moteurs.m_motoriste %}selected{% endif %}>{{ m }}</option>{% endfor %}
+            </select></label>
+        <label class="text-sm font-semibold">{% trans "Cylindrée (L)" %}
+            <select name="m_cylindree" class="border rounded px-3 py-2 w-full font-normal" onchange="vider(this); this.form.submit()">
+                <option value="">{% trans "— Toutes —" %}</option>
+                {% for c in options_moteurs.cylindrees %}<option value="{{ c }}" {% if c|stringformat:"s" == filtres_moteurs.m_cylindree %}selected{% endif %}>{{ c|floatformat:"-1" }} L</option>{% endfor %}
+            </select></label>
+        <label class="text-sm font-semibold">{% trans "Nombre de cylindres" %}
+            <select name="m_cylindres" class="border rounded px-3 py-2 w-full font-normal" onchange="vider(this); this.form.submit()">
+                <option value="">{% trans "— Tous —" %}</option>
+                {% for n in options_moteurs.nb_cylindres %}<option value="{{ n }}" {% if n|stringformat:"s" == filtres_moteurs.m_cylindres %}selected{% endif %}>{{ n }}</option>{% endfor %}
+            </select></label>
+        <label class="text-sm font-semibold">{% trans "Puissance (ch)" %}
+            <select name="m_puissance" class="border rounded px-3 py-2 w-full font-normal" onchange="this.form.submit()">
+                <option value="">{% trans "— Toutes —" %}</option>
+                {% for p in options_moteurs.puissances %}<option value="{{ p }}" {% if p|stringformat:"s" == filtres_moteurs.m_puissance %}selected{% endif %}>{{ p }} ch</option>{% endfor %}
+            </select></label>
+        <a href="{% url 'voiture_moteur:tolerances_liste' %}" class="text-blue-700 underline text-sm">{% trans "Effacer les filtres" %}</a>
+    </form>
+    {% if moteurs_filtre_actif %}
+    <p class="text-sm text-gray-600 mt-3">{% blocktrans count n=moteurs_total %}{{ n }} moteur trouvé.{% plural %}{{ n }} moteurs trouvés.{% endblocktrans %}{% if moteurs_total > 200 %} {% trans "Les 200 premiers sont affichés : précisez la recherche." %}{% endif %}</p>
+    <div class="overflow-x-auto mt-2">
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead><tr class="bg-gray-100">
+            <th class="border px-3 py-2 text-left">{% trans "Constructeur" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Code moteur" %}</th>
+            <th class="border px-3 py-2 text-right">{% trans "Cylindrée" %}</th>
+            <th class="border px-3 py-2 text-right">{% trans "Cylindres" %}</th>
+            <th class="border px-3 py-2 text-right">{% trans "Puissance" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Carburant" %}</th>
+            <th class="border px-3 py-2 text-left">{% trans "Tolérances" %}</th>
+            <th class="border px-3 py-2"></th>
+        </tr></thead>
+        <tbody>
+        {% regroup moteurs_base by cylindree_l as par_cylindree %}
+        {% for groupe in par_cylindree %}
+            <tr class="bg-blue-50"><td colspan="8" class="border px-3 py-1 font-semibold text-blue-900">
+                {{ groupe.grouper|floatformat:"-1" }} L – {% blocktrans count n=groupe.list|length %}{{ n }} moteur{% plural %}{{ n }} moteurs{% endblocktrans %}</td></tr>
+        {% for m in groupe.list %}
+            <tr>
+                <td class="border px-3 py-2">{{ m.motoriste }}</td>
+                <td class="border px-3 py-2 font-mono"><a href="{% url 'voiture_moteur:moteur_detail' moteur_id=m.id %}" class="text-blue-700 underline">{{ m.code_moteur }}</a></td>
+                <td class="border px-3 py-2 text-right">{{ m.cylindree_l|floatformat:"-1" }} L</td>
+                <td class="border px-3 py-2 text-right">{{ m.nombre_cylindres|default:"—" }}</td>
+                <td class="border px-3 py-2 text-right">{% if m.puissance_ch %}{{ m.puissance_ch }} ch{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2">{{ m.get_carburant_display }}</td>
+                <td class="border px-3 py-2">
+                    {% if m.tol_preparations %}<span class="text-green-800 font-semibold">{{ m.tol_preparations|join:", " }}</span>
+                    {% elif m.tol_generale %}<span class="text-amber-700">{% trans "règles générales du constructeur" %}</span>
+                    {% else %}<span class="text-gray-400">{% trans "aucune" %}</span>{% endif %}
+                </td>
+                <td class="border px-3 py-2 whitespace-nowrap text-center">
+                    <a href="{% url 'voiture_moteur:tolerances_du_moteur' moteur_id=m.id %}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% if m.tol_standard %}{% trans "Modifier" %}{% else %}{% trans "Saisir" %}{% endif %}</a>
+                    <a href="{% url 'voiture_moteur:tolerance_ajouter' %}?motoriste={{ m.motoriste|urlencode }}&code_moteur={{ m.code_moteur|urlencode }}&preparation=competition" class="text-orange-700 underline ml-2">{% trans "Préparation" %}</a>
+                </td>
+            </tr>
+        {% endfor %}
+        {% empty %}
+            <tr><td colspan="8" class="border px-3 py-3 text-gray-500">{% trans "Aucun moteur ne correspond." %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="text-sm text-gray-600 mt-3">{% trans "Choisissez un constructeur, une cylindrée, un nombre de cylindres ou une puissance pour lister les moteurs." %}</p>
+    {% endif %}
+</div>
+<script>
+/* Changer un critère vide les critères suivants (listes en cascade) */
+function vider(sel) {
+    const ordre = ["m_motoriste", "m_cylindree", "m_cylindres", "m_puissance"];
+    const i = ordre.indexOf(sel.name);
+    ordre.slice(i + 1).forEach(n => { const e = sel.form.elements[n]; if (e) e.value = ""; });
+}
+</script>
+
+<h2 class="text-lg font-semibold mb-2">{% trans "Tolérances enregistrées" %}</h2>
 <div class="bg-white shadow-md rounded-lg overflow-x-auto">
 <table class="min-w-full table-auto border-collapse border border-gray-200">
     <thead><tr class="bg-gray-100">
         <th class="border px-4 py-2 text-left">{% trans "Constructeur" %}</th>
         <th class="border px-4 py-2 text-left">{% trans "Code moteur" %}</th>
+        <th class="border px-4 py-2 text-left">{% trans "Préparation" %}</th>
         <th class="border px-4 py-2 text-left">{% trans "Source" %}</th>
         <th class="border px-4 py-2 text-right">{% trans "Tolérances renseignées" %}</th>
         <th class="border px-4 py-2 text-left">{% trans "Mis à jour le" %}</th>
@@ -39,6 +130,7 @@
         <tr>
             <td class="border px-4 py-2">{{ t.motoriste }}</td>
             <td class="border px-4 py-2">{% if t.est_generale %}<span class="text-gray-500 italic">{% trans "Tous moteurs (général)" %}</span>{% else %}<span class="font-mono">{{ t.code_moteur }}</span>{% endif %}</td>
+            <td class="border px-4 py-2">{% if t.preparation != "standard" %}<span class="px-2 py-0.5 rounded bg-orange-100 text-orange-800 text-sm font-semibold">{{ t.get_preparation_display }}</span>{% else %}{{ t.get_preparation_display }}{% endif %}</td>
             <td class="border px-4 py-2">{{ t.source|default:"—" }}</td>
             <td class="border px-4 py-2 text-right">{{ t.nombre_renseignees }}</td>
             <td class="border px-4 py-2 whitespace-nowrap">{{ t.updated_at|date:"d/m/Y" }}</td>
@@ -46,7 +138,7 @@
                 <a href="{% url 'voiture_moteur:tolerance_modifier' t.pk %}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Modifier" %}</a>
                 {% if peut_supprimer %}
                 <form method="post" action="{% url 'voiture_moteur:tolerance_supprimer' t.pk %}" class="inline"
-                      onsubmit="return confirm('{% trans "Supprimer ces tolérances constructeur ?" as t_conf %}{{ t_conf|escapejs }}');">
+                      data-confirm="{% trans "Supprimer ces tolérances constructeur ?" as t_conf %}{{ t_conf }}" data-confirm-style="rouge">
                     {% csrf_token %}
                     <button type="submit" class="px-3 py-1 rounded text-white" style="background-color:#b91c1c">{% trans "Supprimer" %}</button>
                 </form>
@@ -54,7 +146,7 @@
             </td>
         </tr>
     {% empty %}
-        <tr><td colspan="6" class="border px-4 py-3 text-gray-500">{% trans "Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » dans une métrologie moteur." %}</td></tr>
+        <tr><td colspan="7" class="border px-4 py-3 text-gray-500">{% trans "Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » dans une métrologie moteur." %}</td></tr>
     {% endfor %}
     </tbody>
 </table>

@@ -118,15 +118,20 @@ def _valeurs_objet(obj):
     return {c: getattr(obj, c) for c in CHAMPS} if obj is not None else {}
 
 
-def references(motoriste, code_moteur=""):
-    """(référence constructeur, référence moteur) : objets ToleranceMoteur ou None."""
+STANDARD = "standard"
+
+
+def references(motoriste, code_moteur="", preparation=STANDARD):
+    """(référence constructeur, référence moteur) de la préparation : objets ToleranceMoteur ou None."""
     from .models import ToleranceMoteur
+    preparation = preparation or STANDARD
     cle_m = normaliser_motoriste(motoriste)
     if not cle_m:
         return None, None
     cle_c = normaliser_code(code_moteur)
     generale = specifique = None
-    for t in ToleranceMoteur.objects.filter(motoriste__iexact=" ".join(str(motoriste).split())):
+    for t in ToleranceMoteur.objects.filter(motoriste__iexact=" ".join(str(motoriste).split()),
+                                            preparation=preparation):
         if normaliser_motoriste(t.motoriste) != cle_m:
             continue
         code = normaliser_code(t.code_moteur)
@@ -137,10 +142,12 @@ def references(motoriste, code_moteur=""):
     return generale, specifique
 
 
-def tolerances_pour(motoriste, code_moteur=""):
+def tolerances_pour(motoriste, code_moteur="", preparation=STANDARD):
     """
     Tolérances constructeur d'un moteur : (valeurs {champ: Decimal}, sources [ToleranceMoteur | ToleranceLivree]).
     Les valeurs du code moteur priment sur celles du constructeur, qui priment sur le référentiel livré.
+    Préparation sport / rallye / compétition : ses jeux (constructeur puis code moteur) remplacent, champ par
+    champ, ceux du standard ; un champ vide garde la valeur standard.
     """
     from .data.tolerances_ref import reference_livree
     generale, specifique = references(motoriste, code_moteur)
@@ -150,17 +157,24 @@ def tolerances_pour(motoriste, code_moteur=""):
     sources = [t for t in (specifique, generale) if t is not None]
     if livree is not None and "referentiel" in origine.values():
         sources.append(livree)
+    if preparation and preparation != STANDARD:
+        gen_p, spe_p = references(motoriste, code_moteur, preparation)
+        for t in (gen_p, spe_p):
+            for champ, v in _valeurs_objet(t).items():
+                if v not in (None, ""):
+                    valeurs[champ] = v
+        sources = [t for t in (spe_p, gen_p) if t is not None] + sources
     return valeurs, sources
 
 
-def tolerances_moteur(moteur):
+def tolerances_moteur(moteur, preparation=STANDARD):
     """Raccourci pour une fiche MoteurVoiture."""
     if moteur is None:
         return {}, []
-    return tolerances_pour(moteur.motoriste, moteur.code_moteur)
+    return tolerances_pour(moteur.motoriste, moteur.code_moteur, preparation)
 
 
-def enregistrer_tolerances(motoriste, code_moteur, valeurs, source="", ecraser=False):
+def enregistrer_tolerances(motoriste, code_moteur, valeurs, source="", ecraser=False, preparation=STANDARD):
     """
     Crée ou complète la référence (motoriste, code moteur) avec les valeurs non vides.
     ecraser=False : seuls les champs vides de la référence sont remplis.
@@ -170,10 +184,12 @@ def enregistrer_tolerances(motoriste, code_moteur, valeurs, source="", ecraser=F
     motoriste = " ".join(str(motoriste or "").split())
     if not motoriste:
         return None, 0
-    _generale, specifique = references(motoriste, code_moteur)
+    preparation = preparation or STANDARD
+    _generale, specifique = references(motoriste, code_moteur, preparation)
     if not normaliser_code(code_moteur):
         specifique = _generale
-    ref = specifique or ToleranceMoteur(motoriste=motoriste, code_moteur=str(code_moteur or "").strip())
+    ref = specifique or ToleranceMoteur(motoriste=motoriste, code_moteur=str(code_moteur or "").strip(),
+                                        preparation=preparation)
     modifies = 0
     for champ in CHAMPS:
         v = valeurs.get(champ)

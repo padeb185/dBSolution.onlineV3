@@ -90,6 +90,8 @@ def voiture_exemplaire_detail(request, exemplaire_id):
             "modele": modele,
             "marque": marque,
             "trains_pneus": trains_pneus,
+            "a_tambours_av": exemplaire.freins_tambours.filter(essieu="AV").exists(),
+            "a_tambours_ar": exemplaire.freins_tambours.filter(essieu="AR").exists(),
             "a_seconde_monte": any(p["autres_actifs"] or (p["train_monte"] and p["train_monte"].monte == "seconde") for p in trains_pneus),
             **_depuis_achat(request, exemplaire),
         },
@@ -273,10 +275,14 @@ def lier_composants_uniques(exemplaire, boite=None, moteur=None, embrayage=None)
             lier(embrayage)
 
     # Freins
-    for cls, rel in ((VoitureFreinsAV, "freins_av"), (VoitureFreinsAR, "freins_ar"), (_Tambour, "freins_tambours")):
-        qs = cls.objects.filter(voitures_modeles=modele_id).distinct()
-        if qs.count() == 1 and not getattr(exemplaire, rel).exists():
-            lier(qs.first())
+    # Avant : disques OU tambours avant ; arrière : disques OU tambours arrière (un seul possible par essieu)
+    for cls, rel, essieu in ((VoitureFreinsAV, "freins_av", "AV"), (VoitureFreinsAR, "freins_ar", "AR")):
+        if getattr(exemplaire, rel).exists() or exemplaire.freins_tambours.filter(essieu=essieu).exists():
+            continue
+        possibles = list(cls.objects.filter(voitures_modeles=modele_id).distinct()[:2]) + list(
+            _Tambour.objects.filter(voitures_modeles=modele_id, essieu=essieu).distinct()[:2])
+        if len(possibles) == 1:
+            lier(possibles[0])
     return lies
 
 
@@ -585,6 +591,28 @@ def _lier_systeme_freinage(request, exemplaire_id, modele_cls, relation, ordre, 
         messages.error(request, _("Accès refusé"))
         return redirect("utilisateurs:dashboard")
     compatibles, autres = _choix_composants(exemplaire, modele_cls, {"exemplaire": relation}, ordre)
+    from ..voiture_freins_tambours.models import VoitureFreinsTambour
+    essieu = "AV" if cote == "av" else "AR"
+    t_compatibles, _t_autres = _choix_composants(exemplaire, VoitureFreinsTambour, {"exemplaire": "freins_tambours"},
+                                                ("designation", "diametre_tambour"))
+    t_compatibles = t_compatibles.filter(essieu=essieu)
+
+    if request.method == "POST" and request.POST.get("tambour_id"):
+        # Freins à tambours de cet essieu
+        modele_cls = VoitureFreinsTambour
+        frein_id = request.POST.get("tambour_id")
+        frein = get_object_or_404(VoitureFreinsTambour, id=frein_id, essieu=essieu)
+        frein.voitures_exemplaires.add(exemplaire)
+        if exemplaire.voiture_modele_id:
+            frein.voitures_modeles.add(exemplaire.voiture_modele_id)
+        if getattr(exemplaire, "voiture_marque_id", None):
+            frein.fabricants.add(exemplaire.voiture_marque_id)
+        msg = (_("Les tambours avant ont été liés au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès.")
+               if cote == "av" else
+               _("Les tambours arrière ont été liés au véhicule '%(voiture_marque)s %(immatriculation)s' avec succès."))
+        messages.success(request, msg % {"voiture_marque": exemplaire.voiture_marque,
+                                         "immatriculation": exemplaire.immatriculation})
+        return redirect(nom_url, exemplaire_id=exemplaire.id)
 
     if request.method == "POST":
         frein_id = request.POST.get("frein_id") or request.POST.get("frein_ar_id")
@@ -607,7 +635,9 @@ def _lier_systeme_freinage(request, exemplaire_id, modele_cls, relation, ordre, 
                                          "immatriculation": exemplaire.immatriculation})
         return redirect(nom_url, exemplaire_id=exemplaire.id)
 
-    return {"exemplaire": exemplaire, "compatibles": compatibles, "autres": autres}
+    return {"exemplaire": exemplaire, "compatibles": compatibles, "autres": autres,
+            "tambours_compatibles": _avec_libelles(t_compatibles, "tambour_" + cote),
+            "type_tambour": "tambour_" + cote}
 
 
 @login_required
@@ -820,6 +850,10 @@ def _creer_exemplaire(request, form, modele):
 
     messages.success(request, _("Véhicule '%(vehicule)s' créé avec succès.") % {
         "vehicule": f"{instance.voiture_marque} {instance.immatriculation}"})
+    manquants = [nom for nom, rel in ((_("moteur"), instance.moteurs), (_("boîte de vitesses"), instance.boites),
+                                      (_("embrayage"), instance.embrayages)) if not rel.exists()]
+    if manquants:
+        messages.info(request, _("À lier plus tard depuis la fiche du véhicule : %(liste)s.") % {"liste": ", ".join(manquants)})
     return instance
 
 
@@ -1014,9 +1048,10 @@ def supprimer_exemplaire_all(request, exemplaire_id):
                     "des données lui sont encore associées."
                 )
             )
-        return redirect(
-            f"{reverse('voiture_exemplaire:list')}?deleted=1"
-        )
+            # Suppression refusée : retour à la fiche du véhicule
+            return redirect("voiture_exemplaire:voiture_exemplaire_detail", exemplaire_id=exemplaire_id)
+        # Véhicule supprimé : retour à la liste de tous les véhicules
+        return redirect(f"{reverse('voiture_exemplaire:liste_exemplaires_all')}?deleted=1")
 
     # ==========================================================
     # PAGE DE CONFIRMATION
@@ -1342,6 +1377,24 @@ COMPOSANTS_LIES = {
         "modifier": ("voiture_embrayage:modifier_embrayage", "embrayage_id"),
         "lier": "voiture_exemplaire:lier_embrayage_exemplaire",
     },
+    "frein_av": {
+        "modele": VoitureFreinsAV, "relation": "freins_av", "icone": "icons/disque-de-frein.png",
+        "detail": ("voiture_freins_av:freins_av_detail", "frein_av_id"),
+        "modifier": ("voiture_freins_av:modifier_freins_av", "frein_av_id"),
+        "lier": "voiture_exemplaire:lier_frein",
+    },
+    "frein_ar": {
+        "modele": VoitureFreinsAR, "relation": "freins_ar", "icone": "icons/disque-de-frein.png",
+        "detail": ("voiture_freins_ar:freins_ar_detail", "frein_ar_id"),
+        "modifier": ("voiture_freins_ar:modifier_freins_ar", "frein_ar_id"),
+        "lier": "voiture_exemplaire:lier_frein_ar",
+    },
+    "tambour": {
+        "modele": None, "relation": "freins_tambours", "icone": "icons/tambour-de-frein.png",
+        "detail": ("voiture_freins_tambours:tambour_detail", "tambour_id"),
+        "modifier": ("voiture_freins_tambours:modifier_tambour", "tambour_id"),
+        "lier": "voiture_exemplaire:lier_frein",  # arrière : lier_frein_ar (voir delier_composant)
+    },
 }
 
 
@@ -1351,6 +1404,8 @@ def _libelle_composant(type_composant, obj):
                                          obj.code_moteur or "", f"{obj.puissance_ch} ch" if obj.puissance_ch else "") if x)
     if type_composant == "boite":
         return " ".join(str(x) for x in (obj.fabricant, obj.get_type_de_boite_display(), obj.nom_du_type or "") if x)
+    if type_composant in ("frein_av", "frein_ar", "tambour"):
+        return obj.libelle
     return " ".join(str(x) for x in (obj.fabricant, obj.type_embrayage or "", obj.volant_moteur or "") if x)
 
 
@@ -1383,7 +1438,10 @@ def delier_composant(request, exemplaire_id, type_composant, composant_id):
                                     "Le composant reste dans le catalogue.")
                          % {"composant": libelle, "immatriculation": exemplaire.immatriculation or ""})
         if retour == "lier":
-            return redirect(conf["lier"], exemplaire_id=exemplaire.id)
+            lier = conf["lier"]
+            if type_composant == "tambour" and composant.essieu == "AR":
+                lier = "voiture_exemplaire:lier_frein_ar"
+            return redirect(lier, exemplaire_id=exemplaire.id)
         return redirect("voiture_exemplaire:voiture_exemplaire_detail", exemplaire_id=exemplaire.id)
 
     return render(request, "voiture_exemplaire/delier_composant.html", {

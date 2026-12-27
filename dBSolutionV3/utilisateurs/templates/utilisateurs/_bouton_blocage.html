@@ -3,8 +3,8 @@
 {% trans "Motif (facultatif) :" as q_motif %}
 {% trans "Débloquer cet utilisateur ?" as q_debloquer %}
 <form method="post" action="{% url 'utilisateurs:utilisateur_blocage' u.pk %}" style="display:inline"
-      {% if u.bloque or temporaire %}onsubmit="return confirm('{{ q_debloquer|escapejs }}');"
-      {% else %}onsubmit="var m = prompt('{{ q_bloquer|escapejs }}\n\n{{ q_motif|escapejs }}', ''); if (m === null) return false; this.motif.value = m; return true;"{% endif %}>
+      {% if u.bloque or temporaire %}data-confirm="{{ q_debloquer }}" data-confirm-style="vert"
+      {% else %}data-confirm="{{ q_bloquer }}" data-confirm-saisie="motif" data-confirm-saisie-label="{{ q_motif }}" data-confirm-style="rouge"{% endif %}>
     {% csrf_token %}
     <input type="hidden" name="retour" value="{{ retour|default:'' }}">
     {% if u.bloque or temporaire %}

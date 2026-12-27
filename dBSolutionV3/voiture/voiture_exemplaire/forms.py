@@ -181,7 +181,10 @@ class VoitureExemplaireForm(forms.ModelForm):
             self.fields["comte_us"].widget = forms.Select(choices=choix, attrs={
                 "data-comtes": json.dumps(comtes_par_etat(), ensure_ascii=False),
             })
-            self.fields["comte_us"].help_text = _("Imprimé sur la plaque dans les États qui l'indiquent (Géorgie, Tennessee…).")
+            self.fields["comte_us"].help_text = _(
+                "Nom imprimé (Géorgie, Iowa, Kentucky, Mississippi, Ohio, Tennessee), code dans un coin (Indiana, "
+                "Kansas) ou code en tête du numéro (Alabama, Hawaï, Idaho, Montana, Nebraska, Dakota du Sud, "
+                "Wyoming) : déduit du numéro s'il est laissé vide.")
 
         # Plaques Canada (province / territoire) et Mexique (État) : liste rechargée selon le pays
         if "region_plaque" in self.fields:
@@ -266,7 +269,7 @@ class VoitureExemplaireForm(forms.ModelForm):
         champ_m = forms.ChoiceField(
             label=_("Moteur"), required=False,
             choices=[("", _("— Choisir —"))] + [(str(m.pk), libelle_moteur(m)) for m in moteurs],
-            help_text=_("Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les boîtes et embrayages proposés en dépendent)."),
+            help_text=_("Plusieurs moteurs pour cette variante : choisissez celui du véhicule (les boîtes et embrayages proposés en dépendent), ou liez-le plus tard depuis la fiche."),
         )
         if not self.cascade and len(moteurs) <= 1:
             champ_m.widget = forms.HiddenInput()
@@ -280,8 +283,16 @@ class VoitureExemplaireForm(forms.ModelForm):
         champ_e = forms.ChoiceField(
             label=_("Embrayage"), required=False,
             choices=[("", _("— Choisir —"))] + [(str(e.pk), libelle_embrayage(e)) for e in embrayages],
-            help_text=_("Embrayages possibles avec cette boîte et ce moteur : choisissez celui du véhicule."),
+            help_text=_("Embrayages possibles avec cette boîte et ce moteur : choisissez celui du véhicule, ou liez-le plus tard depuis la fiche."),
         )
+        # Embrayage proposé par la liste en cascade (variantes de la même famille) mais absent des choix de la
+        # variante : accepté s'il existe dans le catalogue (référentiel incomplet, ex. Porsche 550)
+        soumis = self.data.get(self.add_prefix("embrayage_vehicule")) if self.is_bound else ""
+        if soumis and soumis not in {str(e.pk) for e in embrayages}:
+            from ..voiture_embrayage.models import VoitureEmbrayage
+            e = VoitureEmbrayage.objects.filter(pk=soumis).first() if len(str(soumis)) == 36 else None
+            if e is not None:
+                champ_e.choices = list(champ_e.choices) + [(str(e.pk), libelle_embrayage(e))]
         if not self.cascade and len(embrayages) <= 1:
             champ_e.widget = forms.HiddenInput()
             champ_e.help_text = ""
@@ -306,7 +317,8 @@ class VoitureExemplaireForm(forms.ModelForm):
             self.moteur_choisi = moteurs[0]
         if self.moteur_choisi and self.boite_choisie:
             if self.boite_choisie.pk not in {b.pk for b in boites_pour(modele, [self.moteur_choisi])}:
-                self.add_error("boite_vitesse", _("Cette boîte n'existe pas avec le moteur choisi."))
+                self.add_error("boite_vitesse", _("Cette boîte n'existe pas avec le moteur choisi : choisissez-en une autre "
+                                                  "ou laissez « À lier plus tard »."))
                 return
         valeur = cleaned_data.get("embrayage_vehicule") or ""
         if valeur:
@@ -314,7 +326,10 @@ class VoitureExemplaireForm(forms.ModelForm):
                                         [self.moteur_choisi] if self.moteur_choisi else None)
             self.embrayage_choisi = next((e for e in possibles if str(e.pk) == str(valeur)), None)
             if self.embrayage_choisi is None:
-                self.add_error("embrayage_vehicule", _("Cet embrayage ne correspond pas à la boîte et au moteur choisis."))
+                # Embrayage de la variante (ou de sa famille) non relié à cette boîte dans le référentiel :
+                # le choix de l'utilisateur est gardé (référentiel incomplet, ex. modèles anciens)
+                from ..voiture_embrayage.models import VoitureEmbrayage
+                self.embrayage_choisi = VoitureEmbrayage.objects.filter(pk=valeur).first()
 
     def _valider_boite(self, cleaned_data):
         """Boîte obligatoire quand le modèle en propose plusieurs ; elle doit appartenir au modèle."""
@@ -325,9 +340,8 @@ class VoitureExemplaireForm(forms.ModelForm):
         boites = boites_compatibles(modele)
         valeur = cleaned_data.get("boite_vitesse") or ""
         if not valeur:
-            if len(boites) > 1:
-                self.add_error("boite_vitesse", _("Ce modèle existe avec plusieurs boîtes : choisissez celle du véhicule."))
-            elif len(boites) == 1:
+            # Plusieurs boîtes et aucune choisie : le véhicule est créé, la boîte sera liée plus tard
+            if len(boites) == 1:
                 self.boite_choisie = boites[0]
             return
         self.boite_choisie = next((b for b in boites if str(b.pk) == str(valeur)), None)
@@ -370,6 +384,26 @@ class VoitureExemplaireForm(forms.ModelForm):
         comte = cleaned_data.get("comte_us")
         if comte and comte not in comtes(etat) and comte != getattr(self.instance, "comte_us", ""):
             self.add_error("comte_us", _("Ce comté n'appartient pas à l'État choisi."))
+            return
+        # Comté codé en tête du numéro (Alabama, Idaho, Montana, Nebraska, Dakota du Sud, Wyoming, Hawaï,
+        # Mississippi) : comté déduit du numéro s'il manque, sinon contrôle de cohérence (plaques standard
+        # seulement : les plaques personnalisées n'ont pas de code de comté)
+        from .plaques_usa import comtes_du_numero, controle_numero_comte
+        immat = cleaned_data.get("immatriculation") or ""
+        if not immat or cleaned_data.get("plaque_personnalisee"):
+            return
+        if not comte:
+            trouves = comtes_du_numero(etat, immat)
+            if len(trouves) == 1:
+                cleaned_data["comte_us"] = trouves[0]
+            return
+        inchange = (self.instance.pk and immat == self.instance.immatriculation
+                    and comte == getattr(self.instance, "comte_us", "") and etat == getattr(self.instance, "etat_us", ""))
+        if not inchange:
+            message = controle_numero_comte(etat, comte, immat)
+            if message:
+                self.add_error("immatriculation", _(message) + " " + _(
+                    "Plaque optionnelle ou personnalisée : cochez « Plaque personnalisée »."))
 
     def _valider_region_plaque(self, cleaned_data):
         """Canada / Mexique : province ou État obligatoire et cohérent avec le pays. Autre pays : effacé."""

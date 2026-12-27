@@ -1,0 +1,20 @@
+{% load i18n %}{% comment %}Aide : pied de bielle et axe de piston.{% endcomment %}<details class="bg-blue-50 border border-blue-200 rounded p-3 my-3 text-sm" open>
+<summary class="font-semibold cursor-pointer text-blue-900">{% trans "Comment mesurer – pied de bielle et axe de piston" %}</summary>
+<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:8px;">
+    <svg viewBox="0 0 200 190" width="170" style="max-width:100%; height:auto;" role="img" aria-label="{% trans 'Pied de bielle : axes A et B' %}" xmlns="http://www.w3.org/2000/svg">
+        <path d="M70 70 L60 180 L140 180 L130 70 Z" fill="#cbd5e1" stroke="#475569"/>
+        <circle cx="100" cy="50" r="38" fill="#cbd5e1" stroke="#475569"/>
+        <circle cx="100" cy="50" r="20" fill="#fff" stroke="#475569"/>
+        <line x1="100" y1="22" x2="100" y2="78" stroke="#b91c1c" stroke-width="2.5"/>
+        <line x1="72" y1="50" x2="128" y2="50" stroke="#15803d" stroke-width="2.5"/>
+        <text x="100" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">A</text>
+        <text x="134" y="55" font-size="13" font-weight="bold" fill="#15803d">B</text>
+    </svg>
+    <ul style="flex:1; min-width:240px; margin:0; padding-left:18px; list-style:disc;">
+        <li><strong>{% trans "Pied de bielle" %}</strong> : {% trans "alésage de la bague au comparateur d'alésage : axe A dans l'axe de la bielle, axe B perpendiculaire." %}</li>
+        <li><strong>{% trans "Ovalisation" %}</strong> = {% trans "écart A − B." %}</li>
+        <li><strong>{% trans "Axe de piston" %}</strong> : {% trans "micromètre, à l'endroit où l'axe travaille dans le pied de bielle." %}</li>
+        <li><strong>{% trans "Jeu axe / pied" %}</strong> = {% trans "Ø pied de bielle − Ø axe de piston." %}</li>
+    </ul>
+</div>
+</details>

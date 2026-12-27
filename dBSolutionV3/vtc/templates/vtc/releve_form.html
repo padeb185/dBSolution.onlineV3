@@ -26,7 +26,7 @@
         </div>
     </form>
     {% if releve %}
-    <form method="post" action="{% url 'vtc:releve_supprimer' releve.pk %}" class="mt-4" onsubmit="return confirm('{% trans "Supprimer ce relevé ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="text-red-700 hover:underline text-sm">{% trans "Supprimer ce relevé" %}</button></form>
+    <form method="post" action="{% url 'vtc:releve_supprimer' releve.pk %}" class="mt-4" data-confirm="{% trans "Supprimer ce relevé ?" as t %}{{ t }}" data-confirm-style="rouge">{% csrf_token %}<button class="text-red-700 hover:underline text-sm">{% trans "Supprimer ce relevé" %}</button></form>
     {% endif %}
 </div>
 <br>

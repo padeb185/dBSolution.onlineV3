@@ -91,7 +91,7 @@
 
         <!-- BOUTON -->
         <button type="submit"
-                class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-500">
+                class="w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-500">
             {% if emplacement == 'avant' %}
                 {% trans "Lier les pneus avant" %}
             {% else %}
@@ -102,7 +102,7 @@
     </form>
 
     <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}"
-       class="block text-center mt-4 text-blue-700 hover:underline">
+       class="block w-full text-center mt-4 px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
         {% trans "Retour au véhicule" %}
     </a>
 

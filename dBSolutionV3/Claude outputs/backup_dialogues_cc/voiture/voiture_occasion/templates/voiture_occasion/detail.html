@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Véhicule d'occasion" %} – {{ exemplaire }}{% endblock %}
+{% block content %}
+{% include "voiture_occasion/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:72rem">
+    <a href="{% url 'voiture_occasion:accueil' %}" class="text-sm text-blue-700 hover:underline">← {% trans "Véhicules d'occasion" %}</a>
+    <div class="flex flex-wrap items-center justify-between gap-4 mt-2 mb-4">
+        <div>
+            <h1 class="text-2xl font-bold">{{ exemplaire.voiture_marque }} {{ exemplaire.voiture_modele.nom_modele }}
+                <span class="vo-bandeau">{% trans "Occasion" %}</span> <span class="vv-badge vo-{{ etat }}">{{ etat_libelle }}</span></h1>
+            {% if exemplaire.immatriculation %}<div class="mt-2">{% include "maintenance/partials/plaque.html" with exemplaire=exemplaire taille="petite" %}</div>{% endif %}
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.pk %}" class="vv-btn vv-btn-clair">{% trans "Fiche du véhicule" %}</a>
+            <a href="{% url 'voiture_exemplaire:finances_detail' exemplaire_id=exemplaire.pk %}" class="vv-btn vv-btn-clair">{% trans "Achat et finances" %}</a>
+            {% if vente %}
+                <a href="{% url 'voiture_vente:detail' vente.pk %}" class="vv-btn vv-btn-vente">{% trans "Voir la vente" %} {{ vente.numero }}</a>
+            {% elif brouillon %}
+                <a href="{% url 'voiture_vente:detail' brouillon.pk %}" class="vv-btn vv-btn-vente">{% trans "Reprendre la vente en brouillon" %}</a>
+            {% else %}
+                <a href="{% url 'voiture_vente:nouvelle' %}?exemplaire={{ exemplaire.pk }}" class="vv-btn vv-btn-vente">{% trans "Vendre ce véhicule" %}</a>
+            {% endif %}
+        </div>
+    </div>
+    {% include "voiture_exemplaire/finances/_messages.html" %}
+
+    <dl class="vv-kpi mb-4">
+        <div><dt>{% trans "Coût de revient" %}</dt><dd>{{ s.cout_revient|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% if s.reel %}{% trans "Prix de vente facturé" %}{% else %}{% trans "Prix de vente affiché" %}{% endif %}</dt>
+            <dd>{% if s.reel %}{{ s.reel.prix_tvac|floatformat:"2g" }} €{% elif s.prevu %}{{ s.prevu.prix_tvac|floatformat:"2g" }} €{% else %}—{% endif %}</dd></div>
+        <div><dt>{% if s.reel %}{% trans "Profit réel" %}{% else %}{% trans "Profit prévu" %}{% endif %}</dt>
+            <dd class="{% if s.profit is not None and s.profit < 0 %}vv-neg{% elif s.profit is not None %}vv-pos{% endif %}">{% if s.profit is not None %}{{ s.profit|floatformat:"2g" }} €{% if s.marge_pct is not None %} <span class="text-sm font-normal">({{ s.marge_pct|floatformat:"1g" }} %)</span>{% endif %}{% else %}—{% endif %}</dd></div>
+        <div><dt>{% trans "Jours en stock" %}</dt><dd>{{ s.jours_stock|default_if_none:"—" }}</dd></div>
+    </dl>
+    {% if not s.prevu and not s.reel %}<div class="vv-alerte vv-alerte-attention">{% trans "Fixez le prix de vente affiché pour calculer le profit prévu." %}</div>{% endif %}
+    {% if not exemplaire.prix_achat %}<div class="vv-alerte vv-alerte-attention">{% trans "Prix d'achat non renseigné : complétez-le dans « Achat et finances », sinon le profit est surévalué." %}</div>{% endif %}
+
+    <div class="vv-grille">
+        <!-- 1. Coût de revient et profit -->
+        <div class="vv-carte">
+            <h2 class="vv-titre"><span class="num">1</span> {% trans "Coût de revient et profit" %} <span class="note">{% trans "hors TVA" %}</span></h2>
+            <table class="vv-table">
+                <tr><td>{% trans "Acquisition (prix d'achat, frais, taxe, financement)" %}</td><td class="num">{{ s.achat|floatformat:"2g" }} €</td></tr>
+                <tr><td>{% trans "Remise en état (réparations, entretiens, carrosserie)" %}</td><td class="num">{{ s.remise_en_etat|floatformat:"2g" }} €</td></tr>
+                <tr><td>{% trans "Frais de préparation" %}</td><td class="num">{{ s.preparation|floatformat:"2g" }} €</td></tr>
+                <tr><td>{% trans "Coûts de détention (énergie, coûts annuels)" %}</td><td class="num">{{ s.detention|floatformat:"2g" }} €</td></tr>
+                <tr class="vv-ligne-total"><td>{% trans "Coût de revient" %}</td><td class="num">{{ s.cout_revient|floatformat:"2g" }} €</td></tr>
+                {% if s.reel %}
+                <tr><td>{% trans "Prix de vente facturé hors TVA" %} <span class="text-xs text-gray-500">({% trans "TVA" %} {{ s.reel.tva|floatformat:"2g" }} €)</span></td><td class="num">{{ s.reel.prix_htva|floatformat:"2g" }} €</td></tr>
+                <tr><td>− {% trans "Frais de vente" %}</td><td class="num">{{ s.reel.frais_vente|floatformat:"2g" }} €</td></tr>
+                <tr><td>− {% trans "Interventions après la vente (garantie)" %}</td><td class="num">{{ s.reel.garantie|floatformat:"2g" }} €</td></tr>
+                <tr class="vv-ligne-total"><td>{% trans "Profit réel" %}</td><td class="num {% if s.reel.profit < 0 %}vv-neg{% else %}vv-pos{% endif %}">{{ s.reel.profit|floatformat:"2g" }} €</td></tr>
+                {% if s.reel.ecart_prix is not None %}<tr><td class="text-xs text-gray-600">{% trans "Écart entre le prix facturé et le prix affiché" %}</td><td class="num text-xs">{{ s.reel.ecart_prix|floatformat:"2g" }} €</td></tr>{% endif %}
+                {% elif s.prevu %}
+                <tr><td>{% trans "Prix de vente affiché hors TVA" %} <span class="text-xs text-gray-500">({% trans "TVA" %} {{ s.prevu.tva|floatformat:"2g" }} €)</span></td><td class="num">{{ s.prevu.prix_htva|floatformat:"2g" }} €</td></tr>
+                <tr><td>− {% trans "Provision pour garantie" %}</td><td class="num">{{ s.prevu.provision|floatformat:"2g" }} €</td></tr>
+                <tr class="vv-ligne-total"><td>{% trans "Profit prévu" %}</td><td class="num {% if s.prevu.profit < 0 %}vv-neg{% else %}vv-pos{% endif %}">{{ s.prevu.profit|floatformat:"2g" }} €</td></tr>
+                {% endif %}
+            </table>
+            <p class="vv-aide">{% trans "Garantie :" %} {% include "voiture_occasion/_garantie.html" with g=s.garantie %}</p>
+        </div>
+
+        <!-- 2. Prix de vente, vendeur, garantie -->
+        <div class="vv-carte">
+            <h2 class="vv-titre"><span class="num">2</span> {% trans "Prix de vente, vendeur et garantie" %}</h2>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="fiche">
+                {{ form.non_field_errors }}
+                <div class="vv-grille">
+                    {% for champ in form %}
+                    <div class="{% if champ.name == 'remarques' or champ.name == 'regime_tva_prevu' %}vv-large{% endif %}{% if champ.errors %} vv-erreur{% endif %}">
+                        <label class="vv-label" for="{{ champ.id_for_label }}">{{ champ.label }}</label>
+                        <div class="vv-saisie">{{ champ }}</div>
+                        {% if champ.help_text %}<p class="vv-aide">{{ champ.help_text }}</p>{% endif %}
+                        {% for e in champ.errors %}<p class="vv-msg-erreur">{{ e }}</p>{% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="mt-4"><button type="submit" class="vv-btn vv-btn-valider">{% trans "Enregistrer" %}</button></div>
+            </form>
+            {% if vente %}<p class="vv-aide">{% trans "Véhicule vendu : le prix, la TVA et la garantie de la facture de vente font foi." %}</p>{% endif %}
+        </div>
+
+        <!-- 3. Réparations et entretiens -->
+        <div class="vv-carte">
+            <h2 class="vv-titre"><span class="num">3</span> {% trans "Réparations et entretiens" %}</h2>
+            {% if maintenances %}
+            <table class="vv-table">
+                <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Intervention" %}</th><th class="num">{% trans "Pièces" %}</th><th class="num">{% trans "Main d'œuvre" %}</th><th class="num">{% trans "Total" %}</th></tr></thead>
+                <tbody>
+                {% for m in maintenances %}
+                    <tr><td>{{ m.date|date:"d/m/Y"|default:"—" }}{% if s.date_vente and m.date and m.date > s.date_vente %} <span class="vv-badge vv-BROUILLON">{% trans "après vente" %}</span>{% endif %}</td>
+                        <td>{{ m.type|default:m.piece }}{% if m.garage %} <span class="text-xs text-gray-500">{{ m.garage }}</span>{% endif %}</td>
+                        <td class="num">{{ m.pieces|floatformat:"2g" }} €</td><td class="num">{{ m.main_oeuvre|floatformat:"2g" }} €</td><td class="num">{{ m.total|floatformat:"2g" }} €</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}<p class="text-sm text-gray-500">{% trans "Aucune intervention enregistrée pour ce véhicule." %}</p>{% endif %}
+            <div class="mt-3"><a href="{% url 'maintenance:choisir_type' exemplaire_id=exemplaire.pk %}" class="vv-btn vv-btn-bleu">+ {% trans "Ajouter une réparation ou un entretien" %}</a></div>
+            <p class="vv-aide">{% trans "Les interventions viennent du module maintenance (atelier, garages externes, carrosserie) et entrent automatiquement dans le coût de revient." %}</p>
+        </div>
+
+        <!-- 4. Frais de préparation -->
+        <div class="vv-carte">
+            <h2 class="vv-titre"><span class="num">4</span> {% trans "Frais de préparation" %} <span class="note">{% trans "transport, contrôle technique, nettoyage, annonce…" %}</span></h2>
+            {% if frais %}
+            <table class="vv-table mb-3">
+                <tbody>
+                {% for f in frais %}
+                    <tr><td>{{ f.date|date:"d/m/Y" }}</td><td>{{ f.get_type_frais_display }}{% if f.libelle %} – {{ f.libelle }}{% endif %}</td><td class="num">{{ f.montant_htva|floatformat:"2g" }} €</td>
+                        <td class="num"><form method="post" onsubmit="return confirm('{% trans "Supprimer ce frais ?" %}')">{% csrf_token %}<input type="hidden" name="action" value="frais_supprimer"><input type="hidden" name="frais" value="{{ f.pk }}"><button type="submit" class="vv-lien-rouge">{% trans "Supprimer" %}</button></form></td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+            <form method="post" class="vo-form-ligne">{% csrf_token %}<input type="hidden" name="action" value="frais">
+                {% for champ in frais_form %}
+                <div class="{% if champ.errors %}vv-erreur{% endif %}"><label class="vv-label" for="{{ champ.id_for_label }}">{{ champ.label }}</label><div class="vv-saisie">{{ champ }}</div>{% for e in champ.errors %}<p class="vv-msg-erreur">{{ e }}</p>{% endfor %}</div>
+                {% endfor %}
+                <div style="flex:0 0 auto"><button type="submit" class="vv-btn vv-btn-valider">+ {% trans "Ajouter" %}</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

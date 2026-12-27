@@ -91,7 +91,14 @@ CIRCUITS = [
     ("miami", "Miami International Autodrome", "US"), ("las_vegas", "Las Vegas Strip Circuit", "US"),
     ("mid_ohio", "Mid-Ohio Sports Car Course", "US"), ("sonoma", "Sonoma Raceway", "US"),
     ("barber", "Barber Motorsports Park", "US"), ("detroit", "Detroit (circuit urbain)", "US"),
+    # Ajouts (sources : Wikipedia « List of GT World Challenge America circuits », « List of IMSA GT Championship circuits »)
+    ("portland", "Portland International Raceway", "US"), ("utah_motorsports", "Utah Motorsports Campus", "US"),
+    ("nola", "NOLA Motorsports Park", "US"), ("njmp", "New Jersey Motorsports Park", "US"),
+    ("brainerd", "Brainerd International Raceway", "US"), ("summit_point", "Summit Point Raceway", "US"),
+    ("autobahn_cc", "Autobahn Country Club", "US"), ("st_petersburg", "St. Petersburg (circuit urbain)", "US"),
+    ("charlotte_roval", "Charlotte Motor Speedway (Roval)", "US"),
     ("montreal", "Circuit Gilles-Villeneuve", "CA"), ("mosport", "Canadian Tire Motorsport Park (Mosport)", "CA"),
+    ("trois_rivieres", "Circuit Trois-Rivières", "CA"),
     ("mexico", "Autódromo Hermanos Rodríguez", "MX"),
     # --- Amérique du Sud ---
     ("interlagos", "Autódromo José Carlos Pace – Interlagos", "BR"),
@@ -118,6 +125,47 @@ CIRCUITS = [
     # --- Afrique ---
     ("kyalami", "Kyalami", "ZA"), ("marrakech", "Circuit Moulay El Hassan – Marrakech", "MA"),
 ]
+
+# État (États-Unis) ou province (Canada) des circuits, d'après les mêmes sources ; absent : non renseigné
+ETAT_CIRCUIT = {
+    "cota": "TX", "daytona": "FL", "sebring": "FL", "road_atlanta": "GA", "watkins_glen": "NY",
+    "laguna_seca": "CA", "road_america": "WI", "lime_rock": "CT", "vir": "VA", "indianapolis": "IN",
+    "long_beach": "CA", "miami": "FL", "mid_ohio": "OH", "sonoma": "CA", "barber": "AL",
+    "portland": "OR", "utah_motorsports": "UT", "nola": "LA", "njmp": "NJ", "brainerd": "MN", "summit_point": "WV",
+    "autobahn_cc": "IL", "st_petersburg": "FL", "charlotte_roval": "NC",
+    "mosport": "ON", "trois_rivieres": "QC",
+}
+
+
+def nom_etat(pays, etat):
+    """Nom de l'État (États-Unis) ou de la province (Canada)."""
+    if not etat:
+        return ""
+    if pays == "US":
+        from voiture.voiture_exemplaire.plaques_usa import ETATS
+        return ETATS.get(etat, (etat,))[0]
+    if pays == "CA":
+        from voiture.voiture_exemplaire.plaques_regions import CANADA
+        return CANADA.get(etat, (etat,))[0]
+    return etat
+
+
+def donnees_cascade_circuits():
+    """Pour les listes Continent → Pays / État → Circuit : {continents, pays, etats, circuits: {code: [c, p, e]}}."""
+    circuits, pays_vus, etats = {}, set(), {}
+    for code, _nom, pays in CIRCUITS:
+        etat = ETAT_CIRCUIT.get(code, "")
+        circuits[code] = [continent_de(pays), pays, etat]
+        pays_vus.add(pays)
+        if etat:
+            etats[f"{pays}-{etat}"] = str(nom_etat(pays, etat))
+    return {
+        "continents": [[c, str(n)] for c, n in CONTINENTS if any(continent_de(p) == c for p in pays_vus)],
+        "pays": [[p, str(nom_pays(p)), continent_de(p)] for p in sorted(pays_vus, key=_tri_pays)],
+        "etats": etats,
+        "circuits": circuits,
+    }
+
 
 # Rallyes : (code, nom, pays)
 RALLYES = [

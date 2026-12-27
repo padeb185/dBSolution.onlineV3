@@ -1,3 +1,5 @@
+import uuid
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -42,10 +44,24 @@ def ajouter_tambour(request):
     form = VoitureFreinsTambourForm(request.POST or None)
     if request.method == "POST":
         if form.is_valid():
-            tambour = form.save(commit=False)
-            tambour.societe = request.user.societe
-            tambour.save()
-            form.save_m2m()
+            deux = form.avant_et_arriere
+            with transaction.atomic():
+                tambour = form.save(commit=False)
+                tambour.societe = request.user.societe
+                tambour.save()
+                form.save_m2m()
+                if deux:
+                    # Même fiche pour l'arrière, liée aux mêmes modèles et fabricants
+                    arriere = VoitureFreinsTambour.objects.get(pk=tambour.pk)
+                    arriere.pk = uuid.uuid4()
+                    arriere._state.adding = True
+                    arriere.essieu = "AR"
+                    arriere.save()
+                    arriere.fabricants.set(tambour.fabricants.all())
+                    arriere.voitures_modeles.set(tambour.voitures_modeles.all())
+            if deux:
+                messages.success(request, _("Tambours avant et arrière ajoutés avec succès !"))
+                return redirect("voiture_freins_tambours:tambours_list")
             messages.success(request, _("Tambours ajoutés avec succès !"))
             return redirect("voiture_freins_tambours:tambour_detail", tambour_id=tambour.id)
         messages.error(request, _("Veuillez corriger les erreurs du formulaire."))

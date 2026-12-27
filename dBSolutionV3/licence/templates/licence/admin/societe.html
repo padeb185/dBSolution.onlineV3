@@ -110,7 +110,7 @@
                 <td class="py-1">{% if f.stripe_facture|slice:":7" == "manuel-" %}{% trans "Manuel" %}{% else %}Stripe{% if f.lien_pdf %} · <a href="{{ f.lien_pdf }}" target="_blank" rel="noopener" class="text-blue-700 underline">PDF Stripe</a>{% endif %}{% endif %}
                     · <a href="{% url 'licence:admin_facture_pdf' f.pk %}" target="_blank" class="text-blue-700 underline">PDF</a></td>
                 <td class="py-1 text-right">{% if f.stripe_facture|slice:":7" == "manuel-" %}
-                    <form method="post" onsubmit="return confirm('{% trans "Supprimer ce paiement ?" as q %}{{ q|escapejs }}')">{% csrf_token %}<input type="hidden" name="action" value="supprimer_paiement"><input type="hidden" name="facture" value="{{ f.pk }}"><button class="text-red-700 text-xs underline">{% trans "Supprimer" %}</button></form>{% endif %}</td>
+                    <form method="post" data-confirm="{% trans "Supprimer ce paiement ?" as q %}{{ q }}" data-confirm-style="rouge">{% csrf_token %}<input type="hidden" name="action" value="supprimer_paiement"><input type="hidden" name="facture" value="{{ f.pk }}"><button class="text-red-700 text-xs underline">{% trans "Supprimer" %}</button></form>{% endif %}</td>
             </tr>
             {% empty %}
             <tr><td colspan="9" class="py-3 text-gray-500">{% trans "Aucune facture pour le moment." %}</td></tr>

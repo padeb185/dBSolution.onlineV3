@@ -1,0 +1,20 @@
+{% load i18n %}{% comment %}Aide : mesure du jeu à la coupe des segments.{% endcomment %}<details class="bg-blue-50 border border-blue-200 rounded p-3 my-3 text-sm" open>
+<summary class="font-semibold cursor-pointer text-blue-900">{% trans "Comment mesurer – jeu à la coupe des segments" %}</summary>
+<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:8px;">
+    <svg viewBox="0 0 300 170" width="280" style="max-width:100%; height:auto;" role="img" aria-label="{% trans 'Segment dans le cylindre, jeu à la coupe mesuré au jeu de cales' %}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="85" r="66" fill="none" stroke="#475569" stroke-width="2"/>
+        <path d="M 116 21 A 64 64 0 1 1 104 21" fill="none" stroke="#1d4ed8" stroke-width="8"/>
+        <rect x="104" y="6" width="12" height="30" fill="#f59e0b" stroke="#92400e"/>
+        <text x="122" y="16" font-size="12" font-weight="bold" fill="#92400e">{% trans "cale" %}</text>
+        <text x="110" y="92" text-anchor="middle" font-size="11" fill="#334155">{% trans "vue de dessus" %}</text>
+        <text x="200" y="60" font-size="12" fill="#1d4ed8">{% trans "segment" %}</text>
+        <text x="200" y="110" font-size="12" fill="#475569">{% trans "cylindre" %}</text>
+    </svg>
+    <ul style="flex:1; min-width:240px; margin:0; padding-left:18px; list-style:disc;">
+        <li>{% trans "Placer le segment seul dans son cylindre et le pousser bien à plat avec la tête du piston (à l'envers), à la hauteur indiquée par le constructeur (souvent dans la partie non usée, en bas de la course)." %}</li>
+        <li>{% trans "Mesurer l'écartement des extrémités au jeu de cales : la cale doit glisser avec un léger frottement." %}</li>
+        <li>{% trans "Chaque segment (feu, étanchéité, racleur) se mesure dans le cylindre où il sera monté." %}</li>
+        <li>{% trans "Jeu trop faible : risque de contact des extrémités à chaud ; jeu trop grand : segment ou cylindre usé." %}</li>
+    </ul>
+</div>
+</details>

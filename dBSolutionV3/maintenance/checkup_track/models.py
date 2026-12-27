@@ -11,7 +11,7 @@ from maintenance.choices import RouesSerrageEtat, TAUX_HORAIRE_CHOICES, Fabrican
     FabricantAmpoule, TVAConfig, HuileEtat, HuileBoiteEtat, RefroidissementQualiteEtat, HuilePontEtat, FabricantPiece, \
     FabricantPneus, LaveGlaceQualite
 from maintenance.models import Maintenance
-from voiture.voiture_location.models import CircuitEuropeen, LONGUEUR_CIRCUIT_KM
+from voiture.voiture_location.models import CircuitEuropeen, LONGUEUR_CIRCUIT_KM, choix_circuits
 from maintenance.esthetique.nettoyage_exterieur.models import EtatAjouter
 from django.conf import settings
 from utils.mixin import TechnicienMixin
@@ -862,7 +862,7 @@ class CheckupTrack(TechnicienMixin, models.Model):
     ready_for = models.CharField(max_length=25, choices=ReadyForOK.choices, verbose_name=_("Prête pour :"), blank=True, default="")
 
     # « Prête pour » : circuit (liste des circuits de la location) + distance en kilomètres ou en tours
-    ready_circuit = models.CharField(max_length=40, choices=CircuitEuropeen.choices, blank=True, default="",
+    ready_circuit = models.CharField(max_length=40, choices=choix_circuits, blank=True, default="",
                                      verbose_name=_("Circuit"))
     ready_unite = models.CharField(max_length=5, choices=UniteDistancePiste.choices, default=UniteDistancePiste.KM,
                                    verbose_name=_("Distance en"))

@@ -237,7 +237,51 @@ def detail(request, pk):
         "revision": calculs.revision_tva(vente, vente.pays),
         "peut_supprimer": peut_supprimer(request.user),
         "form_annulation": AnnulationForm(initial={"date_annulation": timezone.localdate()}),
+        "comptes_tresorerie": _comptes_tresorerie(request),
+        "aujourdhui": timezone.localdate(),
+        "modes_paiement": VenteVehicule.ModePaiement.choices,
+        "ouvrir_paiement": request.GET.get("payer") == "1",
     })
+
+
+def _comptes_tresorerie(request):
+    from compta.models import CompteTresorerie
+    return CompteTresorerie.objects.filter(societe=request.user.societe, actif=True)
+
+
+@login_required
+@require_POST
+def paiement(request, pk):
+    """Encaissement de la facture de vente (date, mode, compte) ou annulation de l'encaissement."""
+    from datetime import date as _date
+    if not _autorise(request.user):
+        return _refuser(request)
+    vente = get_object_or_404(_ventes(request), pk=pk, statut=VenteVehicule.Statut.EMISE)
+    if request.POST.get("action") == "annuler":
+        vente.date_paiement = None
+        vente.save(update_fields=["date_paiement", "updated_at"])
+        _log(request, f"{_('Annulation de l’encaissement de la vente')} {vente.numero}")
+        messages.success(request, _("Encaissement annulé : la facture %(n)s est de nouveau à payer.") % {"n": vente.numero})
+        return redirect("voiture_vente:detail", pk=pk)
+    try:
+        jour = _date.fromisoformat(request.POST.get("date_paiement") or "")
+    except ValueError:
+        messages.error(request, _("Indiquez la date du paiement."))
+        return redirect("voiture_vente:detail", pk=pk)
+    if jour < vente.date_vente or jour > timezone.localdate():
+        messages.error(request, _("La date du paiement doit être comprise entre la date de la vente et aujourd'hui."))
+        return redirect("voiture_vente:detail", pk=pk)
+    mode = request.POST.get("mode_paiement") or vente.mode_paiement
+    if mode not in VenteVehicule.ModePaiement.values:
+        mode = vente.mode_paiement
+    compte_id = request.POST.get("compte_encaissement") or ""
+    compte = _comptes_tresorerie(request).filter(pk=compte_id).first() if compte_id else None
+    vente.date_paiement, vente.mode_paiement, vente.compte_encaissement = jour, mode, compte
+    vente.save(update_fields=["date_paiement", "mode_paiement", "compte_encaissement", "updated_at"])
+    _log(request, f"{_('Encaissement de la vente')} {vente.numero} – {vente.prix_tvac} €")
+    messages.success(request, _("Paiement de %(m)s € enregistré pour la facture %(n)s.")
+                     % {"m": f"{vente.prix_tvac:.2f}".replace(".", ","), "n": vente.numero})
+    return redirect("voiture_vente:detail", pk=pk)
 
 
 @login_required

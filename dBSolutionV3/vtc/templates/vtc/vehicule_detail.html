@@ -6,7 +6,7 @@
     {% trans "Véhicule" as sous_titre %}{% include "vtc/_nav.html" %}
     <div class="flex justify-end gap-2 mb-3">
         <a href="{% url 'vtc:vehicule_modifier' vehicule.pk %}" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Modifier" %}</a>
-        <form method="post" action="{% url 'vtc:vehicule_supprimer' vehicule.pk %}" onsubmit="return confirm('{% trans "Retirer ce véhicule de l'espace VTC ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-semibold">{% trans "Retirer de l'espace VTC" %}</button></form>
+        <form method="post" action="{% url 'vtc:vehicule_supprimer' vehicule.pk %}" data-confirm="{% trans "Retirer ce véhicule de l'espace VTC ?" as t %}{{ t }}" data-confirm-style="rouge">{% csrf_token %}<button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-semibold">{% trans "Retirer de l'espace VTC" %}</button></form>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <div class="bg-white shadow-md rounded-lg p-6 text-sm space-y-2">

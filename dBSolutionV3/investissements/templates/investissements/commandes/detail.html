@@ -91,12 +91,12 @@
 
     <div class="flex flex-wrap gap-2">
         {% if commande.est_commandee or commande.est_simulation %}
-        <form method="post" action="{% url 'commande_vehicule_annuler' pk=commande.pk %}" onsubmit="return confirm('{% trans "Annuler cette commande ?" %}');">
+        <form method="post" action="{% url 'commande_vehicule_annuler' pk=commande.pk %}" data-confirm="{% trans "Annuler cette commande ?" %}" data-confirm-style="rouge">
             {% csrf_token %}<button type="submit" class="bg-red-100 hover:bg-red-200 text-red-800 px-4 py-2 rounded font-semibold">{% trans "Annuler la commande" %}</button>
         </form>
         {% endif %}
         {% if commande.est_simulation %}
-        <form method="post" action="{% url 'commande_vehicule_supprimer' pk=commande.pk %}" onsubmit="return confirm('{% trans "Supprimer cette simulation ?" %}');">
+        <form method="post" action="{% url 'commande_vehicule_supprimer' pk=commande.pk %}" data-confirm="{% trans "Supprimer cette simulation ?" %}" data-confirm-style="rouge">
             {% csrf_token %}<button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-semibold">{% trans "Supprimer la simulation" %}</button>
         </form>
         {% endif %}

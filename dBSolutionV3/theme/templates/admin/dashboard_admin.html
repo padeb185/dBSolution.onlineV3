@@ -109,6 +109,20 @@
             <img src="{% static 'icons/notes.png' %}" alt="{% trans 'Contrat de fourniture et CGV' %}" style="width:60px; height:60px; margin-right:10px;">
         </a>
 
+        {% if admin_plateforme %}
+        <!-- Alertes du référentiel : créations des tenants (jamais visibles du tenant) -->
+        <a href="{% url 'monitoring:alertes' %}"
+           class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50{% if alertes_referentiel %} ring-2 ring-red-400{% endif %}">
+            <div>
+                <h2 class="text-lg font-semibold mb-2">{% trans "Alertes du référentiel" %}
+                    {% if alertes_referentiel %}<span class="ml-2 rounded-full bg-red-600 text-white text-sm px-2 py-0.5">{{ alertes_referentiel }}</span>{% endif %}
+                </h2>
+                <p>{% trans "Marques, modèles, générations, variantes, moteurs, boîtes, embrayages, freins, couleurs et tolérances créés par les tenants." %}</p>
+            </div>
+            <img src="{% static 'icons/ingenieur-logiciel.png' %}" alt="{% trans 'Alertes du référentiel' %}" style="width:60px; height:60px; margin-right:10px;">
+        </a>
+        {% endif %}
+
         <a href="{% url 'monitoring:tableau' %}"
            class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
             <div>

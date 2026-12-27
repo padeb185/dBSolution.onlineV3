@@ -108,7 +108,7 @@
                 <tbody>
                 {% for f in frais %}
                     <tr><td>{{ f.date|date:"d/m/Y" }}</td><td>{{ f.get_type_frais_display }}{% if f.libelle %} – {{ f.libelle }}{% endif %}</td><td class="num">{{ f.montant_htva|floatformat:"2g" }} €</td>
-                        <td class="num"><form method="post" onsubmit="return confirm('{% trans "Supprimer ce frais ?" %}')">{% csrf_token %}<input type="hidden" name="action" value="frais_supprimer"><input type="hidden" name="frais" value="{{ f.pk }}"><button type="submit" class="vv-lien-rouge">{% trans "Supprimer" %}</button></form></td></tr>
+                        <td class="num"><form method="post" data-confirm="{% trans "Supprimer ce frais ?" %}" data-confirm-style="rouge">{% csrf_token %}<input type="hidden" name="action" value="frais_supprimer"><input type="hidden" name="frais" value="{{ f.pk }}"><button type="submit" class="vv-lien-rouge">{% trans "Supprimer" %}</button></form></td></tr>
                 {% endfor %}
                 </tbody>
             </table>

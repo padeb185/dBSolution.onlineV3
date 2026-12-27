@@ -18,7 +18,7 @@
     </h1>
 
     <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}"
-       class="inline-block mb-4 text-blue-700 hover:underline">&larr; {% trans "Retour au véhicule" %}</a>
+       class="btn-jante mb-4">&larr; {% trans "Retour au véhicule" %}</a>
 
     {% include "partials/messages.html" %}
 
@@ -58,7 +58,7 @@
                     {% csrf_token %}
                     <input type="hidden" name="action" value="lier">
                     <input type="hidden" name="jante_id" value="{{ jante.id }}">
-                    <button type="submit" class="btn-jante">{% trans "Lier" %}</button>
+                    <button type="submit" class="btn-jante btn-jante-vert">{% trans "Lier" %}</button>
                 </form>
             </div>
         {% endfor %}
@@ -82,7 +82,7 @@
                     {% csrf_token %}
                     <input type="hidden" name="action" value="lier">
                     <input type="hidden" name="jante_id" value="{{ jante.id }}">
-                    <button type="submit" class="btn-jante">{% trans "Lier" %}</button>
+                    <button type="submit" class="btn-jante btn-jante-vert">{% trans "Lier" %}</button>
                 </form>
             </div>
         {% empty %}
@@ -92,7 +92,7 @@
 
     <div class="flex flex-col md:flex-row gap-3">
         <a href="{% url 'voiture_jantes:ajouter_jante' %}?exemplaire={{ exemplaire.id }}" class="btn-jante flex-1">+ {% trans "Nouvelles jantes" %}</a>
-        <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}" class="btn-jante btn-jante-gris flex-1">{% trans "Retour au véhicule" %}</a>
+        <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}" class="btn-jante flex-1">{% trans "Retour au véhicule" %}</a>
     </div>
 </div>
 

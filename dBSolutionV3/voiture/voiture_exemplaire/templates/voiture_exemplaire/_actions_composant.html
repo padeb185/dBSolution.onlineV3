@@ -1,5 +1,5 @@
 {% load i18n %}
-{# Actions d'un composant lié au véhicule. Variables : type ("moteur" | "boite" | "embrayage"), obj, exemplaire, retour ("" | "lier") #}
+{# Actions d'un composant lié au véhicule. Variables : type ("moteur" | "boite" | "embrayage" | "frein_av" | "frein_ar" | "tambour"), obj, exemplaire, retour ("" | "lier") #}
 <span class="actions-composant">
     {% if type == "moteur" %}
         <a href="{% url 'voiture_moteur:moteur_detail' moteur_id=obj.id %}" class="ac-lien">{% trans "Détail" %}</a>
@@ -7,6 +7,15 @@
     {% elif type == "boite" %}
         <a href="{% url 'voiture_boite:boite_detail' boite_id=obj.id %}" class="ac-lien">{% trans "Détail" %}</a>
         <a href="{% url 'voiture_boite:modifier_boite' boite_id=obj.id %}" class="ac-lien">{% trans "Modifier" %}</a>
+    {% elif type == "frein_av" %}
+        <a href="{% url 'voiture_freins_av:freins_av_detail' frein_av_id=obj.id %}" class="ac-lien">{% trans "Détail" %}</a>
+        <a href="{% url 'voiture_exemplaire:lier_frein' exemplaire_id=exemplaire.id %}" class="ac-lien">{% trans "Modifier" %}</a>
+    {% elif type == "frein_ar" %}
+        <a href="{% url 'voiture_freins_ar:freins_ar_detail' frein_ar_id=obj.id %}" class="ac-lien">{% trans "Détail" %}</a>
+        <a href="{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}" class="ac-lien">{% trans "Modifier" %}</a>
+    {% elif type == "tambour" %}
+        <a href="{% url 'voiture_freins_tambours:tambour_detail' tambour_id=obj.id %}" class="ac-lien">{% trans "Détail" %}</a>
+        <a href="{% if obj.essieu == "AV" %}{% url 'voiture_exemplaire:lier_frein' exemplaire_id=exemplaire.id %}{% else %}{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}{% endif %}" class="ac-lien">{% trans "Modifier" %}</a>
     {% else %}
         <a href="{% url 'voiture_embrayage:embrayage_detail' embrayage_id=obj.id %}" class="ac-lien">{% trans "Détail" %}</a>
         <a href="{% url 'voiture_embrayage:modifier_embrayage' embrayage_id=obj.id %}" class="ac-lien">{% trans "Modifier" %}</a>

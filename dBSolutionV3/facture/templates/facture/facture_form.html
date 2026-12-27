@@ -138,7 +138,7 @@
                 <h2 class="text-lg font-semibold">{% trans "Lignes de la facture" %}</h2>
                 {% if facture.maintenances.exists %}
                 <button type="submit" name="action" value="recharger_maintenances"
-                        onclick="return confirm('{% trans "Recréer les lignes des maintenances ? Les lignes modifiées à la main seront remplacées (les lignes libres sont conservées)." %}')"
+                        data-confirm="{% trans "Recréer les lignes des maintenances ? Les lignes modifiées à la main seront remplacées (les lignes libres sont conservées)." %}" data-confirm-style="rouge"
                         class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold text-sm">
                     {% trans "Recharger les lignes des maintenances" %}
                 </button>

@@ -123,7 +123,7 @@
     </form>
 
     {% if financement %}
-    <form method="post" class="mt-4" onsubmit="return confirm('{% trans "Supprimer le financement et l’immobilisation liée ?" %}');">
+    <form method="post" class="mt-4" data-confirm="{% trans "Supprimer le financement et l’immobilisation liée ?" %}" data-confirm-style="rouge">
         {% csrf_token %}<input type="hidden" name="action" value="supprimer">
         <button type="submit" class="text-red-700 hover:text-red-500 font-semibold text-sm underline">{% trans "Supprimer le financement" %}</button>
     </form>

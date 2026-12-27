@@ -330,8 +330,16 @@ def facture_list_view(request):
     )
     if vendeur:
         factures = factures.filter(locations__isnull=False).distinct()
+    # Ventes de véhicules (factures VH… et notes de crédit VHNC…) : mêmes droits que le module Ventes
+    ventes = []
+    from voiture.voiture_exemplaire.views import _finance_autorise
+    if not vendeur and _finance_autorise(request.user):
+        from voiture.voiture_vente.models import VenteVehicule
+        ventes = VenteVehicule.objects.filter(societe=request.user.societe).select_related(
+            "exemplaire", "exemplaire__voiture_marque", "exemplaire__voiture_modele")
     return render(request, "facture/facture_list.html", {
         "factures": factures,
+        "ventes": ventes,
         "types_facture": Facture.TypeFacture.choices,
         "statuts": Facture.Statut.choices,
         "statuts_paiement": Facture.StatutPaiement.choices,
@@ -863,7 +871,7 @@ def tva_view(request):
         "journal_a_recuperer": calcul.journal_a_recuperer,
         "declaration": calcul.declaration(pays),
         "pays": pays,
-        "pays_choices": TVAConfig.PAYS_CHOICES,
+        "pays_choices": __import__("core.pays", fromlist=["x"]).trier_choix_pays(TVAConfig.PAYS_CHOICES),
         "type_periode": type_periode,
         "annee": annee,
         "numero": numero,

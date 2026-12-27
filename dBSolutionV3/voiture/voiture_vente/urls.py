@@ -12,6 +12,7 @@ urlpatterns = [
     path("<uuid:pk>/modifier/", views.modifier, name="modifier"),
     path("<uuid:pk>/emettre/", views.emettre, name="emettre"),
     path("<uuid:pk>/annuler/", views.annuler, name="annuler"),
+    path("<uuid:pk>/paiement/", views.paiement, name="paiement"),
     path("<uuid:pk>/supprimer/", views.supprimer, name="supprimer"),
     path("<uuid:pk>/pdf/<str:document>/", views.pdf, name="pdf"),
 ]

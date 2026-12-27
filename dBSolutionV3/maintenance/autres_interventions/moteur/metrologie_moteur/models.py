@@ -188,6 +188,13 @@ class MetrologieMoteur(TechnicienMixin, models.Model):
         "voiture_exemplaire.VoitureExemplaire", on_delete=models.CASCADE,
         related_name="metrologie_moteur", null=True, blank=True
     )
+    # Préparation du moteur : jeux de référence standard, sport, rallye ou compétition
+    preparation = models.CharField(
+        _("Préparation du moteur"), max_length=12, default="standard",
+        choices=[("standard", _("Standard (route)")), ("sport", _("Sport")), ("rallye", _("Rallye")),
+                 ("competition", _("Compétition (circuit)"))],
+        help_text=_("Les tolérances constructeur reprises sont celles de cette préparation (standard pour les "
+                    "valeurs non renseignées)."))
 
     # -------------------------
     # KILOMÉTRAGES

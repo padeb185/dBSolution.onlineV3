@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Acquisition et amortissement" %} – {{ remorque.immatriculation }}{% endblock %}
+{% block content %}
+<br>
+<div class="max-w-3xl mx-auto p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-2 flex flex-wrap items-center gap-3">
+        <img src="{% static 'icons/remorque.svg' %}" alt="" class="w-16 h-16">
+        <span>{% trans "Acquisition et amortissement" %}</span>
+        {% include "maintenance/partials/plaque.html" with pays_plaque=remorque.pays immat_plaque=remorque.immatriculation etat_plaque=remorque.etat_us comte_plaque=remorque.comte_us region_plaque_p=remorque.region_plaque %}
+    </h1>
+    <p class="text-sm text-gray-600 mb-4">{% trans "Nouvelle remorque : fournisseur, mode de financement (comptant, crédit bancaire, leasing, renting) et amortissement. Remorque déjà en possession : valeur et date d'achat d'origine, durée d'amortissement et valeur résiduelle ; aucune écriture d'achat ni de paiement n'est passée." %}</p>
+    {% include "partials/messages.html" %}
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-3 rounded mb-4">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+        {% for titre, champs in form.sections %}
+            <section id="section-{{ forloop.counter }}">
+            <h2 class="text-xl font-semibold mb-4 mt-6 border-b pb-1">{{ titre }}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for field in champs %}
+                <div id="champ-{{ field.name }}" class="{% if field.name == 'remarques' or field.name == 'origine' %}md:col-span-2{% endif %}">
+                    <label class="block font-semibold mb-1"{% if field.name != 'origine' %} for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}</label>
+                    {% if field.name == 'origine' %}<div class="flex flex-col md:flex-row gap-4">{% for r in field %}<label class="inline-flex items-center gap-2">{{ r.tag }} {{ r.choice_label }}</label>{% endfor %}</div>{% else %}{{ field }}{% endif %}
+                    {% if field.help_text %}<p class="text-gray-500 text-xs mt-1">{{ field.help_text }}</p>{% endif %}
+                    {% if field.errors %}<p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>{% endif %}
+                </div>
+            {% endfor %}
+            </div>
+            </section>
+        {% endfor %}
+        <p class="text-xs text-gray-500 mt-4">{% trans "Estimation à faire valider par le comptable. L'immobilisation (matériel roulant, ou location-financement en leasing) est créée et tenue à jour automatiquement." %}</p>
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-green-600 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% url 'voiture_remorque:remorque_detail' remorque.pk %}" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">{% trans "Retour à la remorque" %}</a>
+        </div>
+    </form>
+    {% if financement %}
+    <form method="post" action="{% url 'voiture_remorque:remorque_financement_supprimer' remorque.pk %}" class="mt-4"
+          data-confirm="{% trans "Supprimer l'acquisition et l'immobilisation de cette remorque ?" %}" data-confirm-style="rouge">
+        {% csrf_token %}
+        <button type="submit" class="text-red-700 font-semibold underline">{% trans "Supprimer l'acquisition et l'amortissement" %}</button>
+    </form>
+    {% endif %}
+</div>
+<br>
+<script>
+/* Champs affichés selon l'origine (nouvelle / déjà en possession) et le mode de financement */
+document.addEventListener("DOMContentLoaded", function () {
+    const mode = document.getElementById("id_mode");
+    function origine() { const r = document.querySelector('input[name="origine"]:checked'); return r ? r.value : "neuve"; }
+    function maj() {
+        const o = origine(), m = o === "existante" ? "achat" : mode.value;
+        document.querySelectorAll("[data-pour]").forEach(function (el) {
+            const pour = el.dataset.pour.split(" ");
+            const visible = pour.includes(o) || (o === "neuve" && pour.includes(m));
+            const bloc = document.getElementById("champ-" + el.name);
+            if (bloc) bloc.style.display = visible ? "" : "none";
+        });
+        // section « Financement » masquée si aucun de ses champs n'est visible
+        const sec = document.getElementById("section-2");
+        if (sec) sec.style.display = Array.from(sec.querySelectorAll("[id^=champ-]")).some(function (b) { return b.style.display !== "none"; }) ? "" : "none";
+    }
+    document.querySelectorAll('input[name="origine"]').forEach(function (r) { r.addEventListener("change", maj); });
+    if (mode) mode.addEventListener("change", maj);
+    maj();
+});
+</script>
+{% endblock %}

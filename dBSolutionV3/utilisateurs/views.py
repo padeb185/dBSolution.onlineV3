@@ -823,6 +823,14 @@ def dashboard_admin(request):
         # Administration de l'application CarsCosts (tenant des particuliers) : facturation par les stores
         "schema_particuliers": getattr(__import__("django.conf").conf.settings, "PARTICULIERS_SCHEMA", "particuliers"),
     }
+    # Alertes du référentiel (créations des tenants) : administrateurs de la plateforme seulement
+    try:
+        from monitoring.alertes_referentiel import est_admin_plateforme
+        from monitoring.views_alertes import nombre_non_lues
+        context["admin_plateforme"] = est_admin_plateforme(request.user)
+        context["alertes_referentiel"] = nombre_non_lues() if context["admin_plateforme"] else None
+    except Exception:
+        context["admin_plateforme"] = False
     return render(request, "admin/dashboard_admin.html", context)
 
 

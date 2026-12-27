@@ -10,26 +10,29 @@ _COTE = {"step": "0.01", "min": "0", "inputmode": "decimal", "class": "input cot
 class ToleranceMoteurForm(forms.ModelForm):
     class Meta:
         model = ToleranceMoteur
-        fields = ["motoriste", "code_moteur", "source", *CHAMPS, "remarques"]
+        fields = ["motoriste", "code_moteur", "preparation", "source", *CHAMPS, "remarques"]
         widgets = {"remarques": forms.Textarea(attrs={"rows": 3})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for nom in CHAMPS:
             self.fields[nom].widget.attrs.update(_COTE)
-        for nom in ("motoriste", "code_moteur", "source"):
+        for nom in ("motoriste", "code_moteur", "preparation", "source"):
             self.fields[nom].widget.attrs.update({"class": "input"})
 
     def clean(self):
         cleaned = super().clean()
         motoriste, code = cleaned.get("motoriste"), cleaned.get("code_moteur") or ""
+        preparation = cleaned.get("preparation") or "standard"
         if motoriste:
-            doublons = [t for t in ToleranceMoteur.objects.filter(motoriste__iexact=" ".join(motoriste.split()))
+            doublons = [t for t in ToleranceMoteur.objects.filter(motoriste__iexact=" ".join(motoriste.split()),
+                                                                   preparation=preparation)
                         .exclude(pk=self.instance.pk)
                         if normaliser_motoriste(t.motoriste) == normaliser_motoriste(motoriste)
                         and normaliser_code(t.code_moteur) == normaliser_code(code)]
             if doublons:
-                raise forms.ValidationError(_("Des tolérances existent déjà pour ce constructeur et ce code moteur."))
+                raise forms.ValidationError(_("Des tolérances existent déjà pour ce constructeur, ce code moteur et "
+                                              "cette préparation."))
         if not any(cleaned.get(c) is not None for c in CHAMPS):
             raise forms.ValidationError(_("Renseignez au moins une tolérance."))
         for nom, _lib, _g in CHAMPS_TOLERANCES:

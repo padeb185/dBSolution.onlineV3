@@ -69,9 +69,9 @@ def conseil_chrono(circuit):
 
 def donnees_formulaire():
     """Données pour le formulaire : modèles par type et conseil par circuit (JSON)."""
-    from .models import CircuitEuropeen
+    from maintenance.autres_interventions.geometrie_course.lieux import CIRCUITS
     return {
         "modeles": {str(k): v for k, v in MODELES.items()},
-        "circuits": {c: conseil_chrono(c) for c in CircuitEuropeen.values},
+        "circuits": {c: conseil_chrono(c) for c, _n, _p in CIRCUITS},
         "types_film": [TypeOption.CAMERA, TypeOption.VIDEO_VBOX, TypeOption.CHRONO],
     }

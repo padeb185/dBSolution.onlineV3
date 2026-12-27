@@ -257,6 +257,15 @@ def ecritures_societe(societe, debut=None, fin=None, sources=None):
                     E.append(_norm(l, "financement", l["piece"]))
         except Exception:
             pass
+        try:
+            from voiture.voiture_exemplaire.financement import ecritures as ecritures_financement
+            from voiture.voiture_remorque.models import FinancementRemorque
+            for fr in FinancementRemorque.objects.filter(remorque__societe=societe).select_related(
+                    "remorque", "compte_paiement"):
+                for l in ecritures_financement(fr, debut, fin):
+                    E.append(_norm(l, "financement", l["piece"]))
+        except Exception:
+            pass
     if "stock" in sources:
         for v in ValorisationStock.objects.filter(societe=societe):
             for l in v.ecritures():

@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Factures" %}{% endblock %}
+
+{% block content %}
+<div class="p-6 w-full ml-[-10px] mr-[10px]">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% include "facture/_icone.html" %}
+            <span>{% if vendeur_locations %}{% trans "Factures des locations" %}{% else %}{% trans "Factures" %}{% endif %}</span>
+        </h1>
+{% if vendeur_locations %}
+        <a href="{% url 'voiture_location:location_liste' %}"
+           class="bg-blue-700 hover:bg-blue-400 text-white px-5 py-3 rounded font-semibold">
+            + {% trans "Facturer une location" %}
+        </a>
+        {% else %}
+        <a href="{% url 'facture:maintenances' %}"
+           class="bg-blue-700 hover:bg-blue-400 text-white px-5 py-3 rounded font-semibold">
+            + {% trans "Facturer une maintenance" %}
+        </a>
+        {% endif %}
+    </div>
+
+    {% include "partials/messages.html" %}
+
+    <!-- Champs de recherche (comme les listes de maintenances) -->
+    <div class="bg-white shadow-md rounded-lg p-4 mb-4">
+        <div class="flex flex-wrap items-end gap-3">
+            <input id="search-numero" type="text" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{% trans 'Numéro' %}">
+            <input id="search-date" type="date" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" title="{% trans 'Date' %}">
+            <select id="search-type" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">{% trans "Tous les types" %}</option>
+                {% for v, lib in types_facture %}<option value="{{ lib }}">{{ lib }}</option>{% endfor %}
+                {% if ventes %}<option value="{% trans 'Vente de véhicule' %}">{% trans "Vente de véhicule" %}</option>{% endif %}
+            </select>
+            <input id="search-client" type="text" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{% trans 'Client' %}">
+            <input id="search-immatriculation" type="text" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{% trans 'Immatriculation' %}">
+            <input id="search-montant" type="text" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{% trans 'Total TVAC' %}">
+            <select id="search-statut" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">{% trans "Tous les statuts" %}</option>
+                {% for v, lib in statuts %}<option value="{{ lib }}">{{ lib }}</option>{% endfor %}
+            </select>
+            <select id="search-paiement" class="border rounded px-3 py-2 flex-1 min-w-[150px] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="">{% trans "Tous les paiements" %}</option>
+                {% for v, lib in statuts_paiement %}<option value="{{ lib }}">{{ lib }}</option>{% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="overflow-x-auto bg-white shadow-md rounded-lg p-4">
+    <table id="factures-table" class="min-w-full table-auto border-collapse border border-gray-200">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-4 py-2 text-left">{% trans "Numéro" %}</th>
+                <th class="border px-4 py-2 text-left">{% trans "Date" %}</th>
+                <th class="border px-4 py-2 text-left">{% trans "Type" %}</th>
+                <th class="border px-4 py-2 text-left">{% trans "Client" %}</th>
+                <th class="border px-4 py-2 text-left">{% trans "Immatriculation" %}</th>
+                <th class="border px-4 py-2 text-right">{% trans "Total TVAC" %}</th>
+                <th class="border px-4 py-2 text-left">{% trans "Statut" %}</th>
+                <th class="border px-4 py-2 text-left">{% trans "Paiement" %}</th>
+                <th class="border px-4 py-2 text-center">{% trans "Info" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for f in factures %}
+            <tr>
+                <td class="border px-4 py-2 font-semibold">{{ f.numero|default:"—" }}</td>
+                <td class="border px-4 py-2" data-order="{{ f.issue_date|date:'Y-m-d' }}" data-search="{{ f.issue_date|date:'Y-m-d' }} {{ f.issue_date|date:'d/m/Y' }}">{{ f.issue_date|date:"d/m/Y" }}</td>
+                <td class="border px-4 py-2" data-search="{{ f.libelle_type }} {{ f.get_type_document_display }}">
+                    {{ f.libelle_type }}
+                    {% if f.est_note %}<span class="badge-doc {% if f.est_note_credit %}credit{% else %}debit{% endif %}">{{ f.get_type_document_display }}</span>{% endif %}
+                </td>
+                <td class="border px-4 py-2">{{ f.nom_client_courant|default:"-" }}</td>
+                <td class="border px-4 py-2" data-search="{{ f.voiture_exemplaire.immatriculation|default:'' }}" data-order="{{ f.voiture_exemplaire.immatriculation|default:'' }}">
+                    {% if f.voiture_exemplaire %}
+                        {% include "maintenance/partials/plaque.html" with exemplaire=f.voiture_exemplaire taille="petite" %}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td class="border px-4 py-2 text-right" data-order="{{ f.total|stringformat:'.2f' }}" data-search="{{ f.total|stringformat:'.2f' }} {{ f.total|floatformat:2 }}">{% if f.est_note_credit %}− {% endif %}{{ f.total|floatformat:"2g" }} €</td>
+                <td class="border px-4 py-2" data-search="{{ f.get_statut_display }}">
+                    <span class="px-2 py-1 rounded text-sm font-semibold {% if f.est_emise %}bg-green-100 text-green-800{% else %}bg-yellow-100 text-yellow-800{% endif %}">
+                        {{ f.get_statut_display }}
+                    </span>
+                </td>
+                <td class="border px-4 py-2" data-search="{% if f.est_emise %}{{ f.get_statut_paiement_display }}{% endif %}">
+                    {% if f.est_emise %}{% include "facture/_paiement.html" %}{% else %}<span class="text-gray-400">—</span>{% endif %}
+                </td>
+                <td class="border px-4 py-2 text-center">
+                    <a href="{% if f.est_emise %}{% url 'facture:detail' f.pk %}{% else %}{% url 'facture:modifier' f.pk %}{% endif %}"
+                       class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">
+                        {% trans "Info" %}
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+
+        {# Ventes de véhicules : facture VH… et, si la vente est annulée, sa note de crédit VHNC… #}
+        {% for v in ventes %}
+            <tr>
+                <td class="border px-4 py-2 font-semibold">{{ v.numero|default:"—" }}</td>
+                <td class="border px-4 py-2" data-order="{{ v.date_vente|date:'Y-m-d' }}" data-search="{{ v.date_vente|date:'Y-m-d' }} {{ v.date_vente|date:'d/m/Y' }}">{{ v.date_vente|date:"d/m/Y" }}</td>
+                <td class="border px-4 py-2" data-search="{% trans 'Vente de véhicule' %}">
+                    {% trans "Vente de véhicule" %}
+                    {% if v.est_annulee %}<span class="badge-doc credit">{% trans "Annulée" %}</span>{% endif %}
+                </td>
+                <td class="border px-4 py-2">{{ v.acheteur_nom|default:"-" }}</td>
+                <td class="border px-4 py-2" data-search="{{ v.exemplaire.immatriculation|default:'' }}" data-order="{{ v.exemplaire.immatriculation|default:'' }}">
+                    {% include "maintenance/partials/plaque.html" with exemplaire=v.exemplaire taille="petite" %}
+                </td>
+                <td class="border px-4 py-2 text-right" data-order="{{ v.prix_tvac|stringformat:'.2f' }}" data-search="{{ v.prix_tvac|stringformat:'.2f' }} {{ v.prix_tvac|floatformat:2 }}">{{ v.prix_tvac|floatformat:"2g" }} €</td>
+                <td class="border px-4 py-2" data-search="{% if v.est_brouillon %}{% trans 'Brouillon' %}{% else %}{% trans 'Émise' %}{% endif %}">
+                    <span class="px-2 py-1 rounded text-sm font-semibold {% if v.est_brouillon %}bg-yellow-100 text-yellow-800{% else %}bg-green-100 text-green-800{% endif %}">
+                        {% if v.est_brouillon %}{% trans "Brouillon" %}{% else %}{% trans "Émise" %}{% endif %}
+                    </span>
+                </td>
+                <td class="border px-4 py-2" data-search="{% if not v.est_brouillon %}{% if v.est_payee %}{% trans 'Payé' %}{% else %}{% trans 'À payer' %}{% endif %}{% endif %}">
+                    {% if v.est_brouillon %}<span class="text-gray-400">—</span>
+                    {% elif v.est_payee %}<span class="px-2 py-1 rounded text-sm font-semibold bg-green-100 text-green-800">{% trans "Payé" %}</span>
+                    {% else %}<span class="px-2 py-1 rounded text-sm font-semibold bg-red-100 text-red-800">{% trans "À payer" %}</span>{% endif %}
+                </td>
+                <td class="border px-4 py-2 text-center">
+                    <a href="{% url 'voiture_vente:detail' v.pk %}" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">{% trans "Info" %}</a>
+                </td>
+            </tr>
+            {% if v.numero_note_credit %}
+            <tr>
+                <td class="border px-4 py-2 font-semibold">{{ v.numero_note_credit }}</td>
+                <td class="border px-4 py-2" data-order="{{ v.date_annulation|date:'Y-m-d' }}" data-search="{{ v.date_annulation|date:'Y-m-d' }} {{ v.date_annulation|date:'d/m/Y' }}">{{ v.date_annulation|date:"d/m/Y" }}</td>
+                <td class="border px-4 py-2" data-search="{% trans 'Vente de véhicule' %} {% trans 'Note de crédit' %}">
+                    {% trans "Vente de véhicule" %} <span class="badge-doc credit">{% trans "Note de crédit" %}</span>
+                </td>
+                <td class="border px-4 py-2">{{ v.acheteur_nom|default:"-" }}</td>
+                <td class="border px-4 py-2" data-search="{{ v.exemplaire.immatriculation|default:'' }}" data-order="{{ v.exemplaire.immatriculation|default:'' }}">
+                    {% include "maintenance/partials/plaque.html" with exemplaire=v.exemplaire taille="petite" %}
+                </td>
+                <td class="border px-4 py-2 text-right" data-order="-{{ v.prix_tvac|stringformat:'.2f' }}" data-search="{{ v.prix_tvac|stringformat:'.2f' }} {{ v.prix_tvac|floatformat:2 }}">− {{ v.prix_tvac|floatformat:"2g" }} €</td>
+                <td class="border px-4 py-2" data-search="{% trans 'Émise' %}">
+                    <span class="px-2 py-1 rounded text-sm font-semibold bg-green-100 text-green-800">{% trans "Émise" %}</span>
+                </td>
+                <td class="border px-4 py-2" data-search=""><span class="text-gray-400">—</span></td>
+                <td class="border px-4 py-2 text-center">
+                    <a href="{% url 'voiture_vente:detail' v.pk %}" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700 transition">{% trans "Info" %}</a>
+                </td>
+            </tr>
+            {% endif %}
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    <br>
+    <a href="{% if vendeur_locations %}{% url 'voiture_location:location_liste' %}{% else %}{% url 'facture:maintenances' %}{% endif %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% if vendeur_locations %}{% trans "Retour aux locations" %}{% else %}{% trans "Retour à la facturation" %}{% endif %}
+    </a>
+</div>
+
+<script>
+$(document).ready(function () {
+    var table = $('#factures-table').DataTable({
+        pageLength: 50,
+        order: [[1, "desc"]],
+        language: {
+            emptyTable: "{% trans 'Aucune facture.' %}",
+            search: "{% trans 'Recherche globale :' %}",
+            lengthMenu: "{% trans 'Afficher _MENU_ éléments' %}",
+            info: "{% trans 'Affichage de _START_ à _END_ sur _TOTAL_ factures' %}",
+            infoEmpty: "{% trans 'Aucune facture trouvée' %}",
+            zeroRecords: "{% trans 'Aucune facture trouvée' %}",
+            paginate: {
+                first: "{% trans 'Premier' %}",
+                last: "{% trans 'Dernier' %}",
+                next: "{% trans 'Suivant' %}",
+                previous: "{% trans 'Précédent' %}"
+            }
+        }
+    });
+
+    function texte(id, col) {
+        $(id).on('keyup change', function () { table.column(col).search(this.value).draw(); });
+    }
+    function exact(id, col) {   // listes : correspondance exacte du libellé
+        $(id).on('change', function () {
+            var v = $.fn.dataTable.util.escapeRegex(this.value);
+            table.column(col).search(v ? '^' + v + '$' : '', true, false).draw();
+        });
+    }
+    texte('#search-numero', 0);
+    texte('#search-date', 1);
+    exact('#search-type', 2);
+    texte('#search-client', 3);
+    texte('#search-immatriculation', 4);
+    texte('#search-montant', 5);
+    exact('#search-statut', 6);
+    exact('#search-paiement', 7);
+});
+</script>
+<style>
+.badge-doc { display:inline-block; margin-left:4px; padding:1px 6px; border-radius:6px; font-size:0.75rem; font-weight:600; }
+.badge-doc.credit { background:#ffedd5; color:#9a3412; }
+.badge-doc.debit { background:#dbeafe; color:#1e40af; }
+</style>
+{% endblock %}

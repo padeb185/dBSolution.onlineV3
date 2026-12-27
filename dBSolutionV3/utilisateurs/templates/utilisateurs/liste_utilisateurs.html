@@ -41,7 +41,7 @@
                         {% if request.user.role == "direction" or request.user.is_superuser %}
                         <td class="px-4 py-2 border text-left whitespace-nowrap">
                             <form method="post" action="{% url 'utilisateurs:envoyer_reinitialisation' u.pk %}"
-                                  onsubmit="return confirm('{% trans "Envoyer un lien de réinitialisation du mot de passe à cet utilisateur ?" as q %}{{ q|escapejs }}');">
+                                  data-confirm="{% trans "Envoyer un lien de réinitialisation du mot de passe à cet utilisateur ?" as q %}{{ q }}">
                                 {% csrf_token %}
                                 <button type="submit" class="text-blue-700 text-sm hover:underline">{% trans "Envoyer un lien de réinitialisation" %}</button>
                             </form>

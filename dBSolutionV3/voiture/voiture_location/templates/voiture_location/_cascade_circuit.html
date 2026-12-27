@@ -1,0 +1,68 @@
+{% load i18n circuits_tags %}{% comment %}
+Listes en cascade Continent → Pays (→ État / province) devant chaque liste de circuits du formulaire
+(champs « circuit » et « ready_circuit »). La liste des circuits est filtrée ; rien n'est envoyé au serveur.
+{% endcomment %}{% donnees_circuits as dc %}{{ dc|json_script:"circuits-cascade" }}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const D = JSON.parse(document.getElementById("circuits-cascade").textContent || "{}");
+    const T = {continent: "{{ _('Continent')|escapejs }}", pays: "{{ _('Pays')|escapejs }}",
+               etat: "{{ _('État / province')|escapejs }}", tous: "{{ _('— Tous —')|escapejs }}"};
+    document.querySelectorAll('select[name$="circuit"]').forEach(function (sel) {
+        if (sel.dataset.cascade || !sel.querySelector("option[value='spa_francorchamps'], option[value='silverstone']")) return;
+        sel.dataset.cascade = "1";
+        // Copie des options d'origine (groupes « Continent – Pays »)
+        const origine = Array.from(sel.children).map(n => n.cloneNode(true));
+        const boite = document.createElement("div");
+        boite.className = "grid grid-cols-1 md:grid-cols-3 gap-3 mb-2";
+        function liste(libelle) {
+            const l = document.createElement("label"); l.className = "block text-sm font-semibold"; l.textContent = libelle;
+            const s = document.createElement("select"); s.className = sel.className || "input"; s.style.width = "100%";
+            l.appendChild(s); boite.appendChild(l); return s;
+        }
+        const sC = liste(T.continent), sP = liste(T.pays), sE = liste(T.etat);
+        sel.parentNode.insertBefore(boite, sel);
+        const actuel = D.circuits[sel.value] || ["", "", ""];
+        function remplir(s, items, valeur) {
+            s.innerHTML = ""; s.add(new Option(T.tous, ""));
+            items.forEach(i => s.add(new Option(i[1], i[0], false, i[0] === valeur)));
+        }
+        remplir(sC, D.continents, actuel[0]);
+        function majPays(valeur) {
+            remplir(sP, D.pays.filter(p => !sC.value || p[2] === sC.value), valeur);
+            majEtats(actuel[2]);
+        }
+        function majEtats(valeur) {
+            const p = sP.value;
+            const etats = Object.keys(D.etats).filter(k => p && k.startsWith(p + "-")).map(k => [k.slice(p.length + 1), D.etats[k]])
+                .sort((a, b) => a[1].localeCompare(b[1]));
+            remplir(sE, etats, valeur);
+            sE.parentNode.style.display = etats.length ? "" : "none";
+            filtrer();
+        }
+        function garde(code) {
+            if (!code || code === "autre") return true;
+            const c = D.circuits[code]; if (!c) return true;
+            return (!sC.value || c[0] === sC.value) && (!sP.value || c[1] === sP.value) && (!sE.value || c[2] === sE.value);
+        }
+        function filtrer() {
+            const valeur = sel.value;
+            sel.innerHTML = "";
+            origine.forEach(function (n) {
+                if (n.tagName === "OPTGROUP") {
+                    const g = n.cloneNode(false);
+                    Array.from(n.children).forEach(o => { if (garde(o.value)) g.appendChild(o.cloneNode(true)); });
+                    if (g.children.length) sel.appendChild(g);
+                } else if (garde(n.value)) {
+                    sel.appendChild(n.cloneNode(true));
+                }
+            });
+            sel.value = valeur;
+            if (sel.value !== valeur) { sel.value = ""; sel.dispatchEvent(new Event("change")); }
+        }
+        sC.addEventListener("change", () => majPays(""));
+        sP.addEventListener("change", () => majEtats(""));
+        sE.addEventListener("change", filtrer);
+        majPays(actuel[1]);
+    });
+});
+</script>

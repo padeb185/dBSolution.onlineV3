@@ -109,7 +109,7 @@
                     <td class="border px-2 py-1" colspan="3">{% trans "Paiement antérieur (mode non précisé)" %}</td>
                     <td class="border px-2 py-1 text-right">{{ facture.montant_non_ventile|floatformat:"2g" }} €</td>
                     <td class="border px-2 py-1 text-center">
-                        <form method="post" action="{% url 'facture:paiement' facture.pk %}" onsubmit="return confirm('{% trans "Annuler ce paiement ?" %}');">
+                        <form method="post" action="{% url 'facture:paiement' facture.pk %}" data-confirm="{% trans "Annuler ce paiement ?" %}" data-confirm-style="rouge">
                             {% csrf_token %}<input type="hidden" name="action" value="annuler_non_ventile">
                             <button type="submit" class="text-red-700 hover:underline text-xs font-semibold">{% trans "Annuler" %}</button>
                         </form>
@@ -126,7 +126,7 @@
                     <td class="border px-2 py-1">{{ p.reference|default:"—" }}</td>
                     <td class="border px-2 py-1 text-right font-semibold">{{ p.montant|floatformat:"2g" }} €</td>
                     <td class="border px-2 py-1 text-center">
-                        <form method="post" action="{% url 'facture:paiement' facture.pk %}" onsubmit="return confirm('{% trans "Supprimer ce paiement ?" %}');">
+                        <form method="post" action="{% url 'facture:paiement' facture.pk %}" data-confirm="{% trans "Supprimer ce paiement ?" %}" data-confirm-style="rouge">
                             {% csrf_token %}<input type="hidden" name="action" value="supprimer"><input type="hidden" name="paiement_id" value="{{ p.pk }}">
                             <button type="submit" class="text-red-700 hover:underline text-xs font-semibold">{% trans "Supprimer" %}</button>
                         </form>

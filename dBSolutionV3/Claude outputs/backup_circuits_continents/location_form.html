@@ -1,0 +1,625 @@
+{% extends 'base.html' %}
+{% load i18n widget_tweaks static %}
+
+{% block content %}
+<br>
+<br>
+<div class="max-w-5xl mx-auto p-6 bg-white rounded shadow">
+
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold">
+            <div class="flex items-center gap-4">
+                <img src="{% static 'icons/location_nouvelle.png' %}" alt="{% trans 'Location' %}"
+                     style="width:60px; height:60px;">
+                <span>
+                    {% if location %}{% trans "Modifier la location" %}{% else %}{% trans "Nouvelle location" %}{% endif %}
+                </span>
+            </div>
+
+            {% if location %}
+            {% with exemplaire=location.voiture_exemplaire %}
+            <div class="flex items-center justify-center gap-4 mt-3">
+                {% static 'images/marques/' as marques_path %}
+                <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
+                     alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
+                     class="w-20 h-20 object-contain"
+                     onerror="this.style.display='none';">
+                <span class="font-semibold">
+                    {{ exemplaire.voiture_modele.nom_modele }}
+                    {% if exemplaire.voiture_modele.nom_variante %}{{ exemplaire.voiture_modele.nom_variante }}{% endif %}
+                </span>
+            </div>
+            {% endwith %}
+            {% endif %}
+        </h1>
+    </div>
+
+    {% if location %}
+    <div class="mb-4 flex justify-center">
+        {% include "maintenance/partials/plaque.html" with exemplaire=location.voiture_exemplaire %}
+    </div>
+    {% endif %}
+
+    {% include "voiture_location/_messages.html" %}
+
+    {% if form.errors %}
+        <div class="mb-4 bg-red-100 text-red-800 border border-red-300 p-3 rounded">
+            <strong>{% trans "Erreurs :" %}</strong>
+            <ul class="list-disc ml-5 mt-2">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }} : {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <br>
+
+    <style>
+    /* Formulaire sur deux colonnes (écrans moyens et plus) : un champ par colonne ; titres, tableaux,
+       blocs composés et remarques sur toute la largeur */
+    @media (min-width: 768px) {
+        #location-form { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+        #location-form > * { grid-column: 1 / -1; }
+        #location-form > * + * { margin-top: 0; }
+        #location-form > div[id^="bloc-"] { grid-column: auto; }
+        #location-form > #bloc-remarques, #location-form > #bloc-locataire { grid-column: 1 / -1; }
+        #location-form > br { display: none; }
+    }
+    </style>
+    <form method="POST" id="location-form" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- ================= TRACKDAY ================= -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/trackday.png' %}" alt="{% trans 'Trackday' %}" class="w-20 h-20">
+            {% trans "Trackday" %}
+        </h2>
+        {% include "voiture_location/_champ.html" with field=form.trackday %}
+        {% if location %}{% include "voiture_location/_champ.html" with field=form.numero_course %}{% endif %}
+        <p id="info-trackday" class="text-sm text-blue-800 bg-blue-50 border border-blue-200 rounded p-2 mb-4" style="display:none"></p>
+        {{ trackdays_data|json_script:"trackdays-data" }}
+
+        {% if location %}
+        <!-- Véhicule -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_vehicule_client.png' %}" alt="{% trans 'Véhicule' %}" class="w-20 h-20">
+            {% trans "Véhicule et client" %}
+        </h2>
+        {% include "voiture_location/_champ.html" with field=form.voiture_exemplaire %}
+        {% include "maintenance/partials/apercu_vehicule_select.html" with field=form.voiture_exemplaire %}
+
+        {% include "voiture_location/_champ.html" with field=form.locataire %}
+        {% include "voiture_location/_deuxieme_pilote_form.html" %}
+
+        <br>
+
+        <!-- Lieu -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_circuit_route.png' %}" alt="{% trans 'Lieu' %}" class="w-20 h-20">
+            {% trans "Circuit ou route" %}
+        </h2>
+        {% include "voiture_location/_champ.html" with field=form.type_location %}
+        {% include "voiture_location/_champ.html" with field=form.circuit %}
+        {% include "voiture_location/_champ.html" with field=form.route %}
+
+        <br>
+
+        <!-- Période, km et prix -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_periode_prix.png' %}" alt="{% trans 'Période' %}" class="w-20 h-20">
+            {% trans "Période, kilométrage et prix" %}
+        </h2>
+        {% include "voiture_location/_champ.html" with field=form.date_debut %}
+        {% include "voiture_location/_champ.html" with field=form.date_fin %}
+        <div class="grid grid-cols-2 gap-3">
+            <div>{% include "voiture_location/_champ.html" with field=form.heure_debut %}</div>
+            <div>{% include "voiture_location/_champ.html" with field=form.heure_fin %}</div>
+        </div>
+        {% include "voiture_location/_champ.html" with field=form.nombre_tours %}
+        {% include "voiture_location/_champ.html" with field=form.kilometrage %}
+        {% include "voiture_location/_champ.html" with field=form.prix_km_supplementaire %}
+        {% include "voiture_location/_champ.html" with field=form.prix %}
+        <div id="detail-tva" class="mb-4 grid grid-cols-3 gap-3 text-sm" data-taux="{{ taux_tva|stringformat:'s' }}">
+            <div class="bg-gray-50 border rounded p-2">
+                <div class="text-gray-500">{% trans "Prix HTVA" %}</div>
+                <div class="font-semibold" id="prix-htva">—</div>
+            </div>
+            <div class="bg-gray-50 border rounded p-2">
+                <div class="text-gray-500">{% trans "TVA" %} ({{ taux_tva|floatformat:"-2" }} %)</div>
+                <div class="font-semibold" id="prix-tva">—</div>
+            </div>
+            <div class="bg-gray-50 border rounded p-2">
+                <div class="text-gray-500">{% trans "Prix TVAC" %}</div>
+                <div class="font-semibold" id="prix-tvac">—</div>
+            </div>
+        </div>
+        {% include "voiture_location/_champ.html" with field=form.remarques %}
+
+        <br>
+
+        {% include "voiture_location/_boxes_form.html" %}
+
+        <br>
+
+        {% include "voiture_location/_options_form.html" %}
+
+        <br>
+
+        {% include "voiture_location/_instructeur_form.html" %}
+
+        {% include "voiture_location/_carburant_form.html" %}
+
+        <br>
+
+        {% else %}
+        <!-- ================= VÉHICULES (une fiche par véhicule) ================= -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_vehicule_client.png' %}" alt="{% trans 'Véhicule' %}" class="w-20 h-20">
+            {% trans "Véhicules" %}
+        </h2>
+        {% include "voiture_location/_vehicule_sup.html" with idx="1" f=form vehicules=vehicules principal=True %}
+        <div id="vehicules-sup">
+            {% for idx, f in forms_sup %}
+                {% include "voiture_location/_vehicule_sup.html" with idx=idx f=f vehicules=vehicules %}
+            {% endfor %}
+        </div>
+        <button type="button" id="ajouter-vehicule"
+                class="w-full border-2 border-dashed border-blue-400 text-blue-700 px-5 py-3 rounded hover:bg-blue-50 font-semibold mb-2">
+            + {% trans "Louer un autre véhicule au même client" %}
+        </button>
+        <p class="text-sm text-gray-500 mb-4">
+            {% trans "Une location est créée par véhicule. Le client, le vendeur, les remarques et la remise sont communs." %}
+        </p>
+        <template id="modele-vehicule-sup">
+            {% include "voiture_location/_vehicule_sup.html" with idx="__ID__" f=form_sup_vide vehicules=vehicules sans_init=True %}
+        </template>
+
+        <br>
+
+        <!-- ================= CLIENT ================= -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_vehicule_client.png' %}" alt="{% trans 'Client' %}" class="w-20 h-20">
+            {% trans "Client" %}
+        </h2>
+        {% include "voiture_location/_champ.html" with field=form.locataire %}
+        {% include "voiture_location/_deuxieme_pilote_form.html" %}
+        {% include "voiture_location/_champ.html" with field=form.remarques %}
+
+        <br>
+
+        <!-- ================= BOX EN PIT LANE ================= -->
+        {% include "voiture_location/_boxes_form.html" %}
+
+        <br>
+
+        {% include "voiture_location/_options_form.html" %}
+
+        <br>
+
+        {% include "voiture_location/_instructeur_form.html" %}
+
+        {% include "voiture_location/_carburant_form.html" %}
+
+        <br>
+
+        <!-- ================= TOTAUX ET REMISE ================= -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_periode_prix.png' %}" alt="{% trans 'Totaux' %}" class="w-20 h-20">
+            {% trans "Totaux" %}
+        </h2>
+        <div id="totaux" class="mb-4" data-taux="{{ taux_tva|stringformat:'s' }}">
+            <table class="w-full text-sm border border-gray-200 mb-3">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                        <th class="border px-3 py-2 text-right">{% trans "Prix TVAC" %}</th>
+                    </tr>
+                </thead>
+                <tbody id="totaux-lignes"></tbody>
+            </table>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
+                <div>
+                    <label for="id_remise_pourcent" class="block font-semibold mb-1">{% trans "Remise (%)" %}</label>
+                    <input type="number" name="remise_pourcent" id="id_remise_pourcent" class="input" min="0" max="99.99" step="0.01" value="{{ remise|default:'0' }}">
+                    <p class="text-gray-500 text-sm mt-1">{% trans "Appliquée au prix de chaque véhicule." %}</p>
+                </div>
+                <div class="bg-gray-50 border rounded p-3 text-sm space-y-1">
+                    <div class="flex justify-between"><span>{% trans "Sous-total TVAC" %}</span><span id="tot-sous-total" class="font-semibold">—</span></div>
+                    <div class="flex justify-between text-red-700"><span>{% trans "Remise" %}</span><span id="tot-remise">—</span></div>
+                    <div class="flex justify-between"><span>{% trans "Total HTVA" %}</span><span id="tot-htva">—</span></div>
+                    <div class="flex justify-between"><span>{% trans "TVA" %} ({{ taux_tva|floatformat:"-2" }} %)</span><span id="tot-tva">—</span></div>
+                    <div class="flex justify-between text-lg border-t pt-1"><strong>{% trans "Total TVAC" %}</strong><strong id="tot-tvac">—</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        {% endif %}
+
+        <!-- Paiement -->
+        <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
+            <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Paiement' %}" class="w-20 h-20">
+            {% trans "Paiement" %}
+        </h2>
+        {% if not location %}<p class="text-sm text-gray-500 mb-3">{% trans "L'acompte et le paiement s'appliquent à la location du véhicule 1 ; ceux des autres véhicules se saisissent ensuite sur chaque location." %}</p>{% endif %}
+        <div class="mb-4" id="bloc-acompte">
+            <label class="inline-flex items-center gap-2">
+                {{ form.acompte|add_class:"form-checkbox h-5 w-5 text-green-600" }}
+                <span class="font-semibold text-gray-700">{{ form.acompte.label }}</span>
+            </label>
+            {% if form.acompte.errors %}<p class="text-red-600 text-sm mt-1">{{ form.acompte.errors|striptags }}</p>{% endif %}
+        </div>
+        {% include "voiture_location/_champ.html" with field=form.montant_acompte %}
+        {% include "voiture_location/_champ.html" with field=form.date_acompte %}
+        {% include "voiture_location/_champ.html" with field=form.mode_acompte %}
+        <div class="mb-4" id="bloc-payee">
+            <label class="inline-flex items-center gap-2 {% if form.payee.field.disabled %}opacity-50{% endif %}">
+                {{ form.payee|add_class:"form-checkbox h-5 w-5 text-green-600" }}
+                <span class="font-semibold text-gray-700">{{ form.payee.label }}</span>
+            </label>
+            {% if form.payee.help_text %}<p class="text-gray-500 text-sm mt-1 ml-7">{{ form.payee.help_text }}</p>{% endif %}
+            {% if form.payee.errors %}<p class="text-red-600 text-sm mt-1 ml-7">{{ form.payee.errors|striptags }}</p>{% endif %}
+        </div>
+        {% include "voiture_location/_champ.html" with field=form.mode_solde %}
+
+        <!-- Caution (circuit ou route) -->
+        <h3 class="text-lg font-semibold mb-2 mt-4 border-b pb-1">{% trans "Caution" %}</h3>
+        <p class="text-sm text-gray-500 mb-3">{% trans "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location." %}</p>
+        {% include "voiture_location/_champ.html" with field=form.caution_montant %}
+        {% include "voiture_location/_champ.html" with field=form.caution_mode %}
+        {% include "voiture_location/_champ.html" with field=form.caution_date %}
+
+        {% include "voiture_location/_vendeur_form.html" %}
+
+        <!-- Boutons -->
+        <div class="flex gap-3 mt-6">
+            <button type="submit"
+                    class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+                {% trans "Enregistrer" %}
+            </button>
+            <a href="{% if location %}{% url 'voiture_location:location_detail' location_id=location.id %}{% else %}{% url 'voiture_location:location_liste' %}{% endif %}"
+               class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">
+                {% trans "Annuler" %}
+            </a>
+        </div>
+
+        <p class="text-sm text-gray-500 mt-4">
+            {% trans "Date actuelle" %} : {% now "Y-m-d H:i" %}
+        </p>
+    </form>
+</div>
+
+<div class="max-w-5xl mx-auto mt-4">
+    <a href="{% url 'voiture_location:location_liste' %}"
+       class="block w-full bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-400 font-semibold text-center">
+        {% trans "Retour à la liste des locations" %}
+    </a>
+</div>
+<br>
+<br>
+
+<style>
+.input {
+    width: 100% !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+}
+.input-error {
+    border-color: #dc2626 !important;
+}
+</style>
+
+<script>
+// Affiche le champ circuit OU route selon le type de location
+(function () {
+    const type = document.getElementById("id_type_location");
+    const blocCircuit = document.getElementById("bloc-circuit");
+    const blocRoute = document.getElementById("bloc-route");
+    const blocTours = document.getElementById("bloc-nombre_tours");
+    if (!type || !blocCircuit || !blocRoute) return;
+
+    function majAffichage() {
+        const estCircuit = type.value === "circuit";
+        blocCircuit.style.display = estCircuit ? "" : "none";
+        blocRoute.style.display = estCircuit ? "none" : "";
+        if (blocTours) blocTours.style.display = estCircuit ? "" : "none";
+    }
+    type.addEventListener("change", majAffichage);
+    majAffichage();
+})();
+
+// Paiement : montant, date et mode (caisse / banque) de l'acompte visibles seulement si « Acompte » est coché
+(function () {
+    const acompte = document.getElementById("id_acompte");
+    const montant = document.getElementById("bloc-montant_acompte");
+    const date = document.getElementById("bloc-date_acompte");
+    const mode = document.getElementById("bloc-mode_acompte");
+    const payee = document.getElementById("id_payee");
+    const modeSolde = document.getElementById("bloc-mode_solde");
+    if (!acompte || !montant) return;
+    function maj() {
+        const v = acompte.checked ? "" : "none";
+        montant.style.display = v;
+        if (date) date.style.display = v;
+        if (mode) mode.style.display = v;
+        // Mode de paiement du solde : visible quand la location est cochée « Payée »
+        if (modeSolde) modeSolde.style.display = (payee && payee.checked) ? "" : "none";
+    }
+    acompte.addEventListener("change", maj);
+    if (payee) payee.addEventListener("change", maj);
+    maj();
+})();
+
+// Détail HTVA / TVA à partir du prix TVAC saisi
+(function () {
+    const prix = document.getElementById("id_prix");
+    const bloc = document.getElementById("detail-tva");
+    if (!prix || !bloc) return;
+    const taux = parseFloat(String(bloc.dataset.taux).replace(",", ".")) || 0;
+    const fmt = (v) => v.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
+    function maj() {
+        const tvac = parseFloat(String(prix.value).replace(",", "."));
+        if (isNaN(tvac)) {
+            ["prix-htva", "prix-tva", "prix-tvac"].forEach(id => document.getElementById(id).textContent = "—");
+            return;
+        }
+        const htva = Math.round(tvac / (1 + taux / 100) * 100) / 100;
+        document.getElementById("prix-htva").textContent = fmt(htva);
+        document.getElementById("prix-tva").textContent = fmt(Math.round((tvac - htva) * 100) / 100);
+        document.getElementById("prix-tvac").textContent = fmt(tvac);
+    }
+    prix.addEventListener("input", maj);
+    maj();
+})();
+
+// Plusieurs véhicules : une fiche complète par véhicule + totaux avec remise
+(function () {
+    const conteneur = document.getElementById("vehicules-sup");
+    const modele = document.getElementById("modele-vehicule-sup");
+    const bouton = document.getElementById("ajouter-vehicule");
+    if (!conteneur || !modele || !bouton) return;
+    const formulaire = document.getElementById("location-form");
+    let compteur = 0;
+    conteneur.querySelectorAll(".ligne-vehicule-sup").forEach(l => { compteur = Math.max(compteur, parseInt(l.dataset.idx, 10) || 0); });
+
+    // Champs repris du véhicule 1 à l'ajout d'une fiche (modifiables ensuite)
+    const COPIES = ["type_location", "circuit", "route", "date_debut", "date_fin", "heure_debut", "heure_fin", "nombre_tours", "kilometrage"];
+
+    function fiches() { return Array.from(document.querySelectorAll(".ligne-vehicule-sup")); }
+    function numeroter() { fiches().forEach((f, i) => { const n = f.querySelector(".num-vehicule"); if (n) n.textContent = i + 1; }); }
+
+    function majType(fiche) {
+        const type = fiche.querySelector("[name$='type_location']");
+        if (!type) return;
+        const circuit = type.value === "circuit";
+        const bloc = (n) => fiche.querySelector(`.sup-bloc[data-bloc='${n}']`);
+        if (bloc("circuit")) bloc("circuit").style.display = circuit ? "" : "none";
+        if (bloc("nombre_tours")) bloc("nombre_tours").style.display = circuit ? "" : "none";
+        if (bloc("route")) bloc("route").style.display = circuit ? "none" : "";
+    }
+    function brancher(fiche) {
+        const btn = fiche.querySelector(".btn-retirer-vehicule");
+        if (btn) btn.addEventListener("click", () => { fiche.remove(); numeroter(); totaux(); });
+        const type = fiche.querySelector("[name$='type_location']");
+        if (type) type.addEventListener("change", () => majType(fiche));
+        majType(fiche);
+    }
+
+    // ----- Totaux -----
+    const blocTot = document.getElementById("totaux");
+    const taux = blocTot ? (parseFloat(String(blocTot.dataset.taux).replace(",", ".")) || 0) : 0;
+    const remise = document.getElementById("id_remise_pourcent");
+    const fmt = (v) => v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    const num = (v) => { const x = parseFloat(String(v || "").replace(",", ".")); return isNaN(x) ? 0 : x; };
+    const r2 = (v) => Math.round(v * 100) / 100;
+
+    function totaux() {
+        if (!blocTot) return;
+        const corps = document.getElementById("totaux-lignes");
+        corps.innerHTML = "";
+        let sousTotal = 0;
+        fiches().forEach((f, i) => {
+            const prix = f.querySelector("[name='prix'], [name$='-prix']");
+            const select = f.querySelector("select[name$='voiture_exemplaire']");
+            const libelle = select && select.value ? select.options[select.selectedIndex].text : "—";
+            const p = num(prix && prix.value);
+            sousTotal += p;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td class="border px-3 py-2">${i + 1}. </td><td class="border px-3 py-2 text-right">${fmt(p)}</td>`;
+            tr.firstChild.appendChild(document.createTextNode(libelle));
+            corps.appendChild(tr);
+        });
+        // Box en pit lane : ajoutés au total, sans remise
+        const boxes = window.totalBoxes ? window.totalBoxes() : 0;
+        if (boxes) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td class="border px-3 py-2">{{ _("Box en pit lane")|escapejs }}</td><td class="border px-3 py-2 text-right">${fmt(boxes)}</td>`;
+            corps.appendChild(tr);
+            sousTotal += boxes;
+        }
+        // Options matériel (caméra, VBOX, chrono, casque radio) : ajoutées au total, sans remise
+        const options = window.totalOptions ? window.totalOptions() : 0;
+        if (options) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td class="border px-3 py-2">{% trans "Options matériel" as t_opt %}{{ t_opt|escapejs }}</td><td class="border px-3 py-2 text-right">${fmt(options)}</td>`;
+            corps.appendChild(tr);
+            sousTotal += options;
+        }
+        // Instructeur : ajouté au total, sans remise
+        const instructeur = window.totalInstructeur ? window.totalInstructeur() : 0;
+        if (instructeur) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td class="border px-3 py-2">{{ _("Instructeur")|escapejs }}</td><td class="border px-3 py-2 text-right">${fmt(instructeur)}</td>`;
+            corps.appendChild(tr);
+            sousTotal += instructeur;
+        }
+        // Deuxième pilote : ajouté au total, sans remise
+        const deuxieme = window.totalDeuxiemePilote ? window.totalDeuxiemePilote() : 0;
+        if (deuxieme) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td class="border px-3 py-2">{{ _("Deuxième pilote")|escapejs }}</td><td class="border px-3 py-2 text-right">${fmt(deuxieme)}</td>`;
+            corps.appendChild(tr);
+            sousTotal += deuxieme;
+        }
+        // Carburant inclus : forfait ajouté au total, sans remise
+        const carburant = window.totalCarburant ? window.totalCarburant() : 0;
+        if (carburant) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td class="border px-3 py-2">{{ _("Carburant inclus")|escapejs }}</td><td class="border px-3 py-2 text-right">${fmt(carburant)}</td>`;
+            corps.appendChild(tr);
+            sousTotal += carburant;
+        }
+        const pct = Math.min(Math.max(num(remise && remise.value), 0), 99.99);
+        // Même calcul que le serveur : remise arrondie sur chaque véhicule
+        let total = boxes + options + instructeur + deuxieme + carburant;
+        fiches().forEach(f => {
+            const prix = f.querySelector("[name='prix'], [name$='-prix']");
+            total += r2(num(prix && prix.value) * (100 - pct) / 100);
+        });
+        const htva = r2(total / (1 + taux / 100));
+        document.getElementById("tot-sous-total").textContent = fmt(r2(sousTotal));
+        document.getElementById("tot-remise").textContent = pct ? "− " + fmt(r2(sousTotal - total)) + " (" + pct + " %)" : "—";
+        document.getElementById("tot-htva").textContent = fmt(htva);
+        document.getElementById("tot-tva").textContent = fmt(r2(total - htva));
+        document.getElementById("tot-tvac").textContent = fmt(r2(total));
+    }
+    if (formulaire) {
+        formulaire.addEventListener("input", totaux);
+        formulaire.addEventListener("change", totaux);
+    }
+
+    fiches().forEach(brancher);
+    numeroter();
+    totaux();
+
+    bouton.addEventListener("click", () => {
+        compteur += 1;
+        const tmp = document.createElement("div");
+        tmp.innerHTML = modele.innerHTML.replace(/__ID__/g, compteur).trim();
+        const fiche = tmp.querySelector(".ligne-vehicule-sup");
+        conteneur.appendChild(fiche);
+        COPIES.forEach(nom => {
+            const src = document.getElementById("id_" + nom);
+            const dst = fiche.querySelector(`[name='sup-${compteur}-${nom}']`);
+            if (src && dst) dst.value = src.value;
+        });
+        brancher(fiche);
+        const select = fiche.querySelector(`[name='sup-${compteur}-voiture_exemplaire']`);
+        if (select && window.initChoixVehicule) window.initChoixVehicule(select);
+        numeroter();
+        totaux();
+        const btnChoix = fiche.querySelector(".choix-bouton");
+        if (btnChoix) setTimeout(() => btnChoix.click(), 0);
+    });
+})();
+</script>
+
+<script>
+// Règles de location : contrôle en direct (véhicule déjà loué / interdiction)
+(function () {
+    const URL = "{% url 'voiture_location:location_disponibilite' %}";
+    const EXCLURE = "{% if location %}{{ location.pk }}{% endif %}";
+    const T_OK = "{{ _('Véhicule disponible sur ce créneau.')|escapejs }}";
+    const champ = (zone, nom) => zone.querySelector(`[name$='${nom}']`);
+    function groupes() {
+        const fiches = Array.from(document.querySelectorAll(".ligne-vehicule-sup")).filter(f => !f.closest("template"));
+        return fiches.length ? fiches : [document.getElementById("location-form")];
+    }
+    function statut(zone) {
+        let el = zone.querySelector(":scope > .dispo-statut") || zone.querySelector(".dispo-statut");
+        if (!el) {
+            el = document.createElement("div");
+            el.className = "dispo-statut text-sm rounded p-2 mb-3 hidden";
+            const ref = champ(zone, "heure_fin") || champ(zone, "date_fin");
+            const bloc = ref ? (ref.closest(".sup-bloc") || ref.closest("[id^='bloc-']") || ref.parentElement) : null;
+            const grille = bloc && bloc.parentElement && bloc.parentElement.classList.contains("grid") ? bloc.parentElement : bloc;
+            if (grille) grille.insertAdjacentElement("afterend", el); else zone.appendChild(el);
+        }
+        return el;
+    }
+    let minuteur = {};
+    function verifier(zone, cle) {
+        const v = champ(zone, "voiture_exemplaire"), d = champ(zone, "date_debut");
+        if (!v || !d) return;
+        const el = statut(zone);
+        if (!v.value || !d.value) { el.classList.add("hidden"); return; }
+        const p = new URLSearchParams({
+            voiture: v.value, date_debut: d.value,
+            date_fin: (champ(zone, "date_fin") || {}).value || "",
+            heure_debut: (champ(zone, "heure_debut") || {}).value || "",
+            heure_fin: (champ(zone, "heure_fin") || {}).value || "",
+            exclure: EXCLURE,
+        });
+        fetch(URL + "?" + p.toString(), {credentials: "same-origin"})
+            .then(r => r.json())
+            .then(data => {
+                if (data.ok === null) { el.classList.add("hidden"); return; }
+                el.classList.remove("hidden", "bg-green-50", "text-green-800", "bg-red-100", "text-red-800", "border", "border-red-300");
+                if (data.ok) { el.classList.add("bg-green-50", "text-green-800"); el.textContent = "✓ " + T_OK; }
+                else { el.classList.add("bg-red-100", "text-red-800", "border", "border-red-300"); el.innerHTML = data.messages.map(m => "✗ " + m.replace(/</g, "&lt;")).join("<br>"); }
+            }).catch(() => {});
+    }
+    document.addEventListener("change", e => {
+        if (!/(voiture_exemplaire|date_debut|date_fin|heure_debut|heure_fin)$/.test(e.target.name || "")) return;
+        const zone = e.target.closest(".ligne-vehicule-sup") || document.getElementById("location-form");
+        clearTimeout(minuteur[zone.dataset.idx]);
+        minuteur[zone.dataset.idx] = setTimeout(() => verifier(zone), 250);
+    });
+    document.addEventListener("DOMContentLoaded", () => groupes().forEach(z => verifier(z)));
+    if (document.readyState !== "loading") groupes().forEach(z => verifier(z));
+})();
+</script>
+<script>
+/* Trackday : circuit, dates, box disponibles et numéros déjà attribués */
+document.addEventListener("DOMContentLoaded", function () {
+    const select = document.getElementById("id_trackday");
+    if (!select) return;
+    let data = {};
+    try { data = JSON.parse(document.getElementById("trackdays-data").textContent || "{}"); } catch (e) {}
+    const info = document.getElementById("info-trackday");
+    const txtBox = "{{ _('Box disponibles : 1 à')|escapejs }}";
+    const txtPris = "{{ _('Numéros déjà attribués')|escapejs }}";
+
+    function champs(suffixe) { return document.querySelectorAll('[name$="' + suffixe + '"]'); }
+    function appliquer(init) {
+        const t = data[select.value];
+        const blocs = document.querySelectorAll('[data-bloc="type_location"], [data-bloc="circuit"], [data-bloc="route"]');
+        if (!t) {
+            if (info) info.style.display = "none";
+            champs("-numero").forEach(function (i) { i.max = 100; });
+            return;
+        }
+        champs("type_location").forEach(function (s) { s.value = "circuit"; s.dispatchEvent(new Event("change")); });
+        champs("circuit").forEach(function (s) { s.value = t.circuit; s.dispatchEvent(new Event("change")); });
+        if (!init) {
+            champs("date_debut").forEach(function (d) { if (!d.value) d.value = t.date_debut; });
+            champs("date_fin").forEach(function (d) { if (!d.value && t.date_fin) d.value = t.date_fin; });
+        }
+        champs("-numero").forEach(function (i) { i.max = t.nombre_box; i.placeholder = "1 – " + t.nombre_box; });
+        champs("numero_course").forEach(function (s) {
+            Array.from(s.options).forEach(function (o) {
+                const pris = o.value && t.numeros_pris.indexOf(parseInt(o.value, 10)) !== -1 && o.value !== s.dataset.initial;
+                o.disabled = !!pris;
+                o.textContent = o.value ? o.value + (pris ? " ✗" : "") : o.textContent;
+            });
+        });
+        if (info) {
+            info.style.display = "";
+            info.textContent = txtBox + " " + t.nombre_box + (t.numeros_pris.length ? " · " + txtPris + " : " + t.numeros_pris.join(", ") : "");
+        }
+    }
+    champs("numero_course").forEach(function (s) { s.dataset.initial = s.value; });
+    select.addEventListener("change", function () { appliquer(false); });
+    appliquer(true);
+});
+</script>
+{% endblock %}

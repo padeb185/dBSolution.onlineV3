@@ -273,3 +273,69 @@ def paie_native(code=None):
 def nom_pays_tenant():
     """Nom du pays du tenant courant (valeur initiale des champs « pays » des adresses)."""
     return nom_pays(pays_societe())
+
+
+# ======================================================================
+# TRI ALPHABÉTIQUE DES LISTES DE PAYS (listes déroulantes)
+# ======================================================================
+def _cle_tri(libelle, langue=None):
+    """
+    Clé de tri propre à chaque langue de l'application (fr, en, nl, de, it, el, es) :
+      - accents ignorés (é = e, à = a, ï = i…), casse ignorée ;
+      - allemand : ä, ö, ü classés comme a, o, u et ß comme ss (DIN 5007-1) ;
+      - espagnol : ñ est une lettre à part, classée après n (Navarra < Nicaragua < Ñandú < Omán) ;
+      - grec : lettres grecques conservées (ordre α … ω), accents (tonos) ignorés, ς = σ ;
+      - ligatures æ, œ = ae, oe.
+    """
+    import unicodedata
+    from django.utils.translation import get_language
+    langue = (langue or get_language() or "fr")[:2]
+    texte = str(libelle).casefold()
+    if langue == "es":
+        texte = texte.replace("ñ", "n\uffff")          # après toutes les autres lettres « n… »
+    texte = texte.replace("ß", "ss").replace("æ", "ae").replace("œ", "oe").replace("ς", "σ")
+    texte = "".join(c for c in unicodedata.normalize("NFD", texte) if not unicodedata.combining(c))
+    return unicodedata.normalize("NFC", texte)
+
+
+def trier_choix_pays(choix):
+    """
+    Choix (valeur, libellé) triés par libellé, sans tenir compte des accents ni de la casse, dans la langue active
+    (les libellés traduits sont triés au moment de l'affichage). L'option vide reste en tête, « Autre » en fin.
+    """
+    choix = list(choix)
+    vides = [c for c in choix if c[0] in ("", None)]
+    # « Autre » (valeur AUTRE / OTHER…) en dernier, quelle que soit la langue
+    autres = [c for c in choix if c[0] not in ("", None) and str(c[0]).casefold() in ("autre", "autres", "other", "xx")]
+    reste = [c for c in choix if c not in vides and c not in autres]
+    return vides + sorted(reste, key=lambda c: _cle_tri(c[1])) + autres
+
+
+def _est_champ_pays(champ):
+    nom = getattr(champ, "name", "") or ""
+    return bool(getattr(champ, "choices", None)) and (nom == "pays" or nom.endswith("_pays") or nom.startswith("pays_"))
+
+
+def brancher_tri_pays():
+    """
+    Tous les champs « pays » des modèles (plaque, pays de TVA, acheteur, carburant…) : liste déroulante triée par
+    ordre alphabétique. Seul le formulaire est trié (la définition du champ, et donc les migrations, ne change pas).
+    """
+    from django.apps import apps
+    for modele in apps.get_models():
+        for champ in modele._meta.fields:
+            if not _est_champ_pays(champ) or getattr(champ, "_tri_pays", False):
+                continue
+            origine = champ.formfield
+
+            def formfield(*args, _origine=origine, **kwargs):
+                f = _origine(*args, **kwargs)
+                if f is not None and hasattr(f, "choices"):
+                    # Les formulaires sont construits une seule fois (au démarrage) : le tri est refait à chaque
+                    # affichage, dans la langue de l'utilisateur (choix « appelables »).
+                    brut = list(f.choices)
+                    f.choices = lambda _brut=brut: trier_choix_pays(_brut)
+                return f
+
+            champ.formfield = formfield
+            champ._tri_pays = True

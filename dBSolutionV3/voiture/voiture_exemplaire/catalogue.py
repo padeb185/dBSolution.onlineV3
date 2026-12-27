@@ -66,6 +66,7 @@ def configuration(type_composant):
     from ..voiture_freins_av.models import VoitureFreinsAV
     from ..voiture_freins_ar.models import VoitureFreinsAR
     from ..voiture_pneus.models import VoiturePneus
+    from ..voiture_freins_tambours.models import VoitureFreinsTambour
 
     pneus = dict(modele=VoiturePneus, relation=None, libelle=_pneu,
                  niveaux=[("pneus_largeur", _("Largeur")), ("pneus_hauteur", _("Hauteur")),
@@ -92,6 +93,16 @@ def configuration(type_composant):
                          niveaux=[("type_frein", _("Type de frein")), ("taille_disque_ar", _("Diamètre du disque (mm)")),
                                   ("marque_etrier", _("Marque de l'étrier"))],
                          ordre=("designation", "taille_disque_ar")),
+        "tambour_av": dict(modele=VoitureFreinsTambour, relation="freins_tambours", libelle=_frein,
+                           filtre={"essieu": "AV"},
+                           niveaux=[("diametre_tambour", _("Diamètre du tambour (mm)")),
+                                    ("marque_tambour", _("Marque du tambour"))],
+                           ordre=("designation", "diametre_tambour")),
+        "tambour_ar": dict(modele=VoitureFreinsTambour, relation="freins_tambours", libelle=_frein,
+                           filtre={"essieu": "AR"},
+                           niveaux=[("diametre_tambour", _("Diamètre du tambour (mm)")),
+                                    ("marque_tambour", _("Marque du tambour"))],
+                           ordre=("designation", "diametre_tambour")),
         "pneus_avant": pneus,
         "pneus_arriere": pneus,
     }
@@ -104,7 +115,7 @@ def queryset_base(request, exemplaire, type_composant, cfg, tout=False):
         from .views import _pneus_compatibles
         return _pneus_compatibles(request, type_composant.split("_", 1)[1])
     deja = getattr(exemplaire, cfg["relation"]).values_list("pk", flat=True)
-    qs = cfg["modele"].objects.exclude(pk__in=list(deja))
+    qs = cfg["modele"].objects.exclude(pk__in=list(deja)).filter(**cfg.get("filtre", {}))
     if not tout:
         qs, _libelle = filtre_vehicule(exemplaire, type_composant, qs)
     return qs
@@ -117,7 +128,7 @@ def filtre_vehicule(exemplaire, type_composant, qs):
     (du plus précis au plus large). Retourne (queryset, [critères appliqués]).
     """
     modele = exemplaire.voiture_modele
-    if type_composant in ("frein", "frein_ar"):
+    if type_composant in ("frein", "frein_ar", "tambour_av", "tambour_ar"):
         # Freins : systèmes du constructeur du véhicule (fabricants de la fiche ou modèles équipés) ;
         # aucun système pour ce constructeur → tout le catalogue
         from voiture.voiture_freins_av.fabricants import filtrer_par_fabricant

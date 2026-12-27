@@ -247,3 +247,28 @@ class PlaquesUsaTests(_SimpleTestCase):
         self.assertIn("linear-gradient", style_plaque_usa("AZ")["degrade_css"])
         self.assertEqual(style_plaque_usa("DC")["nom"], "Washington, DC")
         self.assertEqual(style_plaque_usa("ID")["haut"], "Scenic Idaho")
+
+    def test_comte_et_slogan(self):
+        """Comté imprimé : le slogan reste, sous le nom de l'État ; code dans un coin (Indiana, Kansas)."""
+        from .plaques_usa import style_plaque_usa
+        ga = style_plaque_usa("GA", "Fulton County")
+        self.assertEqual((ga["bas"], ga["haut"]), ("FULTON COUNTY", "Peach State"))
+        self.assertEqual(style_plaque_usa("IN", "Marion County")["coin"], "49")
+        ks = style_plaque_usa("KS", "Johnson County")
+        self.assertEqual((ks["coin"], ks["coin_position"], ks["bas"]), ("JO", "haut_gauche", "To The Stars"))
+        self.assertEqual(style_plaque_usa("FL", "Miami-Dade County")["bas"], "Sunshine State")  # comté non standard
+
+    def test_codes_comtes_dans_le_numero(self):
+        from .plaques_usa import CODES_COMTES, comtes, comtes_du_numero, controle_numero_comte, nom_court
+        for etat, codes in CODES_COMTES.items():
+            noms = {nom_court(c) for c in comtes(etat)}
+            self.assertTrue(set(codes) <= noms, etat)
+        self.assertEqual(comtes_du_numero("MT", "10-1234A"), ["Carbon County"])
+        self.assertEqual(comtes_du_numero("AL", "1A2345B"), ["Jefferson County"])
+        self.assertEqual(comtes_du_numero("ID", "10B 123U"), ["Butte County"])
+        self.assertEqual(comtes_du_numero("HI", "HKL 482"), ["Hawaii County"])
+        self.assertEqual(comtes_du_numero("MS", "HP 472"), ["Hinds County"])
+        self.assertEqual(comtes_du_numero("WY", "1/0A-123A"), ["Fremont County"])
+        self.assertEqual(controle_numero_comte("MT", "Carbon County", "10-1234A"), "")
+        self.assertTrue(controle_numero_comte("MT", "Carbon County", "1-1234A"))
+        self.assertEqual(controle_numero_comte("NE", "Douglas County", "ABC 123"), "")

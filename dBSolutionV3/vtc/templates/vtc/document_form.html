@@ -21,7 +21,7 @@
         </div>
     </form>
     {% if document %}
-    <form method="post" action="{% url 'vtc:document_supprimer' document.pk %}" class="mt-4" onsubmit="return confirm('{% trans "Supprimer ce document ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="text-red-700 hover:underline text-sm">{% trans "Supprimer ce document" %}</button></form>
+    <form method="post" action="{% url 'vtc:document_supprimer' document.pk %}" class="mt-4" data-confirm="{% trans "Supprimer ce document ?" as t %}{{ t }}" data-confirm-style="rouge">{% csrf_token %}<button class="text-red-700 hover:underline text-sm">{% trans "Supprimer ce document" %}</button></form>
     {% endif %}
 </div>
 <br>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n static widget_tweaks %}
+
+{% block title %}{% trans "Tolérances constructeur" %}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto p-6 bg-white rounded shadow mt-10 mb-16">
+    <h1 class="text-2xl font-bold mb-2">
+        {% if tolerance %}{% blocktrans with t=tolerance %}Tolérances constructeur : {{ t }}{% endblocktrans %}{% else %}{% trans "Ajouter des tolérances constructeur" %}{% endif %}
+    </h1>
+    <p class="text-sm text-gray-600 mb-4">{% trans "Cotes en millimètres, au centième. Code moteur vide : tolérances générales du constructeur, appliquées à tous ses moteurs (le code moteur les complète ou les remplace). Laissez vide une tolérance inconnue." %}</p>
+
+    {% include "partials/messages.html" %}
+    {% if form.non_field_errors %}<div class="mb-4 bg-red-100 text-red-800 border border-red-300 p-3 rounded">{{ form.non_field_errors }}</div>{% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            {% for field in form %}{% if field.name == "motoriste" or field.name == "code_moteur" or field.name == "source" %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">{{ field.label }}{% if field.field.required %} <span class="text-red-600">*</span>{% endif %}</label>
+                {% render_field field class+="input border rounded px-3 py-2 w-full" %}
+                {% if field.help_text %}<p class="text-xs text-gray-500 mt-1">{{ field.help_text }}</p>{% endif %}
+                {% if field.errors %}<p class="text-red-600 text-sm">{{ field.errors|striptags }}</p>{% endif %}
+            </div>
+            {% endif %}{% endfor %}
+        </div>
+
+        {% for titre, champs in form.groupes %}
+        <h2 class="text-lg font-semibold mt-6 mb-3 border-b pb-1">{{ titre }}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {% for field in champs %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="block text-sm font-semibold mb-1">{{ field.label }}</label>
+                {% render_field field class+="border rounded px-3 py-2 w-full text-right font-mono" %}
+                {% if field.errors %}<p class="text-red-600 text-sm">{{ field.errors|striptags }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <div class="mt-6">
+            <label for="{{ form.remarques.id_for_label }}" class="block font-semibold mb-1">{{ form.remarques.label }}</label>
+            {% render_field form.remarques class+="border rounded px-3 py-2 w-full" %}
+        </div>
+
+        <div class="flex gap-3 mt-6">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% if next %}{{ next }}{% else %}{% url 'voiture_moteur:tolerances_liste' %}{% endif %}" class="flex-1 bg-gray-300 text-black px-5 py-3 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

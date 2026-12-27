@@ -89,7 +89,7 @@
     <h2 class="text-lg font-semibold border-b pb-1 mt-8 mb-2">{% trans "Écritures comptables" %}</h2>
     {% include "utilisateurs/paie/_ecritures_conges.html" with lignes=ecritures %}
     <form method="post" action="{% url 'utilisateurs:paiement_conges_supprimer' paiement.pk %}" class="mt-6"
-          onsubmit="return confirm('{% trans "Supprimer ce paiement de congés et ses écritures ?" as t %}{{ t|escapejs }}');">
+          data-confirm="{% trans "Supprimer ce paiement de congés et ses écritures ?" as t %}{{ t }}" data-confirm-style="rouge">
         {% csrf_token %}
         <button type="submit" class="w-full bg-red-600 text-white px-5 py-3 rounded hover:bg-red-700 font-semibold">{% trans "Supprimer" %}</button>
     </form>

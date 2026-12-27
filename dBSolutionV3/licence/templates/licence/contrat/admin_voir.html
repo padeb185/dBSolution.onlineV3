@@ -18,7 +18,7 @@
     <div class="flex flex-wrap gap-3 mb-4 items-end">
         {% if contrat.modifiable %}<a href="{% url 'licence:contrat_admin_modifier' contrat.pk %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold">{% trans "Modifier" %}</a>{% endif %}
         {% if not contrat.en_vigueur_flag %}
-        <form method="post" action="{% url 'licence:contrat_admin_vigueur' contrat.pk %}" onsubmit="return confirm('{% trans "Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter avant leur prochain paiement." as t %}{{ t|escapejs }}');">
+        <form method="post" action="{% url 'licence:contrat_admin_vigueur' contrat.pk %}" data-confirm="{% trans "Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter avant leur prochain paiement." as t %}{{ t }}">
             {% csrf_token %}<button class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Mettre en vigueur" %}</button>
         </form>
         {% endif %}
@@ -32,7 +32,7 @@
             </label>
         </form>
         {% if contrat.modifiable and not contrat.en_vigueur_flag %}
-        <form method="post" action="{% url 'licence:contrat_admin_supprimer' contrat.pk %}" onsubmit="return confirm('{% trans "Supprimer cette version ?" as t %}{{ t|escapejs }}');" class="ml-auto">
+        <form method="post" action="{% url 'licence:contrat_admin_supprimer' contrat.pk %}" data-confirm="{% trans "Supprimer cette version ?" as t %}{{ t }}" data-confirm-style="rouge" class="ml-auto">
             {% csrf_token %}<button class="text-red-700 underline">{% trans "Supprimer" %}</button>
         </form>
         {% endif %}

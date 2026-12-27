@@ -210,6 +210,15 @@ def _cote(verbose_name):
     return models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True, verbose_name=verbose_name)
 
 
+class PreparationMoteur(models.TextChoices):
+    """Usage / préparation du moteur : jeux de fonctionnement propres à chaque usage (jeux souvent plus larges
+    en compétition). Les champs non renseignés pour une préparation reprennent les jeux standard."""
+    STANDARD = "standard", _("Standard (route)")
+    SPORT = "sport", _("Sport")
+    RALLYE = "rallye", _("Rallye")
+    COMPETITION = "competition", _("Compétition (circuit)")
+
+
 class ToleranceMoteur(models.Model):
     """
     Données constructeur de métrologie : tolérances d'un moteur (motoriste + code moteur) ou règles générales
@@ -225,6 +234,10 @@ class ToleranceMoteur(models.Model):
     source = models.CharField(
         _("Source"), max_length=120, blank=True, default="",
         help_text=_("Ex. manuel de réparation, RTA n°…, Elsa, WIS, métrologie du véhicule…"),
+    )
+    preparation = models.CharField(
+        _("Préparation / usage"), max_length=12, choices=PreparationMoteur.choices, default=PreparationMoteur.STANDARD,
+        help_text=_("Jeux du moteur standard, sport, rallye ou compétition. Une valeur vide reprend celle du standard."),
     )
 
     tol_chemise_diametre_min = _cote(_("Chemise : diamètre mini"))
@@ -281,14 +294,17 @@ class ToleranceMoteur(models.Model):
     class Meta:
         verbose_name = _("Tolérances constructeur (métrologie)")
         verbose_name_plural = _("Tolérances constructeur (métrologie)")
-        ordering = ["motoriste", "code_moteur"]
+        ordering = ["motoriste", "code_moteur", "preparation"]
         constraints = [
-            models.UniqueConstraint(fields=["motoriste", "code_moteur"], name="tolerance_moteur_unique"),
+            models.UniqueConstraint(fields=["motoriste", "code_moteur", "preparation"], name="tolerance_moteur_unique"),
         ]
 
     def __str__(self):
-        return f"{self.motoriste} {self.code_moteur}".strip() if self.code_moteur else \
+        nom = f"{self.motoriste} {self.code_moteur}".strip() if self.code_moteur else \
             f"{self.motoriste} – " + str(_("tous moteurs"))
+        if self.preparation and self.preparation != PreparationMoteur.STANDARD:
+            nom += f" ({self.get_preparation_display()})"
+        return nom
 
     @property
     def est_generale(self):

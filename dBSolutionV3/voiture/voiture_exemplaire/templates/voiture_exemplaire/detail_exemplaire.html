@@ -204,12 +204,10 @@
                         <span class="text-green-800">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_av|default:"?" }} mm</span>
                         <span class="text-red-800">{% trans "Min" %} {{ frein.epaisseur_min_disque_av|default:"?" }} mm</span>
                     </div>
-                    <a href="{% url 'voiture_exemplaire:lier_frein' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Modifier" %}
-                    </a>
+                    {% include "voiture_exemplaire/_actions_composant.html" with type="frein_av" obj=frein %}
                 </li>
                 {% empty %}
+                {% if not a_tambours_av %}
                 <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
                     <div>
                         <span class="font-semibold">{% trans "Avant :" %}</span>
@@ -220,6 +218,7 @@
                         {% trans "Modifier" %}
                     </a>
                 </li>
+                {% endif %}
                 {% endfor %}
 
                 <!-- FREINS ARRIÈRE -->
@@ -233,13 +232,10 @@
                         <span class="text-red-800">{% trans "Min" %} {{ frein.epaisseur_min_disque_ar|default:"?" }} mm</span>
                         {% if frein.fabricant %}<span class="text-gray-500">({{ frein.fabricant }})</span>{% endif %}
                     </div>
-                    <a href="{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Modifier" %}
-                    </a>
+                    {% include "voiture_exemplaire/_actions_composant.html" with type="frein_ar" obj=frein %}
                 </li>
                 {% empty %}
-                {% if not exemplaire.freins_tambours.exists %}
+                {% if not a_tambours_ar %}
                 <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
                     <div>
                         <span class="font-semibold">{% trans "Arrière :" %}</span>
@@ -263,10 +259,7 @@
                         <span>Ø {{ t.diametre_tambour|default:"?" }} mm{% if t.percage %} – {{ t.percage }}{% if t.alesage %} Ø{{ t.alesage }}{% endif %}{% endif %}</span>
                         <span class="text-red-800">{% trans "max" %} Ø {{ t.diametre_max_tambour|default:"?" }} mm</span>
                     </div>
-                    <a href="{% url 'voiture_freins_tambours:tambour_detail' tambour_id=t.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Info" %}
-                    </a>
+                    {% include "voiture_exemplaire/_actions_composant.html" with type="tambour" obj=t %}
                 </li>
                 {% endfor %}
 

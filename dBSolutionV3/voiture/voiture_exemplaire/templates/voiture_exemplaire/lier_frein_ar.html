@@ -33,13 +33,29 @@
         <p class="text-gray-500 text-sm mb-4">{% trans "Le modèle du véhicule est ajouté aux modèles équipés du système choisi." %}</p>
         <button
             type="submit"
-            class="w-full mt-4 px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-500 transition">
+            class="w-full mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-500 transition">
             {% trans "Lier les freins arrière" %}
         </button>
     </form>
 
+    <!-- Freins à tambours de cet essieu (formulaire séparé : disques OU tambours) -->
+    <h2 class="text-lg font-semibold mt-10 mb-3 flex items-center gap-2">
+        <img src="{% static 'icons/tambour-de-frein.png' %}" alt="" style="width:32px; height:32px;">
+        {% trans "Ou des freins à tambours arrière" %}
+    </h2>
+    <form method="post">
+        {% csrf_token %}
+        {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="tambour_id" type=type_tambour compatibles=tambours_compatibles titre_compatibles=_("Équipent ce modèle") %}
+        <button type="submit" class="w-full mt-4 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-500">
+            {% trans "Lier les tambours arrière" %}
+        </button>
+    </form>
+    <a href="{% url 'voiture_freins_tambours:ajouter_tambour' %}" class="block text-center mt-3 text-blue-700 hover:underline">
+        {% trans "Créer des freins à tambours (avant, arrière ou les deux)" %}
+    </a>
+
     <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}"
-       class="block text-center mt-4 text-blue-700 hover:underline">
+       class="block w-full text-center mt-4 px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
         {% trans "Retour au véhicule" %}
     </a>
 

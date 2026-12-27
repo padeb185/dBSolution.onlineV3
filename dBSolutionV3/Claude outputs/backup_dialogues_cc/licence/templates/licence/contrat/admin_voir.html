@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Contrat de fourniture et CGV" %}{% endblock %}
+{% block content %}
+{% include "licence/contrat/_style_contrat.html" %}
+<br>
+<div class="p-6 max-w-5xl mx-auto">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+        <h1 class="text-2xl font-bold">v{{ contrat.version }} – {% if contrat.en_vigueur_flag %}<span class="text-green-700">{% trans "En vigueur" %}</span>{% elif contrat.modifiable %}{% trans "Brouillon" %}{% else %}{% trans "Archivée" %}{% endif %}</h1>
+        <a href="{% url 'licence:contrat_admin' %}" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400 font-semibold">← {% trans "Toutes les versions" %}</a>
+    </div>
+    {% include "partials/messages.html" %}
+
+    {% if manquants %}
+    <div class="bg-orange-50 border border-orange-300 rounded p-3 text-sm mb-4">⚠ {% trans "À compléter avant la mise en vigueur" %} : {% for m in manquants %}{% trans m %}{% if not forloop.last %}, {% endif %}{% endfor %}.</div>
+    {% endif %}
+
+    <div class="flex flex-wrap gap-3 mb-4 items-end">
+        {% if contrat.modifiable %}<a href="{% url 'licence:contrat_admin_modifier' contrat.pk %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-500 font-semibold">{% trans "Modifier" %}</a>{% endif %}
+        {% if not contrat.en_vigueur_flag %}
+        <form method="post" action="{% url 'licence:contrat_admin_vigueur' contrat.pk %}" onsubmit="return confirm('{% trans "Mettre cette version en vigueur ? Toutes les sociétés devront l’accepter avant leur prochain paiement." as t %}{{ t|escapejs }}');">
+            {% csrf_token %}<button class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Mettre en vigueur" %}</button>
+        </form>
+        {% endif %}
+        <a href="{% url 'licence:contrat_admin_pdf' contrat.pk %}{% if societe %}?societe={{ societe.pk }}{% endif %}" target="_blank" class="bg-purple-700 text-white px-4 py-2 rounded hover:bg-purple-500 font-semibold">PDF</a>
+        <form method="get" class="flex gap-2 items-end">
+            <label class="text-sm">{% trans "Aperçu pour la société" %}
+                <select name="societe" class="block border rounded px-2 py-2" onchange="this.form.submit()">
+                    <option value="">— {% trans "modèle (sans client)" %} —</option>
+                    {% for s in societes %}<option value="{{ s.pk }}" {% if societe and s.pk == societe.pk %}selected{% endif %}>{{ s.nom }}</option>{% endfor %}
+                </select>
+            </label>
+        </form>
+        {% if contrat.modifiable and not contrat.en_vigueur_flag %}
+        <form method="post" action="{% url 'licence:contrat_admin_supprimer' contrat.pk %}" onsubmit="return confirm('{% trans "Supprimer cette version ?" as t %}{{ t|escapejs }}');" class="ml-auto">
+            {% csrf_token %}<button class="text-red-700 underline">{% trans "Supprimer" %}</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <article class="bg-white shadow rounded-lg p-8 texte-contrat">{{ corps }}</article>
+
+    {% if acceptations %}
+    <div class="bg-white shadow rounded-lg p-4 mt-6 overflow-x-auto">
+        <h2 class="font-semibold mb-2">{% trans "Acceptations de cette version" %}</h2>
+        <table class="min-w-full text-sm border">
+            {% for a in acceptations %}
+            <tr><td class="border px-2 py-1">{{ a.societe.nom }}</td><td class="border px-2 py-1">{{ a.date|date:"d/m/Y H:i" }}</td><td class="border px-2 py-1">{{ a.utilisateur_nom }}</td><td class="border px-2 py-1">{{ a.adresse_ip|default:"—" }}</td>
+                <td class="border px-2 py-1 font-mono text-xs">{{ a.empreinte|truncatechars:17 }}</td>
+                <td class="border px-2 py-1"><a href="{% url 'licence:contrat_admin_acceptation_pdf' a.pk %}" target="_blank" class="text-purple-700 underline">PDF</a></td></tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

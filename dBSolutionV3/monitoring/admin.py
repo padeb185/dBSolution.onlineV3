@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.db import connection
 
-from .models import MesureServeur, TraficTenant
+from .models import AlerteReferentiel, MesureServeur, TraficTenant
 
 
 class _PublicSeulement(admin.ModelAdmin):
@@ -26,3 +26,18 @@ class TraficTenantAdmin(_PublicSeulement):
 class MesureServeurAdmin(_PublicSeulement):
     list_display = ("horodatage", "cpu", "ram_pourcent", "disque_pourcent", "charge_1", "en_ligne", "sessions")
     date_hierarchy = "horodatage"
+
+
+@admin.register(AlerteReferentiel)
+class AlerteReferentielAdmin(_PublicSeulement):
+    list_display = ("cree_le", "tenant_nom", "schema_name", "type", "action", "objet", "auteur_email", "lu")
+    list_filter = ("type", "lu", "schema_name")
+    search_fields = ("objet", "auteur_email", "tenant_nom")
+    date_hierarchy = "cree_le"
+
+    def has_module_permission(self, request):
+        from .alertes_referentiel import est_admin_plateforme
+        return connection.schema_name == "public" and est_admin_plateforme(request.user)
+
+    def has_view_permission(self, request, obj=None):
+        return self.has_module_permission(request)

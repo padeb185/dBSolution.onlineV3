@@ -33,6 +33,11 @@ ANTHROPIC_MODELE_TICKETS = env("ANTHROPIC_MODELE_TICKETS", default="claude-haiku
 # en cas d'erreur. Activé uniquement si le fichier .env de la machine contient DEBUG=True.
 DEBUG = env.bool("DEBUG", default=False)
 
+# Administrateurs de la plateforme (e-mails) : seuls à voir les alertes du référentiel (monitoring/alertes/).
+# Les administrateurs des tenants ont aussi is_staff + is_superuser : ces deux drapeaux ne suffisent pas.
+# Dans le .env : ADMINS_PLATEFORME=adresse1@exemple.com,adresse2@exemple.com
+ADMINS_PLATEFORME = [e.strip().lower() for e in env.list("ADMINS_PLATEFORME", default=["pierreandre.campus@gmail.com", "pierreandre.dbsolution@gmail.com"]) if e.strip()]
+
 
 ALLOWED_HOSTS = [
     "carscosts.com",
@@ -501,6 +506,8 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     # Utilisateur courant (émetteur des notifications internes)
     "notifications.middleware.UtilisateurCourantMiddleware",
+    # Journal automatique : toute action réussie (POST…) écrite dans les dernières activités (UserLog)
+    "utilisateurs.journal_auto.JournalActionsMiddleware",
     # Mode multi-mécaniciens : lignes « multi_mec-* » des formulaires d'intervention (maindoeuvre/multi.py)
     "maindoeuvre.multi.MultiMecaniciensMiddleware",
 

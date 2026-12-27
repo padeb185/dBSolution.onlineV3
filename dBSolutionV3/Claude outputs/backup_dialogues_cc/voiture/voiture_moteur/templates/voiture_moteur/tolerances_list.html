@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Tolérances constructeur (métrologie)" %}{% endblock %}
+
+{% block content %}
+<br>
+<h1 class="text-2xl font-bold mb-2 flex items-center">
+    <img src="{% static 'icons/engine.png' %}" alt="" style="width:60px; height:60px; margin-right:10px;">
+    {% trans "Tolérances constructeur (métrologie)" %}
+</h1>
+<p class="text-sm text-gray-600 mb-4">{% trans "Données des manuels constructeur, par constructeur (code moteur vide : règles générales) et par moteur. Elles sont reprises automatiquement à la création d'une métrologie moteur ; les valeurs du code moteur priment sur celles du constructeur." %}</p>
+
+{% include "partials/messages.html" %}
+
+<div class="flex flex-wrap gap-3 mb-4">
+    <a href="{% url 'voiture_moteur:tolerance_ajouter' %}" class="bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-400 font-semibold">{% trans "Ajouter des tolérances" %}</a>
+    <a href="{% url 'voiture_moteur:list' %}" class="bg-gray-300 text-black px-5 py-3 rounded hover:bg-gray-400 font-semibold">{% trans "Liste des moteurs" %}</a>
+    <form method="get" class="flex gap-2 items-center ml-auto">
+        <select name="motoriste" class="border rounded px-3 py-2" onchange="this.form.submit()">
+            <option value="">{% trans "Tous les constructeurs" %}</option>
+            {% for m in motoristes %}<option value="{{ m }}" {% if m == motoriste %}selected{% endif %}>{{ m }}</option>{% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="bg-white shadow-md rounded-lg overflow-x-auto">
+<table class="min-w-full table-auto border-collapse border border-gray-200">
+    <thead><tr class="bg-gray-100">
+        <th class="border px-4 py-2 text-left">{% trans "Constructeur" %}</th>
+        <th class="border px-4 py-2 text-left">{% trans "Code moteur" %}</th>
+        <th class="border px-4 py-2 text-left">{% trans "Source" %}</th>
+        <th class="border px-4 py-2 text-right">{% trans "Tolérances renseignées" %}</th>
+        <th class="border px-4 py-2 text-left">{% trans "Mis à jour le" %}</th>
+        <th class="border px-4 py-2"></th>
+    </tr></thead>
+    <tbody>
+    {% for t in tolerances %}
+        <tr>
+            <td class="border px-4 py-2">{{ t.motoriste }}</td>
+            <td class="border px-4 py-2">{% if t.est_generale %}<span class="text-gray-500 italic">{% trans "Tous moteurs (général)" %}</span>{% else %}<span class="font-mono">{{ t.code_moteur }}</span>{% endif %}</td>
+            <td class="border px-4 py-2">{{ t.source|default:"—" }}</td>
+            <td class="border px-4 py-2 text-right">{{ t.nombre_renseignees }}</td>
+            <td class="border px-4 py-2 whitespace-nowrap">{{ t.updated_at|date:"d/m/Y" }}</td>
+            <td class="border px-4 py-2 whitespace-nowrap text-center">
+                <a href="{% url 'voiture_moteur:tolerance_modifier' t.pk %}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Modifier" %}</a>
+                {% if peut_supprimer %}
+                <form method="post" action="{% url 'voiture_moteur:tolerance_supprimer' t.pk %}" class="inline"
+                      onsubmit="return confirm('{% trans "Supprimer ces tolérances constructeur ?" as t_conf %}{{ t_conf|escapejs }}');">
+                    {% csrf_token %}
+                    <button type="submit" class="px-3 py-1 rounded text-white" style="background-color:#b91c1c">{% trans "Supprimer" %}</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6" class="border px-4 py-3 text-gray-500">{% trans "Aucune tolérance constructeur. Saisissez-les depuis une fiche moteur, ajoutez-les ici, ou cochez « Enregistrer comme tolérances constructeur » dans une métrologie moteur." %}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

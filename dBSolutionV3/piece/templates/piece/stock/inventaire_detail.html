@@ -36,7 +36,7 @@
         <input type="text" id="scan" class="border rounded px-3 py-2 font-mono flex-1 min-w-[220px]" placeholder="{% trans 'Scanner un EAN / OEM : +1 sur la ligne' %}">
         <button name="action" value="enregistrer" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Enregistrer le comptage" %}</button>
         <button name="action" value="cloturer" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold"
-                onclick="return confirm('{% trans "Clôturer l'inventaire et régulariser le stock ?" %}')">{% trans "Clôturer et régulariser" %}</button>
+                data-confirm="{% trans "Clôturer l'inventaire et régulariser le stock ?" %}">{% trans "Clôturer et régulariser" %}</button>
     </div>
     {% endif %}
     <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">

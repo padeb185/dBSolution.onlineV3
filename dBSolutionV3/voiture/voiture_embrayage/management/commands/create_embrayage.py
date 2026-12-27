@@ -12,6 +12,9 @@ Exemples :
     python manage.py create_embrayage --tenant carscosts --dry-run
     python manage.py create_embrayage --tenant campus --constructeur Porsche
 
+Doublons : avant la mise à jour, les embrayages du référentiel de même constructeur et même nom de type (casse
+et espaces ignorés) sont fusionnés ; le plus ancien est gardé et reprend tous les liens (voiture/doublons.py).
+
 Ensuite : python manage.py populate_voitures --all  (pour créer les liens modèle → embrayage)
 """
 from django.core.management.base import BaseCommand, CommandError
@@ -89,11 +92,15 @@ class Command(BaseCommand):
         total = sum(len(L) for L in donnees.values())
 
         for tenant in tenants:
-            st = {"crees": 0, "maj": 0, "liens": 0, "boites_absentes": set()}
+            st = {"crees": 0, "maj": 0, "liens": 0, "boites_absentes": set(), "doublons": 0}
             with tenant_context(tenant):
                 barre = Progression(total, f"[{tenant.schema_name}] embrayages")
                 try:
                     with transaction.atomic():
+                        from voiture.doublons import normaliser, supprimer_doublons
+                        st["doublons"] = supprimer_doublons(
+                            VoitureEmbrayage.objects.filter(voitures_exemplaires__isnull=True).distinct(),
+                            lambda e: normaliser(e.constructeur, e.nom_du_type))
                         self._peupler(tenant, donnees, st, barre)
                         barre.terminer()
                         if opts["dry_run"]:
@@ -101,7 +108,7 @@ class Command(BaseCommand):
                 except _DryRun:
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
-                f"[{tenant.schema_name}] embrayages +{st['crees']} | maj {st['maj']} | liens boîtes +{st['liens']} −{st.get('liens_retires', 0)}"
+                f"[{tenant.schema_name}] embrayages +{st['crees']} | maj {st['maj']} | liens boîtes +{st['liens']} −{st.get('liens_retires', 0)} | doublons supprimés {st['doublons']}"
             ))
             if st["boites_absentes"]:
                 absentes = sorted(st["boites_absentes"])

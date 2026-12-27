@@ -34,7 +34,7 @@
             {% with id_modele=b.prefixe|add:"-modele" %}{{ b.modele|json_script:id_modele }}{% endwith %}
             {% trans "Remplacer le texte par le modèle standard ?" as question_modele %}
             <button type="button" style="margin-top:0.5rem;padding:0.4rem 0.9rem;border-radius:0.375rem;background:#e5e7eb;font-weight:600;"
-                    onclick="if (confirm('{{ question_modele|escapejs }}')) { document.getElementById('{{ b.prefixe }}-texte').value = JSON.parse(document.getElementById('{{ b.prefixe }}-modele').textContent); }">
+                    onclick="window.ccConfirmer('{{ question_modele|escapejs }}', function () { document.getElementById('{{ b.prefixe }}-texte').value = JSON.parse(document.getElementById('{{ b.prefixe }}-modele').textContent); }, {style: 'rouge'})">
                 ↺ {% trans "Rétablir le modèle standard" %}
             </button>
             {% endif %}

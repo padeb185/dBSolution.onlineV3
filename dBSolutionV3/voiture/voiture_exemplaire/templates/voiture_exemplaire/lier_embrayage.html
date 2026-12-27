@@ -51,14 +51,14 @@
         {% include "voiture_exemplaire/partials/_choix_catalogue.html" with champ="embrayage_id" type="embrayage" titre_compatibles=titre_compatibles %}
         <button
             type="submit"
-            class="w-full mt-[50px] px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
+            class="w-full mt-[50px] px-4 py-2 bg-green-600 text-white rounded hover:bg-green-500">
             {% trans "Lier un embrayage" %}
         </button>
 
     </form>
 
     <a href="{% url 'voiture_exemplaire:voiture_exemplaire_detail' exemplaire_id=exemplaire.id %}"
-       class="block text-center mt-4 text-blue-700 hover:underline">
+       class="block w-full text-center mt-4 px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
         {% trans "Retour au véhicule" %}
     </a>
 

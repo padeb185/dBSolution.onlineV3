@@ -13,6 +13,9 @@ Exemples :
     python manage.py create_boite_vitesse --tenant campus --fabricant ZF
     python manage.py create_boite_vitesse --all --sans-auto      (catalogue saisi uniquement)
 
+Doublons : avant la mise à jour, les boîtes du référentiel de même fabricant et même nom de type (casse et
+espaces ignorés) sont fusionnées ; la plus ancienne est gardée et reprend tous les liens (voiture/doublons.py).
+
 Ensuite : python manage.py populate_voitures --all  (pour créer les liens modèle → boîte)
 """
 from django.core.management.base import BaseCommand, CommandError
@@ -65,11 +68,15 @@ class Command(BaseCommand):
         total = sum(len(L) for L in donnees.values())
 
         for tenant in tenants:
-            st = {"crees": 0, "maj": 0}
+            st = {"crees": 0, "maj": 0, "doublons": 0}
             with tenant_context(tenant):
                 barre = Progression(total, f"[{tenant.schema_name}] boîtes")
                 try:
                     with transaction.atomic():
+                        from voiture.doublons import normaliser, supprimer_doublons
+                        st["doublons"] = supprimer_doublons(
+                            VoitureBoite.objects.filter(voitures_exemplaires__isnull=True).distinct(),
+                            lambda b: normaliser(b.fabricant, b.nom_du_type))
                         self._peupler(donnees, st, barre)
                         barre.terminer()
                         if opts["dry_run"]:
@@ -77,7 +84,7 @@ class Command(BaseCommand):
                 except _DryRun:
                     self.stdout.write(self.style.WARNING("Simulation : aucune modification enregistrée."))
             self.stdout.write(self.style.SUCCESS(
-                f"[{tenant.schema_name}] boîtes de vitesses +{st['crees']} | maj {st['maj']}"
+                f"[{tenant.schema_name}] boîtes de vitesses +{st['crees']} | maj {st['maj']} | doublons supprimés {st['doublons']}"
             ))
 
     def _peupler(self, donnees, st, barre=None):

@@ -25,12 +25,64 @@ def tolerances_liste(request):
     motoriste = (request.GET.get("motoriste") or "").strip()
     if motoriste:
         qs = qs.filter(motoriste__iexact=motoriste)
+    preparation = request.GET.get("preparation") or ""
+    if preparation:
+        qs = qs.filter(preparation=preparation)
+    from .models import PreparationMoteur
     return render(request, "voiture_moteur/tolerances_list.html", {
+        **_moteurs_en_base(request),
         "tolerances": qs,
+        "preparations": PreparationMoteur.choices, "preparation": preparation,
         "motoristes": ToleranceMoteur.objects.order_by("motoriste").values_list("motoriste", flat=True).distinct(),
         "motoriste": motoriste,
         "peut_supprimer": _peut_supprimer(request.user),
     })
+
+
+def _moteurs_en_base(request):
+    """
+    Moteurs du référentiel (MoteurVoiture) filtrés en cascade : constructeur → cylindrée → nombre de cylindres →
+    puissance ; pour chacun, les tolérances déjà saisies (code moteur, règles générales du constructeur, préparations).
+    """
+    from .tolerances import normaliser_code, normaliser_motoriste
+    g = request.GET
+    f = {"m_motoriste": (g.get("m_motoriste") or "").strip(), "m_cylindree": g.get("m_cylindree") or "",
+         "m_cylindres": g.get("m_cylindres") or "", "m_puissance": g.get("m_puissance") or ""}
+    base = MoteurVoiture.objects.all()
+    options = {"motoristes_base": sorted({m for m in base.values_list("motoriste", flat=True) if m}, key=str.casefold)}
+    qs = base
+    if f["m_motoriste"]:
+        qs = qs.filter(motoriste__iexact=f["m_motoriste"])
+    options["cylindrees"] = sorted({c for c in qs.values_list("cylindree_l", flat=True) if c})
+    try:
+        if f["m_cylindree"]:
+            qs = qs.filter(cylindree_l=float(f["m_cylindree"]))
+        options["nb_cylindres"] = sorted({n for n in qs.values_list("nombre_cylindres", flat=True) if n})
+        if f["m_cylindres"]:
+            qs = qs.filter(nombre_cylindres=int(f["m_cylindres"]))
+        options["puissances"] = sorted({p for p in qs.values_list("puissance_ch", flat=True) if p})
+        if f["m_puissance"]:
+            qs = qs.filter(puissance_ch=int(f["m_puissance"]))
+    except ValueError:
+        qs = qs.none()
+    filtre_actif = any(f.values())
+    moteurs = []
+    total = 0
+    if filtre_actif:
+        total = qs.count()
+        # Tolérances existantes : {(constructeur, code normalisé): [préparations]}
+        refs = {}
+        for t in ToleranceMoteur.objects.only("motoriste", "code_moteur", "preparation"):
+            refs.setdefault((normaliser_motoriste(t.motoriste), normaliser_code(t.code_moteur)), []).append(t)
+        for m in qs.order_by("motoriste", "cylindree_l", "nombre_cylindres", "puissance_ch", "code_moteur")[:200]:
+            cle_m = normaliser_motoriste(m.motoriste)
+            propres = refs.get((cle_m, normaliser_code(m.code_moteur)), [])
+            m.tol_preparations = sorted({t.get_preparation_display() for t in propres}, key=str)
+            m.tol_standard = any(t.preparation == "standard" for t in propres)
+            m.tol_generale = bool(refs.get((cle_m, "")))
+            moteurs.append(m)
+    return {"filtres_moteurs": f, "options_moteurs": options, "moteurs_base": moteurs,
+            "moteurs_total": total, "moteurs_filtre_actif": filtre_actif}
 
 
 def _retour(request, tolerance=None):
@@ -55,7 +107,8 @@ def tolerance_modifier(request, pk=None):
     else:
         initial = {}
         if not tolerance:
-            initial = {"motoriste": request.GET.get("motoriste", ""), "code_moteur": request.GET.get("code_moteur", "")}
+            initial = {"motoriste": request.GET.get("motoriste", ""), "code_moteur": request.GET.get("code_moteur", ""),
+                       "preparation": request.GET.get("preparation", "standard")}
         form = ToleranceMoteurForm(instance=tolerance, initial=initial)
     return render(request, "voiture_moteur/tolerance_form.html", {
         "form": form, "tolerance": tolerance, "next": request.GET.get("next", ""),

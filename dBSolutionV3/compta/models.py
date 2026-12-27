@@ -822,6 +822,10 @@ class Immobilisation(models.Model):
                                         related_name="immobilisations", verbose_name=_("Payée depuis le compte"))
     date_paiement = models.DateField(_("Date de paiement"), null=True, blank=True)
 
+    reprise = models.BooleanField(
+        _("Bien repris (déjà en possession)"), default=False,
+        help_text=_("Acheté et payé avant l'utilisation de CarsCosts : pas d'écriture d'achat ni de paiement, "
+                    "seuls les amortissements restants et la cession sont comptabilisés."))
     date_cession = models.DateField(_("Date de cession / mise hors service"), null=True, blank=True)
     prix_cession = models.DecimalField(_("Prix de cession HTVA"), max_digits=12, decimal_places=2, null=True, blank=True)
     remarques = models.TextField(_("Remarques"), blank=True)
@@ -968,12 +972,14 @@ class Immobilisation(models.Model):
                           "libelle": libelle, "debit": Decimal(debit).quantize(R2), "credit": Decimal(credit).quantize(R2),
                           "source": "immobilisation", "objet": self})
 
-        # Acquisition (journal d'achats) – la TVA non déductible est comprise dans les frais accessoires
-        ligne("ACH", self.date_acquisition, self.compte_actif, debit=self.valeur_comptable_brute)
-        ligne("ACH", self.date_acquisition, COMPTE_TVA_DEDUCTIBLE, debit=self.tva_recuperable, intitule=_("TVA à récupérer"))
-        ligne("ACH", self.date_acquisition, COMPTE_FOURNISSEURS,
-              credit=self.valeur_comptable_brute + self.tva_recuperable, intitule=_("Fournisseurs"))
-        if self.date_paiement:
+        # Acquisition (journal d'achats) – la TVA non déductible est comprise dans les frais accessoires.
+        # Bien repris : l'achat et son paiement sont antérieurs (bilan d'ouverture), aucune écriture.
+        if not self.reprise:
+            ligne("ACH", self.date_acquisition, self.compte_actif, debit=self.valeur_comptable_brute)
+            ligne("ACH", self.date_acquisition, COMPTE_TVA_DEDUCTIBLE, debit=self.tva_recuperable, intitule=_("TVA à récupérer"))
+            ligne("ACH", self.date_acquisition, COMPTE_FOURNISSEURS,
+                  credit=self.valeur_comptable_brute + self.tva_recuperable, intitule=_("Fournisseurs"))
+        if self.date_paiement and not self.reprise:
             banque = self.compte_paiement.compte_pcmn if self.compte_paiement else COMPTE_BANQUE_DEFAUT
             ligne("BQ", self.date_paiement, COMPTE_FOURNISSEURS, debit=self.valeur_comptable_brute + self.tva_recuperable,
                   intitule=_("Fournisseurs"))

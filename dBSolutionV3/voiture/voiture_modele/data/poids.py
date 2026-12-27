@@ -1259,6 +1259,11 @@ SOURCES = {
     "toyota_ch_rav4_2026_05": ("Toyota Suisse, liste de prix RAV4, valable dès le 01.05.2026, lue le 26/12/2026 ; Leergewicht « abhängig von der Ausstattung », conducteur non précisé, valeur mini saisie : 2,5 Hybrid traction 185 PS 1'709–1'728 ; Hybrid AWD 194 PS 1'775–1'802 ; Plug-in Hybrid traction 200 kW / 272 PS 1'976–1'995 ; Plug-in Hybrid AWD 309 PS 2'035–2'080 ; A SIGNALER : la liste du 02.03.2026 (toyota_ch_rav4_phev) imprimait 1'976 – 1'955 pour le Plug-in AWD ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://de.toyota.ch/content/dam/toyota/nmsc/switzerland/pdf_preislisten/PL_RAV4_HEV_PHEV_de_05.pdf"),
     "mazda_de_mx30_2023": ("Mazda Motors (Deutschland) GmbH, Preisliste Mazda MX-30, Stand 1. Februar 2023 (hébergée par Mazda sur media-assets.mazda.eu), lue le 26/12/2026 ; « Leergewicht einschl. Fahrer (kg) » = en ordre de marche, réservoirs à 90 %, 75 kg conducteur inclus : e-Skyactiv EV 107 kW (145 PS) 1.720 – 1.750 ; e-Skyactiv R-EV 125 kW (170 PS) 1.853 – 1.881 ; boîte 1 rapport, traction ; valeur mini saisie ; attribution par ordre des colonnes (pas d en-tête propre au bloc poids) ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://media-assets.mazda.eu/raw/upload/mazdade/globalassets/pdfs/brochure/mx-30/mazda-mx-30-preisliste-14feb2023.pdf"),
     "seat_ct_tarraco_2022": ("SEAT S.A., Características técnicas SEAT Tarraco (SEAT Media Center, actualité du 13/07/2022), lue le 26/12/2026 ; « Peso en orden de marcha (kg) » sans mention du conducteur : 1.4 e-Hybrid 245 CV (180 kW) DSG-6, traction, 5 places, 1.868 (seule version de ce bloc, attribution sûre) ; les colonnes essence et diesel (2.0 TSI 245 4Drive 1.769, 2.0 TDI 200 4Drive 1.780 en 5 places) ne sont pas saisies, tableau aplati sans étiquette par colonne ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.seat-cupra-mediacenter.es/content/dam/seat-media-center/allnews/news/2022/07/2022-07-13/CT%20SEAT%20Tarraco.pdf"),
+    "cupra_ct_leon5p_kl1": ("SEAT S.A., Especificaciones técnicas CUPRA León 5 puertas (SEAT Media Center), sans date imprimée, contenu de la phase 2020-2024 (1.4 e-HYBRID, 2.0 TSI 190) ; PDF non téléchargeable le 27/12/2026 (erreur du site), lu dans l extrait de recherche qui donne en-têtes et valeurs dans le même bloc ; « Peso en orden de marcha (Kg) » sans mention du conducteur : 1.5 eTSI 150 CV DSG-7 (seule boîte) 1.395 ; 2.0 TSI 190 CV DSG-7 1.469 ; 2.0 TSI 245 CV DSG-7 1.490 ; 2.0 TSI 300 CV DSG-7 1.500 ; 1.4 e-HYBRID 204 CV DSG-6 1638 ; 1.4 e-HYBRID 245 CV DSG-6 1660 ; attribution par ordre des colonnes ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.seat-mediacenter.es/content/dam/seat-media-center/models-all-brands/cupra-models/cupra-leon/technical-data/CT%20CUPRA%20Le%C3%B3n%205puertas.pdf"),
+    "cupra_at_formentor_2023": ("CUPRA Österreich (Porsche Austria), Produktinfo CUPRA Formentor, Stand 10/2023 (hébergée sur cupraofficial.at), lue le 27/12/2026 ; « Eigengewicht betriebsbereit inkl. Fahrer (kg) » : 1.5 TSI 150 PS 6-Gang 1.422 ; 1.5 TSI 150 DSG-7 1.458 ; 2.0 TSI 190 PS DSG-7 4Drive 1.587 ; VZ 2.0 TSI 245 PS DSG-7 1.545 ; VZ 2.0 TSI 310 PS DSG-7 4Drive 1.626 ; 1.4 e-HYBRID 204 PS DSG 1.680 ; VZ 1.4 e-HYBRID 245 PS DSG 1.701 ; 2.0 TDI 150 PS 6-Gang 1.513 ; 2.0 TDI 150 DSG-7 4Drive 1.627 ; valeurs identiques dans la Preisliste CUPRA Formentor Deutschland Stand 27. Februar 2024 (seat.de, Fahrer 75 kg, Tank 90 %) ; DSG seule boîte pour 190, 245, 310 et e-HYBRID ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.cupraofficial.at/media/Kwc_Basic_DownloadTag_Component/2352-28029-features-19007-button-linkTag-child/default/4d4d69d4/1648024760/produktinfo-cupra-formentor-1121-dms-web.pdf"),
+    "nissan_de_qashqai_2024": ("Nissan Center Europe (Deutschland), Broschüre Qashqai, Vermerk MY24 Qashqai brochure 11/2024 (nissan.de), lue le 27/12/2026 ; « Leergewicht min./max. in fahrbereitem Zustand inkl. Fahrer (kg) » : e-POWER 140 kW (190 PS) 1.665–1.777 (seule colonne attribuable avec certitude, par la consommation et le CO2) ; valeur mini saisie ; colonnes Mild-Hybrid non attribuables, non saisies ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Qashqai/qashqai-broschuere.pdf"),
+    "fiat_ts_500x_2022": ("Stellantis Media, technical sheet Fiat 500X (fichier 220218, février 2022), lue le 27/12/2026 ; « Kerb weight (kg) WITHOUT driver (75 kg) - STANDARD A » : 1.5 Hybrid 48 Volt T4 130 CV DCT 7 rapports (seule boîte) 1405 ; 1.0 Firefly T3 120 CV boîte manuelle 6 1290 ; 1.3 MultiJet II 95 CV 1355 ; 1.6 MultiJet II 130 CV 1320 (non saisi : plus léger que le 1.3 de 95 CV, incohérent) ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.media.stellantis.com/uploads/em/attachment/8497/220218_500x_technicalsheet-620f5c68ce45f.pdf"),
+    "alfa_ts_stelvio_2017": ("Alfa Romeo (Stellantis Media), Stelvio Technical Datasheets, fichier 170222 (22 février 2017), lu le 27/12/2026 ; « Kerb weight (kg) » et « Mass in running order » identiques, base non définie : 2.0 280 CV AT8 AWD 1.660 ; 2.2 210 CV AT8 AWD 1.659 ; deux colonnes seulement, essence puis diesel, puissances concordantes ; ces deux moteurs n existent qu en transmission intégrale Q4 et boîte automatique 8 (noté) ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.media.stellantis.com/uploads/nl/NL/SYSTEM_ARCHIVE/2017/ALFA-ROMEO/Schede_tecniche/170222_Alfa-Romeo_Stelvio_Technical-sheets.pdf"),
 }
 
 POIDS = {
@@ -1661,6 +1666,18 @@ POIDS = {
         ("Tavascan", "MEB", "1", "Endurance 286", 2177, "cupra_de_tavascan_2026"),
         ("Tavascan", "MEB", "1", "VZ 4Drive 340", 2268, "cupra_de_tavascan_2026"),
         ("Formentor", "KM", "2", "VZ5 2.5 TFSI 390", 1701, "cupra_de_formentor_vz5_2026"),
+        ("Leon", "KL", "1", "1.5 eTSI 150", 1395, "cupra_ct_leon5p_kl1"),
+        ("Leon", "KL", "1", "VZ 2.0 TSI 245", 1490, "cupra_ct_leon5p_kl1"),
+        ("Leon", "KL", "1", "VZ 2.0 TSI 300", 1500, "cupra_ct_leon5p_kl1"),
+        ("Leon", "KL", "1", "1.4 e-Hybrid 204", 1638, "cupra_ct_leon5p_kl1"),
+        ("Leon", "KL", "1", "VZ 1.4 e-Hybrid 245", 1660, "cupra_ct_leon5p_kl1"),
+        ("Formentor", "KM", "1", "1.5 TSI 150", 1422, "cupra_at_formentor_2023"),
+        ("Formentor", "KM", "1", "2.0 TSI 4Drive 190", 1587, "cupra_at_formentor_2023"),
+        ("Formentor", "KM", "1", "VZ 2.0 TSI 245", 1545, "cupra_at_formentor_2023"),
+        ("Formentor", "KM", "1", "VZ 2.0 TSI 4Drive 310", 1626, "cupra_at_formentor_2023"),
+        ("Formentor", "KM", "1", "1.4 e-Hybrid 204", 1680, "cupra_at_formentor_2023"),
+        ("Formentor", "KM", "1", "VZ 1.4 e-Hybrid 245", 1701, "cupra_at_formentor_2023"),
+        ("Formentor", "KM", "1", "2.0 TDI 150", 1513, "cupra_at_formentor_2023"),
     ],
     "SEAT": [
         ("Ateca", "KH7", "1", "1.0 TSI 115", 1280, "seat_ts_ateca"),
@@ -2802,6 +2819,7 @@ POIDS = {
         ("Leaf", "ZE1", "1", "Leaf e+ 217", 1756, "nissan_fr_leaf_2022"),
         ("Juke", "F16", "1", "1.0 DIG-T 117", 1182, "nissan_de_juke_2019"),
         ("Qashqai", "J11", "2", "1.5 dCi 115", 1460, "nissan_de_qashqai_2018"),
+        ("Qashqai", "J12", "2", "e-Power 190", 1665, "nissan_de_qashqai_2024"),
     ],
     "Mazda": [
         ("Mazda CX-60", "KH", "1", "e-Skyactiv PHEV 2.5 327", 2055, "mazda_de_cx60_2022"),
@@ -2848,6 +2866,8 @@ POIDS = {
         ("Grande Panda", "Smart Car", "1", "1.2 Turbo 100", 1145, "fiat_at_grande_panda_2026"),
         ("500e", "332", "1", "500e 95", 1180, "fiat_at_500e_2025"),
         ("500e", "332", "1", "500e 118", 1290, "fiat_at_500e_2025"),
+        ("500X", "334", "2", "1.0 FireFly Turbo 120", 1290, "fiat_ts_500x_2022"),
+        ("500X", "334", "2", "1.5 Hybrid 130", 1405, "fiat_ts_500x_2022"),
     ],
     "Jeep": [
         ("Avenger", "Avenger", "1", "4xe 1.2 Hybrid 136", 1475, "jeep_at_avenger_my25"),
@@ -2869,6 +2889,8 @@ POIDS = {
         ("Stelvio", "949", "2", "2.0 T 280", 1680, "alfa_at_stelvio_my24"),
         ("Stelvio", "949", "2", "2.2 JTDm 160", 1680, "alfa_at_stelvio_my24"),
         ("Stelvio", "949", "2", "2.2 JTDm 210", 1745, "alfa_at_stelvio_my24"),
+        ("Stelvio", "949", "1", "Veloce 2.0 T 280", 1660, "alfa_ts_stelvio_2017"),
+        ("Stelvio", "949", "1", "Veloce 2.2 JTDm 210", 1659, "alfa_ts_stelvio_2017"),
     ],
     "MG": [
         ("MG4 EV", "EH32", "2", "Extended Range 245", 1755, "mg_at_mg4_2026"),

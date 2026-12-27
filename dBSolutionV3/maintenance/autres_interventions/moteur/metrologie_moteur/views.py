@@ -47,7 +47,7 @@ def _sections(form):
 
     return {
         "kilometrage": champs("kilometres_chassis", "kilometrage_metrologie", "kilometrage_variation"),
-        "moteur": champs("architecture", "nombre_cylindres", "nombre_manetons", "nombre_tourillons",
+        "moteur": champs("preparation", "architecture", "nombre_cylindres", "nombre_manetons", "nombre_tourillons",
                          "alesage_nominal", "course_nominale", "cylindree_constructeur_cm3"),
         "cylindree": champs("alesage_mesure", "course_mesuree"),
         "cylindree_totale": champs("cylindree_cm3"),
@@ -80,7 +80,8 @@ def _enregistrer_tolerances_constructeur(request, form, obj, exemplaire):
     source = _("Métrologie %(immat)s du %(date)s") % {
         "immat": exemplaire.immatriculation if exemplaire else "", "date": timezone.localdate().strftime("%d/%m/%Y")}
     ref, modifies = enregistrer_tolerances(moteur.motoriste, moteur.code_moteur,
-                                           {c: getattr(obj, c, None) for c in CHAMPS}, source=source, ecraser=True)
+                                           {c: getattr(obj, c, None) for c in CHAMPS}, source=source, ecraser=True,
+                                           preparation=getattr(obj, "preparation", "standard"))
     if ref is None:
         messages.warning(request, _("Aucune tolérance saisie : rien n'a été enregistré comme donnée constructeur."))
     else:
@@ -90,8 +91,10 @@ def _enregistrer_tolerances_constructeur(request, form, obj, exemplaire):
 
 def _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs, exemplaire, metrologie=None, moteur=None,
               tolerances_sources=None):
+    from voiture.voiture_moteur.jeux_generaux import SOURCES as sources_jeux, regles_js
     return {
         "moteur": moteur,
+        "jeux_generaux": regles_js(), "jeux_generaux_sources": sources_jeux,
         "tolerances_sources": tolerances_sources or [],
         "form": form,
         "sections": _sections(form),
@@ -304,7 +307,9 @@ def metrologie_form_view(request, exemplaire_id):
         # Données constructeur : tolérances du moteur (code moteur) complétées par celles du constructeur ;
         # elles priment sur celles reprises de la dernière métrologie du véhicule
         from voiture.voiture_moteur.tolerances import tolerances_moteur
-        valeurs_ref, tolerances_sources = tolerances_moteur(moteur)
+        preparation = request.GET.get("preparation") or "standard"
+        nouveau.preparation = preparation
+        valeurs_ref, tolerances_sources = tolerances_moteur(moteur, preparation)
         for champ, valeur in valeurs_ref.items():
             setattr(nouveau, champ, valeur)
         nouveau.assign_technicien(request.user)
@@ -327,7 +332,7 @@ def metrologie_form_view(request, exemplaire_id):
     if request.method == "POST":
         from voiture.voiture_moteur.tolerances import tolerances_moteur
         moteur = moteur_actuel(exemplaire)
-        tolerances_sources = tolerances_moteur(moteur)[1]
+        tolerances_sources = tolerances_moteur(moteur, request.POST.get("preparation") or "standard")[1]
     return render(request, "metrologie_moteur/metrologie_form.html",
                   _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs, exemplaire, moteur=moteur,
                             tolerances_sources=tolerances_sources))
@@ -423,7 +428,7 @@ def modifier_metrologie_view(request, metrologie_id):
     moteur = metrologie.moteur_lie or moteur_actuel(exemplaire)
     return render(request, "metrologie_moteur/metrologie_form.html",
                   _contexte(form, cylindres_fs, manetons_fs, tourillons_fs, rotors_fs, exemplaire, metrologie, moteur=moteur,
-                            tolerances_sources=tolerances_moteur(moteur)[1]))
+                            tolerances_sources=tolerances_moteur(moteur, metrologie.preparation)[1]))
 
 
 # ------------------------------------------------------------------

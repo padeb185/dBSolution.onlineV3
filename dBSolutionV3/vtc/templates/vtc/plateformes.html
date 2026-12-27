@@ -21,7 +21,7 @@
                     <td class="border px-3 py-2 text-right">{% if p.taux_commission is not None %}{{ p.taux_commission|floatformat:"-2" }} %{% else %}<span class="text-orange-700">{% trans "à indiquer" %}</span>{% endif %}</td>
                     <td class="border px-3 py-2 whitespace-nowrap">
                         <a href="{% url 'vtc:plateforme_modifier' p.pk %}" class="text-blue-700 hover:underline">{% trans "Modifier" %}</a>
-                        <form method="post" action="{% url 'vtc:plateforme_supprimer' p.pk %}" class="inline" onsubmit="return confirm('{% trans "Supprimer cette plateforme ?" as t %}{{ t|escapejs }}');">{% csrf_token %}<button class="text-red-700 hover:underline ml-2">{% trans "Supprimer" %}</button></form>
+                        <form method="post" action="{% url 'vtc:plateforme_supprimer' p.pk %}" class="inline" data-confirm="{% trans "Supprimer cette plateforme ?" as t %}{{ t }}" data-confirm-style="rouge">{% csrf_token %}<button class="text-red-700 hover:underline ml-2">{% trans "Supprimer" %}</button></form>
                     </td>
                 </tr>
                 {% empty %}

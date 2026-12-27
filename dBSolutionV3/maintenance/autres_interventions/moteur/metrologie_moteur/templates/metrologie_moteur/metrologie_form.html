@@ -115,6 +115,14 @@
                 {% endif %}
             </div>
             {% endif %}
+            <!-- Jeux standard par règle générale (fabricants de pièces) : remplit seulement les champs vides -->
+            <div class="mt-3 p-3 rounded border border-blue-200 bg-blue-50 text-sm text-blue-900">
+                <button type="button" id="btn-jeux-generaux" class="px-3 py-2 rounded bg-blue-700 text-white font-semibold hover:bg-blue-400">
+                    {% trans "Proposer les jeux standard (règles générales)" %}</button>
+                <span id="jeux-generaux-info" class="ml-2"></span>
+                <p class="text-xs mt-2">{% blocktrans with s=jeux_generaux_sources %}Jeu à la coupe des segments d'après l'alésage, jeu des coussinets d'après le diamètre des manetons et tourillons, selon la préparation choisie. Seuls les champs vides sont remplis ; le manuel du constructeur prime. Sources : {{ s }}.{% endblocktrans %}</p>
+            </div>
+            {{ jeux_generaux|json_script:"jeux-generaux-regles" }}
             <div class="bloc-piston">
             <h3 class="font-semibold mt-4 mb-2">{% trans "Chemises et pistons" %}</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">{% for field in sections.tol_chemise %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
@@ -190,6 +198,7 @@
         <div class="bloc-piston space-y-4">
         <!-- CHEMISES / PISTONS -->
         <h2 class="section-titre">{% trans "Chemises et pistons" %}</h2>
+        {% include "metrologie_moteur/_aide_chemises.html" %}
         <div class="overflow-x-auto">
             <table class="min-w-full border-collapse border border-gray-200 text-sm" id="table-chemise">
                 <thead>
@@ -217,6 +226,7 @@
 
         <!-- SEGMENTS -->
         <h2 class="section-titre">{% trans "Segments – jeu à la coupe" %}</h2>
+        {% include "metrologie_moteur/_aide_segments.html" %}
         <div class="overflow-x-auto">
             <table class="border-collapse border border-gray-200 text-sm" id="table-segments">
                 <thead><tr class="bg-gray-100">
@@ -234,7 +244,7 @@
         <!-- MANETONS -->
         <h2 class="section-titre"><span class="bloc-piston">{% trans "Vilebrequin – manetons et coussinets de bielle" %}</span><span class="bloc-wankel">{% trans "Arbre excentrique – portées de rotor et coussinets de rotor" %}</span></h2>
         {% include "metrologie_moteur/_aide_sections.html" %}
-        <p class="text-sm text-gray-600">{% trans "Coussinets : diamètre intérieur mesuré coussinets montés, chapeau serré au couple. Jeu = Ø coussinets − Ø maneton (ou tourillon)." %}</p>
+        <div class="bloc-piston">{% include "metrologie_moteur/_aide_coussinets.html" with piece="maneton" %}</div>
         <div class="overflow-x-auto">
             <table class="border-collapse border border-gray-200 text-sm" id="table-maneton">
                 {% include "metrologie_moteur/_entete_palier.html" with tol="maneton" %}
@@ -245,6 +255,7 @@
 
         <!-- TOURILLONS -->
         <h2 class="section-titre"><span class="bloc-piston">{% trans "Vilebrequin – tourillons et coussinets de palier" %}</span><span class="bloc-wankel">{% trans "Arbre excentrique – paliers principaux et coussinets" %}</span></h2>
+        <div class="bloc-piston">{% include "metrologie_moteur/_aide_coussinets.html" with piece="tourillon" %}</div>
         <div class="overflow-x-auto">
             <table class="border-collapse border border-gray-200 text-sm" id="table-tourillon">
                 {% include "metrologie_moteur/_entete_palier.html" with tol="tourillon" %}
@@ -256,6 +267,7 @@
         <div class="bloc-piston space-y-4">
         <!-- PIED DE BIELLE -->
         <h2 class="section-titre">{% trans "Pied de bielle" %}</h2>
+        {% include "metrologie_moteur/_aide_bielle.html" %}
         <div class="overflow-x-auto">
             <table class="border-collapse border border-gray-200 text-sm" id="table-bielle">
                 <thead><tr class="bg-gray-100">
@@ -299,6 +311,7 @@
         <div class="bloc-piston space-y-4">
         <h2 class="section-titre">{% trans "Chambres de combustion et taux de compression" %}</h2>
         <p class="text-sm text-gray-600">{% trans "Volume de chaque chambre mesuré à la burette, en cm³. Taux de compression = (cylindrée unitaire + volume chambre + volume joint / piston) / (volume chambre + volume joint / piston)." %}</p>
+        {% include "metrologie_moteur/_aide_chambre.html" %}
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             {% for field in sections.chambre %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}
         </div>
@@ -386,4 +399,52 @@ input.cote.hors { border-color: #dc2626 !important; background: #fef2f2; }
 </style>
 
 <script src="{% static 'js/metrologie_moteur.js' %}?v=5"></script>
+{% if not metrologie %}
+<script>
+/* Nouvelle métrologie : changer la préparation recharge les tolérances constructeur de cette préparation */
+document.addEventListener("DOMContentLoaded", function () {
+    const prep = document.getElementById("id_preparation");
+    if (!prep) return;
+    prep.addEventListener("change", function () {
+        const url = new URL(window.location.href);
+        url.searchParams.set("preparation", prep.value);
+        window.location.href = url.toString();
+    });
+});
+</script>
+{% endif %}
+<script>
+/* Jeux standard par règle générale : alésage × k (segments), diamètre × 0,00075 à 0,001 (coussinets) */
+document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("btn-jeux-generaux");
+    if (!btn) return;
+    const regles = JSON.parse(document.getElementById("jeux-generaux-regles").textContent || "{}");
+    const info = document.getElementById("jeux-generaux-info");
+    const val = id => { const e = document.getElementById("id_" + id); return e && e.value !== "" ? parseFloat(String(e.value).replace(",", ".")) : null; };
+    const milieu = (a, b) => { const v = [val(a), val(b)].filter(x => x !== null && !isNaN(x)); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+    btn.addEventListener("click", function () {
+        const prep = (document.getElementById("id_preparation") || {}).value || "standard";
+        const r = regles[prep];
+        if (!r) { info.textContent = "{{ _('Aucune règle générale publiée pour cette préparation : saisissez les jeux du préparateur.')|escapejs }}"; return; }
+        const alesage = val("alesage_nominal");
+        const dm = milieu("tol_maneton_diametre_min", "tol_maneton_diametre_max");
+        const dt = milieu("tol_tourillon_diametre_min", "tol_tourillon_diametre_max");
+        const prop = {};
+        if (alesage) {
+            prop.tol_segment_feu_min = alesage * r.feu;
+            if (r.etancheite) prop.tol_segment_etancheite_min = alesage * r.etancheite;
+        }
+        [[dm, "maneton"], [dt, "tourillon"]].forEach(function (x) {
+            if (x[0]) { prop["tol_jeu_" + x[1] + "_min"] = x[0] * r.cous_min; prop["tol_jeu_" + x[1] + "_max"] = x[0] * r.cous_max + r.cous_plus; }
+        });
+        let n = 0;
+        Object.keys(prop).forEach(function (c) {
+            const e = document.getElementById("id_" + c);
+            if (e && e.value === "") { e.value = (Math.round(prop[c] * 100) / 100).toFixed(2); n++; e.dispatchEvent(new Event("change")); }
+        });
+        info.textContent = n ? n + " {{ _('valeur(s) proposée(s).')|escapejs }}"
+            : "{{ _('Rien à proposer : indiquez l’alésage et le diamètre des manetons / tourillons, ou les champs sont déjà remplis.')|escapejs }}";
+    });
+});
+</script>
 {% endblock %}
