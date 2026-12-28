@@ -670,3 +670,38 @@ class DommageLocationForm(forms.ModelForm):
         if not (cleaned.get("montant_pieces") or 0) and not (cleaned.get("montant_main_oeuvre") or 0):
             raise forms.ValidationError(_("Indiquez le montant des pièces et/ou de la main-d'œuvre."))
         return cleaned
+
+
+from .models import PlanTarifaire  # noqa: E402
+
+
+class PlanTarifaireForm(forms.ModelForm):
+    class Meta:
+        model = PlanTarifaire
+        fields = ["voiture_exemplaire", "voiture_modele", "circuit", "nombre_tours", "kilometrage", "prix", "caution",
+                  "actif"]
+        widgets = {
+            "nombre_tours": forms.NumberInput(attrs={"min": "1"}),
+            "kilometrage": forms.NumberInput(attrs={"min": "1"}),
+            "prix": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+            "caution": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
+        }
+
+    def __init__(self, *args, societe=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.societe = societe
+        if societe is not None:
+            self.instance.societe = societe
+        vehicules = VoitureExemplaire.objects.select_related("voiture_marque", "voiture_modele").order_by(
+            "voiture_marque__nom_marque", "voiture_modele__nom_modele", "immatriculation")
+        if societe is not None:
+            vehicules = vehicules.filter(societe=societe)
+        self.fields["voiture_exemplaire"].queryset = vehicules
+        self.fields["voiture_exemplaire"].empty_label = _("— Tous les véhicules du modèle choisi ci-dessous —")
+        # Modèles (génération, phase, variante) des véhicules de la société
+        from voiture.voiture_modele.models import VoitureModele
+        self.fields["voiture_modele"].queryset = (
+            VoitureModele.objects.filter(pk__in=vehicules.values("voiture_modele_id"))
+            .select_related("voiture_marque").order_by("voiture_marque__nom_marque", "nom_modele", "generation",
+                                                       "phase", "nom_variante"))
+        self.fields["voiture_modele"].label_from_instance = lambda m: f"{m.voiture_marque.nom_marque} {m}"

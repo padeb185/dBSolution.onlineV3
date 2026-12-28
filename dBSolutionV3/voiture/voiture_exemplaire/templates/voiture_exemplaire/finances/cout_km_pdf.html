@@ -1,0 +1,166 @@
+{% load i18n static format_numbers %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+    @page {
+        size: A4 {% if flotte %}landscape{% endif %};
+        margin: 14mm 12mm 14mm 12mm;
+        @bottom-center { content: "{% trans 'Page' %} " counter(page) " / " counter(pages); font-size: 9px; color: #666; }
+    }
+    html, body { width: 100%; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 10px; color: #111; }
+    h1 { font-size: 18px; margin-bottom: 4px; padding-bottom: 6px; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; }
+    .sous-titre { color: #555; margin-bottom: 10px; }
+    h2 { font-size: 13px; margin-top: 14px; margin-bottom: 6px; padding-bottom: 3px; color: #1e40af; border-bottom: 1px solid #93c5fd; }
+    table.donnees { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    table.donnees th, table.donnees td { border: 1px solid #d1d5db; padding: 3px 4px; vertical-align: middle; }
+    table.donnees th { background: #eff6ff; color: #1e3a8a; text-align: left; }
+    .r { text-align: right; white-space: nowrap; }
+    .total { font-weight: bold; background: #dbeafe; color: #1e3a8a; }
+    .vert { color: #15803d; } .rouge { color: #b91c1c; } .gris { color: #6b7280; }
+    .kpi { width: 100%; border-collapse: separate; border-spacing: 5px; margin-left: -5px; }
+    .kpi td { border: 1px solid #d1d5db; border-top: 3px solid #1e3a8a; padding: 5px; vertical-align: top; }
+    .kpi td.recette { border-top-color: #16a34a; }
+    .kpi .l { color: #555; font-size: 9px; display: block; }
+    .kpi .v { font-size: 13px; font-weight: bold; color: #1e3a8a; }
+    .kpi .p { font-size: 8.5px; color: #6b7280; display: block; }
+    .grille { width: 100%; border-collapse: separate; border-spacing: 6px; margin-left: -6px; }
+    .grille > tbody > tr > td, .grille > tr > td { width: 50%; vertical-align: top; border: 1px solid #e5e7eb; padding: 6px; }
+    .grille h2 { margin-top: 0; }
+    table.camembert { width: 100%; border-collapse: collapse; }
+    table.camembert td { vertical-align: middle; border: none; padding: 0; }
+    table.camembert td.dessin { width: 150px; }
+    table.legende { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+    table.legende td { border: none; padding: 1px 3px; }
+    .pastille { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; }
+    .note { margin-top: 8px; padding: 6px; background: #f8fafc; border-left: 3px solid #1e3a8a; font-size: 8.5px; color: #444; }
+    .alerte { margin-top: 8px; padding: 6px; background: #fffbeb; border-left: 3px solid #d97706; font-size: 9px; }
+    .societe-header { display: table; width: 100%; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #1e3a8a; }
+    .societe-informations { display: table-cell; width: 75%; vertical-align: top; line-height: 1.5; }
+    .societe-nom { font-size: 15px; font-weight: bold; color: #1e3a8a; margin-bottom: 4px; }
+    .societe-logo { display: table-cell; width: 25%; text-align: right; vertical-align: top; }
+    .societe-logo img { max-width: 140px; max-height: 90px; }
+    .footer { margin-top: 16px; font-size: 9px; color: #666; text-align: center; }
+    h1, h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    thead { display: table-header-group; }
+    .bloc { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+{% if societe %}
+<div class="societe-header">
+    <div class="societe-informations">
+        <div class="societe-nom">{{ societe.nom }}</div>
+        {% if societe.adresse %}
+            <div>{{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %} / {{ societe.adresse.boite }}{% endif %}</div>
+            <div>{{ societe.adresse.code_postal }} {{ societe.adresse.ville }}</div>
+        {% endif %}
+        {% if societe.numero_tva %}<div><strong>{% trans "Numéro de TVA" %} :</strong> {{ societe.numero_tva|format_tva }}</div>{% endif %}
+    </div>
+    <div class="societe-logo"><img src="{% static 'societe/' %}{{ societe.nom }}.png" alt=""></div>
+</div>
+{% endif %}
+
+<h1>{% if flotte %}{% trans "Coût au kilomètre de la flotte" %}{% else %}{% trans "Coût au kilomètre" %} – {{ exemplaire.voiture_marque }} {{ exemplaire.voiture_modele }} – {{ exemplaire.immatriculation }}{% endif %}<sup style="color:#dc2626">*</sup></h1>
+<div class="sous-titre">
+    {% if avec_achat %}{% trans "Coût complet (achat, frais de vente et revente)" %}{% else %}{% trans "Coût d'utilisation seul" %}{% endif %}
+    – {% trans "montants HTVA" %}
+    {% if flotte and q %} – {% trans "Recherche" %} : « {{ q }} »{% endif %}
+    {% if flotte and usage_libelle %} – {% trans "Usage" %} : {{ usage_libelle }}{% endif %}
+</div>
+
+<table class="kpi bloc">
+    <tr>
+        <td><span class="l">{% trans "Coût au kilomètre (avant revenus)" %}</span><span class="v">{% if cout.par_km is not None %}{{ cout.par_km|floatformat:"3g" }} €{% else %}—{% endif %}</span><span class="p">{% if cout.par_100km is not None %}{{ cout.par_100km|floatformat:"2g" }} € / 100 km{% endif %}</span></td>
+        <td><span class="l">{% trans "Coût total HTVA" %}</span><span class="v">{{ cout.total|floatformat:"2g" }} €</span></td>
+        <td><span class="l">{% trans "Kilomètres parcourus" %}</span><span class="v">{{ cout.km|floatformat:"0g" }} km</span>{% if cout.km_fin is not None %}<span class="p">{{ cout.km_fin|floatformat:"0g" }} − {{ cout.km_depart|floatformat:"0g" }} km{% if cout.source_km_depart == "premier_releve" %} ({% trans "km d'achat inconnu : premier kilométrage connu" %}){% endif %}</span>{% endif %}</td>
+        <td class="recette"><span class="l">{% trans "Revenus des locations HTVA" %}</span><span class="v vert">{{ cout.revenus|floatformat:"2g" }} €</span><span class="p">{% blocktrans count n=cout.nb_locations %}{{ n }} location{% plural %}{{ n }} locations{% endblocktrans %}{% if cout.revenus_par_km is not None %} – {{ cout.revenus_par_km|floatformat:"3g" }} € / km{% endif %}</span></td>
+    </tr>
+    <tr>
+        <td class="recette"><span class="l">{% trans "Prix de revente HTVA (véhicules vendus) – déduit" %}</span><span class="v vert">{% if cout.revente %}− {{ cout.revente|floatformat:"2g" }} €{% else %}—{% endif %}</span>{% if cout.nb_vendus %}<span class="p">{% blocktrans count n=cout.nb_vendus %}{{ n }} véhicule vendu{% plural %}{{ n }} véhicules vendus{% endblocktrans %}</span>{% endif %}</td>
+        <td class="recette"><span class="l">{% trans "Valeur de revente HTVA (véhicules en flotte) – déduite" %}</span><span class="v vert">{% if cout.revente_estimee %}− {{ cout.revente_estimee|floatformat:"2g" }} €{% else %}—{% endif %}</span></td>
+        <td><span class="l">{% trans "Coût net HTVA (coûts − revenus − revente)" %}</span><span class="v {% if cout.net < 0 %}vert{% else %}rouge{% endif %}">{{ cout.net|floatformat:"2g" }} €</span>{% if cout.net < 0 %}<span class="p">{% trans "Les revenus dépassent les coûts : bénéfice." %}</span>{% endif %}</td>
+        <td><span class="l">{% trans "Coût net au kilomètre" %}</span><span class="v {% if cout.net < 0 %}vert{% endif %}">{% if cout.net_par_km is not None %}{{ cout.net_par_km|floatformat:"3g" }} €{% else %}—{% endif %}</span><span class="p">{% if cout.net_par_100km is not None %}{{ cout.net_par_100km|floatformat:"2g" }} € / 100 km{% endif %}</span></td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td><h2>{% trans "Répartition des coûts" %}</h2>{% if svg_couts %}{{ svg_couts }}{% else %}<p class="gris">{% trans "Aucun coût enregistré." %}</p>{% endif %}</td>
+        <td><h2>{% trans "Coûts et recettes" %}</h2>
+            <p style="margin:0 0 4px 0"><span class="rouge"><strong>{% trans "Coûts" %} :</strong> {{ cout.total|floatformat:"2g" }} €</span> – <span class="vert"><strong>{% trans "Recettes" %} :</strong> {{ cout.total_recettes|floatformat:"2g" }} €</span></p>
+            {% if svg_global %}{{ svg_global }}{% else %}<p class="gris">{% trans "Aucun coût enregistré." %}</p>{% endif %}</td>
+    </tr>
+</table>
+
+<h2>{% trans "Coût par poste" %}</h2>
+<table class="donnees">
+    <thead><tr><th>{% trans "Poste" %}</th><th class="r">{% trans "Montant HTVA" %}</th><th class="r">€ / km</th><th class="r">€ / 100 km</th><th class="r">{% trans "Part" %}</th></tr></thead>
+    <tbody>
+    {% for l in cout.lignes %}
+        <tr><td><span class="pastille" style="background:{{ l.couleur }}"></span>{{ l.libelle }}</td>
+            <td class="r">{{ l.montant|floatformat:"2g" }} €</td>
+            <td class="r">{% if l.par_km is not None %}{{ l.par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+            <td class="r">{% if l.par_100km is not None %}{{ l.par_100km|floatformat:"2g" }}{% else %}—{% endif %}</td>
+            <td class="r">{{ l.part|floatformat:"1" }} %</td></tr>
+    {% empty %}<tr><td colspan="5" class="gris">{% trans "Aucun coût enregistré." %}</td></tr>{% endfor %}
+    {% if cout.lignes %}
+        <tr class="total"><td>{% trans "Total" %}</td><td class="r">{{ cout.total|floatformat:"2g" }} €</td>
+            <td class="r">{% if cout.par_km is not None %}{{ cout.par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+            <td class="r">{% if cout.par_100km is not None %}{{ cout.par_100km|floatformat:"2g" }}{% else %}—{% endif %}</td><td class="r">100 %</td></tr>
+        {% if cout.revenus %}<tr class="vert"><td>{% trans "Recette" %} : {% trans "Revenus des locations HTVA" %}</td><td class="r">− {{ cout.revenus|floatformat:"2g" }} €</td><td class="r">{{ cout.revenus_par_km|floatformat:"3g" }}</td><td></td><td></td></tr>{% endif %}
+        {% if cout.revente %}<tr class="vert"><td>{% trans "Recette" %} : {% trans "Prix de revente (véhicules vendus)" %}</td><td class="r">− {{ cout.revente|floatformat:"2g" }} €</td><td class="r">{{ cout.revente_par_km|floatformat:"3g" }}</td><td></td><td></td></tr>{% endif %}
+        {% if cout.revente_estimee %}<tr class="vert"><td>{% trans "Recette" %} : {% trans "Valeur de revente (véhicules en flotte)" %}</td><td class="r">− {{ cout.revente_estimee|floatformat:"2g" }} €</td><td class="r">{{ cout.revente_estimee_par_km|floatformat:"3g" }}</td><td></td><td></td></tr>{% endif %}
+        <tr class="total"><td>{% trans "Coût net" %}</td><td class="r">{{ cout.net|floatformat:"2g" }} €</td>
+            <td class="r">{% if cout.net_par_km is not None %}{{ cout.net_par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+            <td class="r">{% if cout.net_par_100km is not None %}{{ cout.net_par_100km|floatformat:"2g" }}{% else %}—{% endif %}</td><td></td></tr>
+    {% endif %}
+    </tbody>
+</table>
+
+{% if flotte %}
+<h2>{% trans "Par véhicule" %}</h2>
+<table class="donnees">
+    <thead><tr>
+        <th>{% trans "Véhicule" %}</th><th class="r">{% trans "Km" %}</th><th class="r">{% trans "Coût total HTVA" %}</th><th class="r">€ / km</th>
+        <th class="r">{% trans "Revenus des locations HTVA" %}</th><th class="r">{% trans "Revente HTVA" %}</th><th class="r">{% trans "Net" %} € / km</th>
+        <th class="r">{% trans "Carburant / énergie" %} € / km</th><th>{% trans "Poste principal" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for v in cout.vehicules %}
+        <tr>
+            <td><strong>{{ v.exemplaire.immatriculation }}</strong> <span class="gris">{{ v.exemplaire.voiture_marque }} {{ v.exemplaire.voiture_modele.nom_modele }}</span></td>
+            <td class="r">{{ v.km|floatformat:"0g" }}{% if v.source_km_depart == "premier_releve" %}*{% endif %}</td>
+            <td class="r">{{ v.total|floatformat:"2g" }} €</td>
+            <td class="r"><strong>{% if v.par_km is not None %}{{ v.par_km|floatformat:"3g" }}{% else %}—{% endif %}</strong></td>
+            <td class="r vert">{% if v.revenus %}{{ v.revenus|floatformat:"2g" }} € ({{ v.nb_locations }}){% else %}—{% endif %}</td>
+            <td class="r vert">{% if v.revente %}{{ v.revente|floatformat:"2g" }} € ({% trans "vendu" %}){% elif v.revente_estimee %}{{ v.revente_estimee|floatformat:"2g" }} € ({% trans "estimée" %}){% else %}—{% endif %}</td>
+            <td class="r {% if v.net < 0 %}vert{% endif %}"><strong>{% if v.net_par_km is not None %}{{ v.net_par_km|floatformat:"3g" }}{% else %}—{% endif %}</strong></td>
+            <td class="r">{% if v.energie_par_km is not None %}{{ v.energie_par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+            <td>{% if v.principal %}{{ v.principal.libelle }} ({{ v.principal.part|floatformat:"0" }} %){% endif %}</td>
+        </tr>
+    {% empty %}<tr><td colspan="9" class="gris">{% trans "Aucun élément enregistré." %}</td></tr>{% endfor %}
+    </tbody>
+</table>
+{% if cout.sans_km %}
+<div class="alerte bloc">
+    <strong>{% trans "Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la flotte)" %} :</strong> {{ cout.sans_km_total|floatformat:"2g" }} € {% trans "de coûts" %}{% if cout.sans_km_revenus %}, {{ cout.sans_km_revenus|floatformat:"2g" }} € {% trans "de revenus" %}{% endif %}<br>
+    {% for v in cout.sans_km %}{{ v.exemplaire }} ({{ v.total|floatformat:"2g" }} €){% if not forloop.last %} – {% endif %}{% endfor %}
+</div>
+{% endif %}
+<div class="note">{% trans "Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de vente parmi les coûts ; revenus des locations, prix de revente des véhicules vendus et valeur de revente des véhicules en flotte déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage connu." %}</div>
+{% else %}
+<div class="note">{% trans "Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ; kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et frais de vente parmi les coûts ; revenus des locations et prix de revente (véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le coût net au km." %}</div>
+{% endif %}
+
+<div class="footer">
+    {% trans "Document généré automatiquement par CarsCosts.com." %}<br>
+    {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}
+</div>
+{% include "core/_mention_indicative.html" %}
+</body>
+</html>

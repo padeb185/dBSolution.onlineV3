@@ -62,6 +62,8 @@ urlpatterns = [
     path("finances/", finances_liste, name="finances_liste"),
     path("finances/cout-km/", views.cout_km_flotte_view, name="cout_km_flotte"),
     path("finances/<uuid:exemplaire_id>/cout-km/", views.cout_km_vehicule_view, name="cout_km_vehicule"),
+    path("finances/cout-km/pdf/", views.cout_km_flotte_pdf, name="cout_km_flotte_pdf"),
+    path("finances/<uuid:exemplaire_id>/cout-km/pdf/", views.cout_km_vehicule_pdf, name="cout_km_vehicule_pdf"),
     path("finances/rappels-entretien/", views.rappels_entretien_flotte_view, name="rappels_entretien_flotte"),
     path("finances/<uuid:exemplaire_id>/prevision-entretien/", views.prevision_entretien_view,
          name="prevision_entretien"),

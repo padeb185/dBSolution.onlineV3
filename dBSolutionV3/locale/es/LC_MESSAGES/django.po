@@ -116758,6 +116758,321 @@ msgstr ""
 msgid "%(a)s ans · %(km)s km/an"
 msgstr "%(a)s años · %(km)s km/año"
 
+#: voiture/voiture_location/templates/voiture_location/trackday/statistiques_pdf.html
+msgid "montants HTVA"
+msgstr "importes sin IVA"
+
+#: voiture/voiture_location/models.py
+msgid "Plan tarifaire"
+msgstr "Plan de tarifas"
+
+#: voiture/voiture_location/models.py
+msgid "Plans tarifaires"
+msgstr "Planes de tarifas"
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage (ou les deux)."
+msgstr "Indique el número de vueltas o el kilometraje (o ambos)."
+
+#: voiture/voiture_location/models.py
+msgid "Caution fixe (€)"
+msgstr "Fianza fija (€)"
+
+#: voiture/voiture_location/models.py
+msgid "0 : pas de caution."
+msgstr "0: sin fianza."
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage."
+msgstr "Indique el número de vueltas o el kilometraje."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule, ce circuit et cette "
+"formule."
+msgstr ""
+"Ya existe un plan de tarifas activo para este vehículo, este circuito y esta "
+"fórmula."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été enregistré."
+msgstr "El plan de tarifas se ha guardado."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été supprimé."
+msgstr "El plan de tarifas se ha eliminado."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule, circuit et nombre de tours ou kilométrage : prix TVAC "
+"et caution fixe. Dans le formulaire de location, le prix et la caution sont "
+"remplis automatiquement quand le véhicule, le circuit et les tours ou "
+"kilomètres correspondent (ils restent modifiables)."
+msgstr ""
+"Una tarifa por vehículo, circuito y número de vueltas o kilometraje: precio "
+"IVA incluido y fianza fija. En el formulario de alquiler, el precio y la "
+"fianza se rellenan automáticamente cuando el vehículo, el circuito y las "
+"vueltas o kilómetros coinciden (siguen siendo modificables)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Ajouter un tarif"
+msgstr "Añadir una tarifa"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Aucun tarif enregistré."
+msgstr "No hay ninguna tarifa guardada."
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Modifier le tarif"
+msgstr "Modificar la tarifa"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Enregistrer et ajouter un autre tarif"
+msgstr "Guardar y añadir otra tarifa"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_supprimer.html
+msgid "Supprimer le tarif"
+msgstr "Eliminar la tarifa"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire appliqué (modifiable)."
+msgstr "Tarifa del plan de tarifas aplicada (modificable)."
+
+#: voiture/voiture_location/models.py
+msgid "Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."
+msgstr ""
+"Tarifa propia de este vehículo (prioritaria sobre la tarifa del modelo)."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Tarif commun à tous les véhicules de ce modèle, de cette génération et de "
+"cette variante."
+msgstr ""
+"Tarifa común a todos los vehículos de este modelo, esta generación y esta "
+"variante."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Choisissez un véhicule ou un modèle (génération, variante), pas les deux."
+msgstr "Elija un vehículo o un modelo (generación, variante), no ambos."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce "
+"circuit et cette formule."
+msgstr ""
+"Ya existe un plan de tarifas activo para este vehículo (o este modelo), este "
+"circuito y esta fórmula."
+
+#: voiture/voiture_location/forms.py
+msgid "— Tous les véhicules du modèle choisi ci-dessous —"
+msgstr "— Todos los vehículos del modelo elegido abajo —"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule ou par modèle (génération, variante), circuit et nombre"
+" de tours ou kilométrage : prix TVAC et caution fixe. Dans le formulaire de "
+"location, le tarif est recherché en base : d'abord celui du véhicule, sinon "
+"celui de son modèle ; le prix et la caution sont remplis automatiquement (ils"
+" restent modifiables)."
+msgstr ""
+"Una tarifa por vehículo o por modelo (generación, variante), circuito y "
+"número de vueltas o kilometraje: precio IVA incluido y fianza fija. En el "
+"formulario de alquiler, la tarifa se busca en la base de datos: primero la "
+"del vehículo, si no la de su modelo; el precio y la fianza se rellenan "
+"automáticamente (siguen siendo modificables)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Véhicule ou modèle"
+msgstr "Vehículo o modelo"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Tous les véhicules du modèle"
+msgstr "Todos los vehículos del modelo"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid ""
+"Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un "
+"modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules."
+msgstr ""
+"Elija un vehículo concreto, o deje el vehículo vacío y elija un modelo "
+"(generación, variante): la tarifa se aplica entonces a todos sus vehículos."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire (véhicule) appliqué, modifiable."
+msgstr "Tarifa del plan de tarifas (vehículo) aplicada, modificable."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid ""
+"Tarif du plan tarifaire (modèle, génération, variante) appliqué, modifiable."
+msgstr ""
+"Tarifa del plan de tarifas (modelo, generación, variante) aplicada, "
+"modificable."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût au kilomètre (avant revenus)"
+msgstr "Coste por kilómetro (antes de ingresos)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "km d'achat inconnu : premier kilométrage connu"
+msgstr "kilometraje de compra desconocido: primer kilometraje conocido"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Revenus des locations HTVA"
+msgstr "Ingresos por alquileres sin IVA"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus)"
+msgstr "Coste neto sin IVA (costes − ingresos)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Les revenus dépassent les coûts : bénéfice."
+msgstr "Los ingresos superan los costes: beneficio."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(p)s %% des coûts couverts"
+msgstr "%(p)s %% de los costes cubiertos"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "loc."
+msgstr "alq."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la "
+"flotte)"
+msgstr ""
+"Vehículos sin kilómetros recorridos (no contados en el coste por km de la "
+"flota)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de coûts"
+msgstr "de costes"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de revenus"
+msgstr "de ingresos"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Renseignez le kilométrage d'achat et le kilométrage châssis pour les inclure."
+msgstr ""
+"Indique el kilometraje de compra y el kilometraje del chasis para incluirlos."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Revenus des locations (HTVA) "
+"déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ "
+"au premier kilométrage connu."
+msgstr ""
+"Coste de la flota: suma de los costes de los vehículos que han circulado ÷ "
+"suma de sus kilómetros recorridos desde la compra. Ingresos por alquileres "
+"(sin IVA) deducidos para el coste neto por km. Importes sin IVA. * "
+"kilometraje de compra desconocido: inicio en el primer kilometraje conocido."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Revenus des "
+"locations (HTVA) déduits pour le coût net au km. Perte de valeur : prix "
+"d'achat, taxe et frais d'achat, loyers et intérêts de financement, frais de "
+"vente, moins la valeur de revente."
+msgstr ""
+"Importes sin IVA (IVA recuperado por la empresa). Kilómetros recorridos desde"
+" la compra (kilometraje del chasis − kilometraje de compra, o kilometraje de "
+"venta; kilometraje de compra desconocido: primer kilometraje conocido). "
+"Ingresos por alquileres (sin IVA) deducidos para el coste neto por km. "
+"Pérdida de valor: precio de compra, impuesto y gastos de compra, cuotas e "
+"intereses de financiación, gastos de venta, menos el valor de reventa."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Achat (prix, taxes, frais, financement) et frais de vente"
+msgstr "Compra (precio, impuestos, gastos, financiación) y gastos de venta"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Prix de revente HTVA (véhicules vendus) – déduit"
+msgstr "Precio de reventa sin IVA (vehículos vendidos) – deducido"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur de revente HTVA (véhicules en flotte) – déduite"
+msgstr "Valor de reventa sin IVA (vehículos en la flota) – deducido"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur encodée, sinon estimation (décote)."
+msgstr "Valor introducido, si no estimación (depreciación)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus − revente)"
+msgstr "Coste neto sin IVA (costes − ingresos − reventa)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(n)s véhicule vendu"
+msgid_plural "%(n)s véhicules vendus"
+msgstr[0] "%(n)s vehículo vendido"
+msgstr[1] "%(n)s vehículos vendidos"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Coût complet (achat, frais de vente et revente)"
+msgstr "Coste completo (compra, gastos de venta y reventa)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Revente HTVA"
+msgstr "Reventa sin IVA"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "estimée"
+msgstr "estimada"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de "
+"vente parmi les coûts ; revenus des locations, prix de revente des véhicules "
+"vendus et valeur de revente des véhicules en flotte déduits pour le coût net "
+"au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage "
+"connu."
+msgstr ""
+"Coste de la flota: suma de los costes de los vehículos que han circulado ÷ "
+"suma de sus kilómetros recorridos desde la compra. Coste completo: compra y "
+"gastos de venta incluidos en los costes; ingresos por alquileres, precio de "
+"reventa de los vehículos vendidos y valor de reventa de los vehículos en la "
+"flota deducidos para el coste neto por km. Importes sin IVA. * kilometraje de"
+" compra desconocido: inicio en el primer kilometraje conocido."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : "
+"achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et "
+"frais de vente parmi les coûts ; revenus des locations et prix de revente "
+"(véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le "
+"coût net au km."
+msgstr ""
+"Importes sin IVA (IVA recuperado por la empresa). Kilómetros recorridos desde"
+" la compra (kilometraje del chasis − kilometraje de compra, o kilometraje de "
+"venta; kilometraje de compra desconocido: primer kilometraje conocido). Coste"
+" completo: compra (precio, impuesto y gastos de compra, cuotas e intereses de"
+" financiación) y gastos de venta incluidos en los costes; ingresos por "
+"alquileres y precio de reventa (vehículo vendido) o valor de reventa "
+"(vehículo en la flota) deducidos para el coste neto por km."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Prix de revente (véhicules vendus)"
+msgstr "Precio de reventa (vehículos vendidos)"
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Valeur de revente (véhicules en flotte)"
+msgstr "Valor de reventa (vehículos en la flota)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coûts et recettes"
+msgstr "Costes e ingresos"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Reparto de pesos"
 

@@ -1636,8 +1636,17 @@ def cout_km_flotte_view(request):
     if not _finance_autorise(request.user):
         messages.error(request, _("Accès refusé"))
         return redirect("utilisateurs:dashboard")
+    from .cout_km import POSTES
+    from .models import TypeUtilisation
+    ctx = _contexte_cout_km_flotte(request)
+    ctx.update({"usages": TypeUtilisation.choices, "postes": [(k, v[0]) for k, v in POSTES.items()]})
+    return render(request, "voiture_exemplaire/finances/cout_km_flotte.html", ctx)
+
+
+def _contexte_cout_km_flotte(request):
     from django.db.models import Q
-    from .cout_km import POSTES, cout_km_flotte
+    from .cout_km import cout_km_flotte
+    from .models import TypeUtilisation
     avec_achat = request.GET.get("achat", "1") != "0"
     q = (request.GET.get("q") or "").strip()
     usage = request.GET.get("usage") or ""
@@ -1648,13 +1657,58 @@ def cout_km_flotte_view(request):
             | Q(voiture_modele__nom_modele__icontains=q))
     if usage:
         exemplaires = exemplaires.filter(type_utilisation=usage)
-    from .models import TypeUtilisation
-    return render(request, "voiture_exemplaire/finances/cout_km_flotte.html", {
-        "avec_achat": avec_achat, "q": q, "usage": usage,
-        "usages": TypeUtilisation.choices,
-        "cout": cout_km_flotte(exemplaires, avec_achat),
-        "postes": [(k, v[0]) for k, v in POSTES.items()],
+    return {"avec_achat": avec_achat, "q": q, "usage": usage,
+            "usage_libelle": dict(TypeUtilisation.choices).get(usage, ""),
+            "cout": cout_km_flotte(exemplaires, avec_achat)}
+
+
+def _pdf_cout_km(request, ctx, nom_fichier):
+    """PDF du coût au km (flotte ou véhicule) : camemberts en SVG (pas de JavaScript dans WeasyPrint)."""
+    from datetime import datetime
+    from django.http import HttpResponse
+    from django.template.loader import render_to_string
+    from weasyprint import HTML
+    from core.camembert_svg import camembert_svg
+
+    cout = ctx["cout"]
+    ctx.update({
+        "societe": request.user.societe, "date_export": datetime.now(),
+        "svg_couts": camembert_svg([{"label": c["libelle"], "valeur": c["montant"], "couleur": c["couleur"]}
+                                    for c in cout["camembert"]]),
+        "svg_global": camembert_svg([{"label": (str(_("Recette")) + " : " if c["sens"] == "recette" else "") + c["libelle"],
+                                      "valeur": c["montant"], "couleur": c["couleur"]}
+                                     for c in cout.get("camembert_global", [])]),
     })
+    html = render_to_string("voiture_exemplaire/finances/cout_km_pdf.html", ctx, request=request)
+    pdf = HTML(string=html, base_url=request.build_absolute_uri()).write_pdf()
+    response = HttpResponse(pdf, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="{nom_fichier}.pdf"'
+    return response
+
+
+@never_cache
+@login_required
+def cout_km_flotte_pdf(request):
+    if not _finance_autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    ctx = _contexte_cout_km_flotte(request)
+    ctx["flotte"] = True
+    return _pdf_cout_km(request, ctx, f"cout_km_flotte_{timezone.localdate():%Y%m%d}")
+
+
+@never_cache
+@login_required
+def cout_km_vehicule_pdf(request, exemplaire_id):
+    if not _finance_autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    from .cout_km import cout_km_vehicule
+    exemplaire = get_object_or_404(_finance_queryset(request), id=exemplaire_id)
+    avec_achat = request.GET.get("achat", "1") != "0"
+    ctx = {"exemplaire": exemplaire, "avec_achat": avec_achat, "cout": cout_km_vehicule(exemplaire, avec_achat)}
+    nom = "".join(c for c in (exemplaire.immatriculation or "vehicule") if c.isalnum() or c in "-_")
+    return _pdf_cout_km(request, ctx, f"cout_km_{nom}_{timezone.localdate():%Y%m%d}")
 
 
 # ------------------------------------------------------------------

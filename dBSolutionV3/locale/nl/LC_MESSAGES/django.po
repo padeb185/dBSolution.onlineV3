@@ -116864,6 +116864,322 @@ msgstr ""
 msgid "%(a)s ans · %(km)s km/an"
 msgstr "%(a)s jaar · %(km)s km/jaar"
 
+#: voiture/voiture_location/templates/voiture_location/trackday/statistiques_pdf.html
+msgid "montants HTVA"
+msgstr "bedragen excl. btw"
+
+#: voiture/voiture_location/models.py
+msgid "Plan tarifaire"
+msgstr "Tariefplan"
+
+#: voiture/voiture_location/models.py
+msgid "Plans tarifaires"
+msgstr "Tariefplannen"
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage (ou les deux)."
+msgstr "Vul het aantal ronden of de kilometerstand in (of beide)."
+
+#: voiture/voiture_location/models.py
+msgid "Caution fixe (€)"
+msgstr "Vaste waarborg (€)"
+
+#: voiture/voiture_location/models.py
+msgid "0 : pas de caution."
+msgstr "0: geen waarborg."
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage."
+msgstr "Vul het aantal ronden of de kilometerstand in."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule, ce circuit et cette "
+"formule."
+msgstr ""
+"Er bestaat al een actief tariefplan voor dit voertuig, dit circuit en deze "
+"formule."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été enregistré."
+msgstr "Het tariefplan is opgeslagen."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été supprimé."
+msgstr "Het tariefplan is verwijderd."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule, circuit et nombre de tours ou kilométrage : prix TVAC "
+"et caution fixe. Dans le formulaire de location, le prix et la caution sont "
+"remplis automatiquement quand le véhicule, le circuit et les tours ou "
+"kilomètres correspondent (ils restent modifiables)."
+msgstr ""
+"Eén tarief per voertuig, circuit en aantal ronden of kilometers: prijs incl. "
+"btw en vaste waarborg. In het verhuurformulier worden de prijs en de waarborg"
+" automatisch ingevuld wanneer voertuig, circuit en ronden of kilometers "
+"overeenkomen (ze blijven aanpasbaar)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Ajouter un tarif"
+msgstr "Tarief toevoegen"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Aucun tarif enregistré."
+msgstr "Geen tarief opgeslagen."
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Modifier le tarif"
+msgstr "Tarief wijzigen"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Enregistrer et ajouter un autre tarif"
+msgstr "Opslaan en nog een tarief toevoegen"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_supprimer.html
+msgid "Supprimer le tarif"
+msgstr "Tarief verwijderen"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire appliqué (modifiable)."
+msgstr "Tarief uit het tariefplan toegepast (aanpasbaar)."
+
+#: voiture/voiture_location/models.py
+msgid "Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."
+msgstr ""
+"Tarief specifiek voor dit voertuig (heeft voorrang op het tarief van het "
+"model)."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Tarif commun à tous les véhicules de ce modèle, de cette génération et de "
+"cette variante."
+msgstr ""
+"Tarief voor alle voertuigen van dit model, deze generatie en deze variant."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Choisissez un véhicule ou un modèle (génération, variante), pas les deux."
+msgstr "Kies een voertuig of een model (generatie, variant), niet beide."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce "
+"circuit et cette formule."
+msgstr ""
+"Er bestaat al een actief tariefplan voor dit voertuig (of dit model), dit "
+"circuit en deze formule."
+
+#: voiture/voiture_location/forms.py
+msgid "— Tous les véhicules du modèle choisi ci-dessous —"
+msgstr "— Alle voertuigen van het hieronder gekozen model —"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule ou par modèle (génération, variante), circuit et nombre"
+" de tours ou kilométrage : prix TVAC et caution fixe. Dans le formulaire de "
+"location, le tarif est recherché en base : d'abord celui du véhicule, sinon "
+"celui de son modèle ; le prix et la caution sont remplis automatiquement (ils"
+" restent modifiables)."
+msgstr ""
+"Eén tarief per voertuig of per model (generatie, variant), circuit en aantal "
+"ronden of kilometers: prijs incl. btw en vaste waarborg. In het "
+"verhuurformulier wordt het tarief in de database opgezocht: eerst dat van het"
+" voertuig, anders dat van het model; prijs en waarborg worden automatisch "
+"ingevuld (ze blijven aanpasbaar)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Véhicule ou modèle"
+msgstr "Voertuig of model"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Tous les véhicules du modèle"
+msgstr "Alle voertuigen van het model"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid ""
+"Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un "
+"modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules."
+msgstr ""
+"Kies een specifiek voertuig, of laat het voertuig leeg en kies een model "
+"(generatie, variant): het tarief geldt dan voor al zijn voertuigen."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire (véhicule) appliqué, modifiable."
+msgstr "Tarief uit het tariefplan (voertuig) toegepast, aanpasbaar."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid ""
+"Tarif du plan tarifaire (modèle, génération, variante) appliqué, modifiable."
+msgstr ""
+"Tarief uit het tariefplan (model, generatie, variant) toegepast, aanpasbaar."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût au kilomètre (avant revenus)"
+msgstr "Kost per kilometer (vóór inkomsten)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "km d'achat inconnu : premier kilométrage connu"
+msgstr "aankoopkilometerstand onbekend: eerste bekende kilometerstand"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Revenus des locations HTVA"
+msgstr "Verhuurinkomsten excl. btw"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus)"
+msgstr "Nettokost excl. btw (kosten − inkomsten)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Les revenus dépassent les coûts : bénéfice."
+msgstr "De inkomsten overtreffen de kosten: winst."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(p)s %% des coûts couverts"
+msgstr "%(p)s %% van de kosten gedekt"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "loc."
+msgstr "verh."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la "
+"flotte)"
+msgstr ""
+"Voertuigen zonder gereden kilometers (niet meegeteld in de kost per km van de"
+" vloot)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de coûts"
+msgstr "aan kosten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de revenus"
+msgstr "aan inkomsten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Renseignez le kilométrage d'achat et le kilométrage châssis pour les inclure."
+msgstr ""
+"Vul de aankoopkilometerstand en de chassiskilometerstand in om ze mee te "
+"tellen."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Revenus des locations (HTVA) "
+"déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ "
+"au premier kilométrage connu."
+msgstr ""
+"Kost van de vloot: som van de kosten van de voertuigen die gereden hebben ÷ "
+"som van hun gereden kilometers sinds de aankoop. Verhuurinkomsten (excl. btw)"
+" afgetrokken voor de nettokost per km. Bedragen excl. btw. * "
+"aankoopkilometerstand onbekend: start bij de eerste bekende kilometerstand."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Revenus des "
+"locations (HTVA) déduits pour le coût net au km. Perte de valeur : prix "
+"d'achat, taxe et frais d'achat, loyers et intérêts de financement, frais de "
+"vente, moins la valeur de revente."
+msgstr ""
+"Bedragen excl. btw (btw gerecupereerd door de onderneming). Gereden "
+"kilometers sinds de aankoop (chassiskilometerstand − aankoopkilometerstand, "
+"of kilometerstand bij verkoop; aankoopkilometerstand onbekend: eerste bekende"
+" kilometerstand). Verhuurinkomsten (excl. btw) afgetrokken voor de nettokost "
+"per km. Waardeverlies: aankoopprijs, belasting en aankoopkosten, "
+"leasingtermijnen en financieringsinteresten, verkoopkosten, min de "
+"restwaarde."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Achat (prix, taxes, frais, financement) et frais de vente"
+msgstr "Aankoop (prijs, belastingen, kosten, financiering) en verkoopkosten"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Prix de revente HTVA (véhicules vendus) – déduit"
+msgstr "Verkoopprijs excl. btw (verkochte voertuigen) – afgetrokken"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur de revente HTVA (véhicules en flotte) – déduite"
+msgstr "Restwaarde excl. btw (voertuigen in de vloot) – afgetrokken"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur encodée, sinon estimation (décote)."
+msgstr "Ingevoerde waarde, anders schatting (afschrijving)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus − revente)"
+msgstr "Nettokost excl. btw (kosten − inkomsten − verkoop)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(n)s véhicule vendu"
+msgid_plural "%(n)s véhicules vendus"
+msgstr[0] "%(n)s voertuig verkocht"
+msgstr[1] "%(n)s voertuigen verkocht"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Coût complet (achat, frais de vente et revente)"
+msgstr "Volledige kost (aankoop, verkoopkosten en verkoop)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Revente HTVA"
+msgstr "Verkoop excl. btw"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "estimée"
+msgstr "geschat"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de "
+"vente parmi les coûts ; revenus des locations, prix de revente des véhicules "
+"vendus et valeur de revente des véhicules en flotte déduits pour le coût net "
+"au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage "
+"connu."
+msgstr ""
+"Kost van de vloot: som van de kosten van de voertuigen die gereden hebben ÷ "
+"som van hun gereden kilometers sinds de aankoop. Volledige kost: aankoop en "
+"verkoopkosten bij de kosten; verhuurinkomsten, verkoopprijs van de verkochte "
+"voertuigen en restwaarde van de voertuigen in de vloot afgetrokken voor de "
+"nettokost per km. Bedragen excl. btw. * aankoopkilometerstand onbekend: start"
+" bij de eerste bekende kilometerstand."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : "
+"achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et "
+"frais de vente parmi les coûts ; revenus des locations et prix de revente "
+"(véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le "
+"coût net au km."
+msgstr ""
+"Bedragen excl. btw (btw gerecupereerd door de onderneming). Gereden "
+"kilometers sinds de aankoop (chassiskilometerstand − aankoopkilometerstand, "
+"of kilometerstand bij verkoop; aankoopkilometerstand onbekend: eerste bekende"
+" kilometerstand). Volledige kost: aankoop (prijs, belasting en aankoopkosten,"
+" leasingtermijnen en financieringsinteresten) en verkoopkosten bij de kosten;"
+" verhuurinkomsten en verkoopprijs (verkocht voertuig) of restwaarde (voertuig"
+" in de vloot) afgetrokken voor de nettokost per km."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Prix de revente (véhicules vendus)"
+msgstr "Verkoopprijs (verkochte voertuigen)"
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Valeur de revente (véhicules en flotte)"
+msgstr "Restwaarde (voertuigen in de vloot)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coûts et recettes"
+msgstr "Kosten en ontvangsten"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Gewichtsverdeling"
 

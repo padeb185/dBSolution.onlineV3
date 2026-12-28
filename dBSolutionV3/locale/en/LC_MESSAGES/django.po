@@ -116015,6 +116015,313 @@ msgstr ""
 msgid "%(a)s ans · %(km)s km/an"
 msgstr "%(a)s years · %(km)s km/year"
 
+#: voiture/voiture_location/templates/voiture_location/trackday/statistiques_pdf.html
+msgid "montants HTVA"
+msgstr "amounts excl. VAT"
+
+#: voiture/voiture_location/models.py
+msgid "Plan tarifaire"
+msgstr "Price plan"
+
+#: voiture/voiture_location/models.py
+msgid "Plans tarifaires"
+msgstr "Price plans"
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage (ou les deux)."
+msgstr "Enter the number of laps or the mileage (or both)."
+
+#: voiture/voiture_location/models.py
+msgid "Caution fixe (€)"
+msgstr "Fixed deposit (€)"
+
+#: voiture/voiture_location/models.py
+msgid "0 : pas de caution."
+msgstr "0: no deposit."
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage."
+msgstr "Enter the number of laps or the mileage."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule, ce circuit et cette "
+"formule."
+msgstr ""
+"An active price plan already exists for this vehicle, this circuit and this "
+"package."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été enregistré."
+msgstr "The price plan has been saved."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été supprimé."
+msgstr "The price plan has been deleted."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule, circuit et nombre de tours ou kilométrage : prix TVAC "
+"et caution fixe. Dans le formulaire de location, le prix et la caution sont "
+"remplis automatiquement quand le véhicule, le circuit et les tours ou "
+"kilomètres correspondent (ils restent modifiables)."
+msgstr ""
+"One rate per vehicle, circuit and number of laps or mileage: price incl. VAT "
+"and fixed deposit. In the rental form, the price and the deposit are filled "
+"in automatically when the vehicle, the circuit and the laps or kilometres "
+"match (they can still be changed)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Ajouter un tarif"
+msgstr "Add a rate"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Aucun tarif enregistré."
+msgstr "No rate saved."
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Modifier le tarif"
+msgstr "Edit the rate"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Enregistrer et ajouter un autre tarif"
+msgstr "Save and add another rate"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_supprimer.html
+msgid "Supprimer le tarif"
+msgstr "Delete the rate"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire appliqué (modifiable)."
+msgstr "Price plan rate applied (can be changed)."
+
+#: voiture/voiture_location/models.py
+msgid "Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."
+msgstr "Rate specific to this vehicle (takes priority over the model rate)."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Tarif commun à tous les véhicules de ce modèle, de cette génération et de "
+"cette variante."
+msgstr "Rate shared by all vehicles of this model, generation and variant."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Choisissez un véhicule ou un modèle (génération, variante), pas les deux."
+msgstr "Choose a vehicle or a model (generation, variant), not both."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce "
+"circuit et cette formule."
+msgstr ""
+"An active price plan already exists for this vehicle (or this model), this "
+"circuit and this package."
+
+#: voiture/voiture_location/forms.py
+msgid "— Tous les véhicules du modèle choisi ci-dessous —"
+msgstr "— All vehicles of the model chosen below —"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule ou par modèle (génération, variante), circuit et nombre"
+" de tours ou kilométrage : prix TVAC et caution fixe. Dans le formulaire de "
+"location, le tarif est recherché en base : d'abord celui du véhicule, sinon "
+"celui de son modèle ; le prix et la caution sont remplis automatiquement (ils"
+" restent modifiables)."
+msgstr ""
+"One rate per vehicle or per model (generation, variant), circuit and number "
+"of laps or mileage: price incl. VAT and fixed deposit. In the rental form, "
+"the rate is looked up in the database: first the vehicle's rate, otherwise "
+"its model's; the price and the deposit are filled in automatically (they can "
+"still be changed)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Véhicule ou modèle"
+msgstr "Vehicle or model"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Tous les véhicules du modèle"
+msgstr "All vehicles of the model"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid ""
+"Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un "
+"modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules."
+msgstr ""
+"Choose a specific vehicle, or leave the vehicle empty and choose a model "
+"(generation, variant): the rate then applies to all its vehicles."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire (véhicule) appliqué, modifiable."
+msgstr "Price plan rate (vehicle) applied, can be changed."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid ""
+"Tarif du plan tarifaire (modèle, génération, variante) appliqué, modifiable."
+msgstr "Price plan rate (model, generation, variant) applied, can be changed."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût au kilomètre (avant revenus)"
+msgstr "Cost per kilometre (before revenue)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "km d'achat inconnu : premier kilométrage connu"
+msgstr "purchase mileage unknown: first known mileage"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Revenus des locations HTVA"
+msgstr "Rental revenue excl. VAT"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus)"
+msgstr "Net cost excl. VAT (costs − revenue)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Les revenus dépassent les coûts : bénéfice."
+msgstr "Revenue exceeds costs: profit."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(p)s %% des coûts couverts"
+msgstr "%(p)s %% of costs covered"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "loc."
+msgstr "rent."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la "
+"flotte)"
+msgstr ""
+"Vehicles with no kilometres driven (not counted in the fleet cost per km)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de coûts"
+msgstr "of costs"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de revenus"
+msgstr "of revenue"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Renseignez le kilométrage d'achat et le kilométrage châssis pour les inclure."
+msgstr "Enter the purchase mileage and the chassis mileage to include them."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Revenus des locations (HTVA) "
+"déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ "
+"au premier kilométrage connu."
+msgstr ""
+"Fleet cost: sum of the costs of the vehicles that were driven ÷ sum of their "
+"kilometres driven since purchase. Rental revenue (excl. VAT) deducted for the"
+" net cost per km. Amounts excl. VAT. * purchase mileage unknown: starts at "
+"the first known mileage."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Revenus des "
+"locations (HTVA) déduits pour le coût net au km. Perte de valeur : prix "
+"d'achat, taxe et frais d'achat, loyers et intérêts de financement, frais de "
+"vente, moins la valeur de revente."
+msgstr ""
+"Amounts excl. VAT (VAT recovered by the company). Kilometres driven since "
+"purchase (chassis mileage − purchase mileage, or sale mileage; purchase "
+"mileage unknown: first known mileage). Rental revenue (excl. VAT) deducted "
+"for the net cost per km. Loss of value: purchase price, purchase tax and "
+"costs, financing instalments and interest, selling costs, minus the resale "
+"value."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Achat (prix, taxes, frais, financement) et frais de vente"
+msgstr "Purchase (price, taxes, costs, financing) and selling costs"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Prix de revente HTVA (véhicules vendus) – déduit"
+msgstr "Resale price excl. VAT (sold vehicles) – deducted"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur de revente HTVA (véhicules en flotte) – déduite"
+msgstr "Resale value excl. VAT (vehicles in the fleet) – deducted"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur encodée, sinon estimation (décote)."
+msgstr "Value entered, otherwise estimate (depreciation)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus − revente)"
+msgstr "Net cost excl. VAT (costs − revenue − resale)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(n)s véhicule vendu"
+msgid_plural "%(n)s véhicules vendus"
+msgstr[0] "%(n)s vehicle sold"
+msgstr[1] "%(n)s vehicles sold"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Coût complet (achat, frais de vente et revente)"
+msgstr "Full cost (purchase, selling costs and resale)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Revente HTVA"
+msgstr "Resale excl. VAT"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "estimée"
+msgstr "estimated"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de "
+"vente parmi les coûts ; revenus des locations, prix de revente des véhicules "
+"vendus et valeur de revente des véhicules en flotte déduits pour le coût net "
+"au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage "
+"connu."
+msgstr ""
+"Fleet cost: sum of the costs of the vehicles that were driven ÷ sum of their "
+"kilometres driven since purchase. Full cost: purchase and selling costs "
+"included in the costs; rental revenue, resale price of sold vehicles and "
+"resale value of vehicles in the fleet deducted for the net cost per km. "
+"Amounts excl. VAT. * purchase mileage unknown: starts at the first known "
+"mileage."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : "
+"achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et "
+"frais de vente parmi les coûts ; revenus des locations et prix de revente "
+"(véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le "
+"coût net au km."
+msgstr ""
+"Amounts excl. VAT (VAT recovered by the company). Kilometres driven since "
+"purchase (chassis mileage − purchase mileage, or sale mileage; purchase "
+"mileage unknown: first known mileage). Full cost: purchase (price, purchase "
+"tax and costs, financing instalments and interest) and selling costs included"
+" in the costs; rental revenue and resale price (sold vehicle) or resale value"
+" (vehicle in the fleet) deducted for the net cost per km."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Prix de revente (véhicules vendus)"
+msgstr "Resale price (sold vehicles)"
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Valeur de revente (véhicules en flotte)"
+msgstr "Resale value (vehicles in the fleet)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coûts et recettes"
+msgstr "Costs and income"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Weight distribution"
 

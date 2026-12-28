@@ -1132,3 +1132,142 @@ def interdiction_supprimer(request, pk):
         messages.success(request, _("L'interdiction de location a été supprimée."))
         return redirect("voiture_location:interdictions_liste")
     return render(request, "voiture_location/interdiction_supprimer.html", {"interdiction": obj})
+
+
+
+# -----------------------------
+# Plan tarifaire : prix et caution fixe par véhicule, circuit et tours / kilomètres
+# -----------------------------
+def _peut_gerer_plans(user):
+    return _autorise(user)
+
+
+@never_cache
+@login_required
+def plan_tarifaire_trouver(request):
+    """Formulaire de location : plan tarifaire en base pour le véhicule (ou son modèle / génération / variante),
+    le circuit et le nombre de tours / kilométrage saisis. Réponse JSON : prix TVAC et caution, ou plan null."""
+    from django.http import JsonResponse
+    from voiture.voiture_exemplaire.models import VoitureExemplaire
+    from .models import PlanTarifaire
+
+    if not _autorise(request.user):
+        return JsonResponse({"plan": None}, status=403)
+    if (request.GET.get("type_location") or "circuit") != "circuit":
+        return JsonResponse({"plan": None})
+    exemplaire = VoitureExemplaire.objects.filter(societe=request.user.societe,
+                                                  pk=request.GET.get("vehicule") or None).first() \
+        if _uuid_valide(request.GET.get("vehicule")) else None
+
+    def entier(nom):
+        try:
+            v = int(request.GET.get(nom) or 0)
+            return v if v > 0 else None
+        except ValueError:
+            return None
+
+    plan = PlanTarifaire.trouver(request.user.societe, exemplaire, request.GET.get("circuit") or "",
+                                 entier("tours"), entier("km"))
+    if not plan:
+        return JsonResponse({"plan": None})
+    return JsonResponse({"plan": {
+        "id": str(plan.pk), "prix": str(plan.prix), "caution": str(plan.caution),
+        "niveau": "vehicule" if plan.voiture_exemplaire_id else "modele", "libelle": str(plan),
+    }})
+
+
+def _uuid_valide(valeur):
+    import uuid
+    try:
+        uuid.UUID(str(valeur))
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+@never_cache
+@login_required
+def plans_tarifaires_liste(request):
+    from .models import PlanTarifaire
+    if not _autorise(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    plans = (PlanTarifaire.objects.filter(societe=request.user.societe)
+             .select_related("voiture_exemplaire__voiture_marque", "voiture_exemplaire__voiture_modele",
+                             "voiture_modele__voiture_marque"))
+    vehicule = request.GET.get("vehicule") or ""
+    if vehicule and _uuid_valide(vehicule):
+        from django.db.models import Q
+        from voiture.voiture_exemplaire.models import VoitureExemplaire
+        ex = VoitureExemplaire.objects.filter(societe=request.user.societe, pk=vehicule).first()
+        # Tarifs du véhicule et tarifs de son modèle (génération, variante)
+        plans = plans.filter(Q(voiture_exemplaire_id=vehicule)
+                             | Q(voiture_exemplaire__isnull=True, voiture_modele_id=ex.voiture_modele_id if ex else None))
+    from voiture.voiture_exemplaire.models import VoitureExemplaire
+    vehicules = (VoitureExemplaire.objects.filter(societe=request.user.societe)
+                 .select_related("voiture_marque", "voiture_modele")
+                 .order_by("voiture_marque__nom_marque", "voiture_modele__nom_modele", "immatriculation"))
+    return render(request, "voiture_location/plans_tarifaires_liste.html", {
+        "plans": plans, "vehicule": vehicule, "vehicules": vehicules.values(),
+        "peut_supprimer": _peut_gerer_interdictions(request.user),
+    })
+
+
+def _plan_tarifaire_form(request, plan=None):
+    from .forms import PlanTarifaireForm
+    if not _peut_gerer_plans(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("utilisateurs:dashboard")
+    initial = None
+    if not plan:
+        initial = {k: request.GET.get(k) for k in ("voiture_exemplaire", "voiture_modele", "circuit") if request.GET.get(k)}
+    form = PlanTarifaireForm(request.POST or None, instance=plan, societe=request.user.societe, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        obj = form.save(commit=False)
+        obj.societe = request.user.societe
+        if not obj.cree_par_id:
+            obj.cree_par = request.user
+        obj.save()
+        from utilisateurs.models import UserLog
+        UserLog.objects.create(utilisateur=request.user, action=f"Plan tarifaire – {obj}"[:255])
+        messages.success(request, _("Le plan tarifaire a été enregistré."))
+        if "enregistrer_ajouter" in request.POST:
+            from urllib.parse import urlencode
+            from django.urls import reverse
+            params = {"voiture_exemplaire": obj.voiture_exemplaire_id, "voiture_modele": obj.voiture_modele_id,
+                      "circuit": obj.circuit}
+            return redirect(f"{reverse('voiture_location:plan_tarifaire_ajouter')}?"
+                            + urlencode({k: v for k, v in params.items() if v}))
+        return redirect("voiture_location:plans_tarifaires_liste")
+    return render(request, "voiture_location/plan_tarifaire_form.html", {"form": form, "plan": plan})
+
+
+@never_cache
+@login_required
+def plan_tarifaire_ajouter(request):
+    return _plan_tarifaire_form(request)
+
+
+@never_cache
+@login_required
+def plan_tarifaire_modifier(request, pk):
+    from .models import PlanTarifaire
+    if not _peut_gerer_plans(request.user):
+        return redirect("utilisateurs:dashboard")
+    return _plan_tarifaire_form(request, get_object_or_404(PlanTarifaire, societe=request.user.societe, pk=pk))
+
+
+@login_required
+def plan_tarifaire_supprimer(request, pk):
+    from .models import PlanTarifaire
+    if not _peut_gerer_interdictions(request.user):
+        messages.error(request, _("Accès refusé"))
+        return redirect("voiture_location:plans_tarifaires_liste")
+    obj = get_object_or_404(PlanTarifaire, societe=request.user.societe, pk=pk)
+    if request.method == "POST":
+        from utilisateurs.models import UserLog
+        UserLog.objects.create(utilisateur=request.user, action=f"Suppression plan tarifaire – {obj}"[:255])
+        obj.delete()
+        messages.success(request, _("Le plan tarifaire a été supprimé."))
+        return redirect("voiture_location:plans_tarifaires_liste")
+    return render(request, "voiture_location/plan_tarifaire_supprimer.html", {"plan": obj})

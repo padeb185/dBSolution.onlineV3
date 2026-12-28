@@ -116793,6 +116793,319 @@ msgstr ""
 msgid "%(a)s ans · %(km)s km/an"
 msgstr "%(a)s έτη · %(km)s km/έτος"
 
+#: voiture/voiture_location/templates/voiture_location/trackday/statistiques_pdf.html
+msgid "montants HTVA"
+msgstr "ποσά χωρίς ΦΠΑ"
+
+#: voiture/voiture_location/models.py
+msgid "Plan tarifaire"
+msgstr "Τιμολογιακό πρόγραμμα"
+
+#: voiture/voiture_location/models.py
+msgid "Plans tarifaires"
+msgstr "Τιμολογιακά προγράμματα"
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage (ou les deux)."
+msgstr "Συμπληρώστε τον αριθμό γύρων ή τα χιλιόμετρα (ή και τα δύο)."
+
+#: voiture/voiture_location/models.py
+msgid "Caution fixe (€)"
+msgstr "Σταθερή εγγύηση (€)"
+
+#: voiture/voiture_location/models.py
+msgid "0 : pas de caution."
+msgstr "0: χωρίς εγγύηση."
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage."
+msgstr "Συμπληρώστε τον αριθμό γύρων ή τα χιλιόμετρα."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule, ce circuit et cette "
+"formule."
+msgstr ""
+"Υπάρχει ήδη ενεργό τιμολογιακό πρόγραμμα για αυτό το όχημα, αυτή την πίστα "
+"και αυτή τη φόρμουλα."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été enregistré."
+msgstr "Το τιμολογιακό πρόγραμμα αποθηκεύτηκε."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été supprimé."
+msgstr "Το τιμολογιακό πρόγραμμα διαγράφηκε."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule, circuit et nombre de tours ou kilométrage : prix TVAC "
+"et caution fixe. Dans le formulaire de location, le prix et la caution sont "
+"remplis automatiquement quand le véhicule, le circuit et les tours ou "
+"kilomètres correspondent (ils restent modifiables)."
+msgstr ""
+"Μία τιμή ανά όχημα, πίστα και αριθμό γύρων ή χιλιομέτρων: τιμή με ΦΠΑ και "
+"σταθερή εγγύηση. Στη φόρμα ενοικίασης, η τιμή και η εγγύηση συμπληρώνονται "
+"αυτόματα όταν το όχημα, η πίστα και οι γύροι ή τα χιλιόμετρα ταιριάζουν "
+"(παραμένουν τροποποιήσιμες)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Ajouter un tarif"
+msgstr "Προσθήκη τιμής"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Aucun tarif enregistré."
+msgstr "Δεν έχει καταχωριστεί τιμή."
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Modifier le tarif"
+msgstr "Τροποποίηση τιμής"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Enregistrer et ajouter un autre tarif"
+msgstr "Αποθήκευση και προσθήκη άλλης τιμής"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_supprimer.html
+msgid "Supprimer le tarif"
+msgstr "Διαγραφή τιμής"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire appliqué (modifiable)."
+msgstr "Εφαρμόστηκε τιμή από το τιμολογιακό πρόγραμμα (τροποποιήσιμη)."
+
+#: voiture/voiture_location/models.py
+msgid "Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."
+msgstr "Τιμή ειδικά για αυτό το όχημα (υπερισχύει της τιμής του μοντέλου)."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Tarif commun à tous les véhicules de ce modèle, de cette génération et de "
+"cette variante."
+msgstr ""
+"Κοινή τιμή για όλα τα οχήματα αυτού του μοντέλου, αυτής της γενιάς και αυτής "
+"της έκδοσης."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Choisissez un véhicule ou un modèle (génération, variante), pas les deux."
+msgstr "Επιλέξτε όχημα ή μοντέλο (γενιά, έκδοση), όχι και τα δύο."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce "
+"circuit et cette formule."
+msgstr ""
+"Υπάρχει ήδη ενεργό τιμολογιακό πρόγραμμα για αυτό το όχημα (ή αυτό το "
+"μοντέλο), αυτή την πίστα και αυτή τη φόρμουλα."
+
+#: voiture/voiture_location/forms.py
+msgid "— Tous les véhicules du modèle choisi ci-dessous —"
+msgstr "— Όλα τα οχήματα του μοντέλου που επιλέγεται παρακάτω —"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule ou par modèle (génération, variante), circuit et nombre"
+" de tours ou kilométrage : prix TVAC et caution fixe. Dans le formulaire de "
+"location, le tarif est recherché en base : d'abord celui du véhicule, sinon "
+"celui de son modèle ; le prix et la caution sont remplis automatiquement (ils"
+" restent modifiables)."
+msgstr ""
+"Μία τιμή ανά όχημα ή ανά μοντέλο (γενιά, έκδοση), πίστα και αριθμό γύρων ή "
+"χιλιομέτρων: τιμή με ΦΠΑ και σταθερή εγγύηση. Στη φόρμα ενοικίασης η τιμή "
+"αναζητείται στη βάση δεδομένων: πρώτα του οχήματος, αλλιώς του μοντέλου του· "
+"η τιμή και η εγγύηση συμπληρώνονται αυτόματα (παραμένουν τροποποιήσιμες)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Véhicule ou modèle"
+msgstr "Όχημα ή μοντέλο"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Tous les véhicules du modèle"
+msgstr "Όλα τα οχήματα του μοντέλου"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid ""
+"Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un "
+"modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules."
+msgstr ""
+"Επιλέξτε συγκεκριμένο όχημα ή αφήστε το όχημα κενό και επιλέξτε μοντέλο "
+"(γενιά, έκδοση): η τιμή ισχύει τότε για όλα τα οχήματά του."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire (véhicule) appliqué, modifiable."
+msgstr "Εφαρμόστηκε τιμή από το τιμολογιακό πρόγραμμα (όχημα), τροποποιήσιμη."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid ""
+"Tarif du plan tarifaire (modèle, génération, variante) appliqué, modifiable."
+msgstr ""
+"Εφαρμόστηκε τιμή από το τιμολογιακό πρόγραμμα (μοντέλο, γενιά, έκδοση), "
+"τροποποιήσιμη."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût au kilomètre (avant revenus)"
+msgstr "Κόστος ανά χιλιόμετρο (πριν από τα έσοδα)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "km d'achat inconnu : premier kilométrage connu"
+msgstr "άγνωστα χιλιόμετρα αγοράς: πρώτα γνωστά χιλιόμετρα"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Revenus des locations HTVA"
+msgstr "Έσοδα ενοικιάσεων χωρίς ΦΠΑ"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus)"
+msgstr "Καθαρό κόστος χωρίς ΦΠΑ (κόστη − έσοδα)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Les revenus dépassent les coûts : bénéfice."
+msgstr "Τα έσοδα υπερβαίνουν τα κόστη: κέρδος."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(p)s %% des coûts couverts"
+msgstr "%(p)s %% των δαπανών καλύπτεται"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "loc."
+msgstr "ενοικ."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la "
+"flotte)"
+msgstr ""
+"Οχήματα χωρίς διανυθέντα χιλιόμετρα (δεν υπολογίζονται στο κόστος ανά km του "
+"στόλου)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de coûts"
+msgstr "κόστους"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de revenus"
+msgstr "εσόδων"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Renseignez le kilométrage d'achat et le kilométrage châssis pour les inclure."
+msgstr ""
+"Συμπληρώστε τα χιλιόμετρα αγοράς και τα χιλιόμετρα πλαισίου για να "
+"συμπεριληφθούν."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Revenus des locations (HTVA) "
+"déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ "
+"au premier kilométrage connu."
+msgstr ""
+"Κόστος στόλου: άθροισμα των δαπανών των οχημάτων που κινήθηκαν ÷ άθροισμα των"
+" χιλιομέτρων τους από την αγορά. Τα έσοδα ενοικιάσεων (χωρίς ΦΠΑ) αφαιρούνται"
+" για το καθαρό κόστος ανά km. Ποσά χωρίς ΦΠΑ. * άγνωστα χιλιόμετρα αγοράς: "
+"έναρξη από τα πρώτα γνωστά χιλιόμετρα."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Revenus des "
+"locations (HTVA) déduits pour le coût net au km. Perte de valeur : prix "
+"d'achat, taxe et frais d'achat, loyers et intérêts de financement, frais de "
+"vente, moins la valeur de revente."
+msgstr ""
+"Ποσά χωρίς ΦΠΑ (ο ΦΠΑ ανακτάται από την εταιρεία). Χιλιόμετρα από την αγορά "
+"(χιλιόμετρα πλαισίου − χιλιόμετρα αγοράς ή πώλησης· άγνωστα χιλιόμετρα "
+"αγοράς: πρώτα γνωστά χιλιόμετρα). Τα έσοδα ενοικιάσεων (χωρίς ΦΠΑ) "
+"αφαιρούνται για το καθαρό κόστος ανά km. Απώλεια αξίας: τιμή αγοράς, φόρος "
+"και έξοδα αγοράς, μισθώματα και τόκοι χρηματοδότησης, έξοδα πώλησης, μείον "
+"την αξία μεταπώλησης."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Achat (prix, taxes, frais, financement) et frais de vente"
+msgstr "Αγορά (τιμή, φόροι, έξοδα, χρηματοδότηση) και έξοδα πώλησης"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Prix de revente HTVA (véhicules vendus) – déduit"
+msgstr "Τιμή μεταπώλησης χωρίς ΦΠΑ (πωληθέντα οχήματα) – αφαιρείται"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur de revente HTVA (véhicules en flotte) – déduite"
+msgstr "Αξία μεταπώλησης χωρίς ΦΠΑ (οχήματα στον στόλο) – αφαιρείται"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur encodée, sinon estimation (décote)."
+msgstr "Καταχωρισμένη αξία, αλλιώς εκτίμηση (απομείωση)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus − revente)"
+msgstr "Καθαρό κόστος χωρίς ΦΠΑ (κόστη − έσοδα − μεταπώληση)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(n)s véhicule vendu"
+msgid_plural "%(n)s véhicules vendus"
+msgstr[0] "%(n)s όχημα πωλήθηκε"
+msgstr[1] "%(n)s οχήματα πωλήθηκαν"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Coût complet (achat, frais de vente et revente)"
+msgstr "Πλήρες κόστος (αγορά, έξοδα πώλησης και μεταπώληση)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Revente HTVA"
+msgstr "Μεταπώληση χωρίς ΦΠΑ"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "estimée"
+msgstr "εκτιμώμενη"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de "
+"vente parmi les coûts ; revenus des locations, prix de revente des véhicules "
+"vendus et valeur de revente des véhicules en flotte déduits pour le coût net "
+"au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage "
+"connu."
+msgstr ""
+"Κόστος στόλου: άθροισμα των δαπανών των οχημάτων που κινήθηκαν ÷ άθροισμα των"
+" χιλιομέτρων τους από την αγορά. Πλήρες κόστος: αγορά και έξοδα πώλησης στις "
+"δαπάνες· τα έσοδα ενοικιάσεων, η τιμή μεταπώλησης των πωληθέντων οχημάτων και"
+" η αξία μεταπώλησης των οχημάτων στον στόλο αφαιρούνται για το καθαρό κόστος "
+"ανά km. Ποσά χωρίς ΦΠΑ. * άγνωστα χιλιόμετρα αγοράς: έναρξη από τα πρώτα "
+"γνωστά χιλιόμετρα."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : "
+"achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et "
+"frais de vente parmi les coûts ; revenus des locations et prix de revente "
+"(véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le "
+"coût net au km."
+msgstr ""
+"Ποσά χωρίς ΦΠΑ (ο ΦΠΑ ανακτάται από την εταιρεία). Χιλιόμετρα από την αγορά "
+"(χιλιόμετρα πλαισίου − χιλιόμετρα αγοράς ή πώλησης· άγνωστα χιλιόμετρα "
+"αγοράς: πρώτα γνωστά χιλιόμετρα). Πλήρες κόστος: αγορά (τιμή, φόρος και έξοδα"
+" αγοράς, μισθώματα και τόκοι χρηματοδότησης) και έξοδα πώλησης στις δαπάνες· "
+"τα έσοδα ενοικιάσεων και η τιμή μεταπώλησης (πωληθέν όχημα) ή η αξία "
+"μεταπώλησης (όχημα στον στόλο) αφαιρούνται για το καθαρό κόστος ανά km."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Prix de revente (véhicules vendus)"
+msgstr "Τιμή μεταπώλησης (πωληθέντα οχήματα)"
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Valeur de revente (véhicules en flotte)"
+msgstr "Αξία μεταπώλησης (οχήματα στον στόλο)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coûts et recettes"
+msgstr "Κόστη και έσοδα"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Κατανομή βάρους"
 

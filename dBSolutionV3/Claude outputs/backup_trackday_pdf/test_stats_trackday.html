@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+    @page {
+        size: A4;
+        margin: 15mm 12mm 15mm 12mm;
+        @bottom-center { content: "Page " counter(page) " / " counter(pages); font-size: 9px; color: #666; }
+    }
+    html, body { width: 100%; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 10.5px; color: #111; }
+    h1 { font-size: 18px; margin-bottom: 4px; padding-bottom: 6px; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; }
+    .sous-titre { color: #555; margin-bottom: 12px; }
+    h2 { font-size: 13px; margin-top: 16px; margin-bottom: 6px; padding-bottom: 3px; color: #1e40af; border-bottom: 1px solid #93c5fd; }
+    table.donnees { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    table.donnees th, table.donnees td { border: 1px solid #d1d5db; padding: 4px 5px; vertical-align: middle; }
+    table.donnees th { background: #eff6ff; color: #1e3a8a; text-align: left; }
+    .r { text-align: right; white-space: nowrap; }
+    .total { font-weight: bold; background: #dbeafe; color: #1e3a8a; }
+    .positif { color: #15803d; } .negatif { color: #b91c1c; }
+    .kpi { width: 100%; border-collapse: separate; border-spacing: 5px; margin-left: -5px; }
+    .kpi td { border: 1px solid #d1d5db; border-top: 3px solid #1e3a8a; padding: 6px; width: 25%; vertical-align: top; }
+    .kpi .l { color: #555; font-size: 9.5px; display: block; }
+    .kpi .v { font-size: 14px; font-weight: bold; color: #1e3a8a; }
+    .grille { width: 100%; border-collapse: separate; border-spacing: 6px; margin-left: -6px; }
+    .grille > tbody > tr > td, .grille > tr > td { width: 50%; vertical-align: top; border: 1px solid #e5e7eb; padding: 6px; }
+    .grille h2 { margin-top: 0; }
+    table.camembert { width: 100%; border-collapse: collapse; }
+    table.camembert td { vertical-align: middle; border: none; padding: 0; }
+    table.camembert td.dessin { width: 150px; }
+    table.legende { width: 100%; border-collapse: collapse; font-size: 9px; }
+    table.legende td { border: none; padding: 1px 3px; }
+    .pastille { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; }
+    .vide { color: #6b7280; font-style: italic; }
+    .barre-fond { background: #f1f5f9; height: 10px; width: 100%; }
+    .barre { background: #93c5fd; height: 10px; }
+    .societe-header { display: table; width: 100%; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #1e3a8a; }
+    .societe-informations { display: table-cell; width: 75%; vertical-align: top; line-height: 1.5; }
+    .societe-nom { font-size: 16px; font-weight: bold; color: #1e3a8a; margin-bottom: 6px; }
+    .societe-logo { display: table-cell; width: 25%; text-align: right; vertical-align: top; }
+    .societe-logo img { max-width: 150px; max-height: 110px; }
+    .footer { margin-top: 20px; font-size: 9px; color: #666; text-align: center; }
+    h1, h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    thead { display: table-header-group; }
+    .bloc { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+
+<div class="societe-header">
+    <div class="societe-informations">
+        <div class="societe-nom">Démo SRL</div>
+        
+        <div><strong>Numéro de TVA :</strong> BE0123456789</div>
+    </div>
+    <div class="societe-logo"><img src="Démo SRL.png" alt=""></div>
+</div>
+
+
+<h1>Statistiques Trackday 2,026<sup style="color:#dc2626">*</sup></h1>
+<div class="sous-titre">Synthèse 2,026 – montants HTVA</div>
+
+<table class="kpi bloc">
+    <tr>
+        <td><span class="l">Trackdays</span><span class="v">2</span></td>
+        <td><span class="l">Véhicules engagés</span><span class="v">13</span></td>
+        <td><span class="l">Véhicules par Trackday</span><span class="v">6.5</span></td>
+        <td><span class="l">Box utilisés</span><span class="v">10</span></td>
+    </tr>
+    <tr>
+        <td><span class="l">Tours réservés</span><span class="v">120</span></td>
+        <td><span class="l">Ventes HTVA</span><span class="v">13,900.00 €</span></td>
+        <td><span class="l">Prix d'achat total HTVA</span><span class="v">10,700.00 €</span></td>
+        <td><span class="l">Marge</span><span class="v positif">3,200.00 € <small>(23.0 %)</small></span></td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td><h2>Recettes HTVA par type</h2><table class="camembert"><tr><td class="dessin"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><path d="M72,72 L72.00,2.00 A70,70 0 1,1 2.04,69.63 Z" fill="#2563eb" stroke="#fff" stroke-width="1"/><path d="M72,72 L2.04,69.63 A70,70 0 0,1 41.42,9.03 Z" fill="#f59e0b" stroke="#fff" stroke-width="1"/><path d="M72,72 L41.42,9.03 A70,70 0 0,1 72.00,2.00 Z" fill="#10b981" stroke="#fff" stroke-width="1"/></svg></td><td><table class="legende"><tr><td><span class="pastille" style="background:#2563eb"></span>Location véhicule</td><td class="r">10 500,00 €</td><td class="r">75.5 %</td></tr><tr><td><span class="pastille" style="background:#f59e0b"></span>Tours</td><td class="r">2 400,00 €</td><td class="r">17.3 %</td></tr><tr><td><span class="pastille" style="background:#10b981"></span>Box</td><td class="r">1 000,00 €</td><td class="r">7.2 %</td></tr></table></td></tr></table></td>
+        <td><h2>Coûts HTVA par catégorie</h2><table class="camembert"><tr><td class="dessin"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><path d="M72,72 L72.00,2.00 A70,70 0 1,1 14.30,111.63 Z" fill="#ef4444" stroke="#fff" stroke-width="1"/><path d="M72,72 L14.30,111.63 A70,70 0 0,1 18.01,27.44 Z" fill="#f59e0b" stroke="#fff" stroke-width="1"/><path d="M72,72 L18.01,27.44 A70,70 0 0,1 72.00,2.00 Z" fill="#8b5cf6" stroke="#fff" stroke-width="1"/></svg></td><td><table class="legende"><tr><td><span class="pastille" style="background:#ef4444"></span>Location circuit</td><td class="r">7 000,00 €</td><td class="r">65.4 %</td></tr><tr><td><span class="pastille" style="background:#f59e0b"></span>Carburant</td><td class="r">2 200,00 €</td><td class="r">20.6 %</td></tr><tr><td><span class="pastille" style="background:#8b5cf6"></span>Pneus</td><td class="r">1 500,00 €</td><td class="r">14.0 %</td></tr></table></td></tr></table></td>
+    </tr>
+    <tr class="bloc">
+        <td><h2>Ventes HTVA par circuit</h2><table class="camembert"><tr><td class="dessin"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><path d="M72,72 L72.00,2.00 A70,70 0 1,1 4.78,91.51 Z" fill="#2563eb" stroke="#fff" stroke-width="1"/><path d="M72,72 L4.78,91.51 A70,70 0 0,1 72.00,2.00 Z" fill="#f59e0b" stroke="#fff" stroke-width="1"/></svg></td><td><table class="legende"><tr><td><span class="pastille" style="background:#2563eb"></span>Spa-Francorchamps</td><td class="r">9 800,00 €</td><td class="r">70.5 %</td></tr><tr><td><span class="pastille" style="background:#f59e0b"></span>Zolder</td><td class="r">4 100,00 €</td><td class="r">29.5 %</td></tr></table></td></tr></table></td>
+        <td><h2>Coûts et marge</h2><table class="camembert"><tr><td class="dessin"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><path d="M72,72 L72.00,2.00 A70,70 0 1,1 2.54,63.32 Z" fill="#ef4444" stroke="#fff" stroke-width="1"/><path d="M72,72 L2.54,63.32 A70,70 0 0,1 72.00,2.00 Z" fill="#16a34a" stroke="#fff" stroke-width="1"/></svg></td><td><table class="legende"><tr><td><span class="pastille" style="background:#ef4444"></span>Coûts</td><td class="r">10 700,00 €</td><td class="r">77.0 %</td></tr><tr><td><span class="pastille" style="background:#16a34a"></span>Marge</td><td class="r">3 200,00 €</td><td class="r">23.0 %</td></tr></table></td></tr></table>
+            </td>
+    </tr>
+</table>
+
+<h2>Rentabilité par Trackday</h2>
+<table class="donnees">
+    <thead><tr>
+        <th>Date</th><th>Circuit</th><th class="r">Véhicules</th><th class="r">Box</th>
+        <th class="r">Ventes HTVA</th><th class="r">Coûts HTVA</th><th class="r">Marge</th><th class="r">%</th>
+    </tr></thead>
+    <tbody>
+    
+        <tr>
+            <td style="white-space:nowrap">12/04/2026</td>
+            <td>Spa-Francorchamps <small>(Printemps)</small></td>
+            <td class="r">8</td>
+            <td class="r">6 / 10</td>
+            <td class="r">9,800.00 €</td>
+            <td class="r">6,200.00 €</td>
+            <td class="r positif"><strong>3,600.00 €</strong></td>
+            <td class="r">36.7</td>
+        </tr>
+    
+        <tr>
+            <td style="white-space:nowrap">20/06/2026</td>
+            <td>Zolder</td>
+            <td class="r">5</td>
+            <td class="r">4 / 8</td>
+            <td class="r">4,100.00 €</td>
+            <td class="r">4,500.00 €</td>
+            <td class="r negatif"><strong>-400.00 €</strong></td>
+            <td class="r">-9.8</td>
+        </tr>
+    
+    
+        <tr class="total">
+            <td colspan="2">Total</td>
+            <td class="r">13</td><td class="r">10</td>
+            <td class="r">13,900.00 €</td>
+            <td class="r">10,700.00 €</td>
+            <td class="r">3,200.00 €</td>
+            <td class="r">23.0</td>
+        </tr>
+    
+    </tbody>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td>
+            <h2>Différentes recettes</h2>
+            <table class="donnees">
+                <thead><tr><th>Recette</th><th class="r">Montant HTVA</th><th class="r">%</th></tr></thead>
+                <tbody>
+                
+                    <tr><td>Location véhicule</td><td class="r">10,500.00 €</td>
+                        <td class="r">76 %</td></tr>
+                
+                    <tr><td>Tours</td><td class="r">2,400.00 €</td>
+                        <td class="r">17 %</td></tr>
+                
+                    <tr><td>Box</td><td class="r">1,000.00 €</td>
+                        <td class="r">7 %</td></tr>
+                
+                <tr class="total"><td>Total</td><td class="r">13,900.00 €</td><td></td></tr>
+                </tbody>
+            </table>
+        </td>
+        <td>
+            <h2>Différents coûts</h2>
+            <table class="donnees">
+                <thead><tr><th>Catégorie</th><th class="r">Montant HTVA</th><th class="r">%</th></tr></thead>
+                <tbody>
+                
+                    <tr><td>Location circuit</td><td class="r">7,000.00 €</td>
+                        <td class="r">65 %</td></tr>
+                
+                    <tr><td>Carburant</td><td class="r">2,200.00 €</td>
+                        <td class="r">21 %</td></tr>
+                
+                    <tr><td>Pneus</td><td class="r">1,500.00 €</td>
+                        <td class="r">14 %</td></tr>
+                
+                <tr class="total"><td>Total</td><td class="r">10,700.00 €</td><td></td></tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td>
+            <h2>Par circuit</h2>
+            <table class="donnees">
+                <thead><tr><th>Circuit</th><th class="r">Trackdays</th><th class="r">Véhicules</th><th class="r">Ventes HTVA</th><th class="r">Marge</th></tr></thead>
+                <tbody>
+                
+                    <tr><td>Spa-Francorchamps</td><td class="r">1</td><td class="r">8</td>
+                        <td class="r">9,800.00 €</td>
+                        <td class="r positif">3,600.00 € (36.7 %)</td></tr>
+                
+                    <tr><td>Zolder</td><td class="r">1</td><td class="r">5</td>
+                        <td class="r">4,100.00 €</td>
+                        <td class="r negatif">-400.00 € (-9.8 %)</td></tr>
+                
+                </tbody>
+            </table>
+        </td>
+        <td>
+            <h2>Ventes HTVA par mois</h2>
+            <table class="donnees">
+                <tbody>
+                
+                    <tr><td style="width:22%">April</td>
+                        <td><div class="barre-fond"><div class="barre" style="width: 100%"></div></div></td>
+                        <td class="r" style="width:26%">9,800 €</td>
+                        <td class="r" style="width:16%">8 véh.</td></tr>
+                
+                    <tr><td style="width:22%">June</td>
+                        <td><div class="barre-fond"><div class="barre" style="width: 41%"></div></div></td>
+                        <td class="r" style="width:26%">4,100 €</td>
+                        <td class="r" style="width:16%">5 véh.</td></tr>
+                
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<div class="footer">
+    Document généré automatiquement par CarsCosts.com.<br>
+    Date export : 28/12/2026 16:40
+</div>
+
+</body>
+</html>

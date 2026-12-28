@@ -1,0 +1,72 @@
+{% load i18n %}
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white shadow rounded-lg p-4 border-l-4 border-blue-600"><p class="text-gray-600 text-sm">{% trans "Coût au kilomètre" %}</p><p class="text-3xl font-bold">{% if cout.par_km is not None %}{{ cout.par_km|floatformat:"3g" }} €{% else %}—{% endif %}</p><p class="text-xs text-gray-500">{% if cout.par_100km is not None %}{{ cout.par_100km|floatformat:"2g" }} € / 100 km{% endif %}</p></div>
+    <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Coût total HTVA" %}</p><p class="text-2xl font-bold">{{ cout.total|floatformat:"2g" }} €</p></div>
+    <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Kilomètres parcourus" %}</p><p class="text-2xl font-bold">{{ cout.km|floatformat:"0g" }} km</p></div>
+    <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Poste principal" %}</p>{% with p=cout.lignes|dictsortreversed:"montant"|first %}<p class="text-xl font-bold">{% if p %}{{ p.libelle }}{% else %}—{% endif %}</p><p class="text-xs text-gray-500">{% if p %}{{ p.part|floatformat:"1" }} %{% endif %}</p>{% endwith %}</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-6">
+    <div class="bg-white shadow-md rounded-lg p-4 lg:col-span-2 flex flex-col items-center">
+        <h2 class="text-lg font-semibold mb-3 self-start">{% trans "Répartition des coûts" %}</h2>
+        {% if cout.camembert %}<div style="width:100%; max-width:420px;"><canvas id="camembert-couts"></canvas></div>{% else %}<p class="text-gray-500 text-sm">{% trans "Aucun coût enregistré." %}</p>{% endif %}
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 lg:col-span-3 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Coût par poste" %}</h2>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Poste" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Montant HTVA" %}</th>
+                <th class="border px-3 py-2 text-right">€ / km</th>
+                <th class="border px-3 py-2 text-right">€ / 100 km</th>
+                <th class="border px-3 py-2 text-right">{% trans "Part" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for l in cout.lignes %}
+                <tr>
+                    <td class="border px-3 py-2"><span style="display:inline-block; width:12px; height:12px; border-radius:3px; background:{{ l.couleur }}; margin-right:6px; vertical-align:middle;"></span>{{ l.libelle }}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ l.montant|floatformat:"2g" }} €</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if l.par_km is not None %}{{ l.par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if l.par_100km is not None %}{{ l.par_100km|floatformat:"2g" }}{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">
+                        <div class="flex items-center justify-end gap-2"><div style="width:60px; height:6px; background:#f3f4f6; border-radius:3px;"><div style="width:{{ l.part|floatformat:'0' }}%; height:6px; background:{{ l.couleur }}; border-radius:3px;"></div></div>{{ l.part|floatformat:"1" }} %</div>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5" class="border px-3 py-3 text-gray-500">{% trans "Aucun coût enregistré." %}</td></tr>
+            {% endfor %}
+            </tbody>
+            {% if cout.lignes %}
+            <tfoot><tr class="bg-gray-50 font-bold">
+                <td class="border px-3 py-2">{% trans "Total" %}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{{ cout.total|floatformat:"2g" }} €</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{% if cout.par_km is not None %}{{ cout.par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 text-right tabular-nums">{% if cout.par_100km is not None %}{{ cout.par_100km|floatformat:"2g" }}{% else %}—{% endif %}</td>
+                <td class="border px-3 py-2 text-right">100 %</td>
+            </tr></tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+{{ cout.camembert|json_script:"donnees-camembert" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const el = document.getElementById("camembert-couts");
+    if (!el || typeof Chart === "undefined") return;
+    const d = JSON.parse(document.getElementById("donnees-camembert").textContent);
+    const total = d.reduce((s, x) => s + x.montant, 0);
+    new Chart(el, {
+        type: "pie",
+        data: {labels: d.map(x => x.libelle), datasets: [{data: d.map(x => x.montant), backgroundColor: d.map(x => x.couleur), borderColor: "#fff", borderWidth: 2}]},
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {position: "bottom", labels: {boxWidth: 12, font: {size: 11}}},
+                tooltip: {callbacks: {label: c => c.label + " : " + c.raw.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " € (" + (total ? (c.raw / total * 100).toFixed(1) : 0) + " %)"}}
+            }
+        }
+    });
+});
+</script>

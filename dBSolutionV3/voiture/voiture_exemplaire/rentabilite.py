@@ -15,7 +15,8 @@ Rentabilité d'un véhicule (Données financières).
   − revenus des locations (HTVA)
   = résultat net du véhicule
 
-Coût au kilomètre : coûts ÷ kilomètres parcourus depuis l'achat (km châssis − km de départ).
+Coût au kilomètre : coûts ÷ kilomètres parcourus depuis l'achat (km châssis − km de départ ; départ = km
+d'achat, sinon premier kilométrage connu : voir kilometres_parcourus).
 Les montants énergie sont HTVA : la TVA est récupérée par la société.
 """
 from collections import OrderedDict
@@ -358,6 +359,38 @@ def vente_emise(ex):
         return None
 
 
+def kilometres_parcourus(ex, vente=None):
+    """
+    (km de départ, km de fin, source du départ) des kilomètres parcourus depuis l'achat.
+    Départ : kilométrage d'achat ; s'il n'est pas renseigné, premier kilométrage connu du véhicule (création de la
+    fiche, sinon plus petit kilométrage des pleins / maintenances) – et non 0, qui compterait tout le compteur
+    alors que les coûts ne sont suivis que depuis l'achat (coût au km sous-estimé).
+    Fin : kilométrage de vente si le véhicule est vendu, sinon kilométrage châssis ; s'il manque, le plus grand
+    kilométrage relevé (pleins, recharges, maintenances).
+    """
+    if ex.kilometrage_achat is not None:
+        depart, source = int(ex.kilometrage_achat), "achat"
+    else:
+        depart, source = km_reference_carburant(ex)
+        source = "premier_releve"
+    if vente and vente.kilometrage_vente:
+        fin = int(vente.kilometrage_vente)
+    else:
+        fin = int(ex.kilometres_chassis or 0)
+        if not fin:
+            from django.db.models import Max
+            from fuel.models import Fuel
+            from maintenance.models import Maintenance
+            from recharge.models import Electricite
+            releves = [
+                Fuel.objects.filter(voiture_exemplaire=ex).aggregate(m=Max("kilometrage_fuel"))["m"],
+                Electricite.objects.filter(voiture_exemplaire=ex).aggregate(m=Max("kilometrage_electricite"))["m"],
+                Maintenance.objects.filter(voiture_exemplaire=ex).aggregate(m=Max("kilometres_chassis"))["m"],
+            ]
+            fin = max([int(v) for v in releves if v] or [0])
+    return depart, max(fin, depart), source
+
+
 def rentabilite(ex):
     vente = vente_emise(ex)
     acquisition = {
@@ -378,8 +411,8 @@ def rentabilite(ex):
         acquisition["interets"] = r2(financement["lignes"].get("interets"))
     acquisition["total"] = r2(sum(acquisition.values(), ZERO))
 
-    km_fin = (vente.kilometrage_vente if vente and vente.kilometrage_vente else ex.kilometres_chassis) or 0
-    km = max(int(km_fin) - int(ex.kilometrage_achat or 0), 0)
+    km_depart, km_fin, source_km_depart = kilometres_parcourus(ex, vente)
+    km = max(km_fin - km_depart, 0)
 
     en = energie(ex)
     # Carburant non encodé : estimation ajoutée aux coûts d'énergie (HTVA)
@@ -430,7 +463,9 @@ def rentabilite(ex):
         "cout_net": cout_net,
         "resultat": resultat,
         "km": km,
-        "km_depart": int(ex.kilometrage_achat or 0),
+        "km_depart": km_depart,
+        "km_fin": km_fin,
+        "source_km_depart": source_km_depart,
         "par_km": {
             "energie": par_km(total_energie),
             "maintenances": par_km(mt["total"]),

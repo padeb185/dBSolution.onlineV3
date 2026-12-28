@@ -1891,3 +1891,109 @@ class ReversementLocation(models.Model):
             "contrepartie": COMPTE_DETTES_PROPRIETAIRES, "piece": self.piece,
             "source": "reversement", "objet": self, "ordre": 6,
         }
+
+
+# =====================================================================
+# PLAN TARIFAIRE : prix et caution fixés par véhicule, circuit et formule (tours ou kilomètres)
+# =====================================================================
+class PlanTarifaire(models.Model):
+    """Tarif d'un véhicule sur un circuit pour un nombre de tours ou un kilométrage : prix TVAC et caution fixe.
+    Repris automatiquement dans le formulaire de location quand véhicule, circuit et tours / km correspondent."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    societe = models.ForeignKey("societe.Societe", on_delete=models.CASCADE, related_name="plans_tarifaires")
+    # Cible : un véhicule précis OU un modèle (marque, modèle, génération, phase, variante = VoitureModele)
+    voiture_exemplaire = models.ForeignKey(
+        "voiture_exemplaire.VoitureExemplaire", on_delete=models.CASCADE, related_name="plans_tarifaires",
+        null=True, blank=True, verbose_name=_("Véhicule"),
+        help_text=_("Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."),
+    )
+    voiture_modele = models.ForeignKey(
+        "voiture_modele.VoitureModele", on_delete=models.CASCADE, related_name="plans_tarifaires",
+        null=True, blank=True, verbose_name=_("Modèle, génération, variante"),
+        help_text=_("Tarif commun à tous les véhicules de ce modèle, de cette génération et de cette variante."),
+    )
+    circuit = models.CharField(max_length=40, choices=choix_circuits, verbose_name=_("Circuit"))
+    nombre_tours = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1)], verbose_name=_("Nombre de tours"),
+        help_text=_("Renseignez le nombre de tours ou le kilométrage (ou les deux)."),
+    )
+    kilometrage = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1)], verbose_name=_("Kilométrage"),
+    )
+    prix = models.DecimalField(
+        max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0"))], verbose_name=_("Prix TVAC (€)"),
+    )
+    caution = models.DecimalField(
+        max_digits=10, decimal_places=2, default=Decimal("0"), validators=[MinValueValidator(Decimal("0"))],
+        verbose_name=_("Caution fixe (€)"), help_text=_("0 : pas de caution."),
+    )
+    actif = models.BooleanField(_("Actif"), default=True)
+    cree_par = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                 related_name="plans_tarifaires_crees", editable=False)
+    created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Plan tarifaire")
+        verbose_name_plural = _("Plans tarifaires")
+        ordering = ["voiture_modele__nom_modele", "voiture_exemplaire__immatriculation", "circuit", "nombre_tours",
+                    "kilometrage"]
+
+    def __str__(self):
+        return f"{self.cible_affichage} – {self.get_circuit_display()} – {self.formule_affichage}"
+
+    @property
+    def cible_affichage(self):
+        if self.voiture_exemplaire_id:
+            return str(self.voiture_exemplaire)
+        m = self.voiture_modele
+        return f"{m.voiture_marque.nom_marque} {m}" if m else ""
+
+    @classmethod
+    def trouver(cls, societe, exemplaire, circuit, nombre_tours=None, kilometrage=None):
+        """Plan tarifaire actif en base pour ce véhicule (sinon son modèle / génération / variante), ce circuit et
+        ce nombre de tours ou ce kilométrage. Le tarif du véhicule l'emporte sur celui du modèle ; None si aucun."""
+        tours = int(nombre_tours) if nombre_tours else None
+        km = int(kilometrage) if kilometrage else None
+        if not exemplaire or not circuit or (tours is None and km is None):
+            return None
+        q = models.Q(voiture_exemplaire_id=exemplaire.pk)
+        if exemplaire.voiture_modele_id:
+            q |= models.Q(voiture_exemplaire__isnull=True, voiture_modele_id=exemplaire.voiture_modele_id)
+        candidats = []
+        for p in cls.objects.filter(q, societe=societe, circuit=circuit, actif=True):
+            if tours is not None and p.nombre_tours and p.nombre_tours != tours:
+                continue
+            if km is not None and p.kilometrage and p.kilometrage != km:
+                continue
+            if (tours is not None and p.nombre_tours == tours) or (km is not None and p.kilometrage == km):
+                # Priorité : véhicule précis, puis formule complète (tours et km identiques)
+                score = (0 if p.voiture_exemplaire_id else 1,
+                         0 if (p.nombre_tours == tours and p.kilometrage == km) else 1)
+                candidats.append((score, p))
+        return min(candidats, key=lambda c: c[0])[1] if candidats else None
+
+    @property
+    def formule_affichage(self):
+        morceaux = []
+        if self.nombre_tours:
+            morceaux.append(ngettext("%(n)s tour", "%(n)s tours", self.nombre_tours) % {"n": self.nombre_tours})
+        if self.kilometrage:
+            morceaux.append(f"{self.kilometrage} km")
+        return " / ".join(morceaux)
+
+    def clean(self):
+        super().clean()
+        if bool(self.voiture_exemplaire_id) == bool(self.voiture_modele_id):
+            raise ValidationError({"voiture_modele": _("Choisissez un véhicule ou un modèle (génération, variante), pas les deux.")})
+        if not self.nombre_tours and not self.kilometrage:
+            raise ValidationError({"nombre_tours": _("Renseignez le nombre de tours ou le kilométrage.")})
+        if self.societe_id and self.circuit:
+            doublons = PlanTarifaire.objects.filter(
+                societe_id=self.societe_id, voiture_exemplaire_id=self.voiture_exemplaire_id,
+                voiture_modele_id=self.voiture_modele_id, circuit=self.circuit,
+                nombre_tours=self.nombre_tours, kilometrage=self.kilometrage, actif=True,
+            ).exclude(pk=self.pk)
+            if self.actif and doublons.exists():
+                raise ValidationError(_("Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce circuit et cette formule."))

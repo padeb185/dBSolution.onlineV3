@@ -1,0 +1,199 @@
+{% load i18n static format_numbers %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+    @page {
+        size: A4;
+        margin: 15mm 12mm 15mm 12mm;
+        @bottom-center { content: "{% trans 'Page' %} " counter(page) " / " counter(pages); font-size: 9px; color: #666; }
+    }
+    html, body { width: 100%; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 10.5px; color: #111; }
+    h1 { font-size: 18px; margin-bottom: 4px; padding-bottom: 6px; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; }
+    .sous-titre { color: #555; margin-bottom: 12px; }
+    h2 { font-size: 13px; margin-top: 16px; margin-bottom: 6px; padding-bottom: 3px; color: #1e40af; border-bottom: 1px solid #93c5fd; }
+    table.donnees { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    table.donnees th, table.donnees td { border: 1px solid #d1d5db; padding: 4px 5px; vertical-align: middle; }
+    table.donnees th { background: #eff6ff; color: #1e3a8a; text-align: left; }
+    .r { text-align: right; white-space: nowrap; }
+    .total { font-weight: bold; background: #dbeafe; color: #1e3a8a; }
+    .positif { color: #15803d; } .negatif { color: #b91c1c; }
+    .kpi { width: 100%; border-collapse: separate; border-spacing: 5px; margin-left: -5px; }
+    .kpi td { border: 1px solid #d1d5db; border-top: 3px solid #1e3a8a; padding: 6px; width: 25%; vertical-align: top; }
+    .kpi .l { color: #555; font-size: 9.5px; display: block; }
+    .kpi .v { font-size: 14px; font-weight: bold; color: #1e3a8a; }
+    .grille { width: 100%; border-collapse: separate; border-spacing: 6px; margin-left: -6px; }
+    .grille > tbody > tr > td, .grille > tr > td { width: 50%; vertical-align: top; border: 1px solid #e5e7eb; padding: 6px; }
+    .grille h2 { margin-top: 0; }
+    table.camembert { width: 100%; border-collapse: collapse; }
+    table.camembert td { vertical-align: middle; border: none; padding: 0; }
+    table.camembert td.dessin { width: 150px; }
+    table.legende { width: 100%; border-collapse: collapse; font-size: 9px; }
+    table.legende td { border: none; padding: 1px 3px; }
+    .pastille { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; }
+    .vide { color: #6b7280; font-style: italic; }
+    .barre-fond { background: #f1f5f9; height: 10px; width: 100%; }
+    .barre { background: #93c5fd; height: 10px; }
+    .societe-header { display: table; width: 100%; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #1e3a8a; }
+    .societe-informations { display: table-cell; width: 75%; vertical-align: top; line-height: 1.5; }
+    .societe-nom { font-size: 16px; font-weight: bold; color: #1e3a8a; margin-bottom: 6px; }
+    .societe-logo { display: table-cell; width: 25%; text-align: right; vertical-align: top; }
+    .societe-logo img { max-width: 150px; max-height: 110px; }
+    .footer { margin-top: 20px; font-size: 9px; color: #666; text-align: center; }
+    h1, h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    thead { display: table-header-group; }
+    .bloc { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+{% if societe %}
+<div class="societe-header">
+    <div class="societe-informations">
+        <div class="societe-nom">{{ societe.nom }}</div>
+        {% if societe.adresse %}
+            <div>{{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %} / {{ societe.adresse.boite }}{% endif %}</div>
+            <div>{{ societe.adresse.code_postal }} {{ societe.adresse.ville }}</div>
+        {% endif %}
+        {% if societe.numero_tva %}<div><strong>{% trans "Numéro de TVA" %} :</strong> {{ societe.numero_tva|format_tva }}</div>{% endif %}
+    </div>
+    <div class="societe-logo"><img src="{% static 'societe/' %}{{ societe.nom }}.png" alt=""></div>
+</div>
+{% endif %}
+
+<h1>{% trans "Statistiques Trackday" %} {{ annee|stringformat:"d" }}<sup style="color:#dc2626">*</sup></h1>
+<div class="sous-titre">{% blocktrans %}Synthèse {{ annee }}{% endblocktrans %} – {% trans "montants HTVA" %}</div>
+
+<table class="kpi bloc">
+    <tr>
+        <td><span class="l">{% trans "Trackdays" %}</span><span class="v">{{ totaux.nb }}</span></td>
+        <td><span class="l">{% trans "Véhicules engagés" %}</span><span class="v">{{ totaux.nb_vehicules }}</span></td>
+        <td><span class="l">{% trans "Véhicules par Trackday" %}</span><span class="v">{{ totaux.vehicules_moyen }}</span></td>
+        <td><span class="l">{% trans "Box utilisés" %}</span><span class="v">{{ totaux.nb_box }}</span></td>
+    </tr>
+    <tr>
+        <td><span class="l">{% trans "Tours réservés" %}</span><span class="v">{{ totaux.tours }}</span></td>
+        <td><span class="l">{% trans "Ventes HTVA" %}</span><span class="v">{{ totaux.ventes_htva|floatformat:"2g" }} €</span></td>
+        <td><span class="l">{% trans "Prix d'achat total HTVA" %}</span><span class="v">{{ totaux.couts_htva|floatformat:"2g" }} €</span></td>
+        <td><span class="l">{% trans "Marge" %}</span><span class="v {% if totaux.marge >= 0 %}positif{% else %}negatif{% endif %}">{{ totaux.marge|floatformat:"2g" }} €{% if totaux.marge_pct is not None %} <small>({{ totaux.marge_pct }} %)</small>{% endif %}</span></td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td><h2>{% trans "Recettes HTVA par type" %}</h2>{% if svg_recettes %}{{ svg_recettes }}{% else %}<p class="vide">{% trans "Aucune donnée sur la période." %}</p>{% endif %}</td>
+        <td><h2>{% trans "Coûts HTVA par catégorie" %}</h2>{% if svg_couts %}{{ svg_couts }}{% else %}<p class="vide">{% trans "Aucune donnée sur la période." %}</p>{% endif %}</td>
+    </tr>
+    <tr class="bloc">
+        <td><h2>{% trans "Ventes HTVA par circuit" %}</h2>{% if svg_circuits %}{{ svg_circuits }}{% else %}<p class="vide">{% trans "Aucune donnée sur la période." %}</p>{% endif %}</td>
+        <td><h2>{% trans "Coûts et marge" %}</h2>{% if svg_resultat %}{{ svg_resultat }}{% else %}<p class="vide">{% trans "Aucune donnée sur la période." %}</p>{% endif %}
+            {% if totaux.marge <= 0 and totaux.ventes_htva %}<p class="negatif">{% trans "Les coûts dépassent les ventes : pas de marge sur la période." %}</p>{% endif %}</td>
+    </tr>
+</table>
+
+<h2>{% trans "Rentabilité par Trackday" %}</h2>
+<table class="donnees">
+    <thead><tr>
+        <th>{% trans "Date" %}</th><th>{% trans "Circuit" %}</th><th class="r">{% trans "Véhicules" %}</th><th class="r">{% trans "Box" %}</th>
+        <th class="r">{% trans "Ventes HTVA" %}</th><th class="r">{% trans "Coûts HTVA" %}</th><th class="r">{% trans "Marge" %}</th><th class="r">%</th>
+    </tr></thead>
+    <tbody>
+    {% for l in lignes %}
+        <tr>
+            <td style="white-space:nowrap">{{ l.t.periode_affichage }}</td>
+            <td>{{ l.t.get_circuit_display }}{% if l.t.nom %} <small>({{ l.t.nom }})</small>{% endif %}</td>
+            <td class="r">{{ l.nb_vehicules }}</td>
+            <td class="r">{{ l.nb_box }} / {{ l.nombre_box }}</td>
+            <td class="r">{{ l.ventes_htva|floatformat:"2g" }} €</td>
+            <td class="r">{{ l.couts_htva|floatformat:"2g" }} €</td>
+            <td class="r {% if l.marge >= 0 %}positif{% else %}negatif{% endif %}"><strong>{{ l.marge|floatformat:"2g" }} €</strong></td>
+            <td class="r">{{ l.marge_pct|default:"-" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="8" class="vide">{% trans "Aucun Trackday sur l'année." %}</td></tr>
+    {% endfor %}
+    {% if lignes %}
+        <tr class="total">
+            <td colspan="2">{% trans "Total" %}</td>
+            <td class="r">{{ totaux.nb_vehicules }}</td><td class="r">{{ totaux.nb_box }}</td>
+            <td class="r">{{ totaux.ventes_htva|floatformat:"2g" }} €</td>
+            <td class="r">{{ totaux.couts_htva|floatformat:"2g" }} €</td>
+            <td class="r">{{ totaux.marge|floatformat:"2g" }} €</td>
+            <td class="r">{{ totaux.marge_pct|default:"-" }}</td>
+        </tr>
+    {% endif %}
+    </tbody>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td>
+            <h2>{% trans "Différentes recettes" %}</h2>
+            <table class="donnees">
+                <thead><tr><th>{% trans "Recette" %}</th><th class="r">{% trans "Montant HTVA" %}</th><th class="r">%</th></tr></thead>
+                <tbody>
+                {% for r in recettes_liste %}
+                    <tr><td>{{ r.label }}</td><td class="r">{{ r.valeur|floatformat:"2g" }} €</td>
+                        <td class="r">{% if totaux.ventes_htva %}{% widthratio r.valeur totaux.ventes_htva 100 %} %{% endif %}</td></tr>
+                {% empty %}<tr><td colspan="3" class="vide">-</td></tr>{% endfor %}
+                <tr class="total"><td>{% trans "Total" %}</td><td class="r">{{ totaux.ventes_htva|floatformat:"2g" }} €</td><td></td></tr>
+                </tbody>
+            </table>
+        </td>
+        <td>
+            <h2>{% trans "Différents coûts" %}</h2>
+            <table class="donnees">
+                <thead><tr><th>{% trans "Catégorie" %}</th><th class="r">{% trans "Montant HTVA" %}</th><th class="r">%</th></tr></thead>
+                <tbody>
+                {% for c in couts_liste %}
+                    <tr><td>{{ c.label }}</td><td class="r">{{ c.valeur|floatformat:"2g" }} €</td>
+                        <td class="r">{% if totaux.couts_htva %}{% widthratio c.valeur totaux.couts_htva 100 %} %{% endif %}</td></tr>
+                {% empty %}<tr><td colspan="3" class="vide">-</td></tr>{% endfor %}
+                <tr class="total"><td>{% trans "Total" %}</td><td class="r">{{ totaux.couts_htva|floatformat:"2g" }} €</td><td></td></tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td>
+            <h2>{% trans "Par circuit" %}</h2>
+            <table class="donnees">
+                <thead><tr><th>{% trans "Circuit" %}</th><th class="r">{% trans "Trackdays" %}</th><th class="r">{% trans "Véhicules" %}</th><th class="r">{% trans "Ventes HTVA" %}</th><th class="r">{% trans "Marge" %}</th></tr></thead>
+                <tbody>
+                {% for c in par_circuit %}
+                    <tr><td>{{ c.circuit }}</td><td class="r">{{ c.nb }}</td><td class="r">{{ c.nb_vehicules }}</td>
+                        <td class="r">{{ c.ventes_htva|floatformat:"2g" }} €</td>
+                        <td class="r {% if c.marge >= 0 %}positif{% else %}negatif{% endif %}">{{ c.marge|floatformat:"2g" }} €{% if c.marge_pct is not None %} ({{ c.marge_pct }} %){% endif %}</td></tr>
+                {% empty %}<tr><td colspan="5" class="vide">-</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </td>
+        <td>
+            <h2>{% trans "Ventes HTVA par mois" %}</h2>
+            <table class="donnees">
+                <tbody>
+                {% for m in par_mois %}
+                    <tr><td style="width:22%">{{ m.date|date:"F" }}</td>
+                        <td><div class="barre-fond"><div class="barre" style="width: {{ m.largeur }}%"></div></div></td>
+                        <td class="r" style="width:26%">{{ m.ventes_htva|floatformat:"0g" }} €</td>
+                        <td class="r" style="width:16%">{{ m.nb_vehicules }} {% trans "véh." %}</td></tr>
+                {% empty %}<tr><td class="vide">-</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<div class="footer">
+    {% trans "Document généré automatiquement par CarsCosts.com." %}<br>
+    {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}
+</div>
+{% include "core/_mention_indicative.html" %}
+</body>
+</html>

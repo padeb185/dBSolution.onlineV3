@@ -292,11 +292,7 @@ def trackday_pit_lane(request, pk):
 
 
 # ------------------------------------------------------------------ statistiques
-@never_cache
-@login_required
-def trackday_statistiques(request):
-    if not _voit_tout(request.user):
-        return _refus(request)
+def _contexte_statistiques(request):
     annee = _annee(request)
     trackdays = list(_trackdays(request).filter(date_debut__year=annee))
     lignes = [{"t": t, **t.rentabilite()} for t in trackdays]
@@ -355,9 +351,53 @@ def trackday_statistiques(request):
                      if totaux["marge"] > 0 else []),
     }
 
-    return render(request, "voiture_location/trackday/statistiques.html", {
+    return {
         "recettes_liste": recettes_liste, "couts_liste": couts_liste, "graphiques": graphiques,
         "annee": annee, "annees": range(timezone.localdate().year - 5, timezone.localdate().year + 2),
         "lignes": sorted(lignes, key=lambda l: l["t"].date_debut), "totaux": totaux,
         "par_circuit": par_circuit, "par_mois": list(mois.values()),
+    }
+
+
+@never_cache
+@login_required
+def trackday_statistiques(request):
+    if not _voit_tout(request.user):
+        return _refus(request)
+    return render(request, "voiture_location/trackday/statistiques.html", _contexte_statistiques(request))
+
+
+# Palettes identiques à celles des camemberts 3D de l'écran (theme/static/js/camembert3d.js)
+COULEURS_CAMEMBERT = ["#2563eb", "#f59e0b", "#10b981", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b"]
+COULEURS_COUTS = ["#ef4444", "#f59e0b", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16", "#64748b", "#2563eb", "#10b981",
+                  "#a16207", "#0f766e"]
+
+
+from core.camembert_svg import camembert_svg as _camembert_svg  # noqa: E402
+
+
+@never_cache
+@login_required
+def trackday_statistiques_pdf(request):
+    """Statistiques Trackday de l'année en PDF (même contenu que l'écran, camemberts en SVG)."""
+    if not _voit_tout(request.user):
+        return _refus(request)
+    from django.http import HttpResponse
+    from django.template.loader import render_to_string
+    from weasyprint import HTML
+
+    ctx = _contexte_statistiques(request)
+    g = ctx["graphiques"]
+    ctx.update({
+        "societe": request.user.societe,
+        "date_export": timezone.localtime(),
+        "svg_recettes": _camembert_svg(g["recettes"]),
+        "svg_couts": _camembert_svg(g["couts"], COULEURS_COUTS),
+        "svg_circuits": _camembert_svg(g["circuits"]),
+        "svg_resultat": _camembert_svg(g["resultat"]),
     })
+    html = render_to_string("voiture_location/trackday/statistiques_pdf.html", ctx, request=request)
+    pdf = HTML(string=html, base_url=request.build_absolute_uri()).write_pdf()
+    response = HttpResponse(pdf, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="statistiques_trackday_{ctx["annee"]}.pdf"'
+    return response

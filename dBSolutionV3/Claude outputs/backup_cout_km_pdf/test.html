@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+    @page {
+        size: A4 landscape;
+        margin: 14mm 12mm 14mm 12mm;
+        @bottom-center { content: "Page " counter(page) " / " counter(pages); font-size: 9px; color: #666; }
+    }
+    html, body { width: 100%; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; font-size: 10px; color: #111; }
+    h1 { font-size: 18px; margin-bottom: 4px; padding-bottom: 6px; color: #1e3a8a; border-bottom: 2px solid #1e3a8a; }
+    .sous-titre { color: #555; margin-bottom: 10px; }
+    h2 { font-size: 13px; margin-top: 14px; margin-bottom: 6px; padding-bottom: 3px; color: #1e40af; border-bottom: 1px solid #93c5fd; }
+    table.donnees { width: 100%; border-collapse: collapse; margin-top: 4px; }
+    table.donnees th, table.donnees td { border: 1px solid #d1d5db; padding: 3px 4px; vertical-align: middle; }
+    table.donnees th { background: #eff6ff; color: #1e3a8a; text-align: left; }
+    .r { text-align: right; white-space: nowrap; }
+    .total { font-weight: bold; background: #dbeafe; color: #1e3a8a; }
+    .vert { color: #15803d; } .rouge { color: #b91c1c; } .gris { color: #6b7280; }
+    .kpi { width: 100%; border-collapse: separate; border-spacing: 5px; margin-left: -5px; }
+    .kpi td { border: 1px solid #d1d5db; border-top: 3px solid #1e3a8a; padding: 5px; vertical-align: top; }
+    .kpi td.recette { border-top-color: #16a34a; }
+    .kpi .l { color: #555; font-size: 9px; display: block; }
+    .kpi .v { font-size: 13px; font-weight: bold; color: #1e3a8a; }
+    .kpi .p { font-size: 8.5px; color: #6b7280; display: block; }
+    .grille { width: 100%; border-collapse: separate; border-spacing: 6px; margin-left: -6px; }
+    .grille > tbody > tr > td, .grille > tr > td { width: 50%; vertical-align: top; border: 1px solid #e5e7eb; padding: 6px; }
+    .grille h2 { margin-top: 0; }
+    table.camembert { width: 100%; border-collapse: collapse; }
+    table.camembert td { vertical-align: middle; border: none; padding: 0; }
+    table.camembert td.dessin { width: 150px; }
+    table.legende { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+    table.legende td { border: none; padding: 1px 3px; }
+    .pastille { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; }
+    .note { margin-top: 8px; padding: 6px; background: #f8fafc; border-left: 3px solid #1e3a8a; font-size: 8.5px; color: #444; }
+    .alerte { margin-top: 8px; padding: 6px; background: #fffbeb; border-left: 3px solid #d97706; font-size: 9px; }
+    .societe-header { display: table; width: 100%; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid #1e3a8a; }
+    .societe-informations { display: table-cell; width: 75%; vertical-align: top; line-height: 1.5; }
+    .societe-nom { font-size: 15px; font-weight: bold; color: #1e3a8a; margin-bottom: 4px; }
+    .societe-logo { display: table-cell; width: 25%; text-align: right; vertical-align: top; }
+    .societe-logo img { max-width: 140px; max-height: 90px; }
+    .footer { margin-top: 16px; font-size: 9px; color: #666; text-align: center; }
+    h1, h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    thead { display: table-header-group; }
+    .bloc { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+
+<div class="societe-header">
+    <div class="societe-informations">
+        <div class="societe-nom">Démo SRL</div>
+        
+        <div><strong>Numéro de TVA :</strong> BE0123456789</div>
+    </div>
+    <div class="societe-logo"><img src="Démo SRL.png" alt=""></div>
+</div>
+
+
+<h1>Coût au kilomètre de la flotte<sup style="color:#dc2626">*</sup></h1>
+<div class="sous-titre">
+    Coût complet (achat, frais de vente et revente)
+    – montants HTVA
+    
+    
+</div>
+
+<table class="kpi bloc">
+    <tr>
+        <td><span class="l">Coût au kilomètre (avant revenus)</span><span class="v">1.133 €</span><span class="p">113.33 € / 100 km</span></td>
+        <td><span class="l">Coût total HTVA</span><span class="v">68,000.00 €</span></td>
+        <td><span class="l">Kilomètres parcourus</span><span class="v">60,000 km</span></td>
+        <td class="recette"><span class="l">Revenus des locations HTVA</span><span class="v vert">6,000.00 €</span><span class="p">4 locations – 0.100 € / km</span></td>
+    </tr>
+    <tr>
+        <td class="recette"><span class="l">Prix de revente HTVA (véhicules vendus) – déduit</span><span class="v vert">− 22,000.00 €</span><span class="p">1 véhicule vendu</span></td>
+        <td class="recette"><span class="l">Valeur de revente HTVA (véhicules en flotte) – déduite</span><span class="v vert">− 18,000.00 €</span></td>
+        <td><span class="l">Coût net HTVA (coûts − revenus − revente)</span><span class="v rouge">22,000.00 €</span></td>
+        <td><span class="l">Coût net au kilomètre</span><span class="v ">0.367 €</span><span class="p">36.67 € / 100 km</span></td>
+    </tr>
+</table>
+
+<table class="grille">
+    <tr class="bloc">
+        <td><h2>Répartition des coûts</h2><table class="camembert"><tr><td class="dessin"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><path d="M72,72 L72.00,2.00 A70,70 0 0,1 108.85,12.48 Z" fill="#2563eb" stroke="#fff" stroke-width="1"/><path d="M72,72 L108.85,12.48 A70,70 0 0,1 120.57,21.60 Z" fill="#db2777" stroke="#fff" stroke-width="1"/><path d="M72,72 L120.57,21.60 A70,70 0 0,1 128.25,30.33 Z" fill="#4b5563" stroke="#fff" stroke-width="1"/><path d="M72,72 L128.25,30.33 A70,70 0 0,1 136.04,43.73 Z" fill="#0ea5e9" stroke="#fff" stroke-width="1"/><path d="M72,72 L136.04,43.73 A70,70 0 1,1 72.00,2.00 Z" fill="#1f2937" stroke="#fff" stroke-width="1"/></svg></td><td><table class="legende"><tr><td><span class="pastille" style="background:#2563eb"></span>Carburant</td><td class="r">6 000,00 €</td><td class="r">8.8 %</td></tr><tr><td><span class="pastille" style="background:#db2777"></span>Entretien</td><td class="r">2 300,00 €</td><td class="r">3.4 %</td></tr><tr><td><span class="pastille" style="background:#4b5563"></span>Pneus et géométrie</td><td class="r">1 800,00 €</td><td class="r">2.6 %</td></tr><tr><td><span class="pastille" style="background:#0ea5e9"></span>Assurance</td><td class="r">2 400,00 €</td><td class="r">3.5 %</td></tr><tr><td><span class="pastille" style="background:#1f2937"></span>Achat (prix, taxes, frais, financement) et frais de vente</td><td class="r">55 500,00 €</td><td class="r">81.6 %</td></tr></table></td></tr></table></td>
+        <td><h2>Coûts et recettes</h2>
+            <p style="margin:0 0 4px 0"><span class="rouge"><strong>Coûts :</strong> 68,000.00 €</span> – <span class="vert"><strong>Recettes :</strong> 46,000.00 €</span></p>
+            <table class="camembert"><tr><td class="dessin"><svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><path d="M72,72 L72.00,2.00 A70,70 0 0,1 94.73,5.79 Z" fill="#2563eb" stroke="#fff" stroke-width="1"/><path d="M72,72 L94.73,5.79 A70,70 0 0,1 102.92,9.20 Z" fill="#db2777" stroke="#fff" stroke-width="1"/><path d="M72,72 L102.92,9.20 A70,70 0 0,1 108.99,12.57 Z" fill="#4b5563" stroke="#fff" stroke-width="1"/><path d="M72,72 L108.99,12.57 A70,70 0 0,1 116.50,17.97 Z" fill="#0ea5e9" stroke="#fff" stroke-width="1"/><path d="M72,72 L116.50,17.97 A70,70 0 0,1 32.11,129.52 Z" fill="#1f2937" stroke="#fff" stroke-width="1"/><path d="M72,72 L32.11,129.52 A70,70 0 0,1 15.60,113.46 Z" fill="#16a34a" stroke="#fff" stroke-width="1"/><path d="M72,72 L15.60,113.46 A70,70 0 0,1 13.40,33.71 Z" fill="#22c55e" stroke="#fff" stroke-width="1"/><path d="M72,72 L13.40,33.71 A70,70 0 0,1 72.00,2.00 Z" fill="#86efac" stroke="#fff" stroke-width="1"/></svg></td><td><table class="legende"><tr><td><span class="pastille" style="background:#2563eb"></span>Carburant</td><td class="r">6 000,00 €</td><td class="r">5.3 %</td></tr><tr><td><span class="pastille" style="background:#db2777"></span>Entretien</td><td class="r">2 300,00 €</td><td class="r">2.0 %</td></tr><tr><td><span class="pastille" style="background:#4b5563"></span>Pneus et géométrie</td><td class="r">1 800,00 €</td><td class="r">1.6 %</td></tr><tr><td><span class="pastille" style="background:#0ea5e9"></span>Assurance</td><td class="r">2 400,00 €</td><td class="r">2.1 %</td></tr><tr><td><span class="pastille" style="background:#1f2937"></span>Achat (prix, taxes, frais, financement) et frais de vente</td><td class="r">55 500,00 €</td><td class="r">48.7 %</td></tr><tr><td><span class="pastille" style="background:#16a34a"></span>Recette : Revenus des locations</td><td class="r">6 000,00 €</td><td class="r">5.3 %</td></tr><tr><td><span class="pastille" style="background:#22c55e"></span>Recette : Prix de revente (véhicules vendus)</td><td class="r">22 000,00 €</td><td class="r">19.3 %</td></tr><tr><td><span class="pastille" style="background:#86efac"></span>Recette : Valeur de revente (véhicules en flotte)</td><td class="r">18 000,00 €</td><td class="r">15.8 %</td></tr></table></td></tr></table></td>
+    </tr>
+</table>
+
+<h2>Coût par poste</h2>
+<table class="donnees">
+    <thead><tr><th>Poste</th><th class="r">Montant HTVA</th><th class="r">€ / km</th><th class="r">€ / 100 km</th><th class="r">Part</th></tr></thead>
+    <tbody>
+    
+        <tr><td><span class="pastille" style="background:#2563eb"></span>Carburant</td>
+            <td class="r">6,000.00 €</td>
+            <td class="r">0.100</td>
+            <td class="r">10.00</td>
+            <td class="r">8.8 %</td></tr>
+    
+        <tr><td><span class="pastille" style="background:#db2777"></span>Entretien</td>
+            <td class="r">2,300.00 €</td>
+            <td class="r">0.038</td>
+            <td class="r">3.83</td>
+            <td class="r">3.4 %</td></tr>
+    
+        <tr><td><span class="pastille" style="background:#4b5563"></span>Pneus et géométrie</td>
+            <td class="r">1,800.00 €</td>
+            <td class="r">0.030</td>
+            <td class="r">3.00</td>
+            <td class="r">2.6 %</td></tr>
+    
+        <tr><td><span class="pastille" style="background:#0ea5e9"></span>Assurance</td>
+            <td class="r">2,400.00 €</td>
+            <td class="r">0.040</td>
+            <td class="r">4.00</td>
+            <td class="r">3.5 %</td></tr>
+    
+        <tr><td><span class="pastille" style="background:#1f2937"></span>Achat (prix, taxes, frais, financement) et frais de vente</td>
+            <td class="r">55,500.00 €</td>
+            <td class="r">0.925</td>
+            <td class="r">92.50</td>
+            <td class="r">81.6 %</td></tr>
+    
+    
+        <tr class="total"><td>Total</td><td class="r">68,000.00 €</td>
+            <td class="r">1.133</td>
+            <td class="r">113.33</td><td class="r">100 %</td></tr>
+        <tr class="vert"><td>Recette : Revenus des locations HTVA</td><td class="r">− 6,000.00 €</td><td class="r">0.100</td><td></td><td></td></tr>
+        <tr class="vert"><td>Recette : Prix de revente (véhicules vendus)</td><td class="r">− 22,000.00 €</td><td class="r">0.367</td><td></td><td></td></tr>
+        <tr class="vert"><td>Recette : Valeur de revente (véhicules en flotte)</td><td class="r">− 18,000.00 €</td><td class="r">0.300</td><td></td><td></td></tr>
+        <tr class="total"><td>Coût net</td><td class="r">22,000.00 €</td>
+            <td class="r">0.367</td>
+            <td class="r">36.67</td><td></td></tr>
+    
+    </tbody>
+</table>
+
+
+<h2>Par véhicule</h2>
+<table class="donnees">
+    <thead><tr>
+        <th>Véhicule</th><th class="r">Km</th><th class="r">Coût total HTVA</th><th class="r">€ / km</th>
+        <th class="r">Revenus des locations HTVA</th><th class="r">Revente HTVA</th><th class="r">Net € / km</th>
+        <th class="r">Carburant / énergie € / km</th><th>Poste principal</th>
+    </tr></thead>
+    <tbody>
+    
+        <tr>
+            <td><strong>2-DEF-456</strong> <span class="gris">BMW M3</span></td>
+            <td class="r">20,000</td>
+            <td class="r">29,900.00 €</td>
+            <td class="r"><strong>1.495</strong></td>
+            <td class="r vert">—</td>
+            <td class="r vert">18,000.00 € (estimée)</td>
+            <td class="r "><strong>0.595</strong></td>
+            <td class="r">0.100</td>
+            <td>Achat (prix, taxes, frais, financement) et frais de vente (84 %)</td>
+        </tr>
+    
+        <tr>
+            <td><strong>1-ABC-123</strong> <span class="gris">Porsche 911</span></td>
+            <td class="r">40,000</td>
+            <td class="r">38,100.00 €</td>
+            <td class="r"><strong>0.953</strong></td>
+            <td class="r vert">6,000.00 € (4)</td>
+            <td class="r vert">22,000.00 € (vendu)</td>
+            <td class="r "><strong>0.253</strong></td>
+            <td class="r">0.100</td>
+            <td>Achat (prix, taxes, frais, financement) et frais de vente (80 %)</td>
+        </tr>
+    
+    </tbody>
+</table>
+
+<div class="alerte bloc">
+    <strong>Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la flotte) :</strong> 3,300.00 € de coûts<br>
+    3-GHI-789 (3,300.00 €)
+</div>
+
+<div class="note">Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de vente parmi les coûts ; revenus des locations, prix de revente des véhicules vendus et valeur de revente des véhicules en flotte déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage connu.</div>
+
+
+<div class="footer">
+    Document généré automatiquement par CarsCosts.com.<br>
+    Date export : 28/12/2026 17:30
+</div>
+
+</body>
+</html>

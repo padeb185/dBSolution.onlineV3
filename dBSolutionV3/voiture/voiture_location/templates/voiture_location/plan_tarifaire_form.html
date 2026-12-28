@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n static widget_tweaks %}
+{% block title %}{% trans "Plan tarifaire" %}{% endblock %}
+{% block content %}
+<br>
+<div class="max-w-2xl mx-auto p-6 bg-white rounded shadow">
+    <h1 class="text-2xl font-bold mb-6 flex items-center gap-3">
+        <img src="{% static 'icons/location_periode_prix.png' %}" alt="" class="w-16 h-16">
+        {% if plan %}{% trans "Modifier le tarif" %}{% else %}{% trans "Ajouter un tarif" %}{% endif %}
+    </h1>
+    {% include "voiture_location/_messages.html" %}
+    {% if form.non_field_errors %}<div class="bg-red-100 text-red-800 border border-red-300 p-3 rounded mb-4">{{ form.non_field_errors|striptags }}</div>{% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <p class="text-sm text-gray-600 bg-blue-50 border border-blue-200 rounded p-2 mb-3">{% trans "Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules." %}</p>
+        {% include "voiture_location/_champ.html" with field=form.voiture_exemplaire %}
+        {% include "voiture_location/_champ.html" with field=form.voiture_modele %}
+        {% include "voiture_location/_champ.html" with field=form.circuit %}
+        <div class="grid grid-cols-2 gap-3">
+            <div>{% include "voiture_location/_champ.html" with field=form.nombre_tours %}</div>
+            <div>{% include "voiture_location/_champ.html" with field=form.kilometrage %}</div>
+            <div>{% include "voiture_location/_champ.html" with field=form.prix %}</div>
+            <div>{% include "voiture_location/_champ.html" with field=form.caution %}</div>
+        </div>
+        <label class="inline-flex items-center gap-2 mb-4">{{ form.actif|add_class:"h-5 w-5" }} <span class="font-semibold">{{ form.actif.label }}</span></label>
+
+        <div class="flex flex-wrap gap-3 mt-4">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-4 rounded hover:bg-blue-500 font-semibold">{% trans "Enregistrer" %}</button>
+            {% if not plan %}<button type="submit" name="enregistrer_ajouter" value="1" class="flex-1 bg-green-700 text-white px-5 py-4 rounded hover:bg-green-500 font-semibold">{% trans "Enregistrer et ajouter un autre tarif" %}</button>{% endif %}
+            <a href="{% url 'voiture_location:plans_tarifaires_liste' %}" class="flex-1 bg-gray-300 text-black px-5 py-4 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+<br>
+<style>.input{width:100%!important;border:1px solid #ccc!important;border-radius:6px!important;padding:8px!important;}</style>
+{% include "voiture_location/_cascade_circuit.html" %}
+{% endblock %}

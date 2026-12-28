@@ -114186,6 +114186,320 @@ msgstr ""
 msgid "%(a)s ans · %(km)s km/an"
 msgstr "%(a)s ans · %(km)s km/an"
 
+#: voiture/voiture_location/templates/voiture_location/trackday/statistiques_pdf.html
+msgid "montants HTVA"
+msgstr "montants HTVA"
+
+#: voiture/voiture_location/models.py
+msgid "Plan tarifaire"
+msgstr "Plan tarifaire"
+
+#: voiture/voiture_location/models.py
+msgid "Plans tarifaires"
+msgstr "Plans tarifaires"
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage (ou les deux)."
+msgstr "Renseignez le nombre de tours ou le kilométrage (ou les deux)."
+
+#: voiture/voiture_location/models.py
+msgid "Caution fixe (€)"
+msgstr "Caution fixe (€)"
+
+#: voiture/voiture_location/models.py
+msgid "0 : pas de caution."
+msgstr "0 : pas de caution."
+
+#: voiture/voiture_location/models.py
+msgid "Renseignez le nombre de tours ou le kilométrage."
+msgstr "Renseignez le nombre de tours ou le kilométrage."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule, ce circuit et cette "
+"formule."
+msgstr ""
+"Un plan tarifaire actif existe déjà pour ce véhicule, ce circuit et cette "
+"formule."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été enregistré."
+msgstr "Le plan tarifaire a été enregistré."
+
+#: voiture/voiture_location/views.py
+msgid "Le plan tarifaire a été supprimé."
+msgstr "Le plan tarifaire a été supprimé."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule, circuit et nombre de tours ou kilométrage : prix TVAC "
+"et caution fixe. Dans le formulaire de location, le prix et la caution sont "
+"remplis automatiquement quand le véhicule, le circuit et les tours ou "
+"kilomètres correspondent (ils restent modifiables)."
+msgstr ""
+"Un tarif par véhicule, circuit et nombre de tours ou kilométrage : prix TVAC "
+"et caution fixe. Dans le formulaire de location, le prix et la caution sont "
+"remplis automatiquement quand le véhicule, le circuit et les tours ou "
+"kilomètres correspondent (ils restent modifiables)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Ajouter un tarif"
+msgstr "Ajouter un tarif"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Aucun tarif enregistré."
+msgstr "Aucun tarif enregistré."
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Modifier le tarif"
+msgstr "Modifier le tarif"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid "Enregistrer et ajouter un autre tarif"
+msgstr "Enregistrer et ajouter un autre tarif"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_supprimer.html
+msgid "Supprimer le tarif"
+msgstr "Supprimer le tarif"
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire appliqué (modifiable)."
+msgstr "Tarif du plan tarifaire appliqué (modifiable)."
+
+#: voiture/voiture_location/models.py
+msgid "Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."
+msgstr "Tarif propre à ce véhicule (prioritaire sur le tarif du modèle)."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Tarif commun à tous les véhicules de ce modèle, de cette génération et de "
+"cette variante."
+msgstr ""
+"Tarif commun à tous les véhicules de ce modèle, de cette génération et de "
+"cette variante."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Choisissez un véhicule ou un modèle (génération, variante), pas les deux."
+msgstr ""
+"Choisissez un véhicule ou un modèle (génération, variante), pas les deux."
+
+#: voiture/voiture_location/models.py
+msgid ""
+"Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce "
+"circuit et cette formule."
+msgstr ""
+"Un plan tarifaire actif existe déjà pour ce véhicule (ou ce modèle), ce "
+"circuit et cette formule."
+
+#: voiture/voiture_location/forms.py
+msgid "— Tous les véhicules du modèle choisi ci-dessous —"
+msgstr "— Tous les véhicules du modèle choisi ci-dessous —"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid ""
+"Un tarif par véhicule ou par modèle (génération, variante), circuit et nombre"
+" de tours ou kilométrage : prix TVAC et caution fixe. Dans le formulaire de "
+"location, le tarif est recherché en base : d'abord celui du véhicule, sinon "
+"celui de son modèle ; le prix et la caution sont remplis automatiquement (ils"
+" restent modifiables)."
+msgstr ""
+"Un tarif par véhicule ou par modèle (génération, variante), circuit et nombre"
+" de tours ou kilométrage : prix TVAC et caution fixe. Dans le formulaire de "
+"location, le tarif est recherché en base : d'abord celui du véhicule, sinon "
+"celui de son modèle ; le prix et la caution sont remplis automatiquement (ils"
+" restent modifiables)."
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Véhicule ou modèle"
+msgstr "Véhicule ou modèle"
+
+#: voiture/voiture_location/templates/voiture_location/plans_tarifaires_liste.html
+msgid "Tous les véhicules du modèle"
+msgstr "Tous les véhicules du modèle"
+
+#: voiture/voiture_location/templates/voiture_location/plan_tarifaire_form.html
+msgid ""
+"Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un "
+"modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules."
+msgstr ""
+"Choisissez un véhicule précis, ou laissez le véhicule vide et choisissez un "
+"modèle (génération, variante) : le tarif vaut alors pour tous ses véhicules."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid "Tarif du plan tarifaire (véhicule) appliqué, modifiable."
+msgstr "Tarif du plan tarifaire (véhicule) appliqué, modifiable."
+
+#: voiture/voiture_location/templates/voiture_location/location_form.html
+msgid ""
+"Tarif du plan tarifaire (modèle, génération, variante) appliqué, modifiable."
+msgstr ""
+"Tarif du plan tarifaire (modèle, génération, variante) appliqué, modifiable."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût au kilomètre (avant revenus)"
+msgstr "Coût au kilomètre (avant revenus)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "km d'achat inconnu : premier kilométrage connu"
+msgstr "km d'achat inconnu : premier kilométrage connu"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Revenus des locations HTVA"
+msgstr "Revenus des locations HTVA"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus)"
+msgstr "Coût net HTVA (coûts − revenus)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Les revenus dépassent les coûts : bénéfice."
+msgstr "Les revenus dépassent les coûts : bénéfice."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(p)s %% des coûts couverts"
+msgstr "%(p)s %% des coûts couverts"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "loc."
+msgstr "loc."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la "
+"flotte)"
+msgstr ""
+"Véhicules sans kilomètre parcouru (non comptés dans le coût au km de la "
+"flotte)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de coûts"
+msgstr "de coûts"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "de revenus"
+msgstr "de revenus"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Renseignez le kilométrage d'achat et le kilométrage châssis pour les inclure."
+msgstr ""
+"Renseignez le kilométrage d'achat et le kilométrage châssis pour les inclure."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Revenus des locations (HTVA) "
+"déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ "
+"au premier kilométrage connu."
+msgstr ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Revenus des locations (HTVA) "
+"déduits pour le coût net au km. Montants HTVA. * km d'achat inconnu : départ "
+"au premier kilométrage connu."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Revenus des "
+"locations (HTVA) déduits pour le coût net au km. Perte de valeur : prix "
+"d'achat, taxe et frais d'achat, loyers et intérêts de financement, frais de "
+"vente, moins la valeur de revente."
+msgstr ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Revenus des "
+"locations (HTVA) déduits pour le coût net au km. Perte de valeur : prix "
+"d'achat, taxe et frais d'achat, loyers et intérêts de financement, frais de "
+"vente, moins la valeur de revente."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Achat (prix, taxes, frais, financement) et frais de vente"
+msgstr "Achat (prix, taxes, frais, financement) et frais de vente"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Prix de revente HTVA (véhicules vendus) – déduit"
+msgstr "Prix de revente HTVA (véhicules vendus) – déduit"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur de revente HTVA (véhicules en flotte) – déduite"
+msgstr "Valeur de revente HTVA (véhicules en flotte) – déduite"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Valeur encodée, sinon estimation (décote)."
+msgstr "Valeur encodée, sinon estimation (décote)."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coût net HTVA (coûts − revenus − revente)"
+msgstr "Coût net HTVA (coûts − revenus − revente)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+#, python-format
+msgid "%(n)s véhicule vendu"
+msgid_plural "%(n)s véhicules vendus"
+msgstr[0] "%(n)s véhicule vendu"
+msgstr[1] "%(n)s véhicules vendus"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Coût complet (achat, frais de vente et revente)"
+msgstr "Coût complet (achat, frais de vente et revente)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "Revente HTVA"
+msgstr "Revente HTVA"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid "estimée"
+msgstr "estimée"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km_flotte.html
+msgid ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de "
+"vente parmi les coûts ; revenus des locations, prix de revente des véhicules "
+"vendus et valeur de revente des véhicules en flotte déduits pour le coût net "
+"au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage "
+"connu."
+msgstr ""
+"Coût de la flotte : somme des coûts des véhicules qui ont roulé ÷ somme de "
+"leurs kilomètres parcourus depuis l'achat. Coût complet : achat et frais de "
+"vente parmi les coûts ; revenus des locations, prix de revente des véhicules "
+"vendus et valeur de revente des véhicules en flotte déduits pour le coût net "
+"au km. Montants HTVA. * km d'achat inconnu : départ au premier kilométrage "
+"connu."
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/cout_km.html
+msgid ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : "
+"achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et "
+"frais de vente parmi les coûts ; revenus des locations et prix de revente "
+"(véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le "
+"coût net au km."
+msgstr ""
+"Montants HTVA (TVA récupérée par la société). Kilomètres parcourus depuis "
+"l'achat (kilométrage châssis − kilométrage d'achat, ou kilométrage de vente ;"
+" kilométrage d'achat inconnu : premier kilométrage connu). Coût complet : "
+"achat (prix, taxe et frais d'achat, loyers et intérêts de financement) et "
+"frais de vente parmi les coûts ; revenus des locations et prix de revente "
+"(véhicule vendu) ou valeur de revente (véhicule en flotte) déduits pour le "
+"coût net au km."
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Prix de revente (véhicules vendus)"
+msgstr "Prix de revente (véhicules vendus)"
+
+#: voiture/voiture_exemplaire/cout_km.py
+msgid "Valeur de revente (véhicules en flotte)"
+msgstr "Valeur de revente (véhicules en flotte)"
+
+#: voiture/voiture_exemplaire/templates/voiture_exemplaire/finances/_cout_km_corps.html
+msgid "Coûts et recettes"
+msgstr "Coûts et recettes"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Répartition des masses"
 

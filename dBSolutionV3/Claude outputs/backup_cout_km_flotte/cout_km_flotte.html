@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Coût au kilomètre de la flotte" %}{% endblock %}
+{% block content %}
+<div class="p-6 w-full max-w-7xl mx-auto">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+        <h1 class="text-2xl font-bold flex items-center gap-4">
+            {% include "voiture_exemplaire/finances/_icone.html" %}
+            {% trans "Coût au kilomètre de la flotte" %}
+        </h1>
+        <a href="{% url 'voiture_exemplaire:finances_liste' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Données financières" %}</a>
+    </div>
+    <form method="get" class="bg-white shadow-md rounded-lg p-4 mb-6 grid grid-cols-1 md:grid-cols-4 gap-4 items-end text-sm">
+        <div><label class="block font-semibold mb-1">{% trans "Recherche" %}</label><input type="text" name="q" value="{{ q }}" class="border rounded px-3 py-2 w-full" placeholder="{% trans 'Immatriculation, marque, modèle' %}"></div>
+        <div><label class="block font-semibold mb-1">{% trans "Usage" %}</label>
+            <select name="usage" class="border rounded px-3 py-2 w-full"><option value="">{% trans "Tous" %}</option>{% for v, l in usages %}<option value="{{ v }}" {% if v == usage %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <div><label class="block font-semibold mb-1">{% trans "Coût" %}</label>
+            <select name="achat" class="border rounded px-3 py-2 w-full"><option value="1" {% if avec_achat %}selected{% endif %}>{% trans "Coût complet (avec la perte de valeur du véhicule)" %}</option><option value="0" {% if not avec_achat %}selected{% endif %}>{% trans "Coût d'utilisation seul" %}</option></select></div>
+        <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Afficher" %}</button>
+    </form>
+
+    {% include "voiture_exemplaire/finances/_cout_km_corps.html" %}
+
+    <div class="bg-white shadow-md rounded-lg p-4 mb-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Par véhicule" %}</h2>
+        <table id="table-cout-km" class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Véhicule" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Km" %}</th>
+                <th class="border px-3 py-2 text-right">{% trans "Coût total HTVA" %}</th>
+                <th class="border px-3 py-2 text-right">€ / km</th>
+                <th class="border px-3 py-2 text-right">{% trans "Carburant / énergie" %} € / km</th>
+                <th class="border px-3 py-2 text-right">{% trans "Entretien" %} € / km</th>
+                <th class="border px-3 py-2 text-right">{% trans "Freins" %} € / km</th>
+                <th class="border px-3 py-2 text-right">{% trans "Pneus" %} € / km</th>
+                <th class="border px-3 py-2 text-left">{% trans "Poste principal" %}</th>
+                <th class="border px-3 py-2"></th>
+            </tr></thead>
+            <tbody>
+            {% for v in cout.vehicules %}
+                <tr>
+                    <td class="border px-3 py-2">{% include "maintenance/partials/plaque.html" with exemplaire=v.exemplaire taille="petite" %}<span class="text-xs text-gray-600">{{ v.exemplaire.voiture_marque }} {{ v.exemplaire.voiture_modele.nom_modele }}</span></td>
+                    <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ v.km }}">{{ v.km|floatformat:"0g" }}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums" data-order="{{ v.total|stringformat:'s' }}">{{ v.total|floatformat:"2g" }} €</td>
+                    <td class="border px-3 py-2 text-right tabular-nums font-semibold" data-order="{% if v.par_km is not None %}{{ v.par_km|stringformat:'s' }}{% else %}-1{% endif %}">{% if v.par_km is not None %}{{ v.par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{% if v.energie_par_km is not None %}{{ v.energie_par_km|floatformat:"3g" }}{% else %}—{% endif %}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ v.postes.entretien.par_km|floatformat:"3g"|default:"—" }}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ v.postes.freins.par_km|floatformat:"3g"|default:"—" }}</td>
+                    <td class="border px-3 py-2 text-right tabular-nums">{{ v.postes.pneus.par_km|floatformat:"3g"|default:"—" }}</td>
+                    <td class="border px-3 py-2">{% if v.principal %}{{ v.principal.libelle }} <span class="text-xs text-gray-500">({{ v.principal.part|floatformat:"0" }} %)</span>{% endif %}</td>
+                    <td class="border px-3 py-2 text-center"><a href="{% url 'voiture_exemplaire:cout_km_vehicule' v.exemplaire.id %}{% if not avec_achat %}?achat=0{% endif %}" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">{% trans "Détail" %}</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500">{% trans "Coût de la flotte : somme des coûts de tous les véhicules ÷ somme des kilomètres parcourus. Montants HTVA. Véhicules sans aucun coût non repris." %}</p>
+</div>
+<script>
+$(function () {
+    $("#table-cout-km").DataTable({
+        language: {search: "{% trans 'Recherche globale :' as t1 %}{{ t1|escapejs }}", lengthMenu: "{% trans 'Afficher _MENU_ éléments' as t2 %}{{ t2|escapejs }}",
+                   info: "", infoEmpty: "", zeroRecords: "{% trans 'Aucun élément enregistré.' as t3 %}{{ t3|escapejs }}",
+                   paginate: {next: "{% trans 'Suivant' as t4 %}{{ t4|escapejs }}", previous: "{% trans 'Précédent' as t5 %}{{ t5|escapejs }}"}},
+        order: [[3, "desc"]], pageLength: 25, autoWidth: false
+    });
+});
+</script>
+{% endblock %}
