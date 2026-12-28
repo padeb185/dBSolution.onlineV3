@@ -943,6 +943,28 @@ def referentiel_modeles(request):
     # Moteurs de chaque variante, boîtes possibles par moteur, embrayages (boîtes / moteurs compatibles)
     from .compatibilite import compatibilites_json
     compat = compatibilites_json(modeles, boites)
+    from ..voiture_boite.choix import dedoublonner, libelle_boite
+    for m in modeles:
+        alias = {}
+        boites[m.pk] = dedoublonner(boites[m.pk], libelle_boite, alias)
+        c = compat.get(m.pk)
+        if not c:
+            continue
+        a = {str(k): str(v) for k, v in alias.items()}
+        c["liens_boites"] = {mo: sorted({a.get(b, b) for b in ids}) for mo, ids in c.get("liens_boites", {}).items()}
+        vus = {}
+        for e in c.get("embrayages", []):
+            e["boites"] = sorted({a.get(b, b) for b in e["boites"]})
+            cle = " ".join(e["libelle"].split()).casefold()
+            if cle in vus:
+                # Doublon d'embrayage : boîtes et moteurs fusionnés sur la fiche gardée
+                g = vus[cle]
+                g["boites"] = sorted(set(g["boites"]) | set(e["boites"]))
+                g["moteurs"] = sorted(set(g["moteurs"]) | set(e["moteurs"]))
+                g["variante"] = g["variante"] or e["variante"]
+            else:
+                vus[cle] = e
+        c["embrayages"] = list(vus.values())
     resultat = []
     for m in modeles:
         moteurs = list(m.moteurs.all())
@@ -1406,7 +1428,9 @@ def _libelle_composant(type_composant, obj):
         return " ".join(str(x) for x in (obj.fabricant, obj.get_type_de_boite_display(), obj.nom_du_type or "") if x)
     if type_composant in ("frein_av", "frein_ar", "tambour"):
         return obj.libelle
-    return " ".join(str(x) for x in (obj.fabricant, obj.type_embrayage or "", obj.volant_moteur or "") if x)
+    return " ".join(str(x) for x in (obj.get_fabricant_display() if obj.fabricant else "", obj.nom_du_type or "",
+                                     obj.get_type_embrayage_display() if obj.type_embrayage else "",
+                                     obj.diametre_affichage) if x)
 
 
 @login_required

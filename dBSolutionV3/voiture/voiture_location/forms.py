@@ -70,7 +70,42 @@ def verifier_regles_location(form, societe, exclure_pk=None):
         form.add_error(None, c["message"])
 
 
-class LocationForm(forms.ModelForm):
+class CautionPayeeMixin:
+    """
+    Caution en deux temps : le montant est encodé à la réservation (« caution demandée »), le paiement est
+    enregistré quand le client paie (souvent le jour de la location) en cochant « Caution payée ».
+    Non cochée : caution attendue (date vide).
+    """
+    def configurer_caution(self):
+        if "caution_montant" not in self.fields:
+            return
+        self.fields["caution_montant"].label = _("Caution demandée (€)")
+        self.fields["caution_montant"].help_text = _("Montant demandé au client. Vide ou 0 : pas de caution.")
+        self.fields["caution_mode"].label = _("Mode de paiement de la caution")
+        self.fields["caution_date"].label = _("Payée le")
+        self.fields["caution_date"].help_text = _("Par défaut : le premier jour de la location.")
+        payee = bool(self.instance.caution_date) if self.instance.pk else False
+        self.fields["caution_payee"] = forms.BooleanField(
+            label=_("Caution payée"), required=False, initial=payee,
+            help_text=_("À cocher quand le client a payé la caution (par exemple le jour de la location)."))
+        self.fields["caution_payee"].disabled = self.fields["caution_date"].disabled
+
+    def nettoyer_caution(self, cleaned):
+        if "caution_payee" not in self.fields or self.fields["caution_payee"].disabled:
+            return
+        if not cleaned.get("caution_montant"):
+            cleaned["caution_date"] = None
+            return
+        if cleaned.get("caution_payee"):
+            if not cleaned.get("caution_date"):
+                from django.utils import timezone
+                debut = cleaned.get("date_debut") or getattr(self.instance, "date_debut", None)
+                cleaned["caution_date"] = min(debut, timezone.localdate()) if debut else timezone.localdate()
+        else:
+            cleaned["caution_date"] = None
+
+
+class LocationForm(CautionPayeeMixin, forms.ModelForm):
     locataire = forms.ChoiceField(
         label=_("Client"),
         required=False,
@@ -237,11 +272,14 @@ class LocationForm(forms.ModelForm):
                 self.fields[champ].disabled = True
             self.fields["caution_montant"].help_text = _("Caution clôturée : rouvrez-la depuis la page Caution et dommages pour la modifier.")
 
+        self.configurer_caution()
+
         # Ordre d'affichage : le client juste après le véhicule
         self.order_fields(["voiture_exemplaire", "locataire"])
 
     def clean(self):
         cleaned = super().clean()
+        self.nettoyer_caution(cleaned)
         trackday = cleaned.get("trackday")
         if trackday is not None:
             cleaned["type_location"] = "circuit"
@@ -561,8 +599,8 @@ TrackdayCoutFormSet = forms.inlineformset_factory(
 # -----------------------------
 # Caution et dommages
 # -----------------------------
-class CautionReceptionForm(forms.ModelForm):
-    """Réception de la caution : montant, mode (caisse / banque) et date."""
+class CautionReceptionForm(CautionPayeeMixin, forms.ModelForm):
+    """Caution : montant demandé, puis paiement (case « Caution payée », mode et date)."""
 
     class Meta:
         model = Location
@@ -571,6 +609,15 @@ class CautionReceptionForm(forms.ModelForm):
             "caution_montant": forms.NumberInput(attrs={"step": "0.01", "min": "0"}),
             "caution_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.configurer_caution()
+
+    def clean(self):
+        cleaned = super().clean()
+        self.nettoyer_caution(cleaned)
+        return cleaned
 
 
 class CautionClotureForm(forms.ModelForm):
@@ -598,7 +645,12 @@ class CautionClotureForm(forms.ModelForm):
         cleaned = super().clean()
         retenue = cleaned.get("caution_retenue") or 0
         if retenue and not (cleaned.get("caution_motif") or "").strip():
-            self.add_error("caution_motif", _("Indiquez le motif de la retenue (dommages constatés)."))
+            self.add_error("caution_motif", _("Indiquez le motif de la retenue (km supplémentaires, dommages…)."))
+        # La caution n'est rendue qu'une fois tout payé (location, km supplémentaires, dommages) et
+        # avec la carrosserie et le bruit moteur au vert au retour
+        raisons = self.instance.blocages_restitution(retenue)
+        if raisons:
+            raise forms.ValidationError([_("Caution pas encore restituable :")] + raisons)
         return cleaned
 
 

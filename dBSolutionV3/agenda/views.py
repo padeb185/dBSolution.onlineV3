@@ -70,8 +70,8 @@ def agenda_jour_view(request, annee=None, mois=None, jour=None):
 
     taches = (
         _taches_societe(request)
-        .filter(date=jour_affiche)
-        .select_related("voiture_exemplaire", "voiture_exemplaire__voiture_modele",
+        .filter(AgendaTache.q_du_jour(jour_affiche))
+        .select_related("client", "voiture_exemplaire", "voiture_exemplaire__voiture_modele",
                         "voiture_exemplaire__voiture_modele__voiture_marque", "technicien")
     )
     nb_total = taches.count()
@@ -98,6 +98,9 @@ def agenda_jour_view(request, annee=None, mois=None, jour=None):
     cle = TRIS_AGENDA.get(f["tri"], TRIS_AGENDA["maintenance"])
     taches_triees = sorted(taches, key=lambda t: (cle(t), cle_alphabetique(t.immatriculation)),
                            reverse=f["ordre"] == "desc")
+    # Créneaux horaires d'abord, dans l'ordre des heures ; toute la journée ensuite (tri stable)
+    if not f["tri"]:
+        taches_triees.sort(key=lambda t: (t.heure_debut is None, t.heure_debut.isoformat() if t.heure_debut else ""))
     lignes = [
         {"tache": t, "form": AgendaTacheRapideForm(instance=t, prefix=f"t{t.pk}")}
         for t in taches_triees

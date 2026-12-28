@@ -37,6 +37,61 @@
     <span class="text-gray-600 text-sm">{% trans "Sortie possible uniquement quand le checkup piste est au vert." %}</span>
 </div>
 
+<!-- Planning des coachings instructeurs et véhicules disponibles (aujourd'hui) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <a href="{% url 'agenda:agenda_coaching' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-xl font-semibold mb-2">{% trans "Planning des coachings instructeurs" %}</h2>
+            <p class="text-gray-600">{% trans "Aujourd'hui" %} : <strong>{{ nb_coachings_jour }}</strong> {% trans "coaching(s)" %}{% if mes_coachings_jour %} · {% trans "dont" %} <strong>{{ mes_coachings_jour }}</strong> {% trans "pour moi" %}{% endif %}</p>
+            {% if nb_conflits_coaching %}<p class="text-red-700 font-semibold">{% trans "Conflits d'horaire" %} : {{ nb_conflits_coaching }}</p>{% endif %}
+        </div>
+        <img src="{% static 'icons/agenda.png' %}" alt="" class="w-[60px] h-[60px]">
+    </a>
+
+    <a href="{% url 'agenda:agenda_disponibilites' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-xl font-semibold mb-2">{% trans "Véhicules disponibles à la location" %}</h2>
+            <p class="text-gray-600 flex flex-wrap gap-2 items-center">{% trans "Aujourd'hui" %} :
+                <span class="px-2 py-0.5 rounded bg-green-100 text-green-800 font-bold">{{ dispo.VERT }} {% trans "disponible(s)" %}</span>
+                <span class="px-2 py-0.5 rounded bg-yellow-100 text-yellow-800 font-bold">{{ dispo.JAUNE }} {% trans "sous réserve" %}</span>
+                <span class="px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">{{ dispo.ROUGE }} {% trans "indisponible(s)" %}</span>
+            </p>
+        </div>
+        <img src="{% static 'icons/location.png' %}" alt="" class="w-[60px] h-[60px]">
+    </a>
+</div>
+
+<!-- Indicateurs locations du jour -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-green-600">
+        <p class="text-gray-500 text-sm">{% trans "OK pour sortie" %}</p>
+        <p class="text-2xl font-bold text-green-700">{{ nb_ok_sortie }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-gray-400">
+        <p class="text-gray-500 text-sm">{% trans "En préparation" %}</p>
+        <p class="text-2xl font-bold text-gray-700">{{ nb_preparation }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-blue-600">
+        <p class="text-gray-500 text-sm">{% trans "En location" %}</p>
+        <p class="text-2xl font-bold text-blue-700">{{ nb_en_location }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-red-600">
+        <p class="text-gray-500 text-sm">{% trans "Problèmes au retour" %}</p>
+        <p class="text-2xl font-bold text-red-700">{{ nb_problemes }}</p>
+    </div>
+    <div class="bg-white shadow-md rounded-lg p-4 border-l-4 border-red-800">
+        <p class="text-gray-500 text-sm">{% trans "Retours en retard" %}</p>
+        <p class="text-2xl font-bold text-red-800">{{ en_retard|length }}</p>
+    </div>
+</div>
+
+<h2 class="text-lg font-semibold mb-3">
+    {% if jour == aujourdhui %}{% trans "Locations du jour – aujourd'hui" %}{% else %}{% trans "Locations du" %}{% endif %}
+    <span class="capitalize text-gray-600">{{ jour|date:"l j F Y" }}</span>
+    {% if jour != aujourdhui %}<a href="{{ url_aujourdhui }}" class="ml-2 text-sm bg-blue-700 text-white px-3 py-1 rounded hover:bg-blue-400 align-middle">{% trans "Aujourd'hui" %}</a>{% endif %}
+</h2>
 <!-- Filtres -->
 <form method="get" class="bg-white shadow-sm rounded-lg p-4 mb-4 flex flex-wrap items-end gap-3 text-sm">
     <input type="hidden" name="tri" value="{{ filtres.tri }}">
@@ -87,5 +142,21 @@
 
 {% include "agenda/partials/table_locations.html" %}
 {% include "agenda/partials/recherche_live.html" %}
+<br>
+
+{% if en_retard %}
+<h2 class="text-lg font-semibold mb-3 text-red-700">{% trans "Retours en retard" %}</h2>
+{% include "agenda/partials/table_locations.html" with lignes=en_retard %}
+<br>
+{% endif %}
+
+<h2 class="text-lg font-semibold mb-3">{% trans "Locations des 7 prochains jours" %}
+    <span class="text-gray-600 text-base font-normal">({% trans "jusqu'au" %} {{ fin_7_jours|date:"d/m/Y" }})</span></h2>
+{% include "agenda/partials/table_locations.html" with lignes=a_venir %}
+<br>
+
+<h2 class="text-lg font-semibold mb-3">{% trans "Locations des 4 semaines suivantes" %}
+    <span class="text-gray-600 text-base font-normal">({% blocktrans with d=debut_semaines|date:"d/m/Y" f=fin_semaines|date:"d/m/Y" %}du {{ d }} au {{ f }}{% endblocktrans %})</span></h2>
+{% include "agenda/partials/table_locations.html" with lignes=semaines_suivantes %}
 <br>
 {% endblock %}

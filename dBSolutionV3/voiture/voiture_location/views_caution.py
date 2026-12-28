@@ -17,7 +17,7 @@ from django.utils.translation import gettext as _, gettext_noop
 from django.views.decorators.cache import never_cache
 
 from .forms import CautionClotureForm, CautionReceptionForm, DommageLocationForm
-from .models import EtatRetourMateriel
+from .models import EtatRetourMateriel, Location
 from .views import _autorise, _log, _peut_facturer, _queryset
 
 ACTION_CAUTION_RECUE = gettext_noop("Caution reçue")
@@ -78,7 +78,10 @@ def enregistrer_retour_materiel(location, option, etat, utilisateur, remarque=No
     return None
 
 
-def _retour(location):
+def _retour(location, request=None):
+    suivant = request.POST.get("next") if request is not None else ""
+    if suivant and suivant.startswith("/"):
+        return redirect(suivant)
     return redirect("voiture_location:location_caution", location_id=location.pk)
 
 
@@ -109,7 +112,33 @@ def location_caution(request, location_id):
         action = request.POST.get("action")
         try:
             with transaction.atomic():
-                if action == "reception":
+                if action == "encaisser":
+                    # Paiement de la caution en un clic (jour de la location) : mode choisi, date du jour
+                    if location.caution_date_cloture:
+                        raise ValueError(_("La caution est clôturée : rouvrez-la avant de la modifier."))
+                    if not location.a_caution:
+                        raise ValueError(_("Indiquez d'abord le montant de la caution."))
+                    mode = request.POST.get("caution_mode") or location.caution_mode
+                    if mode in dict(Location._meta.get_field("caution_mode").choices):
+                        location.caution_mode = mode
+                    location.caution_date = timezone.localdate()
+                    # Contrôles de la caution seulement (ex. plafond légal des paiements en espèces)
+                    from django.core.exceptions import ValidationError
+                    try:
+                        location.clean()
+                    except ValidationError as e:
+                        erreurs = getattr(e, "error_dict", {})
+                        propres = [m for champ, l in erreurs.items() if champ.startswith("caution")
+                                   for err in l for m in err.messages]
+                        if propres:
+                            raise ValueError(" ".join(propres))
+                    location.save(update_fields=["caution_mode", "caution_date", "updated_at"])
+                    _log(request.user, ACTION_CAUTION_RECUE, location)
+                    messages.success(request, _("Caution de %(m)s € payée aujourd'hui (%(mode)s).") % {
+                        "m": f"{location.caution_montant:.2f}", "mode": location.get_caution_mode_display()})
+                    return _retour(location, request)
+
+                elif action == "reception":
                     if location.caution_date_cloture:
                         raise ValueError(_("La caution est clôturée : rouvrez-la avant de la modifier."))
                     form_reception = CautionReceptionForm(request.POST, instance=location, prefix="rec")
@@ -215,6 +244,7 @@ def location_caution(request, location_id):
         else:
             return _retour(location)
 
+    from facture.models import PaiementFacture
     return render(request, "voiture_location/location_caution.html", {
         "location": location,
         "form_reception": form_reception,
@@ -223,5 +253,10 @@ def location_caution(request, location_id):
         "peut_facturer": _peut_facturer(request.user),
         "etats_retour": EtatRetourMateriel.choices,
         "factures_dommages": location.factures_dommages,
-        "paiements_caution": [p for f in location.factures_dommages for p in f.paiements.all() if p.mode == "CAUTION"],
+        "paiements_caution": [p for f in location.factures.all() for p in f.paiements.all() if p.mode == "CAUTION"],
+        "soldes": location.soldes_a_regler,
+        "blocages_restitution": location.blocages_restitution(location.retenue_proposee),
+        "modes_paiement": [(v, l) for v, l in PaiementFacture.Mode.choices if v != PaiementFacture.Mode.CAUTION],
+        "aujourdhui": timezone.localdate(),
+        "suivi_retour": getattr(location, "agenda_location", None),
     })

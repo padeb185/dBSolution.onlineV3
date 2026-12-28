@@ -353,24 +353,15 @@ def location_facturer(request, location_id):
 @login_required
 @require_POST
 def location_facturer_km_supplementaires(request, location_id):
-    """Facture complémentaire des kilomètres supplémentaires (la facture de la location est déjà émise)."""
+    """Facture séparée des kilomètres supplémentaires (la location a sa propre facture)."""
     if not _peut_facturer(request.user):
         messages.error(request, _("Accès refusé"))
         return redirect("voiture_location:location_liste")
 
-    from facture.services import facturer_km_supplementaires, ligne_km_supplementaires
+    from facture.services import facturer_km_supplementaires
     location = get_object_or_404(_queryset(request), id=location_id)
-    principale = location.facture
 
-    if principale is None:
-        messages.info(request, _("Cette location n'est pas encore facturée : les kilomètres supplémentaires "
-                                 "seront repris dans sa facture."))
-        return redirect("voiture_location:location_detail", location_id=location.pk)
-    if principale.statut != principale.Statut.EMISE:
-        ligne_km_supplementaires(principale, location)
-        messages.success(request, _("Kilomètres supplémentaires ajoutés à la facture brouillon."))
-        return redirect("facture:modifier", pk=principale.pk)
-
+    # Toujours une facture séparée de celle de la location
     facture, creee, solde = facturer_km_supplementaires(location, request.user)
     if facture is None:
         if solde < 0:

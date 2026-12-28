@@ -142,7 +142,7 @@ def agenda_dashboard_view(request):
     aujourdhui = timezone.localdate()
     code_track = Maintenance.TypeMaintenance.CHECKUP_TRACK
 
-    taches = _taches_societe(request).filter(date=aujourdhui)
+    taches = _taches_societe(request).filter(AgendaTache.q_du_jour(aujourdhui))
     terminees = (
         taches.filter(type_maintenance=code_track, tag=Maintenance.Tag.VERT).count()
         + taches.exclude(type_maintenance=code_track).filter(statut=AgendaTache.Statut.FAIT).count()
@@ -151,6 +151,24 @@ def agenda_dashboard_view(request):
     mes_taches = taches.filter(technicien=request.user)
     mes_a_faire = sum(1 for t in mes_taches if not t.est_terminee)
 
+    details = details_locations(request, aujourdhui)
+    return render(request, "agenda/agenda_dashboard.html", {
+        "aujourdhui": aujourdhui,
+        "nb_taches": nb_taches,
+        "nb_terminees": terminees,
+        "mes_a_faire": mes_a_faire,
+        "peut_maintenances": _peut(request.user, ROLES_AGENDA),
+        **details,
+    })
+
+
+def details_locations(request, aujourdhui):
+    """
+    Détails de l'agenda des locations (aujourd'hui) : indicateurs, retours en retard, locations du jour et des
+    7 prochains jours, véhicules disponibles, coachings instructeurs. Affichés dans l'agenda des locations ;
+    le dashboard de l'agenda n'en reprend que les compteurs de sa carte.
+    """
+    from .views_coaching import coachings_periode, lignes_du_jour
     locs_jour = list(_locations_societe(request).filter(_filtre_jour(aujourdhui)))
     lignes_jour = _lignes(locs_jour, aujourdhui)
 
@@ -173,6 +191,15 @@ def agenda_dashboard_view(request):
     )
     a_venir.sort(key=lambda l: l["location"].date_debut)
 
+    # Les 4 semaines suivantes (jours 8 à 35)
+    semaines_suivantes = _lignes(
+        _locations_societe(request).filter(
+            date_debut__gt=aujourdhui + timedelta(days=7), date_debut__lte=aujourdhui + timedelta(days=35)
+        ).order_by("date_debut"),
+        aujourdhui,
+    )
+    semaines_suivantes.sort(key=lambda l: l["location"].date_debut)
+
     dispo = _compter_tags(disponibilites(request.user.societe, aujourdhui))
 
     coachings_jour = lignes_du_jour(coachings_periode(request.user.societe, aujourdhui, aujourdhui), aujourdhui)
@@ -180,12 +207,7 @@ def agenda_dashboard_view(request):
     def compte(etat):
         return sum(1 for l in lignes_jour if l["suivi"].etat == etat)
 
-    return render(request, "agenda/agenda_dashboard.html", {
-        "aujourdhui": aujourdhui,
-        "nb_taches": nb_taches,
-        "nb_terminees": terminees,
-        "mes_a_faire": mes_a_faire,
-        "peut_maintenances": _peut(request.user, ROLES_AGENDA),
+    return {
         "nb_locations": len(lignes_jour),
         "nb_departs": sum(1 for l in lignes_jour if l["depart"]),
         "nb_ok_sortie": compte("OK_SORTIE"),
@@ -196,11 +218,15 @@ def agenda_dashboard_view(request):
         "lignes_jour": lignes_jour,
         "en_retard": en_retard,
         "a_venir": a_venir,
+        "semaines_suivantes": semaines_suivantes,
+        "debut_semaines": aujourdhui + timedelta(days=8),
+        "fin_semaines": aujourdhui + timedelta(days=35),
+        "fin_7_jours": aujourdhui + timedelta(days=7),
         "dispo": dispo,
         "nb_coachings_jour": len(coachings_jour),
         "nb_conflits_coaching": sum(1 for l in coachings_jour if l["conflit"]),
         "mes_coachings_jour": sum(1 for l in coachings_jour if l["instructeur"].pk == request.user.pk),
-    })
+    }
 
 
 # =====================================================================
@@ -234,6 +260,7 @@ def agenda_location_view(request, annee=None, mois=None, jour=None):
         entetes[col] = {"url": f"?{p.urlencode()}", "actif": f["tri"] == col, "ordre": f["ordre"]}
 
     return render(request, "agenda/agenda_location_list.html", {
+        **details_locations(request, timezone.localdate()),
         "jour": jour_affiche,
         "aujourdhui": timezone.localdate(),
         "url_veille": _url_jour_location(jour_affiche - timedelta(days=1)) + suffixe,
@@ -372,6 +399,10 @@ def agenda_location_controle_view(request, location_id):
             form_sortie = AgendaLocationSortieForm(request.POST, instance=suivi)
             if not suivi.checkup_vert:
                 messages.error(request, _("Sortie impossible : le checkup piste n'est pas au vert dans l'agenda maintenances."))
+            elif not suivi.location_payee:
+                messages.error(request, _("Sortie impossible : la location n'est pas marquée comme payée."))
+            elif not suivi.caution_payee:
+                messages.error(request, _("Sortie impossible : la caution n'est pas marquée comme payée."))
             elif form_sortie.is_valid():
                 suivi = form_sortie.save(commit=False)
                 suivi.sortie_effectuee = True
@@ -419,6 +450,7 @@ def agenda_location_controle_view(request, location_id):
         form_retour = AgendaLocationRetourForm(instance=suivi)
 
     return render(request, "agenda/agenda_location_controle.html", {
+        "modes_caution": Location._meta.get_field("caution_mode").choices,
         "location": location,
         "suivi": suivi,
         "exemplaire": location.voiture_exemplaire,
@@ -440,7 +472,7 @@ def _enregistrer_km_supplementaires(location, suivi, donnees, user=None):
     """
     from django.urls import reverse
     from django.utils.html import format_html
-    from facture.services import facturer_km_supplementaires, ligne_km_supplementaires
+    from facture.services import facturer_km_supplementaires
 
     km = donnees.get("km_supplementaires")
     if km is None:
@@ -453,20 +485,19 @@ def _enregistrer_km_supplementaires(location, suivi, donnees, user=None):
                                  "updated_at"])
 
     facture = location.facture
-    if facture is not None and facture.statut == facture.Statut.EMISE:
+    # Deux factures : la location, et une facture séparée pour les kilomètres supplémentaires
+    if facture is not None or location.factures_complementaires:
         complementaire, creee, solde = facturer_km_supplementaires(location, user)
         if complementaire is None:
             if solde < 0:
                 return _("Les kilomètres supplémentaires déjà facturés dépassent le nouveau total "
                          "(%(montant)s € TVAC à rembourser) : établissez une note de crédit.") % {"montant": f"{-solde:.2f}"}
             return None
-        texte = (_("La facture %(numero)s est déjà émise : facture complémentaire créée (brouillon) pour les "
-                   "kilomètres supplémentaires – %(montant)s € TVAC.") if creee else
-                 _("La facture %(numero)s est déjà émise : facture complémentaire (brouillon) mise à jour pour les "
-                   "kilomètres supplémentaires – %(montant)s € TVAC.")) % {"numero": facture.numero, "montant": f"{solde:.2f}"}
+        texte = (_("Facture des kilomètres supplémentaires créée (brouillon) – %(montant)s € TVAC.") if creee else
+                 _("Facture des kilomètres supplémentaires (brouillon) mise à jour – %(montant)s € TVAC.")
+                 ) % {"montant": f"{solde:.2f}"}
         return format_html('{} <a href="{}" class="underline font-semibold">{}</a>', texte,
-                           reverse("facture:detail", kwargs={"pk": complementaire.pk}), _("Voir et émettre la facture"))
-    ligne_km_supplementaires(facture, location)
+                           reverse("facture:modifier", kwargs={"pk": complementaire.pk}), _("Voir et émettre la facture"))
     return None
 
 

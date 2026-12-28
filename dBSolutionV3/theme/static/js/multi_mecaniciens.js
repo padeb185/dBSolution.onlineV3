@@ -54,6 +54,8 @@
         bloc.querySelector(".multi-mec-ajouter").textContent = "+ " + T.ajouter;
 
         let donnees = {mecaniciens: [], roles: [], moi: ""};
+        let charge = false;          // liste des mécaniciens reçue
+        let activationEnAttente = false;
         const C = "border rounded px-2 py-1 bg-white";
 
         function renumeroter() {
@@ -65,17 +67,28 @@
             });
         }
 
+        // Total = mécanicien principal (celui qui effectue la maintenance) + tous les auxiliaires
+        function minutesLigne(tr) {
+            return (parseInt(tr.querySelector("input.in-h").value, 10) || 0) * 60 + (parseInt(tr.querySelector("input.in-m").value, 10) || 0);
+        }
         function total() {
             let t = 0;
-            Array.from(tbody.rows).forEach(tr => {
-                if (!tr.querySelector("select.sel-mec").value) return;
-                t += (parseInt(tr.querySelector("input.in-h").value, 10) || 0) * 60 + (parseInt(tr.querySelector("input.in-m").value, 10) || 0);
-            });
+            Array.from(tbody.rows).forEach(tr => { t += minutesLigne(tr); });
             return t;
+        }
+        // Ligne avec du temps mais sans mécanicien : signalée (le serveur l'ignorerait)
+        function signalerLignesIncompletes() {
+            Array.from(tbody.rows).forEach(tr => {
+                const sel = tr.querySelector("select.sel-mec");
+                const manque = !sel.value && minutesLigne(tr) > 0;
+                sel.classList.toggle("border-red-600", manque);
+                sel.classList.toggle("bg-red-50", manque);
+            });
         }
 
         function majTotal() {
             if (!caseActif.checked) return;
+            signalerLignesIncompletes();
             const t = total();
             bloc.querySelector(".multi-mec-total").textContent = T.total + " : " + Math.floor(t / 60) + "h" + String(t % 60).padStart(2, "0");
             if (heures) { heures.value = Math.floor(t / 60); minutes.value = t % 60; }
@@ -108,6 +121,12 @@
         }
 
         function activer(on, initial) {
+            if (on && !charge) {
+                // Liste des mécaniciens pas encore reçue : activation dès qu'elle arrive
+                activationEnAttente = true;
+                caseActif.checked = true;
+                return;
+            }
             caseActif.checked = on;
             champActif.value = on ? "1" : "0";
             corps.style.display = on ? "" : "none";
@@ -128,9 +147,18 @@
             .then(r => r.ok ? r.json() : Promise.reject(r.status))
             .then(json => {
                 donnees = json;
+                charge = true;
                 if (json.intervenants && json.intervenants.length) {
                     json.intervenants.forEach(i => ligne(i));
+                    // Ancienne fiche enregistrée sans le mécanicien principal : il est rajouté (temps à saisir)
+                    if (!json.intervenants.some(i => i.role === "principal")) {
+                        ligne({utilisateur: json.moi, role: "principal", minutes: 0});
+                        tbody.insertBefore(tbody.lastElementChild, tbody.firstElementChild);
+                        renumeroter();
+                    }
                     activer(true, true);
+                } else if (activationEnAttente) {
+                    activer(true);
                 }
             })
             .catch(() => { bloc.style.display = "none"; });

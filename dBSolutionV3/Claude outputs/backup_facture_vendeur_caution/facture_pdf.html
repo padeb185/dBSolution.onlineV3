@@ -1,0 +1,315 @@
+{% load i18n static format_numbers %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+
+    <style>
+        /* ============================================
+           FORMAT PDF A4 (même charte que les PDF de maintenance)
+           ============================================ */
+        @page {
+            size: A4;
+            margin: 15mm 12mm 15mm 12mm;
+            @bottom-center {
+                content: "{% trans 'Page' %} " counter(page) " / " counter(pages);
+                font-size: 9px;
+                color: #666;
+            }
+        }
+
+        html, body { width: 100%; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #111;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 6px;
+            color: #1e3a8a;
+            border-bottom: 2px solid #1e3a8a;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            color: #1e40af;
+            border-bottom: 1px solid #93c5fd;
+        }
+
+        .box { border: 1px solid #ddd; padding: 10px; margin-bottom: 12px; }
+        .label { font-weight: bold; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #d1d5db; padding: 6px; vertical-align: middle; }
+        th { background: #eff6ff; color: #1e3a8a; text-align: left; }
+        .text-right { text-align: right; }
+        .total { font-weight: bold; background: #f8fafc; }
+        .total-general { font-weight: bold; color: #1e3a8a; background: #dbeafe; font-size: 14px; }
+
+        .societe-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1e3a8a;
+        }
+        .societe-informations { display: table-cell; width: 75%; vertical-align: top; line-height: 1.6; }
+        .societe-informations div { margin-bottom: 6px; }
+        .societe-nom { font-size: 18px; font-weight: bold; color: #1e3a8a; margin-bottom: 12px; }
+        .societe-logo { display: table-cell; width: 25%; text-align: right; vertical-align: top; }
+        .societe-logo img { max-width: 200px; max-height: 200px; }
+
+        .deux-colonnes { display: table; width: 100%; margin-bottom: 12px; }
+        .colonne { display: table-cell; width: 50%; vertical-align: top; }
+        .colonne + .colonne { padding-left: 12px; }
+        .client { border: 1px solid #1e3a8a; padding: 10px; min-height: 90px; line-height: 1.5; }
+
+        .totaux { width: 55%; margin-left: 45%; }
+        .mention { margin-top: 12px; padding: 8px; background: #f8fafc; border-left: 3px solid #1e3a8a; }
+
+        .brouillon {
+            position: fixed;
+            top: 40%;
+            left: 10%;
+            font-size: 90px;
+            color: rgba(220, 38, 38, 0.12);
+            transform: rotate(-30deg);
+            font-weight: bold;
+        }
+
+        .footer { margin-top: 25px; font-size: 10px; color: #666; text-align: center; }
+
+        h1, h2 { page-break-after: avoid; }
+        table { page-break-inside: auto; }
+        tr { page-break-inside: avoid; break-inside: avoid; }
+        thead { display: table-header-group; }
+        .box, .societe-header, .totaux { page-break-inside: avoid; }
+    </style>
+</head>
+
+<body>
+
+{% if facture.est_brouillon %}
+    <div class="brouillon">{% trans "BROUILLON" %}</div>
+{% endif %}
+
+<!-- ================================================== -->
+<!-- SOCIÉTÉ ÉMETTRICE -->
+<!-- ================================================== -->
+{% if societe %}
+    <div class="societe-header">
+        <div class="societe-informations">
+            <div class="societe-nom">{{ societe.nom }}</div>
+
+            {% if societe.adresse %}
+                <div>
+                    {{ societe.adresse.rue }} {{ societe.adresse.numero }}
+                    {% if societe.adresse.boite %}/ {{ societe.adresse.boite }}{% endif %}
+                </div>
+                <div>{{ societe.adresse.code_postal }} {{ societe.adresse.ville }}</div>
+                {% if societe.adresse.pays %}<div>{{ societe.adresse.pays }}</div>{% endif %}
+            {% endif %}
+
+            {% if societe.numero_tva %}
+                <div><strong>{% trans "Numéro de TVA" %} :</strong> {{ societe.numero_tva|format_tva }}</div>
+            {% endif %}
+            {% if societe.iban %}
+                <div><strong>{% trans "Numéro de compte" %} :</strong> {{ societe.iban|format_iban }}</div>
+            {% endif %}
+        </div>
+
+        <div class="societe-logo">
+            <img src="{% static 'societe/' %}{{ societe.nom }}.png" alt="{{ societe.nom }}">
+        </div>
+    </div>
+{% endif %}
+
+<h1>
+    {% if facture.est_note %}{{ facture.libelle_document }}{% else %}{% trans "Facture" %}{% endif %}
+    {% if facture.numero %}{{ facture.numero }}{% else %}({% trans "brouillon" %}){% endif %}
+</h1>
+{% if facture.est_note and facture.facture_origine %}
+    <div class="box">
+        <span class="label">{% trans "Relative à la facture" %} :</span> {{ facture.facture_origine.numero }}
+        {% trans "du" %} {{ facture.facture_origine.issue_date|date:"d/m/Y" }}
+        {% if facture.motif %}<br><span class="label">{% trans "Motif" %} :</span> {{ facture.motif|linebreaksbr }}{% endif %}
+    </div>
+{% endif %}
+
+<!-- ================================================== -->
+<!-- INFORMATIONS / CLIENT -->
+<!-- ================================================== -->
+<div class="deux-colonnes">
+    <div class="colonne">
+        <div class="box">
+            <div><span class="label">{% trans "Date d’émission" %} :</span> {{ facture.issue_date|date:"d/m/Y" }}</div>
+            {% if facture.due_date %}
+                <div><span class="label">{% trans "Date d'échéance" %} :</span> {{ facture.due_date|date:"d/m/Y" }}</div>
+            {% endif %}
+            {% with v=facture.voiture_exemplaire %}
+                {% if v %}
+                    <div><span class="label">{% trans "Véhicule" %} :</span> {{ v.voiture_marque.nom_marque }} {{ v.voiture_modele.nom_modele }}</div>
+                    <div><span class="label">{% trans "Immatriculation" %} :</span> {{ v.immatriculation|default:"-" }}</div>
+                    {% if v.numero_vin %}<div><span class="label">{% trans "VIN" %} :</span> {{ v.numero_vin }}</div>{% endif %}
+                    <div><span class="label">{% trans "Kilométrage" %} :</span> {{ v.kilometres_chassis|default:0|milliers }} km</div>
+                {% endif %}
+            {% endwith %}
+            {% if facture.est_quote_part %}
+                <div><span class="label">{% trans "Quote-part facturée" %} :</span> {{ facture.part_pourcent|floatformat:"2g" }} % {% trans "du véhicule (copropriété)" %}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="colonne">
+        <div class="client">
+            {% with c=facture.coordonnees_affichage %}
+                {% if c.nom %}
+                    <div class="label">{{ c.nom }}</div>
+                    {% if c.adresse %}<div>{{ c.adresse|linebreaksbr }}</div>{% endif %}
+                    {% if c.tva %}<div><strong>{% trans "TVA" %} :</strong> {{ c.tva|format_tva }}</div>{% endif %}
+                    {% if c.telephone %}<div><strong>{% trans "Tél." %} :</strong> {{ c.telephone }}</div>{% endif %}
+                    {% if c.email %}<div><strong>{% trans "Email" %} :</strong> {{ c.email }}</div>{% endif %}
+                {% elif facture.client_est_societe %}
+                    <div class="label">{{ facture.societe.nom }}</div>
+                {% else %}
+                    <div>{% trans "Client non sélectionné" %}</div>
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</div>
+
+<!-- ================================================== -->
+<!-- MAINTENANCES -->
+<!-- ================================================== -->
+{% with diagnostics=facture.diagnostics.all %}
+    {% if diagnostics %}
+        <div class="box">
+            <span class="label">{% trans "Diagnostics" %} :</span>
+            {% for d in diagnostics %}
+                {{ d.date_diagnostic|date:"d/m/Y" }} ({{ d.liste_codes|default:"-" }}){% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+{% with maintenances=facture.maintenances.all %}
+    {% if maintenances %}
+        <div class="box">
+            <span class="label">{% trans "Interventions" %} :</span>
+            {% for m in maintenances %}
+                {{ m.get_type_maintenance_display|default:"-" }} ({{ m.date_intervention|date:"d/m/Y" }}){% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<!-- ================================================== -->
+<!-- LIGNES -->
+<!-- ================================================== -->
+<h2>{% trans "Pièces, produits et main-d'œuvre" %}</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>{% trans "Description" %}</th>
+            <th class="text-right">{% trans "Quantité" %}</th>
+            <th class="text-right">{% trans "Prix unitaire HTVA" %}</th>
+            <th class="text-right">{% trans "TVA" %}</th>
+            <th class="text-right">{% trans "Total HTVA" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for l in lignes %}
+            <tr>
+                <td>
+                    {{ l.description }}
+                    {% if l.reference %}<br><small>{% trans "Réf." %} {{ l.reference }}</small>{% endif %}
+                </td>
+                <td class="text-right">
+                    {{ l.quantity|floatformat:"2g" }}{% if l.type_ligne == "MAIN_OEUVRE" %} h{% endif %}
+                </td>
+                <td class="text-right">{{ l.unit_price|floatformat:"2g" }} €</td>
+                <td class="text-right">{% if facture.autoliquidation %}0{% else %}{{ l.vat_rate|floatformat:"-2g" }}{% endif %} %</td>
+                <td class="text-right">{{ l.total_ht|floatformat:"2g" }} €</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">{% trans "Aucune ligne." %}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- ================================================== -->
+<!-- TOTAUX -->
+<!-- ================================================== -->
+<table class="totaux">
+    <tbody>
+        {% for taux, g in groupes_tva.items %}
+            <tr>
+                <td>{% trans "Base HTVA" %} {{ taux|floatformat:"-2g" }} %</td>
+                <td class="text-right">{{ g.base|floatformat:"2g" }} €</td>
+            </tr>
+            <tr>
+                <td>{% trans "TVA" %} {{ taux|floatformat:"-2g" }} %</td>
+                <td class="text-right">{{ g.tva|floatformat:"2g" }} €</td>
+            </tr>
+        {% endfor %}
+        <tr class="total">
+            <td>{% trans "Total HTVA" %}</td>
+            <td class="text-right">{{ facture.total_ht|floatformat:"2g" }} €</td>
+        </tr>
+        <tr class="total">
+            <td>{% trans "Total TVA" %}</td>
+            <td class="text-right">{{ facture.total_tva|floatformat:"2g" }} €</td>
+        </tr>
+        <tr class="total-general">
+            <td>{% if facture.est_note_credit %}{% trans "Total TVAC en votre faveur" %}{% else %}{% trans "Total TVAC" %}{% endif %}</td>
+            <td class="text-right">{{ facture.total|floatformat:"2g" }} €</td>
+        </tr>
+    </tbody>
+</table>
+
+{% if facture.autoliquidation %}
+    <div class="mention">
+        {% trans "Autoliquidation – TVA due par le cocontractant (article 196 de la directive 2006/112/CE)." %}
+    </div>
+{% endif %}
+
+{% if facture.client_est_societe %}
+    <div class="mention">
+        {% trans "Facture interne (véhicule de la société) : pas de paiement, pas de TVA due – coût d'entretien imputé au véhicule." %}
+    </div>
+{% elif facture.est_note_credit %}
+    <div class="mention">
+        {% blocktrans with numero=facture.facture_origine.numero %}Ce montant est déduit de la facture {{ numero }} ; un éventuel trop-perçu vous est remboursé.{% endblocktrans %}
+    </div>
+{% elif societe.iban and facture.numero %}
+    <div class="mention">
+        {% trans "Merci d'effectuer le paiement sur le compte" %} <strong>{{ societe.iban|format_iban }}</strong>
+        {% if facture.due_date %}{% trans "avant le" %} <strong>{{ facture.due_date|date:"d/m/Y" }}</strong>{% endif %},
+        {% trans "avec la communication" %} <strong>{{ facture.numero }}</strong>.
+    </div>
+{% endif %}
+
+{% if facture.remarques %}
+    <h2>{% trans "Remarques" %}</h2>
+    <div class="box">{{ facture.remarques|linebreaks }}</div>
+{% endif %}
+
+<div class="footer">
+    {% trans "Document généré automatiquement par CarsCosts.com." %}
+    <br>
+    {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}
+</div>
+
+{% include "facture/_conditions_generales_pdf.html" %}
+
+</body>
+</html>

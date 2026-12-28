@@ -460,8 +460,7 @@ def dashboard_view(request):
                     AgendaTache.objects.filter(
                         societe=societe,
                         technicien=request.user,
-                        date=agenda_tz.localdate(),
-                    )
+                    ).filter(AgendaTache.q_du_jour(agenda_tz.localdate()))
                     # Même règle que AgendaTache.est_terminee :
                     # checkup piste terminé quand le tag est vert, autres maintenances quand « Fait ».
                     .exclude(AgendaQ(type_maintenance=code_track) & AgendaQ(tag=AgendaMaintenance.Tag.VERT))

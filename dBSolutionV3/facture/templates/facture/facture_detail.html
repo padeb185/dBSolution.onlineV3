@@ -43,6 +43,21 @@
             <p class="text-lg font-bold text-blue-800">{% trans "Total TVAC" %} : {{ facture.total|floatformat:"2g" }} €</p>
             <p class="text-gray-600"><strong>{% trans "Marge totale" %} :</strong> {{ marge_totale|floatformat:"2g" }} €</p>
             {% if facture.autoliquidation %}<p class="font-semibold">{% trans "Autoliquidation TVA" %}</p>{% endif %}
+            {% for loc in facture.locations.all %}
+                <div class="border-t pt-2 mt-1 text-sm">
+                    <p><strong>{% trans "Location" %} :</strong> <a href="{% url 'voiture_location:location_detail' location_id=loc.id %}" class="text-blue-700 underline">{{ loc }}</a></p>
+                    <p><strong>{% trans "Vendeur" %} :</strong> {% if loc.vendeur %}{{ loc.vendeur.prenom }} {{ loc.vendeur.nom }}{% else %}<span class="text-gray-500">—</span>{% endif %}</p>
+                    {% if loc.a_caution %}
+                    <p><strong>{% trans "Caution" %} :</strong> {{ loc.caution_montant|floatformat:"2g" }} € –
+                        <span class="px-2 py-0.5 rounded font-semibold {% if loc.caution_statut == 'ATTENDUE' %}bg-red-100 text-red-800{% else %}bg-green-100 text-green-800{% endif %}">{{ loc.caution_statut_display }}</span>
+                        {% if loc.caution_date %}{% trans "le" %} {{ loc.caution_date|date:"d/m/Y" }} ({{ loc.get_caution_mode_display }}){% endif %}
+                        – <a href="{% url 'voiture_location:location_caution' location_id=loc.id %}" class="text-blue-700 underline">{% trans "Caution et dommages" %}</a></p>
+                    <p class="text-xs text-gray-500">{% trans "La caution n'est pas facturée (hors chiffre d'affaires et hors TVA)." %}</p>
+                    {% else %}
+                    <p><strong>{% trans "Caution" %} :</strong> <span class="text-gray-500">{% trans "Pas de caution" %}</span></p>
+                    {% endif %}
+                </div>
+            {% endfor %}
         </div>
     </div>
 

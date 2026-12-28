@@ -33,6 +33,12 @@
             <p>
                 <strong>{% trans "Date" %} :</strong>
                 <span class="capitalize">{{ tache.date|date:"l j F Y" }}</span>
+                {% if tache.plusieurs_jours %} → <span class="capitalize">{{ tache.date_fin|date:"l j F Y" }}</span>{% endif %}
+            </p>
+            <p>
+                <strong>{% trans "Horaire" %} :</strong>
+                {% if tache.creneau == "HORAIRE" and tache.heure_debut %}{{ tache.heure_debut|time:"H:i" }}{% if tache.heure_fin %} – {{ tache.heure_fin|time:"H:i" }}{% endif %}
+                {% else %}{% trans "Toute la journée" %}{% endif %}
             </p>
 
             <p>
@@ -96,8 +102,15 @@
 
         <!-- Véhicule -->
         <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
-            <h2 class="text-lg font-semibold mb-2">{% trans "Véhicule" %}</h2>
+            <h2 class="text-lg font-semibold mb-2">{% trans "Client et véhicule" %}</h2>
 
+            <p>
+                <strong>{% trans "Client" %} :</strong>
+                {% if tache.client %}{{ tache.client }}{% if tache.client.numero_telephone %} · {{ tache.client.numero_telephone }}{% endif %}{% if tache.client.email %} · {{ tache.client.email }}{% endif %}
+                {% else %}—{% endif %}
+            </p>
+
+            {% if exemplaire %}
             <div>
                 {% include "maintenance/partials/plaque.html" with taille="petite" %}
             </div>
@@ -107,6 +120,10 @@
                 {{ exemplaire.voiture_modele.voiture_marque.nom_marque }}
                 {{ exemplaire.voiture_modele.nom_modele }}
             </p>
+            {% else %}
+            <p class="text-amber-700 font-semibold">{% trans "Véhicule à renseigner" %}
+                {% if peut_planifier %}– <a href="{% url 'agenda:modifier_tache' tache.pk %}" class="underline">{% trans "le renseigner" %}</a>{% endif %}</p>
+            {% endif %}
         </div>
 
         {% if peut_planifier %}

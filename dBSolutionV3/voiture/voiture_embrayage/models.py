@@ -162,7 +162,12 @@ class VoitureEmbrayage(models.Model):
 
     def __str__(self):
         nom = self.nom_du_type or self.get_type_embrayage_display()
-        return f"Embrayage {self.constructeur or self.get_fabricant_display()} – {nom}"
+        return f"Embrayage {self.constructeur or self.get_fabricant_display()} – {nom} – {self.diametre_affichage}"
+
+    @property
+    def diametre_affichage(self):
+        """« Ø 228 mm » ; sans diamètre : « Ø non renseigné » (distingue des embrayages de même nom)."""
+        return f"Ø {self.diametre_mm} mm" if self.diametre_mm else str(_("Ø non renseigné"))
 
     def remplacer_embrayage(self):
         # (les champs kilométriques ont été retirés du modèle : seul le numéro est incrémenté)

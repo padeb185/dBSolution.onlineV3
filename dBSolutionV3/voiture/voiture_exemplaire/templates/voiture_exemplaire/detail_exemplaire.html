@@ -168,7 +168,9 @@
                 <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
                     <div>
                         <span class="font-medium">{{ embrayage.get_fabricant_display }}</span>
+                        {% if embrayage.nom_du_type %}<span>{{ embrayage.nom_du_type }}</span>{% endif %}
                         <span>{{ embrayage.get_type_embrayage_display }}</span>
+                        <span class="{% if embrayage.diametre_mm %}text-green-800 font-semibold{% else %}text-amber-700{% endif %}">{{ embrayage.diametre_affichage }}</span>
                         <span class="text-gray-500">{{ embrayage.get_volant_moteur_display }}</span>
                     </div>
                     {% include "voiture_exemplaire/_actions_composant.html" with type="embrayage" obj=embrayage %}

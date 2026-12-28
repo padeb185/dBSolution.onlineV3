@@ -31,6 +31,31 @@ def trier(boites):
                                          b.fabricant or "", b.nom_du_type or ""))
 
 
+def cle_libelle(texte):
+    return " ".join(str(texte or "").split()).casefold()
+
+
+def dedoublonner(objets, libelle, alias=None):
+    """
+    Fiches du référentiel au même libellé (doublons : même boîte ou même embrayage encodé plusieurs fois) :
+    une seule est proposée, la plus ancienne (pk le plus petit, ordre stable). alias : {pk du doublon: pk gardé}.
+    """
+    groupes = {}
+    for o in objets:
+        groupes.setdefault(cle_libelle(libelle(o)), []).append(o)
+    gardes = []
+    for groupe in groupes.values():
+        garde = min(groupe, key=lambda o: (getattr(o, "date_creation", None) is None,
+                                           getattr(o, "date_creation", None) or 0, str(o.pk)))
+        gardes.append(garde)
+        if alias is not None:
+            for o in groupe:
+                alias[o.pk] = garde.pk
+    # Ordre d'origine conservé
+    ordre = {o.pk: i for i, o in enumerate(objets)}
+    return sorted(gardes, key=lambda o: ordre[o.pk])
+
+
 def _cle_generation(m):
     return ((m.nom_modele or "").strip().casefold(), (m.generation or "").strip().casefold(),
             (m.phase or "").strip().casefold())
@@ -56,8 +81,11 @@ def boites_par_variante(modeles):
     return resultat
 
 
-def boites_compatibles(modele):
-    """Boîtes proposées pour la variante choisie (même règle que boites_par_variante), manuelle(s) d'abord."""
+def boites_compatibles(modele, alias=None, doublons=False):
+    """
+    Boîtes proposées pour la variante choisie (même règle que boites_par_variante), manuelle(s) d'abord.
+    Doublons (même libellé) proposés une seule fois, sauf doublons=True ; alias : {pk doublon: pk gardé}.
+    """
     if not modele:
         return []
     from voiture.voiture_modele.models import VoitureModele
@@ -78,6 +106,8 @@ def boites_compatibles(modele):
                 boites = list(VoitureBoite.objects.filter(voitures_modeles__in=freres).distinct())
     except (ValueError, TypeError, ValidationError):
         return []
+    if not doublons:
+        boites = dedoublonner(boites, libelle_boite, alias)
     return trier(boites)
 
 

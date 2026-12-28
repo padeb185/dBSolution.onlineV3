@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+{% load i18n static widget_tweaks %}
+
+{% block title %}{% trans "Location" %} – {{ exemplaire.immatriculation }}{% endblock %}
+
+{% block content %}
+<br>
+<div class="max-w-4xl mx-auto">
+
+<h1 class="text-2xl font-bold mb-4 flex flex-wrap items-center gap-4">
+    <img src="{% static 'icons/location.png' %}" alt="" class="w-16 h-16">
+    {% include "agenda/partials/vehicule.html" %}
+    {% include "maintenance/partials/plaque.html" with taille="petite" %}
+</h1>
+
+{% include "partials/messages.html" %}
+
+<!-- Résumé -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+    <p><strong>{% trans "Client" %} :</strong> {{ client }}</p>
+    <p><strong>{% trans "Location" %} :</strong> {{ location.lieu|default:location.get_type_location_display }}
+        – {{ location.date_debut|date:"d/m/Y" }}{% if location.date_fin and location.date_fin != location.date_debut %} → {{ location.date_fin|date:"d/m/Y" }}{% endif %}</p>
+    <p><strong>{% trans "Checkup piste" %} :</strong>
+        {% if checkup %}<a href="{% url 'agenda:detail_tache' checkup.pk %}">{% include "agenda/partials/tag.html" with tag=checkup.tag %}</a>
+        {% if checkup.technicien %}<span class="text-gray-500 text-sm">({{ checkup.technicien.prenom }} {{ checkup.technicien.nom }})</span>{% endif %}
+        {% else %}—{% endif %}</p>
+    <p><strong>{% trans "État" %} :</strong> {% include "agenda/partials/etat_location.html" %}</p>
+    {% if suivi.sortie_effectuee %}
+    <p><strong>{% trans "Sortie" %} :</strong> {{ suivi.sortie_le|date:"d/m/Y H:i" }}
+        {% if suivi.sortie_par %}– {{ suivi.sortie_par.prenom }} {{ suivi.sortie_par.nom }}{% endif %}
+        · {{ suivi.kilometrage_avant|default_if_none:"—"|milliers }} km
+        {% if suivi.niveau_essence_depart %}· {% trans "Essence" %} {{ suivi.get_niveau_essence_depart_display }}{% endif %}</p>
+    {% endif %}
+    {% if suivi.retour_effectue %}
+    <p><strong>{% trans "Retour" %} :</strong> {{ suivi.retour_le|date:"d/m/Y H:i" }}
+        {% if suivi.retour_par %}– {{ suivi.retour_par.prenom }} {{ suivi.retour_par.nom }}{% endif %}
+        · {{ suivi.kilometrage_apres|default_if_none:"—"|milliers }} km (+{{ suivi.km_parcourus|default_if_none:"—"|milliers }} km)</p>
+    {% if location.km_supplementaires %}
+    <p><strong>{% trans "Kilomètres supplémentaires" %} :</strong> {{ location.km_supplementaires|milliers }} km
+        {% if location.facturer_km_supplementaires and location.prix_km_supplementaire %}× {{ location.prix_km_supplementaire|floatformat:"2g" }} € = <strong>{{ location.total_km_supplementaires_tvac|floatformat:"2g" }} € {% trans "TVAC" %}</strong>
+        {% else %}<span class="text-gray-500">({% trans "non facturés" %})</span>{% endif %}</p>
+    {% endif %}
+    {% endif %}
+    <p class="md:col-span-2"><a href="{% url 'voiture_location:location_detail' location.pk %}" class="text-blue-700 hover:underline">{% trans "Voir la location" %} →</a></p>
+</div>
+
+<!-- CAUTION : payée le jour de la location -->
+{% if location.a_caution %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 border-l-4 {% if location.caution_statut == 'ATTENDUE' %}border-red-600{% else %}border-green-600{% endif %}">
+    <h2 class="text-xl font-semibold mb-2">{% trans "Caution" %}</h2>
+    {% include "voiture_location/_caution_resume.html" %}
+    {% if location.caution_statut == "ATTENDUE" %}
+    <form method="post" action="{% url 'voiture_location:location_caution' location_id=location.id %}" class="mt-3 flex flex-wrap items-end gap-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="encaisser">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <label class="text-sm font-semibold">{% trans "Mode de paiement" %}
+            <select name="caution_mode" class="border rounded px-3 py-2 mt-1 block">
+                {% for v, lib in modes_caution %}<option value="{{ v }}"{% if v == location.caution_mode %} selected{% endif %}>{{ lib }}</option>{% endfor %}
+            </select></label>
+        <button type="submit" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded font-semibold">
+            {% blocktrans with m=location.caution_montant|floatformat:"2g" %}Caution de {{ m }} € payée aujourd'hui{% endblocktrans %}
+        </button>
+    </form>
+    {% endif %}
+    <a href="{% url 'voiture_location:location_caution' location_id=location.id %}" class="inline-block mt-3 text-blue-700 underline text-sm">{% trans "Caution et dommages" %}</a>
+</div>
+{% endif %}
+
+<!-- SORTIE -->
+{% if form_sortie %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 border-l-4 {% if suivi.checkup_vert %}border-green-600{% else %}border-gray-400{% endif %}">
+    <h2 class="text-xl font-semibold mb-2">{% trans "Sortie du véhicule" %}</h2>
+    {% if suivi.checkup_vert %}
+        <p class="mb-4 font-semibold text-green-700">✔ {% trans "Checkup piste au vert : OK pour sortie." %}</p>
+    {% else %}
+        <p class="mb-4 font-semibold text-red-700">{% trans "Le checkup piste n'est pas au vert : la sortie n'est pas encore possible." %}</p>
+    {% endif %}
+    <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="sortie">
+        <div>
+            <label for="{{ form_sortie.kilometrage_avant.id_for_label }}" class="block font-semibold mb-1">{{ form_sortie.kilometrage_avant.label }} <span class="text-red-600">*</span></label>
+            <div class="flex items-center gap-2">{{ form_sortie.kilometrage_avant|add_class:"input text-lg" }}<span class="text-gray-500">km</span></div>
+            {% if form_sortie.kilometrage_avant.errors %}<p class="text-red-600 text-sm mt-1">{{ form_sortie.kilometrage_avant.errors|striptags }}</p>{% endif %}
+        </div>
+        <div class="md:col-span-2">{% include "agenda/partials/choix_tuiles.html" with field=form_sortie.niveau_essence_depart jauge="1" %}</div>
+        <div class="md:col-span-2">
+            <label for="{{ form_sortie.remarques.id_for_label }}" class="block font-semibold mb-1">{{ form_sortie.remarques.label }}</label>
+            {{ form_sortie.remarques|add_class:"input w-full" }}
+        </div>
+        <div class="md:col-span-2 flex gap-3">
+            <button type="submit" {% if not suivi.checkup_vert %}disabled{% endif %}
+                    class="bg-green-600 hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white px-5 py-3 rounded font-semibold">
+                {% trans "Valider la sortie" %}
+            </button>
+            <a href="{{ url_retour }}" class="bg-gray-200 hover:bg-gray-300 px-5 py-3 rounded font-semibold">{% trans "Retour à l'agenda" %}</a>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<!-- RETOUR -->
+{% if form_retour %}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 border-l-4 {% if suivi.tag_retour == 'ROUGE' %}border-red-600{% else %}border-yellow-500{% endif %}">
+    <h2 class="text-xl font-semibold mb-2">{% if suivi.retour_effectue %}{% trans "Contrôle au retour (modifier)" %}{% else %}{% trans "Contrôle au retour" %}{% endif %}</h2>
+    <p class="mb-4 text-gray-600 text-sm">{% trans "Tag jaune par défaut au retour ; tag rouge automatiquement si la carrosserie ou le bruit moteur pose problème." %}</p>
+    <form method="post" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="retour">
+<style>
+    /* Champs kilométrage : pas de flèches +/− (elles chevauchaient le chiffre et l'unité) */
+    input.sans-fleches::-webkit-outer-spin-button,
+    input.sans-fleches::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input.sans-fleches[type=number] { -moz-appearance: textfield; appearance: textfield; }
+    /* Compteur avant → après = parcourus : colonnes qui rétrécissent sans déborder */
+    .compteur-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-items: stretch; }
+    .compteur-grille > * { min-width: 0; }
+    .compteur-grille .compteur-fleche { display: none; }
+    @media (min-width: 1024px) {
+        .compteur-grille { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; }
+        .compteur-grille .compteur-fleche { display: flex; }
+    }
+    .compteur-grille input { width: 100%; min-width: 0; font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
+    .compteur-grille #km-parcourus { font-size: clamp(1.4rem, 2vw, 1.875rem); overflow-wrap: anywhere; }
+    #bloc-km-sup input { width: 100%; min-width: 0; }
+    #bloc-km-sup .grid > * { min-width: 0; }
+</style>
+        <!-- Kilométrage : compteur avant → après -->
+        <div class="md:col-span-2 rounded-xl border border-blue-200 bg-blue-50/60 p-4 md:p-5">
+            <h3 class="font-semibold text-blue-900 mb-3 flex items-center gap-2">🧭 {% trans "Compteur" %}</h3>
+            <div class="compteur-grille">
+                <!-- Avant -->
+                <div class="bg-white rounded-lg border border-gray-200 p-3 flex flex-col">
+                    <label for="{{ form_retour.kilometrage_avant.id_for_label }}" class="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">{{ form_retour.kilometrage_avant.label }}</label>
+                    <div class="flex items-center gap-2">
+                        {{ form_retour.kilometrage_avant|add_class:"input min-w-0 flex-1 text-2xl font-bold tabular-nums text-right text-gray-700 sans-fleches" }}
+                        <span class="shrink-0 text-gray-400 font-semibold">km</span>
+                    </div>
+                    {% if suivi.sortie_le %}<p class="text-xs text-gray-500 mt-1">{% trans "Repris de la sortie" %} · {{ suivi.sortie_le|date:"d/m/Y H:i" }}</p>{% endif %}
+                    {% if form_retour.kilometrage_avant.errors %}<p class="text-red-600 text-sm mt-1">{{ form_retour.kilometrage_avant.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="compteur-fleche items-center text-3xl text-blue-300 select-none">→</div>
+                <!-- Après -->
+                <div class="bg-white rounded-lg border-2 border-blue-400 p-3 flex flex-col shadow-sm">
+                    <label for="{{ form_retour.kilometrage_apres.id_for_label }}" class="text-xs font-semibold uppercase tracking-wide text-blue-700 mb-1">{{ form_retour.kilometrage_apres.label }} <span class="text-red-600">*</span></label>
+                    <div class="flex items-center gap-2">
+                        {{ form_retour.kilometrage_apres|add_class:"input min-w-0 flex-1 text-2xl font-bold tabular-nums text-right sans-fleches" }}
+                        <span class="shrink-0 text-gray-400 font-semibold">km</span>
+                    </div>
+                    {% if form_retour.kilometrage_apres.errors %}<p class="text-red-600 text-sm mt-1">{{ form_retour.kilometrage_apres.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="compteur-fleche items-center text-3xl text-blue-300 select-none">=</div>
+                <!-- Parcourus -->
+                <div class="rounded-lg bg-blue-700 text-white p-3 flex flex-col justify-center text-center">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-blue-100">{% trans "Km parcourus" %}</span>
+                    <span id="km-parcourus" class="block text-3xl font-bold tabular-nums">—</span>
+                    <span id="km-erreur" class="hidden mt-1 text-xs font-semibold bg-red-600 rounded px-2 py-0.5">{% trans "Inférieur au kilométrage avant !" %}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kilomètres supplémentaires (extra mileage) -->
+        <div id="bloc-km-sup" class="md:col-span-2 rounded-xl border border-orange-200 bg-orange-50/60 p-4 md:p-5 transition-opacity"
+             data-km-prevus="{{ location.kilometrage|default_if_none:'' }}"
+             data-tours-prevus="{{ location.nombre_tours|default_if_none:'' }}"
+             data-longueur="{{ calcul_km.longueur|default_if_none:''|stringformat:'s' }}"
+             data-taux="{{ location.taux_tva|stringformat:'s' }}">
+            <h3 class="font-semibold text-orange-900 mb-3 flex items-center gap-2">➕ {% trans "Kilomètres supplémentaires" %}</h3>
+
+            <!-- Récapitulatif prévu / parcouru / supplémentaires -->
+            <div class="grid grid-cols-3 gap-2 md:gap-3 mb-2 text-center">
+                <div class="bg-white rounded-lg border border-gray-200 p-2">
+                    <span class="block text-xs uppercase tracking-wide text-gray-500">{% trans "Prévu" %}</span>
+                    <span class="block text-xl font-bold tabular-nums">{{ location.kilometrage|default_if_none:"—" }} <small class="text-gray-400">km</small></span>
+                    {% if location.nombre_tours %}<span class="block text-xs text-gray-500">{{ location.nombre_tours }} {% trans "tours" %}{% if calcul_km.longueur %} × {{ calcul_km.longueur|milliers }} km{% endif %}</span>{% endif %}
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 p-2">
+                    <span class="block text-xs uppercase tracking-wide text-gray-500">{% trans "Km parcourus" %}</span>
+                    <span id="km-sup-parcourus" class="block text-xl font-bold tabular-nums">—</span>
+                </div>
+                <div class="bg-white rounded-lg border border-orange-300 p-2">
+                    <span class="block text-xs uppercase tracking-wide text-orange-700">{% trans "Dépassement" %}</span>
+                    <span id="km-sup-depassement" class="block text-xl font-bold tabular-nums text-orange-700">—</span>
+                </div>
+            </div>
+            <!-- Jauge prévu / parcouru -->
+            <div class="h-2.5 w-full rounded-full bg-gray-200 overflow-hidden mb-4" aria-hidden="true">
+                <div id="km-sup-jauge" class="h-full rounded-full bg-green-500 transition-all" style="width:0%"></div>
+            </div>
+
+            <div class="grid grid-cols-1 {% if form_retour.tours_effectues %}md:grid-cols-4{% else %}md:grid-cols-3{% endif %} gap-3 md:gap-4 items-stretch">
+                {% if form_retour.tours_effectues %}
+                <div class="bg-white rounded-lg border border-gray-200 p-3">
+                    <label for="{{ form_retour.tours_effectues.id_for_label }}" class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">{{ form_retour.tours_effectues.label }}</label>
+                    {{ form_retour.tours_effectues|add_class:"input w-full text-xl font-bold tabular-nums text-right sans-fleches" }}
+                    {% if form_retour.tours_effectues.errors %}<p class="text-red-600 text-sm mt-1">{{ form_retour.tours_effectues.errors|striptags }}</p>{% endif %}
+                </div>
+                {% endif %}
+                <div class="bg-white rounded-lg border border-gray-200 p-3">
+                    <label for="{{ form_retour.km_supplementaires.id_for_label }}" class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">{{ form_retour.km_supplementaires.label }}</label>
+                    <div class="flex items-center gap-2">
+                        {{ form_retour.km_supplementaires|add_class:"input min-w-0 flex-1 text-xl font-bold tabular-nums text-right sans-fleches" }}
+                        <span class="shrink-0 text-gray-400 font-semibold">km</span>
+                    </div>
+                    <p id="km-sup-mode" class="text-xs text-gray-500 mt-1"></p>
+                    {% if form_retour.km_supplementaires.errors %}<p class="text-red-600 text-sm mt-1">{{ form_retour.km_supplementaires.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="bg-white rounded-lg border border-gray-200 p-3">
+                    <label for="{{ form_retour.prix_km_supplementaire.id_for_label }}" class="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">{{ form_retour.prix_km_supplementaire.label }}</label>
+                    <div class="flex items-center gap-2">
+                        {{ form_retour.prix_km_supplementaire|add_class:"input min-w-0 flex-1 text-xl font-bold tabular-nums text-right sans-fleches" }}
+                        <span class="shrink-0 text-gray-400 font-semibold">€</span>
+                    </div>
+                    {% if form_retour.prix_km_supplementaire.errors %}<p class="text-red-600 text-sm mt-1">{{ form_retour.prix_km_supplementaire.errors|striptags }}</p>{% endif %}
+                </div>
+                <div class="rounded-lg bg-orange-600 text-white p-3 flex flex-col justify-center text-center">
+                    <span class="text-xs font-semibold uppercase tracking-wide text-orange-100">{% trans "À facturer TVAC" %}</span>
+                    <span id="km-sup-total" class="block text-3xl font-bold tabular-nums">0,00 €</span>
+                    <span id="km-sup-htva" class="block text-xs text-orange-100"></span>
+                </div>
+            </div>
+
+            <label class="mt-4 flex items-center gap-3 bg-white rounded-lg border border-gray-200 px-3 py-2 cursor-pointer hover:bg-gray-50">
+                {{ form_retour.facturer_km_supplementaires }}
+                <span class="font-semibold">{{ form_retour.facturer_km_supplementaires.label }}</span>
+            </label>
+            {% with f=location.facture %}{% if f %}
+            <p class="text-xs text-gray-500 mt-2">
+                {% if f.statut == "EMISE" %}{% blocktrans with n=f.numero %}Facture {{ n }} déjà émise : un supplément devra être facturé séparément.{% endblocktrans %}
+                {% else %}{% trans "La ligne sera ajoutée à la facture brouillon de la location." %}{% endif %}
+            </p>
+            {% endif %}{% endwith %}
+        </div>
+
+        <!-- Contrôles -->
+        {% include "agenda/partials/choix_tuiles.html" with field=form_retour.controle_carrosserie %}
+        {% include "agenda/partials/choix_tuiles.html" with field=form_retour.bruit_moteur %}
+
+        <div class="md:col-span-2">
+            {% include "agenda/partials/choix_tuiles.html" with field=form_retour.niveau_essence_retour jauge="1" %}
+            {% if suivi.niveau_essence_depart %}
+            <p class="text-sm text-gray-500 mt-1">{% trans "Au départ" %} : <strong>{{ suivi.get_niveau_essence_depart_display }}</strong></p>
+            {% endif %}
+            {% if location.carburant_inclus %}
+            <p class="text-sm font-semibold text-green-700 mt-1">⛽ {% trans "Carburant inclus : pas de plein à refaire par le client." %}</p>
+            {% else %}
+            <p id="alerte-plein" class="hidden text-sm font-semibold text-orange-700 mt-1"
+               data-depart="{{ suivi.niveau_essence_depart }}">⛽ {% trans "Carburant non inclus : niveau plus bas qu'au départ, le plein est à charge du client." %}</p>
+            {% endif %}
+        </div>
+
+        {% with options=location.options_liste %}{% if options %}
+        <!-- Options matériel à récupérer -->
+        <div class="md:col-span-2 border rounded p-3 bg-gray-50">
+            <p class="font-semibold mb-1">🎥 {% trans "Options matériel louées" %}</p>
+            <ul class="text-sm space-y-1">
+                {% for o in options %}
+                <li>{{ o.libelle }}{% if o.quantite > 1 %} × {{ o.quantite }}{% endif %}{% if o.numero_appareil %} – {% trans "n°" %} {{ o.numero_appareil }}{% endif %}
+                    {% if o.rendu %}<span class="text-green-700 font-semibold">✔ {% trans "rendu" %}</span>{% else %}<span class="text-orange-700 font-semibold">{% trans "à récupérer" %}</span>{% endif %}</li>
+                {% endfor %}
+            </ul>
+            <p class="text-xs text-gray-500 mt-1">{% trans "Cochez « Matériel rendu » dans la location une fois le matériel récupéré." %}</p>
+        </div>
+        {% endif %}{% endwith %}
+
+        <!-- Tag -->
+        <div class="md:col-span-2">
+            {% include "agenda/partials/choix_tuiles.html" with field=form_retour.tag_retour %}
+            <p id="tag-auto" class="hidden text-sm font-semibold text-red-700 mt-1">{% trans "Problème signalé : le tag rouge est imposé." %}</p>
+        </div>
+
+        <div class="md:col-span-2">
+            <label for="{{ form_retour.remarques.id_for_label }}" class="block font-semibold mb-1">
+                {{ form_retour.remarques.label }} <span id="remarques-obligatoire" class="hidden text-red-600">*</span>
+            </label>
+            {{ form_retour.remarques|add_class:"input w-full" }}
+            {% if form_retour.remarques.errors %}<p class="text-red-600 text-sm mt-1">{{ form_retour.remarques.errors|striptags }}</p>{% endif %}
+        </div>
+        <div class="md:col-span-2 flex flex-wrap gap-3">
+            <button type="submit" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">
+                {% trans "Enregistrer le retour" %}
+            </button>
+            <a href="{{ url_retour }}" class="bg-gray-200 hover:bg-gray-300 px-5 py-3 rounded font-semibold">{% trans "Retour à l'agenda" %}</a>
+        </div>
+    </form>
+    {% if not suivi.retour_effectue %}
+    <form method="post" class="mt-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="annuler_sortie">
+        <button type="submit" class="text-sm text-red-700 hover:underline">{% trans "Annuler la sortie" %}</button>
+    </form>
+    {% endif %}
+</div>
+{% trans "Calcul par les tours" as t_0 %}{% trans "Calcul par le compteur" as t_1 %}{% trans "valeur modifiée à la main" as t_2 %}{% trans "HTVA" as t_3 %}{% trans "Décrivez le problème constaté (carrosserie, bruit moteur…)" as t_4 %}<script>
+(function () {
+    var avant = document.getElementById("id_kilometrage_avant"),
+        apres = document.getElementById("id_kilometrage_apres"),
+        sortie = document.getElementById("km-parcourus"),
+        erreur = document.getElementById("km-erreur"),
+        remarques = document.getElementById("id_remarques"),
+        etoile = document.getElementById("remarques-obligatoire"),
+        info = document.getElementById("tag-auto");
+
+    function valeur(nom) {
+        var r = document.querySelector('input[name="' + nom + '"]:checked');
+        return r ? r.value : "";
+    }
+
+    function majKm() {
+        if (!avant || !apres || !sortie) return;
+        var a = parseInt(avant.value, 10), b = parseInt(apres.value, 10);
+        if (isNaN(a) || isNaN(b)) { sortie.textContent = "—"; erreur.classList.add("hidden"); return; }
+        var d = b - a;
+        sortie.textContent = (d >= 0 ? "+" : "") + d.toLocaleString() + " km";
+        erreur.classList.toggle("hidden", d >= 0);
+    }
+
+    function majTag() {
+        var probleme = valeur("controle_carrosserie") === "PROBLEME" || valeur("bruit_moteur") === "PROBLEME";
+        var jaune = document.querySelector('input[name="tag_retour"][value="JAUNE"]'),
+            rouge = document.querySelector('input[name="tag_retour"][value="ROUGE"]');
+        if (probleme && rouge) rouge.checked = true;
+        if (jaune) {
+            jaune.disabled = probleme;
+            jaune.nextElementSibling.classList.toggle("opacity-40", probleme);
+            jaune.nextElementSibling.classList.toggle("cursor-not-allowed", probleme);
+        }
+        if (info) info.classList.toggle("hidden", !probleme);
+        if (etoile) etoile.classList.toggle("hidden", !probleme);
+        if (remarques) {
+            remarques.required = probleme;
+            remarques.placeholder = probleme ? "{{ t_4|escapejs }}" : "";
+        }
+    }
+
+    /* ---------- Kilomètres supplémentaires ---------- */
+    var bloc = document.getElementById("bloc-km-sup"),
+        tours = document.getElementById("id_tours_effectues"),
+        kmSup = document.getElementById("id_km_supplementaires"),
+        prixKm = document.getElementById("id_prix_km_supplementaire"),
+        facturer = document.getElementById("id_facturer_km_supplementaires"),
+        mode = document.getElementById("km-sup-mode"),
+        totalEl = document.getElementById("km-sup-total"),
+        htvaEl = document.getElementById("km-sup-htva");
+    var kmSupManuel = kmSup && kmSup.value !== "" && {{ location.km_supplementaires|yesno:"true,false" }};
+    function nombre(v) { v = String(v || "").replace(",", "."); return v === "" ? NaN : Number(v); }
+    function euro(n) { return n.toFixed(2).replace(".", ",") + " €"; }
+    function majKmSup() {
+        if (!bloc || !kmSup) return;
+        var prevus = nombre(bloc.dataset.kmPrevus), toursPrevus = nombre(bloc.dataset.toursPrevus),
+            longueur = nombre(bloc.dataset.longueur), taux = nombre(bloc.dataset.taux) || 0;
+        var calc = NaN, texte = "";
+        if (tours && tours.value !== "" && !isNaN(toursPrevus) && !isNaN(longueur)) {
+            var t = Math.max(0, nombre(tours.value) - toursPrevus);
+            calc = Math.round(t * longueur);
+            texte = "{{ t_0|escapejs }} : " + t + " × " + String(longueur).replace(".", ",") + " km";
+        } else if (avant && apres && avant.value !== "" && apres.value !== "" && !isNaN(prevus)) {
+            var parcourus = nombre(apres.value) - nombre(avant.value);
+            calc = Math.max(0, parcourus - prevus);
+            texte = "{{ t_1|escapejs }} : " + parcourus + " − " + prevus + " km";
+        }
+        if (!kmSupManuel && !isNaN(calc)) kmSup.value = calc;
+        // Récapitulatif : km parcourus, dépassement et jauge prévu / parcouru
+        var parcEl = document.getElementById("km-sup-parcourus"),
+            depEl = document.getElementById("km-sup-depassement"),
+            jauge = document.getElementById("km-sup-jauge");
+        var parc = (avant && apres && avant.value !== "" && apres.value !== "") ? nombre(apres.value) - nombre(avant.value) : NaN;
+        if (parcEl) parcEl.innerHTML = isNaN(parc) ? "—" : parc.toLocaleString() + ' <small class="text-gray-400">km</small>';
+        var dep = nombre(kmSup.value);
+        if (depEl) depEl.innerHTML = isNaN(dep) ? "—" : (dep > 0 ? "+" : "") + dep.toLocaleString() + ' <small class="text-orange-300">km</small>';
+        if (jauge) {
+            var ratio = (!isNaN(parc) && prevus > 0) ? parc / prevus : 0;
+            jauge.style.width = Math.max(0, Math.min(100, ratio * 100)) + "%";
+            jauge.classList.toggle("bg-green-500", ratio <= 1);
+            jauge.classList.toggle("bg-orange-500", ratio > 1);
+        }
+        if (mode) mode.textContent = texte + (kmSupManuel ? " ({{ t_2|escapejs }})" : "");
+        var km = nombre(kmSup.value) || 0, prix = nombre(prixKm && prixKm.value) || 0;
+        var total = (facturer && !facturer.checked) ? 0 : Math.round(km * prix * 100) / 100;
+        totalEl.textContent = euro(total);
+        htvaEl.textContent = total ? euro(total / (1 + taux / 100)) + " {{ t_3|escapejs }}" : "";
+        bloc.classList.toggle("opacity-60", km === 0);
+    }
+    if (kmSup) kmSup.addEventListener("input", function () { kmSupManuel = kmSup.value !== ""; majKmSup(); });
+    [tours, prixKm, facturer].forEach(function (el) { if (el) { el.addEventListener("input", majKmSup); el.addEventListener("change", majKmSup); } });
+
+    [avant, apres].forEach(function (el) { if (el) { el.addEventListener("input", majKm); el.addEventListener("input", majKmSup); } });
+    document.querySelectorAll('input[name="controle_carrosserie"], input[name="bruit_moteur"]')
+        .forEach(function (el) { el.addEventListener("change", majTag); });
+    /* ---------- Carburant non inclus : plein à charge du client ---------- */
+    var alertePlein = document.getElementById("alerte-plein");
+    var ORDRE_ESSENCE = ["RESERVE", "1_4", "1_2", "3_4", "PLEIN"];
+    function majPlein() {
+        if (!alertePlein) return;
+        var depart = ORDRE_ESSENCE.indexOf(alertePlein.dataset.depart),
+            retour = ORDRE_ESSENCE.indexOf(valeur("niveau_essence_retour"));
+        alertePlein.classList.toggle("hidden", !(depart >= 0 && retour >= 0 && retour < depart));
+    }
+    document.querySelectorAll('input[name="niveau_essence_retour"]').forEach(function (el) { el.addEventListener("change", majPlein); });
+
+    majKm();
+    majKmSup();
+    majTag();
+    majPlein();
+})();
+</script>
+{% endif %}
+
+</div>
+<br>
+{% endblock %}

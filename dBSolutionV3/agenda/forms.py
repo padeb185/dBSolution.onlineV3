@@ -24,7 +24,12 @@ class AgendaTacheForm(forms.ModelForm):
         model = AgendaTache
         fields = [
             "date",
+            "date_fin",
+            "creneau",
+            "heure_debut",
+            "heure_fin",
             "type_maintenance",
+            "client",
             "voiture_exemplaire",
             "technicien",
             "tag",
@@ -34,12 +39,32 @@ class AgendaTacheForm(forms.ModelForm):
         ]
         widgets = {
             "date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "date_fin": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "heure_debut": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+            "heure_fin": forms.TimeInput(attrs={"type": "time"}, format="%H:%M"),
+            "creneau": forms.RadioSelect,
             "remarques": forms.Textarea(attrs={"rows": 3}),
         }
+
+    # Nouveau client (si absent de la liste) : créé à l'enregistrement
+    nouveau_client_prenom = forms.CharField(label=_("Prénom du nouveau client"), max_length=50, required=False)
+    nouveau_client_nom = forms.CharField(label=_("Nom du nouveau client"), max_length=50, required=False)
+    nouveau_client_telephone = forms.CharField(label=_("Téléphone du nouveau client"), max_length=20, required=False)
+    nouveau_client_email = forms.EmailField(label=_("Email du nouveau client"), required=False)
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         societe = getattr(user, "societe", None)
+        self.societe = societe
+        # Ordre : client, nouveau client, puis véhicule
+        ordre = ["date", "date_fin", "creneau", "heure_debut", "heure_fin", "type_maintenance", "client", "nouveau_client_prenom", "nouveau_client_nom",
+                 "nouveau_client_telephone", "nouveau_client_email", "voiture_exemplaire"]
+        self.order_fields(ordre + [n for n in self.fields if n not in ordre])
+
+        from client_particulier.models import ClientParticulier
+        self.fields["client"].queryset = ClientParticulier.objects.filter(societe=societe).order_by("nom", "prenom")
+        self.fields["client"].empty_label = _("— Client du véhicule, ou nouveau client ci-dessous —")
+        self.fields["client"].help_text = _("Client existant. Absent de la liste : remplissez « nouveau client ».")
 
         # Véhicules de la société (avec ou sans client)
         self.fields["voiture_exemplaire"].queryset = (
@@ -61,6 +86,10 @@ class AgendaTacheForm(forms.ModelForm):
             .order_by("nom", "prenom")
         )
         self.fields["technicien"].label_from_instance = lambda u: f"{u.prenom} {u.nom}"
+        # Véhicule facultatif (renseigné plus tard) ; liste filtrée par client côté navigateur
+        self.fields["voiture_exemplaire"].required = False
+        self.fields["voiture_exemplaire"].empty_label = _("— Véhicule renseigné plus tard —")
+        self.vehicules_client = {str(v.pk): str(v.client_id or "") for v in self.fields["voiture_exemplaire"].queryset}
 
         # Maintenances triées par ordre alphabétique (libellé traduit), choix vide en tête
         choix = list(self.fields["type_maintenance"].choices)
@@ -73,10 +102,55 @@ class AgendaTacheForm(forms.ModelForm):
 
     def clean(self):
         cleaned = super().clean()
+        # Période et créneau horaire
+        debut, fin = cleaned.get("date"), cleaned.get("date_fin")
+        if debut and fin:
+            if fin < debut:
+                self.add_error("date_fin", _("La date de fin doit suivre la date de début."))
+            elif fin == debut:
+                cleaned["date_fin"] = None
+        if cleaned.get("creneau") == AgendaTache.Creneau.HORAIRE:
+            h1, h2 = cleaned.get("heure_debut"), cleaned.get("heure_fin")
+            if not h1:
+                self.add_error("heure_debut", _("Indiquez l'heure de début du créneau."))
+            if h1 and h2 and h2 <= h1 and not cleaned.get("date_fin"):
+                self.add_error("heure_fin", _("L'heure de fin doit suivre l'heure de début."))
+        else:
+            cleaned["heure_debut"] = cleaned["heure_fin"] = None
+        vehicule, client = cleaned.get("voiture_exemplaire"), cleaned.get("client")
+        nouveau = (cleaned.get("nouveau_client_nom") or "").strip() or (cleaned.get("nouveau_client_prenom") or "").strip()
+        if client and nouveau:
+            self.add_error("nouveau_client_nom", _("Choisissez un client existant OU encodez un nouveau client, pas les deux."))
+        if nouveau and not (cleaned.get("nouveau_client_nom") or "").strip():
+            self.add_error("nouveau_client_nom", _("Indiquez le nom du nouveau client."))
+        if not vehicule and not client and not nouveau:
+            self.add_error("client", _("Indiquez au moins le client ou le véhicule."))
+        if vehicule and client and vehicule.client_id and vehicule.client_id != client.pk:
+            self.add_error("voiture_exemplaire", _("Ce véhicule appartient à un autre client."))
+        # Véhicule d'un client : le client est repris du véhicule
+        if vehicule and not client and not nouveau and vehicule.client_id:
+            cleaned["client"] = vehicule.client
         # « Prête pour » n'a de sens que pour un checkup piste
         if cleaned.get("type_maintenance") != Maintenance.TypeMaintenance.CHECKUP_TRACK:
             cleaned["prete_pour"] = ""
         return cleaned
+
+    def save(self, commit=True):
+        tache = super().save(commit=False)
+        c = self.cleaned_data
+        if not tache.client_id and (c.get("nouveau_client_nom") or "").strip():
+            from client_particulier.models import ClientParticulier
+            tache.client = ClientParticulier.objects.create(
+                societe=self.societe, nom=c["nouveau_client_nom"].strip(),
+                prenom=(c.get("nouveau_client_prenom") or "").strip(),
+                numero_telephone=(c.get("nouveau_client_telephone") or "").strip() or None,
+                email=c.get("nouveau_client_email") or None)
+        # Véhicule encore sans client : il est attribué au client du rendez-vous
+        if tache.voiture_exemplaire_id and tache.client_id and not tache.voiture_exemplaire.client_id:
+            type(tache.voiture_exemplaire).objects.filter(pk=tache.voiture_exemplaire_id).update(client=tache.client_id)
+        if commit:
+            tache.save()
+        return tache
 
 
 class AgendaTacheRapideForm(forms.ModelForm):

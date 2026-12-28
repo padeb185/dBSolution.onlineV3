@@ -1034,6 +1034,14 @@ def _synchroniser_locations(facture):
 @login_required
 @require_POST
 @facture_existante
+def _retour_paiement(request, facture):
+    """Après un paiement : page d'origine (ex. Caution et dommages) si fournie, sinon la facture."""
+    suivant = request.POST.get("next") or ""
+    if suivant.startswith("/") and not suivant.startswith("//"):
+        return redirect(suivant)
+    return redirect("facture:detail", pk=facture.pk)
+
+
 def facture_paiement_view(request, pk):
     from .models import PaiementFacture
     from .paiements import depasse_plafond, plafond_especes
@@ -1048,10 +1056,10 @@ def facture_paiement_view(request, pk):
         return _refuser(request)
     if not facture.est_emise:
         messages.error(request, _("Le paiement ne peut être enregistré que sur une facture émise."))
-        return redirect("facture:detail", pk=facture.pk)
+        return _retour_paiement(request, facture)
     if facture.client_est_societe:
         messages.info(request, _("Facture interne : aucun paiement à enregistrer."))
-        return redirect("facture:detail", pk=facture.pk)
+        return _retour_paiement(request, facture)
 
     action = request.POST.get("action", "ajouter")
     non_ventile = facture.montant_non_ventile
@@ -1117,11 +1125,11 @@ def facture_paiement_view(request, pk):
                 _synchroniser_locations(facture)
     except ValueError as e:
         messages.error(request, str(e))
-        return redirect("facture:detail", pk=facture.pk)
+        return _retour_paiement(request, facture)
 
     _log(request.user, ACTION_PAIEMENT_FACTURE, facture)
     messages.success(request, "%s %s" % (message, _("Statut : %(statut)s.") % {"statut": facture.get_statut_paiement_display()}))
-    return redirect("facture:detail", pk=facture.pk)
+    return _retour_paiement(request, facture)
 
 
 # -----------------------------

@@ -748,10 +748,103 @@ class Location(models.Model):
 
     @property
     def retenue_proposee(self):
-        """Retenue proposée : le montant des réparations, plafonné à la caution."""
+        """Retenue proposée : tout ce qui reste à régler (location, km supplémentaires, dommages), plafonnée à la caution."""
         if not self.a_caution:
             return Decimal("0.00")
-        return min(self.total_dommages_tvac, Decimal(self.caution_montant)).quantize(DEUX_DECIMALES)
+        return min(self.total_a_regler, Decimal(self.caution_montant)).quantize(DEUX_DECIMALES)
+
+    # -------------------------
+    # SOLDES AVANT RESTITUTION DE LA CAUTION
+    # -------------------------
+    @property
+    def soldes_a_regler(self):
+        """
+        Ce qui reste à régler par le client, poste par poste :
+        [{"poste", "libelle", "montant", "facture", "couvrable"}]
+        couvrable = montant d'une facture émise, payable en caisse / banque ou par retenue sur la caution ;
+        sinon il faut d'abord émettre la facture (brouillon) ou facturer (location, dommages).
+        """
+        if not self.pk:
+            return []
+        lignes = []
+
+        def ajouter(poste, libelle, montant, facture=None, couvrable=False):
+            montant = Decimal(montant or 0).quantize(DEUX_DECIMALES)
+            if montant > 0:
+                lignes.append({"poste": poste, "libelle": libelle, "montant": montant, "facture": facture,
+                               "couvrable": couvrable})
+
+        # Location (prix, avec les km supplémentaires s'ils sont sur la facture principale)
+        principale = self.facture
+        if principale is None:
+            sans_km = Decimal("0") if self.payee else (self.prix_tvac - self.total_km_supplementaires_tvac
+                                                        - (Decimal(self.montant_acompte or 0) if self.acompte else 0))
+            ajouter("LOCATION", _("Location (pas encore facturée)"), max(sans_km, Decimal("0")))
+        elif principale.statut == "EMISE":
+            ajouter("LOCATION", _("Facture de la location"), principale.reste_a_payer, principale, True)
+        else:
+            ajouter("LOCATION", _("Facture de la location (brouillon à émettre)"), principale.total, principale)
+        # Kilomètres supplémentaires facturés à part
+        for f in self.factures_complementaires:
+            if f.statut == "EMISE":
+                ajouter("KM", _("Kilomètres supplémentaires"), f.reste_a_payer, f, True)
+            else:
+                ajouter("KM", _("Kilomètres supplémentaires (brouillon à émettre)"), f.total, f)
+        # Dommages
+        factures_dommages = self.factures_dommages
+        for f in factures_dommages:
+            if f.statut == "EMISE":
+                ajouter("DOMMAGES", _("Dommages"), f.reste_a_payer, f, True)
+            else:
+                ajouter("DOMMAGES", _("Dommages (brouillon à émettre)"), f.total, f)
+        deja = sum((Decimal(f.total or 0) for f in factures_dommages), Decimal("0"))
+        ajouter("DOMMAGES", _("Dommages pas encore facturés"), self.total_dommages_tvac - deja)
+        return lignes
+
+    @property
+    def total_a_regler(self):
+        return sum((l["montant"] for l in self.soldes_a_regler), Decimal("0.00")).quantize(DEUX_DECIMALES)
+
+    @property
+    def total_a_regler_non_facture(self):
+        """Montants pas encore sur une facture émise (impossible à payer ou à retenir sur la caution)."""
+        return sum((l["montant"] for l in self.soldes_a_regler if not l["couvrable"]),
+                   Decimal("0.00")).quantize(DEUX_DECIMALES)
+
+    @property
+    def controle_retour_vert(self):
+        """Contrôle au retour enregistré, carrosserie OK et bruit moteur OK."""
+        suivi = getattr(self, "agenda_location", None)
+        return bool(suivi and suivi.retour_effectue
+                    and suivi.controle_carrosserie == "OK" and suivi.bruit_moteur == "OK")
+
+    def blocages_restitution(self, retenue=None):
+        """
+        Raisons qui empêchent de rendre (tout ou partie de) la caution.
+        La caution n'est rendue qu'une fois tout payé : location, kilomètres supplémentaires et dommages,
+        avec la carrosserie et le bruit moteur au vert au retour.
+        """
+        retenue = Decimal(retenue if retenue is not None else (self.caution_retenue or 0))
+        if not self.a_caution or retenue >= Decimal(self.caution_montant):
+            return []  # caution entièrement retenue : rien n'est rendu
+        raisons = []
+        suivi = getattr(self, "agenda_location", None)
+        if not suivi or not suivi.retour_effectue:
+            raisons.append(_("Le contrôle au retour n'est pas encore enregistré."))
+        else:
+            if suivi.controle_carrosserie != "OK":
+                raisons.append(_("Carrosserie pas au vert au retour."))
+            if suivi.bruit_moteur != "OK":
+                raisons.append(_("Bruit moteur pas au vert au retour."))
+        non_facture = self.total_a_regler_non_facture
+        if non_facture > 0:
+            raisons.append(_("%(m)s € ne sont pas encore sur une facture émise (émettez ou établissez la facture).")
+                           % {"m": f"{non_facture:.2f}"})
+        reste = (self.total_a_regler - retenue).quantize(DEUX_DECIMALES)
+        if reste > 0:
+            raisons.append(_("Il reste %(m)s € à payer (caisse / banque) ou à retenir sur la caution.")
+                           % {"m": f"{reste:.2f}"})
+        return raisons
 
     @property
     def dommages_hors_caution(self):

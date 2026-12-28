@@ -279,6 +279,13 @@
         <p class="text-sm text-gray-500 mb-3">{% trans "Garantie restituée au retour du véhicule, ou retenue en tout ou partie pour couvrir les réparations. Espèces : reçue en caisse ; autres modes : reçue en banque. La restitution et les dommages se gèrent ensuite depuis la page de la location." %}</p>
         {% include "voiture_location/_champ.html" with field=form.caution_montant %}
         {% include "voiture_location/_champ.html" with field=form.caution_mode %}
+        <div class="mb-4" id="bloc-caution_payee">
+            <label class="inline-flex items-center gap-2 {% if form.caution_payee.field.disabled %}opacity-50{% endif %}">
+                {{ form.caution_payee|add_class:"form-checkbox h-5 w-5 text-green-600" }}
+                <span class="font-semibold text-gray-700">{{ form.caution_payee.label }}</span>
+            </label>
+            <p class="text-gray-500 text-sm mt-1 ml-7">{{ form.caution_payee.help_text }}</p>
+        </div>
         {% include "voiture_location/_champ.html" with field=form.caution_date %}
 
         {% include "voiture_location/_vendeur_form.html" %}
@@ -628,4 +635,16 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 {% include "voiture_location/_cascade_circuit.html" %}
+<script>
+/* Caution : la date de paiement n'apparaît que si « Caution payée » est cochée */
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('input[name$="caution_payee"]').forEach(function (c) {
+        const form = c.form;
+        const date = form.querySelector('[name$="caution_date"]');
+        const bloc = date ? (date.closest("[id^=bloc-]") || date.parentNode) : null;
+        function maj() { if (bloc) bloc.style.display = c.checked ? "" : "none"; }
+        c.addEventListener("change", maj); maj();
+    });
+});
+</script>
 {% endblock %}

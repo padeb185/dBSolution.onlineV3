@@ -165,6 +165,12 @@
             {% if facture.est_quote_part %}
                 <div><span class="label">{% trans "Quote-part facturée" %} :</span> {{ facture.part_pourcent|floatformat:"2g" }} % {% trans "du véhicule (copropriété)" %}</div>
             {% endif %}
+            {% for loc in facture.locations.all %}
+                {% if loc.vendeur %}<div><span class="label">{% trans "Vendeur" %} :</span> {{ loc.vendeur.prenom }} {{ loc.vendeur.nom }}</div>{% endif %}
+                {% if loc.a_caution %}<div><span class="label">{% trans "Caution" %} :</span> {{ loc.caution_montant|floatformat:"2g" }} €
+                    – {{ loc.caution_statut_display }}{% if loc.caution_date %} {% trans "le" %} {{ loc.caution_date|date:"d/m/Y" }} ({{ loc.get_caution_mode_display }}){% endif %}
+                    <br><small>{% trans "Non facturée, hors TVA : restituée en fin de location, sous déduction des montants dus." %}</small></div>{% endif %}
+            {% endfor %}
         </div>
     </div>
 

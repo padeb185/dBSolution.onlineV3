@@ -73,7 +73,9 @@
             </p>
             <p>
                 <strong>{% trans "Diamètre du disque (mm)" %} :</strong>
-                {{ embrayage.diametre_mm|default:"—" }}
+                {% if embrayage.diametre_mm %}<span class="font-semibold text-green-800">{{ embrayage.diametre_mm }} mm</span>
+                {% else %}<span class="text-amber-700 font-semibold">{% trans "non renseigné" %}</span>
+                <a href="{% url 'voiture_embrayage:modifier_embrayage' embrayage_id=embrayage.id %}" class="text-blue-700 underline text-sm ml-1">{% trans "le renseigner" %}</a>{% endif %}
             </p>
             <p>
                 <strong>{% trans "Intervalle de remplacement (km)" %} :</strong>

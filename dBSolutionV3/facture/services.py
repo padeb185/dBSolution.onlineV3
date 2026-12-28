@@ -817,9 +817,10 @@ def creer_facture_depuis_location(location, type_facture, user):
             unit_price=unitaire,
             vat_rate=location.taux_tva,
         )
-    # Kilomètres supplémentaires (constatés au retour)
-    ligne_km_supplementaires(facture, location, recalculer=False)
+    # Kilomètres supplémentaires : toujours sur une facture séparée (facture complémentaire)
     facture.recalculer_totaux()
+    if location.total_km_supplementaires_tvac:
+        facturer_km_supplementaires(location, user)
     return facture
 
 
@@ -834,7 +835,7 @@ def _tvac_ligne(ligne):
 @transaction.atomic
 def facturer_km_supplementaires(location, user):
     """
-    Kilomètres supplémentaires d'une location dont la facture est déjà émise.
+    Kilomètres supplémentaires d'une location : toujours sur une facture séparée de celle de la location.
     Calcule le solde restant (total des km supplémentaires − déjà facturé sur des factures émises) et le place
     sur une facture brouillon (complémentaire), créée si besoin avec le même client.
     Retourne (facture, creee, solde_tvac) ; facture = None si rien à facturer.
@@ -846,8 +847,13 @@ def facturer_km_supplementaires(location, user):
         lignes = [l for l in f.lines.all() if l.location_id == location.pk and l.reference == REF_KM_SUPPLEMENTAIRES]
         if f.statut == Facture.Statut.EMISE:
             deja += sum((_tvac_ligne(l) for l in lignes), Decimal("0.00"))
-        elif brouillon is None or lignes:
-            brouillon = f
+        elif location._est_facture_complementaire(f):
+            if brouillon is None:
+                brouillon = f
+        elif lignes:
+            # Facture de la location en brouillon : les km supplémentaires n'y figurent plus (facture séparée)
+            f.lines.filter(location=location, reference=REF_KM_SUPPLEMENTAIRES).delete()
+            f.recalculer_totaux()
     solde = arrondi(total - deja)
 
     if solde <= 0:
@@ -1049,7 +1055,8 @@ def facturer_dommages(location, user):
 
 def synchroniser_retenue_caution(location):
     """
-    Retenue sur la caution → paiement (mode CAUTION) des factures de dommages émises.
+    Retenue sur la caution → paiement (mode CAUTION) des factures émises de la location
+    (location, kilomètres supplémentaires, dommages).
     Écriture : débit 488000 Cautionnements reçus / crédit 400000 Clients (ni caisse ni banque).
     Idempotent : les paiements CAUTION existants sont recalculés (caution rouverte → retenue annulée).
     Retourne le montant de la retenue qui n'a pas pu être imputé faute de facture de dommages émise.
@@ -1057,7 +1064,8 @@ def synchroniser_retenue_caution(location):
     from django.utils.translation import gettext
     from .models import PaiementFacture
 
-    factures = sorted((f for f in location.factures_dommages
+    # Toutes les factures émises de la location : location, km supplémentaires, dommages
+    factures = sorted((f for f in location.factures.all()
                        if f.statut == Facture.Statut.EMISE and not f.est_note),
                       key=lambda f: (f.issue_date, f.numero or ""))
     cible = Decimal("0.00")
@@ -1081,6 +1089,9 @@ def synchroniser_retenue_caution(location):
         if existants or montant > 0:
             f.recalculer_paiement(non_ventile)
             f.save(update_fields=["statut_paiement", "montant_paye", "date_paiement", "updated_at"])
+            # Facture principale de la location : statut « payée » de la location (sans autre écriture)
+            if not location._est_facture_complementaire(f) and not location._est_facture_dommages(f):
+                type(location).objects.filter(pk=location.pk).update(payee=f.est_payee)
     return max(cible, Decimal("0.00"))
 
 

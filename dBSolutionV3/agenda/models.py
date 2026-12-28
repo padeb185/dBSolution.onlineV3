@@ -13,7 +13,17 @@ class AgendaTache(models.Model):
         EN_COURS = "EN_COURS", _("En cours")
         FAIT = "FAIT", _("Fait")
 
+    class Creneau(models.TextChoices):
+        JOURNEE = "JOURNEE", _("Toute la journée")
+        HORAIRE = "HORAIRE", _("Créneau horaire")
+
     date = models.DateField(_("Date"), db_index=True)
+    # Plusieurs jours : la maintenance apparaît chaque jour, de « date » à « date_fin »
+    date_fin = models.DateField(_("Jusqu'au (plusieurs jours)"), null=True, blank=True, db_index=True,
+                                help_text=_("Vide : un seul jour."))
+    creneau = models.CharField(_("Horaire"), max_length=10, choices=Creneau.choices, default=Creneau.JOURNEE)
+    heure_debut = models.TimeField(_("De"), null=True, blank=True)
+    heure_fin = models.TimeField(_("À"), null=True, blank=True)
 
     type_maintenance = models.CharField(
         _("Maintenance"),
@@ -26,6 +36,18 @@ class AgendaTache(models.Model):
         on_delete=models.CASCADE,
         related_name="agenda_taches",
         verbose_name=_("Véhicule"),
+        null=True,
+        blank=True,
+        help_text=_("Peut être renseigné plus tard (rendez-vous pris pour un client dont le véhicule n'est pas encore encodé)."),
+    )
+    # Client du rendez-vous (repris du véhicule s'il en a un ; nouveau client possible depuis le formulaire)
+    client = models.ForeignKey(
+        "client_particulier.ClientParticulier",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="agenda_taches",
+        verbose_name=_("Client"),
     )
 
     technicien = models.ForeignKey(
@@ -98,6 +120,26 @@ class AgendaTache(models.Model):
 
     def __str__(self):
         return f"{self.date:%d/%m/%Y} - {self.get_type_maintenance_display()} - {self.voiture_exemplaire}"
+
+    @staticmethod
+    def q_du_jour(jour):
+        """Maintenances présentes un jour donné (un seul jour, ou période qui contient ce jour)."""
+        return models.Q(date=jour) | models.Q(date__lte=jour, date_fin__gte=jour)
+
+    @property
+    def plusieurs_jours(self):
+        return bool(self.date_fin and self.date_fin > self.date)
+
+    @property
+    def horaire_affichage(self):
+        """« Toute la journée », « 08:00 – 12:00 » ; période : « du 28/12 au 30/12 » en plus."""
+        if self.creneau == self.Creneau.HORAIRE and self.heure_debut:
+            h = self.heure_debut.strftime("%H:%M") + (f" – {self.heure_fin:%H:%M}" if self.heure_fin else "")
+        else:
+            h = str(_("Toute la journée"))
+        if self.plusieurs_jours:
+            return f"{_('du')} {self.date:%d/%m} {_('au')} {self.date_fin:%d/%m/%Y} · {h}"
+        return h
 
     @property
     def est_checkup_track(self):
@@ -216,8 +258,22 @@ class AgendaLocation(models.Model):
         return bool(c and c.tag == Maintenance.Tag.VERT)
 
     @property
+    def caution_payee(self):
+        """Pas de caution demandée, ou caution marquée comme payée."""
+        return self.location.caution_statut != "ATTENDUE"
+
+    @property
+    def location_payee(self):
+        return bool(self.location.payee)
+
+    @property
+    def sortie_possible(self):
+        """Départ en piste autorisé : checkup piste au vert, location payée ET caution payée."""
+        return self.checkup_vert and self.location_payee and self.caution_payee
+
+    @property
     def ok_pour_sortie(self):
-        return self.checkup_vert and not self.sortie_effectuee
+        return self.sortie_possible and not self.sortie_effectuee
 
     @property
     def probleme_retour(self):
@@ -260,7 +316,7 @@ class AgendaLocation(models.Model):
             return "PROBLEME" if self.tag_retour == Maintenance.Tag.ROUGE else "RETOUR"
         if self.sortie_effectuee:
             return "EN_LOCATION"
-        return "OK_SORTIE" if self.checkup_vert else "PREPARATION"
+        return "OK_SORTIE" if self.sortie_possible else "PREPARATION"
 
     ETATS = {
         "PREPARATION": _("En préparation (checkup non vert)"),

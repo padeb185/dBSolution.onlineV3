@@ -437,9 +437,18 @@ def multi_mecaniciens_json(request):
     if mo is not None:
         intervenants = [{"utilisateur": str(i.utilisateur_id or ""), "minutes": i.temps_minutes, "role": i.role}
                         for i in mo.liste_intervenants]
+    # Mécanicien principal = celui qui effectue la maintenance (fiche existante), sinon l'utilisateur connecté.
+    # Il doit figurer dans la liste, même s'il est administrateur (sinon son temps n'était pas compté).
+    principal = mo.utilisateur if mo is not None and mo.utilisateur_id else user
+    ids = {m["id"] for m in mecaniciens}
+    for u in (principal, user):
+        if u is not None and str(u.pk) not in ids and getattr(u, "is_active", False):
+            mecaniciens.insert(0, {"id": str(u.pk), "nom": f"{u.prenom} {u.nom}".strip() or str(u),
+                                   "role": u.get_role_display() if getattr(u, "role", None) else ""})
+            ids.add(str(u.pk))
     return JsonResponse({
         "mecaniciens": mecaniciens,
         "intervenants": intervenants,
-        "moi": str(user.pk),
+        "moi": str(principal.pk),
         "roles": [{"code": c, "libelle": str(l)} for c, l in RoleIntervenant.choices],
     })

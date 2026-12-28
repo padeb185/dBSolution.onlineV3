@@ -20,7 +20,8 @@
         {% for field in form %}
             <div class="mb-4" id="bloc-{{ field.name }}">
                 <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">{{ field.label }}</label>
-                {{ field|add_class:"input" }}
+                {% if field.name == "creneau" %}<div class="flex gap-6">{% for r in field %}<label class="inline-flex items-center gap-2">{{ r.tag }} {{ r.choice_label }}</label>{% endfor %}</div>
+                {% else %}{{ field|add_class:"input" }}{% endif %}
                 {% if field.help_text %}<p class="text-gray-500 text-sm mt-1">{{ field.help_text }}</p>{% endif %}
                 {% if field.errors %}<p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>{% endif %}
             </div>
@@ -64,6 +65,47 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     type.addEventListener("change", majAffichage);
     majAffichage();
+});
+</script>
+{{ form.vehicules_client|json_script:"vehicules-client" }}
+<script>
+// Client existant OU nouveau client ; véhicules filtrés par client (véhicules sans client toujours proposés)
+document.addEventListener("DOMContentLoaded", function () {
+    const client = document.getElementById("id_client");
+    const vehicule = document.getElementById("id_voiture_exemplaire");
+    if (!client || !vehicule) return;
+    const proprio = JSON.parse(document.getElementById("vehicules-client").textContent || "{}");
+    const options = Array.from(vehicule.options).map(o => o.cloneNode(true));
+    const nouveaux = ["prenom", "nom", "telephone", "email"].map(n => document.getElementById("bloc-nouveau_client_" + n));
+    function maj() {
+        nouveaux.forEach(b => { if (b) b.style.display = client.value ? "none" : ""; });
+        const garde = vehicule.value;
+        vehicule.innerHTML = "";
+        options.forEach(o => {
+            const p = proprio[o.value];
+            if (!o.value || !client.value || !p || p === client.value) vehicule.appendChild(o.cloneNode(true));
+        });
+        vehicule.value = garde;
+        if (vehicule.value !== garde) vehicule.value = "";
+    }
+    client.addEventListener("change", maj);
+    maj();
+});
+</script>
+<script>
+// Créneau horaire : heures visibles seulement pour « Créneau horaire » ; plusieurs jours : « Jusqu'au »
+document.addEventListener("DOMContentLoaded", function () {
+    const radios = document.querySelectorAll('input[name="creneau"]');
+    const blocs = ["bloc-heure_debut", "bloc-heure_fin"].map(id => document.getElementById(id));
+    function maj() {
+        const r = document.querySelector('input[name="creneau"]:checked');
+        const horaire = r && r.value === "HORAIRE";
+        blocs.forEach(b => { if (b) b.style.display = horaire ? "" : "none"; });
+    }
+    radios.forEach(r => r.addEventListener("change", maj));
+    maj();
+    const debut = document.getElementById("id_date"), fin = document.getElementById("id_date_fin");
+    if (debut && fin) { fin.min = debut.value; debut.addEventListener("change", () => { fin.min = debut.value; }); }
 });
 </script>
 {% endblock %}

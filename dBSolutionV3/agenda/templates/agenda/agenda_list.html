@@ -137,7 +137,7 @@
     {% for ligne in lignes %}
         {% with tache=ligne.tache form=ligne.form exemplaire=ligne.tache.voiture_exemplaire %}
         <tr class="{% if tache.est_terminee %}bg-gray-50 text-gray-500{% endif %}"
-            data-recherche="{{ tache.immatriculation }} {{ tache.get_type_maintenance_display }} {{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }} {{ exemplaire.voiture_modele.nom_variante|default:'' }} {{ tache.technicien.prenom }} {{ tache.technicien.nom }} {{ tache.remarques }} {{ tache.prete_pour }}">
+            data-recherche="{{ tache.immatriculation }} {{ tache.client|default:'' }} {{ tache.get_type_maintenance_display }} {{ exemplaire.voiture_modele.voiture_marque.nom_marque }} {{ exemplaire.voiture_modele.nom_modele }} {{ exemplaire.voiture_modele.nom_variante|default:'' }} {{ tache.technicien.prenom }} {{ tache.technicien.nom }} {{ tache.remarques }} {{ tache.prete_pour }}">
 
             <td class="border px-4 py-2 font-semibold">
                 {% with url_m=tache.url_maintenance %}
@@ -150,20 +150,23 @@
                     {{ tache.get_type_maintenance_display }}
                 {% endif %}
                 {% endwith %}
+                <p class="text-sm font-normal mt-1 {% if tache.creneau == 'HORAIRE' %}text-blue-800{% else %}text-gray-600{% endif %}">🕒 {{ tache.horaire_affichage }}</p>
                 {% if tache.remarques %}
                     <p class="text-sm font-normal text-gray-500 mt-1">{{ tache.remarques|linebreaksbr }}</p>
                 {% endif %}
             </td>
 
             <td class="border px-4 py-2">
-                {% include "maintenance/partials/plaque.html" with taille="petite" %}
+                {% if exemplaire %}{% include "maintenance/partials/plaque.html" with taille="petite" %}
+                {% else %}<span class="text-amber-700 font-semibold text-sm">{% trans "Véhicule à renseigner" %}</span>{% endif %}
+                {% if tache.client %}<p class="text-sm text-gray-600 mt-1">{{ tache.client }}{% if tache.client.numero_telephone %} · {{ tache.client.numero_telephone }}{% endif %}</p>{% endif %}
             </td>
 
             <td class="border px-4 py-2">
-                {% with url_v=tache.url_vehicule %}
+                {% if exemplaire %}{% with url_v=tache.url_vehicule %}
                 {% if url_v %}<a href="{{ url_v }}" class="hover:underline" title="{% trans 'Voir le véhicule' %}">{% include "agenda/partials/vehicule.html" %}</a>
                 {% else %}{% include "agenda/partials/vehicule.html" %}{% endif %}
-                {% endwith %}
+                {% endwith %}{% else %}<a href="{% url 'agenda:modifier_tache' tache.pk %}" class="text-blue-700 underline text-sm">{% trans "Renseigner le véhicule" %}</a>{% endif %}
             </td>
 
             <td class="border px-4 py-2">

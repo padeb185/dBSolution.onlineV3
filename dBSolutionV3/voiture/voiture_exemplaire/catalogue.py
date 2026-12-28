@@ -26,7 +26,8 @@ def _boite(b):
 
 
 def _embrayage(e):
-    return " ".join(str(x) for x in (e.get_fabricant_display(), e.get_type_embrayage_display(), e.nom_du_type) if x)
+    texte = " ".join(str(x) for x in (e.get_fabricant_display(), e.get_type_embrayage_display(), e.nom_du_type) if x)
+    return f"{texte} – {e.diametre_affichage}"
 
 
 def _frein(f):
@@ -83,7 +84,7 @@ def configuration(type_composant):
                       ordre=("fabricant", "type_de_boite", "nom_du_type")),
         "embrayage": dict(modele=VoitureEmbrayage, relation="embrayages", libelle=_embrayage,
                           niveaux=[("fabricant", _("Fabricant")), ("type_embrayage", _("Type d'embrayage")),
-                                   ("volant_moteur", _("Volant moteur"))],
+                                   ("volant_moteur", _("Volant moteur")), ("diametre_mm", _("Diamètre du disque (mm)"))],
                           ordre=("fabricant", "type_embrayage", "nom_du_type")),
         "frein": dict(modele=VoitureFreinsAV, relation="freins_av", libelle=_frein,
                       niveaux=[("type_frein", _("Type de frein")), ("taille_disque_av", _("Diamètre du disque (mm)")),

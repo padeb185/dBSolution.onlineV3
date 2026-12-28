@@ -9,7 +9,7 @@ boîtes de la variante restent proposées. Même principe pour les embrayages, l
 """
 from django.utils.translation import gettext as _
 
-from ..voiture_boite.choix import _cle_generation, boites_compatibles, est_manuelle
+from ..voiture_boite.choix import _cle_generation, boites_compatibles, dedoublonner, est_manuelle
 
 
 def _famille(modele):
@@ -72,7 +72,8 @@ def moteurs_compatibles(modele):
 
 def boites_pour(modele, moteurs=None):
     """Boîtes de la variante compatibles avec le(s) moteur(s) choisi(s) ou lié(s)."""
-    base = boites_compatibles(modele)
+    alias = {}
+    base = boites_compatibles(modele, alias)
     moteurs = [m for m in (moteurs or []) if m]
     if not modele or not moteurs or len(base) <= 1:
         return base
@@ -82,6 +83,8 @@ def boites_pour(modele, moteurs=None):
         permises |= liens.get(mo.pk, (set(), set()))[0]
         if getattr(mo, "boite_id", None):
             permises.add(mo.boite_id)
+    # Lien vers un doublon : vaut pour la boîte gardée
+    permises = {alias.get(p, p) for p in permises}
     filtrees = [b for b in base if b.pk in permises]
     return filtrees or base
 
@@ -93,6 +96,15 @@ def embrayages_pour(modele, boites=None, moteurs=None):
     """
     from ..voiture_embrayage.models import VoitureEmbrayage
     boites = [b for b in (boites or []) if b]
+    if boites and modele:
+        # Boîte gardée parmi des doublons : les embrayages de ses doublons comptent aussi
+        alias = {}
+        boites_compatibles(modele, alias)
+        gardees = {b.pk for b in boites}
+        from ..voiture_boite.models import VoitureBoite
+        en_plus = [pk for pk, garde in alias.items() if garde in gardees and pk not in gardees]
+        if en_plus:
+            boites = boites + list(VoitureBoite.objects.filter(pk__in=en_plus))
     moteurs = [m for m in (moteurs or []) if m]
     base = list(VoitureEmbrayage.objects.filter(voitures_modeles=modele).distinct()) if modele else []
     famille = None
@@ -121,6 +133,7 @@ def embrayages_pour(modele, boites=None, moteurs=None):
         for mo in moteurs:
             permis |= liens.get(mo.pk, (set(), set()))[1]
         candidats = [e for e in candidats if e.pk in permis] or candidats
+    candidats = dedoublonner(candidats, libelle_embrayage)
     return sorted(candidats, key=lambda e: (e.fabricant or "", e.type_embrayage or "", e.nom_du_type or ""))
 
 
@@ -130,9 +143,11 @@ def embrayages_choix(modele):
     if not modele:
         return []
     vus = {e.pk: e for e in embrayages_pour(modele)}
-    for e in VoitureEmbrayage.objects.filter(boites__in=boites_compatibles(modele)).distinct():
+    for e in VoitureEmbrayage.objects.filter(boites__in=boites_compatibles(modele, doublons=True)).distinct():
         vus.setdefault(e.pk, e)
-    return sorted(vus.values(), key=lambda e: (e.fabricant or "", e.type_embrayage or "", e.nom_du_type or ""))
+    # Même embrayage encodé plusieurs fois (même libellé, même diamètre) : proposé une seule fois
+    return sorted(dedoublonner(list(vus.values()), libelle_embrayage),
+                  key=lambda e: (e.fabricant or "", e.type_embrayage or "", e.nom_du_type or ""))
 
 
 def libelle_moteur(m):
@@ -142,9 +157,11 @@ def libelle_moteur(m):
 
 
 def libelle_embrayage(e):
-    return " ".join(str(x) for x in (e.get_fabricant_display() if e.fabricant else "",
-                                      e.get_type_embrayage_display() if e.type_embrayage else "",
-                                      e.nom_du_type) if x) or str(e)
+    texte = " ".join(str(x) for x in (e.get_fabricant_display() if e.fabricant else "",
+                                       e.get_type_embrayage_display() if e.type_embrayage else "",
+                                       e.nom_du_type) if x) or str(e)
+    # Diamètre toujours indiqué : plusieurs embrayages peuvent porter le même nom
+    return f"{texte} – {e.diametre_affichage}"
 
 
 def compatibilites_json(modeles, boites_par_variante=None):
