@@ -13,7 +13,7 @@
                 <img src="{% static 'assurance/'|add:image_name|add:'.png' %}"
                      alt="{{ assurance.nom_compagnie }}"
                      class="w-12 h-12"
-                     onerror="this.onerror=null; this.src='{% static 'icons/assurance-voiture.png' %}';">
+                     onerror="this.onerror=null; this.src='{% static 'icons/assurance.svg' %}';">
             {% endwith %}
             <span>{% trans "Modifier la police d'assurance:" %}</span>
             <span class="text-black-700">{{ assurance_police.assurance.nom_compagnie }}</span>

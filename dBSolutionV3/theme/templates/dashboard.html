@@ -102,9 +102,7 @@
             {% endif %}
         </div>
 
-        <img src="{% static 'icons/agenda.png' %}"
-             alt="{% trans 'Agenda' %}"
-             class="w-[60px] h-[60px]">
+        {% include "partials/icone_agenda.html" with classe="w-[60px] h-[60px]" %}
     </a>
 
     {% if modules.energie %}
@@ -115,7 +113,7 @@
             <h2 class="text-lg font-semibold mb-1">{% trans "Mes cartes carburant / recharge" %}</h2>
             <p class="text-gray-600 text-sm">{% trans "Utiliser une carte : plein, recharge ou AdBlue" %}</p>
         </div>
-        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Mes cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
+        <img src="{% static 'icons/carte_carburant.svg' %}" alt="{% trans 'Mes cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
     </a>{% endif %}
 
 
@@ -310,7 +308,7 @@
             </p>
         </div>
 
-        <img src="{% static 'icons/pompe-a-essence.png' %}"
+        <img src="{% static 'icons/carburant.svg' %}"
              alt="{% trans 'Carburant' %}"
              class="w-[60px] h-[60px]">
     </a>
@@ -336,7 +334,7 @@
             </p>
         </div>
 
-        <img src="{% static 'icons/adblue.png' %}"
+        <img src="{% static 'icons/adblue.svg' %}"
              alt="{% trans 'AdBlue' %}"
              class="w-[60px] h-[60px]">
     </a>
@@ -360,7 +358,7 @@
             </p>
         </div>
 
-        <img src="{% static 'icons/voyage.png' %}"
+        <img src="{% static 'icons/recharge.svg' %}"
              alt="{% trans 'Recharge électrique' %}"
              class="w-[60px] h-[60px]">
     </a>
@@ -823,7 +821,7 @@
 {% if request.user.role == "chef_atelier" or request.user.role == "direction" or request.user.role == "vendeur" %}
 
 <div class="mt-8 bg-white shadow-md rounded-lg p-6 overflow-x-auto flex items-center gap-4">
-    <img src="{% static 'icons/vendeur.png' %}"
+    <img src="{% static 'icons/vendeur.svg' %}"
          alt="{% trans 'Vendeur' %}"
          class="w-[60px] h-[60px] mr-4">
 
@@ -1108,7 +1106,7 @@
             </h2>
         </div>
 
-        <img src="{% static 'icons/assurance-voiture.png' %}"
+        <img src="{% static 'icons/assurance.svg' %}"
              alt="{% trans 'Assurance' %}"
              class="w-[60px] h-[60px]">
     </a>
@@ -1122,7 +1120,7 @@
             <h2 class="text-lg font-semibold mb-1">{% trans "Cartes carburant / recharge" %}</h2>
             <p class="text-gray-600 text-sm">{% trans "Fournisseurs, paiement instantané ou relevés, comptabilité" %}</p>
         </div>
-        <img src="{% static 'icons/carte_carburant.png' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
+        <img src="{% static 'icons/carte_carburant.svg' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
     </a>
     {% endif %}
 
@@ -1264,16 +1262,6 @@
     </a>
     {% endif %}
 
-    <!-- Licence du logiciel : prix, paiement (Stripe), factures -->
-    <a href="{% url 'licence:page' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Licence" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Prix, paiement et factures du logiciel" %}</p>
-        </div>
-        <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Licence' %}" class="w-[60px] h-[60px]">
-    </a>
-
     <!-- Liste utilisateurs -->
     <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/admin/utilisateurs/"
        class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
@@ -1350,7 +1338,7 @@
             </p>
         </div>
 
-        <img src="{% static 'icons/proprietaire.png' %}"
+        <img src="{% static 'icons/proprietaire.svg' %}"
              alt="{% trans 'Propriétaire' %}"
              class="w-[60px] h-[60px]">
     </a>
@@ -1523,6 +1511,16 @@
         <img src="{% static 'icons/ingenieur-logiciel.png' %}"
              alt="{% trans 'Admin' %}"
              class="w-[60px] h-[60px]">
+    </a>
+
+    <!-- Licence du logiciel : prix, paiement (Stripe), factures — administrateur uniquement -->
+    <a href="{% url 'licence:page' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Licence" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Prix, paiement et factures du logiciel" %}</p>
+        </div>
+        <img src="{% static 'icons/location_paiement.png' %}" alt="{% trans 'Licence' %}" class="w-[60px] h-[60px]">
     </a>
 
     {% if modules.revente and request.user.role != "direction" %}

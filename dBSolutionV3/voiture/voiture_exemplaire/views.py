@@ -63,6 +63,14 @@ def liste_exemplaires(request, modele_id):
     )
 
 
+def _statut_ancetre(exemplaire):
+    try:
+        from core.ancetres import statut_ancetre
+        return statut_ancetre(exemplaire)
+    except Exception:
+        return None
+
+
 @never_cache
 @login_required
 def voiture_exemplaire_detail(request, exemplaire_id):
@@ -90,6 +98,7 @@ def voiture_exemplaire_detail(request, exemplaire_id):
             "modele": modele,
             "marque": marque,
             "trains_pneus": trains_pneus,
+            "ancetre": _statut_ancetre(exemplaire),
             "a_tambours_av": exemplaire.freins_tambours.filter(essieu="AV").exists(),
             "a_tambours_ar": exemplaire.freins_tambours.filter(essieu="AR").exists(),
             "a_seconde_monte": any(p["autres_actifs"] or (p["train_monte"] and p["train_monte"].monte == "seconde") for p in trains_pneus),

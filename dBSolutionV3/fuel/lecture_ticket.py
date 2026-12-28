@@ -133,7 +133,8 @@ def _date_du_texte(texte):
 # Nombre sur une seule ligne (les séparateurs de milliers ne franchissent pas un retour à la ligne)
 NB_LIGNE = r"(?<![\d.,])(\d{1,4}(?:[ .,]\d{3})*[.,]\d{1,3}|\d+)(?![\d])"
 # Prix unitaire plausible (€/L ou €/kWh) : écarte n° de pompe, TVA, etc.
-PLAGE_PRIX_UNITAIRE = {"fuel": (Decimal("0.5"), Decimal("4")), "recharge": (Decimal("0.05"), Decimal("2"))}
+# E85 (bioéthanol) et GPL descendent sous 0,50 €/L (ticket Leclerc E85 à 0,487 €/L)
+PLAGE_PRIX_UNITAIRE = {"fuel": (Decimal("0.3"), Decimal("4")), "recharge": (Decimal("0.05"), Decimal("2"))}
 
 
 def _a_decimales(txt):

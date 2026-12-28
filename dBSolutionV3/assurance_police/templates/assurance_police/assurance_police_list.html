@@ -6,7 +6,7 @@
 {% block content %}
 <br>
 <h1 class="text-2xl font-bold mb-6 flex items-center">
-    <img src="{% static 'icons/assurance-voiture.png' %}" alt="Polices"
+    <img src="{% static 'icons/assurance.svg' %}" alt="Polices"
          style="width:60px; height:60px; margin-right:10px;">
     {% trans "Liste des polices" %}
 </h1>
@@ -84,9 +84,10 @@
 
             <!-- Plaque stylisée -->
             <td class="p-3">
+{% if assurance_police.remorque and not assurance_police.voiture_exemplaire %}<span class="inline-block border-2 border-gray-700 rounded px-2 py-0.5 font-mono font-bold">{{ assurance_police.remorque.immatriculation }}</span> <span class="text-sm text-gray-600">🚚 {% trans "Remorque" %} – {{ assurance_police.remorque.nom|default:assurance_police.remorque.get_type_remorque_display }}</span>{% else %}
                 {% with exemplaire=assurance_police.voiture_exemplaire %}
                     {% include "maintenance/partials/plaque.html" with taille="petite" %}
-                {% endwith %}
+                {% endwith %}{% endif %}
             </td>
 
             <td class="border px-4 py-2">{{ assurance_police.numero_contrat }}</td>

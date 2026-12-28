@@ -6,7 +6,7 @@
 {% block content %}
 <br>
 <h1 class="text-2xl font-bold mb-6 flex items-center gap-3">
-    <img src="{% static 'icons/assurance-voiture.png' %}" alt="" class="w-20 h-20" style="width:80px; height:80px;">
+    <img src="{% static 'icons/assurance.svg' %}" alt="" class="w-20 h-20" style="width:80px; height:80px;">
     {% trans "Sinistres" %}
 </h1>
 
@@ -40,7 +40,7 @@
         <tr class="hover:bg-blue-50">
             <td class="border px-3 py-2 whitespace-nowrap">{{ s.date_sinistre|date:"d/m/Y" }}</td>
             <td class="border px-3 py-2">
-                {% if s.police.voiture_exemplaire %}{% include "maintenance/partials/plaque.html" with exemplaire=s.police.voiture_exemplaire taille="petite" %}{% else %}—{% endif %}
+                {% if s.police.voiture_exemplaire %}{% include "maintenance/partials/plaque.html" with exemplaire=s.police.voiture_exemplaire taille="petite" %}{% elif s.police.remorque %}🚚 {{ s.police.remorque.immatriculation }}{% else %}—{% endif %}
             </td>
             <td class="border px-3 py-2"><a href="{% url 'assurance_police:assurance_police_detail' s.police.pk %}" class="text-blue-700 hover:underline">{{ s.police.numero_contrat }}</a></td>
             <td class="border px-3 py-2">{{ s.description|truncatechars:80 }}</td>

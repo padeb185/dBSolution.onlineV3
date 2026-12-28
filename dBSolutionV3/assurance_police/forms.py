@@ -124,6 +124,14 @@ class AssurancePoliceForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Objet assuré : véhicule OU remorque (l'un des deux)
+        if "voiture_exemplaire" in self.fields and "remorque" in self.fields:
+            self.fields["voiture_exemplaire"].required = False
+            self.fields["voiture_exemplaire"].empty_label = _("— Pas un véhicule (remorque) —")
+            self.fields["remorque"].required = False
+            self.fields["remorque"].empty_label = _("— Pas une remorque —")
+            self.fields["remorque"].help_text = _("Pour assurer une remorque : choisissez-la ici et laissez le véhicule vide.")
+            self.order_fields(["assurance", "voiture_exemplaire", "remorque"])
         # Véhicules : marque et modèle chargés en une fois (liste mise en forme logo + plaque)
         if "voiture_exemplaire" in self.fields:
             from voiture.voiture_exemplaire.models import VoitureExemplaire
@@ -131,6 +139,16 @@ class AssurancePoliceForm(forms.ModelForm):
                 VoitureExemplaire.objects.select_related("voiture_marque", "voiture_modele")
                 .order_by("voiture_marque__nom_marque", "voiture_modele__nom_modele", "immatriculation")
             )
+
+    def clean(self):
+        cleaned = super().clean()
+        if "voiture_exemplaire" in self.fields and "remorque" in self.fields:
+            vehicule, remorque = cleaned.get("voiture_exemplaire"), cleaned.get("remorque")
+            if not vehicule and not remorque:
+                self.add_error("voiture_exemplaire", _("Choisissez le véhicule ou la remorque assuré(e)."))
+            elif vehicule and remorque:
+                self.add_error("remorque", _("Une police assure soit un véhicule, soit une remorque, pas les deux."))
+        return cleaned
 
     def clean_document_pdf(self):
         """Uniquement de vrais fichiers PDF (extension + signature %PDF), 10 Mo maximum."""

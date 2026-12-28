@@ -49,7 +49,8 @@ class TvaTests(SimpleTestCase):
         taux, mention = regime_tva("FR", "FR12345678901")
         self.assertEqual(taux, Decimal("0"))
         self.assertIn("196", str(mention))
-        self.assertEqual(regime_tva("FR", "")[0], Decimal("21"))
+        # Non assujetti d'un autre pays de l'UE : TVA du pays du client (France 20 %)
+        self.assertEqual(regime_tva("FR", "")[0], Decimal("20"))
         self.assertEqual(regime_tva("US", "")[0], Decimal("0"))
         self.assertEqual(regime_tva("CH", "CHE123")[0], Decimal("0"))
 

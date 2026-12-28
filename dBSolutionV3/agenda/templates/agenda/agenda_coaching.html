@@ -7,7 +7,7 @@
 <br>
 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
     <h1 class="text-2xl font-bold flex items-center gap-3">
-        <img src="{% static 'icons/agenda.png' %}" alt="" class="w-16 h-16">
+        {% include "partials/icone_agenda.html" with classe="w-16 h-16" %}
         <span>
             {% if tout_voir %}{% trans "Planning des coachings instructeurs" %}{% else %}{% trans "Mes coachings" %}{% endif %}
             <span class="block text-lg font-semibold text-gray-600">

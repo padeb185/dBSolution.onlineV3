@@ -51,7 +51,8 @@ def _ligne(L, journal, jour, piece, compte, libelle, debit=ZERO, credit=ZERO, in
 
 
 def _immat(obj):
-    return getattr(getattr(obj, "voiture_exemplaire", None), "immatriculation", "") or ""
+    objet = getattr(obj, "voiture_exemplaire", None) or getattr(obj, "remorque", None)
+    return getattr(objet, "immatriculation", "") or ""
 
 
 # ------------------------------------------------------------------ énergie
@@ -159,7 +160,7 @@ def ecritures_assurances(societe, debut=None, fin=None):
     from assurance_police.models import AssurancePolice
     jusqu_au = min(d for d in (fin, timezone.localdate()) if d is not None)
     L = []
-    for p in AssurancePolice.objects.filter(societe=societe).select_related("assurance", "voiture_exemplaire"):
+    for p in AssurancePolice.objects.filter(societe=societe).select_related("assurance", "voiture_exemplaire", "remorque"):
         compagnie = getattr(p.assurance, "nom_compagnie", "") or ""
         lib = f"{_('Prime')} {p.get_type_couverture_display()} – {_immat(p)} – {compagnie} {p.numero_contrat}".strip()
         for jour, montant in echeances_police(p, jusqu_au):

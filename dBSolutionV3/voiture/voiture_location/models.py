@@ -799,7 +799,61 @@ class Location(models.Model):
                 ajouter("DOMMAGES", _("Dommages (brouillon à émettre)"), f.total, f)
         deja = sum((Decimal(f.total or 0) for f in factures_dommages), Decimal("0"))
         ajouter("DOMMAGES", _("Dommages pas encore facturés"), self.total_dommages_tvac - deja)
+        # Kilomètres supplémentaires pas encore sur une facture
+        ajouter("KM", _("Kilomètres supplémentaires pas encore facturés"), self.km_supplementaires_non_factures)
         return lignes
+
+    @property
+    def km_supplementaires_factures_tvac(self):
+        """Kilomètres supplémentaires déjà sur une facture (émise ou brouillon) de la location."""
+        if not self.pk:
+            return Decimal("0.00")
+        from facture.services import REF_KM_SUPPLEMENTAIRES, _tvac_ligne
+        total = Decimal("0.00")
+        for f in self.factures.all():
+            if f.est_note:
+                continue
+            total += sum((_tvac_ligne(l) for l in f.lines.all()
+                          if l.location_id == self.pk and l.reference == REF_KM_SUPPLEMENTAIRES), Decimal("0.00"))
+        return total.quantize(DEUX_DECIMALES)
+
+    @property
+    def km_supplementaires_non_factures(self):
+        return max(self.total_km_supplementaires_tvac - self.km_supplementaires_factures_tvac,
+                   Decimal("0.00")).quantize(DEUX_DECIMALES)
+
+    @property
+    def points_restitution(self):
+        """
+        Contrôles avant de rendre la caution, pour le détail de la location :
+        [{"libelle", "ok", "detail"}] ; la caution est restituable quand tous sont ok.
+        """
+        suivi = getattr(self, "agenda_location", None)
+        retour = bool(suivi and suivi.retour_effectue)
+        soldes = self.soldes_a_regler
+
+        def reste(poste):
+            return sum((l["montant"] for l in soldes if l["poste"] == poste), Decimal("0.00"))
+        points = [
+            {"libelle": _("Contrôle au retour enregistré"), "ok": retour, "detail": ""},
+            {"libelle": _("Carrosserie au vert"), "ok": retour and suivi.controle_carrosserie == "OK", "detail": ""},
+            {"libelle": _("Bruit moteur au vert"), "ok": retour and suivi.bruit_moteur == "OK", "detail": ""},
+            {"libelle": _("Location facturée et payée"), "ok": reste("LOCATION") <= 0,
+             "detail": f"{reste('LOCATION'):.2f} €" if reste("LOCATION") > 0 else ""},
+        ]
+        if self.total_km_supplementaires_tvac > 0:
+            points.append({"libelle": _("Kilomètres supplémentaires facturés et payés"), "ok": reste("KM") <= 0,
+                           "detail": f"{reste('KM'):.2f} €" if reste("KM") > 0 else ""})
+        if self.total_dommages_tvac > 0:
+            points.append({"libelle": _("Dommages facturés et payés"), "ok": reste("DOMMAGES") <= 0,
+                           "detail": f"{reste('DOMMAGES'):.2f} €" if reste("DOMMAGES") > 0 else ""})
+        return points
+
+    @property
+    def caution_restituable(self):
+        """Caution reçue, pas encore clôturée, et tout est en ordre pour la rendre en entier."""
+        return (self.caution_statut == "RECUE" and not self.blocages_restitution(Decimal("0"))
+                and all(p["ok"] for p in self.points_restitution))
 
     @property
     def total_a_regler(self):

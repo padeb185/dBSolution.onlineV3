@@ -111,7 +111,13 @@ def ajouter_assurance_all(request):
         else:
             messages.error(request, _("Le formulaire contient des erreurs."))
     else:
-        form_assurance_police = AssurancePoliceForm()
+        # Lien « Assurer cette remorque » / « Assurer ce véhicule » : objet pré-choisi
+        initial = {}
+        if request.GET.get("remorque"):
+            initial["remorque"] = request.GET.get("remorque")
+        if request.GET.get("vehicule"):
+            initial["voiture_exemplaire"] = request.GET.get("vehicule")
+        form_assurance_police = AssurancePoliceForm(initial=initial)
 
     return render(request, "assurance_police/assurance_police_form.html", {
         "form": form_assurance_police
@@ -216,7 +222,7 @@ def delete_assurance_police_view(request, pk):
 
         # Libellé pour le log (capturé AVANT la suppression)
         compagnie = police.assurance.nom_compagnie if police.assurance else "—"
-        voiture = str(police.voiture_exemplaire) if police.voiture_exemplaire_id else "—"
+        voiture = str(police.objet_assure) if police.objet_assure else "—"
         nb_sinistres = sinistres_lies.count()
         nom_log = f"{numero} – {compagnie} – {voiture}"
         if nb_sinistres:

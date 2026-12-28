@@ -112,7 +112,30 @@ def location_caution(request, location_id):
         action = request.POST.get("action")
         try:
             with transaction.atomic():
-                if action == "encaisser":
+                if action == "restituer":
+                    # Restitution intégrale depuis le détail de la location : tout est payé, état OK au retour
+                    if location.caution_statut != "RECUE":
+                        raise ValueError(_("La caution n'est pas en attente de restitution."))
+                    raisons = location.blocages_restitution(Decimal("0"))
+                    raisons += [str(p["libelle"]) for p in location.points_restitution if not p["ok"]
+                                and str(p["libelle"]) not in " ".join(str(r) for r in raisons)]
+                    if raisons:
+                        raise ValueError(" ".join(str(r) for r in [_("Caution pas encore restituable :")] + raisons))
+                    mode = request.POST.get("caution_mode_restitution") or location.caution_mode
+                    if mode in dict(Location._meta.get_field("caution_mode_restitution").choices):
+                        location.caution_mode_restitution = mode
+                    location.caution_retenue = Decimal("0")
+                    location.caution_motif = ""
+                    location.caution_date_cloture = timezone.localdate()
+                    location.save(update_fields=["caution_mode_restitution", "caution_retenue", "caution_motif",
+                                                 "caution_date_cloture", "updated_at"])
+                    synchroniser_retenue_caution(location)
+                    _log(request.user, ACTION_CAUTION_CLOTUREE, location)
+                    messages.success(request, _("Caution restituée : %(m)s € rendus au client (%(mode)s).") % {
+                        "m": f"{location.caution_restituee:.2f}", "mode": location.get_caution_mode_restitution_display()})
+                    return _retour(location, request)
+
+                elif action == "encaisser":
                     # Paiement de la caution en un clic (jour de la location) : mode choisi, date du jour
                     if location.caution_date_cloture:
                         raise ValueError(_("La caution est clôturée : rouvrez-la avant de la modifier."))

@@ -4,7 +4,7 @@
 {% block content %}
 <div class="p-4 w-full max-w-xl mx-auto">
     <h1 class="text-2xl font-bold flex items-center gap-3 mb-1">
-        <img src="{% static 'icons/carte_carburant.png' %}" alt="" class="w-12 h-12">
+        <img src="{% static 'icons/carte_carburant.svg' %}" alt="" class="w-12 h-12">
         {% trans "Utiliser la carte" %}
     </h1>
     <p class="text-lg mb-6">{{ carte.nom }}{% if carte.numero_fin %} <span class="font-mono text-gray-500">•••• {{ carte.numero_fin }}</span>{% endif %} <span class="text-gray-500 text-sm">({{ carte.get_type_carte_display }})</span></p>
@@ -18,7 +18,7 @@
             {% for code, libelle in familles %}
                 <label class="flex items-center gap-2 border rounded-lg p-3 cursor-pointer hover:bg-blue-50">
                     <input type="radio" name="famille" value="{{ code }}" {% if forloop.first %}checked{% endif %}>
-                    <img src="{% if code == 'electricite' %}{% static 'icons/electricite.png' %}{% elif code == 'adblue' %}{% static 'icons/adblue.png' %}{% else %}{% static 'icons/pompe-a-essence.png' %}{% endif %}" alt="" class="w-8 h-8" onerror="this.style.display='none'">
+                    <img src="{% if code == 'electricite' %}{% static 'icons/recharge.svg' %}{% elif code == 'adblue' %}{% static 'icons/adblue.svg' %}{% else %}{% static 'icons/carburant.svg' %}{% endif %}" alt="" class="w-8 h-8" onerror="this.style.display='none'">
                     <span>{{ libelle }}</span>
                 </label>
             {% endfor %}

@@ -9,7 +9,7 @@ Bloc « photo du ticket / de la pompe » : type = "fuel" ou "recharge".
      {% if type != "recharge" %}data-url-adblue="{% url 'adblue:ajouter_adblue_all' %}"{% endif %}
      data-textes='{"lu": "{{ t_lu|escapejs }}", "verifier": "{{ t_verifier|escapejs }}", "lecture": "{{ t_lecture|escapejs }}", "lecture_locale": "{{ t_locale|escapejs }}", "erreur": "{{ t_erreur|escapejs }}", "rien": "{{ t_rien|escapejs }}", "telechargement": "{{ t_telechargement|escapejs }}", "lecture_texte": "{{ t_lecture_texte|escapejs }}", "adblue": "{{ t_adblue|escapejs }}", "adblue_lien": "{{ t_adblue_lien|escapejs }}", "autres": "{{ t_autres|escapejs }}", "total_ticket": "{{ t_total_ticket|escapejs }}"}'>
     <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:#1d4ed8">
-        <img src="{% static 'icons/pompe-a-essence.png' %}" alt="" style="width:32px;height:32px">
+        <img src="{% static 'icons/carburant.svg' %}" alt="" style="width:32px;height:32px">
         {% if type == "recharge" %}{% trans "Photo du ticket ou de l'écran de la borne de recharge" %}{% else %}{% trans "Photo du ticket ou de l'afficheur de la pompe" %}{% endif %}
         <input type="file" accept="image/*" capture="environment" style="display:none">
     </label>

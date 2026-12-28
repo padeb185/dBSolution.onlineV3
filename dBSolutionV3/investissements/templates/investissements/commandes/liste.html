@@ -65,7 +65,7 @@
                 <td class="border px-3 py-2 text-center">{% if c.date_livraison %}{{ c.date_livraison|date:"d/m/Y" }}{% elif c.date_livraison_prevue %}{{ c.date_livraison_prevue|date:"d/m/Y" }} <span class="text-xs text-gray-500">({% trans "prévue" %})</span>{% else %}—{% endif %}</td>
                 <td class="border px-3 py-2 text-right">{{ c.prix_total|floatformat:"2g" }} €</td>
                 <td class="border px-3 py-2 text-right">{% if c.acompte %}{{ c.acompte|floatformat:"2g" }} €{% else %}—{% endif %}</td>
-                <td class="border px-3 py-2 text-center"><a class="text-blue-700 hover:underline" href="{% url 'commande_vehicule_detail' pk=c.pk %}">{% trans "Voir" %}</a></td>
+                <td class="border px-3 py-2 text-center"><a class="inline-block bg-blue-700 hover:bg-blue-500 text-white px-3 py-1 rounded font-semibold text-sm" href="{% url 'commande_vehicule_detail' pk=c.pk %}">{% trans "Voir" %}</a></td>
             </tr>
             {% empty %}
             <tr><td colspan="9" class="border px-3 py-6 text-center text-gray-500">{% trans "Aucune simulation ni commande pour l'instant." %}</td></tr>
@@ -73,5 +73,6 @@
             </tbody>
         </table>
     </div>
+    <a href="{% url 'utilisateurs:dashboard' %}" class="block w-full bg-gray-300 text-black px-5 py-3 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Retour au tableau de bord" %}</a>
 </div>
 {% endblock %}

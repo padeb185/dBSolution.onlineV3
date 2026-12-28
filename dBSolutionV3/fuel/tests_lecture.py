@@ -27,6 +27,11 @@ class LectureTicketTests(SimpleTestCase):
         self.assertIsNone(r["prix_unitaire"])
         self.assertEqual(r["prix_total"], 72.77)
 
+    def test_e85_prix_sous_50_centimes(self):
+        r = analyser_texte("CENTRE LECLERC\nSTATION\nDate 21-04-2019 16:32\nPompe 2 E85\nVolume 45.89 \u2113\n"
+                           "Prix \u20ac 0.487/\u2113\nTOT TTC \u20ac 22.35\nTVA 20.00 % \u20ac 3.72\nNet \u20ac 18.63")
+        self.assertEqual((r["quantite"], r["prix_unitaire"], r["prix_total"]), (45.89, 0.487, 22.35))
+
     def test_recharge(self):
         r = analyser_texte("Ionity\nEnergie 35,40 kWh\n0,59 EUR/kWh\nTotal 20,89 EUR", "recharge")
         self.assertEqual((r["quantite"], r["prix_unitaire"], r["prix_total"]), (35.4, 0.59, 20.89))

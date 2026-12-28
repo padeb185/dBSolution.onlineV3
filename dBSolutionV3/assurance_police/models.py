@@ -65,7 +65,18 @@ class AssurancePolice(models.Model):
         'voiture_exemplaire.VoitureExemplaire',
         on_delete=models.PROTECT,
         related_name='polices_assurance',
+        null=True,
         blank=True,
+        verbose_name=_("Véhicule"),
+    )
+    # Objet assuré : un véhicule OU une remorque
+    remorque = models.ForeignKey(
+        'voiture_remorque.Remorque',
+        on_delete=models.PROTECT,
+        related_name='polices_assurance',
+        null=True,
+        blank=True,
+        verbose_name=_("Remorque"),
     )
 
     societe = models.ForeignKey(
@@ -158,6 +169,16 @@ class AssurancePolice(models.Model):
 
     class Meta:
         ordering = ['-date_debut']
+
+    @property
+    def objet_assure(self):
+        """Véhicule ou remorque assuré."""
+        return self.voiture_exemplaire or self.remorque
+
+    @property
+    def immatriculation_assuree(self):
+        objet = self.objet_assure
+        return getattr(objet, "immatriculation", "") or ""
         verbose_name = _("Police d'assurance")
         verbose_name_plural = _("Polices d'assurance")
 

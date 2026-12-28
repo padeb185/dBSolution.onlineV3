@@ -6,7 +6,7 @@
 {% block content %}
 <br>
 <h1 class="text-2xl font-bold flex items-center gap-3 mb-6">
-    <img src="{% static 'icons/agenda.png' %}" alt="" class="w-16 h-16">
+    {% include "partials/icone_agenda.html" with classe="w-16 h-16" %}
     <span>{% trans "Agenda" %}
         <span class="block text-lg font-semibold text-gray-600 capitalize">{{ aujourdhui|date:"l j F Y" }}</span>
     </span>

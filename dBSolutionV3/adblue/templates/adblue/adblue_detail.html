@@ -8,7 +8,7 @@
     <div class="flex justify-between items-center mb-6">
        <h1 class="text-2xl font-bold flex items-center gap-4">
             {% with image_name=adblue.nom_station|slugify %}
-                {% static 'icons/adblue.png' as default_icon %}
+                {% static 'icons/adblue.svg' as default_icon %}
                 <img src="{% static 'adblue/'|add:image_name|add:'.png' %}"
                      alt="{{ adblue.nom_station }}"
                      class="w-12 h-12"

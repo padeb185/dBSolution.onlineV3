@@ -493,6 +493,7 @@ def location_detail(request, location_id):
     return render(request, "voiture_location/location_detail.html", {
         "ventilation": ventil,
         "aujourdhui": timezone.localdate(),
+        "modes_restitution": Location._meta.get_field("caution_mode_restitution").choices,
         "location": location,
         "exemplaire": location.voiture_exemplaire,
         "peut_facturer": _peut_facturer(request.user),

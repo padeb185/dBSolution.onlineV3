@@ -218,6 +218,36 @@
         <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-2">
             <h2 class="text-lg font-semibold mb-2">🛡️ {% trans "Caution et dommages" %}</h2>
             {% include "voiture_location/_caution_resume.html" %}
+
+            {% if location.caution_statut == "RECUE" %}
+            <!-- Restitution : état OK au retour, location et kilomètres supplémentaires facturés et payés -->
+            <div class="mt-2 rounded border {% if location.caution_restituable %}border-green-300 bg-green-50{% else %}border-amber-300 bg-amber-50{% endif %} p-3">
+                <p class="font-semibold mb-1">{% trans "Restitution de la caution" %}</p>
+                <ul class="text-sm space-y-0.5">
+                {% for p in location.points_restitution %}
+                    <li class="{% if p.ok %}text-green-700{% else %}text-red-700{% endif %}">{% if p.ok %}✔{% else %}✘{% endif %} {{ p.libelle }}{% if p.detail %} – {% trans "reste" %} {{ p.detail }}{% endif %}</li>
+                {% endfor %}
+                </ul>
+                {% if location.caution_restituable %}
+                <form method="post" action="{% url 'voiture_location:location_caution' location_id=location.id %}" class="mt-3 flex flex-wrap items-end gap-2"
+                      data-confirm="{% blocktrans with m=location.caution_montant|floatformat:'2g' %}Restituer la caution de {{ m }} € au client ?{% endblocktrans %}" data-confirm-style="vert" data-confirm-ok="{% trans 'Restituer' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="restituer">
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <label class="text-sm font-semibold">{% trans "Restitution par" %}
+                        <select name="caution_mode_restitution" class="border rounded px-2 py-1 mt-1 block bg-white">
+                            {% for v, lib in modes_restitution %}<option value="{{ v }}"{% if v == location.caution_mode %} selected{% endif %}>{{ lib }}</option>{% endfor %}
+                        </select></label>
+                    <button type="submit" class="bg-green-600 hover:bg-green-500 text-white px-3 py-2 rounded text-sm font-semibold">
+                        {% blocktrans with m=location.caution_montant|floatformat:"2g" %}Restituer la caution ({{ m }} €){% endblocktrans %}
+                    </button>
+                </form>
+                {% else %}
+                <p class="text-xs text-gray-600 mt-2">{% trans "Payez ce qui reste (caisse / banque) ou retenez-le sur la caution depuis la page Caution et dommages." %}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
             <a href="{% url 'voiture_location:location_caution' location_id=location.id %}"
                class="mt-2 inline-block bg-amber-600 hover:bg-amber-500 text-white px-3 py-2 rounded text-sm font-semibold text-center">
                 {% trans "Gérer la caution et les dommages" %}

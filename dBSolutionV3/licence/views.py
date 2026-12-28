@@ -1,4 +1,4 @@
-"""Page Licence de la société (direction) et webhook Stripe."""
+"""Page Licence de la société (administrateur) et webhook Stripe."""
 import json
 import logging
 
@@ -27,8 +27,8 @@ def _societe(request):
 
 
 def _autorise(request):
-    u = request.user
-    return u.is_superuser or getattr(u, "role", "") in ("direction", "comptable")
+    # Licence : administrateur (super admin) uniquement, plus la direction
+    return request.user.is_superuser
 
 
 def _url_absolue(request, nom):
@@ -39,7 +39,7 @@ def _url_absolue(request, nom):
 def page_licence(request):
     societe = _societe(request)
     if societe is None or not _autorise(request):
-        return HttpResponseForbidden(_("Page réservée à la direction."))
+        return HttpResponseForbidden(_("Page réservée à l'administrateur."))
     licence = services.licence_de(societe, creer=False)
     tarif = TarifLicence.courant()
     from core.pays import pays_de_societe
@@ -51,7 +51,7 @@ def page_licence(request):
         "taux_tva": taux, "mention_tva": mention, "tarif": tarif,
         "factures": licence.factures.all()[:24] if licence else [],
         "stripe_configure": stripe_api.configure(),
-        "peut_payer": request.user.is_superuser or request.user.role == "direction",
+        "peut_payer": request.user.is_superuser,
         "contrat": ContratFourniture.en_vigueur(),
         "contrat_accepte": acceptation_societe(societe),
     }
@@ -60,7 +60,7 @@ def page_licence(request):
 
 def _direction(request):
     societe = _societe(request)
-    if societe is None or not (request.user.is_superuser or getattr(request.user, "role", "") == "direction"):
+    if societe is None or not request.user.is_superuser:
         return None
     return societe
 
@@ -70,7 +70,7 @@ def _direction(request):
 def payer(request):
     societe = _direction(request)
     if societe is None:
-        return HttpResponseForbidden(_("Page réservée à la direction."))
+        return HttpResponseForbidden(_("Page réservée à l'administrateur."))
     from .contrat import doit_accepter
     if doit_accepter(societe):
         messages.warning(request, _("Veuillez d'abord accepter le contrat et les conditions générales de vente."))
@@ -108,7 +108,7 @@ def retour(request):
 def gerer(request):
     societe = _direction(request)
     if societe is None:
-        return HttpResponseForbidden(_("Page réservée à la direction."))
+        return HttpResponseForbidden(_("Page réservée à l'administrateur."))
     licence = services.licence_de(societe, creer=False)
     try:
         return redirect(services.portail(licence, _url_absolue(request, "licence:page")) if licence else
@@ -124,7 +124,7 @@ def mettre_a_jour(request):
     """Applique le prix actuel (utilisateurs, modules) à l'abonnement, au prorata."""
     societe = _direction(request)
     if societe is None:
-        return HttpResponseForbidden(_("Page réservée à la direction."))
+        return HttpResponseForbidden(_("Page réservée à l'administrateur."))
     licence = services.licence_de(societe, creer=False)
     try:
         if licence and services.synchroniser_abonnement(licence):

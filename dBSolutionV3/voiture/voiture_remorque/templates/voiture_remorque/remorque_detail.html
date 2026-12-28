@@ -56,6 +56,20 @@
         <p><strong>{% trans "Prime annuelle" %} :</strong> {% if remorque.prime_assurance %}{{ remorque.prime_assurance|floatformat:"2g" }} €{% else %}—{% endif %}</p>
         <p><strong>{% trans "Échéance de l'assurance" %} :</strong>
             <span class="{% if remorque.assurance_bientot %}ct-bientot{% endif %}">{{ remorque.echeance_assurance|date:"d/m/Y"|default:"—" }}</span></p>
+        <div class="mt-2 p-3 rounded border border-blue-200 bg-blue-50">
+            <p class="font-semibold mb-1">{% trans "Polices d'assurance" %}</p>
+            {% for p in remorque.polices_assurance.all %}
+                <p class="text-sm"><a href="{% url 'assurance_police:assurance_police_detail' assurance_police_id=p.id %}" class="text-blue-700 underline">{{ p.numero_contrat }}</a>
+                    – {{ p.assurance.nom_compagnie|default:"" }} – {{ p.get_type_couverture_display }}
+                    {% if p.prime_annuelle %}– {{ p.prime_annuelle|floatformat:"2g" }} € / {% trans "an" %}{% endif %}
+                    {% if p.date_fin %}– {% trans "jusqu'au" %} {{ p.date_fin|date:"d/m/Y" }}{% endif %}
+                    {% if not p.actif %}<span class="text-gray-500">({% trans "inactive" %})</span>{% endif %}</p>
+            {% empty %}
+                <p class="text-sm text-gray-600">{% trans "Aucune police d'assurance enregistrée." %}</p>
+            {% endfor %}
+            <a href="{% url 'assurance_police:assurance_police_form' %}?remorque={{ remorque.pk }}"
+               class="inline-block mt-2 bg-blue-700 hover:bg-blue-500 text-white px-3 py-2 rounded text-sm font-semibold">🛡️ {% trans "Assurer cette remorque" %}</a>
+        </div>
         <p><strong>{% trans "Prix d'achat HTVA" %} :</strong> {% if remorque.prix_achat %}{{ remorque.prix_achat|floatformat:"2g" }} €{% else %}—{% endif %}</p>
         <p><strong>{% trans "Date d'achat" %} :</strong> {{ remorque.date_achat|date:"d/m/Y"|default:"—" }}</p>
         {% if remorque.remarques %}<p class="mt-2"><strong>{% trans "Remarques" %} :</strong><br>{{ remorque.remarques|linebreaksbr }}</p>{% endif %}

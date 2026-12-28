@@ -10,7 +10,10 @@ dans le prix de base.
 
 TVA (vendeur établi dans LICENCE_PAYS_VENDEUR, Belgique par défaut ; à valider avec le comptable) :
   - client dans le pays du vendeur      → taux normal du vendeur (21 % en Belgique) ;
-  - client dans un autre pays de l'UE   → 0 %, autoliquidation (article 196 de la directive TVA) ;
+  - client professionnel d'un autre pays de l'UE (numéro de TVA) → 0 %, autoliquidation (article 196) ;
+  - client non assujetti d'un autre pays de l'UE (sans numéro de TVA) → TVA du pays du client
+    (services électroniques taxés dans le pays du client, déclaration par le guichet unique OSS).
+    Réglage LICENCE_TVA_PAYS_CLIENT = False : taux du vendeur (seuil européen de 10 000 € HT non dépassé) ;
   - client hors UE                       → 0 %, hors champ de la TVA belge.
 """
 from decimal import ROUND_HALF_UP, Decimal
@@ -150,6 +153,9 @@ def regime_tva(pays_client, numero_tva="", pays_vendeur=None):
     if client in PAYS_UE:
         if (numero_tva or "").strip():
             return Decimal("0"), _("Autoliquidation – article 196 de la directive 2006/112/CE")
+        # Particulier / non assujetti d'un autre pays de l'UE : TVA du pays du client (guichet unique OSS)
+        if getattr(settings, "LICENCE_TVA_PAYS_CLIENT", True):
+            return _dec(taux_tva_normal(client)), _("TVA du pays du client (guichet unique OSS)")
         return _dec(taux_tva_normal(vendeur)), ""
     return Decimal("0"), _("Prestation hors champ de la TVA belge (client établi hors de l'Union européenne)")
 

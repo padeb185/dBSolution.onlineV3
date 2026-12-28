@@ -111,7 +111,7 @@
 
         <!-- Coûts annuels -->
         <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
-            <img src="{% static 'icons/assurance-voiture.png' %}" alt="{% trans 'Assurance' %}" class="w-20 h-20">
+            <img src="{% static 'icons/assurance.svg' %}" alt="{% trans 'Assurance' %}" class="w-20 h-20">
             {% trans "Assurance et taxes annuelles" %}
         </h2>
         <p class="text-sm text-gray-500">{% trans "Montants annuels par défaut. Ils peuvent être modifiés année par année (et les vignettes ajoutées) dans le détail des données financières." %}</p>
@@ -122,7 +122,7 @@
 
         <!-- Propriétaires -->
         <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
-            <img src="{% static 'icons/proprietaire.png' %}" alt="{% trans 'Propriétaires' %}" class="w-20 h-20">
+            <img src="{% static 'icons/proprietaire.svg' %}" alt="{% trans 'Propriétaires' %}" class="w-20 h-20">
             {% trans "Propriétaires" %}
         </h2>
         {% include "voiture_exemplaire/finances/_champ.html" with field=form.nombre_proprietaires %}
@@ -132,7 +132,7 @@
 
         <!-- Carburant non encodé (estimation) -->
         <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
-            <img src="{% static 'icons/pompe-a-essence.png' %}" alt="{% trans 'Carburant' %}" class="w-20 h-20">
+            <img src="{% static 'icons/carburant.svg' %}" alt="{% trans 'Carburant' %}" class="w-20 h-20">
             {% trans "Carburant non encodé (estimation)" %}
         </h2>
         <p class="text-sm text-gray-500">{% trans "Calcul statique : (km à la création du véhicule − km d'achat) × consommation ÷ 100 = litres × prix approximatif." %}</p>

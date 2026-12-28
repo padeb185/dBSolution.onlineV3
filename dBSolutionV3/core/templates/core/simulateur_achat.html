@@ -31,8 +31,8 @@
         </div>
         <button type="submit" name="calculer" value="1" class="bg-blue-700 hover:bg-blue-500 text-white px-5 py-3 rounded font-semibold">{% trans "Calculer" %}</button>
         <button type="submit" formaction="{% url 'commande_vehicule_creer' %}" class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded font-semibold ml-2">{% trans "Préparer une commande avec ce véhicule" %}</button>
-        <a href="{% url 'commandes_vehicules' %}" class="ml-2 text-blue-700 hover:underline">{% trans "Commandes de véhicules" %}</a>
-        <a href="{% url 'simulations_achat' %}" class="ml-2 text-blue-700 hover:underline">{% trans "Simulations enregistrées" %}</a>
+        <a href="{% url 'commandes_vehicules' %}" class="inline-block ml-2 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Commandes de véhicules" %}</a>
+        <a href="{% url 'simulations_achat' %}" class="inline-block ml-2 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Simulations enregistrées" %}</a>
         {% if simulation %}<input type="hidden" name="simulation" value="{{ simulation.pk }}">{% endif %}
     </form>
 
@@ -54,7 +54,7 @@
         {% else %}
         <button type="submit" name="mode" value="nouvelle" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-semibold">{% trans "Enregistrer la simulation" %}</button>
         {% endif %}
-        <a href="{% url 'simulations_achat' %}" class="text-blue-700 hover:underline py-2">{% trans "Simulations enregistrées" %}</a>
+        <a href="{% url 'simulations_achat' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Simulations enregistrées" %}</a>
     </form>
     {% if sim.pays.sans_bareme and not sim.pays.taxes_saisies %}
     <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-4 text-sm">{% trans "Ce pays n'a pas de barème dans le simulateur : les taxes d'achat et la taxe annuelle ne sont pas comptées. Saisissez-les dans « Taxes et immatriculation » pour les inclure dans le coût." %}</div>
@@ -219,6 +219,7 @@
     </div>
     {% endwith %}
     {% endif %}
+    <a href="{% url 'utilisateurs:dashboard' %}" class="block w-full bg-gray-300 text-black px-5 py-3 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Retour au tableau de bord" %}</a>
 </div>
 {% include "core/_mention_indicative.html" %}
 <script>

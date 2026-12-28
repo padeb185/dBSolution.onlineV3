@@ -5,7 +5,7 @@
 <br>
 <div class="max-w-3xl mx-auto p-6 bg-white rounded shadow">
     <h1 class="text-2xl font-bold mb-6 flex items-center gap-4">
-        <img src="{% static 'icons/carte_carburant.png' %}" alt="" class="w-16 h-16">
+        <img src="{% static 'icons/carte_carburant.svg' %}" alt="" class="w-16 h-16">
         <span>{% if carte %}{% trans "Modifier la carte" %} – {{ carte.nom }}{% else %}{% trans "Ajouter une carte carburant / recharge" %}{% endif %}</span>
     </h1>
     {% include "partials/messages.html" %}

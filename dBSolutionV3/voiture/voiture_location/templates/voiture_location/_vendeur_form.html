@@ -2,7 +2,7 @@
 <!-- ================= VENDEUR (fin de formulaire) =================
      Pas de choix : le vendeur est l'utilisateur connecté (vendeur, direction…) -->
 <h2 class="text-xl font-semibold mb-2 mt-4 border-b pb-1 flex items-center gap-4">
-    <img src="{% static 'icons/vendeur.png' %}" alt="{% trans 'Vendeur' %}" class="w-20 h-20">
+    <img src="{% static 'icons/vendeur.svg' %}" alt="{% trans 'Vendeur' %}" class="w-20 h-20">
     {% trans "Vendeur" %}
 </h2>
 {% if location and location.vendeur %}{% with v=location.vendeur %}

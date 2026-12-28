@@ -1,0 +1,53 @@
+{% load i18n %}
+{% if ancetre %}
+<!-- Véhicule ancêtre (oldtimer) : plaque, conditions et taxes par région -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 border-l-4 {% if ancetre.eligible %}border-green-600{% else %}border-gray-300{% endif %}">
+    <h2 class="text-lg font-semibold mb-2">🏛️ {% trans "Véhicule ancêtre (plaque O)" %}</h2>
+    <p class="text-sm">
+        {% if ancetre.age_ans is None %}
+            <span class="text-gray-600">{% trans "Âge inconnu : renseignez la date de mise en circulation." %}</span>
+        {% else %}
+            <strong>{% trans "Âge" %} :</strong> {{ ancetre.age_ans }} {% trans "ans" %}
+            ({% trans "mis en circulation" %} {{ ancetre.depuis|date:"m/Y" }}) –
+            {% if ancetre.eligible %}<span class="font-semibold text-green-700">✔ {% trans "peut être immatriculé ancêtre" %}</span>
+            {% else %}<span class="font-semibold text-gray-700">{% blocktrans count n=ancetre.annees_restantes %}ancêtre dans {{ n }} an{% plural %}ancêtre dans {{ n }} ans{% endblocktrans %}</span>{% endif %}
+        {% endif %}
+        · <strong>{% trans "Plaque O" %} :</strong> {% if ancetre.plaque_ancetre %}<span class="text-green-700 font-semibold">{% trans "oui" %}</span>{% else %}{% trans "non" %}{% endif %}
+    </p>
+    <p class="text-xs text-gray-500 mb-3">{{ ancetre.regles.libelle_plaque }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div>
+            <p class="font-semibold mb-1">{% trans "Conditions" %}</p>
+            <ul class="list-disc ml-5">{% for c in ancetre.regles.conditions %}<li>{{ c }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+            <p class="font-semibold mb-1">{% trans "Usages interdits sous plaque O" %}</p>
+            <ul class="list-disc ml-5">{% for u in ancetre.regles.usages_interdits %}<li>{{ u }}</li>{% endfor %}</ul>
+        </div>
+    </div>
+
+    <div class="overflow-x-auto mt-4">
+    <table class="w-full text-sm border">
+        <thead class="bg-gray-100"><tr>
+            <th class="border px-2 py-1 text-left">{% trans "Région" %}</th>
+            <th class="border px-2 py-1 text-left">{% trans "Taxe de mise en circulation" %}</th>
+            <th class="border px-2 py-1 text-left">{% trans "Taxe de circulation annuelle" %}</th>
+            <th class="border px-2 py-1 text-left">{% trans "Remarques" %}</th>
+        </tr></thead>
+        <tbody>
+        {% for r in ancetre.regions %}
+            <tr class="{% if r.forfait %}bg-green-50{% endif %}">
+                <td class="border px-2 py-1 font-semibold">{{ r.nom }}{% if r.forfait %} <span class="text-green-700">✔</span>{% endif %}</td>
+                <td class="border px-2 py-1">{% if r.tmc is not None %}{{ r.tmc|floatformat:"2g" }} €{% else %}—{% endif %}<br><span class="text-xs text-gray-500">{{ r.tmc_note }}</span></td>
+                <td class="border px-2 py-1">{% if r.tc is not None %}{{ r.tc|floatformat:"2g" }} €{% else %}—{% endif %}<br><span class="text-xs text-gray-500">{{ r.tc_periode }}</span></td>
+                <td class="border px-2 py-1 text-xs">{% for n in r.notes %}{{ n }}<br>{% endfor %}<a href="{{ r.source.1 }}" target="_blank" rel="noopener" class="text-blue-700 underline">{{ r.source.0 }}</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-2">{% trans "✔ : forfait ancêtre applicable à ce véhicule (âge et plaque). Montants indicatifs, indexés chaque année : vérifiez sur le site de la région." %}
+        {% for s in ancetre.regles.sources %}<a href="{{ s.1 }}" target="_blank" rel="noopener" class="text-blue-700 underline">{{ s.0 }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+</div>
+{% endif %}
