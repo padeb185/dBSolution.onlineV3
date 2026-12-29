@@ -113,3 +113,13 @@ class ToleranceMoteurAdmin(admin.ModelAdmin):
     list_display = ("motoriste", "code_moteur", "source", "updated_at")
     list_filter = ("motoriste",)
     search_fields = ("motoriste", "code_moteur", "source")
+
+
+from .models import CoupleSerrage  # noqa: E402
+
+
+@admin.register(CoupleSerrage)
+class CoupleSerrageAdmin(admin.ModelAdmin):
+    list_display = ("motoriste", "code_moteur", "organe", "precision", "etape", "couple", "unite", "angle_degres")
+    list_filter = ("motoriste", "organe")
+    search_fields = ("motoriste", "code_moteur")

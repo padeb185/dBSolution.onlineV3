@@ -114583,6 +114583,478 @@ msgstr ""
 "Grand livre d'un compte (ex. 400000 Clients) : report, solde progressif, "
 "contreparties"
 
+#: theme/templates/dashboard.html
+msgid "Revente et véhicules d'occasion"
+msgstr "Revente et véhicules d'occasion"
+
+#: theme/templates/dashboard.html
+msgid ""
+"Achat-revente (stock, profit, garantie), factures et cessions des véhicules "
+"vendus"
+msgstr ""
+"Achat-revente (stock, profit, garantie), factures et cessions des véhicules "
+"vendus"
+
+#: voiture/voiture_vente/templates/voiture_vente/_onglets_revente.html
+msgid "stock, profit, garantie"
+msgstr "stock, profit, garantie"
+
+#: voiture/voiture_vente/templates/voiture_vente/_onglets_revente.html
+msgid "factures, cessions"
+msgstr "factures, cessions"
+
+#: voiture/voiture_vente/templates/voiture_vente/_onglets_revente.html
+msgid "Statistiques occasion"
+msgstr "Statistiques occasion"
+
+#: voiture/voiture_remplacement/apps.py
+msgid "Véhicules de remplacement"
+msgstr "Véhicules de remplacement"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Client particulier existant"
+msgstr "Client particulier existant"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Société cliente existante"
+msgstr "Société cliente existante"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Nouveau client"
+msgstr "Nouveau client"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Choisissez la société cliente."
+msgstr "Choisissez la société cliente."
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Choisissez le client."
+msgstr "Choisissez le client."
+
+#: voiture/voiture_remplacement/models.py
+msgid ""
+"1. Le véhicule est mis à disposition du client pour la durée indiquée ; il doit être restitué à la date prévue, dans l'état constaté au départ, avec le même niveau de carburant.\n"
+"2. Le conducteur doit être titulaire d'un permis de conduire valable ; le véhicule ne peut pas être prêté à un tiers, ni utilisé sur circuit, en compétition ou pour le transport rémunéré.\n"
+"3. Les amendes, péages et infractions pendant la période de mise à disposition sont à charge du client.\n"
+"4. Tout dommage, toute perte ou tout vol doit être signalé immédiatement ; les dommages constatés au retour peuvent être retenus sur la caution.\n"
+"5. Le carburant manquant au retour est facturé."
+msgstr ""
+"1. Le véhicule est mis à disposition du client pour la durée indiquée ; il doit être restitué à la date prévue, dans l'état constaté au départ, avec le même niveau de carburant.\n"
+"2. Le conducteur doit être titulaire d'un permis de conduire valable ; le véhicule ne peut pas être prêté à un tiers, ni utilisé sur circuit, en compétition ou pour le transport rémunéré.\n"
+"3. Les amendes, péages et infractions pendant la période de mise à disposition sont à charge du client.\n"
+"4. Tout dommage, toute perte ou tout vol doit être signalé immédiatement ; les dommages constatés au retour peuvent être retenus sur la caution.\n"
+"5. Le carburant manquant au retour est facturé."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Prix fixe (forfait)"
+msgstr "Prix fixe (forfait)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Au kilomètre"
+msgstr "Au kilomètre"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Clôturé (véhicule rendu)"
+msgstr "Clôturé (véhicule rendu)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Annulé"
+msgstr "Annulé"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Véhicule du client (en réparation)"
+msgstr "Véhicule du client (en réparation)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "État au départ"
+msgstr "État au départ"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Frais de dommages TVAC (€)"
+msgstr "Frais de dommages TVAC (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Prix fixe TVAC (€)"
+msgstr "Prix fixe TVAC (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Prix par kilomètre TVAC (€)"
+msgstr "Prix par kilomètre TVAC (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Kilomètres gratuits inclus"
+msgstr "Kilomètres gratuits inclus"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Caution (€)"
+msgstr "Caution (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Caution restituée le"
+msgstr "Caution restituée le"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Conditions du contrat"
+msgstr "Conditions du contrat"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Contrat de véhicule de remplacement"
+msgstr "Contrat de véhicule de remplacement"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Contrats de véhicule de remplacement"
+msgstr "Contrats de véhicule de remplacement"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Véhicule de remplacement"
+msgstr "Véhicule de remplacement"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Vide : le client lui-même."
+msgstr "Vide : le client lui-même."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Ex. : immatriculation, marque et modèle."
+msgstr "Ex. : immatriculation, marque et modèle."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Ex. : entretien, réparation, carrosserie."
+msgstr "Ex. : entretien, réparation, carrosserie."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Rayures, bosses, propreté, accessoires présents…"
+msgstr "Rayures, bosses, propreté, accessoires présents…"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Au kilomètre : kilomètres non facturés."
+msgstr "Au kilomètre : kilomètres non facturés."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Choisissez un client (particulier ou société) ou créez-en un nouveau."
+msgstr "Choisissez un client (particulier ou société) ou créez-en un nouveau."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Le retour prévu doit être postérieur au départ."
+msgstr "Le retour prévu doit être postérieur au départ."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Le retour doit être postérieur au départ."
+msgstr "Le retour doit être postérieur au départ."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Le kilométrage au retour ne peut pas être inférieur à celui du départ."
+msgstr "Le kilométrage au retour ne peut pas être inférieur à celui du départ."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Indiquez le prix fixe."
+msgstr "Indiquez le prix fixe."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Indiquez le prix par kilomètre."
+msgstr "Indiquez le prix par kilomètre."
+
+#: voiture/voiture_remplacement/models.py
+#, python-format
+msgid "Ce véhicule est déjà prêté (contrat %(n)s en cours)."
+msgstr "Ce véhicule est déjà prêté (contrat %(n)s en cours)."
+
+#: voiture/voiture_remplacement/models.py
+#, python-format
+msgid ""
+"Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé "
+"(%(plafond)s €). Utilisez un virement ou une carte."
+msgstr ""
+"Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé "
+"(%(plafond)s €). Utilisez un virement ou une carte."
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Contrat PDF"
+msgstr "Contrat PDF"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Retour du véhicule"
+msgstr "Retour du véhicule"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Corriger le retour"
+msgstr "Corriger le retour"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "À rendre au client"
+msgstr "À rendre au client"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "restituée le"
+msgstr "restituée le"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Pas de caution."
+msgstr "Pas de caution."
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "État du véhicule"
+msgstr "État du véhicule"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "prévu"
+msgstr "prévu"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "facturés"
+msgstr "facturés"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Annuler ce contrat ?"
+msgstr "Annuler ce contrat ?"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Annuler le contrat"
+msgstr "Annuler le contrat"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Modifier le contrat"
+msgstr "Modifier le contrat"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Prêter un véhicule de remplacement"
+msgstr "Prêter un véhicule de remplacement"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Durée et état au départ"
+msgstr "Durée et état au départ"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Prix et caution"
+msgstr "Prix et caution"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid ""
+"Contrat, état au départ et au retour, durée, caution, prix gratuit, fixe ou "
+"au kilomètre"
+msgstr ""
+"Contrat, état au départ et au retour, durée, caution, prix gratuit, fixe ou "
+"au kilomètre"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Prêter un véhicule"
+msgstr "Prêter un véhicule"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Véhicules prêtés"
+msgstr "Véhicules prêtés"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Cautions détenues"
+msgstr "Cautions détenues"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Recettes des contrats clôturés TVAC"
+msgstr "Recettes des contrats clôturés TVAC"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Aucun contrat."
+msgstr "Aucun contrat."
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Contrat de mise à disposition d'un véhicule de remplacement"
+msgstr "Contrat de mise à disposition d'un véhicule de remplacement"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Durée et état du véhicule"
+msgstr "Durée et état du véhicule"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "au retour"
+msgstr "au retour"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Pour la société"
+msgstr "Pour la société"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Le client"
+msgstr "Le client"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/retour.html
+msgid "départ"
+msgstr "départ"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/supprimer.html
+msgid "Supprimer le contrat"
+msgstr "Supprimer le contrat"
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Le contrat %(n)s a été enregistré."
+msgstr "Le contrat %(n)s a été enregistré."
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Retour enregistré : le contrat %(n)s est clôturé."
+msgstr "Retour enregistré : le contrat %(n)s est clôturé."
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Le contrat %(n)s est annulé."
+msgstr "Le contrat %(n)s est annulé."
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Le contrat %(n)s a été supprimé."
+msgstr "Le contrat %(n)s a été supprimé."
+
+#: voiture/voiture_remplacement/views.py
+msgid "Annulés"
+msgstr "Annulés"
+
+#: voiture/voiture_remplacement/views.py
+msgid "Retour du véhicule de remplacement"
+msgstr "Retour du véhicule de remplacement"
+
+#: voiture/voiture_remplacement/views.py
+msgid "Annulation du contrat de remplacement"
+msgstr "Annulation du contrat de remplacement"
+
+#: voiture/voiture_remplacement/views.py
+msgid "Suppression impossible."
+msgstr "Suppression impossible."
+
+#: voiture/voiture_remplacement/views.py
+msgid "Suppression du contrat de remplacement"
+msgstr "Suppression du contrat de remplacement"
+
+#: theme/templates/dashboard.html
+msgid "Contrat, état, durée, caution ; gratuit, prix fixe ou au kilomètre"
+msgstr "Contrat, état, durée, caution ; gratuit, prix fixe ou au kilomètre"
+
+#: voiture/voiture_moteur/models.py
+msgid "Standard (route)"
+msgstr "Standard (route)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Sport"
+msgstr "Sport"
+
+#: voiture/voiture_moteur/models.py
+msgid "Compétition (circuit)"
+msgstr "Compétition (circuit)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Préparation / usage"
+msgstr "Préparation / usage"
+
+#: voiture/voiture_moteur/models.py
+msgid "Paliers de vilebrequin (chapeaux)"
+msgstr "Paliers de vilebrequin (chapeaux)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Chapeaux de bielles"
+msgstr "Chapeaux de bielles"
+
+#: voiture/voiture_moteur/models.py
+msgid "Culasse (vis de culasse)"
+msgstr "Culasse (vis de culasse)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Chapeaux d'arbres à cames"
+msgstr "Chapeaux d'arbres à cames"
+
+#: voiture/voiture_moteur/models.py
+msgid "Cache-soupapes (couvre-culasse)"
+msgstr "Cache-soupapes (couvre-culasse)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Poulies / pignons d'arbres à cames"
+msgstr "Poulies / pignons d'arbres à cames"
+
+#: voiture/voiture_moteur/models.py
+msgid "Poulie damper (vilebrequin)"
+msgstr "Poulie damper (vilebrequin)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Guides de chaîne"
+msgstr "Guides de chaîne"
+
+#: voiture/voiture_moteur/models.py
+msgid "Serrage angulaire (°)"
+msgstr "Serrage angulaire (°)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Couple de serrage"
+msgstr "Couple de serrage"
+
+#: voiture/voiture_moteur/models.py
+msgid "Couples de serrage"
+msgstr "Couples de serrage"
+
+#: voiture/voiture_moteur/models.py
+msgid ""
+"Jeux du moteur standard, sport, rallye ou compétition. Une valeur vide "
+"reprend celle du standard."
+msgstr ""
+"Jeux du moteur standard, sport, rallye ou compétition. Une valeur vide "
+"reprend celle du standard."
+
+#: voiture/voiture_moteur/models.py
+msgid "Ex. : vis M10, côté distribution, vis neuves…"
+msgstr "Ex. : vis M10, côté distribution, vis neuves…"
+
+#: voiture/voiture_moteur/models.py
+msgid "Ex. : ordre de serrage en spirale, vis à remplacer, filets huilés…"
+msgstr "Ex. : ordre de serrage en spirale, vis à remplacer, filets huilés…"
+
+#: voiture/voiture_moteur/views_couples.py
+#, python-format
+msgid "Couples de serrage du moteur %(c)s enregistrés (%(n)s lignes)."
+msgstr "Couples de serrage du moteur %(c)s enregistrés (%(n)s lignes)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+msgid "Couples de serrage moteur"
+msgstr "Couples de serrage moteur"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+msgid ""
+"Bougies : 25 Nm proposé par défaut (bougies d'allumage) ; à vérifier dans la "
+"documentation du constructeur. Une ligne sans couple ni angle n'est pas "
+"enregistrée ; vider une ligne existante la supprime."
+msgstr ""
+"Bougies : 25 Nm proposé par défaut (bougies d'allumage) ; à vérifier dans la "
+"documentation du constructeur. Une ligne sans couple ni angle n'est pas "
+"enregistrée ; vider une ligne existante la supprime."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+msgid "Angle (°)"
+msgstr "Angle (°)"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+#, python-format
+msgid ""
+"Valeurs constructeur communes à toutes les fiches moteur %(m)s %(c)s. Couple,"
+" serrage angulaire ou les deux ; plusieurs étapes pour un même organe (ex. "
+"culasse : étape 1 = 30 Nm, étape 2 = 90°, étape 3 = 90°). Unité au choix si "
+"la documentation n'est pas en Nm : l'équivalent en Nm est affiché."
+msgstr ""
+"Valeurs constructeur communes à toutes les fiches moteur %(m)s %(c)s. Couple,"
+" serrage angulaire ou les deux ; plusieurs étapes pour un même organe (ex. "
+"culasse : étape 1 = 30 Nm, étape 2 = 90°, étape 3 = 90°). Unité au choix si "
+"la documentation n'est pas en Nm : l'équivalent en Nm est affiché."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Modifier les couples de serrage"
+msgstr "Modifier les couples de serrage"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Saisir les couples de serrage"
+msgstr "Saisir les couples de serrage"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Serrage"
+msgstr "Serrage"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Aucun couple de serrage saisi pour ce moteur."
+msgstr "Aucun couple de serrage saisi pour ce moteur."
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Répartition des masses"
 

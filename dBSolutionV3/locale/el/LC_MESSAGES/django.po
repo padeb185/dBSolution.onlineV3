@@ -117189,6 +117189,483 @@ msgstr ""
 "Καθολικό λογαριασμού (π.χ. 400000 Πελάτες): μεταφερόμενο υπόλοιπο, "
 "προοδευτικό υπόλοιπο, αντισυμβαλλόμενοι λογαριασμοί"
 
+#: theme/templates/dashboard.html
+msgid "Revente et véhicules d'occasion"
+msgstr "Μεταπώληση και μεταχειρισμένα οχήματα"
+
+#: theme/templates/dashboard.html
+msgid ""
+"Achat-revente (stock, profit, garantie), factures et cessions des véhicules "
+"vendus"
+msgstr ""
+"Αγοραπωλησία (απόθεμα, κέρδος, εγγύηση), τιμολόγια και μεταβιβάσεις "
+"πωληθέντων οχημάτων"
+
+#: voiture/voiture_vente/templates/voiture_vente/_onglets_revente.html
+msgid "stock, profit, garantie"
+msgstr "απόθεμα, κέρδος, εγγύηση"
+
+#: voiture/voiture_vente/templates/voiture_vente/_onglets_revente.html
+msgid "factures, cessions"
+msgstr "τιμολόγια, μεταβιβάσεις"
+
+#: voiture/voiture_vente/templates/voiture_vente/_onglets_revente.html
+msgid "Statistiques occasion"
+msgstr "Στατιστικά μεταχειρισμένων"
+
+#: voiture/voiture_remplacement/apps.py
+msgid "Véhicules de remplacement"
+msgstr "Οχήματα αντικατάστασης"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Client particulier existant"
+msgstr "Υφιστάμενος ιδιώτης πελάτης"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Société cliente existante"
+msgstr "Υφιστάμενη εταιρεία πελάτης"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Nouveau client"
+msgstr "Νέος πελάτης"
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Choisissez la société cliente."
+msgstr "Επιλέξτε την εταιρεία πελάτη."
+
+#: voiture/voiture_remplacement/forms.py
+msgid "Choisissez le client."
+msgstr "Επιλέξτε τον πελάτη."
+
+#: voiture/voiture_remplacement/models.py
+msgid ""
+"1. Le véhicule est mis à disposition du client pour la durée indiquée ; il doit être restitué à la date prévue, dans l'état constaté au départ, avec le même niveau de carburant.\n"
+"2. Le conducteur doit être titulaire d'un permis de conduire valable ; le véhicule ne peut pas être prêté à un tiers, ni utilisé sur circuit, en compétition ou pour le transport rémunéré.\n"
+"3. Les amendes, péages et infractions pendant la période de mise à disposition sont à charge du client.\n"
+"4. Tout dommage, toute perte ou tout vol doit être signalé immédiatement ; les dommages constatés au retour peuvent être retenus sur la caution.\n"
+"5. Le carburant manquant au retour est facturé."
+msgstr ""
+"1. Το όχημα διατίθεται στον πελάτη για την αναφερόμενη διάρκεια· πρέπει να επιστραφεί την προβλεπόμενη ημερομηνία, στην κατάσταση που διαπιστώθηκε κατά την παράδοση, με την ίδια στάθμη καυσίμου.\n"
+"2. Ο οδηγός πρέπει να έχει έγκυρη άδεια οδήγησης· το όχημα δεν επιτρέπεται να δανειστεί σε τρίτο ούτε να χρησιμοποιηθεί σε πίστα, σε αγώνες ή για επί πληρωμή μεταφορά.\n"
+"3. Τα πρόστιμα, τα διόδια και οι παραβάσεις κατά τη διάρκεια της διάθεσης βαρύνουν τον πελάτη.\n"
+"4. Κάθε ζημιά, απώλεια ή κλοπή πρέπει να δηλώνεται αμέσως· οι ζημιές που διαπιστώνονται κατά την επιστροφή μπορούν να παρακρατηθούν από την εγγύηση.\n"
+"5. Το καύσιμο που λείπει κατά την επιστροφή χρεώνεται."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Prix fixe (forfait)"
+msgstr "Σταθερή τιμή (κατ' αποκοπή)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Au kilomètre"
+msgstr "Ανά χιλιόμετρο"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Clôturé (véhicule rendu)"
+msgstr "Κλειστό (το όχημα επιστράφηκε)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Annulé"
+msgstr "Ακυρωμένο"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Véhicule du client (en réparation)"
+msgstr "Όχημα του πελάτη (σε επισκευή)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "État au départ"
+msgstr "Κατάσταση κατά την παράδοση"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Frais de dommages TVAC (€)"
+msgstr "Κόστος ζημιών με ΦΠΑ (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Prix fixe TVAC (€)"
+msgstr "Σταθερή τιμή με ΦΠΑ (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Prix par kilomètre TVAC (€)"
+msgstr "Τιμή ανά χιλιόμετρο με ΦΠΑ (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Kilomètres gratuits inclus"
+msgstr "Δωρεάν χιλιόμετρα που περιλαμβάνονται"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Caution (€)"
+msgstr "Εγγύηση (€)"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Caution restituée le"
+msgstr "Η εγγύηση επιστράφηκε στις"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Conditions du contrat"
+msgstr "Όροι της σύμβασης"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Contrat de véhicule de remplacement"
+msgstr "Σύμβαση οχήματος αντικατάστασης"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Contrats de véhicule de remplacement"
+msgstr "Συμβάσεις οχήματος αντικατάστασης"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Véhicule de remplacement"
+msgstr "Όχημα αντικατάστασης"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Vide : le client lui-même."
+msgstr "Κενό: ο ίδιος ο πελάτης."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Ex. : immatriculation, marque et modèle."
+msgstr "Π.χ.: πινακίδα, μάρκα και μοντέλο."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Ex. : entretien, réparation, carrosserie."
+msgstr "Π.χ.: συντήρηση, επισκευή, φανοποιία."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Rayures, bosses, propreté, accessoires présents…"
+msgstr "Γρατζουνιές, βαθουλώματα, καθαριότητα, παρόντα αξεσουάρ…"
+
+#: voiture/voiture_remplacement/models.py
+msgid "Au kilomètre : kilomètres non facturés."
+msgstr "Ανά χιλιόμετρο: χιλιόμετρα χωρίς χρέωση."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Choisissez un client (particulier ou société) ou créez-en un nouveau."
+msgstr "Επιλέξτε πελάτη (ιδιώτη ή εταιρεία) ή δημιουργήστε νέο."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Le retour prévu doit être postérieur au départ."
+msgstr "Η προβλεπόμενη επιστροφή πρέπει να είναι μετά την παράδοση."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Le retour doit être postérieur au départ."
+msgstr "Η επιστροφή πρέπει να είναι μετά την παράδοση."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Le kilométrage au retour ne peut pas être inférieur à celui du départ."
+msgstr ""
+"Τα χιλιόμετρα κατά την επιστροφή δεν μπορούν να είναι λιγότερα από αυτά κατά "
+"την παράδοση."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Indiquez le prix fixe."
+msgstr "Συμπληρώστε τη σταθερή τιμή."
+
+#: voiture/voiture_remplacement/models.py
+msgid "Indiquez le prix par kilomètre."
+msgstr "Συμπληρώστε την τιμή ανά χιλιόμετρο."
+
+#: voiture/voiture_remplacement/models.py
+#, python-format
+msgid "Ce véhicule est déjà prêté (contrat %(n)s en cours)."
+msgstr "Αυτό το όχημα έχει ήδη δανειστεί (σύμβαση %(n)s σε εξέλιξη)."
+
+#: voiture/voiture_remplacement/models.py
+#, python-format
+msgid ""
+"Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé "
+"(%(plafond)s €). Utilisez un virement ou une carte."
+msgstr ""
+"Η εγγύηση σε μετρητά απορρίφθηκε: %(montant)s € υπερβαίνει το επιτρεπόμενο "
+"όριο (%(plafond)s €). Χρησιμοποιήστε έμβασμα ή κάρτα."
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Contrat PDF"
+msgstr "Σύμβαση PDF"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Retour du véhicule"
+msgstr "Επιστροφή του οχήματος"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Corriger le retour"
+msgstr "Διόρθωση της επιστροφής"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "À rendre au client"
+msgstr "Προς επιστροφή στον πελάτη"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "restituée le"
+msgstr "επιστράφηκε στις"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Pas de caution."
+msgstr "Χωρίς εγγύηση."
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "État du véhicule"
+msgstr "Κατάσταση του οχήματος"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "prévu"
+msgstr "προβλεπόμενη"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "facturés"
+msgstr "χρεωμένα"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Annuler ce contrat ?"
+msgstr "Ακύρωση αυτής της σύμβασης;"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/detail.html
+msgid "Annuler le contrat"
+msgstr "Ακύρωση της σύμβασης"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Modifier le contrat"
+msgstr "Τροποποίηση της σύμβασης"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Prêter un véhicule de remplacement"
+msgstr "Δανεισμός οχήματος αντικατάστασης"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Durée et état au départ"
+msgstr "Διάρκεια και κατάσταση κατά την παράδοση"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/form.html
+msgid "Prix et caution"
+msgstr "Τιμή και εγγύηση"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid ""
+"Contrat, état au départ et au retour, durée, caution, prix gratuit, fixe ou "
+"au kilomètre"
+msgstr ""
+"Σύμβαση, κατάσταση κατά την παράδοση και την επιστροφή, διάρκεια, εγγύηση, "
+"τιμή δωρεάν, σταθερή ή ανά χιλιόμετρο"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Prêter un véhicule"
+msgstr "Δανεισμός οχήματος"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Véhicules prêtés"
+msgstr "Δανεισμένα οχήματα"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Cautions détenues"
+msgstr "Εγγυήσεις που κατέχονται"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Recettes des contrats clôturés TVAC"
+msgstr "Έσοδα κλειστών συμβάσεων με ΦΠΑ"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/liste.html
+msgid "Aucun contrat."
+msgstr "Καμία σύμβαση."
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Contrat de mise à disposition d'un véhicule de remplacement"
+msgstr "Σύμβαση διάθεσης οχήματος αντικατάστασης"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Durée et état du véhicule"
+msgstr "Διάρκεια και κατάσταση του οχήματος"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "au retour"
+msgstr "κατά την επιστροφή"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Pour la société"
+msgstr "Για την εταιρεία"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/pdf_contrat.html
+msgid "Le client"
+msgstr "Ο πελάτης"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/retour.html
+msgid "départ"
+msgstr "παράδοση"
+
+#: voiture/voiture_remplacement/templates/voiture_remplacement/supprimer.html
+msgid "Supprimer le contrat"
+msgstr "Διαγραφή της σύμβασης"
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Le contrat %(n)s a été enregistré."
+msgstr "Η σύμβαση %(n)s αποθηκεύτηκε."
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Retour enregistré : le contrat %(n)s est clôturé."
+msgstr "Η επιστροφή καταχωρίστηκε: η σύμβαση %(n)s έκλεισε."
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Le contrat %(n)s est annulé."
+msgstr "Η σύμβαση %(n)s ακυρώθηκε."
+
+#: voiture/voiture_remplacement/views.py
+#, python-format
+msgid "Le contrat %(n)s a été supprimé."
+msgstr "Η σύμβαση %(n)s διαγράφηκε."
+
+#: voiture/voiture_remplacement/views.py
+msgid "Annulés"
+msgstr "Ακυρωμένες"
+
+#: voiture/voiture_remplacement/views.py
+msgid "Retour du véhicule de remplacement"
+msgstr "Επιστροφή του οχήματος αντικατάστασης"
+
+#: voiture/voiture_remplacement/views.py
+msgid "Annulation du contrat de remplacement"
+msgstr "Ακύρωση της σύμβασης αντικατάστασης"
+
+#: voiture/voiture_remplacement/views.py
+msgid "Suppression impossible."
+msgstr "Η διαγραφή είναι αδύνατη."
+
+#: voiture/voiture_remplacement/views.py
+msgid "Suppression du contrat de remplacement"
+msgstr "Διαγραφή της σύμβασης αντικατάστασης"
+
+#: theme/templates/dashboard.html
+msgid "Contrat, état, durée, caution ; gratuit, prix fixe ou au kilomètre"
+msgstr ""
+"Σύμβαση, κατάσταση, διάρκεια, εγγύηση· δωρεάν, σταθερή τιμή ή ανά χιλιόμετρο"
+
+#: voiture/voiture_moteur/models.py
+msgid "Standard (route)"
+msgstr "Στάνταρ (δρόμος)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Sport"
+msgstr "Σπορ"
+
+#: voiture/voiture_moteur/models.py
+msgid "Compétition (circuit)"
+msgstr "Αγώνες (πίστα)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Préparation / usage"
+msgstr "Προετοιμασία / χρήση"
+
+#: voiture/voiture_moteur/models.py
+msgid "Paliers de vilebrequin (chapeaux)"
+msgstr "Έδρανα στροφαλοφόρου (καπάκια)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Chapeaux de bielles"
+msgstr "Καπάκια μπιελών"
+
+#: voiture/voiture_moteur/models.py
+msgid "Culasse (vis de culasse)"
+msgstr "Κυλινδροκεφαλή (βίδες κεφαλής)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Chapeaux d'arbres à cames"
+msgstr "Καπάκια εκκεντροφόρων"
+
+#: voiture/voiture_moteur/models.py
+msgid "Cache-soupapes (couvre-culasse)"
+msgstr "Καπάκι βαλβίδων"
+
+#: voiture/voiture_moteur/models.py
+msgid "Poulies / pignons d'arbres à cames"
+msgstr "Τροχαλίες / γρανάζια εκκεντροφόρων"
+
+#: voiture/voiture_moteur/models.py
+msgid "Poulie damper (vilebrequin)"
+msgstr "Τροχαλία αποσβεστήρα (στροφαλοφόρος)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Guides de chaîne"
+msgstr "Οδηγοί αλυσίδας"
+
+#: voiture/voiture_moteur/models.py
+msgid "Serrage angulaire (°)"
+msgstr "Γωνιακή σύσφιξη (°)"
+
+#: voiture/voiture_moteur/models.py
+msgid "Couple de serrage"
+msgstr "Ροπή σύσφιξης"
+
+#: voiture/voiture_moteur/models.py
+msgid "Couples de serrage"
+msgstr "Ροπές σύσφιξης"
+
+#: voiture/voiture_moteur/models.py
+msgid ""
+"Jeux du moteur standard, sport, rallye ou compétition. Une valeur vide "
+"reprend celle du standard."
+msgstr ""
+"Ανοχές του στάνταρ, σπορ, ράλι ή αγωνιστικού κινητήρα. Μια κενή τιμή παίρνει "
+"την τιμή του στάνταρ."
+
+#: voiture/voiture_moteur/models.py
+msgid "Ex. : vis M10, côté distribution, vis neuves…"
+msgstr "Π.χ.: βίδες M10, πλευρά χρονισμού, καινούριες βίδες…"
+
+#: voiture/voiture_moteur/models.py
+msgid "Ex. : ordre de serrage en spirale, vis à remplacer, filets huilés…"
+msgstr ""
+"Π.χ.: σειρά σύσφιξης σε σπείρα, βίδες προς αντικατάσταση, λαδωμένα "
+"σπειρώματα…"
+
+#: voiture/voiture_moteur/views_couples.py
+#, python-format
+msgid "Couples de serrage du moteur %(c)s enregistrés (%(n)s lignes)."
+msgstr "Οι ροπές σύσφιξης του κινητήρα %(c)s αποθηκεύτηκαν (%(n)s γραμμές)."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+msgid "Couples de serrage moteur"
+msgstr "Ροπές σύσφιξης κινητήρα"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+msgid ""
+"Bougies : 25 Nm proposé par défaut (bougies d'allumage) ; à vérifier dans la "
+"documentation du constructeur. Une ligne sans couple ni angle n'est pas "
+"enregistrée ; vider une ligne existante la supprime."
+msgstr ""
+"Μπουζί: προτείνονται 25 Nm από προεπιλογή (μπουζί ανάφλεξης)· προς έλεγχο "
+"στην τεκμηρίωση του κατασκευαστή. Μια γραμμή χωρίς ροπή ή γωνία δεν "
+"αποθηκεύεται· το άδειασμα μιας υπάρχουσας γραμμής τη διαγράφει."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+msgid "Angle (°)"
+msgstr "Γωνία (°)"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/couples_form.html
+#, python-format
+msgid ""
+"Valeurs constructeur communes à toutes les fiches moteur %(m)s %(c)s. Couple,"
+" serrage angulaire ou les deux ; plusieurs étapes pour un même organe (ex. "
+"culasse : étape 1 = 30 Nm, étape 2 = 90°, étape 3 = 90°). Unité au choix si "
+"la documentation n'est pas en Nm : l'équivalent en Nm est affiché."
+msgstr ""
+"Τιμές κατασκευαστή κοινές για όλες τις καρτέλες κινητήρα %(m)s %(c)s. Ροπή, "
+"γωνιακή σύσφιξη ή και τα δύο· πολλά στάδια για το ίδιο εξάρτημα (π.χ. "
+"κυλινδροκεφαλή: στάδιο 1 = 30 Nm, στάδιο 2 = 90°, στάδιο 3 = 90°). Μονάδα "
+"κατ' επιλογή αν η τεκμηρίωση δεν είναι σε Nm: εμφανίζεται το ισοδύναμο σε Nm."
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Modifier les couples de serrage"
+msgstr "Τροποποίηση ροπών σύσφιξης"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Saisir les couples de serrage"
+msgstr "Καταχώριση ροπών σύσφιξης"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Serrage"
+msgstr "Σύσφιξη"
+
+#: voiture/voiture_moteur/templates/voiture_moteur/moteur_detail.html
+msgid "Aucun couple de serrage saisi pour ce moteur."
+msgstr "Δεν έχει καταχωριστεί ροπή σύσφιξης για αυτόν τον κινητήρα."
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Κατανομή βάρους"
 

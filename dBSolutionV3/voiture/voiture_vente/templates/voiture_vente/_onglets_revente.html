@@ -1,0 +1,11 @@
+{% load i18n %}{# Module unique « Revente et véhicules d'occasion » : onglets communs aux pages ventes et occasion. Paramètre : actif #}
+<nav class="flex flex-wrap gap-2 mb-5 border-b-2 border-gray-200 pb-3" aria-label="{% trans "Revente et véhicules d'occasion" %}">
+    {% if modules.occasion %}
+    <a href="{% url 'voiture_occasion:accueil' %}" class="px-4 py-2 rounded-lg font-semibold {% if actif == 'occasion' %}bg-blue-700 text-white{% else %}bg-gray-100 hover:bg-gray-200 text-gray-800{% endif %}">🚗 {% trans "Véhicules d'occasion" %} <span class="font-normal text-xs">({% trans "stock, profit, garantie" %})</span></a>
+    {% endif %}
+    <a href="{% url 'voiture_vente:liste' %}" class="px-4 py-2 rounded-lg font-semibold {% if actif == 'ventes' %}bg-blue-700 text-white{% else %}bg-gray-100 hover:bg-gray-200 text-gray-800{% endif %}">🧾 {% trans "Ventes de véhicules" %} <span class="font-normal text-xs">({% trans "factures, cessions" %})</span></a>
+    {% if modules.occasion %}
+    <a href="{% url 'voiture_occasion:statistiques' %}" class="px-4 py-2 rounded-lg font-semibold {% if actif == 'stats_occasion' %}bg-blue-700 text-white{% else %}bg-gray-100 hover:bg-gray-200 text-gray-800{% endif %}">📊 {% trans "Statistiques occasion" %}</a>
+    {% endif %}
+    <a href="{% url 'voiture_vente:statistiques' %}" class="px-4 py-2 rounded-lg font-semibold {% if actif == 'stats_ventes' %}bg-blue-700 text-white{% else %}bg-gray-100 hover:bg-gray-200 text-gray-800{% endif %}">📊 {% trans "Statistiques des ventes" %}</a>
+</nav>

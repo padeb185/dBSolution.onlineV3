@@ -205,6 +205,34 @@
         {% endif %}
     </div>
 
+    <!-- Couples de serrage moteur (données constructeur par motoriste + code moteur) -->
+    <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+            <h2 class="text-lg font-semibold">{% trans "Couples de serrage moteur" %}</h2>
+            <a href="{% url 'voiture_moteur:couples_du_moteur' moteur.id %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% if couples %}{% trans "Modifier les couples de serrage" %}{% else %}{% trans "Saisir les couples de serrage" %}{% endif %}</a>
+        </div>
+        {% if couples %}
+        <table class="min-w-full text-sm border-collapse">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-3 py-2 text-left">{% trans "Organe" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Serrage" %}</th>
+                <th class="border px-3 py-2 text-left">{% trans "Remarque" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for g in couples %}
+                <tr>
+                    <td class="border px-3 py-2 font-semibold">{{ g.organe }}{% if g.precision %} <span class="font-normal text-gray-600">– {{ g.precision }}</span>{% endif %}</td>
+                    <td class="border px-3 py-2">{% for e in g.etapes %}{% if g.etapes|length > 1 %}<span class="text-xs text-gray-500">{% trans "Étape" %} {{ e.etape }} :</span> {% endif %}<strong>{{ e.valeur_affichage }}</strong>{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+                    <td class="border px-3 py-2 text-gray-700">{{ g.remarques|join:" · " }}{% if g.sources %} <span class="text-xs text-gray-400">({{ g.sources|join:", " }})</span>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="text-gray-500">{% trans "Aucun couple de serrage saisi pour ce moteur." %}</p>
+        {% endif %}
+    </div>
+
     <!-- Historique des interventions -->
     <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
         <h2 class="text-lg font-semibold mb-4">{% trans "Historique des interventions" %}</h2>

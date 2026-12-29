@@ -26,6 +26,7 @@ def moteur_detail_view(request, moteur_id):
     moteur = get_object_or_404(MoteurVoiture, id=moteur_id)
     from maintenance.autres_interventions.moteur.moteur_lie import interventions_du_moteur
     from .views_tolerances import tableau_tolerances
+    from .couples import tableau as tableau_couples
     tolerances, tolerance_generale, tolerance_moteur, tolerance_livree = tableau_tolerances(moteur)
     return render(request, 'voiture_moteur/moteur_detail.html', {
         'moteur': moteur,
@@ -34,6 +35,7 @@ def moteur_detail_view(request, moteur_id):
         'tolerance_moteur': tolerance_moteur,
         'tolerance_livree': tolerance_livree,
         'interventions': interventions_du_moteur(moteur),
+        'couples': tableau_couples(moteur),
         'vehicule_actuel': getattr(moteur, "voitures", None) if hasattr(moteur, "voitures") else None,
         'boites_liees': _boites_du_moteur(moteur),
         'modeles_lies': moteur.voitures_modeles.select_related("voiture_marque")

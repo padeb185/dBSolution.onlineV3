@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Couples de serrage" %} – {{ moteur.code_moteur }}{% endblock %}
+{% block content %}
+<div class="p-6 max-w-7xl mx-auto">
+    <h1 class="text-2xl font-bold mb-2">{% trans "Couples de serrage moteur" %} – {{ moteur.motoriste }} {{ moteur.code_moteur }}</h1>
+    <p class="text-sm text-gray-600 mb-4">{% blocktrans with m=moteur.motoriste c=moteur.code_moteur %}Valeurs constructeur communes à toutes les fiches moteur {{ m }} {{ c }}. Couple, serrage angulaire ou les deux ; plusieurs étapes pour un même organe (ex. culasse : étape 1 = 30 Nm, étape 2 = 90°, étape 3 = 90°). Unité au choix si la documentation n'est pas en Nm : l'équivalent en Nm est affiché.{% endblocktrans %}</p>
+    <p class="text-sm bg-amber-50 border border-amber-200 rounded p-2 mb-4">{% trans "Bougies : 25 Nm proposé par défaut (bougies d'allumage) ; à vérifier dans la documentation du constructeur. Une ligne sans couple ni angle n'est pas enregistrée ; vider une ligne existante la supprime." %}</p>
+    {% include "partials/messages.html" %}
+    <form method="post">
+        {% csrf_token %}
+        {{ formset.management_form }}
+        {% if formset.non_form_errors %}<div class="bg-red-100 text-red-800 p-3 rounded mb-3">{{ formset.non_form_errors|striptags }}</div>{% endif %}
+        <div class="bg-white shadow rounded overflow-x-auto">
+        <table class="min-w-full text-sm border-collapse">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left">{% trans "Organe" %}</th>
+                <th class="border px-2 py-2 text-left">{% trans "Précision" %}</th>
+                <th class="border px-2 py-2">{% trans "Étape" %}</th>
+                <th class="border px-2 py-2">{% trans "Couple" %}</th>
+                <th class="border px-2 py-2">{% trans "Unité" %}</th>
+                <th class="border px-2 py-2">{% trans "Angle (°)" %}</th>
+                <th class="border px-2 py-2 text-left">{% trans "Remarque" %}</th>
+                <th class="border px-2 py-2 text-left">{% trans "Source" %}</th>
+                <th class="border px-2 py-2">{% trans "Supprimer" %}</th>
+            </tr></thead>
+            <tbody>
+            {% for f in formes %}
+                <tr class="{% if f.instance.pk %}bg-blue-50{% endif %}">
+                    <td class="border px-2 py-1">{% for h in f.hidden_fields %}{{ h }}{% endfor %}{{ f.organe }}{% if f.errors %}<div class="text-red-600 text-xs">{{ f.errors|striptags }}</div>{% endif %}</td>
+                    <td class="border px-2 py-1">{{ f.precision }}</td>
+                    <td class="border px-2 py-1 text-center">{{ f.etape }}</td>
+                    <td class="border px-2 py-1 text-center">{{ f.couple }}</td>
+                    <td class="border px-2 py-1">{{ f.unite }}</td>
+                    <td class="border px-2 py-1 text-center">{{ f.angle_degres }}</td>
+                    <td class="border px-2 py-1">{{ f.remarque }}</td>
+                    <td class="border px-2 py-1">{{ f.source }}</td>
+                    <td class="border px-2 py-1 text-center">{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <div class="flex gap-3 mt-4">
+            <button type="submit" class="flex-1 bg-blue-700 text-white px-5 py-3 rounded hover:bg-blue-500 font-semibold">{% trans "Enregistrer" %}</button>
+            <a href="{% url 'voiture_moteur:moteur_detail' moteur.id %}" class="flex-1 bg-gray-300 px-5 py-3 rounded hover:bg-gray-400 font-semibold text-center">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+<style>
+    table select, table input[type=text], table input[type=number] { border: 1px solid #ccc; border-radius: 4px; padding: 4px 6px; }
+    table input[name$="-precision"], table input[name$="-remarque"] { width: 100%; min-width: 10rem; }
+    table input[name$="-source"] { width: 100%; min-width: 7rem; }
+</style>
+{% endblock %}

@@ -328,3 +328,91 @@ class ToleranceMoteur(models.Model):
         self.motoriste = " ".join((self.motoriste or "").split())
         self.code_moteur = (self.code_moteur or "").strip()
         super().save(*args, **kwargs)
+
+
+# =====================================================================
+# COUPLES DE SERRAGE (données constructeur, par motoriste + code moteur)
+# =====================================================================
+class OrganeSerrage(models.TextChoices):
+    VILEBREQUIN = "VILEBREQUIN", _("Paliers de vilebrequin (chapeaux)")
+    BIELLES = "BIELLES", _("Chapeaux de bielles")
+    CULASSE = "CULASSE", _("Culasse (vis de culasse)")
+    ARBRES_CAMES = "ARBRES_CAMES", _("Chapeaux d'arbres à cames")
+    CACHE_SOUPAPES = "CACHE_SOUPAPES", _("Cache-soupapes (couvre-culasse)")
+    CARTER_HUILE = "CARTER_HUILE", _("Carter d'huile")
+    BOUGIES = "BOUGIES", _("Bougies")
+    POULIES_AAC = "POULIES_AAC", _("Poulies / pignons d'arbres à cames")
+    GALET_TENDEUR = "GALET_TENDEUR", _("Galet tendeur")
+    GALET_ENROULEUR = "GALET_ENROULEUR", _("Galet enrouleur")
+    POULIE_DAMPER = "POULIE_DAMPER", _("Poulie damper (vilebrequin)")
+    TENDEUR_CHAINE = "TENDEUR_CHAINE", _("Tendeur de chaîne")
+    GUIDES_CHAINE = "GUIDES_CHAINE", _("Guides de chaîne")
+    AUTRE = "AUTRE", _("Autre")
+
+
+class UniteCouple(models.TextChoices):
+    NM = "NM", "Nm"
+    DANM = "DANM", "daN·m"
+    KGFM = "KGFM", "kgf·m"
+    LBFFT = "LBFFT", "lbf·ft (ft-lb)"
+    LBFIN = "LBFIN", "lbf·in (in-lb)"
+
+
+# Conversion vers le newton-mètre
+FACTEURS_NM = {"NM": 1, "DANM": 10, "KGFM": 9.80665, "LBFFT": 1.3558179, "LBFIN": 0.1129848}
+
+
+class CoupleSerrage(models.Model):
+    """
+    Couple de serrage constructeur d'un organe du moteur : couple (Nm ou autre unité), serrage angulaire (°),
+    ou les deux, éventuellement en plusieurs étapes (ex. culasse : 30 Nm, puis 90°, puis 90°).
+    Partagé par toutes les fiches moteur du même motoriste et code moteur.
+    """
+    motoriste = models.CharField(_("Constructeur (motoriste)"), max_length=40)
+    code_moteur = models.CharField(_("Code moteur"), max_length=50)
+    organe = models.CharField(_("Organe"), max_length=20, choices=OrganeSerrage.choices)
+    precision = models.CharField(_("Précision"), max_length=80, blank=True,
+                                 help_text=_("Ex. : vis M10, côté distribution, vis neuves…"))
+    etape = models.PositiveSmallIntegerField(_("Étape"), default=1)
+    couple = models.DecimalField(_("Couple"), max_digits=7, decimal_places=2, null=True, blank=True)
+    unite = models.CharField(_("Unité"), max_length=6, choices=UniteCouple.choices, default=UniteCouple.NM)
+    angle_degres = models.PositiveSmallIntegerField(_("Serrage angulaire (°)"), null=True, blank=True)
+    remarque = models.CharField(_("Remarque"), max_length=200, blank=True,
+                                help_text=_("Ex. : ordre de serrage en spirale, vis à remplacer, filets huilés…"))
+    source = models.CharField(_("Source"), max_length=120, blank=True)
+    created_at = models.DateTimeField(_("Créé le"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("Mis à jour le"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Couple de serrage")
+        verbose_name_plural = _("Couples de serrage")
+        ordering = ["motoriste", "code_moteur", "organe", "precision", "etape"]
+
+    def __str__(self):
+        return f"{self.motoriste} {self.code_moteur} – {self.get_organe_display()} – {self.valeur_affichage}"
+
+    @property
+    def couple_nm(self):
+        if self.couple is None:
+            return None
+        return round(float(self.couple) * FACTEURS_NM.get(self.unite, 1), 1)
+
+    @property
+    def valeur_affichage(self):
+        morceaux = []
+        if self.couple is not None:
+            v = f"{self.couple:f}"
+            if "." in v:
+                v = v.rstrip("0").rstrip(".")      # 25.00 → 25 ; 6.50 → 6.5 ; 30 reste 30
+            txt = f"{v} {self.get_unite_display().split(' ')[0]}"
+            if self.unite != UniteCouple.NM:
+                txt += f" (≈ {self.couple_nm:g} Nm)"
+            morceaux.append(txt)
+        if self.angle_degres is not None:
+            morceaux.append(f"{'+ ' if morceaux else ''}{self.angle_degres}°")
+        return " ".join(morceaux) or "—"
+
+    def save(self, *args, **kwargs):
+        self.motoriste = " ".join((self.motoriste or "").split())
+        self.code_moteur = (self.code_moteur or "").strip()
+        super().save(*args, **kwargs)

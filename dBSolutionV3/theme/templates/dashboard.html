@@ -1241,33 +1241,26 @@
     {% endif %}
 
     {% if modules.revente %}
-    <!-- Revente des véhicules de la flotte -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/voiture/ventes/"
+    <!-- Revente et véhicules d'occasion (module unique) : ventes de la flotte (facture, cession, bilan) et achat-revente -->
+    <a href="{% if modules.occasion %}{% url 'voiture_occasion:accueil' %}{% else %}{% url 'voiture_vente:liste' %}{% endif %}"
        class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
         <div>
-            <h2 class="text-lg font-semibold mb-1">
-                {% trans "Revente de véhicules" %}
-            </h2>
-            <p class="text-gray-600 text-sm">
-                {% trans "Facture, cession et bilan des véhicules d'occasion" %}
-            </p>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Revente et véhicules d'occasion" %}</h2>
+            <p class="text-gray-600 text-sm">{% if modules.occasion %}{% trans "Achat-revente (stock, profit, garantie), factures et cessions des véhicules vendus" %}{% else %}{% trans "Facture, cession et bilan des véhicules d'occasion" %}{% endif %}</p>
         </div>
-
-        {% include "voiture_vente/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}
+        {% if modules.occasion %}{% include "voiture_occasion/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}{% else %}{% include "voiture_vente/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}{% endif %}
     </a>
     {% endif %}
 
-    {% if modules.occasion %}
-    <!-- Véhicules d'occasion : achat-revente, profit, garantie, statistiques des vendeurs -->
-    <a href="{% url 'voiture_occasion:accueil' %}"
+    <!-- Véhicules de remplacement : prêt au client (contrat, état, durée, caution, prix gratuit / fixe / au km) -->
+    <a href="{% url 'voiture_remplacement:liste' %}"
        class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
         <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Véhicules d'occasion" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Achat-revente : préparation, prix de vente, profit et garantie" %}</p>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Véhicules de remplacement" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Contrat, état, durée, caution ; gratuit, prix fixe ou au kilomètre" %}</p>
         </div>
-        {% include "voiture_occasion/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}
+        {% include "voiture_remplacement/_icone.html" with classe="w-[60px] h-[60px]" %}
     </a>
-    {% endif %}
 
     <!-- Commandes de véhicules neufs : simulation (modèle, variante, moteur, boîte, couleur, options), commande passée, livraison, acompte -->
     <a href="{% url 'commandes_vehicules' %}"
@@ -1545,14 +1538,14 @@
     </a>
 
     {% if modules.revente and request.user.role != "direction" %}
-    <!-- Revente des véhicules : aussi pour le super admin sans rôle Direction -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/voiture/ventes/"
+    <!-- Revente et véhicules d'occasion : aussi pour le super admin sans rôle Direction -->
+    <a href="{% if modules.occasion %}{% url 'voiture_occasion:accueil' %}{% else %}{% url 'voiture_vente:liste' %}{% endif %}"
        class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
         <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Revente de véhicules" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Facture, cession et bilan des véhicules d'occasion" %}</p>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Revente et véhicules d'occasion" %}</h2>
+            <p class="text-gray-600 text-sm">{% if modules.occasion %}{% trans "Achat-revente (stock, profit, garantie), factures et cessions des véhicules vendus" %}{% else %}{% trans "Facture, cession et bilan des véhicules d'occasion" %}{% endif %}</p>
         </div>
-        {% include "voiture_vente/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}
+        {% if modules.occasion %}{% include "voiture_occasion/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}{% else %}{% include "voiture_vente/_icone.html" with classe="w-[60px] h-[60px]" taille="60px" %}{% endif %}
     </a>
     {% endif %}
 

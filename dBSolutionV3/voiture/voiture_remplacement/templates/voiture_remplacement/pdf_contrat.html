@@ -1,0 +1,92 @@
+{% load i18n static format_numbers %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+    @page { size: A4; margin: 14mm 13mm 14mm 13mm;
+        @bottom-center { content: "{{ c.numero }} – {% trans 'Page' %} " counter(page) " / " counter(pages); font-size: 8.5px; color: #666; } }
+    body { font-family: Arial, sans-serif; font-size: 10px; color: #111; margin: 0; }
+    h1 { font-size: 17px; color: #1e3a8a; margin: 0 0 2px 0; }
+    h2 { font-size: 11.5px; color: #1e40af; margin: 12px 0 5px 0; padding-bottom: 2px; border-bottom: 1px solid #93c5fd; }
+    .entete { display: table; width: 100%; padding-bottom: 8px; border-bottom: 2px solid #1e3a8a; margin-bottom: 10px; }
+    .entete > div { display: table-cell; vertical-align: top; } .entete .droite { text-align: right; }
+    .entete img { max-height: 60px; max-width: 150px; }
+    .deux { display: table; width: 100%; border-spacing: 8px 0; margin-left: -8px; }
+    .deux > div { display: table-cell; width: 50%; vertical-align: top; border: 1px solid #d1d5db; padding: 6px; }
+    table.t { width: 100%; border-collapse: collapse; }
+    table.t th, table.t td { border: 1px solid #d1d5db; padding: 4px 5px; vertical-align: top; text-align: left; }
+    table.t th { background: #eff6ff; color: #1e3a8a; }
+    .r { text-align: right; white-space: nowrap; } .total { font-weight: bold; background: #dbeafe; }
+    .pre { white-space: pre-line; } .gris { color: #6b7280; }
+    .conditions { font-size: 8.8px; white-space: pre-line; border: 1px solid #e5e7eb; padding: 6px; background: #f9fafb; }
+    .signatures { display: table; width: 100%; margin-top: 14px; border-spacing: 10px 0; margin-left: -10px; }
+    .signatures > div { display: table-cell; width: 50%; border: 1px solid #9ca3af; height: 70px; padding: 5px; vertical-align: top; }
+    .bloc { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="entete">
+    <div><strong style="font-size:14px;color:#1e3a8a">{{ societe.nom }}</strong>{% if societe.adresse %}<br>{{ societe.adresse.rue }} {{ societe.adresse.numero }}{% if societe.adresse.boite %} / {{ societe.adresse.boite }}{% endif %}<br>{{ societe.adresse.code_postal }} {{ societe.adresse.ville }}{% endif %}{% if societe.numero_tva %}<br>{% trans "Numéro de TVA" %} : {{ societe.numero_tva|format_tva }}{% endif %}</div>
+    <div class="droite"><img src="{% static 'societe/' %}{{ societe.nom }}.png" alt=""></div>
+</div>
+<h1>{% trans "Contrat de mise à disposition d'un véhicule de remplacement" %}</h1>
+<p><strong>{% trans "Numéro du contrat" %} :</strong> {{ c.numero }} – {{ c.get_statut_display }}</p>
+
+<div class="deux bloc">
+    <div>
+        <h2 style="margin-top:0">{% trans "Client" %}</h2>
+        <strong>{{ c.client_nom }}</strong>
+        {% if c.client_particulier %}{% if c.client_particulier.adresse %}<br>{{ c.client_particulier.adresse }}{% endif %}{% if c.client_particulier.numero_telephone %}<br>{{ c.client_particulier.numero_telephone }}{% endif %}{% if c.client_particulier.email %}<br>{{ c.client_particulier.email }}{% endif %}{% endif %}
+        {% if c.conducteur %}<br>{% trans "Conducteur" %} : {{ c.conducteur }}{% endif %}
+        {% if c.numero_permis %}<br>{% trans "Numéro de permis de conduire" %} : {{ c.numero_permis }}{% endif %}
+        {% if c.vehicule_client %}<br>{% trans "Véhicule du client (en réparation)" %} : {{ c.vehicule_client }}{% endif %}
+        {% if c.motif %}<br>{% trans "Motif" %} : {{ c.motif }}{% endif %}
+    </div>
+    <div>
+        <h2 style="margin-top:0">{% trans "Véhicule de remplacement" %}</h2>
+        <strong>{{ c.vehicule.voiture_marque }} {{ c.vehicule.voiture_modele }}</strong><br>
+        {% trans "Immatriculation" %} : <strong>{{ c.vehicule.immatriculation }}</strong>
+        {% if c.vehicule.numero_vin %}<br>{% trans "Numéro de châssis (VIN)" %} : {{ c.vehicule.numero_vin }}{% endif %}
+    </div>
+</div>
+
+<h2>{% trans "Durée et état du véhicule" %}</h2>
+<table class="t bloc">
+    <thead><tr><th style="width:22%"></th><th>{% trans "Départ" %}</th><th>{% trans "Retour" %}</th></tr></thead>
+    <tbody>
+        <tr><th>{% trans "Date" %}</th><td>{{ c.date_depart|date:"d/m/Y H:i" }}</td><td>{% if c.date_retour %}{{ c.date_retour|date:"d/m/Y H:i" }}{% elif c.date_retour_prevue %}{% trans "prévu" %} {{ c.date_retour_prevue|date:"d/m/Y H:i" }}{% else %}……………………{% endif %}</td></tr>
+        <tr><th>{% trans "Kilométrage" %}</th><td>{{ c.km_depart }} km</td><td>{% if c.km_retour is not None %}{{ c.km_retour }} km{% else %}…………… km{% endif %}</td></tr>
+        <tr><th>{% trans "Carburant / batterie" %}</th><td>{{ c.get_carburant_depart_display }}</td><td>{% if c.carburant_retour is not None %}{{ c.get_carburant_retour_display }}{% else %}…… /8{% endif %}</td></tr>
+        <tr><th>{% trans "État" %}</th><td class="pre">{{ c.etat_depart|default:"—" }}</td><td class="pre">{{ c.etat_retour|default:" " }}</td></tr>
+        {% if c.dommages %}<tr><th>{% trans "Dommages" %}</th><td></td><td class="pre">{{ c.dommages }}</td></tr>{% endif %}
+    </tbody>
+</table>
+<p class="gris">{% trans "Durée" %} : {% blocktrans count n=c.duree_jours %}{{ n }} jour{% plural %}{{ n }} jours{% endblocktrans %}{% if c.km_parcourus is not None %} – {% trans "Kilomètres parcourus" %} : {{ c.km_parcourus }} km{% endif %}</p>
+
+<h2>{% trans "Prix et caution" %}</h2>
+<table class="t bloc">
+    <tbody>
+        <tr><td>{% trans "Prix" %} : {{ c.tarif_affichage }}{% if c.tarification == 'KILOMETRE' and c.km_parcourus is not None %} – {{ c.km_factures }} km {% trans "facturés" %}{% endif %}</td><td class="r">{% if c.tarification == 'GRATUIT' %}{% trans "Gratuit" %}{% elif c.tarification == 'KILOMETRE' and c.km_parcourus is None %}{% trans "au retour" %}{% else %}{{ c.prix_tvac|floatformat:"2g" }} €{% endif %}</td></tr>
+        {% if c.frais_dommages_tvac %}<tr><td>{% trans "Frais de dommages TVAC (€)" %}</td><td class="r">{{ c.frais_dommages_tvac|floatformat:"2g" }} €</td></tr>{% endif %}
+        {% if c.total_tvac %}
+        <tr><td>{% trans "Total HTVA" %}</td><td class="r">{{ c.total_htva|floatformat:"2g" }} €</td></tr>
+        <tr><td>{% trans "TVA" %} ({{ c.taux_tva|floatformat:"-2" }} %)</td><td class="r">{{ c.total_tva|floatformat:"2g" }} €</td></tr>
+        <tr class="total"><td>{% trans "Total TVAC" %}</td><td class="r">{{ c.total_tvac|floatformat:"2g" }} €</td></tr>
+        {% endif %}
+        <tr><td>{% trans "Caution" %}{% if c.a_caution %} – {{ c.get_caution_mode_display }}{% if c.caution_date %} – {% trans "reçue le" %} {{ c.caution_date|date:"d/m/Y" }}{% endif %}{% endif %}</td><td class="r">{% if c.a_caution %}{{ c.caution_montant|floatformat:"2g" }} €{% else %}{% trans "Pas de caution." %}{% endif %}</td></tr>
+        {% if c.a_caution and c.statut == 'CLOTURE' %}<tr><td>{% trans "Montant retenu sur la caution (€)" %} / {% trans "À rendre au client" %}</td><td class="r">{{ c.caution_retenue|floatformat:"2g" }} € / {{ c.caution_a_rendre|floatformat:"2g" }} €</td></tr>{% endif %}
+    </tbody>
+</table>
+
+<h2>{% trans "Conditions du contrat" %}</h2>
+<div class="conditions">{{ c.conditions }}</div>
+{% if c.remarques %}<h2>{% trans "Remarques" %}</h2><p class="pre">{{ c.remarques }}</p>{% endif %}
+
+<div class="signatures bloc">
+    <div><strong>{% trans "Pour la société" %}</strong> – {{ societe.nom }}<br><span class="gris">{% trans "Date et signature" %}</span></div>
+    <div><strong>{% trans "Le client" %}</strong> – {{ c.client_nom }}<br><span class="gris">{% trans "« Lu et approuvé », date et signature" %}</span></div>
+</div>
+<p class="gris" style="margin-top:10px;font-size:8px">{% trans "Document généré automatiquement par CarsCosts.com." %} – {% trans "Date export" %} : {{ date_export|date:"d/m/Y H:i" }}</p>
+</body>
+</html>
