@@ -26,7 +26,7 @@ DEPARTEMENTS = {
 }
 
 # Bleu des bandes de la plaque française (gauche : UE + F ; droite : logo régional + département)
-BLEU_FRANCE = "#2A6EBB"
+BLEU_FRANCE = "#4A84C5"
 
 
 def departements():

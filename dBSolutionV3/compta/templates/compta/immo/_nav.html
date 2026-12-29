@@ -10,6 +10,7 @@
     <a href="{% url 'compta:stock_compta' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Stock" %}</a>
     <a href="{% url 'compta:salaires_compta' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Salaires" %}</a>
     <a href="{% url 'compta:journal_general' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Journal général" %}</a>
+    <a href="{% url 'compta:consultation_compte' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Consultation d'un compte" %}</a>
     <a href="{% url 'compta:creances_clients' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Créances clients" %}</a>
     <a href="{% url 'compta:od_liste' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Opérations diverses" %}</a>
     {% if request.user.societe.est_independant %}<a href="{% url 'compta:independant' %}" class="bg-blue-700 hover:bg-blue-400 text-white px-4 py-2 rounded font-semibold">{% trans "Comptabilité simplifiée et résultat" %}</a>{% else %}<a href="{% url 'compta:bilan' %}" class="bg-blue-700 hover:bg-blue-400 text-white px-4 py-2 rounded font-semibold">{% trans "Bilan et résultats" %}</a>{% endif %}

@@ -117287,6 +117287,88 @@ msgstr "Wiederverkaufswert (Fahrzeuge in der Flotte)"
 msgid "Coûts et recettes"
 msgstr "Kosten und Einnahmen"
 
+#: compta/views_consultation.py
+msgid "Report à nouveau"
+msgstr "Saldovortrag"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Consultation d'un compte"
+msgstr "Kontoabfrage"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Rechercher (libellé, pièce)"
+msgstr "Suchen (Buchungstext, Beleg)"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "ex. nom du client"
+msgstr "z. B. Name des Kunden"
+
+#: compta/templates/compta/consultation_compte.html
+msgid ""
+"Numéro complet (400000) ou racine (40 : tous les comptes commençant par 40). "
+"La liste propose les comptes mouvementés sur la période."
+msgstr ""
+"Vollständige Nummer (400000) oder Anfang (40: alle Konten, die mit 40 "
+"beginnen). Die Liste zeigt die im Zeitraum bebuchten Konten."
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Comptes mouvementés sur la période"
+msgstr "Im Zeitraum bebuchte Konten"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Report à nouveau (sans objet : recherche)"
+msgstr "Saldovortrag (entfällt: Suche)"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Solde au"
+msgstr "Saldo am"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "débiteur"
+msgstr "Soll"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "créditeur"
+msgstr "Haben"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "soldé"
+msgstr "ausgeglichen"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Aucune écriture sur la période."
+msgstr "Keine Buchungen im Zeitraum."
+
+#: compta/templates/compta/consultation_compte.html
+msgid ""
+"Solde positif : débiteur ; négatif : créditeur. Report à nouveau : comptes de"
+" bilan, toutes les écritures antérieures ; comptes de résultat (classes 6 et "
+"7), depuis le 1er janvier. Écritures générées par l'application, à valider "
+"par votre comptable."
+msgstr ""
+"Positiver Saldo: Soll; negativer: Haben. Saldovortrag: Bilanzkonten, alle "
+"früheren Buchungen; Erfolgskonten (Klassen 6 und 7), seit dem 1. Januar. Von "
+"der Anwendung erzeugte Buchungen, von Ihrem Steuerberater zu prüfen."
+
+#: compta/templates/compta/consultation_compte.html
+#, python-format
+msgid "%(n)s compte"
+msgid_plural "%(n)s comptes"
+msgstr[0] "%(n)s Konto"
+msgstr[1] "%(n)s Konten"
+
+#: compta/templates/compta/consultation_compte_pdf.html
+msgid "plan"
+msgstr "Kontenrahmen"
+
+#: compta/templates/compta/tableau_de_bord.html
+msgid ""
+"Grand livre d'un compte (ex. 400000 Clients) : report, solde progressif, "
+"contreparties"
+msgstr ""
+"Kontoblatt eines Kontos (z. B. 400000 Kunden): Saldovortrag, laufender Saldo,"
+" Gegenkonten"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Gewichtsverteilung"
 

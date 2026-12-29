@@ -49,7 +49,7 @@
     <tbody>
     {% for b in balance %}
         <tr>
-            <td class="border px-3 py-2 font-mono"><a href="?annee={{ annee }}&mois={{ mois }}&compte={{ b.compte }}" class="text-blue-700 hover:underline">{{ b.compte }}</a></td>
+            <td class="border px-3 py-2 font-mono whitespace-nowrap"><a href="?annee={{ annee }}&mois={{ mois }}&compte={{ b.compte }}" class="text-blue-700 hover:underline">{{ b.compte }}</a> <a href="{% url 'compta:consultation_compte' %}?compte={{ b.compte }}&annee={{ annee }}&mois={{ mois }}" title="{% trans "Consultation d'un compte" %}" class="text-gray-500 hover:text-blue-700">🔍</a></td>
             <td class="border px-3 py-2">{{ b.intitule }}</td>
             <td class="border px-3 py-2 text-right">{{ b.debit|floatformat:"2g" }}</td>
             <td class="border px-3 py-2 text-right">{{ b.credit|floatformat:"2g" }}</td>

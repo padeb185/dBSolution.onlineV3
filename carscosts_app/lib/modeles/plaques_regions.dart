@@ -232,4 +232,4 @@ const departementsFrance = <String, String>{
 };
 
 /// Bleu des bandes de la plaque française
-const bleuFrance = Color(0xFF2A6EBB);
+const bleuFrance = Color(0xFF4A84C5); // 15 % plus clair que #2A6EBB

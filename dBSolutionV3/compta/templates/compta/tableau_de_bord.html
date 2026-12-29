@@ -145,6 +145,10 @@
                 <img src="{% static 'icons/comptabilite.png' %}" alt="" class="w-10 h-10">
                 <span>{% trans "Journal général et balance" %}<span class="block text-xs font-normal text-gray-500">{% trans "Toutes les écritures – débit / crédit" %}</span></span>
             </a>
+            <a href="{% url 'compta:consultation_compte' %}" class="flex items-center gap-3 bg-gray-100 px-4 py-3 rounded hover:bg-blue-50 font-semibold">
+                <img src="{% static 'icons/comptabilite.png' %}" alt="" class="w-10 h-10">
+                <span>{% trans "Consultation d'un compte" %}<span class="block text-xs font-normal text-gray-500">{% trans "Grand livre d'un compte (ex. 400000 Clients) : report, solde progressif, contreparties" %}</span></span>
+            </a>
         </div>
     </div>
 

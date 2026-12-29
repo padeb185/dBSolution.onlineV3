@@ -1093,36 +1093,12 @@
     </h2>
 </div>
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8" data-tri-alpha>
-
-    {% if modules.assurances %}
-    <!-- Assurances -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/assurance/"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-
-        <div>
-            <h2 class="text-lg font-semibold mb-1">
-                {% trans "Assurances" %}
-            </h2>
-        </div>
-
-        <img src="{% static 'icons/assurance.svg' %}"
-             alt="{% trans 'Assurance' %}"
-             class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
-
-    {% if modules.energie %}
-    <!-- Cartes carburant / recharge : gestion, données par mois / par an et statistiques -->
-    <a href="{% url 'fuel:cartes_liste' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Cartes carburant / recharge" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Fournisseurs, paiement instantané ou relevés, comptabilité" %}</p>
-        </div>
-        <img src="{% static 'icons/carte_carburant.svg' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
+<!-- Direction – Comptabilité -->
+<h3 class="mt-8 flex items-center gap-3 border-b-2 border-blue-200 pb-2 text-lg font-semibold text-blue-900">
+    <img src="{% static 'icons/comptabilite.png' %}" alt="" class="w-9 h-9">
+    {% trans "Comptabilité" %}
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4" data-tri-alpha>
 
     {% if modules.comptabilite %}
     <!-- Comptabilité – trésorerie -->
@@ -1139,69 +1115,6 @@
         <img src="{% static 'icons/comptabilite.png' %}"
              alt="{% trans 'Comptabilité' %}"
              class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
-
-    {% if modules.facturation %}
-    <!-- Conditions générales de vente (atelier / location), imprimées sur les factures -->
-    <a href="{% url 'facture:conditions_generales' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Conditions générales de vente" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Atelier · Location" %}</p>
-        </div>
-        {% include "facture/_icone_cgv.html" with classe="w-[60px] h-[60px]" %}
-    </a>
-    {% endif %}
-
-    <!-- Créer utilisateur -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/creer/"
-       class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-
-        <div>
-            <h2 class="text-lg font-semibold mb-2">
-                {% trans "Créer un utilisateur" %}
-            </h2>
-
-            <p>
-                {% trans "Ajouter un nouvel employé" %}
-            </p>
-        </div>
-
-        <img src="{% static 'icons/utilisateur-ajouter.svg' %}"
-             alt="{% trans 'Créer un utilisateur' %}"
-             class="w-[60px] h-[60px] mr-[10px]">
-    </a>
-
-    <!-- Simulateur d'achat d'un véhicule : taxes, prêt, amortissement, entretien et freins, dévaluation, coût au km -->
-    <a href="{% url 'simulateur_achat' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Simulateur d'achat" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Amortissement, coût au kilomètre, entretien et freins, dévaluation et valeur de revente" %}</p>
-        </div>
-        <img src="{% static 'icons/simulateur_achat.svg' %}" alt="{% trans "Simulateur d'achat" %}" class="w-[60px] h-[60px]">
-    </a>
-
-    <!-- Commandes de véhicules neufs : simulation (modèle, variante, moteur, boîte, couleur, options), commande passée, livraison, acompte -->
-    <a href="{% url 'commandes_vehicules' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Commandes de véhicules" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Simuler une commande (variante, moteur, boîte, couleur, options) puis la concrétiser : date, livraison, acompte, prix total" %}</p>
-        </div>
-        <img src="{% static 'icons/commande_vehicule.svg' %}" alt="{% trans "Commandes de véhicules" %}" class="w-[60px] h-[60px]">
-    </a>
-
-    {% if modules.vtc %}
-    <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
-    <a href="{% url 'vtc:accueil' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Espace VTC" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité" %}</p>
-        </div>
-        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" class="w-[60px] h-[60px]">
     </a>
     {% endif %}
 
@@ -1223,6 +1136,71 @@
     </a>
     {% endif %}
     {% endif %}
+
+    {% if modules.facturation %}
+    <!-- Conditions générales de vente (atelier / location), imprimées sur les factures -->
+    <a href="{% url 'facture:conditions_generales' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Conditions générales de vente" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Atelier · Location" %}</p>
+        </div>
+        {% include "facture/_icone_cgv.html" with classe="w-[60px] h-[60px]" %}
+    </a>
+    {% endif %}
+
+    {% if modules.energie %}
+    <!-- Cartes carburant / recharge : gestion, données par mois / par an et statistiques -->
+    <a href="{% url 'fuel:cartes_liste' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Cartes carburant / recharge" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Fournisseurs, paiement instantané ou relevés, comptabilité" %}</p>
+        </div>
+        <img src="{% static 'icons/carte_carburant.svg' %}" alt="{% trans 'Cartes carburant / recharge' %}" class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+    {% if modules.assurances %}
+    <!-- Assurances -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/assurance/"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+
+        <div>
+            <h2 class="text-lg font-semibold mb-1">
+                {% trans "Assurances" %}
+            </h2>
+        </div>
+
+        <img src="{% static 'icons/assurance.svg' %}"
+             alt="{% trans 'Assurance' %}"
+             class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+    {% if modules.proprietaires %}
+    <!-- Reversements aux propriétaires (locations de véhicules à plusieurs propriétaires) -->
+    <a href="{% url 'voiture_location:reversements_liste' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Reversements aux propriétaires" %}</h2>
+            <p class="text-gray-600 text-sm">
+                {% trans "À reverser :" %}
+                <span class="font-bold">{{ total_a_reverser|default:0|floatformat:"2g" }} €</span>
+            </p>
+        </div>
+        <img src="{% static 'icons/reversements_proprietaires.png' %}" alt="{% trans 'Reversements aux propriétaires' %}" class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+</div>
+
+<!-- Direction – Véhicules -->
+<h3 class="mt-8 flex items-center gap-3 border-b-2 border-blue-200 pb-2 text-lg font-semibold text-blue-900">
+    <img src="{% static 'icons/voiture_liste.png' %}" alt="" class="w-9 h-9">
+    {% trans "Véhicules" %}
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4" data-tri-alpha>
 
     {% if modules.finances_vehicules %}
     <!-- Données financières des véhicules -->
@@ -1262,98 +1240,6 @@
     </a>
     {% endif %}
 
-    <!-- Liste utilisateurs -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/admin/utilisateurs/"
-       class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-
-        <div>
-            <h2 class="text-lg font-semibold mb-2">
-                {% trans "Liste des utilisateurs" %}
-            </h2>
-        </div>
-
-        <img src="{% static 'icons/equipe.png' %}"
-             alt="{% trans 'Utilisateur' %}"
-             class="w-[60px] h-[60px] mr-[10px]">
-    </a>
-
-    {% if modules.main_oeuvre %}
-    <!-- Main d'œuvre -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/maindoeuvre/"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-
-        <div>
-            <h2 class="text-lg font-semibold mb-1">
-                {% trans "Main d'oeuvre" %}
-            </h2>
-
-            <p class="text-gray-600 text-sm">
-                {% trans "Nombre total :" %}
-                <span class="font-bold">
-                    {{ total_main }}
-                </span>
-            </p>
-        </div>
-
-        <img src="{% static 'icons/main-doeuvre.png' %}"
-             alt="{% trans "Main d'oeuvre" %}"
-             class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
-
-    
-
-    {% if modules.paie %}
-    <!-- Paies mensuelles -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/paie/"
-       class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-
-        <div>
-            <h2 class="text-lg font-semibold mb-2">
-                {% trans "Paies mensuelles" %}
-            </h2>
-        </div>
-
-        <img src="{% static 'icons/paie.png' %}"
-             alt="{% trans 'Paies mensuelles' %}"
-             class="w-[60px] h-[60px] mr-[10px]">
-    </a>
-    {% endif %}
-
-    {% if modules.proprietaires %}
-    <!-- Propriétaires -->
-    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/proprietaire/"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-
-        <div>
-            <h2 class="text-lg font-semibold mb-1">
-                {% trans "Propriétaires" %}
-            </h2>
-
-            <p class="text-gray-600 text-sm">
-                {% trans "Nombre total :" %}
-                <span class="font-bold">
-                    {{ total_proprietaire }}
-                </span>
-            </p>
-        </div>
-
-        <img src="{% static 'icons/proprietaire.svg' %}"
-             alt="{% trans 'Propriétaire' %}"
-             class="w-[60px] h-[60px]">
-    </a>
-    {% endif %}
-
-    <!-- Rapport des voitures : statistiques et camemberts 3D des coûts -->
-    <a href="{% url 'voiture_exemplaire:rapport_voitures' %}"
-       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
-        <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Rapport des voitures" %}</h2>
-            <p class="text-gray-600 text-sm">{% trans "Coûts de la flotte · Véhicules clients · Locations" %}</p>
-        </div>
-        {% include "voiture_exemplaire/finances/_icone.html" with classe="w-[60px] h-[60px]" %}
-    </a>
-
     {% if modules.revente %}
     <!-- Revente des véhicules de la flotte -->
     <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/voiture/ventes/"
@@ -1383,18 +1269,153 @@
     </a>
     {% endif %}
 
-    {% if modules.proprietaires %}
-    <!-- Reversements aux propriétaires (locations de véhicules à plusieurs propriétaires) -->
-    <a href="{% url 'voiture_location:reversements_liste' %}"
+    <!-- Commandes de véhicules neufs : simulation (modèle, variante, moteur, boîte, couleur, options), commande passée, livraison, acompte -->
+    <a href="{% url 'commandes_vehicules' %}"
        class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
         <div>
-            <h2 class="text-lg font-semibold mb-1">{% trans "Reversements aux propriétaires" %}</h2>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Commandes de véhicules" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Simuler une commande (variante, moteur, boîte, couleur, options) puis la concrétiser : date, livraison, acompte, prix total" %}</p>
+        </div>
+        <img src="{% static 'icons/commande_vehicule.svg' %}" alt="{% trans "Commandes de véhicules" %}" class="w-[60px] h-[60px]">
+    </a>
+
+    <!-- Simulateur d'achat d'un véhicule : taxes, prêt, amortissement, entretien et freins, dévaluation, coût au km -->
+    <a href="{% url 'simulateur_achat' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Simulateur d'achat" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Amortissement, coût au kilomètre, entretien et freins, dévaluation et valeur de revente" %}</p>
+        </div>
+        <img src="{% static 'icons/simulateur_achat.svg' %}" alt="{% trans "Simulateur d'achat" %}" class="w-[60px] h-[60px]">
+    </a>
+
+    <!-- Rapport des voitures : statistiques et camemberts 3D des coûts -->
+    <a href="{% url 'voiture_exemplaire:rapport_voitures' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Rapport des voitures" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Coûts de la flotte · Véhicules clients · Locations" %}</p>
+        </div>
+        {% include "voiture_exemplaire/finances/_icone.html" with classe="w-[60px] h-[60px]" %}
+    </a>
+
+    {% if modules.proprietaires %}
+    <!-- Propriétaires -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/proprietaire/"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+
+        <div>
+            <h2 class="text-lg font-semibold mb-1">
+                {% trans "Propriétaires" %}
+            </h2>
+
             <p class="text-gray-600 text-sm">
-                {% trans "À reverser :" %}
-                <span class="font-bold">{{ total_a_reverser|default:0|floatformat:"2g" }} €</span>
+                {% trans "Nombre total :" %}
+                <span class="font-bold">
+                    {{ total_proprietaire }}
+                </span>
             </p>
         </div>
-        <img src="{% static 'icons/reversements_proprietaires.png' %}" alt="{% trans 'Reversements aux propriétaires' %}" class="w-[60px] h-[60px]">
+
+        <img src="{% static 'icons/proprietaire.svg' %}"
+             alt="{% trans 'Propriétaire' %}"
+             class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+    {% if modules.vtc %}
+    <!-- Espace VTC : exploitant, chauffeurs, véhicules, documents à échéance, plateformes, courses, rentabilité -->
+    <a href="{% url 'vtc:accueil' %}"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+        <div>
+            <h2 class="text-lg font-semibold mb-1">{% trans "Espace VTC" %}</h2>
+            <p class="text-gray-600 text-sm">{% trans "Chauffeurs, véhicules, documents, plateformes, courses et rentabilité" %}</p>
+        </div>
+        <img src="{% static 'icons/vtc.svg' %}" alt="{% trans 'Espace VTC' %}" class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+</div>
+
+<!-- Direction – Utilisateurs -->
+<h3 class="mt-8 flex items-center gap-3 border-b-2 border-blue-200 pb-2 text-lg font-semibold text-blue-900">
+    <img src="{% static 'icons/equipe.png' %}" alt="" class="w-9 h-9">
+    {% trans "Utilisateurs" %}
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4" data-tri-alpha>
+
+    <!-- Liste utilisateurs -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/admin/utilisateurs/"
+       class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+
+        <div>
+            <h2 class="text-lg font-semibold mb-2">
+                {% trans "Liste des utilisateurs" %}
+            </h2>
+        </div>
+
+        <img src="{% static 'icons/equipe.png' %}"
+             alt="{% trans 'Utilisateur' %}"
+             class="w-[60px] h-[60px] mr-[10px]">
+    </a>
+
+    <!-- Créer utilisateur -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/creer/"
+       class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+
+        <div>
+            <h2 class="text-lg font-semibold mb-2">
+                {% trans "Créer un utilisateur" %}
+            </h2>
+
+            <p>
+                {% trans "Ajouter un nouvel employé" %}
+            </p>
+        </div>
+
+        <img src="{% static 'icons/utilisateur-ajouter.svg' %}"
+             alt="{% trans 'Créer un utilisateur' %}"
+             class="w-[60px] h-[60px] mr-[10px]">
+    </a>
+
+    {% if modules.main_oeuvre %}
+    <!-- Main d'œuvre -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/maindoeuvre/"
+       class="flex items-center justify-between bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+
+        <div>
+            <h2 class="text-lg font-semibold mb-1">
+                {% trans "Main d'oeuvre" %}
+            </h2>
+
+            <p class="text-gray-600 text-sm">
+                {% trans "Nombre total :" %}
+                <span class="font-bold">
+                    {{ total_main }}
+                </span>
+            </p>
+        </div>
+
+        <img src="{% static 'icons/main-doeuvre.png' %}"
+             alt="{% trans "Main d'oeuvre" %}"
+             class="w-[60px] h-[60px]">
+    </a>
+    {% endif %}
+
+    {% if modules.paie %}
+    <!-- Paies mensuelles -->
+    <a href="/tenant/{{ request.user.societe.schema_name }}/{{ LANGUAGE_CODE }}/utilisateurs/paie/"
+       class="flex justify-between items-center bg-white shadow-md rounded-lg p-6 transition duration-300 hover:shadow-lg hover:bg-blue-50">
+
+        <div>
+            <h2 class="text-lg font-semibold mb-2">
+                {% trans "Paies mensuelles" %}
+            </h2>
+        </div>
+
+        <img src="{% static 'icons/paie.png' %}"
+             alt="{% trans 'Paies mensuelles' %}"
+             class="w-[60px] h-[60px] mr-[10px]">
     </a>
     {% endif %}
 

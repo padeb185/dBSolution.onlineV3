@@ -144,7 +144,8 @@ class Plaque extends StatelessWidget {
             )
           else if (s.bande)
             Container(
-              width: h * 0.62,
+              // France : bande 15 % plus étroite
+              width: code == 'FR' ? h * 0.527 : h * 0.62,
               color: defaut ? _grisBande : (code == 'FR' ? bleuFrance : const Color(0xFF003399)),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 if (s.etoiles) SizedBox.square(dimension: h * 0.4, child: const CustomPaint(painter: _EtoilesUe())),
@@ -175,7 +176,7 @@ class Plaque extends StatelessWidget {
           // France : bande bleue à droite, logo régional (non reproduit) et numéro du département
           if (code == 'FR')
             Container(
-              width: h * 0.62,
+              width: h * 0.527,
               color: bleuFrance,
               alignment: Alignment.bottomCenter,
               padding: EdgeInsets.only(bottom: h * 0.08),

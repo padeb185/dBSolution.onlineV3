@@ -28,7 +28,7 @@ STYLES = {
     "NO": ("N", BLANC, NOIR, NOIR, False), "CH": ("CH", BLANC, NOIR, NOIR, False),
 }
 BLEU_UE, JAUNE_UE, GRIS_BANDE = "#003399", "#FFDD00", "#374151"
-BLEU_FRANCE = "#2A6EBB"                          # bandes de la plaque française (voiture_exemplaire/departements.py)
+BLEU_FRANCE = "#4A84C5"                          # bandes de la plaque française (voiture_exemplaire/departements.py)
 CARACTERES = 9
 
 
@@ -54,9 +54,10 @@ def plaque_svg(numero, pays, hauteur=34, region="", comte=""):
     taille = h * 0.58
     largeur_car = taille * 0.68                       # Arial gras, majuscules et chiffres
     zone = max(CARACTERES, len(numero)) * largeur_car + 2 * h * 0.2
-    bande = h * 0.62 if code else 0
+    # France : bandes bleues 15 % plus étroites (0,62 × 0,85 de la hauteur)
+    bande = (h * 0.527 if code_pays == "FR" else h * 0.62) if code else 0
     # Italie : bande bleue à droite ; France : bande bleue à droite avec le numéro du département
-    droite = h * 0.32 if code_pays == "IT" else (h * 0.62 if code_pays == "FR" else 0)
+    droite = h * 0.32 if code_pays == "IT" else (h * 0.527 if code_pays == "FR" else 0)
     bleu = BLEU_FRANCE if code_pays == "FR" else BLEU_UE
     couleur_droite = bleu
     if speciale and speciale["bande_droite"] == "aucune":

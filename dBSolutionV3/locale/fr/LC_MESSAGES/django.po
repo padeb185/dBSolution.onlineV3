@@ -114500,6 +114500,89 @@ msgstr "Valeur de revente (véhicules en flotte)"
 msgid "Coûts et recettes"
 msgstr "Coûts et recettes"
 
+#: compta/views_consultation.py
+msgid "Report à nouveau"
+msgstr "Report à nouveau"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Consultation d'un compte"
+msgstr "Consultation d'un compte"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Rechercher (libellé, pièce)"
+msgstr "Rechercher (libellé, pièce)"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "ex. nom du client"
+msgstr "ex. nom du client"
+
+#: compta/templates/compta/consultation_compte.html
+msgid ""
+"Numéro complet (400000) ou racine (40 : tous les comptes commençant par 40). "
+"La liste propose les comptes mouvementés sur la période."
+msgstr ""
+"Numéro complet (400000) ou racine (40 : tous les comptes commençant par 40). "
+"La liste propose les comptes mouvementés sur la période."
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Comptes mouvementés sur la période"
+msgstr "Comptes mouvementés sur la période"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Report à nouveau (sans objet : recherche)"
+msgstr "Report à nouveau (sans objet : recherche)"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Solde au"
+msgstr "Solde au"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "débiteur"
+msgstr "débiteur"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "créditeur"
+msgstr "créditeur"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "soldé"
+msgstr "soldé"
+
+#: compta/templates/compta/consultation_compte.html
+msgid "Aucune écriture sur la période."
+msgstr "Aucune écriture sur la période."
+
+#: compta/templates/compta/consultation_compte.html
+msgid ""
+"Solde positif : débiteur ; négatif : créditeur. Report à nouveau : comptes de"
+" bilan, toutes les écritures antérieures ; comptes de résultat (classes 6 et "
+"7), depuis le 1er janvier. Écritures générées par l'application, à valider "
+"par votre comptable."
+msgstr ""
+"Solde positif : débiteur ; négatif : créditeur. Report à nouveau : comptes de"
+" bilan, toutes les écritures antérieures ; comptes de résultat (classes 6 et "
+"7), depuis le 1er janvier. Écritures générées par l'application, à valider "
+"par votre comptable."
+
+#: compta/templates/compta/consultation_compte.html
+#, python-format
+msgid "%(n)s compte"
+msgid_plural "%(n)s comptes"
+msgstr[0] "%(n)s compte"
+msgstr[1] "%(n)s comptes"
+
+#: compta/templates/compta/consultation_compte_pdf.html
+msgid "plan"
+msgstr "plan"
+
+#: compta/templates/compta/tableau_de_bord.html
+msgid ""
+"Grand livre d'un compte (ex. 400000 Clients) : report, solde progressif, "
+"contreparties"
+msgstr ""
+"Grand livre d'un compte (ex. 400000 Clients) : report, solde progressif, "
+"contreparties"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Répartition des masses"
 

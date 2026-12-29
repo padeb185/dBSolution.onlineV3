@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Consultation d'un compte" %}{% endblock %}
+{% block content %}
+<div class="p-6">
+{% trans "Consultation d'un compte" as titre %}
+{% include "compta/immo/_nav.html" with indicatif=True %}
+
+<form method="get" class="bg-white shadow rounded p-4 mb-4">
+    <div class="flex flex-wrap items-end gap-3">
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Compte" %}{% if plan %} ({{ plan.code }}){% endif %}</label>
+            <input type="text" name="compte" value="{{ compte }}" list="liste-comptes" class="border rounded px-3 py-2 w-44 font-mono" placeholder="ex. 400000" autofocus>
+            <datalist id="liste-comptes">{% for num, lib in comptes %}<option value="{{ num }}">{{ num }} – {{ lib }}</option>{% endfor %}</datalist></div>
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Du" %}</label>
+            <input type="date" name="du" value="{{ du|date:'Y-m-d' }}" class="border rounded px-3 py-2"></div>
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Au" %}</label>
+            <input type="date" name="au" value="{{ au|date:'Y-m-d' }}" class="border rounded px-3 py-2"></div>
+        <div><label class="block text-sm font-semibold mb-1">{% trans "Rechercher (libellé, pièce)" %}</label>
+            <input type="text" name="q" value="{{ q }}" class="border rounded px-3 py-2 w-56" placeholder="{% trans 'ex. nom du client' %}"></div>
+        <button class="bg-blue-700 hover:bg-blue-500 text-white px-4 py-2 rounded font-semibold">{% trans "Afficher" %}</button>
+        {% if consultation %}
+        <a href="?{{ query }}&export=pdf" target="_blank" class="bg-red-700 hover:bg-red-500 text-white px-4 py-2 rounded font-semibold">📄 {% trans "PDF" %}</a>
+        <a href="?{{ query }}&export=csv" class="bg-green-700 hover:bg-green-500 text-white px-4 py-2 rounded font-semibold">{% trans "Exporter (CSV)" %}</a>
+        {% endif %}
+    </div>
+    <p class="text-xs text-gray-500 mt-2">{% trans "Numéro complet (400000) ou racine (40 : tous les comptes commençant par 40). La liste propose les comptes mouvementés sur la période." %}</p>
+</form>
+
+{% if not compte %}
+<div class="bg-white shadow rounded p-4 mb-4">
+    <h2 class="text-lg font-semibold mb-3">{% trans "Comptes mouvementés sur la période" %}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-sm">
+    {% for num, lib in comptes %}
+        <a href="?compte={{ num }}&du={{ du|date:'Y-m-d' }}&au={{ au|date:'Y-m-d' }}" class="flex gap-2 px-3 py-2 rounded bg-gray-50 hover:bg-blue-50"><span class="font-mono text-blue-700">{{ num }}</span><span class="text-gray-700">{{ lib }}</span></a>
+    {% empty %}<p class="text-gray-500">{% trans "Aucune écriture." %}</p>{% endfor %}
+    </div>
+</div>
+{% elif consultation %}
+{% with c=consultation %}
+<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
+    <div class="bg-white shadow rounded p-3 border-l-4 border-blue-700"><p class="text-xs text-gray-500">{% trans "Compte" %}</p><p class="font-mono font-bold text-lg">{{ c.compte }}{% if c.racine %}…{% endif %}</p><p class="text-sm">{% if c.racine %}{% blocktrans count n=c.comptes|length %}{{ n }} compte{% plural %}{{ n }} comptes{% endblocktrans %}{% else %}{{ c.intitule }}{% endif %}</p></div>
+    <div class="bg-white shadow rounded p-3"><p class="text-xs text-gray-500">{% if q %}{% trans "Report à nouveau (sans objet : recherche)" %}{% else %}{% trans "Report à nouveau" %}{% endif %}</p><p class="font-bold text-lg tabular-nums">{{ c.report|floatformat:"2g" }} €</p></div>
+    <div class="bg-white shadow rounded p-3"><p class="text-xs text-gray-500">{% trans "Total débit" %}</p><p class="font-bold text-lg tabular-nums">{{ c.total_debit|floatformat:"2g" }} €</p></div>
+    <div class="bg-white shadow rounded p-3"><p class="text-xs text-gray-500">{% trans "Total crédit" %}</p><p class="font-bold text-lg tabular-nums">{{ c.total_credit|floatformat:"2g" }} €</p></div>
+    <div class="bg-white shadow rounded p-3 border-l-4 {% if c.solde_final >= 0 %}border-green-600{% else %}border-red-600{% endif %}"><p class="text-xs text-gray-500">{% trans "Solde au" %} {{ c.au|date:"d/m/Y" }}</p><p class="font-bold text-lg tabular-nums">{% if c.solde_final >= 0 %}{{ c.solde_final|floatformat:"2g" }}{% else %}{{ c.solde_final|stringformat:"s"|cut:"-"|floatformat:"2g" }}{% endif %} €</p><p class="text-xs">{% if c.solde_final > 0 %}{% trans "débiteur" %}{% elif c.solde_final < 0 %}{% trans "créditeur" %}{% else %}{% trans "soldé" %}{% endif %}</p></div>
+</div>
+
+<div class="bg-white shadow rounded overflow-x-auto mb-4">
+<table class="min-w-full table-auto border-collapse text-sm">
+    <thead><tr class="bg-gray-100">
+        <th class="border px-3 py-2 text-left">{% trans "Date" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "Journal" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "Pièce" %}</th>
+        {% if c.racine %}<th class="border px-3 py-2 text-left">{% trans "Compte" %}</th>{% endif %}
+        <th class="border px-3 py-2 text-left">{% trans "Libellé" %}</th>
+        <th class="border px-3 py-2 text-left">{% trans "Contrepartie" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Débit" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Crédit" %}</th>
+        <th class="border px-3 py-2 text-right">{% trans "Solde" %}</th>
+    </tr></thead>
+    <tbody>
+        <tr class="bg-blue-50 font-semibold">
+            <td class="border px-3 py-2">{{ c.du|date:"d/m/Y" }}</td><td class="border px-3 py-2" colspan="{% if c.racine %}5{% else %}4{% endif %}">{% trans "Report à nouveau" %}</td>
+            <td class="border px-3 py-2"></td><td class="border px-3 py-2"></td>
+            <td class="border px-3 py-2 text-right tabular-nums">{{ c.report|floatformat:"2g" }}</td>
+        </tr>
+    {% for l in c.lignes %}
+        <tr class="hover:bg-gray-50">
+            <td class="border px-3 py-1 whitespace-nowrap">{{ l.date|date:"d/m/Y" }}</td>
+            <td class="border px-3 py-1">{{ l.journal }}</td>
+            <td class="border px-3 py-1 font-mono whitespace-nowrap">{{ l.piece }}</td>
+            {% if c.racine %}<td class="border px-3 py-1 font-mono"><a class="text-blue-700 hover:underline" href="?compte={{ l.compte }}&du={{ c.du|date:'Y-m-d' }}&au={{ c.au|date:'Y-m-d' }}">{{ l.compte }}</a></td>{% endif %}
+            <td class="border px-3 py-1">{{ l.libelle }}<span class="block text-xs text-gray-400">{{ l.source_libelle }}</span></td>
+            <td class="border px-3 py-1 text-xs">{% for num, lib in l.contreparties %}<a class="font-mono text-blue-700 hover:underline" title="{{ lib }}" href="?compte={{ num }}&du={{ c.du|date:'Y-m-d' }}&au={{ c.au|date:'Y-m-d' }}">{{ num }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td class="border px-3 py-1 text-right tabular-nums">{% if l.debit %}{{ l.debit|floatformat:"2g" }}{% endif %}</td>
+            <td class="border px-3 py-1 text-right tabular-nums">{% if l.credit %}{{ l.credit|floatformat:"2g" }}{% endif %}</td>
+            <td class="border px-3 py-1 text-right tabular-nums {% if l.solde < 0 %}text-red-700{% endif %}">{{ l.solde|floatformat:"2g" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="9" class="border text-center py-4 text-gray-500">{% trans "Aucune écriture sur la période." %}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr class="bg-gray-100 font-bold">
+        <td class="border px-3 py-2" colspan="{% if c.racine %}6{% else %}5{% endif %}">{% trans "Total de la période" %}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ c.total_debit|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ c.total_credit|floatformat:"2g" }}</td>
+        <td class="border px-3 py-2 text-right tabular-nums">{{ c.solde_final|floatformat:"2g" }}</td>
+    </tr></tfoot>
+</table>
+</div>
+{% endwith %}
+<p class="text-xs text-gray-500">{% trans "Solde positif : débiteur ; négatif : créditeur. Report à nouveau : comptes de bilan, toutes les écritures antérieures ; comptes de résultat (classes 6 et 7), depuis le 1er janvier. Écritures générées par l'application, à valider par votre comptable." %}</p>
+{% endif %}
+<br>
+</div>
+{% endblock %}
