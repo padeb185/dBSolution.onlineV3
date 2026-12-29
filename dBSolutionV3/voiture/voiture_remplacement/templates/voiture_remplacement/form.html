@@ -67,8 +67,8 @@
         </div>
 
         <div class="flex gap-3">
-            <button type="submit" class="vv-btn vv-btn-bleu vv-btn-lg flex-1">{% trans "Enregistrer" %}</button>
-            <a href="{% if contrat %}{% url 'voiture_remplacement:detail' contrat.pk %}{% else %}{% url 'voiture_remplacement:liste' %}{% endif %}" class="vv-btn vv-btn-clair vv-btn-lg flex-1">{% trans "Annuler" %}</a>
+            <button type="submit" class="bg-blue-700 text-white hover:bg-blue-400 px-5 py-4 rounded font-semibold text-center flex-1">{% trans "Enregistrer" %}</button>
+            <a href="{% if contrat %}{% url 'voiture_remplacement:detail' contrat.pk %}{% else %}{% url 'voiture_remplacement:liste' %}{% endif %}" class="bg-gray-300 text-black hover:bg-gray-400 px-5 py-4 rounded font-semibold text-center flex-1">{% trans "Annuler" %}</a>
         </div>
     </form>
 </div>

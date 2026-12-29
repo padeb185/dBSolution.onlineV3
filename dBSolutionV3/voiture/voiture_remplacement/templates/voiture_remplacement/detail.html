@@ -13,12 +13,12 @@
             </div>
         </div>
         <div class="flex flex-wrap gap-2">
-            <a href="{% url 'voiture_remplacement:pdf' c.pk %}" target="_blank" class="vv-btn vv-btn-pdf">📄 {% trans "Contrat PDF" %}</a>
+            <a href="{% url 'voiture_remplacement:pdf' c.pk %}" target="_blank" class="bg-red-700 text-white hover:bg-red-500 px-5 py-4 rounded font-semibold text-center">📄 {% trans "Contrat PDF" %}</a>
             {% if c.statut == 'EN_COURS' %}
-            <a href="{% url 'voiture_remplacement:retour' c.pk %}" class="vv-btn vv-btn-valider">{% trans "Retour du véhicule" %}</a>
-            <a href="{% url 'voiture_remplacement:modifier' c.pk %}" class="vv-btn vv-btn-bleu">{% trans "Modifier" %}</a>
+            <a href="{% url 'voiture_remplacement:retour' c.pk %}" class="bg-green-700 text-white hover:bg-green-500 px-5 py-4 rounded font-semibold text-center">{% trans "Retour du véhicule" %}</a>
+            <a href="{% url 'voiture_remplacement:modifier' c.pk %}" class="bg-blue-700 text-white hover:bg-blue-400 px-5 py-4 rounded font-semibold text-center">{% trans "Modifier" %}</a>
             {% elif c.statut == 'CLOTURE' %}
-            <a href="{% url 'voiture_remplacement:retour' c.pk %}" class="vv-btn vv-btn-bleu">{% trans "Corriger le retour" %}</a>
+            <a href="{% url 'voiture_remplacement:retour' c.pk %}" class="bg-blue-700 text-white hover:bg-blue-400 px-5 py-4 rounded font-semibold text-center">{% trans "Corriger le retour" %}</a>
             {% endif %}
         </div>
     </div>
@@ -85,11 +85,11 @@
     {% if c.remarques %}<div class="vv-carte mt-4"><h2 class="vv-titre">{% trans "Remarques" %}</h2><p class="whitespace-pre-line">{{ c.remarques }}</p></div>{% endif %}
 
     <div class="flex flex-wrap gap-3 mt-6">
-        <a href="{% url 'voiture_remplacement:liste' %}" class="vv-btn vv-btn-clair flex-1">{% trans "Retour à la liste" %}</a>
+        <a href="{% url 'voiture_remplacement:liste' %}" class="bg-gray-300 text-black hover:bg-gray-400 px-5 py-4 rounded font-semibold text-center flex-1">{% trans "Retour à la liste" %}</a>
         {% if c.statut == 'EN_COURS' %}
-        <form method="post" action="{% url 'voiture_remplacement:annuler' c.pk %}" onsubmit="return confirm('{% trans "Annuler ce contrat ?" as t %}{{ t|escapejs }}');" class="flex-1">{% csrf_token %}<button class="vv-btn vv-btn-clair w-full">{% trans "Annuler le contrat" %}</button></form>
+        <form method="post" action="{% url 'voiture_remplacement:annuler' c.pk %}" onsubmit="return confirm('{% trans "Annuler ce contrat ?" as t %}{{ t|escapejs }}');" class="flex-1">{% csrf_token %}<button class="bg-gray-300 text-black hover:bg-gray-400 px-5 py-4 rounded font-semibold text-center w-full">{% trans "Annuler le contrat" %}</button></form>
         {% endif %}
-        {% if request.user.role == "direction" or request.user.is_superuser %}<a href="{% url 'voiture_remplacement:supprimer' c.pk %}" class="vv-btn vv-btn-rouge flex-1">{% trans "Supprimer" %}</a>{% endif %}
+        {% if request.user.role == "direction" or request.user.is_superuser %}<a href="{% url 'voiture_remplacement:supprimer' c.pk %}" class="bg-red-700 text-white hover:bg-red-500 px-5 py-4 rounded font-semibold text-center flex-1">{% trans "Supprimer" %}</a>{% endif %}
     </div>
 </div>
 {% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Véhicule de remplacement" %}{% endblock %}
+{% block content %}
+{% include "voiture_vente/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:60rem">
+    <div class="flex items-center gap-4 mb-4">
+        {% include "voiture_remplacement/_icone.html" with classe="w-[56px] h-[56px]" %}
+        <h1 class="text-2xl font-bold">{% if contrat %}{% trans "Modifier le contrat" %} {{ contrat.numero }}{% else %}{% trans "Prêter un véhicule de remplacement" %}{% endif %}</h1>
+    </div>
+    {% if form.non_field_errors %}<div class="vv-alerte vv-alerte-erreur">{{ form.non_field_errors|striptags }}</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="vv-carte mb-4">
+            <h2 class="vv-titre">{% trans "Véhicule et client" %}</h2>
+            {% include "voiture_vente/_champ.html" with field=form.vehicule %}
+            <div class="mt-3 mb-2">
+                <span class="vv-label">{{ form.type_client.label }}</span>
+                <div class="flex flex-wrap gap-4">{% for r in form.type_client %}<label class="inline-flex items-center gap-2">{{ r.tag }} {{ r.choice_label }}</label>{% endfor %}</div>
+            </div>
+            <div id="bloc-particulier">{% include "voiture_vente/_champ.html" with field=form.client_particulier %}</div>
+            <div id="bloc-societe">{% include "voiture_vente/_champ.html" with field=form.societe_cliente %}</div>
+            <div id="bloc-nouveau" class="grid grid-cols-1 md:grid-cols-2 gap-3 border-l-4 border-green-500 pl-3">
+                {% include "voiture_vente/_champ.html" with field=form.nouveau_prenom %}
+                {% include "voiture_vente/_champ.html" with field=form.nouveau_nom %}
+                {% include "voiture_vente/_champ.html" with field=form.nouveau_telephone %}
+                {% include "voiture_vente/_champ.html" with field=form.nouveau_email %}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                {% include "voiture_vente/_champ.html" with field=form.conducteur %}
+                {% include "voiture_vente/_champ.html" with field=form.numero_permis %}
+                {% include "voiture_vente/_champ.html" with field=form.vehicule_client %}
+                {% include "voiture_vente/_champ.html" with field=form.motif %}
+            </div>
+        </div>
+
+        <div class="vv-carte mb-4">
+            <h2 class="vv-titre">{% trans "Durée et état au départ" %}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {% include "voiture_vente/_champ.html" with field=form.date_depart %}
+                {% include "voiture_vente/_champ.html" with field=form.date_retour_prevue %}
+                {% include "voiture_vente/_champ.html" with field=form.km_depart unite="km" %}
+                {% include "voiture_vente/_champ.html" with field=form.carburant_depart %}
+            </div>
+            {% include "voiture_vente/_champ.html" with field=form.etat_depart %}
+        </div>
+
+        <div class="vv-carte mb-4">
+            <h2 class="vv-titre">{% trans "Prix et caution" %}</h2>
+            {% include "voiture_vente/_champ.html" with field=form.tarification %}
+            <div id="bloc-forfait">{% include "voiture_vente/_champ.html" with field=form.prix_forfait_tvac unite="€" %}</div>
+            <div id="bloc-km" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {% include "voiture_vente/_champ.html" with field=form.prix_km_tvac unite="€/km" %}
+                {% include "voiture_vente/_champ.html" with field=form.km_inclus unite="km" %}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+                {% include "voiture_vente/_champ.html" with field=form.caution_montant unite="€" %}
+                {% include "voiture_vente/_champ.html" with field=form.caution_mode %}
+                {% include "voiture_vente/_champ.html" with field=form.caution_date %}
+            </div>
+        </div>
+
+        <div class="vv-carte mb-4">
+            <h2 class="vv-titre">{% trans "Contrat" %}</h2>
+            {% include "voiture_vente/_champ.html" with field=form.conditions %}
+            {% include "voiture_vente/_champ.html" with field=form.remarques %}
+        </div>
+
+        <div class="flex gap-3">
+            <button type="submit" class="vv-btn vv-btn-bleu vv-btn-lg flex-1">{% trans "Enregistrer" %}</button>
+            <a href="{% if contrat %}{% url 'voiture_remplacement:detail' contrat.pk %}{% else %}{% url 'voiture_remplacement:liste' %}{% endif %}" class="vv-btn vv-btn-clair vv-btn-lg flex-1">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+{{ km_vehicules|json_script:"km-vehicules" }}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const affiche = (id, oui) => { const b = document.getElementById(id); if (b) b.style.display = oui ? "" : "none"; };
+    function majClient() {
+        const t = (document.querySelector("input[name='type_client']:checked") || {}).value;
+        affiche("bloc-particulier", t === "particulier"); affiche("bloc-societe", t === "societe"); affiche("bloc-nouveau", t === "nouveau");
+    }
+    function majPrix() {
+        const t = document.getElementById("id_tarification").value;
+        affiche("bloc-forfait", t === "FORFAIT"); affiche("bloc-km", t === "KILOMETRE");
+    }
+    document.querySelectorAll("input[name='type_client']").forEach(r => r.addEventListener("change", majClient));
+    document.getElementById("id_tarification").addEventListener("change", majPrix);
+    majClient(); majPrix();
+    // Kilométrage de départ : compteur actuel du véhicule choisi (si le champ est vide)
+    const KM = JSON.parse(document.getElementById("km-vehicules").textContent);
+    const v = document.getElementById("id_vehicule"), km = document.getElementById("id_km_depart");
+    v.addEventListener("change", function () { if (KM[v.value] !== undefined && (!km.value || km.dataset.auto)) { km.value = KM[v.value]; km.dataset.auto = "1"; } });
+    km.addEventListener("input", () => delete km.dataset.auto);
+    if (v.value && !km.value) v.dispatchEvent(new Event("change"));
+});
+</script>
+{% endblock %}

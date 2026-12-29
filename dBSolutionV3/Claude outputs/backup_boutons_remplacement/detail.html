@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Contrat" %} {{ c.numero }}{% endblock %}
+{% block content %}
+{% include "voiture_vente/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:68rem">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div class="flex items-center gap-4">
+            {% include "voiture_remplacement/_icone.html" with classe="w-[56px] h-[56px]" %}
+            <div>
+                <h1 class="text-2xl font-bold">{% trans "Véhicule de remplacement" %} – {{ c.numero }}</h1>
+                <p><span class="vv-badge {% if c.statut == 'EN_COURS' %}{% if c.en_retard %}bg-red-100 text-red-800{% else %}bg-blue-100 text-blue-800{% endif %}{% elif c.statut == 'CLOTURE' %}bg-green-100 text-green-800{% else %}bg-gray-100 text-gray-600{% endif %}">{% if c.en_retard %}{% trans "En retard" %}{% else %}{{ c.get_statut_display }}{% endif %}</span></p>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'voiture_remplacement:pdf' c.pk %}" target="_blank" class="vv-btn vv-btn-pdf">📄 {% trans "Contrat PDF" %}</a>
+            {% if c.statut == 'EN_COURS' %}
+            <a href="{% url 'voiture_remplacement:retour' c.pk %}" class="vv-btn vv-btn-valider">{% trans "Retour du véhicule" %}</a>
+            <a href="{% url 'voiture_remplacement:modifier' c.pk %}" class="vv-btn vv-btn-bleu">{% trans "Modifier" %}</a>
+            {% elif c.statut == 'CLOTURE' %}
+            <a href="{% url 'voiture_remplacement:retour' c.pk %}" class="vv-btn vv-btn-bleu">{% trans "Corriger le retour" %}</a>
+            {% endif %}
+        </div>
+    </div>
+    {% include "voiture_exemplaire/finances/_messages.html" %}
+
+    <dl class="vv-kpi mb-4">
+        <div><dt>{% trans "Durée" %}</dt><dd>{% blocktrans count n=c.duree_jours %}{{ n }} jour{% plural %}{{ n }} jours{% endblocktrans %}</dd></div>
+        <div><dt>{% trans "Kilomètres parcourus" %}</dt><dd>{% if c.km_parcourus is not None %}{{ c.km_parcourus }} km{% else %}—{% endif %}</dd></div>
+        <div><dt>{% trans "Prix" %}</dt><dd class="text-base">{{ c.tarif_affichage }}</dd></div>
+        <div><dt>{% trans "Total TVAC" %}</dt><dd>{{ c.total_tvac|floatformat:"2g" }} €</dd></div>
+        <div><dt>{% trans "Caution" %}</dt><dd>{% if c.a_caution %}{{ c.caution_montant|floatformat:"2g" }} €{% else %}—{% endif %}</dd></div>
+    </dl>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="vv-carte">
+            <h2 class="vv-titre">{% trans "Véhicule et client" %}</h2>
+            <div class="mb-2">{% include "maintenance/partials/plaque.html" with exemplaire=c.vehicule taille="petite" %} {{ c.vehicule.voiture_marque }} {{ c.vehicule.voiture_modele }}</div>
+            <p><strong>{% trans "Client" %} :</strong> {{ c.client_nom }}{% if c.client_particulier.numero_telephone %} – {{ c.client_particulier.numero_telephone }}{% endif %}{% if c.client_particulier.email %} – {{ c.client_particulier.email }}{% endif %}</p>
+            {% if c.conducteur %}<p><strong>{% trans "Conducteur" %} :</strong> {{ c.conducteur }}</p>{% endif %}
+            {% if c.numero_permis %}<p><strong>{% trans "Numéro de permis de conduire" %} :</strong> {{ c.numero_permis }}</p>{% endif %}
+            {% if c.vehicule_client %}<p><strong>{% trans "Véhicule du client (en réparation)" %} :</strong> {{ c.vehicule_client }}</p>{% endif %}
+            {% if c.motif %}<p><strong>{% trans "Motif" %} :</strong> {{ c.motif }}</p>{% endif %}
+        </div>
+        <div class="vv-carte">
+            <h2 class="vv-titre">{% trans "Caution" %}</h2>
+            {% if c.a_caution %}
+            <p><strong>{% trans "Montant" %} :</strong> {{ c.caution_montant|floatformat:"2g" }} € – {{ c.get_caution_mode_display }}</p>
+            <p><strong>{% trans "Caution reçue le" %} :</strong> {{ c.caution_date|date:"d/m/Y"|default:"—" }}</p>
+            {% if c.statut == 'CLOTURE' %}
+            <p><strong>{% trans "Montant retenu sur la caution (€)" %} :</strong> {{ c.caution_retenue|floatformat:"2g" }} €</p>
+            <p><strong>{% trans "À rendre au client" %} :</strong> {{ c.caution_a_rendre|floatformat:"2g" }} €{% if c.caution_restituee_le %} – {% trans "restituée le" %} {{ c.caution_restituee_le|date:"d/m/Y" }}{% endif %}</p>
+            {% endif %}
+            {% else %}<p class="text-gray-500">{% trans "Pas de caution." %}</p>{% endif %}
+        </div>
+    </div>
+
+    <div class="vv-carte mt-4 overflow-x-auto">
+        <h2 class="vv-titre">{% trans "État du véhicule" %}</h2>
+        <table class="vv-table">
+            <thead><tr><th></th><th>{% trans "Départ" %}</th><th>{% trans "Retour" %}</th></tr></thead>
+            <tbody>
+                <tr><td><strong>{% trans "Date" %}</strong></td><td>{{ c.date_depart|date:"d/m/Y H:i" }}</td><td>{% if c.date_retour %}{{ c.date_retour|date:"d/m/Y H:i" }}{% elif c.date_retour_prevue %}<span class="{% if c.en_retard %}vv-neg{% endif %}">{% trans "prévu" %} {{ c.date_retour_prevue|date:"d/m/Y H:i" }}</span>{% else %}—{% endif %}</td></tr>
+                <tr><td><strong>{% trans "Kilométrage" %}</strong></td><td>{{ c.km_depart }} km</td><td>{% if c.km_retour is not None %}{{ c.km_retour }} km{% else %}—{% endif %}</td></tr>
+                <tr><td><strong>{% trans "Carburant / batterie" %}</strong></td><td>{{ c.get_carburant_depart_display }}</td><td>{{ c.get_carburant_retour_display|default:"—" }}</td></tr>
+                <tr><td><strong>{% trans "État" %}</strong></td><td class="whitespace-pre-line">{{ c.etat_depart|default:"—" }}</td><td class="whitespace-pre-line">{{ c.etat_retour|default:"—" }}</td></tr>
+                {% if c.dommages %}<tr><td><strong>{% trans "Dommages" %}</strong></td><td></td><td class="whitespace-pre-line vv-neg">{{ c.dommages }}{% if c.frais_dommages_tvac %} – {{ c.frais_dommages_tvac|floatformat:"2g" }} € TVAC{% endif %}</td></tr>{% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="vv-carte mt-4">
+        <h2 class="vv-titre">{% trans "Montants" %}</h2>
+        <table class="vv-table">
+            <tbody>
+                <tr><td>{% trans "Prix" %} – {{ c.tarif_affichage }}{% if c.tarification == 'KILOMETRE' %} – {{ c.km_factures }} km {% trans "facturés" %}{% endif %}</td><td class="num">{{ c.prix_tvac|floatformat:"2g" }} €</td></tr>
+                {% if c.frais_dommages_tvac %}<tr><td>{% trans "Frais de dommages TVAC (€)" %}</td><td class="num">{{ c.frais_dommages_tvac|floatformat:"2g" }} €</td></tr>{% endif %}
+                <tr><td>{% trans "Total HTVA" %}</td><td class="num">{{ c.total_htva|floatformat:"2g" }} €</td></tr>
+                <tr><td>{% trans "TVA" %} ({{ c.taux_tva|floatformat:"-2" }} %)</td><td class="num">{{ c.total_tva|floatformat:"2g" }} €</td></tr>
+                <tr class="vv-ligne-total"><td>{% trans "Total TVAC" %}</td><td class="num">{{ c.total_tvac|floatformat:"2g" }} €</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    {% if c.remarques %}<div class="vv-carte mt-4"><h2 class="vv-titre">{% trans "Remarques" %}</h2><p class="whitespace-pre-line">{{ c.remarques }}</p></div>{% endif %}
+
+    <div class="flex flex-wrap gap-3 mt-6">
+        <a href="{% url 'voiture_remplacement:liste' %}" class="vv-btn vv-btn-clair flex-1">{% trans "Retour à la liste" %}</a>
+        {% if c.statut == 'EN_COURS' %}
+        <form method="post" action="{% url 'voiture_remplacement:annuler' c.pk %}" onsubmit="return confirm('{% trans "Annuler ce contrat ?" as t %}{{ t|escapejs }}');" class="flex-1">{% csrf_token %}<button class="vv-btn vv-btn-clair w-full">{% trans "Annuler le contrat" %}</button></form>
+        {% endif %}
+        {% if request.user.role == "direction" or request.user.is_superuser %}<a href="{% url 'voiture_remplacement:supprimer' c.pk %}" class="vv-btn vv-btn-rouge flex-1">{% trans "Supprimer" %}</a>{% endif %}
+    </div>
+</div>
+{% endblock %}

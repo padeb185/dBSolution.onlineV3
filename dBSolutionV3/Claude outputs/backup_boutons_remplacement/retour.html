@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Retour du véhicule" %} – {{ c.numero }}{% endblock %}
+{% block content %}
+{% include "voiture_vente/_styles.html" %}
+<div class="mx-auto py-6 px-3" style="max-width:56rem">
+    <div class="flex items-center gap-4 mb-4">
+        {% include "voiture_remplacement/_icone.html" with classe="w-[56px] h-[56px]" %}
+        <div>
+            <h1 class="text-2xl font-bold">{% trans "Retour du véhicule" %} – {{ c.numero }}</h1>
+            <p class="text-gray-600">{{ c.vehicule }} – {{ c.client_nom }} – {% trans "départ" %} {{ c.date_depart|date:"d/m/Y H:i" }}, {{ c.km_depart }} km, {{ c.get_carburant_depart_display }}</p>
+        </div>
+    </div>
+    {% if form.non_field_errors %}<div class="vv-alerte vv-alerte-erreur">{{ form.non_field_errors|striptags }}</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="vv-carte mb-4">
+            <h2 class="vv-titre">{% trans "État au retour" %}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {% include "voiture_vente/_champ.html" with field=form.date_retour %}
+                {% include "voiture_vente/_champ.html" with field=form.km_retour unite="km" %}
+                {% include "voiture_vente/_champ.html" with field=form.carburant_retour %}
+            </div>
+            {% if c.etat_depart %}<p class="vv-aide mt-2"><strong>{% trans "État au départ" %} :</strong> {{ c.etat_depart }}</p>{% endif %}
+            {% include "voiture_vente/_champ.html" with field=form.etat_retour %}
+            {% include "voiture_vente/_champ.html" with field=form.dommages %}
+            {% include "voiture_vente/_champ.html" with field=form.frais_dommages_tvac unite="€" %}
+        </div>
+        {% if form.caution_retenue %}
+        <div class="vv-carte mb-4">
+            <h2 class="vv-titre">{% trans "Caution" %} : {{ c.caution_montant|floatformat:"2g" }} €</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {% include "voiture_vente/_champ.html" with field=form.caution_retenue unite="€" %}
+                {% include "voiture_vente/_champ.html" with field=form.caution_restituee_le %}
+            </div>
+        </div>
+        {% endif %}
+        {% include "voiture_vente/_champ.html" with field=form.remarques %}
+        <div class="flex gap-3 mt-4">
+            <button type="submit" class="vv-btn vv-btn-valider vv-btn-lg flex-1">{% trans "Enregistrer le retour" %}</button>
+            <a href="{% url 'voiture_remplacement:detail' c.pk %}" class="vv-btn vv-btn-clair vv-btn-lg flex-1">{% trans "Annuler" %}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
