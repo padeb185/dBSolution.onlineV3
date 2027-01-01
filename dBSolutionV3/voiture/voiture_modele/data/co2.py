@@ -147,6 +147,9 @@ SOURCES.update(SOURCES_VCA)
 # Fiches de l'ADAC (fichier généré) : ne remplissent que les variantes sans autre source.
 from voiture.voiture_modele.data.co2_adac import CO2_ADAC  # noqa: E402
 
+# Fichiers officiels de l'ADEME (fichier généré) : idem, derrière l'ADAC.
+from voiture.voiture_modele.data.co2_ademe import CO2_ADEME  # noqa: E402
+
 ANNEE_WLTP = 2018
 ANNEE_MINI = 1987      # variantes arrêtées avant cette année : non traitées
 
@@ -157,7 +160,7 @@ def _cle(texte):
 
 def _index():
     index = {}
-    for table in (CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
+    for table in (CO2_ADEME, CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
         for marque, lignes in table.items():
             for modele, generation, phase, variante, co2, norme, _source in lignes:
                 index[(_cle(marque), _cle(modele), _cle(generation), _cle(phase), _cle(variante))] = (int(co2), norme)
