@@ -1,5 +1,6 @@
 """
-Taux de CO2 (g/km) des variantes du référentiel, depuis 2000.
+Taux de CO2 (g/km) des variantes du référentiel, vendues depuis 1987 (ANNEE_MINI).
+Aucune valeur officielle n'existe avant 1996 environ : ces variantes restent vides.
 
     from voiture.voiture_modele.data.co2 import co2_variante
     co2_variante("Audi", ligne)  ->  (118, "WLTP")  ou  None
@@ -143,7 +144,11 @@ from voiture.voiture_modele.data.co2_vca import CO2_VCA, SOURCES_VCA  # noqa: E4
 
 SOURCES.update(SOURCES_VCA)
 
+# Fiches de l'ADAC (fichier généré) : ne remplissent que les variantes sans autre source.
+from voiture.voiture_modele.data.co2_adac import CO2_ADAC  # noqa: E402
+
 ANNEE_WLTP = 2018
+ANNEE_MINI = 1987      # variantes arrêtées avant cette année : non traitées
 
 
 def _cle(texte):
@@ -152,7 +157,7 @@ def _cle(texte):
 
 def _index():
     index = {}
-    for table in (CO2_VCA, CO2):          # CO2 en dernier : les valeurs saisies priment
+    for table in (CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
         for marque, lignes in table.items():
             for modele, generation, phase, variante, co2, norme, _source in lignes:
                 index[(_cle(marque), _cle(modele), _cle(generation), _cle(phase), _cle(variante))] = (int(co2), norme)
@@ -168,12 +173,12 @@ def est_electrique(d):
 
 
 def co2_variante(marque, d):
-    """(co2 g/km, norme) d'une ligne du référentiel (format MODELES) ; None si inconnu ou avant 2000."""
+    """(co2 g/km, norme) d'une ligne du référentiel (format MODELES) ; None si inconnu ou arrêtée avant ANNEE_MINI."""
     global _INDEX
     if not d.get("variante"):
         return None
     fin = d.get("annee_fin")
-    if fin and fin < 2000:
+    if fin and fin < ANNEE_MINI:
         return None
     if _INDEX is None:
         _INDEX = _index()
@@ -189,13 +194,13 @@ def co2_variante(marque, d):
 
 
 def couverture(modeles):
-    """Bilan de couverture : {"total", "remplies", "par_marque": {marque: (remplies, total)}} depuis 2000."""
+    """Bilan de couverture : {"total", "remplies", "par_marque": {marque: (remplies, total)}} depuis ANNEE_MINI."""
     total = remplies = 0
     par_marque = {}
     for marque, lignes in modeles.items():
         t = r = 0
         for d in lignes:
-            if not d.get("variante") or (d.get("annee_fin") or 9999) < 2000:
+            if not d.get("variante") or (d.get("annee_fin") or 9999) < ANNEE_MINI:
                 continue
             t += 1
             r += 1 if co2_variante(marque, d) else 0

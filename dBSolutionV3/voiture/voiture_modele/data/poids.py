@@ -6940,6 +6940,13 @@ SOURCES = {
     "opel_00_l695": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, Kapitan P2 2.6 90 PS 1959-1963, boite manuelle, Leergewicht (EU) : 1340 kg, 1340 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/kapitaen/p2/346431/"),
     "toyota_01_l695": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, Starlet 1.0 3 portes 45 PS (ecart de puissance accepte) 1979-1980, boite manuelle, Leergewicht (EU) : 735 kg, 735 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/starlet/p6/267978/"),
     "mercedes_benz_02_l695": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, E 240 Classic 170 PS 1997-1999, boite manuelle, Leergewicht (EU) : 1500 kg, 1500 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/e-klasse/210/253381/"),
+    # --- Lot 696 (1er janv. 2027) : Ford Probe et Explorer vendus en Allemagne, ADAC, sites officiels et musees
+    "ford_usa_00_l696": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, Probe GT 147 PS, version europeenne 1990-1993, boite manuelle, Leergewicht (EU) : 1338 kg, 1338 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/probe/i/255502/"),
+    "ford_usa_01_l696": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, Probe 2.5 V6 24V 165 PS (ecart de puissance accepte), version europeenne 1993-1994, boite manuelle, Leergewicht (EU) : 1280 kg, 1280 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/probe/ii/255500/"),
+    "ford_usa_02_l696": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, Explorer 4.0 Automatik 205 PS (ecart de puissance accepte), version europeenne 5 portes 1996-1998, boite automatique (seule listee), Leergewicht (EU) : 2043 kg, 2043 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer/ii/984673/"),
+    # --- Lot 697 (1er janv. 2027) : Ford Explorer I, Mercedes 500 E, ADAC, sites officiels et musees
+    "ford_usa_00_l697": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, Explorer 4.0 Automatik 165 PS (ecart de puissance accepte), version europeenne 5 portes 1994-1995, boite automatique (seule listee), Leergewicht (EU) : 1899 kg, 1899 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer/i/348779/"),
+    "mercedes_benz_01_l697": ("Catalogues tiers concordants, lus le 01/01/2027 : ADAC Herstellerangabe, 500 E Kat. Automatik 326 PS 1990-1992, boite automatique (seule listee), Leergewicht (EU) : 1700 kg, 1700 kg ; bases mixtes acceptees par l utilisateur le 25/12/2026", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/124/1generation-facelift/284486/"),
 }
 
 POIDS = {
@@ -11312,6 +11319,7 @@ POIDS = {
         ("Classe G", "W460", "1", "240 GD 72", 1900, "mercedes_benz_06_l694"),
         ("Classe G", "W460", "1", "280 GE 150", 1945, "mercedes_benz_07_l694"),
         ("Classe E", "W210", "1", "E 240 170", 1500, "mercedes_benz_02_l695"),
+        ("Classe E", "W124", "2", "500 E 326", 1700, "mercedes_benz_01_l697"),
     ],
     "Mercedes-AMG": [
         ("A 35", "W177", "1", "A 35 306", 1580, "amg_ch_w177"),
@@ -17287,6 +17295,10 @@ POIDS = {
         ("Excursion", "Excursion", "1", "Diesel 6.0 V8 330", 3265, "ford_usa_01_l531"),
         ("Escort", "NA", "2", "2.0 111", 1119, "ford_usa_02_l531"),
         ("Escape", "ZA / ZB", "1", "2.0 132", 1357, "ford_usa_03_l531"),
+        ("Probe", "Probe", "1", "GT 2.2 Turbo 147", 1338, "ford_usa_00_l696"),
+        ("Probe", "Probe", "2", "GT 2.5 V6 166", 1280, "ford_usa_01_l696"),
+        ("Explorer", "UN46", "1", "4.0 V6 208", 2043, "ford_usa_02_l696"),
+        ("Explorer", "UN46", "1", "4.0 V6 162", 1899, "ford_usa_00_l697"),
     ],
     "Toyota USA": [
         ("Tacoma", "Tacoma IV", "1", "2.4 Turbo 231", 1880, "toyota_na_tacoma_2025"),
