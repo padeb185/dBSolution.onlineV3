@@ -1,0 +1,49 @@
+{% extends "core/pdf/base.html" %}
+{% load i18n format_numbers %}
+{% block contenu %}
+<h1>{% trans "Contrat de location d'un véhicule" %}</h1>
+<div class="sous-titre">{% trans "Référence" %} : {{ reference }}{% if location.trackday %} – {{ location.trackday }}{% endif %}</div>
+<div class="deux">
+    <div><h2>{% trans "Loueur" %}</h2>
+        <strong>{{ societe.nom }}</strong>{% if societe.adresse %}<br>{{ societe.adresse.rue }} {{ societe.adresse.numero }}<br>{{ societe.adresse.code_postal }} {{ societe.adresse.ville }}{% endif %}
+        {% if societe.numero_tva %}<br>{% trans "TVA" %} : {{ societe.numero_tva|format_tva }}{% endif %}</div>
+    <div><h2>{% trans "Locataire" %}</h2>{% include "voiture_location/pdf_locataire.html" %}</div>
+</div>
+<h2>{% trans "Conducteurs" %}</h2>
+<table class="t bloc">
+    <thead><tr><th>{% trans "Nom" %}</th><th>{% trans "Date de naissance" %}</th><th>{% trans "Numéro de permis de conduire" %}</th></tr></thead>
+    <tbody>{% for c in conducteurs %}<tr><td>{{ c.nom|default:"&nbsp;" }}</td><td>{{ c.naissance|date:"d/m/Y" }}</td><td>{{ c.permis|default:"" }}</td></tr>{% endfor %}</tbody>
+</table>
+<h2>{% trans "Véhicule loué" %}</h2>
+<table class="t bloc">
+    <tr><th style="width:20%">{% trans "Marque / modèle" %}</th><td style="width:30%">{{ ex.voiture_marque }} {{ ex.voiture_modele.nom_modele }} {{ ex.voiture_modele.nom_variante|default:"" }}</td>
+        <th style="width:20%">{% trans "Immatriculation" %}</th><td>{{ ex.immatriculation|default:"—" }}</td></tr>
+    <tr><th>{% trans "Numéro de châssis (VIN)" %}</th><td>{{ ex.numero_vin|default:"—" }}</td><th>{% trans "Couleur" %}</th><td>{{ ex.couleur|default:"—" }}</td></tr>
+</table>
+<h2>{% trans "Période et utilisation" %}</h2>
+<table class="t bloc">
+    <tr><th style="width:20%">{% trans "Départ" %}</th><td style="width:30%">{{ location.date_debut|date:"d/m/Y" }}{% if location.heure_debut %} {{ location.heure_debut|time:"H:i" }}{% endif %}</td>
+        <th style="width:20%">{% trans "Retour" %}</th><td>{{ location.date_fin|default:location.date_debut|date:"d/m/Y" }}{% if location.heure_fin %} {{ location.heure_fin|time:"H:i" }}{% endif %}</td></tr>
+    <tr><th>{{ location.get_type_location_display }}</th><td>{{ location.lieu|default:"—" }}</td>
+        <th>{% trans "Kilométrage prévu" %}</th><td>{{ location.distance_affichage|default:"—" }}</td></tr>
+    <tr><th>{% trans "Kilomètre supplémentaire" %}</th><td>{% if location.prix_km_supplementaire %}{{ location.prix_km_supplementaire|floatformat:"2g" }} € {% trans "TVAC" %}{% else %}—{% endif %}</td>
+        <th>{% trans "Carburant" %}</th><td>{% if location.carburant_inclus %}{% trans "Carburant inclus" %}{% else %}{% trans "à charge du locataire" %}{% endif %}</td></tr>
+</table>
+<h2>{% trans "Prix" %}</h2>
+<table class="t bloc">
+    <thead><tr><th>{% trans "Description" %}</th><th class="r" style="width:22%">{% trans "Prix TVAC" %}</th></tr></thead>
+    <tbody>{% for libelle, m in postes %}<tr><td>{{ libelle }}</td><td class="r">{{ m|floatformat:"2g" }} €</td></tr>{% endfor %}
+    <tr class="total"><td>{% trans "Total TVAC" %} ({% trans "dont TVA" %} {{ location.taux_tva|floatformat:"-2" }} % : {{ location.montant_tva|floatformat:"2g" }} €)</td><td class="r">{{ location.prix_tvac|floatformat:"2g" }} €</td></tr>
+    {% if location.acompte and location.montant_acompte %}<tr><td>{% trans "Acompte versé" %}{% if location.date_acompte %} – {{ location.date_acompte|date:"d/m/Y" }}{% endif %}</td><td class="r">− {{ location.montant_acompte|floatformat:"2g" }} €</td></tr>{% endif %}
+    <tr><td>{% trans "Caution" %}{% if location.a_caution %} – {{ location.get_caution_mode_display }} – {{ location.caution_statut_display }}{% endif %}</td><td class="r">{% if location.a_caution %}{{ location.caution_montant|floatformat:"2g" }} €{% else %}{% trans "Pas de caution" %}{% endif %}</td></tr></tbody>
+</table>
+<h2>{% trans "Conditions du contrat" %}</h2>
+<div class="mention petit">{% for c in clauses %}<p>{{ forloop.counter }}. {{ c }}</p>{% endfor %}
+{% if conditions_generales %}<p>{% trans "Les conditions générales de location jointes en dernière page font partie du présent contrat." %}</p>{% endif %}</div>
+{% if location.remarques %}<h2>{% trans "Remarques" %}</h2><p>{{ location.remarques|linebreaksbr }}</p>{% endif %}
+<div class="signatures">
+    <div><strong>{% trans "Le loueur" %}</strong> – {{ societe.nom }}<br><span class="gris">{% trans "Date et signature" %}</span></div>
+    <div><strong>{% trans "Le locataire" %}</strong> – {{ location.nom_locataire }}<br><span class="gris">{% trans "« Lu et approuvé », date et signature" %}</span></div>
+</div>
+{% endblock %}
+{% block fin %}{% include "facture/_conditions_generales_pdf.html" %}{% endblock %}

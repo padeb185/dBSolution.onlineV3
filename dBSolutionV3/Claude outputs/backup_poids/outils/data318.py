@@ -1,0 +1,16 @@
+LOT="Lot 318 (31 déc. 2026) : documents constructeurs Hyundai, Peugeot, Dacia, SEAT"
+_f=" ; bases mixtes acceptees par l utilisateur le 25/12/2026"
+_n=" ; conducteur non precise dans le document (probablement non compris, donc environ 75 kg sous la masse en ordre de marche UE)"
+S=[
+("hyundai_de_tucson_nx4_diesel_2020_l318","Hyundai Motor Deutschland, Technische Daten Tucson Diesel, Stand Dezember 2020, lu le 31/12/2026 ; Leergewicht DIN/EG, valeur EG retenue (conducteur compris, 75 kg de plus que DIN), mini de la plage : 1.6 CRDi 115 PS manuelle 1552 ; 1.6 CRDi 48V 136 PS DCT traction 1606 (4WD 1665)"+_f,"https://www.hyundai.news/newsroom/dam/de/Pressemappen/Tucson/2020__NX4_/Technische_Daten_Hyundai_Tucson_Diesel.pdf"),
+("hyundai_de_tucson_nx4_essence_2020_l318","Hyundai Motor Deutschland, Technische Daten Tucson Benziner, Stand Dezember 2020, lu le 31/12/2026 ; Leergewicht DIN/EG, valeur EG retenue (conducteur compris), mini de la plage : 1.6 T-GDI 48V 110 kW (150 PS) manuelle 1538 ; 1.6 T-GDI 48V 132 kW (180 PS) DCT 1633, version a 4 roues motrices"+_f,"https://www.hyundai.news/newsroom/dam/de/Pressemappen/Tucson/2020__NX4_/Technische_Daten_Hyundai_Tucson_Benziner.pdf"),
+("peugeot_tarif_508_business_19d_l318","Peugeot, Nouvelle 508 berline Business, tarif 19D V1.0 (copie hebergee par forum-peugeot.com), lu le 31/12/2026 ; ligne Masse a vide (et non masse en ordre de marche) : PureTech 180 EAT8 1420 ; BlueHDi 130 BVM6 1415 ; BlueHDi 160 EAT8 1530 ; BlueHDi 180 EAT8 1535 (gamme Business, reprise pour la GT)"+_n+_f,"https://www.forum-peugeot.com/wp-content/uploads/2019/11/prix508business19d.pdf"),
+("dacia_logan_presse_2022_l318","Dacia, Logan Caracteristiques techniques, 15/06/2022, lu le 31/12/2026 ; Masse a vide en ordre de marche mini (niveau E1) : SCe 65 1032 ; TCe 90 1066 ; ECO-G 100 1121"+_n+_f,"https://media.dacia.com/wp-content/uploads/2022/07/1e29cb521c0467b4cc6bd0468d4ba07b-keeexed.pdf"),
+("dacia_be_duster_2019_l318","Dacia Belgique, brochure Duster, janvier 2019, lu le 31/12/2026 ; Masse a vide en ordre de marche (MVODM) mini : SCe 115 1179 ; Blue dCi 115 1320"+_n+_f,"https://cdn.group.renault.com/dac/be/dacia-new-cars/documents/vn/fr/14767_BE-FR_B_Dacia_Duster_HJD_BD.pdf.asset.pdf/1544100443995.pdf"),
+("seat_fr_leon_2025_l318","SEAT France, tarifs Leon MY26.1.2 au 1er octobre 2025, lu le 31/12/2026 ; Poids a vide avec chauffeur, 5 portes : 2.0 TDI 115 BVM6 1421 ; 2.0 TDI 150 DSG7 1455"+_f,"https://www.seat.fr/content/dam/countries/fr/seat-website/car-shopping-tools/brochure-download/brochures/leon/2024/fiche-tarifaire-seat-leon.pdf"),
+]
+_d,_e,_p,_l,_u,_s=[x[0] for x in S]
+V={"Hyundai":[("Tucson","NX4","1","1.6 CRDi 115",1552,_d),("Tucson","NX4","1","1.6 CRDi 48V 136",1606,_d),("Tucson","NX4","1","1.6 T-GDi 48V 150",1538,_e),("Tucson","NX4","1","1.6 T-GDi 48V 4x4 180",1633,_e)],
+"Peugeot":[("508","R8","1","1.6 PureTech 180 EAT8",1420,_p),("508","R8","1","1.5 BlueHDi 130",1415,_p),("508","R8","1","2.0 BlueHDi 160",1530,_p),("508","R8","1","GT 2.0 BlueHDi 180",1535,_p)],
+"Dacia":[("Logan","LJI","1","SCe 65",1032,_l),("Logan","LJI","1","TCe 90",1066,_l),("Logan","LJI","1","TCe 100 ECO-G 100",1121,_l),("Duster","HJD","1","SCe 115",1179,_u),("Duster","HJD","1","Blue dCi 115",1320,_u)],
+"SEAT":[("Leon","KL","2","2.0 TDI 115",1421,_s),("Leon","KL","2","2.0 TDI 150",1455,_s)]}

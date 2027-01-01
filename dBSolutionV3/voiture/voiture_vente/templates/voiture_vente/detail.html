@@ -37,8 +37,13 @@
                         class="vv-btn vv-btn-valider">{% trans "Émettre la facture" %}</button>
             </form>
         {% endif %}
+        <a href="{% url 'voiture_vente:pdf' vente.pk 'bon-commande' %}" target="_blank" class="vv-btn vv-btn-pdf">PDF {% trans "bon de commande" %}</a>
+        <a href="{% url 'voiture_vente:pdf' vente.pk 'check-list' %}" target="_blank" class="vv-btn vv-btn-pdf">PDF {% trans "état du véhicule" %}</a>
         <a href="{% url 'voiture_vente:pdf' vente.pk 'facture' %}" target="_blank" class="vv-btn vv-btn-pdf">PDF {% trans "facture" %}{% if vente.est_brouillon %} ({% trans "brouillon" %}){% endif %}</a>
         <a href="{% url 'voiture_vente:pdf' vente.pk 'cession' %}" target="_blank" class="vv-btn vv-btn-pdf">PDF {% trans "certificat de cession" %}</a>
+        {% if vente.numero and vente.est_payee %}
+            <a href="{% url 'voiture_vente:pdf' vente.pk 'recu' %}" target="_blank" class="vv-btn vv-btn-pdf">PDF {% trans "reçu de paiement" %}</a>
+        {% endif %}
         {% if vente.est_annulee %}
             <a href="{% url 'voiture_vente:pdf' vente.pk 'note-credit' %}" target="_blank" class="vv-btn vv-btn-rouge">PDF {% trans "note de crédit" %}</a>
         {% endif %}

@@ -117577,6 +117577,870 @@ msgstr "Serraggio"
 msgid "Aucun couple de serrage saisi pour ce moteur."
 msgstr "Nessuna coppia di serraggio inserita per questo motore."
 
+#: compta/etats_pdf.py
+msgid "Journal de caisse"
+msgstr "Libro cassa"
+
+#: compta/etats_pdf.py
+msgid "Journal de banque"
+msgstr "Libro banca"
+
+#: compta/etats_pdf.py
+msgid "sources sélectionnées uniquement"
+msgstr "solo fonti selezionate"
+
+#: compta/etats_pdf.py
+msgid "Creances_clients"
+msgstr "Crediti_clienti"
+
+#: compta/etats_pdf.py
+msgid "Journal_de_caisse"
+msgstr "Libro_cassa"
+
+#: compta/etats_pdf.py
+msgid "Journal_de_banque"
+msgstr "Libro_banca"
+
+#: compta/etats_pdf.py
+msgid "Balance"
+msgstr "Bilancio_di_verifica"
+
+#: compta/etats_pdf.py
+msgid "Journal_general"
+msgstr "Libro_giornale"
+
+#: compta/etats_pdf.py
+#, python-format
+msgid "Situation au %(jour)s"
+msgstr "Situazione al %(jour)s"
+
+#: compta/etats_pdf.py
+msgid "Responsable de la caisse"
+msgstr "Responsabile di cassa"
+
+#: compta/etats_pdf.py
+msgid "Contrôlé par"
+msgstr "Controllato da"
+
+#: compta/etats_pdf.py
+msgid "Retard (jours)"
+msgstr "Ritardo (giorni)"
+
+#: core/templates/core/pdf/recu.html
+msgid "Remboursé à"
+msgstr "Rimborsato a"
+
+#: core/templates/core/pdf/recu.html
+msgid "Reçu de"
+msgstr "Ricevuto da"
+
+#: facture/etats_pdf.py
+msgid "Liste des factures"
+msgstr "Elenco fatture"
+
+#: facture/etats_pdf.py
+msgid "Reçu de remboursement"
+msgstr "Ricevuta di rimborso"
+
+#: facture/etats_pdf.py
+msgid ""
+"Factures et notes émises ; les notes de crédit sont déduites. Brouillons et "
+"factures internes exclus."
+msgstr ""
+"Fatture e note emesse; le note di credito sono dedotte. Bozze e fatture "
+"interne escluse."
+
+#: facture/etats_pdf.py
+msgid "Factures_a_payer"
+msgstr "Fatture_da_pagare"
+
+#: facture/etats_pdf.py
+msgid "Caisse_et_banque"
+msgstr "Cassa_e_banca"
+
+#: facture/etats_pdf.py
+msgid "Recu"
+msgstr "Ricevuta"
+
+#: facture/etats_pdf.py
+msgid "Aucune facture sur la période."
+msgstr "Nessuna fattura nel periodo."
+
+#: facture/etats_pdf.py
+msgid "Total déjà payé"
+msgstr "Totale già pagato"
+
+#: facture/etats_pdf.py
+msgid "Ancienneté (jours)"
+msgstr "Anzianità (giorni)"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Contrat de location d'un véhicule"
+msgstr "Contratto di noleggio di un veicolo"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Loueur"
+msgstr "Locatore"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Locataire"
+msgstr "Locatario"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Période et utilisation"
+msgstr "Periodo e utilizzo"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Kilométrage prévu"
+msgstr "Chilometraggio previsto"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Kilomètre supplémentaire"
+msgstr "Chilometro supplementare"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "à charge du locataire"
+msgstr "a carico del locatario"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid ""
+"Les conditions générales de location jointes en dernière page font partie du"
+" présent contrat."
+msgstr ""
+"Le condizioni generali di noleggio allegate all'ultima pagina fanno parte "
+"del presente contratto."
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Le loueur"
+msgstr "Il locatore"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Le locataire"
+msgstr "Il locatario"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "État des lieux du véhicule – départ et retour"
+msgstr "Verbale di stato del veicolo – partenza e rientro"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Contrôle du véhicule"
+msgstr "Controllo del veicolo"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Défaut constaté au départ"
+msgstr "Difetto rilevato alla partenza"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Défaut constaté au retour"
+msgstr "Difetto rilevato al rientro"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Remis"
+msgstr "Consegnato"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Le véhicule est loué pour la période et l'utilisation indiquées ; il est "
+"restitué à la date et à l'heure prévues, dans l'état constaté au départ "
+"(voir l'état des lieux)."
+msgstr ""
+"Il veicolo è noleggiato per il periodo e l'utilizzo indicati; è restituito "
+"alla data e all'ora previste, nello stato rilevato alla partenza (vedi "
+"verbale di stato)."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Seuls les conducteurs mentionnés au contrat, titulaires d'un permis de "
+"conduire valable, peuvent conduire le véhicule. Il ne peut être ni sous-loué"
+" ni prêté."
+msgstr ""
+"Solo i conducenti indicati nel contratto, titolari di una patente valida, "
+"possono guidare il veicolo. Non può essere subnoleggiato né prestato."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Les amendes, péages et infractions pendant la période de location sont à "
+"charge du locataire."
+msgstr ""
+"Multe, pedaggi e infrazioni durante il periodo di noleggio sono a carico del"
+" locatario."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Tout accident, dommage, perte ou vol est signalé immédiatement au loueur."
+msgstr ""
+"Ogni incidente, danno, perdita o furto è segnalato immediatamente al "
+"locatore."
+
+#: voiture/voiture_location/views_documents.py
+msgid "Pare-brise et vitres"
+msgstr "Parabrezza e vetri"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Côté gauche (aile, portes, bas de caisse)"
+msgstr "Lato sinistro (parafango, porte, sottoporta)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Côté droit (aile, portes, bas de caisse)"
+msgstr "Lato destro (parafango, porte, sottoporta)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Coffre et pare-chocs arrière"
+msgstr "Bagagliaio e paraurti posteriore"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Rétroviseurs"
+msgstr "Specchietti"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Feux et clignotants"
+msgstr "Luci e frecce"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Sièges et habitacle"
+msgstr "Sedili e abitacolo"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Témoins du tableau de bord"
+msgstr "Spie del cruscotto"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Documents de bord et clés"
+msgstr "Documenti di bordo e chiavi"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Triangle, gilet, trousse de secours"
+msgstr "Triangolo, gilet, cassetta di pronto soccorso"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Contrat_de_location"
+msgstr "Contratto_di_noleggio"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Etat_des_lieux"
+msgstr "Verbale_di_stato"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"La caution est restituée après le contrôle du véhicule au retour et le "
+"paiement des sommes dues ; les dommages constatés et les montants impayés "
+"peuvent en être retenus."
+msgstr ""
+"La cauzione è restituita dopo il controllo del veicolo al rientro e il "
+"pagamento delle somme dovute; i danni rilevati e gli importi non pagati "
+"possono esservi trattenuti."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Les kilomètres parcourus au-delà du kilométrage prévu sont facturés au tarif"
+" indiqué."
+msgstr ""
+"I chilometri percorsi oltre il chilometraggio previsto sono fatturati alla "
+"tariffa indicata."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Le véhicule est restitué avec le même niveau de carburant qu'au départ ; le "
+"carburant manquant est facturé."
+msgstr ""
+"Il veicolo è restituito con lo stesso livello di carburante della partenza; "
+"il carburante mancante è fatturato."
+
+#: voiture/voiture_location/views_documents.py
+msgid "Freins (plaquettes, disques)"
+msgstr "Freni (pastiglie, dischi)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Harnais et ceintures"
+msgstr "Imbracature e cinture"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Anneau de remorquage"
+msgstr "Gancio di traino"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Niveaux et fuites"
+msgstr "Livelli e perdite"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Decompte_de_caution"
+msgstr "Rendiconto_cauzione"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Recu_de_caution"
+msgstr "Ricevuta_cauzione"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Décompte et restitution de la caution"
+msgstr "Rendiconto e restituzione della cauzione"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Reçu de caution"
+msgstr "Ricevuta della cauzione"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"La caution n'est pas un paiement de la location : elle est restituée après "
+"le contrôle du véhicule au retour et le paiement des sommes dues."
+msgstr ""
+"La cauzione non è un pagamento del noleggio: è restituita dopo il controllo "
+"del veicolo al rientro e il pagamento delle somme dovute."
+
+#: voiture/voiture_vente/checklist.py
+msgid "Données d'identification"
+msgstr "Dati di identificazione"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Organes"
+msgstr "Organi meccanici"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Roues et pneumatiques"
+msgstr "Ruote e pneumatici"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitrage - carrosserie"
+msgstr "Vetri - carrozzeria"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Freins - Direction"
+msgstr "Freni - Sterzo"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Liaisons au sol - Essieux"
+msgstr "Sospensioni - Assi"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Structure - Carrosserie"
+msgstr "Struttura - Carrozzeria"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Pollution"
+msgstr "Inquinamento"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Plaquette du constructeur"
+msgstr "Targhetta del costruttore"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frappe à froid sur le châssis"
+msgstr "Punzonatura sul telaio"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Compteur kilométrique"
+msgstr "Contachilometri"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Carnet d'entretien"
+msgstr "Libretto di manutenzione"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Carburateur, système d'injection et pompe"
+msgstr "Carburatore, sistema di iniezione e pompa"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Courroies d'entraînement d'accessoires"
+msgstr "Cinghie degli accessori"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des pneus"
+msgstr "Stato degli pneumatici"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Cric"
+msgstr "Cric"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Kit de réparation des pneus"
+msgstr "Kit di riparazione pneumatici"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux antibrouillard avant"
+msgstr "Fendinebbia anteriori"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux additionnels"
+msgstr "Luci supplementari"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de position"
+msgstr "Luci di posizione"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux indicateurs de direction"
+msgstr "Indicatori di direzione"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de détresse"
+msgstr "Luci di emergenza"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux arrière et feux stop"
+msgstr "Luci posteriori e di arresto"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feu de plaque arrière"
+msgstr "Luce della targa posteriore"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de brouillard arrière"
+msgstr "Retronebbia"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Catadioptres arrière"
+msgstr "Catadiottri posteriori"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Avertisseur sonore"
+msgstr "Avvisatore acustico"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Tableau de bord : éclairage et témoins"
+msgstr "Cruscotto: illuminazione e spie"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Lave-glace avant"
+msgstr "Lavavetro anteriore"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Lave-glace arrière"
+msgstr "Lavavetro posteriore"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rétroviseurs extérieurs"
+msgstr "Specchietti esterni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ceintures"
+msgstr "Cinture"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Volant de direction"
+msgstr "Volante"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Trousse de secours"
+msgstr "Cassetta di pronto soccorso"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Installation audio"
+msgstr "Impianto audio"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Installation navigation"
+msgstr "Sistema di navigazione"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitres électriques"
+msgstr "Alzacristalli elettrici"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Support roue de secours"
+msgstr "Supporto ruota di scorta"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Dispositif d'attelage"
+msgstr "Dispositivo di traino"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Triangle de secours"
+msgstr "Triangolo di emergenza"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Système d'alarme"
+msgstr "Sistema di allarme"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Connexion Bluetooth"
+msgstr "Connessione Bluetooth"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitrage portes"
+msgstr "Vetri delle porte"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Capot du coffre"
+msgstr "Cofano bagagliaio"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ailes"
+msgstr "Parafanghi"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Boucliers"
+msgstr "Scudi paraurti"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Caisse - Cabine (véhicule utilitaire)"
+msgstr "Cassone - Cabina (veicolo commerciale)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frein de service"
+msgstr "Freno di servizio"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frein de stationnement"
+msgstr "Freno di stazionamento"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Réservoir de liquide de freins"
+msgstr "Serbatoio liquido freni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Assistance de freinage (servo)"
+msgstr "Assistenza alla frenata (servo)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Assistance de direction (servo)"
+msgstr "Assistenza allo sterzo (servo)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des canalisations"
+msgstr "Stato delle tubazioni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Réservoir de direction assistée"
+msgstr "Serbatoio servosterzo"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Plaquettes de freins"
+msgstr "Pastiglie dei freni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Disques de freins"
+msgstr "Dischi dei freni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Étriers de frein"
+msgstr "Pinze dei freni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Correcteur - Répartiteur de freinage"
+msgstr "Correttore - Ripartitore di frenata"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Câble du frein de stationnement"
+msgstr "Cavo del freno di stazionamento"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Crémaillère - boîtier de direction"
+msgstr "Cremagliera - scatola dello sterzo"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Biellette - timonerie de direction"
+msgstr "Biella - tiranteria dello sterzo"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rotules - articulations de direction"
+msgstr "Snodi - articolazioni dello sterzo"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Systèmes antiblocage (ABS)"
+msgstr "Sistemi antibloccaggio (ABS)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Programme de stabilisation électronique (ESP)"
+msgstr "Programma elettronico di stabilità (ESP)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Système Start/stop"
+msgstr "Sistema Start/stop"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ressorts"
+msgstr "Molle"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Sphères"
+msgstr "Sfere"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des amortisseurs"
+msgstr "Stato degli ammortizzatori"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Fusées de roue"
+msgstr "Fuselli"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Moyeux de roue"
+msgstr "Mozzi ruota"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Tirants de suspension"
+msgstr "Tiranti delle sospensioni"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Silentblocs"
+msgstr "Silent block"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rotules"
+msgstr "Snodi sferici"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Barre(s) stabilisatrice(s)"
+msgstr "Barra/e stabilizzatrice/i"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Silentblocs de traverses"
+msgstr "Silent block delle traverse"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Longeron - traverse"
+msgstr "Longherone - traversa"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Berceaux"
+msgstr "Telaietti"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Passages de roue"
+msgstr "Passaruota"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Coque"
+msgstr "Scocca"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Soubassement"
+msgstr "Sottoscocca"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Test émissions à l'échappement"
+msgstr "Test delle emissioni allo scarico"
+
+#: voiture/voiture_vente/documents.py
+msgid "Bon_de_commande"
+msgstr "Ordine_di_acquisto"
+
+#: voiture/voiture_vente/documents.py
+msgid "Etat_du_vehicule"
+msgstr "Stato_del_veicolo"
+
+#: voiture/voiture_vente/documents.py
+msgid "Ventes_de_vehicules"
+msgstr "Vendite_di_veicoli"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "ANNULÉE"
+msgstr "ANNULLATA"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Bon de commande – contrat de vente d'un véhicule d'occasion"
+msgstr "Ordine di acquisto – contratto di vendita di un veicolo usato"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Véhicule vendu"
+msgstr "Veicolo venduto"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Type / variante"
+msgstr "Tipo / variante"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Motorisation"
+msgstr "Motorizzazione"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Options et accessoires"
+msgstr "Optional e accessori"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Caractéristiques spécifiques essentielles demandées par l'acheteur"
+msgstr "Caratteristiche specifiche essenziali richieste dall'acquirente"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Véhicule repris (le cas échéant)"
+msgstr "Veicolo in permuta (se del caso)"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Exigences du vendeur"
+msgstr "Requisiti del venditore"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Prix de reprise"
+msgstr "Prezzo di permuta"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Prix total du véhicule, TVA et taxes comprises"
+msgstr "Prezzo totale del veicolo, IVA e tasse incluse"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Déduction : prix de reprise"
+msgstr "Deduzione: prezzo di permuta"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Solde à payer"
+msgstr "Saldo da pagare"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "au plus tard à la livraison, par"
+msgstr "al più tardi alla consegna, tramite"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Livraison, documents et garantie"
+msgstr "Consegna, documenti e garanzia"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Date limite de livraison"
+msgstr "Data limite di consegna"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Lieu de livraison"
+msgstr "Luogo di consegna"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Documents remis à la livraison"
+msgstr "Documenti consegnati alla consegna"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Garantie légale de conformité"
+msgstr "Garanzia legale di conformità"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "2 ans à compter de la livraison"
+msgstr "2 anni dalla consegna"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"1 an à compter de la livraison (réduction expressément convenue pour un "
+"véhicule d'occasion)"
+msgstr ""
+"1 anno dalla consegna (riduzione espressamente concordata per un veicolo "
+"usato)"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"Contrat conclu dans l'établissement du vendeur : pas de droit de "
+"rétractation."
+msgstr ""
+"Contratto concluso nei locali del venditore: nessun diritto di recesso."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"Contrat conclu à distance ou hors établissement : rétractation possible "
+"pendant 14 jours à compter de la livraison."
+msgstr ""
+"Contratto a distanza o fuori dai locali commerciali: recesso possibile entro"
+" 14 giorni dalla consegna."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"La check-list de l'état du véhicule (arrêté royal du 5 avril 2019) est "
+"jointe au présent contrat et en fait partie."
+msgstr ""
+"La check-list dello stato del veicolo (regio decreto belga del 5 aprile "
+"2019) è allegata al presente contratto e ne fa parte."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Lieu, date, nom et signature"
+msgstr "Luogo, data, nome e firma"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "« Lu et approuvé », lieu, date et signature"
+msgstr "«Letto e approvato», luogo, data e firma"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+#, python-format
+msgid "maximum légal 15 %%, soit %(m)s €"
+msgstr "massimo legale 15 %%, pari a %(m)s €"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Check-list de l'état du véhicule d'occasion"
+msgstr "Check-list dello stato del veicolo usato"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Fiche d'état du véhicule d'occasion"
+msgstr "Scheda di stato del veicolo usato"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"Annexe au contrat de vente – arrêté royal du 5 avril 2019 relatif aux "
+"contrats de vente de véhicules automoteurs"
+msgstr ""
+"Allegato al contratto di vendita – regio decreto belga del 5 aprile 2019 sui"
+" contratti di vendita di autoveicoli"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "bon état"
+msgstr "buono stato"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "traces d'usure"
+msgstr "segni di usura"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "à réparer"
+msgstr "da riparare"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Adaptations et réparations convenues avant la livraison"
+msgstr "Adattamenti e riparazioni concordati prima della consegna"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"L'acheteur ne demande pas d'adaptation avant la livraison pour les points n°"
+msgstr ""
+"L'acquirente non chiede adattamenti prima della consegna per i punti n."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"Le vendeur effectue avant la livraison les adaptations ou réparations "
+"suivantes :"
+msgstr ""
+"Il venditore esegue prima della consegna i seguenti adattamenti o "
+"riparazioni:"
+
+#: compta/views_immo.py
+#, python-format
+msgid ""
+"Trop d'écritures pour un seul PDF (%(n)s) : choisissez un mois, ou l'export "
+"CSV."
+msgstr ""
+"Troppe scritture per un solo PDF (%(n)s): scegliere un mese o l'esportazione"
+" CSV."
+
+#: facture/templates/facture/facture_detail.html
+msgid "Reçu PDF"
+msgstr "Ricevuta PDF"
+
+#: facture/templates/facture/facture_list.html
+msgid "Liste PDF des factures émises"
+msgstr "Elenco PDF delle fatture emesse"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "décompte de caution"
+msgstr "rendiconto della cauzione"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "reçu de caution"
+msgstr "ricevuta della cauzione"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "contrat de location"
+msgstr "contratto di noleggio"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "état des lieux"
+msgstr "verbale di stato"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "bon de commande"
+msgstr "ordine di acquisto"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "état du véhicule"
+msgstr "stato del veicolo"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "reçu de paiement"
+msgstr "ricevuta di pagamento"
+
+#: voiture/voiture_vente/templates/voiture_vente/liste.html
+msgid "liste"
+msgstr "elenco"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Ripartizione dei pesi"
 

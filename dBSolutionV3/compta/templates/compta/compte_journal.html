@@ -21,6 +21,7 @@
         </select>
         <a href="?annee={{ annee }}{% if mois %}&mois={{ mois }}{% endif %}&export=csv"
            class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-500 font-semibold">{% trans "Exporter (CSV)" %}</a>
+        <a href="?annee={{ annee }}{% if mois %}&mois={{ mois }}{% endif %}&export=pdf" target="_blank" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500 font-semibold">PDF</a>
         {% if plan_code == "SKR03" %}
         <a href="?annee={{ annee }}{% if mois %}&mois={{ mois }}{% endif %}&export=datev"
            class="bg-gray-700 text-white px-4 py-2 rounded hover:bg-gray-500 font-semibold"

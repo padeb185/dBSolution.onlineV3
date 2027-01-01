@@ -456,6 +456,10 @@ def creances_clients(request):
     creances = calcul(societe)
     locations = a_facturer(societe)
     total_locations = sum((l["montant_htva"] for l in locations), Decimal("0.00"))
+    if request.GET.get("export") == "pdf":
+        from .etats_pdf import creances_pdf
+        return creances_pdf(request, creances, locations, total_locations,
+                            sum((l["montant_tvac"] for l in locations), Decimal("0.00")))
     return render(request, "compta/creances_clients.html", {
         "c": creances,
         "locations": locations,

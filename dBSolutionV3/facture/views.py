@@ -337,7 +337,14 @@ def facture_list_view(request):
         from voiture.voiture_vente.models import VenteVehicule
         ventes = VenteVehicule.objects.filter(societe=request.user.societe).select_related(
             "exemplaire", "exemplaire__voiture_marque", "exemplaire__voiture_modele")
+    if request.GET.get("export") == "pdf":
+        from .etats_pdf import liste_factures_pdf
+        return liste_factures_pdf(request, factures, ventes)
+    aujourdhui = timezone.localdate()
     return render(request, "facture/facture_list.html", {
+        "annee_courante": aujourdhui.year,
+        "annees_pdf": range(aujourdhui.year, aujourdhui.year - 10, -1),
+        "mois_pdf": range(1, 13),
         "factures": factures,
         "ventes": ventes,
         "types_facture": Facture.TypeFacture.choices,
@@ -602,6 +609,20 @@ def facture_pdf_view(request, pk):
     response = HttpResponse(pdf, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="{_("Facture")}_{nom}.pdf"'
     return response
+
+
+@never_cache
+@login_required
+@facture_existante
+def recu_paiement_view(request, pk, paiement_id):
+    """Reçu PDF d'un paiement de la facture (ou d'un remboursement sur note de crédit)."""
+    if not (_peut(request.user, ROLES_FACTURATION) or _vendeur_locations(request.user)):
+        return _refuser(request)
+    facture = _get_facture(request, pk)
+    if not _peut_facture(request.user, facture):
+        return _refuser(request)
+    from .etats_pdf import recu_paiement_pdf
+    return recu_paiement_pdf(request, get_object_or_404(facture.paiements.select_related("facture"), pk=paiement_id))
 
 
 # -----------------------------
@@ -1199,6 +1220,11 @@ def caisse_banque_view(request):
                             l["libelle"], p.get_mode_display(), fmt(l["debit"]), fmt(l["credit"])])
         return response
 
+    if request.GET.get("export") == "pdf":
+        from .etats_pdf import caisse_banque_pdf
+        return caisse_banque_pdf(request, journal, annee, mois if 1 <= mois <= 12 else 0,
+                                 sum((p.montant for p in caisse), zero), sum((p.montant for p in banque), zero))
+
     return render(request, "facture/caisse_banque.html", {
         "annee": annee,
         "mois": mois,
@@ -1359,6 +1385,10 @@ def factures_a_payer_view(request):
         f = par_fournisseur.setdefault(achat.fournisseur_id, {"fournisseur": achat.fournisseur, "nb": 0, "total": z})
         f["nb"] += 1
         f["total"] += montant(achat)
+
+    if request.GET.get("export") == "pdf":
+        from .etats_pdf import a_payer_pdf
+        return a_payer_pdf(request, lignes, tranches, sum((l["a_payer"] for l in lignes), z), aujourdhui)
 
     payees_recentes = []
     for type_, qs in sources.items():

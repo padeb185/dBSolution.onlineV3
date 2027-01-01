@@ -1,0 +1,56 @@
+LOT="Lot 286 (31 déc. 2026) : Smart, Saab, Tesla, Hyundai, Nissan, Toyota, listes completes cars-data.com"
+d=" ; source secondaire ; bases mixtes acceptees par l utilisateur le 25/12/2026"
+R={}
+def a(ma,mo,ge,p,*vs,cle=None): R.setdefault((ma,cle or mo.lower().replace(" ","-")),[]).extend((mo,ge,p,v,w) for v,w in vs)
+W="Volkswagen";A="Audi"
+Z="BMW"
+a("Smart","Fortwo","450","2",("0.7 50",730),("0.7 61",730),("Brabus 0.7 75",730),("0.8 CDI 41",730))
+a("Smart","Roadster","452","1",("0.7 61",790),("0.7 82",790),("Brabus 0.7 101",832))
+a("Smart","Forfour","454","1",("1.1 75",940),("1.3 95",945),("1.5 109",950),("1.5 CDI 68",1060),("1.5 CDI 95",1060),("Brabus 1.5 Turbo 177",1090))
+a("Smart","Fortwo","451","1",("1.0 61",725),("1.0 71",725),("1.0 Turbo 84",745),("Brabus 1.0 Turbo 102",780),("0.8 CDI 45",745),("0.8 CDI 54",745),("Electric Drive 75",900))
+a("Smart","Fortwo","453","1",("1.0 71",790),("0.9 Turbo 90",815),("Brabus 0.9 Turbo 109",895),("Electric Drive 82",1085))
+a("Smart","Fortwo","453","2",("EQ 82",1095))
+a("Smart","Forfour","453","1",("1.0 71",875),("0.9 Turbo 90",895),("Brabus 0.9 Turbo 109",995),("Electric Drive 82",1200))
+a("Smart","Forfour","453","2",("EQ 82",1200))
+a("Saab","9-3","9-3 I","1",("2.3 150",1360),("2.2 TiD 115",1345),("2.2 TiD 125",1345),("Viggen 2.3 Turbo 230",1395))
+a("Saab","9-3","9-3 II","1",("1.8t 150",1395),("2.0t 175",1395),("2.0 T 210",1425),("Aero 2.8 V6 Turbo 250",1505),("1.9 TiD 120",1465),("1.9 TiD 150",1470),("2.2 TiD 125",1460))
+a("Saab","9-3","9-3 II","2",("1.8t 150",1395),("2.0t 175",1390),("2.0 T 210",1415),("Aero 2.8 V6 Turbo 280",1505),("1.9 TiD 120",1465),("1.9 TiD 150",1470),("1.9 TTiD 180",1480))
+a("Saab","9-5","9-5 I","1",("2.0t 150",1470),("2.3t 170",1485),("2.3t 185",1470),("2.3 T 220",1475),("Aero 2.3 Turbo 230",1495),("Aero 2.3 Turbo 250",1495),("2.2 TiD 120",1515),("3.0 V6t 200",1565),("3.0 TiD 176",1555))
+a("Saab","9-5","9-5 I","2",("2.0t 150",1470),("2.3t 185",1470),("Aero 2.3 Turbo 260",1495),("1.9 TiD 150",1500))
+a("Saab","9-5","9-5 II","1",("1.6 Turbo 180",1595),("2.0 Turbo 220",1625),("Aero 2.8 V6 Turbo 300",1845),("2.0 TiD 160",1625),("2.0 TTiD 190",1735))
+a("Tesla","Model S","Model S","1",("S 60 306",2100),("S 85 367",2100),("S P85 421",2100),("S 85D 422",2155),("S P85D 700",2238),("S 70D 333",2156),("S 90D 422",2155),("S P90D 772",2238))
+a("Tesla","Model S","Model S","2",("S 75D 333",2180),("S P100D 772",2267),("S 90D 422",2220),("S 100D 422",2220),("S Grande Autonomie 422",2220),("S Performance 795",2267))
+a("Tesla","Model S","Model S","3",("S Grande Autonomie 670",2069),("S Plaid 1020",2162))
+a("Tesla","Model X","Model X","1",("X 75D 333",2390),("X 90D 422",2390),("X P90D 772",2440),("X 100D 422",2390),("X P100D 772",2440),("X Grande Autonomie 422",2390),("X Performance 795",2440))
+a("Tesla","Model X","Model X","2",("X Grande Autonomie 670",2352),("X Plaid 1020",2445))
+a("Tesla","Model 3","Model 3","1",("3 Standard Range Plus 325",1584),("3 Propulsion 283",1701),("3 Grande Autonomie 498",1831),("3 Performance 513",1831))
+a("Tesla","Model 3","Model 3","2",("3 Propulsion 283",1736),("3 Grande Autonomie 498",1799))
+a("Tesla","Model Y","Model Y","1",("Y Grande Autonomie 514",1964),("Y Performance 534",1972),("Y Propulsion 299",1884))
+a("Tesla","Model Y","Model Y","2",("Y Propulsion 299",1903),("Y Performance 625",2033))
+a("Hyundai","i20","PB","1",("1.6 CRDi 115",1131),("1.6 CRDi 128",1131))
+a("Hyundai","i20","GB","1",("1.25 75",955),("1.25 84",955))
+a("Hyundai","i30","PD","1",("1.6 CRDi 95",1288),("1.6 CRDi 110",1288),("1.6 CRDi 136",1288))
+a("Hyundai","i40","VF","1",("1.7 CRDi 115",1448))
+a("Hyundai","Sonata","EF","1",("2.0 136",1296),("2.5 V6 170",1311),("2.7 V6 173",1443))
+a("Hyundai","Sonata","NF","1",("2.4 161",1438),("3.3 V6 233",1546),("2.0 CRDi 140",1566))
+a("Hyundai","Trajet","FO","1",("2.0 136",1712),("2.7 V6 173",1752),("2.0 CRDi 113",1781))
+a("Nissan","Qashqai","J10","1",("1.6 115",1272),("2.0 141",1331),("1.5 dCi 106",1382))
+a("Nissan","Qashqai","J10","2",("1.5 dCi 110",1305),("1.6 dCi 130",1380))
+a("Nissan","Qashqai","J11","1",("1.5 dCi 110",1285),("1.6 dCi 130",1340))
+a("Nissan","Qashqai","J12","1",("1.3 DIG-T MHEV 140",1305))
+a("Nissan","Qashqai","J12","2",("1.3 DIG-T MHEV 140",1305))
+a("Nissan","Juke","F15","1",("1.6 94",1095),("1.6 117",1095))
+a("Nissan","Juke","F15","2",("1.6 94",1109),("1.6 117",1109))
+a("Toyota","Land Cruiser","J120","1",("3.0 D-4D 163",1840),("3.0 D-4D 173",1840),("4.0 V6 249",1750))
+a("Toyota","Previa","XR10","1",("2.4 132",1621))
+a("Toyota","Previa","XR30","1",("2.4 VVT-i 156",1500),("2.0 D-4D 116",1645))
+import io
+T=io.open("voiture/voiture_modele/data/poids.py",encoding="utf8").read()
+S=[];V={}
+for (ma,sl),L in R.items():
+    key="carsdata_%s_%s_complet"%(ma.lower().replace("ë","e").replace(" ","-"),sl.replace("-",""))
+    if '"%s"'%key in T: key+="_l286"
+    S.append((key,"cars-data.com, classement complet %s %s, lu le 31/12/2026 ; « Kerb weight » (kg) le plus bas par moteur et annee, puissance pas toujours affichee, attribution par moteur et annee : "%(ma,sl)+" ; ".join("%s %s"%(v,w) for _,_,_,v,w in L)+d,"https://cars-data.com/en/%s/%s/spec/kerb-weight/all"%(ma.lower().replace("ë","e").replace(" ","-"),sl)))
+    V.setdefault(ma,[]).extend(t+(key,) for t in L)
+S=[(k,t,u.replace("/en/mercedes-amg/","/en/mercedes-benz/").replace("/en/ds-automobiles/","/en/citroen/")) for k,t,u in S]
+print({b:len(v) for b,v in V.items()}); print({k[1]:len(L) for k,L in R.items()})

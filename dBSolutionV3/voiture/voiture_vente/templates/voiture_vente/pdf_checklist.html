@@ -1,0 +1,32 @@
+{% extends "core/pdf/base.html" %}
+{% load i18n %}
+{% block styles %}
+    .colonnes { column-count: 2; column-gap: 6mm; }
+    .rubrique { margin-bottom: 7px; } .rubrique th.c, .rubrique td.c { width: 34px; text-align: center; font-size: 7.5px; padding: 2px; }
+    .rubrique td, .rubrique th { padding: 2px 4px; font-size: 8.8px; } .rubrique .n { width: 18px; text-align: right; color: #6b7280; }
+    .rubrique .case { margin: 0; }
+{% endblock %}
+{% block contenu %}
+<h1>{% if belgique %}{% trans "Check-list de l'état du véhicule d'occasion" %}{% else %}{% trans "Fiche d'état du véhicule d'occasion" %}{% endif %}</h1>
+<div class="sous-titre">{% if belgique %}{% trans "Annexe au contrat de vente – arrêté royal du 5 avril 2019 relatif aux contrats de vente de véhicules automoteurs" %} – {% endif %}{% trans "Référence" %} : {{ vente.piece }}</div>
+{% include "voiture_vente/pdf_parties.html" %}
+<p><strong>{{ ex.voiture_marque }} {{ ex.voiture_modele.nom_modele }} {{ ex.voiture_modele.nom_variante|default:"" }}</strong> – {% trans "VIN" %} {{ ex.numero_vin|default:"—" }} – {{ ex.immatriculation|default:"—" }} – {% if vente.kilometrage_vente %}{{ vente.kilometrage_vente|floatformat:"0g" }} km{% else %}………… km{% endif %}</p>
+<div class="colonnes">
+{% for lettre, titre_rubrique, points in rubriques %}
+<table class="t rubrique">
+    <thead><tr><th colspan="2">{{ lettre }}. {{ titre_rubrique }}</th><th class="c">{% trans "bon état" %}</th><th class="c">{% trans "traces d'usure" %}</th><th class="c">{% trans "à réparer" %}</th></tr></thead>
+    <tbody>{% for n, libelle in points %}<tr><td class="n">{{ n }}</td><td>{{ libelle }}</td><td class="c"><span class="case"></span></td><td class="c"><span class="case"></span></td><td class="c"><span class="case"></span></td></tr>{% endfor %}</tbody>
+</table>
+{% endfor %}
+</div>
+<div class="bloc">
+<h2>{% trans "Adaptations et réparations convenues avant la livraison" %}</h2>
+<p><span class="case"></span>{% trans "L'acheteur ne demande pas d'adaptation avant la livraison pour les points n°" %} <span class="ligne" style="min-width:220px"></span></p>
+<p><span class="case"></span>{% trans "Le vendeur effectue avant la livraison les adaptations ou réparations suivantes :" %}</p>
+<table class="t"><tr><td style="height:60px">{{ vente.etat_vehicule|linebreaksbr }}</td></tr></table>
+<div class="signatures">
+    <div><strong>{% trans "Le vendeur" %}</strong><br><span class="gris">{% trans "Lieu, date, nom et signature" %}</span></div>
+    <div><strong>{% trans "L'acheteur" %}</strong><br><span class="gris">{% trans "Lieu, date, nom et signature" %}</span></div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "core/pdf/base.html" %}
+{% load i18n %}
+{# Reçu : montant_recu, remboursement, tiers_nom, tiers_adresse, lignes [(libellé, valeur)], vehicule, note #}
+{% block contenu %}
+<h1>{{ titre }}</h1>
+<div class="deux">
+    <div><h2>{% if remboursement %}{% trans "Remboursé à" %}{% else %}{% trans "Reçu de" %}{% endif %}</h2>
+        <strong>{{ tiers_nom|default:"—" }}</strong>{% if tiers_adresse %}<br>{{ tiers_adresse|linebreaksbr }}{% endif %}</div>
+    <div><h2>{% trans "Véhicule" %}</h2>
+        {% if vehicule %}<strong>{{ vehicule.voiture_marque }} {{ vehicule.voiture_modele.nom_modele }}</strong>{% if vehicule.immatriculation %}<br>{% trans "Immatriculation" %} : {{ vehicule.immatriculation }}{% endif %}{% if vehicule.numero_vin %}<br>{% trans "VIN" %} : {{ vehicule.numero_vin }}{% endif %}{% else %}—{% endif %}</div>
+</div>
+<div class="montant-recu">{{ montant_recu|floatformat:"2g" }} €</div>
+<table class="t">
+    {% for libelle, valeur in lignes %}<tr><th style="width:35%">{{ libelle }}</th><td>{{ valeur }}</td></tr>{% endfor %}
+</table>
+{% if note %}<div class="mention">{{ note }}</div>{% endif %}
+<div class="signatures">
+    <div><strong>{% trans "Pour la société" %}</strong> – {{ societe.nom }}<br><span class="gris">{% trans "Date et signature" %}</span></div>
+    <div><strong>{% trans "Le client" %}</strong> – {{ tiers_nom }}<br><span class="gris">{% trans "Date et signature" %}</span></div>
+</div>
+{% endblock %}

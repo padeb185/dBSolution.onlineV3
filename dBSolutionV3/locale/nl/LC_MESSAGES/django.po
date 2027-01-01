@@ -117734,6 +117734,871 @@ msgstr "Aanhaling"
 msgid "Aucun couple de serrage saisi pour ce moteur."
 msgstr "Geen aanhaalmoment ingevoerd voor deze motor."
 
+#: compta/etats_pdf.py
+msgid "Journal de caisse"
+msgstr "Kasboek"
+
+#: compta/etats_pdf.py
+msgid "Journal de banque"
+msgstr "Bankboek"
+
+#: compta/etats_pdf.py
+msgid "sources sélectionnées uniquement"
+msgstr "alleen geselecteerde bronnen"
+
+#: compta/etats_pdf.py
+msgid "Creances_clients"
+msgstr "Klantenvorderingen"
+
+#: compta/etats_pdf.py
+msgid "Journal_de_caisse"
+msgstr "Kasboek"
+
+#: compta/etats_pdf.py
+msgid "Journal_de_banque"
+msgstr "Bankboek"
+
+#: compta/etats_pdf.py
+msgid "Balance"
+msgstr "Saldibalans"
+
+#: compta/etats_pdf.py
+msgid "Journal_general"
+msgstr "Algemeen_journaal"
+
+#: compta/etats_pdf.py
+#, python-format
+msgid "Situation au %(jour)s"
+msgstr "Toestand op %(jour)s"
+
+#: compta/etats_pdf.py
+msgid "Responsable de la caisse"
+msgstr "Kasverantwoordelijke"
+
+#: compta/etats_pdf.py
+msgid "Contrôlé par"
+msgstr "Gecontroleerd door"
+
+#: compta/etats_pdf.py
+msgid "Retard (jours)"
+msgstr "Achterstand (dagen)"
+
+#: core/templates/core/pdf/recu.html
+msgid "Remboursé à"
+msgstr "Terugbetaald aan"
+
+#: core/templates/core/pdf/recu.html
+msgid "Reçu de"
+msgstr "Ontvangen van"
+
+#: facture/etats_pdf.py
+msgid "Liste des factures"
+msgstr "Factuurlijst"
+
+#: facture/etats_pdf.py
+msgid "Reçu de remboursement"
+msgstr "Ontvangstbewijs van terugbetaling"
+
+#: facture/etats_pdf.py
+msgid ""
+"Factures et notes émises ; les notes de crédit sont déduites. Brouillons et "
+"factures internes exclus."
+msgstr ""
+"Uitgereikte facturen en nota's; creditnota's zijn afgetrokken. Concepten en "
+"interne facturen uitgesloten."
+
+#: facture/etats_pdf.py
+msgid "Factures_a_payer"
+msgstr "Te_betalen_facturen"
+
+#: facture/etats_pdf.py
+msgid "Caisse_et_banque"
+msgstr "Kas_en_bank"
+
+#: facture/etats_pdf.py
+msgid "Recu"
+msgstr "Ontvangstbewijs"
+
+#: facture/etats_pdf.py
+msgid "Aucune facture sur la période."
+msgstr "Geen facturen in deze periode."
+
+#: facture/etats_pdf.py
+msgid "Total déjà payé"
+msgstr "Totaal reeds betaald"
+
+#: facture/etats_pdf.py
+msgid "Ancienneté (jours)"
+msgstr "Ouderdom (dagen)"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Contrat de location d'un véhicule"
+msgstr "Huurovereenkomst voor een voertuig"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Loueur"
+msgstr "Verhuurder"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Locataire"
+msgstr "Huurder"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Période et utilisation"
+msgstr "Periode en gebruik"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Kilométrage prévu"
+msgstr "Voorziene kilometers"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Kilomètre supplémentaire"
+msgstr "Extra kilometer"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "à charge du locataire"
+msgstr "ten laste van de huurder"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid ""
+"Les conditions générales de location jointes en dernière page font partie du"
+" présent contrat."
+msgstr ""
+"De algemene huurvoorwaarden op de laatste pagina maken deel uit van deze "
+"overeenkomst."
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Le loueur"
+msgstr "De verhuurder"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Le locataire"
+msgstr "De huurder"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "État des lieux du véhicule – départ et retour"
+msgstr "Staat van het voertuig – vertrek en terugkeer"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Contrôle du véhicule"
+msgstr "Controle van het voertuig"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Défaut constaté au départ"
+msgstr "Gebrek vastgesteld bij vertrek"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Défaut constaté au retour"
+msgstr "Gebrek vastgesteld bij terugkeer"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Remis"
+msgstr "Overhandigd"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Le véhicule est loué pour la période et l'utilisation indiquées ; il est "
+"restitué à la date et à l'heure prévues, dans l'état constaté au départ "
+"(voir l'état des lieux)."
+msgstr ""
+"Het voertuig wordt verhuurd voor de vermelde periode en het vermelde "
+"gebruik; het wordt op de afgesproken datum en het afgesproken uur "
+"teruggebracht in de staat die bij vertrek is vastgesteld (zie de staat van "
+"het voertuig)."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Seuls les conducteurs mentionnés au contrat, titulaires d'un permis de "
+"conduire valable, peuvent conduire le véhicule. Il ne peut être ni sous-loué"
+" ni prêté."
+msgstr ""
+"Alleen de in de overeenkomst vermelde bestuurders met een geldig rijbewijs "
+"mogen het voertuig besturen. Het mag niet worden onderverhuurd of "
+"uitgeleend."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Les amendes, péages et infractions pendant la période de location sont à "
+"charge du locataire."
+msgstr ""
+"Boetes, tolgelden en overtredingen tijdens de huurperiode zijn ten laste van"
+" de huurder."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Tout accident, dommage, perte ou vol est signalé immédiatement au loueur."
+msgstr ""
+"Elk ongeval, elke schade, elk verlies of elke diefstal wordt onmiddellijk "
+"aan de verhuurder gemeld."
+
+#: voiture/voiture_location/views_documents.py
+msgid "Pare-brise et vitres"
+msgstr "Voorruit en ruiten"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Côté gauche (aile, portes, bas de caisse)"
+msgstr "Linkerkant (spatbord, portieren, dorpel)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Côté droit (aile, portes, bas de caisse)"
+msgstr "Rechterkant (spatbord, portieren, dorpel)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Coffre et pare-chocs arrière"
+msgstr "Koffer en achterbumper"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Rétroviseurs"
+msgstr "Spiegels"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Feux et clignotants"
+msgstr "Lichten en richtingaanwijzers"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Sièges et habitacle"
+msgstr "Zetels en interieur"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Témoins du tableau de bord"
+msgstr "Controlelampjes op het dashboard"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Documents de bord et clés"
+msgstr "Boorddocumenten en sleutels"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Triangle, gilet, trousse de secours"
+msgstr "Gevarendriehoek, hesje, verbanddoos"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Contrat_de_location"
+msgstr "Huurovereenkomst"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Etat_des_lieux"
+msgstr "Staat_van_het_voertuig"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"La caution est restituée après le contrôle du véhicule au retour et le "
+"paiement des sommes dues ; les dommages constatés et les montants impayés "
+"peuvent en être retenus."
+msgstr ""
+"De waarborg wordt terugbetaald na controle van het voertuig bij terugkeer en"
+" betaling van de verschuldigde bedragen; vastgestelde schade en onbetaalde "
+"bedragen kunnen ervan worden ingehouden."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Les kilomètres parcourus au-delà du kilométrage prévu sont facturés au tarif"
+" indiqué."
+msgstr ""
+"Kilometers boven de voorziene kilometers worden aangerekend tegen het "
+"vermelde tarief."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Le véhicule est restitué avec le même niveau de carburant qu'au départ ; le "
+"carburant manquant est facturé."
+msgstr ""
+"Het voertuig wordt teruggebracht met hetzelfde brandstofniveau als bij "
+"vertrek; ontbrekende brandstof wordt aangerekend."
+
+#: voiture/voiture_location/views_documents.py
+msgid "Freins (plaquettes, disques)"
+msgstr "Remmen (blokken, schijven)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Harnais et ceintures"
+msgstr "Harnassen en gordels"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Anneau de remorquage"
+msgstr "Sleepoog"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Niveaux et fuites"
+msgstr "Niveaus en lekken"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Decompte_de_caution"
+msgstr "Waarborgafrekening"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Recu_de_caution"
+msgstr "Ontvangstbewijs_waarborg"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Décompte et restitution de la caution"
+msgstr "Afrekening en terugbetaling van de waarborg"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Reçu de caution"
+msgstr "Ontvangstbewijs van de waarborg"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"La caution n'est pas un paiement de la location : elle est restituée après "
+"le contrôle du véhicule au retour et le paiement des sommes dues."
+msgstr ""
+"De waarborg is geen betaling van de huur: hij wordt terugbetaald na controle"
+" van het voertuig bij terugkeer en betaling van de verschuldigde bedragen."
+
+#: voiture/voiture_vente/checklist.py
+msgid "Données d'identification"
+msgstr "Identificatiegegevens"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Organes"
+msgstr "Organen"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Roues et pneumatiques"
+msgstr "Wielen en banden"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitrage - carrosserie"
+msgstr "Ruiten - carrosserie"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Freins - Direction"
+msgstr "Remmen - Stuurinrichting"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Liaisons au sol - Essieux"
+msgstr "Ophanging - Assen"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Structure - Carrosserie"
+msgstr "Structuur - Carrosserie"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Pollution"
+msgstr "Vervuiling"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Plaquette du constructeur"
+msgstr "Constructeursplaatje"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frappe à froid sur le châssis"
+msgstr "Ingeslagen chassisnummer"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Compteur kilométrique"
+msgstr "Kilometerteller"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Carnet d'entretien"
+msgstr "Onderhoudsboekje"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Carburateur, système d'injection et pompe"
+msgstr "Carburator, injectiesysteem en pomp"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Courroies d'entraînement d'accessoires"
+msgstr "Aandrijfriemen van hulpaggregaten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des pneus"
+msgstr "Staat van de banden"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Cric"
+msgstr "Krik"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Kit de réparation des pneus"
+msgstr "Bandenreparatieset"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux antibrouillard avant"
+msgstr "Mistlichten vooraan"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux additionnels"
+msgstr "Bijkomende lichten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de position"
+msgstr "Standlichten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux indicateurs de direction"
+msgstr "Richtingaanwijzers"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de détresse"
+msgstr "Noodknipperlichten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux arrière et feux stop"
+msgstr "Achterlichten en stoplichten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feu de plaque arrière"
+msgstr "Verlichting van de achterste nummerplaat"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de brouillard arrière"
+msgstr "Mistlichten achteraan"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Catadioptres arrière"
+msgstr "Reflectoren achteraan"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Avertisseur sonore"
+msgstr "Claxon"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Tableau de bord : éclairage et témoins"
+msgstr "Dashboard: verlichting en controlelampjes"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Lave-glace avant"
+msgstr "Ruitensproeier vooraan"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Lave-glace arrière"
+msgstr "Ruitensproeier achteraan"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rétroviseurs extérieurs"
+msgstr "Buitenspiegels"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ceintures"
+msgstr "Veiligheidsgordels"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Volant de direction"
+msgstr "Stuurwiel"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Trousse de secours"
+msgstr "Verbanddoos"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Installation audio"
+msgstr "Audio-installatie"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Installation navigation"
+msgstr "Navigatiesysteem"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitres électriques"
+msgstr "Elektrische ruiten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Support roue de secours"
+msgstr "Reservewielhouder"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Dispositif d'attelage"
+msgstr "Trekhaak"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Triangle de secours"
+msgstr "Gevarendriehoek"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Système d'alarme"
+msgstr "Alarmsysteem"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Connexion Bluetooth"
+msgstr "Bluetoothverbinding"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitrage portes"
+msgstr "Portierruiten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Capot du coffre"
+msgstr "Kofferdeksel"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ailes"
+msgstr "Spatborden"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Boucliers"
+msgstr "Bumperschilden"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Caisse - Cabine (véhicule utilitaire)"
+msgstr "Laadbak - Cabine (bedrijfsvoertuig)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frein de service"
+msgstr "Bedrijfsrem"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frein de stationnement"
+msgstr "Parkeerrem"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Réservoir de liquide de freins"
+msgstr "Remvloeistofreservoir"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Assistance de freinage (servo)"
+msgstr "Rembekrachtiging (servo)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Assistance de direction (servo)"
+msgstr "Stuurbekrachtiging (servo)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des canalisations"
+msgstr "Staat van de leidingen"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Réservoir de direction assistée"
+msgstr "Reservoir stuurbekrachtiging"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Plaquettes de freins"
+msgstr "Remblokken"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Disques de freins"
+msgstr "Remschijven"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Étriers de frein"
+msgstr "Remklauwen"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Correcteur - Répartiteur de freinage"
+msgstr "Remkrachtregelaar - remkrachtverdeler"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Câble du frein de stationnement"
+msgstr "Parkeerremkabel"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Crémaillère - boîtier de direction"
+msgstr "Tandheugel - stuurhuis"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Biellette - timonerie de direction"
+msgstr "Stuurstang - stuurstangenstelsel"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rotules - articulations de direction"
+msgstr "Kogelgewrichten - stuurgewrichten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Systèmes antiblocage (ABS)"
+msgstr "Antiblokkeersystemen (ABS)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Programme de stabilisation électronique (ESP)"
+msgstr "Elektronisch stabiliteitsprogramma (ESP)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Système Start/stop"
+msgstr "Start/stop-systeem"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ressorts"
+msgstr "Veren"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Sphères"
+msgstr "Veerbollen"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des amortisseurs"
+msgstr "Staat van de schokdempers"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Fusées de roue"
+msgstr "Fusees"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Moyeux de roue"
+msgstr "Wielnaven"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Tirants de suspension"
+msgstr "Trekstangen van de ophanging"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Silentblocs"
+msgstr "Silentblocs"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rotules"
+msgstr "Kogelgewrichten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Barre(s) stabilisatrice(s)"
+msgstr "Stabilisatorstang(en)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Silentblocs de traverses"
+msgstr "Silentblocs van dwarsbalken"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Longeron - traverse"
+msgstr "Langsligger - dwarsbalk"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Berceaux"
+msgstr "Hulpframes"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Passages de roue"
+msgstr "Wielkasten"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Coque"
+msgstr "Koetswerkschaal"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Soubassement"
+msgstr "Onderstel"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Test émissions à l'échappement"
+msgstr "Uitlaatgasemissietest"
+
+#: voiture/voiture_vente/documents.py
+msgid "Bon_de_commande"
+msgstr "Bestelbon"
+
+#: voiture/voiture_vente/documents.py
+msgid "Etat_du_vehicule"
+msgstr "Staat_van_het_voertuig"
+
+#: voiture/voiture_vente/documents.py
+msgid "Ventes_de_vehicules"
+msgstr "Voertuigverkopen"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "ANNULÉE"
+msgstr "GEANNULEERD"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Bon de commande – contrat de vente d'un véhicule d'occasion"
+msgstr "Bestelbon – verkoopovereenkomst voor een tweedehands voertuig"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Véhicule vendu"
+msgstr "Verkocht voertuig"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Type / variante"
+msgstr "Type / variant"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Motorisation"
+msgstr "Motorisatie"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Options et accessoires"
+msgstr "Opties en accessoires"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Caractéristiques spécifiques essentielles demandées par l'acheteur"
+msgstr "Essentiële specifieke kenmerken gevraagd door de koper"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Véhicule repris (le cas échéant)"
+msgstr "Overgenomen voertuig (indien van toepassing)"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Exigences du vendeur"
+msgstr "Vereisten van de verkoper"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Prix de reprise"
+msgstr "Overnameprijs"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Prix total du véhicule, TVA et taxes comprises"
+msgstr "Totale prijs van het voertuig, btw en taksen inbegrepen"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Déduction : prix de reprise"
+msgstr "Aftrek: overnameprijs"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Solde à payer"
+msgstr "Te betalen saldo"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "au plus tard à la livraison, par"
+msgstr "uiterlijk bij levering, per"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Livraison, documents et garantie"
+msgstr "Levering, documenten en garantie"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Date limite de livraison"
+msgstr "Uiterste leveringsdatum"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Lieu de livraison"
+msgstr "Plaats van levering"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Documents remis à la livraison"
+msgstr "Documenten overhandigd bij levering"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Garantie légale de conformité"
+msgstr "Wettelijke garantie van overeenstemming"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "2 ans à compter de la livraison"
+msgstr "2 jaar vanaf de levering"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"1 an à compter de la livraison (réduction expressément convenue pour un "
+"véhicule d'occasion)"
+msgstr ""
+"1 jaar vanaf de levering (uitdrukkelijk overeengekomen vermindering voor een"
+" tweedehands voertuig)"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"Contrat conclu dans l'établissement du vendeur : pas de droit de "
+"rétractation."
+msgstr ""
+"Overeenkomst gesloten in de vestiging van de verkoper: geen "
+"herroepingsrecht."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"Contrat conclu à distance ou hors établissement : rétractation possible "
+"pendant 14 jours à compter de la livraison."
+msgstr ""
+"Overeenkomst op afstand of buiten de vestiging: herroeping mogelijk binnen "
+"14 dagen vanaf de levering."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"La check-list de l'état du véhicule (arrêté royal du 5 avril 2019) est "
+"jointe au présent contrat et en fait partie."
+msgstr ""
+"De checklist over de staat van het voertuig (koninklijk besluit van 5 april "
+"2019) is bij deze overeenkomst gevoegd en maakt er deel van uit."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Lieu, date, nom et signature"
+msgstr "Plaats, datum, naam en handtekening"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "« Lu et approuvé », lieu, date et signature"
+msgstr "“Gelezen en goedgekeurd”, plaats, datum en handtekening"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+#, python-format
+msgid "maximum légal 15 %%, soit %(m)s €"
+msgstr "wettelijk maximum 15 %%, d.w.z. %(m)s €"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Check-list de l'état du véhicule d'occasion"
+msgstr "Checklist staat van het tweedehands voertuig"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Fiche d'état du véhicule d'occasion"
+msgstr "Fiche staat van het tweedehands voertuig"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"Annexe au contrat de vente – arrêté royal du 5 avril 2019 relatif aux "
+"contrats de vente de véhicules automoteurs"
+msgstr ""
+"Bijlage bij de verkoopovereenkomst – koninklijk besluit van 5 april 2019 "
+"betreffende verkoopovereenkomsten van autovoertuigen"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "bon état"
+msgstr "goede staat"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "traces d'usure"
+msgstr "sporen van slijtage"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "à réparer"
+msgstr "te herstellen"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Adaptations et réparations convenues avant la livraison"
+msgstr "Overeengekomen aanpassingen en herstellingen vóór de levering"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"L'acheteur ne demande pas d'adaptation avant la livraison pour les points n°"
+msgstr "De koper vraagt geen aanpassing vóór de levering voor de punten nr."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"Le vendeur effectue avant la livraison les adaptations ou réparations "
+"suivantes :"
+msgstr ""
+"De verkoper voert vóór de levering de volgende aanpassingen of herstellingen"
+" uit:"
+
+#: compta/views_immo.py
+#, python-format
+msgid ""
+"Trop d'écritures pour un seul PDF (%(n)s) : choisissez un mois, ou l'export "
+"CSV."
+msgstr ""
+"Te veel boekingen voor één pdf (%(n)s): kies een maand of de CSV-export."
+
+#: facture/templates/facture/facture_detail.html
+msgid "Reçu PDF"
+msgstr "Ontvangstbewijs pdf"
+
+#: facture/templates/facture/facture_list.html
+msgid "Liste PDF des factures émises"
+msgstr "Pdf-lijst van uitgereikte facturen"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "décompte de caution"
+msgstr "waarborgafrekening"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "reçu de caution"
+msgstr "ontvangstbewijs waarborg"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "contrat de location"
+msgstr "huurovereenkomst"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "état des lieux"
+msgstr "staat van het voertuig"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "bon de commande"
+msgstr "bestelbon"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "état du véhicule"
+msgstr "staat van het voertuig"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "reçu de paiement"
+msgstr "betalingsbewijs"
+
+#: voiture/voiture_vente/templates/voiture_vente/liste.html
+msgid "liste"
+msgstr "lijst"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Gewichtsverdeling"
 

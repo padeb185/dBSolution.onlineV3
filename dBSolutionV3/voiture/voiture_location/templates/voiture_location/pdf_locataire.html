@@ -1,0 +1,5 @@
+{% load i18n format_numbers %}<strong>{{ location.nom_locataire|default:"—" }}</strong>
+{% if locataire.adresse %}<br>{{ locataire.adresse.rue }} {{ locataire.adresse.numero }}{% if locataire.adresse.boite %} / {{ locataire.adresse.boite }}{% endif %}<br>{{ locataire.adresse.code_postal }} {{ locataire.adresse.ville }}{% endif %}
+{% if locataire.numero_tva %}<br>{% trans "TVA" %} : {{ locataire.numero_tva|format_tva }}{% endif %}
+{% if locataire.numero_telephone %}<br>{% trans "Téléphone" %} : {{ locataire.numero_telephone }}{% endif %}
+{% if locataire.email %}<br>{% trans "Email" %} : {{ locataire.email }}{% endif %}

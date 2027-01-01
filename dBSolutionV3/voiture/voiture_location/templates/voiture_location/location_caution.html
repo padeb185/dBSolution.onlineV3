@@ -39,6 +39,9 @@
         <div class="bg-white shadow-md rounded-lg p-6">
             <h2 class="text-lg font-semibold mb-3">1. {% trans "Paiement de la caution" %}</h2>
             {% include "voiture_location/_caution_resume.html" %}
+            {% if location.a_caution and location.caution_date %}
+            <p class="mt-2"><a href="{% url 'voiture_location:location_document_pdf' location_id=location.id document='caution' %}" target="_blank" class="text-blue-700 hover:underline font-semibold">PDF {% if location.caution_date_cloture %}{% trans "décompte de caution" %}{% else %}{% trans "reçu de caution" %}{% endif %}</a></p>
+            {% endif %}
             {% if not location.caution_date_cloture %}
             {% if location.caution_statut == "ATTENDUE" %}
             <!-- Paiement en un clic (jour de la location) -->

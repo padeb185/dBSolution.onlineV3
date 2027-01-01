@@ -117666,6 +117666,864 @@ msgstr "Σύσφιξη"
 msgid "Aucun couple de serrage saisi pour ce moteur."
 msgstr "Δεν έχει καταχωριστεί ροπή σύσφιξης για αυτόν τον κινητήρα."
 
+#: compta/etats_pdf.py
+msgid "Journal de caisse"
+msgstr "Βιβλίο ταμείου"
+
+#: compta/etats_pdf.py
+msgid "Journal de banque"
+msgstr "Βιβλίο τράπεζας"
+
+#: compta/etats_pdf.py
+msgid "sources sélectionnées uniquement"
+msgstr "μόνο επιλεγμένες πηγές"
+
+#: compta/etats_pdf.py
+msgid "Creances_clients"
+msgstr "Απαιτήσεις_πελατών"
+
+#: compta/etats_pdf.py
+msgid "Journal_de_caisse"
+msgstr "Βιβλίο_ταμείου"
+
+#: compta/etats_pdf.py
+msgid "Journal_de_banque"
+msgstr "Βιβλίο_τράπεζας"
+
+#: compta/etats_pdf.py
+msgid "Balance"
+msgstr "Ισοζύγιο"
+
+#: compta/etats_pdf.py
+msgid "Journal_general"
+msgstr "Γενικό_ημερολόγιο"
+
+#: compta/etats_pdf.py
+#, python-format
+msgid "Situation au %(jour)s"
+msgstr "Κατάσταση στις %(jour)s"
+
+#: compta/etats_pdf.py
+msgid "Responsable de la caisse"
+msgstr "Υπεύθυνος ταμείου"
+
+#: compta/etats_pdf.py
+msgid "Contrôlé par"
+msgstr "Ελέγχθηκε από"
+
+#: compta/etats_pdf.py
+msgid "Retard (jours)"
+msgstr "Καθυστέρηση (ημέρες)"
+
+#: core/templates/core/pdf/recu.html
+msgid "Remboursé à"
+msgstr "Επιστράφηκε σε"
+
+#: core/templates/core/pdf/recu.html
+msgid "Reçu de"
+msgstr "Ελήφθη από"
+
+#: facture/etats_pdf.py
+msgid "Liste des factures"
+msgstr "Κατάλογος τιμολογίων"
+
+#: facture/etats_pdf.py
+msgid "Reçu de remboursement"
+msgstr "Απόδειξη επιστροφής χρημάτων"
+
+#: facture/etats_pdf.py
+msgid ""
+"Factures et notes émises ; les notes de crédit sont déduites. Brouillons et "
+"factures internes exclus."
+msgstr ""
+"Εκδοθέντα τιμολόγια και σημειώματα· τα πιστωτικά αφαιρούνται. Εξαιρούνται "
+"πρόχειρα και εσωτερικά τιμολόγια."
+
+#: facture/etats_pdf.py
+msgid "Factures_a_payer"
+msgstr "Πληρωτέα_τιμολόγια"
+
+#: facture/etats_pdf.py
+msgid "Caisse_et_banque"
+msgstr "Ταμείο_και_τράπεζα"
+
+#: facture/etats_pdf.py
+msgid "Recu"
+msgstr "Απόδειξη"
+
+#: facture/etats_pdf.py
+msgid "Aucune facture sur la période."
+msgstr "Κανένα τιμολόγιο στην περίοδο."
+
+#: facture/etats_pdf.py
+msgid "Total déjà payé"
+msgstr "Σύνολο που έχει πληρωθεί"
+
+#: facture/etats_pdf.py
+msgid "Ancienneté (jours)"
+msgstr "Παλαιότητα (ημέρες)"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Contrat de location d'un véhicule"
+msgstr "Σύμβαση μίσθωσης οχήματος"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Loueur"
+msgstr "Εκμισθωτής"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Locataire"
+msgstr "Μισθωτής"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Période et utilisation"
+msgstr "Περίοδος και χρήση"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Kilométrage prévu"
+msgstr "Προβλεπόμενα χιλιόμετρα"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Kilomètre supplémentaire"
+msgstr "Επιπλέον χιλιόμετρο"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "à charge du locataire"
+msgstr "με χρέωση του μισθωτή"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid ""
+"Les conditions générales de location jointes en dernière page font partie du"
+" présent contrat."
+msgstr ""
+"Οι γενικοί όροι μίσθωσης της τελευταίας σελίδας αποτελούν μέρος της παρούσας"
+" σύμβασης."
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Le loueur"
+msgstr "Ο εκμισθωτής"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_contrat.html
+msgid "Le locataire"
+msgstr "Ο μισθωτής"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "État des lieux du véhicule – départ et retour"
+msgstr "Έκθεση κατάστασης οχήματος – αναχώρηση και επιστροφή"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Contrôle du véhicule"
+msgstr "Έλεγχος του οχήματος"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Défaut constaté au départ"
+msgstr "Ελάττωμα κατά την αναχώρηση"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Défaut constaté au retour"
+msgstr "Ελάττωμα κατά την επιστροφή"
+
+#: voiture/voiture_location/templates/voiture_location/pdf_etat_lieux.html
+msgid "Remis"
+msgstr "Παραδόθηκε"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Le véhicule est loué pour la période et l'utilisation indiquées ; il est "
+"restitué à la date et à l'heure prévues, dans l'état constaté au départ "
+"(voir l'état des lieux)."
+msgstr ""
+"Το όχημα μισθώνεται για την περίοδο και τη χρήση που αναφέρονται· "
+"επιστρέφεται την προβλεπόμενη ημερομηνία και ώρα, στην κατάσταση που "
+"διαπιστώθηκε κατά την αναχώρηση (βλ. έκθεση κατάστασης)."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Seuls les conducteurs mentionnés au contrat, titulaires d'un permis de "
+"conduire valable, peuvent conduire le véhicule. Il ne peut être ni sous-loué"
+" ni prêté."
+msgstr ""
+"Μόνο οι οδηγοί που αναφέρονται στη σύμβαση, με ισχύουσα άδεια οδήγησης, "
+"μπορούν να οδηγούν το όχημα. Δεν επιτρέπεται η υπομίσθωση ή ο δανεισμός του."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Les amendes, péages et infractions pendant la période de location sont à "
+"charge du locataire."
+msgstr ""
+"Τα πρόστιμα, τα διόδια και οι παραβάσεις κατά την περίοδο μίσθωσης βαρύνουν "
+"τον μισθωτή."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Tout accident, dommage, perte ou vol est signalé immédiatement au loueur."
+msgstr "Κάθε ατύχημα, ζημιά, απώλεια ή κλοπή δηλώνεται αμέσως στον εκμισθωτή."
+
+#: voiture/voiture_location/views_documents.py
+msgid "Pare-brise et vitres"
+msgstr "Παρμπρίζ και τζάμια"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Côté gauche (aile, portes, bas de caisse)"
+msgstr "Αριστερή πλευρά (φτερό, πόρτες, μαρσπιέ)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Côté droit (aile, portes, bas de caisse)"
+msgstr "Δεξιά πλευρά (φτερό, πόρτες, μαρσπιέ)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Coffre et pare-chocs arrière"
+msgstr "Πορτμπαγκάζ και πίσω προφυλακτήρας"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Rétroviseurs"
+msgstr "Καθρέφτες"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Feux et clignotants"
+msgstr "Φώτα και φλας"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Sièges et habitacle"
+msgstr "Καθίσματα και καμπίνα"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Témoins du tableau de bord"
+msgstr "Ενδείξεις πίνακα οργάνων"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Documents de bord et clés"
+msgstr "Έγγραφα οχήματος και κλειδιά"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Triangle, gilet, trousse de secours"
+msgstr "Τρίγωνο, γιλέκο, φαρμακείο"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Contrat_de_location"
+msgstr "Σύμβαση_μίσθωσης"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Etat_des_lieux"
+msgstr "Έκθεση_κατάστασης"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"La caution est restituée après le contrôle du véhicule au retour et le "
+"paiement des sommes dues ; les dommages constatés et les montants impayés "
+"peuvent en être retenus."
+msgstr ""
+"Η εγγύηση επιστρέφεται μετά τον έλεγχο του οχήματος κατά την επιστροφή και "
+"την πληρωμή των οφειλόμενων ποσών· οι διαπιστωμένες ζημιές και τα απλήρωτα "
+"ποσά μπορούν να παρακρατηθούν."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Les kilomètres parcourus au-delà du kilométrage prévu sont facturés au tarif"
+" indiqué."
+msgstr ""
+"Τα χιλιόμετρα πέραν των προβλεπόμενων χρεώνονται με την αναγραφόμενη τιμή."
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"Le véhicule est restitué avec le même niveau de carburant qu'au départ ; le "
+"carburant manquant est facturé."
+msgstr ""
+"Το όχημα επιστρέφεται με την ίδια στάθμη καυσίμου όπως στην αναχώρηση· το "
+"καύσιμο που λείπει χρεώνεται."
+
+#: voiture/voiture_location/views_documents.py
+msgid "Freins (plaquettes, disques)"
+msgstr "Φρένα (τακάκια, δίσκοι)"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Harnais et ceintures"
+msgstr "Ζώνες αγωνιστικές και απλές"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Anneau de remorquage"
+msgstr "Κρίκος ρυμούλκησης"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Niveaux et fuites"
+msgstr "Στάθμες και διαρροές"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Decompte_de_caution"
+msgstr "Εκκαθάριση_εγγύησης"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Recu_de_caution"
+msgstr "Απόδειξη_εγγύησης"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Décompte et restitution de la caution"
+msgstr "Εκκαθάριση και επιστροφή της εγγύησης"
+
+#: voiture/voiture_location/views_documents.py
+msgid "Reçu de caution"
+msgstr "Απόδειξη εγγύησης"
+
+#: voiture/voiture_location/views_documents.py
+msgid ""
+"La caution n'est pas un paiement de la location : elle est restituée après "
+"le contrôle du véhicule au retour et le paiement des sommes dues."
+msgstr ""
+"Η εγγύηση δεν αποτελεί πληρωμή της μίσθωσης: επιστρέφεται μετά τον έλεγχο "
+"του οχήματος κατά την επιστροφή και την πληρωμή των οφειλόμενων ποσών."
+
+#: voiture/voiture_vente/checklist.py
+msgid "Données d'identification"
+msgstr "Στοιχεία ταυτοποίησης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Organes"
+msgstr "Μηχανικά μέρη"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Roues et pneumatiques"
+msgstr "Τροχοί και ελαστικά"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitrage - carrosserie"
+msgstr "Τζάμια - αμάξωμα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Freins - Direction"
+msgstr "Φρένα - Διεύθυνση"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Liaisons au sol - Essieux"
+msgstr "Ανάρτηση - Άξονες"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Structure - Carrosserie"
+msgstr "Δομή - Αμάξωμα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Pollution"
+msgstr "Ρύπανση"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Plaquette du constructeur"
+msgstr "Πινακίδα κατασκευαστή"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frappe à froid sur le châssis"
+msgstr "Χαραγμένος αριθμός πλαισίου"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Compteur kilométrique"
+msgstr "Χιλιομετρητής"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Carnet d'entretien"
+msgstr "Βιβλίο συντήρησης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Carburateur, système d'injection et pompe"
+msgstr "Καρμπιρατέρ, σύστημα ψεκασμού και αντλία"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Courroies d'entraînement d'accessoires"
+msgstr "Ιμάντες παρελκομένων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des pneus"
+msgstr "Κατάσταση ελαστικών"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Cric"
+msgstr "Γρύλος"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Kit de réparation des pneus"
+msgstr "Κιτ επισκευής ελαστικών"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux antibrouillard avant"
+msgstr "Μπροστινά φώτα ομίχλης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux additionnels"
+msgstr "Πρόσθετα φώτα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de position"
+msgstr "Φώτα θέσης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux indicateurs de direction"
+msgstr "Δείκτες κατεύθυνσης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de détresse"
+msgstr "Φώτα έκτακτης ανάγκης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux arrière et feux stop"
+msgstr "Πίσω φώτα και φώτα φρένων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feu de plaque arrière"
+msgstr "Φως πίσω πινακίδας"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Feux de brouillard arrière"
+msgstr "Πίσω φώτα ομίχλης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Catadioptres arrière"
+msgstr "Πίσω αντανακλαστικά"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Avertisseur sonore"
+msgstr "Κόρνα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Tableau de bord : éclairage et témoins"
+msgstr "Πίνακας οργάνων: φωτισμός και ενδείξεις"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Lave-glace avant"
+msgstr "Μπροστινή πλύση τζαμιού"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Lave-glace arrière"
+msgstr "Πίσω πλύση τζαμιού"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rétroviseurs extérieurs"
+msgstr "Εξωτερικοί καθρέφτες"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ceintures"
+msgstr "Ζώνες ασφαλείας"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Volant de direction"
+msgstr "Τιμόνι"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Trousse de secours"
+msgstr "Φαρμακείο"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Installation audio"
+msgstr "Ηχοσύστημα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Installation navigation"
+msgstr "Σύστημα πλοήγησης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitres électriques"
+msgstr "Ηλεκτρικά παράθυρα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Support roue de secours"
+msgstr "Βάση εφεδρικού τροχού"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Dispositif d'attelage"
+msgstr "Διάταξη ρυμούλκησης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Triangle de secours"
+msgstr "Τρίγωνο ασφαλείας"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Système d'alarme"
+msgstr "Σύστημα συναγερμού"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Connexion Bluetooth"
+msgstr "Σύνδεση Bluetooth"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Vitrage portes"
+msgstr "Τζάμια θυρών"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Capot du coffre"
+msgstr "Καπό πορτμπαγκάζ"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ailes"
+msgstr "Φτερά"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Boucliers"
+msgstr "Καλύμματα προφυλακτήρων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Caisse - Cabine (véhicule utilitaire)"
+msgstr "Καρότσα - Καμπίνα (επαγγελματικό όχημα)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frein de service"
+msgstr "Κύριο φρένο"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Frein de stationnement"
+msgstr "Χειρόφρενο"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Réservoir de liquide de freins"
+msgstr "Δοχείο υγρών φρένων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Assistance de freinage (servo)"
+msgstr "Υποβοήθηση φρένων (σέρβο)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Assistance de direction (servo)"
+msgstr "Υποβοήθηση διεύθυνσης (σέρβο)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des canalisations"
+msgstr "Κατάσταση σωληνώσεων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Réservoir de direction assistée"
+msgstr "Δοχείο υδραυλικού τιμονιού"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Plaquettes de freins"
+msgstr "Τακάκια φρένων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Disques de freins"
+msgstr "Δίσκοι φρένων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Étriers de frein"
+msgstr "Δαγκάνες φρένων"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Correcteur - Répartiteur de freinage"
+msgstr "Ρυθμιστής - κατανεμητής πέδησης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Câble du frein de stationnement"
+msgstr "Συρματόσχοινο χειρόφρενου"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Crémaillère - boîtier de direction"
+msgstr "Κρεμαγιέρα - κιβώτιο διεύθυνσης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Biellette - timonerie de direction"
+msgstr "Μπαρέλα - μοχλισμός διεύθυνσης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rotules - articulations de direction"
+msgstr "Μπαλάκια - αρθρώσεις διεύθυνσης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Systèmes antiblocage (ABS)"
+msgstr "Συστήματα αντιμπλοκαρίσματος (ABS)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Programme de stabilisation électronique (ESP)"
+msgstr "Ηλεκτρονικό πρόγραμμα ευστάθειας (ESP)"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Système Start/stop"
+msgstr "Σύστημα Start/stop"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Ressorts"
+msgstr "Ελατήρια"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Sphères"
+msgstr "Σφαίρες"
+
+#: voiture/voiture_vente/checklist.py
+msgid "État des amortisseurs"
+msgstr "Κατάσταση αμορτισέρ"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Fusées de roue"
+msgstr "Ακραξόνια"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Moyeux de roue"
+msgstr "Πλήμνες τροχών"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Tirants de suspension"
+msgstr "Ράβδοι ανάρτησης"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Silentblocs"
+msgstr "Σινεμπλόκ"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Rotules"
+msgstr "Μπαλάκια"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Barre(s) stabilisatrice(s)"
+msgstr "Ράβδος/οι αντιστρεπτική/ές"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Silentblocs de traverses"
+msgstr "Σινεμπλόκ τραβέρσας"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Longeron - traverse"
+msgstr "Διαμήκης δοκός - τραβέρσα"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Berceaux"
+msgstr "Υποπλαίσια"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Passages de roue"
+msgstr "Θόλοι τροχών"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Coque"
+msgstr "Κέλυφος"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Soubassement"
+msgstr "Κάτω μέρος αμαξώματος"
+
+#: voiture/voiture_vente/checklist.py
+msgid "Test émissions à l'échappement"
+msgstr "Έλεγχος εκπομπών καυσαερίων"
+
+#: voiture/voiture_vente/documents.py
+msgid "Bon_de_commande"
+msgstr "Δελτίο_παραγγελίας"
+
+#: voiture/voiture_vente/documents.py
+msgid "Etat_du_vehicule"
+msgstr "Κατάσταση_οχήματος"
+
+#: voiture/voiture_vente/documents.py
+msgid "Ventes_de_vehicules"
+msgstr "Πωλήσεις_οχημάτων"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "ANNULÉE"
+msgstr "ΑΚΥΡΩΜΕΝΟ"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Bon de commande – contrat de vente d'un véhicule d'occasion"
+msgstr "Δελτίο παραγγελίας – σύμβαση πώλησης μεταχειρισμένου οχήματος"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Véhicule vendu"
+msgstr "Πωληθέν όχημα"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Type / variante"
+msgstr "Τύπος / έκδοση"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Motorisation"
+msgstr "Κινητήρας"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Options et accessoires"
+msgstr "Εξοπλισμός και αξεσουάρ"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Caractéristiques spécifiques essentielles demandées par l'acheteur"
+msgstr "Ουσιώδη ειδικά χαρακτηριστικά που ζητά ο αγοραστής"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Véhicule repris (le cas échéant)"
+msgstr "Όχημα ανταλλαγής (κατά περίπτωση)"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Exigences du vendeur"
+msgstr "Απαιτήσεις του πωλητή"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Prix de reprise"
+msgstr "Τιμή ανταλλαγής"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Prix total du véhicule, TVA et taxes comprises"
+msgstr "Συνολική τιμή οχήματος με ΦΠΑ και φόρους"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Déduction : prix de reprise"
+msgstr "Μείον: τιμή ανταλλαγής"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Solde à payer"
+msgstr "Υπόλοιπο προς πληρωμή"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "au plus tard à la livraison, par"
+msgstr "το αργότερο κατά την παράδοση, μέσω"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Livraison, documents et garantie"
+msgstr "Παράδοση, έγγραφα και εγγύηση"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Date limite de livraison"
+msgstr "Καταληκτική ημερομηνία παράδοσης"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Lieu de livraison"
+msgstr "Τόπος παράδοσης"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Documents remis à la livraison"
+msgstr "Έγγραφα που παραδίδονται με το όχημα"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Garantie légale de conformité"
+msgstr "Νόμιμη εγγύηση συμμόρφωσης"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "2 ans à compter de la livraison"
+msgstr "2 έτη από την παράδοση"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"1 an à compter de la livraison (réduction expressément convenue pour un "
+"véhicule d'occasion)"
+msgstr ""
+"1 έτος από την παράδοση (ρητά συμφωνημένη μείωση για μεταχειρισμένο όχημα)"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"Contrat conclu dans l'établissement du vendeur : pas de droit de "
+"rétractation."
+msgstr ""
+"Σύμβαση που συνάπτεται στην έδρα του πωλητή: χωρίς δικαίωμα υπαναχώρησης."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"Contrat conclu à distance ou hors établissement : rétractation possible "
+"pendant 14 jours à compter de la livraison."
+msgstr ""
+"Σύμβαση εξ αποστάσεως ή εκτός έδρας: δυνατότητα υπαναχώρησης εντός 14 ημερών"
+" από την παράδοση."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid ""
+"La check-list de l'état du véhicule (arrêté royal du 5 avril 2019) est "
+"jointe au présent contrat et en fait partie."
+msgstr ""
+"Ο κατάλογος ελέγχου της κατάστασης του οχήματος (βελγικό βασιλικό διάταγμα "
+"της 5ης Απριλίου 2019) επισυνάπτεται στην παρούσα σύμβαση και αποτελεί μέρος"
+" της."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "Lieu, date, nom et signature"
+msgstr "Τόπος, ημερομηνία, όνομα και υπογραφή"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+msgid "« Lu et approuvé », lieu, date et signature"
+msgstr "«Διαβάστηκε και εγκρίθηκε», τόπος, ημερομηνία και υπογραφή"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_bon_commande.html
+#, python-format
+msgid "maximum légal 15 %%, soit %(m)s €"
+msgstr "νόμιμο ανώτατο όριο 15 %%, δηλ. %(m)s €"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Check-list de l'état du véhicule d'occasion"
+msgstr "Κατάλογος ελέγχου κατάστασης μεταχειρισμένου οχήματος"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Fiche d'état du véhicule d'occasion"
+msgstr "Δελτίο κατάστασης μεταχειρισμένου οχήματος"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"Annexe au contrat de vente – arrêté royal du 5 avril 2019 relatif aux "
+"contrats de vente de véhicules automoteurs"
+msgstr ""
+"Παράρτημα της σύμβασης πώλησης – βελγικό βασιλικό διάταγμα της 5ης Απριλίου "
+"2019 για τις συμβάσεις πώλησης μηχανοκίνητων οχημάτων"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "bon état"
+msgstr "καλή κατάσταση"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "traces d'usure"
+msgstr "ίχνη φθοράς"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "à réparer"
+msgstr "προς επισκευή"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid "Adaptations et réparations convenues avant la livraison"
+msgstr "Συμφωνημένες προσαρμογές και επισκευές πριν την παράδοση"
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"L'acheteur ne demande pas d'adaptation avant la livraison pour les points n°"
+msgstr "Ο αγοραστής δεν ζητά προσαρμογές πριν την παράδοση για τα σημεία αρ."
+
+#: voiture/voiture_vente/templates/voiture_vente/pdf_checklist.html
+msgid ""
+"Le vendeur effectue avant la livraison les adaptations ou réparations "
+"suivantes :"
+msgstr ""
+"Ο πωλητής εκτελεί πριν την παράδοση τις ακόλουθες προσαρμογές ή επισκευές:"
+
+#: compta/views_immo.py
+#, python-format
+msgid ""
+"Trop d'écritures pour un seul PDF (%(n)s) : choisissez un mois, ou l'export "
+"CSV."
+msgstr ""
+"Πάρα πολλές εγγραφές για ένα PDF (%(n)s): επιλέξτε μήνα ή την εξαγωγή CSV."
+
+#: facture/templates/facture/facture_detail.html
+msgid "Reçu PDF"
+msgstr "Απόδειξη PDF"
+
+#: facture/templates/facture/facture_list.html
+msgid "Liste PDF des factures émises"
+msgstr "Κατάλογος PDF εκδοθέντων τιμολογίων"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "décompte de caution"
+msgstr "εκκαθάριση εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_caution.html
+msgid "reçu de caution"
+msgstr "απόδειξη εγγύησης"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "contrat de location"
+msgstr "σύμβαση μίσθωσης"
+
+#: voiture/voiture_location/templates/voiture_location/location_detail.html
+msgid "état des lieux"
+msgstr "έκθεση κατάστασης"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "bon de commande"
+msgstr "δελτίο παραγγελίας"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "état du véhicule"
+msgstr "κατάσταση οχήματος"
+
+#: voiture/voiture_vente/templates/voiture_vente/detail.html
+msgid "reçu de paiement"
+msgstr "απόδειξη πληρωμής"
+
+#: voiture/voiture_vente/templates/voiture_vente/liste.html
+msgid "liste"
+msgstr "κατάλογος"
+
 #~ msgid "Répartition des masses"
 #~ msgstr "Κατανομή βάρους"
 

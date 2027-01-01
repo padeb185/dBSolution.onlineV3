@@ -216,6 +216,9 @@ def compte_journal(request, pk):
         return _export_csv(compte, lignes, annee, mois, pays)
     if request.GET.get("export") == "datev" and code_plan(pays) == "SKR03":
         return _export_datev(compte, lignes, annee, mois)
+    if request.GET.get("export") == "pdf":
+        from .etats_pdf import journal_compte_pdf
+        return journal_compte_pdf(request, compte, lignes, annee, mois, report, solde_fin, numerote=gobd(pays))
 
     aujourdhui = timezone.localdate()
     return render(request, "compta/compte_journal.html", {

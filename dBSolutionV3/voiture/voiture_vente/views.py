@@ -56,6 +56,10 @@ def liste(request):
     statut = request.GET.get("statut")
     if statut in VenteVehicule.Statut.values:
         qs = qs.filter(statut=statut)
+    if request.GET.get("export") == "pdf":
+        from .documents import liste_pdf
+        return liste_pdf(request, qs, annee if annee and annee.isdigit() else "",
+                         dict(VenteVehicule.Statut.choices).get(statut, ""))
     totaux = qs.filter(statut=VenteVehicule.Statut.EMISE).aggregate(
         nb=Count("id"), htva=Sum("prix_htva"), tva=Sum("montant_tva"), tvac=Sum("prix_tvac"))
     annees = sorted({d.year for d in _ventes(request).values_list("date_vente", flat=True) if d}, reverse=True)
@@ -344,6 +348,9 @@ DOCUMENTS = {
 def pdf(request, pk, document):
     if not _autorise(request.user):
         return _refuser(request)
+    from .documents import DOCUMENTS_VENTE
+    if document in DOCUMENTS_VENTE:  # bon de commande, check-list, reçu
+        return DOCUMENTS_VENTE[document](request, get_object_or_404(_ventes(request), pk=pk))
     if document not in DOCUMENTS:
         raise Http404
     vente = get_object_or_404(_ventes(request), pk=pk)

@@ -17,6 +17,7 @@ urlpatterns = [
     path("<uuid:pk>/", views.facture_detail_view, name="detail"),
     path("<uuid:pk>/modifier/", views.facture_modifier_view, name="modifier"),
     path("<uuid:pk>/pdf/", views.facture_pdf_view, name="pdf"),
+    path("<uuid:pk>/recu/<int:paiement_id>/", views.recu_paiement_view, name="recu"),
     path("<uuid:pk>/xml/", views.facture_xml_view, name="xml"),
     path("<uuid:pk>/peppol/", views.facture_envoyer_peppol_view, name="envoyer_peppol"),
     path("<uuid:pk>/paiement/", views.facture_paiement_view, name="paiement"),

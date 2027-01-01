@@ -15,6 +15,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
             <a href="{% url 'voiture_vente:statistiques' %}{% if annee %}?annee={{ annee }}{% endif %}" class="vv-btn" style="background:#1e3a8a">📊 {% trans "Statistiques" %}</a>
+            <a href="?annee={{ annee }}&statut={{ statut }}&export=pdf" target="_blank" class="vv-btn vv-btn-pdf">PDF {% trans "liste" %}</a>
             <a href="{% url 'voiture_vente:nouvelle' %}" class="vv-btn vv-btn-vente">+ {% trans "Vendre un véhicule" %}</a>
         </div>
     </div>

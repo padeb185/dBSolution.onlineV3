@@ -24,6 +24,7 @@
             <option value="externe" {% if type_filtre == "externe" %}selected{% endif %}>{% trans "Maintenances externes" %}</option>
             <option value="carrosserie" {% if type_filtre == "carrosserie" %}selected{% endif %}>{% trans "Carrosserie externe" %}</option>
         </select>
+        <a href="?fournisseur={{ fournisseur_id|urlencode }}&type={{ type_filtre|urlencode }}&export=pdf" target="_blank" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500 font-semibold">PDF</a>
         <a href="{% url 'achat_mds:achat_form' %}" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">{% trans "Encoder une facture d'achat" %}</a>
         <a href="{% url 'facture:maintenances' %}" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded font-semibold">{% trans "Facturation" %}</a>
     </form>

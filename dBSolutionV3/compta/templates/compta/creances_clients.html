@@ -7,6 +7,7 @@
 {% include "compta/immo/_nav.html" with icone="icons/bilan.png" %}
 
 <p class="text-gray-600 mb-4">{% blocktrans with date=c.aujourdhui|date:"d/m/Y" %}Situation au {{ date }} : factures émises non payées (TVAC), classées selon le retard par rapport à l'échéance (ou à la date de la facture), et locations réalisées pas encore facturées.{% endblocktrans %}</p>
+<p class="mb-4"><a href="?export=pdf" target="_blank" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500 font-semibold">PDF</a></p>
 
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
     <div class="bg-white shadow rounded-lg p-4"><p class="text-gray-600 text-sm">{% trans "Créances clients (TVAC)" %}</p><p class="text-2xl font-bold">{{ c.total|floatformat:"2g" }} €</p><p class="text-xs text-gray-500">{{ c.nb_factures }} {% trans "factures" %} · {{ c.clients|length }} {% trans "clients" %}</p></div>

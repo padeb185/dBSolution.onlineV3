@@ -1,0 +1,80 @@
+{% extends "core/pdf/base.html" %}
+{% load i18n %}
+{# Bon de commande / contrat de vente. Belgique : mentions de l'art. 3 de l'AR du 5 avril 2019 (16 points). #}
+{% block styles %}
+    /* Contrat et signatures sur une seule page (conditions générales ensuite) */
+    @page { margin: 8mm 11mm 11mm 11mm; }
+    body { font-size: 9.6px; } h1 { font-size: 16px; } h2 { font-size: 11px; margin: 7px 0 3px 0; }
+    table.t th, table.t td { padding: 2px 5px; }
+    .societe { margin-bottom: 4px; padding-bottom: 3px; } .societe img { max-height: 42px; } .sous-titre { margin-bottom: 0; }
+    .deux { margin-top: 4px; } .deux > div { padding: 4px 8px; line-height: 1.3; }
+    .mention { margin-top: 5px; padding: 4px 8px; } .signatures { margin-top: 6px; } .signatures > div { height: 64px; }
+    .pied { margin-top: 5px; }
+{% endblock %}
+{% block contenu %}
+{% if vente.est_annulee %}<div class="filigrane">{% trans "ANNULÉE" %}</div>{% endif %}
+<h1>{% trans "Bon de commande – contrat de vente d'un véhicule d'occasion" %}</h1>
+<div class="sous-titre">{% trans "Référence" %} : {{ vente.piece }}</div>
+{% include "voiture_vente/pdf_parties.html" %}
+
+<h2>{% trans "Véhicule vendu" %}</h2>
+<table class="t bloc">
+    <tr><th style="width:20%">{% trans "Marque / modèle" %}</th><td style="width:30%">{{ ex.voiture_marque }} {{ ex.voiture_modele.nom_modele }}</td>
+        <th style="width:20%">{% trans "Type / variante" %}</th><td>{{ ex.voiture_modele.nom_variante|default:"—" }}</td></tr>
+    <tr><th>{% trans "Motorisation" %}</th><td>{% if moteur %}{{ moteur.get_carburant_display }}{% if moteur.cylindree_l %} – {{ moteur.cylindree_l|floatformat:"-1" }} L{% endif %}{% if moteur.puissance_ch %} – {{ moteur.puissance_ch }} ch{% endif %}{% else %}<span class="ligne"></span>{% endif %}</td>
+        <th>{% trans "Numéro de châssis (VIN)" %}</th><td>{{ ex.numero_vin|default:"—" }}</td></tr>
+    <tr><th>{% trans "Première mise en circulation" %}</th><td>{{ ex.date_mise_en_circulation|date:"d/m/Y"|default:"—" }}</td>
+        <th>{% trans "Kilométrage" %}</th><td>{% if vente.kilometrage_vente %}{{ vente.kilometrage_vente|floatformat:"0g" }} km{% else %}<span class="ligne"></span> km{% endif %}</td></tr>
+    <tr><th>{% trans "Couleur" %}</th><td>{{ ex.couleur|default:"—" }}{% if ex.code_couleur %} ({{ ex.code_couleur }}){% endif %}</td>
+        <th>{% trans "Immatriculation" %}</th><td>{{ ex.immatriculation|default:"—" }}</td></tr>
+    <tr><th>{% trans "Options et accessoires" %}</th><td colspan="3" style="height:26px"></td></tr>
+    <tr><th>{% trans "État / défauts connus" %}</th><td colspan="3">{{ vente.etat_vehicule|default:"—"|linebreaksbr }}</td></tr>
+</table>
+
+<h2>{% trans "Caractéristiques spécifiques essentielles demandées par l'acheteur" %}</h2>
+<table class="t bloc"><tr><td style="height:30px"></td></tr></table>
+
+<h2>{% trans "Véhicule repris (le cas échéant)" %}</h2>
+<table class="t bloc">
+    <tr><th style="width:20%">{% trans "Marque / modèle" %}</th><td style="width:30%"></td><th style="width:20%">{% trans "Numéro de châssis (VIN)" %}</th><td></td></tr>
+    <tr><th>{% trans "Motorisation" %}</th><td></td><th>{% trans "Couleur" %}</th><td></td></tr>
+    <tr><th>{% trans "Première mise en circulation" %}</th><td></td><th>{% trans "Kilométrage" %}</th><td></td></tr>
+    <tr><th>{% trans "Exigences du vendeur" %}</th><td></td><th>{% trans "Prix de reprise" %}</th><td class="r">€</td></tr>
+</table>
+
+<h2>{% trans "Prix et paiement" %}</h2>
+<table class="t bloc">
+    {% if vente.tva_affichee %}
+    <tr><td>{% trans "Prix HTVA" %}</td><td class="r" style="width:25%">{{ vente.prix_htva|floatformat:"2g" }} €</td></tr>
+    <tr><td>{% trans "TVA" %} ({{ vente.taux_tva|floatformat:"-2" }} %)</td><td class="r">{{ vente.montant_tva|floatformat:"2g" }} €</td></tr>
+    {% endif %}
+    <tr class="total"><td>{% trans "Prix total du véhicule, TVA et taxes comprises" %}</td><td class="r" style="width:25%">{{ vente.prix_tvac|floatformat:"2g" }} €</td></tr>
+    <tr><td>{% trans "Déduction : prix de reprise" %}</td><td class="r">− ………………… €</td></tr>
+    <tr><td>{% trans "Acompte" %}{% if acompte_max %} ({% blocktrans with m=acompte_max|floatformat:"2g" %}maximum légal 15 %, soit {{ m }} €{% endblocktrans %}){% endif %}</td><td class="r">− ………………… €</td></tr>
+    <tr><td><strong>{% trans "Solde à payer" %}</strong> – {% trans "au plus tard à la livraison, par" %} {{ vente.get_mode_paiement_display }}</td><td class="r">………………… €</td></tr>
+</table>
+{% if vente.mention_legale %}<p class="gris petit">{{ vente.mention_legale }}</p>{% endif %}
+
+<h2>{% trans "Livraison, documents et garantie" %}</h2>
+<table class="t bloc">
+    <tr><th style="width:26%">{% trans "Date limite de livraison" %}</th><td>{% if vente.date_livraison %}{{ vente.date_livraison|date:"d/m/Y" }}{% else %}<span class="ligne"></span>{% endif %}</td></tr>
+    <tr><th>{% trans "Lieu de livraison" %}</th><td><span class="ligne" style="min-width:260px"></span></td></tr>
+    <tr><th>{% trans "Documents remis à la livraison" %}</th><td>{% for oui, libelle in documents %}<span class="nb"><span class="case{% if oui %} oui{% endif %}"></span>{{ libelle }}</span>&nbsp;&nbsp; {% endfor %}<br>{% trans "Nombre de clés" %} : {{ vente.nombre_cles }}</td></tr>
+    {% if vente.type_acheteur == "PARTICULIER" %}<tr><th>{% trans "Garantie légale de conformité" %}</th><td>
+        {% if belgique %}<span class="case"></span>{% trans "2 ans à compter de la livraison" %}&nbsp;&nbsp; <span class="case"></span>{% trans "1 an à compter de la livraison (réduction expressément convenue pour un véhicule d'occasion)" %}
+        {% else %}{% trans "La garantie légale de conformité s'applique conformément au droit de la consommation." %}{% endif %}</td></tr>{% endif %}
+    <tr><th>{% trans "Garantie commerciale" %}</th><td>{% if vente.garantie_duree %}{{ vente.garantie_libelle }}{% else %}{% trans "aucune garantie commerciale" %}{% endif %}</td></tr>
+    {% if vente.type_acheteur == "PARTICULIER" %}<tr><th>{% trans "Droit de rétractation" %}</th><td>
+        <span class="case"></span>{% trans "Contrat conclu dans l'établissement du vendeur : pas de droit de rétractation." %}<br>
+        <span class="case"></span>{% trans "Contrat conclu à distance ou hors établissement : rétractation possible pendant 14 jours à compter de la livraison." %}</td></tr>{% endif %}
+</table>
+<div class="mention petit">
+    {% if belgique and vente.type_acheteur == "PARTICULIER" %}<p>{% trans "La check-list de l'état du véhicule (arrêté royal du 5 avril 2019) est jointe au présent contrat et en fait partie." %}</p>{% endif %}
+    {% if conditions_generales %}<p>{% trans "Les conditions générales de vente jointes en dernière page font partie de la présente vente." %}</p>{% endif %}
+</div>
+<div class="signatures">
+    <div><strong>{% trans "Le vendeur" %}</strong><br><span class="gris">{% trans "Lieu, date, nom et signature" %}</span></div>
+    <div><strong>{% trans "L'acheteur" %}</strong><br><span class="gris">{% trans "« Lu et approuvé », lieu, date et signature" %}</span></div>
+</div>
+{% endblock %}
+{% block fin %}{% include "facture/_conditions_generales_pdf.html" %}{% endblock %}

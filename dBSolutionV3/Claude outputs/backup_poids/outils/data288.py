@@ -1,0 +1,58 @@
+LOT="Lot 288 (31 déc. 2026) : Bentley, Chrysler, Rover, Infiniti, Aston Martin, Daihatsu, Lamborghini, Chevrolet, listes completes cars-data.com"
+d=" ; source secondaire ; bases mixtes acceptees par l utilisateur le 25/12/2026"
+R={}
+def a(ma,mo,ge,p,*vs,cle=None): R.setdefault((ma,cle or mo.lower().replace(" ","-")),[]).extend((mo,ge,p,v,w) for v,w in vs)
+W="Volkswagen";A="Audi"
+Z="BMW"
+a("Bentley","Continental R","SZ","2",("Continental R 6.75 385",2450),("Continental T 6.75 420",2450),cle="continental")
+a("Bentley","Continental GT","3S","1",("Continental GT W12 560",2350),("Continental GT Speed W12 610",2350),("Continental Supersports W12 630",2240),cle="continental")
+a("Bentley","Continental GT","3W","1",("Continental GT W12 575",2320),("Continental GT W12 590",2320),("Continental Supersports W12 710",2280),cle="continental")
+a("Bentley","Continental GT","3S","2",("Continental GT W12 635",2144),("Continental GT V8 550",2065),("Continental GT Speed W12 659",2173),cle="continental")
+a("Bentley","Continental GT","3S","3",("Continental GT Speed 782",2359),("Continental GT 680",2350),cle="continental")
+a("Bentley","Flying Spur","3S","1",("Continental Flying Spur W12 560",2475),("Continental Flying Spur Speed W12 610",2475),cle="continental")
+a("Bentley","Flying Spur","3W","1",("Flying Spur W12 625",2375),("Flying Spur W12 S 635",2375),("Flying Spur V8 S 528",2317),("Flying Spur V8 507",2325))
+a("Bentley","Flying Spur","3S","2",("Flying Spur W12 635",2337),("Flying Spur V8 550",2330),("Flying Spur Hybrid 544",2430))
+a("Bentley","Flying Spur","3S","3",("Flying Spur Speed 782",2546),("Flying Spur 680",2541))
+a("Bentley","Bentayga","4V","1",("Bentayga W12 608",2340),("Bentayga Diesel 435",2399),("Bentayga V8 550",2288))
+a("Bentley","Bentayga","4V","2",("Bentayga V8 550",2316),("Bentayga Hybrid 449",2548),("Bentayga Speed W12 635",2408))
+a("Rover","25","R3","1",("1.4 84",995),("1.4 103",995),("1.6 109",1030),("1.8 117",1060),("GTi 1.8 VVC 145",1090),("2.0 iDT 101",1130),("2.0 iDT 113",1130))
+a("Rover","45","HH-R","1",("1.4 103",1180),("1.6 109",1180),("1.8 117",1230),("2.0 V6 150",1340),("2.0 iDT 101",1305),("2.0 iDT 113",1305))
+a("Rover","75","R40","1",("1.8 120",1375),("2.0 V6 150",1445),("2.5 V6 177",1445),("2.0 CDT 116",1485),("1.8 Turbo 150",1385),("2.0 CDTi 131",1485),("4.6 V8 260",1655))
+a("Chrysler","Voyager","GS","1",("2.4 152",1695),("3.3 V6 160",1750),("2.5 TD 117",1705))
+a("Chrysler","Voyager","RG","1",("2.4 148",1815),("3.3 V6 177",1850),("2.5 CRD 143",1975),("2.8 CRD 150",1915))
+a("Chrysler","Sebring","JR","1",("2.0 141",1350),("2.4 152",1450),("2.7 V6 203",1475))
+a("Chrysler","Sebring","JS","1",("2.0 158",1455),("2.7 V6 192",1520),("2.0 CRD 140",1535))
+a("Chrysler","300C","LX","1",("2.7 V6 193",1705),("3.5 V6 253",1715),("5.7 Hemi V8 345",1810),("3.0 CRD 218",1810),("SRT-8 6.1 V8 431",1895))
+a("Chrysler","PT Cruiser","PT","1",("1.6 116",1341),("2.0 141",1325),("2.4 143",1410),("GT 2.4 Turbo 223",1480),("2.2 CRD 121",1485))
+a("Infiniti","Q50","V37","1",("2.0t 211",1594),("2.2d 170",1565),("3.5 Hybrid 364",1733),("3.5 Hybrid AWD 364",1809))
+a("Infiniti","Q50","V37","2",("2.2d 170",1679),("3.5 Hybrid 364",1733))
+a("Infiniti","Q30","H15","1",("1.6t 122",1307),("1.6t 156",1307),("2.0t AWD 211",1445),("1.5d 109",1334),("2.2d 170",1422),("2.2d AWD 170",1609))
+a("Infiniti","FX","S51","1",("FX37 3.7 V6 320",1912),("FX30d 3.0 V6 238",2050),("FX50 5.0 V8 390",2020))
+a("Daihatsu","Sirion","M100","1",("1.0 56",785),("1.3 102",850))
+a("Daihatsu","Sirion","M300","1",("1.0 70",865),("1.3 87",915),("1.5 103",940))
+a("Daihatsu","Cuore","L701","1",("1.0 56",695))
+a("Daihatsu","Cuore","L251","1",("1.0 58",720))
+a("Daihatsu","Cuore","L276","1",("1.0 70",740))
+a("Aston Martin","V8 Vantage","VH","1",("V8 Vantage 4.3 385",1570),cle="vantage")
+a("Aston Martin","V8 Vantage","VH","2",("V8 Vantage 4.7 426",1630),("V8 Vantage S 4.7 436",1630),cle="vantage")
+a("Aston Martin","V12 Vantage","VH","1",("V12 Vantage 5.9 517",1680),("V12 Vantage S 5.9 573",1665),cle="vantage")
+a("Aston Martin","Vantage","VH5","1",("Vantage V8 510",1530),("V12 Vantage 700",1795),cle="vantage")
+a("Aston Martin","Vantage","VH5","2",("Vantage 665",1605),cle="vantage")
+a("Aston Martin","DB9","VH","1",("DB9 5.9 450",1710),("DB9 5.9 470",1760))
+a("Aston Martin","DB9","VH","2",("DB9 5.9 517",1785))
+a("Aston Martin","DB11","DB11","1",("DB11 V12 608",1770),("DB11 V8 510",1770))
+a("Aston Martin","DB11","DB11","2",("DB11 AMR 639",1770))
+a("Lamborghini","Gallardo","Gallardo","1",("5.0 V10 500",1430),("5.0 V10 520",1430),("Superleggera 5.0 V10 530",1330))
+a("Lamborghini","Gallardo","Gallardo","2",("LP560-4 5.2 V10 560",1400),("LP550-2 5.2 V10 550",1380),("LP570-4 Superleggera 5.2 V10 570",1340))
+a("Chevrolet","Aveo","T250","1",("1.2 72",1005))
+a("Chevrolet","Aveo","T300","1",("1.2 70",1035),("1.2 86",1035),("1.3 VCDi 75",1165),("1.3 VCDi 95",1165))
+import io
+T=io.open("voiture/voiture_modele/data/poids.py",encoding="utf8").read()
+S=[];V={}
+for (ma,sl),L in R.items():
+    key="carsdata_%s_%s_complet"%(ma.lower().replace("ë","e").replace(" ","-"),sl.replace("-",""))
+    if '"%s"'%key in T: key+="_l288"
+    S.append((key,"cars-data.com, classement complet %s %s, lu le 31/12/2026 ; « Kerb weight » (kg) le plus bas par moteur et annee, puissance pas toujours affichee, attribution par moteur et annee : "%(ma,sl)+" ; ".join("%s %s"%(v,w) for _,_,_,v,w in L)+d,"https://cars-data.com/en/%s/%s/spec/kerb-weight/all"%(ma.lower().replace("ë","e").replace(" ","-"),sl)))
+    V.setdefault(ma,[]).extend(t+(key,) for t in L)
+S=[(k,t,u.replace("/en/mercedes-amg/","/en/mercedes-benz/").replace("/en/ds-automobiles/","/en/citroen/")) for k,t,u in S]
+print({b:len(v) for b,v in V.items()}); print({k[1]:len(L) for k,L in R.items()})

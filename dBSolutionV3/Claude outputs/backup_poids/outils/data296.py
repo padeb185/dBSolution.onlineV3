@@ -1,0 +1,57 @@
+LOT="Lot 296 (31 déc. 2026) : Jaguar R, Lexus et Lexus F, Lada, Lamborghini, Maserati, Alpine, Skoda, SEAT, Ferrari, listes completes cars-data.com"
+d=" ; source secondaire ; bases mixtes acceptees par l utilisateur le 25/12/2026"
+R={}
+def a(ma,mo,ge,p,*vs,cle=None): R.setdefault((ma,cle or mo.lower().replace(" ","-")),[]).extend((mo,ge,p,v,w) for v,w in vs)
+W="Volkswagen";A="Audi"
+Z="BMW"
+a("Jaguar R","XJR","X308","1",("XJR 4.0 V8 SC 370",1775),cle="xj")
+a("Jaguar R","XJR","X350","1",("XJR 4.2 V8 SC 400",1628),cle="xj")
+a("Jaguar R","XJR","X351","1",("XJR 5.0 V8 SC 550",1870),cle="xj")
+a("Jaguar R","XJR","X351","2",("XJR575 5.0 V8 SC 575",1870),cle="xj")
+a("Jaguar R","XKR","X100","1",("XKR 4.0 V8 SC 370",1640),cle="xk")
+a("Jaguar R","XKR","X100","2",("XKR 4.2 V8 SC 400",1735),cle="xk")
+a("Jaguar R","XKR","X150","1",("XKR 4.2 V8 SC 416",1665),cle="xk")
+a("Jaguar R","XKR","X150","2",("XKR 5.0 V8 SC 510",1753),cle="xk")
+a("Jaguar R","XKR-S","X150","1",("XKR-S 5.0 V8 SC 550",1753),cle="xk")
+a("Jaguar R","S-Type R","X200","1",("S-Type R 4.2 V8 SC 400",1800),cle="s-type")
+a("Jaguar R","XFR","X250","1",("XFR 5.0 V8 SC 510",1875),cle="xf")
+a("Jaguar R","XFR-S","X250","1",("XFR-S 5.0 V8 SC 550",1875),cle="xf")
+a("Jaguar R","F-Type R","X152","1",("R 5.0 V8 SC 550",1650),cle="f-type")
+a("Jaguar R","F-Type R","X152","3",("R 5.0 V8 SC 575",1855),cle="f-type")
+a("Jaguar R","F-Type SVR","X152","1",("SVR 5.0 V8 SC 575",1705),cle="f-type")
+a("Jaguar R","F-Pace SVR","X761","1",("SVR 5.0 V8 SC 550",2070),cle="f-pace")
+a("Jaguar R","F-Pace SVR","X761","2",("SVR 5.0 V8 SC 550",2028),cle="f-pace")
+a("Skoda","Superb","3V","1",("1.4 TSI 125",1275),("1.4 TSI 150",1295))
+a("Skoda","Roomster","5J7","1",("1.6 TDI 90",1222),("1.6 TDI 105",1222))
+a("SEAT","Leon","1M","1",("Cupra R 1.8 20VT 210",1341),("Cupra R 1.8 20VT 225",1320))
+a("SEAT","Leon","5F","1",("Cupra 2.0 TSI 290",1275))
+a("Lada","Lada 110","2110","1",("1.5 78",995),("1.5 16V 94",1015),("1.6 81",1020),cle="110")
+a("Lada","Samara Berline","21099","1",("1.3 65",950),("1.5i 78",950),cle="samara")
+a("Lada","Niva (2121)","2121","1",("1.7 80",1185),cle="niva")
+a("Alpine","A110","AS1","1",("A110 Première Édition 252",1098),("A110 Pure 252",1098),("A110 Légende 252",1098),("A110 S 292",1114))
+a("Ferrari","California","F149","1",("California 460",1775),("California 30 490",1705))
+a("Lamborghini","Urus","Urus","1",("4.0 V8 Biturbo 650",2200))
+a("Lamborghini","Urus","Urus","2",("S 4.0 V8 Biturbo 666",2197),("Performante 4.0 V8 Biturbo 666",2150))
+a("Lamborghini","Urus","Urus","3",("SE 4.0 V8 Biturbo PHEV 800",2505))
+a("Lamborghini","Murciélago","Murciélago","1",("6.2 V12 580",1650),cle="murcielago")
+a("Lamborghini","Murciélago","Murciélago","2",("LP640 6.5 V12 640",1665),cle="murcielago")
+a("Lexus F","IS F","XE20","1",("IS F 5.0 V8 423",1675),cle="is")
+a("Lexus F","GS F","L10","1",("GS F 5.0 V8 477",1765),cle="gs")
+a("Lexus F","RC F","XC10","1",("RC F 5.0 V8 477",1740),cle="rc")
+a("Lexus F","RC F","XC10","2",("RC F 5.0 V8 464",1690),cle="rc")
+a("Lexus","RC","XC10","1",("RC 300h 2.5 Hybride 223",1700))
+a("Lexus","UX","MZAA10","1",("UX 250h 2.0 Hybride 184",1515),("UX 300e 204",1760))
+a("Lexus","UX","MZAA10","2",("UX 300e 204",1775))
+a("Lexus","CT","A10","1",("CT 200h 1.8 Hybride 136",1345))
+a("Maserati","GranTurismo","M145","1",("S 4.7 V8 440",1780),("MC Stradale 4.7 V8 450",1670))
+a("Maserati","Ghibli (M157)","M157","1",("S 3.0 V6 Biturbo 410",1850),("Diesel 3.0 V6 250",1835),("Diesel 3.0 V6 275",1835),cle="ghibli")
+import io
+T=io.open("voiture/voiture_modele/data/poids.py",encoding="utf8").read()
+S=[];V={}
+for (ma,sl),L in R.items():
+    key="carsdata_%s_%s_complet"%(ma.lower().replace("ë","e").replace(" ","-"),sl.replace("-",""))
+    if '"%s"'%key in T: key+="_l296"
+    S.append((key,"cars-data.com, classement complet %s %s, lu le 31/12/2026 ; « Kerb weight » (kg) le plus bas par moteur et annee, puissance pas toujours affichee, attribution par moteur et annee : "%(ma,sl)+" ; ".join("%s %s"%(v,w) for _,_,_,v,w in L)+d,"https://cars-data.com/en/%s/%s/spec/kerb-weight/all"%(ma.lower().replace("ë","e").replace(" ","-"),sl)))
+    V.setdefault(ma,[]).extend(t+(key,) for t in L)
+S=[(k,t,u.replace("/en/jaguar-r/","/en/jaguar/").replace("/en/lexus-f/","/en/lexus/").replace("/en/bmw-m/","/en/bmw/").replace("/en/opel-opc/","/en/opel/").replace("/en/renault-rs/","/en/renault/").replace("/en/audi-s/","/en/audi/").replace("/en/audi-rs/","/en/audi/").replace("/en/range-rover/","/en/land-rover/").replace("/en/mercedes-amg/","/en/mercedes-benz/").replace("/en/ds-automobiles/","/en/citroen/")) for k,t,u in S]
+print({b:len(v) for b,v in V.items()}); print({k[1]:len(L) for k,L in R.items()})

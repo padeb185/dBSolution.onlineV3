@@ -1,0 +1,21 @@
+{% extends "core/pdf/base.html" %}
+{% load i18n %}
+{% block contenu %}
+<h1>{{ titre }}{% if indicatif %}<sup style="color:#dc2626">*</sup>{% endif %}</h1>
+{% if sous_titre %}<div class="sous-titre">{{ sous_titre }}</div>{% endif %}
+{% if kpis %}<table class="kpi"><tr>{% for libelle, valeur in kpis %}<td><span class="l">{{ libelle }}</span><span class="v">{{ valeur }}</span></td>{% endfor %}</tr></table>{% endif %}
+{% for s in sections %}
+{% if s.titre %}<h2>{{ s.titre }}</h2>{% endif %}
+<table class="t">
+    <thead><tr>{% for libelle, sens in s.colonnes %}<th{% if sens == "d" %} class="r"{% endif %}>{{ libelle }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for ligne in s.lignes %}<tr>{% for classe, cellule in ligne %}<td{% if classe %} class="{{ classe }}"{% endif %}>{{ cellule }}</td>{% endfor %}</tr>
+    {% empty %}<tr><td colspan="{{ s.colonnes|length }}" class="gris">{{ s.vide|default:_("Aucune écriture sur la période.") }}</td></tr>{% endfor %}
+    {% for ligne in s.totaux %}<tr class="total">{% for classe, cellule in ligne %}<td{% if classe %} class="{{ classe }}"{% endif %}>{{ cellule }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+</table>
+{% endfor %}
+{% if note %}<p class="gris petit">{{ note }}</p>{% endif %}
+{% if signatures %}<div class="signatures">{% for s in signatures %}<div><strong>{{ s }}</strong><br><span class="gris">{% trans "Date et signature" %}</span></div>{% endfor %}</div>{% endif %}
+{% endblock %}
+{% block fin %}{% if indicatif %}{% include "core/_mention_indicative.html" %}{% endif %}{% endblock %}

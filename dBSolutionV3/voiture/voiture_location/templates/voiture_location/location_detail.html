@@ -267,6 +267,26 @@
                 {% trans "Télécharger le PDF" %}
             </a>
         </div>
+        <div class="w-full">
+            <a href="{% url 'voiture_location:location_document_pdf' location_id=location.id document='contrat' %}" target="_blank"
+               class="block w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold text-center">
+                PDF {% trans "contrat de location" %}
+            </a>
+        </div>
+        <div class="w-full">
+            <a href="{% url 'voiture_location:location_document_pdf' location_id=location.id document='etat-des-lieux' %}" target="_blank"
+               class="block w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold text-center">
+                PDF {% trans "état des lieux" %}
+            </a>
+        </div>
+        {% if location.a_caution and location.caution_date %}
+        <div class="w-full">
+            <a href="{% url 'voiture_location:location_document_pdf' location_id=location.id document='caution' %}" target="_blank"
+               class="block w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold text-center">
+                PDF {% trans "reçu de caution" %}
+            </a>
+        </div>
+        {% endif %}
     </div>
 
     {% include "voiture_location/_ventilation.html" %}

@@ -1,0 +1,38 @@
+{% extends "core/pdf/base.html" %}
+{% load i18n %}
+{% block contenu %}
+<h1>{% trans "État des lieux du véhicule – départ et retour" %}</h1>
+<div class="sous-titre">{% trans "Référence" %} : {{ reference }} – {{ location.nom_locataire }} – {{ location.date_debut|date:"d/m/Y" }}{% if location.date_fin %} → {{ location.date_fin|date:"d/m/Y" }}{% endif %}</div>
+<p><strong>{{ ex.voiture_marque }} {{ ex.voiture_modele.nom_modele }} {{ ex.voiture_modele.nom_variante|default:"" }}</strong> – {{ ex.immatriculation|default:"—" }}{% if ex.numero_vin %} – {% trans "VIN" %} {{ ex.numero_vin }}{% endif %}</p>
+<table class="t bloc">
+    <thead><tr><th style="width:28%"></th><th style="width:36%">{% trans "Départ" %}</th><th>{% trans "Retour" %}</th></tr></thead>
+    <tbody>
+    <tr><th>{% trans "Date et heure" %}</th><td>{% if suivi.sortie_le %}{{ suivi.sortie_le|date:"d/m/Y H:i" }}{% else %}&nbsp;{% endif %}</td><td>{% if suivi.retour_le %}{{ suivi.retour_le|date:"d/m/Y H:i" }}{% endif %}</td></tr>
+    <tr><th>{% trans "Kilométrage" %}</th><td>{% if suivi.kilometrage_avant is not None %}{{ suivi.kilometrage_avant|floatformat:"0g" }}{% else %}………………{% endif %} km</td><td>{% if suivi.kilometrage_apres is not None %}{{ suivi.kilometrage_apres|floatformat:"0g" }}{% else %}………………{% endif %} km</td></tr>
+    <tr><th>{% trans "Carburant / batterie" %}</th>
+        <td>{% for code, libelle in niveaux %}<span class="nb"><span class="case{% if code == suivi.niveau_essence_depart %} oui{% endif %}"></span>{{ libelle }}</span>&nbsp; {% endfor %}</td>
+        <td>{% for code, libelle in niveaux %}<span class="nb"><span class="case{% if code == suivi.niveau_essence_retour %} oui{% endif %}"></span>{{ libelle }}</span>&nbsp; {% endfor %}</td></tr>
+    </tbody>
+</table>
+<h2>{% trans "Contrôle du véhicule" %}</h2>
+<table class="t">
+    <thead><tr><th style="width:28%">{% trans "Élément" %}</th><th style="width:7%">{% trans "OK" %}</th><th style="width:29%">{% trans "Défaut constaté au départ" %}</th><th style="width:7%">{% trans "OK" %}</th><th>{% trans "Défaut constaté au retour" %}</th></tr></thead>
+    <tbody>{% for e in elements %}<tr><td>{{ e }}</td><td><span class="case"></span></td><td></td><td><span class="case"></span></td><td></td></tr>{% endfor %}</tbody>
+</table>
+{% if location.options_liste %}
+<h2>{% trans "Matériel prêté" %}</h2>
+<table class="t bloc">
+    <thead><tr><th>{% trans "Matériel" %}</th><th>{% trans "N° de l'appareil" %}</th><th class="r">{% trans "Quantité" %}</th><th>{% trans "Remis" %}</th><th>{% trans "Rendu" %}</th></tr></thead>
+    <tbody>{% for o in location.options_liste %}<tr><td>{{ o.libelle }}</td><td>{{ o.numero_appareil|default:"—" }}</td><td class="r">{{ o.quantite }}</td><td><span class="case"></span></td><td>{% if o.etat_retour %}{{ o.get_etat_retour_display }}{% else %}<span class="case"></span>{% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+{% if location.dommages_liste %}
+<h2>{% trans "Dommages constatés" %}</h2>
+<table class="t bloc"><tbody>{% for d in location.dommages_liste %}<tr><td style="width:14%">{{ d.date_constat|date:"d/m/Y" }}</td><td>{{ d.get_categorie_display }} – {{ d.description }}</td><td class="r" style="width:18%">{{ d.total_tvac|floatformat:"2g" }} €</td></tr>{% endfor %}</tbody></table>
+{% endif %}
+<div class="bloc">
+<h2>{% trans "Remarques" %}</h2>
+<table class="t"><tr><td style="height:34px"></td></tr></table>
+<div class="signatures">{% for moment in moments %}<div><strong>{{ moment }}</strong><br><span class="gris">{% trans "Loueur" %} :</span><br><br><span class="gris">{% trans "Locataire" %} :</span></div>{% endfor %}</div>
+</div>
+{% endblock %}

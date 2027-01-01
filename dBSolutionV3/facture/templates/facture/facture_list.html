@@ -26,6 +26,20 @@
 
     {% include "partials/messages.html" %}
 
+    <!-- Liste PDF des factures émises d'une année ou d'un mois -->
+    <form method="get" target="_blank" class="flex flex-wrap items-center gap-2 mb-4">
+        <input type="hidden" name="export" value="pdf">
+        <span class="font-semibold">{% trans "Liste PDF des factures émises" %}</span>
+        <select name="annee" class="border rounded px-3 py-2" aria-label="{% trans 'Année' %}">
+            {% for a in annees_pdf %}<option value="{{ a }}">{{ a }}</option>{% endfor %}
+        </select>
+        <select name="mois" class="border rounded px-3 py-2" aria-label="{% trans 'Mois' %}">
+            <option value="0">{% trans "Toute l'année" %}</option>
+            {% for m in mois_pdf %}<option value="{{ m }}">{{ m|stringformat:"02d" }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500 font-semibold">PDF</button>
+    </form>
+
     <!-- Champs de recherche (comme les listes de maintenances) -->
     <div class="bg-white shadow-md rounded-lg p-4 mb-4">
         <div class="flex flex-wrap items-end gap-3">

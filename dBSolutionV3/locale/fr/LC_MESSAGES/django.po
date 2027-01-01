@@ -13410,7 +13410,7 @@ msgstr ""
 #: vtc/models.py:91 vtc/templates/vtc/_chauffeur_corps.html:5
 #: vtc/templates/vtc/chauffeurs.html:12
 msgid "Téléphone"
-msgstr "Phone"
+msgstr "Téléphone"
 
 #: assurance/models.py:19 assurance/templates/assurance/assurance_list.html:34
 #: assurance/templates/assurance/assurance_list.html:64

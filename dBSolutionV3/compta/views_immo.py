@@ -371,6 +371,16 @@ def journal_general(request):
             w.writerow(ligne)
         return response
 
+    if request.GET.get("export") in ("pdf", "pdf-balance"):
+        from core.pdf import MAX_LIGNES
+        from .etats_pdf import journal_general_pdf
+        balance_seule = request.GET["export"] == "pdf-balance"
+        if balance_seule or len(E) <= MAX_LIGNES:
+            return journal_general_pdf(request, E, bal, annee, mois, total_debit, total_credit, plan, compte=compte,
+                                       partiel=len(choisies) < len(SOURCES), balance_seule=balance_seule)
+        messages.warning(request, _("Trop d'écritures pour un seul PDF (%(n)s) : choisissez un mois, ou l'export CSV.")
+                         % {"n": len(E)})
+
     return render(request, "compta/immo/journal_general.html", {
         "ecritures": E, "balance": bal, "total_debit": total_debit, "total_credit": total_credit,
         "equilibre": abs(total_debit - total_credit) < Decimal("0.01"),

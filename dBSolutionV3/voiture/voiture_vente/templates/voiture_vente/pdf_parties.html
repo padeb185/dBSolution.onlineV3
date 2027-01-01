@@ -1,0 +1,15 @@
+{% load i18n format_numbers %}{# Vendeur et acheteur (bon de commande, fiche d'état) #}
+<div class="deux">
+    <div><h2>{% trans "Vendeur" %}</h2>
+        <strong>{{ societe.nom }}</strong>
+        {% if societe.adresse %}<br>{{ societe.adresse.rue }} {{ societe.adresse.numero }}<br>{{ societe.adresse.code_postal }} {{ societe.adresse.ville }}{% endif %}
+        {% if societe.numero_tva %}<br>{% trans "TVA" %} : {{ societe.numero_tva|format_tva }}{% endif %}
+        {% if societe.numero_tel %}<br>{% trans "Téléphone" %} : {{ societe.numero_tel }}{% endif %}
+        {% if vendeur_email %}<br>{% trans "Email" %} : {{ vendeur_email }}{% endif %}</div>
+    <div><h2>{% trans "Acheteur" %}</h2>
+        <strong>{{ vente.acheteur_nom|default:"……………………………" }}</strong>
+        {% if vente.acheteur_adresse %}<br>{{ vente.acheteur_adresse|linebreaksbr }}{% endif %}
+        {% if vente.acheteur_tva %}<br>{% trans "TVA" %} : {{ vente.acheteur_tva }}{% endif %}
+        {% if vente.acheteur_telephone %}<br>{% trans "Téléphone" %} : {{ vente.acheteur_telephone }}{% endif %}
+        {% if vente.acheteur_email %}<br>{% trans "Email" %} : {{ vente.acheteur_email }}{% endif %}</div>
+</div>
