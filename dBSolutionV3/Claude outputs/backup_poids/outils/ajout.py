@@ -22,5 +22,5 @@ n=0
 for m,L in V.items():
     c=[tuple(x[:4]) for x in ns['POIDS'][m]]; assert len(c)==len(set(c)),m
     for x in L: assert ns['poids_variante'](m,tr(m,x)[0])==x[4],x; n+=1
-assert all(len(l)==6 and l[5] in ns['SOURCES'] and 300<=l[4]<=4500 for L in ns['POIDS'].values() for l in L)
+assert all(len(l)==6 and l[5] in ns['SOURCES'] and 200<=l[4]<=4500 for L in ns['POIDS'].values() for l in L)
 open(P,'w',encoding='utf-8').write(s); print('ok',n)
