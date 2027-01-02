@@ -54,6 +54,10 @@
     </a>
 </div>
 {% endif %}
+<p class="mt-6">
+    <a href="{% url 'culasse:guide_dephasage' %}?marque={{ exemplaire.voiture_modele.voiture_marque.nom_marque|urlencode }}"
+       class="text-blue-700 hover:underline font-semibold">{% trans "Guide du déphasage d'arbre à cames" %}</a>
+</p>
 <br>
 <br>
 

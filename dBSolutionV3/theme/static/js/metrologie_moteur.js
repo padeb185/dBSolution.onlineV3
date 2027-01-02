@@ -10,6 +10,7 @@
     if (!form) return;
 
     const PI = Math.PI;
+    const REPERES = ["haut_a", "haut_b", "milieu_a", "milieu_b", "bas_a", "bas_b"];   // chemises et pistons
 
     function num(el) {
         if (!el) return null;
@@ -70,11 +71,20 @@
             if (s === false) hors += 1;
         });
 
-        // Piston
-        const piston = g("piston_diametre");
+        // Piston : mêmes repères que la chemise (3 hauteurs × 2 axes), ovalisation et conicité sans tolérance
+        const pi = REPERES.map((r) => g("piston_" + r));
+        R("piston_ovalisation", fmt(maxi(ecart(pi[0], pi[1]), ecart(pi[2], pi[3]), ecart(pi[4], pi[5]))), null);
+        R("piston_conicite", fmt(maxi(ecart(pi[0], pi[2], pi[4]), ecart(pi[1], pi[3], pi[5]))), null);
+        // Jeu au même repère : indicatif, seul un jeu négatif est signalé
+        REPERES.forEach((r, i) => {
+            const j = ch[i] !== null && pi[i] !== null ? arrondi(ch[i] - pi[i]) : null;
+            R("jeu_" + r, fmt(j), j !== null && j < 0 ? false : null);
+        });
+        // Jeu de jupe : chemise mini / maxi − bas du piston, axe B (comparé à la tolérance)
+        const jupe = pi[5];
         const cmin = mini(...ch), cmax = maxi(...ch);
-        if (piston !== null && cmin !== null) {
-            const j1 = cmin - piston, j2 = cmax - piston;
+        if (jupe !== null && cmin !== null) {
+            const j1 = cmin - jupe, j2 = cmax - jupe;
             R("jeu_piston", j1 === j2 ? fmt(j1) : `${fmt(j1)} – ${fmt(j2)}`, statut([j1, j2], tol("jeu_piston_min"), tol("jeu_piston_max")));
         } else R("jeu_piston", "—", null);
 
@@ -299,7 +309,8 @@
         if (n) n.value = numero;
     }
 
-    const GABARITS_CYL = [["tpl-cyl-chemise", "table-chemise"], ["tpl-cyl-segments", "table-segments"],
+    const GABARITS_CYL = [["tpl-cyl-chemise", "table-chemise"], ["tpl-cyl-piston", "table-piston"], ["tpl-cyl-jeux", "table-jeux"],
+        ["tpl-cyl-segments", "table-segments"],
         ["tpl-cyl-bielle", "table-bielle"], ["tpl-cyl-chambre", "table-chambre"]];
     const GABARITS_MAN = [["tpl-man", "table-maneton"]];
     const GABARITS_TOUR = [["tpl-tour", "table-tourillon"]];

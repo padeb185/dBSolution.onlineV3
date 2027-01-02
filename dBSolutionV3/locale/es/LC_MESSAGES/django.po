@@ -119607,3 +119607,11 @@ msgstr "lista"
 
 #~ msgid "sur"
 #~ msgstr "de"
+
+#: utilisateurs/templates/utilisateurs/paie/_message_validation.html
+msgid "Ces calculs restent des estimations. Avant la première paie réelle dans un pays, faites valider une fiche par un comptable local."
+msgstr "Estos cálculos son estimaciones. Antes de la primera nómina real en un país, haga validar una nómina por un contable local."
+
+#: utilisateurs/templates/utilisateurs/paie/paie_detail.html
+msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
+msgstr "Los importes son estimaciones calculadas según los baremos belgas 2027."

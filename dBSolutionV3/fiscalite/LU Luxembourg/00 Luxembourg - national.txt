@@ -10,7 +10,7 @@ SOCIETE
 Taxe sur le chiffre d'affaires : TVA
 Plan comptable : PCN – plan comptable normalisé luxembourgeois (RGD du 12 septembre 2019)
 Comptes annuels : Bilan et compte de profits et pertes (loi du 19 décembre 2002), IRC et ICC estimés, export FAIA
-Paie nationale dans l'application : non
+Paie nationale dans l'application : oui
 
 Comptes annuels luxembourgeois (loi modifiée du 19 décembre 2002 ; schémas déposés via eCDF, références du PCN)
 établis à partir des rubriques internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.

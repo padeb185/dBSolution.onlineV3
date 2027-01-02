@@ -108,18 +108,42 @@
 
 <!-- ===================== CYLINDRES ===================== -->
 {% if lignes_cyl %}
-<h2>{% trans "Chemises et pistons" %}</h2>
+<h2>{% trans "Chemises" %}</h2>
 <table class="t mesures">
     <thead>
-        <tr><th rowspan="2">{% trans "Cyl." %}</th><th class="c" colspan="2">{% trans "Haut" %}</th><th class="c" colspan="2">{% trans "Milieu" %}</th><th class="c" colspan="2">{% trans "Bas" %}</th>
-            <th class="n" rowspan="2">{% trans "Ovalis." %}</th><th class="n" rowspan="2">{% trans "Conicité" %}</th><th class="n" rowspan="2">{% trans "Piston Ø" %}</th><th class="n" rowspan="2">{% trans "Jeu piston" %}</th></tr>
+        <tr><th rowspan="2">{% trans "Cyl." %}</th><th class="c" colspan="2">{% trans "Haut" %}</th><th class="c" colspan="2">{% trans "Milieu" %}</th><th class="c" colspan="2">{% trans "Bas" %}</th><th class="n" rowspan="2">{% trans "Ovalis." %}</th><th class="n" rowspan="2">{% trans "Conicité" %}</th></tr>
         <tr><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th></tr>
     </thead>
     <tbody>{% for l in lignes_cyl %}
         <tr><td class="coin">{{ l.numero }}</td>
             {% for x in l.chemise %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
-            <td class="n {{ l.ovalisation.c }}">{{ l.ovalisation.v }}</td><td class="n {{ l.conicite.c }}">{{ l.conicite.v }}</td>
-            <td class="n">{{ l.piston.v }}</td><td class="n {{ l.jeu_piston.c }}">{{ l.jeu_piston.v }}</td></tr>
+            <td class="n {{ l.ovalisation.c }}">{{ l.ovalisation.v }}</td><td class="n {{ l.conicite.c }}">{{ l.conicite.v }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+
+<h2>{% trans "Pistons" %}</h2>
+<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "Cyl." %}</th><th class="c" colspan="2">{% trans "Haut" %}</th><th class="c" colspan="2">{% trans "Milieu" %}</th><th class="c" colspan="2">{% trans "Bas" %}</th><th class="n" rowspan="2">{% trans "Ovalis." %}</th><th class="n" rowspan="2">{% trans "Conicité" %}</th></tr>
+        <tr><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th></tr>
+    </thead>
+    <tbody>{% for l in lignes_cyl %}
+        <tr><td class="coin">{{ l.numero }}</td>
+            {% for x in l.piston %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td class="n {{ l.piston_ovalisation.c }}">{{ l.piston_ovalisation.v }}</td><td class="n {{ l.piston_conicite.c }}">{{ l.piston_conicite.v }}</td></tr>
+    {% endfor %}</tbody>
+</table>
+
+<h2>{% trans "Jeux piston / chemise" %}</h2>
+<table class="t mesures">
+    <thead>
+        <tr><th rowspan="2">{% trans "Cyl." %}</th><th class="c" colspan="2">{% trans "Haut" %}</th><th class="c" colspan="2">{% trans "Milieu" %}</th><th class="c" colspan="2">{% trans "Bas" %}</th><th class="n" rowspan="2">{% trans "Jeu de jupe" %}</th></tr>
+        <tr><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th><th class="c">A</th><th class="c">B</th></tr>
+    </thead>
+    <tbody>{% for l in lignes_cyl %}
+        <tr><td class="coin">{{ l.numero }}</td>
+            {% for x in l.jeux %}<td class="n {{ x.c }}">{{ x.v }}</td>{% endfor %}
+            <td class="n {{ l.jeu_piston.c }}">{{ l.jeu_piston.v }}</td></tr>
     {% endfor %}</tbody>
 </table>
 

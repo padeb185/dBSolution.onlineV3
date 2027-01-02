@@ -150,7 +150,7 @@ class _LigneMesureForm(forms.ModelForm):
 class MesureCylindreForm(_LigneMesureForm):
     champs_mesure = (
         "chemise_haut_a", "chemise_haut_b", "chemise_milieu_a", "chemise_milieu_b", "chemise_bas_a", "chemise_bas_b",
-        "piston_diametre",
+        "piston_haut_a", "piston_haut_b", "piston_milieu_a", "piston_milieu_b", "piston_bas_a", "piston_bas_b",
         "segment_feu_jeu", "segment_etancheite_jeu", "segment_racleur_jeu",
         "pied_bielle_a", "pied_bielle_b", "axe_piston_diametre",
         "chambre_combustion_cm3",
@@ -160,7 +160,7 @@ class MesureCylindreForm(_LigneMesureForm):
         model = MesureCylindre
         fields = ("numero",) + (
             "chemise_haut_a", "chemise_haut_b", "chemise_milieu_a", "chemise_milieu_b", "chemise_bas_a", "chemise_bas_b",
-            "piston_diametre",
+            "piston_haut_a", "piston_haut_b", "piston_milieu_a", "piston_milieu_b", "piston_bas_a", "piston_bas_b",
             "segment_feu_jeu", "segment_etancheite_jeu", "segment_racleur_jeu",
                 "pied_bielle_a", "pied_bielle_b", "axe_piston_diametre",
             "chambre_combustion_cm3",

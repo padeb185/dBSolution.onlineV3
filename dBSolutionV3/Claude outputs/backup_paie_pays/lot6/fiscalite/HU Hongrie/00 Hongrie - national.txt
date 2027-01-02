@@ -1,0 +1,78 @@
+PENSE-BETE FISCAL — HONGRIE (HU)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : ÁFA
+Plan comptable : Egységes számlakeret hongrois (3 chiffres)
+Comptes annuels : Mérleg et eredménykimutatás par nature (számviteli törvény), társasági adó estimée
+Paie nationale dans l'application : non
+
+Mérleg et eredménykimutatás par nature, modèle « A » (számviteli törvény). Társasági adó 9 % ; 15 % à partir de 500
+  millions d'euros de revenus (bdo.hu). Helyi iparűzési adó : 2 % au plus, selon la commune.
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Egyéni vállalkozó – átalányadó
+
+
+Hongrie — egyéni vállalkozó à l'átalányadó (imposition forfaitaire sur les recettes).
+
+Sources (consultées le 2 janvier 2027) :
+  • frais forfaitaires 45 % (80 % pour les activités énumérées par la loi, 90 % pour le commerce de détail seul) ;
+    le passage à 50 %
+    est annulé ; revenu exonéré 2 082 000 Ft ; limite de recettes 41 640 000 Ft (208 200 000 Ft pour le commerce
+      de détail) —
+    berkalkulator.com, taxo.hu ;
+  • minimálbér 347 000 Ft, garantált bérminimum 396 000 Ft ; tb-járulék 18,5 %, szocho 13 % sur au moins ce
+    montant chaque mois ;
+    szja 15 % — kore-tax.hu, dont l'exemple à 12 000 000 Ft est reproduit.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Minimálbér (par mois) : 347 000
+  - Garantált bérminimum (par mois) : 396 000
+  - Revenu exonéré (moitié du minimálbér annuel) : 2 082 000
+  - Személyi jövedelemadó : 15 %
+  - Tb-járulék : 18,5 %
+  - Szociális hozzájárulási adó : 13 %
+  - Limite de recettes : 41 640 000
+  - Limite de recettes – commerce de détail seul : 208 200 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Frais forfaitaires (défaut : 45 % – cas général) ; choix : 45 % – cas général, 80 % – activités énumérées par
+    la loi, 90 % – commerce de détail seul
+  - Statut (défaut : Activité principale (főállású)) ; choix : Activité principale (főállású), Aussi salarié 36 h
+    ou étudiant (mellékállású), Pensionné : pas de cotisations
+  - Activité exigeant une qualification (garantált bérminimum) (défaut : True)
+
+Livres et obligations
+---------------------
+
+Registre des recettes (bevételi nyilvántartás), factures et pièces à conserver cinq ans ; déclaration trimestrielle
+  des cotisations.
+
+Sources
+-------
+
+  - KORE-Tax – Átalányadózás 2027 : https://kore-tax.hu/news/details/4-atalanyadozas-2027-mit-erdemes-tudni
+  - Taxo – Átalányadó 2027 : https://www.taxo.hu/tudastar/atalanyado-2027
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Helyi iparűzési adó : 2 % au plus, selon la commune (compta/bilan_ue.py) ; non calculée pour l'indépendant.

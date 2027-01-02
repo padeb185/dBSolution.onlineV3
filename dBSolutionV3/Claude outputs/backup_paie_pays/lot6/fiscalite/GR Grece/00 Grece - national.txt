@@ -1,0 +1,132 @@
+PENSE-BETE FISCAL — GRECE (GR)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : ΦΠΑ
+Plan comptable : ΕΓΛΣ – Ελληνικό Γενικό Λογιστικό Σχέδιο (ΠΔ 1123/1980)
+Comptes annuels : Ισολογισμός et κατάσταση αποτελεσμάτων κατά είδος (ν. 4308/2014, modèles Β.1.1 / Β.2.2), impôt sur
+  les sociétés estimé
+Paie nationale dans l'application : non
+
+Χρηματοοικονομικές καταστάσεις grecques (ν. 4308/2014, Ελληνικά Λογιστικά Πρότυπα, παράρτημα Β) établies à partir
+des rubriques internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.
+
+    Ισολογισμός (υπόδειγμα Β.1.1, présentation par catégorie) : μη κυκλοφορούντα et κυκλοφορούντα περιουσιακά
+              στοιχεία, καθαρή θέση, προβλέψεις, μακροπρόθεσμες et βραχυπρόθεσμες υποχρεώσεις
+    Κατάσταση αποτελεσμάτων κατά είδος (υπόδειγμα Β.2.2)
+
+    COMPLET : modèles Β.1.1 et Β.2.2
+    ABREGE  : présentation συνοπτική (proche des modèles Β.5 / Β.6 des πολύ μικρές οντότητες) : regroupements
+      seuls
+
+Les modèles grecs n'ont pas de numérotation officielle des postes : la colonne « Codes » reste vide.
+
+Correspondances retenues (à valider par le λογιστής) :
+  • frais d'établissement → άυλα πάγια ; mobilier, matériel roulant, location-financement, autres → λοιπός
+    εξοπλισμός ;
+  • créances à plus d'un an → λοιπά μη κυκλοφορούντα χρηματοοικονομικά στοιχεία ;
+  • subsides en capital → κρατικές επιχορηγήσεις (μακροπρόθεσμες υποχρεώσεις) ;
+  • résultat reporté et résultat de l'exercice → αποτελέσματα εις νέο ;
+  • services, provisions pour risques et autres charges d'exploitation → λοιπά έξοδα και ζημιές ;
+  • approvisionnements (variation des stocks de marchandises comprise) → αγορές εμπορευμάτων και υλικών.
+
+Φόρος εισοδήματος νομικών προσώπων (estimation) : 22 % du résultat avant impôts (art. 58 ν. 4172/2013 ; Deloitte et
+PwC, « Greece – corporate taxes », 2026), sans ajustements fiscaux ni report de pertes ; προκαταβολή de 80 % de
+l'impôt de l'exercice due avec l'impôt (art. 71 ν. 4172/2013). Τέλος επιτηδεύματος des personnes morales : supprimé
+en 2026 hors Attique, réduit de 50 % en Attique en 2027, aboli en 2028 (ν. 5355/2026) — non calculé.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Ελεύθερος επαγγελματίας – livres simplifiés (απλογραφικά βιβλία)
+
+
+Grèce — ελεύθερος επαγγελματίας / ατομική επιχείρηση : livres simplifiés (απλογραφικά βιβλία).
+
+Sources (consultées en décembre 2026) :
+  • barème 2026 (loi 5246/2025) : 9 % jusqu'à 10 000 €, 20 % jusqu'à 20 000 €, 26 % jusqu'à 30 000 €, 34 % jusqu'à
+    40 000 €, 39 % jusqu'à 60 000 €, 44 % au-delà ; taux réduits avec enfants à charge sur les tranches de
+    10 000 à 30 000 € (18 / 16 / 9 % et 24 / 22 / 20 % pour 1 / 2 / 3 enfants) ; jeunes : 0 % jusqu'à 20 000 €
+      avant
+    25 ans, 9 % de 10 000 à 20 000 € de 26 à 30 ans — KPMG Greece (20/11/2025), aaptaxlaw.com, jobbers.io ;
+  • cotisations EFKA 2026 des indépendants (montants mensuels des 6 catégories et de la catégorie spéciale) —
+    PwC Greece, Legal flash, février 2026 ;
+  • revenu minimum présumé (ελάχιστο τεκμαρτό εισόδημα, ν. 5073/2023, modifié par ν. 5355/2026 à partir des
+    revenus
+    2026) : non applicable les trois premières années d'activité ; montant calculé par l'AADE, saisi en option ;
+  • προκαταβολή de 55 % de l'impôt (50 % à partir de l'année fiscale 2027, ν. 5355/2026), réduite de moitié les
+    trois premières années ; τέλος επιτηδεύματος supprimé pour les indépendants depuis 2025 — KPMG Greece
+    (30/11/2026), cnn.gr, in.gr.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Fin de la tranche à 9 % : 10 000
+  - Fin de la 2e tranche : 20 000
+  - Fin de la 3e tranche : 30 000
+  - Fin de la tranche à 34 % : 40 000
+  - Fin de la tranche à 39 % : 60 000
+  - Taux de la 1re tranche : 9 %
+  - Taux de la 2e tranche : 20 %
+  - Taux de la 3e tranche : 26 %
+  - Taux de la 4e tranche : 34 %
+  - Taux de la 5e tranche : 39 %
+  - Taux de la dernière tranche : 44 %
+  - 2e tranche – 1 enfant : 18 %
+  - 2e tranche – 2 enfants : 16 %
+  - 2e tranche – 3 enfants : 9 %
+  - 3e tranche – 1 enfant : 24 %
+  - 3e tranche – 2 enfants : 22 %
+  - 3e tranche – 3 enfants : 20 %
+  - Προκαταβολή – part de l'impôt : 55 %
+  - Προκαταβολή à partir de l'année fiscale 2027 : 50 %
+  - EFKA – catégorie 1 (par mois) : 250,77
+  - EFKA – catégorie 2 (par mois) : 300,93
+  - EFKA – catégorie 3 (par mois) : 360,63
+  - EFKA – catégorie 4 (par mois) : 433,47
+  - EFKA – catégorie 5 (par mois) : 519,45
+  - EFKA – catégorie 6 (par mois) : 675,87
+  - EFKA – catégorie S (par mois) : 150,46
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Catégorie d'assurance EFKA (défaut : 1η) ; choix : 1η, 2η, 3η, 4η, 5η, 6η, Spéciale
+  - Mois d'assurance dans l'année (défaut : 12)
+  - Enfants à charge (défaut : 0)
+  - Âge (défaut : Plus de 30 ans) ; choix : Jusqu'à 25 ans, 26 à 30 ans, Plus de 30 ans
+  - Trois premières années d'activité (défaut : False)
+  - Revenu minimum présumé (ελάχιστο τεκμαρτό εισόδημα) calculé par l'AADE (défaut : —)
+
+Livres et obligations
+---------------------
+
+Livres simplifiés (recettes et dépenses, απλογραφικά βιβλία) selon les normes comptables grecques (loi 4308/2014),
+  transmission des factures à myDATA, déclaration E1 avec E3. Pièces à conserver cinq ans au moins.
+
+Sources
+-------
+
+  - KPMG Greece – Tax updates (nouveau barème 2026) : https://kpmg.com/gr/en/insights/2025/11/tax-
+    updates-20112025.html
+  - PwC Greece – Cotisations des indépendants 2026 : https://www.pwc.com/gr/en/Legal%20flash_New%20cap%20on%20remu
+    neration%20subject%20to%20social%20security%20contributions_EN%20(1).pdf
+  - AAP Tax Law – Greece tax rates 2026 : https://www.aaptaxlaw.com/World-Taxes/greece-tax-rates-income-tax-scale-
+    corporate-tax-vat-withholding-tax.html
+  - KPMG Greece – Tax updates ν. 5355/2026 : https://assets.kpmg.com/content/dam/kpmgsites/gr/pdf/2026/11/gr-tax-
+    updates-30112026-en.pdf
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée (τέλος επιτηδεύματος des personnes morales : régime transitoire de l'Attique jusqu'en
+  2027, voir la partie société).

@@ -1,0 +1,96 @@
+PENSE-BETE FISCAL — FINLANDE (FI)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : ALV
+Plan comptable : Liikekirjuri-tilikartta 2026 (4 chiffres)
+Comptes annuels : Tase et tuloslaskelma (kirjanpitoasetus), yhteisövero estimée
+Paie nationale dans l'application : oui
+
+Tase et tuloslaskelma par nature (kirjanpitoasetus). Yhteisövero 20 %, 18 % à partir de l'année fiscale 2027 (loi
+  1099/2026).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Toiminimi – elinkeinotoiminnan veroilmoitus (lomake 5)
+
+
+Finlande (continent) — toiminimi (yksityinen elinkeinonharjoittaja).
+
+Sources (consultées le 2 janvier 2027) :
+  • valtion tuloveroasteikko 2027 — vero.fi, valtioneuvosto.fi ; yrittäjävähennys 5,5 % — valtioneuvosto.fi ;
+    commune 7,6 % en moyenne —
+    veroarkki.fi ;
+  • perusvähennys 4 400 €, réduite de 18 % du dépassement ; työtulovähennys 18 %, 3 660 € au plus, réduite de 2 %
+    du revenu entre
+    38 000 € et 58 250 € — vero.fi (décision 2027), nettopalkka.fi ;
+  • YEL 24,4 % du työtulo (de 9 758,84 € à 221 625 €), remise de 22 % aux nouveaux entrepreneurs pendant 48 mois —
+    varma.fi, aspia.fi ;
+  • sairaanhoitomaksu 1,11 % et päivärahamaksu 1,01 % (dès 17 870 €) sur le YEL-työtulo — vero.fi ;
+  • Yle-vero 160 € au plus — arvento.fi ; taux de 2,5 % et seuil de 15 150 € : valeurs usuelles, à vérifier pour
+    2027.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Impôt d'État – limite de la tranche à 12,64 % : 22 700
+  - Limite de la tranche à 19 % : 33 600
+  - Limite de la tranche à 30,25 % : 41 400
+  - Limite de la tranche à 33,25 % (37,5 % au-delà) : 53 800
+  - Impôt communal moyen : 7,6 %
+  - Yrittäjävähennys : 5,5 %
+  - Perusvähennys : 4 400
+  - Työtulovähennys – maximum : 3 660
+  - Työtulovähennys – début de la réduction : 38 000
+  - Työtulovähennys – fin de la réduction : 58 250
+  - YEL : 24,4 %
+  - YEL-työtulo minimal : 9 758,84
+  - YEL-työtulo maximal : 221 625
+  - YEL – remise des nouveaux entrepreneurs : 22 %
+  - Sairaanhoitomaksu : 1,11 %
+  - Päivärahamaksu (YEL) : 1,01 %
+  - Päivärahamaksu – revenu minimal : 17 870
+  - Yle-vero – seuil (2,5 % au-delà) : 15 150
+  - Yle-vero – maximum : 160
+  - Impôt sur le revenu du capital : 30 %
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - YEL-työtulo confirmé (par an) (défaut : —)
+  - Nouvel entrepreneur (remise YEL de 22 %) (défaut : False)
+  - Impôt de la commune (%) (défaut : —)
+  - Impôt d'Église (%) (défaut : 0)
+  - Actif net de l'entreprise à la fin de l'année précédente (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Comptabilité simple ou en partie double, pièces à conserver six ans et livres dix ans.
+
+Sources
+-------
+
+  - Vero.fi – Ansiotulot, asteikko 2027 : https://www.vero.fi/henkiloasiakkaat/verokortti-ja-
+    veroilmoitus/tulot/ansiotulot/
+  - Varma – YEL-työtulo : https://www.varma.fi/yrittaja/yel-vakuutus/yel-tyotulon-maarittaminen/
+  - Vero.fi – Vakuutetun sairausvakuutusmaksu : https://www.vero.fi/syventavat-vero-ohjeet/ohje-
+    hakusivu/338472/vakuutetun-sairausvakuutusmaksu3/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Indépendant : impôt de la commune et impôt d'Église à saisir dans les options ; à défaut, moyenne nationale du
+  barème pour la commune.

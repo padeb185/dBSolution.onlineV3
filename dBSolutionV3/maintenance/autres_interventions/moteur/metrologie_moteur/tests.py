@@ -86,3 +86,36 @@ class WankelMetrologieTests(SimpleTestCase):
         statuts = {c["libelle"]: c["statut"] for c in r.controles()}
         self.assertEqual(statuts["Jeu latéral rotor / flasques"], StatutCote.OK)
         self.assertEqual(statuts["Segment d'apex : hauteur mini"], StatutCote.HORS)
+
+
+class PistonChemiseTests(SimpleTestCase):
+    """Chemise et piston : 3 hauteurs × 2 axes, jeux par repère et jeu de jupe."""
+
+    def _cylindre(self, chemise, piston, **tol):
+        from .models import REPERES, MesureCylindre, MetrologieMoteur
+        d = lambda v: None if v is None else Decimal(v)  # noqa: E731
+        return MesureCylindre(metrologie=MetrologieMoteur(**{k: Decimal(v) for k, v in tol.items()}), numero=1,
+                              **{f"chemise_{r}": d(v) for r, v in zip(REPERES, chemise)},
+                              **{f"piston_{r}": d(v) for r, v in zip(REPERES, piston)})
+
+    def test_jeux(self):
+        from .models import StatutCote
+        c = self._cylindre(["82.52", "82.55", "82.51", "82.53", "82.51", "82.52"],
+                           ["82.20", "82.30", None, "82.45", "82.35", "82.47"],
+                           tol_jeu_piston_min="0.03", tol_jeu_piston_max="0.07")
+        self.assertEqual(c.jeux_mesures, [Decimal("0.32"), Decimal("0.25"), None, Decimal("0.08"), Decimal("0.16"), Decimal("0.05")])
+        self.assertEqual((c.jeu_piston_min, c.jeu_piston_max), (Decimal("0.04"), Decimal("0.08")))      # jupe = bas, axe B
+        self.assertEqual((c.piston_ovalisation, c.piston_conicite), (Decimal("0.12"), Decimal("0.17")))
+        self.assertEqual((c.chemise_ovalisation, c.chemise_conicite), (Decimal("0.03"), Decimal("0.03")))
+        hors = [str(x["libelle"]) for x in c.controles() if x["statut"] == StatutCote.HORS]
+        self.assertEqual(hors, ["Jeu piston / chemise maxi"])                                            # jeux par hauteur : indicatifs
+
+    def test_jeu_negatif_signale_sans_tolerance(self):
+        c = self._cylindre(["82.50"] * 6, [None, None, None, "82.52", None, None])
+        self.assertEqual(c.nombre_hors_tolerance, 1)
+        self.assertIsNone(c.jeu_piston_min)
+
+    def test_sans_piston(self):
+        c = self._cylindre(["82.50"] * 6, [None] * 6)
+        self.assertEqual(c.jeux_mesures, [None] * 6)
+        self.assertEqual(c.nombre_hors_tolerance, 0)

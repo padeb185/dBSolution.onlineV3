@@ -1,0 +1,144 @@
+PENSE-BETE FISCAL — ETATS-UNIS (US)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : Sales tax
+Plan comptable : US GAAP (plan de comptes à 4 chiffres)
+Comptes annuels : Balance Sheet et Income Statement US GAAP, impôt fédéral et de l'État estimés
+Paie nationale dans l'application : oui
+
+États financiers américains (US GAAP) établis à partir des rubriques internes (compta.bilan.comptes_annuels) :
+
+    Balance Sheet (classified)  : current / noncurrent assets, current / long-term liabilities, stockholders'
+      equity
+    Income Statement (multi-step) : revenue, cost of revenue, gross profit, operating expenses, operating
+      income,
+                                    other income (expense), income before income
+                                      taxes, income tax expense, net income
+
+Les montants sont ceux du schéma interne : seule la présentation change. Schéma « abrégé » = présentation condensée.
+Impôts : estimation de l'impôt fédéral (21 %) et de l'impôt de l'État de la société (barème 2026, core.etats_us),
+pour une C corporation ; à remplacer par la provision calculée par le CPA.
+
+Points de divergence avec le droit belge (à revoir par le CPA) :
+  • frais d'établissement : passés en charges aux États-Unis (ASC 720-15), ici présentés en « Organization costs »
+    ;
+  • plus-values de réévaluation : non admises en US GAAP (coût historique) ;
+  • subsides en capital : présentés en produits différés (Deferred government grants) dans le passif non courant ;
+  • les éléments non récurrents (pas de « extraordinary items » en US GAAP) restent dans le résultat
+    d'exploitation.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Sole proprietor – Schedule C (Form 1040)
+
+
+États-Unis — sole proprietor (Schedule C) : self-employment tax, impôt fédéral, retraite et assurance santé des
+indépendants, child tax credit, impôt sur le revenu de l'État, acomptes trimestriels.
+
+Sources (consultées en décembre 2026) :
+  • tranches et standard deduction 2026 (Rev. Proc. 2025-32, One Big Beautiful Bill) : célibataire 10 % jusqu'à
+    12 400 $, 12 % jusqu'à 50 400 $, 22 % jusqu'à 105 700 $, 24 % jusqu'à 201 775 $, 32 % jusqu'à 256 225 $, 35
+      %
+    jusqu'à 640 600 $, 37 % au-delà (couple : 24 800 / 100 800 / 211 400 / 403 550 / 512 450 / 768 700 $) ;
+    standard deduction 16 100 $ / 32 200 $ — irs.gov (IR-2025-103), KPMG ;
+  • self-employment tax : 92,35 % du bénéfice net, 12,4 % (OASDI) jusqu'au wage base 2026 de 184 500 $, 2,9 %
+    (Medicare) sans plafond, + 0,9 % au-delà de 200 000 $ / 250 000 $ ; moitié déductible — ssa.gov ;
+  • déduction QBI (section 199A) : 20 %, sans limitation sous 201 750 $ / 403 500 $ de revenu imposable en 2026 —
+    Rev. Proc. 2025-32, Spidell, CRS IF13321 ;
+  • retraite 2026 : elective deferral 401(k) 24 500 $, plafond des cotisations à un plan à cotisations définies
+    (SEP-IRA, Solo 401(k)) 72 000 $ ; pour un indépendant, cotisation « employeur » de 20 % du bénéfice diminué
+      de
+    la moitié de la self-employment tax (25 % de la rémunération) — IRS IR-2025-111, Notice 2025-67, Pub. 560 ;
+  • self-employed health insurance deduction (Form 7206), limitée au bénéfice — IRS ;
+  • child tax credit 2026 : 2 200 $ par enfant de moins de 17 ans, dont 1 700 $ remboursables (15 % des revenus
+    d'activité au-delà de 2 500 $), réduit de 50 $ par tranche de 1 000 $ d'AGI au-delà de 200 000 $ / 400 000 $
+      —
+    IRS, Tax Policy Center, Kiplinger ;
+  • impôt de l'État 2026 : 8 États sans impôt sur le revenu ; taux uniques et déductions des États à flat tax —
+    Tax Foundation, « State Individual Income Tax Rates and Brackets, 2026 ».
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Célibataire – fin de la tranche à 10 % : 12 400
+  - Célibataire – fin de la tranche à 12 % : 50 400
+  - Célibataire – fin de la tranche à 22 % : 105 700
+  - Célibataire – fin de la tranche à 24 % : 201 775
+  - Célibataire – fin de la tranche à 32 % : 256 225
+  - Célibataire – fin de la tranche à 35 % : 640 600
+  - Couple – fin de la tranche à 10 % : 24 800
+  - Couple – fin de la tranche à 12 % : 100 800
+  - Couple – fin de la tranche à 22 % : 211 400
+  - Couple – fin de la tranche à 24 % : 403 550
+  - Couple – fin de la tranche à 32 % : 512 450
+  - Couple – fin de la tranche à 35 % : 768 700
+  - Standard deduction – célibataire : 16 100
+  - Standard deduction – couple : 32 200
+  - Part du bénéfice soumise (net earnings) : 92,35 %
+  - Social Security (OASDI) : 12,4 %
+  - Social Security wage base : 184 500
+  - Medicare : 2,9 %
+  - Additional Medicare Tax : 0,9 %
+  - Seuil Additional Medicare – célibataire : 200 000
+  - Seuil Additional Medicare – couple : 250 000
+  - Déduction QBI (section 199A) : 20 %
+  - Seuil QBI – célibataire : 201 750
+  - Seuil QBI – couple : 403 500
+  - Cotisation employeur SEP / Solo 401(k) (part du bénéfice net) : 20 %
+  - Plafond annuel des cotisations (plan à cotisations définies) : 72 000
+  - Solo 401(k) – elective deferral : 24 500
+  - Child tax credit par enfant : 2 200
+  - Part remboursable du child tax credit par enfant : 1 700
+  - Child tax credit – début de la réduction (célibataire) : 200 000
+  - Child tax credit – début de la réduction (couple) : 400 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Filing status (défaut : Single) ; choix : Single, Married filing jointly
+  - Salaires et autres revenus du foyer (W-2…) (défaut : 0)
+  - Enfants de moins de 17 ans (child tax credit) (défaut : 0)
+  - Plan de retraite de l'indépendant (défaut : Aucun) ; choix : Aucun, SEP-IRA, Solo 401(k)
+  - Cotisation de retraite souhaitée (plafonnée au maximum autorisé) (défaut : 0)
+  - Primes d'assurance santé de l'indépendant et de sa famille (défaut : 0)
+  - État de résidence fiscale (défaut : État de la société (fiche société))
+  - Impôt de l'État : taux moyen estimé (%) pour les États à barème progressif (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Registre des recettes et des dépenses (cash ou accrual method), justificatifs des frais, registre des
+  immobilisations (Form 4562) ; acomptes trimestriels (Form 1040-ES) aux 15 avril, 15 juin, 15 septembre et 15
+  janvier. Pièces à conserver au moins trois ans (sept ans dans certains cas).
+
+Sources
+-------
+
+  - IRS – Tax inflation adjustments for tax year 2026 : https://www.irs.gov/newsroom/irs-releases-tax-inflation-
+    adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+  - SSA – Contribution and benefit base : https://www.ssa.gov/oact/cola/cbb.html
+  - IRS – Rev. Proc. 2025-32 : https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  - IRS – Self-employment tax : https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-
+    social-security-and-medicare-taxes
+  - IRS – 401(k) limit increases to $24,500 for 2026 (IR-2025-111) : https://www.irs.gov/newsroom/401k-limit-
+    increases-to-24500-for-2026-ira-limit-increases-to-7500
+  - IRS – Publication 560 (retirement plans for small business) : https://www.irs.gov/publications/p560
+  - Tax Policy Center – Child tax credit : https://taxpolicycenter.org/briefing-book/what-child-tax-credit
+  - Tax Foundation – State income tax rates 2026 : https://taxfoundation.org/data/all/state/state-income-tax-
+    rates-2026/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Un fichier par État dans ce dossier (sales tax, impôt des sociétés, impôt sur le revenu de l'indépendant).

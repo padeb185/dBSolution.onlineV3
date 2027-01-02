@@ -10,6 +10,7 @@ import ast
 import datetime
 import importlib
 import os
+import re
 import textwrap
 
 from django.utils import translation
@@ -23,6 +24,10 @@ PAYS = [
     ("BE", "Belgique"), ("FR", "France"), ("DE", "Allemagne"), ("NL", "Pays-Bas"), ("LU", "Luxembourg"),
     ("GB", "Royaume-Uni"), ("ES", "Espagne"), ("IT", "Italie"), ("GR", "Grece"), ("CH", "Suisse"),
     ("US", "Etats-Unis"),
+    ("AT", "Autriche"), ("PT", "Portugal"), ("IE", "Irlande"), ("DK", "Danemark"), ("SE", "Suede"), ("FI", "Finlande"),
+    ("PL", "Pologne"), ("CZ", "Tchequie"), ("SK", "Slovaquie"), ("HU", "Hongrie"), ("SI", "Slovenie"), ("HR", "Croatie"),
+    ("RO", "Roumanie"), ("BG", "Bulgarie"), ("CY", "Chypre"), ("MT", "Malte"), ("EE", "Estonie"), ("LV", "Lettonie"),
+    ("LT", "Lituanie"),
 ]
 BILAN = {"DE": "compta/bilan_hgb.py", "NL": "compta/bilan_nl.py", "LU": "compta/bilan_lu.py", "GB": "compta/bilan_gb.py",
          "ES": "compta/bilan_es.py", "IT": "compta/bilan_it.py", "GR": "compta/bilan_gr.py", "CH": "compta/bilan_ch.py",
@@ -62,6 +67,30 @@ REGIONS = {
         "(société : de 4 % à 13 % environ) — ?taux_cantonal= dans l'URL du bilan.",
     ],
     "US": ["Un fichier par État dans ce dossier (sales tax, impôt des sociétés, impôt sur le revenu de l'indépendant)."],
+    "AT": ["Aucune règle régionale codée."],
+    "PT": [
+        "Société : derrama municipal, jusqu'à 1,5 % du lucro tributável selon la commune (compta/bilan_ue.py).",
+        "Madère et Açores : taux plus bas, non codés (l'estimation vaut pour le Portugal continental).",
+    ],
+    "IE": ["Aucune règle régionale codée."],
+    "DK": ["Indépendant : kommuneskat de la commune à saisir dans les options ; à défaut, moyenne nationale du barème."],
+    "SE": ["Indépendant : impôt de la commune et de la région à saisir dans les options ; à défaut, moyenne nationale du barème."],
+    "FI": ["Indépendant : impôt de la commune et impôt d'Église à saisir dans les options ; à défaut, moyenne nationale du barème "
+           "pour la commune."],
+    "PL": ["Aucune règle régionale codée."],
+    "CZ": ["Aucune règle régionale codée."],
+    "SK": ["Aucune règle régionale codée."],
+    "HU": ["Helyi iparűzési adó : 2 % au plus, selon la commune (compta/bilan_ue.py) ; non calculée pour l'indépendant."],
+    "SI": ["Aucune règle régionale codée."],
+    "HR": ["Indépendant au réel : taux inférieur et supérieur de la commune à saisir dans les options ; 20 % et 30 % à défaut de "
+           "décision locale, 23 % et 33 % à Zagreb (compta/independant_pays/hr.py)."],
+    "RO": ["Indépendant : la normă de venit dépend de l'activité et de la localité, montant à saisir dans les options."],
+    "BG": ["Aucune règle régionale codée (патентен данък communal non calculé)."],
+    "CY": ["Aucune règle régionale codée."],
+    "MT": ["Aucune règle régionale codée."],
+    "EE": ["Aucune règle régionale codée."],
+    "LV": ["Aucune règle régionale codée."],
+    "LT": ["Aucune règle régionale codée."],
 }
 
 SOCIETE_SANS_MODULE = {
@@ -97,6 +126,13 @@ def titre(t, car="="):
 
 def valeur(v):
     return str(v).replace(".", ",")
+
+
+def societe_ue(cc):
+    """Paragraphe du pays dans la docstring de compta/bilan_ue.py (chaque pays y commence par « XX : »)."""
+    m = re.search(rf"(?ms)^{cc} : (.+?)(?=^[A-Z]{{2}} : |^\s*$|\Z)", docstring("compta/bilan_ue.py"))
+    texte = " ".join(m.group(1).split()) if m else ""
+    return texte[:1].upper() + texte[1:]
 
 
 def section_independant(cc):
@@ -153,6 +189,10 @@ def section_societe(cc):
         out.append(bloc(SOCIETE_SANS_MODULE[cc]))
     if cc in BILAN:
         out.append(bloc(docstring(BILAN[cc])))
+    elif societe_ue(cc):
+        out.append(bloc(societe_ue(cc)))
+        out.append(bloc("Estimation dans l'application : impôt dû si tout le bénéfice était distribué (compta/bilan_ue.py)." if cc in ("EE", "LV") else
+                        "Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes (compta/bilan_ue.py)."))
     if cc == "DE":
         out.append(bloc("Impôts estimés (impots_hgb) : Körperschaftsteuer 15 %, Solidaritätszuschlag 5,5 % de la KSt, "
                         "Gewerbesteuer = (bénéfice + 25 % des intérêts au-delà de 200 000 €, arrondi à 100 € inférieur) "

@@ -1,0 +1,81 @@
+PENSE-BETE FISCAL — LETTONIE (LV)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : PVN
+Plan comptable : Kontu plāns letton (4 chiffres)
+Comptes annuels : Bilance et peļņas vai zaudējumu aprēķins par nature, UIN sur le bénéfice distribué
+Paie nationale dans l'application : oui
+
+Bilance et compte de résultat par nature. UIN dû seulement sur le bénéfice distribué : 20/80 du dividende net ;
+  option à 15 % pour les sociétés détenues par des personnes physiques (vid.gov.lv).
+Estimation dans l'application : impôt dû si tout le bénéfice était distribué (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Saimnieciskās darbības veicējs ou mikrouzņēmumu nodoklis
+
+
+Lettonie — saimnieciskās darbības veicējs : régime général (IIN et VSAOI) ou mikrouzņēmumu nodoklis.
+
+Sources (consultées le 2 janvier 2027) :
+  • VSAOI 31,07 % de 820 € par mois et 10 % du reste, 10 % seulement sous 820 € ; objet maximal 105 300 € ; IIN
+    25,5 %, 33 % au-delà de 105 300 €
+    et 3 % de plus au-delà de 200 000 € ; neapliekamais minimums 6 840 € ; MUN 25 %, 10 % pour les débutants —
+      irskaidrs.lv, fm.gov.lv, mk.gov.lv ;
+  • plus de VSAOI minimales pour les indépendants depuis 2026 — vid.gov.lv.
+La déduction des VSAOI avant l'IIN est confirmée par les écarts annuels publiés par irskaidrs.lv (reproduits en
+  test).
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Salaire minimum mensuel : 820
+  - VSAOI – taux complet : 31,07 %
+  - VSAOI – pension seule : 10 %
+  - VSAOI – objet annuel maximal : 105 300
+  - IIN : 25,5 %
+  - IIN – taux supérieur : 33 %
+  - IIN – seuil du taux supérieur : 105 300
+  - IIN – supplément des hauts revenus : 3 %
+  - IIN – seuil du supplément : 200 000
+  - Neapliekamais minimums (par an) : 6 840
+  - Abattement par personne à charge (par an) : 3 000
+  - Mikrouzņēmumu nodoklis : 25 %
+  - Mikrouzņēmumu nodoklis – débutants (dès le 1er avril) : 10 %
+  - Débutants – chiffre d'affaires maximal : 12 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Régime (défaut : Général (IIN et VSAOI)) ; choix : Général (IIN et VSAOI), Mikrouzņēmumu nodoklis,
+    Mikrouzņēmumu nodoklis – débutant
+  - Personnes à charge (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Saimnieciskās darbības ieņēmumu un izdevumu uzskaites žurnāls (comptabilité simple) ; déclaration annuelle D3,
+  rapport trimestriel des VSAOI.
+
+Sources
+-------
+
+  - Ir skaidrs – Pašnodarbinātā nodokļi 2027 : https://irskaidrs.lv/celvedis/nodokli-2027
+  - Finanšu ministrija – Izmaiņas 2027 : https://www.fm.gov.lv/lv/izmainas-nodoklu-un-finansu-joma-sakot-
+    ar-2027-gadu
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

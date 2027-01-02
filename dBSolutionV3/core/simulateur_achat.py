@@ -20,8 +20,9 @@ from . import decote as dc
 from . import plan_entretien as pe
 
 ZERO = D("0.00")
-# Pays dont le simulateur calcule les taxes (barèmes de particulier/simulateur.py)
-PAYS_AVEC_BAREME = ("BE", "FR", "LU", "NL", "DE")
+# Pays dont le simulateur calcule les taxes (particulier/taxes_belgique.py et taxes_pays.py)
+PAYS_AVEC_BAREME = ("BE", "FR", "LU", "NL", "DE", "AT", "ES", "IT", "GB", "CH", "PT", "IE", "DK", "SE", "FI", "NO", "PL", "CZ", "SK",
+                    "HU", "SI", "RO", "BG", "GR", "CY", "EE", "LV", "LT", "MC", "US", "CA", "MX")
 
 
 def r2(x):

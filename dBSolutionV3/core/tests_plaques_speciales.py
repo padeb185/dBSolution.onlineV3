@@ -37,7 +37,8 @@ class PlaquesSpecialesTests(SimpleTestCase):
         courte = plaque_speciale("Allemagne", "K 04123")
         self.assertEqual(courte["type"], "de_courte_duree")
         self.assertTrue(courte["sans_euro"])
-        for numero in ("B AB 1234", "M X 6", "HH AB 603"):
+        self.assertEqual(self._type("Allemagne", "HH 1234 A"), "de_exportation")
+        for numero in ("B AB 1234", "M X 6", "HH AB 603", "HAB123E", "HH-1234", "H-AB 123E"):
             self.assertIsNone(plaque_speciale("Allemagne", numero), numero)
 
     def test_autres_pays_europeens(self):

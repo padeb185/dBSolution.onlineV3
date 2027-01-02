@@ -11,7 +11,7 @@ Taxe sur le chiffre d'affaires : ΦΠΑ
 Plan comptable : ΕΓΛΣ – Ελληνικό Γενικό Λογιστικό Σχέδιο (ΠΔ 1123/1980)
 Comptes annuels : Ισολογισμός et κατάσταση αποτελεσμάτων κατά είδος (ν. 4308/2014, modèles Β.1.1 / Β.2.2), impôt sur
   les sociétés estimé
-Paie nationale dans l'application : non
+Paie nationale dans l'application : oui
 
 Χρηματοοικονομικές καταστάσεις grecques (ν. 4308/2014, Ελληνικά Λογιστικά Πρότυπα, παράρτημα Β) établies à partir
 des rubriques internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.

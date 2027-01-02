@@ -1,0 +1,99 @@
+PENSE-BETE FISCAL — CROATIE (HR)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : PDV
+Plan comptable : Računski plan za poduzetnike, modèle RRiF (3 chiffres)
+Comptes annuels : Bilanca et račun dobiti i gubitka par nature, porez na dobit estimé
+Paie nationale dans l'application : non
+
+Bilanca et račun dobiti i gubitka par nature. Porez na dobit 10 % jusqu'à 1 000 000 € de revenus, 18 % au-delà, sur
+  toute la base (NN 142/2026).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Obrt na dohodak ou paušalni obrt
+
+
+Croatie — obrt imposé au réel (obrt na dohodak) ou paušalni obrt.
+
+Sources (consultées le 2 janvier 2027) :
+  • salaire moyen 2 166,00 € (NN 136/26) ; base mensuelle 65 % au réel (1 407,90 €), 40 %, 45 % ou 50 % au forfait
+    selon les recettes de
+    l'année précédente ; MIO 15 % + 5 %, santé 16,5 % — racunovodstvo.hr, mojobrt.hr, racunovodstvo-porezi.hr ;
+  • activité secondaire : 7,5 % + 2,5 % + 7,5 % du revenu, base annuelle maximale 16 894,80 € — mojobrt.hr,
+    racunovodstvo.hr ;
+  • paušalni obrt : sept classes jusqu'à 60 000 €, impôt de 12 % du revenu forfaitaire (NN 142/2026) —
+    solventaservices.hr, billko.eu ;
+  • impôt au réel : taux de la commune jusqu'à 60 000 €, puis taux supérieur ; 20 % et 30 % à défaut de décision
+    locale ; Zagreb 23 % et
+    33 % — porezna-uprava.gov.hr ; osobni odbitak 7 200 € — racunovodstvo.hr.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Salaire moyen servant de base : 2 166
+  - Coefficient – obrt na dohodak : 0,65
+  - Coefficient – forfait jusqu'à 40 000 € : 0,40
+  - Coefficient – forfait jusqu'à 50 000 € : 0,45
+  - Coefficient – forfait jusqu'à 60 000 € : 0,50
+  - MIO I. stup : 15 %
+  - MIO II. stup : 5 %
+  - Zdravstveno osiguranje : 16,5 %
+  - Activité secondaire – MIO I. stup : 7,5 %
+  - Activité secondaire – MIO II. stup : 2,5 %
+  - Activité secondaire – santé : 7,5 %
+  - Activité secondaire – base annuelle maximale : 16 894,80
+  - Revenu forfaitaire – recettes jusqu'à 11 300 € : 1 695
+  - Revenu forfaitaire – recettes jusqu'à 15 300 € : 2 295
+  - Revenu forfaitaire – recettes jusqu'à 19 900 € : 2 985
+  - Revenu forfaitaire – recettes jusqu'à 30 600 € : 4 590
+  - Revenu forfaitaire – recettes jusqu'à 40 000 € : 6 000
+  - Revenu forfaitaire – recettes jusqu'à 50 000 € : 15 000
+  - Revenu forfaitaire – recettes jusqu'à 60 000 € : 27 000
+  - Impôt du paušalni obrt : 12 %
+  - Osobni odbitak (par an) : 7 200
+  - Seuil du taux supérieur : 60 000
+  - Limite de recettes du paušalni obrt : 60 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Paušalni obrt (forfait) (défaut : False)
+  - Activité secondaire (déjà assuré par un emploi) (défaut : False)
+  - Paušalni obrt : recettes de l'année précédente (défaut : —)
+  - Taux inférieur de la commune (%) (défaut : 20)
+  - Taux supérieur de la commune (%) (défaut : 30)
+
+Livres et obligations
+---------------------
+
+Au réel : knjiga primitaka i izdataka, popis dugotrajne imovine, evidencija o tražbinama i obvezama. Au forfait :
+  evidencija o prometu (KPR) et izvješće PO-SD en janvier.
+
+Sources
+-------
+
+  - Računovodstvo.hr – Doprinosi obrtnika 2027 : https://racunovodstvo.hr/korisne-informacije/obrti/doprinosi-
+    obrtnika/
+  - Računovodstvo.hr – Paušalni obrt 2027 : https://racunovodstvo.hr/korisne-informacije/obrti/pausalni-obrt-
+    uvjeti-porez-i-rokovi/
+  - Porezna uprava – Porezna osnovica i stope : https://porezna-uprava.gov.hr/hr/porezna-osnovica-i-stope/4775
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Indépendant au réel : taux inférieur et supérieur de la commune à saisir dans les options ; 20 % et 30 % à défaut
+  de décision locale, 23 % et 33 % à Zagreb (compta/independant_pays/hr.py).

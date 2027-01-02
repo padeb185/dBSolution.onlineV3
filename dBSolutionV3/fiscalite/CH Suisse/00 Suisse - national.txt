@@ -10,7 +10,7 @@ SOCIETE
 Taxe sur le chiffre d'affaires : TVA
 Plan comptable : Plan comptable suisse PME (Kontenrahmen KMU)
 Comptes annuels : Bilan et compte de résultat CO (art. 959a / 959b), IFD et impôts cantonaux estimés
-Paie nationale dans l'application : non
+Paie nationale dans l'application : oui
 TVA, taux normal : 8,1 % (core/pays.py)
 
 Comptes annuels suisses (Code des obligations : bilan art. 959a, compte de résultat par nature art. 959b al. 2)

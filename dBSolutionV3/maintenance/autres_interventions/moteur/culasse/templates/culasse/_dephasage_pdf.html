@@ -1,0 +1,21 @@
+{% load i18n %}
+{% if culasse.dephasage_renseigne %}
+<h2>{% trans "Déphasage d'arbre à cames et levée variable" %}</h2>
+<table class="table-2-cols">
+    <thead><tr><th>{% trans "Élément contrôlé" %}</th><th>{% trans "Résultat" %}</th></tr></thead>
+    <tbody>
+        {% if culasse.dephasage_systeme %}<tr><td>{% trans "Système" %}</td><td>{{ culasse.get_dephasage_systeme_display }}</td></tr>{% endif %}
+        {% if culasse.dephasage_symptomes_libelles %}<tr><td>{% trans "Symptômes" %}</td><td>{{ culasse.dephasage_symptomes_libelles|join:", " }}</td></tr>{% endif %}
+        {% for libelle, valeur in culasse.dephasage_mesures %}<tr><td>{{ libelle }}</td><td>{{ valeur }}</td></tr>{% endfor %}
+        {% for p in culasse.dephasage_pieces %}
+        <tr><td>{{ p.label }}</td><td><span class="{% if p.etat == 'OK' %}ok{% elif p.etat == 'NOT_OK' %}not-ok{% else %}remplace{% endif %}">{{ p.etat_label }}</span>{% if p.fabricant %} — {{ p.fabricant }}{% endif %}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% with pistes=culasse.dephasage_pistes %}{% if pistes %}
+<div class="box" style="margin-top: 10px;">
+    <span class="label">{% trans "Pistes de diagnostic" %}</span>
+    <ul>{% for p in pistes %}<li>{{ p.texte }}</li>{% endfor %}</ul>
+</div>
+{% endif %}{% endwith %}
+{% endif %}

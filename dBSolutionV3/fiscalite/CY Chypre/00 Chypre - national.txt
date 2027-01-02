@@ -1,0 +1,81 @@
+PENSE-BETE FISCAL — CHYPRE (CY)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : VAT
+Plan comptable : Nominal codes (Sage 50, 4 chiffres) – pas de plan national
+Comptes annuels : Balance sheet et profit and loss account par nature, corporate income tax estimée
+Paie nationale dans l'application : oui
+
+Mêmes états que l'Irlande (directive 2013/34). Corporate income tax 15 % depuis 2026, 12,5 % avant.
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Αυτοτελώς εργαζόμενος (indépendant)
+
+
+Chypre — travailleur indépendant (αυτοτελώς εργαζόμενος).
+
+Sources (consultées le 2 janvier 2027) :
+  • impôt 2027 de 0 à 35 % (22 000 € exonérés), assurance sociale 16,6 %, plafond 1 404 € par semaine, GeSY 4 %
+    jusqu'à 180 000 €,
+    cotisations déductibles jusqu'à un cinquième du revenu imposable — dilosi.tax ;
+  • assiette : minimum de la catégorie professionnelle (350,88 € à 1 040,94 € par semaine en 2027), ressources
+    humaines 0,5 % — dilosi.tax ;
+    coefficients des catégories — eufreelancertools.com (table SIS 2026) ; la base hebdomadaire de 2027 (233,92
+      €) est déduite des minimums publiés.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Base hebdomadaire de l'assurance sociale : 233,92
+  - Plafond hebdomadaire : 1 404
+  - Assurance sociale : 16,6 %
+  - GeSY (santé) : 4 %
+  - GeSY – plafond annuel : 180 000
+  - Développement des ressources humaines : 0,5 %
+  - Impôt – tranche exonérée jusqu'à : 22 000
+  - Limite de la tranche à 20 % : 32 000
+  - Limite de la tranche à 25 % : 42 000
+  - Limite de la tranche à 30 % (35 % au-delà) : 72 000
+  - Cotisations déductibles – part maximale du revenu : 20 %
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Catégorie professionnelle (défaut : Professions libérales jusqu'à 10 ans, informatique, non classés) ; choix :
+    Agriculteurs, pêcheurs, vendeurs de rue, Bouchers, boulangers, pâtissiers, Commerçants, coiffeurs,
+    esthéticiennes, nettoyage, Conducteurs, techniciens, employés ; enseignants jusqu'à 10 ans, Professions
+    libérales jusqu'à 10 ans, informatique, non classés, Construction, Enseignants au-delà de 10 ans, Professions
+    libérales au-delà de 10 ans, dirigeants, grossistes, agents immobiliers
+  - Revenu assuré par semaine (défaut : —)
+
+Livres et obligations
+---------------------
+
+Livres et pièces justificatives tenus à jour ; audit ou revue des comptes au-delà de 120 000 € de recettes.
+
+Sources
+-------
+
+  - Dilosi – Cyprus tax rates 2025, 2026, 2027 : https://dilosi.tax/rates/
+  - Dilosi – Self-employed in Cyprus : https://dilosi.tax/guides/self-employed/
+  - EU Freelancer Tools – catégories : https://eufreelancertools.com/guides/cyprus-social-insurance-self-
+    employed-2026/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

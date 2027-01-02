@@ -56,7 +56,8 @@ def _sections(form):
                       + prefixe("tol_jeu_lateral_rotor_") + prefixe("tol_apex_") + prefixe("tol_jeu_apex_")
                       + prefixe("tol_jeu_segment_lateral_") + prefixe("tol_jeu_segment_coin_"),
         "chambre": champs("volume_chambre_nominal_cm3", "volume_complementaire_cm3", "taux_compression_constructeur"),
-        "tol_chemise": prefixe("tol_chemise_") + prefixe("tol_jeu_piston_"),
+        "tol_chemise": prefixe("tol_chemise_"),
+        "tol_piston": prefixe("tol_jeu_piston_"),
         "tol_segments": prefixe("tol_segment_"),
         "tol_vilebrequin": prefixe("tol_maneton_") + prefixe("tol_tourillon_"),
         "tol_coussinets": prefixe("tol_jeu_maneton_") + prefixe("tol_jeu_tourillon_"),

@@ -260,3 +260,19 @@ ul.errorlist {
 .erreurs-resume a { color: #991b1b; text-decoration: underline; cursor: pointer; }
 .erreurs-resume a:hover { color: #7f1d1d; }
 .erreurs-resume li.corrige a { color: #15803d; text-decoration: line-through; }
+
+/* === POLICES DES PLAQUES D'IMMATRICULATION (pays : core/polices_plaques.py, licences : plaques/licences/) === */
+@font-face { font-family: "Plaque fe"; src: url("plaques/plaque-fe.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-fe { font-family: "Plaque fe", Arial, sans-serif; }
+@font-face { font-family: "Plaque din"; src: url("plaques/plaque-din.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-din { font-family: "Plaque din", Arial, sans-serif; }
+@font-face { font-family: "Plaque nordique"; src: url("plaques/plaque-nordique.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-nordique { font-family: "Plaque nordique", Arial, sans-serif; }
+@font-face { font-family: "Plaque nl"; src: url("plaques/plaque-nl.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-nl { font-family: "Plaque nl", Arial, sans-serif; }
+@font-face { font-family: "Plaque uk"; src: url("plaques/plaque-uk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-uk { font-family: "Plaque uk", Arial, sans-serif; }
+@font-face { font-family: "Plaque amerique"; src: url("plaques/plaque-amerique.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-amerique { font-family: "Plaque amerique", Arial, sans-serif; }
+@font-face { font-family: "Plaque fe-eng"; src: url("plaques/plaque-fe-eng.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.plaque-police-fe-eng { font-family: "Plaque fe-eng", "Plaque fe", Arial, sans-serif; }

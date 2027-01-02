@@ -119829,3 +119829,11 @@ msgstr "Liste"
 
 #~ msgid "sur"
 #~ msgstr "von"
+
+#: utilisateurs/templates/utilisateurs/paie/_message_validation.html
+msgid "Ces calculs restent des estimations. Avant la première paie réelle dans un pays, faites valider une fiche par un comptable local."
+msgstr "Diese Berechnungen sind Schätzungen. Lassen Sie vor der ersten echten Lohnabrechnung in einem Land eine Abrechnung von einem örtlichen Buchhalter prüfen."
+
+#: utilisateurs/templates/utilisateurs/paie/paie_detail.html
+msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
+msgstr "Die Beträge sind Schätzungen nach den belgischen Tabellen 2027."

@@ -1,0 +1,72 @@
+PENSE-BETE FISCAL — MALTE (MT)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : VAT
+Plan comptable : Nominal codes (Sage 50, 4 chiffres) – pas de plan national
+Comptes annuels : Balance sheet et profit and loss account par nature, income tax estimée
+Paie nationale dans l'application : oui
+
+Mêmes états que l'Irlande. Income tax 35 % (pwc.com) ; 15 % sur option ; remboursement aux actionnaires non calculé.
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Self-occupied (Class 2)
+
+
+Malte — self-occupied : barèmes progressifs ou activité à temps partiel (TA22).
+
+Sources (consultées le 2 janvier 2027) :
+  • sept barèmes de 2027 et cotisations Class 2 de 2027 (15 %, 37,15 € à 86,14 € par semaine, 80,77 € si né avant
+    1962) — myrent.mt d'après la
+    MTCA ; seuil de 910 € — socialsecurity.gov.mt ;
+  • TA22 : 10 % jusqu'à 12 000 € de bénéfice ; exemple à 40 000 € — fratch.io.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Class 2 – taux : 15 %
+  - Class 2 – minimum par semaine : 37,15
+  - Class 2 – maximum par semaine : 86,14
+  - Class 2 – maximum si né avant 1962 : 80,77
+  - Class 2 – revenu annuel minimal : 910
+  - TA22 – impôt : 10 %
+  - TA22 – bénéfice maximal : 12 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Barème (défaut : Single) ; choix : Single, Married, Married, un enfant, Married, deux enfants ou plus, Parent,
+    Parent, un enfant, Parent, deux enfants ou plus
+  - Né avant 1962 (défaut : False)
+  - Bénéfice de l'année précédente (défaut : —)
+  - Activité à temps partiel (TA22, impôt de 10 %) (défaut : False)
+
+Livres et obligations
+---------------------
+
+Recettes, dépenses, compte de résultat et état des actifs et dettes, à conserver neuf ans ; documents de TVA au
+  moins six ans.
+
+Sources
+-------
+
+  - MyRent – Malta Income Tax Calculator 2027 (MTCA) : https://www.myrent.mt/tax-calculator
+  - Fratch – Self-employed in Malta 2027 : https://fratch.io/en/self-employment/malta
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

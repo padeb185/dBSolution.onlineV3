@@ -1,0 +1,85 @@
+PENSE-BETE FISCAL — IRLANDE (IE)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : VAT
+Plan comptable : Nominal codes irlandais (Sage 50, 4 chiffres)
+Comptes annuels : Balance sheet et profit and loss account (Companies Act 2014), Corporation Tax estimée
+Paie nationale dans l'application : non
+
+Balance sheet vertical et profit and loss account par nature (Companies Act 2014). Corporation Tax 12,5 % sur les
+  bénéfices d'exploitation, 25 % sur les revenus passifs (irishtaxhub.ie ; inchangé au budget 2027).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Sole trader – self-assessment (Form 11)
+
+
+Irlande — sole trader, self-assessment (Form 11).
+
+Sources (consultées le 2 janvier 2027) :
+  • Budget 2027, Department of Finance (gov.ie, Tax Policy Changes Book) : standard rate 20 % jusqu'à 46 500 €
+    (personne seule), 40 %
+    au-delà ; personal credit et earned income credit 2 125 € chacun ; USC 0,5 % jusqu'à 12 012 €, 2 % jusqu'à
+      30 300 €, 3 % jusqu'à
+    70 044 €, 8 % au-delà, plus 3 % au-delà de 100 000 € pour les indépendants ;
+  • PRSI Class S : 4,35 %, puis 4,5 % à partir du 1er octobre 2027, soit 4,3875 % en moyenne ; minimum 650 € ;
+    rien sous 5 000 € de
+    revenus — citizensinformation.ie, aftertax.ie. Le tableau officiel du Budget 2027 donne les mêmes montants.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Standard rate cut-off – personne seule : 46 500
+  - Standard rate cut-off – parent seul : 50 500
+  - Standard rate cut-off – couple avec un revenu : 55 500
+  - Standard rate : 20 %
+  - Higher rate : 40 %
+  - Personal tax credit (doublé pour un couple) : 2 125
+  - Earned income credit : 2 125
+  - USC – revenu exonéré jusqu'à : 13 000
+  - USC – limite de la tranche à 0,5 % : 12 012
+  - USC – limite de la tranche à 2 % : 30 300
+  - USC – limite de la tranche à 3 % : 70 044
+  - USC – surtaxe au-delà de 100 000 € : 3 %
+  - PRSI Class S (moyenne de l'année) : 4,3875 %
+  - PRSI – minimum : 650
+  - PRSI – revenu minimal : 5 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Situation (défaut : Personne seule) ; choix : Personne seule, Parent seul, Couple avec un seul revenu
+  - Autres tax credits (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Registre des ventes et des achats, pièces justificatives à conserver six ans ; déclaration et paiement au plus tard
+  le 31 octobre.
+
+Sources
+-------
+
+  - Department of Finance – Budget 2027 Tax Policy Changes :
+    https://assets.gov.ie/static/documents/c6792805/20261012_Budget_2027_Tax_Policy_Changes_Book.pdf
+  - Citizens Information – Understanding your tax as a business owner :
+    https://www.citizensinformation.ie/en/employment/types-of-employment/self-employment/understanding-your-tax-
+    as-a-business-owner/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

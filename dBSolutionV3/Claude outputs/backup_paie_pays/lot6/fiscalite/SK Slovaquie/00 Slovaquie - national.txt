@@ -1,0 +1,86 @@
+PENSE-BETE FISCAL — SLOVAQUIE (SK)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : DPH
+Plan comptable : Rámcová účtová osnova pre podnikateľov (3 chiffres)
+Comptes annuels : Súvaha et výkaz ziskov a strát par nature, daň z príjmov et minimálna daň estimées
+Paie nationale dans l'application : non
+
+Súvaha et výkaz ziskov a strát par nature. Daň z príjmov 10 % jusqu'à 100 000 € de revenus, 21 % jusqu'à 5 000 000
+  €, 24 % au-delà, sur toute la base ; minimálna daň de 340 à 11 520 € (firmaren.sk, smartuctovnik.sk, arling.sk).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : SZČO – daňová evidencia ou paušálne výdavky
+
+
+Slovaquie — SZČO (živnostník).
+
+Sources (consultées le 2 janvier 2027) :
+  • sociálne poistenie 33,15 %, base mensuelle de 972 € à 17 820 € ; mikroodvod 139,61 € ; zdravotné poistenie 16
+    %, base minimale
+    810 € ; base = bénéfice avant cotisations / 1,486 — podnikajte.sk, jaspis.sk, finsider.sk ;
+  • impôt 15 % si les recettes ne dépassent pas 100 000 €, sinon 19, 25, 30 et 35 % — podnikajte.sk ; nezdaniteľná
+    časť 6 199,62 €, réduite
+    au-delà de 27 101,20 € de base — slowakei.ahk.de, bezucto.sk (exemple à 36 000 €) ;
+  • paušálne výdavky 60 %, 20 000 € au plus — finsider.sk ; exemple à 48 000 € — uctujto.sk.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Sociálne poistenie : 33,15 %
+  - Social – base mensuelle minimale : 972
+  - Social – base mensuelle maximale : 17 820
+  - Mikroodvod (par mois) : 139,61
+  - Zdravotné poistenie : 16 %
+  - Santé – base mensuelle minimale : 810
+  - Coefficient de la base : 1,49
+  - Nezdaniteľná časť : 6 199,62
+  - Nezdaniteľná časť – début de la réduction : 27 101,20
+  - Recettes maximales pour le taux de 15 % : 100 000
+  - Impôt – taux réduit : 15 %
+  - Impôt – limite de la tranche à 19 % : 45 700,06
+  - Impôt – limite de la tranche à 25 % : 62 704,73
+  - Impôt – limite de la tranche à 30 % : 77 938,08
+  - Forfait de frais – maximum : 20 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Forfait de frais de 60 % (paušálne výdavky) (défaut : False)
+  - Assurance sociale (défaut : Cotisation normale) ; choix : Cotisation normale, Mikroodvod (petits revenus), Pas
+    encore affilié (début d'activité)
+  - Aussi salarié (pas de minimum pour la santé) (défaut : False)
+
+Livres et obligations
+---------------------
+
+Daňová evidencia ou jednoduché účtovníctvo ; avec le forfait de frais, recettes, stocks et créances. Pièces à
+  conserver dix ans.
+
+Sources
+-------
+
+  - Podnikajte.sk – Odvody SZČO od 1.1.2027 : https://www.podnikajte.sk/socialne-a-zdravotne-odvody/odvody-szco-
+    zivnostnikov-od-1-1-2027
+  - Podnikajte.sk – Sadzby dane 2027 : https://www.podnikajte.sk/dan-z-prijmov/sadzby-dane-z-prijmov-fyzickych-
+    osob-v-roku-2027
+  - Účtuj to – Živnosť alebo s. r. o. 2027 : https://www.uctujto.sk/zivnost-alebo-sro-2027-dane-odvody-dochodok/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

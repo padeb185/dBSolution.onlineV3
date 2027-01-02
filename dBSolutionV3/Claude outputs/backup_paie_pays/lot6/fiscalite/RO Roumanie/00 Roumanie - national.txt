@@ -1,0 +1,71 @@
+PENSE-BETE FISCAL — ROUMANIE (RO)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : TVA
+Plan comptable : Planul de conturi general roumain (OMFP 1802/2014)
+Comptes annuels : Bilanț et cont de profit și pierdere par nature (OMFP 1802/2014), impozit estimé
+Paie nationale dans l'application : non
+
+Bilanț et cont de profit și pierdere par nature (OMFP 1802/2014). Microîntreprindere 1 % des revenus jusqu'à 100 000
+  €, soit 534 940 lei pour 2027 (calculvenituri.ro) ; sinon impozit pe profit 16 %.
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : PFA – sistem real ou normă de venit
+
+
+Roumanie — persoană fizică autorizată (PFA), sistem real ou normă de venit.
+
+Sources (consultées le 2 janvier 2027) :
+  • salaire minimum de référence 4 325 lei ; CAS 25 % d'une base de 12 ou 24 salaires minimums ; CASS 10 % du
+    revenu net, entre 6 et
+    72 salaires minimums ; impôt 10 % après CAS et CASS — contapp.ro, econta.ro, qcontabil.ro ;
+  • pas de minimum de CASS avec un salaire d'au moins 6 salaires minimums, ni en cas de perte ; exemple à 80 250
+    lei — just-ideas.ro ;
+    exemple à 100 000 lei — birouldigital.ro.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Salaire minimum de référence : 4 325
+  - CAS (pension) : 25 %
+  - CASS (santé) : 10 %
+  - Impozit pe venit : 10 %
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Normă de venit corrigée (par an) (défaut : —)
+  - Payer la CAS sous 12 salaires minimums (défaut : False)
+  - Exonéré de CAS (pensionné, avocat…) (défaut : False)
+  - Salaire d'au moins 6 salaires minimums dans l'année (pas de CASS minimale) (défaut : False)
+
+Livres et obligations
+---------------------
+
+Registrul-jurnal de încasări și plăți, registrul-inventar, registrul de evidență fiscală ; declarația unică
+  (formular 212).
+
+Sources
+-------
+
+  - Just Ideas – Taxe PFA în 2027 : https://just-ideas.ro/taxe-pfa-2027/
+  - eConta – Taxe PFA 2027 : https://www.econta.ro/articole/taxe-pfa-2027/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Indépendant : la normă de venit dépend de l'activité et de la localité, montant à saisir dans les options.

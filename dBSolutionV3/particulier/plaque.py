@@ -8,6 +8,8 @@ et du Mexique (État / province en haut, devise ou comté en bas).
 import math
 from html import escape
 
+from core.polices_plaques import numero_svg
+
 BLANC, NOIR, ROUGE = "#FFFFFF", "#000000", "#C8102E"
 # pays : (code sur la bande, fond, texte, bordure, étoiles UE)
 STYLES = {
@@ -110,7 +112,8 @@ def plaque_svg(numero, pays, hauteur=34, region="", comte=""):
         t_code = h * 0.27 if len(code) < 3 else h * 0.22
         parties.append(f'<text x="{cx:.2f}" y="{y_code:.2f}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" '
                        f'font-weight="bold" font-size="{t_code:.2f}" fill="#FFFFFF">{escape(code)}</text>')
-    parties.append(f'<text x="{bande + zone / 2:.2f}" y="{h / 2 + taille * 0.36:.2f}" text-anchor="middle" '
+    parties.append(numero_svg(numero, code_pays, bande + zone / 2, h / 2, taille, texte, h * 0.02, zone - h * 0.2) or
+                   f'<text x="{bande + zone / 2:.2f}" y="{h / 2 + taille * 0.36:.2f}" text-anchor="middle" '
                    f'font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="{taille:.2f}" '
                    f'letter-spacing="{h * 0.02:.2f}" fill="{texte}">{escape(numero)}</text>')
     if droite:
@@ -157,7 +160,8 @@ def _monaco(numero, hauteur):
         parties.append(f'<path d="M{p(x, y)} L{p(x + 3, y + 5)} L{p(x, y + 10)} L{p(x - 3, y + 5)} Z" fill="{ROUGE}"/>')
     parties.append(_texte(gauche / 2, h * 0.86, h * 0.19, bleu, "MC"))
     cx = gauche + zone / 2
-    parties.append(_texte(cx, h * 0.6, taille, bleu, numero, espacement=h * 0.04))
+    parties.append(numero_svg(numero, "MC", cx, h * 0.42, taille, bleu, h * 0.04, zone) or
+                   _texte(cx, h * 0.6, taille, bleu, numero, espacement=h * 0.04))
     parties.append(_texte(cx, h * 0.84, h * 0.13, bleu, "PRINCIPAUTE DE MONACO", gras=False))
     return _svg(l, h, parties)
 
@@ -190,7 +194,8 @@ def _amerique(numero, pays, region, comte, hauteur):
     if st.get("haut"):
         parties.append(_texte(l / 2, h * 0.3, h * 0.08, couleur_nom, st["haut"], gras=False))
     taille = min(h * 0.42, (l * 0.86) / max(1, len(numero)) / 0.66)
-    parties.append(_texte(l / 2, h * 0.54 + taille * 0.36, taille, st["texte"], numero, espacement=h * 0.01))
+    parties.append(numero_svg(numero, pays, l / 2, h * 0.54, taille, st["texte"], h * 0.01, l * 0.88) or
+                   _texte(l / 2, h * 0.54 + taille * 0.36, taille, st["texte"], numero, espacement=h * 0.01))
     if st["bas"]:
         parties.append(_texte(l / 2, h * 0.9, h * 0.11, st.get("couleur_bas") or st["texte"], st["bas"], gras=False))
     return _svg(l, h, parties)

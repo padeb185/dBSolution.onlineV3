@@ -1,0 +1,34 @@
+{% load i18n %}
+{% comment %}Moyennes estimées depuis l'achat : consommation (L ou kWh / 100 km) et coûts d'entretien (€/100 km, HTVA).{% endcomment %}
+{% if conso_achat or conso_achat_elec or couts_achat.lignes %}
+<div class="mt-4 border border-blue-200 bg-blue-50 rounded-md p-3">
+    <h3 class="font-semibold mb-1">{% trans "Moyennes estimées depuis l'achat" %}</h3>
+    {% if km_achat %}<p class="text-xs text-gray-600 mb-2">{% blocktrans with km=km_achat|floatformat:"0g" %}Sur {{ km }} km parcourus depuis l'achat.{% endblocktrans %}</p>{% endif %}
+    <table class="w-full text-sm">
+        <tbody>
+        {% if conso_achat %}
+        <tr><td class="py-1">{% trans "Consommation" %}</td>
+            <td class="py-1 text-right font-semibold">{{ conso_achat.conso|floatformat:"2g" }} L/100 km</td><td></td></tr>
+        {% endif %}
+        {% if conso_achat_elec %}
+        <tr><td class="py-1">{% trans "Consommation électrique" %}</td>
+            <td class="py-1 text-right font-semibold">{{ conso_achat_elec.conso|floatformat:"2g" }} kWh/100 km</td><td></td></tr>
+        {% endif %}
+        {% for l in couts_achat.lignes %}
+        <tr class="border-t border-blue-100"><td class="py-1">{{ l.libelle }}</td>
+            <td class="py-1 text-right font-semibold">{% if l.par_100km is not None %}{{ l.par_100km|floatformat:"2g" }} €/100 km{% else %}—{% endif %}</td>
+            <td class="py-1 text-right text-gray-600 pl-3">{{ l.montant|floatformat:"2g" }} €</td></tr>
+        {% endfor %}
+        {% if couts_achat.total and couts_achat.lignes|length > 1 %}
+        <tr class="border-t border-blue-300"><td class="py-1 font-semibold">{% trans "Total entretien et réparations" %}</td>
+            <td class="py-1 text-right font-bold">{% if couts_achat.total.par_100km is not None %}{{ couts_achat.total.par_100km|floatformat:"2g" }} €/100 km{% else %}—{% endif %}</td>
+            <td class="py-1 text-right text-gray-600 pl-3">{{ couts_achat.total.montant|floatformat:"2g" }} €</td></tr>
+        {% endif %}
+        </tbody>
+    </table>
+    {% if couts_achat.lignes %}
+    <p class="text-xs text-gray-500 mt-2">{% trans "Montants HTVA. Estimation : total dépensé depuis l'achat ÷ kilomètres parcourus depuis l'achat." %}
+        <a href="{% url 'voiture_exemplaire:cout_km_vehicule' exemplaire_id=exemplaire.id %}" class="text-blue-700 hover:underline">{% trans "Coût au km détaillé" %}</a></p>
+    {% endif %}
+</div>
+{% endif %}

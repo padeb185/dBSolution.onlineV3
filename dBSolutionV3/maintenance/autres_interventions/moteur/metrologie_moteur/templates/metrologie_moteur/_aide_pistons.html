@@ -1,0 +1,33 @@
+{% load i18n %}{% comment %}Aide : où et comment mesurer les pistons (3 hauteurs, 2 axes) et lire les jeux.{% endcomment %}<details class="bg-blue-50 border border-blue-200 rounded p-3 my-3 text-sm" open>
+<summary class="font-semibold cursor-pointer text-blue-900">{% trans "Comment mesurer – pistons" %}</summary>
+<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:8px;">
+    <svg viewBox="0 0 380 190" width="360" style="max-width:100%; height:auto;" role="img" aria-label="{% trans 'Piston : trois hauteurs et deux axes' %}" xmlns="http://www.w3.org/2000/svg">
+        <!-- Piston de face (axe de piston vu en bout) -->
+        <path d="M40 20 h100 v138 q-50 14 -100 0 z" fill="#e2e8f0" stroke="#475569"/>
+        <line x1="40" y1="32" x2="140" y2="32" stroke="#94a3b8" stroke-width="3"/><line x1="40" y1="42" x2="140" y2="42" stroke="#94a3b8" stroke-width="3"/><line x1="40" y1="52" x2="140" y2="52" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="90" cy="100" r="13" fill="#fff" stroke="#475569"/>
+        <line x1="30" y1="66" x2="150" y2="66" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line x1="30" y1="122" x2="150" y2="122" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <line x1="30" y1="148" x2="150" y2="148" stroke="#15803d" stroke-width="3"/>
+        <text x="156" y="70" font-size="13" font-weight="bold" fill="#1d4ed8">{% trans "Haut" %}</text>
+        <text x="156" y="126" font-size="13" font-weight="bold" fill="#1d4ed8">{% trans "Milieu" %}</text>
+        <text x="156" y="153" font-size="13" font-weight="bold" fill="#15803d">{% trans "Bas" %}</text>
+        <text x="90" y="186" text-anchor="middle" font-size="11" fill="#334155">{% trans "piston (face)" %}</text>
+        <!-- Vue de dessus : axe de piston parallèle au vilebrequin -->
+        <circle cx="290" cy="95" r="48" fill="#e2e8f0" stroke="#475569"/>
+        <rect x="284" y="52" width="12" height="86" fill="#fff" stroke="#94a3b8"/>
+        <line x1="290" y1="40" x2="290" y2="150" stroke="#b91c1c" stroke-width="2.5"/>
+        <line x1="235" y1="95" x2="345" y2="95" stroke="#15803d" stroke-width="2.5"/>
+        <text x="290" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">A</text>
+        <text x="353" y="100" font-size="14" font-weight="bold" fill="#15803d">B</text>
+        <text x="290" y="186" text-anchor="middle" font-size="11" fill="#334155">{% trans "vue de dessus" %}</text>
+    </svg>
+    <ul style="flex:1; min-width:240px; margin:0; padding-left:18px; list-style:disc;">
+        <li><strong>{% trans "Instrument" %}</strong> : {% trans "micromètre d'extérieur, piston propre et à la même température que le bloc." %}</li>
+        <li><strong>{% trans "Haut / milieu / bas" %}</strong> : {% trans "haut sous la gorge du segment racleur, milieu sous l'axe de piston, bas sur la jupe, à la hauteur donnée par le constructeur." %}</li>
+        <li><strong>{% trans "Axe A / axe B" %}</strong> : {% trans "mêmes repères que la chemise : A dans l'axe du vilebrequin (donc de l'axe de piston), B perpendiculaire (sens de poussée)." %} {% trans "Laissez vide une mesure impossible (bossages d'axe en retrait)." %}</li>
+        <li><strong>{% trans "Jeu de jupe" %}</strong> = {% trans "Ø chemise (mini et maxi) − Ø du bas du piston sur l'axe B. C'est lui qui est comparé à la tolérance constructeur." %}</li>
+        <li><strong>{% trans "Jeux par hauteur" %}</strong> = {% trans "Ø chemise − Ø piston au même repère. Ils sont indicatifs : un piston est ovale et plus étroit en haut par construction." %}</li>
+    </ul>
+</div>
+</details>

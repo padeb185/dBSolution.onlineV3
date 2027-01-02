@@ -1,6 +1,6 @@
-{% load i18n %}
+{% load i18n plaques_speciales %}
 {# special : style d'une plaque de professionnel (core/plaques_speciales.py : fond, texte, bordure, libelle, bande_droite) ; il remplace les couleurs par défaut. #}
-{# Paramètres : code, fond, texte, bordure, etoiles ("non" pour masquer les étoiles UE), drapeau ("suisse" : croix suisse à la place du drapeau européen ; "uk" : Union Jack au-dessus de « UK »), bande_droite ("oui" : bande bleue à droite, Italie ; "france" : bande bleue à droite avec le numéro du département), departement (numéro du département, France), bleu_bande (couleur des bandes, ex. "#4A84C5" pour la France), bande_reduite ("oui" : bandes 15 % plus étroites, France), taille ("petite" pour les listes, "grande" pour voiture_exemplaire) #}
+{# Paramètres : code, fond, texte, bordure, etoiles ("non" pour masquer les étoiles UE), drapeau ("suisse" : croix suisse à la place du drapeau européen ; "uk" : Union Jack au-dessus de « UK »), bande_droite ("oui" : bande bleue à droite, Italie ; "france" : bande bleue à droite avec le numéro du département), departement (numéro du département, France), bleu_bande (couleur des bandes, ex. "#4A84C5" pour la France), bande_reduite ("oui" : bandes 15 % plus étroites, France), taille ("petite" pour les listes, "grande" pour voiture_exemplaire) ; p : pays, qui choisit la police (core/polices_plaques.py) #}
 <div class="{% if taille == 'petite' %}h-8 w-[170px] max-w-[170px]{% elif taille == 'grande' %}mb-4 h-12 w-[240px] max-w-[240px]{% else %}mb-4 h-10 w-[200px] max-w-[200px]{% endif %} flex shrink-0 items-stretch overflow-hidden rounded-md border-2 {{ bordure|default:'border-black' }} {{ fond|default:'bg-white' }} font-[Arial] shadow-sm"
      {% if special %}style="background:{{ special.fond }}; border-color:{{ special.bordure }};" title="{{ special.libelle }}"{% endif %}
      role="img" aria-label="{% trans 'Plaque d’immatriculation' %} {% firstof immat_plaque exemplaire.immatriculation %}{% if special %} – {{ special.libelle }}{% endif %}">
@@ -46,8 +46,8 @@
     </div>
     {% endif %}
 
-    <span class="flex min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap px-1.5 {% if taille == 'petite' %}text-[19px]{% elif taille == 'grande' %}text-[28px]{% else %}text-[23px]{% endif %} font-bold uppercase leading-none tracking-wide {{ texte|default:'text-black' }} select-all"{% if special %} style="color:{{ special.texte }};"{% endif %}>
-        {% firstof immat_plaque exemplaire.immatriculation %}
+    <span class="flex min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap px-1.5 {% if taille == 'petite' %}text-[19px]{% elif taille == 'grande' %}text-[28px]{% else %}text-[23px]{% endif %} font-bold uppercase leading-none tracking-wide plaque-police-{{ p|police_plaque }} {{ texte|default:'text-black' }} select-all"{% if special %} style="color:{{ special.texte }};"{% endif %}>
+        {% firstof immat_plaque exemplaire.immatriculation as numero_n %}{% numero_plaque p numero_n %}
     </span>
     {% if bande_droite == "france" %}
     {# France : bande bleue à droite, logo de la région (non reproduit) et numéro du département #}

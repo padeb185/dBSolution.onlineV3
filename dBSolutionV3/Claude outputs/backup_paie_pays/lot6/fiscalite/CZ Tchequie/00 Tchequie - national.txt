@@ -1,0 +1,89 @@
+PENSE-BETE FISCAL — TCHEQUIE (CZ)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : DPH
+Plan comptable : Účtová osnova pro podnikatele (3 chiffres)
+Comptes annuels : Rozvaha et výkaz zisku a ztráty par nature (vyhláška 500/2002 Sb.), DPPO estimée
+Paie nationale dans l'application : non
+
+Rozvaha et výkaz zisku a ztráty par nature (vyhláška 500/2002 Sb.). DPPO 21 %, base arrondie au millier inférieur
+  (ucto.cz).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : OSVČ – daňová evidence ou výdajový paušál
+
+
+Tchéquie — OSVČ (živnostník).
+
+Sources (consultées le 2 janvier 2027) :
+  • sociální pojištění 29,2 % de 55 % du bénéfice, minimum 5 281 Kč par mois (activité principale), base annuelle
+    maximale
+    2 479 824 Kč ; zdravotní pojištění 13,5 % de 50 %, minimum 3 488 Kč — e15.cz, kurzy.cz, dokladbot.cz ;
+  • impôt 15 %, 23 % au-delà de 1 859 868 Kč ; sleva na poplatníka 30 840 Kč — ucto.cz, ucetio.cz ; exemples 2027
+    — osvc.dashboard.cz ;
+  • výdajový paušál 80 % (1 600 000 Kč au plus), 60 %, 40 %, 30 % — ucto.cz ; plafonds de 1 200 000, 800 000 et
+    600 000 Kč : valeurs
+    usuelles ;
+  • activité secondaire : minimum 1 660 Kč — kurzy.cz ; seuil d'affiliation de 123 992 Kč déduit de la règle 2,4 ×
+    salaire moyen.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Sociální pojištění : 29,2 %
+  - Part du bénéfice soumise au social : 55 %
+  - Social – minimum mensuel, activité principale : 5 281
+  - Social – minimum mensuel, activité secondaire : 1 660
+  - Social – bénéfice minimal, activité secondaire : 123 992
+  - Social – base annuelle maximale : 2 479 824
+  - Zdravotní pojištění : 13,5 %
+  - Part du bénéfice soumise à la santé : 50 %
+  - Santé – minimum mensuel : 3 488
+  - Impôt – taux de base : 15 %
+  - Impôt – taux supérieur : 23 %
+  - Impôt – seuil du taux supérieur : 1 859 868
+  - Sleva na poplatníka : 30 840
+  - Forfait de 80 % – maximum : 1 600 000
+  - Forfait de 60 % – maximum : 1 200 000
+  - Forfait de 40 % – maximum : 800 000
+  - Forfait de 30 % – maximum : 600 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Frais déduits (défaut : Frais réels) ; choix : Frais réels, Forfait 80 % (agriculture, métiers artisanaux),
+    Forfait 60 % (autres živnosti), Forfait 40 % (professions libérales), Forfait 30 % (location)
+  - Activité secondaire (salarié, étudiant, pensionné…) (défaut : False)
+  - Autres réductions d'impôt (slevy) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Daňová evidence (recettes, dépenses, patrimoine et dettes), ou seulement les recettes et les créances avec le
+  forfait de frais ; pièces à conserver trois ans au moins, dix ans pour la TVA.
+
+Sources
+-------
+
+  - Kurzy.cz – Zálohy OSVČ 2027 : https://www.kurzy.cz/podnikani/osvc-zalohy-2027/
+  - Ucto.cz – Sazby a limity : https://ucto.cz/sazby-a-limity
+  - Kalkulačka OSVČ 2027 : https://osvc.dashboard.cz/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

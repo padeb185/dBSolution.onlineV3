@@ -1,0 +1,22 @@
+{% load i18n %}
+<div class="bg-white shadow rounded overflow-x-auto mb-6 saut">
+    <h2 class="text-xl font-bold p-3">{{ impots_ue.titre }}
+        <span class="block text-sm font-normal text-gray-600">{{ impots_ue.intro }}</span>
+    </h2>
+    <table class="tbl w-full">
+        <thead><tr>
+            <th class="text-left">{% trans "Impôt" %}</th>
+            <th class="text-left">{% trans "Taux / barème" %}</th>
+            <th class="n">{% trans "Exercice" %} {{ annee }}</th>
+        </tr></thead>
+        <tbody>
+            <tr class="niv-0 gras"><td class="lib">{% trans "Résultat avant impôts" %}</td><td></td><td class="n">{{ impots_ue.avant_impots|floatformat:"2g" }}</td></tr>
+            {% for l in impots_ue.lignes %}
+            <tr class="niv-1"><td class="lib">{{ l.libelle }}</td><td>{{ l.taux }}</td><td class="n">{{ l.montant|floatformat:"2g" }}</td></tr>
+            {% endfor %}
+            <tr class="niv-0 gras"><td class="lib">{% trans "Impôt estimé" %}</td><td>{% trans "Taux effectif" %} : {{ impots_ue.taux_effectif|floatformat:"2" }} %</td><td class="n">{{ impots_ue.total|floatformat:"2g" }}</td></tr>
+            <tr class="niv-1"><td class="lib">{% trans "Impôt comptabilisé" %}</td><td></td><td class="n">{{ impots_ue.comptabilise|floatformat:"2g" }}</td></tr>
+        </tbody>
+    </table>
+    <p class="p-3 text-xs text-gray-500">{{ impots_ue.notes }}</p>
+</div>

@@ -1,0 +1,46 @@
+{% load i18n %}
+{# Fiche culasse : système de déphasage d'arbre à cames (obj = Culasse) #}
+<div class="bg-white shadow-md rounded-lg p-6 mb-6">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Déphasage d'arbre à cames et levée variable" %}</h2>
+    {% if obj.dephasage_renseigne %}
+        {% if obj.dephasage_systeme %}<p class="mb-2"><strong>{% trans "Système" %} :</strong> {{ obj.get_dephasage_systeme_display }}</p>{% endif %}
+        {% with s=obj.dephasage_infos %}{% if s %}
+            <p class="text-sm text-gray-600 mb-2">{{ s.principe }}</p>
+            <p class="text-sm mb-2"><strong>{% trans "Points à contrôler" %} :</strong> {{ s.points }}</p>
+            {% if s.joints %}<p class="text-sm mb-4"><strong>{% trans "Joints" %} :</strong> {{ s.joints }}</p>{% endif %}
+        {% endif %}{% endwith %}
+
+        {% if obj.dephasage_symptomes_libelles %}
+            <p class="mb-2"><strong>{% trans "Symptômes" %} :</strong> {{ obj.dephasage_symptomes_libelles|join:", " }}</p>
+        {% endif %}
+        {% for libelle, valeur in obj.dephasage_mesures %}
+            <p><strong>{{ libelle }} :</strong> {{ valeur }}</p>
+        {% endfor %}
+
+        {% with pistes=obj.dephasage_pistes %}{% if pistes %}
+            <h3 class="font-semibold mt-4 mb-2">{% trans "Pistes de diagnostic" %}</h3>
+            <ul class="space-y-2">
+                {% for p in pistes %}
+                <li class="rounded border px-3 py-2 text-sm {% if p.niveau == 'alerte' %}bg-amber-50 border-amber-300 text-amber-900{% elif p.niveau == 'ok' %}bg-green-100 border-green-300 text-green-800{% else %}bg-gray-100 border-gray-300 text-gray-700{% endif %}">{{ p.texte }}</li>
+                {% endfor %}
+            </ul>
+            <p class="text-xs text-gray-500 mt-2">{% trans "Aide au diagnostic : à confirmer avec la documentation du constructeur." %}</p>
+        {% endif %}{% endwith %}
+
+        {% with pieces=obj.dephasage_pieces %}{% if pieces %}
+            <h3 class="font-semibold mt-4 mb-2">{% trans "État des pièces et joints" %}</h3>
+            <ul>
+                {% for p in pieces %}
+                <li class="py-1">{{ p.label }} :
+                    <span class="font-semibold {% if p.etat == 'OK' %}text-green-700{% elif p.etat == 'NOT_OK' %}text-red-700{% else %}text-blue-700{% endif %}">{{ p.etat_label }}</span>{% if p.fabricant %} — {{ p.fabricant }}{% endif %}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}{% endwith %}
+    {% else %}
+        <p class="text-gray-500">{% trans "Aucun contrôle du système de déphasage n'a été saisi." %}</p>
+    {% endif %}
+    <p class="mt-4">
+        <a href="{% url 'culasse:guide_dephasage' %}?marque={{ exemplaire.voiture_modele.voiture_marque.nom_marque|urlencode }}"
+           class="text-blue-700 hover:underline font-semibold">{% trans "Guide du déphasage d'arbre à cames" %}</a>
+    </p>
+</div>

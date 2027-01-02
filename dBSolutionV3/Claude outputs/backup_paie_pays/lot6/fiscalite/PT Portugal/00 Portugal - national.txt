@@ -1,0 +1,98 @@
+PENSE-BETE FISCAL — PORTUGAL (PT)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : IVA
+Plan comptable : SNC – Código de Contas (Portaria n.º 218/2015)
+Comptes annuels : Balanço et demonstração dos resultados por naturezas (SNC), IRC et derramas estimés
+Paie nationale dans l'application : non
+
+Balanço et demonstração dos resultados por naturezas (SNC, modèles de la Portaria n.º 220/2015). IRC : taux général
+  20 % en 2025, 19 % en 2026, 18 % en 2027, 17 % à partir de 2028 ; PME : 16 % en 2025 puis 15 % sur les 50 000
+  premiers euros (Lei n.º 64/2025 ; occ.pt, simula.pt) ; derrama municipal jusqu'à 1,5 % du lucro tributável ;
+  derrama estadual au-delà de 1 500 000 € (3 %, 5 % et 9 %, tranches de l'art. 87.º-A CIRC).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Trabalhador independente – regime simplificado ou contabilidade organizada
+
+
+Portugal (continent) — trabalhador independente (recibos verdes) ou empresário em nome individual, IRS catégorie B.
+
+Sources (consultées le 2 janvier 2027) :
+  • IRS 2027, budget approuvé le 24/11/2026 : neuf tranches de 12,2 % à 48 % — rankia.pt, especialistadoirs.pt ;
+    taxa adicional de
+    solidariedade 2,5 % puis 5 % — pwc.pt, premier seuil 2027 (89 995 €) : literaciafinanceira.pt ;
+  • regime simplificado : coefficients 0,75 (professions de l'article 151), 0,35 (autres services), 0,15 (ventes)
+    ; règle des 15 % de
+    dépenses justifiées ; part des cotisations au-delà de 10 % des recettes déductible — pwc.pt, btocnet.com,
+      academiafinancas.com ;
+    dedução específica 2027 de 4 743,03 € (8,54 × IAS) — literaciafinanceira.pt ;
+  • segurança social : 21,4 % de 70 % des services ou 20 % des ventes, base mensuelle plafonnée à 12 IAS (IAS 2027
+    : 555,39 €),
+    minimum 20 € par mois — seg-social.pt, checkmate.pt ; 25,2 % pour un empresário em nome individual (taux
+      usuel, à vérifier).
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - IRS – limite de la tranche 1 (12,2 %) : 8 666
+  - IRS – limite de la tranche 2 (15,2 %) : 13 075
+  - IRS – limite de la tranche 3 (20,7 %) : 18 530
+  - IRS – limite de la tranche 4 (23,6 %) : 23 985
+  - IRS – limite de la tranche 5 (30,6 %) : 30 538
+  - IRS – limite de la tranche 6 (34,6 %) : 44 762
+  - IRS – limite de la tranche 7 (43,1 %) : 48 373
+  - IRS – limite de la tranche 8 (44,6 %) : 89 995
+  - Taxa adicional de solidariedade – seuil à 2,5 % : 89 995
+  - Taxa adicional de solidariedade – seuil à 5 % : 250 000
+  - Dedução específica (règle des 15 %) : 4 743,03
+  - Indexante dos apoios sociais (mois) : 555,39
+  - Segurança social – trabalhador independente : 21,4 %
+  - Segurança social – empresário em nome individual : 25,2 %
+  - Segurança social – minimum mensuel : 20
+  - Limite du regime simplificado : 200 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Activité (défaut : Autres prestations de services (0,35)) ; choix : Profession de l'article 151 (coefficient
+    0,75), Autres prestations de services (0,35), Ventes de biens, restauration, hôtellerie (0,15)
+  - Contabilidade organizada (frais réels) (défaut : False)
+  - Empresário em nome individual (segurança social à 25,2 %) (défaut : False)
+  - Première activité : exonération de segurança social (12 mois) (défaut : False)
+  - Imposition commune du couple (quotient 2) (défaut : False)
+  - Autres revenus nets imposables du foyer (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Faturas-recibos émis sur le Portal das Finanças ; registre des recettes et des dépenses, dépenses affectées à
+  l'activité dans e-Fatura ; déclaration trimestrielle à la segurança social.
+
+Sources
+-------
+
+  - Rankia – IRS 2027, tabela de escalões : https://www.rankia.pt/fiscalidade/orcamento-do-estado-irs/
+  - PwC – Guia fiscal, IRS : https://www.pwc.pt/pt/pwcinforfisco/guia-fiscal/2026/irs.html
+  - Segurança Social – Guia prático dos trabalhadores independentes : https://sisscontent.seg-
+    social.pt/documents/10152/14965/1009+Trabalhador+independente+-+novo+regime/87b6e00c-523d-4718-8a88-
+    942ea804c18a
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Société : derrama municipal, jusqu'à 1,5 % du lucro tributável selon la commune (compta/bilan_ue.py).
+- Madère et Açores : taux plus bas, non codés (l'estimation vaut pour le Portugal continental).

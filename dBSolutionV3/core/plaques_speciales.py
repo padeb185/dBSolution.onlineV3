@@ -14,7 +14,8 @@ France – W garage et WW provisoire : caractères noirs sur fond rose (depuis l
     territorial à droite (remplacé par la date de fin de validité).
 Allemagne – numéro tout en chiffres après le code du district :
     05 (contrôle), 06 (professionnels : constructeurs, marchands, ateliers), 07 (collection) : caractères et bord
-    rouges ; 03 / 04 : plaque de courte durée, champ jaune à droite (date de fin), sans champ européen.
+    rouges ; 03 / 04 : plaque de courte durée, champ jaune à droite (date de fin), sans champ européen ;
+    1 à 4 chiffres puis une lettre (HH 1234 A) : exportation (FZV § 45), champ rouge à droite (date de fin).
 Pays-Bas – plaques de marchand HA / HF / HH / FH + quatre chiffres : fond vert (couleur des caractères non
     donnée par la source : inchangée).
 Royaume-Uni – trade plates : caractères rouges sur fond blanc ; seul le numéro à cinq chiffres est reconnu
@@ -65,6 +66,7 @@ _DE = re.compile(r"^[A-ZÄÖÜ]{1,3}(0[3-7])\d{2,4}$")
 
 _BE_TYPES = {"Z": ("be_marchand", "Plaque marchand"), "Y": ("be_essai", "Plaque essai"),
              "V": ("be_professionnelle", "Plaque professionnelle"), "U": ("be_nationale", "Plaque nationale")}
+_DE_EXPORT = re.compile(r"^[A-ZÄÖÜ]{1,3}[ -][1-9]\d{0,3}[ -]?[A-Z]$")     # sur le numéro avec séparateurs (HAB 123 E ≠ H-AB 123E)
 _DE_TYPES = {"05": ("de_controle", "Plaque rouge de contrôle (05)"),
              "06": ("de_professionnel", "Plaque rouge de professionnel (06)"),
              "07": ("de_collection", "Plaque rouge de collection (07)")}
@@ -106,6 +108,8 @@ def plaque_speciale(pays, numero):
             return _style("fr_ww" if ww else "fr_w_garage", "Immatriculation provisoire WW" if ww else "W garage",
                           fond=ROSE, bordure=NOIR, bande_droite="aucune")
     elif code == "DE":
+        if _DE_EXPORT.match((numero or "").strip().upper()):
+            return _style("de_exportation", "Plaque d'exportation", bande_droite=ROUGE, sans_euro=True)
         m = _DE.match(n)
         if m:
             prefixe = m.group(1)

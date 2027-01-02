@@ -10,7 +10,7 @@ SOCIETE
 Taxe sur le chiffre d'affaires : IVA
 Plan comptable : PGC – Plan General de Contabilidad (RD 1514/2007, PGC PYMES RD 1515/2007)
 Comptes annuels : Balance et cuenta de pérdidas y ganancias (modèle PGC PYMES), Impuesto sobre Sociedades estimé
-Paie nationale dans l'application : non
+Paie nationale dans l'application : oui
 
 Cuentas anuales espagnoles (Plan General de Contabilidad de PYMES, RD 1515/2007 – modèles de balance et de cuenta de
 pérdidas y ganancias ; même structure que les modèles abrégés du PGC, RD 1514/2007) établies à partir des rubriques

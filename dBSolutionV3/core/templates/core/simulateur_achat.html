@@ -19,7 +19,7 @@
             <fieldset>
                 <legend class="font-bold mb-2">{{ titre }}</legend>
                 {% for f in champs %}
-                <div class="mb-3">
+                <div class="mb-3" data-champ="{{ f.name }}">
                     {% if f.field.widget.input_type == "checkbox" %}<label class="text-sm">{{ f }} {{ f.label }}</label>
                     {% else %}<label class="block text-sm font-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
                     {% if f.help_text %}<p class="text-xs text-gray-500">{{ f.help_text }}</p>{% endif %}
@@ -59,6 +59,66 @@
     {% if sim.pays.sans_bareme and not sim.pays.taxes_saisies %}
     <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-4 text-sm">{% trans "Ce pays n'a pas de barème dans le simulateur : les taxes d'achat et la taxe annuelle ne sont pas comptées. Saisissez-les dans « Taxes et immatriculation » pour les inclure dans le coût." %}</div>
     {% endif %}
+    {% with be=sim.belgique %}{% if be %}
+    <!-- Belgique : détail des taxes et comparaison des régions -->
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-1">{% trans "Taxes belges : les trois régions" %}</h2>
+        <p class="text-xs text-gray-500 mb-3">
+            {% if be.vehicule.kw %}{{ be.vehicule.kw|floatformat:"0g" }} kW ({{ be.vehicule.ch }} ch){% else %}{% trans "Puissance inconnue" %}{% endif %}
+            · {% if h.energie == "electrique" %}{% trans "Électrique" %}{% elif be.vehicule.co2 %}CO2 {{ be.vehicule.co2|floatformat:"0g" }} g/km ({{ be.vehicule.norme }}){% else %}{% trans "CO2 inconnu" %}{% endif %}
+            · {% trans "Masse maximale autorisée" %} {% if be.vehicule.mma %}{{ be.vehicule.mma|floatformat:"0g" }} kg{% if be.vehicule.mma_estimee %} ({% trans "estimée" %}){% endif %}{% else %}—{% endif %}
+            · {{ be.vehicule.cv }} {% trans "CV fiscaux" %}
+        </p>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left">{% trans "Région" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Mise en circulation" %}</th>
+                <th class="border px-2 py-2 text-left">{% trans "Calcul" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Taxe annuelle" %}</th>
+                <th class="border px-2 py-2 text-left">{% trans "Calcul" %}</th>
+            </tr></thead>
+            <tbody>
+                {% for g in be.regions %}
+                <tr class="{% if g.choisie %}font-semibold bg-blue-50{% endif %}">
+                    <td class="border px-2 py-1">{{ g.nom }}{% if g.choisie %} ✓{% endif %}</td>
+                    <td class="border px-2 py-1 text-right tabular-nums" style="white-space:nowrap">{{ g.achat|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-xs text-gray-600" style="font-weight:400">{{ g.achat_detail }}</td>
+                    <td class="border px-2 py-1 text-right tabular-nums" style="white-space:nowrap">{{ g.annuelle|floatformat:"2g" }} €</td>
+                    <td class="border px-2 py-1 text-xs text-gray-600" style="font-weight:400">{{ g.annuelle_detail }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if be.alertes %}<ul class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-3 text-sm" style="margin-top:12px; list-style:disc inside">
+            {% for a in be.alertes %}<li>{{ a }}</li>{% endfor %}
+        </ul>{% endif %}
+    </div>
+    {% endif %}{% endwith %}
+    {% with tp=sim.taxes_pays %}{% if tp %}
+    <!-- Autres pays : détail des taxes -->
+    <div class="bg-white shadow-md rounded-lg p-6 overflow-x-auto">
+        <h2 class="text-lg font-semibold mb-3">{% trans "Calcul des taxes" %}{% if tp.region_nom %} : {{ tp.region_nom }}{% endif %}</h2>
+        <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+            <thead><tr class="bg-gray-100">
+                <th class="border px-2 py-2 text-left">{% trans "Taxe" %}</th>
+                <th class="border px-2 py-2 text-right">{% trans "Montant" %}</th>
+                <th class="border px-2 py-2 text-left">{% trans "Calcul" %}</th>
+            </tr></thead>
+            <tbody>
+                {% for l in tp.lignes %}
+                <tr><td class="border px-2 py-1">{{ l.libelle }}</td>
+                    <td class="border px-2 py-1 text-right tabular-nums" style="white-space:nowrap">{{ l.montant|floatformat:"2g" }}</td>
+                    <td class="border px-2 py-1 text-xs text-gray-600">{{ l.detail }}</td></tr>
+                {% endfor %}
+                <tr class="font-semibold bg-blue-50"><td class="border px-2 py-1">{% trans "Taxe annuelle" %}</td>
+                    <td class="border px-2 py-1 text-right tabular-nums" style="white-space:nowrap">{{ tp.annuelle|floatformat:"2g" }}</td>
+                    <td class="border px-2 py-1 text-xs text-gray-600" style="font-weight:400">{{ tp.annuelle_detail }}</td></tr>
+            </tbody>
+        </table>
+        {% if tp.alertes %}<ul class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-3 text-sm" style="margin-top:12px; list-style:disc inside">
+            {% for a in tp.alertes %}<li>{{ a }}</li>{% endfor %}
+        </ul>{% endif %}
+    </div>
+    {% endif %}{% endwith %}
     <!-- Synthèse -->
     <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         <div class="bg-white shadow-md rounded-lg p-4"><div class="text-xs text-gray-500">{% trans "À payer à l'achat" %}</div><div class="text-xl font-bold tabular-nums">{{ r.a_payer_achat|floatformat:"2g" }} {{ devise_tenant }}</div></div>
@@ -223,11 +283,11 @@
 </div>
 {% include "core/_mention_indicative.html" %}
 <script>
-// Modèle → génération → variante d'après la marque ; la variante reprend le poids et le CO2 (taxes) et le moteur unique
+// Modèle → génération → variante d'après la marque ; la variante reprend CO2, poids, places et moteur (énergie, ch, kW)
 (function () {
     var url = "{% url 'simulateur_achat_modeles' %}";
     var el = function (id) { return document.getElementById(id); };
-    var sMarque = el("id_marque"), sModele = el("id_modele"), sGen = el("id_generation"), sVar = el("id_variante");
+    var sMarque = el("id_marque"), sModele = el("id_modele"), sGen = el("id_generation"), sVar = el("id_variante"), sMot = el("id_moteur");
     if (!sMarque || !sModele || !sGen || !sVar) { return; }
     var donnees = [];
     var info = document.createElement("p");
@@ -239,7 +299,7 @@
         co2: "{% trans 'CO2 repris du référentiel :' %}",
         sansCo2: "{% trans 'CO2 non renseigné pour cette variante : saisissez le taux.' %}",
         moteur: "{% trans 'Moteur :' %}",
-        moteurs: "{% trans 'Plusieurs moteurs pour cette variante : complétez énergie, puissance et cylindrée.' %}",
+        moteurs: "{% trans 'Plusieurs moteurs pour cette variante : choisissez le moteur.' %}",
         phase: "{% trans 'phase' %}"
     };
     function uniques(liste) { var vu = {}, res = []; liste.forEach(function (x) { if (!vu[x[0]]) { vu[x[0]] = 1; res.push(x); } }); return res; }
@@ -268,8 +328,59 @@
     function majVariantes(valeurs) {
         var liste = donnees.filter(function (m) { return m.modele === sModele.value && cleGen(m) === sGen.value; });
         remplir(sVar, liste.map(function (m) { return [m.id, m.variante || "—"]; }), valeurs.variante);
+        majMoteurs(valeurs);
         afficher(false);
     }
+    function majMoteurs(valeurs) {
+        var v = donnees.filter(function (m) { return m.id === sVar.value; })[0];
+        var liste = v ? v.moteurs : [];
+        remplir(sMot, liste.map(function (x) { return [x.id, x.libelle]; }), valeurs.moteur);
+        montrer("moteur", liste.length > 1);
+    }
+    function montrer(champ, oui) {
+        var d = document.querySelector('[data-champ="' + champ + '"]');
+        if (d) { d.style.display = oui ? "" : "none"; }
+    }
+    // Régions : seules celles du pays choisi sont proposées
+    var sPays = el("id_pays"), sRegion = el("id_region"), groupes = {};
+    Array.prototype.forEach.call(sRegion.querySelectorAll("optgroup"), function (g, i) {
+        groupes[["BE", "FR", "NL", "ES", "IT", "CH", "US", "CA", "MX"][i]] = g; sRegion.removeChild(g);
+    });
+    var regionDefaut = {BE: "wallonie", FR: "IDF", NL: "NL-UT", ES: "ES-MD", IT: "IT-LOM", CH: "CH-ZH", US: "US-CA", CA: "CA-QC", MX: "MX-CMX"};
+    function majRegions(valeur) {
+        Object.keys(groupes).forEach(function (p) { if (groupes[p].parentNode) { sRegion.removeChild(groupes[p]); } });
+        var g = groupes[sPays.value];
+        montrer("region", !!g);
+        if (g) { sRegion.appendChild(g); }
+        sRegion.value = valeur || (g ? regionDefaut[sPays.value] : "");
+        if (!sRegion.value) { sRegion.value = g ? regionDefaut[sPays.value] : ""; }
+    }
+    // Champs propres aux hybrides et à certains pays
+    function majChamps() {
+        var e = el("id_energie").value, be = el("id_pays").value === "BE", hybride = e === "hybride" || e === "phev";
+        var flandre = be && el("id_region").value === "flandre", electrique = e === "electrique";
+        montrer("co2", !electrique); montrer("cylindree", !electrique);
+        var pays = sPays.value, dans = function (l) { return l.indexOf(pays) >= 0; };
+        montrer("co2_norme", dans(["BE", "FR", "LU", "NL", "CH", "PT", "IE", "FI", "NO", "SI", "GR", "CY", "EE", "LV"]) && !electrique); montrer("co2_simple", be && e === "phev" && !flandre);
+        montrer("kw_thermique", dans(["BE", "FR", "IT", "AT", "CH"]) && hybride && !flandre);
+        montrer("mma", dans(["BE", "CH", "FI", "EE"])); montrer("places", dans(["BE", "CH", "FI", "EE"]));
+        montrer("euro", (flandre || dans(["IT", "CH", "CZ", "SK", "SI", "RO", "BG"])) && !electrique); montrer("etiquette", pays === "CH");
+        montrer("importe", dans(["FR", "NL", "ES", "AT", "CH", "PT", "IE", "DK", "FI", "NO", "PL", "HU", "SI", "GR", "CY", "EE"]) && parseFloat(el("id_age").value || "0") > 0);
+        montrer("prix_neuf", dans(["US", "MX"]) && parseFloat(el("id_age").value || "0") > 0);
+        montrer("vendeur_particulier", dans(["CA", "MX"]) && parseFloat(el("id_age").value || "0") > 0);
+        montrer("cv_fiscaux", el("id_pays").value === "FR");
+    }
+    // Chevaux ↔ kilowatts
+    el("id_puissance_ch").addEventListener("input", function () { el("id_kw").value = this.value ? Math.round(this.value * 0.7355) : ""; });
+    el("id_kw").addEventListener("input", function () { el("id_puissance_ch").value = this.value ? Math.round(this.value / 0.7355) : ""; });
+    if (el("id_kw").value && !el("id_puissance_ch").value) { el("id_puissance_ch").value = Math.round(el("id_kw").value / 0.7355); }
+    if (el("id_puissance_ch").value && !el("id_kw").value) { el("id_kw").value = Math.round(el("id_puissance_ch").value * 0.7355); }
+    majRegions("{{ form.region.value|default_if_none:''|escapejs }}");
+    sPays.addEventListener("change", function () { majRegions(""); });
+    ["id_energie", "id_pays", "id_region", "id_age"].forEach(function (i) { el(i).addEventListener("change", majChamps); });
+    majChamps();
+    // Valeur de la variante, ou champ vidé : la valeur de la variante précédente ne doit jamais rester
+    function remplacer(id, valeur) { var c = el(id); if (c) { c.value = valeur === null || valeur === undefined ? "" : valeur; } }
     function poser(id, valeur) { var c = el(id); if (c && valeur !== null && valeur !== undefined && valeur !== "") { c.value = valeur; } }
     function afficher(reprendre) {
         var v = donnees.filter(function (m) { return m.id === sVar.value; })[0];
@@ -279,17 +390,21 @@
         else { lignes.push(textes.sansPoids); info.style.color = "#b45309"; }
         if (v.co2 !== null && v.co2 !== undefined) { lignes.push(textes.co2 + " " + v.co2 + " g/km"); }
         else { lignes.push(textes.sansCo2); info.style.color = "#b45309"; }
-        if (v.moteur) { lignes.push(textes.moteur + " " + v.moteur); }
-        else if (v.nb_moteurs > 1) { lignes.push(textes.moteurs); }
+        var mo = v.moteurs.filter(function (x) { return x.id === sMot.value; })[0];
+        if (v.co2 && v.norme) { lignes[lignes.length - 1] += " (" + v.norme + ")"; }
+        if (mo) { lignes.push(textes.moteur + " " + mo.libelle); }
+        else if (v.moteurs.length > 1) { lignes.push(textes.moteurs); }
         info.textContent = lignes.join(" · ");
         if (!reprendre) { return; }
-        poser("id_masse", v.poids);
-        poser("id_co2", v.co2);
-        poser("id_kw", v.kw);
-        poser("id_cylindree", v.cylindree);
-        poser("id_energie", v.energie);
-        poser("id_intervalle_entretien_km", v.intervalle_entretien);
-        if (v.courroie === true || v.courroie === false) { var c = el("id_courroie"); if (c) { c.checked = v.courroie; } }
+        mo = mo || {};
+        remplacer("id_masse", v.poids); remplacer("id_places", v.places); remplacer("id_mma", null);
+        remplacer("id_co2", v.co2); poser("id_co2_norme", v.norme || "WLTP"); remplacer("id_co2_simple", null);
+        remplacer("id_puissance_ch", mo.ch); remplacer("id_kw", mo.kw); remplacer("id_kw_thermique", mo.kw_thermique);
+        remplacer("id_cylindree", mo.cylindree);
+        el("id_energie").value = mo.energie || "essence";
+        poser("id_intervalle_entretien_km", mo.intervalle_entretien);
+        if (mo.courroie === true || mo.courroie === false) { var c = el("id_courroie"); if (c) { c.checked = mo.courroie; } }
+        majChamps();
     }
     function charger(valeurs) {
         if (!sMarque.value) { donnees = []; majModeles(valeurs); return; }
@@ -298,13 +413,14 @@
             .then(function (d) { donnees = d.modeles || []; majModeles(valeurs); })
             .catch(function () { donnees = []; majModeles(valeurs); });
     }
-    var vide = {modele: "", generation: "", variante: ""};
+    var vide = {modele: "", generation: "", variante: "", moteur: ""};
     sMarque.addEventListener("change", function () { charger(vide); });
     sModele.addEventListener("change", function () { majGenerations(vide); if (sVar.value) { afficher(true); } });
     sGen.addEventListener("change", function () { majVariantes(vide); if (sVar.value) { afficher(true); } });
-    sVar.addEventListener("change", function () { afficher(true); });
+    sVar.addEventListener("change", function () { majMoteurs(vide); afficher(true); });
+    sMot.addEventListener("change", function () { afficher(true); });
     // Au chargement : on recharge les listes en gardant les choix, sans écraser les valeurs saisies
-    charger({modele: sModele.dataset.valeur || "", generation: sGen.dataset.valeur || "", variante: sVar.dataset.valeur || ""});
+    charger({modele: sModele.dataset.valeur || "", generation: sGen.dataset.valeur || "", variante: sVar.dataset.valeur || "", moteur: sMot.dataset.valeur || ""});
 })();
 </script>
 {% endblock %}

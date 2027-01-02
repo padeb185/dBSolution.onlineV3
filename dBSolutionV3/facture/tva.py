@@ -582,7 +582,7 @@ class CalculTVA:
             montant = restant.pop(Decimal(str(taux)).quantize(Decimal("0.01")), ZERO)
             lignes.append({"grille": case, "libelle": libelle, "montant": montant})
         # Taux sans case dédiée dans ce formulaire (ex. facture à 21 % déclarée en France)
-        if total and not cases_taux:
+        if (total or (modele or {}).get("sans_bases")) and not cases_taux:
             restant = {}
         for taux, base in sorted(restant.items()):
             lignes.append({
@@ -734,6 +734,267 @@ FORMULAIRES_TVA = {
             "deductible": ("45", _("Total a deducir")),
             "a_payer": ("71", _("Resultado de la liquidación (a ingresar)")),
             "credit": ("71", _("Resultado de la liquidación (a compensar / devolver)")),
+        },
+    },
+    # Irlande : VAT3 (revenue.ie) ; Danemark : momsangivelse, rubriques sans numéro (skat.dk) ; les deux ne demandent pas les bases
+    "IE": {
+        "formulaire": _("VAT3 return"),
+        "sans_bases": True,
+        "taux": {},
+        "cases": {
+            "intra": ("ES1", _("Intra-EU supplies of services")),
+            "due": ("T1", _("VAT on sales")),
+            "deductible": ("T2", _("VAT on purchases")),
+            "a_payer": ("T3", _("VAT payable")),
+            "credit": ("T4", _("VAT repayable")),
+        },
+    },
+    "DK": {
+        "formulaire": _("Momsangivelse (TastSelv Erhverv)"),
+        "sans_bases": True,
+        "taux": {},
+        "cases": {
+            "intra": ("B", _("Rubrik B – ydelser (værdien af ydelsessalg til andre EU-lande)")),
+            "due": ("—", _("Salgsmoms (udgående moms)")),
+            "deductible": ("—", _("Købsmoms (indgående moms)")),
+            "a_payer": ("—", _("Momstilsvar – at betale")),
+            "credit": ("—", _("Momstilsvar – negativt (udbetales)")),
+        },
+    },
+    # Suède : momsdeklaration SKV 4700 – la case 05 réunit toutes les bases, l'impôt se ventile en 10, 11 et 12
+    "SE": {
+        "formulaire": _("Momsdeklaration (SKV 4700)"),
+        "taux": {
+            25: ("05", _("Momspliktig försäljning 25 % (moms : ruta 10)")),
+            12: ("05", _("Momspliktig försäljning 12 % (moms : ruta 11)")),
+            6: ("05", _("Momspliktig försäljning 6 % (moms : ruta 12)")),
+        },
+        "cases": {
+            "intra": ("39", _("Försäljning av tjänster till annat EU-land (à vérifier)")),
+            "due": ("10–12", _("Utgående moms")),
+            "deductible": ("48", _("Ingående moms att dra av")),
+            "a_payer": ("49", _("Moms att betala eller få tillbaka")),
+            "credit": ("49", _("Moms att betala eller få tillbaka")),
+        },
+    },
+    # Finlande : les cases 301 à 303 reçoivent l'impôt, pas la base
+    "FI": {
+        "formulaire": _("Arvonlisäveroilmoitus (OmaVero)"),
+        "taux": {
+            25.5: ("301", _("Kotimaan myynti 25,5 % – base (déclarer l'impôt en 301)")),
+            13.5: ("302", _("Kotimaan myynti 13,5 % – base (déclarer l'impôt en 302)")),
+            10: ("303", _("Kotimaan myynti 10 % – base (déclarer l'impôt en 303)")),
+        },
+        "cases": {
+            "intra": ("312", _("Palvelujen myynti muihin EU-maihin (à vérifier)")),
+            "due": ("301–303", _("Vero kotimaan myynnistä")),
+            "deductible": ("307", _("Kohdekauden vähennettävä vero")),
+            "a_payer": ("308", _("Maksettava vero")),
+            "credit": ("308", _("Palautukseen oikeuttava vero (négatif)")),
+        },
+    },
+    # Pologne : partie déclarative du JPK_V7 (podatki.gov.pl)
+    "PL": {
+        "formulaire": _("JPK_V7 (część deklaracyjna)"),
+        "total": ("P_37", _("Łączna podstawa opodatkowania")),
+        "taux": {
+            5: ("P_15", _("Stawka 5 % – podstawa (podatek : P_16)")),
+            8: ("P_17", _("Stawka 8 % – podstawa (podatek : P_18)")),
+            23: ("P_19", _("Stawka 23 % – podstawa (podatek : P_20)")),
+        },
+        "cases": {
+            "intra": ("P_12", _("Usługi dla podatników z innych państw UE (à vérifier)")),
+            "due": ("P_38", _("Razem podatek należny")),
+            "deductible": ("P_48", _("Razem podatek naliczony")),
+            "a_payer": ("P_51", _("Podatek podlegający wpłacie do urzędu skarbowego")),
+            "credit": ("P_53", _("Nadwyżka podatku naliczonego nad należnym")),
+        },
+    },
+    # Tchéquie : přiznání k DPH (adisspr.mfcr.cz)
+    "CZ": {
+        "formulaire": _("Přiznání k dani z přidané hodnoty"),
+        "taux": {
+            21: ("1", _("Základní sazba 21 % – základ daně")),
+            12: ("2", _("Snížená sazba 12 % – základ daně")),
+        },
+        "cases": {
+            "intra": ("21", _("Poskytnutí služeb s místem plnění v jiném členském státě")),
+            "due": ("62", _("Daň na výstupu")),
+            "deductible": ("63", _("Odpočet daně")),
+            "a_payer": ("64", _("Vlastní daň")),
+            "credit": ("65", _("Nadměrný odpočet")),
+        },
+    },
+    # Slovaquie : formulaire valable depuis le 01/07/2025 (pfseform.financnasprava.sk) ; déduction par taux en 18, 18a et 19
+    "SK": {
+        "formulaire": _("Daňové priznanie k DPH"),
+        "taux": {
+            19: ("01", _("Znížená sadzba 19 % – základ dane (daň : 02)")),
+            5: ("01a", _("Znížená sadzba 5 % – základ dane (daň : 02a)")),
+            23: ("03", _("Základná sadzba 23 % – základ dane (daň : 04)")),
+        },
+        "cases": {
+            "due": ("17", _("Daň celkom")),
+            "deductible": ("18–19", _("Odpočítanie dane celkom")),
+            "a_payer": ("32", _("Vlastná daňová povinnosť")),
+            "credit": ("33", _("Nadmerný odpočet")),
+        },
+    },
+    # Slovénie : obrazec DDV-O (pisrs.si) ; le champ 11 réunit les bases de tous les taux
+    "SI": {
+        "formulaire": _("Obračun DDV (obrazec DDV-O)"),
+        "taux": {
+            22: ("11", _("Dobave blaga in storitev 22 % – osnova (DDV : polje 21)")),
+            9.5: ("11", _("Dobave blaga in storitev 9,5 % – osnova (DDV : polje 22)")),
+            5: ("11", _("Dobave blaga in storitev 5 % – osnova (DDV : polje 22a)")),
+        },
+        "cases": {
+            "intra": ("12", _("Dobave blaga in storitev v druge države članice EU")),
+            "due": ("21–22a", _("Obračunani DDV")),
+            "deductible": ("41–42a", _("Odbitek DDV")),
+            "a_payer": ("51", _("Obveznost DDV")),
+            "credit": ("52", _("Presežek DDV")),
+        },
+    },
+    # Croatie : obrazac PDV (porezna-uprava.gov.hr) ; la partie IV porte le solde, à payer ou à récupérer
+    "HR": {
+        "formulaire": _("Prijava PDV-a (obrazac PDV)"),
+        "taux": {
+            25: ("II.3", _("Isporuke dobara i usluga u RH po stopi 25 % – porezna osnovica")),
+            13: ("II.2", _("Isporuke dobara i usluga u RH po stopi 13 % – porezna osnovica")),
+            5: ("II.1", _("Isporuke dobara i usluga u RH po stopi 5 % – porezna osnovica")),
+        },
+        "cases": {
+            "intra": ("I.4", _("Obavljene usluge unutar EU (à vérifier)")),
+            "due": ("II", _("Oporezive transakcije – ukupno PDV")),
+            "deductible": ("III", _("Obračunani pretporez – ukupno")),
+            "a_payer": ("IV", _("Obveza PDV-a – za uplatu")),
+            "credit": ("IV", _("Obveza PDV-a – za povrat")),
+        },
+    },
+    # Roumanie : decont de TVA 300, modèle OPANAF 174/2026 (anaf.ro)
+    "RO": {
+        "formulaire": _("Decont de TVA (formular 300)"),
+        "taux": {
+            21: ("9", _("Livrări de bunuri și prestări de servicii, cota 21 % – bază")),
+            11: ("10", _("Livrări de bunuri și prestări de servicii, cota 11 % – bază")),
+        },
+        "cases": {
+            "intra": ("3.1", _("Prestări de servicii intracomunitare")),
+            "due": ("19", _("Total taxă colectată")),
+            "deductible": ("35", _("Total taxă dedusă")),
+            "a_payer": ("37", _("Taxa de plată în perioada de raportare")),
+            "credit": ("36", _("Suma negativă a TVA în perioada de raportare")),
+        },
+    },
+    # Bulgarie : spravka-deklaratsia, annexe 13 du PPZDDS
+    "BG": {
+        "formulaire": _("Справка-декларация за ДДС"),
+        "taux": {
+            20: ("11", _("Облагаеми доставки 20 % – данъчна основа (ДДС : кл. 21)")),
+            9: ("13", _("Облагаеми доставки 9 % – данъчна основа (ДДС : кл. 24)")),
+        },
+        "cases": {
+            "intra": ("17", _("Услуги с място на изпълнение в друга държава членка (à vérifier)")),
+            "due": ("20", _("Всичко начислен ДДС")),
+            "deductible": ("40", _("Общо данъчен кредит")),
+            "a_payer": ("50", _("ДДС за внасяне")),
+            "credit": ("60", _("ДДС за възстановяване")),
+        },
+    },
+    # Estonie : käibedeklaratsioon, vorm KMD (emta.ee)
+    "EE": {
+        "formulaire": _("Käibedeklaratsioon (KMD)"),
+        "taux": {
+            24: ("1", _("24 % määraga maksustatavad toimingud ja tehingud")),
+            13: ("2²", _("13 % määraga maksustatavad toimingud ja tehingud")),
+            9: ("2", _("9 % määraga maksustatavad toimingud ja tehingud")),
+        },
+        "cases": {
+            "intra": ("3.1", _("Kauba ühendusesisene käive ja teise liikmesriigi maksukohustuslasele osutatud teenused")),
+            "due": ("4", _("Käibemaks kokku")),
+            "deductible": ("5", _("Kokku sisendkäibemaks")),
+            "a_payer": ("12", _("Tasumisele kuuluv käibemaks")),
+            "credit": ("13", _("Enammakstud käibemaks")),
+        },
+    },
+    # Lettonie : PVN deklarācija (likumi.lv, vid.gov.lv)
+    "LV": {
+        "formulaire": _("PVN deklarācija"),
+        "taux": {
+            21: ("41", _("Ar PVN standartlikmi apliekamie darījumi (21 %)")),
+            12: ("42", _("Ar PVN samazināto likmi 12 % apliekamie darījumi")),
+            5: ("42¹", _("Ar PVN samazināto likmi 5 % apliekamie darījumi")),
+        },
+        "cases": {
+            "intra": ("48²", _("Sniegtie pakalpojumi citu ES dalībvalstu nodokļa maksātājiem")),
+            "due": ("S", _("Kopsumma – aprēķinātais nodoklis")),
+            "deductible": ("P", _("Kopsumma – priekšnodoklis")),
+            "a_payer": ("80", _("Valsts budžetā maksājamā nodokļa summa (à vérifier)")),
+            "credit": ("70", _("No valsts budžeta atmaksājamā summa (à vérifier)")),
+        },
+    },
+    # Lituanie : FR0600, version 2026 (vmi.lt) ; le champ 11 réunit les bases de tous les taux
+    "LT": {
+        "formulaire": _("PVM deklaracija (FR0600)"),
+        "taux": {
+            21: ("11", _("PVM apmokestinami sandoriai 21 % – vertė (PVM : 29)")),
+            12: ("11", _("PVM apmokestinami sandoriai 12 % – vertė (PVM : 29A)")),
+            5: ("11", _("PVM apmokestinami sandoriai 5 % – vertė (PVM : 31)")),
+        },
+        "cases": {
+            "intra": ("20", _("Už šalies teritorijos ribų suteiktos paslaugos")),
+            "due": ("29–31", _("Pardavimo PVM")),
+            "deductible": ("35", _("Atskaitomas PVM")),
+            "a_payer": ("36", _("Mokėtinas į biudžetą PVM")),
+            "credit": ("36", _("Grąžintinas iš biudžeto (-) PVM")),
+        },
+    },
+    # Chypre : VAT return, guide du Tax Department (mof.gov.cy)
+    "CY": {
+        "formulaire": _("VAT return (VAT 4)"),
+        "total": ("6", _("Total value of sales and other outputs excluding VAT")),
+        "taux": {},
+        "cases": {
+            "intra": ("8B", _("Total value of services provided in other Member States")),
+            "due": ("3", _("Total VAT due")),
+            "deductible": ("4", _("Input VAT")),
+            "a_payer": ("5", _("VAT payable")),
+            "credit": ("5", _("VAT refundable")),
+        },
+    },
+    # Malte : VAT return des assujettis « article 10 » (spécimen 2024 et guides 2026)
+    "MT": {
+        "formulaire": _("VAT return (Article 10)"),
+        "taux": {
+            18: ("18", _("Taxable goods/services @ 18 % – value (tax : 23)")),
+            12: ("18b", _("Taxable services @ 12 % – value (tax : 23b)")),
+            7: ("18a", _("Taxable services @ 7 % – value (tax : 23a)")),
+            5: ("19", _("Taxable goods/services @ 5 % – value (tax : 24)")),
+        },
+        "cases": {
+            "intra": ("1", _("Exempt IC supplies of goods and supplies of services where customer is liable for the tax")),
+            "due": ("26", _("Total output VAT")),
+            "deductible": ("39", _("Total deductible input VAT")),
+            "a_payer": ("45", _("Tax payable")),
+            "credit": ("42", _("Excess credit carried forward")),
+        },
+    },
+    # Portugal : declaração periódica de IVA, quadro 06 (Portugal continental ; Madère et Açores ont d'autres taux)
+    "PT": {
+        "formulaire": _("Declaração periódica de IVA (quadro 06)"),
+        "total": ("90", _("Total da base tributável")),
+        "taux": {
+            6: ("1", _("Taxa reduzida 6 % – base tributável (imposto : campo 2)")),
+            13: ("5", _("Taxa intermédia 13 % – base tributável (imposto : campo 6)")),
+            23: ("3", _("Taxa normal 23 % – base tributável (imposto : campo 4)")),
+        },
+        "cases": {
+            "intra": ("7", _("Transmissões intracomunitárias e operações assimiladas (à vérifier)")),
+            "due": ("92", _("Imposto a favor do Estado")),
+            "deductible": ("91", _("Imposto a favor do sujeito passivo")),
+            "a_payer": ("93", _("Imposto a entregar ao Estado")),
+            "credit": ("94", _("Crédito de imposto a recuperar")),
         },
     },
     "IT": {

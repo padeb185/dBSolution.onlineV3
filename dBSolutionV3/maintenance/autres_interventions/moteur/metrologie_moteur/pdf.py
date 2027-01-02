@@ -3,7 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from maintenance.rapport_pdf import graphique_cotes, nombre
 
-from .models import StatutCote, _verifier
+from .models import REPERES, StatutCote, _verifier
 
 
 def _c(valeur, mini=None, maxi=None, decimales=2):
@@ -73,10 +73,12 @@ def contexte_pdf(m):
         lignes_cyl.append({
             "numero": c.numero, "remarque": c.remarque,
             "chemise": [_c(getattr(c, f"chemise_{n}"), dmin, dmax)
-                        for n in ("haut_a", "haut_b", "milieu_a", "milieu_b", "bas_a", "bas_b")],
+                        for n in REPERES],
             "ovalisation": _c(c.chemise_ovalisation, None, t["chemise_ovalisation_max"]),
             "conicite": _c(c.chemise_conicite, None, t["chemise_conicite_max"]),
-            "piston": _c(c.piston_diametre),
+            "piston": [_c(v) for v in c.piston_mesures],
+            "piston_ovalisation": _c(c.piston_ovalisation), "piston_conicite": _c(c.piston_conicite),
+            "jeux": [_c(j, 0 if j is not None and j < 0 else None) for j in c.jeux_mesures],
             "jeu_piston": _plage(c.jeu_piston_min, c.jeu_piston_max, t["jeu_piston_min"], t["jeu_piston_max"]),
             "segments": [_c(c.segment_feu_jeu, t["segment_feu_min"], t["segment_feu_max"]),
                          _c(c.segment_etancheite_jeu, t["segment_etancheite_min"], t["segment_etancheite_max"]),
@@ -91,8 +93,7 @@ def contexte_pdf(m):
 
     graphiques = []
     g = graphique_cotes(
-        [(_("Cyl. %(n)s") % {"n": c.numero}, [getattr(c, f"chemise_{n}") for n in
-                                              ("haut_a", "haut_b", "milieu_a", "milieu_b", "bas_a", "bas_b")])
+        [(_("Cyl. %(n)s") % {"n": c.numero}, c.chemise_mesures)
          for c in cylindres],
         t["chemise_diametre_min"], t["chemise_diametre_max"], m.alesage_nominal)
     if g:
@@ -100,7 +101,7 @@ def contexte_pdf(m):
     g = graphique_cotes([(_("Cyl. %(n)s") % {"n": c.numero}, [c.jeu_piston_min, c.jeu_piston_max]) for c in cylindres],
                         t["jeu_piston_min"], t["jeu_piston_max"])
     if g:
-        graphiques.append({"titre": _("Jeu piston / chemise"), "g": g})
+        graphiques.append({"titre": _("Jeu de jupe piston / chemise (mini et maxi)"), "g": g})
     g = graphique_cotes([(_("Rotor %(n)s") % {"n": r.numero}, r.stator_valeurs) for r in rotors],
                         t["stator_largeur_min"], t["stator_largeur_max"], m.wankel_largeur)
     if g:

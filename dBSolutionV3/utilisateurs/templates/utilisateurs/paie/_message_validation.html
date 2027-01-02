@@ -1,0 +1,4 @@
+{% load i18n %}{# Message affiché sur toutes les paies (écrans et fiche PDF), quel que soit le pays. pdf=True : styles en ligne pour WeasyPrint #}
+{% if pdf %}<p class="message-validation" style="margin-top:4mm;padding:2mm 3mm;border:1px solid #f59e0b;background:#fffbeb;color:#78350f;font-size:8.5pt;line-height:1.4">{% trans "Ces calculs restent des estimations. Avant la première paie réelle dans un pays, faites valider une fiche par un comptable local." %}</p>{% else %}<div role="note" class="message-validation mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+    {% trans "Ces calculs restent des estimations. Avant la première paie réelle dans un pays, faites valider une fiche par un comptable local." %}
+</div>{% endif %}

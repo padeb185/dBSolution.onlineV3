@@ -113,9 +113,9 @@
 {% endif %}{% endwith %}
 
 {% with cylindres=m.cylindres.all %}{% if cylindres %}
-<!-- Chemises / pistons -->
+<!-- Chemises -->
 <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
-    <h2 class="text-lg font-semibold mb-4">{% trans "Chemises et pistons" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <h2 class="text-lg font-semibold mb-4">{% trans "Chemises" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
     <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
         <thead>
             <tr class="bg-gray-100">
@@ -125,23 +125,65 @@
                 <th class="border px-2 py-1" colspan="2">{% trans "Bas" %}</th>
                 <th class="border px-2 py-1" rowspan="2">{% trans "Ovalisation" %}</th>
                 <th class="border px-2 py-1" rowspan="2">{% trans "Conicité" %}</th>
-                <th class="border px-2 py-1" rowspan="2">{% trans "Piston Ø" %}</th>
-                <th class="border px-2 py-1" rowspan="2">{% trans "Jeu piston" %}</th>
             </tr>
             <tr class="bg-gray-100"><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th></tr>
         </thead>
         <tbody>{% for c in cylindres %}
             <tr>
                 <td class="border px-2 py-1 text-center font-semibold">{{ c.numero }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_haut_a|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_haut_b|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_milieu_a|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_milieu_b|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_bas_a|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_bas_b|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_ovalisation|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.chemise_conicite|floatformat:"2g"|default:"—" }}</td>
-                <td class="border px-2 py-1 text-right font-mono">{{ c.piston_diametre|floatformat:"2g"|default:"—" }}</td>
+                {% for v in c.chemise_mesures %}<td class="border px-2 py-1 text-right font-mono">{{ v|floatformat:"2g"|default:"—" }}</td>{% endfor %}
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ c.chemise_ovalisation|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ c.chemise_conicite|floatformat:"2g"|default:"—" }}</td>
+            </tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pistons -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Pistons" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-2 py-1" rowspan="2">{% trans "Cyl." %}</th>
+                <th class="border px-2 py-1" colspan="2">{% trans "Haut" %}</th>
+                <th class="border px-2 py-1" colspan="2">{% trans "Milieu" %}</th>
+                <th class="border px-2 py-1" colspan="2">{% trans "Bas" %}</th>
+                <th class="border px-2 py-1" rowspan="2">{% trans "Ovalisation" %}</th>
+                <th class="border px-2 py-1" rowspan="2">{% trans "Conicité" %}</th>
+            </tr>
+            <tr class="bg-gray-100"><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th></tr>
+        </thead>
+        <tbody>{% for c in cylindres %}
+            <tr>
+                <td class="border px-2 py-1 text-center font-semibold">{{ c.numero }}</td>
+                {% for v in c.piston_mesures %}<td class="border px-2 py-1 text-right font-mono">{{ v|floatformat:"2g"|default:"—" }}</td>{% endfor %}
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ c.piston_ovalisation|floatformat:"2g"|default:"—" }}</td>
+                <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{{ c.piston_conicite|floatformat:"2g"|default:"—" }}</td>
+            </tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Jeux piston / chemise -->
+<div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
+    <h2 class="text-lg font-semibold mb-4">{% trans "Jeux piston / chemise" %} <span class="text-sm font-normal text-gray-500">(mm)</span></h2>
+    <p class="text-sm text-gray-600 mb-3">{% trans "Jeu = Ø chemise − Ø piston au même repère (indicatif). Jeu de jupe = chemise mini et maxi − bas du piston, axe B : c'est lui qui est comparé à la tolérance." %}</p>
+    <table class="min-w-full table-auto border-collapse border border-gray-200 text-sm">
+        <thead>
+            <tr class="bg-gray-100">
+                <th class="border px-2 py-1" rowspan="2">{% trans "Cyl." %}</th>
+                <th class="border px-2 py-1" colspan="2">{% trans "Haut" %}</th>
+                <th class="border px-2 py-1" colspan="2">{% trans "Milieu" %}</th>
+                <th class="border px-2 py-1" colspan="2">{% trans "Bas" %}</th>
+                <th class="border px-2 py-1" rowspan="2">{% trans "Jeu de jupe (mini – maxi)" %}</th>
+            </tr>
+            <tr class="bg-gray-100"><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th><th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th></tr>
+        </thead>
+        <tbody>{% for c in cylindres %}
+            <tr>
+                <td class="border px-2 py-1 text-center font-semibold">{{ c.numero }}</td>
+                {% for v in c.jeux_mesures %}<td class="border px-2 py-1 text-right font-mono{% if v is not None and v < 0 %} font-bold text-red-700{% endif %}">{{ v|floatformat:"2g"|default:"—" }}</td>{% endfor %}
                 <td class="border px-2 py-1 text-right font-mono whitespace-nowrap">{% if c.jeu_piston_min is not None %}{{ c.jeu_piston_min|floatformat:"2g" }} – {{ c.jeu_piston_max|floatformat:"2g" }}{% else %}—{% endif %}</td>
             </tr>{% endfor %}
         </tbody>

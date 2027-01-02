@@ -7,7 +7,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from maindoeuvre.models import MainDoeuvre
 from maintenance.choices import RouesSerrageEtat
-from .models import Culasse
+from .dephasage import SYMPTOMES, choix_pour_marque, marque_du_vehicule
+from .models import Culasse, PIECES_DEPHASAGE
 
 
 
@@ -25,6 +26,9 @@ class CulasseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
             }
         ),
     )
+
+    diag_symptomes = forms.MultipleChoiceField(
+        choices=SYMPTOMES, required=False, label=_("Symptômes"), widget=forms.CheckboxSelectMultiple)
 
     class Meta:
         model = Culasse
@@ -57,6 +61,14 @@ class CulasseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
         self.user = kwargs.pop('user', None)
         self.exemplaire = kwargs.pop('exemplaire', None)
         super().__init__(*args, **kwargs)
+
+        # Système de déphasage : ceux de la marque du véhicule en premier
+        vehicule = self.exemplaire or getattr(self.instance, "voiture_exemplaire", None)
+        self.fields["dephasage_systeme"].choices = choix_pour_marque(marque_du_vehicule(vehicule))
+        # Champs repliés quand la pièce est absente : un vide vaut 0 (voir clean)
+        for prefixe, _label in PIECES_DEPHASAGE:
+            self.fields[f"{prefixe}_quantite"].required = False
+            self.fields[f"{prefixe}_prix"].required = False
 
         # =========================
         # VARIATION KILOMÉTRAGE
@@ -132,6 +144,11 @@ class CulasseForm(ChampsObligatoiresMaintenanceMixin, forms.ModelForm):
 
     def clean(self):
         cleaned = super().clean()
+
+        for prefixe, _label in PIECES_DEPHASAGE:
+            for nom in (f"{prefixe}_quantite", f"{prefixe}_prix"):
+                if nom not in self.errors and cleaned.get(nom) is None:
+                    cleaned[nom] = 0
 
         h = cleaned.get("temps_heures") or 0
         m = cleaned.get("temps_minutes") or 0

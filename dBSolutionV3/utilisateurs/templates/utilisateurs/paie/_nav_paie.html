@@ -13,3 +13,4 @@
     <a href="{% url 'utilisateurs:creer_paie_utilisateur' %}" class="{{ c }} {% if actif == 'creer' %}bg-green-100 border-green-500 text-green-800{% else %}bg-white border-green-600 text-green-700 hover:bg-green-50{% endif %}">+ {% trans "Ajouter une paie" %}</a>
     {% endwith %}
 </nav>
+{% include "utilisateurs/paie/_message_validation.html" %}

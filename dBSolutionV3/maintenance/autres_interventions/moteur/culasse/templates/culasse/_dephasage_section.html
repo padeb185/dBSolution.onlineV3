@@ -1,0 +1,56 @@
+{% load i18n widget_tweaks %}
+{# Section du formulaire culasse : déphasage d'arbre à cames (VANOS, VTEC, VarioCam, VVT-i…) #}
+<p class="text-sm mb-4">
+    <a href="{% url 'culasse:guide_dephasage' %}?marque={{ exemplaire.voiture_modele.voiture_marque.nom_marque|urlencode }}"
+       target="_blank" rel="noopener" class="text-blue-700 hover:underline font-semibold">
+        {% trans "Ouvrir le guide : diagnostic, remplacement et joints" %}
+    </a>
+</p>
+
+<div class="mb-4">
+    <label for="{{ section.systeme.id_for_label }}" class="block font-semibold mb-1">{{ section.systeme.label }}</label>
+    {{ section.systeme|add_class:"input" }}
+    {% if section.systeme.errors %}<p class="text-red-600 text-sm mt-1">{{ section.systeme.errors|striptags }}</p>{% endif %}
+</div>
+
+<h3 class="font-semibold text-lg mb-2">{% trans "Diagnostic" %}</h3>
+<fieldset class="mb-4">
+    <legend class="font-semibold mb-1">{{ section.symptomes.label }}</legend>
+    {% for case in section.symptomes %}
+        <label class="flex items-center gap-2 py-1">{{ case.tag }} <span>{{ case.choice_label }}</span></label>
+    {% endfor %}
+    {% if section.symptomes.errors %}<p class="text-red-600 text-sm mt-1">{{ section.symptomes.errors|striptags }}</p>{% endif %}
+</fieldset>
+{% for field in section.diagnostic %}
+    <div class="mb-4">
+        <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">{{ field.label }}</label>
+        {{ field|add_class:"input" }}
+        {% if field.help_text %}<p class="text-gray-500 text-sm mt-1">{{ field.help_text }}</p>{% endif %}
+        {% if field.errors %}<p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+{% endfor %}
+
+<h3 class="font-semibold text-lg mb-2 mt-4">{% trans "Pièces et joints" %}</h3>
+{% for piece in section.pieces %}
+    <div class="mb-3 border border-gray-200 rounded p-3" data-piece-dephasage>
+        <label for="{{ piece.etat.id_for_label }}" class="block font-semibold mb-1">{{ piece.label }}</label>
+        {{ piece.etat|add_class:"input" }}
+        {% if piece.etat.errors %}<p class="text-red-600 text-sm mt-1">{{ piece.etat.errors|striptags }}</p>{% endif %}
+        <div data-details class="mt-3"{% if not piece.ouvert %} hidden{% endif %}>
+            {% for field in piece.details %}
+                <div class="mb-2">
+                    <label for="{{ field.id_for_label }}" class="block text-sm font-semibold mb-1">{{ field.label }}</label>
+                    {{ field|add_class:"input" }}
+                    {% if field.errors %}<p class="text-red-600 text-sm mt-1">{{ field.errors|striptags }}</p>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endfor %}
+<script>
+document.querySelectorAll("[data-piece-dephasage]").forEach(function (bloc) {
+    const etat = bloc.querySelector("select");
+    const details = bloc.querySelector("[data-details]");
+    etat.addEventListener("change", function () { details.hidden = etat.value === "NON_PRESENT"; });
+});
+</script>

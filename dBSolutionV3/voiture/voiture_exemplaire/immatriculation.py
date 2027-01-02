@@ -17,6 +17,8 @@ import re
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
+from .districts_allemands import CODES as DISTRICTS_ALLEMANDS, DISTRICT as DE, DISTRICT_COLLE as DE_COLLE
+
 LONGUEUR_MAX = 12  # = VoitureExemplaire.immatriculation.max_length
 
 # Séparateurs acceptés à la saisie
@@ -78,7 +80,15 @@ FORMATS = {
             "{0}-{1} {2}{3}",
         ),
         # Plaques rouges 05 / 06 / 07 et plaques de courte durée 03 / 04 : numéro tout en chiffres
-        (_("Plaque rouge ou courte durée (B 06123)"), _rx(r"([A-ZÄÖÜ]{1,3}) (0[3-7]\d{2,4})"), "{0} {1}"),
+        (_("Plaque rouge ou courte durée (B 06123)"), _rx(r"([A-ZÄÖÜ]{1,3})" + S + r"(0[3-7]\d{2,4})"), "{0} {1}"),
+        # Administrations (séries closes en 2007) et consulats : numéro tout en chiffres, séparateur obligatoire ;
+        # avant « Sans séparateur », sinon HH-1234 réenregistré deviendrait H-H 1234
+        (_("Administration ou consulat (HH-1234)"), _rx("(" + DE + r") ([1-9]\d{0,5})"), "{0}-{1}"),
+        # Tapée sans séparateur : acceptée si une seule coupure donne un district existant (districts_allemands.py)
+        (_("Sans séparateur (HHAB1234)"), _rx(DE_COLLE + r"([A-Z]{1,2})" + S + r"([1-9]\d{0,3})([EH]?)"), "{0}-{1} {2}{3}"),
+        # Exportation (FZV § 45) : 1 à 4 chiffres puis une lettre ; E ou H collé au reste (DEL242E) peut aussi être une
+        # plaque électrique ou de collection : séparateur obligatoire après le district
+        (_("Exportation (HH 1234 A)"), _rx("(" + DE + r")(?= |\d+ ?[A-DFGI-Z]$)" + S + r"([1-9]\d{0,3})" + S + r"([A-Z])"), "{0} {1} {2}"),
     ],
     "Pays-Bas": _sidecodes([
         "XX-99-99", "99-99-XX", "99-XX-99", "XX-99-XX", "XX-XX-99", "99-XX-XX",
@@ -262,6 +272,16 @@ def plaque_personnalisee(valeur, pays=None):
     return _generique(valeur)
 
 
+def coupures_allemandes(saisie):
+    """Écritures possibles d'une plaque allemande tapée sans espace après le district : MAB1234 → M-AB 1234, MA-B 1234."""
+    m = re.match(r"^([A-ZÄÖÜ]{2,5}) ?([1-9]\d{0,3})([EH]?)$", saisie)
+    if not m:
+        return []
+    lettres, chiffres, suffixe = m.groups()
+    return [f"{lettres[:n]}-{lettres[n:]} {chiffres}{suffixe}" for n in (1, 2, 3)
+            if lettres[:n] in DISTRICTS_ALLEMANDS and re.match(r"^[A-Z]{1,2}$", lettres[n:])]
+
+
 def valider_immatriculation(valeur, pays=None, perso=False):
     """
     Retourne l'immatriculation au format officiel du pays.
@@ -281,6 +301,11 @@ def valider_immatriculation(valeur, pays=None, perso=False):
                 resultat = gabarit.format(*m.groups())
                 break
         else:
+            possibles = coupures_allemandes(saisie) if pays == "Allemagne" else []
+            if len(possibles) > 1:
+                raise ValidationError(
+                    _("Plusieurs lectures possibles : %(plaques)s. Mettez un espace ou un tiret après le code du district."),
+                    params={"plaques": " ; ".join(possibles)}, code="format_pays")
             raise ValidationError(
                 _("Immatriculation invalide pour %(pays)s. Formats acceptés : %(formats)s. "
                   "Plaque personnalisée : cochez la case sous l'immatriculation."),

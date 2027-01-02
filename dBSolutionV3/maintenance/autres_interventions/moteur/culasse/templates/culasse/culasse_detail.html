@@ -10,5 +10,5 @@
     {% if exemplaire %}{% url 'culasse:culasse_list' exemplaire.id as url_list %}{% endif %}
     {% trans "Détails du contrôle de la culasse" as titre %}
 
-    {% include "maintenance/partials/intervention_detail.html" with obj=culasse km_controle=culasse.kilometrage_culasse icone="culasse.png" %}
+    {% include "maintenance/partials/intervention_detail.html" with obj=culasse km_controle=culasse.kilometrage_culasse icone="culasse.png" extra_template="culasse/_dephasage_detail.html" %}
 {% endblock %}

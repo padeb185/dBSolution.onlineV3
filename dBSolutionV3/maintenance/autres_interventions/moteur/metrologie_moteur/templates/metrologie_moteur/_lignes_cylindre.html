@@ -1,5 +1,5 @@
 {% load i18n %}{% comment %}
-Cellules d'une ligne « cylindre » pour chacun des tableaux (bloc = chemise / segments / bielle / chambre).
+Cellules d'une ligne « cylindre » pour chacun des tableaux (bloc = chemise / piston / jeux / segments / bielle / chambre).
 Utilisé pour les lignes existantes et pour le gabarit de nouvelle ligne (__prefix__).
 {% endcomment %}{% if bloc == "chemise" %}
 <tr class="ligne-cyl" data-prefix="{{ f.prefix }}">
@@ -15,10 +15,31 @@ Utilisé pour les lignes existantes et pour le gabarit de nouvelle ligne (__pref
     <td class="border px-1 py-1">{{ f.chemise_bas_b }}</td>
     <td class="border px-2 py-1 text-right font-mono resultat" data-calc="chemise_ovalisation">—</td>
     <td class="border px-2 py-1 text-right font-mono resultat" data-calc="chemise_conicite">—</td>
-    <td class="border px-1 py-1">{{ f.piston_diametre }}</td>
-    <td class="border px-2 py-1 text-right font-mono resultat whitespace-nowrap" data-calc="jeu_piston">—</td>
     <td class="border px-1 py-1">{{ f.remarque }}</td>
     <td class="border px-2 py-1 text-center">{% if f.instance.pk %}<label class="text-xs text-red-700">{{ f.DELETE }} {% trans "Suppr." %}</label>{% else %}<button type="button" class="retirer-ligne text-red-700 font-bold" title="{% trans 'Retirer' %}">✕</button>{% endif %}</td>
+</tr>
+{% elif bloc == "piston" %}
+<tr data-prefix="{{ f.prefix }}">
+    <td class="border px-2 py-1 text-center font-semibold numero-cyl">{{ f.numero.value|default:"" }}</td>
+    <td class="border px-1 py-1">{{ f.piston_haut_a }}</td>
+    <td class="border px-1 py-1">{{ f.piston_haut_b }}</td>
+    <td class="border px-1 py-1">{{ f.piston_milieu_a }}</td>
+    <td class="border px-1 py-1">{{ f.piston_milieu_b }}</td>
+    <td class="border px-1 py-1">{{ f.piston_bas_a }}</td>
+    <td class="border px-1 py-1">{{ f.piston_bas_b }}</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="piston_ovalisation">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="piston_conicite">—</td>
+</tr>
+{% elif bloc == "jeux" %}
+<tr data-prefix="{{ f.prefix }}">
+    <td class="border px-2 py-1 text-center font-semibold numero-cyl">{{ f.numero.value|default:"" }}</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="jeu_haut_a">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="jeu_haut_b">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="jeu_milieu_a">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="jeu_milieu_b">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="jeu_bas_a">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat" data-calc="jeu_bas_b">—</td>
+    <td class="border px-2 py-1 text-right font-mono resultat whitespace-nowrap" data-calc="jeu_piston">—</td>
 </tr>
 {% elif bloc == "segments" %}
 <tr data-prefix="{{ f.prefix }}">

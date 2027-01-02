@@ -238,7 +238,7 @@ def paie_pdf(request, pk):
     from django.http import HttpResponse
     from django.template.loader import render_to_string
     from weasyprint import HTML
-    from .paie_belgique import ANNEE_PARAMETRES
+    from .paie_belgique import parametres
 
     paie = _get_paie(request, pk)
     travailleur = paie.utilisateur
@@ -252,7 +252,7 @@ def paie_pdf(request, pk):
         "societe": societe,
         "fiche": fiche,
         "mois_nom": mois_nom,
-        "annee_parametres": ANNEE_PARAMETRES,
+        "annee_parametres": parametres(paie.annee).ANNEE_PARAMETRES,
         "date_export": timezone.now(),
     }, request=request)
 

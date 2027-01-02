@@ -318,6 +318,7 @@ class PaieUtilisateurForm(forms.ModelForm):
         "us_statut_w4", "us_w4_step2", "us_w4_credits", "us_w4_autres_revenus", "us_w4_deductions",
         "us_retenue_supplementaire", "us_taux_401k", "us_taux_abondement_401k", "us_taux_impot_etat",
         "us_taux_suta", "us_plafond_suta",
+        "parametres_pays",
     ]
 
     # Champs propres à chaque pays (retirés du formulaire pour l'autre pays)
@@ -534,6 +535,37 @@ class PaieUtilisateurForm(forms.ModelForm):
         "US": _("« Dirigeant » = corporate officer (salarié de la corporation : FICA et retenues identiques)."),
     }
 
+    # Pays européens de utilisateurs/paie_ue : sections communes + options du pays (champs « pp_… »)
+    SECTIONS_UE = [
+        (_("Travailleur"), ["utilisateur", "statut_travailleur", "regime_travail", "nombre_enfants_charge"]),
+        (_("Dirigeant salarié"), ["dirigeant_remuneration_annuelle"]),
+        (_("Impôt et cotisations du pays"), ["pp_*"]),
+        (_("Prestations et salaire"), [
+            "cout_employeur_cible", "salaire_brut_heure", "nombre_jours_preste", "nombre_heures_preste",
+            "salaire_brut_mensuel", "heures_supplementaires", "majoration_heures_sup", "pp_prime",
+        ]),
+        (_("Congés"), ["conges_jours_droit", "conges_jours_pris", "conges_payes"]),
+        (_("Avantages en nature"), ["atn_autres"]),
+        (_("Calcul du salaire"), [
+            "montant_heures_sup", "salaire_brut_majore", "taux_onss", "montant_onss", "atn_total",
+            "salaire_imposable", "taux_precompte_professionnel", "montant_precompte", "conges_jours_solde",
+            "salaire_net_mois", "cotisations_patronales", "salaire_brut_mensuel_employeur", "salaire_total",
+        ]),
+    ]
+    LIBELLES_UE = {
+        "statut_travailleur": _("Statut"),
+        "nombre_enfants_charge": _("Enfants à charge"),
+        "salaire_brut_majore": _("Rémunération soumise (prime et avantages compris)"),
+        "taux_onss": _("Taux des cotisations du salarié (%)"),
+        "taux_precompte_professionnel": _("Taux effectif de l'impôt retenu (%)"),
+        "salaire_imposable": _("Rémunération imposable"),
+        "dirigeant_remuneration_annuelle": _("Rémunération annuelle du dirigeant"),
+        "majoration_heures_sup": _("Majoration des heures supplémentaires (%)"),
+        "conges_jours_droit": _("Droit annuel aux congés (jours)"),
+        "atn_autres": _("Avantages en nature imposables (par mois)"),
+        "atn_total": _("Total des avantages en nature"),
+    }
+
     SECTIONS = [
         (_("Travailleur et commission paritaire"), [
             "utilisateur", "statut_travailleur", "commission_paritaire", "categorie_cp",
@@ -580,6 +612,7 @@ class PaieUtilisateurForm(forms.ModelForm):
             "treizieme_mois_onss",
             "treizieme_mois_precompte",
             "dirigeant_bonus_precompte",
+            "parametres_pays",
         ]
         widgets = {
             "voiture_date_immatriculation": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
@@ -598,7 +631,9 @@ class PaieUtilisateurForm(forms.ModelForm):
         from core.pays import pays_societe
         self.pays = pays_societe(societe)
         self.est_allemagne = self.pays == "DE"
-        self.est_paie_nationale = self.pays in self.CHAMPS_PAR_PAYS
+        from .paie_pays import est_paie_ue
+        self.est_paie_ue = est_paie_ue(self.pays)
+        self.est_paie_nationale = self.pays in self.CHAMPS_PAR_PAYS or self.est_paie_ue
         # Champs des autres pays retirés ; champs belges retirés pour une paie nationale
         a_retirer = [nom for code, noms in self.CHAMPS_PAR_PAYS.items() if code != self.pays for nom in noms]
         if self.est_paie_nationale:
@@ -609,10 +644,15 @@ class PaieUtilisateurForm(forms.ModelForm):
             a_retirer.append("montant_autres_impots")
         if self.pays == "FR":
             a_retirer.remove("reduction_structurelle")           # France : RGDU
+        if self.est_paie_ue:
+            utiles = {"mois", "annee"} | {nom for _titre, noms in self.SECTIONS_UE for nom in noms}
+            a_retirer += [nom for nom in self.fields if nom not in utiles]
         for nom in a_retirer:
             self.fields.pop(nom, None)
         if self.est_paie_nationale:
             libelles = self.LIBELLES_ALLEMAGNE if self.est_allemagne else self.LIBELLES_PAR_PAYS.get(self.pays, {})
+            if self.est_paie_ue:
+                libelles = self._preparer_paie_ue()
             for nom, libelle in libelles.items():
                 if nom in self.fields:
                     self.fields[nom].label = libelle
@@ -662,7 +702,53 @@ class PaieUtilisateurForm(forms.ModelForm):
                 Utilisateur.objects.none()
             )
 
+    def _preparer_paie_ue(self):
+        """Ajoute les options du pays (champs pp_…) et rend les libellés des champs communs."""
+        from .paie_pays import moteur, regles_paie
+        from .paie_ue.base import Option
+        regles = regles_paie(self.pays)
+        self.options_pays = moteur(self.pays).OPTIONS + [Option(
+            "prime", _("Prime, 13e / 14e mois ou pécule versé ce mois (brut)"), "decimal", "0",
+            aide=_("S'ajoute au salaire du mois ; l'impôt est calculé au taux marginal de l'année."))]
+        valeurs = self.instance.parametres_pays or self.initial.get("parametres_pays") or {}
+        if not self.instance.parametres_pays:
+            valeurs = {k: v for k, v in valeurs.items() if k != "prime"}     # prime : jamais reprise d'un mois à l'autre
+        for o in self.options_pays:
+            commun = {"label": o.libelle, "help_text": o.aide, "required": False, "initial": o.lire(valeurs.get(o.nom))}
+            if o.type == "bool":
+                champ = forms.BooleanField(**commun)
+            elif o.type == "choix":
+                champ = forms.ChoiceField(choices=o.choix, **commun)
+            elif o.type == "entier":
+                champ = forms.IntegerField(min_value=0, **commun)
+            else:
+                champ = forms.DecimalField(min_value=0, max_digits=12, decimal_places=4, **commun)
+            self.fields[f"pp_{o.nom}"] = champ
+        return {
+            **self.LIBELLES_UE,
+            "montant_onss": regles["libelle_cotisations"],
+            "montant_precompte": regles["libelle_impot"],
+            "cotisations_patronales": regles["libelle_cotisations_patronales"],
+        }
+
+    def _post_clean(self):
+        if getattr(self, "est_paie_ue", False):
+            # avant la validation du modèle : les données du pays servent au calcul
+            self.instance.parametres_pays = {
+                o.nom: (v if isinstance(v, (bool, int, str)) else str(v))
+                for o in self.options_pays
+                for v in [self.cleaned_data.get(f"pp_{o.nom}")] if v not in (None, "")
+            }
+        super()._post_clean()
+
     def sections(self):
+        if getattr(self, "est_paie_ue", False):
+            options = [nom for nom in self.fields if nom.startswith("pp_") and nom != "pp_prime"]
+            return [
+                (titre, [self[nom] for entree in noms for nom in (options if entree == "pp_*" else [entree])
+                         if nom in self.fields])
+                for titre, noms in self.SECTIONS_UE
+            ]
         if getattr(self, "est_allemagne", False):
             sections = self.SECTIONS_ALLEMAGNE
         else:

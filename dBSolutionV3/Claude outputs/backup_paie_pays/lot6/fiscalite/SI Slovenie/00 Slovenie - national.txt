@@ -1,0 +1,91 @@
+PENSE-BETE FISCAL — SLOVENIE (SI)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : DDV
+Plan comptable : Enotni kontni načrt slovène (3 chiffres)
+Comptes annuels : Bilanca stanja et izkaz poslovnega izida par nature (ZGD-1), DDPO estimé
+Paie nationale dans l'application : non
+
+Bilanca stanja et izkaz poslovnega izida par nature, version I (ZGD-1). DDPO 22 % de 2024 à 2028, sinon 19 %
+  (pisrs.si).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Samostojni podjetnik (s.p.)
+
+
+Slovénie — samostojni podjetnik (s.p.) : frais réels ou normirani odhodki.
+
+Sources (consultées le 2 janvier 2027) :
+  • normirani : frais de 80 % jusqu'à 60 000 € de recettes (activité principale), ou 80 % jusqu'à 12 500 € et 40 %
+    jusqu'à 30 000 €
+    (popoldanski) — moj-racun.si, mojsp.si ; impôt final 20 %, 35 % au-delà de 72 000 € de base (33 000 € pour
+      un popoldanski) —
+    normiranec.com ;
+  • frais réels : dohodninska lestvica 2027 de 16 à 50 %, splošna olajšava 5 897,54 €, supplément jusqu'à 18
+    872,12 € de revenu —
+    izracunplace.si, moj-racun.si (pravilnik publié le 23/12/2026) ;
+  • cotisations 40,2 % de la base ; base = 75 % du bénéfice avant cotisations — mojizracun.si, fu.gov.si ; minimum
+    1 634,20 € par mois et
+    OZP 39,36 € : PRÉVISION d'esimplee.com, les montants officiels de 2027 n'étaient pas publiés ; maximum 3,5 ×
+      salaire moyen ;
+  • popoldanski : 113,01 € par mois, montant de 2026 — makerspace.si.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Dohodnina – limite de la tranche à 16 % : 10 326,59
+  - Limite de la tranche à 26 % : 30 372,32
+  - Limite de la tranche à 33 % : 60 744,64
+  - Limite de la tranche à 39 % (50 % au-delà) : 87 472,28
+  - Splošna olajšava : 5 897,54
+  - Supplément d'olajšava – revenu maximal : 18 872,12
+  - Supplément d'olajšava – constante : 22 129,21
+  - Supplément d'olajšava – coefficient : 1,17
+  - Cotisations sociales : 40,2 %
+  - Base mensuelle minimale (prévision 2027) : 1 634,20
+  - Base mensuelle maximale (prévision 2027) : 9 532,83
+  - Obvezni zdravstveni prispevek (par mois) : 39,36
+  - Popoldanski s.p. – cotisations par mois (2026) : 113,01
+  - Normirani – impôt : 20 %
+  - Normirani – impôt supérieur : 35 %
+  - Normirani – seuil du taux supérieur : 72 000
+  - Normirani popoldanski – seuil du taux supérieur : 33 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Normirani odhodki (frais forfaitaires) (défaut : False)
+  - Popoldanski s.p. (déjà assuré par un emploi) (défaut : False)
+
+Livres et obligations
+---------------------
+
+Comptabilité simple ou en partie double, registre des immobilisations ; les normirani gardent les factures émises et
+  reçues. Pièces à conserver dix ans.
+
+Sources
+-------
+
+  - Moj račun – Normiran s.p. 2026 in 2027 : https://moj-racun.si/blog/normiran-sp-kaj-morate-vedeti
+  - Dohodninska lestvica 2027 : https://izracunplace.si/dohodninska-lestvica-2027
+  - eSIMPLEE – Prispevki 2027 (prévision) : https://esimplee.com/sl/blog/prispevki-za-polni-s-p-2027-napoved-
+    minimalnih-prispevkov
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

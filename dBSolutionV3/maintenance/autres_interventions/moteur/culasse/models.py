@@ -1,5 +1,5 @@
 from decimal import Decimal, ROUND_HALF_UP
-from django.core.validators import StepValueValidator
+from django.core.validators import MinValueValidator, StepValueValidator
 from django.conf import settings
 from django.core.exceptions import ValidationError, FieldDoesNotExist
 from django.db import models
@@ -9,6 +9,8 @@ from maintenance.choices import RefroidissementFabricant, FabricantPiece, Fabric
     RouesSerrageEtat, RefroidissementQualiteEtat, TAUX_HORAIRE_CHOICES
 from utils.mixin import TechnicienMixin
 from maintenance.models import Maintenance
+from .dephasage import EtatCalage, EtatGrille, EtatHuile, PAR_CODE, SYSTEME_CHOICES, SYMPTOMES, TestActif, \
+    analyser, diagnostic_saisi
 
 
 
@@ -30,6 +32,22 @@ class EtatCulbuteur(models.TextChoices):
     REMPLACE = "REMPLACE", _("Remplacé")
 
 
+# Systèmes de déphasage d'arbre à cames et de levée variable, avec leurs joints
+PIECES_DEPHASAGE = [
+    ("dephaseur_admission", _("Déphaseur d'arbre à cames d'admission")),
+    ("dephaseur_echappement", _("Déphaseur d'arbre à cames d'échappement")),
+    ("electrovanne_dephaseur_admission", _("Électrovanne de déphaseur d'admission")),
+    ("electrovanne_dephaseur_echappement", _("Électrovanne de déphaseur d'échappement")),
+    ("vis_dephaseur", _("Vis de déphaseur / valve centrale")),
+    ("mecanisme_levee", _("Mécanisme de levée variable (culbuteurs, poussoirs, leviers)")),
+    ("commande_levee", _("Commande de levée variable (électrovanne, pressostat, moteur)")),
+    ("capteurs_arbre_cames", _("Capteurs d'arbre à cames")),
+    ("joints_dephaseur", _("Joints internes du déphaseur (kit VANOS…)")),
+    ("joint_electrovanne_dephaseur", _("Joint / grille d'électrovanne de déphaseur")),
+    ("joint_couvre_culasse", _("Joint de couvre-culasse")),
+    ("joint_spi_arbre_cames", _("Joint spi d'arbre à cames")),
+]
+
 PIECES_CULASSE = [
     ("culasse", _("Culasse")),
     ("joint_culasse", _("Joint de culasse")),
@@ -42,6 +60,7 @@ PIECES_CULASSE = [
     ("rodage_soupapes", _("Rodage des soupapes")),
     ("arbre_cames_echappement", _("Arbre à cames d'échappement")),
     ("arbre_cames_admission", _("Arbre à cames d'admission")),
+    *PIECES_DEPHASAGE,
     ("planage_culasse", _("Planage de la culasse")),
     ("poussoirs_hydrauliques", _("Poussoirs hydrauliques")),
     ("tiges_culbuteur", _("Tiges de culbuteur")),
@@ -286,6 +305,98 @@ class Culasse(TechnicienMixin, models.Model):
     )
     arbre_cames_admission_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
     arbre_cames_admission_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+
+    # -------------------------
+    # DÉPHASAGE D'ARBRE À CAMES ET LEVÉE VARIABLE (VANOS, VTEC, VarioCam, VVT-i…)
+    # -------------------------
+    dephasage_systeme = models.CharField(max_length=30, choices=SYSTEME_CHOICES, blank=True, default="",
+                                         verbose_name=_("Système de déphasage / levée variable"))
+    diag_symptomes = models.JSONField(default=list, blank=True, verbose_name=_("Symptômes"))
+    diag_codes_defaut = models.CharField(max_length=200, blank=True, default="", verbose_name=_("Codes défaut"),
+                                         help_text=_("Exemple : P0011, P0016"))
+    diag_huile = models.CharField(max_length=20, choices=EtatHuile.choices, default=EtatHuile.NON_CONTROLE,
+                                  verbose_name=_("Contrôle de l'huile"))
+    diag_resistance_electrovanne = models.DecimalField(max_digits=8, decimal_places=1, null=True, blank=True,
+                                                       validators=[MinValueValidator(0)],
+                                                       verbose_name=_("Résistance de l'électrovanne (Ω)"))
+    diag_grille = models.CharField(max_length=20, choices=EtatGrille.choices, default=EtatGrille.NON_CONTROLE,
+                                   verbose_name=_("Grille de l'électrovanne"))
+    diag_test_actif = models.CharField(max_length=20, choices=TestActif.choices, default=TestActif.NON_FAIT,
+                                       verbose_name=_("Test de commande à la valise"))
+    diag_angle_admission_consigne = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                                        verbose_name=_("Admission : angle de consigne (°)"))
+    diag_angle_admission_mesure = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                                      verbose_name=_("Admission : angle mesuré (°)"))
+    diag_angle_echappement_consigne = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                                          verbose_name=_("Échappement : angle de consigne (°)"))
+    diag_angle_echappement_mesure = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True,
+                                                        verbose_name=_("Échappement : angle mesuré (°)"))
+    diag_pression_huile = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
+                                              validators=[MinValueValidator(0)],
+                                              verbose_name=_("Pression d'huile à chaud (bar)"))
+    diag_calage = models.CharField(max_length=20, choices=EtatCalage.choices, default=EtatCalage.NON_CONTROLE,
+                                   verbose_name=_("Calage de la distribution"))
+
+    dephaseur_admission = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Déphaseur d'arbre à cames d'admission"))
+    dephaseur_admission_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    dephaseur_admission_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    dephaseur_admission_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    dephaseur_echappement = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Déphaseur d'arbre à cames d'échappement"))
+    dephaseur_echappement_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    dephaseur_echappement_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    dephaseur_echappement_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    electrovanne_dephaseur_admission = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Électrovanne de déphaseur d'admission"))
+    electrovanne_dephaseur_admission_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    electrovanne_dephaseur_admission_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    electrovanne_dephaseur_admission_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    electrovanne_dephaseur_echappement = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Électrovanne de déphaseur d'échappement"))
+    electrovanne_dephaseur_echappement_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    electrovanne_dephaseur_echappement_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    electrovanne_dephaseur_echappement_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    vis_dephaseur = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Vis de déphaseur / valve centrale"))
+    vis_dephaseur_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    vis_dephaseur_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    vis_dephaseur_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    mecanisme_levee = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Mécanisme de levée variable (culbuteurs, poussoirs, leviers)"))
+    mecanisme_levee_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    mecanisme_levee_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    mecanisme_levee_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    commande_levee = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Commande de levée variable (électrovanne, pressostat, moteur)"))
+    commande_levee_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    commande_levee_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    commande_levee_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    capteurs_arbre_cames = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Capteurs d'arbre à cames"))
+    capteurs_arbre_cames_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    capteurs_arbre_cames_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    capteurs_arbre_cames_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    joints_dephaseur = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Joints internes du déphaseur (kit VANOS…)"))
+    joints_dephaseur_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    joints_dephaseur_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    joints_dephaseur_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    joint_electrovanne_dephaseur = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Joint / grille d'électrovanne de déphaseur"))
+    joint_electrovanne_dephaseur_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    joint_electrovanne_dephaseur_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    joint_electrovanne_dephaseur_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    joint_couvre_culasse = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Joint de couvre-culasse"))
+    joint_couvre_culasse_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    joint_couvre_culasse_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    joint_couvre_culasse_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
+
+    joint_spi_arbre_cames = models.CharField(max_length=25, choices=EtatCulbuteur.choices, default=EtatCulbuteur.NON_PRESENT, verbose_name=_("Joint spi d'arbre à cames"))
+    joint_spi_arbre_cames_fabricant = models.CharField(max_length=30, choices=FabricantPiece.choices, default=FabricantPiece.CHOISIR, verbose_name=_("Fabricant"))
+    joint_spi_arbre_cames_quantite = models.IntegerField(default=0, verbose_name=_("Quantité"))
+    joint_spi_arbre_cames_prix = models.DecimalField(max_digits=10, decimal_places=2, default=0, verbose_name=_("Prix d'achat HTVA"))
 
 
     planage_culasse = models.CharField(max_length=25, choices=EtatOKNotOK.choices, default=EtatOKNotOK.OK, verbose_name=_("Planage de la culasse"))
@@ -711,6 +822,51 @@ class Culasse(TechnicienMixin, models.Model):
 
         super().save(*args, **kwargs)
 
+
+    # -------------------------
+    # DÉPHASAGE : lecture pour la fiche et le PDF
+    # -------------------------
+    @property
+    def dephasage_infos(self):
+        return PAR_CODE.get(self.dephasage_systeme)
+
+    @property
+    def dephasage_pistes(self):
+        return [{"niveau": n, "texte": t} for n, t in analyser(self)]
+
+    @property
+    def dephasage_symptomes_libelles(self):
+        libelles = dict(SYMPTOMES)
+        return [libelles[c] for c in (self.diag_symptomes or []) if c in libelles]
+
+    @property
+    def dephasage_mesures(self):
+        """Contrôles renseignés : [(libellé, valeur)]."""
+        lignes = []
+        if self.diag_codes_defaut:
+            lignes.append((_("Codes défaut"), self.diag_codes_defaut))
+        for nom, vide in (("diag_huile", "NON_CONTROLE"), ("diag_grille", "NON_CONTROLE"),
+                          ("diag_test_actif", "NON_FAIT"), ("diag_calage", "NON_CONTROLE")):
+            if getattr(self, nom) != vide:
+                lignes.append((self._meta.get_field(nom).verbose_name, getattr(self, f"get_{nom}_display")()))
+        for nom in ("diag_resistance_electrovanne", "diag_angle_admission_consigne", "diag_angle_admission_mesure",
+                    "diag_angle_echappement_consigne", "diag_angle_echappement_mesure", "diag_pression_huile"):
+            valeur = getattr(self, nom)
+            if valeur is not None:
+                lignes.append((self._meta.get_field(nom).verbose_name, str(valeur).replace(".", ",")))
+        return lignes
+
+    @property
+    def dephasage_pieces(self):
+        """Pièces du système présentes sur ce moteur : [{"label", "etat", "etat_label", "fabricant"}]."""
+        return [{"label": label, "etat": getattr(self, p), "etat_label": getattr(self, f"get_{p}_display")(),
+                 "fabricant": (getattr(self, f"get_{p}_fabricant_display")()
+                               if getattr(self, f"{p}_fabricant") != FabricantPiece.CHOISIR else "")}
+                for p, label in PIECES_DEPHASAGE if getattr(self, p) != EtatCulbuteur.NON_PRESENT]
+
+    @property
+    def dephasage_renseigne(self):
+        return bool(self.dephasage_systeme or self.dephasage_pieces or diagnostic_saisi(self))
 
     def generer_rapport_remplacement(self):
         rapport = []

@@ -124,8 +124,10 @@
             </div>
             {{ jeux_generaux|json_script:"jeux-generaux-regles" }}
             <div class="bloc-piston">
-            <h3 class="font-semibold mt-4 mb-2">{% trans "Chemises et pistons" %}</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">{% for field in sections.tol_chemise %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
+            <h3 class="font-semibold mt-4 mb-2">{% trans "Chemises" %}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">{% for field in sections.tol_chemise %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
+            <h3 class="font-semibold mt-4 mb-2">{% trans "Pistons – jeu de jupe" %}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">{% for field in sections.tol_piston %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
             <h3 class="font-semibold mt-4 mb-2">{% trans "Segments – jeu à la coupe" %}</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">{% for field in sections.tol_segments %}{% include "metrologie_moteur/_champ.html" %}{% endfor %}</div>
             </div>
@@ -196,8 +198,8 @@
         </div>
 
         <div class="bloc-piston space-y-4">
-        <!-- CHEMISES / PISTONS -->
-        <h2 class="section-titre">{% trans "Chemises et pistons" %}</h2>
+        <!-- CHEMISES -->
+        <h2 class="section-titre">{% trans "Chemises" %}</h2>
         {% include "metrologie_moteur/_aide_chemises.html" %}
         <div class="overflow-x-auto">
             <table class="min-w-full border-collapse border border-gray-200 text-sm" id="table-chemise">
@@ -209,8 +211,6 @@
                         <th class="border px-2 py-1" colspan="2">{% trans "Bas" %}</th>
                         <th class="border px-2 py-1" rowspan="2">{% trans "Ovalisation" %}</th>
                         <th class="border px-2 py-1" rowspan="2">{% trans "Conicité" %}</th>
-                        <th class="border px-2 py-1" rowspan="2">{% trans "Piston Ø jupe" %}</th>
-                        <th class="border px-2 py-1" rowspan="2">{% trans "Jeu piston / chemise" %}</th>
                         <th class="border px-2 py-1" rowspan="2">{% trans "Remarque" %}</th>
                         <th class="border px-2 py-1" rowspan="2"></th>
                     </tr>
@@ -221,6 +221,53 @@
                     </tr>
                 </thead>
                 <tbody>{% for f in cylindres_fs %}{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="chemise" %}{% endfor %}</tbody>
+            </table>
+        </div>
+
+        <!-- PISTONS -->
+        <h2 class="section-titre">{% trans "Pistons" %}</h2>
+        {% include "metrologie_moteur/_aide_pistons.html" %}
+        <div class="overflow-x-auto">
+            <table class="border-collapse border border-gray-200 text-sm" id="table-piston">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-1" rowspan="2">{% trans "Cyl." %}</th>
+                        <th class="border px-2 py-1" colspan="2">{% trans "Haut" %}</th>
+                        <th class="border px-2 py-1" colspan="2">{% trans "Milieu" %}</th>
+                        <th class="border px-2 py-1" colspan="2">{% trans "Bas" %}</th>
+                        <th class="border px-2 py-1" rowspan="2">{% trans "Ovalisation" %}</th>
+                        <th class="border px-2 py-1" rowspan="2">{% trans "Conicité" %}</th>
+                    </tr>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th>
+                        <th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th>
+                        <th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th>
+                    </tr>
+                </thead>
+                <tbody>{% for f in cylindres_fs %}{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="piston" %}{% endfor %}</tbody>
+            </table>
+        </div>
+
+        <!-- JEUX PISTON / CHEMISE -->
+        <h2 class="section-titre">{% trans "Jeux piston / chemise" %}</h2>
+        <p class="text-sm text-gray-600">{% trans "Calculés : Ø chemise − Ø piston au même repère. Seul le jeu de jupe (chemise mini et maxi − bas du piston, axe B) est comparé à la tolérance ; un jeu négatif est signalé en rouge." %}</p>
+        <div class="overflow-x-auto">
+            <table class="border-collapse border border-gray-200 text-sm" id="table-jeux">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-1" rowspan="2">{% trans "Cyl." %}</th>
+                        <th class="border px-2 py-1" colspan="2">{% trans "Haut" %}</th>
+                        <th class="border px-2 py-1" colspan="2">{% trans "Milieu" %}</th>
+                        <th class="border px-2 py-1" colspan="2">{% trans "Bas" %}</th>
+                        <th class="border px-2 py-1" rowspan="2">{% trans "Jeu de jupe (mini – maxi)" %}</th>
+                    </tr>
+                    <tr class="bg-gray-100">
+                        <th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th>
+                        <th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th>
+                        <th class="border px-2 py-1">A</th><th class="border px-2 py-1">B</th>
+                    </tr>
+                </thead>
+                <tbody>{% for f in cylindres_fs %}{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="jeux" %}{% endfor %}</tbody>
             </table>
         </div>
 
@@ -366,6 +413,8 @@
 <!-- Gabarits des nouvelles lignes -->
 {% with f=cylindres_fs.empty_form %}
 <template id="tpl-cyl-chemise">{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="chemise" %}</template>
+<template id="tpl-cyl-piston">{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="piston" %}</template>
+<template id="tpl-cyl-jeux">{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="jeux" %}</template>
 <template id="tpl-cyl-segments">{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="segments" %}</template>
 <template id="tpl-cyl-bielle">{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="bielle" %}</template>
 <template id="tpl-cyl-chambre">{% include "metrologie_moteur/_lignes_cylindre.html" with bloc="chambre" %}</template>
@@ -398,7 +447,7 @@ input.cote.hors { border-color: #dc2626 !important; background: #fef2f2; }
 .kilometrage-popup-confirmer { background-color: #991b1b; color: white; }
 </style>
 
-<script src="{% static 'js/metrologie_moteur.js' %}?v=5"></script>
+<script src="{% static 'js/metrologie_moteur.js' %}?v=6"></script>
 {% if not metrologie %}
 <script>
 /* Nouvelle métrologie : changer la préparation recharge les tolérances constructeur de cette préparation */

@@ -102,9 +102,22 @@ def voiture_exemplaire_detail(request, exemplaire_id):
             "a_tambours_av": exemplaire.freins_tambours.filter(essieu="AV").exists(),
             "a_tambours_ar": exemplaire.freins_tambours.filter(essieu="AR").exists(),
             "a_seconde_monte": any(p["autres_actifs"] or (p["train_monte"] and p["train_monte"].monte == "seconde") for p in trains_pneus),
+            "finance_autorisee": _finance_autorise(request.user),
+            "jauge_entretien": _jauge_entretien(exemplaire),
             **_depuis_achat(request, exemplaire),
         },
     )
+
+
+def _jauge_entretien(exemplaire):
+    """Part de l'intervalle d'entretien déjà parcourue (barre de la fiche) ; None sans échéance kilométrique."""
+    prochain, intervalle = exemplaire.prochain_entretien_km, exemplaire.intervalle_entretien
+    if not prochain or not intervalle:
+        return None
+    parcourus = max(0, (exemplaire.kilometres_chassis or 0) - (prochain - intervalle))
+    pct = round(parcourus * 100 / intervalle)
+    return {"parcourus": parcourus, "pct": min(pct, 100),
+            "niveau": "depasse" if pct > 100 else "attention" if pct >= 85 else ""}
 
 
 def _depuis_achat(request, exemplaire):

@@ -159,7 +159,7 @@ def situation_conges(paies_travailleur, annee, aujourdhui, paiements=None):
             pecule["double_precompte"] = sum((_d(p.double_pecule_precompte) for p in payes), ZERO)
             pecule["double_net"] = sum((_d(p.double_pecule_net) for p in payes), ZERO)
         elif brut_mensuel:
-            est = double_pecule_employe(brut_mensuel / fraction, fraction)
+            est = double_pecule_employe(brut_mensuel / fraction, fraction, annee)
             pecule["double_paye"] = False
             pecule["double_brut"], pecule["double_onss"] = est["brut"], est["onss"]
             pecule["double_precompte"], pecule["double_net"] = est["precompte"], est["net"]
@@ -190,7 +190,7 @@ def situation_conges(paies_travailleur, annee, aujourdhui, paiements=None):
         a_venir = sum(1 for c in periode if c > (aujourdhui.year, aujourdhui.month) and c not in avec_paie)
         mois_prevus = min(12, prestes + a_venir)
         reference = _reference_treizieme(derniere)
-        est = prime_fin_annee(reference, mois_prevus, statut, brut_mensuel) if reference else None
+        est = prime_fin_annee(reference, mois_prevus, statut, brut_mensuel, annee) if reference else None
         treizieme.update({
             "paye": False, "mois_prestes": prestes, "mois_prevus": mois_prevus,
             "reference": reference, "estimation": est,
@@ -228,12 +228,12 @@ POURCENT_SORTIE_EMPLOYE = D("15.34")    # 7,67 % simple + 7,67 % double du brut 
 PART_SIMPLE_SORTIE = D("7.67")
 
 
-def _taux_effectif_precompte(p):
+def _taux_effectif_precompte(p, annee):
     """Taux de précompte réellement appliqué sur la dernière paie (précompte / imposable)."""
     imposable = _d(p.salaire_imposable)
     if imposable > 0 and p.montant_precompte:
         return _d(p.montant_precompte) / imposable
-    return taux_precompte_exceptionnel(p.salaire_brut_mensuel)
+    return taux_precompte_exceptionnel(p.salaire_brut_mensuel, annee, p.statut_travailleur, pecule=True)
 
 
 def _taux_patronal(p):
@@ -263,7 +263,7 @@ def proposer_paiement(type_paiement, paies_travailleur, annee, aujourdhui, jours
         if ouvrier:
             res["avertissement"] = "ouvrier_caisse"
             return res
-        e = double_pecule_employe(brut_mensuel / fraction, fraction)
+        e = double_pecule_employe(brut_mensuel / fraction, fraction, annee)
         res.update(brut=e["brut"], onss=e["onss"], precompte=e["precompte"], explication="double")
 
     elif type_paiement == "SIMPLE_PECULE":
@@ -273,7 +273,7 @@ def proposer_paiement(type_paiement, paies_travailleur, annee, aujourdhui, jours
         brut = r2(s["salaire_journalier"] * nb)
         onss = r2(brut * TAUX_ONSS_TRAVAILLEUR / 100)
         res.update(jours=nb, brut=brut, onss=onss,
-                   precompte=r2((brut - onss) * _taux_effectif_precompte(p)),
+                   precompte=r2((brut - onss) * _taux_effectif_precompte(p, annee)),
                    cotisations_patronales=r2(brut * _taux_patronal(p)), explication="simple")
 
     elif type_paiement == "PECULE_SORTIE":
@@ -286,6 +286,6 @@ def proposer_paiement(type_paiement, paies_travailleur, annee, aujourdhui, jours
         double = brut - simple
         onss = r2((simple + double * D("85") / D("92")) * TAUX_ONSS_TRAVAILLEUR / 100)
         res.update(jours=max(s["restant"], ZERO), brut=brut, onss=onss,
-                   precompte=r2((brut - onss) * taux_precompte_exceptionnel(brut_mensuel)),
+                   precompte=r2((brut - onss) * taux_precompte_exceptionnel(brut_mensuel, annee, pecule=True)),
                    cotisations_patronales=r2(simple * _taux_patronal(p)), explication="sortie", base=base)
     return res

@@ -1,0 +1,74 @@
+PENSE-BETE FISCAL — ESTONIE (EE)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : Käibemaks
+Plan comptable : Kontoplaan estonien (modèle SmartAccounts, 4 chiffres)
+Comptes annuels : Bilanss et kasumiaruanne par nature (skeem 1), impôt sur le bénéfice distribué
+Paie nationale dans l'application : non
+
+Bilanss et kasumiaruanne skeem 1. Impôt dû seulement sur le bénéfice distribué : 22/78 du dividende net (emta.ee).
+Estimation dans l'application : impôt dû si tout le bénéfice était distribué (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : FIE ou ettevõtluskonto
+
+
+Estonie — füüsilisest isikust ettevõtja (FIE) ou ettevõtluskonto.
+
+Sources (consultées le 2 janvier 2027) :
+  • sotsiaalmaks 33 % du bénéfice divisé par 1,33 ; plafond de dix salaires minimums mensuels, mois par mois ; les
+    étudiants et les retraités
+    n'ont pas de minimum — emta.ee ; minimum 2027 de 312,18 € par mois (946 €) — emta.ee ;
+  • tulumaks 22 %, maksuvaba tulu 8 400 € — emta.ee, debit.ee ; exemple à 40 000 € — companyforbusiness.ee ;
+  • ettevõtluskonto : 20 % des encaissements (22, 24 ou 26 % avec le II sammas), 40 000 € par an au plus —
+    tahelend.ee, debit.ee.
+Le plafond 2027 suppose un salaire minimum de 946 € jusqu'en mars et de 997 € ensuite (règlement non publié selon
+  777.ee).
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Sotsiaalmaks : 33 %
+  - Base mensuelle minimale (kuumäär) : 946
+  - Base annuelle maximale (à confirmer) : 118 110
+  - Tulumaks : 22 %
+  - Maksuvaba tulu (par an) : 8 400
+  - Ettevõtluskonto – impôt : 20 %
+  - Ettevõtluskonto – limite annuelle : 40 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Ettevõtluskonto (défaut : False)
+  - II pensionisammas (défaut : Non) ; choix : Non, 2 %, 4 %, 6 %
+  - Pas de sotsiaalmaks minimum (salarié, étudiant, retraité) (défaut : False)
+
+Livres et obligations
+---------------------
+
+FIE : comptabilité de caisse ou d'engagement, déclaration E avec la déclaration annuelle A. Ettevõtluskonto : aucun
+  livre, la banque retient l'impôt.
+
+Sources
+-------
+
+  - EMTA – Füüsilisest isikust ettevõtja : https://www.emta.ee/ariklient/registreerimine-
+    ettevotlus/ettevotjale/fuusilisest-isikust-ettevotjale-fie/sotsiaalmaks
+  - EMTA – Maksumuudatused 2027 : https://emta.ee/uudised/maksumuudatused-2027-aastal
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

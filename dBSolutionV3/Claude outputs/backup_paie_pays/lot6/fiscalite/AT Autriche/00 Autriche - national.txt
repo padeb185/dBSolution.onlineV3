@@ -1,0 +1,99 @@
+PENSE-BETE FISCAL — AUTRICHE (AT)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : USt
+Plan comptable : Einheitskontenrahmen (EKR) autrichien, 4 chiffres
+Comptes annuels : Bilanz § 224 UGB et Gewinn- und Verlustrechnung § 231 UGB, Körperschaftsteuer estimée
+Paie nationale dans l'application : non
+
+Bilanz § 224 UGB et Gewinn- und Verlustrechnung § 231 Abs. 2 UGB (Gesamtkostenverfahren). Körperschaftsteuer 23 % (§
+  22 KStG) ; exercices commencés à partir de 2028 : 24 % au-delà de 1 000 000 € ; minimum 500 € par an pour une GmbH
+  (statzinger.at, klbgwt.at, online-rechnung.at, relevés le 02/01/2027).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Einzelunternehmer – Einnahmen-Ausgaben-Rechnung
+
+
+Autriche — Einzelunternehmer ou Neue Selbständige, Einnahmen-Ausgaben-Rechnung.
+
+Sources (consultées le 2 janvier 2027) :
+  • Einkommensteuer 2027 : 0 % jusqu'à 13 846 €, 20 % jusqu'à 22 491 €, 30 % jusqu'à 37 285 €, 40 % jusqu'à 71 960
+    €, 48 % jusqu'à
+    107 236 €, 50 % jusqu'à 1 000 000 €, 55 % au-delà ; Grundfreibetrag 15 % des premiers 33 000 € de bénéfice —
+      wko.at ;
+  • SVS (GSVG) 2027 : pension 18,5 %, maladie 6,8 %, Selbständigenvorsorge 1,53 %, accident 13,55 € par mois ;
+    base de 551,10 € à
+    8 645 € par mois — finanz.at, steuerpedia.at, finonur.com ;
+  • base SVS = bénéfice fiscal après Gewinnfreibetrag + cotisations pension et maladie (§ 25 GSVG) — svs.at,
+    norman.finance.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Einkommensteuer – limite de la tranche à 0 % : 13 539
+  - Limite de la tranche à 20 % : 21 992
+  - Limite de la tranche à 30 % : 36 458
+  - Limite de la tranche à 40 % : 70 365
+  - Limite de la tranche à 48 % : 104 859
+  - Limite de la tranche à 50 % : 1 000 000
+  - Grundfreibetrag : 15 %
+  - Grundfreibetrag – bénéfice pris en compte : 33 000
+  - SVS – assurance pension : 18,5 %
+  - SVS – assurance maladie : 6,8 %
+  - SVS – Selbständigenvorsorge : 1,53 %
+  - SVS – assurance accident (par mois) : 12,95
+  - SVS – base mensuelle minimale : 551,10
+  - SVS – base mensuelle maximale : 8 085
+Année 2027
+  - Einkommensteuer – limite de la tranche à 0 % : 13 846
+  - Limite de la tranche à 20 % : 22 491
+  - Limite de la tranche à 30 % : 37 285
+  - Limite de la tranche à 40 % : 71 960
+  - Limite de la tranche à 48 % : 107 236
+  - Limite de la tranche à 50 % : 1 000 000
+  - Grundfreibetrag : 15 %
+  - Grundfreibetrag – bénéfice pris en compte : 33 000
+  - SVS – assurance pension : 18,5 %
+  - SVS – assurance maladie : 6,8 %
+  - SVS – Selbständigenvorsorge : 1,53 %
+  - SVS – assurance accident (par mois) : 13,55
+  - SVS – base mensuelle minimale : 551,10
+  - SVS – base mensuelle maximale : 8 645
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Autres revenus imposables (salaires…) (défaut : 0)
+  - Gewinnfreibetrag lié aux investissements (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Registre des recettes et des dépenses (Einnahmen-Ausgaben-Rechnung), registre des immobilisations
+  (Anlageverzeichnis), pièces justificatives à conserver sept ans.
+
+Sources
+-------
+
+  - WKO – Neuerungen für EPU 2027 : https://www.wko.at/epu/neuerungen
+  - SVS – Beitragsgrundlage : https://www.svs.at/cdscontent/?contentid=10007.816635&portal=svsportal
+  - Finonur – Werte 2027 : https://www.finonur.com/werte-2027
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

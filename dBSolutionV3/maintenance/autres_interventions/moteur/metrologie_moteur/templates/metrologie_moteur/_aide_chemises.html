@@ -1,7 +1,7 @@
-{% load i18n %}{% comment %}Aide : où et comment mesurer les chemises (alésage) et les pistons (jupe).{% endcomment %}<details class="bg-blue-50 border border-blue-200 rounded p-3 my-3 text-sm" open>
-<summary class="font-semibold cursor-pointer text-blue-900">{% trans "Comment mesurer – chemises et pistons" %}</summary>
+{% load i18n %}{% comment %}Aide : où et comment mesurer les chemises (alésage).{% endcomment %}<details class="bg-blue-50 border border-blue-200 rounded p-3 my-3 text-sm" open>
+<summary class="font-semibold cursor-pointer text-blue-900">{% trans "Comment mesurer – chemises" %}</summary>
 <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:8px;">
-    <svg viewBox="0 0 470 190" width="420" style="max-width:100%; height:auto;" role="img" aria-label="{% trans 'Chemise : trois hauteurs et deux axes ; piston : diamètre de jupe' %}" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 360 190" width="340" style="max-width:100%; height:auto;" role="img" aria-label="{% trans 'Chemise : trois hauteurs et deux axes' %}" xmlns="http://www.w3.org/2000/svg">
         <!-- Chemise en coupe -->
         <rect x="30" y="20" width="14" height="150" fill="#cbd5e1" stroke="#475569"/>
         <rect x="136" y="20" width="14" height="150" fill="#cbd5e1" stroke="#475569"/>
@@ -19,20 +19,12 @@
         <text x="275" y="34" text-anchor="middle" font-size="14" font-weight="bold" fill="#b91c1c">A</text>
         <text x="338" y="100" font-size="14" font-weight="bold" fill="#15803d">B</text>
         <text x="275" y="186" text-anchor="middle" font-size="11" fill="#334155">{% trans "vue de dessus" %}</text>
-        <!-- Piston : diamètre de jupe -->
-        <path d="M380 45 h70 v95 q-35 12 -70 0 z" fill="#e2e8f0" stroke="#475569"/>
-        <line x1="380" y1="58" x2="450" y2="58" stroke="#94a3b8"/><line x1="380" y1="68" x2="450" y2="68" stroke="#94a3b8"/>
-        <circle cx="415" cy="92" r="7" fill="#fff" stroke="#475569"/>
-        <line x1="372" y1="125" x2="458" y2="125" stroke="#b91c1c" stroke-width="2.5"/>
-        <text x="415" y="160" text-anchor="middle" font-size="11" fill="#334155">{% trans "piston : Ø jupe ⟂ axe" %}</text>
     </svg>
     <ul style="flex:1; min-width:240px; margin:0; padding-left:18px; list-style:disc;">
         <li><strong>{% trans "Instrument" %}</strong> : {% trans "comparateur d'alésage (alésomètre) étalonné au micromètre sur la cote nominale." %}</li>
         <li><strong>{% trans "Haut / milieu / bas" %}</strong> : {% trans "trois hauteurs sur la course des segments : haut juste sous la zone du segment de feu au point mort haut (usure maximale), bas au-dessus de la zone du segment racleur au point mort bas, milieu entre les deux." %}</li>
-        <li><strong>{% trans "Axe A / axe B" %}</strong> : {% trans "à chaque hauteur, deux diamètres à 90° : A perpendiculaire à l'axe du vilebrequin (sens de poussée du piston), B parallèle à l'axe du vilebrequin." %}</li>
+        <li><strong>{% trans "Axe A / axe B" %}</strong> : {% trans "à chaque hauteur, deux diamètres à 90° : A dans l'axe du vilebrequin, B perpendiculaire (sens de poussée du piston, là où l'usure est la plus forte)." %}</li>
         <li><strong>{% trans "Ovalisation" %}</strong> = {% trans "écart A − B à une même hauteur (le plus grand)." %} <strong>{% trans "Conicité" %}</strong> = {% trans "écart haut − bas sur un même axe (le plus grand)." %}</li>
-        <li><strong>{% trans "Piston" %}</strong> : {% trans "Ø de jupe au micromètre, perpendiculairement à l'axe de piston, à la hauteur donnée par le constructeur (souvent près du bas de la jupe)." %}</li>
-        <li><strong>{% trans "Jeu piston / chemise" %}</strong> = {% trans "Ø chemise (axe A, zone de la jupe) − Ø jupe du piston de ce cylindre." %}</li>
     </ul>
 </div>
 </details>

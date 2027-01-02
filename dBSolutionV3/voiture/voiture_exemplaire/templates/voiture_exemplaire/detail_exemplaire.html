@@ -1,74 +1,99 @@
 {% extends "base.html" %}
 {% load i18n static %}
+{% block title %}{% trans "Fiche du véhicule" %} – {{ exemplaire }}{% endblock %}
 
 {% block content %}
 {% include "voiture_exemplaire/partials/_pastille_style.html" %}
-<div class="p-6 w-full ml-[-10px] mr-[10px]">
+{% include "voiture_exemplaire/partials/_fiche_styles.html" %}
+<div class="fv-page">
+    <a href="{% url 'voiture_exemplaire:liste_exemplaires_all' %}" class="text-sm text-blue-700 hover:underline">← {% trans "Véhicules" %}</a>
 
-    <!-- Header -->
-    <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold flex items-center gap-4">
-            <span>{% trans "Détails du véhicule : " %}</span>
+    <!-- En-tête : marque, modèle, plaque, statut, actions -->
+    <div class="fv-entete">
+        <div class="fv-entete-haut">
             {% static 'images/marques/' as marques_path %}
-
-            <img src="{{ marques_path }}{{ exemplaire.voiture_modele.voiture_marque.nom_marque|lower }}.png"
-                 alt="{{ exemplaire.voiture_modele.voiture_marque.nom_marque }}"
-                 class="w-20 h-20 object-contain">
-
-            <span class="font-semibold">
-                {{ exemplaire.voiture_modele.nom_modele }}
-
-                {% if exemplaire.voiture_modele.nom_variante %}
-                    {{ exemplaire.voiture_modele.nom_variante }}
-                {% endif %}
-            </span>
-
-        </h1>
+            <img src="{{ marques_path }}{{ marque.nom_marque|lower }}.png" alt="" class="fv-logo" onerror="this.remove()">
+            <div class="fv-nom">
+                <h1>{{ marque.nom_marque }} {{ modele.nom_modele }}</h1>
+                <p>{% if modele.nom_variante %}{{ modele.nom_variante }}{% endif %}{% if modele.generation %}{% if modele.nom_variante %} · {% endif %}{{ modele.generation }}{% endif %}{% if modele.phase %} · {% blocktrans with p=modele.phase %}phase {{ p }}{% endblocktrans %}{% endif %}</p>
+                <div class="fv-badges">
+                    <span class="vv-badge fv-badge-usage">{{ exemplaire.get_type_utilisation_display }}</span>
+                    {% if exemplaire.vendu_le %}<span class="vv-badge fv-badge-vendu">{% blocktrans with date=exemplaire.vendu_le|date:'d/m/Y' %}Vendu le {{ date }}{% endblocktrans %}</span>
+                    {% elif exemplaire.type_utilisation == "revente" %}<span class="vv-badge fv-badge-occasion">{% trans "Occasion" %}</span>{% endif %}
+                </div>
+            </div>
+            <div>{% include "voiture_exemplaire/partials/plaque.html" %}</div>
+        </div>
+        <div class="fv-actions">
+            <a href="{% url 'voiture_exemplaire:modifier_exemplaire' exemplaire_id=exemplaire.id %}" class="vv-btn vv-btn-bleu">{% trans "Modifier" %}</a>
+            <a href="{% url 'maintenance:choisir_type' exemplaire_id=exemplaire.id %}" class="vv-btn vv-btn-valider">+ {% trans "Maintenance" %}</a>
+            {% if finance_autorisee %}
+            <a href="{% url 'voiture_exemplaire:finances_detail' exemplaire_id=exemplaire.id %}" class="vv-btn vv-btn-clair">{% trans "Données financières" %}</a>
+            <a href="{% url 'voiture_exemplaire:prevision_entretien' exemplaire_id=exemplaire.id %}" class="vv-btn vv-btn-clair">{% trans "Prévision d'entretien" %}</a>
+            {% endif %}
+            {% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
+            <a href="{% url 'voiture_exemplaire:supprimer_exemplaire_all' exemplaire.id %}" class="vv-btn vv-btn-rouge fv-fin">{% trans "Supprimer" %}</a>
+            {% endif %}
+        </div>
     </div>
 
+    <!-- Messages -->
+    {% include "partials/messages.html" %}
 
+    <!-- Alertes rodage / entretien -->
+    {% if exemplaire.alerte_rodage or exemplaire.alerte_entretien %}
+    <div class="fv-alertes" role="status">{% include "voiture_exemplaire/partials/alertes_km.html" with ex=exemplaire %}</div>
+    {% endif %}
 
-     <!-- Messages -->
-       {% include "partials/messages.html" %}
+    <!-- Chiffres clés -->
+    <dl class="vv-kpi fv-kpi">
+        <div><dt>{% trans "Kilométrage du châssis" %}</dt><dd>{{ exemplaire.kilometres_chassis|default:0|milliers }} km</dd></div>
+        <div><dt>{% trans "Kilométrage du moteur" %}</dt><dd{% if exemplaire.alerte_entretien %} class="vv-neg"{% endif %}>{{ exemplaire.kilometres_moteur|default:0|milliers }} km</dd></div>
+        <div><dt>{% trans "Prochain entretien à" %}</dt><dd{% if exemplaire.alerte_entretien %} class="vv-neg"{% endif %}>{% if exemplaire.entretien_au_temoin %}{% trans "allumage du témoin" %}{% elif exemplaire.prochain_entretien_km %}{{ exemplaire.prochain_entretien_km|milliers }} km{% else %}—{% endif %}</dd></div>
+        <div><dt>{% trans "Nombre d'entretiens" %}</dt><dd>{{ exemplaire.nb_entretiens }} <span class="fv-note" style="font-weight:400">({% trans "petits" %} : {{ exemplaire.nb_petits_entretiens }} · {% trans "grands" %} : {{ exemplaire.nb_grands_entretiens }})</span></dd></div>
+    </dl>
 
-
-    <!-- Infos principales -->
     {% include "voiture_exemplaire/partials/ancetre.html" %}
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div class="fv-colonnes">
+        <!-- ============ Colonne gauche : identification, kilométrages, entretien ============ -->
+        <div>
+            <section class="vv-carte">
+                <h2 class="vv-titre">{% trans "Informations générales" %}</h2>
+                <dl class="fv-liste">
+                    <div><dt>{% trans "Année de production" %}</dt><dd>{{ exemplaire.annee_production|default:"—" }}{% if exemplaire.mois_production %}/{{ exemplaire.mois_production }}{% endif %}</dd></div>
+                    <div><dt>{% trans "Mise en circulation" %}</dt><dd>{{ exemplaire.date_mise_en_circulation|date:"d/m/Y"|default:"—" }}</dd></div>
+                    <div><dt>{% trans "Numéro Vin" %}</dt><dd class="fv-mono">{{ exemplaire.numero_vin|default:"—" }}</dd></div>
+                    <div><dt>{% trans "Vin simplifié" %}</dt><dd class="fv-mono">{{ exemplaire.vin_simplifie|default:"—" }}</dd></div>
+                    {% if exemplaire.couleur or exemplaire.code_couleur or exemplaire.teinte %}
+                    <div><dt>{% trans "Couleur" %}</dt><dd>
+                        {% if exemplaire.teinte %}<span class="pastille-teinte fv-teinte" tabindex="0" title="{{ exemplaire.get_teinte_display }}" style="background:{{ exemplaire.apercu_teinte }}"></span>{% endif %}
+                        {{ exemplaire.couleur|default:"" }}{% if exemplaire.code_couleur %} ({{ exemplaire.code_couleur }}){% endif %}
+                        {% if exemplaire.teinte %}<span class="fv-note" style="font-weight:400">{{ exemplaire.get_teinte_display }}</span>{% endif %}</dd></div>
+                    {% endif %}
+                    <div><dt>{% trans "Coté conducteur" %}</dt><dd>{{ exemplaire.get_cote_conduite_display }}</dd></div>
+                    {% if exemplaire.client %}<div><dt>{% trans "Client" %}</dt><dd>{{ exemplaire.client }}</dd></div>{% endif %}
+                    {% if modele.poids_kg %}<div><dt>{% trans "Poids" %}</dt><dd>{{ modele.poids_kg|milliers }} kg</dd></div>{% endif %}
+                    {% if modele.co2_g_km is not None %}<div><dt>{% trans "CO2" %}</dt><dd>{{ modele.co2_g_km }} g/km{% if modele.co2_norme %} <span class="fv-note" style="font-weight:400">({{ modele.co2_norme }})</span>{% endif %}</dd></div>{% endif %}
+                </dl>
+            </section>
 
-        <!-- Informations générales -->
-        <div class="bg-white shadow-md rounded-lg p-6 flex flex-col gap-4">
-            <h2 class="text-lg font-semibold mb-2">{% trans "Informations générales" %}</h2>
-            <p><strong>{% trans "Immatriculation" %}:</strong>
-                <div class="mb-4">
-                    {% include "voiture_exemplaire/partials/plaque.html" %}
-                </div>
-            </p>
-            <p><strong>{% trans "Année de production" %}:</strong> {{ exemplaire.annee_production }}/{{ exemplaire.mois_production }}</p>
-            <br>
-            <p><strong>{% trans "Numéro Vin" %}:</strong> {{ exemplaire.numero_vin }} </p>
-            <p><strong>{% trans "Vin simplifié" %}:</strong> {{ exemplaire.vin_simplifie }}</p>
-            {% if exemplaire.couleur or exemplaire.code_couleur or exemplaire.teinte %}
-            <p class="flex items-center gap-2"><strong>{% trans "Couleur" %}:</strong>
-                {% if exemplaire.teinte %}<span class="pastille-teinte" tabindex="0" title="{{ exemplaire.get_teinte_display }}" style="display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #9ca3af;background:{{ exemplaire.apercu_teinte }}"></span>{% endif %}
-                {{ exemplaire.couleur|default:"" }}{% if exemplaire.code_couleur %} ({{ exemplaire.code_couleur }}){% endif %}
-                {% if exemplaire.teinte %}<span class="text-gray-500">– {{ exemplaire.get_teinte_display }}</span>{% endif %}
-            </p>
-            {% endif %}
-            <br>
-            <p><strong>{% trans "Kilométrage du châssis" %}          :</strong> {{ exemplaire.kilometres_chassis|milliers }} km</p>
-            <p {% if exemplaire.alerte_entretien %}class="text-red-600 font-bold"{% endif %}><strong>{% trans "Kilométrage du moteur" %}           :</strong> {{ exemplaire.kilometres_moteur|milliers }} km</p>
-            <p><strong>{% trans "Kilométrage de la boite" %}         :</strong> {{ exemplaire.kilometres_boite|milliers }} km</p>
-            <p><strong>{% trans "Kilométrage de l'embrayage" %}      :</strong> {{ exemplaire.kilometres_embrayage|milliers }} km</p>
-            <p><strong>{% trans "Kilométrage du dernier entretien" %}:</strong> {{ exemplaire.kilometres_dernier_entretien|milliers }} km</p>
-            <p><strong>{% trans "Nombre d'entretiens" %}:</strong> {{ exemplaire.nb_entretiens }}
-               ({% trans "petits" %} : {{ exemplaire.nb_petits_entretiens }} · {% trans "grands" %} : {{ exemplaire.nb_grands_entretiens }})</p>
-            <p><strong>{% trans "Intervalle d'entretien" %}:</strong> {% if exemplaire.entretien_au_temoin %}{% trans "au déclenchement du témoin" %}{% else %}{{ exemplaire.intervalle_entretien|milliers }} km{% endif %} · <strong>{% trans "Kilométrage de rodage" %}:</strong> {% if exemplaire.sans_rodage %}{{ exemplaire.get_kilometres_rodage_display }}{% else %}{{ exemplaire.kilometres_rodage|milliers }} km{% endif %}</p>
-            <p><strong>{% trans "Rodage effectué à" %}:</strong> {% if exemplaire.km_rodage_effectue is not None %}{{ exemplaire.km_rodage_effectue|milliers }} km{% else %}—{% endif %}
-               · <strong>{% trans "Prochain entretien à" %}:</strong> {% if exemplaire.entretien_au_temoin %}{% trans "allumage du témoin" %}{% elif exemplaire.prochain_entretien_km %}{{ exemplaire.prochain_entretien_km|milliers }} km{% else %}—{% endif %}</p>
-            {% include "voiture_exemplaire/partials/alertes_km.html" with ex=exemplaire %}
-            {% include "voiture_exemplaire/partials/depuis_achat.html" %}
+            <section class="vv-carte">
+                <h2 class="vv-titre">{% trans "Entretien" %}</h2>
+                {% if jauge_entretien %}
+                <div class="fv-jauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ jauge_entretien.pct }}" aria-label="{% trans "Prochain entretien à" %} {{ exemplaire.prochain_entretien_km|milliers }} km">
+                    <span class="{{ jauge_entretien.niveau }}" style="width:{{ jauge_entretien.pct }}%"></span></div>
+                <div class="fv-jauge-legende"><span>{{ jauge_entretien.parcourus|milliers }} / {{ exemplaire.intervalle_entretien|milliers }} km</span>
+                    <span>{{ exemplaire.prochain_entretien_km|milliers }} km</span></div>
+                {% endif %}
+                <dl class="fv-liste">
+                    <div><dt>{% trans "Kilométrage du dernier entretien" %}</dt><dd>{{ exemplaire.kilometres_dernier_entretien|default:0|milliers }} km</dd></div>
+                    <div><dt>{% trans "Intervalle d'entretien" %}</dt><dd>{% if exemplaire.entretien_au_temoin %}{% trans "au déclenchement du témoin" %}{% else %}{{ exemplaire.intervalle_entretien|milliers }} km{% endif %}</dd></div>
+                    <div><dt>{% trans "Kilométrage de rodage" %}</dt><dd>{% if exemplaire.sans_rodage %}{{ exemplaire.get_kilometres_rodage_display }}{% else %}{{ exemplaire.kilometres_rodage|milliers }} km{% endif %}</dd></div>
+                    <div><dt>{% trans "Rodage effectué à" %}</dt><dd>{% if exemplaire.km_rodage_effectue is not None %}{{ exemplaire.km_rodage_effectue|milliers }} km{% else %}—{% endif %}</dd></div>
+                    <div><dt>{% trans "Kilométrage de la boite" %}</dt><dd>{{ exemplaire.kilometres_boite|default:0|milliers }} km</dd></div>
+                    <div><dt>{% trans "Kilométrage de l'embrayage" %}</dt><dd>{{ exemplaire.kilometres_embrayage|default:0|milliers }} km</dd></div>
+                </dl>
             {% if exemplaire.entretien_au_temoin %}
             <!-- Entretien au témoin (voiture électrique) : signaler l'allumage du témoin d'entretien / l'éteindre -->
             <form method="post" action="{% url 'voiture_exemplaire:temoin_entretien' exemplaire.id %}"
@@ -91,240 +116,113 @@
             </form>
             <p class="text-xs text-gray-500 mt-1">{% trans "Le témoin s'éteint automatiquement à l'enregistrement d'un entretien." %}</p>
             {% endif %}
-            <br>
-            <p><strong>{% trans "Coté conducteur" %}:</strong> {{ exemplaire.get_cote_conduite_display }}</p>
-            <br>
+                {% include "voiture_exemplaire/partials/depuis_achat.html" %}
+            </section>
 
-
-
+            <!-- Propriétaires (parts de propriété, facturation par parts) -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/coproprietaire.png' %}" alt="">{% trans "Propriétaires" %}</span>
+                    <a href="{% url 'proprietaire:parts_vehicule' exemplaire_id=exemplaire.id %}" class="fv-lier">{% if exemplaire.proprietaires_voiture.all %}{% trans "Modifier" %}{% else %}{% trans "Ajouter" %}{% endif %}</a></h2>
+                <ul class="fv-composants">
+                    {% for part in exemplaire.proprietaires_voiture.all %}
+                    <li class="fv-ligne"><span><span class="fv-nomc">{{ part.nom_proprietaire }}</span> <span class="fv-note">{{ part.get_type_proprietaire_display }}</span></span>
+                        <strong>{{ part.part_proprietaire_pourcent }} %</strong></li>
+                    {% empty %}<li class="fv-vide">{% trans "Aucun propriétaire enregistré" %}</li>{% endfor %}
+                </ul>
+            </section>
         </div>
 
-        <!-- Moteurs et boites -->
-        <div class="bg-white shadow-md rounded-lg p-6">
+        <!-- ============ Colonne droite : composants ============ -->
+        <div>
+            <!-- Moteur -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/engine.png' %}" alt="">{% trans "Moteur" %}</span>
+                    <a href="{% url 'voiture_exemplaire:lier_moteur_exemplaire' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Lier" %}</a></h2>
+                <ul class="fv-composants">
+                    {% for moteur in exemplaire.moteurs.all %}
+                    <li class="fv-ligne"><div class="fv-desc"><span class="fv-nomc">{{ moteur.get_type_moteur_display }}</span> {{ moteur.cylindree_l }}L <span class="fv-note">({{ moteur.puissance_ch }} ch)</span></div>
+                        {% include "voiture_exemplaire/_actions_composant.html" with type="moteur" obj=moteur %}</li>
+                    {% empty %}<li class="fv-vide">{% trans "Aucun moteur enregistré" %}</li>{% endfor %}
+                </ul>
+            </section>
 
-            <!-- Moteurs -->
-            <h2 class="text-xl font-semibold mb-2 mt-4 flex items-center">
-                <img src="{% static 'icons/engine.png' %}" alt="moteur"
-                     style="width:60px; height:60px; margin-right:10px;">
-                {% trans "Moteur" %}
-            </h2>
-            <ul class="space-y-2">
-                {% for moteur in exemplaire.moteurs.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-medium">{{ moteur.get_type_moteur_display }}</span>
-                        <span>{{ moteur.cylindree_l }}L</span>
-                        <span class="text-gray-500">({{ moteur.puissance_ch }} ch)</span>
-                    </div>
-                    {% include "voiture_exemplaire/_actions_composant.html" with type="moteur" obj=moteur %}
-                </li>
-                {% empty %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="text-gray-500">{% trans "Aucun moteur enregistré" %}</span>
-                    </div>
-                    <a href="{% url 'voiture_exemplaire:lier_moteur_exemplaire' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Lier" %}
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
+            <!-- Boîte de vitesse -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/boite-de-vitesse.png' %}" alt="">{% trans "Boîte de vitesse" %}</span>
+                    <a href="{% url 'voiture_exemplaire:lier_boite_exemplaire' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Lier" %}</a></h2>
+                <ul class="fv-composants">
+                    {% for boite in exemplaire.boites.all %}
+                    <li class="fv-ligne"><div class="fv-desc"><span class="fv-nomc">{{ boite.fabricant }}</span> {{ boite.get_type_de_boite_display }} {{ boite.nom_du_type|default:"" }}</div>
+                        {% include "voiture_exemplaire/_actions_composant.html" with type="boite" obj=boite %}</li>
+                    {% empty %}<li class="fv-vide">{% trans "Aucune boite enregistrée" %}</li>{% endfor %}
+                </ul>
+            </section>
 
-            <!-- Boites -->
-            <h2 class="text-xl font-semibold mb-2 mt-6 flex items-center">
-                <img src="{% static 'icons/boite-de-vitesse.png' %}" alt="boite de vitesse"
-                     style="width:60px; height:60px; margin-right:10px;">
-                {% trans "Boîte de vitesse" %}
-            </h2>
-            <ul class="space-y-2">
-                {% for boite in exemplaire.boites.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-medium">{{ boite.fabricant }}</span>
-                        <span>{{ boite.get_type_de_boite_display }} {{ boite.nom_du_type|default:"" }}</span>
-                    </div>
-                    {% include "voiture_exemplaire/_actions_composant.html" with type="boite" obj=boite %}
-                </li>
-                {% empty %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="text-gray-500">{% trans "Aucune boite enregistrée" %}</span>
-                    </div>
-                    <a href="{% url 'voiture_exemplaire:lier_boite_exemplaire' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Lier" %}
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
+            <!-- Embrayage -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/disque-dembrayage.png' %}" alt="">{% trans "Embrayages" %}</span>
+                    <a href="{% url 'voiture_exemplaire:lier_embrayage_exemplaire' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Lier" %}</a></h2>
+                <ul class="fv-composants">
+                    {% for embrayage in exemplaire.embrayages.all %}
+                    <li class="fv-ligne"><div class="fv-desc"><span class="fv-nomc">{{ embrayage.get_fabricant_display }}</span>
+                        {% if embrayage.nom_du_type %}{{ embrayage.nom_du_type }}{% endif %} {{ embrayage.get_type_embrayage_display }}
+                        <span class="{% if embrayage.diametre_mm %}fv-ok{% else %}vv-a-encaisser{% endif %}">{{ embrayage.diametre_affichage }}</span>
+                        <span class="fv-note">{{ embrayage.get_volant_moteur_display }}</span></div>
+                        {% include "voiture_exemplaire/_actions_composant.html" with type="embrayage" obj=embrayage %}</li>
+                    {% empty %}<li class="fv-vide">{% trans "Aucun embrayage enregistré" %}</li>{% endfor %}
+                </ul>
+            </section>
 
-            <!-- Embrayages -->
-            <h2 class="text-xl font-semibold mb-2 mt-6 flex items-center">
-                <img src="{% static 'icons/disque-dembrayage.png' %}" alt="embrayage"
-                     style="width:60px; height:60px; margin-right:10px;">
-                {% trans "Embrayages" %}
-            </h2>
-            <ul class="space-y-2">
-                {% for embrayage in exemplaire.embrayages.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-medium">{{ embrayage.get_fabricant_display }}</span>
-                        {% if embrayage.nom_du_type %}<span>{{ embrayage.nom_du_type }}</span>{% endif %}
-                        <span>{{ embrayage.get_type_embrayage_display }}</span>
-                        <span class="{% if embrayage.diametre_mm %}text-green-800 font-semibold{% else %}text-amber-700{% endif %}">{{ embrayage.diametre_affichage }}</span>
-                        <span class="text-gray-500">{{ embrayage.get_volant_moteur_display }}</span>
-                    </div>
-                    {% include "voiture_exemplaire/_actions_composant.html" with type="embrayage" obj=embrayage %}
-                </li>
-                {% empty %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="text-gray-500">{% trans "Aucun embrayage enregistré" %}</span>
-                    </div>
-                    <a href="{% url 'voiture_exemplaire:lier_embrayage_exemplaire' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Lier" %}
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
+            <!-- Freins : disques avant, disques arrière, tambours -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/disque-de-frein.png' %}" alt="">{% trans "Freins" %}</span>
+                    <span class="fv-liens"><a href="{% url 'voiture_exemplaire:lier_frein' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Freins AV" %}</a>
+                        <a href="{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Freins AR" %}</a></span></h2>
+                <ul class="fv-composants">
+                    {% for frein in exemplaire.freins_av.all %}
+                    <li class="fv-ligne"><div class="fv-desc"><span class="fv-nomc">{% trans "Avant :" %} {{ frein.marque_disques_av|default:"N/A" }}</span>
+                        {{ frein.get_type_disques_av_display|default:"" }} {{ frein.taille_disque_av|default:"?" }} mm{% if frein.percage %} – {{ frein.percage }}{% if frein.alesage %} Ø{{ frein.alesage }}{% endif %}{% endif %}<br>
+                        <span class="fv-note"><span class="fv-ok">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_av|default:"?" }} mm</span> · <span class="fv-min">{% trans "Min" %} {{ frein.epaisseur_min_disque_av|default:"?" }} mm</span></span></div>
+                        {% include "voiture_exemplaire/_actions_composant.html" with type="frein_av" obj=frein %}</li>
+                    {% empty %}{% if not a_tambours_av %}<li class="fv-vide">{% trans "Avant :" %} {% trans "Aucun frein enregistré" %}</li>{% endif %}{% endfor %}
+                    {% for frein in exemplaire.freins_ar.all %}
+                    <li class="fv-ligne"><div class="fv-desc"><span class="fv-nomc">{% trans "Arrière :" %} {{ frein.marque_disques_ar|default:"N/A" }}</span>
+                        {{ frein.get_type_disques_ar_display|default:"" }} {{ frein.taille_disque_ar|default:"?" }} mm{% if frein.percage %} – {{ frein.percage }}{% if frein.alesage %} Ø{{ frein.alesage }}{% endif %}{% endif %}{% if frein.fabricant %} <span class="fv-note">({{ frein.fabricant }})</span>{% endif %}<br>
+                        <span class="fv-note"><span class="fv-ok">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_ar|default:"?" }} mm</span> · <span class="fv-min">{% trans "Min" %} {{ frein.epaisseur_min_disque_ar|default:"?" }} mm</span></span></div>
+                        {% include "voiture_exemplaire/_actions_composant.html" with type="frein_ar" obj=frein %}</li>
+                    {% empty %}{% if not a_tambours_ar %}<li class="fv-vide">{% trans "Arrière :" %} {% trans "Aucun frein enregistré" %}</li>{% endif %}{% endfor %}
+                    {% for t in exemplaire.freins_tambours.all %}
+                    <li class="fv-ligne"><div class="fv-desc"><span class="fv-nomc">{% if t.essieu == "AV" %}{% trans "Avant :" %}{% else %}{% trans "Arrière :" %}{% endif %} {% trans "Tambours" %}{% if t.marque_tambour %} {{ t.marque_tambour }}{% endif %}</span>
+                        Ø {{ t.diametre_tambour|default:"?" }} mm{% if t.percage %} – {{ t.percage }}{% if t.alesage %} Ø{{ t.alesage }}{% endif %}{% endif %}<br>
+                        <span class="fv-note fv-min">{% trans "max" %} Ø {{ t.diametre_max_tambour|default:"?" }} mm</span></div>
+                        {% include "voiture_exemplaire/_actions_composant.html" with type="tambour" obj=t %}</li>
+                    {% endfor %}
+                </ul>
+            </section>
 
-            <!-- Freins -->
-            <h2 class="text-xl font-semibold mb-2 mt-6 flex items-center">
-                <img src="{% static 'icons/disque-de-frein.png' %}" alt="freins"
-                     style="width:60px; height:60px; margin-right:10px;">
-                {% trans "Freins" %}
-            </h2>
-            <ul class="space-y-2">
-
-                <!-- FREINS AVANT -->
-                {% for frein in exemplaire.freins_av.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-semibold">{% trans "Avant :" %}</span>
-                        <span class="font-medium">{{ frein.marque_disques_av|default:"N/A" }}</span>
-                        <span>{{ frein.get_type_disques_av_display|default:"" }} {{ frein.taille_disque_av|default:"?" }} mm{% if frein.percage %} – {{ frein.percage }}{% if frein.alesage %} Ø{{ frein.alesage }}{% endif %}{% endif %}</span>
-                        <span class="text-green-800">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_av|default:"?" }} mm</span>
-                        <span class="text-red-800">{% trans "Min" %} {{ frein.epaisseur_min_disque_av|default:"?" }} mm</span>
-                    </div>
-                    {% include "voiture_exemplaire/_actions_composant.html" with type="frein_av" obj=frein %}
-                </li>
-                {% empty %}
-                {% if not a_tambours_av %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-semibold">{% trans "Avant :" %}</span>
-                        <span class="text-gray-500">{% trans "Aucun frein enregistré" %}</span>
-                    </div>
-                    <a href="{% url 'voiture_exemplaire:lier_frein' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Modifier" %}
-                    </a>
-                </li>
-                {% endif %}
-                {% endfor %}
-
-                <!-- FREINS ARRIÈRE -->
-                {% for frein in exemplaire.freins_ar.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-semibold">{% trans "Arrière :" %}</span>
-                        <span class="font-medium">{{ frein.marque_disques_ar|default:"N/A" }}</span>
-                        <span>{{ frein.get_type_disques_ar_display|default:"" }} {{ frein.taille_disque_ar|default:"?" }} mm{% if frein.percage %} – {{ frein.percage }}{% if frein.alesage %} Ø{{ frein.alesage }}{% endif %}{% endif %}</span>
-                        <span class="text-green-800">{% trans "Épaisseur" %} {{ frein.epaisseur_disque_ar|default:"?" }} mm</span>
-                        <span class="text-red-800">{% trans "Min" %} {{ frein.epaisseur_min_disque_ar|default:"?" }} mm</span>
-                        {% if frein.fabricant %}<span class="text-gray-500">({{ frein.fabricant }})</span>{% endif %}
-                    </div>
-                    {% include "voiture_exemplaire/_actions_composant.html" with type="frein_ar" obj=frein %}
-                </li>
-                {% empty %}
-                {% if not a_tambours_ar %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-semibold">{% trans "Arrière :" %}</span>
-                        <span class="text-gray-500">{% trans "Aucun frein enregistré" %}</span>
-                    </div>
-                    <a href="{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">
-                        {% trans "Modifier" %}
-                    </a>
-                </li>
-                {% endif %}
-                {% endfor %}
-
-                <!-- FREINS À TAMBOURS -->
-                {% for t in exemplaire.freins_tambours.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-semibold">{% if t.essieu == "AV" %}{% trans "Avant :" %}{% else %}{% trans "Arrière :" %}{% endif %}</span>
-                        <img src="{% static 'icons/tambour-de-frein.png' %}" alt="" style="width:20px; height:20px; display:inline;">
-                        <span class="font-medium">{% trans "Tambours" %}{% if t.marque_tambour %} {{ t.marque_tambour }}{% endif %}</span>
-                        <span>Ø {{ t.diametre_tambour|default:"?" }} mm{% if t.percage %} – {{ t.percage }}{% if t.alesage %} Ø{{ t.alesage }}{% endif %}{% endif %}</span>
-                        <span class="text-red-800">{% trans "max" %} Ø {{ t.diametre_max_tambour|default:"?" }} mm</span>
-                    </div>
-                    {% include "voiture_exemplaire/_actions_composant.html" with type="tambour" obj=t %}
-                </li>
-                {% endfor %}
-
-            </ul>
-
-          <!-- PNEUS -->
-<h2 class="text-xl font-semibold mb-2 mt-6 flex items-center">
-    <img src="{% static 'icons/pneus.png' %}" alt="Pneus"
-         style="width:60px; height:60px; margin-right:10px;">
-    {% trans "Pneus" %}
-</h2>
-
-<ul class="space-y-2">
-
-    {% for essieu in trains_pneus %}
-    <li class="border p-3 rounded-md">
-        <div class="flex justify-between items-center gap-4 mb-2">
-            <span class="font-semibold">
-                {{ essieu.label }}
-                <span class="ml-2 text-sm font-normal text-gray-600">
-                    {{ essieu.nombre_trains }} {% if essieu.nombre_trains > 1 %}{% trans "trains" %}{% else %}{% trans "train" %}{% endif %}
-                    · {{ essieu.km_total|milliers }} km {% trans "au total" %}
-                </span>
-            </span>
-            <span class="flex gap-4 whitespace-nowrap">
-                <a href="{% if essieu.position == 'avant' %}{% url 'voiture_exemplaire:lier_pneus_av' exemplaire_id=exemplaire.id %}{% else %}{% url 'voiture_exemplaire:lier_pneus_ar' exemplaire_id=exemplaire.id %}{% endif %}"
-                   class="text-blue-700 hover:underline">{% trans "Modifier" %}</a>
-                <a href="{% url 'voiture_exemplaire:remplacer_train_pneus' exemplaire_id=exemplaire.id position=essieu.position %}{% if essieu.train_monte %}?monte={{ essieu.train_monte.monte }}{% endif %}"
-                   class="text-blue-700 hover:underline">{% trans "Remplacer le train" %}</a>
-            </span>
-        </div>
-
-        {% with t=essieu.train_monte %}
-        {% if t %}
-            <div class="bg-green-50 border border-green-200 rounded px-3 py-2">
-                <span class="font-medium">{% trans "Train n°" %}{{ t.numero }}</span>
-                · {{ t.get_monte_display }}
-                {% if t.type_pneus %}· {{ t.get_type_pneus_display }}{% endif %}
-                · <span>{{ t.libelle }}</span>
-                <span class="float-right font-semibold">{{ t.km_effectues|milliers }} km</span>
-            </div>
-        {% else %}
-            <span class="text-gray-500">{% trans "Aucun pneu enregistré" %}</span>
-        {% endif %}
-        {% endwith %}
-
-        {% for t in essieu.autres_actifs %}
-            <div class="bg-gray-50 border rounded px-3 py-2 mt-2 text-gray-700">
-                <span class="font-medium">{% trans "Train n°" %}{{ t.numero }}</span>
-                · {{ t.get_monte_display }} ({% trans "non monté" %})
-                {% if t.type_pneus %}· {{ t.get_type_pneus_display }}{% endif %}
-                · <span>{{ t.libelle }}</span>
-                <span class="float-right">{{ t.km_effectues|milliers }} km</span>
-            </div>
-        {% endfor %}
-
-        {% if essieu.historique %}
-            <details class="mt-3">
-                <summary class="cursor-pointer text-sm text-gray-600">
-                    {% trans "Historique des trains remplacés" %} ({{ essieu.historique|length }})
-                </summary>
+            <!-- Pneus : trains montés, autre monte, historique -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/pneus.png' %}" alt="">{% trans "Pneus" %}</span>
+                    <span class="fv-liens"><a href="{% url 'voiture_exemplaire:lier_pneus_av' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Pneus AV" %}</a>
+                        <a href="{% url 'voiture_exemplaire:lier_pneus_ar' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Pneus AR" %}</a></span></h2>
+                <ul class="fv-composants">
+                    {% for essieu in trains_pneus %}
+                    <li>
+                        <div class="fv-ligne">
+                            <span><span class="fv-nomc">{{ essieu.label }}</span>
+                                <span class="fv-note">{{ essieu.nombre_trains }} {% if essieu.nombre_trains > 1 %}{% trans "trains" %}{% else %}{% trans "train" %}{% endif %} · {{ essieu.km_total|milliers }} km {% trans "au total" %}</span></span>
+                            <a href="{% url 'voiture_exemplaire:remplacer_train_pneus' exemplaire_id=exemplaire.id position=essieu.position %}{% if essieu.train_monte %}?monte={{ essieu.train_monte.monte }}{% endif %}" class="fv-lier">{% trans "Remplacer le train" %}</a>
+                        </div>
+                        {% with t=essieu.train_monte %}{% if t %}
+                        <div class="fv-train monte"><span><strong>{% trans "Train n°" %}{{ t.numero }}</strong> · {{ t.get_monte_display }}{% if t.type_pneus %} · {{ t.get_type_pneus_display }}{% endif %} · {{ t.libelle }}</span><strong>{{ t.km_effectues|milliers }} km</strong></div>
+                        {% else %}<p class="fv-vide">{% trans "Aucun pneu enregistré" %}</p>{% endif %}{% endwith %}
+                        {% for t in essieu.autres_actifs %}
+                        <div class="fv-train"><span><strong>{% trans "Train n°" %}{{ t.numero }}</strong> · {{ t.get_monte_display }} ({% trans "non monté" %}){% if t.type_pneus %} · {{ t.get_type_pneus_display }}{% endif %} · {{ t.libelle }}</span><span>{{ t.km_effectues|milliers }} km</span></div>
+                        {% endfor %}
+                        {% if essieu.historique %}
+                        <details class="mt-3">
+                            <summary class="cursor-pointer text-sm text-gray-600">{% trans "Historique des trains remplacés" %} ({{ essieu.historique|length }})</summary>
+                            <div class="fv-defile">
                 <table class="w-full text-sm mt-2">
                     <thead>
                         <tr class="text-left text-gray-500 border-b">
@@ -351,13 +249,13 @@
                         {% endfor %}
                     </tbody>
                 </table>
-            </details>
-        {% endif %}
-    </li>
-    {% endfor %}
-
-    {% if a_seconde_monte %}
-    <li class="border p-3 rounded-md bg-blue-50">
+                            </div>
+                        </details>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                    {% if a_seconde_monte %}
+                    <li style="background:#eff6ff">
         <form method="post" action="{% url 'voiture_exemplaire:basculer_monte_pneus' exemplaire_id=exemplaire.id %}"
               class="flex flex-wrap items-center gap-3">
             {% csrf_token %}
@@ -373,131 +271,28 @@
         <p class="text-xs text-gray-500 mt-1">
             {% trans "Les kilomètres de chaque monte sont conservés et reprennent au prochain montage." %}
         </p>
-    </li>
-    {% endif %}
+                    </li>
+                    {% endif %}
+                </ul>
+            </section>
 
-</ul>
-
-            <!-- JANTES -->
-            <h2 class="text-xl font-semibold mb-2 mt-6 flex items-center">
-                <img src="{% static 'icons/jante.png' %}" alt="{% trans 'Jantes' %}"
-                     style="width:60px; height:60px; margin-right:10px;">
-                {% trans "Jantes" %}
-            </h2>
-            <ul class="space-y-2">
-                {% for jante in exemplaire.jantes.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <a href="{% url 'voiture_jantes:jante_detail' jante.id %}" class="font-semibold text-blue-800 hover:underline">{{ jante.libelle }}</a>
-                        <span class="ml-2">{% trans "AV" %} {{ jante.dimension_av }}</span>
-                        {% if jante.est_decalee %}<span class="ml-2">{% trans "AR" %} {{ jante.dimension_ar }}</span>{% endif %}
-                        {% if jante.entraxe %}<span class="ml-2 text-gray-600">{{ jante.entraxe }}</span>{% endif %}
-                        <span class="ml-2 text-gray-600">{{ jante.get_matiere_display }}</span>
-                        {% if jante.competition %}<span class="ml-2 text-red-700 font-semibold">{% trans "Compétition" %}</span>{% endif %}
-                        {% if jante.origine %}<span class="ml-2 text-green-800">{% trans "Origine" %}</span>{% endif %}
-                    </div>
-                    <a href="{% url 'voiture_jantes:lier_jantes' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">{% trans "Modifier" %}</a>
-                </li>
-                {% empty %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <span class="text-gray-500">{% trans "Aucune jante enregistrée" %}</span>
-                    <a href="{% url 'voiture_jantes:lier_jantes' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">{% trans "Modifier" %}</a>
-                </li>
-                {% endfor %}
-            </ul>
-
-            <!-- PROPRIÉTAIRES (parts de propriété, facturation par parts) -->
-            <h2 class="text-xl font-semibold mb-2 mt-6 flex items-center">
-                <img src="{% static 'icons/coproprietaire.png' %}" alt="{% trans 'Propriétaires' %}"
-                     style="width:60px; height:60px; margin-right:10px;">
-                {% trans "Propriétaires" %}
-            </h2>
-            <ul class="space-y-2">
-                {% for part in exemplaire.proprietaires_voiture.all %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <div>
-                        <span class="font-semibold">{{ part.nom_proprietaire }}</span>
-                        <span class="ml-2 text-gray-600">{{ part.get_type_proprietaire_display }}</span>
-                        <span class="ml-2 font-semibold text-blue-800">{{ part.part_proprietaire_pourcent }} %</span>
-                    </div>
-                    <a href="{% url 'proprietaire:parts_vehicule' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">{% trans "Modifier" %}</a>
-                </li>
-                {% empty %}
-                <li class="border p-3 rounded-md hover:bg-gray-50 flex justify-between items-center gap-4">
-                    <span class="text-gray-500">{% trans "Aucun propriétaire enregistré" %}</span>
-                    <a href="{% url 'proprietaire:parts_vehicule' exemplaire_id=exemplaire.id %}"
-                       class="text-blue-700 hover:underline whitespace-nowrap">{% trans "Ajouter" %}</a>
-                </li>
-                {% endfor %}
-            </ul>
-
+            <!-- Jantes -->
+            <section class="vv-carte">
+                <h2 class="vv-titre fv-titre"><span><img src="{% static 'icons/jante.png' %}" alt="">{% trans "Jantes" %}</span>
+                    <a href="{% url 'voiture_jantes:lier_jantes' exemplaire_id=exemplaire.id %}" class="fv-lier">{% trans "Modifier" %}</a></h2>
+                <ul class="fv-composants">
+                    {% for jante in exemplaire.jantes.all %}
+                    <li><a href="{% url 'voiture_jantes:jante_detail' jante.id %}" class="fv-lier" style="font-size:.95rem">{{ jante.libelle }}</a>
+                        {% if jante.competition %}<span class="vv-badge fv-badge-vendu">{% trans "Compétition" %}</span>{% endif %}
+                        {% if jante.origine %}<span class="vv-badge vv-EMISE">{% trans "Origine" %}</span>{% endif %}<br>
+                        {% trans "AV" %} {{ jante.dimension_av }}{% if jante.est_decalee %} · {% trans "AR" %} {{ jante.dimension_ar }}{% endif %}
+                        <span class="fv-note">{% if jante.entraxe %} · {{ jante.entraxe }}{% endif %} · {{ jante.get_matiere_display }}</span></li>
+                    {% empty %}<li class="fv-vide">{% trans "Aucune jante enregistrée" %}</li>{% endfor %}
+                </ul>
+            </section>
         </div>
-        <div class="mt-auto w-full">
-            <a href="{% url 'voiture_exemplaire:modifier_exemplaire' exemplaire_id=exemplaire.id %}" class="block w-full">
-                <button type="button" class="w-full bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-400 font-semibold">
-                    {% trans "Modifier" %}
-                </button>
-            </a>
-        </div>
-{% if request.user.role == "direction" or request.user.role == "chef_atelier" or request.user.is_superuser %}
-           <a href="{% url 'voiture_exemplaire:supprimer_exemplaire_all' exemplaire.id %}"
-               class="w-full bg-red-700 text-white px-4 py-2 rounded hover:bg-red-500 font-semibold text-center">
-                {% trans "Supprimer" %}
-           </a>
-{% endif %}
-        </div>
-
-
-    <!-- Actions -->
-      <div class="bg-white shadow-md rounded-lg p-6 mb-6 flex gap-4">
-        <a href="{% url 'voiture_exemplaire:lier_moteur_exemplaire' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Moteur" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_exemplaire:lier_boite_exemplaire' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Boîte" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_exemplaire:lier_embrayage_exemplaire' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Embrayage" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_exemplaire:lier_frein' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Freins AV" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_exemplaire:lier_frein_ar' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Freins AR" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_exemplaire:lier_pneus_av' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Pneus AV" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_exemplaire:lier_pneus_ar' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Pneus AR" %}
-            </button>
-        </a>
-        <a href="{% url 'voiture_jantes:lier_jantes' exemplaire_id=exemplaire.id %}" class="flex-1">
-            <button type="button" class="w-full px-4 py-2 bg-blue-700 text-white rounded hover:bg-blue-400">
-                {% trans "Jantes" %}
-            </button>
-        </a>
     </div>
-
-
 </div>
-
 
 {% if request.GET.saved == "1" or request.GET.deleted == "1" %}
 <script>
@@ -514,6 +309,4 @@
     window.history.go({% if request.GET.deleted == "1" %}-3{% else %}-2{% endif %});
 </script>
 {% endif %}
-
-
 {% endblock %}

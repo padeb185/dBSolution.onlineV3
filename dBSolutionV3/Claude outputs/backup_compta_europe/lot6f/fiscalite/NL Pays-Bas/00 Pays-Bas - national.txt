@@ -1,0 +1,117 @@
+PENSE-BETE FISCAL — PAYS-BAS (NL)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : Btw
+Plan comptable : Grootboekschema (4 chiffres, schéma décimal usuel)
+Comptes annuels : Jaarrekening (titel 9 boek 2 BW, W&V categoriaal), vennootschapsbelasting estimée, export XAF
+Paie nationale dans l'application : non
+TVA sur les courses VTC (transport de personnes) : 9 % (vtc/fiscalite.py)
+
+Jaarrekening néerlandaise (Burgerlijk Wetboek, boek 2, titel 9 ; Besluit modellen jaarrekening)
+établie à partir des rubriques internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.
+
+    Balans : art. 2:364 à 2:376 BW (vaste activa, vlottende activa, eigen vermogen, voorzieningen,
+             langlopende et kortlopende schulden)
+    Winst-en-verliesrekening : indeling par nature (categoriale indeling, art. 2:377 lid 3 BW, postes a à o)
+
+    COMPLET : tous les postes des articles cités
+    ABREGE  : kleine rechtspersoon – postes principaux du bilan ; les postes 2:377 lid 3 a à d et g sont
+              regroupés en « bruto-bedrijfsresultaat » (art. 2:397 lid 3, applicable aux petites
+                sociétés)
+
+La colonne « Codes » donne l'article du boek 2 BW (balans) ou la lettre de l'art. 2:377 lid 3 (W&V).
+
+Correspondances retenues (à valider par le boekhouder / accountant) :
+  • frais d'établissement → immateriële vaste activa ;
+  • créances à plus d'un an → overige vorderingen (à mentionner dans la toelichting) ;
+  • comptes de régularisation d'actif → overlopende activa (sous les vorderingen, art. 2:370 lid 1 d) ;
+  • subsides en capital et comptes de régularisation de passif → overlopende passiva ;
+  • dettes fiscales, salariales et sociales → belastingen en premies sociale verzekeringen ;
+  • résultat reporté et résultat de l'exercice → onverdeelde winst ;
+  • sociale lasten : comptes PCMN 621, 622 et 624 (pensioenlasten : 624), le reste des rémunérations en lonen.
+Vennootschapsbelasting : estimation 2026 (19 % jusqu'à 200 000 €, 25,8 % au-delà ; source : Belastingdienst,
+« Veranderingen vennootschapsbelasting 2026 »), sans aftrekposten, verliesverrekening ni innovatiebox.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Eenmanszaak – winst uit onderneming (box 1)
+
+
+Pays-Bas — eenmanszaak / zzp'er : winst uit onderneming (box 1).
+
+Sources (consultées en décembre 2026) :
+  • tarifs box 1 2026 (sous l'âge AOW) : 35,75 % jusqu'à 38 883 €, 37,56 % jusqu'à 78 426 €, 49,50 % au-delà —
+    rijksoverheid.nl, belastingdienst.nl ;
+  • zelfstandigenaftrek 1 200 €, startersaftrek 2 123 €, mkb-winstvrijstelling 12,7 %, déduction limitée à 37,56 %
+    — kvk.nl « Belastingtarieven 2026 », pwc.nl ;
+  • algemene heffingskorting 3 115 €, réduite de 6,398 % au-delà de 29 736 € ; arbeidskorting 2026 : 8,324 %
+    jusqu'à
+    11 965 €, + 31,009 % jusqu'à 25 845 €, + 1,95 % jusqu'à 45 592 € (maximum 5 685 €), − 6,51 % au-delà —
+    belastingdienst.nl « Fiscale informatie 2026 », Staatscourant 2025-40487, grantthornton.nl ;
+  • inkomensafhankelijke bijdrage Zvw 2026 : 4,85 % jusqu'à 79 409 € — belastingdienst.nl.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Fin de la 1re tranche : 38 883
+  - Taux de la 1re tranche : 35,75 %
+  - Fin de la 2e tranche : 78 426
+  - Taux de la 2e tranche : 37,56 %
+  - Taux de la 3e tranche : 49,50 %
+  - Zelfstandigenaftrek : 1 200
+  - Startersaftrek : 2 123
+  - MKB-winstvrijstelling : 12,7 %
+  - Algemene heffingskorting maximale : 3 115
+  - Début de la réduction de l'AHK : 29 736
+  - Taux de réduction de l'AHK : 6,398 %
+  - Arbeidskorting – 1er seuil : 11 965
+  - Arbeidskorting – taux jusqu'au 1er seuil : 8,324 %
+  - Arbeidskorting – 2e seuil : 25 845
+  - Arbeidskorting – taux jusqu'au 2e seuil : 31,009 %
+  - Arbeidskorting – 3e seuil : 45 592
+  - Arbeidskorting – taux jusqu'au 3e seuil : 1,95 %
+  - Arbeidskorting maximale : 5 685
+  - Arbeidskorting – taux de réduction : 6,51 %
+  - Bijdrage Zvw : 4,85 %
+  - Maximumbijdrage-inkomen Zvw : 79 409
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Urencriterium rempli (au moins 1 225 heures) (défaut : True)
+  - Starter (startersaftrek) (défaut : False)
+  - Autre revenu de travail et logement (box 1) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Administration des recettes et des dépenses avec les pièces, registre des immobilisations, déclarations de TVA ; pas
+  de comptes annuels publiés. Pièces à conserver sept ans (art. 52 AWR).
+
+Sources
+-------
+
+  - Belastingdienst – Heffingskortingen 2026 :
+    https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen
+  - Belastingdienst – Inkomensafhankelijke bijdrage Zvw 2026 :
+    https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/inkomensafhankelijke_bijdrage_zorgverzekeringsw
+    et
+  - KVK – Belastingtarieven 2026 : https://www.kvk.nl/geldzaken/belastingtarieven-2026/
+  - Rijksoverheid – Tarieven box 1 : https://www.rijksoverheid.nl/onderwerpen/inkomstenbelasting/soorten-
+    inkomstenbelasting
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

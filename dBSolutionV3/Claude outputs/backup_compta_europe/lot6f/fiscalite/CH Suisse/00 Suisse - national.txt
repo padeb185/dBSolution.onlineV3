@@ -1,0 +1,112 @@
+PENSE-BETE FISCAL — SUISSE (CH)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : TVA
+Plan comptable : Plan comptable suisse PME (Kontenrahmen KMU)
+Comptes annuels : Bilan et compte de résultat CO (art. 959a / 959b), IFD et impôts cantonaux estimés
+Paie nationale dans l'application : non
+TVA, taux normal : 8,1 % (core/pays.py)
+
+Comptes annuels suisses (Code des obligations : bilan art. 959a, compte de résultat par nature art. 959b al. 2)
+établis à partir des rubriques internes (compta.bilan.comptes_annuels) : mêmes montants, autre présentation.
+
+    Bilan : actif circulant et actif immobilisé (art. 959a al. 1), capitaux étrangers à court et à long terme et
+            capitaux propres (art. 959a al. 2)
+    Compte de résultat : méthode de l'affectation des charges par nature, postes 1 à 11 de l'art. 959b al. 2
+
+    COMPLET : tous les postes minimaux des art. 959a / 959b
+    ABREGE  : regroupements (actif circulant, actif immobilisé, capitaux étrangers, capitaux propres)
+
+Correspondances retenues (à valider par la fiduciaire) :
+  • frais d'établissement → immobilisations incorporelles ; créances à plus d'un an → immobilisations financières
+    ;
+  • plus-values de réévaluation → réserve légale issue du capital (réserve de réévaluation, art. 670 CO) ;
+  • réserves → réserve légale issue du bénéfice et réserves facultatives ; subsides en capital → passifs de
+    régularisation ; dettes fiscales, salariales et sociales, acomptes reçus → autres dettes à court terme ;
+  • produits et charges non récurrents → poste 9 (exceptionnels, uniques ou hors période) ; amortissements et
+    réductions de valeur → poste 6.
+
+Impôts sur le bénéfice (estimation, société de capitaux) :
+  • impôt fédéral direct 8,5 % du bénéfice net après impôts (art. 68 LIFD), les impôts étant déductibles (art. 59
+    al. 1 let. a LIFD) : 8,5 / 108,5 = 7,834 % du bénéfice avant impôts diminué des impôts cantonaux ;
+  • impôts cantonaux et communaux : taux effectif saisi (de 4 % à 13 % environ selon le canton et la commune),
+    appliqué au bénéfice avant impôts ; impôt sur le capital non calculé.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Raison individuelle – comptabilité simplifiée (recettes, dépenses et patrimoine)
+
+
+Suisse — indépendant (raison individuelle) : AVS/AI/APG et impôt fédéral direct.
+
+Sources (consultées en décembre 2026) :
+  • OFAS, « Montants valables dès le 1er janvier 2026 » : cotisation minimale AVS/AI/APG 530 CHF, barème dégressif
+    de 10 100 à 60 500 CHF, taux maximal 10,0 % ; pilier 3a : 7 258 CHF avec 2e pilier, 20 % du revenu et au
+      plus
+    36 288 CHF sans 2e pilier — bsv.admin.ch, PwC « Assurances sociales 2026 » ;
+  • barème dégressif 2026 (17 échelons de 5,371 % à 9,321 %) — art. 21 RAVS, norman.finance, magicheidi.ch ;
+  • impôt fédéral direct 2026 (art. 36 LIFD), barèmes des personnes seules et des personnes mariées, réduction de
+    263 CHF par enfant, déduction pour enfant 6 800 CHF, pour couple marié 2 800 CHF — AFC, lettre-circulaire
+    2-215-D-2025.
+Les impôts cantonaux et communaux dépendent du domicile : ils se saisissent sous forme de taux moyen estimé.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - AVS/AI/APG – taux maximal : 10,0 %
+  - AVS/AI/APG – cotisation minimale : 530
+  - Limite inférieure du barème dégressif : 10 100
+  - Limite supérieure du barème dégressif : 60 500
+  - Pilier 3a – maximum avec 2e pilier : 7 258
+  - Pilier 3a – maximum sans 2e pilier : 36 288
+  - Pilier 3a – part du revenu sans 2e pilier : 20 %
+  - IFD – taux unique des revenus élevés : 11,5 %
+  - IFD – début du taux unique (personne seule) : 794 000
+  - IFD – début du taux unique (couple marié) : 941 400
+  - IFD – réduction d'impôt par enfant : 263
+  - IFD – déduction par enfant : 6 800
+  - IFD – déduction pour couple marié : 2 800
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Marié ou en partenariat enregistré (défaut : False)
+  - Enfants à charge (défaut : 0)
+  - Revenu imposable du conjoint (défaut : 0)
+  - Frais d'administration de la caisse de compensation (% des cotisations) (défaut : 0)
+  - Affilié à une institution de prévoyance (2e pilier) (défaut : False)
+  - Versement au pilier 3a (défaut : 0)
+  - Impôts cantonal et communal : taux moyen estimé (%) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Comptabilité simplifiée des recettes et des dépenses et de la situation patrimoniale (art. 957 al. 2 CO) si le
+  chiffre d'affaires est inférieur à 500 000 CHF ; au-delà, comptabilité commerciale complète. Pièces à conserver
+  dix ans.
+
+Sources
+-------
+
+  - OFAS – Montants valables dès le 1er janvier 2026 : https://www.bsv.admin.ch/dam/fr/sd-
+    web/sAgdISSXenMT/f_Betr%C3%A4ge%202026.pdf
+  - AFC – Barèmes 2026 de l'impôt fédéral direct : https://www.estv.admin.ch/dam/de/sd-
+    web/vFK3ntWLQ4s4/2-215-D-2025-d.pdf
+  - OFAS – Cotisations AVS/AI/APG : https://www.bsv.admin.ch/fr/cotisations-apercu
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Impôts cantonaux et communaux : dépendent du domicile / du siège ; saisis comme taux moyen ou taux effectif
+  (société : de 4 % à 13 % environ) — ?taux_cantonal= dans l'URL du bilan.

@@ -1,0 +1,195 @@
+"""Taxes automobiles hors Belgique : exemples publiés et cas limites (règles de janvier 2027)."""
+from datetime import date
+from decimal import Decimal as D
+
+from django.test import SimpleTestCase
+
+from particulier.simulateur import simuler
+from particulier.taxes_pays import CALCULS, REGION_DEFAUT, REGIONS, cv_fiscaux_fr, malus_co2_fr, malus_poids_fr, region_valide, taxes
+
+JOUR = date(2027, 1, 2)
+
+
+def _t(pays, region="", prix=0, jour=JOUR, **p):
+    return taxes({"energie": "essence", **p}, pays, region, prix, jour)
+
+
+def _l(res, code):
+    return next((l["montant"] for l in res["lignes"] if l["code"] == code), None)
+
+
+class TaxesPaysTests(SimpleTestCase):
+    def test_france_malus_2027(self):
+        bareme = {102: 0, 103: 50, 108: 170, 110: 210, 120: 540, 130: 1504, 140: 3119, 150: 5715, 160: 14325, 170: 32935,
+                  180: 61245, 189: 89244, 190: 90000, 250: 90000}
+        self.assertEqual({g: int(malus_co2_fr(g)) for g in bareme}, bareme)
+        self.assertEqual(malus_poids_fr(1950, "essence"), D(6775))
+        self.assertEqual(malus_poids_fr(1590, "hybride", 120), D(0))               # 100 kg d'abattement
+        self.assertGreater(malus_poids_fr(1590, "hybride", 130), D(0))             # perdu dès 125 g/km
+        self.assertEqual(malus_poids_fr(2500, "electrique"), D(0))
+
+    def test_france_carte_grise(self):
+        self.assertEqual(cv_fiscaux_fr(100), 7)                                    # exemple d'impots.gouv.fr
+        r = _t("FR", "IDF", cv_fiscaux=5)
+        self.assertEqual(_l(r, "carte_grise"), D("373.51"))
+        self.assertEqual(_l(_t("FR", "ARA", cv_fiscaux=5, age=3), "carte_grise"), D("228.76"))
+        self.assertEqual(_l(_t("FR", "HDF", energie="electrique", cv_fiscaux=5), "carte_grise"), D("121.26"))
+        self.assertIsNone(_l(_t("FR", co2=180, kw=100, age=3), "malus"))           # occasion française : pas de malus
+        self.assertEqual(_l(_t("FR", co2=180, kw=100, age=3, importe=True), "malus"), D(61245))
+
+    def test_allemagne(self):
+        self.assertEqual(_t("DE", co2=145, cylindree=1998)["annuelle"], D(149))    # exemple de smart-rechnr.de
+        self.assertEqual(_t("DE", co2=145, cylindree=1998, age=10)["annuelle"], D(140))
+        self.assertEqual(_t("DE", co2=145, cylindree=1998, age=16.5)["annuelle"], D(90))
+        self.assertEqual(_t("DE", energie="electrique")["annuelle"], D(0))
+
+    def test_luxembourg(self):
+        self.assertEqual(_t("LU", co2=130)["annuelle"], D("70.20"))                # 70 € publiés
+        self.assertEqual(_t("LU", co2=130, energie="diesel")["annuelle"], D("105.30"))
+        self.assertEqual(_t("LU", co2=80)["annuelle"], D("30.00"))
+        self.assertEqual(_t("LU", energie="electrique")["annuelle"], D(30))
+
+    def test_pays_bas(self):
+        bpm = [_l(_t("NL", co2=co2, energie=e), "bpm") for co2, e in ((120, "essence"), (120, "diesel"), (30, "phev"), (0, "electrique"))]
+        self.assertEqual([round(x) for x in bpm], [6885, 13102, 765, 705])         # exemples de bpmportaal.nl
+        trimestre = lambda region, e: round(_t("NL", region, energie=e, masse=1400)["annuelle"] / 4)  # noqa: E731
+        self.assertEqual([trimestre("NL-NH", e) for e in ("essence", "diesel", "electrique")], [203, 428, 142])
+        self.assertEqual([trimestre("NL-ZH", e) for e in ("essence", "diesel", "electrique")], [223, 448, 156])   # publié : 222, 447, 155
+        self.assertIsNone(_l(_t("NL", co2=120, age=3), "bpm"))
+
+    def test_autriche(self):
+        r = _t("AT", prix=40000, co2=130, kw=140)
+        self.assertEqual(_l(r, "nova"), D("2850.00"))                              # 8 %
+        self.assertEqual(r["annuelle"], D("1019.52"))                              # (82 + 36) × 0,72 × 12
+        self.assertEqual(_l(_t("AT", prix=40000, co2=165), "nova"), D("6450.00"))  # 15 % + 800 − 350
+        ev = _t("AT", energie="electrique", prix=40000, kw=140, masse=1600)
+        self.assertEqual((_l(ev, "nova"), ev["annuelle"]), (D("0.00"), D("561.00")))    # exemple d'icon.at
+
+    def test_espagne(self):
+        taux = lambda region, co2: _l(_t("ES", region, 10000, co2=co2), "matriculacion")  # noqa: E731
+        self.assertEqual([taux("ES-MD", g) for g in (120, 121, 159, 160, 200)], [D(0), D(475), D(475), D(975), D(1475)])
+        self.assertEqual((taux("ES-CT", 210), taux("ES-CN", 210), taux("ES-CE", 210)), (D(1600), D(1375), D(0)))
+        self.assertEqual(_t("ES", cylindree=1598)["annuelle"], D("34.08"))
+
+    def test_italie(self):
+        self.assertEqual(_t("IT", "IT-LOM", kw=110)["annuelle"], D("296.70"))      # exemple publié
+        self.assertEqual(_t("IT", "IT-LOM", kw=205)["annuelle"], D("1064.35"))     # superbollo 20 × 20 €
+        self.assertEqual(_t("IT", "IT-CAM", kw=96)["annuelle"], D("299.52"))
+        self.assertEqual(_t("IT", "IT-LOM", kw=110, energie="hybride")["annuelle"], D("283.80"))
+        self.assertEqual(_t("IT", "IT-LAZ", kw=100, energie="electrique", age=6)["annuelle"], D("71.00"))
+        self.assertEqual(_t("IT", "IT-LOM", kw=100, energie="electrique", age=6)["annuelle"], D(0))
+
+    def test_royaume_uni(self):
+        neuve = _t("GB", prix=30000, co2=120)
+        self.assertEqual((_l(neuve, "ved"), neuve["annuelle"], neuve["annees_couvertes"]), (D(455), D(200), 1))
+        self.assertEqual(_t("GB", prix=45000, co2=120)["annuelle"], D(640))
+        self.assertEqual(_t("GB", prix=45000, energie="electrique")["annuelle"], D(200))
+        self.assertEqual(_t("GB", prix=45000, co2=120, jour=date(2027, 5, 1))["annuelle"], D(670))
+        self.assertEqual(_t("GB", co2=145, age=12)["annuelle"], D(225))
+
+    def test_regions(self):
+        for pays, regions in REGIONS.items():
+            self.assertIn(REGION_DEFAUT[pays], regions)
+            for code in regions:
+                self.assertGreaterEqual(_t(pays, code, 20000, co2=130, kw=90, cylindree=1500, masse=1400)["annuelle"], 0, code)
+        self.assertEqual([region_valide("FR", "wallonie"), region_valide("BE", "IDF"), region_valide("DE", "IDF")], ["IDF", "wallonie", ""])
+
+    def test_simulateur_complet(self):
+        for pays in CALCULS:
+            r = simuler({"pays": pays, "energie": "essence", "prix": 30000, "co2": 130, "kw": 96, "cylindree": 1498, "masse": 1400,
+                         "annees_detention": 5})
+            self.assertEqual(sum(l["montant"] for l in r["taxes_achat"]["lignes"]), r["taxes_achat"]["total"], pays)
+        gb = simuler({"pays": "GB", "prix": 30000, "co2": 120, "annees_detention": 5})
+        self.assertEqual(next(x["montant"] for x in gb["rapport"]["postes"] if x["code"] == "taxe_annuelle"), D(800) if date.today() < date(2027, 4, 1) else D(840))
+        self.assertIsNone(simuler({"pays": "JP", "prix": 1})["taxes_pays"])
+
+
+def _ch(canton, mma, kw=0, cc=0, co2=0, e="essence", annee=2021, etiquette="", vide=0, norme="WLTP"):
+    """Taxe suisse d'un véhicule mis en circulation au milieu de l'année donnée."""
+    age = 0 if annee == 2027 else 2027 - annee - 0.5
+    return _t("CH", "CH-" + canton, mma=mma, kw=kw, cylindree=cc, co2=co2, co2_norme=norme, energie=e, age=age, etiquette=etiquette,
+              masse=vide)["annuelle"]
+
+
+class TaxesSuisseTests(SimpleTestCase):
+    def test_exemples_publies(self):
+        """Exemples de swisscarinfo.ch."""
+        e, p, d = "electrique", "phev", "diesel"
+        for attendu, args in (
+            (291, ("AG", 2120, 110)), (263, ("AG", 2211, 160, 0, 0, e)), (350, ("AI", 1500)), (503, ("AI", 2005)),
+            ("284.50", ("AR", 1000)), (427, ("AR", 1500)), ("594.50", ("AR", 2000)),
+            ("399.70", ("BE", 2300, 0, 0, 0, "essence", 2024, "B")), ("96.75", ("BE", 2211, 0, 0, 0, e, 2024, "A")),
+            ("293.40", ("BE", 2240, 0, 0, 0, p, 2025, "A")), (389, ("BL", 1860, 0, 0, 130, "essence", 2024)),
+            (381, ("BL", 2350, 0, 0, 0, e, 2024)), (532, ("FR", 0, 110)), (483, ("FR", 0, 160, 0, 0, e)),
+            (276, ("FR", 0, 160, 0, 0, e, 2024, "A")), (780, ("FR", 0, 195, 0, 0, d)), ("297.50", ("GE", 0, 0, 0, 142)),
+            (346, ("GL", 1860, 110)), (258, ("GL", 2350, 150, 0, 0, e)), (388, ("GL", 2415, 130, 0, 0, p)),
+            (514, ("GR", 1900, 110)), (224, ("GR", 2300, 208, 0, 0, e)), (866, ("GR", 2750, 210, 0, 0, d)),
+            ("198.35", ("JU", 1385, 59, 0, 111)), (388, ("LU", 2050, 110, 0, 142)), (74, ("LU", 2240, 72, 0, 38, p, 2025, "A")),
+            (76, ("LU", 2211, 160, 0, 0, e, 2024, "A")), (722, ("LU", 2900, 195, 0, 205, d, 2019)),
+            (413, ("NE", 0, 0, 0, 142)), (409, ("NE", 0, 0, 0, 148, "essence", 2013)), (727, ("NE", 0, 0, 0, 205, d, 2019)),
+            (488, ("NE", 0, 0, 0, 142, "essence", 2027)), (250, ("NE", 0, 0, 0, 0, e)), (462, ("SG", 2050, 110)),
+            (416, ("SG", 1910, 90)), (272, ("SG", 2211, 160, 0, 0, e, 2024, "A")), (449, ("SG", 2240, 72, 0, 0, p, 2025, "C")),
+            (873, ("SG", 2900, 195, 0, 0, d, 2019, "G")), (144, ("SH", 0, 0, 999)), (264, ("SH", 0, 0, 1984)), (768, ("SH", 0, 0, 6166)),
+            (162, ("SH", 0, 100, 0, 0, e)), (324, ("SH", 0, 366, 0, 0, e)), ("312.50", ("SO", 1860, 110)), ("382.55", ("SO", 2135, 147)),
+            ("245.60", ("SO", 2456, 220, 0, 0, e)), (335, ("SZ", 2050, 110)), (280, ("SZ", 1910, 90)), (467, ("SZ", 2211, 160, 0, 0, e)),
+            (550, ("SZ", 2900, 195)), (160, ("SZ", 1200, 45)), (168, ("TG", 0, 0, 999)), (288, ("TG", 0, 0, 1998)),
+            (648, ("TG", 0, 0, 4951)), (48, ("TG", 0, 0, 0, 0, e, 2026, "A")), (144, ("TG", 0, 0, 0, 0, e, 2026, "G")),
+            (267, ("UR", 1480)), (382, ("UR", 1910)), (451, ("UR", 2050)), (638, ("UR", 2900)), (50, ("UR", 270)),
+            (203, ("VD", 2050, 110, 0, 142)), ("430.50", ("VD", 1910, 90, 0, 148, "essence", 2013)), ("112.80", ("VD", 2240, 72, 0, 38, p)),
+            ("64.90", ("VD", 2211, 160, 0, 0, e, 2024)), (1449, ("VD", 2900, 195, 0, 205, d, 2019)), (286, ("ZG", 1860, 110)),
+            (282, ("ZG", 2350, 150, 0, 0, e)), (313, ("ZG", 2415, 130, 0, 0, p)), (40, ("ZG", 2350, 150, 0, 0, e, 2027, "A")),
+            (338, ("ZH", 2050, 110, 1998, 142)), ("83.60", ("ZH", 2240, 72, 1498, 38, p, 2025, "A")), (0, ("ZH", 2211, 160, 0, 0, e)),
+        ):
+            with self.subTest(args=args):
+                self.assertEqual(_ch(*args), D(attendu))
+        self.assertEqual(_ch("BS", 0, co2=142, vide=1520), D("417.20"))
+        self.assertEqual(_ch("BS", 0, co2=38, vide=1880, e="phev"), D("295.80"))
+        self.assertEqual([_ch("GE", 0, e=e, vide=kg) for kg in (1401, 2601)], [D(170), D(1520)])
+        self.assertEqual([_ch("TI", 0, 100, e=x, vide=1500) for x in ("essence", "hybride", e, d)], [D(390), D(290), D(170), D(400)])
+
+    def test_tous_les_cantons(self):
+        self.assertEqual(len(REGIONS["CH"]), 26)
+        for canton in REGIONS["CH"]:
+            for e in ("essence", "diesel", "hybride", "phev", "electrique", "gpl", "gnc"):
+                with self.subTest(canton=canton, e=e):
+                    self.assertGreaterEqual(_t("CH", canton, energie=e)["annuelle"], 0)                        # données manquantes
+                    self.assertGreaterEqual(_t("CH", canton, energie=e, kw=110, cylindree=1998, masse=1500, co2=140, age=8)["annuelle"], 0)
+
+
+class TaxesEuropeTests(SimpleTestCase):
+    def test_portugal(self):
+        r = _t("PT", co2=128, cylindree=1498)
+        self.assertEqual((_l(r, "isv"), r["annuelle"]), (D("2264.29"), D("148.22")))
+        self.assertEqual(_t("PT", co2=110, cylindree=1199)["annuelle"], D("111.46"))
+        self.assertEqual(_t("PT", energie="diesel", co2=118, cylindree=1598)["annuelle"], D("158.29"))
+        self.assertEqual(_l(_t("PT", co2=128, cylindree=1498, age=4.5, importe=True), "isv"), D("1290.65"))   # − 43 %
+        self.assertEqual(_l(_t("PT", co2=90, cylindree=998), "isv"), D("235.37"))
+
+    def test_irlande(self):
+        self.assertEqual(_l(_t("IE", prix=30000, co2=119), "vrt"), D(5100))
+        self.assertEqual([_l(_t("IE", prix=p, energie="electrique"), "vrt") for p in (40000, 45000, 50000)], [D(0), D(650), D(3500)])
+        self.assertEqual([_t("IE", co2=c)["annuelle"] for c in (119, 145, 230)], [D(190), D(270), D(2400)])
+        self.assertEqual(_t("IE", co2=145, co2_norme="NEDC", age=10)["annuelle"], D(400))
+
+    def test_danemark(self):
+        self.assertEqual(_l(_t("DK", prix=300000, co2=120), "registreringsafgift"), D(258248))
+        self.assertEqual(_l(_t("DK", prix=500000, energie="electrique"), "registreringsafgift"), D(48412))
+        self.assertEqual([_t("DK", co2=120, energie=e)["annuelle"] for e in ("essence", "diesel")], [D(1520), D(3620)])
+
+    def test_suede(self):
+        r = _t("SE", co2=90)
+        self.assertEqual((r["annuelle"], r["annuelle_ensuite"], r["annees_avant"]), (D(1965), D(360), 3))
+        self.assertEqual(_t("SE", co2=50, energie="diesel")["annuelle"], D(1286))
+        s = simuler({"pays": "SE", "prix": 300000, "co2": 90, "annees_detention": 5})
+        self.assertEqual(next(p["montant"] for p in s["rapport"]["postes"] if p["code"] == "taxe_annuelle"), D(1965 * 3 + 360 * 2))
+
+    def test_finlande(self):
+        self.assertEqual(_l(_t("FI", prix=35000, co2=145), "autovero"), D(5355))
+        self.assertEqual(_t("FI", energie="electrique", mma=2000)["annuelle"], D("309.88"))
+        self.assertEqual(_t("FI", energie="diesel", co2=120, mma=2000)["annuelle"], D("522.31"))
+
+    def test_norvege(self):
+        self.assertEqual(_l(_t("NO", masse=1675, co2=120), "engangsavgift"), D(236215))
+        self.assertEqual(_l(_t("NO", masse=2075, energie="electrique"), "engangsavgift"), D(19575))
+        self.assertEqual(_l(_t("NO", masse=1675, co2=120, age=5, importe=True), "engangsavgift"), D("118107.50"))
+        self.assertEqual(_t("NO", co2=120)["annuelle"], D("2445.50"))

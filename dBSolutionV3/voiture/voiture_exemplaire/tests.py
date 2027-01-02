@@ -186,6 +186,22 @@ class SaisiePlaqueTests(_SimpleTestCase):
         for (saisie, pays), attendu in cas.items():
             self.assertEqual(v(saisie, pays), attendu, pays)
 
+    def test_allemagne(self):
+        from django.core.exceptions import ValidationError
+        from .immatriculation import valider_immatriculation as v
+        cas = {"HHAB1234": "HH-AB 1234", "wüab12": "WÜ-AB 12", "GAPAB123H": "GAP-AB 123H", "MXY6": "M-XY 6",
+               "ka123": "K-A 123", "M AB 1234": "M-AB 1234", "MA-B 1234E": "MA-B 1234E", "B06123": "B 06123",
+               "k04123": "K 04123", "HH1234A": "HH 1234 A", "B 123 C": "B 123 C", "HH-1234": "HH-1234"}
+        for saisie, attendu in cas.items():
+            self.assertEqual(v(saisie, "Allemagne"), attendu, saisie)
+            self.assertEqual(v(attendu, "Allemagne"), attendu, attendu)      # réenregistrement sans changement
+        with self.assertRaises(ValidationError) as e:                        # M-AB ou MA-B : à l'utilisateur de couper
+            v("MAB1234", "Allemagne")
+        self.assertIn("M-AB 1234 ; MA-B 1234", str(e.exception))
+        for invalide in ("QQQ12345", "HH", "1234", "HHABC123", "DEL242E"):
+            with self.assertRaises(ValidationError):
+                v(invalide, "Allemagne")
+
     def test_regles_transmises_au_navigateur(self):
         from .immatriculation import FORMATS, regles_par_pays
         r = regles_par_pays()

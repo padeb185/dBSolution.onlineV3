@@ -1,0 +1,78 @@
+PENSE-BETE FISCAL — LITUANIE (LT)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : PVM
+Plan comptable : Pavyzdinis sąskaitų planas lituanien
+Comptes annuels : Balansas et pelno (nuostolių) ataskaita, pelno mokestis estimé
+Paie nationale dans l'application : oui
+
+Balansas et pelno (nuostolių) ataskaita. Pelno mokestis 17 %, 7 % jusqu'à 300 000 € de revenus (zitute.lt,
+  airasta.lt).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Individuali veikla pagal pažymą
+
+
+Lituanie — individuali veikla pagal pažymą.
+
+Sources (consultées le 2 janvier 2027) :
+  • GPM 20 % moins un crédit (taux effectif de 5 % jusqu'à 20 000 €, crédit nul dès 42 500 €), puis 20, 25 et 32 %
+    (90 797,40 € et 151 329 €) ;
+    VSD 12,52 % et PSD 6,98 % de 90 % du bénéfice, base maximale 108 452,45 € ; PSD minimum 86,90 € par mois ;
+      frais forfaitaires de 30 % ou réels,
+    les cotisations payées étant déductibles avec les frais réels — grynai.lt, avizo.lt, fingida.lt,
+      saskaitos.lt.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Frais forfaitaires : 30 %
+  - Part du bénéfice soumise aux cotisations : 90 %
+  - VSD : 12,52 %
+  - VSD – supplément du II pakopa : 3 %
+  - PSD : 6,98 %
+  - PSD minimum par mois : 86,90
+  - Base annuelle maximale : 108 452,45
+  - Crédit GPM – plein jusqu'à : 20 000
+  - Crédit GPM – nul dès : 42 500
+  - GPM – limite du taux de 20 % : 90 797,40
+  - GPM – limite du taux de 25 % (32 % au-delà) : 151 329
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Frais réels (au lieu de 30 %) (défaut : False)
+  - Cotisant au II pensijų pakopa (défaut : False)
+  - Déjà assuré (emploi) : pas de PSD minimum (défaut : False)
+  - Exonération de VSD de la première année (défaut : False)
+
+Livres et obligations
+---------------------
+
+Individualios veiklos pajamų ir išlaidų apskaitos žurnalas ; déclaration annuelle GPM311 et déclaration SAV à la
+  Sodra.
+
+Sources
+-------
+
+  - Grynai.lt – Individuali veikla 2027 : https://grynai.lt/individualios-veiklos-skaiciuokle/2027/
+  - Avizo – Individualios veiklos skaičiuoklė 2027 : https://avizo.lt/individuali-veikla-skaiciuokle
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

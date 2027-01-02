@@ -14,6 +14,7 @@ from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.cache import never_cache
 
 from .bilan import SAISIE, comptes_annuels, detail_resultat, libelle_rubrique, presentation, reference_pour
+from .bilan_ue import PAYS as PAYS_UE, detail_resultat_ue, impots_ue as calcul_impots_ue, presentation_ue, texte_norme
 from .models import COMPTES_CONTREPARTIE, BilanReference, LigneOperationDiverse, OperationDiverse
 from .views import _autorise, _log, _refus
 
@@ -66,6 +67,7 @@ def _contexte_bilan(request, annee):
     pays = pays_societe(societe)
     impots = None
     impots_uk = None
+    impots_europe, norme_texte = None, ""
     impots_pays_bas = autos_pays_bas = impots_luxembourg = impots_espagne = impots_italie = impots_grece = impots_suisse = impots_allemagne = None
     if pays == "DE":
         # Jahresabschluss allemand : Bilanz § 266 HGB, GuV § 275 al. 2 (ou § 276 pour le schéma abrégé)
@@ -137,12 +139,18 @@ def _contexte_bilan(request, annee):
         detail = detail_resultat_us(n, n1, pays)
         norme = "USGAAP"
         impots = impots_us(n, etat_societe(societe))
+    elif pays in PAYS_UE:
+        # Autriche (UGB), Portugal (SNC) : modèles décrits par des tableaux, impôt des sociétés estimé
+        actif, passif, resultats = presentation_ue(n, n1, schema, pays)
+        detail = detail_resultat_ue(n, n1, pays)
+        norme, norme_texte = PAYS_UE[pays]["norme"], texte_norme(pays)
+        impots_europe = calcul_impots_ue(n, annee, pays)
     else:
         actif, passif, resultats = presentation(n, n1, schema)
         detail = detail_resultat(n, n1)
         norme = "BNB"
     return {
-        "norme": norme, "pays": pays, "impots_us": impots, "impots_gb": impots_uk,
+        "norme": norme, "norme_texte": norme_texte, "impots_ue": impots_europe, "pays": pays, "impots_us": impots, "impots_gb": impots_uk,
         "impots_nl": impots_pays_bas, "autos_nl": autos_pays_bas, "impots_lu": impots_luxembourg,
         "impots_es": impots_espagne, "impots_it": impots_italie,
         "impots_gr": impots_grece, "impots_ch": impots_suisse, "impots_de": impots_allemagne,

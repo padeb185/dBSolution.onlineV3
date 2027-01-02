@@ -1,0 +1,34 @@
+PENSE-BETE FISCAL — ILLINOIS (US-IL) — État
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SALES TAX
+=========
+
+Taux de l'État : 6,25 % (hors taxes locales de comté et de ville). Source : Tax Foundation – taux de sales tax des
+  États au 1er juillet 2026 (hors taxes locales).
+
+SOCIETE (C corporation)
+=======================
+
+Impôt fédéral : 21,00 % du bénéfice imposable.
+Impôt de l'État sur le bénéfice : 9,50 % (taux unique).
+Source : Tax Foundation – taux d'impôt des sociétés des États 2026 et taux fédéral de 21 %.
+S corporation, LLC et entreprise individuelle (pass-through) : pas d'impôt des sociétés, bénéfice imposé chez
+  l'associé.
+
+INDEPENDANT (sole proprietor) — impôt de l'État
+===============================================
+
+Taux unique de 4,95 % ; déduction ou exemption d'un célibataire : 2925 $ (doublée pour un couple, approximation).
+  Base = bénéfice − moitié de la self-employment tax − retraite − assurance santé − déduction. Calcul automatique.
+Impôts locaux (comté, ville) non calculés.
+Source : Tax Foundation, « State Individual Income Tax Rates and Brackets, 2026 ».
+
+FEDERAL
+=======
+
+Voir « 00 Etats-Unis - national.txt » (self-employment tax, impôt fédéral, QBI, retraite, child tax credit, acomptes
+  1040-ES).

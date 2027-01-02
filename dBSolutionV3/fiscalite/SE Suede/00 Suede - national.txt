@@ -1,0 +1,89 @@
+PENSE-BETE FISCAL — SUEDE (SE)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : Moms
+Plan comptable : BAS-kontoplan 2026 (4 chiffres)
+Comptes annuels : Balansräkning et resultaträkning (årsredovisningslagen), bolagsskatt estimée
+Paie nationale dans l'application : oui
+
+Balansräkning et resultaträkning par nature (årsredovisningslagen). Bolagsskatt 20,6 % depuis 2021 (regeringen.se).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Enskild firma – förenklat årsbokslut ou årsbokslut
+
+
+Suède — enskild näringsverksamhet (enskild firma).
+
+Sources (consultées le 2 janvier 2027) :
+  • egenavgifter 28,97 %, schablonavdrag 25 % (nés en 1960 ou après, 2027) — skatteverket.se ; réduction de 7,5 %,
+    15 000 kr au plus,
+    si l'excédent dépasse 40 000 kr — mig.se, unikbok.se ;
+  • prisbasbelopp 59 600 kr (59 200 kr en 2026) — lumion.se ; skiktgräns 660 300 kr et commune + région 32,40 % en
+    moyenne —
+    ekonomidata.nu ; 643 000 kr et 32,38 % en 2026 — mig.se ;
+  • jobbskatteavdrag et skattereduktion för förvärvsinkomst (1 500 kr au plus) — Skatteverket, SKV 433 2027,
+    regeringen.se ;
+  • exemples 2026 — norman.finance.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Egenavgifter : 28,97 %
+  - Schablonavdrag pour egenavgifter : 25 %
+  - Réduction des egenavgifter : 7,5 %
+  - Réduction des egenavgifter – maximum : 15 000
+  - Réduction des egenavgifter – excédent minimal : 40 000
+  - Prisbasbelopp : 59 200
+  - Skiktgräns de l'impôt d'État : 643 000
+  - Statlig inkomstskatt : 20 %
+  - Impôt communal et régional moyen : 32,38 %
+  - Skattereduktion för förvärvsinkomst – maximum : 1 500
+Année 2027
+  - Egenavgifter : 28,97 %
+  - Schablonavdrag pour egenavgifter : 25 %
+  - Réduction des egenavgifter : 7,5 %
+  - Réduction des egenavgifter – maximum : 15 000
+  - Réduction des egenavgifter – excédent minimal : 40 000
+  - Prisbasbelopp : 59 600
+  - Skiktgräns de l'impôt d'État : 660 300
+  - Statlig inkomstskatt : 20 %
+  - Impôt communal et régional moyen : 32,40 %
+  - Skattereduktion för förvärvsinkomst – maximum : 1 500
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Impôt de la commune et de la région (%) (défaut : —)
+
+Livres et obligations
+---------------------
+
+Comptabilité tenue selon la bokföringslagen, pièces à conserver sept ans ; NE-bilaga avec la déclaration.
+
+Sources
+-------
+
+  - Skatteverket – Belopp och procent 2027 : https://www.skatteverket.se/privat/skatter/beloppochprocent/2027
+  - Skatteverket – Egenavgifter : https://www.skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsve
+    rksamhet/egenavgifterochsarskildloneskatt.4.361dc8c15312eff6fd1f678.html
+  - Norman – exemple de calcul : https://norman.finance/se/blogg/skatt-enskild-firma
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Indépendant : impôt de la commune et de la région à saisir dans les options ; à défaut, moyenne nationale du
+  barème.

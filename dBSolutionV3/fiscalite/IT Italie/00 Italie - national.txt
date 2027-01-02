@@ -11,7 +11,7 @@ Taxe sur le chiffre d'affaires : IVA
 Plan comptable : Piano dei conti (6 chiffres, bilancio CEE art. 2424-2425 c.c.)
 Comptes annuels : Bilancio d'esercizio (stato patrimoniale art. 2424, conto economico art. 2425 c.c., forma
   abbreviata art. 2435-bis), IRES et IRAP estimées
-Paie nationale dans l'application : non
+Paie nationale dans l'application : oui
 
 Bilancio d'esercizio italien (codice civile : stato patrimoniale art. 2424, conto economico art. 2425 ; bilancio in
 forma abbreviata art. 2435-bis) établi à partir des rubriques internes (compta.bilan.comptes_annuels) : mêmes

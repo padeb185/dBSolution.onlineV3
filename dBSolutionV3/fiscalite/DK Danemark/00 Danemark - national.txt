@@ -1,0 +1,102 @@
+PENSE-BETE FISCAL — DANEMARK (DK)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : Moms
+Plan comptable : Standardkontoplan danois (Erhvervsstyrelsen), 4 chiffres
+Comptes annuels : Balance et resultatopgørelse (årsregnskabsloven, klasse B), selskabsskat estimée
+Paie nationale dans l'application : oui
+
+Balance et resultatopgørelse par nature (årsregnskabsloven, klasse B). Selskabsskat 22 % (svmn.dk) ; baisse à 21,5 %
+  pour 2027, 20 % pour 2028 et 19 % dès 2029 proposée, loi non adoptée au 02/01/2027 : non appliquée.
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Enkeltmandsvirksomhed – personskatteloven
+
+
+Danemark — enkeltmandsvirksomhed imposée selon la personskatteloven.
+
+Sources (consultées le 2 janvier 2027) :
+  • 2027 : AM-bidrag 8 %, personfradrag 55 700 kr., bundskat 12,01 %, mellemskat 7,5 % au-delà de 659 900 kr.,
+    topskat 7,5 % au-delà de
+    800 500 kr., top-topskat 5 % au-delà de 2 668 200 kr. (après AM-bidrag) ; beskæftigelsesfradrag 12,75 %, 65
+      200 kr. au plus —
+    skat.dk, skatteguiden.dk, statsbudget.dk ;
+  • jobfradrag 4,5 % au-delà de 242 100 kr., 3 200 kr. au plus — talogtanker.dk ; commune : 25,07 % en moyenne —
+    myntr.dk ;
+  • skatteloft de 44,57 % pour la commune, la bundskat et la mellemskat — myntr.dk ; exemple 2026 —
+    selvstaendigskat.dk.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - AM-bidrag : 8 %
+  - Personfradrag : 54 100
+  - Bundskat : 12,01 %
+  - Mellemskat : 7,5 %
+  - Mellemskat – seuil après AM-bidrag : 641 200
+  - Topskat : 7,5 %
+  - Topskat – seuil après AM-bidrag : 777 900
+  - Top-topskat : 5 %
+  - Top-topskat – seuil après AM-bidrag : 2 592 700
+  - Skatteloft (commune + bundskat + mellemskat) : 44,57 %
+  - Beskæftigelsesfradrag : 12,75 %
+  - Beskæftigelsesfradrag – maximum : 63 300
+  - Jobfradrag : 4,5 %
+  - Jobfradrag – seuil : 235 200
+  - Jobfradrag – maximum : 3 100
+  - Kommuneskat moyenne : 25,05 %
+Année 2027
+  - AM-bidrag : 8 %
+  - Personfradrag : 55 700
+  - Bundskat : 12,01 %
+  - Mellemskat : 7,5 %
+  - Mellemskat – seuil après AM-bidrag : 659 900
+  - Topskat : 7,5 %
+  - Topskat – seuil après AM-bidrag : 800 500
+  - Top-topskat : 5 %
+  - Top-topskat – seuil après AM-bidrag : 2 668 200
+  - Skatteloft (commune + bundskat + mellemskat) : 44,57 %
+  - Beskæftigelsesfradrag : 12,75 %
+  - Beskæftigelsesfradrag – maximum : 65 200
+  - Jobfradrag : 4,5 %
+  - Jobfradrag – seuil : 242 100
+  - Jobfradrag – maximum : 3 200
+  - Kommuneskat moyenne : 25,07 %
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Kommuneskat de la commune (%) (défaut : —)
+  - Kirkeskat (%) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Comptabilité des recettes et des dépenses (bogføringsloven), pièces à conserver cinq ans ; oplysningsskema du
+  selvstændig.
+
+Sources
+-------
+
+  - Skat.dk – Satser : https://skat.dk/hjaelp/satser
+  - Skatteguiden – Skattesatser 2027 : https://www.skatteguiden.dk/skattesatser/
+  - Selvstaendigskat.dk – exemple de calcul : https://selvstaendigskat.dk/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Indépendant : kommuneskat de la commune à saisir dans les options ; à défaut, moyenne nationale du barème.

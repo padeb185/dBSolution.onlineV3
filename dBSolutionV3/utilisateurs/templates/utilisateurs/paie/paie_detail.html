@@ -132,9 +132,11 @@
         {% include "utilisateurs/paie/_paie_champs.html" with lecture_seule=True %}
     </div>
 
+    {% if not paie.est_paie_nationale %}
     <p class="text-xs text-gray-500 mb-6">
-        {% trans "Les montants sont des estimations calculées selon les barèmes belges 2026." %}
+        {% if paie.annee >= 2027 %}{% trans "Les montants sont des estimations calculées selon les barèmes belges 2027." %}{% else %}{% trans "Les montants sont des estimations calculées selon les barèmes belges 2026." %}{% endif %}
     </p>
+    {% endif %}
 
     <!-- Fiche de paie PDF -->
     <a href="{% url 'utilisateurs:paie_pdf' paie.pk %}" target="_blank"

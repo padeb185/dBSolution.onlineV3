@@ -1,0 +1,72 @@
+PENSE-BETE FISCAL — BULGARIE (BG)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : ДДС
+Plan comptable : Individualen smetkoplan bulgare (modèle usuel)
+Comptes annuels : Счетоводен баланс et отчет за приходите и разходите par nature, корпоративен данък estimé
+Paie nationale dans l'application : oui
+
+Bilan et compte de résultat par nature (НСС 1). Корпоративен данък 10 % (delnik.bg, 01/2027).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Самоосигуряващо се лице – свободна професия ou ЕТ
+
+
+Bulgarie — самоосигуряващо се лице : profession libérale (frais forfaitaires) ou едноличен търговец (ЕТ).
+
+Sources (consultées le 2 janvier 2027) :
+  • base de cotisation de 660 € à 2 400 € par mois ; 27,8 %, ou 31,3 % avec maladie et maternité — osigurovki.bg,
+    spravkite.bg, suma.bg ;
+  • frais forfaitaires 25 % (professions libérales), 40 % (droits d'auteur, avocats), 60 % (agriculteurs) ; impôt
+    10 %, 15 % pour un ЕТ ;
+    régularisation annuelle sur le revenu réel — balance.bg.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - Base mensuelle minimale : 660
+  - Base mensuelle maximale : 2 400
+  - Cotisations sans maladie-maternité : 27,8 %
+  - Cotisations avec maladie-maternité : 31,3 %
+  - Impôt – profession libérale : 10 %
+  - Impôt – ЕТ : 15 %
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Statut et frais (défaut : Profession libérale – frais de 25 %) ; choix : Profession libérale – frais de 25 %,
+    Droits d'auteur, avocats – frais de 40 %, Agriculteur – frais de 60 %, ЕТ – frais réels
+  - Assurance maladie et maternité (ОЗМ) (défaut : False)
+
+Livres et obligations
+---------------------
+
+Profession libérale : registre des recettes et factures. ЕТ : comptabilité selon le Закон за счетоводството.
+  Déclaration annuelle (чл. 50 ЗДДФЛ).
+
+Sources
+-------
+
+  - Osigurovki.bg – Самоосигуряващо се лице 2027 : https://osigurovki.bg/osigurovki-samoosiguryavashtase-
+    litse-2026/
+  - Balance.bg – Осигуровки и нормативно признати разходи : https://balance.bg/article/osigurovki-za-
+    samoosiguryavashto-se-lice/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée (патентен данък communal non calculé).

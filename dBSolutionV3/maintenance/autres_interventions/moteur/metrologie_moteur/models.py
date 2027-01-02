@@ -3,7 +3,8 @@ Métrologie moteur : relevé des cotes du moteur en centièmes de millimètre.
 
 - Chemises : diamètre en haut / milieu / bas, sur deux axes (A = axe du vilebrequin,
   B = perpendiculaire) → ovalisation, conicité, usure.
-- Pistons : diamètre de jupe → jeu piston / chemise.
+- Pistons : mêmes 3 hauteurs × 2 axes → ovalisation, conicité ; jeu par hauteur et par axe (indicatif) et jeu de jupe
+  = chemise mini / maxi − Ø du bas du piston sur l'axe B, seul comparé à la tolérance constructeur.
 - Segments : jeu à la coupe (feu, étanchéité, racleur).
 - Vilebrequin : manetons et tourillons, deux sections × deux axes → ovalisation, conicité ;
   alésage des coussinets montés → jeu de fonctionnement. Leur nombre dépend de l'architecture
@@ -75,6 +76,28 @@ def _valeurs(*vals):
 def _ecart(*vals):
     v = _valeurs(*vals)
     return (max(v) - min(v)) if len(v) >= 2 else None
+
+
+# Chemises et pistons : mêmes repères de mesure (3 hauteurs × 2 axes)
+REPERES = ("haut_a", "haut_b", "milieu_a", "milieu_b", "bas_a", "bas_b")
+REPERES_LIBELLES = (_("haut, axe A"), _("haut, axe B"), _("milieu, axe A"), _("milieu, axe B"), _("bas, axe A"), _("bas, axe B"))
+
+
+def _plus_grand(*ecarts):
+    e = [x for x in ecarts if x is not None]
+    return max(e) if e else None
+
+
+def _ovalisation(mesures):
+    """Plus grand écart A / B sur une même hauteur (mesures dans l'ordre de REPERES)."""
+    ha, hb, ma, mb, ba, bb = mesures
+    return _plus_grand(_ecart(ha, hb), _ecart(ma, mb), _ecart(ba, bb))
+
+
+def _conicite(mesures):
+    """Plus grand écart entre hauteurs sur un même axe (mesures dans l'ordre de REPERES)."""
+    ha, hb, ma, mb, ba, bb = mesures
+    return _plus_grand(_ecart(ha, ma, ba), _ecart(hb, mb, bb))
 
 
 def _verifier(valeur, mini=None, maxi=None):
@@ -624,7 +647,13 @@ class MesureCylindre(models.Model):
     chemise_bas_a = cote(_("Chemise bas – axe A"))
     chemise_bas_b = cote(_("Chemise bas – axe B"))
 
-    piston_diametre = cote(_("Piston : diamètre de jupe"))
+    # Piston : mêmes repères (A = axe de piston, parallèle au vilebrequin ; B = sens de poussée)
+    piston_haut_a = cote(_("Piston haut – axe A"))
+    piston_haut_b = cote(_("Piston haut – axe B"))
+    piston_milieu_a = cote(_("Piston milieu – axe A"))
+    piston_milieu_b = cote(_("Piston milieu – axe B"))
+    piston_bas_a = cote(_("Piston bas (jupe) – axe A"))
+    piston_bas_b = cote(_("Piston bas (jupe) – axe B"))
 
     segment_feu_jeu = cote(_("Segment de feu : jeu à la coupe"))
     segment_etancheite_jeu = cote(_("Segment d'étanchéité : jeu à la coupe"))
@@ -649,9 +678,13 @@ class MesureCylindre(models.Model):
 
     # ---- chemise
     @property
+    def chemise_mesures(self):
+        """Six mesures dans l'ordre de REPERES (None si non mesurée)."""
+        return [getattr(self, f"chemise_{r}") for r in REPERES]
+
+    @property
     def chemise_valeurs(self):
-        return _valeurs(self.chemise_haut_a, self.chemise_haut_b, self.chemise_milieu_a,
-                        self.chemise_milieu_b, self.chemise_bas_a, self.chemise_bas_b)
+        return _valeurs(*self.chemise_mesures)
 
     @property
     def chemise_min(self):
@@ -666,17 +699,12 @@ class MesureCylindre(models.Model):
     @property
     def chemise_ovalisation(self):
         """Plus grand écart A / B sur une même hauteur."""
-        e = [x for x in (_ecart(self.chemise_haut_a, self.chemise_haut_b),
-                         _ecart(self.chemise_milieu_a, self.chemise_milieu_b),
-                         _ecart(self.chemise_bas_a, self.chemise_bas_b)) if x is not None]
-        return max(e) if e else None
+        return _ovalisation(self.chemise_mesures)
 
     @property
     def chemise_conicite(self):
         """Plus grand écart haut / bas sur un même axe."""
-        e = [x for x in (_ecart(self.chemise_haut_a, self.chemise_milieu_a, self.chemise_bas_a),
-                         _ecart(self.chemise_haut_b, self.chemise_milieu_b, self.chemise_bas_b)) if x is not None]
-        return max(e) if e else None
+        return _conicite(self.chemise_mesures)
 
     # ---- chambre de combustion
     @property
@@ -685,16 +713,39 @@ class MesureCylindre(models.Model):
 
     # ---- piston
     @property
+    def piston_mesures(self):
+        """Six mesures dans l'ordre de REPERES (None si non mesurée)."""
+        return [getattr(self, f"piston_{r}") for r in REPERES]
+
+    @property
+    def piston_ovalisation(self):
+        """Plus grand écart A / B sur une même hauteur (ovalité de construction + usure)."""
+        return _ovalisation(self.piston_mesures)
+
+    @property
+    def piston_conicite(self):
+        """Plus grand écart haut / bas sur un même axe (conicité de construction + usure)."""
+        return _conicite(self.piston_mesures)
+
+    @property
+    def jeux_mesures(self):
+        """Jeu = Ø chemise − Ø piston au même repère, dans l'ordre de REPERES (None s'il manque une mesure)."""
+        return [None if c is None or p is None else Decimal(str(c)) - Decimal(str(p))
+                for c, p in zip(self.chemise_mesures, self.piston_mesures)]
+
+    @property
     def jeu_piston_min(self):
-        if self.piston_diametre is None or self.chemise_min is None:
+        """Jeu de jupe mini : chemise la plus étroite − Ø de jupe (bas du piston, axe B)."""
+        if self.piston_bas_b is None or self.chemise_min is None:
             return None
-        return self.chemise_min - self.piston_diametre
+        return self.chemise_min - self.piston_bas_b
 
     @property
     def jeu_piston_max(self):
-        if self.piston_diametre is None or self.chemise_max is None:
+        """Jeu de jupe maxi : chemise la plus large − Ø de jupe (bas du piston, axe B)."""
+        if self.piston_bas_b is None or self.chemise_max is None:
             return None
-        return self.chemise_max - self.piston_diametre
+        return self.chemise_max - self.piston_bas_b
 
     # ---- pied de bielle
     @property
@@ -732,6 +783,9 @@ class MesureCylindre(models.Model):
             (_("Jeu axe / pied de bielle mini"), self.jeu_pied_bielle_min, t["jeu_pied_bielle_min"], t["jeu_pied_bielle_max"]),
             (_("Jeu axe / pied de bielle maxi"), self.jeu_pied_bielle_max, t["jeu_pied_bielle_min"], t["jeu_pied_bielle_max"]),
         ]
+        # Piston plus gros que la chemise au même repère : montage impossible ou erreur de mesure
+        lignes += [(_("Jeu piston / chemise négatif : %(repere)s") % {"repere": lib}, j, Decimal("0"), None)
+                   for lib, j in zip(REPERES_LIBELLES, self.jeux_mesures) if j is not None and j < 0]
         return [
             {"libelle": lib, "valeur": val, "mini": mini, "maxi": maxi, "statut": _verifier(val, mini, maxi)}
             for lib, val, mini, maxi in lignes if val is not None

@@ -1,0 +1,156 @@
+PENSE-BETE FISCAL — ITALIE (IT)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : IVA
+Plan comptable : Piano dei conti (6 chiffres, bilancio CEE art. 2424-2425 c.c.)
+Comptes annuels : Bilancio d'esercizio (stato patrimoniale art. 2424, conto economico art. 2425 c.c., forma
+  abbreviata art. 2435-bis), IRES et IRAP estimées
+Paie nationale dans l'application : non
+
+Bilancio d'esercizio italien (codice civile : stato patrimoniale art. 2424, conto economico art. 2425 ; bilancio in
+forma abbreviata art. 2435-bis) établi à partir des rubriques internes (compta.bilan.comptes_annuels) : mêmes
+montants, autre présentation (schémas du D.Lgs. 139/2015, sans area straordinaria).
+
+    Stato patrimoniale : attivo B (immobilizzazioni I à III), C (attivo circolante I à IV), D (ratei e risconti)
+      ;
+                         passivo A (patrimonio netto I à IX), B (fondi per rischi e oneri),
+                           D (debiti), E (ratei e
+                         risconti)
+    Conto economico    : A (valore della produzione 1 à 5), B (costi della produzione 6 à 14), C (proventi e
+      oneri
+                         finanziari 16 et 17), risultato prima delle imposte, 20 imposte,
+                           21 utile (perdita)
+
+    COMPLET : schéma ordinaire (art. 2424 / 2425) avec les voci numérotées
+    ABREGE  : forma abbreviata (art. 2435-bis) – stato patrimoniale limité aux lettres et chiffres romains,
+              crediti et debiti avec la part exigible au-delà de l'exercice suivant ; conto economico
+                sans le détail
+              des voci 9 (personale)
+
+Correspondances retenues (à valider par le commercialista) :
+  • frais d'établissement → B.I.1 costi di impianto e di ampliamento ; mobilier, matériel roulant, location-
+    financement et autres immobilisations corporelles → B.II.4 altri beni ;
+  • créances à plus d'un an → C.II.5-quater verso altri, « esigibili oltre l'esercizio successivo » ;
+  • réserves → A.IV/VI riserva legale e altre riserve ; subsides en capital → E ratei e risconti (risconti
+    passivi) ;
+  • dettes salariales et sociales → D.13 debiti verso istituti di previdenza (les salaires dus relèvent de D.14) ;
+  • approvisionnements, variation des stocks de marchandises comprise → B.6 (la voce B.11 n'est pas isolée) ;
+  • services → B.7, sauf leasing et locations (comptes 6124) → B.8 godimento di beni di terzi ;
+  • amortissements et réductions de valeur → B.10 ; provisions pour risques → B.12 ;
+  • produits et charges non récurrents → A.5 altri ricavi e proventi / B.14 oneri diversi di gestione ;
+  • oneri sociali : comptes PCMN 621, 622 et 624, le reste des rémunérations en B.9.a salari e stipendi.
+
+Imposte (stima, società di capitali, période de 12 mois, sans variazioni in aumento / in diminuzione) :
+  • IRES 24 % (art. 77 TUIR ; IRES premiale à 20 % non appliquée) ;
+  • IRAP 3,9 % (art. 16 D.Lgs. 446/1997, aliquota ordinaria ; les régions peuvent la majorer jusqu'à 0,92 point)
+    sur
+    le valore della produzione netta = A − B + B.9 + B.10.c-d + B.12 + B.13, moins la déduction intégrale du
+      coût du
+    personnel à durée indéterminée (art. 11 c. 4-octies) — hypothèse : tout le personnel est à durée
+      indéterminée.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Regime forfettario (legge 190/2014) ou contabilità semplificata (art. 66 TUIR) selon l'option choisie
+
+
+Italie — ditta individuale / libero professionista : regime forfettario (legge 190/2014, art. 1 commi 54-89) ou
+contabilità semplificata (art. 66 TUIR, art. 18 DPR 600/1973) avec IRPEF au barème progressif.
+
+Sources (consultées en décembre 2026) :
+  • seuil de 85 000 € de recettes, imposta sostitutiva 15 % (5 % les cinq premières années), coefficients de
+    rentabilité par code ATECO (40 % commerce et restauration, 54 % commerce ambulant d'autres produits, 62 %
+    intermédiaires du commerce, 67 % autres activités, 78 % professions, 86 % construction) — legge 190/2014,
+    allegato 4 ;
+  • INPS 2026 artisans et commerçants : revenu minimal 18 808 €, 24 % / 24,48 % (+ 1 point au-delà de 56 224 €),
+    contribution maternité 0,62 € par mois, réduction de 35 % pour les forfettari — circulaire INPS du
+    9 février 2026, fiscal-focus.it, pmi.it ;
+  • Gestione separata 2026 (professionnels sans caisse) : 26,07 % — INPS circolare 8/2026, pmi.it ;
+  • IRPEF 2026 (art. 11 TUIR modifié par la legge 199/2025, art. 1 comma 3) : 23 % jusqu'à 28 000 €, 33 % jusqu'à
+    50 000 €, 43 % au-delà ; détraction pour revenus d'activité indépendante (art. 13 comma 5 TUIR) : 1 265 €
+      jusqu'à
+    5 500 €, puis 500 € + 765 € × (28 000 − R) / 22 500 jusqu'à 28 000 €, 500 € × (50 000 − R) / 22 000 jusqu'à
+    50 000 € ; addizionale regionale (1,23 % minimum, majorable par la région) et comunale (jusqu'à 0,8 %) ;
+  • contabilità semplificata : recettes jusqu'à 500 000 € (services) ou 800 000 € (autres activités), art. 18
+    DPR 600/1973 ; les persone fisiche ne sont plus soumises à l'IRAP depuis 2022 (legge 234/2021).
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Seuil de recettes du forfettario : 85 000
+  - Imposta sostitutiva : 15 %
+  - Imposta sostitutiva – cinq premières années : 5 %
+  - INPS – revenu minimal : 18 808
+  - INPS – taux artisans : 24 %
+  - INPS – taux commerçants : 24,48 %
+  - INPS – seuil du point supplémentaire : 56 224
+  - INPS – point supplémentaire : 1 %
+  - INPS – contribution maternité annuelle : 7,44
+  - Réduction des cotisations des forfettari : 35 %
+  - Gestione separata : 26,07 %
+  - IRPEF – fin de la 1re tranche : 28 000
+  - IRPEF – fin de la 2e tranche : 50 000
+  - IRPEF – taux de la 1re tranche : 23 %
+  - IRPEF – taux de la 2e tranche : 33 %
+  - IRPEF – taux de la 3e tranche : 43 %
+  - Addizionale regionale IRPEF : 1,23 %
+  - Addizionale comunale IRPEF : 0,8 %
+  - Contabilità semplificata – plafond (services) : 500 000
+  - Contabilità semplificata – plafond (autres activités) : 800 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Régime fiscal (défaut : Regime forfettario (imposta sostitutiva)) ; choix : Regime forfettario (imposta
+    sostitutiva), Contabilità semplificata (IRPEF au barème)
+  - Caisse de retraite (INPS) (défaut : Commerçants) ; choix : Artisans, Commerçants, Gestione separata
+    (professionnels sans caisse)
+  - Coefficient de rentabilité (code ATECO, forfettario) (défaut : 67 % – autres activités économiques) ; choix :
+    40 % – industries alimentaires, commerce (y compris ambulant alimentaire), hébergement et restauration, 54 % –
+    commerce ambulant d'autres produits, 62 % – intermédiaires du commerce, 67 % – autres activités économiques,
+    78 % – activités professionnelles, scientifiques, techniques, santé, enseignement, 86 % – construction et
+    immobilier
+  - Cinq premières années d'activité (taux de 5 %, forfettario) (défaut : False)
+  - Réduction de 35 % des cotisations demandée (forfettario) (défaut : False)
+  - Activité de services (plafond de la contabilità semplificata : 500 000 €) (défaut : True)
+  - Autres revenus imposables à l'IRPEF (salaires…, contabilità semplificata) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Forfettario : pas de tenue de livres comptables obligatoire, numérotation et conservation des factures émises et
+  reçues (facturation électronique obligatoire), Modello Redditi PF quadro LM. Contabilità semplificata : registres
+  IVA des achats et des ventes tenant lieu de livres (art. 18 DPR 600/1973), registre des biens amortissables,
+  Modello Redditi PF quadro RG (entreprise) ou RE (profession). Pièces à conserver dix ans.
+
+Sources
+-------
+
+  - Legge 190/2014 – regime forfettario : https://www.normattiva.it/uri-
+    res/N2Ls?urn:nir:stato:legge:2014-12-23;190
+  - Fiscal Focus – Contributi INPS artigiani e commercianti 2026 : https://www.fiscal-
+    focus.it/news-24/ore-15-18-contributi-inps-artigiani-e-commercianti-2026-aliquote-agevolazioni-e-
+    scadenze,3,181571
+  - PMI.it – Regime forfettario 2026 : https://www.pmi.it/professioni/regole-e-compensi/350336/regime-forfettario-
+    cosa-cambia.html
+  - Legge 199/2025 (bilancio 2026) – aliquote IRPEF : https://www.ecnews.it/lavoro/news-del-giorno/legge-
+    bilancio-2026-revisione-aliquote-irpef/
+  - TUIR (DPR 917/1986) – art. 11 et 13 : https://www.normattiva.it/uri-
+    res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Addizionale regionale IRPEF : 1,23 % minimum, majorable par la région ; addizionale comunale jusqu'à 0,8 %.
+- IRAP : 3,9 % ordinaire, les régions peuvent la majorer jusqu'à 0,92 point.

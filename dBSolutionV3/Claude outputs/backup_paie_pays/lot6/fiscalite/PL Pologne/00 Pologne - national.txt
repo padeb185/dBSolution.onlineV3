@@ -1,0 +1,92 @@
+PENSE-BETE FISCAL — POLOGNE (PL)
+Généré le 02/01/2027 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : VAT
+Plan comptable : Zakładowy plan kont polonais (modèle sp. z o.o., 3 chiffres)
+Comptes annuels : Bilans et rachunek zysków i strat porównawczy (ustawa o rachunkowości), CIT estimé
+Paie nationale dans l'application : non
+
+Bilans et rachunek zysków i strat par nature (annexe 1 de l'ustawa o rachunkowości). CIT 19 %, 9 % pour un mały
+  podatnik : 2 millions d'euros de ventes, soit 8 754 000 zł pour 2027 (felixres.pl, we-tax.pl).
+Impôt estimé sur le résultat comptable avant impôts, sans corrections fiscales ni report de pertes
+  (compta/bilan_ue.py).
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Jednoosobowa działalność gospodarcza (JDG)
+
+
+Pologne — jednoosobowa działalność gospodarcza (JDG) : skala podatkowa, podatek liniowy ou ryczałt.
+
+Sources (consultées le 2 janvier 2027) :
+  • ZUS 2027 par mois : complet 1 904,66 zł sans chorobowe, 2 052,15 zł avec ; préférentiel 433,47 zł ou 469,85 zł
+    — fakturownia.pl,
+    norman.finance, ekif.pl ;
+  • składka zdrowotna : 9 % du revenu (échelle) ou 4,9 % (liniowy), minimum 445,50 zł par mois à partir de février
+    (432,54 zł en
+    janvier) ; déduction plafonnée à 15 100 zł (liniowy) — houseoftax.pl, mpfpartners.pl ; ryczałt : montants
+      fixes de 2026, ceux de
+    2027 ne sont publiés qu'en janvier 2027 — biurorachunkowe-rendor.pl, moitié déductible — tritaxoffice.pl ;
+  • PIT : 12 % jusqu'à 120 000 zł, 32 % au-delà, réduction de 3 600 zł ; liniowy 19 % ; danina solidarnościowa 4 %
+    au-delà de
+    1 000 000 zł — bankbiznes.pl, taxeon.pl ; exemples — madrydochod.pl.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2027
+  - ZUS complet sans chorobowe (par mois) : 1 904,66
+  - ZUS complet avec chorobowe (par mois) : 2 052,15
+  - ZUS préférentiel sans chorobowe (par mois) : 433,47
+  - ZUS préférentiel avec chorobowe (par mois) : 469,85
+  - Składka zdrowotna – échelle : 9 %
+  - Składka zdrowotna – liniowy : 4,9 %
+  - Składka zdrowotna – minimum mensuel : 445,50
+  - Składka zdrowotna – déduction maximale (liniowy) : 15 100
+  - Ryczałt – składka jusqu'à 60 000 zł (par mois) : 498,35
+  - Ryczałt – składka jusqu'à 300 000 zł (par mois) : 830,58
+  - Ryczałt – składka au-delà de 300 000 zł (par mois) : 1 495,04
+  - PIT – seuil de la tranche à 32 % : 120 000
+  - PIT – réduction (kwota zmniejszająca podatek) : 3 600
+  - Podatek liniowy : 19 %
+  - Danina solidarnościowa (au-delà de 1 000 000 zł) : 4 %
+  - Limite de recettes du ryczałt : 8 754 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Forme d'imposition (défaut : Skala podatkowa (12 % et 32 %)) ; choix : Skala podatkowa (12 % et 32 %), Podatek
+    liniowy (19 %), Ryczałt (sur les recettes)
+  - Taux du ryczałt (%) (défaut : 8,5 %) ; choix : 2 %, 3 %, 5,5 %, 8,5 %, 10 %, 12 %, 12,5 %, 14 %, 15 %, 17 %
+  - Cotisations sociales (défaut : ZUS complet) ; choix : ZUS complet, ZUS préférentiel (24 mois), Ulga na start
+    (6 premiers mois) : aucune
+  - Assurance maladie volontaire (chorobowe) (défaut : False)
+
+Livres et obligations
+---------------------
+
+Podatkowa księga przychodów i rozchodów (KPiR), ou ewidencja przychodów au ryczałt ; registres de VAT (JPK_V7).
+  Pièces à conserver cinq ans.
+
+Sources
+-------
+
+  - Fakturownia – Składki ZUS 2027 : https://fakturownia.pl/aktualnosci/wysokosc-skladek-zus-2027-znamy-oficjalne-
+    kwoty-dla-firm
+  - House of Tax – Składka zdrowotna 2027 : https://www.houseoftax.pl/skladka-zdrowotna-2027/
+  - Mądry Dochód – Ryczałt, skala czy liniowy 2027 : https://madrydochod.pl/ryczalt-czy-skala-czy-liniowy-2027/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Aucune règle régionale codée.

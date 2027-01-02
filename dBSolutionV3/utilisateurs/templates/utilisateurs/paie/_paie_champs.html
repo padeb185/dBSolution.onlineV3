@@ -22,7 +22,7 @@
 
     {% if forloop.last %}
         <p class="text-sm text-gray-500 mb-4">
-            {% trans "Calcul automatique selon les barèmes belges 2026 (estimation, à vérifier avec votre secrétariat social)." %}
+            {% if form.est_paie_ue %}{% trans "Calcul automatique selon les barèmes du pays de la société (estimation, à faire valider)." %}{% else %}{% trans "Calcul automatique selon les barèmes belges 2026 (estimation, à vérifier avec votre secrétariat social)." %}{% endif %}
         </p>
         {% with paie_aides=form.instance %}{% with alertes=paie_aides.aides_emploi_alertes %}
         {% if alertes or paie_aides.reduction_groupe_cible_libelle %}
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Pays de la paie (nationalité de la société) : BE, DE, FR, GB, US…
     const paysPaie = "{{ form.pays|default:'BE'|escapejs }}";
     // France, Royaume-Uni, États-Unis : le dirigeant est salarié (cotisations et congés comme les autres)
-    const dirigeantSalarie = ["FR", "GB", "US"].includes(paysPaie);
+    const dirigeantSalarie = ["FR", "GB", "US"].includes(paysPaie) || {{ form.est_paie_ue|yesno:"true,false" }};
 
     const afficher = (noms, visible) => noms.forEach(nom => {
         const bloc = document.getElementById("bloc_" + nom);

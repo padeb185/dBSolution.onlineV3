@@ -8,13 +8,17 @@ Registre des paies nationales : le pays de la paie est le pays (nationalité) de
     echeances_paie("US", 2026, 3) -> [{"cle": "impot", "echeance": date(2026, 4, 15), ...}, ...]
 
 Belgique : moteur historique (paie_belgique, calcul dans PaieUtilisateur.calculer).
+Autres pays européens : un module par pays dans utilisateurs/paie_ue/ (socle commun paie_ue/base.py).
 Pays sans moteur national : paie belge (avertissement dans l'interface).
 """
 import calendar
+import re
 from datetime import date, timedelta
 from importlib import import_module
 
 from django.utils.translation import gettext_lazy as _
+
+from . import paie_ue
 
 MOTEURS = {
     "DE": "utilisateurs.paie_allemagne",
@@ -23,7 +27,9 @@ MOTEURS = {
     "US": "utilisateurs.paie_etats_unis",
 }
 
-DEVISES = {"GB": ("GBP", "£"), "US": ("USD", "$"), "CH": ("CHF", "CHF")}
+DEVISES = {"GB": ("GBP", "£"), "US": ("USD", "$"), "CH": ("CHF", "CHF"),
+           "DK": ("DKK", "kr."), "SE": ("SEK", "kr"), "PL": ("PLN", "zł"), "CZ": ("CZK", "Kč"), "HU": ("HUF", "Ft"),
+           "RO": ("RON", "lei")}
 
 
 def devise(pays):
@@ -33,12 +39,20 @@ def devise(pays):
 
 def moteur(pays):
     """Module de calcul national, ou None (Belgique et pays sans moteur : paie belge)."""
-    chemin = MOTEURS.get((pays or "").upper())
+    code = (pays or "").upper()
+    if paie_ue.existe(code):
+        return paie_ue.moteur(code)
+    chemin = MOTEURS.get(code)
     return import_module(chemin) if chemin else None
 
 
 def a_moteur_national(pays):
-    return (pays or "").upper() in MOTEURS
+    return (pays or "").upper() in MOTEURS or paie_ue.existe(pays)
+
+
+def est_paie_ue(pays):
+    """Pays calculé par le socle commun européen (utilisateurs/paie_ue)."""
+    return paie_ue.existe(pays)
 
 
 # ------------------------------------------------------------------
@@ -98,6 +112,21 @@ def _echeance(regle, annee, mois):
         return _antepenultieme_jour_ouvre(annee, mois)
     if regle == "trimestre":
         return _fin_mois_apres_trimestre(annee, mois)
+    if regle == "fin_mois_suivant":
+        return _jour(a, m, 31)
+    if regle == "fin_2e_mois_suivant":
+        return _jour(*_mois_suivant(a, m), 31)
+    if regle == "trimestre_j20":
+        fin = _fin_mois_apres_trimestre(annee, mois)
+        return _jour(fin.year, fin.month, 20)
+    if regle == "trimestre_plus_3_mois":      # Danemark : T1 → 1er juillet, T2 → 1er octobre…
+        m = ((mois - 1) // 3 + 1) * 3 + 4
+        return date(annee + (m > 12), m - 12 if m > 12 else m, 1)
+    if regle == "fin_mois":
+        return _jour(annee, mois, 31)
+    jour = re.fullmatch(r"j(\d+)_mois(_suivant)?", regle)
+    if jour:
+        return _jour(a, m, int(jour[1])) if jour[2] else _jour(annee, mois, int(jour[1]))
     return _jour(a, m, 15)
 
 
@@ -171,7 +200,8 @@ REGLES = {
 
 def regles_paie(pays):
     code = (pays or "").upper()
-    regles = dict(REGLES.get(code, REGLES["BE"]))
+    nationales = paie_ue.module(code).REGLES if paie_ue.existe(code) else REGLES.get(code, REGLES["BE"])
+    regles = dict(nationales)
     regles["code"] = code
     regles["devise"], regles["devise_symbole"] = devise(code)
     regles["moteur_national"] = a_moteur_national(code) or code == "BE"

@@ -119637,3 +119637,11 @@ msgstr "κατάλογος"
 
 #~ msgid "sur"
 #~ msgstr "από"
+
+#: utilisateurs/templates/utilisateurs/paie/_message_validation.html
+msgid "Ces calculs restent des estimations. Avant la première paie réelle dans un pays, faites valider une fiche par un comptable local."
+msgstr "Οι υπολογισμοί αυτοί παραμένουν εκτιμήσεις. Πριν από την πρώτη πραγματική μισθοδοσία σε μια χώρα, ζητήστε από τοπικό λογιστή να ελέγξει μια απόδειξη μισθοδοσίας."
+
+#: utilisateurs/templates/utilisateurs/paie/paie_detail.html
+msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
+msgstr "Τα ποσά είναι εκτιμήσεις βάσει των βελγικών κλιμάκων 2027."

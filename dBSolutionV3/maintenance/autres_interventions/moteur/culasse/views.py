@@ -17,7 +17,8 @@ from utilisateurs.models import UserLog
 from voiture.voiture_exemplaire.models import VoitureExemplaire
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _, gettext_noop
-from maintenance.autres_interventions.moteur.culasse.models import Culasse
+from maintenance.autres_interventions.moteur.culasse.models import Culasse, PIECES_DEPHASAGE
+from maintenance.autres_interventions.moteur.culasse import dephasage
 from maintenance.autres_interventions.moteur.culasse.forms import CulasseForm
 from weasyprint import HTML
 from utils.securite import atelier_requis, q_intervention_tenant
@@ -69,6 +70,48 @@ class CulasseListView(ListView):
 
 
 
+
+
+CHAMPS_DIAGNOSTIC_DEPHASAGE = [
+    "diag_codes_defaut", "diag_huile", "diag_resistance_electrovanne", "diag_grille", "diag_test_actif", "diag_calage",
+    "diag_angle_admission_consigne", "diag_angle_admission_mesure",
+    "diag_angle_echappement_consigne", "diag_angle_echappement_mesure", "diag_pression_huile",
+]
+
+
+def _section_dephasage(form):
+    """Section « déphasage d'arbre à cames » du formulaire (rendue par _dephasage_section.html)."""
+    pieces = []
+    for prefixe, label in PIECES_DEPHASAGE:
+        champs = [form[f"{prefixe}{suffixe}"] for suffixe in ("", "_fabricant", "_quantite", "_prix")]
+        pieces.append({"label": label, "etat": champs[0], "details": champs[1:],
+                       "ouvert": champs[0].value() not in (None, "", "NON_PRESENT") or any(c.errors for c in champs)})
+    return {
+        "title": _("Déphasage d'arbre à cames et levée variable"),
+        "icon": "icons/em_vvt.png",
+        "template": "culasse/_dephasage_section.html",
+        "systeme": form["dephasage_systeme"],
+        "symptomes": form["diag_symptomes"],
+        "diagnostic": [form[n] for n in CHAMPS_DIAGNOSTIC_DEPHASAGE],
+        "pieces": pieces,
+    }
+
+
+@never_cache
+@login_required
+def guide_dephasage_view(request):
+    """Guide d'atelier : systèmes par marque, diagnostic, remplacement et joints."""
+    marque = (request.GET.get("marque") or "").strip()[:50]
+    connus = dephasage.systemes_de_la_marque(marque)
+    return render(request, "culasse/guide_dephasage.html", {
+        "marque": marque if connus else "",
+        "marque_inconnue": marque if marque and not connus else "",
+        "groupes": dephasage.groupes_affichage(marque),
+        "codes": dephasage.CODES_OBD,
+        "etapes_diagnostic": dephasage.ETAPES_DIAGNOSTIC,
+        "etapes_remplacement": dephasage.ETAPES_REMPLACEMENT,
+        "joints": dephasage.JOINTS,
+    })
 
 
 @never_cache
@@ -513,6 +556,7 @@ def culasse_form_view(request, exemplaire_id):
             "icon": "icons/cu_arbre_cames_admission.png",
             "fields": [form[f.name] for f in form if f.name == "arbre_cames_admission" or f.name.startswith("arbre_cames_admission_")],
         },
+        _section_dephasage(form),
         {
             "title": _("Planage de la culasse"),
             "icon": "icons/cu_planage.png",
@@ -877,6 +921,7 @@ def modifier_culasse_view(request, culasse_id):
             "icon": "icons/cu_arbre_cames_admission.png",
             "fields": [form[f.name] for f in form if f.name == "arbre_cames_admission" or f.name.startswith("arbre_cames_admission_")],
         },
+        _section_dephasage(form),
         {
             "title": _("Planage de la culasse"),
             "icon": "icons/cu_planage.png",

@@ -1,0 +1,63 @@
+{% include "voiture_vente/_styles.html" %}
+{# Fiche d'un véhicule : compléments au kit « vv- » (voiture_vente/_styles.html). CSS en ligne, indépendant de Tailwind compilé. #}
+<style>
+    .fv-page { max-width: 80rem; margin: 0 auto; padding: 24px 12px; }
+    .fv-entete { position: relative; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 20px; margin: 8px 0 18px; }
+    .fv-entete-haut { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+    .fv-logo { width: 84px; height: 84px; object-fit: contain; flex: 0 0 auto; }
+    .fv-nom { flex: 1 1 260px; min-width: 0; }
+    .fv-nom h1 { font-size: 1.6rem; line-height: 1.2; font-weight: 700; color: #111827; margin: 0; overflow-wrap: anywhere; }
+    .fv-nom p { color: #4b5563; margin: 4px 0 8px; }
+    .fv-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fv-badge-usage { background: #DBDFFD; color: #1e3a8a; }
+    .fv-badge-vendu { background: #fee2e2; color: #991b1b; }
+    .fv-badge-occasion { background: #b45309; color: #fff; }
+    .fv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+    .fv-actions .fv-fin { margin-left: auto; }
+    .fv-kpi { margin-bottom: 18px; }
+    .fv-kpi div { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .fv-kpi dd { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+    .fv-alertes { background: #fff; border: 1px solid #fcd34d; border-radius: 10px; padding: 10px 16px; margin-bottom: 18px; }
+    .fv-colonnes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 18px; align-items: start; }
+    @media (min-width: 1024px) { .fv-colonnes { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+    .fv-titre { justify-content: space-between; flex-wrap: wrap; }
+    .fv-titre > span { display: inline-flex; align-items: center; gap: 10px; }
+    .fv-titre img { width: 34px; height: 34px; object-fit: contain; }
+    .fv-lier { font-size: .85rem; font-weight: 600; color: #1d4ed8; }
+    .fv-lier:hover { text-decoration: underline; }
+    .fv-liens { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+    .fv-liste { margin: 0; font-size: .92rem; }
+    .fv-liste > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+    .fv-liste > div:last-child { border-bottom: 0; }
+    .fv-liste dt { color: #6b7280; }
+    .fv-liste dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: break-word; flex: 0 0 auto; max-width: 68%; }
+    .fv-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
+    .fv-teinte { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid #9ca3af; vertical-align: -4px; margin-right: 4px; }
+    .fv-jauge { height: 10px; border-radius: 9999px; background: #e5e7eb; overflow: hidden; margin: 2px 0 6px; }
+    .fv-jauge span { display: block; height: 100%; border-radius: 9999px; background: #16a34a; }
+    .fv-jauge span.attention { background: #d97706; } .fv-jauge span.depasse { background: #dc2626; }
+    .fv-jauge-legende { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; color: #6b7280; margin-bottom: 10px; }
+    .fv-composants { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .fv-composants > li { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; }
+    .fv-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+    .fv-ligne .fv-desc { flex: 1 1 260px; min-width: 0; }
+    .fv-nomc { font-weight: 700; color: #111827; }
+    .fv-note { color: #6b7280; font-size: .85rem; }
+    .fv-ok { color: #166534; } .fv-min { color: #991b1b; }
+    .fv-vide { color: #6b7280; }
+    .fv-sous-titre { display: flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 700; color: #374151; margin: 16px 0 8px; }
+    .fv-sous-titre:first-of-type { margin-top: 0; }
+    .fv-sous-titre img { width: 28px; height: 28px; object-fit: contain; }
+    .fv-train { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-radius: 8px; padding: 8px 12px; margin-top: 8px; background: #f9fafb; border: 1px solid #e5e7eb; font-size: .9rem; }
+    .fv-train.monte { background: #f0fdf4; border-color: #bbf7d0; }
+    .fv-train > span:first-child { flex: 1 1 0; min-width: 0; }
+    .fv-train strong, .fv-train > :last-child { white-space: nowrap; }
+    @media (max-width: 639px) {
+        .fv-page { padding: 12px 4px; } .fv-entete, .fv-page .vv-carte { padding: 14px; }
+        .fv-logo { width: 60px; height: 60px; } .fv-nom { flex-basis: 150px; } .fv-nom h1 { font-size: 1.3rem; }
+        .fv-kpi dd { font-size: 1.05rem; } .fv-mono { font-size: .82rem; letter-spacing: 0; }
+        .fv-actions .fv-fin { margin-left: 0; }
+    }
+    .fv-defile { overflow-x: auto; }
+    .fv-page a:focus-visible, .fv-page summary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; border-radius: 4px; }
+</style>

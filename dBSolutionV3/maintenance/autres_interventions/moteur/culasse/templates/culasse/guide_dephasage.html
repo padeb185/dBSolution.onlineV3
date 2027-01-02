@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "Guide du déphasage d'arbre à cames" %}{% endblock %}
+{% block content %}
+<div class="p-6 max-w-7xl mx-auto">
+    <h1 class="text-2xl font-bold mb-2 flex items-center gap-4">
+        <img src="{% static 'icons/em_vvt.png' %}" alt="" class="w-16 h-16">
+        <span>{% trans "Déphasage d'arbre à cames et levée variable" %}</span>
+    </h1>
+    <p class="text-gray-600 mb-4">{% trans "Systèmes par marque, diagnostic, remplacement et joints." %}</p>
+    <p class="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        {% trans "Repères généraux. Les couples de serrage, les valeurs électriques, les pressions et les outils de calage se prennent dans la documentation du constructeur." %}
+    </p>
+
+    <h2 class="text-xl font-semibold mb-2">{% if marque %}{% trans "Systèmes de la marque" %} {{ marque }}{% else %}{% trans "Systèmes par marque" %}{% endif %}</h2>
+    {% if marque %}<p class="mb-4"><a href="{% url 'culasse:guide_dephasage' %}" class="text-blue-700 hover:underline">{% trans "Voir toutes les marques" %}</a></p>{% endif %}
+    {% if marque_inconnue %}<p class="mb-4 text-gray-600">{% blocktrans with m=marque_inconnue %}Aucun système enregistré pour {{ m }} : voici toutes les marques.{% endblocktrans %}</p>{% endif %}
+
+    {% for groupe, systemes in groupes %}
+    <section class="bg-white shadow-md rounded-lg p-6 mb-4">
+        <h3 class="text-lg font-semibold mb-3">{{ groupe }}</h3>
+        {% for s in systemes %}
+        <div class="{% if not forloop.first %}border-t border-gray-200 pt-4 mt-4{% endif %}">
+            <p class="font-bold">{{ s.nom }}</p>
+            <p class="text-sm text-gray-500 mb-2">{{ s.type_label }} · {{ s.arbres_label }}{% if s.moteurs %} · {% trans "Exemples" %} : {{ s.moteurs }}{% endif %}</p>
+            <p class="mb-1">{{ s.principe }}</p>
+            <p class="mb-1"><strong>{% trans "Points à contrôler" %} :</strong> {{ s.points }}</p>
+            {% if s.joints %}<p><strong>{% trans "Joints" %} :</strong> {{ s.joints }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endfor %}
+
+    <section class="bg-white shadow-md rounded-lg p-6 mb-4">
+        <h2 class="text-xl font-semibold mb-3">{% trans "Diagnostic, dans l'ordre" %}</h2>
+        <ol class="list-decimal pl-6 space-y-2">{% for e in etapes_diagnostic %}<li>{{ e }}</li>{% endfor %}</ol>
+    </section>
+
+    <section class="bg-white shadow-md rounded-lg p-6 mb-4">
+        <h2 class="text-xl font-semibold mb-3">{% trans "Codes défaut fréquents" %}</h2>
+        <div class="overflow-x-auto">
+        <table class="min-w-full table-auto border-collapse border border-gray-200">
+            <thead><tr class="bg-gray-100"><th class="border px-3 py-2 text-left">{% trans "Code" %}</th><th class="border px-3 py-2 text-left">{% trans "Signification" %}</th></tr></thead>
+            <tbody>{% for code, texte in codes %}<tr><td class="border px-3 py-2 font-mono">{{ code }}</td><td class="border px-3 py-2">{{ texte }}</td></tr>{% endfor %}</tbody>
+        </table>
+        </div>
+    </section>
+
+    <section class="bg-white shadow-md rounded-lg p-6 mb-4">
+        <h2 class="text-xl font-semibold mb-3">{% trans "Remplacement d'un déphaseur" %}</h2>
+        <ol class="list-decimal pl-6 space-y-2">{% for e in etapes_remplacement %}<li>{{ e }}</li>{% endfor %}</ol>
+    </section>
+
+    <section class="bg-white shadow-md rounded-lg p-6 mb-4">
+        <h2 class="text-xl font-semibold mb-3">{% trans "Joints à prévoir" %}</h2>
+        <ul class="space-y-2">{% for nom, texte in joints %}<li><strong>{{ nom }} :</strong> {{ texte }}</li>{% endfor %}</ul>
+    </section>
+</div>
+{% endblock %}

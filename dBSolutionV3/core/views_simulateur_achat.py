@@ -20,6 +20,7 @@ def simulateur_achat(request):
         messages.error(request, _("Accès refusé"))
         return redirect("utilisateurs:dashboard")
     from core.pays import pays_societe
+    from particulier.taxes_pays import REGION_DEFAUT
     from voiture.voiture_marque.models import VoitureMarque
     from .forms_simulateur_achat import AUTRE_PAYS, SimulateurAchatForm, choix_pays
     from .simulateur_achat import simuler_achat
@@ -32,7 +33,7 @@ def simulateur_achat(request):
         pays = (pays_societe(getattr(request.user, "societe", None)) or "").upper()
         pays = pays if pays in dict(choix_pays()) else AUTRE_PAYS
         form = SimulateurAchatForm(marques=marques, initial={
-            "pays": pays, "region": {"BE": "wallonie", "FR": "IDF"}.get(pays, "")})
+            "pays": pays, "region": REGION_DEFAUT.get(pays, "")})
     sim = simuler_achat(form.cleaned_data) if calculer and form.is_valid() else None
     vehicule = ""
     if sim:
@@ -64,14 +65,42 @@ def _libelle_vehicule(d):
     return " ".join(str(p).strip() for p in parties if p and str(p).strip())
 
 
-CARBURANTS = {"ESS": "essence", "DSL": "diesel", "ELEC": "electrique", "LPG": "gpl"}
+def _donnees_moteur(modele, moteurs):
+    """
+    Énergie, puissance, cylindrée… d'une variante pour un moteur, ou pour un ensemble hybride décrit par un moteur
+    thermique et un moteur électrique (la puissance thermique seule est alors connue : taxes belges).
+    """
+    from particulier.referentiel import energie_variante
+    thermiques = [m for m in moteurs if m.carburant != "ELEC"]
+    principal = (thermiques or moteurs)[0]
+    energie = energie_variante(modele, moteurs)
+    electriques = [m.puissance_ch for m in moteurs if m.carburant == "ELEC" and m.puissance_ch]
+    ch = principal.puissance_ch if thermiques else (sum(electriques) or None)
+    kw = int(round(ch * 0.7355)) if ch else None
+    return {
+        "id": str(principal.pk), "energie": energie, "ch": ch, "kw": kw,
+        "kw_thermique": kw if thermiques and electriques else None,
+        "cylindree": int(round(principal.cylindree_l * 1000)) if principal.cylindree_l else None,
+        "courroie": {"COURROIE": True, "CHAINE": False, "AUCUNE": False}.get(principal.distribution),
+        "intervalle_entretien": principal.intervalle_km_entretien or None,
+        "libelle": " ".join(str(x) for x in (principal.code_moteur, f"{ch} ch" if ch else "") if x),
+    }
+
+
+def moteurs_variante(modele, moteurs):
+    """Choix de moteurs d'une variante : un par moteur, ou un seul pour un ensemble thermique + électrique."""
+    thermiques = [m for m in moteurs if m.carburant != "ELEC"]
+    electriques = [m for m in moteurs if m.carburant == "ELEC"]
+    if thermiques and electriques:
+        return [_donnees_moteur(modele, [t] + electriques) for t in thermiques]
+    return [_donnees_moteur(modele, [m]) for m in moteurs]
 
 
 @never_cache
 @login_required
 def simulateur_achat_modeles(request):
-    """Modèles, générations et variantes d'une marque (JSON) : poids et taux de CO2 de la variante (taxes),
-    moteur s'il est unique."""
+    """Modèles, générations et variantes d'une marque (JSON) : poids, places, CO2 et norme, moteurs (énergie,
+    chevaux, kW, cylindrée)."""
     from django.http import JsonResponse
     from voiture.voiture_modele.models import VoitureModele
     if not _autorise(request.user):
@@ -82,24 +111,15 @@ def simulateur_achat_modeles(request):
     res = []
     for m in VoitureModele.objects.filter(voiture_marque__nom_marque=marque).prefetch_related("moteurs"):
         moteurs = list(m.moteurs.all())
-        moteur = moteurs[0] if len(moteurs) == 1 else None
         ligne = {
             "id": str(m.pk), "modele": (m.nom_modele or "").strip(), "generation": (m.generation or "").strip(),
             "phase": (m.phase or "").strip(), "variante": (m.nom_variante or "").strip(),
             "annee_debut": m.annee_debut, "annee_fin": m.annee_fin, "poids": m.poids_kg,
+            "places": m.nbre_places,
             # Cycle américain (EPA) : pas comparable au WLTP, donc jamais proposé pour le calcul des taxes.
             "co2": None if m.co2_norme == "EPA" else m.co2_g_km,
-            "batterie": m.capacite_batterie, "nb_moteurs": len(moteurs),
+            "norme": m.co2_norme if m.co2_norme in ("WLTP", "NEDC") else "",
+            "batterie": m.capacite_batterie, "moteurs": moteurs_variante(m, moteurs),
         }
-        if moteur is not None:
-            ligne.update({
-                "energie": CARBURANTS.get(moteur.carburant),
-                "cylindree": int(round(moteur.cylindree_l * 1000)) if moteur.cylindree_l else None,
-                "kw": int(round(moteur.puissance_ch * 0.7355)) if moteur.puissance_ch else None,
-                "courroie": {"COURROIE": True, "CHAINE": False, "AUCUNE": False}.get(moteur.distribution),
-                "intervalle_entretien": moteur.intervalle_km_entretien or None,
-                "moteur": " ".join(str(x) for x in (moteur.code_moteur,
-                                                    f"{moteur.puissance_ch} ch" if moteur.puissance_ch else "") if x),
-            })
         res.append(ligne)
     return JsonResponse({"modeles": res})

@@ -1,0 +1,99 @@
+PENSE-BETE FISCAL — ROYAUME-UNI (GB)
+Généré le 14/12/2026 depuis les règles codées dans l'application (fiscalite/_generer.py).
+Estimations : à faire valider par le conseil du pays (comptable, fiscaliste). Les valeurs « à vérifier »
+des modules restent à vérifier.
+
+
+SOCIETE
+=======
+
+Taxe sur le chiffre d'affaires : VAT
+Plan comptable : Nominal codes UK (4 chiffres, numérotation Sage 50)
+Comptes annuels : Balance sheet et profit and loss account (Companies Act 2006, FRS 102), Corporation Tax estimée
+Paie nationale dans l'application : oui
+TVA, taux normal : 20 % (core/pays.py)
+
+Comptes annuels britanniques (Companies Act 2006, SI 2008/410 et 2008/409, Schedule 1 ; FRS 102)
+établis à partir des rubriques internes (compta.bilan.comptes_annuels) :
+
+    Balance sheet  : format 1 (présentation verticale, net current assets, net assets), postes A à K
+    Profit and loss account : format 2 (charges par nature), postes 1 à 8 puis intérêts, impôt et résultat
+
+    COMPLET : postes à lettres, chiffres romains et arabes
+    ABREGE  : bilan abrégé (para. 1A : lettres et chiffres romains), P&L des petites sociétés
+              (postes 1 à 5 regroupés en « Gross profit or loss »)
+
+Correspondances retenues (à valider par l'accountant) :
+  • frais d'établissement → B.I Intangible assets (FRS 102 les passe normalement en charges) ;
+  • créances à plus d'un an → C.II Debtors (montant à préciser en note : « due after more than one year ») ;
+  • subsides en capital → J Accruals and deferred income (FRS 102 : produits différés) ;
+  • dettes à plus d'un an → H ; toutes les dettes à un an au plus → E.
+Corporation Tax : estimation (small profits rate 19 %, main rate 25 %, marginal relief 3/200), une seule
+société, exercice de 12 mois, sans associated companies.
+
+
+INDEPENDANT (personne physique)
+===============================
+
+Régime : Sole trader – Self Assessment (cash basis)
+
+
+Royaume-Uni (Angleterre, pays de Galles, Irlande du Nord) — sole trader, Self Assessment.
+
+Sources (consultées en décembre 2026) :
+  • personal allowance 12 570 £ (réduite de 1 £ pour 2 £ au-delà de 100 000 £), basic rate 20 % jusqu'à 50 270 £,
+    higher rate 40 % jusqu'à 125 140 £, additional rate 45 % — gov.uk, LITRG, Hillier Hopkins rates card 2026/27
+      ;
+  • Class 4 NIC 2026/27 : 6 % de 12 570 £ à 50 270 £, 2 % au-delà ; Class 2 volontaire 3,65 £ par semaine —
+    LITRG, FreeAgent ;
+  • trading allowance 1 000 £ (ITTOIA 2005, partie 6A).
+L'année fiscale court du 6 avril au 5 avril : l'estimation applique les taux 2026/27 au bénéfice de l'exercice.
+
+
+Paramètres du barème (valeurs par défaut, modifiables par année dans « Barème »)
+--------------------------------------------------------------------------------
+
+Année 2026
+  - Personal allowance : 12 570
+  - Début de la réduction de la personal allowance : 100 000
+  - Basic rate band (revenu imposable) : 37 700
+  - Seuil de l'additional rate : 125 140
+  - Basic rate : 20 %
+  - Higher rate : 40 %
+  - Additional rate : 45 %
+  - Class 4 – lower profits limit : 12 570
+  - Class 4 – upper profits limit : 50 270
+  - Class 4 – taux principal : 6 %
+  - Class 4 – taux au-delà de l'upper limit : 2 %
+  - Class 2 volontaire (par semaine) : 3,65
+  - Trading allowance : 1 000
+
+Données à saisir par l'indépendant (options)
+--------------------------------------------
+
+  - Déduire la trading allowance (1 000 £) au lieu des frais réels (défaut : False)
+  - Payer la Class 2 volontaire (défaut : False)
+  - Autres revenus imposables (salaires…) (défaut : 0)
+
+Livres et obligations
+---------------------
+
+Registre des recettes et des dépenses (cash basis par défaut), pièces justificatives ; à partir de Making Tax
+  Digital for Income Tax, tenue numérique et envois trimestriels au-delà du seuil de revenus. Pièces à conserver au
+  moins cinq ans après la date limite de la déclaration.
+
+Sources
+-------
+
+  - LITRG – Tax and NIC rates and bands : https://www.litrg.org.uk/tax-guides/tax-basics/what-tax-rates-apply-me
+  - GOV.UK – Personal Allowance and basic rate limit 2026-2028 : https://www.gov.uk/government/publications/the-
+    personal-allowance-and-basic-rate-limit-for-income-tax-and-certain-national-insurance-contributions-nics-
+    thresholds-from-6-april-2026-to-5-apr
+  - FreeAgent – UK tax rates tracker : https://www.freeagent.com/rates/national-insurance/
+
+
+REGIONS / ETATS / COMMUNES
+==========================
+
+- Estimation indépendant pour l'Angleterre, le pays de Galles et l'Irlande du Nord ; les taux écossais de l'impôt
+  sur le revenu ne sont pas codés.

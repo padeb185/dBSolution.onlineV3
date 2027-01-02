@@ -17,6 +17,8 @@ converties dans le plan comptable national du pays de la société :
     LU → PCN (plan comptable normalisé, RGD du 12 septembre 2019 : 4011 Clients, 44111 Fournisseurs, 5131 Banques)
     ES → PGC (Plan General de Contabilidad, RD 1514/2007 et PGC PYMES, RD 1515/2007 : 430 Clientes, 400 Proveedores,
          572 Bancos – subcuentas de trésorerie 5720, 5721… / caja 5700, 5701…)
+    AT → Einheitskontenrahmen (EKR) ; PT → Código de Contas do SNC : voir plans_ue.py
+    DK → standardkontoplan ; SE → BAS 2026 ; FI → Liikekirjuri ; IE → nominal codes Sage 50 : voir plans_nord.py
 
     from compta.plans_comptables import convertir_ecritures, plan_du_pays
     E = convertir_ecritures(E, "DE")   # e["compte"] devient le compte SKR03, e["compte_pcmn"] garde l'origine
@@ -25,6 +27,10 @@ converties dans le plan comptable national du pays de la société :
   l'expert-comptable (FR, CH), le CPA (US), le commercialista (IT), le λογιστής (GR), le boekhouder (NL), l'expert-comptable (LU) ou l'asesor fiscal (ES).
 """
 from django.utils.translation import gettext_lazy as _
+
+from .plans_baltes import plan_sage
+from .plans_nord import IRLANDE, plan_irlandais
+from .plans_ue import INVERSE_UE, PLANS_UE, TRESORERIE_UE
 
 # PCMN (interne) → (SKR03, intitulé allemand)
 SKR03 = {
@@ -1171,6 +1177,17 @@ PGC_ES_INVERSE_PREFERE = {
 INVERSE_PREFERE = {"PGC_ES": PGC_ES_INVERSE_PREFERE, "SKR03": SKR03_INVERSE_PREFERE, "PCG": PCG_INVERSE_PREFERE, "USGAAP": USGAAP_INVERSE_PREFERE,
                    "UKGAAP": UKGAAP_INVERSE_PREFERE, "PCN": PCN_INVERSE_PREFERE}
 
+# Autres pays européens (plans_ue.py)
+PLANS.update(PLANS_UE)
+TRESORERIE.update(TRESORERIE_UE)
+INVERSE_PREFERE.update(INVERSE_UE)
+_comptes_ie, _defaut_ie = plan_irlandais(UKGAAP, UKGAAP_DEFAUT)
+PLANS["IE"] = {**IRLANDE, "comptes": _comptes_ie, "defaut": _defaut_ie}
+INVERSE_PREFERE["SAGE_IE"] = UKGAAP_INVERSE_PREFERE
+for _pays in ("CY", "MT"):
+    PLANS[_pays] = plan_sage(_pays, UKGAAP, UKGAAP_DEFAUT)
+    INVERSE_PREFERE[PLANS[_pays]["code"]] = UKGAAP_INVERSE_PREFERE
+
 
 def _tresorerie_national(compte_pcmn, pays):
     regles = TRESORERIE.get((pays or "").upper())
@@ -1283,6 +1300,6 @@ def comptes_proposes(comptes_pcmn, pays):
 
 def code_plan(pays):
     """'SKR03' (DE), 'PCG' (FR), 'UKGAAP' (GB), 'USGAAP' (US), 'PDC_IT' (IT), 'EGLS' (GR), 'KMU' (CH),
-    'GBS_NL' (NL), 'PCN' (LU), 'PGC_ES' (ES) ou 'PCMN'."""
+    'GBS_NL' (NL), 'PCN' (LU), 'PGC_ES' (ES), 'EKR_AT' (AT), 'SNC_PT' (PT), ceux de plans_nord.py ou 'PCMN'."""
     plan = plan_du_pays(pays)
     return plan["code"] if plan else "PCMN"

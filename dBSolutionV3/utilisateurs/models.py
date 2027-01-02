@@ -1138,6 +1138,9 @@ class PaieUtilisateur(models.Model):
     )
 
     # Retenues fiscales complémentaires : impôt de l'État (US), prêt étudiant (GB)
+    # Autres pays européens (utilisateurs/paie_ue) : données propres au pays, {nom de l'option: valeur}
+    parametres_pays = models.JSONField(blank=True, default=dict, verbose_name=_("Données de paie du pays"))
+
     montant_autres_impots = models.DecimalField(
         max_digits=10, decimal_places=2, blank=True, null=True,
         verbose_name=_("Autres retenues fiscales (impôt d'État, prêt étudiant)"),
@@ -1286,7 +1289,7 @@ class PaieUtilisateur(models.Model):
 
     @property
     def est_paie_nationale(self):
-        """Paie calculée par un moteur national autre que belge (DE, FR, GB, US)."""
+        """Paie calculée par un moteur national autre que belge (DE, FR, GB, US, pays de paie_ue)."""
         from .paie_pays import a_moteur_national
         return a_moteur_national(self.pays_paie)
 
@@ -1348,6 +1351,12 @@ class PaieUtilisateur(models.Model):
                 "retenue_supplementaire": self.us_retenue_supplementaire, "taux_401k": self.us_taux_401k,
                 "taux_abondement_401k": self.us_taux_abondement_401k, "taux_impot_etat": self.us_taux_impot_etat,
                 "taux_suta": self.us_taux_suta, "plafond_suta": self.us_plafond_suta,
+                "cumul_annee": self._cumul_annee(),
+            }
+        from .paie_pays import est_paie_ue
+        if est_paie_ue(pays):
+            return {
+                "parametres": self.parametres_pays or {}, "enfants": self.nombre_enfants_charge,
                 "cumul_annee": self._cumul_annee(),
             }
         return {}
@@ -1594,6 +1603,14 @@ class PaieUtilisateur(models.Model):
         )
         return autres + Decimal(self.conges_jours_pris or 0)
 
+    def _date_bareme(self):
+        """Premier jour du mois de la paie (les barèmes belges changent en cours d'année)."""
+        from datetime import date
+        try:
+            return date(int(self.annee), int(self.mois), 1)
+        except (TypeError, ValueError):
+            return date.today()
+
     def calculer(self):
         """Calcule la paie complète (brut → net, coût employeur)."""
         from datetime import date
@@ -1617,6 +1634,7 @@ class PaieUtilisateur(models.Model):
             classe=self.classe_cp200,
             experience=self.annees_experience,
             bareme_ii=self.anciennete_un_an,
+            annee=self._date_bareme(),
         )
 
         # Le taux horaire ne peut pas être inférieur au minimum de la CP
@@ -1695,6 +1713,9 @@ class PaieUtilisateur(models.Model):
         if pays == "US":
             from .paie_etats_unis import SALAIRE_MINIMUM_FEDERAL
             return SALAIRE_MINIMUM_FEDERAL
+        from .paie_pays import est_paie_ue, moteur
+        if est_paie_ue(pays):
+            return moteur(pays).MINIMUM_HORAIRE
         return Decimal("0")
 
     @staticmethod
@@ -1768,6 +1789,7 @@ class PaieUtilisateur(models.Model):
                 "reduction_generale": r.get("reduction_generale"),
                 "coefficient_rgdu": r.get("coefficient_rgdu"),
                 "impots_total": r.get("impots_total"),
+                "brut": r.get("brut") if r.get("moteur_ue") else None,     # prime du mois comprise
             })
         self.double_pecule_brut = self.double_pecule_net = None
         self.double_pecule_onss = self.double_pecule_precompte = None
@@ -1928,7 +1950,7 @@ class PaieUtilisateur(models.Model):
             return {"libelle": libelle, "base": base, "taux": taux, "unite_taux": unite_taux,
                     "montant": montant, "signe": signe, "style": style, "unite": unite or devise}
 
-        if r.get("pays") in ("DE", "FR", "GB", "US"):
+        if r.get("moteur_ue") or r.get("pays") in ("DE", "FR", "GB", "US"):
             return {"lignes": self.moteur_paie.lignes_fiche(
                         r, ligne, self.salaire_brut_heure, self.nombre_heures_preste or None,
                         self.heures_supplementaires, int(self.majoration_heures_sup or 0), devise=devise),
@@ -2110,9 +2132,12 @@ class PaieUtilisateur(models.Model):
             par_organisme = detail.get("par_organisme")
             if not par_organisme and self.salaire_brut_mensuel:
                 par_organisme = self._json((self._resultat_calcul() or {}).get("par_organisme") or {})
+            brut = (self.salaire_brut_mensuel or z) + (self.montant_heures_sup or z)
+            if detail.get("brut"):
+                brut = Decimal(str(detail["brut"]))
             return self.moteur_paie.ecritures_paie(
                 self.statut_travailleur,
-                (self.salaire_brut_mensuel or z) + (self.montant_heures_sup or z),
+                brut,
                 par_organisme=par_organisme or {},
                 impots=(self.montant_precompte or z) + (self.montant_autres_impots or z),
                 net_salaire=self.net_salaire,

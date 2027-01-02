@@ -10,7 +10,7 @@ SOCIETE
 Taxe sur le chiffre d'affaires : Btw
 Plan comptable : Grootboekschema (4 chiffres, schéma décimal usuel)
 Comptes annuels : Jaarrekening (titel 9 boek 2 BW, W&V categoriaal), vennootschapsbelasting estimée, export XAF
-Paie nationale dans l'application : non
+Paie nationale dans l'application : oui
 TVA sur les courses VTC (transport de personnes) : 9 % (vtc/fiscalite.py)
 
 Jaarrekening néerlandaise (Burgerlijk Wetboek, boek 2, titel 9 ; Besluit modellen jaarrekening)

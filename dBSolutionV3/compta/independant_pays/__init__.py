@@ -6,7 +6,11 @@ La Belgique garde son module détaillé (compta.independant).
 """
 from importlib import import_module
 
-PAYS = {"FR": "fr", "DE": "de", "LU": "lu", "NL": "nl", "GB": "gb", "US": "us", "IT": "it", "CH": "ch", "GR": "gr", "ES": "es"}
+PAYS = {"FR": "fr", "DE": "de", "LU": "lu", "NL": "nl", "GB": "gb", "US": "us", "IT": "it", "CH": "ch", "GR": "gr", "ES": "es",
+        "AT": "at", "PT": "pt", "IE": "ie", "DK": "dk", "SE": "se", "FI": "fi",
+        "PL": "pl", "CZ": "cz", "SK": "sk", "HU": "hu",
+        "SI": "si", "HR": "hr", "RO": "ro", "BG": "bg",
+        "CY": "cy", "MT": "mt", "EE": "ee", "LV": "lv", "LT": "lt"}
 
 
 def module_pays(code):
