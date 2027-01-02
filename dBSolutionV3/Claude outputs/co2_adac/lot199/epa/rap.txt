@@ -1,0 +1,556 @@
+Ford USA|Mustang|S197|1|3.7 V6 309 240-250 6 2013-2014 Mustang; Mustang Convertible # Coupe or Conv.
+Ford USA|Mustang|S197|1|GT 5.0 V8 426 269-294 4 2013-2014 Mustang # Coupe or Conv.
+Ford USA|Mustang|S197|1|Boss 302 5.0 V8 450 269-294 4 2013-2014 Mustang # Coupe or Conv.
+Ford USA|Taurus|D3|2|3.5 V6 291 245-294 35 2013-2019 Taurus AWD; Taurus AWD FFV; Taurus FWD; Taurus FWD FFV # FFV/SIDI
+Ford USA|Taurus|D3|2|2.0 EcoBoost 243 216-240 5 2013-2017 Taurus FWD # SIDI
+Ford USA|Taurus|D3|2|SHO 3.5 EcoBoost 370 245-294 35 2013-2019 Taurus AWD; Taurus AWD FFV; Taurus FWD; Taurus FWD FFV # FFV/SIDI
+Ford USA|Fusion|CD4|1|2.5 177 211-226 8 2013-2020 Fusion FWD # 
+Ford USA|Fusion|CD4|1|1.5 EcoBoost 184 191-204 10 2014-2020 Fusion FWD # SIDI/SIDI; Stop-Start/SIDI; with Stop/Start Technology
+Ford USA|Fusion|CD4|1|2.0 EcoBoost 243 212-240 16 2013-2020 Fusion AWD; Fusion FWD # SIDI
+Ford USA|Fusion|CD4|1|Sport 2.7 EcoBoost 330 276-276 3 2017-2019 Fusion AWD # SIDI
+Ford USA|Fusion|CD4|1|Hybrid 2.0 191 130-134 8 2013-2020 Fusion Hybrid FWD # Hybrid
+Ford USA|Fusion|CD4|1|Energi 2.0 PHEV 191 62-80 8 2013-2020 Fusion Energi Plug-in Hybrid # PHEV
+Ford USA|Bronco Sport|CX430|1|1.5 EcoBoost 183 201-230 9 2021-2027 Bronco Sport 4WD; Bronco Sport Sasquatch 4WD # SIDI/SIDI & PFI
+Ford USA|Bronco Sport|CX430|1|2.0 EcoBoost 253 240-252 7 2021-2027 Bronco Sport 4WD # SIDI/SIDI & PFI
+Ford USA|Explorer|U502|1|3.5 V6 294 280-311 35 2013-2019 Explorer 2WD FFV; Explorer AWD; Explorer AWD FFV; Explorer FWD # FFV/SIDI
+Ford USA|Explorer|U502|1|2.0 EcoBoost 243 243-245 3 2013-2015 Explorer FWD # SIDI
+Ford USA|Explorer|U502|1|2.3 EcoBoost 284 254-267 8 2016-2019 Explorer AWD; Explorer FWD # SIDI
+Ford USA|Explorer|U502|1|Sport 3.5 EcoBoost 370 280-311 35 2013-2019 Explorer 2WD FFV; Explorer AWD; Explorer AWD FFV; Explorer FWD # FFV/SIDI
+Ford USA|Explorer|U625|1|2.3 EcoBoost 304 230-277 30 2020-2027 Explorer AWD; Explorer RWD; Explorer Timberline AWD; Explorer Tremor AWD # SIDI/SIDI & PFI/SIDI; Stop-Start
+Ford USA|Explorer|U625|1|ST 3.0 EcoBoost 406 261-291 29 2020-2027 Explorer AWD; Explorer RWD; Explorer Tremor AWD # SIDI/SIDI; without Stop-Start
+RIEN|Ford USA|Explorer|U625|1|Plug-in Hybrid 3.0 457
+Ford USA|Expedition|U324|1|5.4 V8 314 344-377 4 2013-2014 Expedition 2WD FFV; Expedition 4WD FFV # FFV
+Ford USA|Expedition|U324|1|3.5 EcoBoost 370 305-337 12 2015-2017 Expedition 2WD; Expedition 4WD; Expedition EL 2WD; Expedition EL 4WD # SIDI
+Ford USA|Expedition|U553|1|3.5 EcoBoost 380 274-325 37 2018-2027 Expedition 2WD; Expedition 4WD; Expedition MAX 2WD; Expedition MAX 4WD; Expedition Timberline AWD # SIDI/SIDI & PFI/SIDI; Stop-Start
+Ford USA|Expedition|U553|1|Platinum 3.5 EcoBoost 406 274-325 37 2018-2027 Expedition 2WD; Expedition 4WD; Expedition MAX 2WD; Expedition MAX 4WD; Expedition Timberline AWD # SIDI/SIDI & PFI/SIDI; Stop-Start
+Ford USA|Edge|CD3|1|3.5 V6 269 255-269 5 2013-2014 Edge AWD; Edge FWD # Sport Transmission
+Ford USA|Edge|CD3|1|Sport 3.7 V6 309 258-286 4 2013-2014 Edge AWD; Edge FWD # 
+Ford USA|Edge|CD3|1|2.0 EcoBoost 243 230-230 2 2013-2014 Edge FWD # SIDI
+Ford USA|Flex|D4|1|3.5 V6 291 272-325 21 2013-2019 Flex AWD; Flex FWD # SIDI
+Ford USA|Flex|D4|1|3.5 EcoBoost 370 272-325 21 2013-2019 Flex AWD; Flex FWD # SIDI
+Ford USA|Maverick|P758|1|Hybrid 2.5 194 145-154 11 2022-2027 Maverick HEV AWD; Maverick HEV FWD; Maverick Lariat HEV AWD # Hybrid
+Ford USA|Maverick|P758|1|2.0 EcoBoost 253 212-257 18 2022-2027 Maverick AWD; Maverick AWD FX4; Maverick FWD; Maverick Lobo AWD; Maverick Tremor AWD # SIDI/SIDI & PFI
+Ford USA|F-150|P415|1|3.7 V6 306 288-314 8 2013-2014 F150 Pickup 2WD FFV; F150 Pickup 4WD FFV # FFV
+Ford USA|F-150|P415|1|5.0 V8 365 321-349 8 2013-2014 F150 Pickup 2WD FFV; F150 Pickup 4WD FFV # FFV
+Ford USA|F-150|P415|1|3.5 EcoBoost 370 299-324 8 2013-2014 F150 Pickup 2WD; F150 Pickup 4WD # SIDI
+Ford USA|F-150|P415|1|6.2 V8 417 372-419 6 2013-2014 F150 Pickup 2WD; F150 Pickup 4WD; F150 Raptor Pickup 4WD # 
+Ford USA|F-150|P415|1|SVT Raptor 6.2 V8 417 372-419 6 2013-2014 F150 Pickup 2WD; F150 Pickup 4WD; F150 Raptor Pickup 4WD # 
+Ford USA|F-150|P552|1|3.5 V6 286 265-339 26 2015-2018 F150 2WD BASE PAYLOAD LT TIRE; F150 3.5L 2WD GVWR>7599 LBS; F150 3.5L 2WD GVWR>7599 LBS PAYLOAD PACKAGE; F150 3.5L 4WD GVWR>7599 L # FFV/SIDI/SIDI & PFI/SIDI; Ecoboost/SIDI; Ecoboost; GVWR>7599
+Ford USA|F-150|P552|1|3.3 V6 294 253-291 14 2018-2020 F150 2WD BASE PAYLOAD LT TIRE; F150 2WD FFV BASE PAYLOAD LT; F150 2WD FFV BASE PAYLOAD LT TIRE; F150 4WD BASE PAYLOAD LT TIRE; F15 # FFV
+Ford USA|F-150|P552|1|2.7 EcoBoost 330 249-290 26 2015-2020 F150 2.7L 2WD GVWR>6649 LBS; F150 2.7L 2WD GVWR>6649 LBS PAYLOAD PACKAGE; F150 2.7L 4WD GVWR>6799 LBS; F150 2.7L 4WD GVWR>6799 LBS # SIDI/SIDI & PFI/SIDI; Ecoboost/SIDI; Ecoboost; GVWR>6649 LBS
+Ford USA|F-150|P552|1|5.0 V8 390 284-347 23 2015-2018 F150 2WD BASE PAYLOAD LT TIRE; F150 2WD FFV BASE PAYLOAD LT; F150 4WD BASE PAYLOAD LT TIRE; F150 4WD FFV BASE PAYLOAD LT; F150 4WD # FFV/FFV; GVWR>7599 LBS/SIDI & PFI/SIDI & PFI; FFV
+Ford USA|F-150|P552|1|5.0 V8 401 284-345 22 2018-2020 F150 2WD BASE PAYLOAD LT TIRE; F150 2WD FFV BASE PAYLOAD LT; F150 4WD BASE PAYLOAD LT TIRE; F150 4WD FFV BASE PAYLOAD LT; F150 5.0 # SIDI & PFI/SIDI & PFI; FFV
+Ford USA|F-150|P552|1|3.5 EcoBoost 380 265-339 40 2015-2020 F150 2WD BASE PAYLOAD LT TIRE; F150 3.5L 2WD GVWR>7599 LBS; F150 3.5L 2WD GVWR>7599 LBS PAYLOAD PACKAGE; F150 3.5L 4WD GVWR>7599 L # FFV/SIDI/SIDI & PFI/SIDI; Ecoboost/SIDI; Ecoboost; GVWR>7599
+Ford USA|F-150|P552|1|Raptor 3.5 EcoBoost 456 265-339 30 2017-2020 F150 2WD BASE PAYLOAD LT TIRE; F150 3.5L 2WD GVWR>7599 LBS; F150 3.5L 4WD GVWR>7599 LBS; F150 4WD BASE PAYLOAD LT TIRE; F150 Picku # FFV/SIDI/SIDI & PFI
+Ford USA|F-150|P552|1|Diesel 3.0 V6 254 256-290 14 2018-2020 F150 2WD BASE PAYLOAD LT TIRE; F150 4WD BASE PAYLOAD LT TIRE; F150 Pickup 2WD; F150 Pickup 4WD; F150 Pickup 4WD XL/XLT # 
+Ford USA|F-150|P702|1|3.3 V6 294 263-277 7 2021-2023 F150 Pickup 2WD FFV; F150 Pickup 4WD FFV # FFV/FFV; with Stop-start/SIDI & PFI; FFV
+Ford USA|F-150|P702|1|2.7 EcoBoost 330 251-281 16 2021-2026 F150 Pickup 2WD; F150 Pickup 4WD # SIDI & PFI/SIDI & PFI; with Stop-start/SIDI; with Stop-Start
+Ford USA|F-150|P702|1|5.0 V8 406 276-334 26 2021-2027 F150 Pickup 2WD; F150 Pickup 2WD FFV; F150 Pickup 4WD; F150 Pickup 4WD FFV; F150 Pickup Tremor 4WD; F150 Pickup Tremor 4WD FFV # SIDI & PFI/SIDI & PFI; FFV/SIDI & PFI; FFV; Stop-Start
+Ford USA|F-150|P702|1|3.5 EcoBoost 406 268-382 45 2021-2027 F150 Pickup 2WD; F150 Pickup 4WD; F150 Pickup Tremor 4WD; F150 RAPTOR 37 4WD; F150 RAPTOR 4WD # SIDI & PFI/SIDI & PFI; Stop-Start/SIDI & PFI; with Stop-star
+Ford USA|F-150|P702|1|PowerBoost 3.5 Hybrid 436 217-265 12 2021-2027 F150 Pickup 2WD HEV; F150 Pickup 4WD HEV # SIDI & PFI; Hybrid/SIDI; Hybrid/SIDI; Hybrid; with Stop-Star
+Ford USA|F-150|P702|1|Raptor 3.5 EcoBoost 456 268-382 45 2021-2027 F150 Pickup 2WD; F150 Pickup 4WD; F150 Pickup Tremor 4WD; F150 RAPTOR 37 4WD; F150 RAPTOR 4WD # SIDI & PFI/SIDI & PFI; Stop-Start/SIDI & PFI; with Stop-star
+Ford USA|F-150|P702|1|Raptor R 5.2 V8 Compresseur 710 460-460 5 2023-2027 F150 RAPTOR R 4WD # 
+Ford USA|Escape|C520|1|2.5 170 222-229 6 2013-2017 Escape FWD; Escape FWD FFV # FFV
+Ford USA|Escape|C520|1|1.6 EcoBoost 180 210-224 8 2013-2016 Escape AWD; Escape FWD # SIDI
+Ford USA|Escape|C520|1|2.0 EcoBoost 243 222-240 10 2013-2017 Escape AWD; Escape FWD # SIDI
+Ford USA|Escape|C520|2|2.5 170 222-229 7 2016-2019 Escape FWD; Escape FWD FFV # FFV
+Ford USA|Escape|C520|2|1.5 EcoBoost 181 213-230 6 2017-2019 Escape AWD; Escape FWD # SIDI
+Ford USA|Escape|C520|2|2.0 EcoBoost 248 222-240 8 2016-2019 Escape AWD; Escape FWD # SIDI
+Ford USA|Escape|C482|1|1.5 EcoBoost 184 182-198 14 2020-2026 Escape AWD; Escape FWD # SIDI/SIDI & PFI
+Ford USA|Escape|C482|1|2.0 EcoBoost 253 209-216 7 2020-2026 Escape AWD # SIDI/SIDI & PFI
+Ford USA|Escape|C482|1|Hybrid 2.5 203 137-140 13 2020-2026 Escape AWD HEV; Escape FWD HEV # Hybrid
+Ford USA|Escape|C482|1|Plug-in Hybrid 2.5 213 32-138 5 2021-2026 Escape FWD PHEV # PHEV
+Ford USA|Transit|V363|1|3.7 V6 279 345-355 7 2015-2019 Transit T150 Wagon; Transit T150 Wagon FFV # FFV
+Ford USA|Transit|V363|1|3.5 V6 EcoBoost 314 334-349 7 2015-2020 Transit T150 Wagon; Transit T150 Wagon 2WD FFV; Transit T150 Wagon 4WD FFV # SIDI/SIDI & PFI; FFV
+RIEN|Ford USA|Transit|V363|1|Diesel 3.2 Power Stroke 188
+Ford USA|Transit|V363|2|3.5 V6 PFDi 279 334-351 7 2019-2022 Transit T150 Wagon; Transit T150 Wagon 2WD FFV; Transit T150 Wagon 4WD FFV # SIDI/SIDI & PFI; FFV
+Ford USA|Transit|V363|2|3.5 V6 EcoBoost 314 334-351 7 2019-2022 Transit T150 Wagon; Transit T150 Wagon 2WD FFV; Transit T150 Wagon 4WD FFV # SIDI/SIDI & PFI; FFV
+Toyota USA|Tacoma|Tacoma II|1|2.7 161 242-286 12 2013-2015 Tacoma 2WD; Tacoma 4WD # 
+Toyota USA|Tacoma|Tacoma II|1|4.0 V6 239 291-324 12 2013-2015 Tacoma 2WD; Tacoma 4WD # 
+Toyota USA|Tacoma|Tacoma III|1|2.7 161 262-279 18 2016-2023 Tacoma 2WD; Tacoma 4WD # 
+Toyota USA|Tacoma|Tacoma III|1|3.5 V6 282 268-307 34 2016-2023 Tacoma 2WD; Tacoma 4WD; Tacoma 4WD D-CAB MT TRD-ORP/PRO; Tacoma 4WD Double Cab; Tacoma 4WD Double Cab Off-Road; Tacoma 4WD TRD PRO # SIDI & PFI/SIDI & PFI; with Off Road Package
+Toyota USA|Tacoma|Tacoma IV|1|2.4 Turbo 231 244-281 29 2024-2027 Tacoma 2WD; Tacoma 2WD 2-mode(Power/Normal) w/SS; Tacoma 4WD; Tacoma 4WD 2-mode (Power/Normal); Tacoma 4WD MT; Tacoma SR5/Sport/Of # 3-mode Trans (Spt/Normal/Eco)/3-mode(Sport/Normal/Eco)/3-mod
+Toyota USA|Tacoma|Tacoma IV|1|2.4 Turbo 282 244-281 29 2024-2027 Tacoma 2WD; Tacoma 2WD 2-mode(Power/Normal) w/SS; Tacoma 4WD; Tacoma 4WD 2-mode (Power/Normal); Tacoma 4WD MT; Tacoma SR5/Sport/Of # 3-mode Trans (Spt/Normal/Eco)/3-mode(Sport/Normal/Eco)/3-mod
+Toyota USA|Tacoma|Tacoma IV|1|i-FORCE MAX 2.4 Turbo Hybride 331 235-241 6 2024-2026 Tacoma Hybrid 4WD # SIDI & PFI; Hybrid/SIDI & PFI; Hybrid; Part-time 4WD/SIDI & 
+Toyota USA|Tundra|Tundra II|1|4.6 V8 314 328-354 14 2013-2019 Tundra 2WD; Tundra 4WD # 
+Toyota USA|Tundra|Tundra II|1|5.7 V8 386 364-395 27 2013-2021 Tundra 2WD; Tundra 2WD FFV; Tundra 4WD; Tundra 4WD FFV # FFV
+Toyota USA|Tundra|Tundra III|1|3.4 V6 Biturbo 353 273-291 31 2022-2027 Tundra 2WD; Tundra 2WD (1 drive mode); Tundra 2WD (3 drive mode); Tundra 2WD TRD Perf; Tundra 4WD; Tundra 4WD (1 drive mode); Tund # 3-mode (Sport/Normal/Eco)/3-mode (Spt/Normal/Eco)/SIDI & PFI
+Toyota USA|Tundra|Tundra III|1|3.4 V6 Biturbo 394 273-291 31 2022-2027 Tundra 2WD; Tundra 2WD (1 drive mode); Tundra 2WD (3 drive mode); Tundra 2WD TRD Perf; Tundra 4WD; Tundra 4WD (1 drive mode); Tund # 3-mode (Sport/Normal/Eco)/3-mode (Spt/Normal/Eco)/SIDI & PFI
+Toyota USA|Tundra|Tundra III|1|i-FORCE MAX 3.4 V6 Biturbo Hybride 443 253-286 25 2022-2027 Tundra 2WD; Tundra 4WD; Tundra 4WD PRO; Tundra Hybrid 2WD; Tundra Hybrid 2WD TRD Perf; Tundra Hybrid 4WD; Tundra Hybrid 4WD PRO; T # SIDI & PFI; Hybrid
+Toyota USA|Sequoia|Sequoia II|1|5.7 V8 386 370-393 26 2013-2022 Sequoia 2WD; Sequoia 4WD; Sequoia 4WD FFV # FFV
+Toyota USA|Sequoia|Sequoia III|1|i-FORCE MAX 3.4 V6 Biturbo Hybride 443 245-273 12 2023-2027 Sequoia 2WD; Sequoia 4WD # SIDI & PFI; Hybrid
+Toyota USA|4Runner|N280|1|4.0 V6 274 290-322 36 2013-2024 4Runner 2WD; 4Runner 4WD # AWD/Full Time 4WD/Full-time 4WD/Part Time 4WD/Part-time 4WD/
+Toyota USA|4Runner|N300|1|2.4 Turbo 282 248-259 8 2025-2026 4Runner 2WD; 4Runner 4WD # SIDI & PFI/SIDI & PFI; with Stop-Start
+Toyota USA|4Runner|N300|1|i-FORCE MAX 2.4 Turbo Hybride 331 236-236 4 2025-2026 4Runner 4WD; 4Runner Hybrid 4WD # SIDI & PFI; Hybrid
+Toyota USA|FJ Cruiser|FJ Cruiser|1|4.0 V6 264 308-332 6 2013-2014 FJ Cruiser 2WD; FJ Cruiser 4WD # 
+Toyota USA|Sienna|XL30|1|2.7 190 259-259 1 2013-2013 Sienna 2WD # 
+Toyota USA|Sienna|XL30|1|3.5 V6 270 254-290 10 2013-2017 Sienna 2WD; Sienna AWD # SIDI & PFI
+Toyota USA|Sienna|XL30|1|3.5 V6 300 254-274 8 2017-2020 Sienna 2WD; Sienna AWD # SIDI & PFI
+Toyota USA|Sienna|XL40|1|Hybride 2.5 248 153-157 12 2021-2026 Sienna 2WD; Sienna AWD; Sienna Hybrid 2WD; Sienna Hybrid AWD # SIDI & PFI; Hybrid
+Toyota USA|Avalon|XX40|1|3.5 V6 272 224-227 8 2013-2018 Avalon # 3-mode (Power/Normal/Eco) Transmission
+Toyota USA|Avalon|XX40|1|Hybride 2.5 197 139-139 6 2013-2018 Avalon Hybrid # 
+Toyota USA|Avalon|XX50|1|3.5 V6 305 212-224 9 2019-2022 Avalon; Avalon TRD; Avalon XLE # SIDI & PFI
+Toyota USA|Avalon|XX50|1|Hybride 2.5 218 125-126 8 2019-2022 Avalon Hybrid; Avalon Hybrid XLE # SIDI & PFI; Hybrid
+Toyota USA|Venza|AV10|1|2.7 185 241-244 6 2013-2015 Venza; Venza 4WD; Venza AWD # 
+Toyota USA|Venza|AV10|1|3.5 V6 272 257-264 6 2013-2015 Venza; Venza 4WD; Venza AWD # 
+Toyota USA|Venza|AXUH80|1|Hybride 2.5 222 141-142 4 2021-2024 Venza AWD # SIDI & PFI; Hybrid
+Toyota USA|Highlander|XU40|1|3.5 V6 274 272-289 2 2013-2013 Highlander 2WD; Highlander 4WD # 
+Toyota USA|Highlander|XU40|1|2.7 190 249-249 1 2013-2013 Highlander 2WD # 
+Toyota USA|Highlander|XU40|1|Hybride 3.5 284 197-197 1 2013-2013 Highlander Hybrid 4WD # 
+Toyota USA|Highlander|XU50|1|2.7 188 247-253 6 2014-2019 Highlander; Highlander 2WD # 
+Toyota USA|Highlander|XU50|1|3.5 V6 274 239-272 11 2014-2017 Highlander; Highlander 2WD; Highlander AWD; Highlander AWD LE; Highlander LE/XLE/SE/LTD # SIDI & PFI/SIDI & PFI; Stop-Start
+Toyota USA|Highlander|XU50|1|3.5 V6 299 239-252 15 2017-2019 Highlander; Highlander AWD; Highlander AWD LE; Highlander LE/XLE/SE/LTD # SIDI & PFI/SIDI & PFI; Stop-Start/SIDI & PFI; Stop-start
+Toyota USA|Highlander|XU50|1|Hybride 3.5 284 190-199 8 2014-2017 Highlander Hybrid AWD; Highlander Hybrid AWD LE Plus # SIDI & PFI
+Toyota USA|Highlander|XU50|1|Hybride 3.5 310 190-195 6 2017-2019 Highlander Hybrid AWD; Highlander Hybrid AWD LE Plus # SIDI & PFI/SIDI & PFI; Hybrid
+Toyota USA|Highlander|XU70|1|3.5 V6 299 231-242 9 2020-2022 Highlander; Highlander AWD # SIDI & PFI/SIDI & PFI; Stop-Start
+Toyota USA|Highlander|XU70|1|2.4 Turbo 269 223-231 10 2023-2026 Highlander; Highlander AWD # SIDI & PFI/SIDI & PFI; with Stop-Start/SIDI & PFI; with Stop
+Toyota USA|Highlander|XU70|1|Hybride 2.5 248 152-158 19 2020-2026 Highlander Hybrid; Highlander Hybrid AWD; Highlander Hybrid AWD LTD/PLAT # SIDI & PFI; Hybrid
+Toyota USA|Grand Highlander|Grand Highlander|1|2.4 Turbo 269 227-249 15 2024-2027 Grand Highlander AWD LE/XLE; Grand Highlander AWD Limited/Platinum; Grand Highlander LE/XLE; Grand Highlander Limited # SIDI & PFI
+Toyota USA|Grand Highlander|Grand Highlander|1|Hybride 2.5 248 153-162 9 2024-2027 Grand Highlander Hybrid; Grand Highlander Hybrid AWD; Grand Highlander Hybrid Limited # SIDI & PFI; Hybrid
+Toyota USA|Grand Highlander|Grand Highlander|1|Hybrid MAX 2.4 Turbo 367 206-206 4 2024-2027 Grand Highlander Hybrid AWD # SIDI & PFI; Hybrid
+Toyota USA|Crown|Crown (S235)|1|Hybride 2.5 239 133-137 5 2023-2027 Crown AWD; Crown Hybrid AWD # SIDI & PFI; Hybrid
+Toyota USA|Crown|Crown (S235)|1|Hybrid MAX 2.4 Turbo 345 182-182 5 2023-2027 Crown AWD # SIDI & PFI; Hybrid
+Toyota USA|Crown Signia|Crown Signia|1|Hybride 2.5 248 144-144 2 2025-2026 Crown Signia AWD # SIDI & PFI; Hybrid
+Toyota USA|Matrix|E140|1|1.8 133 193-203 2 2013-2013 Matrix # 
+Toyota USA|Matrix|E140|1|2.4 160 230-245 3 2013-2013 Matrix # 
+Toyota USA|Camry|XV50|1|2.5 180 194-199 5 2013-2017 Camry # 
+Toyota USA|Camry|XV50|1|3.5 V6 272 224-226 5 2013-2017 Camry # 
+Toyota USA|Camry|XV50|1|Hybride 2.5 203 137-143 10 2013-2017 Camry Hybrid LE; Camry Hybrid XLE; Camry Hybrid XLE/SE # 
+Toyota USA|Camry|XV70|1|2.5 206 164-196 28 2018-2024 Camry; Camry AWD LE/SE; Camry AWD XLE/XSE; Camry LE/SE; Camry XLE/XSE # 3-mode (Spt/Normal/Eco)/SIDI & PFI
+Toyota USA|Camry|XV70|1|2.5 AWD 205 164-196 22 2020-2024 Camry; Camry AWD LE/SE; Camry AWD XLE/XSE; Camry LE/SE; Camry XLE/XSE # 3-mode (Spt/Normal/Eco)/SIDI & PFI
+Toyota USA|Camry|XV70|1|3.5 V6 304 210-220 19 2018-2024 Camry; Camry TRD; Camry XSE # SIDI & PFI
+Toyota USA|Camry|XV70|1|Hybride 2.5 211 106-121 14 2018-2024 Camry Hybrid LE; Camry Hybrid SE/XLE/XSE; Camry Hybrid XLE/SE # SIDI & PFI/SIDI & PFI; Hybrid
+Toyota USA|Corolla|E140|1|1.8 134 187-193 2 2013-2013 Corolla # 
+Toyota USA|Corolla|E170|1|1.8 134 174-185 25 2014-2019 Corolla; Corolla iM # 
+Toyota USA|Corolla|E170|1|LE Eco 1.8 142 174-185 25 2014-2019 Corolla; Corolla iM # 
+Toyota USA|Corolla iM|E180|1|1.8 139 175-185 16 2016-2018 Corolla; Corolla iM; iM # 
+Toyota USA|Yaris iA|DJ|1|1.5 107 155-173 17 2016-2020 Yaris; Yaris iA; iA # SIDI
+Toyota USA|Prius c|NHP10|1|Hybride 1.5 100 111-120 7 2013-2019 Prius c # Hybrid
+Toyota USA|GR Corolla|GR Corolla|1|GR Corolla 304 157-245 18 2023-2025 Corolla; Corolla FX; Corolla Hatchback; Corolla Hatchback XSE; GR Corolla # 3-mode (Sport/Normal/Eco)/SIDI & PFI/SIDI & PFI; 1-mode/SIDI
+Toyota USA|GR Corolla|GR Corolla|2|GR Corolla 304 158-245 21 2024-2026 Corolla; Corolla (1-mode TM); Corolla (3-mode TM); Corolla FX; Corolla Hatchback; Corolla Hatchback FX; Corolla Hatchback XSE; GR  # 3-mode (Sport/Normal/Eco)/SIDI & PFI/SIDI & PFI; 1-mode/SIDI
+Chevrolet|Volt|Voltec|2|Volt 151 32-32 4 2016-2019 Volt # SIDI; PHEV
+Chevrolet|Camaro|5e gén.|1|3.6 V6 309 248-273 9 2013-2015 Camaro # SIDI
+Chevrolet|Camaro|6e gén.|1|3.6 V6 340 245-281 18 2016-2024 Camaro # SIDI/SIDI;
+Chevrolet|Impala|10e gén.|1|2.5 199 220-228 6 2014-2019 Impala # SIDI
+Chevrolet|Impala|10e gén.|1|3.6 V6 309 249-260 17 2014-2020 Impala; Impala Limited # SIDI/SIDI; FFV
+Chevrolet|Malibu|9e gén.|1|1.5 Turbo 165 170-185 10 2016-2025 Malibu # SIDI
+Chevrolet|Malibu|9e gén.|1|2.0 Turbo 253 213-214 7 2016-2022 Malibu # SIDI
+Chevrolet|Cruze|J400|1|1.4 Turbo 155 162-186 22 2016-2019 Cruze; Cruze Hatchback; Cruze Limited; Cruze Premier; Cruze Premier Hatchback # SIDI/SIDI; Stop-Start
+Chevrolet|Cruze|J400|1|1.6 Diesel 139 169-193 8 2017-2019 Cruze; Cruze Hatchback # 
+Chevrolet|Spark|M400|1|1.4 99 161-173 26 2016-2022 Spark; Spark ACTIV # 
+Chevrolet|Trax|GB|2|1.2 Turbo 139 184-190 5 2024-2026 Trax; Trax FFV # SIDI/SIDI; FFV
+Chevrolet|Equinox|D2XX|1|1.5 Turbo 172 193-211 14 2018-2024 Equinox AWD; Equinox FWD # SIDI
+Chevrolet|Equinox|D2XX|1|2.0 Turbo 256 217-228 6 2018-2020 Equinox AWD; Equinox FWD # SIDI
+Chevrolet|Equinox|D2XX|1|1.6 Diesel 139 198-199 4 2018-2019 Equinox AWD; Equinox FWD # 
+Chevrolet|Equinox|D2UX|1|1.5 Turbo 177 204-214 6 2025-2027 Equinox AWD; Equinox FWD # SIDI
+Chevrolet|Blazer|C1XX|B|2.5 196 232-237 3 2019-2021 Blazer FWD # SIDI
+Chevrolet|Blazer|C1XX|B|2.0 Turbo 233 217-232 14 2020-2026 Blazer AWD; Blazer FWD # SIDI
+Chevrolet|Blazer|C1XX|B|3.6 V6 312 251-269 16 2019-2026 Blazer AWD; Blazer FWD # SIDI
+Chevrolet|Traverse|C1XX|T|3.6 V6 314 258-280 14 2018-2024 Traverse AWD; Traverse FWD; Traverse Limited AWD; Traverse Limited FWD # SIDI
+Chevrolet|Traverse|C1XX|T|2.0 Turbo 260 251-251 2 2018-2019 Traverse FWD # SIDI
+Chevrolet|Traverse|C1XX|2|2.5 Turbo 333 240-263 8 2024-2027 Traverse AWD; Traverse FWD # SIDI
+Chevrolet|Tahoe|T1XX|1|5.3 V8 360 306-355 21 2021-2027 Tahoe 2WD; Tahoe 4WD # SIDI/SIDI; Municipal/SIDI; Stop-Start
+Chevrolet|Tahoe|T1XX|1|6.2 V8 426 325-355 18 2021-2027 Tahoe 2WD; Tahoe 4WD # SIDI/SIDI; Stop-Start
+Chevrolet|Tahoe|T1XX|1|3.0 Duramax 309 262-287 14 2021-2027 Tahoe 2WD; Tahoe 4WD # 
+Chevrolet|Suburban|T1XX|S|5.3 V8 360 306-355 18 2021-2027 Suburban 2WD; Suburban 4WD # SIDI/SIDI; Stop-Start
+Chevrolet|Suburban|T1XX|S|6.2 V8 426 326-355 18 2021-2027 Suburban 2WD; Suburban 4WD # SIDI/SIDI; Stop-Start
+Chevrolet|Suburban|T1XX|S|3.0 Duramax 309 272-287 14 2021-2027 Suburban 2WD; Suburban 4WD # 
+Chevrolet|Colorado|GMT700|2|2.5 203 246-268 21 2015-2022 Colorado 2WD; Colorado 4WD # SIDI
+Chevrolet|Colorado|GMT700|2|3.6 V6 312 263-331 22 2015-2022 Colorado 2WD; Colorado 4WD; Colorado ZR2 4WD # SIDI
+Chevrolet|Colorado|GMT700|2|2.8 Duramax 184 254-326 20 2016-2022 Colorado 2WD; Colorado 4WD; Colorado ZR2 4WD # 
+Chevrolet|Colorado|31XX|1|2.7 Turbo 240 252-360 27 2023-2027 Colorado 2WD; Colorado 4WD; Colorado Mud Terrain Tires 4WD; Colorado ZR2 4WD; Colorado ZR2 Bison 4WD # SIDI/SIDI; Late Model Year/SIDI; Stop-Start
+Chevrolet|Colorado|31XX|1|2.7 Turbo 314 252-360 27 2023-2027 Colorado 2WD; Colorado 4WD; Colorado Mud Terrain Tires 4WD; Colorado ZR2 4WD; Colorado ZR2 Bison 4WD # SIDI/SIDI; Late Model Year/SIDI; Stop-Start
+Chevrolet|Silverado|T1XX|P|2.7 Turbo 314 262-337 40 2019-2026 Silverado (with Sport Mode) 2WD; Silverado (with Sport Mode) 4WD M6; Silverado 2WD; Silverado 4WD; Silverado 4WD 4M; Silverado C10 # SIDI/SIDI; 3-mode transmission (work truck)/SIDI; 4-mode/Spo
+Chevrolet|Silverado|T1XX|P|5.3 V8 360 278-379 96 2019-2026 Silverado (with Sport Mode) 2WD; Silverado (with Sport Mode) 4WD; Silverado 2WD; Silverado 4WD; Silverado 4WD  (Flex Fuel); Silver # SIDI/SIDI; Active Fuel Management/SIDI; FFV/SIDI; Municipal/
+Chevrolet|Silverado|T1XX|P|6.2 V8 426 306-385 27 2019-2026 Silverado 4WD; Silverado 4WD TrailBoss; Silverado 4WD ZR2; Silverado K10 4WD; Silverado Mud Terrain Tires 4WD # SIDI/SIDI; 2-Mode/SIDI; 3-mode transmission (work truck)/SID
+Chevrolet|Silverado|T1XX|P|3.0 Duramax 309 238-307 34 2020-2027 Silverado (with Sport Mode) 4WD; Silverado 2WD; Silverado 4WD; Silverado 4WD ZR2; Silverado 4WD ZR2 (Sport/Off Road); Silverado Mu # Stop-Start/Stop-Start; Transmission with Sport Mode/w/ Sport
+Chevrolet|Avalanche|GMT800 / GMT900|1|5.3 V8 299 323-323 2 2013-2013 Avalanche 1500 2WD; Avalanche 1500 4WD # FFV
+Chevrolet|Sonic|Gamma II|1|1.8 140 190-198 24 2013-2018 Sonic; Sonic 5 # 
+Chevrolet|Sonic|Gamma II|1|1.4 Turbo 140 171-199 44 2013-2020 Sonic; Sonic 5; Sonic 5 RS; Sonic RS # 
+Chevrolet|SS|VF|1|6.2 V8 421 323-345 7 2014-2017 SS # 
+Chevrolet Corvette|Corvette|C6|1|6.2 V8 437 284-331 3 2013-2013 Corvette # 
+Chevrolet Corvette|Corvette|C6|1|Z06 7.0 V8 512 308-308 1 2013-2013 Corvette # 
+Chevrolet Corvette|Corvette|C6|1|ZR1 6.2 V8 Compresseur 647 284-331 3 2013-2013 Corvette # 
+Chevrolet Corvette|Corvette|C7|1|Stingray 6.2 V8 466 265-381 24 2014-2019 Corvette; Corvette Z06; Corvette ZR1 # SIDI/SIDI; Z06
+Chevrolet Corvette|Corvette|C7|1|Z06 6.2 V8 Compresseur 659 265-381 22 2015-2019 Corvette; Corvette Z06; Corvette ZR1 # SIDI/SIDI; Z06
+Chevrolet Corvette|Corvette|C7|1|ZR1 6.2 V8 Compresseur 766 289-381 6 2019-2019 Corvette; Corvette Z06; Corvette ZR1 # SIDI
+Chevrolet Corvette|Corvette|C8|1|Z06 5.5 V8 680 371-396 13 2023-2027 Corvette Z06; Corvette Z06 Carbon Aero; Corvette ZR1 # SIDI
+Chevrolet Corvette|Corvette|C8|1|E-Ray 664 293-396 16 2024-2027 Corvette; Corvette Grand Sport; Corvette Z06; Corvette Z06 Carbon Aero; Corvette ZR1 # SIDI/SIDI & PFI
+Chevrolet Corvette|Corvette|C8|1|ZR1 5.5 V8 Biturbo 1079 371-396 9 2025-2027 Corvette Z06; Corvette Z06 Carbon Aero; Corvette ZR1 # SIDI
+Chevrolet Corvette|Corvette|C8|1|ZR1X 5.5 V8 Biturbo Hybrid 1270 381-381 2 2026-2027 Corvette ZR1X; Corvette ZR1X Hybrid # SIDI & PFI; Hybrid/SIDI; Hybrid
+Acura|Integra|DE4|1|1.5 VTEC Turbo 203 167-182 12 2023-2026 Integra; Integra A-Spec # SIDI
+Acura|Integra|DE4|1|Type S 2.0 VTEC Turbo 325 231-231 3 2024-2026 Integra # SIDI
+Acura|TL|UA8|1|3.5 V6 284 239-239 2 2013-2014 TL 2WD # 
+Acura|TL|UA8|1|SH-AWD 3.7 V6 309 262-275 4 2013-2014 TL 4WD # 
+Acura|TSX|CU2|1|2.4 204 217-232 6 2013-2014 TSX; TSX Wagon # 
+Acura|TSX|CU2|1|V6 3.5 284 245-245 2 2013-2014 TSX # 
+Acura|ILX|DE1|1|2.0 152 199-200 3 2013-2015 ILX # 
+Acura|ILX|DE1|1|2.4 204 192-224 4 2013-2016 ILX # SIDI
+Acura|ILX|DE1|1|Hybrid 1.5 113 142-142 2 2013-2014 ILX Hybrid # 
+Acura|ILX|DE1|2|2.4 204 192-196 7 2016-2022 ILX # SIDI
+Acura|RLX|KC2|1|3.5 V6 314 236-238 7 2014-2020 RLX # SIDI
+Acura|RLX|KC2|1|Sport Hybrid SH-AWD 382 188-196 6 2014-2020 RLX Hybrid # SIDI/SIDI; Hybrid/SIDI; Stop-Start
+Acura|TLX|UB1|1|2.4 210 199-209 8 2015-2020 TLX; TLX 2WD; TLX FWD; TLX FWD A-SPEC # SIDI
+Acura|TLX|UB1|1|3.5 V6 294 222-240 18 2015-2020 TLX; TLX 2WD; TLX 4WD; TLX AWD; TLX AWD A-SPEC; TLX FWD; TLX FWD A-SPEC # SIDI
+Acura|TLX|UB5|1|2.0 Turbo 276 219-231 16 2021-2025 TLX AWD; TLX AWD A-SPEC; TLX FWD; TLX FWD A-SPEC # SIDI
+Acura|TLX|UB5|1|Type S 3.0 V6 Turbo 360 261-262 8 2021-2025 TLX Type-S; TLX Type-S Perf Tire # SIDI
+Acura|NSX|NC1|1|3.5 V6 Hybrid 581 261-261 6 2017-2022 NSX Hybrid # SIDI/SIDI & PFI; Hybrid/SIDI; Hybrid
+Acura|NSX|NC1|1|Type S 3.5 V6 Hybrid 608 261-261 1 2022-2022 NSX Hybrid # SIDI & PFI; Hybrid
+Acura|MDX|YD2|1|3.7 V6 304 311-311 1 2013-2013 MDX 4WD # 
+Acura|MDX|YD3|1|3.5 V6 294 240-263 22 2014-2020 MDX 2WD; MDX 4WD; MDX AWD; MDX AWD A-SPEC; MDX FWD # SIDI/SIDI; Stop-Start
+Acura|MDX|YD3|1|Sport Hybrid 325 204-207 4 2017-2020 MDX Hybrid AWD # Hybrid/SIDI; Stop-Start
+Acura|MDX|YD4|1|3.5 V6 294 255-263 10 2022-2026 MDX AWD; MDX FWD # SIDI
+Acura|MDX|YD4|1|Type S 3.0 V6 Turbo 360 295-295 5 2022-2026 MDX AWD Type-S # SIDI
+Acura|RDX|TB3|1|3.5 V6 277 240-250 12 2013-2018 RDX 2WD; RDX 4WD; RDX AWD; RDX FWD # 
+Acura|RDX|TB3|1|3.5 V6 283 240-250 6 2016-2018 RDX 2WD; RDX 4WD; RDX AWD; RDX FWD # 
+Acura|RDX|TC1|1|2.0 Turbo 276 230-241 26 2019-2026 RDX AWD; RDX AWD A-SPEC; RDX FWD; RDX FWD A-SPEC # SIDI
+Acura|ZDX|YB1|1|3.7 V6 304 300-300 1 2013-2013 ZDX 4WD # 
+Acura|ADX|RV|1|1.5 VTEC Turbo 193 197-204 4 2025-2026 ADX AWD; ADX FWD # SIDI
+Dodge|Avenger|JS|1|3.6 V6 287 248-248 2 2013-2014 Avenger # FFV
+Dodge|Dart|PF|1|2.0 162 192-204 9 2013-2016 Dart # FFV
+Dodge|Dart|PF|1|1.4 Turbo 162 173-181 14 2013-2016 Dart; Dart Aero # 
+Dodge|Dart|PF|1|2.4 186 204-217 12 2014-2016 Dart; Dart GT # 
+Dodge|Charger|LD|1|3.6 V6 296 242-265 39 2013-2023 Charger; Charger AWD # FFV
+Dodge|Charger|LD|1|3.6 V6 304 242-258 27 2015-2023 Charger; Charger AWD # FFV
+Dodge|Charger|LD|1|R/T 5.7 V8 375 290-313 13 2013-2023 Charger; Charger AWD # 
+Dodge|Charger|LD|1|Scat Pack 6.4 V8 492 302-311 16 2015-2023 Charger; Charger SRT; Charger SRT8; Charger Widebody # 
+Dodge|Challenger|LC|1|3.6 V6 309 242-265 18 2013-2023 Challenger; Challenger AWD; Challenger GT # 
+Dodge|Challenger|LC|1|R/T 5.7 V8 380 290-308 22 2013-2023 Challenger # 
+Dodge|Challenger|LC|1|Scat Pack 6.4 V8 492 302-325 34 2015-2023 Challenger; Challenger SRT; Challenger SRT8; Challenger Widebody # 
+Dodge|Charger|LB|1|R/T Sixpack 426 276-292 2 2026-2026 Charger R/T AWD; Charger Scat Pack AWD # SIDI
+Dodge|Charger|LB|1|Scat Pack Sixpack 558 276-292 2 2026-2026 Charger R/T AWD; Charger Scat Pack AWD # SIDI
+Dodge|Journey|JC|1|3.6 V6 287 281-292 14 2013-2019 Journey; Journey AWD; Journey FWD # FFV
+Dodge|Grand Caravan|RT|1|3.6 V6 287 277-277 15 2013-2020 Grand Caravan # FFV
+Dodge|Durango|WD|1|3.6 V6 294 257-298 30 2013-2027 Durango 2WD; Durango 4WD; Durango AWD; Durango RWD # FFV
+Dodge|Durango|WD|1|R/T 5.7 V8 365 325-361 28 2013-2027 Durango 2WD; Durango 4WD; Durango AWD; Durango RWD # 
+Dodge|Durango|WD|1|R/T 392 6.4 V8 482 363-363 2 2026-2027 Durango AWD # 
+Dodge|Hornet|GT|1|GT 2.0 Turbo 272 231-231 3 2023-2025 Hornet AWD # SIDI
+Dodge|Hornet|GT|1|R/T 1.3 PHEV 292 75-75 2 2024-2025 Hornet PHEV AWD # SIDI; PHEV
+Dodge SRT|Viper|VX|1|SRT Viper 8.4 V10 649 360-387 5 2013-2017 Viper; Viper SRT # 
+Dodge SRT|Viper|VX|1|ACR 8.4 V10 654 360-387 2 2016-2017 Viper; Viper SRT # 
+Dodge SRT|Charger SRT|LD|1|SRT8 6.4 V8 476 302-324 3 2013-2015 Charger SRT8 # 
+Dodge SRT|Charger SRT|LD|1|SRT 392 6.4 V8 492 302-309 8 2015-2019 Charger; Charger SRT; Charger SRT8 # 
+Dodge SRT|Charger SRT|LD|1|SRT Hellcat 6.2 V8 Compresseur 717 339-368 9 2015-2023 Charger SRT; Charger SRT Widebody; Charger SRT8 # Hellcat engine
+Dodge SRT|Charger SRT|LD|1|SRT Hellcat Widebody 6.2 V8 Compresseur 717 368-368 4 2020-2023 Charger SRT Widebody # Hellcat engine
+Dodge SRT|Charger SRT|LD|1|SRT Hellcat Redeye 6.2 V8 Compresseur 808 368-368 3 2021-2023 Charger SRT Widebody # Hellcat engine
+Dodge SRT|Challenger SRT|LC|1|SRT8 392 6.4 V8 476 302-325 8 2013-2015 Challenger; Challenger SRT8 # 
+Dodge SRT|Challenger SRT|LC|1|SRT 392 6.4 V8 492 302-325 34 2015-2023 Challenger; Challenger SRT; Challenger SRT8; Challenger Widebody # 
+Dodge SRT|Challenger SRT|LC|1|SRT Hellcat 6.2 V8 Compresseur 717 339-440 27 2015-2023 Challenger SRT; Challenger SRT Demon 170; Challenger SRT Widebody; Challenger SRT8 # FFV/Hellcat engine
+Dodge SRT|Challenger SRT|LC|1|SRT Hellcat Redeye 6.2 V8 Compresseur 808 339-440 19 2019-2023 Challenger SRT; Challenger SRT Demon 170; Challenger SRT Widebody # FFV/Hellcat engine
+Dodge SRT|Challenger SRT|LC|1|SRT Demon 6.2 V8 Compresseur 852 339-352 4 2018-2019 Challenger SRT # Hellcat engine
+Dodge SRT|Challenger SRT|LC|1|SRT Super Stock 6.2 V8 Compresseur 818 339-440 17 2020-2023 Challenger SRT; Challenger SRT Demon 170; Challenger SRT Widebody # FFV/Hellcat engine
+Dodge SRT|Challenger SRT|LC|1|SRT Demon 170 6.2 V8 Compresseur 1039 339-440 5 2023-2023 Challenger SRT; Challenger SRT Demon 170; Challenger SRT Widebody # FFV
+Dodge SRT|Durango SRT|WD|1|SRT 392 6.4 V8 482 363-363 7 2018-2024 Durango SRT AWD # 
+Dodge SRT|Durango SRT Hellcat|WD|2|SRT Hellcat 6.2 V8 Compresseur 720 409-409 6 2021-2027 Durango AWD; Durango SRT AWD # Hellcat engine
+Dodge SRT|Ram 1500 TRX|DT|1|TRX 6.2 V8 Compresseur 712 465-465 4 2021-2024 1500 TRX 4WD # Hellcat engine
+GMC|Sierra 1500|GMT900|1|4.8 V8 306 350-372 2 2013-2013 Sierra C15 2WD; Sierra K15 4WD # FFV
+GMC|Sierra 1500|GMT900|1|5.3 V8 319 323-325 2 2013-2013 Sierra C15 2WD; Sierra K15 4WD # FFV
+GMC|Sierra 1500|GMT900|1|Denali 6.2 V8 409 384-388 3 2013-2013 Sierra C15 2WD; Sierra K15 4WD; Sierra K15 AWD # FFV
+GMC|Sierra 1500|K2XX|1|4.3 V6 289 278-296 10 2014-2018 Sierra C15 2WD; Sierra K15 4WD # SIDI; FFV
+GMC|Sierra 1500|K2XX|1|5.3 V8 360 295-331 24 2014-2018 Sierra C15 2WD; Sierra K15 4WD # SIDI/SIDI; FFV
+GMC|Sierra 1500|K2XX|1|Denali 6.2 V8 426 321-333 10 2014-2018 Sierra C15 2WD; Sierra K15 4WD # SIDI
+GMC|Sierra 1500|T1XX|1|2.7 Turbo 314 262-337 37 2019-2026 Sierra 2WD; Sierra 2WD with Sport Mode; Sierra 4WD; Sierra 4WD with Sport Mode; Sierra C10 2WD; Sierra K10 4WD; Sierra Mud Terrain # SIDI/SIDI; 3-mode transmission (work truck)/SIDI; 4-mode/Spo
+GMC|Sierra 1500|T1XX|1|5.3 V8 360 278-379 95 2019-2026 Sierra 2WD; Sierra 2WD with Sport Mode; Sierra 4WD; Sierra 4WD AT4; Sierra 4WD FFV; Sierra 4WD with Sport Mode; Sierra C10 2WD; Si # SIDI/SIDI;  Municipal/SIDI;  Stop-Start/SIDI; Active Fuel Ma
+GMC|Sierra 1500|T1XX|1|6.2 V8 426 317-385 24 2019-2026 Sierra 4WD; Sierra 4WD AT4; Sierra 4WD AT4X; Sierra K10 4WD; Sierra K10 4WD AT4; Sierra Mud Terrain Tires 4WD # SIDI/SIDI; Stop-Start
+GMC|Sierra 1500|T1XX|1|3.0 Duramax 309 244-326 28 2020-2027 Sierra 2WD; Sierra 4WD; Sierra 4WD AT4; Sierra 4WD AT4X; Sierra 4WD AT4X with Sport Mode; Sierra 4WD with Sport Mode; Sierra Mud T # with Sport Mode
+GMC|Canyon|GMT700|2|2.5 203 246-268 21 2015-2022 Canyon 2WD; Canyon 4WD # SIDI
+GMC|Canyon|GMT700|2|3.6 V6 312 263-307 16 2015-2022 Canyon 2WD; Canyon 4WD # SIDI
+GMC|Canyon|GMT700|2|2.8 Duramax 184 254-283 14 2016-2022 Canyon 2WD; Canyon 4WD # 
+GMC|Canyon|31XX|1|2.7 Turbo 314 263-360 22 2023-2027 Canyon 2WD; Canyon 4WD; Canyon AT4X 4WD; Canyon AT4X AEV 4WD; Canyon Mud Terrain Tires 4WD # SIDI
+GMC|Yukon|GMT900|1|5.3 V8 324 323-323 8 2013-2014 Yukon 1500 2WD; Yukon 1500 4WD; Yukon C10 2WD; Yukon K10 4WD; Yukon XL 1500 2WD; Yukon XL 1500 4WD; Yukon XL C10 2WD; Yukon XL K10 # FFV
+GMC|Yukon|GMT900|1|Denali 6.2 V8 409 354-380 8 2013-2014 Yukon 1500 2WD; Yukon C10 2WD; Yukon Denali 1500 AWD; Yukon Denali K10 AWD; Yukon XL 1500 2WD; Yukon XL 1500 AWD; Yukon XL C10 2WD # FFV
+GMC|Yukon|K2XL|1|5.3 V8 360 291-340 48 2015-2020 Yukon C1500 2WD; Yukon C1500 XL 2WD; Yukon K1500 4WD; Yukon K1500 XL 4WD # SIDI/SIDI; FFV
+GMC|Yukon|K2XL|1|Denali 6.2 V8 426 318-346 28 2015-2020 Yukon C1500 2WD; Yukon C1500 XL 2WD; Yukon K1500 4WD; Yukon K1500 XL 4WD # SIDI
+GMC|Yukon|T1XX|Y|5.3 V8 360 306-355 36 2021-2027 Yukon 2WD; Yukon 4WD; Yukon XL 2WD; Yukon XL 4WD # SIDI/SIDI; Stop-Start
+GMC|Yukon|T1XX|Y|6.2 V8 426 325-355 36 2021-2027 Yukon 2WD; Yukon 4WD; Yukon XL 2WD; Yukon XL 4WD # SIDI/SIDI; Stop-Start
+GMC|Yukon|T1XX|Y|3.0 Duramax 309 272-287 28 2021-2027 Yukon 2WD; Yukon 4WD; Yukon XL 2WD; Yukon XL 4WD # 
+GMC|Acadia|Lambda|1|3.6 V6 279 289-322 8 2013-2016 Acadia AWD; Acadia FWD # SIDI
+GMC|Acadia|Lambda|1|3.6 V6 292 289-322 8 2013-2016 Acadia AWD; Acadia FWD # SIDI
+GMC|Acadia|C1XX|1|2.5 196 237-263 10 2017-2024 Acadia AWD; Acadia FWD # SIDI
+GMC|Acadia|C1XX|1|2.0 Turbo 233 217-232 8 2020-2023 Acadia AWD; Acadia FWD # SIDI
+GMC|Acadia|C1XX|1|3.6 V6 314 250-322 16 2017-2023 Acadia AWD; Acadia FWD; Acadia Limited AWD; Acadia Limited FWD # SIDI
+GMC|Acadia|C1XX|2|2.5 Turbo 333 240-263 8 2024-2027 Acadia AWD; Acadia FWD # SIDI
+GMC|Terrain|Theta|1|2.4 185 216-237 17 2013-2017 Terrain AWD; Terrain FWD # SIDI/SIDI;/SIDI; FFV
+GMC|Terrain|Theta|1|3.6 V6 306 255-304 14 2013-2017 Terrain AWD; Terrain FWD # SIDI/SIDI;/SIDI; FFV
+GMC|Terrain|D2XX|1|1.5 Turbo 172 196-221 14 2018-2024 Terrain AWD; Terrain FWD # SIDI
+GMC|Terrain|D2XX|1|2.0 Turbo 256 217-240 6 2018-2020 Terrain AWD; Terrain FWD # SIDI
+GMC|Terrain|D2XX|1|1.6 Diesel 139 198-199 4 2018-2019 Terrain AWD; Terrain FWD # 
+GMC|Terrain|D2UX|1|1.5 Turbo 177 204-223 8 2025-2027 Terrain AWD; Terrain AWD  Denali/AT4; Terrain AWD Denali/AT4; Terrain FWD # SIDI
+Buick|Regal|Epsilon II|1|2.4 185 237-239 6 2013-2017 Regal # SIDI/SIDI; FFV
+Buick|Regal|Epsilon II|1|2.4 eAssist 185 194-195 4 2013-2016 Regal eAssist # SIDI/SIDI; eAssist
+Buick|Regal|Epsilon II|1|Turbo 2.0 223 231-254 16 2013-2017 Regal; Regal AWD # SIDI/SIDI; FFV/SIDI; FFV; Sport Transmission
+Buick|Regal|Epsilon II|1|GS 2.0 Turbo 263 231-254 16 2013-2017 Regal; Regal AWD # SIDI/SIDI; FFV/SIDI; FFV; Sport Transmission
+Buick|Regal|E2XX|1|Sportback 2.0 Turbo 254 213-227 9 2018-2020 Regal; Regal AWD; Regal TourX AWD # SIDI
+Buick|Regal|E2XX|1|TourX 2.0 Turbo 254 213-227 9 2018-2020 Regal; Regal AWD; Regal TourX AWD # SIDI
+Buick|Regal|E2XX|1|GS 3.6 V6 314 250-255 3 2018-2020 Regal AWD # SIDI
+Buick|LaCrosse|Epsilon II|1|2.4 eAssist 185 194-195 4 2013-2016 LaCrosse eAssist # SIDI/SIDI; eAssist
+Buick|LaCrosse|Epsilon II|1|3.6 V6 308 255-281 12 2013-2016 LaCrosse; LaCrosse AWD # SIDI/SIDI; FFV
+Buick|LaCrosse|P2XX|1|3.6 V6 314 224-240 6 2017-2019 LaCrosse; LaCrosse AWD # SIDI
+Buick|LaCrosse|P2XX|1|2.5 eAssist 197 190-191 2 2018-2019 LaCrosse eAssist # SIDI; Mild Hybrid; eAssist/SIDI; eAssist
+Buick|Verano|Delta II|1|2.4 182 222-226 5 2013-2017 Verano # SIDI/SIDI; FFV
+Buick|Verano|Delta II|1|Turbo 2.0 254 231-232 8 2013-2016 Verano # SIDI
+Buick|Cascada|Delta II|C|1.6 Turbo 203 232-245 4 2016-2019 Cascada # SIDI
+Buick|Encore|Gamma II|1|1.4 Turbo 140 185-218 30 2013-2022 Encore; Encore AWD; Encore FWD # SIDI/SIDI; Stop-Start
+Buick|Encore|Gamma II|1|1.4 Turbo 155 185-214 20 2017-2022 Encore; Encore AWD; Encore FWD # SIDI/SIDI; Stop-Start
+Buick|Encore GX|GEM|1|1.2 Turbo 139 184-198 7 2020-2026 Encore GX FWD; Encore GX FWD FFV # SIDI/SIDI; FFV
+Buick|Encore GX|GEM|1|1.3 Turbo 157 179-211 16 2020-2027 Encore GX AWD; Encore GX FWD # SIDI
+Buick|Envision|D2XX|1|2.5 199 221-234 8 2017-2020 Envision AWD; Envision FWD # SIDI
+Buick|Envision|D2XX|1|2.0 Turbo 256 245-250 5 2016-2020 Envision AWD # SIDI
+Buick|Envision|E2|1|2.0 Turbo 231 209-231 10 2021-2027 Envision AWD; Envision FWD # SIDI
+Buick|Enclave|Lambda|1|3.6 V6 279 289-322 10 2013-2017 Enclave AWD; Enclave FWD # SIDI
+Buick|Enclave|Lambda|1|3.6 V6 292 289-322 10 2013-2017 Enclave AWD; Enclave FWD # SIDI
+Buick|Enclave|C1XX|1|3.6 V6 314 258-280 14 2018-2024 Enclave AWD; Enclave FWD # SIDI
+Buick|Enclave|C1XX|2|2.5 Turbo 333 240-263 6 2025-2027 Enclave AWD; Enclave FWD # SIDI
+Buick|Envista|GEM|E|1.2 Turbo 139 184-185 5 2024-2026 Envista; Envista FFV # SIDI/SIDI; FFV
+Lincoln|Navigator|U326|1|5.4 V8 304 344-377 4 2013-2014 Navigator 2WD FFV; Navigator 4WD FFV # FFV
+Lincoln|Navigator|U326|1|3.5 V6 EcoBoost 385 305-339 12 2015-2017 Navigator 2WD; Navigator 4WD; Navigator L 2WD; Navigator L 4WD # SIDI
+Lincoln|Navigator|U554|1|3.5 V6 EcoBoost 456 287-316 14 2018-2022 Navigator 2WD; Navigator 4WD; Navigator L 2WD # SIDI
+Lincoln|Navigator|U554|1|3.5 V6 EcoBoost 446 287-317 7 2022-2024 Navigator 2WD; Navigator 4WD # SIDI/SIDI; Stop-Start
+Lincoln|Aviator|U611|1|3.0 V6 EcoBoost 406 263-290 17 2020-2027 Aviator AWD; Aviator RWD # SIDI/SIDI; without Stop-Start
+Lincoln|Aviator|U611|1|Grand Touring 3.0 V6 PHEV 501 130-130 4 2020-2023 Aviator PHEV AWD # SIDI; PHEV
+Lincoln|MKC|MKC|1|2.0 EcoBoost 248 240-257 13 2015-2019 MKC AWD; MKC FWD # SIDI/SIDI; Stop-Start
+Lincoln|MKC|MKC|1|2.3 EcoBoost 289 262-272 5 2015-2019 MKC AWD # SIDI
+Lincoln|Corsair|CX483|1|2.0 EcoBoost 254 221-234 14 2020-2026 Corsair AWD; Corsair FWD # SIDI/SIDI & PFI
+Lincoln|Corsair|CX483|1|2.3 EcoBoost 299 231-232 3 2020-2022 Corsair AWD # SIDI
+Lincoln|Corsair|CX483|1|Grand Touring 2.5 PHEV 270 73-76 5 2021-2026 Corsair AWD PHEV # PHEV
+Lincoln|Nautilus|U540|1|MKX 3.7 V6 307 272-293 6 2016-2018 MKX AWD; MKX FWD # 
+Lincoln|Nautilus|U540|1|2.7 V6 EcoBoost 340 244-290 12 2016-2023 MKX AWD; MKX FWD; Nautilus AWD; Nautilus FWD # SIDI
+Lincoln|Nautilus|U540|1|2.0 EcoBoost 254 239-251 16 2019-2023 Nautilus AWD; Nautilus FWD # SIDI
+Lincoln|Nautilus|U540 (2024)|1|2.0 EcoBoost 254 227-231 3 2024-2026 Nautilus AWD # SIDI/SIDI & PFI
+Lincoln|Nautilus|U540 (2024)|1|2.0 Hybrid 314 180-185 3 2024-2026 Nautilus HEV AWD # SIDI & PFI; Hybrid
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ 2.0 EcoBoost 243 212-240 16 2013-2020 MKZ AWD; MKZ FWD # SIDI
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ 3.7 V6 304 255-280 8 2013-2016 MKZ AWD; MKZ FWD # 
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ Hybrid 2.0 191 135-150 8 2013-2020 MKZ Hybrid FWD # Hybrid
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ 3.0 V6 EcoBoost 406 264-278 8 2017-2020 MKZ AWD; MKZ FWD # SIDI
+Lincoln|Continental|D544|1|3.7 V6 309 273-290 8 2017-2020 Continental  AWD; Continental  FWD # SIDI
+Lincoln|Continental|D544|1|2.7 V6 EcoBoost 340 262-281 8 2017-2020 Continental  AWD; Continental  FWD # SIDI
+Lincoln|Continental|D544|1|3.0 V6 EcoBoost 406 290-297 6 2017-2020 Continental  AWD; Continental Coach # SIDI
+Cadillac|CTS|Alpha|1|3.6 V6 340 234-303 22 2014-2019 CTS; CTS AWD; CTS Sedan; CTS Sedan AWD; CTS Wagon; CTS Wagon AWD # SIDI
+Cadillac|CTS|Alpha|1|V-Sport 3.6 V6 Twin Turbo 426 234-303 22 2014-2019 CTS; CTS AWD; CTS Sedan; CTS Sedan AWD; CTS Wagon; CTS Wagon AWD # SIDI
+Cadillac|ELR|Voltec|1|ELR 210 57-65 4 2014-2016 ELR; ELR Sport # PHEV
+Cadillac|ELR|Voltec|1|ELR 237 57-65 2 2016-2016 ELR; ELR Sport # PHEV
+Cadillac|ATS|Alpha|A|2.5 205 214-221 5 2013-2017 ATS # SIDI
+Cadillac|ATS|Alpha|A|2.0 Turbo 276 216-242 20 2013-2019 ATS; ATS AWD # SIDI
+Cadillac|ATS|Alpha|A|3.6 V6 325 234-295 18 2013-2019 ATS; ATS AWD; ATS-V # SIDI/SIDI; FFV
+Cadillac|ATS|Alpha|A|3.6 V6 340 234-295 18 2013-2019 ATS; ATS AWD; ATS-V # SIDI/SIDI; FFV
+Cadillac|XTS|Epsilon II|1|3.6 V6 309 251-302 20 2013-2019 XTS; XTS AWD # SIDI
+Cadillac|XTS|Epsilon II|1|V-Sport 3.6 V6 Twin Turbo 416 251-302 18 2014-2019 XTS; XTS AWD # SIDI
+Cadillac|CT6|Omega|1|2.0 Turbo 269 197-224 4 2016-2019 CT6 # SIDI
+Cadillac|CT6|Omega|1|3.6 V6 340 257-261 5 2016-2020 CT6 AWD # SIDI
+Cadillac|CT6|Omega|1|Plug-in 340 89-89 2 2017-2018 CT6 Plug-In # SIDI; PHEV
+Cadillac|CT6|Omega|1|Platinum 4.2 V8 Twin Turbo 507 324-324 2 2019-2020 CT6 AWD # SIDI
+Cadillac|CT4|Alpha|4|2.0 Turbo 241 203-222 14 2020-2026 CT4; CT4 AWD # SIDI
+Cadillac|CT4|Alpha|4|2.7 Turbo 314 221-240 28 2020-2026 CT4; CT4 AWD; CT4 V; CT4 V AWD # SIDI
+Cadillac|CT5|Alpha|5|2.0 Turbo 241 207-242 14 2020-2026 CT5; CT5 AWD # SIDI
+Cadillac|CT5|Alpha|5|3.0 V6 Twin Turbo 340 248-277 28 2020-2026 CT5; CT5 AWD; CT5 V; CT5 V AWD # SIDI
+Cadillac|Escalade|T1XX|1|6.2 V8 426 329-436 23 2021-2027 Escalade 2WD; Escalade 4WD; Escalade V 4WD; Escalade V AWD # SIDI/SIDI; Stop-Start
+Cadillac|Escalade|T1XX|1|3.0 Duramax 281 272-287 8 2021-2024 Escalade 2WD; Escalade 4WD # 
+Cadillac|SRX|Theta|1|3.6 V6 312 287-300 8 2013-2016 SRX; SRX 2WD; SRX AWD # SIDI/SIDI; FFV
+Cadillac|XT5|C1XX|1|2.0 Turbo 241 226-240 14 2020-2026 XT5 AWD; XT5 FWD # SIDI
+Cadillac|XT4|E2XX|1|2.0 Turbo 241 209-230 14 2019-2025 XT4 AWD; XT4 FWD # SIDI
+Cadillac|XT6|C1XX|6|2.0 Turbo 241 240-240 10 2021-2025 XT6 AWD; XT6 FWD # SIDI
+Cadillac|XT6|C1XX|6|3.6 V6 314 260-277 12 2020-2025 XT6 AWD; XT6 FWD # SIDI
+Cadillac V-Series|CTS-V|Sigma II|1|CTS-V 6.2 V8 Compresseur 564 344-398 12 2013-2015 CTS; CTS V; CTS Wagon # 
+Cadillac V-Series|CTS-V|Alpha|1|CTS-V 6.2 V8 Compresseur 649 329-337 4 2016-2019 CTS-V # SIDI
+Cadillac V-Series|ATS-V|Alpha|A|ATS-V 3.6 V6 Twin Turbo 470 234-295 16 2016-2019 ATS; ATS AWD; ATS-V # SIDI
+Cadillac V-Series|CT4-V|Alpha|4|CT4-V 2.7 Turbo 330 221-240 28 2020-2026 CT4; CT4 AWD; CT4 V; CT4 V AWD # SIDI
+Cadillac V-Series|CT4-V|Alpha|4|Blackwing 3.6 V6 Twin Turbo 479 297-306 10 2022-2026 CT4 V # SIDI
+Cadillac V-Series|CT5-V|Alpha|5|CT5-V 3.0 V6 Twin Turbo 365 248-277 28 2020-2026 CT5; CT5 AWD; CT5 V; CT5 V AWD # SIDI
+Cadillac V-Series|CT5-V|Alpha|5|Blackwing 6.2 V8 Compresseur 677 346-368 10 2022-2026 CT5 V # SIDI
+Cadillac V-Series|Escalade-V|T1XX|1|Escalade-V 6.2 V8 Compresseur 691 331-436 15 2023-2027 Escalade 2WD; Escalade 4WD; Escalade V 4WD; Escalade V AWD # SIDI
+Jeep|Cherokee|KL|1|2.4 187 219-256 30 2014-2019 Cherokee 4WD; Cherokee 4WD Active Drive II; Cherokee FWD; Cherokee Trailhawk 4WD # FFV
+Jeep|Cherokee|KL|2|2.4 182 219-256 15 2018-2023 Cherokee 4WD; Cherokee 4WD Active Drive II; Cherokee FWD; Cherokee Trailhawk 4WD # FFV
+Jeep|Cherokee|KL|2|3.2 V6 275 234-268 19 2018-2022 Cherokee 4WD; Cherokee 4WD Active Drive II; Cherokee FWD; Cherokee Trailhawk 4WD # 
+Jeep|Cherokee|KM|1|1.6T Hybrid 213 150-150 1 2026-2026 Cherokee AWD # Hybrid
+Jeep|Grand Cherokee|WK2|1|5.7 V8 365 327-366 4 2013-2014 Grand Cherokee 2WD; Grand Cherokee 4WD # 
+Jeep|Grand Cherokee|WK2|2|5.7 V8 365 327-347 11 2014-2021 Grand Cherokee 2WD; Grand Cherokee 4WD; Grand Cherokee L 4WD # 
+Jeep|Grand Cherokee|WL|1|3.6 V6 297 253-267 22 2022-2026 Grand Cherokee 2WD; Grand Cherokee 4WD; Grand Cherokee L 2WD; Grand Cherokee L 4WD; Grand Cherokee WK 2WD; Grand Cherokee WK 4WD # 
+Jeep|Grand Cherokee|WL|1|5.7 V8 362 331-331 5 2022-2024 Grand Cherokee 4WD; Grand Cherokee L 4WD # 
+Jeep|Grand Cherokee|WL|2|3.6 V6 297 253-267 12 2025-2027 Grand Cherokee 2WD; Grand Cherokee 4WD; Grand Cherokee L 2WD; Grand Cherokee L 4WD # 
+Jeep|Grand Cherokee|WL|2|2.0T 329 237-253 8 2026-2027 Grand Cherokee 2WD; Grand Cherokee 4WD; Grand Cherokee L 2WD; Grand Cherokee L 4WD # SIDI
+Jeep|Wrangler|JL|1|3.6 V6 289 272-322 34 2018-2024 New Wrangler 4WD; New Wrangler Unlimited 4WD; Wrangler 2dr 4WD; Wrangler 4WD; Wrangler 4dr 4WD; Wrangler Rubicon 2dr 4WD; Wrangler # 
+Jeep|Wrangler|JL|1|3.0 EcoDiesel 264 255-275 7 2020-2023 Wrangler 4dr EcoDiesel 4WD; Wrangler Rubic 4dr EcoDiesel 4WD; Wrangler Unlimited 4WD # 
+Jeep|Wrangler|JL|1|Rubicon 392 6.4 V8 477 387-393 4 2021-2024 Wrangler 4dr 4WD # 
+Jeep|Wrangler|JL|2|3.6 V6 289 272-322 18 2024-2027 Wrangler 2dr 4WD; Wrangler 4dr 4WD; Wrangler Rubicon 2dr 4WD; Wrangler Rubicon 4dr 4WD # 
+Jeep|Wrangler|JL|2|Rubicon 392 6.4 V8 477 393-395 2 2024-2025 Wrangler 4dr 4WD # 
+Jeep|Gladiator|JT|1|3.6 V6 289 290-312 14 2020-2027 Gladiator 4WD; Gladiator Pickup 4WD # 
+Jeep|Patriot|MK74|1|2.0 160 216-235 11 2013-2017 Patriot 2WD; Patriot FWD # 
+Jeep|Wagoneer|WS|1|5.7 V8 eTorque 397 298-324 4 2022-2023 Wagoneer 2WD; Wagoneer 4WD # Mild Hybrid
+Jeep|Wagoneer|WS|1|3.0 Hurricane 426 281-296 12 2023-2025 Wagoneer 2WD; Wagoneer 4WD; Wagoneer L 2WD; Wagoneer L 4WD # SIDI
+Jeep|Grand Wagoneer|WS|1|6.4 V8 478 370-374 3 2022-2023 Grand Wagoneer 2WD; Grand Wagoneer 4WD # 
+Jeep|Grand Wagoneer|WS|1|3.0 Hurricane HO 517 283-352 16 2022-2027 Grand Wagoneer 2WD; Grand Wagoneer 4WD; Grand Wagoneer L 2WD; Grand Wagoneer L 4WD # SIDI
+Ram|1500|DS|1|4.7 V8 314 341-349 2 2013-2013 1500 2WD; 1500 4WD # FFV
+Ram|1500|DS|1|5.7 Hemi V8 395 318-382 22 2013-2018 1500 2WD; 1500 4WD # 
+Ram|1500|DS|1|3.6 V6 309 280-295 17 2013-2018 1500 2WD; 1500 4WD # FFV
+Ram|1500|DS|1|3.0 EcoDiesel V6 243 273-289 10 2014-2018 1500 2WD; 1500 4WD # 
+Ram|1500 Classic|DS|2|3.6 V6 309 276-295 12 2019-2024 1500 Classic 2WD; 1500 Classic 4WD # FFV
+Ram|1500 Classic|DS|2|5.7 Hemi V8 395 318-328 22 2019-2024 1500 2WD; 1500 4WD; 1500 Classic 2WD; 1500 Classic 4WD # 
+Ram|1500 Classic|DS|2|3.0 EcoDiesel V6 243 242-289 6 2019-2021 1500 2WD; 1500 4WD; 1500 Classic 2WD; 1500 Classic 4WD # 
+Ram|1500|DT|1|3.6 V6 eTorque 309 253-260 14 2019-2025 1500 2WD; 1500 4WD # Mild Hybrid/Mild Hybrid; eTorque
+Ram|1500|DT|1|5.7 Hemi V8 401 318-328 22 2019-2024 1500 2WD; 1500 4WD; 1500 Classic 2WD; 1500 Classic 4WD # 
+Ram|1500|DT|1|5.7 Hemi V8 eTorque 401 275-295 12 2019-2024 1500 2WD; 1500 4WD # Mild Hybrid/Mild Hybrid; eTorque
+Ram|1500|DT|1|3.0 EcoDiesel V6 264 242-260 7 2020-2023 1500 2WD; 1500 4WD # 
+Ram|1500|DT|2|3.6 V6 eTorque 309 253-318 8 2025-2027 1500 2WD; 1500 4WD; 1500 Warlock 4WD # Mild Hybrid
+Ram|1500|DT|2|3.0 Hurricane Biturbo 426 269-374 14 2025-2027 1500 2WD; 1500 4WD; 1500 HO 4WD; 1500 RHO 4WD # SIDI
+Ram|1500|DT|2|3.0 Hurricane HO Biturbo 548 269-374 14 2025-2027 1500 2WD; 1500 4WD; 1500 HO 4WD; 1500 RHO 4WD # SIDI
+Ram|1500|DT|2|5.7 Hemi V8 eTorque 401 292-312 4 2026-2027 1500 2WD; 1500 4WD # Mild Hybrid/SIDI; Hybrid
+Chrysler|Town & Country|RT|T|3.6 V6 287 277-282 7 2013-2016 Town and Country # FFV
+Chrysler|Pacifica|RU|1|3.6 V6 291 249-280 22 2017-2027 Pacifica; Pacifica AWD # Stop-Start
+RIEN|Chrysler|Pacifica|RU|1|Hybrid 264
+Chrysler|Voyager|RU|V|3.6 V6 291 249-249 7 2020-2026 Voyager # 
+Chrysler|200|JS|2|2.4 175 231-264 6 2013-2014 200; 200 Convertible # 
+Chrysler|200|JS|2|3.6 V6 287 248-248 4 2013-2014 200; 200 Convertible # FFV
+Chrysler|200|UF|1|2.4 187 201-203 6 2015-2017 200 # FFV
+Chrysler|200|UF|1|3.6 V6 299 241-252 8 2015-2017 200; 200 AWD # FFV
+Chrysler|300|LD|1|3.6 V6 296 242-258 36 2013-2023 300; 300 AWD # FFV
+Chrysler|300|LD|1|3.6 V6 304 242-258 28 2015-2023 300; 300 AWD # FFV
+Chrysler|300|LD|1|5.7 Hemi V8 368 290-313 13 2013-2023 300; 300 AWD # 
+Chrysler|300|LD|1|SRT8 6.4 V8 476 323-324 2 2013-2014 300 SRT8 # 
+Chrysler|300|LD|1|300C 6.4 V8 492 308-308 1 2023-2023 300 # 
+Shelby|GT500|S197|1|5.8 V8 Compresseur 671 304-304 2 2013-2014 Mustang # Coupe or Conv./Shelby GT500; Coupe or Conv.
+Shelby|GT350|S550|1|5.2 V8 533 335-392 6 2016-2020 Shelby GT350 Mustang; Shelby GT500 Mustang # 
+Shelby|GT350|S550|1|R 5.2 V8 533 335-392 6 2016-2020 Shelby GT350 Mustang; Shelby GT500 Mustang # 
+Shelby|GT500|S550|2|5.2 V8 Compresseur 771 342-392 4 2020-2022 Shelby GT350 Mustang; Shelby GT500 Mustang # 
+Honda|Odyssey|RL1-RL6|1|3.5 V6 253 245-264 8 2013-2018 Odyssey # SIDI
+Honda|Odyssey|RL1-RL6|1|3.5 V6 284 245-252 12 2018-2027 Odyssey # SIDI
+Honda|Pilot|YF1-YF9|1|3.5 V6 253 241-278 10 2013-2016 Pilot 2WD; Pilot 4WD # SIDI
+Honda|Pilot|YF1-YF9|1|3.5 V6 284 241-276 41 2016-2026 Pilot 2WD; Pilot 4WD; Pilot AWD; Pilot AWD Touring/Elite/Black; Pilot AWD TrailSport; Pilot FWD # SIDI
+Honda|Ridgeline|YK|1|3.5 V6 253 314-314 2 2013-2014 Ridgeline Truck 4WD # 
+Honda|Ridgeline|YK|1|3.5 V6 284 253-277 17 2017-2026 Ridgeline AWD; Ridgeline AWD TrailSport; Ridgeline FWD # SIDI
+Nissan|Titan|A60 / A61|1|5.6 V8 309 365-397 12 2013-2015 Titan 2WD; Titan 4WD # FFV
+Nissan|Titan|A60 / A61|1|5.6 V8 395 304-339 24 2017-2024 Titan 2WD; Titan 4WD; Titan 4WD  PRO4X; Titan 4WD PRO-4X; Titan 4WD PRO4X # SIDI
+Nissan|Armada|TA60 / Y62|1|5.6 V8 309 345-387 14 2013-2017 Armada 2WD; Armada 4WD # FFV/SIDI
+Nissan|Armada|TA60 / Y62|1|5.6 V8 395 344-370 19 2017-2024 Armada 2WD; Armada 4WD # SIDI/SIDI; LDT/SIDI; MDPV/SIDI; MDPV (Curb Weight >6000 lbs)
+Volkswagen|Atlas|CA1|1|2.0 TSI 238 226-273 39 2018-2027 Atlas; Atlas 4motion; Atlas 4motion Peak Edition; Atlas Cross Sport; Atlas Cross Sport 4motion; Atlas SE 4motion; Atlas SEL 4motio # SIDI
+Volkswagen|Atlas|CA1|1|3.6 VR6 280 270-301 20 2018-2023 Atlas; Atlas 4motion; Atlas Cross Sport; Atlas Cross Sport 4motion # SIDI
+Volkswagen|Atlas Cross Sport|I|1|2.0 TSI 238 240-273 15 2020-2023 Atlas; Atlas 4motion; Atlas Cross Sport; Atlas Cross Sport 4motion # SIDI
+Volkswagen|Atlas Cross Sport|I|1|3.6 VR6 280 270-301 16 2020-2023 Atlas; Atlas 4motion; Atlas Cross Sport; Atlas Cross Sport 4motion # SIDI
+Volkswagen|Taos|I|1|1.5 TSI 160 178-204 8 2022-2025 Taos; Taos 4motion # SIDI
+Volkswagen|Taos|I|2|1.5 TSI 176 178-204 8 2024-2027 Taos; Taos 4motion # SIDI
+Volkswagen|Passat|NMS|1|1.8 TSI 172 190-201 5 2014-2016 Passat # SIDI
+Volkswagen|Passat|NMS|1|3.6 VR6 284 242-242 4 2013-2016 Passat # SIDI
+Volkswagen|Passat|NMS|1|2.0 TDI 152 186-190 2 2015-2015 Passat # 
+Volkswagen|Passat|NMS|2|1.8 TSI 172 190-204 2 2016-2017 Passat # SIDI
+Volkswagen|Passat|NMS|2|2.0 TSI 176 188-188 2 2018-2019 Passat # SIDI
+Volkswagen|Passat|NMS|2|3.6 VR6 284 242-246 3 2016-2018 Passat # SIDI
+Volkswagen|Passat|NMS II|1|2.0 TSI 176 195-205 3 2020-2022 Passat # SIDI
+Volkswagen|Jetta|A7|1|1.4 TSI 149 162-165 6 2019-2021 Jetta # SIDI
+Volkswagen|Jetta|A7|1|GLI 2.0 TSI 231 195-199 6 2019-2021 Jetta; Jetta GLI # SIDI
+Volkswagen|Jetta|A7|2|1.5 TSI 160 159-169 15 2022-2027 Jetta; Jetta SE/SEL; Jetta Sport/SE/SEL # SIDI
+RIEN|Volkswagen|Jetta|A7|2|GLI 2.0 TSI 231
+Volkswagen|Routan|I|1|3.6 V6 287 282-283 2 2013-2014 Routan # FFV
+Mazda|Mazda CX-50|CX-50|1|2.5 190 200-221 8 2023-2026 CX-50 4WD # SIDI
+Mazda|Mazda CX-50|CX-50|1|2.5 Turbo 260 200-221 8 2023-2026 CX-50 4WD # SIDI
+Mazda|Mazda CX-50|CX-50|1|2.5 Hybrid 222 145-145 2 2025-2026 CX-50 4WD # SIDI & PFI; Hybrid
+Mazda|Mazda CX-70|KK|1|3.3 Turbo MHEV 284 217-222 4 2025-2026 CX-70 4WD; CX-70 Hybrid Boost High Power 4WD; CX-70 Hybrid Boost Low Power 4WD # SIDI; Mild Hybrid
+Mazda|Mazda CX-70|KK|1|3.3 Turbo MHEV 345 217-222 4 2025-2026 CX-70 4WD; CX-70 Hybrid Boost High Power 4WD; CX-70 Hybrid Boost Low Power 4WD # SIDI; Mild Hybrid
+Mazda|Mazda CX-70|KK|1|PHEV 2.5 328 83-104 2 2025-2026 CX-70 4WD PHEV; CX-70 SC 4WD # SIDI; PHEV
+Mazda|Mazda CX-90|KK|1|3.3 Turbo MHEV 284 220-222 8 2024-2027 CX-90 4WD # SIDI; Mild Hybrid
+Mazda|Mazda CX-90|KK|1|3.3 Turbo MHEV 345 220-222 8 2024-2027 CX-90 4WD # SIDI; Mild Hybrid
+Mazda|Mazda CX-90|KK|1|PHEV 2.5 328 99-104 3 2024-2026 CX-90 4WD; CX-90 4WD PHEV # SIDI; PHEV
+Hyundai|Palisade|LX2|1|3.8 V6 295 250-265 12 2020-2025 Palisade AWD; Palisade FWD # SIDI
+Hyundai|Palisade|LX3|1|3.5 V6 291 253-298 6 2026-2027 Palisade AWD; Palisade FWD; Palisade XRT Pro # SIDI & PFI
+Hyundai|Palisade|LX3|1|2.5 Turbo Hybrid 334 160-186 6 2026-2027 Palisade Hybrid AWD; Palisade Hybrid FWD; Palisade Hybrid FWD Blue # SIDI; Hybrid
+RIEN|Kia|K4|CL4|1|1.6 Hybrid 141
+Kia|Sorento|UM|1|2.4 GDI 188 226-247 10 2016-2020 Sorento AWD; Sorento FWD # SIDI
+Kia|Telluride|ON|1|3.8 V6 295 245-275 12 2020-2025 Telluride AWD; Telluride FWD # SIDI
+RIEN|Kia|Carnival / Sedona|KA4|1|2.2 CRDi 202
+RIEN|Kia|Carnival / Sedona|KA4|1|1.6 T-GDi HEV 245
+Kia|K5 / Optima|DL3|1|1.6T 183 172-196 10 2021-2024 K5; K5 AWD # SIDI/SIDI; Stop-Start
+Kia|K5 / Optima|DL3|1|2.5 194 185-206 8 2021-2025 K5; K5 AWD # SIDI & PFI/SIDI & PFI; Stop-Start
+Genesis|G80|DH|1|3.8 V6 GDI 4WD 315 255-286 10 2015-2017 G80 AWD; G80 RWD; Genesis AWD; Genesis Coupe; Genesis RWD # SIDI
+Genesis|G90|RS4|1|3.5T V6 48V AWD 415 274-274 4 2023-2026 G90 MHEV # SIDI & PFI; Mild Hybrid
+Genesis|GV80|JX1|1|3.5T AWD 380 278-278 4 2021-2024 GV80 AWD # SIDI & PFI
+Genesis|GV80|JX1|2|3.5T AWD 380 278-298 3 2024-2026 GV80 AWD # SIDI & PFI
+Genesis|GV80|JX1|2|Coupé 3.5T AWD 380 278-298 3 2024-2026 GV80 AWD # SIDI & PFI
+Genesis|GV80|JX1|2|Coupé 3.5T 48V AWD 415 283-290 2 2025-2026 GV80 MHEV # SIDI & PFI; Mild Hybrid
+Subaru|WRX|VA|1|2.0 Turbo 272 232-268 14 2015-2021 WRX # SIDI
+Subaru|WRX|VB|1|2.4 Turbo 275 253-262 10 2022-2026 WRX # SIDI
+RIEN|Infiniti|G|V36|1|G25 2.5 V6 222
+Infiniti|Q70L|Y51L|1|3.7 V6 335 267-276 10 2015-2019 Q70; Q70 AWD # 
+Infiniti|Q70L|Y51L|1|5.6 V8 426 288-305 10 2015-2019 Q70; Q70 AWD # SIDI
+Infiniti|QX50|J55|1|2.0 VC-Turbo AWD 272 209-227 4 2019-2020 QX50; QX50 AWD # SIDI & PFI/SIDI & PFI; VCR
+Infiniti|QX55|J55C|1|2.0 VC-Turbo AWD 272 226-227 4 2022-2025 QX55 AWD # SIDI & PFI
+Infiniti|QX60|L50|1|3.5 V6 269 240-275 16 2013-2020 JX35 AWD; JX35 FWD; QX60 AWD; QX60 FWD # SIDI
+Infiniti|QX60|L50|1|3.5 V6 AWD 269 240-275 16 2013-2020 JX35 AWD; JX35 FWD; QX60 AWD; QX60 FWD # SIDI
+Infiniti|QX60|L51|1|3.5 V6 AWD 299 240-253 6 2022-2024 QX60 AWD; QX60 FWD # SIDI
+Infiniti|QX60|L51|1|2.0 VC-Turbo AWD 272 231-235 6 2025-2027 QX60 AWD; QX60 FWD # SIDI & PFI
+Infiniti|QX80|Z62|1|5.6 V8 406 339-369 28 2013-2024 QX56 2WD; QX56 4WD; QX80 2WD; QX80 4WD; QX80 4WD (over 6000 lbs curb weight) # SIDI/SIDI; MDPV/SIDI; MDPV (Curb Weight >6000 lbs)/SIDI; Ove
+Infiniti|QX80|Z63|1|3.5 V6 Biturbo AWD 456 313-324 6 2025-2027 QX80 2WD; QX80 4WD # SIDI
+Mitsubishi|Outlander|GF|1|2.4 167 199-229 20 2016-2020 Outlander 2WD; Outlander 4WD; Outlander Sport 2WD; Outlander Sport 4WD # 
+Karma|Revero|Revero|1|EREV 409 43-97 3 2018-2020 Revero; Revero GT (21-inch wheels) # PHEV/SIDI; PHEV
+Karma|Revero|Revero|2|GT EREV 543 43-43 1 2020-2020 Revero GT (21-inch wheels) # SIDI; PHEV
+Karma|GS-6|Revero|3|EREV 543 43-60 2 2021-2021 GS-6 (21-inch wheels); GS-6 (22-inch wheels) # SIDI; PHEV
+178
+Ford USA|NASCAR Cup|Cup|1|5.86 V8 750|1955|None
+Ford USA|Mustang Cobra Jet|S197 / S550|D|5.2 V8 Compresseur 800|2008|None
+Chevrolet|Orlando|J309|1|1.7 VCDi 130|2013|2015
+Chevrolet|Express|GMT600|1|4.3 V6 203|1995|None
+Chevrolet|Express|GMT600|1|6.0 V8 350|1995|None
+Chevrolet|NASCAR Cup|Cup|1|5.86 V8 750|1955|None
+Chevrolet|Camaro GT4.R|Camaro VI|C|6.2 V8 455|2017|2023
+Chevrolet Corvette|Corvette C6.R|C6|C|GT2 5.5 V8 470|2009|2013
+Chevrolet Corvette|Corvette C7.R|C7|C|5.5 V8 500|2014|2019
+Chevrolet Corvette|Corvette C8.R|C8|C|5.5 V8 500|2020|2023
+Acura|CDX|TC|1|1.5 Turbo 185|2016|2022
+Acura|ARX-05|ARX-05|1|3.5 V6 Biturbo 600|2018|2022
+Acura|ARX-06|ARX-06|1|2.4 V6 Biturbo Hybride 680|2023|None
+Dodge|Viper GTS-R (VX)|VX|C|8.0 V10 500|2012|2014
+GMC|Savana|GMT610|1|4.3 V6 280|2018|None
+GMC|Savana|GMT610|1|4.8 V8 289|2003|2017
+GMC|Savana|GMT610|1|6.0 V8 347|2003|2019
+GMC|Savana|GMT610|1|6.6 V8 406|2020|None
+GMC|Savana|GMT610|1|2.8 Duramax 184|2017|None
+Cadillac|Cadillac F1|2026|1|1.6 V6 Turbo Hybride Ferrari 1000|2026|None
+Cadillac V-Series|CTS-V.R|CTS-V.R|1|2011 3.6 V6 Biturbo 600|2011|2013
+Cadillac V-Series|ATS-V.R|ATS-V.R|1|3.6 V6 Biturbo 600|2015|2017
+Cadillac V-Series|DPi-V.R|DPi|1|5.5 V8 600|2017|2022
+Cadillac V-Series|V-Series.R|LMDh|1|5.5 V8 Hybride 680|2023|None
+Jeep|Compass|J4U|1|Hybrid Plug-in 1.6 195|2026|None
+Shelby|Super Snake|S197|1|5.8 V8 Compresseur 862|2013|2014
+Shelby|Super Snake|S550 / S650|1|5.0 V8 Compresseur 812|2017|2023
+Shelby|Super Snake|S550 / S650|1|5.0 V8 Compresseur 842|2024|None
+Honda|Prelude|BF1|1|e:HEV 200|2026|None
+Honda|NSX-GT|NC1|C|2.0 Turbo 650|2014|2023
+Honda|Civic Type R-GT|FL5|C|2.0 Turbo 650|2024|None
+Honda|Civic WTCC|FK|C|1.6 Turbo 380|2012|2017
+Nissan|GT-R LM Nismo|LMP1|1|3.0 V6 Biturbo Hybride 1250|2015|2015
+Volkswagen|Polo|AW|1|GTI 2.0 TSI 207|2020|2021
+Volkswagen|Touran|1T|3|1.4 TSI 150|2010|2015
+Volkswagen|Touareg|7P|1|4.2 V8 360|2010|2014
+Volkswagen|Phaeton|3D|1|3.0 TDI 262|2014|2016
+Volkswagen|Transporter|T6|2|2.0 TDI 90|2019|2024
+Volkswagen|Crafter|SY|1|2.0 TDI 122|2017|None
+Volkswagen|Polo GTI R5|Polo VI|R|1.6 Turbo 272|2018|2021
+Mazda|MPV|LV / LW / LY|1|2.3 Turbo 245|2006|2016
+Mazda|BT-50|J97M / UP|1|2.2 D 150|2006|2020
+Mazda|BT-50|J97M / UP|1|3.2 D 200|2011|2020
+Mazda|MX-5 Cup|ND|C|2.0 181|2016|None
+Mazda|RT24-P|DPi|1|2.0 Turbo 600|2017|2021
+Hyundai|Elantra|MD|1|1.6 132|2011|2015
+Hyundai|Elantra|AD|1|1.6 128|2016|2020
+Hyundai|i30|GD|2|1.6 GDI 120|2015|2016
+Hyundai|i30|PD|3|1.0 T-GDi 48V 100|2024|None
+Hyundai|ix20|JC|1|1.4 CRDi 77|2010|2019
+Hyundai|Staria|US4|1|1.6 T-GDi Hybrid 245|2025|None
+Hyundai|i20 N Rally1|i20 N Rally1|1|1.6 Turbo Hybride 500|2022|None
+Hyundai|i20 N Rally2|i20 R5 / N Rally2|1|1.6 Turbo 280|2016|None
+Kia|Sportage|NQ5|2|1.6 T-GDi PHEV 4x4 252|2025|None
+Genesis|G80|RG3|1|2.2D AWD 210|2021|2025
+Genesis|GMR-001|LMDh|1|3.2 V8 Biturbo Hybride 680|2026|None
+Subaru|Forester|SK|1|2.0 156|2018|2024
+Subaru|WRX STI Nürburgring|VAB|C|2.0 Turbo 340|2009|None
+Infiniti|Q50|V37|1|2.2d AWD 170|2013|2017
+Karma|Gyesera|Gyesera|1|EREV 574|2025|None
+Fisker|Fisker Project Ronin|None|None|Coupé Electrique|None|None
+Fisker|Karma|None|None|Sedan Hybride|None|None
+Fisker|Ocean|None|None|SUV électrique|2023|2024
+Ford|Tourneo Courier|B795|1|1.5 EcoBlue 100|2023|None
+Ford|Transit|V363|1|2.0 EcoBlue 130|2014|None
+Ford|Transit|V363|1|2.0 EcoBlue 170|2014|None
+Ford|Puma Rally1|Puma Rally1|1|1.6 Turbo Hybride 500|2022|None
+Ford|GT LM GTE|GT (2017)|C|3.5 V6 Biturbo 510|2016|2019
+Ford|Raptor T1+|T1+|1|5.0 V8 400|2024|None
+Ford|Formula Ford|1600 Kent|1|1.6 Kent 105|1967|None
+Ford|Formula Ford|EcoBoost 1.6|1|1.6 EcoBoost Turbo 165|2012|2014
+Ford|Formule 4 Ford|Mygale M14-F4|1|1.6 EcoBoost Turbo 160|2015|2021

@@ -56,7 +56,7 @@ class VoitureModele(models.Model):
     )
     co2_norme = models.CharField(
         _("Norme du CO2"), max_length=4, blank=True, default="",
-        choices=[("WLTP", "WLTP"), ("NEDC", "NEDC")],
+        choices=[("WLTP", "WLTP"), ("NEDC", "NEDC"), ("EPA", "EPA (USA)")],
         help_text=_("Cycle de mesure de la valeur de CO2 : WLTP (depuis 2018) ou NEDC (avant).")
     )
 

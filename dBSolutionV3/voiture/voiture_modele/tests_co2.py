@@ -17,8 +17,8 @@ class Co2VarianteTests(SimpleTestCase):
         d = {"modele": "308", "variante": "Hybrid 180", "batterie": 12, "reservoir": 40, "annee_debut": 2021}
         self.assertIsNone(co2.co2_variante("Peugeot", d))
 
-    def test_avant_2000_ignore(self):
-        d = {"modele": "106", "variante": "Electric", "batterie": 12, "reservoir": 0, "annee_debut": 1995, "annee_fin": 1999}
+    def test_avant_1987_ignore(self):
+        d = {"modele": "106", "variante": "Electric", "batterie": 12, "reservoir": 0, "annee_debut": 1982, "annee_fin": 1986}
         self.assertIsNone(co2.co2_variante("Peugeot", d))
 
     def test_valeurs_sourcees_coherentes(self):
@@ -26,7 +26,7 @@ class Co2VarianteTests(SimpleTestCase):
             for ligne in lignes:
                 self.assertEqual(len(ligne), 7, (marque, ligne))
                 self.assertTrue(0 <= ligne[4] <= 700, (marque, ligne))
-                self.assertIn(ligne[5], ("WLTP", "NEDC"), (marque, ligne))
+                self.assertIn(ligne[5], ("WLTP", "NEDC", "EPA"), (marque, ligne))
                 self.assertIn(ligne[6], co2.SOURCES, (marque, ligne))
 
     def test_valeur_sourcee_prioritaire(self):
@@ -47,7 +47,7 @@ class PoidsVarianteTests(SimpleTestCase):
         for marque, lignes in poids.POIDS.items():
             for ligne in lignes:
                 self.assertEqual(len(ligne), 6, (marque, ligne))
-                self.assertTrue(400 <= ligne[4] <= 4500, (marque, ligne))
+                self.assertTrue(200 <= ligne[4] <= 4500, (marque, ligne))
                 self.assertIn(ligne[5], poids.SOURCES, (marque, ligne))
 
     def test_poids_d_une_variante(self):

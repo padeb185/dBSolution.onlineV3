@@ -86,7 +86,9 @@ def simulateur_achat_modeles(request):
         ligne = {
             "id": str(m.pk), "modele": (m.nom_modele or "").strip(), "generation": (m.generation or "").strip(),
             "phase": (m.phase or "").strip(), "variante": (m.nom_variante or "").strip(),
-            "annee_debut": m.annee_debut, "annee_fin": m.annee_fin, "poids": m.poids_kg, "co2": m.co2_g_km,
+            "annee_debut": m.annee_debut, "annee_fin": m.annee_fin, "poids": m.poids_kg,
+            # Cycle américain (EPA) : pas comparable au WLTP, donc jamais proposé pour le calcul des taxes.
+            "co2": None if m.co2_norme == "EPA" else m.co2_g_km,
             "batterie": m.capacite_batterie, "nb_moteurs": len(moteurs),
         }
         if moteur is not None:

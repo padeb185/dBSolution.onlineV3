@@ -19,12 +19,14 @@ for ligne in sys.stdin.read().strip().split('\n'):
     d=[x for x in MODELES[b] if (x['modele'],x.get('generation') or '',str(x.get('phase')),x.get('variante'))==(mo,g,p,v)]
     assert len(d)==1,('variante introuvable',ligne)
     assert C.co2_variante(b,d[0]) is None,('deja rempli',ligne)
-    u=(B+c[7].strip('/')+'/') if len(c)>7 else idx[(P._cle(b),)+tuple(P._cle(t) for t in(mo,g,p,v))]
-    assert 'adac.de' in u,ligne
+    u=(c[7] if c[7].startswith('https://') else B+c[7].strip('/')+'/') if len(c)>7 else idx[(P._cle(b),)+tuple(P._cle(t) for t in(mo,g,p,v))]
+    assert any(h in u for h in('adac.de','press.bmwgroup.com','newsroom.bmwgroup.com','newsroom.porsche.com','mercedes-benz','ferrari.com','astonmartin','lamborghini.com','mclaren.com','cars.mclaren.press','mini','media.jaguar.com','presse.dacia.de','media.renaultgroup.com','www.volkswagen.co.uk','www.citroen.de','caterhamcars.com','brabus.com','ruf-automobile.de','dacia.ro','press.renault.co.uk','byd.com','seat-cupra-mediacenter.com','media.audi.com','www.mg.co.uk','media.toyota.co.uk','www.renault.fr','www.hyundai.com','lancia.it','porsche.com','morgan-motor.com','dacia.com','dacia.es','vauxhall.co.uk','subaru-presse.de','nissannews.com','newsroom.toyota.eu','bentleymotors.com','bugatti.com','peugeot.com','alfaromeo.com','skoda-storyboard.com','media.ford.com','alpinecars.com','rolls-roycemotorcars.com','genesisnewseurope.com','media.landrover.com','media.jaguarlandrover.com','media.daimler.com','audi-mediacenter.com','volkswagen-newsroom.com','press.renault.co.uk','media.renaultgroup.com','hyundai.news','kia.com','seat.com','media.renault','media.stellantis.com')) and u.startswith('https://'),ligne
     assert not any(tuple(r[:4])==(mo,g,p,v) for r in L.get(b,[])),('doublon',ligne)
     L.setdefault(b,[]).append((mo,g,p,v,co2,norme,u)); n+=1
 T='''"""
-Taux de CO2 (g/km) des variantes lus sur les fiches de l'ADAC (Autokatalog, valeurs du constructeur).
+Taux de CO2 (g/km) des variantes : valeurs du constructeur lues sur les fiches et PDF de l'ADAC ou, depuis le
+lot 183, dans les documents de presse officiels des constructeurs (BMW PressClub, Porsche Newsroom...).
+Fourchette publiée : valeur la plus basse (pneus et options de base), avec la boîte de série.
 
 FICHIER GÉNÉRÉ par Claude outputs/co2_adac/ajout_co2.py. Ne remplit que les variantes sans autre source :
 les valeurs saisies (co2.py) et celles de la VCA (co2_vca.py) priment.

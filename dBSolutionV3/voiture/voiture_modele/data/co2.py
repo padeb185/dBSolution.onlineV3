@@ -8,6 +8,8 @@ Aucune valeur officielle n'existe avant 1996 environ : ces variantes restent vid
 Norme : "WLTP" (valeurs mesurées depuis 2018) ou "NEDC" (valeurs d'homologation antérieures).
 Les deux cycles ne sont pas comparables : une valeur NEDC est plus basse que la valeur WLTP
 de la même voiture ; elle ne convient qu'aux barèmes de taxes de son époque.
+"EPA" : voitures américaines vendues depuis 2013 (co2_epa.py), cycle américain, grammes par mile convertis
+en g/km ; jamais utilisée par le simulateur d'achat (taxes).
 
 Deux origines :
   1. règle automatique : une variante 100 % électrique (batterie, pas de réservoir) émet 0 g/km
@@ -150,6 +152,9 @@ from voiture.voiture_modele.data.co2_adac import CO2_ADAC  # noqa: E402
 # Fichiers officiels de l'ADEME (fichier généré) : idem, derrière l'ADAC.
 from voiture.voiture_modele.data.co2_ademe import CO2_ADEME  # noqa: E402
 
+# Voitures américaines (fueleconomy.gov, cycle EPA) : en dernier recours.
+from voiture.voiture_modele.data.co2_epa import CO2_EPA  # noqa: E402
+
 ANNEE_WLTP = 2018
 ANNEE_MINI = 1987      # variantes arrêtées avant cette année : non traitées
 
@@ -160,7 +165,7 @@ def _cle(texte):
 
 def _index():
     index = {}
-    for table in (CO2_ADEME, CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
+    for table in (CO2_EPA, CO2_ADEME, CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
         for marque, lignes in table.items():
             for modele, generation, phase, variante, co2, norme, _source in lignes:
                 index[(_cle(marque), _cle(modele), _cle(generation), _cle(phase), _cle(variante))] = (int(co2), norme)

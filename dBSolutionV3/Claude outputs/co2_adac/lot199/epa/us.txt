@@ -1,0 +1,661 @@
+Ford USA|Mustang|S197|1|3.7 V6 309|2011|2014
+Ford USA|Mustang|S197|1|GT 5.0 V8 426|2013|2014
+Ford USA|Mustang|S197|1|Boss 302 5.0 V8 450|2012|2013
+Ford USA|Taurus|D3|2|3.5 V6 291|2013|2019
+Ford USA|Taurus|D3|2|2.0 EcoBoost 243|2013|2019
+Ford USA|Taurus|D3|2|SHO 3.5 EcoBoost 370|2009|2019
+Ford USA|Fusion|CD4|1|2.5 177|2012|2020
+Ford USA|Fusion|CD4|1|1.5 EcoBoost 184|2014|2020
+Ford USA|Fusion|CD4|1|2.0 EcoBoost 243|2012|2020
+Ford USA|Fusion|CD4|1|Sport 2.7 EcoBoost 330|2016|2020
+Ford USA|Fusion|CD4|1|Hybrid 2.0 191|2012|2020
+Ford USA|Fusion|CD4|1|Energi 2.0 PHEV 191|2012|2020
+Ford USA|Bronco Sport|CX430|1|1.5 EcoBoost 183|2020|None
+Ford USA|Bronco Sport|CX430|1|2.0 EcoBoost 253|2020|None
+Ford USA|Explorer|U502|1|3.5 V6 294|2010|2019
+Ford USA|Explorer|U502|1|2.0 EcoBoost 243|2010|2019
+Ford USA|Explorer|U502|1|2.3 EcoBoost 284|2016|2019
+Ford USA|Explorer|U502|1|Sport 3.5 EcoBoost 370|2013|2019
+Ford USA|Explorer|U625|1|2.3 EcoBoost 304|2019|None
+Ford USA|Explorer|U625|1|ST 3.0 EcoBoost 406|2019|None
+Ford USA|Explorer|U625|1|Plug-in Hybrid 3.0 457|2019|2023
+Ford USA|Expedition|U324|1|5.4 V8 314|2006|2014
+Ford USA|Expedition|U324|1|3.5 EcoBoost 370|2015|2017
+Ford USA|Expedition|U553|1|3.5 EcoBoost 380|2017|None
+Ford USA|Expedition|U553|1|Platinum 3.5 EcoBoost 406|2017|None
+Ford USA|Edge|CD3|1|3.5 V6 269|2006|2014
+Ford USA|Edge|CD3|1|Sport 3.7 V6 309|2010|2014
+Ford USA|Edge|CD3|1|2.0 EcoBoost 243|2011|2014
+Ford USA|Flex|D4|1|3.5 V6 291|2013|2019
+Ford USA|Flex|D4|1|3.5 EcoBoost 370|2009|2019
+Ford USA|Maverick|P758|1|Hybrid 2.5 194|2021|None
+Ford USA|Maverick|P758|1|2.0 EcoBoost 253|2021|None
+Ford USA|F-150|P415|1|3.7 V6 306|2011|2014
+Ford USA|F-150|P415|1|5.0 V8 365|2011|2014
+Ford USA|F-150|P415|1|3.5 EcoBoost 370|2011|2014
+Ford USA|F-150|P415|1|6.2 V8 417|2011|2014
+Ford USA|F-150|P415|1|SVT Raptor 6.2 V8 417|2010|2014
+Ford USA|F-150|P552|1|3.5 V6 286|2014|2017
+Ford USA|F-150|P552|1|3.3 V6 294|2018|2020
+Ford USA|F-150|P552|1|2.7 EcoBoost 330|2014|2020
+Ford USA|F-150|P552|1|5.0 V8 390|2014|2017
+Ford USA|F-150|P552|1|5.0 V8 401|2018|2020
+Ford USA|F-150|P552|1|3.5 EcoBoost 380|2014|2020
+Ford USA|F-150|P552|1|Raptor 3.5 EcoBoost 456|2017|2020
+Ford USA|F-150|P552|1|Diesel 3.0 V6 254|2018|2020
+Ford USA|F-150|P702|1|3.3 V6 294|2020|2023
+Ford USA|F-150|P702|1|2.7 EcoBoost 330|2020|None
+Ford USA|F-150|P702|1|5.0 V8 406|2020|None
+Ford USA|F-150|P702|1|3.5 EcoBoost 406|2020|None
+Ford USA|F-150|P702|1|PowerBoost 3.5 Hybrid 436|2020|None
+Ford USA|F-150|P702|1|Raptor 3.5 EcoBoost 456|2020|None
+Ford USA|F-150|P702|1|Raptor R 5.2 V8 Compresseur 710|2022|None
+Ford USA|F-250|2011|2|6.2 V8 390|2012|2016
+Ford USA|F-250|2011|2|Diesel 6.7 V8 Power Stroke 406|2012|2014
+Ford USA|F-250|2011|2|Diesel 6.7 V8 Power Stroke 446|2014|2016
+Ford USA|F-250|2017|1|6.2 V8 390|2016|2022
+Ford USA|F-250|2017|1|7.3 V8 Godzilla 436|2019|2022
+Ford USA|F-250|2017|1|Diesel 6.7 V8 Power Stroke 446|2016|2019
+Ford USA|F-250|2017|1|Diesel 6.7 V8 Power Stroke 482|2019|2022
+Ford USA|F-250|2023|1|6.8 V8 411|2022|None
+Ford USA|F-250|2023|1|7.3 V8 Godzilla 436|2022|None
+Ford USA|F-250|2023|1|Diesel 6.7 V8 Power Stroke 482|2022|None
+Ford USA|F-250|2023|1|Diesel 6.7 V8 Power Stroke High Output 507|2022|None
+Ford USA|F-350|2011|2|6.2 V8 390|2012|2016
+Ford USA|F-350|2011|2|Diesel 6.7 V8 Power Stroke 406|2012|2014
+Ford USA|F-350|2011|2|Diesel 6.7 V8 Power Stroke 446|2014|2016
+Ford USA|F-350|2017|1|6.2 V8 390|2016|2022
+Ford USA|F-350|2017|1|7.3 V8 Godzilla 436|2019|2022
+Ford USA|F-350|2017|1|Diesel 6.7 V8 Power Stroke 446|2016|2019
+Ford USA|F-350|2017|1|Diesel 6.7 V8 Power Stroke 482|2019|2022
+Ford USA|F-350|2023|1|6.8 V8 411|2022|None
+Ford USA|F-350|2023|1|7.3 V8 Godzilla 436|2022|None
+Ford USA|F-350|2023|1|Diesel 6.7 V8 Power Stroke 482|2022|None
+Ford USA|F-350|2023|1|Diesel 6.7 V8 Power Stroke High Output 507|2022|None
+Ford USA|F-450|2011|2|Diesel 6.7 V8 Power Stroke 406|2012|2014
+Ford USA|F-450|2011|2|Diesel 6.7 V8 Power Stroke 446|2014|2016
+Ford USA|F-450|2017|1|Diesel 6.7 V8 Power Stroke 446|2016|2019
+Ford USA|F-450|2017|1|Diesel 6.7 V8 Power Stroke 482|2019|2022
+Ford USA|F-450|2023|1|Diesel 6.7 V8 Power Stroke 482|2022|None
+Ford USA|F-450|2023|1|Diesel 6.7 V8 Power Stroke High Output 507|2022|None
+Ford USA|Escape|C520|1|2.5 170|2012|2016
+Ford USA|Escape|C520|1|1.6 EcoBoost 180|2012|2016
+Ford USA|Escape|C520|1|2.0 EcoBoost 243|2012|2016
+Ford USA|Escape|C520|2|2.5 170|2016|2019
+Ford USA|Escape|C520|2|1.5 EcoBoost 181|2016|2019
+Ford USA|Escape|C520|2|2.0 EcoBoost 248|2016|2019
+Ford USA|Escape|C482|1|1.5 EcoBoost 184|2019|2025
+Ford USA|Escape|C482|1|2.0 EcoBoost 253|2019|2025
+Ford USA|Escape|C482|1|Hybrid 2.5 203|2019|2025
+Ford USA|Escape|C482|1|Plug-in Hybrid 2.5 213|2021|2025
+Ford USA|Transit|V363|1|3.7 V6 279|2014|2019
+Ford USA|Transit|V363|1|3.5 V6 EcoBoost 314|2014|2019
+Ford USA|Transit|V363|1|Diesel 3.2 Power Stroke 188|2014|2019
+Ford USA|Transit|V363|2|3.5 V6 PFDi 279|2019|None
+Ford USA|Transit|V363|2|3.5 V6 EcoBoost 314|2019|None
+Ford USA|NASCAR Cup|Cup|1|5.86 V8 750|1955|None
+Ford USA|Mustang Cobra Jet|S197 / S550|D|5.2 V8 Compresseur 800|2008|None
+Toyota USA|Tacoma|Tacoma II|1|2.7 161|2004|2015
+Toyota USA|Tacoma|Tacoma II|1|4.0 V6 239|2004|2015
+Toyota USA|Tacoma|Tacoma III|1|2.7 161|2015|2023
+Toyota USA|Tacoma|Tacoma III|1|3.5 V6 282|2015|2023
+Toyota USA|Tacoma|Tacoma IV|1|2.4 Turbo 231|2023|None
+Toyota USA|Tacoma|Tacoma IV|1|2.4 Turbo 282|2023|None
+Toyota USA|Tacoma|Tacoma IV|1|i-FORCE MAX 2.4 Turbo Hybride 331|2023|None
+Toyota USA|Tundra|Tundra II|1|4.6 V8 314|2010|2019
+Toyota USA|Tundra|Tundra II|1|5.7 V8 386|2006|2021
+Toyota USA|Tundra|Tundra III|1|3.4 V6 Biturbo 353|2021|None
+Toyota USA|Tundra|Tundra III|1|3.4 V6 Biturbo 394|2021|None
+Toyota USA|Tundra|Tundra III|1|i-FORCE MAX 3.4 V6 Biturbo Hybride 443|2021|None
+Toyota USA|Sequoia|Sequoia II|1|5.7 V8 386|2007|2022
+Toyota USA|Sequoia|Sequoia III|1|i-FORCE MAX 3.4 V6 Biturbo Hybride 443|2022|None
+Toyota USA|4Runner|N280|1|4.0 V6 274|2009|2024
+Toyota USA|4Runner|N300|1|2.4 Turbo 282|2024|None
+Toyota USA|4Runner|N300|1|i-FORCE MAX 2.4 Turbo Hybride 331|2024|None
+Toyota USA|FJ Cruiser|FJ Cruiser|1|4.0 V6 264|2010|2014
+Toyota USA|Sienna|XL30|1|2.7 190|2010|2016
+Toyota USA|Sienna|XL30|1|3.5 V6 270|2010|2016
+Toyota USA|Sienna|XL30|1|3.5 V6 300|2017|2020
+Toyota USA|Sienna|XL40|1|Hybride 2.5 248|2020|None
+Toyota USA|Avalon|XX40|1|3.5 V6 272|2012|2018
+Toyota USA|Avalon|XX40|1|Hybride 2.5 197|2012|2018
+Toyota USA|Avalon|XX50|1|3.5 V6 305|2018|2022
+Toyota USA|Avalon|XX50|1|Hybride 2.5 218|2018|2022
+Toyota USA|Venza|AV10|1|2.7 185|2008|2015
+Toyota USA|Venza|AV10|1|3.5 V6 272|2008|2015
+Toyota USA|Venza|AXUH80|1|Hybride 2.5 222|2020|2024
+Toyota USA|Highlander|XU40|1|3.5 V6 274|2007|2013
+Toyota USA|Highlander|XU40|1|2.7 190|2009|2013
+Toyota USA|Highlander|XU40|1|Hybride 3.5 284|2011|2013
+Toyota USA|Highlander|XU50|1|2.7 188|2013|2019
+Toyota USA|Highlander|XU50|1|3.5 V6 274|2013|2016
+Toyota USA|Highlander|XU50|1|3.5 V6 299|2017|2019
+Toyota USA|Highlander|XU50|1|Hybride 3.5 284|2013|2016
+Toyota USA|Highlander|XU50|1|Hybride 3.5 310|2017|2019
+Toyota USA|Highlander|XU70|1|3.5 V6 299|2019|2022
+Toyota USA|Highlander|XU70|1|2.4 Turbo 269|2023|None
+Toyota USA|Highlander|XU70|1|Hybride 2.5 248|2019|None
+Toyota USA|Grand Highlander|Grand Highlander|1|2.4 Turbo 269|2023|None
+Toyota USA|Grand Highlander|Grand Highlander|1|Hybride 2.5 248|2023|None
+Toyota USA|Grand Highlander|Grand Highlander|1|Hybrid MAX 2.4 Turbo 367|2023|None
+Toyota USA|Crown|Crown (S235)|1|Hybride 2.5 239|2022|None
+Toyota USA|Crown|Crown (S235)|1|Hybrid MAX 2.4 Turbo 345|2022|None
+Toyota USA|Crown Signia|Crown Signia|1|Hybride 2.5 248|2024|None
+Toyota USA|Matrix|E140|1|1.8 133|2008|2013
+Toyota USA|Matrix|E140|1|2.4 160|2008|2013
+Toyota USA|Camry|XV50|1|2.5 180|2011|2017
+Toyota USA|Camry|XV50|1|3.5 V6 272|2011|2017
+Toyota USA|Camry|XV50|1|Hybride 2.5 203|2011|2017
+Toyota USA|Camry|XV70|1|2.5 206|2017|2024
+Toyota USA|Camry|XV70|1|2.5 AWD 205|2020|2024
+Toyota USA|Camry|XV70|1|3.5 V6 304|2017|2024
+Toyota USA|Camry|XV70|1|Hybride 2.5 211|2017|2024
+Toyota USA|Corolla|E140|1|1.8 134|2007|2013
+Toyota USA|Corolla|E170|1|1.8 134|2013|2019
+Toyota USA|Corolla|E170|1|LE Eco 1.8 142|2013|2019
+Toyota USA|Corolla iM|E180|1|1.8 139|2016|2018
+Toyota USA|Yaris iA|DJ|1|1.5 107|2016|2020
+Toyota USA|Prius c|NHP10|1|Hybride 1.5 100|2012|2019
+Toyota USA|GR Corolla|GR Corolla|1|GR Corolla 304|2022|2024
+Toyota USA|GR Corolla|GR Corolla|2|GR Corolla 304|2024|None
+Chevrolet|Orlando|J309|1|1.7 VCDi 130|2013|2015
+Chevrolet|Volt|Voltec|2|Volt 151|2016|2019
+Chevrolet|Camaro|5e gén.|1|3.6 V6 309|2010|2015
+Chevrolet|Camaro|6e gén.|1|3.6 V6 340|2016|2023
+Chevrolet|Impala|10e gén.|1|2.5 199|2014|2020
+Chevrolet|Impala|10e gén.|1|3.6 V6 309|2014|2020
+Chevrolet|Malibu|9e gén.|1|1.5 Turbo 165|2016|2024
+Chevrolet|Malibu|9e gén.|1|2.0 Turbo 253|2016|2022
+Chevrolet|Cruze|J400|1|1.4 Turbo 155|2016|2019
+Chevrolet|Cruze|J400|1|1.6 Diesel 139|2017|2019
+Chevrolet|Spark|M400|1|1.4 99|2016|2022
+Chevrolet|Trax|GB|2|1.2 Turbo 139|2024|None
+Chevrolet|Equinox|D2XX|1|1.5 Turbo 172|2018|2024
+Chevrolet|Equinox|D2XX|1|2.0 Turbo 256|2018|2020
+Chevrolet|Equinox|D2XX|1|1.6 Diesel 139|2018|2019
+Chevrolet|Equinox|D2UX|1|1.5 Turbo 177|2024|None
+Chevrolet|Blazer|C1XX|B|2.5 196|2019|2022
+Chevrolet|Blazer|C1XX|B|2.0 Turbo 233|2019|None
+Chevrolet|Blazer|C1XX|B|3.6 V6 312|2019|None
+Chevrolet|Traverse|C1XX|T|3.6 V6 314|2018|2023
+Chevrolet|Traverse|C1XX|T|2.0 Turbo 260|2018|2020
+Chevrolet|Traverse|C1XX|2|2.5 Turbo 333|2024|None
+Chevrolet|Tahoe|T1XX|1|5.3 V8 360|2021|None
+Chevrolet|Tahoe|T1XX|1|6.2 V8 426|2021|None
+Chevrolet|Tahoe|T1XX|1|3.0 Duramax 309|2021|None
+Chevrolet|Suburban|T1XX|S|5.3 V8 360|2021|None
+Chevrolet|Suburban|T1XX|S|6.2 V8 426|2021|None
+Chevrolet|Suburban|T1XX|S|3.0 Duramax 309|2021|None
+Chevrolet|Colorado|GMT700|2|2.5 203|2015|2022
+Chevrolet|Colorado|GMT700|2|3.6 V6 312|2015|2022
+Chevrolet|Colorado|GMT700|2|2.8 Duramax 184|2016|2022
+Chevrolet|Colorado|31XX|1|2.7 Turbo 240|2023|None
+Chevrolet|Colorado|31XX|1|2.7 Turbo 314|2023|None
+Chevrolet|Silverado|T1XX|P|2.7 Turbo 314|2019|None
+Chevrolet|Silverado|T1XX|P|5.3 V8 360|2019|None
+Chevrolet|Silverado|T1XX|P|6.2 V8 426|2019|None
+Chevrolet|Silverado|T1XX|P|3.0 Duramax 309|2019|None
+Chevrolet|Express|GMT600|1|4.3 V6 203|1995|None
+Chevrolet|Express|GMT600|1|6.0 V8 350|1995|None
+Chevrolet|Avalanche|GMT800 / GMT900|1|5.3 V8 299|2001|2013
+Chevrolet|Sonic|Gamma II|1|1.8 140|2011|2020
+Chevrolet|Sonic|Gamma II|1|1.4 Turbo 140|2011|2020
+Chevrolet|SS|VF|1|6.2 V8 421|2013|2017
+Chevrolet|NASCAR Cup|Cup|1|5.86 V8 750|1955|None
+Chevrolet|Camaro GT4.R|Camaro VI|C|6.2 V8 455|2017|2023
+Chevrolet Corvette|Corvette|C6|1|6.2 V8 437|2008|2013
+Chevrolet Corvette|Corvette|C6|1|Z06 7.0 V8 512|2006|2013
+Chevrolet Corvette|Corvette|C6|1|ZR1 6.2 V8 Compresseur 647|2009|2013
+Chevrolet Corvette|Corvette|C7|1|Stingray 6.2 V8 466|2014|2019
+Chevrolet Corvette|Corvette|C7|1|Z06 6.2 V8 Compresseur 659|2015|2019
+Chevrolet Corvette|Corvette|C7|1|ZR1 6.2 V8 Compresseur 766|2019|2019
+Chevrolet Corvette|Corvette|C8|1|Z06 5.5 V8 680|2023|None
+Chevrolet Corvette|Corvette|C8|1|E-Ray 664|2024|None
+Chevrolet Corvette|Corvette|C8|1|ZR1 5.5 V8 Biturbo 1079|2025|None
+Chevrolet Corvette|Corvette|C8|1|ZR1X 5.5 V8 Biturbo Hybrid 1270|2026|None
+Chevrolet Corvette|Corvette C6.R|C6|C|GT2 5.5 V8 470|2009|2013
+Chevrolet Corvette|Corvette C7.R|C7|C|5.5 V8 500|2014|2019
+Chevrolet Corvette|Corvette C8.R|C8|C|5.5 V8 500|2020|2023
+Chevrolet Corvette|Corvette Z06 GT3.R|C8|R|5.5 V8 600|2024|None
+Acura|Integra|DE4|1|1.5 VTEC Turbo 203|2022|None
+Acura|Integra|DE4|1|Type S 2.0 VTEC Turbo 325|2023|None
+Acura|TL|UA8|1|3.5 V6 284|2009|2014
+Acura|TL|UA8|1|SH-AWD 3.7 V6 309|2009|2014
+Acura|TSX|CU2|1|2.4 204|2009|2014
+Acura|TSX|CU2|1|V6 3.5 284|2010|2014
+Acura|ILX|DE1|1|2.0 152|2013|2015
+Acura|ILX|DE1|1|2.4 204|2013|2015
+Acura|ILX|DE1|1|Hybrid 1.5 113|2013|2015
+Acura|ILX|DE1|2|2.4 204|2016|2022
+Acura|RLX|KC2|1|3.5 V6 314|2014|2020
+Acura|RLX|KC2|1|Sport Hybrid SH-AWD 382|2014|2020
+Acura|TLX|UB1|1|2.4 210|2015|2020
+Acura|TLX|UB1|1|3.5 V6 294|2015|2020
+Acura|TLX|UB5|1|2.0 Turbo 276|2020|2025
+Acura|TLX|UB5|1|Type S 3.0 V6 Turbo 360|2021|2025
+Acura|NSX|NC1|1|3.5 V6 Hybrid 581|2017|2022
+Acura|NSX|NC1|1|Type S 3.5 V6 Hybrid 608|2022|2022
+Acura|MDX|YD2|1|3.7 V6 304|2007|2013
+Acura|MDX|YD3|1|3.5 V6 294|2014|2020
+Acura|MDX|YD3|1|Sport Hybrid 325|2017|2020
+Acura|MDX|YD4|1|3.5 V6 294|2021|None
+Acura|MDX|YD4|1|Type S 3.0 V6 Turbo 360|2021|2026
+Acura|RDX|TB3|1|3.5 V6 277|2013|2018
+Acura|RDX|TB3|1|3.5 V6 283|2016|2018
+Acura|RDX|TC1|1|2.0 Turbo 276|2018|2026
+Acura|ZDX|YB1|1|3.7 V6 304|2009|2013
+Acura|CDX|TC|1|1.5 Turbo 185|2016|2022
+Acura|ADX|RV|1|1.5 VTEC Turbo 193|2024|None
+Acura|NSX GT3|NC1|C|3.5 V6 Biturbo 550|2017|2022
+Acura|ARX-05|ARX-05|1|3.5 V6 Biturbo 600|2018|2022
+Acura|ARX-06|ARX-06|1|2.4 V6 Biturbo Hybride 680|2023|None
+Dodge|Avenger|JS|1|3.6 V6 287|2011|2014
+Dodge|Dart|PF|1|2.0 162|2013|2016
+Dodge|Dart|PF|1|1.4 Turbo 162|2013|2016
+Dodge|Dart|PF|1|2.4 186|2014|2016
+Dodge|Charger|LD|1|3.6 V6 296|2011|2023
+Dodge|Charger|LD|1|3.6 V6 304|2015|2023
+Dodge|Charger|LD|1|R/T 5.7 V8 375|2011|2023
+Dodge|Charger|LD|1|Scat Pack 6.4 V8 492|2015|2023
+Dodge|Challenger|LC|1|3.6 V6 309|2011|2023
+Dodge|Challenger|LC|1|R/T 5.7 V8 380|2009|2023
+Dodge|Challenger|LC|1|Scat Pack 6.4 V8 492|2015|2023
+Dodge|Charger|LB|1|R/T Sixpack 426|2026|None
+Dodge|Charger|LB|1|Scat Pack Sixpack 558|2026|None
+Dodge|Journey|JC|1|3.6 V6 287|2011|2020
+Dodge|Grand Caravan|RT|1|3.6 V6 287|2011|2020
+Dodge|Durango|WD|1|3.6 V6 294|2011|None
+Dodge|Durango|WD|1|R/T 5.7 V8 365|2011|None
+Dodge|Durango|WD|1|R/T 392 6.4 V8 482|2026|None
+Dodge|Hornet|GT|1|GT 2.0 Turbo 272|2023|None
+Dodge|Hornet|GT|1|R/T 1.3 PHEV 292|2024|None
+Dodge|Viper GTS-R (VX)|VX|C|8.0 V10 500|2012|2014
+Dodge SRT|Viper|VX|1|SRT Viper 8.4 V10 649|2013|2017
+Dodge SRT|Viper|VX|1|ACR 8.4 V10 654|2016|2017
+Dodge SRT|Charger SRT|LD|1|SRT8 6.4 V8 476|2012|2014
+Dodge SRT|Charger SRT|LD|1|SRT 392 6.4 V8 492|2015|2018
+Dodge SRT|Charger SRT|LD|1|SRT Hellcat 6.2 V8 Compresseur 717|2015|2023
+Dodge SRT|Charger SRT|LD|1|SRT Hellcat Widebody 6.2 V8 Compresseur 717|2020|2023
+Dodge SRT|Charger SRT|LD|1|SRT Hellcat Redeye 6.2 V8 Compresseur 808|2021|2023
+Dodge SRT|Challenger SRT|LC|1|SRT8 392 6.4 V8 476|2011|2014
+Dodge SRT|Challenger SRT|LC|1|SRT 392 6.4 V8 492|2015|2023
+Dodge SRT|Challenger SRT|LC|1|SRT Hellcat 6.2 V8 Compresseur 717|2015|2023
+Dodge SRT|Challenger SRT|LC|1|SRT Hellcat Redeye 6.2 V8 Compresseur 808|2019|2023
+Dodge SRT|Challenger SRT|LC|1|SRT Demon 6.2 V8 Compresseur 852|2018|2018
+Dodge SRT|Challenger SRT|LC|1|SRT Super Stock 6.2 V8 Compresseur 818|2020|2023
+Dodge SRT|Challenger SRT|LC|1|SRT Demon 170 6.2 V8 Compresseur 1039|2023|2023
+Dodge SRT|Durango SRT|WD|1|SRT 392 6.4 V8 482|2018|2024
+Dodge SRT|Durango SRT Hellcat|WD|2|SRT Hellcat 6.2 V8 Compresseur 720|2021|None
+Dodge SRT|Ram 1500 TRX|DT|1|TRX 6.2 V8 Compresseur 712|2021|2024
+GMC|Sierra 1500|GMT900|1|4.8 V8 306|2007|2013
+GMC|Sierra 1500|GMT900|1|5.3 V8 319|2007|2013
+GMC|Sierra 1500|GMT900|1|Denali 6.2 V8 409|2007|2013
+GMC|Sierra 1500|K2XX|1|4.3 V6 289|2014|2018
+GMC|Sierra 1500|K2XX|1|5.3 V8 360|2014|2018
+GMC|Sierra 1500|K2XX|1|Denali 6.2 V8 426|2014|2018
+GMC|Sierra 1500|T1XX|1|2.7 Turbo 314|2019|None
+GMC|Sierra 1500|T1XX|1|5.3 V8 360|2019|None
+GMC|Sierra 1500|T1XX|1|6.2 V8 426|2019|None
+GMC|Sierra 1500|T1XX|1|3.0 Duramax 309|2019|None
+GMC|Sierra HD|T1XX|H|2500HD 6.6 V8 407|2020|None
+GMC|Sierra HD|T1XX|H|2500HD 6.6 Duramax 451|2020|2023
+GMC|Sierra HD|T1XX|H|2500HD 6.6 Duramax 477|2024|None
+GMC|Canyon|GMT700|2|2.5 203|2015|2022
+GMC|Canyon|GMT700|2|3.6 V6 312|2015|2022
+GMC|Canyon|GMT700|2|2.8 Duramax 184|2016|2022
+GMC|Canyon|31XX|1|2.7 Turbo 314|2023|None
+GMC|Yukon|GMT900|1|5.3 V8 324|2007|2014
+GMC|Yukon|GMT900|1|Denali 6.2 V8 409|2007|2014
+GMC|Yukon|K2XL|1|5.3 V8 360|2015|2020
+GMC|Yukon|K2XL|1|Denali 6.2 V8 426|2015|2020
+GMC|Yukon|T1XX|Y|5.3 V8 360|2021|None
+GMC|Yukon|T1XX|Y|6.2 V8 426|2021|None
+GMC|Yukon|T1XX|Y|3.0 Duramax 309|2021|None
+GMC|Acadia|Lambda|1|3.6 V6 279|2007|2016
+GMC|Acadia|Lambda|1|3.6 V6 292|2009|2016
+GMC|Acadia|C1XX|1|2.5 196|2017|2023
+GMC|Acadia|C1XX|1|2.0 Turbo 233|2020|2023
+GMC|Acadia|C1XX|1|3.6 V6 314|2017|2023
+GMC|Acadia|C1XX|2|2.5 Turbo 333|2024|None
+GMC|Terrain|Theta|1|2.4 185|2010|2017
+GMC|Terrain|Theta|1|3.6 V6 306|2013|2017
+GMC|Terrain|D2XX|1|1.5 Turbo 172|2018|2024
+GMC|Terrain|D2XX|1|2.0 Turbo 256|2018|2019
+GMC|Terrain|D2XX|1|1.6 Diesel 139|2018|2019
+GMC|Terrain|D2UX|1|1.5 Turbo 177|2024|None
+GMC|Savana|GMT610|1|4.3 V6 280|2018|None
+GMC|Savana|GMT610|1|4.8 V8 289|2003|2017
+GMC|Savana|GMT610|1|6.0 V8 347|2003|2019
+GMC|Savana|GMT610|1|6.6 V8 406|2020|None
+GMC|Savana|GMT610|1|2.8 Duramax 184|2017|None
+Buick|Regal|Epsilon II|1|2.4 185|2011|2017
+Buick|Regal|Epsilon II|1|2.4 eAssist 185|2012|2017
+Buick|Regal|Epsilon II|1|Turbo 2.0 223|2011|2017
+Buick|Regal|Epsilon II|1|GS 2.0 Turbo 263|2012|2017
+Buick|Regal|E2XX|1|Sportback 2.0 Turbo 254|2018|2020
+Buick|Regal|E2XX|1|TourX 2.0 Turbo 254|2018|2020
+Buick|Regal|E2XX|1|GS 3.6 V6 314|2018|2020
+Buick|LaCrosse|Epsilon II|1|2.4 eAssist 185|2010|2016
+Buick|LaCrosse|Epsilon II|1|3.6 V6 308|2010|2016
+Buick|LaCrosse|P2XX|1|3.6 V6 314|2017|2019
+Buick|LaCrosse|P2XX|1|2.5 eAssist 197|2018|2019
+Buick|Verano|Delta II|1|2.4 182|2012|2017
+Buick|Verano|Delta II|1|Turbo 2.0 254|2013|2017
+Buick|Cascada|Delta II|C|1.6 Turbo 203|2016|2019
+Buick|Encore|Gamma II|1|1.4 Turbo 140|2013|2022
+Buick|Encore|Gamma II|1|1.4 Turbo 155|2017|2022
+Buick|Encore GX|GEM|1|1.2 Turbo 139|2020|None
+Buick|Encore GX|GEM|1|1.3 Turbo 157|2020|None
+Buick|Envision|D2XX|1|2.5 199|2016|2020
+Buick|Envision|D2XX|1|2.0 Turbo 256|2016|2020
+Buick|Envision|E2|1|2.0 Turbo 231|2021|None
+Buick|Enclave|Lambda|1|3.6 V6 279|2008|2017
+Buick|Enclave|Lambda|1|3.6 V6 292|2009|2017
+Buick|Enclave|C1XX|1|3.6 V6 314|2018|2024
+Buick|Enclave|C1XX|2|2.5 Turbo 333|2024|None
+Buick|Envista|GEM|E|1.2 Turbo 139|2023|None
+Lincoln|Navigator|U326|1|5.4 V8 304|2007|2014
+Lincoln|Navigator|U326|1|3.5 V6 EcoBoost 385|2015|2017
+Lincoln|Navigator|U554|1|3.5 V6 EcoBoost 456|2017|2021
+Lincoln|Navigator|U554|1|3.5 V6 EcoBoost 446|2022|None
+Lincoln|Aviator|U611|1|3.0 V6 EcoBoost 406|2019|None
+Lincoln|Aviator|U611|1|Grand Touring 3.0 V6 PHEV 501|2019|2023
+Lincoln|MKC|MKC|1|2.0 EcoBoost 248|2014|2019
+Lincoln|MKC|MKC|1|2.3 EcoBoost 289|2014|2019
+Lincoln|Corsair|CX483|1|2.0 EcoBoost 254|2019|None
+Lincoln|Corsair|CX483|1|2.3 EcoBoost 299|2019|2022
+Lincoln|Corsair|CX483|1|Grand Touring 2.5 PHEV 270|2020|None
+Lincoln|Nautilus|U540|1|MKX 3.7 V6 307|2015|2018
+Lincoln|Nautilus|U540|1|2.7 V6 EcoBoost 340|2015|2023
+Lincoln|Nautilus|U540|1|2.0 EcoBoost 254|2019|2023
+Lincoln|Nautilus|U540 (2024)|1|2.0 EcoBoost 254|2023|None
+Lincoln|Nautilus|U540 (2024)|1|2.0 Hybrid 314|2023|None
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ 2.0 EcoBoost 243|2012|2020
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ 3.7 V6 304|2012|2016
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ Hybrid 2.0 191|2012|2020
+Lincoln|Zephyr (nouvelle génération)|CD533|1|MKZ 3.0 V6 EcoBoost 406|2017|2020
+Lincoln|Continental|D544|1|3.7 V6 309|2016|2020
+Lincoln|Continental|D544|1|2.7 V6 EcoBoost 340|2016|2020
+Lincoln|Continental|D544|1|3.0 V6 EcoBoost 406|2016|2020
+Cadillac|CTS|Alpha|1|3.6 V6 340|2014|2019
+Cadillac|CTS|Alpha|1|V-Sport 3.6 V6 Twin Turbo 426|2014|2019
+Cadillac|ELR|Voltec|1|ELR 210|2014|2016
+Cadillac|ELR|Voltec|1|ELR 237|2016|2016
+Cadillac|ATS|Alpha|A|2.5 205|2013|2019
+Cadillac|ATS|Alpha|A|2.0 Turbo 276|2013|2019
+Cadillac|ATS|Alpha|A|3.6 V6 325|2013|2019
+Cadillac|ATS|Alpha|A|3.6 V6 340|2013|2019
+Cadillac|XTS|Epsilon II|1|3.6 V6 309|2013|2019
+Cadillac|XTS|Epsilon II|1|V-Sport 3.6 V6 Twin Turbo 416|2014|2019
+Cadillac|CT6|Omega|1|2.0 Turbo 269|2016|2020
+Cadillac|CT6|Omega|1|3.6 V6 340|2016|2020
+Cadillac|CT6|Omega|1|Plug-in 340|2017|2018
+Cadillac|CT6|Omega|1|Platinum 4.2 V8 Twin Turbo 507|2019|2020
+Cadillac|CT4|Alpha|4|2.0 Turbo 241|2020|2026
+Cadillac|CT4|Alpha|4|2.7 Turbo 314|2020|2026
+Cadillac|CT5|Alpha|5|2.0 Turbo 241|2020|2026
+Cadillac|CT5|Alpha|5|3.0 V6 Twin Turbo 340|2020|2026
+Cadillac|Escalade|T1XX|1|6.2 V8 426|2021|None
+Cadillac|Escalade|T1XX|1|3.0 Duramax 281|2021|None
+Cadillac|SRX|Theta|1|3.6 V6 312|2012|2016
+Cadillac|XT5|C1XX|1|2.0 Turbo 241|2017|None
+Cadillac|XT4|E2XX|1|2.0 Turbo 241|2019|2025
+Cadillac|XT6|C1XX|6|2.0 Turbo 241|2020|2025
+Cadillac|XT6|C1XX|6|3.6 V6 314|2020|2025
+Cadillac|Cadillac F1|2026|1|1.6 V6 Turbo Hybride Ferrari 1000|2026|None
+Cadillac V-Series|CTS-V|Sigma II|1|CTS-V 6.2 V8 Compresseur 564|2009|2015
+Cadillac V-Series|CTS-V|Alpha|1|CTS-V 6.2 V8 Compresseur 649|2016|2019
+Cadillac V-Series|ATS-V|Alpha|A|ATS-V 3.6 V6 Twin Turbo 470|2016|2019
+Cadillac V-Series|CT4-V|Alpha|4|CT4-V 2.7 Turbo 330|2020|2026
+Cadillac V-Series|CT4-V|Alpha|4|Blackwing 3.6 V6 Twin Turbo 479|2022|2026
+Cadillac V-Series|CT5-V|Alpha|5|CT5-V 3.0 V6 Twin Turbo 365|2020|2026
+Cadillac V-Series|CT5-V|Alpha|5|Blackwing 6.2 V8 Compresseur 677|2022|2026
+Cadillac V-Series|Escalade-V|T1XX|1|Escalade-V 6.2 V8 Compresseur 691|2023|None
+Cadillac V-Series|CTS-V.R|CTS-V.R|1|2011 3.6 V6 Biturbo 600|2011|2013
+Cadillac V-Series|ATS-V.R|ATS-V.R|1|3.6 V6 Biturbo 600|2015|2017
+Cadillac V-Series|DPi-V.R|DPi|1|5.5 V8 600|2017|2022
+Cadillac V-Series|V-Series.R|LMDh|1|5.5 V8 Hybride 680|2023|None
+Jeep|Cherokee|KL|1|2.4 187|2013|2018
+Jeep|Cherokee|KL|2|2.4 182|2018|2023
+Jeep|Cherokee|KL|2|3.2 V6 275|2018|2023
+Jeep|Cherokee|KM|1|1.6T Hybrid 213|2026|None
+Jeep|Grand Cherokee|WK2|1|5.7 V8 365|2010|2013
+Jeep|Grand Cherokee|WK2|2|5.7 V8 365|2014|2021
+Jeep|Grand Cherokee|WL|1|3.6 V6 297|2021|2025
+Jeep|Grand Cherokee|WL|1|5.7 V8 362|2021|2023
+Jeep|Grand Cherokee|WL|2|3.6 V6 297|2025|None
+Jeep|Grand Cherokee|WL|2|2.0T 329|2025|None
+Jeep|Wrangler|JL|1|3.6 V6 289|2017|2023
+Jeep|Wrangler|JL|1|3.0 EcoDiesel 264|2020|2023
+Jeep|Wrangler|JL|1|Rubicon 392 6.4 V8 477|2021|2023
+Jeep|Wrangler|JL|2|3.6 V6 289|2024|None
+Jeep|Wrangler|JL|2|Rubicon 392 6.4 V8 477|2024|2024
+Jeep|Gladiator|JT|1|3.6 V6 289|2019|None
+Jeep|Patriot|MK74|1|2.0 160|2006|2017
+Jeep|Compass|J4U|1|Hybrid Plug-in 1.6 195|2026|None
+Jeep|Wagoneer|WS|1|5.7 V8 eTorque 397|2021|2022
+Jeep|Wagoneer|WS|1|3.0 Hurricane 426|2022|None
+Jeep|Grand Wagoneer|WS|1|6.4 V8 478|2021|2022
+Jeep|Grand Wagoneer|WS|1|3.0 Hurricane HO 517|2022|None
+Ram|1500|DS|1|4.7 V8 314|2010|2013
+Ram|1500|DS|1|5.7 Hemi V8 395|2010|2018
+Ram|1500|DS|1|3.6 V6 309|2013|2018
+Ram|1500|DS|1|3.0 EcoDiesel V6 243|2014|2018
+Ram|1500 Classic|DS|2|3.6 V6 309|2019|2024
+Ram|1500 Classic|DS|2|5.7 Hemi V8 395|2019|2024
+Ram|1500 Classic|DS|2|3.0 EcoDiesel V6 243|2019|2020
+Ram|1500|DT|1|3.6 V6 eTorque 309|2019|2024
+Ram|1500|DT|1|5.7 Hemi V8 401|2019|2024
+Ram|1500|DT|1|5.7 Hemi V8 eTorque 401|2019|2024
+Ram|1500|DT|1|3.0 EcoDiesel V6 264|2020|2023
+Ram|1500|DT|2|3.6 V6 eTorque 309|2025|None
+Ram|1500|DT|2|3.0 Hurricane Biturbo 426|2025|None
+Ram|1500|DT|2|3.0 Hurricane HO Biturbo 548|2025|None
+Ram|1500|DT|2|5.7 Hemi V8 eTorque 401|2025|None
+Ram|2500|DJ|1|5.7 Hemi V8 388|2010|2018
+Ram|2500|DJ|1|6.4 Hemi V8 416|2014|2018
+Ram|2500|DJ|1|6.7 Cummins 375|2013|2018
+Ram|2500|DJ|2|6.4 Hemi V8 416|2019|None
+Ram|2500|DJ|2|6.7 Cummins 375|2019|None
+Ram|3500|D2|1|5.7 Hemi V8 388|2010|2018
+Ram|3500|D2|1|6.4 Hemi V8 416|2014|2018
+Ram|3500|D2|1|6.7 Cummins HO 390|2013|2018
+Ram|3500|D2|2|6.4 Hemi V8 416|2019|None
+Ram|3500|D2|2|6.7 Cummins 375|2019|None
+Ram|3500|D2|2|6.7 Cummins HO 406|2019|2020
+Ram|3500|D2|2|6.7 Cummins HO 426|2021|2024
+Ram|3500|D2|2|6.7 Cummins HO 436|2025|None
+Chrysler|Town & Country|RT|T|3.6 V6 287|2011|2016
+Chrysler|Pacifica|RU|1|3.6 V6 291|2017|None
+Chrysler|Pacifica|RU|1|Hybrid 264|2017|None
+Chrysler|Voyager|RU|V|3.6 V6 291|2020|None
+Chrysler|200|JS|2|2.4 175|2011|2014
+Chrysler|200|JS|2|3.6 V6 287|2011|2014
+Chrysler|200|UF|1|2.4 187|2015|2017
+Chrysler|200|UF|1|3.6 V6 299|2015|2017
+Chrysler|300|LD|1|3.6 V6 296|2011|2023
+Chrysler|300|LD|1|3.6 V6 304|2015|2023
+Chrysler|300|LD|1|5.7 Hemi V8 368|2011|2023
+Chrysler|300|LD|1|SRT8 6.4 V8 476|2012|2014
+Chrysler|300|LD|1|300C 6.4 V8 492|2023|2023
+Shelby|GT500|S197|1|5.8 V8 Compresseur 671|2013|2014
+Shelby|GT350|S550|1|5.2 V8 533|2015|2020
+Shelby|GT350|S550|1|R 5.2 V8 533|2015|2020
+Shelby|GT500|S550|2|5.2 V8 Compresseur 771|2019|2022
+Shelby|Super Snake|S197|1|5.8 V8 Compresseur 862|2013|2014
+Shelby|Super Snake|S550 / S650|1|5.0 V8 Compresseur 812|2017|2023
+Shelby|Super Snake|S550 / S650|1|5.0 V8 Compresseur 842|2024|None
+Honda|Prelude|BF1|1|e:HEV 200|2026|None
+Honda|Odyssey|RL1-RL6|1|3.5 V6 253|2005|2017
+Honda|Odyssey|RL1-RL6|1|3.5 V6 284|2018|None
+Honda|Pilot|YF1-YF9|1|3.5 V6 253|2009|2015
+Honda|Pilot|YF1-YF9|1|3.5 V6 284|2016|None
+Honda|Ridgeline|YK|1|3.5 V6 253|2005|2014
+Honda|Ridgeline|YK|1|3.5 V6 284|2016|None
+Honda|NSX-GT|NC1|C|2.0 Turbo 650|2014|2023
+Honda|Civic Type R-GT|FL5|C|2.0 Turbo 650|2024|None
+Honda|Civic WTCC|FK|C|1.6 Turbo 380|2012|2017
+Honda|Civic Type R TCR|FK8 / FL5|C|2.0 Turbo 340|2018|None
+Nissan|Titan|A60 / A61|1|5.6 V8 309|2003|2015
+Nissan|Titan|A60 / A61|1|5.6 V8 395|2016|2024
+Nissan|Armada|TA60 / Y62|1|5.6 V8 309|2003|2016
+Nissan|Armada|TA60 / Y62|1|5.6 V8 395|2016|2024
+Nissan|GT-R GT500|R35|C|2.0 Turbo 650|2008|None
+Nissan|GT-R Nismo GT3|R35|R|3.8 V6 Biturbo 550|2012|None
+Nissan|GT-R LM Nismo|LMP1|1|3.0 V6 Biturbo Hybride 1250|2015|2015
+Volkswagen|Polo|AW|1|GTI 2.0 TSI 207|2020|2021
+Volkswagen|Touran|1T|3|1.4 TSI 150|2010|2015
+Volkswagen|Touareg|7P|1|4.2 V8 360|2010|2014
+Volkswagen|Phaeton|3D|1|3.0 TDI 262|2014|2016
+Volkswagen|Transporter|T6|2|2.0 TDI 90|2019|2024
+Volkswagen|Crafter|SY|1|2.0 TDI 122|2017|None
+Volkswagen|Atlas|CA1|1|2.0 TSI 238|2017|None
+Volkswagen|Atlas|CA1|1|3.6 VR6 280|2017|2023
+Volkswagen|Polo R WRC|Polo V|R|1.6 Turbo 318|2013|2016
+Volkswagen|Polo GTI R5|Polo VI|R|1.6 Turbo 272|2018|2021
+Volkswagen|Golf GTI TCR|Golf VII|C|2.0 Turbo 350|2016|2021
+Volkswagen|Atlas Cross Sport|I|1|2.0 TSI 238|2020|2023
+Volkswagen|Atlas Cross Sport|I|1|3.6 VR6 280|2020|2023
+Volkswagen|Taos|I|1|1.5 TSI 160|2021|2024
+Volkswagen|Taos|I|2|1.5 TSI 176|2024|None
+Volkswagen|Passat|NMS|1|1.8 TSI 172|2014|2015
+Volkswagen|Passat|NMS|1|3.6 VR6 284|2012|2015
+Volkswagen|Passat|NMS|1|2.0 TDI 152|2015|2015
+Volkswagen|Passat|NMS|2|1.8 TSI 172|2016|2017
+Volkswagen|Passat|NMS|2|2.0 TSI 176|2018|2019
+Volkswagen|Passat|NMS|2|3.6 VR6 284|2016|2018
+Volkswagen|Passat|NMS II|1|2.0 TSI 176|2020|2022
+Volkswagen|Jetta|A7|1|1.4 TSI 149|2019|2021
+Volkswagen|Jetta|A7|1|GLI 2.0 TSI 231|2019|2021
+Volkswagen|Jetta|A7|2|1.5 TSI 160|2022|None
+Volkswagen|Jetta|A7|2|GLI 2.0 TSI 231|2022|None
+Volkswagen|Routan|I|1|3.6 V6 287|2010|2013
+Mazda|Mazda CX-50|CX-50|1|2.5 190|2022|None
+Mazda|Mazda CX-50|CX-50|1|2.5 Turbo 260|2022|None
+Mazda|Mazda CX-50|CX-50|1|2.5 Hybrid 222|2025|None
+Mazda|Mazda CX-70|KK|1|3.3 Turbo MHEV 284|2024|None
+Mazda|Mazda CX-70|KK|1|3.3 Turbo MHEV 345|2024|None
+Mazda|Mazda CX-70|KK|1|PHEV 2.5 328|2024|None
+Mazda|Mazda CX-90|KK|1|3.3 Turbo MHEV 284|2023|None
+Mazda|Mazda CX-90|KK|1|3.3 Turbo MHEV 345|2023|None
+Mazda|Mazda CX-90|KK|1|PHEV 2.5 328|2023|None
+Mazda|MPV|LV / LW / LY|1|2.3 Turbo 245|2006|2016
+Mazda|BT-50|J97M / UP|1|2.2 D 150|2006|2020
+Mazda|BT-50|J97M / UP|1|3.2 D 200|2011|2020
+Mazda|MX-5 Cup|ND|C|2.0 181|2016|None
+Mazda|RT24-P|DPi|1|2.0 Turbo 600|2017|2021
+Hyundai|Elantra|MD|1|1.6 132|2011|2015
+Hyundai|Elantra|AD|1|1.6 128|2016|2020
+Hyundai|i30|GD|2|1.6 GDI 120|2015|2016
+Hyundai|i30|PD|3|1.0 T-GDi 48V 100|2024|None
+Hyundai|ix20|JC|1|1.4 CRDi 77|2010|2019
+Hyundai|Palisade|LX2|1|3.8 V6 295|2018|2025
+Hyundai|Palisade|LX3|1|3.5 V6 291|2025|None
+Hyundai|Palisade|LX3|1|2.5 Turbo Hybrid 334|2025|None
+Hyundai|Staria|US4|1|1.6 T-GDi Hybrid 245|2025|None
+Hyundai|i20 WRC|i20 WRC|1|1.6 Turbo 300|2014|2016
+Hyundai|i20 Coupé WRC|i20 Coupé WRC|1|1.6 Turbo 380|2017|2021
+Hyundai|i20 N Rally1|i20 N Rally1|1|1.6 Turbo Hybride 500|2022|None
+Hyundai|i20 N Rally2|i20 R5 / N Rally2|1|1.6 Turbo 280|2016|None
+Hyundai|i30 N TCR|PDe|C|2.0 Turbo 350|2018|None
+Hyundai|Elantra N TCR|CN7|C|2.0 Turbo 350|2021|None
+Kia|K4|CL4|1|1.6 Hybrid 141|2026|None
+Kia|Sportage|NQ5|2|1.6 T-GDi PHEV 4x4 252|2025|None
+Kia|Sorento|UM|1|2.4 GDI 188|2015|2020
+Kia|Telluride|ON|1|3.8 V6 295|2019|2025
+Kia|Carnival / Sedona|KA4|1|2.2 CRDi 202|2020|None
+Kia|Carnival / Sedona|KA4|1|1.6 T-GDi HEV 245|2024|None
+Kia|K5 / Optima|DL3|1|1.6T 183|2020|2024
+Kia|K5 / Optima|DL3|1|2.5 194|2020|2024
+Genesis|G80|DH|1|3.8 V6 GDI 4WD 315|2014|2016
+Genesis|G80|RG3|1|2.2D AWD 210|2021|2025
+Genesis|G90|RS4|1|3.5T V6 48V AWD 415|2023|None
+Genesis|GV80|JX1|1|3.5T AWD 380|2021|2023
+Genesis|GV80|JX1|2|3.5T AWD 380|2024|2025
+Genesis|GV80|JX1|2|Coupé 3.5T AWD 380|2024|2025
+Genesis|GV80|JX1|2|Coupé 3.5T 48V AWD 415|2024|2025
+Genesis|GMR-001|LMDh|1|3.2 V8 Biturbo Hybride 680|2026|None
+Subaru|WRX|VA|1|2.0 Turbo 272|2014|2021
+Subaru|WRX|VB|1|2.4 Turbo 275|2022|None
+Subaru|Forester|SK|1|2.0 156|2018|2024
+Subaru|WRX STI Nürburgring|VAB|C|2.0 Turbo 340|2009|None
+Subaru|BRZ GT300|ZC6 / ZD8|C|2.0 Turbo 300|2012|None
+Infiniti|G|V36|1|G25 2.5 V6 222|2010|2013
+Infiniti|Q50|V37|1|2.2d AWD 170|2013|2017
+Infiniti|Q70L|Y51L|1|3.7 V6 335|2015|2019
+Infiniti|Q70L|Y51L|1|5.6 V8 426|2015|2019
+Infiniti|QX50|J55|1|2.0 VC-Turbo AWD 272|2018|2019
+Infiniti|QX55|J55C|1|2.0 VC-Turbo AWD 272|2021|2025
+Infiniti|QX60|L50|1|3.5 V6 269|2013|2020
+Infiniti|QX60|L50|1|3.5 V6 AWD 269|2013|2020
+Infiniti|QX60|L51|1|3.5 V6 AWD 299|2021|2024
+Infiniti|QX60|L51|1|2.0 VC-Turbo AWD 272|2025|None
+Infiniti|QX80|Z62|1|5.6 V8 406|2013|2024
+Infiniti|QX80|Z63|1|3.5 V6 Biturbo AWD 456|2024|None
+Lexus|SC 430 GT500|Z40|C|4.5 V8 500|2006|2013
+Lexus|RC F GT500|XC10|C|2.0 Turbo 650|2014|2016
+Lexus|LC 500 GT500|Z100|C|2.0 Turbo 650|2017|2019
+Lexus|RC F GT3|XC10|R|5.4 V8 540|2017|None
+Mitsubishi|Outlander|GF|1|2.4 167|2015|2021
+Saleen|S302|S197|2|Yellow Label 5.0 V8 441|2011|2014
+Saleen|S302|S197|2|Black Label 5.0 V8 Compresseur 629|2011|2014
+Saleen|302|S550|1|White Label 5.0 V8 462|2015|2019
+Saleen|302|S550|1|Black Label 5.0 V8 Compresseur 740|2015|2019
+Saleen|S1|S1|1|2.3 Turbo 456|2019|2021
+Hennessey|Venom GT|Venom GT|1|7.0 V8 Biturbo 1261|2011|2017
+Hennessey|Venom GT|Venom GT|1|Spyder 7.0 V8 Biturbo 1261|2013|2017
+Hennessey|Venom GT|Venom GT|1|Spyder Final Edition 7.0 V8 Biturbo 1471|2016|2017
+Hennessey|Venom F5|Venom F5|1|6.6 V8 Biturbo 1842|2021|2023
+Hennessey|Venom F5|Venom F5|1|Revolution 6.6 V8 Biturbo 1842|2023|None
+Hennessey|Venom F5 Roadster|Venom F5|R|6.6 V8 Biturbo 1842|2022|None
+Hennessey|Venom F5 Roadster|Venom F5|R|Revolution 6.6 V8 Biturbo 1842|2023|2024
+Hennessey|Venom F5 Roadster|Venom F5|R|F5-M 6.6 V8 Biturbo 2059|2026|None
+Rezvani|Beast|Beast|1|2.4 319|2014|2015
+Rezvani|Beast|Beast|1|Alpha 2.4 Compresseur 507|2014|2017
+Rezvani|Beast|Beast|1|X 2.5 Turbo 710|2016|2017
+Rezvani|Beast|Beast|2|6.2 V8 573|2024|None
+Rezvani|Beast|Beast|2|6.2 V8 Biturbo 1014|2024|None
+Rezvani|Tank|Tank|1|3.6 V6 289|2017|2018
+Rezvani|Tank|Tank|1|6.4 V8 507|2017|2018
+Rezvani|Tank|Tank|1|6.2 V8 Compresseur 717|2017|2018
+Rezvani|Tank|Tank|2|3.6 V6 289|2019|None
+Rezvani|Tank|Tank|2|3.0 EcoDiesel 264|2019|2023
+Rezvani|Tank|Tank|2|6.4 V8 507|2019|None
+Rezvani|Tank|Tank|2|6.2 V8 Compresseur 717|2019|2025
+Rezvani|Tank|Tank|2|7.0 V8 Compresseur 1014|2026|None
+Rezvani|Hercules|Hercules 6x6|1|3.6 V6 289|2020|None
+Rezvani|Hercules|Hercules 6x6|1|3.0 EcoDiesel 264|2020|2023
+Rezvani|Hercules|Hercules 6x6|1|6.4 V8 507|2020|None
+Rezvani|Hercules|Hercules 6x6|1|7.0 V8 Compresseur 1318|2020|None
+Rezvani|Vengeance|Vengeance|1|6.2 V8 426|2022|None
+Rezvani|Vengeance|Vengeance|1|6.2 V8 Compresseur 811|2022|None
+Rezvani|Arsenal|Arsenal|1|6.2 V8 426|2024|None
+Rezvani|Arsenal|Arsenal|1|6.2 V8 Compresseur 710|2024|None
+Karma|Revero|Revero|1|EREV 409|2016|2019
+Karma|Revero|Revero|2|GT EREV 543|2020|2020
+Karma|GS-6|Revero|3|EREV 543|2021|2025
+Karma|Gyesera|Gyesera|1|EREV 574|2025|None
+Fisker|Fisker Project Ronin|None|None|Coupé Electrique|None|None
+Fisker|Karma|None|None|Sedan Hybride|None|None
+Fisker|Ocean|None|None|SUV électrique|2023|2024
+Ford|Tourneo Courier|B795|1|1.5 EcoBlue 100|2023|None
+Ford|Transit|V363|1|2.0 EcoBlue 130|2014|None
+Ford|Transit|V363|1|2.0 EcoBlue 170|2014|None
+Ford|Fiesta WRC|Fiesta WRC|1|RS WRC 1.6 Turbo 310|2011|2016
+Ford|Fiesta WRC|Fiesta WRC|1|WRC 1.6 Turbo 380|2017|2021
+Ford|Puma Rally1|Puma Rally1|1|1.6 Turbo Hybride 500|2022|None
+Ford|GT LM GTE|GT (2017)|C|3.5 V6 Biturbo 510|2016|2019
+Ford|Mustang GT3|S650|C|5.4 V8 600|2024|None
+Ford|Raptor T1+|T1+|1|5.0 V8 400|2024|None
+Ford|Formula Ford|1600 Kent|1|1.6 Kent 105|1967|None
+Ford|Formula Ford|EcoBoost 1.6|1|1.6 EcoBoost Turbo 165|2012|2014
+Ford|Formule 4 Ford|Mygale M14-F4|1|1.6 EcoBoost Turbo 160|2015|2021
+Ford|Fiesta R2 / Rally4|Fiesta VI / VII|1|R2 1.6 Ti-VCT 180|2009|2018
+Ford|Fiesta R2 / Rally4|Fiesta VI / VII|1|Rally4 1.0 EcoBoost 210|2019|None
+Ford|Fiesta R5 / Rally2|Fiesta VI / VII|1|1.6 EcoBoost Turbo 290|2013|None
+Ford|Fiesta Rally3|Fiesta VII|1|1.5 EcoBoost Turbo 290|2021|None
+SSC|Ultimate Aero|Ultimate Aero|1|TT 6.3 V8 Biturbo 1199|2006|2013
+SSC|Ultimate Aero|Ultimate Aero|1|TT 6.3 V8 Biturbo 1305|2009|2013
+SSC|Tuatara|Tuatara|1|5.9 V8 Biturbo 1369|2020|None
+SSC|Tuatara|Tuatara|1|E85 5.9 V8 Biturbo 1774|2020|None
+SSC|Tuatara Aggressor|Tuatara|Aggressor|E85 5.9 V8 Biturbo 2231|2024|None
