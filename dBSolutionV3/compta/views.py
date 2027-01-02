@@ -232,6 +232,7 @@ def compte_journal(request, pk):
         "total_sorties": sum((l["sortie"] for l in lignes), ZERO),
         "solde_fin": solde_fin,
         "solde_actuel": compte.solde(au=aujourdhui),
+        "regles_especes": _regles_especes(compte, pays),
         **_contexte_commun(pays),
     })
 
@@ -311,6 +312,28 @@ class _Tampon:
 # ==================================================================
 # MOUVEMENTS
 # ==================================================================
+def _regles_especes(compte, pays):
+    """Maximum légal en espèces du pays, pour un compte de caisse."""
+    if compte.type != CompteTresorerie.Type.CAISSE:
+        return None
+    from facture.paiements import regles_especes
+    return regles_especes(pays)
+
+
+def _avertir_plafond_especes(request, mouvement, pays):
+    """
+    Mouvement de caisse saisi à la main : simple avertissement, car il peut regrouper plusieurs ventes
+    (recette du jour), dont chacune respecte le maximum légal.
+    """
+    if mouvement.compte.type != CompteTresorerie.Type.CAISSE:
+        return
+    from facture.paiements import depasse_plafond, plafond_especes
+    plafond = plafond_especes(pays, mouvement.date)
+    if depasse_plafond(mouvement.montant, plafond):
+        messages.warning(request, _("Ce mouvement dépasse le maximum légal en espèces (%(p)s par facture). Vérifiez qu'il "
+                                    "regroupe plusieurs opérations.") % {"p": plafond["texte"]})
+
+
 @never_cache
 @login_required
 def mouvement_ajouter(request, pk):
@@ -333,6 +356,7 @@ def mouvement_ajouter(request, pk):
         m.save()
         _log(request, f"Mouvement {m.get_sens_display()} {m.montant} € – {compte}")
         messages.success(request, _("Mouvement enregistré."))
+        _avertir_plafond_especes(request, m, pays)
         if "ajouter_autre" in request.POST:
             return redirect(f"{request.path}?sens={m.sens}")
         return redirect("compta:compte_journal", pk=compte.pk)
@@ -366,6 +390,7 @@ def mouvement_modifier(request, pk):
         form.save()
         _log(request, f"Modification mouvement {m.montant} € – {m.compte}")
         messages.success(request, _("Mouvement mis à jour."))
+        _avertir_plafond_especes(request, m, pays)
         return redirect("compta:compte_journal", pk=m.compte_id)
     return render(request, "compta/mouvement_form.html", {
         "form": form, "compte": m.compte, "mouvement": m, **_contexte_commun(pays),

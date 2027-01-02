@@ -278,6 +278,13 @@ def paiement(request, pk):
     mode = request.POST.get("mode_paiement") or vente.mode_paiement
     if mode not in VenteVehicule.ModePaiement.values:
         mode = vente.mode_paiement
+    if mode == VenteVehicule.ModePaiement.ESPECES:
+        from facture.paiements import depasse_plafond
+        plafond = calculs.plafond_vente(vente, vente.pays, jour)
+        if depasse_plafond(vente.prix_tvac, plafond):
+            messages.error(request, _("Paiement en espèces au-dessus du maximum légal (%(p)s) : choisissez un virement ou une carte.")
+                           % {"p": plafond["texte"]})
+            return redirect("voiture_vente:detail", pk=pk)
     compte_id = request.POST.get("compte_encaissement") or ""
     compte = _comptes_tresorerie(request).filter(pk=compte_id).first() if compte_id else None
     vente.date_paiement, vente.mode_paiement, vente.compte_encaissement = jour, mode, compte

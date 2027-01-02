@@ -11,7 +11,6 @@ from django.utils.translation import gettext_lazy as _
 from .tva import taux_tva
 
 ZERO = D("0.00")
-PLAFOND_ESPECES = {"BE": D("3000"), "FR": D("1000")}
 
 
 def r2(x):
@@ -68,10 +67,14 @@ def alertes(vente):
             A.append(("erreur", _("Livraison intracommunautaire : le numéro de TVA de l'acheteur est obligatoire.")))
         if (vente.acheteur_pays or "").upper() == pays:
             A.append(("erreur", _("Livraison intracommunautaire : l'acheteur doit être établi dans un autre État membre.")))
-    plafond = PLAFOND_ESPECES.get(pays)
-    if plafond and vente.mode_paiement == "especes" and vente.prix_tvac > plafond:
-        A.append(("attention", _("Paiement en espèces supérieur à %(p)s € : préférez un virement (plafond légal pour les paiements en espèces).")
-                  % {"p": f"{plafond:.0f}"}))
+    if vente.mode_paiement == "especes" and pays:
+        from facture.paiements import depasse_plafond, plafond_especes
+        # Entre particuliers, la plupart des pays n'ont pas de plafond ; il s'applique si l'acheteur est un professionnel
+        pro = vente.acheteur_type != "particulier"
+        plafond = plafond_especes(pays, vente.date_vente, entreprise=pro, vehicule=True, prive=not pro)
+        if depasse_plafond(D(vente.prix_tvac or 0), plafond):
+            A.append(("attention", _("Paiement en espèces au-dessus du maximum légal (%(p)s) : demandez un virement.")
+                      % {"p": plafond["texte"]}))
     # Démarches pratiques
     if pays == "BE":
         if not vente.doc_car_pass:

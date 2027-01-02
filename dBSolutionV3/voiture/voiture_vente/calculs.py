@@ -28,8 +28,12 @@ REGIMES_EXONERES = (INTRACOM, EXPORT, EXONERE)
 # Durée de révision de la TVA déduite sur un bien d'investissement (années) – Belgique : 5 ans
 DUREE_REVISION_TVA = {"BE": 5, "FR": 5, "DE": 5, "LU": 5, "NL": 5}
 
-# Plafond des paiements en espèces entre un commerçant et un particulier (Belgique : 3 000 €)
-PLAFOND_ESPECES = {"BE": D("3000"), "FR": D("1000")}
+
+def plafond_vente(vente, pays, jour=None):
+    """Maximum légal en espèces pour cette vente (pays du vendeur), ou None."""
+    from facture.paiements import plafond_especes
+    return plafond_especes(pays, jour or vente.date_paiement or vente.date_vente, vehicule=True,
+                           entreprise=vente.type_acheteur == "PROFESSIONNEL")
 
 
 def r2(x):
@@ -208,9 +212,12 @@ def alertes(vente, pays="BE"):
     if vente.regime_tva == EXPORT:
         A.append(("info", _("Conservez la preuve de sortie de l'Union (document d'exportation visé par la douane).")))
 
-    plafond = PLAFOND_ESPECES.get((pays or "").upper())
-    if plafond and vente.mode_paiement == "ESPECES" and vente.prix_tvac > plafond:
-        A.append(("attention", _("Paiement en espèces supérieur au plafond légal de %(p)s € : seuls 10 %% du prix peuvent être payés en espèces.") % {"p": f"{plafond:.0f}"}))
+    if vente.mode_paiement == "ESPECES":
+        from facture.paiements import depasse_plafond
+        plafond = plafond_vente(vente, pays)
+        if depasse_plafond(D(vente.prix_tvac or 0), plafond):
+            A.append(("erreur", _("Paiement en espèces au-dessus du maximum légal (%(p)s) : choisissez un virement ou une carte.")
+                      % {"p": plafond["texte"]}))
 
     if vente.immobilisation is None and fv is not None and fv.mode in (fv.Mode.ACHAT, fv.Mode.CREDIT, fv.Mode.LEASING) and fv.comptabilise:
         A.append(("attention", _("Aucune immobilisation liée : la sortie de l'actif et la plus-value ne seront pas comptabilisées.")))

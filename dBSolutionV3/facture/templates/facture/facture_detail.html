@@ -187,13 +187,13 @@
             <div id="bloc-especes" class="md:col-span-5 hidden text-sm">
                 {% if plafond_especes %}
                 <p class="text-yellow-800 bg-yellow-50 border border-yellow-300 rounded p-2">
-                    ⚠ {% blocktrans with plafond=plafond_especes.montant|floatformat:0 pays=pays_vendeur %}Paiement en espèces limité à {{ plafond }} € par facture ({{ pays }}), paiements fractionnés compris.{% endblocktrans %}
+                    ⚠ {% blocktrans with plafond=plafond_especes.texte pays=pays_vendeur %}Paiement en espèces limité à {{ plafond }} par facture ({{ pays }}), paiements fractionnés compris.{% endblocktrans %}
                     {% if facture.total_especes %}{% blocktrans with deja=facture.total_especes|floatformat:2 %}Déjà reçu en espèces : {{ deja }} €.{% endblocktrans %}{% endif %}
                 </p>
                 {% if plafond_especes_non_resident.montant != plafond_especes.montant %}
                 <label class="inline-flex items-center gap-2 mt-2">
                     <input type="checkbox" name="non_resident" value="1" class="h-4 w-4">
-                    {% blocktrans with plafond=plafond_especes_non_resident.montant|floatformat:0 %}Client particulier non-résident (plafond {{ plafond }} €){% endblocktrans %}
+                    {% blocktrans with plafond=plafond_especes_non_resident.texte %}Client particulier non-résident (plafond {{ plafond }}){% endblocktrans %}
                 </label>
                 {% endif %}
                 {% else %}

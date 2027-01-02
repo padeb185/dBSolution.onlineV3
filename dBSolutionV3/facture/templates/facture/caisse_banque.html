@@ -46,6 +46,20 @@
     </div>
 </div>
 
+<!-- Maximum légal des paiements en espèces (pays du tenant) -->
+{% include "facture/_plafond_especes.html" %}
+{% if depassements %}
+<div class="bg-red-100 border border-red-300 text-red-800 rounded-lg p-5 mb-6">
+    <h2 class="font-semibold mb-2">{% trans "Factures au-dessus du maximum en espèces" %}</h2>
+    <ul class="text-sm">
+        {% for d in depassements %}
+        <li><a href="{% url 'facture:detail' d.facture.pk %}" class="font-semibold hover:underline">{{ d.facture.numero }}</a> : {{ d.total }} ({% trans "maximum" %} {{ d.plafond.texte }})</li>
+        {% endfor %}
+    </ul>
+    <p class="text-xs mt-2">{% trans "Un client non-résident peut avoir droit à un maximum plus élevé dans certains pays." %}</p>
+</div>
+{% endif %}
+
 <!-- Journal -->
 <div class="bg-white shadow-md rounded-lg p-6 mb-6 overflow-x-auto">
     <h2 class="text-lg font-semibold mb-1">{% trans "Journal des encaissements" %}</h2>

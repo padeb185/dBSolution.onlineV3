@@ -1183,8 +1183,8 @@ class Location(models.Model):
                 if depasse_plafond(Decimal(self.montant_acompte), plafond):
                     errors["mode_acompte"] = _(
                         "Acompte en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s "
-                        "(%(plafond)s €). Utilisez un virement ou une carte."
-                    ) % {"montant": self.montant_acompte, "pays": pays, "plafond": plafond["montant"]}
+                        "(%(plafond)s). Utilisez un virement ou une carte."
+                    ) % {"montant": self.montant_acompte, "pays": pays, "plafond": plafond["texte"]}
         else:
             self.montant_acompte = None
             self.date_acompte = None
@@ -1203,8 +1203,8 @@ class Location(models.Model):
                 if depasse_plafond(Decimal(self.caution_montant), plafond):
                     errors["caution_mode"] = _(
                         "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s "
-                        "(%(plafond)s €). Utilisez un virement ou une carte."
-                    ) % {"montant": self.caution_montant, "pays": self.pays_tva, "plafond": plafond["montant"]}
+                        "(%(plafond)s). Utilisez un virement ou une carte."
+                    ) % {"montant": self.caution_montant, "pays": self.pays_tva, "plafond": plafond["texte"]}
         else:
             self.caution_date = self.caution_date_cloture = None
             self.caution_retenue = Decimal("0")
@@ -1220,8 +1220,8 @@ class Location(models.Model):
             if depasse_plafond(especes, plafond):
                 errors["mode_solde"] = _(
                     "Paiement en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s "
-                    "(%(plafond)s €). Utilisez un virement ou une carte."
-                ) % {"montant": especes.quantize(DEUX_DECIMALES), "pays": pays, "plafond": plafond["montant"]}
+                    "(%(plafond)s). Utilisez un virement ou une carte."
+                ) % {"montant": especes.quantize(DEUX_DECIMALES), "pays": pays, "plafond": plafond["texte"]}
 
         if errors:
             raise ValidationError(errors)

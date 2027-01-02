@@ -235,8 +235,8 @@ class ContratRemplacement(models.Model):
                 plafond = plafond_especes(pays, self.caution_date)
                 if depasse_plafond(Decimal(self.caution_montant), plafond):
                     e["caution_mode"] = _("Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé "
-                                          "(%(plafond)s €). Utilisez un virement ou une carte.") % {
-                        "montant": self.caution_montant, "plafond": plafond["montant"]}
+                                          "(%(plafond)s). Utilisez un virement ou une carte.") % {
+                        "montant": self.caution_montant, "plafond": plafond["texte"]}
         else:
             self.caution_retenue = ZERO
         # Un véhicule ne peut pas être prêté deux fois en même temps

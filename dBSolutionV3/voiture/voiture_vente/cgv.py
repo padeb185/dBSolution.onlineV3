@@ -21,7 +21,13 @@ Sources (vérifiées en décembre 2026) :
 """
 from django.utils.translation import gettext as _
 
-PLAFOND_ESPECES = {"BE": "3 000 €", "FR": "1 000 €"}
+
+def _plafond_especes(pays):
+    """Maximum légal en espèces pour un achat à un professionnel (ou vendu à un professionnel), ou None."""
+    if not pays:
+        return None
+    from facture.paiements import plafond_especes
+    return plafond_especes(pays, vehicule=True)
 
 
 def _pays(pays):
@@ -55,9 +61,10 @@ def articles_professionnel(pays=None):
     paiement = _("Le solde est payé au plus tard à la livraison, sauf autre échéance convenue par écrit. En cas "
                  "de retard, les sommes dues peuvent produire des intérêts de retard dans les limites prévues par "
                  "la loi.")
-    if p in PLAFOND_ESPECES:
+    plafond = _plafond_especes(pays)
+    if plafond:
         paiement += " " + _("Les paiements en espèces sont limités au plafond légal (%(plafond)s).") % {
-            "plafond": PLAFOND_ESPECES[p]}
+            "plafond": plafond["texte"]}
     articles.append((_("Paiement"), paiement))
 
     articles.append((_("Réserve de propriété et transfert des risques"),
@@ -184,9 +191,10 @@ def articles_particulier(pays=None):
 
     paiement = _("Le prix est payé au plus tard à la livraison. Le véhicule reste la propriété du vendeur "
                  "jusqu'au paiement complet ; les clés et les documents sont remis à ce moment.")
-    if p in PLAFOND_ESPECES:
-        paiement += " " + _("Les paiements en espèces sont limités au plafond légal (%(plafond)s).") % {
-            "plafond": PLAFOND_ESPECES[p]}
+    plafond = _plafond_especes(pays)
+    if plafond:
+        paiement += " " + _("Si l'acheteur est un professionnel, les paiements en espèces sont limités au plafond "
+                            "légal (%(plafond)s).") % {"plafond": plafond["texte"]}
     articles.append((_("Prix et paiement"), paiement))
 
     articles.append((_("Livraison et responsabilité"),

@@ -119713,3 +119713,33 @@ msgstr "Deze berekeningen blijven schattingen. Laat vóór de eerste echte loonv
 #: utilisateurs/templates/utilisateurs/paie/paie_detail.html
 msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
 msgstr "De bedragen zijn schattingen berekend volgens de Belgische barema's 2027."
+
+#: facture/paiements.py
+#, python-format
+msgid "Acompte en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Contant voorschot geweigerd: %(montant)s € overschrijdt het toegestane plafond in %(pays)s (%(plafond)s). Gebruik een overschrijving of een kaart."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Waarborg in contanten geweigerd: %(montant)s € overschrijdt het toegestane plafond (%(plafond)s). Gebruik een overschrijving of een kaart."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Contante waarborg geweigerd: %(montant)s € overschrijdt het in %(pays)s toegestane plafond (%(plafond)s). Gebruik een overschrijving of een kaart."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces limité à %(plafond)s par facture (%(pays)s), paiements fractionnés compris."
+msgstr "Contante betaling beperkt tot %(plafond)s per factuur (%(pays)s), gespreide betalingen inbegrepen."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Contante betaling geweigerd: %(montant)s € overschrijdt het toegestane plafond in %(pays)s (%(plafond)s). Gebruik een overschrijving of een kaart."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : le total en espèces (%(total)s) dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Contante betaling geweigerd: het totaal in contanten (%(total)s) overschrijdt het toegestane plafond in %(pays)s (%(plafond)s). Gebruik een overschrijving of een kaart."

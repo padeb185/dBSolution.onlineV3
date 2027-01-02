@@ -571,8 +571,8 @@ def _contexte_paiement(facture):
         "paiements": list(facture.paiements.select_related("cree_par").all()),
         "modes_paiement": [c for c in PaiementFacture.Mode.choices if c[0] != PaiementFacture.Mode.CAUTION],
         "pays_vendeur": pays,
-        "plafond_especes": plafond_especes(pays, aujourdhui),
-        "plafond_especes_non_resident": plafond_especes(pays, aujourdhui, non_resident=True),
+        "plafond_especes": plafond_especes(pays, aujourdhui, entreprise=facture.est_pro),
+        "plafond_especes_non_resident": plafond_especes(pays, aujourdhui, non_resident=True, entreprise=facture.est_pro),
         "aujourdhui": aujourdhui,
     }
 
@@ -1065,7 +1065,8 @@ def _retour_paiement(request, facture):
 
 def facture_paiement_view(request, pk):
     from .models import PaiementFacture
-    from .paiements import depasse_plafond, plafond_especes
+    from core.pays import nom_pays
+    from .paiements import depasse_plafond, format_montant, plafond_especes
 
     if not (_peut(request.user, ROLES_FACTURATION) or _vendeur_locations(request.user)):
         return _refuser(request)
@@ -1119,15 +1120,18 @@ def facture_paiement_view(request, pk):
                 except ValueError:
                     jour = timezone.localdate()
 
-                if mode == PaiementFacture.Mode.ESPECES and not facture.est_note_credit:
-                    plafond = plafond_especes(facture.pays_vendeur(), jour, request.POST.get("non_resident") == "1")
-                    total_especes = facture.total_especes + montant
-                    # Plafond légal : total des espèces reçues pour cette facture (paiements fractionnés compris)
+                if mode == PaiementFacture.Mode.ESPECES:
+                    plafond = plafond_especes(facture.pays_vendeur(), jour, request.POST.get("non_resident") == "1",
+                                              entreprise=facture.est_pro)
+                    # Plafond légal : total des espèces de la facture (paiements fractionnés compris) ; il vaut aussi
+                    # pour les espèces versées au client (remboursement d'une note de crédit)
+                    total_especes = abs(facture.total_especes) + montant
                     if depasse_plafond(total_especes, plafond):
                         raise ValueError(_(
-                            "Paiement en espèces refusé : le total en espèces (%(total)s €) dépasse le plafond "
-                            "autorisé en %(pays)s (%(plafond)s €). Utilisez un virement ou une carte."
-                        ) % {"total": total_especes, "pays": facture.pays_vendeur(), "plafond": plafond["montant"]})
+                            "Paiement en espèces refusé : le total en espèces (%(total)s) dépasse le plafond "
+                            "autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+                        ) % {"total": format_montant(total_especes, plafond["symbole"]),
+                             "pays": nom_pays(facture.pays_vendeur()), "plafond": plafond["texte"]})
 
                 PaiementFacture.objects.create(
                     facture=facture, date=jour, montant=-montant if facture.est_note_credit else montant, mode=mode,
@@ -1161,7 +1165,7 @@ def facture_paiement_view(request, pk):
 def caisse_banque_view(request):
     from .models import PaiementFacture
     from .paiements import (COMPTE_BANQUE, COMPTE_CAISSE, COMPTES, acomptes_locations_encaisses, ecritures_paiement,
-                            mouvements_cautions)
+                            depassements_especes, mouvements_cautions, regles_especes)
 
     if not _peut(request.user, ROLES_FACTURATION):
         return _refuser(request)
@@ -1225,6 +1229,8 @@ def caisse_banque_view(request):
         return caisse_banque_pdf(request, journal, annee, mois if 1 <= mois <= 12 else 0,
                                  sum((p.montant for p in caisse), zero), sum((p.montant for p in banque), zero))
 
+    from core.pays import pays_societe
+    pays_tenant = pays_societe(request.user.societe)
     return render(request, "facture/caisse_banque.html", {
         "annee": annee,
         "mois": mois,
@@ -1242,6 +1248,8 @@ def caisse_banque_view(request):
         "compte_banque": COMPTE_BANQUE,
         "intitule_caisse": COMPTES[COMPTE_CAISSE],
         "intitule_banque": COMPTES[COMPTE_BANQUE],
+        "regles_especes": regles_especes(pays_tenant, aujourdhui),
+        "depassements": depassements_especes(paiements, pays_tenant),
     })
 
 

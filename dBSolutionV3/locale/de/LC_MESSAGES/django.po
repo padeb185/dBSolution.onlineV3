@@ -119837,3 +119837,33 @@ msgstr "Diese Berechnungen sind Schätzungen. Lassen Sie vor der ersten echten L
 #: utilisateurs/templates/utilisateurs/paie/paie_detail.html
 msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
 msgstr "Die Beträge sind Schätzungen nach den belgischen Tabellen 2027."
+
+#: facture/paiements.py
+#, python-format
+msgid "Acompte en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Barzahlung der Anzahlung abgelehnt: %(montant)s € überschreitet die in %(pays)s erlaubte Grenze (%(plafond)s). Verwenden Sie eine Überweisung oder eine Karte."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Barkaution abgelehnt: %(montant)s € übersteigt die zulässige Grenze (%(plafond)s). Nutzen Sie eine Überweisung oder eine Karte."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Barkaution abgelehnt: %(montant)s € übersteigt die in %(pays)s zulässige Grenze (%(plafond)s). Verwenden Sie eine Überweisung oder eine Karte."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces limité à %(plafond)s par facture (%(pays)s), paiements fractionnés compris."
+msgstr "Barzahlung auf %(plafond)s pro Rechnung begrenzt (%(pays)s), Teilzahlungen eingeschlossen."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Barzahlung abgelehnt: %(montant)s € überschreitet die in %(pays)s erlaubte Grenze (%(plafond)s). Verwenden Sie eine Überweisung oder eine Karte."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : le total en espèces (%(total)s) dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Barzahlung abgelehnt: Der Bargeldbetrag (%(total)s) überschreitet die in %(pays)s zulässige Grenze (%(plafond)s). Nutzen Sie eine Überweisung oder Karte."

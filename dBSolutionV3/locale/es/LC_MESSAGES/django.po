@@ -119615,3 +119615,33 @@ msgstr "Estos cálculos son estimaciones. Antes de la primera nómina real en un
 #: utilisateurs/templates/utilisateurs/paie/paie_detail.html
 msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
 msgstr "Los importes son estimaciones calculadas según los baremos belgas 2027."
+
+#: facture/paiements.py
+#, python-format
+msgid "Acompte en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Anticipo en efectivo rechazado: %(montant)s € supera el límite autorizado en %(pays)s (%(plafond)s). Utilice una transferencia o una tarjeta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Fianza en efectivo rechazada: %(montant)s € supera el límite autorizado (%(plafond)s). Utilice una transferencia o una tarjeta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Fianza en efectivo rechazada: %(montant)s € supera el límite permitido en %(pays)s (%(plafond)s). Utilice una transferencia o una tarjeta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces limité à %(plafond)s par facture (%(pays)s), paiements fractionnés compris."
+msgstr "Pago en efectivo limitado a %(plafond)s por factura (%(pays)s), pagos fraccionados incluidos."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Pago en efectivo rechazado: %(montant)s € supera el límite autorizado en %(pays)s (%(plafond)s). Utilice una transferencia o una tarjeta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : le total en espèces (%(total)s) dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Pago en efectivo rechazado: el total en efectivo (%(total)s) supera el límite permitido en %(pays)s (%(plafond)s). Utilice una transferencia o una tarjeta."

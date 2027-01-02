@@ -118668,3 +118668,33 @@ msgstr "These calculations remain estimates. Before the first real payroll in a 
 #: utilisateurs/templates/utilisateurs/paie/paie_detail.html
 msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
 msgstr "Amounts are estimates calculated with the 2027 Belgian scales."
+
+#: facture/paiements.py
+#, python-format
+msgid "Acompte en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cash deposit refused: %(montant)s € exceeds the limit allowed in %(pays)s (%(plafond)s). Use a transfer or a card."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cash deposit refused: %(montant)s € exceeds the authorised limit (%(plafond)s). Use a transfer or a card."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cash deposit refused: %(montant)s € exceeds the limit allowed in %(pays)s (%(plafond)s). Use a bank transfer or a card."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces limité à %(plafond)s par facture (%(pays)s), paiements fractionnés compris."
+msgstr "Cash payment limited to %(plafond)s per invoice (%(pays)s), split payments included."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cash payment refused: %(montant)s € exceeds the limit allowed in %(pays)s (%(plafond)s). Use a transfer or a card."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : le total en espèces (%(total)s) dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cash payment refused: the cash total (%(total)s) exceeds the limit allowed in %(pays)s (%(plafond)s). Use a transfer or a card."

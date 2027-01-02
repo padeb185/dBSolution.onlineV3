@@ -38,6 +38,8 @@
 
 {% include "partials/messages.html" %}
 
+{% if regles_especes %}{% include "facture/_plafond_especes.html" %}{% endif %}
+
 {% if gobd %}
 <p class="text-sm bg-yellow-50 border border-yellow-300 rounded p-3 mb-6">
     {% if compte.type == "CAISSE" %}{% trans "Kassenbuch (GoBD) : chaque recette et dépense est enregistrée au jour le jour, avec son justificatif (Beleg), sous un numéro continu. Une écriture ne se modifie pas et ne se supprime pas : elle s'extourne (Storno). La caisse ne peut jamais être négative." %}

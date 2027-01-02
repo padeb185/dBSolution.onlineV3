@@ -8,58 +8,116 @@ from decimal import Decimal
 from django.utils.translation import gettext_lazy as _
 
 # ------------------------------------------------------------------
-# Plafond des paiements en espèces à un professionnel, par pays du vendeur
-#   (montant, strict, plafond_non_resident)
-#   strict=True : le montant doit être INFÉRIEUR au plafond (« X € ou plus interdit »)
-#   strict=False : le montant peut ATTEINDRE le plafond (« plus de X € interdit »)
-#   None : pas de plafond national
-# Sources : Centres européens des consommateurs / autorités nationales (2026).
+# Plafond des paiements en espèces reçus ou versés par un professionnel, par pays du tenant.
+# Montants dans la devise du pays. Chaque plafond est un couple (montant, strict) :
+#   strict=True  : le montant doit rester INFÉRIEUR au plafond (« X ou plus interdit »)
+#   strict=False : le montant peut ATTEINDRE le plafond (« plus de X interdit »)
+# Clés : general (client particulier ou professionnel), entreprise (client professionnel, si différent),
+#        non_resident (particulier établi à l'étranger), vehicule (vente d'un véhicule, si différent),
+#        prive (vente entre particuliers), note (précision affichée).
+# Sources : Centres européens des consommateurs, SPF Économie, administrations nationales (vérifié le 02/01/2027).
 # À vérifier régulièrement : ces règles changent.
 # ------------------------------------------------------------------
+D = Decimal
+
 PLAFONDS_ESPECES = {
-    "BE": (Decimal("3000"), False, None),
-    "FR": (Decimal("1000"), False, Decimal("15000")),
-    "ES": (Decimal("1000"), True, Decimal("10000")),
-    "PT": (Decimal("3000"), True, Decimal("10000")),
-    "IT": (Decimal("5000"), True, None),
-    "GR": (Decimal("500"), True, None),
-    "NL": (Decimal("3000"), True, None),
-    "SK": (Decimal("5000"), False, None),
-    "SI": (Decimal("5000"), False, None),
-    "LT": (Decimal("5000"), False, None),
-    "LV": (Decimal("7200"), False, None),
-    "HR": (Decimal("15000"), False, None),
-    "DE": None,
-    "LU": None,
-    "AT": None,
-    "IE": None,
+    "BE": {"general": (D("3000"), False),
+           "note": _("Quel que soit le montant de la facture, 3 000 € au maximum en espèces. Vente entre particuliers : "
+                     "pas de plafond.")},
+    "FR": {"general": (D("1000"), False), "non_resident": (D("10000"), False),
+           "note": _("Non-résident : 10 000 €, ou 15 000 € si le vendeur est soumis aux obligations antiblanchiment.")},
+    "ES": {"general": (D("1000"), True), "non_resident": (D("10000"), True)},
+    "PT": {"general": (D("3000"), True), "non_resident": (D("10000"), True),
+           "note": _("Certaines entreprises doivent régler leurs factures à partir de 1 000 € par un moyen traçable.")},
+    "IT": {"general": (D("5000"), True), "non_resident": (D("15000"), False), "prive": (D("5000"), True),
+           "note": _("L'exception de 15 000 € ne vaut que pour les touristes établis hors de l'UE et de l'EEE.")},
+    "GR": {"general": (D("500"), True)},
+    "NL": {"general": (D("3000"), True),
+           "note": _("L'interdiction néerlandaise vise les ventes de biens ; ici, le contrôle porte sur toute la facture.")},
+    "SK": {"general": (D("5000"), False), "prive": (D("15000"), False)},
+    "SI": {"general": (D("5000"), False)},
+    "LT": {"general": (D("5000"), False)},
+    "LV": {"general": (D("7200"), False)},
+    "HR": {"general": (D("15000"), False),
+           "note": _("Certaines sources citent 10 000 € : à confirmer avec votre comptable.")},
+    "BG": {"general": (D("5112.92"), True), "note": _("10 000 leva convertis au taux officiel.")},
+    "CZ": {"general": (D("270000"), False), "note": _("Plafond par jour et par client.")},
+    "DK": {"general": (D("15000"), True)},
+    "RO": {"general": (D("10000"), False), "entreprise": (D("5000"), False),
+           "note": _("Plafonds par jour et par personne.")},
+    "PL": {"entreprise": (D("15000"), False), "note": _("Le plafond ne vaut qu'entre entreprises.")},
+    "HU": {"entreprise": (D("1500000"), False),
+           "note": _("Entre entreprises, plafond cumulé par mois et par partenaire : à suivre en plus du contrôle par facture.")},
+    "CY": {"general": (D("10000"), True), "note": _("Les sources divergent : à confirmer avec votre comptable.")},
+    "MT": {"vehicule": (D("10000"), True),
+           "note": _("Le plafond vise certains biens, dont les véhicules.")},
+    "US": {"note": _("Pas de plafond fédéral. Plus de 10 000 $ reçus en espèces : déclaration Form 8300 à l'IRS.")},
+    "CH": {"note": _("Pas de plafond. À partir de 100 000 CHF en espèces, obligations de diligence du négociant.")},
+    "GB": {"note": _("Pas de plafond. Paiements élevés en espèces : inscription préalable comme High Value Dealer (HMRC).")},
 }
 
-# Règlement (UE) 2024/1624 : plafond européen de 10 000 € à partir du 10 juillet 2027
-PLAFOND_UE = Decimal("10000")
+# Règlement (UE) 2024/1624, article 80 : 10 000 € au maximum à partir du 10 juillet 2027, paiements liés compris.
+# Les plafonds nationaux plus bas restent en vigueur.
+PLAFOND_UE = D("10000")
 DATE_PLAFOND_UE = date(2027, 7, 10)
+SEUIL_IDENTIFICATION_UE = D("3000")
+PAYS_UE = ("AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV",
+           "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK")
+# Taux de référence BCE du 31/12/2026 (1 € = …) : équivalent du plafond européen, à actualiser avant juillet 2027
+TAUX_BCE = {"CZK": D("24.504"), "DKK": D("7.4757"), "HUF": D("364.45"), "PLN": D("4.4463"), "RON": D("5.3490"),
+            "SEK": D("11.2275")}
 
 
-def plafond_especes(code_pays, jour=None, non_resident=False):
-    """
-    Retourne {"montant", "strict", "source"} ou None s'il n'y a pas de plafond.
-    """
-    jour = jour or date.today()
+def _code_pays(code_pays):
     if not code_pays:
         from core.pays import pays_societe
         code_pays = pays_societe()
-    regle = PLAFONDS_ESPECES.get(code_pays.upper()[:2])
-    montant, strict = None, False
-    if regle:
-        montant, strict, non_res = regle
-        if non_resident and non_res:
-            montant, strict = non_res, False
-    # Plafond européen (le plus bas des deux s'applique)
-    if jour >= DATE_PLAFOND_UE and (montant is None or PLAFOND_UE < montant):
-        montant, strict = PLAFOND_UE, True
+    return str(code_pays).upper()[:2]
+
+
+def _devise(code):
+    from utilisateurs.paie_pays import devise
+    return devise(code)
+
+
+def format_montant(montant, symbole="€"):
+    """3000 → « 3 000 € » ; 5112.92 → « 5 112,92 € »."""
+    m = D(montant)
+    texte = f"{m:,.0f}" if m == m.to_integral_value() else f"{m:,.2f}"
+    return f"{texte.replace(',', ' ').replace('.', ',')} {symbole}"
+
+
+def plafond_especes(code_pays, jour=None, non_resident=False, entreprise=False, vehicule=False, prive=False):
+    """
+    Plafond des espèces pour une facture ou une vente :
+    {"montant", "strict", "symbole", "texte", "europeen"} ou None s'il n'y a pas de plafond.
+      entreprise : le client est un professionnel ; vehicule : vente d'un véhicule ;
+      prive : vente entre deux particuliers (le plafond européen ne s'applique pas).
+    """
+    jour = jour or date.today()
+    code = _code_pays(code_pays)
+    regle = PLAFONDS_ESPECES.get(code, {})
+    iso, symbole = _devise(code)
+    if prive:
+        choisi = regle.get("prive")
+    else:
+        choisi = regle.get("general")
+        if vehicule and regle.get("vehicule"):
+            choisi = regle["vehicule"]
+        if entreprise and regle.get("entreprise"):
+            choisi = regle["entreprise"]
+        elif non_resident and not entreprise and regle.get("non_resident"):
+            choisi = regle["non_resident"]
+    montant, strict = choisi or (None, False)
+    europeen = False
+    if not prive and code in PAYS_UE and jour >= DATE_PLAFOND_UE:
+        plafond_ue = (PLAFOND_UE * TAUX_BCE.get(iso, D("1"))).quantize(D("1"))
+        if montant is None or plafond_ue < montant:
+            montant, strict, europeen = plafond_ue, False, True
     if montant is None:
         return None
-    return {"montant": montant, "strict": strict}
+    return {"montant": montant, "strict": strict, "symbole": symbole, "texte": format_montant(montant, symbole),
+            "europeen": europeen}
 
 
 def depasse_plafond(total_especes, plafond):
@@ -68,6 +126,49 @@ def depasse_plafond(total_especes, plafond):
     if plafond["strict"]:
         return total_especes >= plafond["montant"]
     return total_especes > plafond["montant"]
+
+
+def regles_especes(code_pays, jour=None):
+    """Résumé des règles du pays, pour l'affichage dans la caisse."""
+    jour = jour or date.today()
+    code = _code_pays(code_pays)
+    regle = PLAFONDS_ESPECES.get(code, {})
+    general = plafond_especes(code, jour)
+    autres = []
+    for cle, libelle in (("entreprise", _("Client professionnel")), ("non_resident", _("Particulier non-résident")),
+                         ("vehicule", _("Vente d'un véhicule"))):
+        if regle.get(cle):
+            p = plafond_especes(code, jour, **{cle: True})
+            if p and (general is None or p["montant"] != general["montant"]):
+                autres.append({"libelle": libelle, **p})
+    a_venir = None
+    if code in PAYS_UE and jour < DATE_PLAFOND_UE:
+        futur = plafond_especes(code, DATE_PLAFOND_UE)
+        if general is None or futur["montant"] != general["montant"]:
+            a_venir = futur
+    from core.pays import nom_pays
+    return {"pays": code, "nom_pays": nom_pays(code), "general": general, "autres": autres,
+            "note": regle.get("note", ""), "a_venir": a_venir, "date_ue": DATE_PLAFOND_UE,
+            "ue": code in PAYS_UE, "seuil_identification": format_montant(SEUIL_IDENTIFICATION_UE)}
+
+
+def depassements_especes(paiements, code_pays):
+    """
+    Factures dont le total en espèces (paiements fractionnés compris) dépasse le plafond en vigueur au dernier
+    paiement : [{"facture", "total", "plafond"}]. Un client non-résident peut avoir droit à un plafond plus élevé.
+    """
+    factures = {}
+    for p in paiements:
+        if p.est_especes and p.facture is not None:
+            factures[p.facture.pk] = p.facture
+    resultat = []
+    for facture in factures.values():
+        dates = [p.date for p in facture.paiements.all() if p.est_especes]
+        plafond = plafond_especes(code_pays, max(dates) if dates else None, entreprise=facture.est_pro)
+        total = abs(facture.total_especes)
+        if depasse_plafond(total, plafond):
+            resultat.append({"facture": facture, "total": format_montant(total, plafond["symbole"]), "plafond": plafond})
+    return resultat
 
 
 # ------------------------------------------------------------------

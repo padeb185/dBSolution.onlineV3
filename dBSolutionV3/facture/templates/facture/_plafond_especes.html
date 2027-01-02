@@ -1,0 +1,18 @@
+{% load i18n %}
+{# Maximum des paiements en espèces du pays du tenant. Paramètre : regles_especes (facture.paiements.regles_especes) #}
+<div class="bg-white shadow-md rounded-lg p-5 mb-6 border-l-4 border-yellow-500">
+    <h2 class="text-lg font-semibold mb-2">{% trans "Maximum en espèces" %} – {{ regles_especes.nom_pays }}</h2>
+    {% if regles_especes.general %}
+        <p class="text-2xl font-bold text-yellow-700">{{ regles_especes.general.texte }}</p>
+        <p class="text-sm text-gray-600">{% if regles_especes.general.strict %}{% trans "Par facture, paiements fractionnés compris : le total en espèces doit rester inférieur à ce montant." %}{% else %}{% trans "Par facture, paiements fractionnés compris : le total en espèces ne peut pas dépasser ce montant." %}{% endif %}</p>
+    {% else %}
+        <p class="font-semibold">{% trans "Pas de maximum général dans ce pays." %}</p>
+    {% endif %}
+    {% for p in regles_especes.autres %}
+        <p class="text-sm mt-1"><strong>{{ p.libelle }} :</strong> {{ p.texte }}</p>
+    {% endfor %}
+    {% if regles_especes.note %}<p class="text-sm text-gray-600 mt-1">{{ regles_especes.note }}</p>{% endif %}
+    {% if regles_especes.a_venir %}
+        <p class="text-sm mt-2">{% blocktrans with jour=regles_especes.date_ue|date:"d/m/Y" m=regles_especes.a_venir.texte %}À partir du {{ jour }}, maximum européen : {{ m }}.{% endblocktrans %}</p>
+    {% endif %}
+</div>

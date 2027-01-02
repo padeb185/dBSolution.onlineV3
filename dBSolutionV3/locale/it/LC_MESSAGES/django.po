@@ -119554,3 +119554,33 @@ msgstr "Questi calcoli restano stime. Prima della prima busta paga reale in un p
 #: utilisateurs/templates/utilisateurs/paie/paie_detail.html
 msgid "Les montants sont des estimations calculées selon les barèmes belges 2027."
 msgstr "Gli importi sono stime calcolate secondo le tabelle belghe 2027."
+
+#: facture/paiements.py
+#, python-format
+msgid "Acompte en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Acconto in contanti rifiutato: %(montant)s € supera il limite consentito in %(pays)s (%(plafond)s). Usa un bonifico o una carta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cauzione in contanti rifiutata: %(montant)s € supera il limite consentito (%(plafond)s). Utilizzare un bonifico o una carta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Caution en espèces refusée : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Cauzione in contanti rifiutata: %(montant)s € supera il limite consentito in %(pays)s (%(plafond)s). Utilizzare un bonifico o una carta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces limité à %(plafond)s par facture (%(pays)s), paiements fractionnés compris."
+msgstr "Pagamento in contanti limitato a %(plafond)s per fattura (%(pays)s), pagamenti frazionati compresi."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : %(montant)s € dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Pagamento in contanti rifiutato: %(montant)s € supera il limite consentito in %(pays)s (%(plafond)s). Usa un bonifico o una carta."
+
+#: facture/paiements.py
+#, python-format
+msgid "Paiement en espèces refusé : le total en espèces (%(total)s) dépasse le plafond autorisé en %(pays)s (%(plafond)s). Utilisez un virement ou une carte."
+msgstr "Pagamento in contanti rifiutato: il totale in contanti (%(total)s) supera il limite consentito in %(pays)s (%(plafond)s). Utilizza un bonifico o una carta."
