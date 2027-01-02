@@ -29,6 +29,16 @@ class Co2VarianteTests(SimpleTestCase):
                 self.assertIn(ligne[5], ("WLTP", "NEDC", "EPA"), (marque, ligne))
                 self.assertIn(ligne[6], co2.SOURCES, (marque, ligne))
 
+    def test_epa_et_rdw_coherents(self):
+        for table, normes in ((co2.CO2_EPA, ("EPA",)), (co2.CO2_RDW, ("WLTP", "NEDC"))):
+            for marque, lignes in table.items():
+                cles = [ligne[:4] for ligne in lignes]
+                self.assertEqual(len(cles), len(set(cles)), marque)
+                for ligne in lignes:
+                    self.assertEqual(len(ligne), 7, (marque, ligne))
+                    self.assertTrue(20 <= ligne[4] <= 700, (marque, ligne))
+                    self.assertIn(ligne[5], normes, (marque, ligne))
+
     def test_valeur_sourcee_prioritaire(self):
         ancien, ancien_index = dict(co2.CO2), co2._INDEX
         try:

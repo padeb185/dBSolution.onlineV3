@@ -10,6 +10,7 @@ Les deux cycles ne sont pas comparables : une valeur NEDC est plus basse que la 
 de la même voiture ; elle ne convient qu'aux barèmes de taxes de son époque.
 "EPA" : voitures américaines vendues depuis 2013 (co2_epa.py), cycle américain, grammes par mile convertis
 en g/km ; jamais utilisée par le simulateur d'achat (taxes).
+co2_rdw.py : valeurs d'homologation relevées dans le registre public néerlandais (RDW), WLTP ou NEDC.
 
 Deux origines :
   1. règle automatique : une variante 100 % électrique (batterie, pas de réservoir) émet 0 g/km
@@ -154,6 +155,7 @@ from voiture.voiture_modele.data.co2_ademe import CO2_ADEME  # noqa: E402
 
 # Voitures américaines (fueleconomy.gov, cycle EPA) : en dernier recours.
 from voiture.voiture_modele.data.co2_epa import CO2_EPA  # noqa: E402
+from voiture.voiture_modele.data.co2_rdw import CO2_RDW  # noqa: E402
 
 ANNEE_WLTP = 2018
 ANNEE_MINI = 1987      # variantes arrêtées avant cette année : non traitées
@@ -165,7 +167,7 @@ def _cle(texte):
 
 def _index():
     index = {}
-    for table in (CO2_EPA, CO2_ADEME, CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
+    for table in (CO2_EPA, CO2_RDW, CO2_ADEME, CO2_ADAC, CO2_VCA, CO2):   # CO2 en dernier : les valeurs saisies priment
         for marque, lignes in table.items():
             for modele, generation, phase, variante, co2, norme, _source in lignes:
                 index[(_cle(marque), _cle(modele), _cle(generation), _cle(phase), _cle(variante))] = (int(co2), norme)
